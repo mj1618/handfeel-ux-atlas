@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank account and direct debit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 520px; margin-inline: auto; padding: 32px 24px 40px; }
+  h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } fieldset { padding: 0; border: 0; min-width: 0; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } :is(h1, h2, .ui-alert)[tabindex="-1"]:focus { outline: 0; }
+  .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; } .lead + * { margin-top: 20px; }
+  /* The card fields */
+  .card { gap: 18px 12px; } .card .ui-input { font-variant-numeric: tabular-nums; min-width: 0; }
+  .card .ui-field > .ui-help, .card .ui-field > .ui-error { margin: 0; }
+  .where { flex: none; width: 30px; height: 20px; color: var(--text-muted); } .where .spot { fill: var(--accent); } .where .line { fill: none; stroke: currentColor; stroke-width: 1.5; } .where .band { fill: currentColor; }
+  .stack { display: grid; gap: 18px; } .stack > .ui-btn { justify-self: start; }
+  .done { display: grid; gap: 14px; justify-items: start; } .done h2 { display: flex; align-items: center; gap: 8px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .done h2 .ui-icon { flex: none; color: var(--good); } .done .ui-dl { width: 100%; } .done p { color: var(--text-muted); text-wrap: pretty; }
+  .try { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: var(--fs-13); color: var(--text-muted); } .try button { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .try button:hover { color: var(--text); }
+  @media (max-width: 640px) { dialog[data-ui-strict] .ui-dialog__head { padding-top: 24px; } .try > span { flex-basis: 100%; } .try button { min-height: 44px; min-width: 44px; text-align: left; } .stack > .ui-btn { width: 100%; } }
+  .fields { margin-top: 20px; gap: 18px 12px; } .fields .ui-input { font-variant-numeric: tabular-nums; } .fields + * { margin-top: 20px; }
+  .found { display: flex; gap: 6px; align-items: center; } .found .ui-icon { color: var(--good); flex: none; }
+  .ui-alert .pair { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .result:not(:empty) { margin-top: 20px; }
+  .foot { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .terms { margin-top: 16px; } .terms dd small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .terms .ui-dl--rows { border-block: 1px solid var(--line); }
+  .terms + p { margin-top: 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .terms dd small.sure { display: flex; align-items: center; gap: 4px; } .terms .sure .ui-icon { color: var(--good); }
+  @media (max-width: 640px) { main { padding: 20px 16px 40px; } .foot .ui-btn { flex: 1 1 100%; } .foot .ui-btn--ghost { order: 2; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <form id="details" novalidate>
+    <h1>Pay from your bank account</h1><p class="lead">$128.00 after each cleaning visit, by direct debit. No fee.</p>
+    <div class="ui-fields fields">
+      <div class="ui-field"><label class="ui-label" for="holder">Name on the account</label><input class="ui-input" id="holder" autocomplete="name" spellcheck="false" aria-describedby="holder-h holder-e"><p class="ui-help" id="holder-h">As your bank writes it</p><p class="ui-error" id="holder-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="bsb">BSB</label><input class="ui-input" id="bsb" inputmode="numeric" placeholder="000-000" autocomplete="off" aria-describedby="bsb-h bsb-e"><p class="ui-help" id="bsb-h" aria-live="polite">6 digits</p><p class="ui-error" id="bsb-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="acc">Account number</label><input class="ui-input" id="acc" inputmode="numeric" autocomplete="off" aria-describedby="acc-h acc-e"><p class="ui-help" id="acc-h">5 to 9 digits</p><p class="ui-error" id="acc-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    </div>
+    <div class="result" id="result"></div>
+    <div class="foot"><button class="ui-btn ui-btn--primary" id="check">Check account</button></div>
+    <p class="try"><span>Fill in a test account:</span><button type="button" data-t="match">name fits</button><button type="button" data-t="close">almost fits</button><button type="button" data-t="no">does not fit</button><button type="button" data-t="closed">closed account</button></p>
+  </form>
+  <form id="allow" novalidate hidden>
+    <h1 tabindex="-1">Allow this direct debit?</h1><p class="lead">Bright Rooms Cleaning can then collect from your account, within these limits.</p>
+    <div class="terms"><dl class="ui-dl ui-dl--rows" id="terms"></dl></div>
+    <p>If something is collected that you did not agree to, your bank can return it. <button class="ui-link" type="button" data-ui-dialog="agreement">Read the service agreement</button></p>
+    <div class="foot"><button class="ui-btn ui-btn--primary" id="yes">Allow direct debit</button><button class="ui-btn ui-btn--ghost" type="button" id="back">Change account</button></div>
+  </form>
+  <div id="after"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="agreement" aria-labelledby="ag-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ag-t">Service agreement</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body stack"><p>Bright Rooms Cleaning collects only for visits that took place, and never more than $180.00 at a time.</p><p>You get an email 3 days before each payment with the date and the amount. To question a payment, write to accounts@brightrooms.example or tell your bank.</p><p>If there is not enough money in the account, we try once more after 3 working days and tell you first.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Close</button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+  /* ---- Card rules. The first digits give the kind, the grouping, the length and the code. ---- */
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms)), digits = (s) => s.replace(/\D/g, ''), esc = ui.escape;
+  const four = { min: 16, max: 16, gaps: [4, 8, 12], code: 3 };
+  function kindOf(d) {
+    if (/^3[47]/.test(d)) return { name: 'Charge', min: 15, max: 15, gaps: [4, 10], code: 4 };
+    if (/^3[0689]/.test(d)) return { name: 'Charge', min: 14, max: 14, gaps: [4, 10], code: 3 };
+    const name = d.length < 8 ? '' : /^(4000056|52008282)/.test(d) ? 'Debit' : 'Credit';
+    return /^6/.test(d) ? { ...four, name, max: 19, gaps: [4, 8, 12, 16] } : { ...four, name };
+  }
+  const luhn = (d) => [...d].reverse().reduce((sum, c, i) => { let n = +c * (i % 2 ? 2 : 1); return sum + (n > 9 ? n - 9 : n); }, 0) % 10 === 0;
+  const groupCard = (v) => { const d = digits(v), g = kindOf(d).gaps; return [...d].map((c, i) => (g.includes(i) ? ' ' : '') + c).join(''); };
+  function groupExpiry(v, deleting) {
+    let d = digits(v); if (!deleting && (/^\s*\d\s*[/. -]/.test(v) || d[0] > '1')) d = `0${d}`;
+    let y = d.slice(2); y = y.startsWith('20') ? (y.length > 3 ? y.slice(2, 4) : y) : y.slice(0, 2);
+    return d.slice(0, 2) + (y || (d.length > 1 && !deleting && /[/. -]\s*$/.test(v)) ? ` / ${y}` : '');
+  }
+  const TODAY = ui.date.today();
+  const problems = {
+    num(v) { const d = digits(v), k = kindOf(d);
+      if (!d) return 'Enter the card number';
+      if (!/^[2-6]/.test(d)) return 'Card numbers start with 2, 3, 4, 5 or 6. Check the first digit.';
+      if (d.length < k.min) return `${k.min - d.length === 1 ? '1 digit is' : `${k.min - d.length} digits are`} missing. This card has ${k.min}.`;
+      if (d.length > k.max) return `${d.length - k.max === 1 ? '1 digit' : `${d.length - k.max} digits`} too many. This card has ${k.max}.`;
+      return luhn(d) ? '' : 'A digit is wrong or swapped. Compare the number with your card.'; },
+    exp(v) { const [m, y] = [+digits(v).slice(0, 2), digits(v).slice(2)];
+      if (!digits(v)) return 'Enter the expiry date';
+      if (y.length !== 2) return 'Enter month and year, such as 08 / 28';
+      if (m < 1 || m > 12) return 'The month goes from 01 to 12';
+      if (new Date(2000 + +y, m, 1) <= TODAY) return `This card expired in ${ui.date.MONTHS[m - 1]} 20${y}`;
+      return +y > (TODAY.getFullYear() % 100) + 20 ? 'Check the year' : ''; },
+    code(v, k) { const n = digits(v).length; return n === k.code ? '' : `Enter the ${k.code} digits on the ${k.code === 4 ? 'front' : 'back'}`; },
+    name(v) { return !v.trim() ? 'Enter the name on the card' : /\d{4}/.test(v) ? 'This is a number. Enter the name on the card.' : ''; },
+  };
+  /* Groups digits while somebody types. Keeps the cursor, and keeps undo by typing the change instead of setting it. */
+  function groupWhileTyping(el, group) {
+    let before = el.value, own = false;
+    el.addEventListener('input', (e) => {
+      if (own) return; const type = e.inputType || '';
+      if (type.startsWith('history')) { before = el.value; return; }
+      let v = el.value, at = el.selectionStart ?? v.length; const deleting = type.startsWith('delete');
+      if (deleting && at < v.length && v.length < before.length && digits(v) === digits(before)) { // only a space went: take the digit beside it
+        const back = !type.includes('Forward'), i = back ? v.slice(0, at).search(/\d\D*$/) : at + v.slice(at).search(/\d/);
+        if (i >= 0) { v = v.slice(0, i) + v.slice(i + 1); at = back ? i : at; }
+      }
+      const right = digits(v.slice(at)).length, out = group(v, deleting);
+      let c = out.length; for (let n = 0; c > 0 && n < right; ) if (/\d/.test(out[--c])) n++;
+      if (out !== el.value) {
+        own = true; if (document.activeElement === el) {
+          const was = el.value; let a = 0, z = 0; while (a < out.length && was[a] === out[a]) a++; while (z < Math.min(out.length, was.length) - a && was.at(-1 - z) === out.at(-1 - z)) z++;
+          el.setSelectionRange(a, was.length - z); const put = out.slice(a, out.length - z); document.execCommand(put ? 'insertText' : 'delete', false, put);
+        }
+        if (el.value !== out) el.value = out; own = false;
+      }
+      if (document.activeElement === el) el.setSelectionRange(c, c); before = out;
+    });
+  }
+  const whereIsTheCode = (front) => `<svg class="where" viewBox="0 0 30 20" aria-hidden="true"><rect class="line" x="1" y="1" width="28" height="18" rx="3"/>${front ? '<path class="line" d="M5 14h9"/><rect class="spot" x="18" y="5" width="8" height="5" rx="1"/>' : '<path class="band" d="M1 4.500h28v3.500H1z"/><rect class="spot" x="18" y="11" width="8" height="5" rx="1"/>'}</svg>`;
+  let forms = 0;
+  function cardFields(host, start = {}) {
+    const n = ++forms, id = (k) => `card${n}-${k}`, $ = (k) => document.getElementById(id(k));
+    const error = (k) => `<p class="ui-error" id="${id(k)}-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>`;
+    const attrs = (k, auto, more = '') => `class="ui-input" id="${id(k)}" data-k="${k}" autocomplete="${auto}" value="${esc(start[k] || '')}" aria-describedby="${id(k)}-h ${id(k)}-e" ${more}`;
+    host.classList.add('ui-fields', 'card');
+    host.innerHTML = `<div class="ui-field"><label class="ui-label" for="${id('num')}">Card number</label><div class="ui-control"><i data-ui-icon="card"></i><input ${attrs('num', 'cc-number', 'inputmode="numeric" spellcheck="false"')}><span class="ui-control__affix" id="${id('num')}-h"></span></div>${error('num')}</div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="${id('exp')}">Expiry date</label><input ${attrs('exp', 'cc-exp', 'inputmode="numeric" placeholder="MM / YY"')}>${error('exp')}</div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="${id('code')}">Security code</label><div class="ui-control"><input ${attrs('code', 'cc-csc', 'inputmode="numeric" maxlength="4"')}><span id="${id('pic')}" style="display:contents"></span></div><p class="ui-help" id="${id('code')}-h"></p>${error('code')}</div>
+      <div class="ui-field"><label class="ui-label" for="${id('name')}">Name on card</label><input ${attrs('name', 'cc-name', 'autocapitalize="words" spellcheck="false"')}>${error('name')}</div>`;
+    host.querySelector(`#${id('exp')}`).setAttribute('aria-describedby', `${id('exp')}-e`); host.querySelector(`#${id('name')}`).setAttribute('aria-describedby', `${id('name')}-e`);
+    const el = Object.fromEntries(['num', 'exp', 'code', 'name'].map((k) => [k, host.querySelector(`#${id(k)}`)]));
+    let shown = '';
+    const kind = () => kindOf(digits(el.num.value));
+    const follow = () => { const k = kind(), key = k.name + k.code; if (key === shown) return; shown = key; host.querySelector(`#${id('num')}-h`).textContent = k.name; host.querySelector(`#${id('pic')}`).innerHTML = whereIsTheCode(k.code === 4); host.querySelector(`#${id('code')}-h`).textContent = `${k.code} digits on the ${k.code === 4 ? 'front' : 'back'}`; };
+    const say = (k, text) => { const e = host.querySelector(`#${id(k)}-e`), h = k === 'code' && host.querySelector(`#${id('code')}-h`); e.hidden = !text; e.lastElementChild.textContent = text; if (h) h.hidden = !!text; text ? el[k].setAttribute('aria-invalid', 'true') : el[k].removeAttribute('aria-invalid'); };
+    const wrong = (k) => problems[k](el[k].value, kind());
+    groupWhileTyping(el.num, groupCard); groupWhileTyping(el.exp, groupExpiry); groupWhileTyping(el.code, (v) => digits(v));
+    host.addEventListener('input', (e) => { const k = e.target.dataset.k; if (!k) return; if (k === 'num') follow(); if (el[k].hasAttribute('aria-invalid') && !wrong(k)) say(k, ''); });
+    host.addEventListener('focusout', (e) => { const k = e.target.dataset.k; if (!k || !e.target.value.trim()) return; if (k === 'num') el.num.value = groupCard(el.num.value); if (k === 'exp') el.exp.value = groupExpiry(el.exp.value); if (k === 'num' || !el[k].dataset.bank) say(k, wrong(k)); if (k === 'num' && el.code.value) say('code', wrong('code')); });
+    host.addEventListener('input', (e) => { delete e.target.dataset.bank; });
+    follow();
+    return {
+      el, say, kind,
+      check() { let first = null; for (const k in el) { const p = wrong(k); say(k, p); if (p && !first) first = el[k]; } return first; },
+      fill(v) { for (const k in v) { el[k].value = v[k]; say(k, ''); } follow(); },
+      bankSays(k, text) { say(k, text); el[k].dataset.bank = '1'; el[k].focus(); el[k].select(); },
+      get last() { return digits(el.num.value).slice(-4); }, get expiry() { return el.exp.value.replace(/ /g, ''); },
+    };
+  }
+  /* ---- The bank's answer, played by the numbers that payment providers publish for tests ---- */
+  const ANSWERS = { '4000000000000002': 'refused', '4000000000000127': 'code', '4000000000000069': 'expired', '4000000000003220': 'check' };
+  const refusal = (title, text) => `<div class="ui-alert ui-alert--bad" tabindex="-1" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div></div>`;
+  function bankCheck() {
+    const d = document.createElement('dialog'); d.className = 'ui-dialog ui-dialog--sm ui-dialog--sheet'; d.setAttribute('data-ui-strict', ''); d.setAttribute('aria-labelledby', 'bank-t');
+    d.innerHTML = `<form novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bank-t">Your bank wants to check it is you</h2></div><div class="ui-dialog__body stack"><p>We sent a 6-digit code to your mobile ending 156. Bright Rooms Cleaning is adding your card. Nothing is charged now.</p><div class="ui-field"><label class="ui-label" for="bank-c">Code from your bank</label><input class="ui-input ui-input--code" id="bank-c" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="bank-e" autofocus><p class="ui-error" id="bank-e" hidden><i data-ui-icon="alert sm"></i><span>Enter all 6 digits</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-no>Cancel</button><button class="ui-btn ui-btn--primary">Confirm</button></div></form>`;
+    document.body.append(d);
+    return new Promise((answer) => {
+      const input = d.querySelector('input'), e = d.querySelector('.ui-error');
+      d.querySelector('[data-no]').onclick = () => d.close('');
+      input.oninput = () => { if (digits(input.value).length === 6) { e.hidden = true; input.removeAttribute('aria-invalid'); } };
+      d.querySelector('form').onsubmit = (ev) => { ev.preventDefault(); if (digits(input.value).length < 6) { e.hidden = false; input.setAttribute('aria-invalid', 'true'); input.focus(); return; } d.close('yes'); };
+      d.addEventListener('close', () => { answer(d.returnValue === 'yes'); setTimeout(() => d.remove(), 300); });
+      d.showModal(); input.focus();
+    });
+  }
+  let sending = false;
+  async function sendCard(card, note, button) {
+    if (sending) return false; note.innerHTML = '';
+    const bad = card.check(); if (bad) { bad.focus(); return false; }
+    sending = true; button.setAttribute('aria-busy', 'true'); await wait(ui.state === 'default' ? 900 : 60); 
+    const a = ANSWERS[digits(card.el.num.value)]; let yes = !a;
+    const tell = (t, p) => { note.innerHTML = refusal(t, p); note.firstElementChild.focus(); };
+    if (a === 'refused') tell('Your bank refused this card', 'Nothing was charged. What you typed is still here. Try another card, or ask your bank why.');
+    if (a === 'code') card.bankSays('code', 'Your bank says this code is wrong');
+    if (a === 'expired') card.bankSays('exp', 'Your bank says this card has expired');
+    if (a === 'check') { yes = await bankCheck(); if (!yes) tell('Your bank has not confirmed the card', 'It was not added and nothing was charged. Press the button to try again, or use another card.'); }
+    button.removeAttribute('aria-busy'); sending = false; return yes;
+  }
+  const TESTS = { works: { num: '4242 4242 4242 4242', exp: '08 / 28', code: '123' }, refused: { num: '4000 0000 0000 0002', exp: '08 / 28', code: '123' }, 'wrong code': { num: '4000 0000 0000 0127', exp: '08 / 28', code: '999' }, 'bank check': { num: '4000 0000 0000 3220', exp: '08 / 28', code: '123' }, '15 digits': { num: '3782 822463 10005', exp: '11 / 29', code: '1234' } };
+  const tryRow = (list = Object.keys(TESTS)) => `<p class="try"><span>Fill in a test card:</span>${list.map((t) => `<button type="button" data-test="${t}">${t}</button>`).join('')}</p>`;
+  const testCard = (t) => ({ ...TESTS[t], name: 'Imogen Keller' });
+  const doneView = (title, rows, text, buttons = '') => `<div class="done"><h2 tabindex="-1">${ui.icon('check-circle')}<span>${title}</span></h2><dl class="ui-dl ui-dl--rows">${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p>${text}</p>${buttons}</div>`;
+  /* ---- This option ---- */
+  const $ = (id) => document.getElementById(id), result = $('result');
+  const HOLDER = 'Imogen R Keller', BANK = 'Harbour Bank, Fitzroy', plain = (s) => s.toLowerCase().replace(/[^a-z ]/g, '').trim().split(/\s+/);
+  const say = (id, text) => { const p = $(`${id}-e`); p.hidden = !text; $(`${id}-h`).hidden = !!text; p.lastElementChild.textContent = text; text ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid'); return text ? $(id) : null; };
+  const rules = {
+    holder: (v) => (!v.trim() ? 'Enter the name on the account' : ''),
+    bsb: (v) => { const d = digits(v); return !d ? 'Enter the BSB' : d.length > 6 ? 'A BSB has 6 digits. Is this the account number?' : d.length < 6 ? `${6 - d.length === 1 ? '1 digit is' : `${6 - d.length} digits are`} missing` : d !== '000000' ? 'No bank uses this BSB' : ''; },
+    acc: (v) => { const d = digits(v); return !d ? 'Enter the account number' : d.length < 5 ? 'Too short. It has 5 to 9 digits.' : d.length > 9 ? 'Too long. It has 5 to 9 digits.' : ''; },
+  };
+  groupWhileTyping($('bsb'), (v) => digits(v).replace(/^(\d{3})(\d)/, '$1-$2')); groupWhileTyping($('acc'), digits);
+  const bank = () => { const ok = !rules.bsb($('bsb').value); if (ok !== !!$('bsb-h').querySelector('.found')) $('bsb-h').innerHTML = ok ? `<span class="found">${ui.icon('check', 'sm')}<span>${BANK}</span></span>` : '6 digits'; };
+  for (const id in rules) {
+    $(id).addEventListener('input', () => { result.innerHTML = ''; if ($(id).hasAttribute('aria-invalid') && !rules[id]($(id).value)) say(id, ''); bank(); });
+    $(id).addEventListener('blur', () => { if ($(id).value.trim()) say(id, rules[id]($(id).value)); bank(); });
+  }
+  function compare() {
+    const a = plain($('holder').value), b = plain(HOLDER); if (a.join(' ') === b.join(' ')) return 'match';
+    return a.at(-1) === b.at(-1) && a[0][0] === b[0][0] ? 'close' : 'no';
+  }
+  const alertBox = (kind, icon, title, text, buttons = '') => { result.innerHTML = `<div class="ui-alert ui-alert--${kind}" role="alert" tabindex="-1"><i data-ui-icon="${icon}"></i><div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p>${buttons && `<div class="pair">${buttons}</div>`}</div></div>`; result.firstElementChild.focus(); };
+  let checked = '', busy = false;
+  $('details').addEventListener('submit', async (e) => {
+    e.preventDefault(); if (busy) return; const bad = Object.keys(rules).map((id) => say(id, rules[id]($(id).value))).find(Boolean); bank(); if (bad) return bad.focus();
+    result.innerHTML = ''; busy = true; $('check').setAttribute('aria-busy', 'true'); await wait(ui.state === 'default' ? 800 : 60); $('check').removeAttribute('aria-busy'); busy = false;
+    if (digits($('acc').value) === '111111113') { say('acc', 'This account is closed. Use another one.'); return $('acc').focus(); }
+    const c = compare(); if (c === 'match') { checked = 'Name checked with your bank'; return permission(); }
+    if (c === 'close') alertBox('warn', 'alert', `Your bank writes the name as ${HOLDER}`, 'Is this you?', '<button class="ui-btn" type="button" data-use>Yes, use this name</button><button class="ui-btn ui-btn--ghost" type="button" data-edit>No, change details</button>');
+    else alertBox('warn', 'alert', 'The name does not fit this account', 'Your bank does not show us whose account it is. Check the name and both numbers. Only the owner of the account can allow a direct debit.', '<button class="ui-btn" type="button" data-edit>Check my details</button><button class="ui-btn ui-btn--ghost" type="button" data-anyway>It is my account, continue</button>');
+  });
+  result.addEventListener('click', (e) => {
+    if (e.target.closest('[data-use]')) { $('holder').value = HOLDER; checked = 'Name checked with your bank'; permission(); }
+    if (e.target.closest('[data-anyway]')) { checked = 'not checked'; permission(); }
+    if (e.target.closest('[data-edit]')) { result.innerHTML = ''; $('holder').focus(); $('holder').select(); }
+  });
+  function permission() {
+    result.innerHTML = '';
+    const ok = checked !== 'not checked', rows = [['From', `${esc($('holder').value.trim())}<small>${BANK}, ${esc($('bsb').value)}, account ending ${digits($('acc').value).slice(-3)}</small><small class="${ok ? 'sure' : ''}">${ok ? `${ui.icon('check', 'sm')}${checked}` : 'Your bank could not confirm the name'}</small>`], ['To', 'Bright Rooms Cleaning'], ['How much', '$128.00 after each visit<small>Never more than $180.00 at a time</small>'], ['First payment', 'Thursday 7 January<small>2 working days after the visit</small>'], ['You are told', 'By email, 3 days before each payment'], ['To stop', 'Here under Payment, or at your bank, any time']];
+    $('terms').innerHTML = rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+    $('details').hidden = true; $('allow').hidden = false; $('allow').querySelector('h1').focus();
+  }
+  $('back').addEventListener('click', () => { $('allow').hidden = true; $('details').hidden = false; $('acc').focus(); });
+  $('allow').addEventListener('submit', async (e) => {
+    e.preventDefault(); if (busy) return; busy = true; $('yes').setAttribute('aria-busy', 'true'); await wait(ui.state === 'default' ? 700 : 60); $('yes').removeAttribute('aria-busy'); busy = false;
+    $('allow').hidden = true; $('after').innerHTML = doneView('Direct debit allowed', [['Account', `${BANK}, ending ${digits($('acc').value).slice(-3)}`], ['First payment', '$128.00 on Thursday 7 January'], ['Reference', 'BRC-20418']], 'Nothing has been collected yet. We sent a copy of the agreement to imogen@keller.example.', '<button class="ui-btn" type="button" id="stop">Stop this direct debit</button>'); $('after').querySelector('h2').focus();
+    $('stop').onclick = () => { $('after').innerHTML = ''; $('details').hidden = false; $('holder').focus(); ui.toast('Direct debit stopped. Nothing will be collected.', { action: 'Undo', ms: 10000, onAction: () => { $('details').hidden = true; $('allow').hidden = false; $('allow').requestSubmit(); } }); };
+  });
+  const T = { match: [HOLDER, '000123456'], close: ['Imogen Keller', '000123456'], no: ['Daniel Okafor', '000123456'], closed: [HOLDER, '111111113'] };
+  const fill = (k) => { [$('holder').value, $('acc').value] = T[k]; $('bsb').value = '000-000'; for (const id in rules) say(id, ''); result.innerHTML = ''; bank(); };
+  document.querySelector('.try').addEventListener('click', (e) => { const t = e.target.closest('[data-t]'); if (t) { fill(t.dataset.t); $('check').focus(); } });
+  const s = { 'close-match': 'close', 'no-match': 'no', closed: 'closed', permission: 'match', allowed: 'match' }[ui.state];
+  if (s) { fill(s); addEventListener('load', async () => { $('details').requestSubmit(); if (ui.state === 'allowed') { await wait(200); $('allow').requestSubmit(); } }); }
+</script>
+</body>
+</html>

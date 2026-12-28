@@ -74,12 +74,13 @@ The same bar: logo, two or three links, More and the account. The list under Mor
 
 - phone: Four pages in the bar at the bottom and the rest in a sheet. See [Bottom tab bar with More](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bar-with-more.md) in Phone navigation: Four places in the bar, the rest in a sheet under More. You choose which four.
 - tablet: The same bar. Side-by-side windows make it narrower and wider all day, which is what it is made for.
-- desktop: The same idea for buttons in a toolbar.
+- desktop: The same idea for buttons in a toolbar. See [Overflow toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/folds-into-more.md) in Toolbars and menu bars: When the row gets narrow, the least used tools move into a More menu.
 
 ## Also consider
 
 - [Simple navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/links-and-account.md): Logo, a few links with the current one marked, and your account on the right.
 - [Tabs with a More menu](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/rest-under-more.md) in Tabs: Tabs that do not fit go into a More menu at the end of the row.
+- [Overflow toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/folds-into-more.md) in Toolbars and menu bars: When the row gets narrow, the least used tools move into a More menu.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assigned comments: a comment that is somebody's job</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every comments option ---- */
+  body { margin: 0; background: var(--surface); }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .grow { flex: 1; min-width: 0; }
+  .linky { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .linky:hover { text-decoration: underline; }
+  .cm { grid-template-columns: 28px minmax(0, 1fr); gap: 2px 10px; padding: 8px 0; border-radius: var(--r-md); } .cm > .ui-avatar { width: 28px; height: 28px; font-size: 11px; }
+  .cm .ui-comment__head { flex-wrap: wrap; gap: 0 8px; min-height: 28px; padding-right: 32px; align-items: center; position: relative; } .cm .ui-comment__head > b { overflow-wrap: anywhere; } .cm .ui-comment__head > time, .cm .ui-comment__head > small { font-size: var(--fs-13); color: var(--text-muted); }
+  .cm__more { position: absolute; right: -4px; top: 0; } .cm__more.ui-btn { --_h: 28px; color: var(--text-muted); }
+  .cm .ui-comment__body { margin: 0; line-height: 21px; overflow-wrap: anywhere; white-space: pre-line; text-wrap: pretty; } .cm .ui-mention { white-space: normal; }
+  .cm.is-gone .ui-comment__body { color: var(--text-muted); font-style: italic; } .cm.is-lit { animation: lit 1.8s var(--ease-out); } @keyframes lit { 0%, 60% { background: var(--wash-accent); } }
+  .cm > .wr { grid-column: 2; }
+  .cm__bad { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; grid-column: 2; font-size: var(--fs-13); color: var(--bad); } .cm__bad > span { display: inline-flex; align-items: center; gap: 6px; font-weight: var(--fw-medium); }
+  .fold { margin-left: 38px; }
+  /* the box to write in: grows, names people, says who cannot see it */
+  .wr { min-width: 0; } .wr__box { border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); } .wr__box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .wr textarea { display: block; box-sizing: border-box; width: 100%; min-height: 40px; max-height: 200px; padding: 9px 12px; border: 0; outline: 0; background: none; resize: none; color: var(--text); font: inherit; line-height: 21px; field-sizing: content; } .wr textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .wr__warn { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin: 6px 0 0; font-size: var(--fs-13); } .wr__warn > span { display: inline-flex; align-items: center; gap: 6px; } .wr__warn .ui-icon { color: var(--warn); } .wr__warn[hidden] { display: none; }
+  .wr__foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; } .wr__foot > small { margin-right: auto; color: var(--text-muted); font-size: var(--fs-12); } .wr.is-idle .wr__foot { display: none; }
+  .who { width: 288px; max-width: calc(100vw - 16px); max-height: 264px; }
+  @media (pointer: coarse), (max-width: 640px) { .linky { min-height: 44px; } .wr textarea { font-size: 16px; min-height: 44px; } .wr__foot > small { display: none; } .cm__more.ui-btn { --_h: 44px; top: -8px; right: -12px; } .cm .ui-comment__head { padding-right: 36px; } }
+  @media (prefers-reduced-motion: reduce) { .cm.is-lit { animation: none; background: var(--wash-accent); } }
+  /* ---- this option ---- */
+  .page { max-width: 760px; margin: 0 auto; padding: 24px var(--sp-6) 40px; } .page h1 { margin: 0 0 12px; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .new { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; margin-bottom: 20px; } .new > .ui-avatar { width: 28px; height: 28px; font-size: 11px; margin-top: 7px; }
+  .give { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; padding: 8px 12px; border-radius: var(--r-md); background: var(--bg); } .give[hidden] { display: none; } .give .ui-choice { min-height: 32px; align-items: center; } .give .ui-choice b { font-weight: var(--fw-strong); } .give__due { display: flex; align-items: center; gap: 8px; margin-left: auto; } .give__due .ui-control { width: 148px; } .give__who { display: flex; align-items: center; gap: 8px; } .give__due[hidden] { display: none; }
+  .jobs { margin-top: 4px; } .job { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0 12px; padding: 14px 0; border-bottom: 1px solid var(--line); outline-offset: 2px; } .job:last-child { border-bottom: 0; }
+  .tick { position: relative; display: grid; place-items: center; width: 24px; height: 24px; margin: 0 0 0 4px; padding: 0; border: 1.5px solid var(--line-field); border-radius: 50%; background: var(--surface); color: transparent; cursor: pointer; } .tick::before { content: ""; position: absolute; inset: -10px; } .tick:hover { border-color: var(--good); color: var(--good); } .tick .ui-icon { stroke-width: 2.2; } .dot { display: grid; place-items: center; width: 24px; height: 24px; margin-left: 4px; color: var(--good); }
+  .job__t { margin: 0; line-height: 22px; overflow-wrap: anywhere; text-wrap: pretty; } .job__m { display: flex; flex-wrap: wrap; gap: 0 4px; margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .job__m > span:not(:last-child)::after { content: ","; }
+  .due { font-size: var(--fs-13); line-height: 22px; white-space: nowrap; color: var(--text-muted); text-align: right; } .due b { color: var(--text); font-weight: var(--fw-medium); } .due .ui-badge { vertical-align: 1px; }
+  .job__talk { margin-top: 6px; } .job__talk .cm { padding: 6px 0; } .job__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin-top: 2px; } .job__foot > .wr { flex: 1 1 100%; padding: 6px 0 2px; } .linky--quiet { color: var(--text-muted); }
+  .said { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 0 16px; } .said > span { display: inline-flex; align-items: center; gap: 12px; flex: 1 1 200px; min-width: 0; } .said > span .ui-icon { margin-left: 6px; color: var(--good); flex: none; } .said > .wr { flex: 1 1 100%; padding: 6px 0 2px 44px; box-sizing: border-box; } .job__note { margin: 6px 0 0; padding: 8px 12px; border-radius: var(--r-md); background: var(--bg); line-height: 20px; }
+  .none { display: flex; align-items: center; gap: 10px; padding: 28px 4px; color: var(--text-muted); }
+  .move .ui-field + .ui-field, .move .ui-form__actions { margin-top: 14px; }
+  @media (max-width: 640px) { .page { padding: 16px 16px 32px; } .job { grid-template-columns: 32px minmax(0, 1fr); gap: 0 10px; } .due { grid-column: 2; grid-row: 1; text-align: left; } .due:empty { display: none; } .job__main { grid-column: 2; } .give__due { margin: 0; flex: 1 1 100%; } .give__due .ui-control { flex: 1; } .said > .wr { padding-left: 0; } .give .ui-choice { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Comments on the new year sale page</h1>
+  <div class="new" id="new"></div>
+  <div class="ui-tabs" role="tablist" aria-label="Jobs"><button class="ui-tab" role="tab" aria-controls="jobs" data-value="me">For you <span class="ui-tab__n" id="n-me"></span></button><button class="ui-tab" role="tab" aria-controls="jobs" data-value="given">You gave <span class="ui-tab__n" id="n-given"></span></button><button class="ui-tab" role="tab" aria-controls="jobs" data-value="done">Done <span class="ui-tab__n" id="n-done"></span></button></div>
+  <div class="jobs" id="jobs"></div>
+</main>
+<div class="ui-popover ui-popover--sheet move" id="move" popover aria-label="Change this job"><div class="ui-field"><label class="ui-label" for="m-who">Who does it</label><span class="ui-select"><select id="m-who"></select></span></div><div class="ui-field"><label class="ui-label" for="m-due">Due <span class="ui-label__hint">Optional</span></label><div class="ui-control" data-ui-date id="m-date"><input class="ui-input" id="m-due" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-form__actions"><button class="ui-btn ui-btn--primary" type="button" id="m-save">Save</button><button class="ui-btn" type="button" data-ui-close>Cancel</button></div></div>
+<script>
+/* ---- Fairlane Furniture, Monday 28 December 2026, 2:45 pm. The new year sale page goes live on Friday. You are Imogen Kerr. The same page and people in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const started = Date.now(), now = () => new Date(new Date(2026, 11, 28, 14, 45).getTime() + Date.now() - started);
+const at = (d, h, m = 0) => new Date(2026, 11, d, h, m);
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const clock = (d) => `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'am' : 'pm'}`;
+const dayText = (d) => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+const when = (d) => (d.toDateString() === now().toDateString() ? (now() - d < 60000 ? 'Just now' : clock(d)) : dayText(d));
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const PEOPLE = {
+  me: ['Imogen Kerr', 'Marketing', 1], priya: ['Priya Raghunathan', 'Sales', 5], malik: ['Malik Osei', 'Warehouse', 2], yuki: ['Yuki Tanabe', 'Accounts', 6],
+  lena: ['Lena Fischer', 'Designer, guest', 4], tom: ['Tom Halvorsen', 'Driver', 3], dele: ['Dele Ogunbanjo-Whitfield', 'Operations', 3],
+};
+const NO_ACCESS = new Set(['tom', 'dele']); // they cannot open this page yet
+const full = (id) => PEOPLE[id][0], first = (id) => full(id).split(' ')[0], who = (id) => (id === 'me' ? 'You' : first(id));
+const face = (id, size = '') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${full(id).split(/[ -]/).map((w) => w[0]).slice(0, 2).join('')}</span>`;
+const NAMED = new RegExp(`@(${Object.values(PEOPLE).map((p) => p[0]).join('|')})`, 'g');
+const rich = (text) => esc(text).replace(NAMED, (m) => `<span class="ui-mention">${m}</span>`);
+const named = (text) => [...text.matchAll(NAMED)].map((m) => Object.keys(PEOPLE).find((id) => full(id) === m[1]));
+let serial = 100; const newId = () => `n${++serial}`;
+const light = (node) => { if (!node) return; node.classList.remove('is-lit'); void node.offsetWidth; node.classList.add('is-lit'); setTimeout(() => node.classList.remove('is-lit'), 1900); };
+
+/* The box to write in. The text box is never drawn again, so undo and the cursor stay right. */
+const DRAFTS = new Map();
+function writer({ label, placeholder = '', send = 'Comment', value = '', draft = '', idle = false, extra = null, onSend, onCancel, onType }) {
+  const id = newId(), form = el(`<form class="wr ${idle ? 'is-idle' : ''}" data-ui-foot><label class="ui-sr" for="${id}">${esc(label)}</label><div class="wr__box"><textarea id="${id}" rows="1" placeholder="${esc(placeholder)}" aria-haspopup="listbox"></textarea></div><p class="wr__warn" role="status" hidden></p><div class="wr__foot"><small>${ui.keyText('mod+enter')} to send</small>${onCancel || idle ? '<button type="button" class="ui-btn ui-btn--sm" data-cancel>Cancel</button>' : ''}<button class="ui-btn ui-btn--primary ui-btn--sm" disabled>${esc(send)}</button></div></form>`);
+  const input = $('textarea', form), warn = $('.wr__warn', form), go = $('.wr__foot .ui-btn--primary', form), list = el(`<div class="ui-listbox who" role="listbox" aria-label="People" popover="manual"></div>`);
+  if (extra) $('.wr__foot', form).before(extra);
+  form.append(list); form.input = input; let refused = false;
+  const typed = () => { const m = /(?:^|\s)@([\p{L}]{0,20})$/u.exec(input.value.slice(0, input.selectionStart)); return m ? m[1].toLowerCase() : null; };
+  const nav = ui.listbox(input, list, { pick(o) { const to = input.selectionStart, from = input.value.slice(0, to).lastIndexOf('@'); input.setRangeText(`@${full(o.dataset.id)} `, from, to, 'end'); ui.hide(list); input.focus(); input.dispatchEvent(new Event('input', { bubbles: true })); } });
+  const people = () => {
+    const q = typed(); if (q === null) refused = false;
+    const hits = q === null || refused ? [] : Object.keys(PEOPLE).filter((p) => p !== 'me' && full(p).toLowerCase().split(/[ -]/).some((w) => w.startsWith(q)));
+    if (!hits.length) return ui.hide(list);
+    list.innerHTML = hits.map((p) => `<div class="ui-option" role="option" data-id="${p}">${face(p, 'ui-avatar--sm')}<span class="ui-two"><span>${esc(full(p))}</span><small>${esc(PEOPLE[p][1])}${NO_ACCESS.has(p) ? ', cannot open this page' : ''}</small></span></div>`).join('');
+    ui.show(list, $('.wr__box', form), { manual: true }); ui.place(list, $('.wr__box', form)); nav.refresh();
+  };
+  const check = () => {
+    go.disabled = !input.value.trim(); if (draft) DRAFTS.set(draft, input.value);
+    const out = [...new Set(named(input.value).filter((p) => NO_ACCESS.has(p)))]; warn.hidden = !out.length;
+    if (out.length && warn.dataset.for !== out.join()) warn.innerHTML = `<span>${icon('alert', 'sm')}${out.map(first).join(' and ')} cannot open this page and will not be told.</span><button type="button" class="linky" data-let>Let ${out.length > 1 ? 'them' : first(out[0])} view and comment</button>`;
+    warn.dataset.for = out.join(); onType?.(input.value, form);
+  };
+  input.addEventListener('input', () => { form.classList.remove('is-idle'); check(); people(); }); input.addEventListener('focus', () => form.classList.remove('is-idle')); input.addEventListener('blur', () => ui.hide(list));
+  const stop = () => { if (idle) { input.value = ''; check(); form.classList.add('is-idle'); input.blur(); } onCancel?.(); };
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (list.matches(':popover-open')) { refused = true; ui.hide(list); } else stop(); }
+    else if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); form.requestSubmit(); }
+  });
+  form.addEventListener('click', (e) => {
+    if (e.target.closest('[data-cancel]')) stop();
+    if (e.target.closest('[data-let]')) { const out = named(input.value).filter((p) => NO_ACCESS.has(p)); out.forEach((p) => NO_ACCESS.delete(p)); check(); ui.toast(`${out.map(first).join(' and ')} can now view and comment`, { kind: 'good' }); input.focus(); }
+  });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const text = input.value.trim(); if (!text) return; DRAFTS.delete(draft); input.value = ''; ui.hide(list); check(); if (idle) form.classList.add('is-idle'); onSend(text, form); });
+  input.value = DRAFTS.get(draft) || value; if (input.value) check();
+  return form;
+}
+
+/* One comment with its answers */
+const itemHtml = (c, menu = true) => (c.gone
+  ? `<div class="ui-comment cm is-gone" data-item="${c.id}">${face(c.by)}<div class="ui-comment__head"><b>${esc(full(c.by))}</b><time>${when(c.at)}</time></div><p class="ui-comment__body">Comment deleted</p></div>`
+  : `<div class="ui-comment cm" data-item="${c.id}">${face(c.by)}<div class="ui-comment__head"><b>${esc(full(c.by))}</b>${c.by === 'lena' ? '<span class="ui-badge">Guest</span>' : ''}<time title="${dayText(c.at)}, ${clock(c.at)}">${when(c.at)}${c.edited ? ', edited' : ''}</time>${menu ? `<button class="ui-btn ui-btn--ghost ui-btn--icon cm__more" type="button" data-ui-menu="more" data-ui-align="end" aria-label="More for the comment by ${esc(full(c.by))}">${icon('more', 'sm')}</button>` : ''}</div><p class="ui-comment__body">${rich(c.text)}</p>${c.failed ? `<div class="cm__bad"><span>${icon('alert', 'sm')}Not sent</span><button class="linky" type="button" data-again>Try again</button><button class="linky" type="button" data-drop>Delete</button></div>` : ''}</div>`);
+document.body.append(el('<div class="ui-menu" id="more" popover aria-label="Comment"></div>'));
+document.addEventListener('click', (e) => { // fill the shared menu just before it opens
+  const b = e.target.closest?.('[data-ui-menu="more"]'); if (!b) return;
+  const id = b.closest('[data-item]').dataset.item, mine = findItem(id)?.by === 'me', menu = document.getElementById('more'); menu.dataset.item = id;
+  menu.innerHTML = `${mine && findItem(id).text ? `<button class="ui-menu__item" data-act="edit">${icon('edit')}<span>Edit</span></button>` : ''}<button class="ui-menu__item" data-act="link">${icon('link')}<span>Copy link</span></button>${mine ? `<div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-act="delete">${icon('trash')}<span>Delete</span></button>` : ''}`;
+}, true);
+let THREADS = []; const findThread = (id) => THREADS.find((t) => t.items.some((c) => c.id === id)), findItem = (id) => findThread(id)?.items.find((c) => c.id === id);
+document.getElementById('more').addEventListener('click', (e) => {
+  const act = e.target.closest('[data-act]')?.dataset.act; if (!act) return;
+  const id = e.currentTarget.dataset.item, t = findThread(id), c = findItem(id), box = $(`[data-item="${id}"]`);
+  if (act === 'link') ui.toast('Link copied');
+  if (act === 'edit') {
+    const p = $('.ui-comment__body', box), close = () => { w.remove(); p.hidden = false; $('.cm__more', box)?.focus(); };
+    const w = writer({ label: 'Edit your comment', send: 'Save', value: c.text, onCancel: close, onSend(text) { if (text !== c.text) { c.text = text; c.edited = true; } close(); changed(t, 'edit'); $(`[data-item="${id}"] .cm__more`)?.focus(); } });
+    p.hidden = true; p.after(w); w.input.focus({ preventScroll: true }); w.input.setSelectionRange(9e3, 9e3);
+  }
+  if (act === 'delete') {
+    const i = THREADS.indexOf(t), alone = t.items.length === 1; if (alone) THREADS.splice(i, 1); else if (t.items[0] === c) c.gone = true; else c.hide = true;
+    changed(t, 'delete'); ui.toast('Comment deleted', { action: 'Undo', ms: 10000, onAction() { if (alone) THREADS.splice(i, 0, t); c.gone = c.hide = false; changed(t, 'undo'); } });
+  }
+});
+const itemsHtml = (t) => {
+  const l = t.items.filter((c) => !c.hide), cut = l.length > 5 && !t.all;
+  return cut ? `${itemHtml(l[0])}<button class="linky fold" type="button" data-all>Show ${l.length - 3} more replies</button>${l.slice(-2).map((c) => itemHtml(c)).join('')}` : l.map((c) => itemHtml(c)).join('');
+};
+
+const D = ui.date, TODAY = D.today(), day = (d) => new Date(2026, 11, d), gap = (d) => Math.round((d - TODAY) / 864e5), jobs = document.getElementById('jobs');
+/* A job is a comment with one person and, if somebody said so, a day */
+THREADS = [
+  { id: 'j1', to: 'me', due: day(24), where: 'Price of the wall shelf', items: [{ id: 'j1a', by: 'yuki', at: at(22, 11, 20), text: 'The shelf is $162 on the page and $126 in the price list. Which one is right?' }] },
+  { id: 'j2', to: 'me', due: day(28), where: '“Ends Monday 18 January”', items: [{ id: 'j2a', by: 'priya', at: at(28, 9, 5), text: 'Please tell Lena that the sale ends on Sunday 17 January.' }] },
+  { id: 'j3', to: 'me', where: 'Picture at the top', items: [{ id: 'j3a', by: 'lena', at: at(28, 10, 32), text: 'Can you send me a larger picture of the blue sofa? This one gets blurry on big screens.' }] },
+  { id: 'g1', to: 'lena', due: day(29), where: '“Free delivery over $500”', seen: true, items: [{ id: 'g1a', by: 'me', at: at(28, 9, 51), text: 'Please write “on the mainland” here. We cannot deliver free to Tasmania.' }] },
+  { id: 'g2', to: 'malik', due: day(30), where: 'Oak dining table', seen: true, items: [{ id: 'g2a', by: 'me', at: at(24, 14, 10), text: 'Do we have 40 of these for the first week?' }, { id: 'g2b', by: 'malik', at: at(28, 8, 15), text: 'I will count them tomorrow morning.' }] },
+  { id: 'd1', to: 'lena', where: 'Button at the top', done: at(24, 16, 30), note: 'It says “Shop the sale” in version 2.', items: [{ id: 'd1a', by: 'me', at: at(24, 13, 15), text: 'Can the button say “Shop the sale”?' }] },
+  { id: 'd2', to: 'me', where: 'Price of the oak table', done: at(24, 10, 2), items: [{ id: 'd2a', by: 'yuki', at: at(24, 9, 18), text: 'Please check: $890 in the price list, $980 on the page.' }] },
+];
+if (ui.state === 'all-done') THREADS.forEach((t) => { if (t.to === 'me') t.done ??= at(28, 14, 0); });
+let tab = { given: 'given', done: 'done' }[ui.state] ?? 'me';
+const by = (t) => t.items[0].by, inTab = { me: (t) => t.to === 'me' && (!t.done || t.just), given: (t) => by(t) === 'me' && t.to !== 'me' && (!t.done || t.just), done: (t) => t.done && !t.just };
+const order = { me: (a, b) => (a.due ?? 9e15) - (b.due ?? 9e15), given: (a, b) => (a.due ?? 9e15) - (b.due ?? 9e15), done: (a, b) => b.done - a.done };
+const dueText = (t) => { if (t.done || !t.due) return ''; const n = gap(t.due); return n < 0 ? `<span class="ui-badge ui-badge--bad">${many(-n, 'day')} late</span>` : n === 0 ? '<b>Due today</b>' : n === 1 ? 'Due tomorrow' : `Due ${dayText(t.due)}`; };
+const views = new Map();
+function view(t) {
+  const n = el(`<article class="job" tabindex="-1" data-job="${t.id}"></article>`), v = { n, open: null };
+  v.draw = () => {
+    const c = t.items[0], mine = t.to === 'me', gave = by(t) === 'me'; n.setAttribute('aria-label', `${mine ? 'For you' : `For ${full(t.to)}`}, from ${who(c.by)}`);
+    if (t.just) { const name = first(mine ? c.by : t.to); n.innerHTML = `<div class="said"><span>${icon('check')}<span>${t.just === 'off' ? `Taken off ${name}’s list.` : gave ? 'Done.' : `Done. ${name} is told.`}</span></span>${t.just === 'off' || gave ? '' : t.note ? '<small class="ui-muted">Note sent</small>' : '<button class="linky" type="button" data-note>Add a note</button>'}<button class="linky" type="button" data-undo>Undo</button></div>`; return; }
+    const rest = t.items.slice(1).filter((x) => !x.hide), keep = v.open && n.contains(v.open) ? v.open : null;
+    const foot = t.done ? (gave ? '<button class="linky" type="button" data-again>Not done yet</button>' : '<button class="linky" type="button" data-reopen>Reopen</button>') : `<button class="linky" type="button" data-reply>Reply</button>${!mine ? (t.nudged ? '<small class="ui-muted">Reminded today</small>' : `<button class="linky" type="button" data-nudge>Remind ${esc(first(t.to))}</button>`) : ''}<button class="linky linky--quiet" type="button" data-ui-popover="move" data-move>${mine ? 'Give to somebody else' : 'Change person or day'}</button>`;
+    n.innerHTML = `${t.done ? `<span class="dot">${icon('check')}</span>` : `<button class="tick" type="button" data-done aria-label="${mine ? 'Mark as done' : `Take it off ${esc(first(t.to))}’s list`}" data-ui-tip="${mine ? 'Mark as done' : 'No longer needed'}">${icon('check', 'sm')}</button>`}<div class="job__main"><p class="job__t">${rich(c.text)}</p><p class="job__m"><span>${t.done ? `Done by ${mine ? 'you' : esc(first(t.to))}, ${when(t.done)}` : mine ? `From ${esc(full(c.by))}` : `For ${esc(full(t.to))}`}</span><span>${esc(t.where)}</span>${!mine && !t.done && t.seen ? '<span>seen</span>' : ''}</p>${t.note ? `<p class="job__note">${rich(t.note)}</p>` : ''}${rest.length ? `<div class="job__talk">${rest.map((x) => itemHtml(x)).join('')}</div>` : ''}<div class="job__foot">${foot}</div></div><div class="due">${dueText(t)}</div>`;
+    if (keep) $('.job__foot', n).replaceChildren(keep);
+  };
+  const box = (o, after) => { const back = o.onCancel; v.open = writer({ ...o, onCancel() { v.open = null; v.draw(); back?.(); } }); after(v.open); v.open.input.focus({ preventScroll: true }); v.open.scrollIntoView({ block: 'nearest' }); };
+  n.addEventListener('click', (e) => {
+    const on = (s) => e.target.closest(s), mine = t.to === 'me', foot = () => $('.job__foot', n);
+    if (on('[data-done]')) { t.done = now(); t.just = mine ? 'done' : 'off'; v.open = null; draw(); $('[data-undo]', n).focus({ preventScroll: true }); ui.say('Done'); }
+    if (on('[data-undo]')) { t.done = t.just = t.note = null; draw(); $('[data-done]', n)?.focus({ preventScroll: true }); }
+    if (on('[data-note]')) { on('[data-note]').hidden = true; box({ label: 'Note', placeholder: `What should ${first(by(t))} know?`, send: 'Send note', onSend(text) { t.note = text; v.open = null; v.draw(); $('[data-undo]', n).focus({ preventScroll: true }); } }, (w) => $('.said', n).append(w)); }
+    if (on('[data-reply]')) box({ label: 'Reply', placeholder: 'Reply. The job stays open.', send: 'Reply', draft: t.id, onSend(text) { const c = { id: newId(), by: 'me', at: now(), text }; t.items.push(c); v.open = null; v.draw(); light($(`[data-item="${c.id}"]`)); $('[data-reply]', n).focus({ preventScroll: true }); } }, (w) => foot().replaceChildren(w));
+    if (on('[data-again]')) box({ label: 'What is missing?', placeholder: 'What is missing?', send: `Give back to ${first(t.to)}`, onSend(text) { t.items.push({ id: newId(), by: 'me', at: now(), text }); t.done = null; v.open = null; go('given'); $(`[data-job="${t.id}"]`).focus({ preventScroll: true }); ui.say('Open again'); } }, (w) => foot().replaceChildren(w));
+    if (on('[data-reopen]')) { t.done = null; go('me'); $(`[data-job="${t.id}"]`).focus({ preventScroll: true }); }
+    if (on('[data-nudge]')) { t.nudged = true; v.draw(); $('[data-reply]', n).focus({ preventScroll: true }); ui.toast(`${first(t.to)} gets a reminder now`); }
+  });
+  return v;
+}
+function changed(t) { views.get(t.id)?.draw(); draw(); }
+function draw() {
+  for (const k of ['me', 'given', 'done']) document.getElementById(`n-${k}`).textContent = THREADS.filter((t) => (k === 'done' ? t.done : inTab[k](t) && !t.done)).length;
+  const l = THREADS.filter(inTab[tab]).sort(order[tab]), rows = l.map((t) => { if (!views.has(t.id)) views.set(t.id, view(t)); const v = views.get(t.id); if (!v.open || !v.n.isConnected) { v.open = null; v.draw(); } return v.n; });
+  if (!rows.length) rows.push(el(`<p class="none">${icon('check')}<span>${{ me: 'Nothing waits for you on this page.', given: 'Nobody has to do anything for you. Name somebody in a comment to give them a job.', done: 'Nothing is done yet.' }[tab]}</span></p>`));
+  [...jobs.children].forEach((n) => rows.includes(n) || n.remove()); rows.forEach((n, i) => jobs.children[i] !== n && jobs.insertBefore(n, jobs.children[i] ?? null));
+}
+function go(v) { THREADS.forEach((t) => { t.just = null; }); tab = v; $$('[role=tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.value === v)); draw(); }
+document.addEventListener('ui:change', (e) => { if (e.target.closest?.('[role=tablist]')) { THREADS.forEach((t) => { t.just = null; }); tab = e.detail.value; draw(); } });
+
+/* Naming a person offers to make it their job. The tick is set for you when the comment asks for something, until you touch it. */
+const give = el(`<div class="give" hidden><div class="give__who"><label class="ui-choice"><input class="ui-check" type="checkbox"><span></span></label><span class="ui-select ui-select--sm" hidden><select aria-label="Who does it"></select></span></div><div class="give__due"><label class="ui-small" for="due">Due</label><div class="ui-control ui-control--sm" data-ui-date id="dueBox"><input class="ui-input" id="due" placeholder="No date" data-min="2026-12-28" data-ui-optional><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>`);
+const tick = $('input[type=checkbox]', give), who1 = $('select', give); let touched = false, dated = false, last = '';
+const ASKS = /\?|\bplease\b|\bcan you\b|\bcould you\b/i, DAY = /\b(?:by|before|until|on)\s+(today|tomorrow|(?:mon|tues|wednes|thurs|fri|satur|sun)day(?:\s+\d{1,2}\s+\p{L}{3,9})?|\d{1,2}\s+\p{L}{3,9})/iu;
+const line = () => { const p = who1.value, on = tick.checked && !give.hidden; $('.give__due', give).hidden = !on; $('.wr__foot .ui-btn--primary', w).textContent = on ? `Give to ${first(p)}` : 'Comment'; };
+function look(text) {
+  if (!text.trim()) { touched = dated = false; document.getElementById('dueBox')?.uiSet?.(''); }
+  const l = [...new Set(named(text))].filter((p) => p !== 'me' && !NO_ACCESS.has(p)); give.hidden = !l.length;
+  if (l.join() !== last) { last = l.join(); const was = who1.value; who1.innerHTML = l.map((p) => `<option value="${p}">${esc(full(p))}</option>`).join(''); if (l.includes(was)) who1.value = was; who1.parentElement.hidden = l.length < 2; $('.ui-choice span', give).innerHTML = l.length > 1 ? 'Give this to' : l.length ? `Give this to <b>${esc(first(l[0]))}</b>` : ''; }
+  if (!touched) tick.checked = ASKS.test(text) || DAY.test(text); const d = !dated && DAY.exec(text)?.[1], found = d && D.parse(d.replace(/^(\w+day)\s+(?=\d)/i, ''), TODAY); if (found && found >= TODAY) document.getElementById('dueBox')?.uiSet?.(D.iso(found)); if (w) line();
+}
+let w, sent = {}; w = writer({ label: 'Write a comment', placeholder: 'Write a comment. Type @ to give it to somebody', idle: true, draft: 'new', extra: give, onType: look, onSend(text) {
+  if (sent.p) { const t = { id: newId(), to: sent.p, due: sent.iso ? D.fromIso(sent.iso) : null, where: 'Whole page', items: [{ id: newId(), by: 'me', at: now(), text }] }; THREADS.push(t); go('given'); const n = $(`[data-job="${t.id}"]`); n.scrollIntoView({ block: 'nearest' }); light(n); ui.say(`Given to ${first(sent.p)}`); } else ui.toast('Comment added. Nobody has to do anything.');
+  w.input.focus({ preventScroll: true });
+} });
+w.addEventListener('submit', () => { sent = { p: !give.hidden && tick.checked ? who1.value : null, iso: document.getElementById('dueBox').uiValue }; }, true);
+tick.addEventListener('change', () => { touched = true; line(); }); who1.addEventListener('change', line); give.addEventListener('ui:change', () => { dated = true; });
+document.getElementById('new').append(el(face('me')), w);
+
+/* Give it to somebody else, or change the day */
+let moving = null; document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-move]'); if (!b) return; moving = THREADS.find((t) => t.id === b.closest('.job').dataset.job); document.getElementById('m-who').innerHTML = Object.keys(PEOPLE).filter((p) => !NO_ACCESS.has(p)).map((p) => `<option value="${p}" ${p === moving.to ? 'selected' : ''}>${p === 'me' ? 'You' : esc(full(p))}</option>`).join(''); document.getElementById('m-date').uiSet?.(moving.due ? D.iso(moving.due) : ''); }, true);
+document.getElementById('m-save').addEventListener('click', () => { const t = moving, was = { to: t.to, due: t.due }, to = document.getElementById('m-who').value, iso = document.getElementById('m-date').uiValue; t.to = to; t.due = iso ? D.fromIso(iso) : null; ui.hide(document.getElementById('move')); changed(t); if (to !== was.to) ui.toast(to === 'me' ? 'This is now yours' : `${first(to)} has it now, and is told`, { action: 'Undo', onAction() { Object.assign(t, was); changed(t); } }); });
+if (tab !== 'me') $$('[role=tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.value === tab));
+draw(); document.addEventListener('ui:state', () => queueMicrotask(() => { if (ui.state === 'writing' && !w.input.value) { w.input.value = '@Malik Osei can you check that we have enough boxes by Wednesday?'; w.input.dispatchEvent(new Event('input', { bubbles: true })); } }));
+</script>
+</body>
+</html>

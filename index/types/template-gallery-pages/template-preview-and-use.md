@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Up to about 60 templates with a lot inside, such as projects, websites, forms, reports and contracts
 - Avoid when: There are hundreds, or the templates differ mainly in looks and people want to see many at once
 - Gains: No surprise after choosing: name, dates and parts are already right; Comparing is one key per template; Parts nobody needs are left out before anything is created
-- Costs: One template in view at a time; Names alone have to be good enough to pick from; The preview has to be the real thing, which is work
+- Costs: One template in view at a time; Names alone have to be good enough to pick from: on a phone the list has no pictures and no lines; The preview has to be the real thing, which is work
 - Seen in: Shopify (try a theme with your own products), Sprig (preview down to each question), Taskade (preview of structure and tasks)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/template-preview-and-use.html (add `?state=own-data`, `?state=locked`, `?state=no-match`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/template-preview-and-use.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/template-preview-and-use-phone.jpg)
@@ -31,12 +31,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- The typed name and start stay when another template is chosen. Parts and ticks start again, because they belong to the template.
+- The typed name and start stay when another template is chosen. Parts and ticks start again, because they belong to the template. After Create project the page starts clean, so the next project does not get the name of the last; Undo brings the name, start and parts back.
+- The suggested name is selected on the way into the field, so typing replaces it. A name somebody typed is not.
 - An empty name goes back to the name of the template when the field is left.
-- Taking a part out moves the later parts forward: the dates are worked out again from the start.
+- Taking a part out takes its days with it: later parts move forward and the end comes sooner.
 - With every part off, the button is off and the preview says "Keep at least one part".
 - Ticks in the preview are thrown away.
-- Search takes every word in any order, first in names, then in purposes and other words for the same thing ("holiday" finds "Leave and cover plan"), then in the tasks inside. A hit inside says which: Has the task “Order catering”. The first hit opens in the preview.
+- Search takes every word in any order, first in names, then in purposes and other words for the same thing ("holiday" finds "Leave and cover plan", "hire" finds "Hiring pipeline"), then in the tasks inside. A hit inside says which: Has the task “Order catering”. On a wide screen the first hit opens in the preview. Without a hit, or with the field empty again, the template chosen before comes back.
 - Above the plan: name, start and parts are replaced by a note on what is missing and a button to the closest template that can be used. The preview still works.
 - Tasks hold working days counted from the start, never fixed dates. Weekends are skipped. A day typed without a year that is already over means next year.
 
@@ -68,7 +69,7 @@ The list is the first page, one row per template with two lines. A press opens t
 ## Wording
 
 - The button says what comes out: "Create project"
-- Always name the result with dates: "11 tasks, Mon 1 Feb to Fri 9 Apr"
+- Always name the result with dates: "11 tasks, Mon 1 Feb to Fri 26 Mar"
 - "Keep", not "Customise import"
 
 ## The same job elsewhere

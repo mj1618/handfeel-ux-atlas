@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock adjustment with reason</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pic { flex: none; display: block; width: 40px; height: 40px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 62%, var(--surface)); fill: var(--tone); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .pic--red { --tone: color-mix(in oklab, var(--bad) 45%, var(--surface)); } .pic--blue { --tone: color-mix(in oklab, var(--info) 45%, var(--surface)); } .pic--sun { --tone: color-mix(in oklab, var(--warn) 45%, var(--surface)); } .pic--leaf { --tone: color-mix(in oklab, var(--good) 40%, var(--surface)); } .pic--wood { --tone: color-mix(in oklab, var(--warn) 24%, var(--surface)); } .pic--plain { --tone: var(--surface); }
+  body { padding: 32px; } .card { max-width: 960px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .head { display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-bottom: 1px solid var(--line); } .head .pic { width: 56px; height: 56px; padding: 6px; } .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .head p { margin: 0; color: var(--text-muted); } .head .ui-select { margin-left: auto; min-width: 168px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); } .cols > form { padding: 24px; display: grid; gap: 22px; align-content: start; min-width: 0; } .log { border-left: 1px solid var(--line); padding: 24px; min-width: 0; }
+  .kind { display: flex; } .kind button { flex: 1; }
+  .why { border: 0; margin: 0; padding: 0; min-width: 0; } .why legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-medium); } .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 4px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; font-weight: var(--fw-medium); } .chips label:hover { background: var(--wash-1); } .chips input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .chips label:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .chips label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .qty { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .qty .ui-stepper { width: 168px; } .qty .ui-stepper input { font-size: var(--fs-20); font-weight: var(--fw-strong); } .qty .ui-select { min-width: 150px; }
+  #clash:empty { display: none; } .ui-stepper input { flex: 1; min-width: 0; width: auto; }
+  .res { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--r-md); margin: 0; background: var(--bg); } .res div { padding: 12px 16px; } .res div + div { border-left: 1px solid var(--line); } .res dt { color: var(--text-muted); font-size: var(--fs-13); } .res dd { margin: 2px 0 0; font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; white-space: nowrap; } .res dd b { font-weight: var(--fw-strong); } .res dd span { color: var(--text-muted); }
+  #we { margin-top: 8px; }
+  .res + p { margin: -10px 0 0; } .go { display: flex; gap: 8px; }
+  .log h2 { margin: 0 0 4px; font-size: var(--fs-16); font-weight: var(--fw-strong); } .log ol { list-style: none; margin: 0; padding: 0; } .log li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 0 10px; padding: 12px 0; border-bottom: 1px solid var(--line); } .log li:last-child { border: 0; } .log li > b { font-variant-numeric: tabular-nums; } .log li > .n { color: var(--text-muted); font-variant-numeric: tabular-nums; } .log small { grid-column: 2 / -1; color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; } .log li.is-new { animation: in .9s var(--ease-out); } @keyframes in { from { background: var(--wash-accent); } }
+  @media (max-width: 760px) { body { padding: 0; background: var(--surface); } .card { border: 0; border-radius: 0; } .head { flex-wrap: wrap; padding: 16px; gap: 12px; } .head > div { flex: 1; min-width: 0; } .head .ui-select { flex-basis: 100%; } .cols { grid-template-columns: minmax(0, 1fr); } .cols > form, .log { padding: 20px 16px; } .log { border-left: 0; border-top: 1px solid var(--line); } .chips label { min-height: 44px; } .res div { padding: 10px 12px; } .qty > * { flex: 1 1 140px; } .go .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="card">
+  <header class="head"><span id="pic"></span><div><h1 id="title"></h1><p>Change the stock count</p></div><span class="ui-select"><select id="where" aria-label="Place"></select></span></header>
+  <div class="cols">
+    <form id="f" novalidate>
+      <div class="ui-segment kind" role="group" aria-label="What happened" id="kind"><button type="button" data-value="out" aria-pressed="true">Remove</button><button type="button" data-value="in" aria-pressed="false">Add</button><button type="button" data-value="set" aria-pressed="false">Set the count</button></div>
+      <div id="clash"></div>
+      <div class="ui-field"><label class="ui-label" for="q" id="ql">How many</label><div class="qty"><div class="ui-stepper" id="st"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="q" type="number" min="0" value="3" aria-describedby="qe"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div><span class="ui-select"><select id="unit" aria-label="Counted in"></select></span></div><p class="ui-help" id="boxes" hidden></p><p class="ui-error" id="qe" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <fieldset class="why"><legend>Why</legend><div class="chips" id="why"></div><label class="ui-choice" id="keepw" style="margin-top:12px"><input class="ui-check" type="checkbox" id="keep"><span class="ui-choice__text"><span>Still here, set aside</span><span class="ui-small ui-muted">To repair or send back. It is no longer for sale.</span></span></label><p class="ui-error" id="we" hidden><i data-ui-icon="alert sm"></i><span>Choose a reason.</span></p></fieldset>
+      <div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint" id="noteh">Optional</span></label><input class="ui-input" id="note" autocomplete="off"><p class="ui-error" id="ne" hidden><i data-ui-icon="alert sm"></i><span>Say in a few words what happened.</span></p></div>
+      <dl class="res" id="res" aria-live="polite"></dl><p class="ui-small" id="warn" hidden></p>
+      <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Remove 3</button></div>
+    </form>
+    <section class="log" aria-label="Last changes"><h2>Last changes</h2><ol id="log"></ol></section>
+  </div>
+</main>
+<script>
+  // Pinecone Outdoor Toys: a warehouse and two shops, on Monday 28 December 2026. The same products in every option.
+  const PLACES = [['wh', 'Warehouse'], ['city', 'City shop'], ['harb', 'Harbour shop']], placeName = Object.fromEntries(PLACES);
+  const SUPPLIERS = { lark: { name: 'Larkfield Toys', days: 6, min: 300, mail: 'orders@larkfield.example' }, bright: { name: 'Brightwater Sports', days: 10, min: 1200, mail: 'trade@brightwater.example' }, oak: { name: 'Oakhand Woodcraft', days: 21, min: 500, mail: 'hello@oakhand.example' } };
+  // code: name, version, barcode, shelf, drawing, tone, cost, units in a box, supplier, sold in a week, low from, then [in stock, promised, set aside, on the way] per place
+  const P = Object.fromEntries([
+    ['SKP', 'Skipping rope', '2.4 m', '9350021004017', '2A', 'rope', 'red', 4.2, 12, 'lark', 14, 24, [10, 2, 0, 0], [6, 0, 0, 0], [4, 0, 0, 0]],
+    ['RSW', 'Rope swing', 'Natural', '9350021004024', '2B', 'swing', 'wood', 21, 4, 'oak', 3, 8, [20, 6, 0, 0], [0, 0, 0, 0], [3, 0, 0, 0]],
+    ['KTB', 'Box kite', 'Red', '9350021004031', '2C', 'boxkite', 'red', 14, 10, 'lark', 6, 12, [9, 3, 0, 40], [4, 0, 0, 0], [2, 0, 1, 0]],
+    ['KTD', 'Delta kite', 'Rainbow', '9350021004048', '2C', 'kite', 'blue', 11, 10, 'lark', 4, 8, [16, 1, 0, 20], [5, 0, 0, 0], [3, 0, 0, 0]],
+    ['FRB', 'Foam frisbee', 'Orange', '9350021004055', '3A', 'frisbee', 'sun', 3.1, 24, 'bright', 9, 24, [64, 4, 0, 0], [18, 0, 0, 0], [11, 0, 0, 0]],
+    ['FTB', 'Football', 'Size 5', '9350021004062', '3A', 'ball', 'plain', 13.5, 10, 'bright', 7, 14, [8, 2, 1, 0], [3, 0, 0, 0], [2, 1, 0, 0]],
+    ['BAD', 'Badminton set', '4 players', '9350021004079', '3B', 'racket', 'leaf', 19, 6, 'bright', 2, 4, [9, 0, 0, 0], [2, 0, 0, 0], [1, 0, 0, 0]],
+    ['SKT', 'Garden skittles', 'Set of 9', '9350021004086', '1A', 'skittles', 'wood', 17, 6, 'oak', 3, 6, [12, 1, 0, 0], [14, 3, 0, 0], [2, 0, 0, 0]],
+    ['BUB', 'Bubble refill', '1 litre', '9350021004093', '2D', 'bottle', 'blue', 2.6, 12, 'lark', 11, 24, [31, 0, 0, 24], [9, 0, 0, 0], [0, 0, 0, 0]],
+    ['CHK', 'Pavement chalk', '20 sticks', '9350021004109', '2D', 'chalk', 'sun', 2.2, 24, 'lark', 8, 24, [26, 3, 0, 48], [0, 0, 0, 0], [5, 0, 0, 0]],
+    ['SCR', 'Scooter', 'Red', '9350021004116', '4A', 'scooter', 'red', 58, 2, 'bright', 2, 4, [7, 1, 0, 0], [1, 0, 0, 0], [1, 0, 0, 0]],
+    ['SCB', 'Scooter', 'Blue', '9350021004123', '4A', 'scooter', 'blue', 58, 2, 'bright', 2, 4, [11, 0, 0, 0], [2, 0, 0, 0], [0, 0, 0, 0]],
+    ['HPS', 'Hula hoop', '70 cm', '9350021004130', '1B', 'hoop', 'sun', 3.8, 20, 'lark', 5, 15, [22, 0, 0, 0], [8, 1, 0, 0], [6, 0, 0, 0]],
+    ['HPL', 'Hula hoop', '90 cm', '9350021004147', '1B', 'hoop', 'blue', 4.4, 20, 'lark', 4, 12, [19, 2, 0, 20], [7, 0, 0, 0], [4, 0, 0, 0]],
+    ['BKT', 'Bucket and spade', 'Yellow', '9350021004154', '2A', 'bucket', 'sun', 3.4, 12, 'lark', 13, 24, [14, 6, 0, 0], [0, 0, 0, 0], [3, 0, 0, 0]],
+    ['GLV', 'Gardening gloves', 'Ages 4 to 6', '9350021004161', '2D', 'glove', 'leaf', 3, 12, 'lark', 2, 6, [18, 0, 0, 12], [4, 0, 0, 0], [4, 0, 0, 0]],
+    ['WTR', 'Water blaster', '800 ml', '9350021004178', '3B', 'blaster', 'leaf', 7.2, 12, 'bright', 10, 12, [15, 3, 0, 24], [-2, 0, 0, 0], [6, 0, 0, 0]],
+    ['CRK', 'Cricket set', 'Junior', '9350021004185', '3B', 'bat', 'wood', 23, 4, 'bright', 3, 6, [10, 1, 1, 0], [3, 0, 0, 0], [4, 0, 0, 0]],
+    ['TNT', 'Play tent', 'Forest', '9350021004192', '4B', 'tent', 'leaf', 41, 2, 'oak', 1, 2, [0, 0, 0, 0], [1, 0, 0, 0], [0, 0, 0, 0]],
+    ['BEM', 'Balance beam and stepping stones', 'Set for nurseries and schools', '9350021004208', '4B', 'beam', 'wood', 128, 1, 'oak', .5, 1, [2, 2, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+    ['TRM', 'Trampoline', '3 m', '9350021004215', '4C', 'tramp', 'blue', 170, 1, 'bright', .5, 1, [4, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+  ].map(([id, name, ver, code, shelf, art, tone, cost, pack, sup, week, low, wh, city, harb]) => [id, { id, name, ver, code, shelf, art, tone, cost, pack, sup, week, low, at: { wh, city, harb } }]));
+  const DRAW = {
+    rope: '<path d="M11 14C4 34 20 42 24 30s14-10 14 2" fill="none" stroke-width="2.4"/><rect x="8" y="5" width="6" height="12" rx="3" transform="rotate(12 11 11)"/><rect x="35" y="30" width="6" height="12" rx="3" transform="rotate(-8 38 36)"/>',
+    swing: '<path d="M15 5l-3 28M33 5l3 28M9 5h30" fill="none"/><rect x="7" y="32" width="34" height="6" rx="2"/>',
+    boxkite: '<path d="M14 6l14 3v11l-14-3zM28 9l8-4v11l-8 4zM14 27l14 3v11l-14-3zM28 30l8-4v11l-8 4z"/><path d="M14 17v10M28 20v10M36 16v10" fill="none"/>',
+    kite: '<path d="M24 6L5 28l19-6 19 6z"/><path d="M24 6v16M24 22c0 8 6 6 5 12s-5 4-4 9" fill="none"/>',
+    frisbee: '<ellipse cx="24" cy="24" rx="19" ry="11"/><ellipse cx="24" cy="22" rx="11" ry="5.5" fill="none"/>',
+    ball: '<circle cx="24" cy="24" r="17"/><path d="M24 16l7 5-3 8h-8l-3-8z" fill="currentColor"/><path d="M24 16V7M31 21l9-3M28 29l5 9M20 29l-5 9M17 21l-9-3" fill="none"/>',
+    racket: '<ellipse cx="18" cy="16" rx="10" ry="11"/><path d="M12 9l12 14M9 16h18M18 5v22M24 25l13 17" fill="none"/><path d="M35 9l7 5-6 6z"/>',
+    skittles: '<path d="M14 8a4 4 0 0 1 4 4c0 4 4 9 4 18 0 6-1 10-2 10H8c-1 0-2-4-2-10 0-9 4-14 4-18a4 4 0 0 1 4-4zM11 17h6"/><circle cx="34" cy="32" r="8"/>',
+    bottle: '<path d="M18 6h8v7h-8zM15 13h14a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4z"/><path d="M11 23h22M11 33h22" fill="none"/><circle cx="39" cy="10" r="3"/>',
+    chalk: '<path d="M10 20V9h6v11M18 20V6h6v14M26 20V9h6v11M34 20V12h5v8"/><path d="M7 20h34v20H7z"/>',
+    scooter: '<path d="M28 7h9M32 7l5 27M12 34h18l6-8" fill="none" stroke-width="2.4"/><circle cx="11" cy="37" r="4.5"/><circle cx="38" cy="37" r="4.5"/>',
+    hoop: '<path fill-rule="evenodd" d="M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36zm0 5a13 13 0 1 1 0 26 13 13 0 0 1 0-26z"/>',
+    bucket: '<path d="M8 19h22l-3 21H11z"/><path d="M8 19a11 11 0 0 1 22 0M39 6v20" fill="none"/><path d="M35 26h8v9a4 4 0 0 1-8 0z"/>',
+    glove: '<path d="M14 42V29l-6-8c-2-3 2-6 4-3l4 4V9a3 3 0 0 1 6 0v9-11a3 3 0 0 1 6 0v11-8a3 3 0 0 1 6 0v18c0 6-3 8-3 14z"/><path d="M14 36h17" fill="none"/>',
+    blaster: '<path d="M4 18h9v-3h22v3h5v8H28l-2 13h-9l2-13H13v-2H4z"/><rect x="17" y="7" width="15" height="8" rx="3"/>',
+    bat: '<path d="M31 5l5 3-6 10-5-3zM24 14l8 5-13 22c-2 3-10-2-8-5z"/><circle cx="37" cy="36" r="5"/>',
+    tent: '<path d="M24 7L5 39h38z"/><path d="M24 17l-7 22h14z" fill="currentColor"/>',
+    beam: '<path d="M4 20h40v5H4zM8 25h5v8H8zM35 25h5v8h-5z"/><ellipse cx="14" cy="39" rx="7" ry="3"/><ellipse cx="33" cy="39" rx="7" ry="3"/>',
+    tramp: '<ellipse cx="24" cy="20" rx="20" ry="8"/><path d="M4 20v4c0 4 9 8 20 8s20-4 20-8v-4M10 29v11M38 29v11M24 32v9" fill="none"/>' };
+  const esc = ui.escape, by = (id) => document.getElementById(id), TODAY = ui.date.today();
+  const pic = (id) => `<svg class="pic pic--${P[id].tone}" viewBox="0 0 48 48" aria-hidden="true">${DRAW[P[id].art]}</svg>`;
+  const full = (id) => `${P[id].name}, ${P[id].ver}`;
+  const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${Math.abs(n) === 1 ? one : many}`;
+  const num = (n) => String(n).replace('-', '−'), plus = (n) => n > 0 ? `+${n}` : num(n);
+  const dayOf = (n, long) => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : (([d]) => `${ui.date.DAYS[d.getDay()].slice(0, long ? 9 : 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, long ? 9 : 3)}`)([ui.date.addDays(TODAY, n)]);
+  // One count at one place: for sale = in stock - promised - set aside
+  const forSale = ([hand, promised, aside]) => hand - promised - aside;
+  const ID = 'SKT', ME = 'You', KEEP = JSON.stringify(P[ID].at);
+  const WHY = { out: ['Broken', 'Lost or stolen', 'Used in the shop', 'Sent back to supplier', 'Something else'], in: ['Customer return', 'Found', 'Delivery without an order', 'Something else'], set: ['Counted the shelf', 'Correcting a mistake', 'Something else'] };
+  const LOG = { city: [['Today, 10:42 am', 'Sold', -1, 14, 'Till 1, Ruby Costa'], ['Sat 26 Dec', 'Sold', -4, 15, '4 sales'], ['Wed 23 Dec', 'Moved from Warehouse', 12, 19, 'Malik Osei'], ['Mon 21 Dec', 'Broken', -1, 7, 'Imogen Kerr: Pin split, thrown away'], ['Mon 30 Nov', 'Counted the shelf', -2, 8, 'Ruby Costa']], wh: [['Wed 23 Dec', 'Moved to City shop', -12, 12, 'Malik Osei'], ['Fri 11 Dec', 'Delivery from Oakhand', 18, 24, 'Malik Osei']], harb: [['Sat 26 Dec', 'Sold', -1, 2, 'Till 1, Tane Walker'], ['Mon 30 Nov', 'Counted the shelf', 0, 3, 'Tane Walker']] };
+  let kind, why, place, log, clash, dealt;
+  const at = () => P[ID].at[place], val = (id) => by(id).value.trim(), pack = () => Number(by('unit').value), units = () => Number(val('q')) * pack();
+  // what the three figures will be
+  function next() { const [h, p, a] = at(), n = units(); if (kind === 'out' && why === 'Broken' && by('keep').checked) return [h, p, a + n]; return [kind === 'set' ? n + (dealt ?? 0) : kind === 'in' ? h + n : h - n, p, a]; }
+  function problem() { const v = val('q'), n = Number(v); if (v === '' || !Number.isInteger(n) || n < 0) return 'Enter a whole number.'; if (kind !== 'set' && !n) return 'Enter 1 or more.'; if (kind === 'out' && units() > at()[0]) return `There are only ${at()[0]} here. If the shelf holds more, set the count first.`; return ''; }
+  function chips() { by('why').innerHTML = WHY[kind].map((w) => `<label><input type="radio" name="why" value="${w}" ${w === why ? 'checked' : ''}>${w}</label>`).join(''); }
+  function draw() {
+    const bad = problem(), [h, p, a] = at(), n = bad ? at() : next(), show = (was, now) => was === now ? `<b>${num(was)}</b>` : `<span>${num(was)} →</span> <b>${num(now)}</b>`;
+    by('keepw').hidden = !(kind === 'out' && why === 'Broken'); by('noteh').textContent = why === 'Something else' ? '' : 'Optional';
+    by('ql').textContent = kind === 'set' ? 'How many are on the shelf' : 'How many'; by('boxes').hidden = pack() === 1 || !!bad; by('boxes').textContent = `${some(Number(val('q')), 'box', 'boxes')} of ${pack()} = ${units()}`;
+    by('res').innerHTML = `<div><dt>In stock</dt><dd>${show(h, n[0])}</dd></div>${a || n[2] ? `<div><dt>Set aside</dt><dd>${show(a, n[2])}</dd></div>` : ''}<div><dt>For sale</dt><dd>${show(forSale(at()), forSale(n))}</dd></div>`;
+    const missing = -forSale(n), w = by('warn'); w.hidden = bad || (missing <= 0 && !p); w.innerHTML = missing > 0 && !bad ? `<b>${missing} too few for the ${p} promised to orders.</b> You can still save; the orders are marked for you.` : `${p} of these are promised to orders.`; w.classList.toggle('ui-muted', missing <= 0);
+    by('go').textContent = bad ? (kind === 'out' ? 'Remove' : kind === 'in' ? 'Add' : 'Set the count') : kind === 'out' ? (by('keep').checked && why === 'Broken' ? `Set ${units()} aside` : `Remove ${units()}`) : kind === 'in' ? `Add ${units()}` : `Set to ${next()[0]}`;
+    if (!bad) err('');
+  }
+  const err = (t) => { by('qe').hidden = !t; by('qe').querySelector('span').textContent = t; by('q').setAttribute('aria-invalid', !!t); };
+  function history(fresh) { by('log').innerHTML = log[place].map(([w, t, n, now, who], i) => `<li class="${fresh && !i ? 'is-new' : ''}"><b>${n ? plus(n) : '0'}</b><span>${esc(t)}</span><span class="n">${num(now)}</span><small>${w} · ${esc(who)}</small></li>`).join(''); }
+  function clashing() {
+    by('clash').innerHTML = !clash ? '' : kind === 'set' && dealt === null ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">1 was sold while you were counting</p><p>Was it still on the shelf when you counted?</p><div class="ui-row ui-row--wrap" style="margin-top:8px"><button type="button" class="ui-btn ui-btn--sm" data-deal="-1">Yes, take it off my count</button><button type="button" class="ui-btn ui-btn--sm" data-deal="0">No, it was gone</button></div></div></div>`
+      : `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p>1 was sold a moment ago. The figures below are up to date.</p></div></div>`;
+  }
+  const isClosed = () => clash && kind === 'set' && dealt === null;
+  function setKind(k, keepQty) { kind = k; why = null; by('kind').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === k)); if (!keepQty) by('q').value = ''; chips(); clashing(); err(''); by('we').hidden = by('ne').hidden = true; draw(); }
+  by('kind').addEventListener('ui:change', (e) => { if (e.detail.value !== kind) { setKind(e.detail.value); by('q').focus(); } });
+  by('why').addEventListener('change', (e) => { why = e.target.value; by('we').hidden = true; if (why === 'Something else') by('note').focus(); draw(); });
+  by('q').addEventListener('input', draw); by('st').addEventListener('click', () => setTimeout(draw)); by('unit').addEventListener('change', draw); by('keep').addEventListener('change', draw); by('note').addEventListener('input', () => { by('ne').hidden = true; });
+  by('q').addEventListener('blur', () => { if (val('q')) err(problem()); });
+  by('where').addEventListener('change', () => { place = by('where').value; clash = false; dealt = null; clashing(); history(); draw(); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-deal]'); if (b) { dealt = Number(b.dataset.deal); clashing(); draw(); by('go').focus(); } });
+  by('f').addEventListener('submit', (e) => {
+    e.preventDefault(); const bad = problem(); if (bad) { err(bad); by('q').focus(); return; } if (isClosed()) { by('clash').querySelector('button').focus(); return; }
+    if (!why) { by('we').hidden = false; by('why').querySelector('input').focus(); return; } if (why === 'Something else' && !val('note')) { by('ne').hidden = false; by('note').focus(); return; }
+    const was = [...at()], n = next(), where = place, aside = n[2] - was[2], change = n[0] - was[0], words = aside ? `${aside} set aside` : why;
+    P[ID].at[place] = [n[0], n[1], n[2], was[3]]; log[place].unshift(['Just now', words, aside ? 0 : change, n[0], ME + (val('note') ? `: ${val('note')}` : aside ? ': Broken' : '')]);
+    by('note').value = ''; by('keep').checked = false; clash = false; dealt = null; by('unit').value = '1'; setKind(kind); history(true); by('go').focus();
+    ui.toast(aside ? `${aside} set aside. ${forSale(n)} for sale` : `${placeName[where]} now has ${n[0]}`, { ms: 10000, action: 'Undo', onAction() { P[ID].at[where] = was; log[where].shift(); history(); draw(); } });
+  });
+  function begin() {
+    const s = ui.state; P[ID].at = JSON.parse(KEEP); log = JSON.parse(JSON.stringify(LOG)); place = 'city'; clash = s === 'changed-meanwhile'; dealt = null;
+    by('pic').innerHTML = pic(ID); by('title').textContent = full(ID); by('where').innerHTML = PLACES.map(([k, n]) => `<option value="${k}">${n}</option>`).join(''); by('where').value = place;
+    by('unit').innerHTML = `<option value="1">Single sets</option><option value="${P[ID].pack}">Boxes of ${P[ID].pack}</option>`; by('note').value = ''; by('keep').checked = false;
+    if (clash) { P[ID].at.city[0] = 13; log.city.unshift(['Just now', 'Sold', -1, 13, 'Till 1, Ruby Costa']); }
+    const [k, q, w, u] = { default: ['out', 3, 'Broken'], add: ['in', 2, 'Delivery without an order', 6], 'set-the-count': ['set', 11, 'Counted the shelf'], 'changed-meanwhile': ['set', 11, 'Counted the shelf'], 'too-many': ['out', 20, 'Lost or stolen'], saved: ['out', '', null] }[s] ?? ['out', 3, 'Broken'];
+    setKind(k); by('q').value = q; why = w; if (u) by('unit').value = u; chips(); draw(); if (s === 'too-many') err(problem());
+    if (s === 'saved') { P[ID].at.city[0] = 11; log.city.unshift(['Just now', 'Broken', -3, 11, 'You: Box fell off the ladder']); draw(); setTimeout(() => ui.toast('City shop now has 11', { ms: 10000, action: 'Undo', onAction() { P[ID].at.city[0] = 14; log.city.shift(); history(); draw(); } }), 100); }
+    history();
+  }
+  begin(); document.addEventListener('ui:state', begin);
+</script>
+</body>
+</html>

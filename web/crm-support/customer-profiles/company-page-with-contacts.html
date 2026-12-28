@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company page with contacts by role</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .who { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-4); align-items: center; }
+  .who__id { min-width: 0; display: grid; gap: 2px; } .who__id p { color: var(--text-muted); overflow-wrap: anywhere; }
+  .who__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (max-width: 860px) {
+    .ui-page > .ui-crumbs, .ui-page > nav:has(> .ui-crumbs) { display: none; }
+    h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-4); }
+    .who { grid-template-columns: auto minmax(0, 1fr); align-items: start; } .who__do { grid-column: 1 / -1; } .who__do > .ui-btn:not(.ui-btn--icon) { flex: 1; }
+  }
+  .how .ui-link, a.ui-link[style], .pair__more .ui-link, .side dd .ui-link { padding: 3px 0; margin: -1px 0; display: inline-block; }
+  .roles { border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .role { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 1.7fr) auto; gap: 4px var(--sp-4); align-items: center; min-height: 60px; padding: 8px var(--sp-4); border-bottom: 1px solid var(--line); } .role:last-child { border: 0; }
+  .role > h3 { font-weight: var(--fw-medium); } .role__none { color: var(--bad); }
+  .role__do { display: flex; gap: 4px; }
+  .places button { display: flex; width: 100%; align-items: center; gap: var(--sp-3); padding: 10px 12px; border: 0; border-radius: var(--r-md); background: none; text-align: left; color: inherit; } .places button:hover { background: var(--wash-1); } .places button[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .places .ui-two { flex: 1; } .places li + li { margin-top: 2px; } .places .ui-two > small { white-space: normal; }
+  .side { display: grid; gap: var(--sp-6); } .side h2, .main h2 { margin: 0; } .main { display: grid; gap: var(--sp-8); } .main > section { display: grid; gap: var(--sp-3); }
+  .tools { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; } .tools .ui-control { flex: 1 1 220px; max-width: 340px; } .gone td, .gone .ui-two > * { color: var(--text-muted); }
+  .ui-with-aside { grid-template-columns: 288px minmax(0, 1fr); }
+  @media (max-width: 860px) {
+    .ui-with-aside { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .side, .main { display: contents; } .places { order: 1; min-width: 0; } .main > :first-child { order: 2; } .terms { order: 3; } .main > :last-child { order: 4; min-width: 0; }
+    .role { grid-template-columns: minmax(0, 1fr) auto; } .role > h3 { grid-column: 1 / -1; font-size: var(--fs-13); color: var(--text-muted); } .role .ui-two > small { white-space: normal; }
+    .places ul { display: flex; gap: var(--sp-2); overflow-x: auto; margin-inline: calc(var(--sp-4) * -1); padding: 2px var(--sp-4); scrollbar-width: none; } .places li { flex: none; } .places li + li { margin: 0; }
+    .places button { white-space: nowrap; box-shadow: inset 0 0 0 1px var(--line-press); min-height: 44px; } .places .ui-two { flex: none; } .places .ui-two > small, .places button > .ui-icon { display: none; } .tools .ui-control { max-width: none; }
+  }
+  @media (max-width: 703px), (min-width: 861px) and (max-width: 1023px) { td[data-m="meta-end"]::before { content: "Orders: "; } td[data-m="end"] { text-align: right; justify-self: end; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span>Harbour Office</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#">Inbox</a><a class="ui-tab" href="#">Orders</a><a class="ui-tab" href="#" aria-current="page">Customers</a><a class="ui-tab" href="#">Invoices</a><a class="ui-tab" href="#">Products</a></nav>
+  <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Search" data-demo><i data-ui-icon="search"></i></button><span class="ui-avatar ui-avatar--sm ui-avatar--1" title="Priya Raghunathan">PR</span></div>
+</header>
+<div class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#" aria-label="Back to companies"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Companies</span></div>
+<main class="ui-page ui-page--wide">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#">Companies</a></li><li aria-current="page">Lindqvist Dental Group</li></ol></nav>
+  <header class="who"><span class="ui-avatar ui-avatar--lg ui-avatar--square ui-avatar--2" aria-hidden="true">LD</span><div class="who__id"><h1>Lindqvist Dental Group</h1><p id="lead"></p></div>
+    <div class="who__do"><button class="ui-btn" id="add">Add contact</button><button class="ui-btn ui-btn--primary" data-demo>New order</button></div></header>
+  <div class="ui-with-aside">
+    <aside class="side">
+      <section class="places" aria-labelledby="pl-t"><div class="ui-heading"><h2 id="pl-t">Locations</h2></div><ul id="places"></ul></section>
+      <section class="terms" id="terms"></section>
+    </aside>
+    <div class="main">
+      <section aria-labelledby="ro-t"><div class="ui-heading"><h2 id="ro-t">Who to contact for what</h2></div><div class="roles" id="roles"></div></section>
+      <section aria-labelledby="co-t"><div class="ui-heading"><h2 id="co-t">Contacts</h2></div>
+        <div class="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a contact" placeholder="Name or job"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="old"><span id="old-n">Show 3 who left</span></label></div>
+        <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Name</th><th>Location</th><th>May order</th><th>Last contact</th></tr></thead><tbody id="rows"></tbody></table></div>
+        <div id="after"></div></section>
+    </div>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="pick" popover aria-label="Choose a contact"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Find a contact" aria-label="Find a contact"></label><div role="menu" aria-label="Contacts" id="pick-list"></div><p class="ui-menu__none" hidden>Nobody by that name</p></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="new" aria-labelledby="new-t"><button class="ui-sheet__grip" type="button"></button><form method="dialog" id="new-f"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="new-t">Add a contact</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="n1">Name</label><input class="ui-input" id="n1" required autofocus></div><div class="ui-field"><label class="ui-label" for="n2">Job <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="n2"></div><div class="ui-field"><label class="ui-label" for="n3">Location</label><span class="ui-select"><select id="n3"><option>Fitzroy</option><option>Brunswick</option><option>Geelong</option><option>Head office</option></select></span></div></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add contact</button></div></form></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same customer in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const P = {
+    marta: ['Marta Achterberg', 'MA', 4, 'Practice manager', 'Fitzroy', 'marta@lindqvistdental.example', '0491 570 156'],
+    henrik: ['Henrik Lindqvist', 'HL', 2, 'Owner', 'Head office', 'henrik@lindqvistdental.example', '0491 570 157'],
+    sunita: ['Sunita Rao', 'SR', 3, 'Finance manager', 'Head office', 'accounts@lindqvistdental.example', '(03) 5550 0142'],
+    jonah: ['Jonah Whitcombe', 'JW', 5, 'Facilities coordinator', 'Head office', 'jonah@lindqvistdental.example', '0491 570 158'],
+    tobias: ['Tobias Okonkwo', 'TO', 6, 'Practice manager', 'Brunswick', 'tobias@lindqvistdental.example', '0491 570 159'],
+    leila: ['Leila Haddad', 'LH', 1, 'Practice manager', 'Geelong', 'leila@lindqvistdental.example', '0491 570 110']
+  };
+  const name = (k) => P[k][0], first = (k) => name(k).split(' ')[0];
+  const face = (k, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${P[k][2]}" aria-hidden="true">${P[k][1]}</span>`;
+  const copy = (text) => navigator.clipboard?.writeText(text).catch(() => {});
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+
+  /* ---- this option ---- */
+  const PLACES = { all: ['All locations', '4 addresses', 'building'], 'Head office': ['Head office', '9 Collins Lane, Melbourne', 'briefcase'], Fitzroy: ['Fitzroy', '214 Harrow Street', 'map-pin'], Brunswick: ['Brunswick', '88 Albion Road', 'map-pin'], Geelong: ['Geelong', '5 Malop Court', 'map-pin'] };
+  const TERMS = { all: ['$4,118.50', '$15,000.00', '30 days', '3', '$38,240.00'], 'Head office': ['$0.00', 'Shared', '30 days', '0', '$6,180.00'], Fitzroy: ['$1,284.50', 'Shared', '30 days', '1', '$12,640.00'], Brunswick: ['$2,834.00', 'Shared', '30 days', '1', '$11,315.00'], Geelong: ['$0.00', 'Shared', '14 days', '1', '$8,105.00'] };
+  const JOBS = ['Receptionist', 'Dental nurse', 'Dentist', 'Hygienist', 'Dental assistant'];
+  const FIRST = 'Elspeth Nadia Callum Priyanka Ruth Bao Imani Declan Yusra Tess Marcus Anh Freya Owen Salma Pietro Greta Kofi Lucia Rafe Hana Bridget Emil Noor Theo Asha Colm Vera Idris Maeve Joel Pilar Sorcha Dmitri Wren Astrid'.split(' '), LAST = 'Moray Ferrante Doyle Nair Ashdown Tran Osman Byrne Karim Holloway Reeve Nguyen Lindgren Pryce Aziz Conti Weiss Mensah Marin Tolland Sato Quill Brandt Haddow Vance Menon Keane Sokol Farah Lynch Archer Vega Dunne Orlov Hale Berg'.split(' ');
+  const WHEN = ['4 Dec', '19 Nov', '2 Oct', '11 Aug', 'Never', 'Never', '6 May'];
+  const BASE = [...Object.keys(P).map((k, i) => ({ k, n: P[k][0], j: P[k][3], p: P[k][4], o: ['Up to $2,000', 'Any amount', 'No', 'Up to $2,000', 'Up to $2,000', 'Up to $2,000'][i], w: ['22 Dec', '30 Nov', '9 Dec', '15 Dec', '18 Dec', '26 Oct'][i] })),
+    ...FIRST.map((f, i) => ({ n: `${f} ${LAST[i]}`, j: JOBS[i % 5], p: ['Fitzroy', 'Brunswick', 'Geelong'][i % 3], o: i % 9 === 0 ? 'Up to $300' : 'No', w: WHEN[i % 7] }))];
+  const LEFT = [['Carys Penhallow', 'Finance manager', 'Head office', 'Left March 2026'], ['Dominic Farrugia', 'Dentist', 'Geelong', 'Left July 2025'], ['Ingrid Solberg', 'Receptionist', 'Fitzroy', 'Left January 2025']].map(([n, j, p, w]) => ({ n, j, p, o: 'No', w, gone: true }));
+  const ROLES = ['Orders', 'Invoices and payment', 'Approves over $2,000', 'Deliveries and keys'];
+  let place = 'all', people, who, all, asked = null;
+  const start = () => { people = ui.state === 'no-contacts' ? [] : structuredClone(BASE); place = ui.state === 'one-location' ? 'Fitzroy' : 'all'; all = false;
+    who = ui.state === 'no-contacts' ? {} : { all: { 0: 'Tobias Okonkwo', 1: 'Sunita Rao', 2: 'Henrik Lindqvist', 3: 'Jonah Whitcombe' }, Fitzroy: { 0: 'Marta Achterberg', 3: 'Elspeth Moray' }, Brunswick: { 0: 'Tobias Okonkwo' }, Geelong: { 0: 'Leila Haddad', 3: 'Leila Haddad' } };
+    if (ui.state === 'role-vacant') who.all[1] = null; $('#q').value = ''; $('#old').checked = false; };
+  const ini = (n) => n.split(' ').map((w) => w[0]).join('').slice(0, 2), tone = (n) => Object.values(P).find((p) => p[0] === n)?.[2] ?? (n.length % 6) + 1;
+  const dot = (n) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${tone(n)}" aria-hidden="true">${h(ini(n))}</span>`;
+  const holder = (i) => who[place]?.[i] ?? who.all?.[i];
+  const find = (n) => people.find((p) => p.n === n);
+  function draw() {
+    const inPlace = people.filter((p) => place === 'all' || p.p === place);
+    $('#lead').innerHTML = people.length ? `Customer since March 2021. ${people.length} contacts, looked after by Priya Raghunathan.` : 'Added today. Looked after by Priya Raghunathan.';
+    $('#places').innerHTML = Object.entries(PLACES).map(([k, [t, s, ic]]) => `<li><button aria-pressed="${place === k}" data-place="${k}">${icon(ic)}<span class="ui-two"><span>${t}</span><small>${s}</small></span><span class="ui-muted ui-num">${people.filter((p) => k === 'all' || p.p === k).length}</span></button></li>`).join('');
+    const t = people.length ? TERMS[place] : ['$0.00', '$5,000.00', '30 days', '0', '$0.00'];
+    $('#terms').innerHTML = `<div class="ui-heading"><h2>${place === 'all' ? 'Account' : `Account, ${place}`}</h2></div><dl class="ui-dl"><dt>Owes now</dt><dd class="ui-num">${t[0]}</dd><dt>Credit limit</dt><dd class="ui-num">${t[1]}</dd><dt>Pays within</dt><dd>${t[2]}</dd><dt>Open orders</dt><dd class="ui-num">${t[3]}</dd><dt>Bought this year</dt><dd class="ui-num">${t[4]}</dd></dl>`;
+    $('#roles').innerHTML = ROLES.map((r, i) => { const n = holder(i), p = n && find(n);
+      return `<div class="role"><h3>${r}</h3>${n ? `<span class="ui-person">${dot(n)}<span class="ui-two"><span>${h(n)}</span><small>${h(p?.j ?? '')}${place !== 'all' && !who[place]?.[i] ? ', for the whole group' : p ? `, ${p.p}` : ''}</small></span></span>` : `<span class="${people.length ? 'role__none' : 'ui-muted'}">${people.length ? 'Nobody. Carys Penhallow left in March.' : 'Nobody chosen yet'}</span>`}
+        <span class="role__do">${n ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-write="${h(n)}" aria-label="Email ${h(n)}">${icon('mail')}</button>` : ''}${people.length ? `<button class="ui-btn ${n ? 'ui-btn--ghost' : ''} ui-btn--sm" data-ui-menu="pick" data-ui-align="end" data-role="${i}" aria-label="${n ? 'Change' : 'Choose'} who to contact for ${r.toLowerCase()}">${n ? 'Change' : 'Choose'}</button>` : ''}</span></div>`; }).join('');
+    rows(inPlace);
+  }
+  function rows(inPlace = people.filter((p) => place === 'all' || p.p === place)) {
+    const q = $('#q').value.trim(), old = $('#old').checked ? LEFT.filter((p) => place === 'all' || p.p === place) : [];
+    const hit = [...inPlace, ...old].filter((p) => ui.matches(`${p.n} ${p.j}`, q)), show = all || q || old.length ? hit : hit.slice(0, 8);
+    const nl = LEFT.filter((p) => place === 'all' || p.p === place).length; $('#old-n').textContent = nl ? `Show ${nl} who left` : 'Nobody left here'; $('#old').disabled = !nl;
+    $('#co-t').textContent = place === 'all' ? `Contacts (${inPlace.length})` : `Contacts in ${place} (${inPlace.length})`;
+    $('.ui-tablewrap').hidden = !show.length; $('.tools').hidden = !people.length;
+    $('#rows').innerHTML = show.map((p) => `<tr class="${p.gone ? 'gone' : ''}"><td data-m="title"><span class="ui-person">${dot(p.n)}<span class="ui-two"><span>${ui.mark(p.n, q)}</span><small>${ui.mark(p.j, q)}</small></span></span></td><td data-m="meta">${p.p}</td><td data-m="meta-end">${p.gone ? '<span class="ui-muted">No</span>' : p.o === 'No' ? '<span class="ui-muted">No</span>' : p.o}</td><td data-m="end" class="ui-num">${p.w}</td></tr>`).join('');
+    $('#after').innerHTML = !people.length ? `<div class="ui-empty"><i data-ui-art="people"></i><h3>No contacts yet</h3><p>Add the person who orders first. You can say later who pays.</p><div class="ui-empty__actions"><button class="ui-btn" data-add>Add a contact</button></div></div>`
+      : !hit.length ? `<p class="ui-muted">Nobody called “${h(q)}”${place === 'all' ? '' : ` in ${place}`}. ${place === 'all' ? '' : `<button class="ui-link" data-place="all">Look in all locations</button>`}</p>`
+      : show.length < hit.length ? `<button class="ui-btn" id="more">Show all ${hit.length}</button>` : '';
+  }
+  document.addEventListener('click', (e) => {
+    const p = e.target.closest('[data-place]'), w = e.target.closest('[data-write]'), r = e.target.closest('[data-role]'), c = e.target.closest('[data-choose]');
+    if (p) { place = p.dataset.place; all = false; draw(); const to = $(`#places [data-place="${place}"]`); to.focus({ preventScroll: true }); ui.say(`${PLACES[place][0]}, ${$('#co-t').textContent}`); }
+    if (w) toast(`New email to ${w.dataset.write}`, { kind: 'info' });
+    if (r) { asked = +r.dataset.role; const now = holder(asked); $('#pick-list').innerHTML = [...people].sort((a, b) => (b.p === place) - (a.p === place) || !!b.k - !!a.k).map((x) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${x.n === now}" data-choose="${h(x.n)}" data-words="${h(x.j)}">${icon('check')}<span>${h(x.n)}</span><span class="ui-menu__end">${x.p}</span></button>`).join(''); }
+    if (c) { const i = asked, at = place, was = who[at]?.[i]; (who[at] ??= {})[i] = c.dataset.choose; draw(); toast(`${ROLES[i]}${at === 'all' ? '' : `, ${at}`}: ${c.dataset.choose}`, { action: 'Undo', onAction() { who[at][i] = was; draw(); } }); setTimeout(() => $(`[data-role="${i}"]`)?.focus(), 30); }
+    if (e.target.closest('#more')) { all = true; rows(); }
+    if (e.target.closest('#add, [data-add]')) { $('#new-f').reset(); if (place !== 'all') $('#n3').value = place; ui.open('new', e.target.closest('button')); }
+  });
+  $('#q').addEventListener('input', () => rows()); $('#old').addEventListener('change', () => rows());
+  $('#new-f').addEventListener('submit', () => { const n = $('#n1').value.trim(); if (!n) return; const had = people.length; people.unshift({ n, j: $('#n2').value.trim() || 'No job given', p: $('#n3').value, o: 'No', w: 'Never' }); if (!had) who.all = { 0: n }; draw(); if (!had) setTimeout(() => $('#add').focus(), 60); toast(`${n} added${had ? '' : ' and set as the contact for orders'}`, { action: 'Undo', onAction() { people.shift(); if (!had) who = {}; draw(); } }); });
+  document.addEventListener('ui:state', () => { start(); draw(); });
+  start(); draw();
+}
+</script>
+</body>
+</html>

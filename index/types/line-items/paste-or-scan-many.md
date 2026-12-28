@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Reorders, stock deliveries, parts lists from a spreadsheet, and work with a barcode scanner
 - Avoid when: Fewer than about eight lines, or items without codes
 - Gains: Forty lines in seconds; Nothing is lost: every unreadable row is shown with its row number; A scanner needs no mouse and no screen touch
-- Costs: Useless without codes people have at hand; Prices and discounts still need another way to edit; Guessing codes needs care: never apply a guess unasked
+- Costs: Useless without codes people have at hand; A price column in the list is not used; prices are edited line by line; Guessing codes needs care: never apply a guess unasked
 - Seen in: AovUp Quick Order Form for WooCommerce
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/paste-or-scan-many.html (add `?state=start`, `?state=added`, `?state=scanning`, `?state=scan-unknown`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/paste-or-scan-many.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/paste-or-scan-many-phone.jpg)
@@ -35,7 +35,8 @@ Rebuild it with the product's own components.
 - Reads tab, semicolon, comma or spaces between cells, in either order, “12 x” or “x12”, codes in any case, and exact item names.
 - A first row such as “Code, Qty” is skipped, and so are empty rows. A row without a number counts as 1.
 - A code within two letters of a real one is offered as the likely item. It is never used without a press.
-- The same code twice in the list is added together. A code that is on the quote raises that line and keeps its price and discount. The panel says how often both happen.
+- The same code twice in the list is added together. A code that is on the quote raises that line and keeps its price and discount. The panel says how often both happen: “30 rows repeat a code and are added together”.
+- Prices come from the product list. When rows hold a second number, such as a price, it is not used, and the panel says so before anything is added.
 - Adding does not wait for the last doubtful row.
 - Undo takes back everything that was added and puts the list back in the box.
 - Scanning the same code again adds one more. “12*CH-BLK” adds twelve.
@@ -89,6 +90,7 @@ The box is short and the result stands under it. In a real product put scanning 
 - [Product picker](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/pick-from-price-list.md): Products on the left, the quote on the right; press Add to put one on it.
 - [Paste from spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
 - [Column mapping import](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
+- [Barcode stocktake](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
 
 ## Tested by agents, not by people
 

@@ -98,6 +98,7 @@ The bar moves to the bottom edge in two lines: count and Clear, then two actions
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md): Before it runs, it shows which records will go, which will not, and why.
 - [Bulk edit form](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/change-many-at-once.md): One form for many records. Only the fields you touch are changed.
 - [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
+- [Contextual toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/changes-with-selection.md) in Toolbars and menu bars: The row shows only the tools for the thing you selected: text, table or picture.
 - [Paste a list to select rows](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/paste-a-list.md): Paste order numbers from an email: matching rows are ticked, missing ones are named.
 - [Apply edit to similar rows](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
 

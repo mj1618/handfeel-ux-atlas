@@ -38,7 +38,7 @@ Rebuild it with the product's own components.
 - Count against the clock, not with a timer. A laptop that wakes after an hour goes straight to the signed-out page.
 - The time left is also in the tab's title: "1:40 left".
 - What they type is saved to their account 0.7 seconds after the last key, with the time beside the button. Never only in the browser.
-- On timeout, remove what was on the page, not just cover it. The signed-out page shows no names, addresses or sums.
+- On timeout, remove what was on the page, not just cover it. The signed-out page shows no names, addresses or sums, and neither does the reset page that "Forgot your password?" opens from there.
 - "Sign out now" and the menu's "Sign out" lead to the same page without the reason.
 - People may extend as often as they like.
 

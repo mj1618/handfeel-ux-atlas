@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree view</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-page { max-width: 1160px; margin-inline: auto; }
+  .show { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8); align-items: start; }
+  .browse { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); min-height: 580px; }
+  .side { display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--line); }
+  .tools { display: flex; gap: var(--sp-2); padding: var(--sp-3); }
+  .tools .ui-control { flex: 1; min-width: 0; }
+  .trees { flex: 1; padding: 0 var(--sp-2) var(--sp-3); }
+  .found { margin: 0; padding: 0 var(--sp-4) var(--sp-2); }
+
+  /* The tree. Every level moves in by 20 px; the arrow has a 28 px place of its own. */
+  .tree, .tree ul { margin: 0; padding: 0; list-style: none; }
+  .tree li { outline: 0; }
+  .node { display: flex; align-items: center; gap: 6px; min-height: 34px; padding: 2px 8px 2px calc((var(--level) - 1) * 20px); border-radius: var(--r-md); cursor: pointer; }
+  .node:hover { background: var(--wash-1); }
+  .fold { flex: none; display: grid; place-items: center; width: 28px; height: 30px; border-radius: var(--r-sm); color: var(--text-muted); }
+  .fold:not(:empty):hover { background: var(--wash-2); color: var(--text); }
+  .fold .ui-icon { transition: rotate var(--dur-1); }
+  [aria-expanded="true"] > .node > .fold .ui-icon { rotate: 90deg; }
+  .fold + .word { margin-left: -4px; }
+  .word { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 20px; }
+  .word mark { background: color-mix(in oklab, var(--accent) 22%, transparent); color: inherit; border-radius: 2px; }
+  .node > .ui-icon { flex: none; color: var(--text-muted); }
+  .many { flex: none; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  [aria-selected="true"] > .node { background: var(--wash-accent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 34%, transparent); }
+  [aria-selected="true"] > .node .word, .holds > .node .word { font-weight: var(--fw-strong); }
+  .tree li:focus-visible > .node { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .wait { display: flex; align-items: center; gap: var(--sp-2); min-height: 34px; padding-left: calc((var(--level) - 1) * 20px + 28px); color: var(--text-muted); font-size: var(--fs-13); }
+  .wait .ui-skel { width: 120px; } .wait .ui-skel + .ui-skel { width: 60px; }
+  .tick { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--line-field); border-radius: 5px; background: var(--surface); color: var(--on-primary); }
+  .tick .ui-icon { width: 14px; height: 14px; }
+  [aria-checked="true"] > .node .tick, [aria-checked="mixed"] > .node .tick { border-color: var(--primary); background: var(--primary); }
+
+  .pane { padding: var(--sp-5) var(--sp-6); min-width: 0; }
+  .pane h2 { margin: 2px 0 var(--sp-5); font-size: var(--fs-20); line-height: var(--lh-20); overflow-wrap: anywhere; } .pane h2:focus { outline: 0; }
+  .pane .ui-crumbs { flex-wrap: wrap; } .pane .ui-crumbs button { min-height: 28px; }
+  .pane .ui-dl > div { grid-template-columns: 1fr auto; display: grid; } .pane dd { text-align: right; }
+  .back { margin: 0 0 var(--sp-3) -10px; display: none; }
+  .forms { display: grid; gap: var(--sp-6); }
+  .forms h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-13); line-height: var(--lh-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .forms .ui-card { padding: var(--sp-2); }
+  .forms p { margin: var(--sp-2) 0 0; }
+  @media (max-width: 1040px) { .show { grid-template-columns: minmax(0, 1fr); } .forms { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); } }
+  @media (max-width: 700px) {
+    .ui-page { padding: var(--sp-4); }
+    .browse { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .side { border: 0; } .pane { display: none; padding: var(--sp-4); }
+    .browse.is-open .side { display: none; } .browse.is-open .pane { display: block; } .back { display: inline-flex; }
+    .node { min-height: 46px; } .fold { width: 44px; height: 44px; margin-left: -8px; } .wait { min-height: 46px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div class="show">
+    <section class="ui-card browse" id="browse" aria-label="Categories">
+      <div class="side">
+        <div class="tools">
+          <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find a category" aria-label="Find a category" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear the search"><i data-ui-icon="x sm"></i></button></div>
+          <button class="ui-btn ui-btn--lg" id="fold-all">Close all</button>
+        </div>
+        <p class="found ui-small ui-muted" id="found" role="status" hidden></p>
+        <div class="trees" id="trees"><ul class="tree" id="main" role="tree" aria-label="Categories"></ul></div>
+      </div>
+      <div class="pane" id="pane"></div>
+    </section>
+    <aside class="forms" id="forms" aria-label="Other usual forms">
+      <section><h2>Files, with an icon on every row</h2><div class="ui-card"><ul class="tree" id="files" role="tree" aria-label="Files"></ul></div></section>
+      <section><h2>With checkboxes, to choose several</h2><div class="ui-card"><ul class="tree" id="ticks" role="tree" aria-label="Categories in this discount" aria-multiselectable="true"></ul></div>
+        <p class="ui-small ui-muted" id="ticked" role="status"></p></section>
+    </aside>
+  </div>
+</main>
+<script>
+/* An online home shop. The same categories in every option of this type: name, then products or categories inside. */
+const CATS = [
+  ['Furniture', [
+    ['Desks', [['Standing desks', 18], ['Corner desks', 9], ['Writing desks', 14]]],
+    ['Chairs', [['Office chairs', 26], ['Dining chairs', 22], ['Stools and benches', 12]]],
+    ['Tables', [['Dining tables', 16], ['Coffee tables', 19], ['Side tables', 11]]],
+    ['Storage', [['Bookshelves', 17], ['Filing cabinets', 8], ['Shoe racks and hallway storage', 10]]]]],
+  ['Lighting', [['Desk lamps', 12], ['Floor and reading lamps', 34], ['Table lamps', 17], ['Pendant lights', 17], ['Wall and outdoor lights', 34], ['Bulbs and string lights', 34]]],
+  ['Kitchen', [['Cookware', 31], ['Tableware', [['Plates and bowls', 42], ['Glasses and mugs', 38], ['Cutlery', 15]]], ['Jars and containers', 23]]],
+  ['Textiles', [['Rugs', 28], ['Curtains and blinds', 33], ['Cushions and throws', 47], ['Towels', 19]]],
+  ['Office supplies', [['Notebooks and paper', 36], ['Pens and pencils', 44], ['Desk organisers', 21]]],
+  ['Gift cards', 4],
+  ['Sale', 62],
+];
+let ids = 0;
+const plant = (list, parent = null) => list.map(([name, inside]) => {
+  const n = { id: 'n' + ids++, name, parent, open: false, kids: [] };
+  if (Array.isArray(inside)) n.kids = plant(inside, n); else n.own = inside;
+  return n;
+});
+const total = (n) => n.kids.reduce((sum, k) => sum + total(k), n.own || 0);
+const pathOf = (n) => (n ? [...pathOf(n.parent), n] : []);
+const words = (n, one, many) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+const $ = (id) => document.getElementById(id);
+
+/* One tree. Rows of a closed branch are not made until it is opened, so 2,000 categories cost nothing. */
+function tree(box, roots, { icons, ticks, pick, open }) {
+  const items = new Map();
+  let here = null, chosen = null, query = '', wanted = null, typed = '', typedAt = 0;
+  const isOpen = (n) => (query ? n.kids.some((k) => wanted.has(k)) : n.open);
+  const kidsOf = (n) => (query ? n.kids.filter((k) => wanted.has(k)) : n.kids);
+  const shown = (list = query ? roots.filter((r) => wanted.has(r)) : roots) => list.flatMap((n) => [n, ...(isOpen(n) && !n.busy && !n.failed ? shown(kidsOf(n)) : [])]);
+  const tickOf = (n) => (n.kids.length ? (n.kids.every((k) => tickOf(k) === 'true') ? 'true' : n.kids.some((k) => tickOf(k) !== 'false') ? 'mixed' : 'false') : String(!!n.ticked));
+  const setTick = (n, on) => (n.kids.length ? n.kids.forEach((k) => setTick(k, on)) : (n.ticked = on));
+
+  function row(n, level) {
+    const li = document.createElement('li');
+    li.setAttribute('role', 'treeitem'); li.setAttribute('aria-level', level); li.tabIndex = -1; li.style.setProperty('--level', level);
+    li.setAttribute('aria-label', n.name + (icons ? '' : `, ${words(total(n), 'product', 'products')}`));
+    li.innerHTML = `<div class="node"><span class="fold" aria-hidden="true">${n.kids.length ? ui.icon('chevron-right', 'sm') : ''}</span>${ticks ? '<span class="tick" aria-hidden="true"></span>' : ''}${icons ? ui.icon(n.kids.length ? 'folder' : /jpg|png/.test(n.name) ? 'image' : 'file') : ''}<span class="word">${query ? ui.mark(n.name, query) : ui.escape(n.name)}</span>${icons ? '' : `<span class="many">${total(n).toLocaleString('en-AU')}</span>`}</div>`;
+    items.set(n, li); li.node = n;
+    paint(n, level);
+    return li;
+  }
+  function paint(n, level = +items.get(n).getAttribute('aria-level')) {
+    const li = items.get(n); if (!li) return;
+    if (n.kids.length) {
+      li.setAttribute('aria-expanded', isOpen(n));
+      li.querySelector(':scope > [role="group"], :scope > .wait')?.remove();
+      if (isOpen(n)) {
+        if (n.busy || n.failed) {
+          const wait = document.createElement('div'); wait.className = 'wait'; wait.style.setProperty('--level', level + 1);
+          wait.innerHTML = n.busy ? '<span class="ui-skel"></span><span class="ui-skel"></span>' : `<span>Could not open ${ui.escape(n.name)}.</span><button class="ui-btn ui-btn--link" type="button">Try again</button>`;
+          li.setAttribute('aria-busy', !!n.busy);
+          wait.querySelector('button')?.addEventListener('click', () => { n.failed = false; load(n); });
+          li.append(wait);
+        } else {
+          li.removeAttribute('aria-busy');
+          const ul = document.createElement('ul'); ul.setAttribute('role', 'group');
+          ul.append(...kidsOf(n).map((k) => row(k, level + 1))); li.append(ul);
+        }
+      }
+    }
+    mark();
+  }
+  function mark() {
+    for (const [n, li] of items) {
+      if (ticks) { const t = tickOf(n); li.setAttribute('aria-checked', t); li.querySelector('.tick').innerHTML = t === 'true' ? ui.icon('check', 'sm') : t === 'mixed' ? ui.icon('minus', 'sm') : ''; } else li.setAttribute('aria-selected', n === chosen);
+      li.classList.toggle('holds', n !== chosen && !isOpen(n) && pathOf(chosen).includes(n));
+      li.tabIndex = n === here ? 0 : -1;
+    }
+  }
+  function draw() { items.clear(); const top = query ? roots.filter((r) => wanted.has(r)) : roots; box.replaceChildren(...top.map((n) => row(n, 1))); const v = shown(); if (!v.includes(here)) here = v.includes(chosen) ? chosen : v[0]; mark(); }
+  function go(n) { if (!n) return; here = n; mark(); const li = items.get(n); li.focus(); li.querySelector('.node').scrollIntoView({ block: 'nearest' }); }
+  function fold(n, on = !n.open) {
+    if (!n.kids.length || query) return;
+    n.open = on;
+    if (!on && here !== n && pathOf(here).includes(n)) { const had = box.contains(document.activeElement); here = n; paint(n); if (had) go(n); } else paint(n);
+    open?.();
+  }
+  function load(n) { n.busy = true; paint(n); setTimeout(() => { n.busy = false; paint(n); ui.say(`${n.name} opened`); }, 1400); }
+  function choose(n) {
+    here = n;
+    if (ticks) { setTick(n, tickOf(n) !== 'true'); mark(); } else { chosen = n; mark(); }
+    pick?.(n);
+  }
+  box.addEventListener('click', (e) => {
+    if (e.target.closest('.wait')) return;
+    const li = e.target.closest('li'), n = li?.node; if (!n) return;
+    if (e.target.closest('.fold') && n.kids.length) { fold(n); go(n); } else { go(n); choose(n); }
+  });
+  box.addEventListener('dblclick', (e) => { const n = e.target.closest('li')?.node; if (n && !e.target.closest('.fold, .wait')) fold(n); });
+  box.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.getAttribute('role') !== 'treeitem') return;
+    const n = e.target.node, all = shown(), i = all.indexOf(n);
+    const act = {
+      ArrowDown: () => go(all[i + 1]), ArrowUp: () => (i ? go(all[i - 1]) : null), Home: () => go(all[0]), End: () => go(all.at(-1)),
+      ArrowRight: () => (n.kids.length && !isOpen(n) ? fold(n, true) : go(isOpen(n) && kidsOf(n)[0])),
+      ArrowLeft: () => (n.kids.length && isOpen(n) && !query ? fold(n, false) : go(n.parent)),
+      Enter: () => choose(n), ' ': () => choose(n),
+      '*': () => (n.parent ? n.parent.kids : roots).forEach((k) => fold(k, true)),
+    }[e.key];
+    if (act) { e.preventDefault(); act(); return; }
+    if (e.key.length === 1) {
+      typed = Date.now() - typedAt < 700 ? typed + e.key.toLowerCase() : e.key.toLowerCase(); typedAt = Date.now();
+      const from = typed.length > 1 ? i : i + 1;
+      go([...all.slice(from), ...all.slice(0, from)].find((x) => x.name.toLowerCase().startsWith(typed)));
+    }
+  });
+  return {
+    draw, choose, go, load,
+    get first() { return shown()[0]; }, get anyOpen() { return roots.some((r) => r.open); }, get chosen() { return chosen; },
+    closeAll() { const shut = (n) => { n.open = false; n.kids.forEach(shut); }; roots.forEach(shut); draw(); },
+    openAll() { roots.forEach((r) => { r.open = true; }); draw(); },
+    reveal(n) { pathOf(n.parent).forEach((p) => { p.open = true; }); draw(); },
+    search(text) {
+      query = text.trim(); wanted = new Set(); let hits = 0;
+      const look = (n) => { if (query && ui.matches(n.name, query)) { hits++; if (hits <= 100) pathOf(n).forEach((p) => wanted.add(p)); } n.kids.forEach(look); };
+      roots.forEach(look); draw(); return hits;
+    },
+  };
+}
+
+/* The main tree and what is chosen */
+let roots = plant(CATS);
+if (ui.state === 'large') {
+  let made = 0;
+  roots = plant(Array.from({ length: 20 }, (_, a) => [`Supplier ${a + 1}`, Array.from({ length: 9 }, (_, b) => [`Range ${a + 1}.${b + 1}`, Array.from({ length: 10 }, () => [`Category ${++made}`, 1 + (made * 7) % 40])])]));
+}
+const byName = (name, list = roots) => { for (const n of list) { if (n.name === name) return n; const f = byName(name, n.kids); if (f) return f; } };
+function pane(n) {
+  const kids = n.kids.length, home = pathOf(n);
+  $('pane').innerHTML = `<button class="ui-btn ui-btn--ghost back" type="button">${ui.icon('arrow-left')}Categories</button>
+    <nav aria-label="Path"><ol class="ui-crumbs">${home.slice(0, -1).map((p) => `<li><button class="ui-link ui-link--quiet" type="button" data-id="${p.id}">${ui.escape(p.name)}</button></li>`).join('') || '<li><span>Top level</span></li>'}</ol></nav>
+    <h2 tabindex="-1">${ui.escape(n.name)}</h2>
+    <dl class="ui-dl ui-dl--rows"><div><dt>Products</dt><dd class="ui-num">${total(n).toLocaleString('en-AU')}</dd></div>
+    <div><dt>Categories inside</dt><dd>${kids || 'None'}</dd></div>
+    <div><dt>Shown in the shop</dt><dd>Yes</dd></div><div><dt>Order of products</dt><dd>${kids ? 'Best selling' : 'By hand'}</dd></div></dl>`;
+  $('pane').querySelector('.back').onclick = () => { $('browse').classList.remove('is-open'); main.go(n); };
+  $('pane').querySelectorAll('[data-id]').forEach((b) => { b.onclick = () => { const p = home.find((x) => x.id === b.dataset.id); main.reveal(p); main.choose(p); main.go(p); }; });
+}
+const foldWord = () => { $('fold-all').textContent = main.anyOpen ? 'Close all' : 'Open all'; };
+const main = tree($('main'), roots, { open: foldWord, pick(n) { pane(n); $('browse').classList.add('is-open'); if (matchMedia('(max-width: 700px)').matches) $('pane').querySelector('h2').focus(); } });
+$('fold-all').onclick = () => { if (main.anyOpen) main.closeAll(); else main.openAll(); foldWord(); };
+$('find').oninput = () => {
+  const text = $('find').value, hits = main.search(text), on = !!text.trim();
+  $('found').hidden = !on; $('fold-all').disabled = on;
+  $('found').textContent = !on ? '' : !hits ? `No category is called “${text.trim()}”. Check the spelling or try fewer letters.` : hits > 100 ? `${hits.toLocaleString('en-AU')} categories, first 100 shown` : words(hits, 'category', 'categories');
+  if (!on && main.chosen) main.reveal(main.chosen);
+  foldWord();
+};
+$('find').onkeydown = (e) => {
+  if (e.key === 'ArrowDown' && main.first) { e.preventDefault(); main.go(main.first); }
+  if (e.key === 'Escape' && $('find').value) { e.preventDefault(); $('find').value = ''; $('find').dispatchEvent(new Event('input', { bubbles: true })); }
+};
+
+/* The two other forms */
+const files = plant([['Suppliers', [['Contracts', [['Northwind lamps 2027.pdf', 1], ['Harbour Furniture.pdf', 1]]], ['Price list January.xlsx', 1]]], ['Product photos', [['Arlo desk lamp.jpg', 1], ['Juno desk lamp.jpg', 1]]], ['Returns policy.docx', 1]]);
+files[0].open = files[0].kids[0].open = true;
+tree($('files'), files, { icons: true }).draw();
+const some = plant(CATS.slice(0, 2)); some[0].open = true; some[0].kids[1].kids.forEach((k) => { k.ticked = true; }); some[0].kids[0].open = true; some[0].kids[0].kids[0].ticked = true;
+const count = () => { const leaves = (n) => (n.kids.length ? n.kids.flatMap(leaves) : [n]); const on = some.flatMap(leaves).filter((n) => n.ticked); $('ticked').textContent = on.length ? `${words(on.length, 'category', 'categories')} chosen, ${on.reduce((s, n) => s + total(n), 0)} products` : 'Nothing chosen'; };
+const ticks = tree($('ticks'), some, { ticks: true, pick: count }); ticks.draw(); count();
+
+/* States */
+const at = { default: 'Standing desks', searching: 'Desk lamps', closed: 'Standing desks', loading: 'Lighting', failed: 'Lighting', large: 'Category 1' }[ui.state] || 'Standing desks';
+const start = byName(at);
+if (ui.state !== 'large') main.reveal(start); else { roots[0].open = true; main.draw(); }
+main.choose(ui.state === 'large' ? roots[0] : start); $('browse').classList.remove('is-open');
+if (ui.state === 'closed') main.closeAll();
+if (ui.state === 'loading') { start.open = start.busy = true; main.draw(); }
+if (ui.state === 'failed') { start.open = start.failed = true; main.draw(); }
+if (ui.state === 'searching') { $('find').value = 'lamp'; $('find').dispatchEvent(new Event('input', { bubbles: true })); }
+foldWord();
+$('main').addEventListener('click', foldWord); $('main').addEventListener('keydown', () => setTimeout(foldWord));
+</script>
+</body>
+</html>

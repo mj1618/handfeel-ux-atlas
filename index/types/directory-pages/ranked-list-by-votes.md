@@ -4,12 +4,12 @@
 Entries are numbered by votes, for the week, the month or the year.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Launches, tools and communities, where what is popular now is the news.
 - Avoid when: The choice is about safety, health or money, or fewer than a few hundred people vote.
 - Gains: Shows at once what others liked; The order changes, so there is a reason to return; People take part with one press; Costs no editor
-- Costs: The first places get seen, and so stay first; Popular is not the same as right for this job, or near; Votes are bought and traded: it needs watching; Anything new or rare is invisible without its own place
+- Costs: The first places get seen, and so stay first; Popular is not the same as right for this job: the most recommended electrician costs $85 to call out, others come for free; Votes are bought and traded: it needs watching; Anything new or rare is invisible without its own place
 - Seen in: Product Hunt
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/ranked-list-by-votes.html (add `?state=this-week`, `?state=one-trade`, `?state=voted`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/ranked-list-by-votes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/ranked-list-by-votes-phone.jpg)
@@ -31,7 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- One vote for each entry from each customer, for this period. A second press takes it back
+- One vote for each entry from each customer, for this period. A second press takes it back, but the second half of a double press is ignored
 - The number changes at once, but the row does not move while you look. The new order comes with the next visit
 - Equal numbers share a place: "=6", "=6", then 8. Shared places are ordered by name
 - Month and year start again at nought. Last 7 days moves along, today included
@@ -39,10 +39,10 @@ Rebuild it with the product's own components. Not tested yet.
 - Closed entries drop out, and those below move up
 - The paid place needs 4 stars, moves nobody, takes no votes here, and is never one that is on the page already
 - Protect it: only people with a finished job may vote, hide the numbers for the first hours of a new period, and look at sudden jumps
-- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. Enter without choosing opens the full results
+- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. It knows everyday words as well: "tap" offers Plumbers, "ceiling" offers Plumbers, Painters and Roofers, "flue" offers Chimney sweeps. Enter without choosing opens the full results. If nobody has that name, the page offers the trades that do such work
 - The town at the top right changes every distance on the page without a reload and without moving the page
 - Back returns to the same scroll position, with the focus on the entry that was opened. The address holds page, filters, order and how many are shown
-- A business opens on its own page, the same in every layout: name, trade and town, the one line, what they do, two reviews, three others nearby. At the side: Call with the number as the one filled button, Copy the number, next free day, call-out price, stars, distance, licence check
+- A business opens on its own page, the same in every layout: name, trade and town, the one line, what they do, two reviews, three others nearby, with those booked up for over a month last. At the side: Call with the number as the one filled button, Copy the number, next free day, call-out price, stars, distance, licence check
 
 ## States
 
@@ -87,3 +87,12 @@ Trade above the tabs. Initials go, place and vote button stay at the left and ri
 - [Discussion and question pages](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.
 - [Feed pages](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
 - [Filterable directory list](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/filterable-directory-list.md): Every entry in one table, with filters at the side to make it short.
+
+## Tested by agents, not by people
+
+- Feel: Number one is a comfortable answer, and it was a good one. As soon as I had a condition of my own the order was in the way.
+- Reached 10 of 10 goals, 4.8 presses on average, ease 5 of 7
+- Easy: A popular entry in three presses, or one if any trade will do; The rules for counting are next to the list; A vote can be taken back
+- Hard: One order only, and it is not about price or distance; New and rare entries are out of sight
+- Still open: Anybody can vote in the demo. The behaviour asks for a finished job, and that refusal is not shown; The first days of a new month, when all counts start again, are described and not shown
+- Verdict: ship-with-caveats

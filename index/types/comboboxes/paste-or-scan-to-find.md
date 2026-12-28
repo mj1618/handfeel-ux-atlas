@@ -79,6 +79,7 @@ Same order, full width, with the camera in place of the scanner. After a result 
 ## Also consider
 
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md): Type a few letters and the list narrows; Enter takes the highlighted row.
+- [Barcode stocktake](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
 - [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
 
 ## Tested by agents, not by people

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock difference finder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pic { flex: none; display: block; width: 40px; height: 40px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 62%, var(--surface)); fill: var(--tone); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .pic--red { --tone: color-mix(in oklab, var(--bad) 45%, var(--surface)); } .pic--blue { --tone: color-mix(in oklab, var(--info) 45%, var(--surface)); } .pic--sun { --tone: color-mix(in oklab, var(--warn) 45%, var(--surface)); } .pic--leaf { --tone: color-mix(in oklab, var(--good) 40%, var(--surface)); } .pic--wood { --tone: color-mix(in oklab, var(--warn) 24%, var(--surface)); } .pic--plain { --tone: var(--surface); }
+  .ui-page { max-width: 920px; margin-inline: auto; padding-bottom: 110px; }
+  .case { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .case > header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; padding: 16px 20px; } .prods { display: grid; gap: 12px; min-width: 0; } .prod { display: flex; gap: 12px; align-items: center; min-width: 0; } .prod > .ui-two { flex: 1; } .prod .n { font-variant-numeric: tabular-nums; color: var(--text-muted); white-space: nowrap; } .prod .n b { color: var(--text); font-size: var(--fs-16); display: inline-block; min-width: 40px; text-align: right; }
+  .case > header { grid-template-columns: minmax(0, 1fr); }
+  .cause { border-top: 1px solid var(--line); padding: 18px 20px 20px; display: grid; gap: 14px; } .cause h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: pretty; } .cause > div > p { margin: 2px 0 0; color: var(--text-muted); }
+  .sum { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 0; } .sum > span { display: grid; min-width: 72px; padding: 6px 12px; border-radius: var(--r-md); background: var(--surface-2); text-align: center; } .sum > span b { font-size: var(--fs-20); line-height: 26px; font-variant-numeric: tabular-nums; } .sum > span small { color: var(--text-muted); font-size: var(--fs-12); } .sum i { font-style: normal; color: var(--text-muted); font-size: var(--fs-16); } .sum .fit { display: inline-flex; align-items: center; gap: 6px; background: none; padding: 0; } .sum .fit .ui-icon { color: var(--good); }
+  .proof { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line-press); } .proof li { display: grid; grid-template-columns: 156px minmax(0, 1fr) auto; gap: 0 12px; padding: 5px 12px; font-size: var(--fs-13); color: var(--text-muted); } .proof li.is-it { color: var(--text); font-weight: var(--fw-medium); background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .proof span:last-child { font-variant-numeric: tabular-nums; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; } .settled { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 14px 20px; } .settled > .ui-icon { color: var(--good); flex: none; } .settled p { flex: 1 1 260px; margin: 0; } .settled span { color: var(--text-muted); }
+  .off { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; } .off .ui-field { flex: 0 1 240px; }
+  .foot { position: fixed; inset: auto 0 0; z-index: 2; background: var(--surface); border-top: 1px solid var(--line-press); } .foot > div { max-width: 920px; margin: 0 auto; padding: 12px 32px; display: flex; align-items: center; gap: 16px; } .foot p { flex: 1; margin: 0; }
+  @media (max-width: 640px) { .case > header, .cause, .settled { padding-inline: 16px; } .proof li { grid-template-columns: minmax(0, 1fr) auto; } .proof li span:first-child { grid-column: 1 / -1; font-weight: var(--fw-regular); font-size: var(--fs-12); } .acts .ui-btn, .off > * { flex: 1 1 auto !important; } .sum { gap: 8px; } .sum > span { flex: 1; min-width: 60px; padding: 6px; } .sum .fit { flex: 1 1 100%; justify-content: flex-start; } .foot > div { padding: 12px 16px; flex-wrap: wrap; gap: 8px; } .foot p, .foot .ui-btn { flex: 1 1 100%; } .prod { flex-wrap: wrap; } .prod .n { flex-basis: 100%; padding-left: 52px; display: flex; justify-content: space-between; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#counts">Stocktakes</a></li></ol></nav><div class="ui-pagehead__title"><h1>Where the differences come from</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-stack" id="list"></div>
+</main>
+<div class="foot" id="foot" data-ui-foot><div><p id="tally" aria-live="polite"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Update stock</button></div></div>
+<script>
+  // Pinecone Outdoor Toys: a warehouse and two shops, on Monday 28 December 2026. The same products in every option.
+  const PLACES = [['wh', 'Warehouse'], ['city', 'City shop'], ['harb', 'Harbour shop']], placeName = Object.fromEntries(PLACES);
+  const SUPPLIERS = { lark: { name: 'Larkfield Toys', days: 6, min: 300, mail: 'orders@larkfield.example' }, bright: { name: 'Brightwater Sports', days: 10, min: 1200, mail: 'trade@brightwater.example' }, oak: { name: 'Oakhand Woodcraft', days: 21, min: 500, mail: 'hello@oakhand.example' } };
+  // code: name, version, barcode, shelf, drawing, tone, cost, units in a box, supplier, sold in a week, low from, then [in stock, promised, set aside, on the way] per place
+  const P = Object.fromEntries([
+    ['SKP', 'Skipping rope', '2.4 m', '9350021004017', '2A', 'rope', 'red', 4.2, 12, 'lark', 14, 24, [10, 2, 0, 0], [6, 0, 0, 0], [4, 0, 0, 0]],
+    ['RSW', 'Rope swing', 'Natural', '9350021004024', '2B', 'swing', 'wood', 21, 4, 'oak', 3, 8, [20, 6, 0, 0], [0, 0, 0, 0], [3, 0, 0, 0]],
+    ['KTB', 'Box kite', 'Red', '9350021004031', '2C', 'boxkite', 'red', 14, 10, 'lark', 6, 12, [9, 3, 0, 40], [4, 0, 0, 0], [2, 0, 1, 0]],
+    ['KTD', 'Delta kite', 'Rainbow', '9350021004048', '2C', 'kite', 'blue', 11, 10, 'lark', 4, 8, [16, 1, 0, 20], [5, 0, 0, 0], [3, 0, 0, 0]],
+    ['FRB', 'Foam frisbee', 'Orange', '9350021004055', '3A', 'frisbee', 'sun', 3.1, 24, 'bright', 9, 24, [64, 4, 0, 0], [18, 0, 0, 0], [11, 0, 0, 0]],
+    ['FTB', 'Football', 'Size 5', '9350021004062', '3A', 'ball', 'plain', 13.5, 10, 'bright', 7, 14, [8, 2, 1, 0], [3, 0, 0, 0], [2, 1, 0, 0]],
+    ['BAD', 'Badminton set', '4 players', '9350021004079', '3B', 'racket', 'leaf', 19, 6, 'bright', 2, 4, [9, 0, 0, 0], [2, 0, 0, 0], [1, 0, 0, 0]],
+    ['SKT', 'Garden skittles', 'Set of 9', '9350021004086', '1A', 'skittles', 'wood', 17, 6, 'oak', 3, 6, [12, 1, 0, 0], [14, 3, 0, 0], [2, 0, 0, 0]],
+    ['BUB', 'Bubble refill', '1 litre', '9350021004093', '2D', 'bottle', 'blue', 2.6, 12, 'lark', 11, 24, [31, 0, 0, 24], [9, 0, 0, 0], [0, 0, 0, 0]],
+    ['CHK', 'Pavement chalk', '20 sticks', '9350021004109', '2D', 'chalk', 'sun', 2.2, 24, 'lark', 8, 24, [26, 3, 0, 48], [0, 0, 0, 0], [5, 0, 0, 0]],
+    ['SCR', 'Scooter', 'Red', '9350021004116', '4A', 'scooter', 'red', 58, 2, 'bright', 2, 4, [7, 1, 0, 0], [1, 0, 0, 0], [1, 0, 0, 0]],
+    ['SCB', 'Scooter', 'Blue', '9350021004123', '4A', 'scooter', 'blue', 58, 2, 'bright', 2, 4, [11, 0, 0, 0], [2, 0, 0, 0], [0, 0, 0, 0]],
+    ['HPS', 'Hula hoop', '70 cm', '9350021004130', '1B', 'hoop', 'sun', 3.8, 20, 'lark', 5, 15, [22, 0, 0, 0], [8, 1, 0, 0], [6, 0, 0, 0]],
+    ['HPL', 'Hula hoop', '90 cm', '9350021004147', '1B', 'hoop', 'blue', 4.4, 20, 'lark', 4, 12, [19, 2, 0, 20], [7, 0, 0, 0], [4, 0, 0, 0]],
+    ['BKT', 'Bucket and spade', 'Yellow', '9350021004154', '2A', 'bucket', 'sun', 3.4, 12, 'lark', 13, 24, [14, 6, 0, 0], [0, 0, 0, 0], [3, 0, 0, 0]],
+    ['GLV', 'Gardening gloves', 'Ages 4 to 6', '9350021004161', '2D', 'glove', 'leaf', 3, 12, 'lark', 2, 6, [18, 0, 0, 12], [4, 0, 0, 0], [4, 0, 0, 0]],
+    ['WTR', 'Water blaster', '800 ml', '9350021004178', '3B', 'blaster', 'leaf', 7.2, 12, 'bright', 10, 12, [15, 3, 0, 24], [-2, 0, 0, 0], [6, 0, 0, 0]],
+    ['CRK', 'Cricket set', 'Junior', '9350021004185', '3B', 'bat', 'wood', 23, 4, 'bright', 3, 6, [10, 1, 1, 0], [3, 0, 0, 0], [4, 0, 0, 0]],
+    ['TNT', 'Play tent', 'Forest', '9350021004192', '4B', 'tent', 'leaf', 41, 2, 'oak', 1, 2, [0, 0, 0, 0], [1, 0, 0, 0], [0, 0, 0, 0]],
+    ['BEM', 'Balance beam and stepping stones', 'Set for nurseries and schools', '9350021004208', '4B', 'beam', 'wood', 128, 1, 'oak', .5, 1, [2, 2, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+    ['TRM', 'Trampoline', '3 m', '9350021004215', '4C', 'tramp', 'blue', 170, 1, 'bright', .5, 1, [4, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+  ].map(([id, name, ver, code, shelf, art, tone, cost, pack, sup, week, low, wh, city, harb]) => [id, { id, name, ver, code, shelf, art, tone, cost, pack, sup, week, low, at: { wh, city, harb } }]));
+  const DRAW = {
+    rope: '<path d="M11 14C4 34 20 42 24 30s14-10 14 2" fill="none" stroke-width="2.4"/><rect x="8" y="5" width="6" height="12" rx="3" transform="rotate(12 11 11)"/><rect x="35" y="30" width="6" height="12" rx="3" transform="rotate(-8 38 36)"/>',
+    swing: '<path d="M15 5l-3 28M33 5l3 28M9 5h30" fill="none"/><rect x="7" y="32" width="34" height="6" rx="2"/>',
+    boxkite: '<path d="M14 6l14 3v11l-14-3zM28 9l8-4v11l-8 4zM14 27l14 3v11l-14-3zM28 30l8-4v11l-8 4z"/><path d="M14 17v10M28 20v10M36 16v10" fill="none"/>',
+    kite: '<path d="M24 6L5 28l19-6 19 6z"/><path d="M24 6v16M24 22c0 8 6 6 5 12s-5 4-4 9" fill="none"/>',
+    frisbee: '<ellipse cx="24" cy="24" rx="19" ry="11"/><ellipse cx="24" cy="22" rx="11" ry="5.5" fill="none"/>',
+    ball: '<circle cx="24" cy="24" r="17"/><path d="M24 16l7 5-3 8h-8l-3-8z" fill="currentColor"/><path d="M24 16V7M31 21l9-3M28 29l5 9M20 29l-5 9M17 21l-9-3" fill="none"/>',
+    racket: '<ellipse cx="18" cy="16" rx="10" ry="11"/><path d="M12 9l12 14M9 16h18M18 5v22M24 25l13 17" fill="none"/><path d="M35 9l7 5-6 6z"/>',
+    skittles: '<path d="M14 8a4 4 0 0 1 4 4c0 4 4 9 4 18 0 6-1 10-2 10H8c-1 0-2-4-2-10 0-9 4-14 4-18a4 4 0 0 1 4-4zM11 17h6"/><circle cx="34" cy="32" r="8"/>',
+    bottle: '<path d="M18 6h8v7h-8zM15 13h14a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4z"/><path d="M11 23h22M11 33h22" fill="none"/><circle cx="39" cy="10" r="3"/>',
+    chalk: '<path d="M10 20V9h6v11M18 20V6h6v14M26 20V9h6v11M34 20V12h5v8"/><path d="M7 20h34v20H7z"/>',
+    scooter: '<path d="M28 7h9M32 7l5 27M12 34h18l6-8" fill="none" stroke-width="2.4"/><circle cx="11" cy="37" r="4.5"/><circle cx="38" cy="37" r="4.5"/>',
+    hoop: '<path fill-rule="evenodd" d="M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36zm0 5a13 13 0 1 1 0 26 13 13 0 0 1 0-26z"/>',
+    bucket: '<path d="M8 19h22l-3 21H11z"/><path d="M8 19a11 11 0 0 1 22 0M39 6v20" fill="none"/><path d="M35 26h8v9a4 4 0 0 1-8 0z"/>',
+    glove: '<path d="M14 42V29l-6-8c-2-3 2-6 4-3l4 4V9a3 3 0 0 1 6 0v9-11a3 3 0 0 1 6 0v11-8a3 3 0 0 1 6 0v18c0 6-3 8-3 14z"/><path d="M14 36h17" fill="none"/>',
+    blaster: '<path d="M4 18h9v-3h22v3h5v8H28l-2 13h-9l2-13H13v-2H4z"/><rect x="17" y="7" width="15" height="8" rx="3"/>',
+    bat: '<path d="M31 5l5 3-6 10-5-3zM24 14l8 5-13 22c-2 3-10-2-8-5z"/><circle cx="37" cy="36" r="5"/>',
+    tent: '<path d="M24 7L5 39h38z"/><path d="M24 17l-7 22h14z" fill="currentColor"/>',
+    beam: '<path d="M4 20h40v5H4zM8 25h5v8H8zM35 25h5v8h-5z"/><ellipse cx="14" cy="39" rx="7" ry="3"/><ellipse cx="33" cy="39" rx="7" ry="3"/>',
+    tramp: '<ellipse cx="24" cy="20" rx="20" ry="8"/><path d="M4 20v4c0 4 9 8 20 8s20-4 20-8v-4M10 29v11M38 29v11M24 32v9" fill="none"/>' };
+  const esc = ui.escape, by = (id) => document.getElementById(id), TODAY = ui.date.today();
+  const pic = (id) => `<svg class="pic pic--${P[id].tone}" viewBox="0 0 48 48" aria-hidden="true">${DRAW[P[id].art]}</svg>`;
+  const full = (id) => `${P[id].name}, ${P[id].ver}`;
+  const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${Math.abs(n) === 1 ? one : many}`;
+  const num = (n) => String(n).replace('-', '−'), plus = (n) => n > 0 ? `+${n}` : num(n);
+  const dayOf = (n, long) => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : (([d]) => `${ui.date.DAYS[d.getDay()].slice(0, long ? 9 : 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, long ? 9 : 3)}`)([ui.date.addDays(TODAY, n)]);
+  // One count at one place: for sale = in stock - promised - set aside
+  const forSale = ([hand, promised, aside]) => hand - promised - aside;
+  // A cause changes what is expected by `by`. It is only ever suggested: a person decides
+  const CASES = [
+    { ids: ['RSW'], counted: { RSW: 14 }, causes: [
+      { by: { RSW: -6 }, label: 'packed', t: 'Order #5127 for 6 was packed but never marked as sent', p: 'It left with the courier on Thursday. The tracking number says delivered.', proof: [['Wed 23 Dec, 4:10 pm', 'Order #5127 paid, Little Oaks Nursery', '6'], ['Thu 24 Dec, 9:32 am', 'Order #5127 packed by Malik', '6', 1], ['Sat 26 Dec', '5 sales, all marked as sent', '−6']], act: 'Mark #5127 as sent', done: 'Order #5127 marked as sent, 6 taken off' },
+      { by: { RSW: -2 }, label: 'moved', t: '2 were moved to Harbour shop while the count was running', p: 'This explains only 2 of the 6.', proof: [['Today, 9:05 am', 'Moved to Harbour shop by Malik', '−2', 1], ['Today, 9:20 am', 'Shelf 2B counted by Imogen', '14']], act: 'Count the move first', done: 'Move of 2 put before the count' }] },
+    { ids: ['SCR', 'SCB'], counted: { SCR: 9, SCB: 9 }, causes: [
+      { by: { SCR: 2, SCB: -2 }, label: 'mixed up', t: 'Two blue scooters probably went out as red ones', p: 'One is 2 over and the other 2 short. These orders were packed without scanning.', proof: [['Fri 18 Dec, 2:05 pm', 'Order #5086, 1 × Scooter, Red, not scanned', '−1', 1], ['Mon 21 Dec, 10:44 am', 'Order #5101, 1 × Scooter, Red, not scanned', '−1', 1]], act: 'Swap 2 in the records', done: '2 swapped between red and blue. Ask customers #5086 and #5101 which colour came' }] },
+    { ids: ['FRB'], counted: { FRB: 40 }, causes: [
+      { by: { FRB: -24 }, label: 'entered twice', t: 'The delivery of 24 on Monday 14 December was entered twice', p: 'Same order, same number, 28 minutes apart.', proof: [['Mon 14 Dec, 9:12 am', 'Delivery PO-1171, entered by Malik', '+24'], ['Mon 14 Dec, 9:40 am', 'Delivery PO-1171, entered by Imogen', '+24', 1]], act: 'Take the second one off', done: 'Second entry of PO-1171 taken off' }] },
+    { ids: ['GLV'], counted: { GLV: 30 }, causes: [
+      { by: { GLV: 12 }, label: 'arrived', t: 'The 12 from PO-1182 are on the shelf but not received yet', p: 'The delivery came this morning and is still open.', proof: [['Tue 22 Dec', 'Ordered from Larkfield Toys, PO-1182', '12'], ['Today, 8:50 am', 'Delivery arrived, not put into stock', '12', 1]], act: 'Receive these 12', done: '12 received from PO-1182' }] },
+    { ids: ['BKT'], counted: { BKT: 11 }, causes: [] } ];
+  let K; const left = (c) => c.ids.map((id) => [id, c.counted[id] - c.exp[id]]), even = (c) => left(c).every(([, n]) => !n), done = (c) => even(c) || c.off;
+  const lost = () => K.filter((c) => c.off).reduce((t, c) => t + left(c).reduce((s, [id, n]) => s + n * P[id].cost, 0), 0);
+  function card(c, i) {
+    if (done(c)) return `<section class="case settled" data-case="${i}">${ui.icon('check-circle')}<p><b>${c.ids.map(full).join(' and ')}</b><br><span>${c.said.join('. ')}.</span></p><button class="ui-btn ui-btn--ghost ui-btn--sm" data-undo="${i}">Undo</button></section>`;
+    const s = c.causes[c.at], l = left(c), d = l[0][1];
+    const head = `<header><div class="prods">${l.map(([id, n]) => `<div class="prod">${pic(id)}<span class="ui-two ui-two--wrap"><span><b>${P[id].name}</b></span><small>${P[id].ver}, shelf ${P[id].shelf}</small></span><span class="n"><span>Expected ${c.exp[id]}, counted ${c.counted[id]}</span> <b>${plus(n)}</b></span></div>`).join('')}</div></header>`;
+    if (!s) return `<section class="case" data-case="${i}">${head}<div class="cause"><div><h3>${c.said.length ? `${Math.abs(d)} still unexplained` : c.at ? 'Nothing else in the history fits' : 'Nothing in the history fits'}</h3><p>${c.recount ? 'Counted twice now, so the count is probably right.' : `Shelf ${P[l[0][0]].shelf} is quickly counted again. If it stays ${c.counted[c.ids[0]]}, say what you think.`}</p></div>
+      <form class="off" data-off="${i}"><div class="ui-field"><label class="ui-label" for="r${i}">Reason</label><span class="ui-select"><select id="r${i}"><option>Not known</option><option>Lost or stolen</option><option>Broken, not reported</option><option>Earlier count was wrong</option></select></span></div><button class="ui-btn">${d < 0 ? `Write off ${-d}` : `Add ${d}`}</button><button class="ui-btn ui-btn--ghost" type="button" data-recount="${i}">Count again</button>${c.at && c.causes.length && !c.said.length ? `<button class="ui-btn ui-btn--ghost" type="button" data-again="${i}">Back to the first idea</button>` : ''}</form></div></section>`;
+    const id = c.ids[0], by1 = s.by[id], rest = c.counted[id] - c.exp[id] - by1;
+    return `<section class="case" data-case="${i}">${head}<div class="cause"><div><h3>${s.t}</h3><p>${s.p}</p></div>
+      <div class="sum" role="img" aria-label="${c.exp[id]} ${by1 < 0 ? 'minus' : 'plus'} ${Math.abs(by1)} is ${c.exp[id] + by1}, counted ${c.counted[id]}"><span><b>${c.exp[id]}</b><small>expected${c.ids.length > 1 ? `, ${P[id].ver.toLowerCase()}` : ''}</small></span><i>${by1 < 0 ? '−' : '+'}</i><span><b>${Math.abs(by1)}</b><small>${s.label}</small></span><i>=</i><span><b>${c.exp[id] + by1}</b><small>${rest ? `not ${c.counted[id]}` : 'your count'}</small></span><span class="fit">${rest ? `${Math.abs(rest)} still ${rest < 0 ? 'missing' : 'over'}` : `${ui.icon('check-circle', 'sm')}Fits exactly`}</span></div>
+      <ul class="proof">${s.proof.map(([w, t, n, hit]) => `<li class="${hit ? 'is-it' : ''}"><span>${w}</span><span>${t}</span><span>${n}</span></li>`).join('')}</ul>
+      <div class="acts"><button class="ui-btn" data-yes="${i}">${s.act}</button><button class="ui-btn ui-btn--ghost" data-no="${i}">Not this</button></div></div></section>`;
+  }
+  function tell() {
+    const open = K.filter((c) => !done(c)).length, w = lost(); by('save').disabled = !!open; by('tally').innerHTML = open ? `<b>${K.length - open} of ${K.length}</b> settled` : `<b>All settled.</b> ${w ? `${ui.money(Math.abs(w))} written off without a cause` : 'Nothing written off'}`;
+    by('lead').textContent = `Warehouse, counted today. ${K.length} differences, ${CASES.filter((c) => c.causes.length).length} with a likely cause`;
+  }
+  function draw() { by('list').innerHTML = K.map(card).join(''); tell(); }
+  // Only the card that was answered is drawn again; the others stay where they are
+  function redraw(i, focus = 'button') { const el = by('list').querySelector(`[data-case="${i}"]`); el.outerHTML = card(K[i], i); tell(); by('list').querySelector(`[data-case="${i}"] ${focus}`)?.focus({ preventScroll: true }); }
+  const say1 = (c) => { c.log.push(JSON.stringify([c.exp, c.at, c.said, c.off, c.counted])); };
+  function yes(i) { const c = K[i], s = c.causes[c.at]; say1(c); Object.entries(s.by).forEach(([id, n]) => { c.exp[id] += n; }); c.said.push(s.done); if (!even(c)) c.at = 99; }
+  const counts = document.createElement('dialog'); counts.className = 'ui-dialog ui-dialog--sheet ui-dialog--sm'; counts.id = 'rec'; counts.setAttribute('aria-labelledby', 'rect'); let rec;
+  counts.innerHTML = '<button class="ui-sheet__grip" type="button"></button><form id="recf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rect"></h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="rn">Counted now</label><input class="ui-input ui-input--num" id="rn" inputmode="numeric" autocomplete="off" autofocus><p class="ui-help" id="rh"></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Use this count</button></div></form>'; document.body.append(counts);
+  by('recf').addEventListener('submit', (e) => { e.preventDefault(); const v = by('rn').value.trim(); if (!/^\d+$/.test(v)) { by('rn').setAttribute('aria-invalid', 'true'); by('rh').textContent = 'Enter a whole number, 0 or more.'; return; } const c = K[rec]; ui.close('rec'); say1(c); c.recount = true; c.counted[c.ids[0]] = Number(v); if (even(c)) c.said.push(`Counted again: ${v}, as expected`); redraw(rec); });
+  document.addEventListener('submit', (e) => { const f = e.target.dataset.off; if (f === undefined) return; e.preventDefault(); const c = K[f], n = left(c)[0][1], r = by(`r${f}`).value; say1(c); c.off = r; c.said.push(`${Math.abs(n)} ${n < 0 ? 'written off' : 'added'}, reason: ${r.toLowerCase()}`); redraw(Number(f)); });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('a[href="#counts"]')) { e.preventDefault(); ui.toast('The list of stocktakes opens here'); return; }
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.yes) { yes(d.yes); redraw(Number(d.yes)); ui.say(K[d.yes].said.at(-1)); } else if (d.no) { const c = K[d.no]; say1(c); c.at++; redraw(Number(d.no)); } else if (d.again) { K[d.again].at = 0; redraw(Number(d.again)); }
+    else if (d.undo) { const c = K[d.undo]; [c.exp, c.at, c.said, c.off, c.counted] = JSON.parse(c.log.pop()); redraw(Number(d.undo)); } else if (d.recount) { rec = Number(d.recount); const c = K[rec]; by('rect').textContent = full(c.ids[0]); by('rn').value = ''; by('rn').removeAttribute('aria-invalid'); by('rh').textContent = `Shelf ${P[c.ids[0]].shelf}, and anywhere else it might stand.`; ui.open('rec'); }
+    else if (b.id === 'save') { by('foot').hidden = true; const w = lost(), n = K.filter((c) => !c.off).length; by('lead').textContent = 'Warehouse, counted today'; by('list').innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h3>Stock is right again</h3><p>${n} of ${K.length} differences were put right where they began${w ? `, and ${ui.money(Math.abs(w))} was written off` : ''}.</p><div class="ui-empty__actions"><button class="ui-btn" id="stock">Back to stock</button></div></div>`; ui.enhance(by('list')); scrollTo(0, 0); } else if (b.id === 'stock') ui.toast('The stock list opens here');
+  });
+  function begin() {
+    const s = ui.state; K = CASES.map((c) => ({ ...c, counted: { ...c.counted }, exp: Object.fromEntries(c.ids.map((id) => [id, P[id].at.wh[0]])), at: 0, said: [], off: null, log: [] })); by('foot').hidden = false;
+    if (s === 'other-cause') K[0].at = 1; if (s === 'half-explained') { K[0].at = 1; yes(0); } if (s === 'settled') { [0, 1, 2, 3].forEach(yes); say1(K[4]); K[4].off = 'Not known'; K[4].said.push('3 written off, reason: not known'); }
+    draw(); if (s === 'finished') { [0, 1, 2, 3].forEach(yes); K[4].off = 'Not known'; draw(); by('save').click(); }
+  }
+  begin(); document.addEventListener('ui:state', begin);
+</script>
+</body>
+</html>

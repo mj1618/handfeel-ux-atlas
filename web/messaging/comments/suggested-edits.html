@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggested edits: accept or decline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every comments option ---- */
+  body { margin: 0; background: var(--surface); }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .grow { flex: 1; min-width: 0; }
+  .linky { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .linky:hover { text-decoration: underline; }
+  .cm { grid-template-columns: 28px minmax(0, 1fr); gap: 2px 10px; padding: 8px 0; border-radius: var(--r-md); } .cm > .ui-avatar { width: 28px; height: 28px; font-size: 11px; }
+  .cm .ui-comment__head { flex-wrap: wrap; gap: 0 8px; min-height: 28px; padding-right: 32px; align-items: center; position: relative; } .cm .ui-comment__head > b { overflow-wrap: anywhere; } .cm .ui-comment__head > time, .cm .ui-comment__head > small { font-size: var(--fs-13); color: var(--text-muted); }
+  .cm__more { position: absolute; right: -4px; top: 0; } .cm__more.ui-btn { --_h: 28px; color: var(--text-muted); }
+  .cm .ui-comment__body { margin: 0; line-height: 21px; overflow-wrap: anywhere; white-space: pre-line; text-wrap: pretty; } .cm .ui-mention { white-space: normal; }
+  .cm.is-gone .ui-comment__body { color: var(--text-muted); font-style: italic; } .cm.is-lit { animation: lit 1.8s var(--ease-out); } @keyframes lit { 0%, 60% { background: var(--wash-accent); } }
+  .cm > .wr { grid-column: 2; }
+  .cm__bad { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; grid-column: 2; font-size: var(--fs-13); color: var(--bad); } .cm__bad > span { display: inline-flex; align-items: center; gap: 6px; font-weight: var(--fw-medium); }
+  .fold { margin-left: 38px; }
+  /* the box to write in: grows, names people, says who cannot see it */
+  .wr { min-width: 0; } .wr__box { border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); } .wr__box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .wr textarea { display: block; box-sizing: border-box; width: 100%; min-height: 40px; max-height: 200px; padding: 9px 12px; border: 0; outline: 0; background: none; resize: none; color: var(--text); font: inherit; line-height: 21px; field-sizing: content; } .wr textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .wr__warn { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin: 6px 0 0; font-size: var(--fs-13); } .wr__warn > span { display: inline-flex; align-items: center; gap: 6px; } .wr__warn .ui-icon { color: var(--warn); } .wr__warn[hidden] { display: none; }
+  .wr__foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; } .wr__foot > small { margin-right: auto; color: var(--text-muted); font-size: var(--fs-12); } .wr.is-idle .wr__foot { display: none; }
+  .who { width: 288px; max-width: calc(100vw - 16px); max-height: 264px; }
+  @media (pointer: coarse), (max-width: 640px) { .linky { min-height: 44px; } .wr textarea { font-size: 16px; min-height: 44px; } .wr__foot > small { display: none; } .cm__more.ui-btn { --_h: 44px; top: -8px; right: -12px; } .cm .ui-comment__head { padding-right: 36px; } }
+  @media (prefers-reduced-motion: reduce) { .cm.is-lit { animation: none; background: var(--wash-accent); } }
+  /* ---- this option ---- */
+  .sheet { max-width: 988px; margin: 0 auto; padding: 0 var(--sp-6) 72px; }
+  .bar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; min-height: 56px; margin-bottom: 20px; padding: 8px 0; box-sizing: border-box; border-bottom: 1px solid var(--line); background: var(--surface); } .bar h2 { flex: 1; margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); white-space: nowrap; }
+  .blk { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 0 56px; align-items: start; } .blk + .blk { margin-top: 4px; } .blk.is-h { margin-top: 22px; }
+  .txt { position: relative; min-width: 0; font-size: 17px; line-height: 28px; } .txt h1 { margin: 0 0 10px; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .txt h2 { margin: 0; font-size: 18px; line-height: 26px; font-weight: var(--fw-strong); } .txt p { margin: 0 -10px; padding: 4px 10px; border-radius: var(--r-md); text-wrap: pretty; overflow-wrap: anywhere; } .can p { cursor: text; } .can:hover p { background: var(--wash-1); }
+  .pen.ui-btn { position: absolute; right: -44px; top: 2px; --_h: 32px; opacity: 0; color: var(--text-muted); } .can:hover .pen, .pen:focus-visible { opacity: 1; }
+  ins { padding: 1px 1px; border-radius: 2px; background: var(--wash-accent); color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; } del { margin-right: 4px; color: var(--text-muted); text-decoration: line-through; } .is-off :is(ins, del) { background: none; }
+  .edit { margin: 0 -10px; } .edit textarea { display: block; box-sizing: border-box; width: 100%; padding: 3px 9px; border: 1px solid var(--accent); border-radius: var(--r-md); outline: 1px solid var(--accent); background: var(--surface); color: var(--text); font: inherit; field-sizing: content; resize: none; } .edit__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 12px; font-size: var(--fs-14); line-height: 20px; } .edit__foot .ui-input { flex: 1 1 200px; min-width: 0; }
+  .card { box-sizing: border-box; min-width: 0; margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .card__who { display: flex; align-items: center; flex-wrap: wrap; gap: 0 8px; } .card__who b { font-weight: var(--fw-strong); } .card__who time { color: var(--text-muted); font-size: var(--fs-13); }
+  .card__what { margin: 6px 0 0; line-height: 21px; overflow-wrap: anywhere; } .card__what b { font-weight: var(--fw-medium); } .card__what .ui-icon { display: inline-block; margin: 0 6px; vertical-align: -3px; color: var(--text-muted); } .card__why { margin: 4px 0 0; color: var(--text-muted); line-height: 20px; } .card__foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .card__foot .linky { margin-left: auto; } .card__note { margin: 10px 0 0; padding: 8px 10px; border-radius: var(--r-md); background: color-mix(in oklab, var(--warn) 9%, var(--surface)); font-size: var(--fs-13); line-height: 19px; }
+  .card.is-done { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding: 7px 14px; border-color: transparent; background: var(--bg); font-size: var(--fs-13); } .card.is-done > span { display: inline-flex; align-items: center; gap: 8px; flex: 1; min-width: 0; } .card.is-done > span .ui-icon { color: var(--text-muted); } .card.is-done.is-yes > span .ui-icon { color: var(--good); } .card.is-done .wr { flex: 1 1 100%; padding: 6px 0 8px; }
+  .card { scroll-margin: 116px 0 24px; } .card.is-lit { animation: lit 1.8s var(--ease-out); } .tip { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; }
+  @media (max-width: 940px) { .sheet { max-width: 640px; } .blk { grid-template-columns: minmax(0, 1fr); } .card { margin: 6px 0 14px; } .pen.ui-btn { position: static; float: right; margin: -2px -10px 0 4px; --_h: 40px; opacity: 1; } }
+  @media (max-width: 640px) { .sheet { padding: 0 16px 48px; } .card__foot > .ui-btn { flex: 1; } .card__foot .linky { margin: 0 0 0 4px; } .bar .ui-segment { order: 3; flex: 1 1 100%; } .bar .ui-segment > button { flex: 1; } .edit__foot > .ui-btn { flex: 1; } .edit__foot .ui-input { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="sheet" id="sheet">
+  <header class="bar"><h2 id="count"></h2><span class="ui-segment" id="show" role="group" aria-label="Show"><button type="button" aria-pressed="true" data-value="changes">Changes</button><button type="button" aria-pressed="false" data-value="final">Final text</button></span><button class="ui-btn ui-btn--sm" type="button" id="all">Accept all</button></header>
+  <article id="doc"></article>
+</main>
+<script>
+/* ---- Fairlane Furniture, Monday 28 December 2026, 2:45 pm. The new year sale page goes live on Friday. You are Imogen Kerr. The same page and people in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const started = Date.now(), now = () => new Date(new Date(2026, 11, 28, 14, 45).getTime() + Date.now() - started);
+const at = (d, h, m = 0) => new Date(2026, 11, d, h, m);
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const clock = (d) => `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'am' : 'pm'}`;
+const dayText = (d) => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+const when = (d) => (d.toDateString() === now().toDateString() ? (now() - d < 60000 ? 'Just now' : clock(d)) : dayText(d));
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const PEOPLE = {
+  me: ['Imogen Kerr', 'Marketing', 1], priya: ['Priya Raghunathan', 'Sales', 5], malik: ['Malik Osei', 'Warehouse', 2], yuki: ['Yuki Tanabe', 'Accounts', 6],
+  lena: ['Lena Fischer', 'Designer, guest', 4], tom: ['Tom Halvorsen', 'Driver', 3], dele: ['Dele Ogunbanjo-Whitfield', 'Operations', 3],
+};
+const NO_ACCESS = new Set(['tom', 'dele']); // they cannot open this page yet
+const full = (id) => PEOPLE[id][0], first = (id) => full(id).split(' ')[0], who = (id) => (id === 'me' ? 'You' : first(id));
+const face = (id, size = '') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${full(id).split(/[ -]/).map((w) => w[0]).slice(0, 2).join('')}</span>`;
+const NAMED = new RegExp(`@(${Object.values(PEOPLE).map((p) => p[0]).join('|')})`, 'g');
+const rich = (text) => esc(text).replace(NAMED, (m) => `<span class="ui-mention">${m}</span>`);
+const named = (text) => [...text.matchAll(NAMED)].map((m) => Object.keys(PEOPLE).find((id) => full(id) === m[1]));
+let serial = 100; const newId = () => `n${++serial}`;
+const light = (node) => { if (!node) return; node.classList.remove('is-lit'); void node.offsetWidth; node.classList.add('is-lit'); setTimeout(() => node.classList.remove('is-lit'), 1900); };
+
+/* The box to write in. The text box is never drawn again, so undo and the cursor stay right. */
+const DRAFTS = new Map();
+function writer({ label, placeholder = '', send = 'Comment', value = '', draft = '', idle = false, extra = null, onSend, onCancel, onType }) {
+  const id = newId(), form = el(`<form class="wr ${idle ? 'is-idle' : ''}" data-ui-foot><label class="ui-sr" for="${id}">${esc(label)}</label><div class="wr__box"><textarea id="${id}" rows="1" placeholder="${esc(placeholder)}" aria-haspopup="listbox"></textarea></div><p class="wr__warn" role="status" hidden></p><div class="wr__foot"><small>${ui.keyText('mod+enter')} to send</small>${onCancel || idle ? '<button type="button" class="ui-btn ui-btn--sm" data-cancel>Cancel</button>' : ''}<button class="ui-btn ui-btn--primary ui-btn--sm" disabled>${esc(send)}</button></div></form>`);
+  const input = $('textarea', form), warn = $('.wr__warn', form), go = $('.wr__foot .ui-btn--primary', form), list = el(`<div class="ui-listbox who" role="listbox" aria-label="People" popover="manual"></div>`);
+  if (extra) $('.wr__foot', form).before(extra);
+  form.append(list); form.input = input; let refused = false;
+  const typed = () => { const m = /(?:^|\s)@([\p{L}]{0,20})$/u.exec(input.value.slice(0, input.selectionStart)); return m ? m[1].toLowerCase() : null; };
+  const nav = ui.listbox(input, list, { pick(o) { const to = input.selectionStart, from = input.value.slice(0, to).lastIndexOf('@'); input.setRangeText(`@${full(o.dataset.id)} `, from, to, 'end'); ui.hide(list); input.focus(); input.dispatchEvent(new Event('input', { bubbles: true })); } });
+  const people = () => {
+    const q = typed(); if (q === null) refused = false;
+    const hits = q === null || refused ? [] : Object.keys(PEOPLE).filter((p) => p !== 'me' && full(p).toLowerCase().split(/[ -]/).some((w) => w.startsWith(q)));
+    if (!hits.length) return ui.hide(list);
+    list.innerHTML = hits.map((p) => `<div class="ui-option" role="option" data-id="${p}">${face(p, 'ui-avatar--sm')}<span class="ui-two"><span>${esc(full(p))}</span><small>${esc(PEOPLE[p][1])}${NO_ACCESS.has(p) ? ', cannot open this page' : ''}</small></span></div>`).join('');
+    ui.show(list, $('.wr__box', form), { manual: true }); ui.place(list, $('.wr__box', form)); nav.refresh();
+  };
+  const check = () => {
+    go.disabled = !input.value.trim(); if (draft) DRAFTS.set(draft, input.value);
+    const out = [...new Set(named(input.value).filter((p) => NO_ACCESS.has(p)))]; warn.hidden = !out.length;
+    if (out.length && warn.dataset.for !== out.join()) warn.innerHTML = `<span>${icon('alert', 'sm')}${out.map(first).join(' and ')} cannot open this page and will not be told.</span><button type="button" class="linky" data-let>Let ${out.length > 1 ? 'them' : first(out[0])} view and comment</button>`;
+    warn.dataset.for = out.join(); onType?.(input.value, form);
+  };
+  input.addEventListener('input', () => { form.classList.remove('is-idle'); check(); people(); }); input.addEventListener('focus', () => form.classList.remove('is-idle')); input.addEventListener('blur', () => ui.hide(list));
+  const stop = () => { if (idle) { input.value = ''; check(); form.classList.add('is-idle'); input.blur(); } onCancel?.(); };
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (list.matches(':popover-open')) { refused = true; ui.hide(list); } else stop(); }
+    else if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); form.requestSubmit(); }
+  });
+  form.addEventListener('click', (e) => {
+    if (e.target.closest('[data-cancel]')) stop();
+    if (e.target.closest('[data-let]')) { const out = named(input.value).filter((p) => NO_ACCESS.has(p)); out.forEach((p) => NO_ACCESS.delete(p)); check(); ui.toast(`${out.map(first).join(' and ')} can now view and comment`, { kind: 'good' }); input.focus(); }
+  });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const text = input.value.trim(); if (!text) return; DRAFTS.delete(draft); input.value = ''; ui.hide(list); check(); if (idle) form.classList.add('is-idle'); onSend(text, form); });
+  input.value = DRAFTS.get(draft) || value; if (input.value) check();
+  return form;
+}
+
+/* One comment with its answers */
+const itemHtml = (c, menu = true) => (c.gone
+  ? `<div class="ui-comment cm is-gone" data-item="${c.id}">${face(c.by)}<div class="ui-comment__head"><b>${esc(full(c.by))}</b><time>${when(c.at)}</time></div><p class="ui-comment__body">Comment deleted</p></div>`
+  : `<div class="ui-comment cm" data-item="${c.id}">${face(c.by)}<div class="ui-comment__head"><b>${esc(full(c.by))}</b>${c.by === 'lena' ? '<span class="ui-badge">Guest</span>' : ''}<time title="${dayText(c.at)}, ${clock(c.at)}">${when(c.at)}${c.edited ? ', edited' : ''}</time>${menu ? `<button class="ui-btn ui-btn--ghost ui-btn--icon cm__more" type="button" data-ui-menu="more" data-ui-align="end" aria-label="More for the comment by ${esc(full(c.by))}">${icon('more', 'sm')}</button>` : ''}</div><p class="ui-comment__body">${rich(c.text)}</p>${c.failed ? `<div class="cm__bad"><span>${icon('alert', 'sm')}Not sent</span><button class="linky" type="button" data-again>Try again</button><button class="linky" type="button" data-drop>Delete</button></div>` : ''}</div>`);
+document.body.append(el('<div class="ui-menu" id="more" popover aria-label="Comment"></div>'));
+document.addEventListener('click', (e) => { // fill the shared menu just before it opens
+  const b = e.target.closest?.('[data-ui-menu="more"]'); if (!b) return;
+  const id = b.closest('[data-item]').dataset.item, mine = findItem(id)?.by === 'me', menu = document.getElementById('more'); menu.dataset.item = id;
+  menu.innerHTML = `${mine && findItem(id).text ? `<button class="ui-menu__item" data-act="edit">${icon('edit')}<span>Edit</span></button>` : ''}<button class="ui-menu__item" data-act="link">${icon('link')}<span>Copy link</span></button>${mine ? `<div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-act="delete">${icon('trash')}<span>Delete</span></button>` : ''}`;
+}, true);
+let THREADS = []; const findThread = (id) => THREADS.find((t) => t.items.some((c) => c.id === id)), findItem = (id) => findThread(id)?.items.find((c) => c.id === id);
+document.getElementById('more').addEventListener('click', (e) => {
+  const act = e.target.closest('[data-act]')?.dataset.act; if (!act) return;
+  const id = e.currentTarget.dataset.item, t = findThread(id), c = findItem(id), box = $(`[data-item="${id}"]`);
+  if (act === 'link') ui.toast('Link copied');
+  if (act === 'edit') {
+    const p = $('.ui-comment__body', box), close = () => { w.remove(); p.hidden = false; $('.cm__more', box)?.focus(); };
+    const w = writer({ label: 'Edit your comment', send: 'Save', value: c.text, onCancel: close, onSend(text) { if (text !== c.text) { c.text = text; c.edited = true; } close(); changed(t, 'edit'); $(`[data-item="${id}"] .cm__more`)?.focus(); } });
+    p.hidden = true; p.after(w); w.input.focus({ preventScroll: true }); w.input.setSelectionRange(9e3, 9e3);
+  }
+  if (act === 'delete') {
+    const i = THREADS.indexOf(t), alone = t.items.length === 1; if (alone) THREADS.splice(i, 1); else if (t.items[0] === c) c.gone = true; else c.hide = true;
+    changed(t, 'delete'); ui.toast('Comment deleted', { action: 'Undo', ms: 10000, onAction() { if (alone) THREADS.splice(i, 0, t); c.gone = c.hide = false; changed(t, 'undo'); } });
+  }
+});
+const itemsHtml = (t) => {
+  const l = t.items.filter((c) => !c.hide), cut = l.length > 5 && !t.all;
+  return cut ? `${itemHtml(l[0])}<button class="linky fold" type="button" data-all>Show ${l.length - 3} more replies</button>${l.slice(-2).map((c) => itemHtml(c)).join('')}` : l.map((c) => itemHtml(c)).join('');
+};
+/* The text of the sale page. Comments remember their words by paragraph, start and end. */
+const DOC = [
+  { id: 'h', tag: 'h1', text: 'New year sale' },
+  { id: 'intro', tag: 'p', text: 'Start the year with a table that fits everyone. From Friday 1 January to Monday 18 January, our tables, chairs and shelves are up to 30% off.' },
+  { id: 'h-price', tag: 'h2', text: 'Prices and stock' },
+  { id: 'price', tag: 'p', text: 'You see the sale price on every product, no code needed. When something sells out you can still order it at that price, and we deliver it with the next batch, usually in 6 to 8 weeks.' },
+  { id: 'h-delivery', tag: 'h2', text: 'Delivery' },
+  { id: 'delivery', tag: 'p', text: 'Delivery is free for orders over $500. Small items leave our warehouse on the next working day. For furniture, our driver calls you to agree on a day.' },
+  { id: 'h-returns', tag: 'h2', text: 'Returns' },
+  { id: 'returns', tag: 'p', text: 'Sale items can go back within 30 days, like everything else we sell. We collect furniture from your door for $65.' },
+  { id: 'h-help', tag: 'h2', text: 'Questions' },
+  { id: 'help', tag: 'p', text: 'Call us from Monday to Friday between the hours of 9 am and 5 pm, or write to hello@fairlane.example.' },
+];
+
+const GUEST = ui.state === 'suggest-only', doc = document.getElementById('doc'), base = (id) => DOC.find((b) => b.id === id);
+const swap = (id, a, b) => base(id).text.replace(a, b);
+/* One open suggestion per paragraph: from = the text it was written for, to = the text it would become */
+let ALL = [
+  { id: 's1', block: 'intro', by: 'priya', at: at(23, 10, 5), to: swap('intro', 'Monday 18', 'Sunday 17'), why: 'That is the date in the price list.' },
+  { id: 's2', block: 'delivery', by: 'malik', at: at(28, 9, 12), to: swap('delivery', 'free for orders', 'free on the mainland for orders'), why: 'The ferry to Tasmania costs us $180 per trip.' },
+  { id: 's3', block: 'returns', by: 'yuki', at: at(28, 13, 26), to: swap('returns', '$65', '$80') },
+  { id: 's4', block: 'help', by: 'lena', at: at(28, 13, 58), to: 'Call us on weekdays from 9 am to 5 pm, or write to hello@fairlane.example.', why: 'Shorter, and it says the same.' },
+].map((s) => ({ ...s, from: base(s.block).text }));
+if (ui.state === 'none') ALL = [];
+if (GUEST) { ALL = ALL.slice(0, 3); ALL.push({ id: 's4', block: 'help', by: 'me', at: at(28, 14, 20), from: base('help').text, to: swap('help', 'from Monday to Friday between the hours of 9 am and 5 pm', 'on weekdays from 9 am to 5 pm') }); }
+if (ui.state === 'out-of-date') base('returns').text = 'Sale items can go back within 30 days, like everything else we sell. Our driver collects furniture from your door, from $65 a trip.';
+let view = ui.state === 'final' ? 'final' : 'changes'; const nodes = new Map(); let editing = null;
+
+/* Word by word: what stays, what goes, what comes. Changes with only a space between them count as one. */
+function diff(a, b) {
+  const cut = (s) => s.match(/\s+|[^\s.,?!]+(?:\.[^\s.,?!]+)*|[.,?!]/g) ?? [], x = cut(a), y = cut(b), L = Array.from({ length: x.length + 1 }, () => new Uint16Array(y.length + 1));
+  for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--) L[i][j] = x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = []; const add = (del, ins, same) => { const p = out.at(-1); if (same !== undefined) p?.same !== undefined ? p.same += same : out.push({ same }); else if (p && p.same === undefined) { p.del += del; p.ins += ins; } else out.push({ del, ins }); };
+  let i = 0, j = 0; while (i < x.length || j < y.length) { if (i < x.length && j < y.length && x[i] === y[j]) { add('', '', x[i]); i++; j++; } else if (j >= y.length || (i < x.length && L[i + 1][j] >= L[i][j + 1])) add(x[i++], ''); else add('', y[j++]); }
+  for (let k = 1; k < out.length - 1; k++) if (out[k].same !== undefined && !out[k].same.trim() && out[k - 1].same === undefined && out[k + 1].same === undefined) { const g = out[k].same, n = { del: out[k - 1].del + g + out[k + 1].del, ins: out[k - 1].ins + g + out[k + 1].ins }; out.splice(k - 1, 3, n); k--; }
+  return out;
+}
+const shownText = (s) => diff(s.from, s.to).map((h) => (h.same !== undefined ? esc(h.same) : `${h.del.trim() ? `<del><span class="ui-sr">Remove: </span>${esc(h.del.trim())}</del>` : ''}${h.ins.trim() ? `<ins><span class="ui-sr">Add: </span>${esc(h.ins.trim())}</ins>` : ''}${/\s$/.test(h.ins || h.del) ? ' ' : ''}`)).join('');
+function what(s) {
+  const h = diff(s.from, s.to).filter((x) => x.same === undefined && (x.del.trim() || x.ins.trim())); if (h.length > 2 || h.some((x) => (x.del + x.ins).length > 110)) return `${many(h.length, 'change')} in this paragraph`;
+  return h.map((x) => (x.del.trim() && x.ins.trim() ? `${esc(x.del.trim())}${icon('arrow-right', 'sm')}<b>${esc(x.ins.trim())}</b>` : x.ins.trim() ? `Add <b>“${esc(x.ins.trim())}”</b>` : `Remove <b>“${esc(x.del.trim())}”</b>`)).join('<br>');
+}
+const stale = (s) => !s.done && base(s.block).text !== s.from, openOf = (id) => ALL.find((s) => s.block === id && !s.done), lastOf = (id) => ALL.filter((s) => s.block === id).at(-1);
+
+function drawBlock(b) {
+  let n = nodes.get(b.id); if (!n) { n = el(`<div class="blk ${b.tag === 'h2' ? 'is-h' : ''}" data-b="${b.id}"><div class="txt ${b.tag === 'p' ? 'can' : ''}"></div><div data-side></div></div>`); nodes.set(b.id, n); doc.append(n); }
+  if (editing === b.id) return; const s = openOf(b.id), old = stale(s ?? { done: 1 }), body = s && !old ? (view === 'final' ? esc(s.to) : shownText(s)) : esc(b.text), final = view === 'final';
+  n.firstChild.classList.toggle('can', b.tag === 'p' && !final); n.firstChild.innerHTML = `${b.tag === 'p' && !final && !s ? `<button class="ui-btn ui-btn--ghost ui-btn--icon pen" type="button" data-pen aria-label="Suggest a change to this paragraph">${icon('edit', 'sm')}</button>` : ''}<${b.tag}>${body}</${b.tag}>`;
+  const last = lastOf(b.id); n.lastChild.innerHTML = final || !last ? '' : card(last);
+}
+function card(s) {
+  if (s.done) return `<section class="card is-done ${s.done === 'yes' ? 'is-yes' : ''}" data-s="${s.id}" tabindex="-1" aria-label="${s.done === 'yes' ? 'Accepted' : 'Declined'}"><span>${icon(s.done === 'yes' ? 'check' : 'x', 'sm')}${s.done === 'yes' ? 'Accepted' : s.told ? `Declined, ${esc(first(s.by))} knows why` : 'Declined'}</span>${s.done === 'no' && !s.told && s.by !== 'me' ? '<button class="linky" type="button" data-why>Say why</button>' : ''}<button class="linky" type="button" data-undo>Undo</button></section>`;
+  const old = stale(s), mine = s.by === 'me';
+  return `<section class="card" data-s="${s.id}" tabindex="-1" aria-label="Suggestion by ${esc(full(s.by))}"><div class="card__who">${face(s.by, 'ui-avatar--sm')}<b>${mine ? 'You' : esc(full(s.by))}</b><time>${when(s.at)}${s.also ? `, changed by ${s.also === 'me' ? 'you' : esc(first(s.also))}` : ''}</time></div><p class="card__what">${what(s)}</p>${s.why ? `<p class="card__why">${rich(s.why)}</p>` : ''}${old ? `<p class="card__note">This paragraph was changed after the suggestion. Put it in by hand, or decline it.</p>` : ''}<div class="card__foot">${GUEST ? (mine ? '<button class="ui-btn ui-btn--sm" type="button" data-back>Take back</button>' : '') : old ? '<button class="ui-btn ui-btn--sm" type="button" data-edit>Put it in</button>' : `<button class="ui-btn ui-btn--sm" type="button" data-yes>${icon('check', 'sm')}Accept</button>`}${GUEST ? '' : `<button class="ui-btn ui-btn--sm" type="button" ${mine ? 'data-back' : 'data-no'}>${mine ? 'Take back' : `${icon('x', 'sm')}Decline`}</button>`}${old || (GUEST && !mine) ? '' : '<button class="linky" type="button" data-edit>Change it</button>'}${GUEST && !mine ? '<span class="tip">Imogen decides</span>' : ''}</div></section>`;
+}
+function draw() {
+  DOC.forEach(drawBlock); const l = ALL.filter((s) => !s.done), ok = l.filter((s) => !stale(s)).length;
+  document.getElementById('count').textContent = l.length ? many(l.length, 'suggestion') : ALL.length ? 'All decided' : 'No suggestions yet';
+  const all = document.getElementById('all'); all.hidden = GUEST || ok < 2; all.textContent = ok === l.length ? 'Accept all' : `Accept ${ok}`; document.getElementById('show').hidden = !ALL.length;
+  $('#hint')?.remove(); if (!ALL.length) $('.blk[data-b="intro"] [data-side]').innerHTML = '<p class="tip" id="hint">Press a paragraph and change it. Your change shows here until it is accepted.</p>';
+}
+const cardOf = (s) => $(`.card[data-s="${s.id}"]`), nextOpen = (s) => { const o = DOC.map((b) => openOf(b.id)).filter(Boolean), i = DOC.findIndex((b) => b.id === s.block); return o.find((x) => DOC.findIndex((b) => b.id === x.block) > i) ?? o[0]; };
+function decide(s, yes) { if (yes) { s.before = base(s.block).text; base(s.block).text = s.to; } s.done = yes ? 'yes' : 'no'; draw(); }
+function undo(s) { if (s.done === 'yes') base(s.block).text = s.before; s.done = null; s.told = false; draw(); }
+/* Write in place: the paragraph becomes a text box with the same letters */
+function edit(id, s) {
+  if (editing) { const t = $('.edit textarea'); if (t && t.value !== t.dataset.start) { t.focus(); return ui.say('Finish the change you started first'); } stop(); }
+  editing = id; const n = nodes.get(id), start = s && !stale(s) ? s.to : base(id).text, form = el(`<form class="edit"><label class="ui-sr" for="ed">Your wording</label><textarea id="ed" rows="2"></textarea><div class="edit__foot"><input class="ui-input ui-input--sm" aria-label="Why, optional" placeholder="Why? Optional" value="${s && !stale(s) ? esc(s.why ?? '') : ''}"><button class="ui-btn ui-btn--sm" type="button" data-cancel>Cancel</button><button class="ui-btn ui-btn--sm ui-btn--primary" disabled>${s ? 'Save' : 'Suggest'}</button></div></form>`);
+  const t = $('textarea', form), why = $('input', form), go = $('.ui-btn--primary', form); t.value = t.dataset.start = start; n.firstChild.replaceChildren(form); n.firstChild.classList.remove('can'); if (!s) n.lastChild.innerHTML = ''; t.focus({ preventScroll: true }); t.setSelectionRange(start.length, start.length);
+  const check = () => { go.disabled = t.value.trim() === '' || (t.value.trim() === start && why.value.trim() === ((s && !stale(s) && s.why) || '')); }; form.addEventListener('input', check);
+  form.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); stop(); (cardOf(s ?? {}) ?? $('[data-pen]', n))?.focus({ preventScroll: true }); } if (e.key === 'Enter' && e.target === t) { e.preventDefault(); if (!go.disabled) form.requestSubmit(); } });
+  $('[data-cancel]', form).addEventListener('click', () => { stop(); (cardOf(s ?? {}) ?? $('[data-pen]', n))?.focus({ preventScroll: true }); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const to = t.value.replace(/\s+/g, ' ').trim(); editing = null; let x = s; if (s) { if (to === base(id).text) ALL.splice(ALL.indexOf(s), 1); else { Object.assign(s, { from: base(id).text, to, why: why.value.trim(), at: now() }); if (s.by !== 'me') s.also = 'me'; } } else if (to !== base(id).text) { x = { id: newId(), block: id, by: 'me', at: now(), from: base(id).text, to, why: why.value.trim() }; ALL.push(x); } draw(); const c = x && cardOf(x); c?.focus({ preventScroll: true }); c?.scrollIntoView({ block: 'nearest' }); light(c); ui.say(s ? 'Suggestion changed' : 'Suggestion added'); });
+}
+function stop() { editing = null; draw(); }
+doc.addEventListener('click', (e) => {
+  const on = (q) => e.target.closest(q), id = on('.blk')?.dataset.b, s = ALL.find((x) => x.id === on('.card')?.dataset.s);
+  if (s) {
+    if (on('[data-yes]') || on('[data-no]')) { const yes = !!on('[data-yes]'); decide(s, yes); ui.say(yes ? 'Accepted' : 'Declined'); $('[data-undo]', cardOf(s)).focus({ preventScroll: true }); }
+    if (on('[data-undo]')) { undo(s); cardOf(s).focus({ preventScroll: true }); }
+    if (on('[data-back]')) { const i = ALL.indexOf(s); ALL.splice(i, 1); draw(); ui.toast('You took your suggestion back', { action: 'Undo', onAction() { ALL.splice(i, 0, s); draw(); } }); }
+    if (on('[data-edit]')) edit(s.block, s);
+    if (on('[data-why]')) { const c = cardOf(s), w = writer({ label: `Tell ${first(s.by)} why`, placeholder: `Tell ${first(s.by)} why`, send: 'Send', onCancel: () => { w.remove(); $('[data-why]', c).hidden = false; }, onSend() { s.told = true; draw(); cardOf(s).focus({ preventScroll: true }); } }); on('[data-why]').hidden = true; c.append(w); w.input.focus({ preventScroll: true }); }
+    return;
+  }
+  if ((on('[data-pen]') || (on('.can') && getSelection().isCollapsed)) && view === 'changes') { const o = openOf(id); if (o) { const c = cardOf(o); c.focus({ preventScroll: true }); light(c); } else edit(id); }
+});
+document.getElementById('show').addEventListener('ui:change', (e) => { if (editing) stop(); view = e.detail.value; draw(); });
+document.getElementById('all').addEventListener('click', () => { const l = ALL.filter((s) => !s.done && !stale(s)); l.forEach((s) => decide(s, true)); ui.toast(`${l.length} suggestions accepted`, { action: 'Undo', ms: 10000, onAction() { l.forEach((s) => s.done && undo(s)); } }); });
+if (view === 'final') $$('#show button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'final'));
+draw(); if (ui.state === 'writing') { edit('price'); const t = $('.edit textarea'); t.value = t.value.replace(', no code needed', '. You do not need a code'); t.dispatchEvent(new Event('input', { bubbles: true })); }
+if (ui.state === 'decided') { decide(ALL[0], true); decide(ALL[1], true); decide(ALL[2], false); }
+</script>
+</body>
+</html>

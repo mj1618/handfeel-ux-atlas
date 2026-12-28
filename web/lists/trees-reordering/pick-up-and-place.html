@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select rows, then click where they go</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-page { max-width: 760px; margin-inline: auto; padding-bottom: 96px; }
+  .top h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .top p { margin: 2px 0 0; }
+  .ui-card { overflow: visible; }
+  .thumb { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); }
+  .rows { position: relative; margin: 0; padding: 0; list-style: none; }
+  .rows > li { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: var(--sp-2) var(--sp-3); background: var(--surface); }
+  .rows > li + li { border-top: 1px solid var(--line); }
+  .what { flex: 1; min-width: 0; }
+  .what b { display: block; font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+  .what small { display: block; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+  .price { flex: none; font-variant-numeric: tabular-nums; }
+  .rows > li:last-child { border-radius: 0 0 var(--r-lg) var(--r-lg); }
+  .bar { position: sticky; z-index: 5; top: 0; display: flex; align-items: center; gap: var(--sp-2) var(--sp-3); flex-wrap: wrap; min-height: 56px; padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--line); border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--surface); }
+  .bar .ui-check { flex: none; } .bar b { font-weight: var(--fw-medium); }
+  .bar .ui-control { flex: 0 1 220px; margin-left: auto; }
+  .is-placing .bar { background: var(--strong); color: var(--on-strong); border-color: transparent; }
+  .carry { flex: 1 1 240px; min-width: 0; } .carry b { display: block; } .carry small { display: block; font-size: var(--fs-13); line-height: var(--lh-13); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar .ui-row { flex-wrap: nowrap; }
+  .pick { display: flex; align-items: center; gap: var(--sp-3); flex: 1; min-width: 0; cursor: pointer; }
+  .n { flex: none; min-width: 28px; text-align: right; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .rows > li.is-on { background: linear-gradient(var(--wash-accent), var(--wash-accent)), var(--surface); }
+  .rows > li.is-new { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 40%, transparent); }
+  /* Placing: rows shrink to one line, and every gap between two rows is a button as tall as a row */
+  .is-placing .rows > li { min-height: 44px; padding-block: 0; } .is-placing .rows small, .is-placing .thumb, .is-placing .rows .ui-check, .is-placing .price { display: none; }
+  .is-placing .pick { pointer-events: none; } .is-placing .rows .what b { font-weight: var(--fw-regular); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gaps { position: absolute; inset: 0; pointer-events: none; }
+  .gap { position: absolute; inset-inline: 0; height: 44px; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; pointer-events: auto; }
+  .gap::before { content: ""; position: absolute; inset-inline: 0; top: 50%; border-top: 1px dashed color-mix(in oklab, var(--accent) 70%, var(--surface)); }
+  .gap span { position: absolute; z-index: 1; right: 12px; top: 50%; translate: 0 -50%; padding: 4px 12px; border-radius: 99px; background: var(--primary); color: var(--on-primary); font: inherit; font-size: var(--fs-13); line-height: 20px; opacity: 0; }
+  .gap:hover::before, .gap:focus-visible::before { border-top: 3px solid var(--accent); top: calc(50% - 1px); } .gap:hover span, .gap:focus-visible span { opacity: 1; } .gap:focus-visible { outline: 0; }
+  .gaps:has(.gap:hover) .gap:not(:hover)::before { border-top: 1px dashed color-mix(in oklab, var(--accent) 70%, var(--surface)); top: 50%; } .gaps:has(.gap:hover) .gap:not(:hover) span { opacity: 0; }
+  .gap.is-old span { opacity: 1; background: var(--surface); color: var(--text-muted); box-shadow: 0 0 0 1px var(--line); } .gap.is-old:hover span, .gap.is-old:focus-visible span { background: var(--primary); color: var(--on-primary); }
+  .hit { background: color-mix(in oklab, var(--accent) 22%, transparent); }
+  @media (max-width: 640px) {
+    .ui-page { padding: var(--sp-4) var(--sp-4) 96px; gap: var(--sp-4); } .rows > li { padding-inline: var(--sp-2); } .rows .price { display: none; }
+    .bar .ui-control { flex: 1 1 100%; margin: 0; } .rows .ui-check { margin-inline: 4px; } .bar .ui-row { flex: 1; } .bar .ui-row .ui-btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div class="top"><h1>Lighting</h1><p class="ui-muted">148 products. Shoppers see them in this order.</p></div>
+  <div class="ui-card" id="card">
+    <div class="bar" id="bar"></div>
+    <ol class="rows" id="list" aria-label="Order of lighting products"></ol>
+  </div>
+</main>
+<script>
+/* An online home shop. The same lamps in every option of this type; the first 12 are the desk lamps. */
+const PIC = {
+  desk: 'M5 16.5h7M8.5 16.5 6 10l4.5-5M8.5 3.5l5 4.5-2.5 1.5-3.5-3.5z',
+  floor: 'M10 17V8M7 17h6M7.5 3h5l2 5h-9z',
+  table: 'M7 16.5h6M10 16.5v-6M7.5 4h5l2.5 6.5H5z',
+  pendant: 'M10 2.5v5M4.5 13.5a5.5 6 0 0 1 11 0zM8.5 13.5a1.5 1.5 0 0 0 3 0',
+  wall: 'M4 5v10M4 10h5M9 6.5h4l2.5 6.5h-9z',
+  bulb: 'M8 14.5c0-2-2.5-3-2.5-6a4.5 4.5 0 0 1 9 0c0 3-2.5 4-2.5 6zM8.5 17h3',
+};
+const LAMPS = ([
+  ['Arlo desk lamp, black', 89], ['Arlo desk lamp, white', 89], ['Halden clamp lamp', 64.5], ['Marlow banker’s lamp, brass', 149],
+  ['Juno LED desk lamp with phone charger', 119], ['Piper kids’ desk lamp', 39.9], ['Orbit swing-arm lamp', 135], ['Linea slim LED lamp', 99],
+  ['Tilda ceramic desk lamp', 78], ['Cove rechargeable lamp', 84], ['Otto architect lamp', 165], ['Wren mini lamp, two-pack', 49.9],
+]).map(([name, price]) => ({ name, price, kind: 'Desk lamps', pic: 'desk' }));
+const KINDS = [['floor lamp', 'Floor lamps', 129, 'floor'], ['pendant light', 'Pendant lights', 99, 'pendant'], ['reading lamp', 'Reading lamps', 109, 'floor'], ['wall light', 'Wall lights', 69, 'wall'],
+  ['table lamp', 'Table lamps', 79, 'table'], ['LED bulb, three-pack', 'Light bulbs', 18, 'bulb'], ['outdoor wall light', 'Outdoor lights', 89, 'wall'], ['string lights', 'String lights', 29, 'bulb']];
+const MAKES = 'Arlo Halden Marlow Juno Piper Orbit Linea Tilda Cove Otto Wren Ember Fern Nova Rowan Sable Theo'.split(' ');
+for (let i = 0; i < 136; i++) {
+  const [word, kind, from, pic] = KINDS[i % 8];
+  LAMPS.push({ name: i === 32 ? 'Sable adjustable floor lamp with shelf, reading light and USB charging' : `${MAKES[(i + 4) % 17]} ${word}`, price: from + (i * 37 % 40) + (i % 3 ? 0 : 0.5), kind, pic });
+}
+LAMPS.forEach((p, i) => { p.id = 'p' + i; p.sold = 4 + (i * 53 + 11) % 97; p.stock = i % 19 === 6 ? 0 : 3 + (i * 29) % 60; p.added = (i * 41) % 360; });
+const thumb = (p) => `<span class="thumb"><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PIC[p.pic]}"/></svg></span>`;
+const $ = (id) => document.getElementById(id), list = $('list'), card = $('card'), state = ui.state;
+let items = [...LAMPS], placing = false, carried = [], fresh = new Set(), last = null, homeGap = 0, lastFind = '';
+const picked = new Set();
+const lis = new Map(items.map((p) => { const li = document.createElement('li'); li.dataset.id = p.id; li.innerHTML = `<label class="pick"><input class="ui-check" type="checkbox"><span class="n"></span>${thumb(p)}<span class="what"><b>${ui.escape(p.name)}</b><small>${p.kind}</small></span></label><span class="price">${ui.money(p.price)}</span>`; return [p, li]; }));
+const gaps = document.createElement('div'); gaps.className = 'gaps'; gaps.setAttribute('role', 'group'); gaps.setAttribute('aria-label', 'Places');
+
+function draw() {
+  card.classList.toggle('is-placing', placing);
+  const show = placing ? items.filter((p) => !carried.includes(p)) : items;
+  list.replaceChildren(...show.map((p, i) => { const li = lis.get(p); li.querySelector('.n').textContent = i + 1; li.querySelector('input').checked = picked.has(p); li.classList.toggle('is-on', picked.has(p) && !placing); li.classList.toggle('is-new', fresh.has(p) && !placing); return li; }));
+  if (placing) {
+    gaps.innerHTML = Array.from({ length: show.length + 1 }, (_, i) => `<button class="gap${i === homeGap ? ' is-old' : ''}" type="button" tabindex="-1" data-at="${i}" aria-label="${i ? `After ${ui.escape(show[i - 1].name)}` : 'At the top'}, place ${i + 1}${i === homeGap ? ', where they came from' : ''}"><span aria-hidden="true">${i === homeGap ? 'Came from here' : 'Place here'}</span></button>`).join('');
+    const holder = document.createElement('li'); holder.className = 'gaps'; holder.style.cssText = 'display:block;padding:0;border:0;background:none;min-height:0'; holder.append(gaps); list.append(holder); seats();
+  }
+}
+function seats() { const rows = [...list.children].slice(0, -1); [...gaps.children].forEach((g, i) => { const y = i < rows.length ? rows[i].offsetTop : rows.at(-1).offsetTop + rows.at(-1).offsetHeight; g.style.top = (i ? y - 22 : y) + 'px'; g.style.height = i ? '44px' : '26px'; }); }
+addEventListener('resize', () => { if (placing) seats(); });
+
+function bar() {
+  const n = picked.size;
+  if (placing) {
+    $('bar').innerHTML = `<div class="carry"><b>${carried.length === 1 ? 'Moving 1 product' : `Moving ${carried.length} products`}: click where ${carried.length === 1 ? 'it goes' : 'they go'}</b><small>${ui.escape(carried.map((p) => p.name).join('; '))}</small></div><div class="ui-row"><button class="ui-btn" type="button" id="first">To top</button><button class="ui-btn" type="button" id="final">To bottom</button><button class="ui-btn" type="button" id="cancel">Cancel</button></div>`;
+    $('first').onclick = () => placeAt(0); $('final').onclick = () => placeAt(items.length - carried.length); $('cancel').onclick = () => stop();
+    return;
+  }
+  if (!$('find')) $('bar').innerHTML = `<b id="n" role="status"></b><button class="ui-btn ui-btn--primary" type="button" id="move">Move</button><button class="ui-btn ui-btn--ghost" type="button" id="none">Clear</button><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Go to a product" aria-label="Go to a product" autocomplete="off"></div>`;
+  $('n').textContent = n ? `${n} selected` : 'Tick the products to move'; $('move').hidden = $('none').hidden = !n;
+  $('move').onclick = start; $('none').onclick = () => { picked.clear(); draw(); bar(); list.querySelector('input').focus(); };
+  $('find').value = lastFind; $('find').oninput = () => { lastFind = $('find').value; seek(0); }; $('find').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); seek(1); } };
+}
+/* The list stays whole: the search goes to the next match and never hides rows, because a gap needs its neighbours */
+let hit = -1;
+function seek(step) {
+  list.querySelectorAll('.hit').forEach((x) => x.classList.remove('hit')); if (!lastFind.trim()) { hit = -1; return; }
+  const hits = items.map((p, i) => (ui.matches(p.name, lastFind) ? i : -1)).filter((i) => i >= 0);
+  hit = step ? hits.find((i) => i > hit) ?? hits[0] : hits[0]; if (hit === undefined) { hit = -1; $('n').textContent = `No product matches “${lastFind.trim()}”`; return; }
+  $('n').textContent = `${hits.indexOf(hit) + 1} of ${hits.length} matches${picked.size ? `, ${picked.size} selected` : ''}`;
+  const li = lis.get(items[hit]); li.querySelector('b').classList.add('hit'); li.scrollIntoView({ block: 'center' });
+}
+list.addEventListener('click', (e) => {
+  const box = e.target.closest('input'); if (!box || placing) return;
+  const p = items.find((x) => lis.get(x).contains(box)), i = items.indexOf(p);
+  if (e.shiftKey && last !== null) items.slice(Math.min(last, i), Math.max(last, i) + 1).forEach((x) => (box.checked ? picked.add(x) : picked.delete(x))); else if (box.checked) picked.add(p); else picked.delete(p);
+  last = i; items.forEach((x) => { const li = lis.get(x); li.querySelector('input').checked = picked.has(x); li.classList.toggle('is-on', picked.has(x)); }); bar();
+});
+const keep = (el, change) => { const y = el?.getBoundingClientRect().top; change(); if (y !== undefined && el.isConnected) scrollBy(0, el.getBoundingClientRect().top - y); };
+function start() {
+  carried = items.filter((p) => picked.has(p)); if (!carried.length) return; fresh.clear();
+  homeGap = items.slice(0, items.indexOf(carried[0])).filter((p) => !picked.has(p)).length;
+  const middle = items.filter((p) => !picked.has(p)).map((p) => lis.get(p)).find((li) => li.getBoundingClientRect().bottom > 120);
+  keep(middle, () => { placing = true; bar(); draw(); }); ui.toast.clear();
+  const g = [...gaps.children].find((x) => x.getBoundingClientRect().top > 100) || gaps.children[homeGap]; roam(+g.dataset.at, false);
+  ui.say(`Moving ${carried.length}. Arrow keys go from place to place, Enter puts them there, Escape cancels.`);
+}
+function roam(i, scroll = true) { [...gaps.children].forEach((g, k) => { g.tabIndex = k === i ? 0 : -1; }); const g = gaps.children[i]; g.focus({ preventScroll: true, focusVisible: scroll }); if (scroll) g.scrollIntoView({ block: 'nearest' }); }
+function stop() { placing = false; const p = carried[0]; carried = []; bar(); draw(); const li = lis.get(p); li.scrollIntoView({ block: 'center' }); li.querySelector('input').focus({ preventScroll: true }); ui.say('Nothing was moved'); }
+function placeAt(i) {
+  const before = items, rest = items.filter((p) => !carried.includes(p)), moved = carried;
+  if (i === homeGap && moved.every((p, k) => items[items.indexOf(moved[0]) + k] === p)) { stop(); return; }
+  items = [...rest.slice(0, i), ...moved, ...rest.slice(i)]; placing = false; carried = []; picked.clear(); fresh = new Set(moved); bar(); draw();
+  const li = lis.get(moved[0]); li.scrollIntoView({ block: 'center' }); li.querySelector('input').focus({ preventScroll: true });
+  const place = moved.length > 1 ? `${i + 1} to ${i + moved.length}` : i + 1, said = `${moved.length > 1 ? `${moved.length} products are` : `${moved[0].name} is`} now at ${place}`;
+  ui.toast(said, { action: 'Undo', ms: 10000, onAction() { items = before; moved.forEach((p) => picked.add(p)); fresh.clear(); draw(); bar(); lis.get(moved[0]).scrollIntoView({ block: 'center' }); } });
+}
+gaps.addEventListener('click', (e) => { const g = e.target.closest('.gap'); if (g) placeAt(+g.dataset.at); });
+addEventListener('keydown', (e) => {
+  if (!placing) return; if (e.key === 'Escape') { e.preventDefault(); stop(); return; }
+  if (!e.target.matches('.gap')) return; const i = +e.target.dataset.at, end = gaps.children.length - 1;
+  const to = { ArrowDown: i + 1, ArrowUp: i - 1, PageDown: i + 10, PageUp: i - 10, Home: 0, End: end }[e.key]; if (to === undefined) return;
+  e.preventDefault(); roam(Math.max(0, Math.min(end, to)));
+});
+if (state !== 'nothing-ticked') [2, 4, 7].forEach((i) => picked.add(items[i]));
+if (state === 'one') { picked.clear(); picked.add(items[52]); }
+bar(); draw();
+if (state === 'default' || state === 'one') queueMicrotask(() => { start(); document.activeElement.blur(); if (state === 'one') lis.get(items[53]).scrollIntoView({ block: 'center' }); });
+if (state === 'placed') queueMicrotask(() => { start(); placeAt(6); });
+</script>
+</body>
+</html>

@@ -54,7 +54,7 @@
   <div class="ui-card proj"><ul class="ui-list" id="proj"></ul></div></div>
 </div>
 <main class="ui-page" id="page">
-  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li><a href="#billing" data-to="Billing">Billing</a></li><li aria-current="page">Payment failed</li></ol></nav>
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li><a href="#billing" data-to="Billing">Billing</a></li><li aria-current="page" id="here">Payment failed</li></ol></nav>
   <div class="cols"><div class="say"><header id="head"></header><section id="dates" aria-labelledby="dates-t"></section></div><section class="pay" id="pay" aria-label="Pay"></section></div>
 </main>
 <dialog class="ui-dialog" id="ask" data-ui-strict><form><div class="ui-dialog__head"><h2 class="ui-dialog__title">Ask somebody else to pay</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
@@ -68,8 +68,8 @@ const day = (d) => `${d.getDate()} ${M[d.getMonth()]}${Math.abs(d - today) > 180
 const money = (n) => ui.money(n), count = (n, one, many) => `${n} ${n === 1 ? one : many || `${one}s`}`;
 const icon = (n, s = '') => ui.icon(n, s);
 // One job at a time: the button turns, then the answer comes.
-function busy(b, then) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, 800); }
-document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); if (a.dataset.to) ui.toast(`This opens ${a.dataset.to}`); } });
+function busy(b, then) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); const box = b.closest('.pay'); if (box) box.inert = true; setTimeout(() => { if (box) box.inert = false; b.removeAttribute('aria-busy'); then(); }, 800); }
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); if (a.dataset.to) ui.toast(`This opens ${a.dataset.to}`, { kind: 'info' }); } });
 // Number, date and code in one box. Moves on by itself, and back with Backspace.
 const TRY = { works: '4242424242424242', refused: '4000000000000002', bank: '4000002760003184' };
 function cardField(host, { last4 = '', name = 'Card details' } = {}) {
@@ -146,9 +146,9 @@ function pay() {
     <div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-act="pay"><span>Pay $48.00 now</span></button><button class="ui-btn ui-btn--ghost ui-btn--block" data-ui-dialog="ask">Ask somebody else to pay</button><p>The next $48.00 ${S === 'limited' ? 'is' : 'stays'} due on ${day(NEXT)}.${S === 'limited' ? ' The weeks it was read only are free.' : ''}</p></div>`;
   if (pick === 'new') cf = cardField($('#cf'));
 }
-const draw = () => { const app = S === 'banner'; $('#app').hidden = !app; $('#page').hidden = app; if (!app) { head(); dates(); pay(); } };
+const draw = () => { $('#here').textContent = paid ? 'Payment' : 'Payment failed'; const app = S === 'banner'; $('#app').hidden = !app; $('#page').hidden = app; if (!app) { head(); dates(); pay(); } };
 function done(card) { paid = card; bank = null; refused = ''; draw(); $('#head h1').focus({ preventScroll: true }); $('#head').scrollIntoView({ block: 'nearest' }); ui.say(`Paid $48.00 with ${card}`); }
-const fail = (card) => { refused = card; pay(); $('#pay [role=alert]').scrollIntoView({ block: 'nearest' }); };
+const fail = (card) => { refused = card; pay(); $('[name=way]:checked').focus({ preventScroll: true }); $('#pay [role=alert]').scrollIntoView({ block: 'nearest' }); };
 // A press on "Another card" goes on into the number. With arrow keys the focus stays on the choice.
 let pointed = false; document.addEventListener('pointerdown', () => { pointed = true; }, true); document.addEventListener('keydown', () => { pointed = false; }, true);
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.closest('.cc')) { e.preventDefault(); $('[data-act=pay]').click(); } });
@@ -159,7 +159,7 @@ document.addEventListener('click', (e) => {
   if (!b) return;
   ({ open() { S = 'default'; draw(); $('#head h1').focus(); },
     pay() { if (pick === 'new') { const c = cf.read(); if (!c) return; const n = `${c.brand} ending ${c.last4}`; return busy(b, () => { if (c.answer === 'refused') return cf.refuse('The bank refused this card. Nothing was charged. Try another one, or ask your bank.'); if (c.answer === 'bank') { bank = n; pay(); $('#bk').focus(); return; } done(n); }); }
-      $$('[name=way]').forEach((x) => { x.disabled = true; }); busy(b, () => (pick === 'visa' ? fail(VISA) : done(MC))); },
+      busy(b, () => (pick === 'visa' ? fail(VISA) : done(MC))); },
     approved() { busy(b, () => done(bank)); }, other() { bank = null; pick = 'new'; pay(); cf.focus(); }, receipt() { ui.toast('Receipt for $48.00 downloaded', { kind: 'good' }); } })[b.dataset.act]?.();
 });
 $('#ask form').addEventListener('submit', (e) => { e.preventDefault(); const i = $('#a1'), ok = /^\S+@\S+\.\S{2,}$/.test(i.value.trim()); $('#a1-e').hidden = ok; ok ? i.removeAttribute('aria-invalid') : i.setAttribute('aria-invalid', 'true'); if (!ok) return i.focus(); busy($('.ui-btn--primary', e.target), () => { ui.close('ask'); ui.toast(`Payment page sent to ${i.value.trim()}. We tell you when it is paid.`, { kind: 'good' }); }); });

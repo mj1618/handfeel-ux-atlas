@@ -80,5 +80,6 @@ First the list, then one request on the full screen with "All requests" on top. 
 ## Also consider
 
 - [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Approvals inbox](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
 - [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
 - [Self-service return request](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/self-service-return-request.md): The customer picks items, a reason and what they want, and gets a return code at once.

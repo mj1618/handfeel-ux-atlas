@@ -90,4 +90,5 @@ The player with its faces stays at the top, the list scrolls below, and the comm
 ## Also consider
 
 - [Player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-transcript.md): Everything that is said stands beside the video. Search it, press a sentence, hear it.
+- [Pinned annotations](https://mj1618.github.io/handfeel-ui-library/index/types/comments/on-the-exact-spot.md) in Comments and mentions: Click a spot on a picture or page to leave a numbered pin with a comment.
 - [Webinar registration page](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/webinar-registration-page.md) in Event pages: Sign up with name and email; the same page later plays the stream and the recording.

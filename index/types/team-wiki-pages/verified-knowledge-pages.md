@@ -92,3 +92,4 @@ First the list with its three tabs, then the page over the full width with a way
 - [Wiki pages as a database table](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/pages-as-a-database.md): Every page is a row with kind, topic, owner and state. Show them as a table or a board.
 - [Wiki page with page tree](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/wiki-page-with-page-tree.md): All pages in a folding tree at the left, the open page beside it.
 - [What changed since you last read](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/changes-since-last-read.md): Only the lines that changed in pages you know, old crossed out and new marked.
+- [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.

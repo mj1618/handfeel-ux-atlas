@@ -48,7 +48,7 @@
 .bills { display: grid; gap: var(--sp-3); } .bills .ui-toolbar h2 { margin-right: var(--sp-2); }
 .bills td .ui-link { font-weight: var(--fw-medium); display: inline-block; padding: 4px 0; margin: -4px 0; } .bills .ui-btn--icon { margin: -4px -6px -4px 0; }
 .more { justify-self: start; }
-.paper { padding: var(--sp-6); display: grid; gap: var(--sp-5); } .paper h2 { font-size: var(--fs-20); line-height: 28px; } .paper header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3); } .paper .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); } .paper .two b { display: block; font-weight: var(--fw-medium); }
+.paper { padding: var(--sp-6); display: grid; gap: var(--sp-5); } .paper h2 { font-size: var(--fs-20); line-height: 28px; } .paper header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3); } .paper .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-5); } .paper .two b { display: block; font-weight: var(--fw-medium); }
 .fields { display: grid; gap: var(--sp-5); } .fields[hidden] { display: none; }
 .check { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-3); } .check[hidden] { display: none; } .check h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .check h3:focus { outline: 0; }
 #payers .bad { color: var(--bad); }
@@ -92,7 +92,7 @@ const money = (n) => ui.money(n), count = (n, one, many) => `${n} ${n === 1 ? on
 const icon = (n, s = '') => ui.icon(n, s);
 // One job at a time: the button turns, then the answer comes.
 function busy(b, then) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, 800); }
-document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); if (a.dataset.to) ui.toast(`This opens ${a.dataset.to}`); } });
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); if (a.dataset.to) ui.toast(`This opens ${a.dataset.to}`, { kind: 'info' }); } });
 // Number, date and code in one box. Moves on by itself, and back with Backspace.
 const TRY = { works: '4242424242424242', refused: '4000000000000002', bank: '4000002760003184' };
 function cardField(host, { last4 = '', name = 'Card details' } = {}) {
@@ -159,8 +159,8 @@ function account() {
     + row('Made out to', ui.escape(acc.company), [acc.abn && `ABN ${ui.escape(acc.abn)}`, ui.escape(acc.street).replace(/\n/g, ', ')].filter(Boolean).join('<br>'), 'Change', 'data-ui-dialog="who"');
   const f = $('#fail'); f.hidden = S !== 'failed';
   if (S === 'failed') f.innerHTML = `<div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The payment of 9 December did not go through</p><p>Everything works until ${day(PAID_TO)}. ${refused ? `${refused} was refused again, and nothing was charged. Use another card.` : `We try ${acc.card} again on 30 December.`}</p></div><button class="ui-btn ui-btn--sm" id="pay-go" data-ui-menu="payers" data-ui-align="end"><span>Pay $48.00</span>${icon('chevron-down', 'sm')}</button></div>`;
-  $('#payers').innerHTML = `<div class="ui-menu__label">Pay $48.00 now with</div>${[[MC, 'Expires January 2027'], ...(acc.added ? [acc.added] : []), [VISA, 'Not enough money on 9 December', 'bad']].map(([n, x, c = '']) => `<button class="ui-menu__item" data-payer="${n}">${icon('card')}<span class="ui-two"><span>${n}</span><small class="${c}">${x}</small></span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-payer="new">${icon('plus')}<span>Another card</span></button>`;
-  $('#cards').innerHTML = `<div class="ui-menu__label">Pay with</div>${[[VISA, 'Expires June 2027'], [MC, 'Expires January 2027'], ...(acc.added ? [acc.added] : [])].map(([n, x]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${n === acc.card}" data-card="${n}" data-exp="${x}">${icon('check')}<span class="ui-two"><span>${n}</span><small>${x}</small></span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-ui-dialog="add">${icon('plus')}<span>Add a card</span></button>`;
+  $('#payers').innerHTML = `<div class="ui-menu__label">Pay $48.00 now, and from now on, with</div>${[[MC, 'Expires January 2027'], ...(acc.added ? [acc.added] : []), [VISA, 'Not enough money on 9 December', 'bad']].map(([n, x, c = '']) => `<button class="ui-menu__item" data-payer="${n}">${icon('card')}<span class="ui-two"><span>${n}</span><small class="${c}">${x}</small></span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-payer="new">${icon('plus')}<span>Another card</span></button>`;
+  $('#cards').innerHTML = `<div class="ui-menu__label">Pay with</div>${[[VISA, 'Expires June 2027'], [MC, 'Expires January 2027'], ...(acc.added ? [acc.added] : [])].map(([n, x]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${n === acc.card}" data-card="${n}" data-exp="${x}">${icon('check')}<span class="ui-two"><span>${n}</span><small>${x}</small></span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-ui-dialog="add">${icon('plus')}<span>Add a card</span></button><a class="ui-menu__item" href="#methods" data-to="Payment methods">${icon('card')}<span>Manage or remove cards</span></a>`;
 }
 function bills() {
   const list = S === 'trial' ? [] : S === 'ended' ? INVOICES.slice(1) : INVOICES, some = list.filter((v) => year === 'all' || v.date.getFullYear() === +year), show = all ? some : some.slice(0, 6);
@@ -188,7 +188,7 @@ const step = (bank) => { $('#cf').hidden = bank; $('#bank').hidden = !bank; $('#
 $('#add').addEventListener('ui:open', () => { bankCard = null; step(false); cf = cardField($('#cf')); setTimeout(() => cf.focus()); });
 $('#add').addEventListener('close', () => { paying = false; });
 function added(c) { acc.card = `${c.brand} ending ${c.last4}`; acc.exp = `Expires ${M[c.m - 1]} ${c.y}`; acc.added = [acc.card, acc.exp]; const p = paying; ui.close('add'); if (p) return paid(); account(); land('[data-ui-menu=cards]'); ui.toast(`${acc.card} is used from ${day(NEXT)}`, { kind: 'good' }); }
-$('#add form').addEventListener('submit', (e) => { e.preventDefault(); if (bankCard) return busy($('#add-go'), () => added(bankCard)); const c = cf.read(); if (!c) return; busy($('#add-go'), () => {
+$('#add form').addEventListener('submit', (e) => { e.preventDefault(); const here = (then) => busy($('#add-go'), () => { if ($('#add').open) then(); }); if (bankCard) return here(() => added(bankCard)); const c = cf.read(); if (!c) return; here(() => {
   if (c.answer === 'refused') return cf.refuse(`The bank refused this card. Nothing was ${paying ? 'charged' : 'saved'}. Try another one.`);
   if (c.answer === 'bank') { bankCard = c; $('#bk-p').textContent = paying ? 'Open the bank’s app and approve $48.00 for Worklist. Nothing is charged before you do.' : 'Open the bank’s app and approve Worklist. The amount is $0.00: nothing is charged now.'; step(true); $('#bk').focus(); return; }
   added(c); }); });
@@ -196,7 +196,7 @@ $('#add form').addEventListener('submit', (e) => { e.preventDefault(); if (bankC
 function paid() { S = 'default'; refused = ''; Object.assign(INVOICES[0], { card: acc.card, paid: today }); account(); bills(); land('[data-ui-menu=cards]'); ui.toast(`Paid $48.00 with ${acc.card}. It pays from now on.`, { kind: 'good' }); }
 $('#payers').addEventListener('click', (e) => { const b = e.target.closest('[data-payer]'); if (!b) return; const n = b.dataset.payer; if (n === 'new') { paying = true; ui.open('add', $('#pay-go')); return; }
   busy($('#pay-go'), () => { if (n === VISA) { refused = n; account(); land('#pay-go'); ui.say(`${n} was refused again. Use another card.`); return; } acc.card = n; acc.exp = n === MC ? 'Expires January 2027' : acc.added[1]; paid(); }); });
-$('#cards').addEventListener('click', (e) => { const b = e.target.closest('[data-card]'); if (!b || b.dataset.card === acc.card) return; const was = [acc.card, acc.exp]; acc.card = b.dataset.card; acc.exp = b.dataset.exp; account(); land('[data-ui-menu=cards]'); ui.toast(`The payment on ${day(NEXT)} uses ${acc.card}`, { action: 'Undo', onAction() { [acc.card, acc.exp] = was; account(); } }); });
+$('#cards').addEventListener('click', (e) => { const b = e.target.closest('[data-card]'); if (!b || b.dataset.card === acc.card) return; ui.hide($('#cards')); const was = [acc.card, acc.exp]; acc.card = b.dataset.card; acc.exp = b.dataset.exp; account(); land('[data-ui-menu=cards]'); ui.toast(`The payment on ${day(NEXT)} uses ${acc.card}`, { action: 'Undo', onAction() { [acc.card, acc.exp] = was; account(); } }); });
 $('#mail').addEventListener('ui:open', () => { $('#m1').value = acc.mail; $('#m2').value = acc.po; $('#m1-e').hidden = true; $('#m1').removeAttribute('aria-invalid'); });
 $('#mail form').addEventListener('submit', (e) => { e.preventDefault(); if (!mailOk($('#m1'))) return; acc.mail = $('#m1').value.trim(); acc.po = $('#m2').value.trim(); ui.close('mail'); account(); bills(); land('[data-ui-dialog=mail]'); ui.toast('Saved. It counts from the next invoice.', { kind: 'good' }); });
 $('#who').addEventListener('ui:open', () => { $('#w1').value = acc.company; $('#w2').value = acc.abn; $('#w3').value = acc.street; $('#w4').checked = false; $('#w1-e').hidden = true; $('#w1').removeAttribute('aria-invalid'); });
@@ -210,8 +210,8 @@ document.addEventListener('click', (e) => {
   if (inv) return openInvoice(inv.dataset.inv, inv); if (get) return got(`${get.dataset.get}.pdf`); if (!b) return;
   const n = () => (S === 'ended' ? INVOICES.slice(1) : INVOICES).filter((v) => year === 'all' || v.date.getFullYear() === +year).length;
   ({ all() { all = true; bills(); $$('#bills [data-inv]')[6]?.focus(); }, 'send-all'() { sending = `${count(n(), 'invoice')}`; ui.open('send', b); }, 'get-all'() { busy(b, () => got(`${count(n(), 'invoice')} in one file`)); },
-    resume() { busy(b, () => { S = 'default'; account(); ui.toast('Pro is on again. The next payment is on 9 January.', { kind: 'good' }); }); },
-    restart() { busy(b, () => { S = 'default'; account(); bills(); ui.toast(`Pro is on again, paid with ${acc.card}`, { kind: 'good' }); }); }, })[b.dataset.act]?.();
+    resume() { busy(b, () => { S = 'default'; account(); land('.next .ui-btn'); ui.toast('Pro is on again. The next payment is on 9 January.', { kind: 'good' }); }); },
+    restart() { busy(b, () => { S = 'default'; account(); bills(); land('.next .ui-btn'); ui.toast(`Pro is on again, paid with ${acc.card}`, { kind: 'good' }); }); }, })[b.dataset.act]?.();
 });
 document.addEventListener('ui:state', () => {
   S = ui.state; all = S === 'all-invoices'; year = 'all'; refused = ''; INVOICES[0].paid = null; INVOICES[0].card = VISA;

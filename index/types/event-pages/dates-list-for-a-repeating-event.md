@@ -4,12 +4,12 @@
 One description and a row for every date, each with places left and its own button.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Courses, tours, shows and trainings that run again with the same content
 - Avoid when: There is one date, or there are so many that people think in days: then use a calendar with times
 - Gains: All dates can be compared: day, city, places left; One page to write, share and find for the whole season; A full date costs you nothing: the next one is one row below; Moving somebody to another date is easy
-- Costs: The first screen sells less: dates before reasons; Over about 20 dates it needs months, filters or a calendar; A change to one date must be shown in its row and sent to the people on it; Prices or programmes that differ by date do not fit well
+- Costs: One press more than a page with a single date; The first screen sells less: dates before reasons; Over about 20 dates it needs months, filters or a calendar; A change to one date must be shown in its row and sent to the people on it; Prices or programmes that differ by date do not fit well
 - Seen in: Humanitix (choose a date, then tickets), Nielsen Norman Group training (dates as rows, each with a button), TED (upcoming events, each with city and date)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/dates-list-for-a-repeating-event.html (add `?state=choosing`, `?state=some-full`, `?state=booked`, `?state=none`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/dates-list-for-a-repeating-event.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/dates-list-for-a-repeating-event-phone.jpg)
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. The person looks for their city or a day that suits them, or filters
 2. “Get ticket” opens the choice right under that row. The other rows stay visible
 3. They choose, press “Continue, $190”, fill in name and email and pay
-4. The row says “You are going” and its button is “Show ticket”
+4. The row says “You are going” with the number of tickets, and its button is “Show ticket” or “Show tickets”
 5. Under the ticket they can move to another date for free, or cancel for a refund
 6. Sold out: “Join wait list” in the same place, then “You are number 7” and “Leave the list”
 7. Not yet on sale: “Remind me”, which turns into “Reminder on”
@@ -54,7 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Mostly full (?state=some-full)
 - Booked (?state=booked)
 - No dates (?state=none): when the next ones are planned, and an email field
-- Filter without result: says for which city, and shows all again
+- Filter without result: says for which city and why (full, cancelled or not yet on sale), and shows all again
 - 20 dates or more: months as headings and “Show later dates”
 
 ## Keyboard
@@ -96,3 +96,12 @@ Each row becomes a block: calendar leaf on the left; city, hall, hours, state an
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - [Event list by day](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-list-by-day.md) in What’s on pages: A row of days with counts, and under it every event of each day in order of time.
 - [Travel and availability results pages](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages.md): Choose a flight, train or room by time, price and what is included.
+
+## Tested by agents, not by people
+
+- Feel: Like a timetable: find your town, press its button. The why comes last.
+- Reached 10 of 10 goals, 2 presses on average, ease 5.5 of 7
+- Easy: Days, towns and places left compare at a glance; The choice opens in the row, and the other dates stay in sight; A ticket moves to another date from the same window
+- Hard: The programme is below all eight dates: 1,339 px down at 1280, 2,001 px on a phone; One press more than the page with a single date
+- Still open: Somebody who has a ticket for a date cannot add another one to it from the page
+- Verdict: ship

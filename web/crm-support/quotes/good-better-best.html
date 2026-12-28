@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good, better, best packages</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- shared by the options of this type ---- */
+body { background: var(--surface); }
+p, h1, h2, h3, h4, dl, dd { margin: 0; } p { text-wrap: pretty; }
+[tabindex="-1"]:focus { outline: 0; }
+.top { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+.top__brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: var(--fw-strong); }
+.top__end { margin-left: auto; flex: none; }
+.pg { max-width: 1160px; margin-inline: auto; width: 100%; gap: var(--sp-6); }
+.hd { display: grid; gap: var(--sp-1); } .hd h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; } .hd p { color: var(--text-muted); max-width: 68ch; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: var(--sp-12); align-items: start; }
+.main { display: grid; gap: var(--sp-8); grid-template-columns: minmax(0, 1fr); min-width: 0; } .blk { display: grid; gap: var(--sp-3); grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.blk > h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.side { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); min-width: 0; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.sum { display: grid; gap: 2px; } .sum > span { color: var(--text-muted); } .sum strong { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.lines { width: 100%; border-collapse: collapse; } .lines :is(th, td) { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: var(--fw-regular); }
+.lines td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: var(--sp-4); } .lines small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.lines tfoot :is(th, td) { font-weight: var(--fw-strong); } .lines tfoot tr:last-child :is(th, td) { border-bottom: 3px double var(--text); } .lines tfoot tr:first-child :is(th, td) { border-top: 1px solid var(--text); }
+.plain { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); } .plain li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; } .plain .ui-icon { color: var(--text-muted); }
+.pay { margin: 0; padding: 0; list-style: none; } .pay li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .pay small { grid-column: 1; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .pay b { font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+.next { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); } .next li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: var(--sp-3); } .next time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.dock { display: none; }
+.form { display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .side { position: static; } }
+@media (max-width: 860px) {
+  .top { padding: 0 var(--sp-4); min-height: 56px; } .hd h1 { font-size: 22px; line-height: 28px; }
+  .dock { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 10px var(--sp-4); border-top: 1px solid var(--line-press); background: var(--surface); } .dock > div { display: grid; min-width: 0; } .dock b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .dock small { color: var(--text-muted); font-size: var(--fs-13); } .dock[hidden] { display: none; }
+  html { scroll-padding-bottom: 88px; }
+}
+@media (max-width: 640px) { .next li { grid-template-columns: minmax(0, 1fr); gap: 0; } .top__end span { display: none; } }
+/* ---- this option ---- */
+.pg { padding-bottom: var(--sp-8); }
+.packs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); border: 0; margin: 0; padding: 0; min-width: 0; }
+.pack { position: relative; display: grid; align-content: start; gap: var(--sp-3); padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; } .pack:hover { border-color: var(--text-muted); }
+.pack:has(:checked) { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); } .pack:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pack__h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 24px; } .pack__h b { font-size: var(--fs-16); font-weight: var(--fw-strong); } .pack__h .ui-badge { margin-left: auto; }
+.pack__p { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; font-variant-numeric: tabular-nums; } .pack__p + small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; min-height: 20px; }
+.pack > p { min-height: 40px; } .pack h3 { font-size: var(--fs-14); font-weight: var(--fw-strong); padding-top: var(--sp-3); border-top: 1px solid var(--line); } .pack .plain { gap: 6px; }
+.why { display: flex; gap: 10px; color: var(--text-muted); } .why b { color: var(--text); font-weight: var(--fw-medium); }
+.cmp { width: 100%; border-collapse: collapse; table-layout: fixed; } .cmp :is(th, td) { padding: 10px var(--sp-4) 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: var(--fw-regular); overflow-wrap: anywhere; } .cmp thead th { font-weight: var(--fw-strong); } .cmp tbody th { color: var(--text-muted); } .cmp .is-on { background: var(--wash-accent); } .cmp :is(th, td):not(:first-child) { padding-left: var(--sp-3); }
+.xs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--sp-12); } .x { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; } .x > .ui-check { margin-top: 2px; } .x small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .x b { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; } .x.is-in { cursor: default; } .x.is-in b { color: var(--text-muted); font-weight: var(--fw-regular); }
+.bar { position: sticky; bottom: 0; z-index: 5; border-top: 1px solid var(--line-press); background: var(--surface); } .bar__in { display: flex; align-items: center; gap: var(--sp-4); max-width: 1160px; margin-inline: auto; padding: 12px var(--sp-8); } .bar__t { flex: 1; min-width: 0; display: grid; } .bar__t b { font: var(--fw-strong) var(--fs-20)/28px var(--font-display); font-variant-numeric: tabular-nums; } .bar__t span { color: var(--text-muted); overflow-wrap: anywhere; }
+html { scroll-padding-bottom: 96px; }
+@media (max-width: 860px) { .packs { grid-template-columns: minmax(0, 1fr); } .pack > p, .pack__p + small { min-height: 0; } .xs { grid-template-columns: minmax(0, 1fr); } .bar__in { padding: 10px var(--sp-4); }
+  .cmp thead { display: none; } .cmp, .cmp tbody, .cmp tr, .cmp :is(th, td) { display: block; } .cmp tr { display: grid; grid-template-columns: 84px minmax(0, 1fr); border-bottom: 1px solid var(--line); padding: 10px 0; gap: 2px 12px; } .cmp :is(th, td) { padding: 0; border: 0; } .cmp tbody th { grid-column: 1 / -1; color: var(--text); font-weight: var(--fw-medium); } .cmp td { display: contents; } .cmp td::before { content: attr(data-l); color: var(--text-muted); } .cmp .is-on::before { color: var(--text); font-weight: var(--fw-strong); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div id="app"></div>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the job: the same one in every option of this type ---- */
+const { icon, toast, money, state } = ui, esc = ui.escape, D = ui.date;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const app = $('#app'), is = (...s) => s.includes(state), many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const CO = { name: 'Northside Bathrooms', by: 'Marco Bellini', phone: '(03) 5550 0148' };
+const JOB = { no: 'Q-1048', title: 'Bathroom renovation', where: '14 Banksia Street, Thornbury', who: 'Sarah Whitfield', mail: 'sarah@whitfield.example', sent: '2026-12-21', until: '2027-01-20', start: '2027-02-08', end: '2027-02-23' };
+/* price and cost are for one unit, without GST */
+const LINES = [
+  { id: 'strip', name: 'Strip-out and disposal', note: 'Old tiles, bath, vanity and toilet, skip included', qty: 1, unit: 'job', price: 1450, cost: 980 },
+  { id: 'plumb', name: 'Plumbing', note: 'New pipes and drain, same positions as now', qty: 1, unit: 'job', price: 2600, cost: 1900 },
+  { id: 'seal', name: 'Waterproofing', note: 'With certificate', qty: 1, unit: 'job', price: 980, cost: 720 },
+  { id: 'elec', name: 'Electrical', note: 'Fan, 3 ceiling lights, 2 power points', qty: 1, unit: 'job', price: 1180, cost: 850 },
+  { id: 'tiles', name: 'Wall and floor tiles', note: 'Laid to the ceiling, matt white, 300 by 600 mm', qty: 28, unit: 'm²', price: 145, cost: 104 },
+  { id: 'shower', name: 'Walk-in shower', note: 'Fixed glass 1,200 mm, rain shower and hand shower', qty: 1, unit: 'pc', price: 2050, cost: 1480 },
+  { id: 'vanity', name: 'Vanity with basin', note: 'Oak, 900 mm, two drawers', qty: 1, unit: 'pc', price: 1240, cost: 890 },
+  { id: 'toilet', name: 'Toilet', note: 'Wall-faced, soft-close seat', qty: 1, unit: 'pc', price: 690, cost: 520 },
+  { id: 'taps', name: 'Taps and fittings', note: 'Brushed nickel', qty: 1, unit: 'set', price: 860, cost: 640 },
+  { id: 'paint', name: 'Painting', note: 'Ceiling, door and frame', qty: 1, unit: 'job', price: 430, cost: 310 }
+];
+const cents = (n) => Math.round(n * 100) / 100, inc = (n) => cents(n * 1.1), lineInc = (l) => inc(l.qty * l.price), gstIn = (t) => cents(t / 11);
+const FULL = LINES.reduce((s, l) => s + lineInc(l), 0);
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const day = (s) => { const d = D.fromIso(s); return `${WD[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; }, dayY = (s) => `${day(s)} ${s.slice(0, 4)}`;
+const daysTo = (s) => Math.round((D.fromIso(s) - D.today()) / 864e5), NOW = D.iso(D.today());
+const top = () => `<header class="top"><div class="top__brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span>${CO.name}</span></div><a class="ui-btn top__end" href="tel:+61355500148" aria-label="Call ${CO.by}, ${CO.phone}">${icon('phone')}<span>${CO.phone}</span></a></header>`;
+const linesTable = (total = FULL) => `<table class="lines"><caption class="ui-sr">What the price covers</caption><tbody>${LINES.map((l) => `<tr><th scope="row">${l.name}<small>${l.qty > 1 ? `${l.qty} ${l.unit}. ` : ''}${l.note}</small></th><td>${money(lineInc(l))}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">Total<small>Includes GST of ${money(gstIn(total))}</small></th><td>${money(total)}</td></tr></tfoot></table>`;
+const notIn = () => `<section class="blk"><h2>Not included</h2><ul class="plain"><li>${icon('minus')}<span>Asbestos. If we find any, we stop and give you a price first.</span></li><li>${icon('minus')}<span>Moving walls, doors or the window</span></li><li>${icon('minus')}<span>Repairs outside the bathroom</span></li></ul></section>`;
+const payPlan = (t = FULL) => { const a = cents(t * .2), b = cents(t * .5); return `<ul class="pay"><li><span>Deposit, 20%</span><b>${money(a)}</b><small>7 days after you accept</small></li><li><span>When the tiles are laid, 50%</span><b>${money(b)}</b><small>About Wed 17 Feb</small></li><li><span>When you have checked the finished room, 30%</span><b>${money(cents(t - a - b))}</b><small>About ${day(JOB.end)}</small></li></ul>`; };
+const nextSteps = (t = FULL) => `<ol class="next"><li><time>This week</time><span>${CO.by.split(' ')[0]} sends the invoice for the deposit of ${money(cents(t * .2))}</span></li><li><time>${day('2027-01-14')}</time><span>He comes to measure and check the colours with you</span></li><li><time>${day(JOB.start)}</time><span>Work starts. It takes 12 working days</span></li></ol>`;
+
+/* ---- this option ---- */
+const PACKS = [
+  { id: 'essential', name: 'Essential', price: 12056, days: 8, line: 'A fresh room that keeps the bath you have.', head: 'You get', has: ['New floor tiles, wall tiles to 1.2 m', 'New toilet and taps', 'White vanity, 750 mm', 'Waterproofing with certificate', 'Bath stays, with a new screen'] },
+  { id: 'complete', name: 'Complete', price: 17094, days: 12, best: 1, line: 'Everything new, with a walk-in shower.', head: 'Everything in Essential, but', has: ['Walk-in shower instead of the bath', 'Wall tiles to the ceiling', 'Oak vanity, 900 mm, two drawers', 'New pipes, fan and 3 lights'] },
+  { id: 'premium', name: 'Premium', price: 23078, days: 16, line: 'Shower and a bath, and a warm floor.', head: 'Everything in Complete, and', has: ['Freestanding bath next to the shower', 'Heated floor with a timer', 'Heated towel rail', 'Niche with light in the shower'] }
+];
+const ROWS = [['Shower', 'Over the bath', 'Walk-in, fixed glass', 'Walk-in, fixed glass'], ['Bath', 'Yours stays', 'None', 'Freestanding, 1,600 mm'], ['Wall tiles', 'To 1.2 m', 'To the ceiling', 'To the ceiling'], ['Vanity', 'White, 750 mm', 'Oak, 900 mm', 'Oak, 900 mm'], ['Heating', 'None', 'None', 'Floor and towel rail'], ['Toilet', 'Wall-faced, soft-close', 'Wall-faced, soft-close', 'Wall-faced, soft-close'], ['Waterproofing', 'With certificate', 'With certificate', 'With certificate'], ['Guarantee', '7 years', '7 years', '7 years'], ['Working days', '8', '12', '16']];
+const EXTRAS = [
+  { id: 'mirror', name: 'Mirror with light', note: '800 by 700 mm, does not fog up', price: 154 }, { id: 'rail', name: 'Heated towel rail', note: 'On its own switch', price: 418, inside: ['premium'] },
+  { id: 'niche', name: 'Niche in the shower wall', note: 'Tiled, 600 by 300 mm', price: 286, inside: ['premium'], not: { essential: 'Needs the walk-in shower' } }, { id: 'power', name: 'Extra power point', note: 'Next to the mirror', price: 132 }
+];
+let pick = is('chosen', 'extras', 'accepted') ? 'complete' : '', on = new Set(is('extras', 'accepted') ? ['mirror', 'rail'] : []), done = is('accepted') ? JOB.who : '', only = true;
+if (is('expired')) document.documentElement.dataset.today = '2027-01-25';
+const F = CO.by.split(' ')[0], pack = () => PACKS.find((p) => p.id === pick);
+const can = (x) => !(x.inside?.includes(pick) || x.not?.[pick]), taken = () => EXTRAS.filter((x) => on.has(x.id) && can(x));
+const total = () => (pack()?.price ?? 0) + taken().reduce((s, x) => s + x.price, 0);
+const short = (n) => money(n).replace('.00', '');
+const recipe = () => `<table class="lines"><tbody><tr><th scope="row">${pack().name}<small>${pack().line}</small></th><td>${money(pack().price)}</td></tr>${taken().map((x) => `<tr><th scope="row">${x.name}</th><td>${money(x.price)}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">Total<small>Includes GST of ${money(gstIn(total()))}</small></th><td>${money(total())}</td></tr></tfoot></table>`;
+
+const finished = () => { app.innerHTML = `${top()}<main class="ui-page ui-page--narrow pg"><div class="ui-alert ui-alert--good" role="status">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">You accepted the ${pack().name} package</p><p>A copy is on its way to ${JOB.mail}.</p></div></div><div class="hd"><h1 tabindex="-1" id="h">${pack().name}${taken().length ? ` with ${many(taken().length, 'extra')}` : ''}, ${money(total())}</h1><p>Accepted by ${esc(done)} on Mon 28 Dec 2026, 4:12 pm. Quote ${JOB.no}.</p></div><section class="blk"><h2>What you chose</h2>${recipe()}</section><section class="blk"><h2>What happens next</h2>${nextSteps(total()).replace('12 working days', `${pack().days} working days`)}</section><p class="quiet">Want to change something? Call ${F} on ${CO.phone} before you pay the deposit.</p></main>`; };
+const draw = () => {
+  const off = is('expired');
+  app.innerHTML = `${top()}<main class="ui-page pg">${off ? `<div class="ui-alert ui-alert--warn" role="status">${icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">These prices ended on ${day(JOB.until)}</p><p>${F} can check them and send new ones.</p></div></div>` : ''}
+    <div class="hd"><h1>${JOB.title}: choose one of three</h1><p>Quote ${JOB.no} for ${JOB.who}, ${JOB.where}. Prices include GST and hold until ${dayY(JOB.until)}.</p></div>
+    <fieldset class="packs"${off ? ' disabled' : ''}><legend class="ui-sr">Package</legend>${PACKS.map((p, i) => `<label class="pack"><span class="pack__h"><input class="ui-radio" type="radio" name="pack" value="${p.id}"${pick === p.id ? ' checked' : ''}><b>${p.name}</b>${p.best ? `<span class="ui-badge ui-badge--outline">${F} recommends</span>` : ''}</span><span><span class="pack__p">${short(p.price)}</span><small>${i ? `${short(p.price - PACKS[i - 1].price)} more than ${PACKS[i - 1].name}` : `${p.days} working days`}</small></span><p>${p.line}</p><h3>${p.head}</h3><ul class="plain">${p.has.map((t) => `<li>${icon(i ? 'plus' : 'check')}<span>${t}</span></li>`).join('')}</ul></label>`).join('')}</fieldset>
+    <p class="why">${icon('user')}<span><b>Why ${F} recommends Complete:</b> your bath leaks at the wall, so keeping it means opening the new tiles again later.</span></p>
+    <section class="blk"><h2>Extras</h2><div class="xs" id="xs"></div></section>
+    <section class="blk"><div class="ui-spread"><h2 class="ui-heading">Compare line by line</h2><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="only"${only ? ' checked' : ''}><span>Only what differs</span></label></div><table class="cmp"><thead><tr><th><span class="ui-sr">What</span></th>${PACKS.map((p) => `<th scope="col" data-c="${p.id}">${p.name}</th>`).join('')}</tr></thead><tbody id="cmp"></tbody></table></section>
+    <div class="main cols2">${notIn()}<section class="blk"><h2>How you pay</h2><p>20% as a deposit 7 days after you accept, 50% when the tiles are laid, 30% when you have checked the finished room.</p></section></div></main>
+    <div class="bar" role="region" aria-label="Your choice"><div class="bar__in"><div class="bar__t" aria-live="polite" id="sum"></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div></div>
+    <dialog class="ui-dialog ui-dialog--sheet" id="ok"><form method="dialog" id="okf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="okt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body form"><div id="okr"></div><p>Nothing is charged now. ${F} sends an invoice for the deposit.</p><div class="ui-field"><label class="ui-label" for="nm">Your full name</label><input class="ui-input" id="nm" autocomplete="name" autofocus aria-describedby="nm-h"><p class="ui-help" id="nm-h">Your name counts as your signature.</p><p class="ui-error" id="nm-e" hidden>${icon('alert', 'sm')}<span>Write your first and last name</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Keep looking</button><button class="ui-btn ui-btn--primary" id="okb"></button></div></form></dialog>`;
+  $('.packs').onchange = (e) => { const lost = EXTRAS.filter((x) => on.has(x.id) && can(x)); pick = e.target.value; const gone = lost.filter((x) => !can(x)); parts(); if (gone.length) toast(gone.map((x) => x.inside?.includes(pick) ? `${x.name} is part of ${pack().name}, so ${money(x.price)} came off` : `${x.name} came off: ${x.not[pick].toLowerCase()}`).join('. ')); };
+  $('#xs').onchange = (e) => { e.target.checked ? on.add(e.target.value) : on.delete(e.target.value); sum(); };
+  $('#only').onchange = (e) => { only = e.target.checked; table(); };
+  $('#go').onclick = () => { if (off) { const b = $('#go'); b.className = 'ui-btn ui-btn--done ui-btn--lg'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${icon('check')}Asked for new prices`; b.onclick = null; return; }
+    if (!pick) { const r = $('[name=pack]'); r.focus(); r.closest('.packs').scrollIntoView({ block: 'nearest' }); toast('Pick one of the three packages first'); return; }
+    $('#okt').textContent = `Accept ${pack().name}?`; $('#okr').innerHTML = recipe(); $('#okb').textContent = `Accept ${money(total())}`; ui.open('ok', $('#go')); };
+  $('#okf').onsubmit = (e) => { e.preventDefault(); const v = $('#nm').value.trim(); if (!/\S\s+\S/.test(v)) { $('#nm-e').hidden = false; $('#nm').setAttribute('aria-invalid', 'true'); $('#nm').focus(); return; } done = v; ui.close('ok'); finished(); scrollTo(0, 0); setTimeout(() => $('#h').focus()); };
+  parts();
+};
+const table = () => { $('#cmp').innerHTML = ROWS.filter((r) => !only || new Set(r.slice(1)).size > 1).map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((t, i) => `<td data-l="${PACKS[i].name}"${PACKS[i].id === pick ? ' class="is-on"' : ''}>${t}</td>`).join('')}</tr>`).join(''); $$('.cmp thead [data-c]').forEach((h) => h.classList.toggle('is-on', h.dataset.c === pick)); };
+const parts = () => {
+  $('#xs').innerHTML = EXTRAS.map((x) => { const inn = x.inside?.includes(pick), no = x.not?.[pick]; return `<label class="x${inn || no ? ' is-in' : ''}"><input class="ui-check" type="checkbox" value="${x.id}"${inn || (on.has(x.id) && !no) ? ' checked' : ''}${inn || no || is('expired') ? ' disabled' : ''}><span>${x.name}<small>${no || x.note}</small></span><b>${inn ? 'Included' : no ? '' : `+${short(x.price)}`}</b></label>`; }).join('');
+  table(); sum();
+};
+const sum = () => { const p = pack(), t = taken();
+  $('#sum').innerHTML = p ? `<b>${money(total())}</b><span>${p.name}${t.length ? ` plus ${t.map((x) => x.name.toLowerCase()).join(', ')}` : ''}. ${p.days} working days</span>` : `<b>No package chosen yet</b><span>From ${short(PACKS[0].price)} to ${short(PACKS[2].price)}</span>`;
+  $('#go').textContent = is('expired') ? 'Ask for new prices' : p ? `Accept ${p.name}` : 'Accept'; };
+done ? finished() : draw();
+if (is('extras')) requestAnimationFrame(() => $('#xs').scrollIntoView({ block: 'center' }));
+}
+</script>
+</body>
+</html>

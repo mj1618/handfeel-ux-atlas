@@ -97,9 +97,9 @@ It sits above the bottom bar, 56 px high: the customer, "Invoice not finished", 
 
 ## Tested by agents, not by people
 
-- Feel: You walk off in the middle of an invoice and nothing is lost. One press puts the cursor back, and the new tax rate is already in.
-- Reached 6 of 10 goals, 0.8 presses on average, ease 4 of 7
-- Easy: Two pages away, the way back was still one press; After adding GST the button said "Use GST 10% in the invoice", and the press filled the field and the total; Leaving with one filled field showed no new bar; A reload kept the bar and the draft
-- Hard: It helps with nothing but the unfinished form; It covers 60 px of every page until it is closed; After the second form is sent, the first one is only in Drafts
+- Feel: You walk off in the middle of an invoice and nothing is lost. One press puts the cursor back in the same field.
+- Reached 4 of 10 goals, 0.2 presses on average, ease 3 of 7
+- Easy: Four pages later the way back was still one press, with the typed note and the cursor in place; The new tax rate was filled in and the total followed; Closing the bar said where the draft went, with a link to it; It stood two Shift+Tab stops before the title, however long the page
+- Hard: It helps with nothing but the unfinished form; It covers 60 px of every page until it is closed; Only one form is in the bar; older ones are in Drafts
 - Still open: After a second form is sent, the bar does not return for the first one; That the bar is gone the next day is described, but cannot be tried in the demo
 - Verdict: ship

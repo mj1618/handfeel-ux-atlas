@@ -29,7 +29,7 @@
   .orders li { grid-template-columns: 68px minmax(0, 1fr) auto; } .orders li > :nth-child(2) { text-align: left; } .orders li.is-new { animation: come 2.4s var(--ease-out); } @keyframes come { 0%, 40% { background: var(--wash-accent); } } .orders .ui-two small { white-space: normal; }
   .stack2 { display: grid; gap: var(--sp-8); }
   @media (max-width: 1000px) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .cols > :first-child { grid-column: 1 / -1; } }
-  @media (max-width: 640px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; } .now { grid-template-columns: minmax(0, 1fr); gap: 16px; } .now__n b { font-size: 48px; line-height: 56px; } .mins { height: 88px; gap: 2px; } .mins__key { justify-content: flex-start; } .day { grid-template-columns: 1fr 1fr; gap: 16px; } .day > div, .day > div:first-child { padding: 0; border: 0; } .day > div:first-child { grid-column: 1 / -1; } .status { width: 100%; justify-content: space-between; } }
+  @media (max-width: 640px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; } .now { grid-template-columns: minmax(0, 1fr); gap: 16px; } .now__n b { font-size: 48px; line-height: 56px; } .mins { height: 88px; gap: 2px; } .mins__key { justify-content: flex-start; } .day { grid-template-columns: 1fr 1fr; gap: 16px; } .day > div, .day > div:first-child { padding: 0; border: 0; } .day > div:first-child { grid-column: 1 / -1; } .status { width: 100%; justify-content: space-between; flex-wrap: nowrap; } .status p { min-width: 0; } .status .ui-btn { flex: none; } .status b { white-space: nowrap; } }
 </style>
 </head>
 <body>
@@ -41,7 +41,7 @@
     <div class="ui-page" id="page">
       <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Live view</h1></div><div class="ui-pagehead__actions status"><p id="clock"></p><button class="ui-btn" id="pause"></button></div></header>
       <div class="ui-alert ui-alert--warn" id="stale" role="alert" hidden><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">No new figures since 2:31 pm</p><p>What you see is 9 minutes old. The shop may be busier or quieter than this. We try again every 30 seconds.</p></div><button class="ui-btn ui-btn--sm" id="retry">Try now</button></div>
-      <section class="now" aria-label="Right now"><div class="now__n"><h2>Visits right now</h2><b id="right"></b><p>Active in the last 5 minutes</p></div><div><p class="mins__key"><span><i></i>Visits started per minute</span><span><u></u>Order</span></p><div class="mins" id="mins" role="img"></div><p class="axis" style="margin-bottom:0"><span>30 minutes ago</span><span>15</span><span>Now</span></p></div></section>
+      <section class="now" aria-label="Right now"><div class="now__n"><h2 id="rightnow">Visits right now</h2><b id="right"></b><p>Active in the last 5 minutes</p></div><div><p class="mins__key"><span><i></i>Visits started per minute</span><span><u></u>Order</span></p><div class="mins" id="mins" role="img"></div><p class="axis" style="margin-bottom:0"><span>30 minutes ago</span><span>15</span><span id="last">Now</span></p></div></section>
       <section aria-labelledby="dh"><h2 class="h" id="dh">Today so far <small id="against"></small></h2><dl class="day" id="day"></dl></section>
       <div class="cols">
         <section aria-labelledby="oh"><h2 class="h" id="oh">Latest orders</h2><ol class="rows orders" id="orders"></ol></section>
@@ -214,7 +214,7 @@ function draw(m) {
 function head() {
   const m = clockNow(), w = paused && !stale ? sum(upTo(all, m, shown)) : null; $('page').className = 'ui-page' + (stale ? ' is-stale' : paused ? ' is-paused' : ''); $('stale').hidden = !stale; $('pause').hidden = stale;
   $('clock').innerHTML = `<span class="dot"></span>` + (stale ? `<b>Not live.</b> Last figures 2:31 pm` : paused ? `<b>Paused at ${time(shown, true)}.</b> ${w.v} ${w.v === 1 ? 'visit' : 'visits'}${w.o ? ` and ${w.o} ${w.o === 1 ? 'order' : 'orders'}` : ''} since` : `<b>Live.</b> ${time(m, true)}`);
-  const label = paused ? 'Go live' : 'Pause'; if ($('pause').dataset.l !== label) { $('pause').dataset.l = label; $('pause').innerHTML = ui.icon(paused ? 'play' : 'pause') + label; }
+  $('rightnow').textContent = stale || paused ? `Visits at ${clock(shown)}` : 'Visits right now'; $('last').textContent = stale || paused ? clock(shown) : 'Now'; const label = paused ? 'Go live' : 'Pause'; if ($('pause').dataset.l !== label) { $('pause').dataset.l = label; $('pause').innerHTML = ui.icon(paused ? 'play' : 'pause') + label; }
 }
 $('pause').onclick = () => { paused = !paused; if (!paused) draw(clockNow()); else shown = clockNow(); head(); ui.say(paused ? 'Paused' : 'Live again'); };
 $('retry').onclick = () => { const b = $('retry'); if (b.getAttribute('aria-busy') === 'true') return; b.innerHTML = '<span>Try now</span>'; b.setAttribute('aria-busy', 'true'); setTimeout(() => { stale = false; draw(clockNow()); head(); $('pause').focus(); ui.toast('Live again. The missing 9 minutes are filled in.'); }, 900); };

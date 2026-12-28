@@ -25,6 +25,7 @@
   .months .ui-cal__day.is-mine:not(.is-picked) { color: var(--text); } .key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 12px 0 0; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .key s { margin-right: 2px; }
   .ends { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line-field); border-radius: var(--r-md); } .ends button { display: grid; gap: 2px; padding: 8px 12px; border: 0; background: none; text-align: left; cursor: pointer; border-radius: var(--r-md); min-height: 58px; color: inherit; } .ends button + button { border-left: 1px solid var(--line); } .ends small { font-size: var(--fs-13); color: var(--text-muted); } .ends b { font-weight: var(--fw-medium); white-space: nowrap; } .ends b.is-none { color: var(--text-muted); font-weight: var(--fw-regular); }
   .ends button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); } .ends button:hover { background: var(--wash-1); }
+  .months .ui-cal__day.is-was:not(.is-picked) { box-shadow: inset 0 0 0 1.5px var(--accent); }
   .tell .done { display: flex; align-items: center; gap: 6px; min-height: 36px; } .done .ui-btn { margin-left: auto; }
   .tell { display: grid; gap: 10px; } .tell p { margin: 0; text-wrap: pretty; } .tell h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .tell .ui-row { gap: 8px; } .sums { margin: 0; display: grid; gap: 6px; } .sums div { display: flex; justify-content: space-between; gap: 12px; } .sums dt { color: var(--text-muted); } .sums dd { margin: 0; font-variant-numeric: tabular-nums; } .sums .is-total { padding-top: 8px; margin-top: 2px; border-top: 1px solid var(--line); font-weight: var(--fw-strong); } .sums .is-total dt { color: inherit; }
   @media (max-width: 1010px) { .book { grid-template-columns: minmax(0, 1fr); } .side { border: 0; border-top: 1px solid var(--line); } }
@@ -119,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const TAKEN = [[today, mk(2026, 11, 30)], [jan(8), jan(10)], [jan(23), jan(27)], [feb(12), feb(14)], [feb(22), feb(25)]], taken = (d) => TAKEN.some(([x, y]) => iso(d) >= iso(x) && iso(d) <= iso(y));
   const price = (d) => (d <= jan(4) ? 290 : [5, 6].includes(d.getDay()) ? 220 : 180), least = (d) => (d <= jan(4) ? 5 : 3);
   const long = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`, short = (d) => `${wd(d)} ${d.getDate()} ${mon(d)}`, nights = (n) => many(n, 'night');
-  let a = null, b = null, turn = 'a', done = false;
+  let a = null, b = null, turn = 'a', done = false, kept = null;
 
   const nextTaken = (d) => { let x = d; while (!taken(x) && x < LAST) x = add(x, 1); return x; };
   /* Reasons, first match wins. Each is one sentence about this day, with the days that would work. */
@@ -141,25 +142,30 @@ document.addEventListener('DOMContentLoaded', () => {
     min: today, max: LAST, why: (d) => { if (a && b && d >= a && d <= b) return ''; const r = no(d); return (r?.early ? noArrival(d) : r) ? 'no' : ''; },
     cell(d, r) {
       const leaving = turn === 'b' && a && d > a, k = d < today ? null : leaving ? noLeaving(d) : noArrival(d), t = taken(d), show = d >= today && !t && d <= LAST && !(b && iso(d) === iso(b)), mine = a && b && d >= a && d <= b;
-      return { html: show ? `<small>${price(d)}</small>` : '', cls: `${t && !mine && (!leaving || k) ? 'is-taken' : ''}${!k && d >= today && leaving && !b ? ' is-ok' : ''}${mine ? ' is-mine' : ''}`, label: mine ? (iso(d) === iso(b) ? 'check out' : `$${price(d)} a night`) : k ? (k.why ?? '') : leaving ? `check out, ${nights(gap(a, d))}` : `$${price(d)} a night` };
+      return { html: show ? `<small>${price(d)}</small>` : '', cls: `${t && !mine && (!leaving || k) ? 'is-taken' : ''}${!k && d >= today && leaving && !b ? ' is-ok' : ''}${mine ? ' is-mine' : ''}${kept && [iso(kept.a), iso(kept.b)].includes(iso(d)) ? ' is-was' : ''}`, label: mine ? (iso(d) === iso(b) ? 'check out' : `$${price(d)} a night`) : k ? (k.why ?? '') : leaving ? `check out, ${nights(gap(a, d))}` : `$${price(d)} a night` };
     },
     onPick(d, r) {
       done = false; const x = no(d);
       if (turn === 'b' && x?.early) { const y = noArrival(d); if (y) return blocked(d, y, noArrival, 'a'); arrive(d); return; }
       if (r || x) return blocked(d, x ?? {}, turn === 'b' ? noLeaving : noArrival, turn);
-      if (turn === 'a' || !a) arrive(d); else { b = d; turn = 'a'; cal.set(a, b, false); tell(); }
+      if (turn === 'a' || !a) arrive(d); else { b = d; turn = 'a'; kept = null; cal.set(a, b, false); tell(); }
     },
     onAim(d, r) { if (turn === 'b' && a && !b && !blockedOn) { if (d && !r && d > a) sums(d); else tell(); } },
   });
   let blockedOn = null;
-  function arrive(d) { a = d; b = null; turn = 'b'; cal.set(a, null, false); tell(); }
+  /* Changing one end keeps the other. A new arrival keeps the check-out if that stay is still allowed; if not, it says so and asks for a new one. */
+  function arrive(d) {
+    const out = kept?.b; kept = null; a = d; b = null; turn = 'b'; if (out && !noLeaving(out)) { b = out; turn = 'a'; } cal.set(a, b, false); tell();
+    if (out && !b) $('#tell p').insertAdjacentHTML('beforebegin', `<p>Leaving ${short(out)} no longer fits.</p>`);
+  }
+  function restore() { ({ a, b } = kept); kept = null; turn = 'a'; cal.set(a, b, false); tell(); }
   /* A press on a day that cannot be chosen is answered with the reason and the nearest days that can. */
   function blocked(d, r, test, which) {
     blockedOn = d; const list = near(d, test).filter((x) => which !== 'b' || x > a);
     $('#tell').innerHTML = `<p><b>${r.why ?? 'That day cannot be booked.'}</b></p>${list.length ? `<p class="ui-muted">${which === 'b' ? 'Check out on' : 'Check in on'}</p><div class="ui-row ui-row--wrap">${list.map((x) => `<button type="button" class="ui-btn" data-take="${iso(x)}">${short(x)}</button>`).join('')}</div>` : ''}${which === 'b' && !noArrival(d) ? `<p class="ui-muted">Or start again</p><div class="ui-row"><button type="button" class="ui-btn" data-arrive="${iso(d)}">Check in ${short(d)}</button></div>` : ''}`; ends();
   }
   function ends() {
-    for (const [id, d, word] of [['in', a, 'Check in'], ['out', b, 'Check out']]) { const e = $(`#${id}`); e.innerHTML = `<small>${word}</small><b${d ? '' : ' class="is-none"'}>${d ? short(d) : 'Choose a day'}</b>`; e.setAttribute('aria-pressed', (id === 'in' ? 'a' : 'b') === turn && !(a && b)); }
+    for (const [id, d, word] of [['in', a ?? kept?.a, 'Check in'], ['out', b ?? kept?.b, 'Check out']]) { const e = $(`#${id}`); e.innerHTML = `<small>${word}</small><b${d ? '' : ' class="is-none"'}>${d ? short(d) : 'Choose a day'}</b>`; e.setAttribute('aria-pressed', (id === 'in' ? 'a' : 'b') === turn && !(a && b)); }
   }
   function sums(d) {
     const kinds = new Map(); let sum = 0; for (let x = a; x < d; x = add(x, 1)) { const p = price(x); kinds.set(p, (kinds.get(p) ?? 0) + 1); sum += p; }
@@ -171,7 +177,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const from1 = add(a, least(a)), to = [nextTaken(a), add(a, MOST), LAST].sort((x, y) => x - y)[0], only = iso(from1) === iso(to);
     $('#tell').innerHTML = `<h2>When do you leave?</h2><p class="ui-muted">${only ? `Only ${long(to)} is possible: the next guest arrives that day.` : `${long(from1)} at the earliest, ${long(to)} at the latest.`}</p>`;
   }
-  $('.ends').addEventListener('click', (e) => { const k = e.target.closest('button').dataset.end; done = false; turn = k === 'b' && a ? 'b' : 'a'; if (turn === 'b') b = null; else if (a) { a = b = null; } cal.set(a, b, false); tell(); cal.focus(); });
+  $('.ends').addEventListener('click', (e) => { const k = e.target.closest('button').dataset.end; if (kept && turn === k) return restore(); if (kept) restore(); done = false; if (a && b) kept = { a, b }; turn = k === 'b' && a ? 'b' : 'a'; b = null; if (turn === 'a') a = null; cal.set(a, b, false); if (kept) cal.at(kept[k]); tell(); cal.focus(); });
+  /* Escape, or a second press on the same box, puts the stay back as it was. */
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && kept) { const box = turn === 'b' ? '#out' : '#in'; e.preventDefault(); restore(); $(box).focus(); } });
   $('#tell').addEventListener('click', (e) => { const again = e.target.closest('[data-arrive]'); if (again) { arrive(from(again.dataset.arrive)); cal.focus(); return; } const t = e.target.closest('[data-take]'); if (t) { $(`[data-day="${t.dataset.take}"]`)?.click(); if (!$(`[data-day="${t.dataset.take}"]`)) { cal.at(from(t.dataset.take)); $(`[data-day="${t.dataset.take}"]`).click(); } cal.focus(); } if (e.target.closest('[data-book]')) { done = Date.now(); sums(b); $('[data-undo]').focus(); } /* The second press of a double-click must not undo what the first one did. */
     if (e.target.closest('[data-undo]') && Date.now() - done > 600) { done = false; sums(b); $('[data-book]').focus(); } });
 

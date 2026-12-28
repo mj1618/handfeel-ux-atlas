@@ -37,9 +37,9 @@
   .day { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-12); line-height: 14px; color: var(--text-muted); } .day b { font-size: var(--fs-16); line-height: 20px; color: var(--text); }
   .event .ui-two { flex: 1; min-width: 0; }
   /* answers */
-  .thread { display: grid; gap: 14px; padding: 14px 0 8px; border-top: 1px solid var(--line); }
+  .thread { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; gap: 14px; padding: 14px 0 8px; border-top: 1px solid var(--line); }
   .thread .ui-comment { gap: 2px 10px; } .thread .ui-comment > .ui-avatar { grid-row: span 2; } .thread__none { margin: 0; color: var(--text-muted); }
-  .answer { display: flex; align-items: flex-end; gap: 8px; } .answer .ui-textarea { flex: 1; min-width: 0; min-height: var(--h-md); padding-block: 5px; resize: none; field-sizing: content; height: auto; max-height: 140px; }
+  .answer { display: flex; align-items: flex-end; gap: 8px; } .answer .ui-textarea { flex: 1; width: 0; min-width: 0; min-height: var(--h-md); padding-block: 5px; resize: none; field-sizing: content; height: auto; max-height: 140px; }
   /* a short film */
   .film { position: relative; display: block; width: 100%; height: 100%; } .film__pic { position: absolute; inset: 0; }
   .film__bar { position: absolute; inset: auto 0 0; height: 4px; background: color-mix(in oklab, var(--strong) 40%, transparent); } .film__bar i { display: block; height: 100%; width: 0; background: var(--on-strong); }
@@ -75,12 +75,14 @@
   .col h1 { margin: 0; }
   .ask { display: grid; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); } .ask__in { display: flex; align-items: center; gap: 12px; } .ask__in button { flex: 1; justify-content: flex-start; color: var(--text-muted); font-weight: var(--fw-regular); border-color: var(--line-field); } .ask form { padding: 4px 0; }
   .bar { display: flex; align-items: center; gap: 4px; justify-content: flex-end; } .bar h1 { margin-right: auto; }
+  @media (max-width: 679px) { #note .ui-alert { border-radius: 0; border-inline: 0; } }
   #note:empty, #mid:empty, #tail:empty { display: none; }
   .feed { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); } .feed:empty { display: none; }
-  .fresh { position: sticky; top: 68px; z-index: 5; height: 0; display: grid; justify-items: center; } .fresh .ui-btn { height: var(--h-md); }
+  /* The pill sits on the seam between the post box and the first post: it covers no name and moves nothing. */
+  .fresh { --g: 16px; position: sticky; top: calc(86px + var(--g) / 2); z-index: 5; height: 0; margin-bottom: calc(var(--g) * -1); display: grid; justify-items: center; } .fresh .ui-btn { height: var(--h-md); transform: translateY(calc(-50% - var(--g) / 2 + var(--d, 0px))); } .end .is-wait { background: var(--surface-2); color: var(--text); }
   .end { display: grid; justify-items: center; gap: 6px; padding: 20px 16px; text-align: center; } .end p { margin: 0; } .end .ui-btn { margin-top: 8px; }
   .gap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 14px 20px; border: 1px dashed var(--line-press); border-radius: var(--r-lg); } .gap p { flex: 1 1 260px; margin: 0; }
-  @media (max-width: 679px) { .col { padding: 12px 0 48px; gap: 12px; } .bar, .col > .ui-alert { margin-inline: 16px; } .bar .ui-btn { padding-inline: 8px; } .ask, .feed .post { border-inline: 0; border-radius: 0; } .feed { gap: 8px; } .gap { margin-inline: 16px; } .ask__in > .ui-avatar { display: none; } }
+  @media (max-width: 679px) { .col { padding: 12px 0 48px; gap: 12px; } .fresh { --g: 12px; --d: 2px; } .bar, .col > .ui-alert { margin-inline: 16px; } .bar .ui-btn { padding-inline: 8px; } .ask, .feed .post { border-inline: 0; border-radius: 0; } .feed { gap: 8px; } .gap { margin-inline: 16px; } .ask__in > .ui-avatar { display: none; } }
 </style>
 </head>
 <body>
@@ -294,8 +296,8 @@ const numbered = (html, list) => { let n = 0; return html.replace(/<article clas
 /* ---- what buttons do ---- */
 const A = {
   like(id) { S.liked.has(id) ? S.liked.delete(id) : S.liked.add(id); paint(id); },
-  save(id) { const on = !S.saved.has(id); on ? S.saved.add(id) : S.saved.delete(id); paint(id); App.saved?.(id, on); ui.toast(on ? 'Saved. Find it under your picture, top right.' : 'Taken out of your saved posts', { action: 'Undo', onAction: () => { on ? S.saved.delete(id) : S.saved.add(id); paint(id); App.saved?.(id, !on); } }); },
-  thread(id, b) { if (b.closest('[data-view="full"]')) return $('textarea', b.closest('.post')).focus(); S.open.has(id) ? S.open.delete(id) : S.open.add(id); paint(id); },
+  save(id) { const on = !S.saved.has(id); on ? S.saved.add(id) : S.saved.delete(id); paint(id); App.saved?.(id, on); ui.toast(on ? `Saved. Find it under ${App.savedIn ?? 'your picture, top right'}.` : 'Taken out of your saved posts', { action: 'Undo', onAction: () => { on ? S.saved.delete(id) : S.saved.add(id); paint(id); App.saved?.(id, !on); } }); },
+  thread(id, b) { if (b.closest('[data-view="full"]')) return $('textarea', b.closest('.post')).focus(); S.open.has(id) ? S.open.delete(id) : S.open.add(id); paint(id); if (S.open.has(id) && !get(id).re.length) $(`[data-id="${id}"] .answer textarea`)?.focus({ preventScroll: true }); },
   full(id) { S.full.add(id); paint(id); const el = $(`[data-id="${id}"] .post__text`); el.tabIndex = -1; el.focus({ preventScroll: true }); },
   play(id, b) { Film.toggle(b.closest('.film')); },
   read(id) { openPost(id); },
@@ -329,11 +331,13 @@ function openPost(id, list = run) {
   run = list; const p = get(id), at = list.indexOf(id), d = $('#reader'); S.seen?.add(id); App.opened?.(id);
   d.classList.toggle('is-pictured', !!(p.pic || p.film || p.img)); d.classList.toggle('ui-dialog--xl', !!(p.pic || p.film || p.img)); d.classList.toggle('ui-dialog--lg', !(p.pic || p.film || p.img));
   $('.read', d).innerHTML = `<div class="read__bar"><h2 class="ui-muted">${esc(GROUPS[p.group][0])}</h2>${list.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-step="-1" aria-label="Post before" ${at < 1 ? 'disabled' : ''}>${icon('chevron-left')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-step="1" aria-label="Next post" ${at === list.length - 1 ? 'disabled' : ''}>${icon('chevron-right')}</button>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div>${card(p, { all: true })}`;
-  if (!d.open) { ui.open('reader', document.activeElement); $('.post', d).focus({ focusVisible: false }); } d.scrollTop = 0;
+  if (!d.open) { ui.open('reader', document.activeElement); history.pushState({ read: 1 }, ''); $('.post', d).focus({ focusVisible: false }); } d.scrollTop = 0;
 }
 $('#reader').addEventListener('click', (e) => { const b = e.target.closest('[data-step]'); if (b) { const s = b.dataset.step; openPost(run[run.indexOf($('#reader .post').dataset.id) + +s]); ($(`#reader [data-step="${s}"]:enabled`) ?? $('#reader .post')).focus(); } });
 $('#reader').addEventListener('keydown', (e) => { if (e.target.matches('textarea')) return; const s = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (s) $(`#reader [data-step="${s}"]:enabled`)?.click(); });
-$('#reader').addEventListener('close', () => { if (Film.el) Film.pause(); });
+$('#reader').addEventListener('close', () => { if (Film.el) Film.pause(); if (history.state?.read) history.back(); });
+/* The Back button of the browser closes the post. It does not leave the feed. */
+addEventListener('popstate', () => { if ($('#reader').open && !history.state?.read) ui.close('reader'); });
 
 const composer = (k) => `<form class="compose" id="${k}-form"><div class="ui-field"><label class="ui-label" for="${k}-t">Title</label><input class="ui-input" id="${k}-t" maxlength="90" placeholder="Say it in one line"></div><div class="ui-field"><label class="ui-label" for="${k}-x">Text <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="${k}-x" rows="3"></textarea></div><div class="ui-field"><label class="ui-label" for="${k}-g">Group</label><span class="ui-select"><select id="${k}-g">${Object.entries(GROUPS).filter(([g]) => g !== 'news').map(([g, [n]]) => `<option value="${g}">${n}</option>`).join('')}</select></span></div><div class="compose__pic" hidden></div><div class="compose__foot"><label class="ui-btn compose__file">${icon('image')}Add a picture<input type="file" accept="image/*" aria-label="Add a picture"></label>${k === 'in' ? '<button class="ui-btn is-end" type="button" data-cancel>Cancel</button>' : '<span class="is-end"></span>'}<button class="ui-btn ui-btn--primary">Post</button></div></form>`;
 function wire(k, done) {
@@ -380,23 +384,27 @@ $('#in-form').addEventListener('click', (e) => { if (e.target.closest('[data-can
 ask.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#in-form').hidden) askOpen(false); });
 
 const sinceText = () => (last === LAST ? 'yesterday, 6:00 pm' : last > '2026-12-28' ? `${clock(last.slice(11))} today` : `${dayText(last, true)}`);
-App.render = () => {
+App.render = (endOnly) => {
   const all = shown().filter((p) => group === 'all' || p.group === group), top = order === 'top';
   const fresh = top ? [] : all.filter((p) => p.at > last && (!gap || p.near)), rest = top ? [...all].sort(byLikes) : all.filter((p) => p.at <= last);
   const n = top ? 10 + older : older, old = rest.slice(0, n), more = rest.length - old.length;
-  $('#new').innerHTML = numbered(fresh.map((p) => card(p)).join(''), fresh); $('#new').hidden = !fresh.length;
-  const done = `<div class="end"><span class="tick">${icon('check')}</span><p class="ui-strong">You are up to date</p><p class="ui-muted">${S.offline ? 'As far as we can tell without a connection.' : fresh.length ? `That was everything since ${sinceText()}.` : `Nothing new${group === 'all' ? '' : ` in ${GROUPS[group][0]}`} since ${sinceText()}.`}</p>${old.length || !rest.length ? '' : '<button class="ui-btn" id="older">Show older posts</button>'}</div>`;
+  if (!endOnly) $('#new').innerHTML = numbered(fresh.map((p) => card(p)).join(''), fresh); $('#new').hidden = !fresh.length;
+  const n1 = pending().length, inG = group === 'all' ? '' : ` in ${GROUPS[group][0]}`;
+  const done = `<div class="end">${n1 ? `<span class="tick is-wait">${icon('arrow-up')}</span><p class="ui-strong">${plural(n1, 'new post')} came in while you were reading</p><p class="ui-muted">You have seen everything before that.</p><button class="ui-btn" data-fresh>Show ${plural(n1, 'new post')}</button>` : `<span class="tick">${icon('check')}</span><p class="ui-strong">You are up to date${inG}</p><p class="ui-muted">${S.offline ? 'As far as we can tell without a connection.' : fresh.length ? `That was everything since ${sinceText()}.` : `Nothing new since ${sinceText()}.`}</p>`}${old.length || !rest.length ? '' : '<button class="ui-btn" id="older">Show older posts</button>'}</div>`;
   $('#mid').innerHTML = !S.posts.length ? nobody : top ? '' : gap ? `<div class="gap"><p><b class="ui-num">${gap} more posts</b> between here and where you stopped, ${dayText(last, true)}</p><button class="ui-btn ui-btn--sm" id="gap-more">Show 8 more</button><button class="ui-btn ui-btn--sm" id="gap-go">Go to where I stopped</button></div>` : done;
+  if (endOnly) return pill();
   $('#old').innerHTML = numbered(old.map((p) => card(p)).join(''), old); $('#old').hidden = !old.length;
   $('#tail').innerHTML = !old.length ? '' : more > 0 ? '<div class="end"><button class="ui-btn" id="older">Show 10 more</button></div>' : `<div class="end"><p class="ui-muted">That is every post${group === 'all' ? '' : ` in ${GROUPS[group][0]}`}.</p></div>`;
   $$('.bar .ui-btn').forEach((b) => { b.hidden = !S.posts.length; });
   pill();
 };
 const nobody = `<div class="ui-empty">${ui.art('people')}<h3>You do not follow any groups yet</h3><p>Posts from the groups you pick appear here, newest first.</p><div class="ui-empty__actions" style="flex-wrap:wrap;justify-content:center">${Object.entries(GROUPS).map(([k, [n, m]]) => `<button class="ui-btn" data-join="${k}" aria-pressed="false">${icon('plus', 'sm')}${n} <span class="ui-muted">${m}</span></button>`).join('')}</div></div>`;
-const pill = () => { $('#fresh').hidden = !waiting.length || order === 'top'; $('#fresh-b').innerHTML = `${icon('arrow-up', 'sm')}Show ${plural(waiting.length, 'new post')}`; };
+/** What waits, in the group that is open. */
+function pending() { return waiting.filter((p) => group === 'all' || p.group === group); }
+const pill = () => { const n = pending().length; $('#fresh').hidden = !n || order === 'top'; $('#fresh-b').innerHTML = `${icon('arrow-up', 'sm')}Show ${plural(n, 'new post')}`; };
 /* New posts only change the number on the pill. They come in when they are asked for. */
-const arrive = (p) => { if (S.offline || waiting.includes(p) || S.posts.includes(p)) return; waiting.unshift(p); pill(); ui.say(plural(waiting.length, 'new post')); };
-$('#fresh-b').addEventListener('click', () => { const f = waiting[0]; S.posts.unshift(...waiting); waiting = []; group = 'all'; sync(); App.render(); scrollTo(0, 0); $(`[data-id="${f.id}"]`).focus({ preventScroll: true, focusVisible: false }); });
+const arrive = (p) => { if (S.offline || waiting.includes(p) || S.posts.includes(p)) return; waiting.unshift(p); App.render(true); ui.say(plural(waiting.length, 'new post')); };
+document.addEventListener('click', (e) => { if (!e.target.closest('#fresh-b, [data-fresh]')) return; const l = pending(); S.posts.unshift(...l); waiting = waiting.filter((p) => !l.includes(p)); App.render(); scrollTo(0, 0); $(`[data-id="${l[0].id}"]`).focus({ preventScroll: true, focusVisible: false }); });
 const sync = () => { $$('#g [data-group]').forEach((b) => b.setAttribute('aria-checked', b.dataset.group === group)); $('[data-ui-menu="g"] [data-ui-label]').textContent = group === 'all' ? 'All groups' : GROUPS[group][0]; };
 $('#g').addEventListener('click', (e) => { const b = e.target.closest('[data-group]'); if (b) { group = b.dataset.group; older = 0; scrollTo(0, 0); sync(); App.render(); } });
 $('#o').addEventListener('click', (e) => { const b = e.target.closest('[data-order]'); if (b) { order = b.dataset.order; older = 0; scrollTo(0, 0); App.render(); } });

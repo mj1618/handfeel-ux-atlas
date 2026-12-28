@@ -201,7 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const rows = [['Revenue', now.money, was?.money, dollars], ['Bookings', now.n, was?.n, (x) => (daily ? x.toFixed(1) : x.toLocaleString('en-AU'))], ['Average booking', now.money / now.n, was && was.money / was.n, dollars, true]];
     $('.figs').classList.toggle('is-one', !g);
     $('.figs thead').innerHTML = `<tr><th scope="col">${daily ? 'Per day' : ''}<span class="ui-sr">Figure</span></th><th scope="col"><i class="key"></i>${span(per.a, per.b)}</th>${g ? `<th scope="col"><i class="key key--was"></i>${span(g.a, g.b)}</th><th scope="col">Change</th>` : ''}</tr>`;
-    $('.figs tbody').innerHTML = rows.map(([name, a, b, f, mean]) => { if (daily && !mean) { a /= n; b /= k; } const c = g ? (a - b) / b : 0, p = Math.abs(c * 100); return `<tr><th scope="row">${name}</th><td>${f(a)}</td>${g ? `<td class="is-was">${f(b)}</td><td>${!b && a ? 'new' : !b || p < .05 ? 'no change' : `${c < 0 ? '−' : '+'}${p.toFixed(p < 10 ? 1 : 0)}%`}</td>` : ''}</tr>`; }).join('');
+    $('.figs tbody').innerHTML = rows.map(([name, a, b, f, mean]) => { if (daily && !mean) { a /= n; b /= k; } const c = g ? (a - b) / b : 0, p = Math.abs(c * 100); return `<tr><th scope="row">${name}</th><td>${f(a)}</td>${g ? `<td class="is-was">${f(b)}</td><td>${!b && a ? 'new' : !b || p < .05 ? '0%' : `${c < 0 ? '−' : '+'}${p.toFixed(p < 10 ? 1 : 0)}%`}</td>` : ''}</tr>`; }).join('');
     say(g ? `${span(per.a, per.b)} compared with ${span(g.a, g.b)}` : `${span(per.a, per.b)}, no comparison`);
   }
   $('#note').addEventListener('click', (e) => { if (e.target.closest('[data-daily]')) { daily = !daily; draw(); $('[data-daily]')?.focus(); } });

@@ -4,12 +4,12 @@
 Read about the event on the left; date, price and button stay in a box on the right.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Paid or limited events on one date: talks, classes, concerts, fairs, one-day conferences
 - Avoid when: The event repeats on many dates, or people come for single sessions of a large programme
-- Gains: The price and the button are in view at any point of the page; Everything needed to decide is in one small place; The same box can say sold out, moved, cancelled, over, or show the ticket; Everybody knows it from shops
-- Costs: On a phone the box pushes the story down, and a bar is needed later on; Several kinds of ticket make the box tall; more than about five need their own step; The programme is far down, so weak for events with many sessions
+- Gains: The price and the button are in view at any point of the page; Everything needed to decide is in one small place; The same box can say sold out, moved, cancelled, over, or show the ticket; Everybody knows it from shops; One more person is one press on the number
+- Costs: On a phone the box pushes the story down, and a bar is needed later on; Several kinds of ticket make the box tall; more than about five need their own step; The programme starts a screen down, so weak for events with many sessions
 - Seen in: Luma (registration box, turns into a wait list), Humanitix (date, venue, tickets, refund policy)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/event-details-with-ticket-box.html (add `?state=few-left`, `?state=sold-out`, `?state=booked`, `?state=moved`, `?state=called-off`, `?state=over`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/event-details-with-ticket-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/event-details-with-ticket-box-phone.jpg)
@@ -35,8 +35,9 @@ Rebuild it with the product's own components. Not tested yet.
 4. The button opens a window over the page: what they buy, name on the ticket, email, way to pay, and “Pay $190”
 5. A workshop ticket asks there which workshop
 6. After paying, the window closes and the box is the ticket: “You are going”, code, name, number of tickets, order number, “Show ticket” and “Add to calendar”
-7. “Change or cancel” holds: change the name, buy more tickets, cancel for a full refund. Cancelling asks once and names the amount
-8. Sold out: the button becomes “Join the wait list”. After it the box says the place in the line and how long a free place is held
+7. “Change or cancel” holds: change the name, buy more tickets, cancel for a full refund. Cancelling asks once and names the amount for the card and for an open invoice
+8. “Buy more tickets” brings the choice back with “You have 1 x Day ticket. What you buy now is added to it.” and “Back to your ticket”. The payment window does not ask for a name again
+9. Sold out: the button becomes “Join the wait list”. After it the box says the place in the line and how long a free place is held
 
 ## Behaviour
 
@@ -52,6 +53,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Cancelled: no buttons to buy, when the refund was sent, and a link to other dates
 - Over: how many came, the recordings, and the next dates. The address keeps working
 - The calendar file has the time in UTC, so it is right in every zone
+- All tickets of one person are one order with one name and one code that lets everybody in; the box lists each kind with its number
 
 ## States
 
@@ -93,6 +95,7 @@ One column: a lower picture, title and lead, then the box at full width, then th
 - “Only 4 left”, never “Hurry”
 - “You are going”, not “Order successful”
 - For a change: new date, reason, what it means for the ticket, last day for a refund
+- “You have 1 x Day ticket. What you buy now is added to it.”
 
 ## The same job elsewhere
 
@@ -108,3 +111,11 @@ One column: a lower picture, title and lead, then the box at full width, then th
 - [Seat map picker](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/place-on-a-plan.md) in Booking pages and time slots: Pick a numbered seat, table or desk on a plan of the room, or from a list.
 - [Photo gallery with booking box](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md) in Property and rental listing pages: Pictures on top, text below, and a box beside it with your dates and the total.
 - [Confirmation with ticket or download](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-ticket.md) in Order confirmation and thank-you pages: Your tickets with their codes, or your download, are right on the page.
+
+## Tested by agents, not by people
+
+- Feel: Calm and familiar. The box answers day, place and price, and turns into the ticket.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.2 of 7
+- Easy: Day, hours and price stand together in one box; Two people: one press on the number, and the button shows the total; When it is full, the same button puts you on the wait list
+- Hard: The programme starts a screen down; on a phone the hiring talk is 1,436 px from the top; Cancelling sits in a menu under the ticket
+- Verdict: ship

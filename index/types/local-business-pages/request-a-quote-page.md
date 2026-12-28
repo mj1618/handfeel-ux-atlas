@@ -80,11 +80,12 @@ One column. The range stands directly under the cards, what happens next follows
 ## The same job elsewhere
 
 - phone: The camera opens from the photo field, and the answer comes as a text with Accept.
-- email: The answer: one price, what is included, two or three times as links.
+- email: The answer: one price, what is included, two or three times as links. See [Quote with e-signature](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
 - tablet: For the person who answers: photos large at the left, price and times at the right.
 
 ## Also consider
 
 - [Contact form with details beside](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
 - [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
+- [Good, better, best packages](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/good-better-best.md) in Quotes and approvals by customers: Three versions side by side, extras to tick, and a total that follows.
 - [Service and price list page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md): Every service with its time and price. Add one or more, see the total, then pick a time.

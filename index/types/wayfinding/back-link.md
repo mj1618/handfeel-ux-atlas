@@ -87,7 +87,7 @@ The same link, 44 px high, above the title. Rows in the list become two lines.
 ## Tested by agents, not by people
 
 - Feel: It puts you down on the row you left, with the filter still on. You carry on as if you had never gone.
-- Reached 8 of 10 goals, 1 presses on average, ease 5.2 of 7
-- Easy: A row far down a filtered list was tinted, focused and at the same height after the return; After marking an invoice as paid, the focus went to the row that took its place; A search for "bell" was still typed in after the return; A double press went back only once
-- Hard: It does not tell where the record belongs; Opened from an email it can only offer the plain list
+- Reached 6 of 10 goals, 0.6 presses on average, ease 4 of 7
+- Easy: The row was tinted, focused and at the same height after the return, also far down the list; The link named the place: "Overdue invoices", or Results for "bell"; A double press went back only once; Mark as paid could be undone from the message
+- Hard: It does not tell where the record belongs; It leads to one list only, not to the record before; Opened from an email it can only offer the plain list
 - Verdict: ship

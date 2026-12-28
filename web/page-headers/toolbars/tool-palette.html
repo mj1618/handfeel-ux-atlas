@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool palette</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by the toolbar options: the quote being edited, and one row of tools */
+  body { background: var(--bg); }
+  .win { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .tb { display: flex; align-items: center; gap: 2px; min-width: 0; padding: 6px; background: var(--surface); }
+  .win > .tb:first-child { border-radius: var(--r-lg) var(--r-lg) 0 0; border-bottom: 1px solid var(--line); }
+  .tb__g { display: flex; align-items: center; gap: 2px; min-width: 0; }
+  .tb__g + .tb__g { margin-left: 6px; padding-left: 7px; border-left: 1px solid var(--line); }
+  .tb .ui-btn { flex: none; } .tb .ui-btn:not(.ui-btn--icon) { padding-inline: 10px; }
+  :is([data-tool], [data-look]).ui-btn:is([aria-pressed="true"], [aria-pressed="mixed"]) { color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, var(--surface)); }
+  :is([data-tool], [data-look]).ui-btn[aria-pressed="mixed"] { background: none; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 45%, var(--surface)); }
+  .stylebtn > [data-ui-label], .stylebtn > [data-style-now] { min-width: 78px; text-align: left; }
+  .doc { outline: 0; font-size: 15px; line-height: 24px; overflow-wrap: anywhere; }
+  .doc > :first-child { margin-top: 0; } .doc > :last-child { margin-bottom: 0; }
+  .doc p, .doc ul, .doc ol, .doc .tw, .doc figure { margin: 0 0 12px; }
+  .doc h2 { margin: 24px 0 6px; font-size: 20px; line-height: 28px; font-weight: var(--fw-strong); } .doc h3 { margin: 20px 0 4px; font-size: 16px; line-height: 24px; font-weight: var(--fw-strong); }
+  .doc ul, .doc ol { padding-left: 24px; } .doc ul { list-style: disc; } .doc ol { list-style: decimal; } .doc li { padding-left: 4px; }
+  .doc b { font-weight: var(--fw-strong); } .doc a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .doc mark { padding: 1px 0; color: inherit; font-weight: inherit; text-decoration: none; background: color-mix(in oklab, var(--warn) 26%, var(--surface)); } .doc mark.cmt { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); border-bottom: 2px solid var(--accent); cursor: pointer; }
+  .doc hr { margin: 20px 0; border: 0; border-top: 1px solid var(--line-press); }
+  .doc table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; } .doc :is(th, td) { height: 36px; padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .doc th { font-size: 13px; font-weight: var(--fw-medium); color: var(--text-muted); border-bottom-color: var(--line-press); } .doc .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; overflow-wrap: normal; }
+  .doc tfoot td { font-weight: var(--fw-strong); border-bottom: 0; }
+  .doc figure { width: 100%; border-radius: var(--r-md); cursor: pointer; } .doc figure svg { display: block; width: 100%; height: auto; border-radius: var(--r-md); background: var(--surface-2); }
+  .doc figure[data-size="small"] { width: 40%; } .doc figure[data-size="medium"] { width: 65%; } .doc figure[data-align="center"] { margin-inline: auto; } .doc figure[data-align="right"] { margin-left: auto; }
+  .doc figure.is-picked { outline: 2px solid var(--accent); outline-offset: 3px; }
+  ::highlight(kept) { background-color: color-mix(in oklab, var(--accent) 24%, var(--surface)); }
+  .doc ::selection { background: color-mix(in oklab, var(--accent) 24%, var(--surface)); }
+  .ui-menu__item .ui-two small { white-space: normal; }
+  @media (hover: none) { .ui-menu__item > kbd { display: none; } }
+  @media (max-width: 640px) { .doc .n { padding-inline: 4px; } .doc :is(th, td):first-child { padding-left: 0; } .doc :is(th, td):last-child { padding-right: 0; } }
+/* This option */
+  .page { max-width: 1000px; margin: 0 auto; padding: 24px; } .desk { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: start; }
+  .strip { position: sticky; top: 24px; z-index: 6; display: grid; gap: 6px; padding: 6px; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .strip > div { display: grid; gap: 2px; } .strip > div + div { padding-top: 6px; border-top: 1px solid var(--line); }
+  .strip .ui-btn { position: relative; } .strip [data-pick][aria-pressed="true"], .strip #keep[aria-pressed="true"] { color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, var(--surface)); } .strip .is-kept::after { content: ""; position: absolute; right: 4px; bottom: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .paper { position: relative; padding: 32px 40px 40px; min-height: 640px; user-select: none; -webkit-user-select: none; outline-offset: 3px; } .paper[data-tool]:not([data-tool="select"]) { cursor: crosshair; touch-action: none; } .paper[data-tool="highlight"] { cursor: text; } .paper[data-tool="text"] { cursor: text; }
+  .doc { max-width: 680px; } .layer { position: absolute; inset: 0; pointer-events: none; } .layer > * { position: absolute; pointer-events: auto; } .paper:not([data-tool="select"]) .layer > * { pointer-events: none; } .layer > :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .o { cursor: move; touch-action: none; border-radius: 3px; } .o.is-on { outline: 1.5px solid var(--accent); outline-offset: 4px; } .o svg { display: block; overflow: visible; fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; } .o-highlight { cursor: pointer; inset: 0; pointer-events: none !important; } .o-highlight.is-on { outline: 0; } .o-highlight > i { position: absolute; background: color-mix(in srgb, var(--warn) 32%, transparent); pointer-events: auto; border-radius: 2px; } .o-highlight.is-on > i { box-shadow: 0 0 0 1.5px var(--accent); } .paper:not([data-tool="select"]) .o-highlight > i { pointer-events: none; }
+  .o-box { border: 2.5px solid var(--accent); } .o textarea { display: block; width: 100%; border: 0; padding: 0; margin: 0; background: none; color: inherit; font: inherit; line-height: 20px; resize: none; outline: 0; overflow: hidden; pointer-events: none; } .o.is-typing textarea { pointer-events: auto; cursor: text; }
+  .o-note { width: 176px; padding: 8px 10px; font-size: 14px; background: color-mix(in oklab, var(--warn) 20%, var(--surface)); border-radius: 2px 8px 8px; box-shadow: 0 0 0 1px color-mix(in oklab, var(--warn) 45%, var(--surface)), var(--shadow); } .o-text { width: 220px; padding: 2px 4px; font-size: 15px; font-weight: var(--fw-medium); color: var(--accent); }
+  .grip { position: absolute; width: 14px; height: 14px; border: 2px solid var(--accent); border-radius: 50%; background: var(--surface); cursor: nwse-resize; touch-action: none; translate: -50% -50%; } .grip::after { content: ""; position: absolute; inset: -15px; }
+  .cross { width: 21px; height: 21px; translate: -50% -50%; pointer-events: none !important; background: linear-gradient(var(--accent), var(--accent)) center / 2px 100% no-repeat, linear-gradient(var(--accent), var(--accent)) center / 100% 2px no-repeat; }
+  .hint { position: sticky; bottom: 16px; z-index: 5; width: fit-content; max-width: 100%; margin: 16px auto 0; padding: 8px 14px; border-radius: 999px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); } .hint[data-rest] { display: none; }
+  @media (max-width: 640px) {
+    .page { padding: 12px 12px 124px; } .desk { grid-template-columns: minmax(0, 1fr); } .paper { padding: 20px 16px 32px; min-height: 0; } .o-note { width: 148px; } .ui-toasts { bottom: 116px !important; }
+    .strip { position: fixed; inset: auto 0 0; top: auto; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line); border-radius: 0; } .strip > div { display: flex; } .tools > .ui-btn { flex: 1; width: auto; min-width: 0; padding: 0; } .strip > div + div { order: -1; justify-content: flex-end; padding: 0 0 2px; border: 0; }
+    .hint { position: fixed; z-index: 7; left: 12px; bottom: calc(52px + env(safe-area-inset-bottom)); width: calc(100% - 192px); margin: 0; padding: 0; background: none; color: var(--text-muted); border-radius: 0; line-height: 18px; min-height: 36px; display: flex; align-items: center; } .hint[data-rest] { display: flex; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 class="ui-sr">Tool palette</h1>
+  <div class="desk">
+    <div class="strip" id="strip" role="toolbar" aria-orientation="vertical" aria-label="Markup tools"><div class="tools" id="tools"></div><div id="acts"></div></div>
+    <div><div class="win paper" id="paper" tabindex="0" role="group" aria-label="Quote Q-2046, page 1 of 1" aria-describedby="hint" data-tool="select"><div class="doc" id="doc">
+<h2>Reception fit-out</h2>
+<p>Thank you for showing us around on <b>14 December</b>. This quote covers a new reception desk, seating and storage for the Northgate clinic.</p>
+<div class="tw"><table id="items"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Amount</th></tr></thead><tbody>
+<tr><td>Reception desk, oak</td><td class="n">1</td><td class="n">2,850.00</td><td class="n">2,850.00</td></tr>
+<tr><td>Waiting room chair</td><td class="n">8</td><td class="n">185.00</td><td class="n">1,480.00</td></tr>
+<tr><td>Storage cabinet, lockable</td><td class="n">2</td><td class="n">640.00</td><td class="n">1,280.00</td></tr></tbody>
+<tfoot><tr><td colspan="3">Total including GST</td><td class="n">5,610.00</td></tr></tfoot></table></div>
+<h2>Delivery and installation</h2>
+<p>We deliver on Monday 18 January 2027 and need the room empty from 7:30 am. Installation takes one day.</p>
+<figure contenteditable="false" data-pic="desk" data-size="medium" data-align="left"></figure>
+<h2>Terms</h2>
+<ul><li>A deposit of 30% confirms the date.</li><li>The balance is due 14 days after installation.</li><li>Prices are held until 31 January 2027.</li></ul>
+    </div><div class="layer" id="layer"></div></div>
+    <p class="hint" id="hint" role="status"></p></div>
+  </div>
+</main>
+<script>
+
+/* ---- This option ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], paper = $('#paper'), layer = $('#layer'), doc = $('#doc'), phone = matchMedia('(max-width: 640px)');
+const fig = $('figure', doc); fig.removeAttribute('contenteditable'); fig.style.cursor = 'inherit'; fig.setAttribute('role', 'img'); fig.setAttribute('aria-label', 'Drawing of the oak reception desk'); fig.innerHTML = '<svg viewBox="0 0 480 200" aria-hidden="true"><g fill="none" stroke="var(--line-press)" stroke-width="2"><path d="M0 164h480"/><path d="M52 34h96v62H52zM100 34v62M52 65h96"/></g><g stroke="var(--text-muted)" stroke-width="2" stroke-linejoin="round"><path fill="color-mix(in oklab, var(--c4) 30%, var(--surface))" d="M186 92h204v72H186z"/><path fill="color-mix(in oklab, var(--c4) 48%, var(--surface))" d="M176 80h224v12H176z"/><path fill="var(--surface)" d="M316 40h52v30h-52z"/><path fill="none" d="M342 70v10M328 80h28M254 92v72M322 92v72"/></g></svg>';
+const svg = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${d}</svg>`;
+const TOOLS = {
+  select: ['Select', 'v', svg('<path d="m5 3 10.5 6.5-4.7 1.200L8.3 15.5 5 3Z"/>'), 'Drag a mark to move it.'],
+  highlight: ['Highlight', 'h', svg('<path d="M8 12.5 6.5 11l7-7.5 3 3L9 13.5 8 12.500ZM6.5 11 5 14.500l3.5-1M3 17.500h14"/>'), 'Drag over the words.'],
+  text: ['Text', 't', svg('<path d="M4.5 6V4h11v2M10 4v12M7.5 16h5"/>'), 'Press where the text goes.'],
+  note: ['Note', 'n', svg('<path d="M4 3.500h12v8.500l-4.5 4.500H4zM16 12h-4.500v4.5"/>'), 'Press where the note goes.'],
+  box: ['Box', 'b', svg('<rect x="3" y="4.5" width="14" height="11" rx="1"/>'), 'Drag a box around something.'],
+  arrow: ['Arrow', 'a', svg('<path d="M4 16 16 4M8.5 4H16v7.5"/>'), 'Drag from the tail to the tip.'],
+  draw: ['Draw', 'd', svg('<path d="M3 13c2-6 4-9 5.5-8S7 13 9 13s2.5-4.5 4-4.500S13.5 13 17 12"/>'), 'Draw with the pointer.'],
+};
+let tool = 'select', kept = false, marks = [], chosen = null, past = [], future = [], seq = 0, cross = null;
+$('#tools').innerHTML = Object.entries(TOOLS).map(([id, [name, key, icon]]) => `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-pick="${id}" aria-pressed="false" aria-label="${name}" data-ui-tip="${name}" data-ui-tip-key="${key}">${icon}</button>`).join('');
+$('#acts').innerHTML = [['keep', 'lock', 'Keep the tool on', 'k'], ['undo', 'undo', 'Undo', 'mod+z'], ['redo', 'redo', 'Redo', 'mod+shift+z'], ['bin', 'trash', 'Delete the mark', '']].map(([id, icon, name, key]) => `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="${id}" aria-label="${name}" data-ui-tip="${name}"${key ? ` data-ui-tip-key="${key}"` : ''}>${ui.icon(icon)}</button>`).join('');
+
+/* Places are kept as a share of the page width and a distance from the nearest block, so marks stay with their text when the page changes width */
+const parts = $$('.doc > *'), base = () => paper.getBoundingClientRect(), topOf = (i) => parts[i].getBoundingClientRect().top - base().top - paper.clientTop;
+const fix = (x, y) => { let a = 0; parts.forEach((p, i) => { if (topOf(i) <= y) a = i; }); return [x / paper.clientWidth, a, y - topOf(a)]; }, spot = ([fx, a, dy]) => [fx * paper.clientWidth, topOf(a) + dy];
+const where = (e) => { const b = base(); return [Math.max(4, Math.min(paper.clientWidth - 4, e.clientX - b.left - paper.clientLeft)), Math.max(4, Math.min(paper.clientHeight - 4, e.clientY - b.top - paper.clientTop))]; };
+const save = () => { past.push(JSON.stringify(marks)); future = []; };
+/* Text places for the highlighter: a count of letters from the start of the page */
+const letters = () => { const w = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT), l = []; let n, i = 0; while ((n = w.nextNode())) { l.push([n, i]); i += n.length; } return l; };
+const count = (n, o) => { const l = letters().find(([x]) => x === n); return l ? l[1] + o : null; }, point = (i, end) => { const l = letters(); for (const [n, s] of l) if (end ? i <= s + n.length : i < s + n.length) return [n, i - s]; const n = l.at(-1)[0]; return [n, n.length]; };
+const letterAt = (x, y) => { const p = document.caretPositionFromPoint?.(x, y), r = p ? null : document.caretRangeFromPoint?.(x, y), n = p?.offsetNode ?? r?.startContainer; return n?.nodeType === 3 && doc.contains(n) ? count(n, p?.offset ?? r.startOffset) : null; };
+const span = (m) => { const r = document.createRange(); r.setStart(...point(m.from)); r.setEnd(...point(m.to, true)); return r; };
+const said = (m) => (m.kind === 'highlight' ? `Highlight: ${span(m).toString().trim().replace(/\s+/g, ' ')}` : m.text ? `${TOOLS[m.kind][0]}: ${m.text}` : TOOLS[m.kind][0]);
+
+function draw() {
+  const focus = document.activeElement?.closest?.('.o')?.dataset.id;
+  layer.innerHTML = marks.map((m) => {
+    const cls = `o o-${m.kind}${m.id === chosen ? ' is-on' : ''}`, attrs = `class="${cls}" data-id="${m.id}" tabindex="0" role="button" aria-pressed="${m.id === chosen}" aria-label="${ui.escape(said(m))}"`;
+    if (m.kind === 'highlight') { const b = base(); return `<div ${attrs}>${[...span(m).getClientRects()].filter((r) => r.width > 1).map((r) => `<i style="left:${r.left - b.left - paper.clientLeft}px;top:${r.top - b.top - paper.clientTop}px;width:${r.width}px;height:${r.height}px"></i>`).join('')}</div>`; }
+    const p = m.pts.map(spot), xs = p.map((q) => q[0]), ys = p.map((q) => q[1]), x = Math.min(...xs), y = Math.min(...ys), w = Math.max(...xs) - x, h = Math.max(...ys) - y;
+    if (/note|text/.test(m.kind)) return `<div ${attrs} style="left:${Math.min(x, paper.clientWidth - (m.kind === 'note' ? (phone.matches ? 156 : 184) : 120))}px;top:${y}px"><textarea rows="1" tabindex="-1" aria-label="${TOOLS[m.kind][0]}">${ui.escape(m.text)}</textarea></div>`;
+    let inner = ''; if (m.kind === 'arrow') { const [[x1, y1], [x2, y2]] = p.map(([a, b]) => [a - x, b - y]), t = Math.atan2(y2 - y1, x2 - x1), s = 11, e = (d) => `${x2 - s * Math.cos(t + d)} ${y2 - s * Math.sin(t + d)}`; inner = `<svg width="${w}" height="${h}"><path d="M${x1} ${y1}L${x2} ${y2}M${e(0.5)}L${x2} ${y2}L${e(-0.5)}"/></svg>`; }
+    if (m.kind === 'draw') inner = `<svg width="${w}" height="${h}"><path d="M${p.map(([a, b]) => `${a - x} ${b - y}`).join('L')}"/></svg>`;
+    if (m.id === chosen && /box|arrow/.test(m.kind)) { const [gx, gy] = p[1]; inner += `<span class="grip" style="left:${gx - x - (m.kind === 'box' ? 2.5 : 0)}px;top:${gy - y - (m.kind === 'box' ? 2.5 : 0)}px"></span>`; }
+    return `<div ${attrs} style="left:${x}px;top:${y}px;width:${Math.max(w, 2)}px;height:${Math.max(h, 2)}px">${inner}</div>`;
+  }).join('') + (cross ? `<span class="cross" style="left:${cross[0]}px;top:${cross[1]}px"></span>` : '');
+  $$('textarea', layer).forEach(grow); if (focus) $(`[data-id="${focus}"]`, layer)?.focus({ preventScroll: true }); bars();
+}
+const grow = (t) => { t.style.height = 'auto'; t.style.height = `${t.scrollHeight}px`; };
+function bars() {
+  $$('[data-pick]').forEach((b) => { const on = b.dataset.pick === tool; b.setAttribute('aria-pressed', on); b.classList.toggle('is-kept', on && kept && tool !== 'select'); b.setAttribute('aria-label', TOOLS[b.dataset.pick][0] + (on && kept && tool !== 'select' ? ', stays on' : '')); }); paper.dataset.tool = tool;
+  const off = (id, is, why) => { const b = $(id); if (is) b.setAttribute('aria-disabled', true); else b.removeAttribute('aria-disabled'); b.dataset.uiTip = b.getAttribute('aria-label') + (is ? `: ${why}` : ''); }; off('#undo', !past.length, 'nothing to undo yet'); off('#redo', !future.length, 'nothing to redo'); off('#bin', chosen === null, 'press a mark first'); $('#keep').setAttribute('aria-pressed', kept);
+  const h = $('#hint'), m = marks.find((x) => x.id === chosen), rest = tool === 'select', text = rest ? (m ? `${TOOLS[m.kind][0]} selected` : 'Pick a tool, then press on the page.') : TOOLS[tool][3] + (kept ? ' The tool stays on.' : ''); h.toggleAttribute('data-rest', rest); if (h.textContent !== text) h.textContent = text;
+}
+function use(id, stay = kept) { tool = id; kept = id === 'select' ? kept && stay : stay; if (id !== 'select') chosen = null; cross = null; draw(); }
+const add = (m) => { marks.push({ id: ++seq, ...m }); const it = marks.at(-1), back = !kept; if (back) { tool = 'select'; chosen = it.id; } cross = null; draw(); if (/note|text/.test(it.kind)) type(it.id, true); else { ui.say(`${TOOLS[it.kind][0]} added`); if (back) $(`[data-id="${it.id}"]`, layer).focus({ preventScroll: true, focusVisible: false }); } };
+/* Typing in a note or a text. An empty one goes away again. */
+function type(id, isNew) {
+  const o = $(`[data-id="${id}"]`, layer), t = $('textarea', o), m = marks.find((x) => x.id === id), before = JSON.stringify(marks); o.classList.add('is-typing'); t.tabIndex = 0; t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); t.oninput = () => grow(t);
+  let done = false; const end = () => { if (done) return; done = true; const v = t.value.trim(); if (!v) { if (!isNew) past.push(before); else past.pop(); marks = marks.filter((x) => x !== m); if (chosen === id) chosen = null; } else { if (!isNew && v !== m.text) { past.push(before); future = []; } m.text = v; } setTimeout(draw); };
+  t.onblur = end; t.onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Escape' || (e.key === 'Enter' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); end(); setTimeout(() => ($(`[data-id="${id}"]`, layer) ?? paper).focus({ preventScroll: true }), 5); } };
+}
+const remove = () => { if (chosen === null) return ui.toast('Press a mark first, then delete it.', { replace: 'say' }); save(); marks = marks.filter((x) => x.id !== chosen); chosen = null; draw(); paper.focus({ preventScroll: true }); ui.say('Deleted'); };
+const step = (from, to) => { if (!from.length) return; to.push(JSON.stringify(marks)); marks = JSON.parse(from.pop()); chosen = null; draw(); };
+
+/* Pointer: what a drag does depends on the tool */
+paper.addEventListener('pointerdown', (e) => {
+  if (e.button || !e.isPrimary || e.target.closest('.is-typing')) return; const [x, y] = where(e), o = e.target.closest('.o');
+  if (document.activeElement?.matches('textarea')) { document.activeElement.blur(); if (!o) { e.preventDefault(); if (tool === 'select') return; } }
+  if (tool === 'select') {
+    if (!o) { if (chosen !== null) { chosen = null; draw(); } return; }
+    e.preventDefault(); const id = Number(o.dataset.id), m = marks.find((k) => k.id === id), again = chosen === id, grip = e.target.matches('.grip'), was = m.pts?.map(spot), before = JSON.stringify(marks); let moved = false; if (!again) { chosen = id; draw(); } $(`[data-id="${id}"]`, layer).focus({ preventScroll: true, focusVisible: false });
+    const go = (v) => { const [a, b] = where(v); if (!was || (!moved && Math.hypot(a - x, b - y) < 4)) return; if (!moved) { moved = true; past.push(before); future = []; } m.pts = was.map((q, i) => (grip && i !== 1 ? fix(...q) : fix(q[0] + a - x, q[1] + b - y))); draw(); };
+    return follow(e, go, () => { if (!moved && again && /note|text/.test(m.kind)) type(id); });
+  }
+  e.preventDefault(); const kind = tool;
+  if (/note|text/.test(kind)) return follow(e, () => {}, (v) => { save(); add({ kind, text: '', pts: [fix(...where(v))] }); });
+  save(); const from = kind === 'highlight' ? letterAt(e.clientX, e.clientY) : null, m = kind === 'highlight' ? { id: 0, kind, from, to: from } : { id: 0, kind, pts: [fix(x, y), fix(x, y)] }; marks.push(m); let far = 0;
+  follow(e, (v) => {
+    const [a, b] = where(v); far = Math.max(far, Math.hypot(a - x, b - y)); if (kind === 'highlight') { const to = letterAt(v.clientX, v.clientY); if (to === null || from === null) return; m.from = Math.min(from, to); m.to = Math.max(from, to); } else if (kind === 'draw') m.pts.push(fix(a, b)); else m.pts[1] = fix(a, b); draw();
+  }, () => {
+    marks.pop(); if (kind === 'highlight' ? from === null || m.to - m.from < 2 : far < 8) { past.pop(); draw(); $('#hint').textContent = `${TOOLS[kind][3]} A single press is too short.`; return; }
+    if (kind === 'box') { const [p, q] = m.pts.map(spot); m.pts = [fix(Math.min(p[0], q[0]), Math.min(p[1], q[1])), fix(Math.max(p[0], q[0]), Math.max(p[1], q[1]))]; } delete m.id; add(m);
+  });
+});
+function follow(e, go, end) { const id = e.pointerId, move = (v) => v.pointerId === id && go(v), up = (v) => { if (v.pointerId !== id) return; removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); end(v); }; addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up); }
+/* Keyboard: letters pick a tool, arrows move a cross on the page or the chosen mark, Enter places it */
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input, textarea')) return; if (ui.isKey(e, 'mod+z')) { e.preventDefault(); return step(past, future); } if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); return step(future, past); } if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const pick = Object.keys(TOOLS).find((k) => TOOLS[k][1] === e.key.toLowerCase()); if (pick) { e.preventDefault(); use(pick); if (e.target !== paper) paper.focus({ preventScroll: true }); return; } if (e.key.toLowerCase() === 'k') return $('#keep').click(); if (e.key === 'Escape') { if (tool !== 'select') use('select', false); else { chosen = null; draw(); } return; }
+  const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], o = e.target.closest?.('.o'), n = e.shiftKey ? 40 : 8;
+  if (o) { const id = Number(o.dataset.id), m = marks.find((x) => x.id === id); if (/^(Delete|Backspace)$/.test(e.key)) { e.preventDefault(); chosen = id; remove(); } else if (/^(Enter| )$/.test(e.key)) { e.preventDefault(); chosen = id; draw(); if (/note|text/.test(m.kind)) type(id); } else if (d && m.pts) { e.preventDefault(); save(); chosen = id; m.pts = m.pts.map(spot).map(([x, y]) => fix(x + d[0] * n, y + d[1] * n)); draw(); } return; }
+  if (e.target !== paper || tool === 'select') return; if (d) { e.preventDefault(); cross ??= [paper.clientWidth / 2, 120]; cross = [Math.max(8, Math.min(paper.clientWidth - 8, cross[0] + d[0] * n)), Math.max(8, Math.min(paper.clientHeight - 8, cross[1] + d[1] * n))]; draw(); $('.cross').scrollIntoView({ block: 'nearest' }); }
+  if (e.key === 'Enter') {
+    e.preventDefault(); const [x, y] = cross ?? [paper.clientWidth / 2, 120], b = base(); let m = { kind: tool, text: /note|text/.test(tool) ? '' : undefined, pts: tool === 'box' ? [fix(x, y), fix(x + 120, y + 48)] : /arrow|draw/.test(tool) ? [fix(x - 72, y + 40), fix(x, y)] : [fix(x, y)] };
+    if (tool === 'highlight') { cross = null; $('.cross')?.remove(); const at = letterAt(b.left + x, b.top + y); if (at === null) { cross = [x, y]; draw(); $('#hint').textContent = 'No words here. Move the cross onto the text.'; return; } const [n0] = point(at), s = count(n0, 0); m = { kind: tool, from: s, to: s + n0.length }; } save(); add(m);
+  }
+});
+$('#tools').addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (b) use(b.dataset.pick === tool && tool !== 'select' && e.detail < 2 ? 'select' : b.dataset.pick); });
+$('#tools').addEventListener('dblclick', (e) => { const b = e.target.closest('[data-pick]'); if (b && b.dataset.pick !== 'select') use(b.dataset.pick, true); });
+$('#keep').addEventListener('click', () => { kept = !kept; bars(); }); $('#undo').addEventListener('click', () => step(past, future)); $('#redo').addEventListener('click', () => step(future, past)); $('#bin').addEventListener('click', remove);
+/* One Tab stop for the strip */
+const strip = $('#strip'), all = () => $$('button', strip), one = (x) => all().forEach((b) => { b.tabIndex = b === x ? 0 : -1; }); one(all()[0]); strip.addEventListener('focusin', (e) => one(e.target));
+strip.addEventListener('keydown', (e) => { const l = all(), i = l.indexOf(e.target), to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: l.length - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); e.stopPropagation(); l[(to + l.length) % l.length].focus(); } });
+new ResizeObserver(() => { if (!$('.is-typing')) draw(); }).observe(paper); document.fonts?.ready.then(() => $('.is-typing') || draw());
+
+/* What is on the page at the start */
+const words = (t) => { const l = letters(), all2 = l.map(([n]) => n.data).join(''), i = all2.indexOf(t); return { kind: 'highlight', from: i, to: i + t.length }; };
+function sample() {
+  const rect = (t) => { const r = span(words(t)).getBoundingClientRect(), b = base(); return { l: r.left - b.left, r: r.right - b.left, t: r.top - b.top, b: r.bottom - b.top }; }, f = fig.getBoundingClientRect(), b = base(), narrow = paper.clientWidth < 560, desk = [f.left - b.left + f.width * 0.8, f.top - b.top + f.height * 0.36];
+  const note = narrow ? [paper.clientWidth - 168, f.bottom - b.top + 8] : [desk[0] + 130, desk[1] + 24]; seq = 3;
+  return [{ id: 1, ...words('Monday 18 January 2027') }, { id: 2, kind: 'note', text: 'Can the desk be 10 cm lower on this side?', pts: [fix(...note)] }, { id: 3, kind: 'arrow', pts: narrow ? [fix(note[0] + 40, note[1] - 4), fix(desk[0] - 8, desk[1] + 34)] : [fix(note[0] - 8, note[1] + 16), fix(desk[0] + 6, desk[1] + 4)] }];
+}
+let wait; const go = () => { clearTimeout(wait); wait = setTimeout(() => { const s = ui.state; marks = s === 'nothing-yet' ? [] : sample(); past = []; future = []; chosen = null; tool = 'select'; kept = false; if (s === 'tool-chosen') use('arrow'); else if (s === 'mark-selected') { chosen = 2; draw(); } else if (s === 'tool-stays-on') use('highlight', true); else draw(); }, 30); };
+document.addEventListener('ui:state', go); go();
+</script>
+</body>
+</html>

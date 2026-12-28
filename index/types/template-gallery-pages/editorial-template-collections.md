@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Every collection has a date and a name. After three months it is picked again or taken off the front.
 - New this month goes by date only. Fewer than four new ones: leave the section out.
 - While something is searched, the results take the place of the magazine: templates first, then collections with the word in them.
-- Search takes every word in any order, first in names, then in purposes and other words for the same thing ("holiday" finds "Leave and cover plan"), then in the tasks inside. A hit inside says which: Has the task “Order catering”.
+- Search takes every word in any order, first in names, then in purposes and other words for the same thing ("holiday" finds "Leave and cover plan", "hire" finds "Hiring pipeline"), then in the tasks inside. A hit inside says which: Has the task “Order catering”.
 - Templates by others are tried by the team first, and the maker page says so and what they can see.
 - A template above the plan stays in the list, with a lock and "Business plan" in its facts. It can be previewed. Instead of Use it offers "See the Business plan" and the closest template on the present plan.
 - Tasks hold working days counted from the start, never fixed dates. Weekends are skipped. A day typed without a year that is already over means next year.

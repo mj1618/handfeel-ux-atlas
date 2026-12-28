@@ -24,9 +24,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Expandable line items | Slow, one at a time | Good | 8 to 12, rare ones hidden | 40 lines | Same layout |
 | Repeating field group | Slow, and much scrolling | Best, a plain form | 4 to 8, all visible | 5 items | Same layout, long page |
 | Product picker | Good, about one press each | Very good, press Add | Quantity, rest in a dialog | 60 lines | Picker on its own screen |
-| Split a total with amount remaining | Good, two boxes a line | Good, the remainder leads | Purpose, and amount or share | About 25 lines | Same layout, remainder stays visible |
+| Split a total with amount remaining | Good, and rows can be pasted | Good, the remainder leads | Purpose, and amount or share | About 25 lines | Same layout, remainder stays visible |
 | Line items with sections and subtotals | Slow, no pasting | Fair, more to read | 4, in sections | 200 lines, folded | Needs a different layout |
-| Bulk add line items | Fastest, with codes | Fair, needs codes | Item and quantity | 200 rows at once | Scan instead of paste |
+| Bulk add line items | Fastest, at list prices | Fair, needs codes | Item and quantity | 200 rows at once | Scan instead of paste |
 
 ## Options
 
@@ -69,7 +69,7 @@ Paste or scan many codes at once, then fix only the rows it could not match. Bes
 
 - A message that a price is missing while the person is still typing. Check a line when they leave it.
 - Totals that jump or move the focus. Recalculate on each key, but redraw only the amount and the totals.
-- A total that silently leaves out a broken line. Say that it is counted without it.
+- A total that silently leaves out a broken line. Say that it is counted without it, but only once the person has left that line.
 - Tax without its base. Write “GST, 10% of 15,389.40”, one row for each rate, and round once per rate, not per line.
 - Dragging as the only way to reorder. Offer move up and down in a menu or with keys.
 - A question before removing a line. Remove it and offer Undo that puts it back in its old place.
@@ -78,6 +78,7 @@ Paste or scan many codes at once, then fix only the rows it could not match. Bes
 - Squeezing six columns onto a phone. Show a readable list and edit one line at a time.
 - Changing a line when the price list changes later. A line keeps the price it was added with.
 - A total that is known, but never asked for. When the lines come from a bill, ask for its total first and show what is left.
+- A pasted list that loses something without a word: a price column that is ignored, or forty rows in one name box. Say what was not used, and turn rows into lines.
 
 ## Test results
 
@@ -110,6 +111,6 @@ Goals:
 
 ## Often used with it
 
-[Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md)
+[Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md), [Stock and receiving](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=line-items. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/line-items.json

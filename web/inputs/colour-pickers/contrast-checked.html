@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand colour with contrast check</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 960px; margin: 0 auto; padding: 40px 24px; }
+  .two { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 48px; align-items: start; }
+  form { display: grid; gap: 24px; }
+  .cap { margin: 0 0 12px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .cf .ui-control { max-width: 200px; padding-left: 5px; } .cf .ui-input { font-family: var(--font-mono); }
+  .pick { position: relative; flex: none; width: 26px; height: 26px; border-radius: 4px; background: var(--brand); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 22%, transparent); }
+  .pick input { position: absolute; inset: -5px -3px; width: 32px; height: 36px; padding: 0; border: 0; opacity: 0; cursor: pointer; } .pick:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Shades of the same colour, with the point where white text starts to work */
+  .shades { margin: 0; padding: 0; border: 0; min-width: 0; } .shades legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-medium); }
+  .strip { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .strip label { position: relative; height: 40px; background: var(--s); color: var(--i); display: grid; place-items: center; cursor: pointer; box-shadow: inset 0 1px 0 color-mix(in oklab, var(--text) 14%, transparent), inset 0 -1px 0 color-mix(in oklab, var(--text) 14%, transparent); }
+  .strip label:first-child { border-radius: var(--r-md) 0 0 var(--r-md); } .strip label:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; }
+  .strip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .strip .ui-icon { opacity: 0; stroke-width: 2.25; } .strip :checked + .ui-icon { opacity: 1; }
+  .strip label:has(:checked) { z-index: 1; border-radius: var(--r-md); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); } .strip label:has(:focus-visible) { z-index: 2; outline: 2px solid var(--accent); outline-offset: 5px; }
+  .marks { display: grid; margin-top: 10px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  .marks span { padding-top: 6px; border-top: 1px solid var(--line-press); } .marks span + span { margin-left: 4px; }
+
+  .checks { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .checks li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .aa { display: grid; place-items: center; height: 40px; border-radius: var(--r-md); font-size: var(--fs-16); font-weight: var(--fw-strong); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 14%, transparent); }
+  .checks p { margin: 0; } .checks li > .v { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-13); font-weight: var(--fw-medium); }
+  .v .ui-icon { color: var(--good); } .v.is-bad { color: var(--warn); } .v.is-bad .ui-icon { color: inherit; }
+  .fix { min-height: 84px; } .fix .ui-btn { margin-top: 10px; } .fix .ui-help { margin: 0; }
+  .same { margin-top: -12px; }
+
+  .doc { overflow: hidden; padding: 0; max-width: none; border-radius: var(--r-md); }
+  .doc header { display: flex; justify-content: space-between; align-items: end; gap: 16px; padding: 24px 28px; background: var(--brand); color: var(--on-brand); } .doc header b { display: block; font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); }
+  .doc__in { padding: 24px 28px 28px; display: grid; gap: 20px; } .doc__in p { margin: 0; }
+  .doc .due { font-size: var(--fs-24); line-height: 30px; font-weight: var(--fw-strong); color: var(--link); }
+  .doc .ui-totals { width: auto; } .doc__act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .pay { padding: 9px 16px; border-radius: var(--r-md); background: var(--brand); color: var(--on-brand); font-weight: var(--fw-medium); } .lnk { color: var(--link); text-decoration: underline; text-underline-offset: 3px; font-weight: var(--fw-medium); }
+  @media (max-width: 800px) {
+    .stage { padding: 0 16px 24px; } .two { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    /* The invoice stays in sight as a strip on top */
+    .show { order: -1; position: sticky; top: 0; z-index: 5; margin: 0 -16px; padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .show .cap, .doc .ui-totals, .doc__who { display: none; } .doc header { padding: 12px 16px; } .doc header b { font-size: var(--fs-16); line-height: 22px; } .doc__in { padding: 12px 16px; gap: 10px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .doc .due { font-size: var(--fs-16); line-height: 22px; } .pay { padding: 6px 12px; } .doc__act { gap: 8px 14px; justify-content: end; }
+    .strip label { height: 48px; } .cf .ui-control { max-width: none; } .pick { width: 32px; height: 32px; } .pick input { width: 40px; height: 44px; } form > .ui-btn { width: 100%; } .fix { min-height: 0; } .fix .ui-btn { width: 100%; }
+  }
+  @media (min-width: 801px) { form > .ui-btn { justify-self: start; } }
+</style>
+</head>
+<body>
+<main class="stage" id="top-box">
+<!-- handfeel:component:start -->
+<div class="two">
+  <form id="form" novalidate>
+    <div class="ui-field cf"><label class="ui-label" for="code">Brand colour</label>
+      <div class="ui-control"><span class="pick"><input type="color" id="native" aria-label="Pick a colour"></span><input class="ui-input" id="code" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="9" aria-describedby="code-m"></div>
+      <p class="ui-error" id="code-m" hidden><span>Use 6 letters or numbers, such as #0B7A82.</span></p></div>
+    <fieldset class="shades"><legend>Lighter or darker</legend><div class="strip" id="strip"></div><div class="marks" id="marks" aria-hidden="true"></div></fieldset>
+    <ul class="checks" id="checks">
+      <li><span class="aa" id="aa-on" aria-hidden="true">Aa</span><span class="ui-two ui-two--wrap"><span>Text on your colour</span><small id="on-t"></small></span><span class="v" id="on-v"></span></li>
+      <li><span class="aa" id="aa-link" aria-hidden="true">Aa</span><span class="ui-two ui-two--wrap"><span>Links and amounts on white</span><small id="link-t"></small></span><span class="v" id="link-v"></span></li>
+    </ul>
+    <div class="fix same" id="fix"></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg">Save colour</button>
+  </form>
+  <section class="show" aria-label="Your invoice in this colour"><h2 class="cap">On your invoice</h2>
+    <div class="ui-paper doc"><header><span><b>Bellbird Trading</b>Tax invoice</span><span class="ui-num">INV-2046</span></header>
+      <div class="doc__in"><p class="doc__who">Okafor and Daughters<br><span class="ui-muted">Due 11 January 2027</span></p>
+        <p class="due ui-num">$2,310.00</p>
+        <dl class="ui-totals"><dt>Website design</dt><dd>1,800.00</dd><dt>Photo shoot, half a day</dt><dd>300.00</dd><dt>GST</dt><dd>210.00</dd><div class="ui-totals__sum"><dt>Total AUD</dt><dd>2,310.00</dd></div></dl>
+        <div class="doc__act"><span class="pay">Pay now</span><span class="lnk">View online</span></div></div></div></section>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+  const $ = (s) => document.querySelector(s), LIGHT = 'FFFFFF', DARK = '000000', paint = (c) => '#' + c;
+  const rgb = (c) => [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16)), hex = (a) => a.map((n) => Math.round(n * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+  const lum = (c) => { const [r, g, b] = rgb(c).map((x) => { x /= 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  const say = (n) => (Math.floor(n * 10) / 10).toFixed(1), NEED = 4.5;
+  const toHsl = (c) => { const [r, g, b] = rgb(c).map((x) => x / 255), M = Math.max(r, g, b), m = Math.min(r, g, b), d = M - m, l = (M + m) / 2; return [d ? 60 * (M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4) : 0, d ? d / (1 - Math.abs(2 * l - 1)) : 0, l]; };
+  const fromHsl = ([h, s, l]) => hex([0, 8, 4].map((n) => { const k = (n + h / 30) % 12; return l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)); }));
+  /* The nearest darker shade of the same colour that can be read on white */
+  const readable = (c) => { let [h, s, l] = toHsl(c), out = c; while (ratio(out, LIGHT) < NEED && l > 0) { l = Math.max(0, l - .005); out = fromHsl([h, s, l]); } return out; };
+
+  let brand = 'F0B429', auto = false, shown = '', strip = [];
+  const code = $('#code');
+
+  /* Ten shades, light to dark. The nearest one is replaced by the exact colour, so it is always in the row. */
+  function buildStrip() {
+    const [h, s, l] = toHsl(brand), steps = Array.from({ length: 10 }, (_, i) => .9 - i * .085), at = steps.reduce((b, x, i) => (Math.abs(x - l) < Math.abs(steps[b] - l) ? i : b), 0);
+    strip = steps.map((x, i) => (i === at ? brand : fromHsl([h, s, x])));
+    $('#strip').innerHTML = strip.map((c, i) => `<label style="--s:${paint(c)};--i:${paint(ratio(c, LIGHT) >= NEED ? LIGHT : DARK)}"><input type="radio" name="shade" value="${c}"${i === at ? ' checked' : ''} aria-label="${paint(c)}, ${ratio(c, LIGHT) >= NEED ? 'white text can be read' : 'too light for white text'}">${ui.icon('check', 'sm')}</label>`).join('');
+    const n = strip.filter((c) => ratio(c, LIGHT) < NEED).length;
+    $('#marks').style.gridTemplateColumns = `minmax(0, ${n || 1}fr) minmax(0, ${10 - n || 1}fr)`; $('#marks').innerHTML = `<span${n ? '' : ' hidden'}>Too light for white text</span><span${n < 10 ? '' : ' hidden'}>White text works</span>`;
+    if (!n || n === 10) $('#marks').style.gridTemplateColumns = 'minmax(0, 1fr)';
+  }
+
+  function draw({ keepStrip } = {}) {
+    const whiteOk = ratio(brand, LIGHT) >= NEED, ink = whiteOk || !auto ? LIGHT : DARK, link = auto ? readable(brand) : brand;
+    const on = ratio(brand, ink), off = ratio(link, LIGHT), bad = [on < NEED && 'on', off < NEED && 'link'].filter(Boolean);
+    for (const [k, v] of [['--brand', brand], ['--on-brand', ink], ['--link', link]]) $('#top-box').style.setProperty(k, paint(v));
+    $('#native').value = paint(brand).toLowerCase();
+    for (const [el, bg, fg] of [['#aa-on', brand, ink], ['#aa-link', LIGHT, link]]) { $(el).style.background = paint(bg); $(el).style.color = paint(fg); }
+    $('#on-t').textContent = `${ink === LIGHT ? 'White' : 'Dark'} text, contrast ${say(on)}`; $('#link-t').textContent = `${link === brand ? 'Your colour' : `Darker shade ${paint(link)}`}, contrast ${say(off)}`;
+    const verdict = (el, ok) => { el.className = `v${ok ? '' : ' is-bad'}`; el.innerHTML = `${ui.icon(ok ? 'check' : 'alert', 'sm')}${ok ? 'Easy to read' : 'Hard to read'}`; };
+    verdict($('#on-v'), on >= NEED); verdict($('#link-v'), off >= NEED);
+    const changed = auto && (ink === DARK || link !== brand), key = bad.length ? `bad${bad}` : changed ? `fixed${ink}${brand}` : 'ok';
+    if (key !== shown) {
+      const had = $('#fix').contains(document.activeElement); shown = key;
+      $('#fix').innerHTML = bad.length ? `<p class="ui-help">Your colour stays ${paint(brand)}. Only the text around it changes. Text needs a contrast of 4.5.</p><button class="ui-btn" type="button" data-fix>Make the text readable</button>`
+        : changed ? `<p class="ui-help">${ink === DARK ? 'Dark text on your colour, and a' : 'A'} darker shade for links and amounts. Your colour is still ${paint(brand)}.</p><button class="ui-btn" type="button" data-unfix>Undo</button>` : `<p class="ui-help">Good in both places. Nothing to change.</p>`;
+      if (had) $('#fix button')?.focus();
+      if (bad.length) ui.say(`${bad.length === 2 ? 'Text on your colour, and links in your colour, are' : bad[0] === 'on' ? 'Text on your colour is' : 'Links in your colour are'} hard to read.`);
+    } else if (bad.length) $('#fix p').firstChild.data = `Your colour stays ${paint(brand)}. Only the text around it changes. Text needs a contrast of 4.5.`;
+    if (!keepStrip) buildStrip();
+  }
+  const wrong = (on) => { $('#code-m').hidden = !on; code.setAttribute('aria-invalid', on); };
+  const read = (t) => { t = t.trim().replace(/^#/, ''); if (/^[0-9a-f]{3}$/i.test(t)) t = [...t].map((x) => x + x).join(''); return /^[0-9a-f]{6}$/i.test(t) ? t.toUpperCase() : null; };
+  function set(c, { from, keepStrip } = {}) { brand = c; if (from !== code) code.value = paint(c); wrong(false); draw({ keepStrip }); }
+  code.oninput = () => { if (code.value.replace('#', '').trim().length === 6) { const c = read(code.value); if (c) set(c, { from: code }); } };
+  const settle = () => { const c = read(code.value); if (c) set(c); else wrong(true); return c; };
+  code.onchange = settle;
+  $('#native').oninput = (e) => set(read(e.target.value));
+  /* Walking along the shades leaves the row as it is, so it does not move under the pointer */
+  $('#strip').onchange = (e) => set(e.target.value, { keepStrip: true });
+  $('#fix').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; auto = 'fix' in b.dataset; draw({ keepStrip: true }); ui.say(auto ? 'Both places can be read now.' : 'Put back.'); };
+  $('#form').onsubmit = (e) => {
+    e.preventDefault(); if (!settle()) return code.focus();
+    const n = document.querySelectorAll('.v.is-bad').length; ui.toast(n ? `Saved ${paint(brand)}. Text is still hard to read in ${n === 1 ? 'one place' : 'two places'}.` : `Brand colour saved: ${paint(brand)}`, { kind: n ? 'warn' : 'good' });
+  };
+  const start = () => { auto = ui.state === 'text-fixed'; shown = ''; set(ui.state === 'easy-to-read' ? '1F4E8C' : 'F0B429'); if (ui.state === 'wrong-code') { code.value = '#F0B4'; settle(); } };
+  document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

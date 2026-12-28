@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move-to dialog</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-page { max-width: 900px; margin-inline: auto; }
+  .top h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .top p { margin: 2px 0 0; }
+  .wrap { position: relative; }
+  .thumb { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); }
+  .rows { position: relative; margin: 0; padding: 0; list-style: none; }
+  .rows > li { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: var(--sp-2) var(--sp-3); background: var(--surface); }
+  .rows > li + li { border-top: 1px solid var(--line); }
+  .what { flex: 1; min-width: 0; }
+  .what b { display: block; font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+  .what small { display: block; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+  .price { flex: none; font-variant-numeric: tabular-nums; }
+  .rows > li { min-height: 56px; cursor: default; } .rows label { display: flex; align-items: center; gap: var(--sp-3); flex: 1; min-width: 0; cursor: pointer; }
+  .rows > li.is-on { background: linear-gradient(var(--wash-accent), var(--wash-accent)), var(--surface); }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--line); }
+  .bar b { font-weight: var(--fw-medium); }
+
+  #to { width: min(520px, calc(100vw - 32px)); }
+  #to .ui-dialog__body { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: var(--sp-3); height: 432px; padding-bottom: 0; overflow: hidden; }
+  .now { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .head { display: flex; align-items: center; gap: var(--sp-1); min-height: 36px; }
+  .head h3 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); overflow-wrap: anywhere; } .head h3:focus { outline: 0; }
+  .places { margin: 0 calc(var(--sp-2) * -1); padding: 0 0 var(--sp-3); overflow-y: auto; overscroll-behavior: contain; }
+  .places ul { margin: 0; padding: 0; list-style: none; }
+  .places h4 { margin: var(--sp-3) var(--sp-2) var(--sp-1); font-size: var(--fs-13); line-height: var(--lh-13); font-weight: var(--fw-regular); color: var(--text-muted); } .places h4:first-child { margin-top: 0; }
+  .place { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 44px; padding: 6px var(--sp-2); border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .place:hover { background: var(--wash-1); } .place:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .place > .ui-icon { flex: none; color: var(--text-muted); } .place > span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .place small { display: block; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+  .place[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 40%, transparent); } .place[aria-pressed="true"] > .ui-icon:last-child { color: var(--accent); }
+  .place[aria-disabled="true"] { cursor: default; color: var(--text-muted); } .place[aria-disabled="true"]:hover { background: none; }
+  .none { padding: var(--sp-6) var(--sp-2); color: var(--text-muted); text-align: center; margin: 0; }
+  .make { display: grid; gap: var(--sp-2); padding: var(--sp-2); margin-bottom: var(--sp-2); border-radius: var(--r-md); background: var(--surface-2); }
+  .make > div { display: flex; gap: var(--sp-2); } .make .ui-input { flex: 1; min-width: 0; }
+  #to .ui-dialog__foot { flex-wrap: wrap; } .goal { flex: 1 1 200px; min-width: 0; margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); } .goal b { display: block; color: var(--text); font-weight: var(--fw-medium); font-size: var(--fs-14); line-height: 20px; overflow-wrap: anywhere; }
+  mark { background: color-mix(in oklab, var(--accent) 22%, transparent); color: inherit; border-radius: 2px; }
+  @media (max-width: 640px) {
+    .ui-page { padding: var(--sp-4); }
+    .rows .price { display: none; }
+    #to { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; } #to[open] { display: flex; flex-direction: column; }
+    #to .ui-dialog__body { flex: 1; height: auto; min-height: 0; } .place { min-height: 52px; } #to .ui-dialog__foot .ui-btn { flex: 1; } .goal { flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div class="top"><h1 id="where" tabindex="-1">Desk lamps</h1><p class="ui-muted" id="count" role="status"></p></div>
+  <div class="ui-card"><div class="bar"><input class="ui-check" type="checkbox" id="all" aria-label="Select all"><b id="picked"></b><button class="ui-btn ui-btn--primary" id="open" hidden>Move to</button></div>
+    <ul class="rows" id="list" aria-label="Products"></ul></div>
+</main>
+<dialog class="ui-dialog" id="to" aria-labelledby="to-title">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="to-title">Move</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find a category" aria-label="Find a category" autocomplete="off" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear the search"><i data-ui-icon="x sm"></i></button></div>
+    <div class="head" id="head"></div>
+    <div class="places" id="places"></div>
+  </div>
+  <div class="ui-dialog__foot"><p class="goal" id="goal" role="status"></p><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="go">Move here</button></div>
+</dialog>
+<script>
+/* An online home shop. The same categories in every option of this type: name, then products or categories inside. */
+const CATS = [
+  ['Furniture', [
+    ['Desks', [['Standing desks', 18], ['Corner desks', 9], ['Writing desks', 14]]],
+    ['Chairs', [['Office chairs', 26], ['Dining chairs', 22], ['Stools and benches', 12]]],
+    ['Tables', [['Dining tables', 16], ['Coffee tables', 19], ['Side tables', 11]]],
+    ['Storage', [['Bookshelves', 17], ['Filing cabinets', 8], ['Shoe racks and hallway storage', 10]]]]],
+  ['Lighting', [['Desk lamps', 12], ['Floor and reading lamps', 34], ['Table lamps', 17], ['Pendant lights', 17], ['Wall and outdoor lights', 34], ['Bulbs and string lights', 34]]],
+  ['Kitchen', [['Cookware', 31], ['Tableware', [['Plates and bowls', 42], ['Glasses and mugs', 38], ['Cutlery', 15]]], ['Jars and containers', 23]]],
+  ['Textiles', [['Rugs', 28], ['Curtains and blinds', 33], ['Cushions and throws', 47], ['Towels', 19]]],
+  ['Office supplies', [['Notebooks and paper', 36], ['Pens and pencils', 44], ['Desk organisers', 21]]],
+  ['Gift cards', 4],
+  ['Sale', 62],
+];
+let ids = 0;
+const plant = (list, parent = null) => list.map(([name, inside]) => {
+  const n = { id: 'n' + ids++, name, parent, open: false, kids: [] };
+  if (Array.isArray(inside)) n.kids = plant(inside, n); else n.own = inside;
+  return n;
+});
+const total = (n) => n.kids.reduce((sum, k) => sum + total(k), n.own || 0);
+const pathOf = (n) => (n ? [...pathOf(n.parent), n] : []);
+const words = (n, one, many) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+/* An online home shop. The same lamps in every option of this type; the first 12 are the desk lamps. */
+const PIC = {
+  desk: 'M5 16.5h7M8.5 16.5 6 10l4.5-5M8.5 3.5l5 4.5-2.5 1.5-3.5-3.5z',
+  floor: 'M10 17V8M7 17h6M7.5 3h5l2 5h-9z',
+  table: 'M7 16.5h6M10 16.5v-6M7.5 4h5l2.5 6.5H5z',
+  pendant: 'M10 2.5v5M4.5 13.5a5.5 6 0 0 1 11 0zM8.5 13.5a1.5 1.5 0 0 0 3 0',
+  wall: 'M4 5v10M4 10h5M9 6.5h4l2.5 6.5h-9z',
+  bulb: 'M8 14.5c0-2-2.5-3-2.5-6a4.5 4.5 0 0 1 9 0c0 3-2.5 4-2.5 6zM8.5 17h3',
+};
+const LAMPS = ([
+  ['Arlo desk lamp, black', 89], ['Arlo desk lamp, white', 89], ['Halden clamp lamp', 64.5], ['Marlow banker’s lamp, brass', 149],
+  ['Juno LED desk lamp with phone charger', 119], ['Piper kids’ desk lamp', 39.9], ['Orbit swing-arm lamp', 135], ['Linea slim LED lamp', 99],
+  ['Tilda ceramic desk lamp', 78], ['Cove rechargeable lamp', 84], ['Otto architect lamp', 165], ['Wren mini lamp, two-pack', 49.9],
+]).map(([name, price]) => ({ name, price, kind: 'Desk lamps', pic: 'desk' }));
+const KINDS = [['floor lamp', 'Floor lamps', 129, 'floor'], ['pendant light', 'Pendant lights', 99, 'pendant'], ['reading lamp', 'Reading lamps', 109, 'floor'], ['wall light', 'Wall lights', 69, 'wall'],
+  ['table lamp', 'Table lamps', 79, 'table'], ['LED bulb, three-pack', 'Light bulbs', 18, 'bulb'], ['outdoor wall light', 'Outdoor lights', 89, 'wall'], ['string lights', 'String lights', 29, 'bulb']];
+const MAKES = 'Arlo Halden Marlow Juno Piper Orbit Linea Tilda Cove Otto Wren Ember Fern Nova Rowan Sable Theo'.split(' ');
+for (let i = 0; i < 136; i++) {
+  const [word, kind, from, pic] = KINDS[i % 8];
+  LAMPS.push({ name: i === 32 ? 'Sable adjustable floor lamp with shelf, reading light and USB charging' : `${MAKES[(i + 4) % 17]} ${word}`, price: from + (i * 37 % 40) + (i % 3 ? 0 : 0.5), kind, pic });
+}
+LAMPS.forEach((p, i) => { p.id = 'p' + i; p.sold = 4 + (i * 53 + 11) % 97; p.stock = i % 19 === 6 ? 0 : 3 + (i * 29) % 60; p.added = (i * 41) % 360; });
+const thumb = (p) => `<span class="thumb"><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PIC[p.pic]}"/></svg></span>`;
+const $ = (id) => document.getElementById(id), state = ui.state;
+const root = { name: 'All categories', kids: [], parent: null }; root.kids = plant(CATS);
+const every = (list = root.kids) => list.flatMap((n) => [n, ...every(n.kids)]), byName = (name) => every().find((n) => n.name === name);
+byName('Sale').why = 'Filled by a rule: everything with a lower price';
+byName('Gift cards').why = 'Takes gift cards only';
+const here = byName('Desk lamps'); here.why = 'They are here now';
+const recent = ['Table lamps', 'Standing desks', 'Desk organisers'].map(byName);
+const way = (n) => pathOf(n).map((p) => p.name).join(' / ');
+let items = LAMPS.slice(0, 12), at = root, goal = null, making = false;
+const picked = new Set(['p2', 'p4', 'p11']);
+
+function list() {
+  $('count').textContent = `${words(items.length, 'product', 'products')} in Lighting / Desk lamps`;
+  $('list').innerHTML = items.map((p) => `<li class="${picked.has(p.id) ? 'is-on' : ''}"><label><input class="ui-check" type="checkbox" value="${p.id}" ${picked.has(p.id) ? 'checked' : ''}>${thumb(p)}<span class="what"><b>${ui.escape(p.name)}</b><small>${p.stock ? p.stock + ' in stock' : 'Sold out'}</small></span></label><span class="price">${ui.money(p.price)}</span></li>`).join('') || '<li><p class="none" style="flex:1">Nothing left in this category</p></li>';
+  bar();
+}
+function bar() {
+  $('picked').textContent = picked.size ? `${picked.size} selected` : 'Select products to move'; $('open').hidden = !picked.size;
+  $('all').checked = picked.size === items.length && !!items.length; $('all').indeterminate = picked.size > 0 && picked.size < items.length; $('all').disabled = !items.length;
+}
+$('list').addEventListener('change', (e) => { if (e.target.checked) picked.add(e.target.value); else picked.delete(e.target.value); e.target.closest('li').classList.toggle('is-on', e.target.checked); bar(); });
+$('all').onchange = () => { items.forEach((p) => ($('all').checked ? picked.add(p.id) : picked.delete(p.id))); list(); };
+
+/* One row: opens when there are categories inside, is ticked when there are none, says why when it cannot be used */
+function place(n, { path, query } = {}) {
+  const on = goal === n && !n.kids.length, note = n.why || (path ? way(n.parent) || 'Top level' : '');
+  return `<li><button class="place" type="button" data-id="${n.id}" ${n.why ? 'aria-disabled="true"' : n.kids.length ? '' : `aria-pressed="${on}"`}>${ui.icon('folder')}<span>${query ? ui.mark(n.name, query) : ui.escape(n.name)}${note ? `<small>${ui.escape(note)}</small>` : ''}</span>${n.why ? '' : n.kids.length ? ui.icon('chevron-right', 'sm') : on ? ui.icon('check') : ''}</button></li>`;
+}
+function show(focus) {
+  const query = $('find').value.trim(), home = at === root;
+  $('head').innerHTML = query ? '<h3>Search results</h3>' : `${home ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="back" aria-label="Back to ${ui.escape((at.parent || root).name)}">${ui.icon('arrow-left')}</button>`}<h3 tabindex="-1" id="at">${ui.escape(home ? 'Choose a category' : at.name)}</h3><button class="ui-btn ui-btn--ghost" type="button" id="new" ${making ? 'hidden' : ''}>${ui.icon('folder-plus')}New category</button>`;
+  const hits = query && every().filter((n) => ui.matches(way(n), query) && ui.matches(n.name, query.split(' ').at(-1)));
+  $('places').innerHTML = query
+    ? (hits.length ? `<ul>${hits.map((n) => place(n, { path: true, query })).join('')}</ul>` : `<p class="none">No category is called “${ui.escape(query)}”.</p>`)
+    : `${making ? `<form class="make" id="make"><label class="ui-label" for="name">New category in ${ui.escape(home ? 'the top level' : at.name)}</label><div><input class="ui-input" id="name" autocomplete="off" maxlength="60"><button class="ui-btn ui-btn--lg">Add</button></div><p class="ui-error" id="name-error" hidden></p></form>` : ''}
+      ${home && !making ? `<h4>Recent</h4><ul>${recent.map((n) => place(n, { path: true })).join('')}</ul><h4>All categories</h4>` : ''}<ul>${at.kids.map((n) => place(n)).join('')}</ul>${at.kids.length ? '' : '<p class="none">No categories inside</p>'}`;
+  say(); if (!query) $('places').scrollTop = 0;
+  if (focus === 'head') $('at')?.focus();
+  if (focus === 'name') $('name').focus();
+}
+function say() {
+  const n = goal && !goal.why ? goal : null;
+  $('goal').innerHTML = n ? `Moves to<b>${ui.escape(way(n))}</b>` : 'Nothing chosen yet';
+  $('go').setAttribute('aria-disabled', !n);
+}
+const enter = (n, focus = 'head') => { at = n; goal = n === root ? null : n; making = false; $('find').value = ''; $('find').dispatchEvent(new Event('input', { bubbles: true })); show(focus); };
+$('find').oninput = () => { if (making) making = false; show(); };
+$('find').onkeydown = (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); $('places').querySelector('.place')?.focus(); } if (e.key === 'Escape' && $('find').value) { e.preventDefault(); e.stopPropagation(); $('find').value = ''; $('find').dispatchEvent(new Event('input', { bubbles: true })); } };
+$('head').onclick = (e) => { const b = e.target.closest('button'); if (b?.id === 'back') { const from = at; enter(at.parent || root, null); $('places').querySelector(`[data-id="${from.id}"]`)?.focus(); } if (b?.id === 'new') { making = true; show('name'); } };
+$('places').onclick = (e) => {
+  const b = e.target.closest('.place'); if (!b) return; const n = every().find((x) => x.id === b.dataset.id);
+  if (n.why) { ui.say(`${n.name} cannot be chosen. ${n.why}`); return; }
+  if (n.kids.length) { enter(n); return; }
+  goal = goal === n ? (at === root ? null : at) : n; const top = $('places').scrollTop; show(); $('places').scrollTop = top; $('places').querySelector(`[data-id="${n.id}"]`).focus();
+};
+$('places').addEventListener('keydown', (e) => {
+  if (!e.target.matches('.place')) return; const all = [...$('places').querySelectorAll('.place')], i = all.indexOf(e.target);
+  if (e.key === 'ArrowDown') { e.preventDefault(); all[i + 1]?.focus(); } if (e.key === 'ArrowUp') { e.preventDefault(); (all[i - 1] || $('find')).focus(); }
+  if (e.key === 'ArrowLeft' && at !== root && !$('find').value) { e.preventDefault(); $('back').click(); } if (e.key === 'ArrowRight' && e.target.querySelector('.ui-icon + span + .ui-icon') && !e.target.hasAttribute('aria-pressed')) { e.preventDefault(); e.target.click(); }
+});
+$('places').addEventListener('submit', (e) => {
+  e.preventDefault(); const name = $('name').value.trim(), error = !name ? 'Type a name' : at.kids.some((k) => k.name.toLowerCase() === name.toLowerCase()) ? `${at === root ? 'The top level' : at.name} already has “${name}”` : '';
+  $('name').setAttribute('aria-invalid', !!error); $('name-error').hidden = !error; $('name-error').textContent = error; if (error) { $('name').focus(); return; }
+  const n = { id: 'n' + ids++, name, parent: at === root ? null : at, kids: [], own: 0 }; at.kids.unshift(n); making = false; goal = n; show(); $('places').querySelector(`[data-id="${n.id}"]`).focus(); ui.say(`${name} added and chosen`);
+});
+$('places').addEventListener('keydown', (e) => { if (e.key === 'Escape' && making) { e.preventDefault(); e.stopPropagation(); making = false; show(); $('new').focus(); } });
+$('to').addEventListener('cancel', (e) => { if (making || $('find').value) e.preventDefault(); });
+$('open').onclick = () => { $('to-title').textContent = `Move ${words(picked.size, 'product', 'products')}`; making = false; at = root; goal = null; $('find').value = ''; show(); ui.open('to', $('open')); };
+$('go').onclick = () => {
+  if (!goal || goal.why) { $('goal').innerHTML = '<b>Choose a category first</b>'; $('places').querySelector('.place')?.focus(); return; }
+  const before = items, gone = new Set(picked), n = goal; items = items.filter((p) => !gone.has(p.id)); picked.clear(); recent.unshift(...recent.splice(recent.includes(n) ? recent.indexOf(n) : 3, 1)); if (recent[0] !== n) { recent.unshift(n); recent.length = 3; }
+  ui.close('to', 'moved'); list(); $('where').focus({ preventScroll: true });
+  ui.toast(`${words(gone.size, 'product', 'products')} moved to ${way(n)}`, { action: 'Undo', ms: 10000, onAction() { items = before; gone.forEach((id) => picked.add(id)); list(); $('open').focus(); } });
+};
+
+list();
+/* On a phone the keyboard would hide the list, so the focus starts on the title there */
+if (matchMedia('(max-width: 640px)').matches) { $('find').removeAttribute('autofocus'); $('to-title').tabIndex = -1; $('to-title').setAttribute('autofocus', ''); $('to-title').style.outline = 0; }
+queueMicrotask(() => {
+  if (state === 'closed') return;
+  $('open').click();
+  if (state === 'inside') enter(byName('Chairs'), null);
+  if (state === 'search') { $('find').value = 'desk'; $('find').dispatchEvent(new Event('input', { bubbles: true })); }
+  if (state === 'new-category') { enter(byName('Lighting'), null); making = true; show('name'); $('name').value = 'Clamp lamps'; }
+  if (state === 'not-allowed') { enter(byName('Lighting'), null); }
+  if (state === 'moved') { goal = byName('Table lamps'); $('go').click(); }
+});
+</script>
+</body>
+</html>

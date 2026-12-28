@@ -26,7 +26,7 @@
   .pair .ui-choice { margin-top: 6px; min-height: 28px; align-items: center; }
   .pop { max-width: none; padding: 16px 16px 12px; } .pop .ui-cal { gap: 8px 16px; flex-wrap: nowrap; min-height: 282px; } .pop p { margin: 8px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
   @media (max-width: 1000px) { .forms { grid-template-columns: minmax(0, 1fr); } .rest { padding: 20px 0 0; border: 0; border-top: 1px solid var(--line); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px 28px; } }
-  @media (max-width: 640px) { .main { min-height: 536px; } .pair__two { gap: 8px; } .pair .ui-control { padding-left: 10px; } .pop { padding: 8px 12px 12px; } .pop .ui-cal { min-height: 344px; } }
+  @media (max-width: 640px) { .main.is-open { min-height: 536px; } @media (max-width: 385px) { .main.is-open { min-height: 610px; } } .pair__two { gap: 8px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); } .pair .ui-control { padding-left: 10px; } .pop { padding: 8px 12px 12px; } .pop .ui-cal { min-height: 344px; } }
 </style>
 </head>
 <body>
@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* Two boxes and one calendar between them. The box with the accent ring is the one the next day goes into. */
   function dateSpan(host, { a = null, b = null, endless = false, open: endlessAllowed = false, disabled = false } = {}) {
-    const id = `span${++made}`; let turn = 'a', dayCount = a && b ? len(a, b) : 0;
+    const id = `span${++made}`; let turn = 'a', dayCount = a && b ? len(a, b) : 0, was = null;
     const field = (k, label) => `<div><label class="ui-label" for="${id}-${k}">${label}</label><div class="ui-control" data-box="${k}"><input class="ui-input" id="${id}-${k}" autocomplete="off" spellcheck="false" aria-describedby="${id}-say"${disabled ? ' disabled' : ''}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Choose the ${label.toLowerCase()}" aria-haspopup="dialog" aria-expanded="false"${disabled ? ' disabled' : ''}>${icon('calendar')}</button></div></div>`;
     host.innerHTML = `<div class="pair" role="group" aria-label="Dates"><div class="pair__two">${field('a', 'Start date')}${field('b', 'End date')}</div><p class="pair__say" id="${id}-say" role="status"></p>${endlessAllowed ? `<label class="ui-choice"><input class="ui-check" type="checkbox"${endless ? ' checked' : ''}><span>No end date</span></label>` : ''}</div>`;
     const root = host.firstChild, box = { a: $('[data-box="a"]', root), b: $('[data-box="b"]', root) }, input = { a: $('input', box.a), b: $('input', box.b) }, btn = { a: $('button', box.a), b: $('button', box.b) }, note = $('.pair__say', root), never = $('.ui-check', root);
@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
       min: MIN, max: MAX,
       onPick(d, r) {
         if (r) { hint.textContent = r === 'early' ? 'That day has passed.' : `The last possible day is ${span(MAX, MAX)}.`; return; }
-        if (turn === 'a') { start(d); if (!endless) { turn = 'b'; mark(); if (b) cal.set(a, b, false); } else shut(true); }
+        if (turn === 'a') { start(d); if (!endless) { turn = 'b'; mark(); cal.set(a, b, false); } else shut(true); }
         else if (d < a) { a = d; b = null; write(); sum(); cal.set(a, null, false); mark(); }
         else { b = d; dayCount = len(a, b); write(); sum(); cal.set(a, b, false); shut(true); }
       },
@@ -168,7 +168,10 @@ document.addEventListener('DOMContentLoaded', () => {
       input[k].addEventListener('change', () => settle(k));
       input[k].addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); open(k); } if (e.key === 'Enter') { e.preventDefault(); if (settle(k)) { if (k === 'a' && !b && !endless) input.b.focus(); else { shut(); input[k].select(); } } } });
     }
-    never?.addEventListener('change', () => { endless = never.checked; if (endless) { b = null; shut(); } write(); sum(); cal.set(a, b, false); if (!endless) input.b.focus(); });
+    /* The ringed box takes the next day, pressed or typed: a letter or digit typed in the months goes there. */
+    pop.addEventListener('keydown', (e) => { if (/^[a-z0-9]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) input[turn].focus(); });
+    /* Taking the tick off again brings the end date back. */
+    never?.addEventListener('change', () => { endless = never.checked; if (endless) { was = b; b = null; shut(); } else if (was && a) { b = was < a ? add(a, dayCount - 1) : was; dayCount = len(a, b); } write(); sum(); cal.set(a, b, false); if (!endless) input.b.focus(); });
     document.addEventListener('focusin', (e) => { if (isOpen() && !ours(e.target)) shut(); });
     const me = { shut, open, ours, isOpen, input, settle, type(k, t) { input[k].value = t; return settle(k); }, back: () => shut(true) };
     write(); sum(); return me;

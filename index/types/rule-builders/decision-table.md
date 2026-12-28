@@ -84,3 +84,4 @@ Each rule is a block: number, what happens and the count in the first line, then
 - [Nested AND/OR groups](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/nested-groups.md): Conditions sit in boxes; each box says all or any, and boxes can hold boxes.
 - [Condition rows with live count](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
 - [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
+- [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.

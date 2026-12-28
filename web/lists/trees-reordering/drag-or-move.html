@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag-and-drop list with move buttons</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-page { max-width: 760px; margin-inline: auto; }
+  .top { display: flex; align-items: end; gap: var(--sp-3); flex-wrap: wrap; }
+  .top > div { flex: 1; min-width: 200px; } .top h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .top p { margin: 2px 0 0; }
+  #note:empty { display: none; }
+  #saved { display: inline-flex; align-items: center; gap: 4px; }
+  .thumb { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); }
+  .rows { position: relative; margin: 0; padding: 0; list-style: none; }
+  .rows > li { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: var(--sp-2) var(--sp-3); background: var(--surface); }
+  .rows > li + li { border-top: 1px solid var(--line); }
+  .what { flex: 1; min-width: 0; }
+  .what b { display: block; font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+  .what small { display: block; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+  .price { flex: none; font-variant-numeric: tabular-nums; }
+  .grab { flex: none; display: grid; place-items: center; width: 32px; height: 40px; margin: 0 -4px 0 -6px; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); cursor: grab; touch-action: none; }
+  .grab:hover { background: var(--wash-1); color: var(--text); }
+  .grab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .n { flex: none; min-width: 20px; text-align: right; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  .is-sorting { user-select: none; -webkit-user-select: none; }
+  .is-sorting > li { transition: transform var(--dur-2) var(--ease-out); }
+  .rows > li.is-lifted { position: relative; z-index: 3; border-top-color: transparent; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow), 0 0 0 1px var(--line); transition: none; cursor: grabbing; }
+  .rows > li.is-lifted.is-landing { transition: transform 150ms var(--ease-out); }
+  .is-lifted .grab { cursor: grabbing; }
+  .rows > li.is-held { position: relative; z-index: 2; box-shadow: inset 0 0 0 2px var(--accent); background: linear-gradient(var(--wash-accent), var(--wash-accent)), var(--surface); }
+  .slot { position: absolute; z-index: 0; inset-inline: 0; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .moves { flex: none; display: flex; margin-right: -4px; }
+  .moves .ui-btn { color: var(--text-muted); }
+  .moves .ui-btn[aria-disabled="true"] { color: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); cursor: default; }
+  .price { min-width: 72px; text-align: right; }
+  .rows > li.is-moved { background: linear-gradient(var(--wash-accent), var(--wash-accent)), var(--surface); }
+  .rows > li { transition: background var(--dur-3); }
+  .is-sorted .grab { cursor: not-allowed; color: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); }
+  .ui-card { overflow: visible; } .rows > li:first-child { border-radius: var(--r-lg) var(--r-lg) 0 0; } .rows > li:last-child { border-radius: 0 0 var(--r-lg) var(--r-lg); }
+  @media (max-width: 640px) {
+    .ui-page { padding: var(--sp-4) var(--sp-4) 72px; gap: var(--sp-4); }
+    .rows > li { gap: var(--sp-2); padding-inline: var(--sp-2); min-height: 68px; }
+    .grab { width: 44px; height: 48px; margin: 0 -8px 0 -8px; }
+    .up, .down, .thumb { display: none; } .price { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div class="top"><div><h1>Desk lamps</h1><p class="ui-muted">12 products. Shoppers see them in this order.</p></div><span class="ui-small ui-muted" id="saved"></span></div>
+  <div id="note"></div>
+  <div class="ui-card"><ol class="rows" id="list" aria-label="Order of desk lamps"></ol></div>
+  <p class="ui-sr" id="how">Press Space to pick up, arrow keys to move, Space to drop, Escape to put it back.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="move" popover aria-label="Move">
+  <div class="ui-menu__label" id="move-name"></div>
+  <button class="ui-menu__item" data-to="top"><i data-ui-icon="arrow-up"></i><span>Move to top</span></button>
+  <button class="ui-menu__item" data-to="up"><i data-ui-icon="chevron-up"></i><span>Move up</span></button>
+  <button class="ui-menu__item" data-to="down"><i data-ui-icon="chevron-down"></i><span>Move down</span></button>
+  <button class="ui-menu__item" data-to="bottom"><i data-ui-icon="arrow-down"></i><span>Move to bottom</span></button>
+</div>
+<script>
+/* An online home shop. The same lamps in every option of this type; the first 12 are the desk lamps. */
+const PIC = {
+  desk: 'M5 16.5h7M8.5 16.5 6 10l4.5-5M8.5 3.5l5 4.5-2.5 1.5-3.5-3.5z',
+  floor: 'M10 17V8M7 17h6M7.5 3h5l2 5h-9z',
+  table: 'M7 16.5h6M10 16.5v-6M7.5 4h5l2.5 6.5H5z',
+  pendant: 'M10 2.5v5M4.5 13.5a5.5 6 0 0 1 11 0zM8.5 13.5a1.5 1.5 0 0 0 3 0',
+  wall: 'M4 5v10M4 10h5M9 6.5h4l2.5 6.5h-9z',
+  bulb: 'M8 14.5c0-2-2.5-3-2.5-6a4.5 4.5 0 0 1 9 0c0 3-2.5 4-2.5 6zM8.5 17h3',
+};
+const LAMPS = ([
+  ['Arlo desk lamp, black', 89], ['Arlo desk lamp, white', 89], ['Halden clamp lamp', 64.5], ['Marlow banker’s lamp, brass', 149],
+  ['Juno LED desk lamp with phone charger', 119], ['Piper kids’ desk lamp', 39.9], ['Orbit swing-arm lamp', 135], ['Linea slim LED lamp', 99],
+  ['Tilda ceramic desk lamp', 78], ['Cove rechargeable lamp', 84], ['Otto architect lamp', 165], ['Wren mini lamp, two-pack', 49.9],
+]).map(([name, price]) => ({ name, price, kind: 'Desk lamps', pic: 'desk' }));
+const KINDS = [['floor lamp', 'Floor lamps', 129, 'floor'], ['pendant light', 'Pendant lights', 99, 'pendant'], ['reading lamp', 'Reading lamps', 109, 'floor'], ['wall light', 'Wall lights', 69, 'wall'],
+  ['table lamp', 'Table lamps', 79, 'table'], ['LED bulb, three-pack', 'Light bulbs', 18, 'bulb'], ['outdoor wall light', 'Outdoor lights', 89, 'wall'], ['string lights', 'String lights', 29, 'bulb']];
+const MAKES = 'Arlo Halden Marlow Juno Piper Orbit Linea Tilda Cove Otto Wren Ember Fern Nova Rowan Sable Theo'.split(' ');
+for (let i = 0; i < 136; i++) {
+  const [word, kind, from, pic] = KINDS[i % 8];
+  LAMPS.push({ name: i === 32 ? 'Sable adjustable floor lamp with shelf, reading light and USB charging' : `${MAKES[(i + 4) % 17]} ${word}`, price: from + (i * 37 % 40) + (i % 3 ? 0 : 0.5), kind, pic });
+}
+LAMPS.forEach((p, i) => { p.id = 'p' + i; p.sold = 4 + (i * 53 + 11) % 97; p.stock = i % 19 === 6 ? 0 : 3 + (i * 29) % 60; p.added = (i * 41) % 360; });
+const thumb = (p) => `<span class="thumb"><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PIC[p.pic]}"/></svg></span>`;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+/* Rows slide from where they were to where they are now, so the eye can follow. */
+function slide(list, change) {
+  const was = new Map([...list.children].map((x) => [x, x.offsetTop]));
+  change();
+  if (still.matches) return;
+  for (const x of list.children) {
+    const by = was.has(x) ? was.get(x) - x.offsetTop : 0;
+    if (by && Math.abs(by) < 2000) x.animate([{ transform: `translateY(${by}px)` }, { transform: 'none' }], { duration: 180, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+}
+/* Drag by the handle. Rows make room when the middle of the lifted row crosses their edge. */
+function sortable(list, { held, dropped }) {
+  let d = null;
+  const rows = () => [...list.children].filter((x) => x.matches('li'));
+  function lift(li, y) {
+    const all = rows(), box = all.map((x) => ({ top: x.offsetTop, h: x.offsetHeight }));
+    d = { li, all, box, from: all.indexOf(li), to: all.indexOf(li), y, start: y + scrollY };
+    d.slot = document.createElement('div'); d.slot.className = 'slot'; d.slot.style.height = box[d.from].h + 'px';
+    list.append(d.slot); list.classList.add('is-sorting'); li.classList.add('is-lifted');
+    held?.(li, d.from); move(); d.timer = requestAnimationFrame(tick);
+  }
+  function move() {
+    const { li, all, box, from } = d, me = box[from], last = box.at(-1);
+    const by = Math.max(box[0].top - me.top - 12, Math.min(last.top + last.h - me.top - me.h + 12, d.y + scrollY - d.start));
+    const middle = me.top + me.h / 2 + by;
+    let to = from;
+    all.forEach((x, i) => {
+      let shift = 0;
+      if (i > from && middle > box[i].top) { shift = -me.h; to++; }
+      if (i < from && middle < box[i].top + box[i].h) { shift = me.h; to--; }
+      if (i !== from) x.style.transform = shift ? `translateY(${shift}px)` : '';
+    });
+    d.to = to;
+    d.rest = to > from ? box[to].top + box[to].h - me.h - me.top : box[to].top - me.top;
+    d.slot.style.top = me.top + d.rest + 'px';
+    li.style.transform = `translateY(${by}px)`;
+    const n = li.querySelector('.n'); if (n) n.textContent = to + 1;
+  }
+  function tick() {
+    if (!d) return;
+    const near = d.y < 64 ? d.y - 64 : d.y > innerHeight - 64 ? d.y - innerHeight + 64 : 0;
+    if (near && !d.fixed) { const was = scrollY; scrollBy(0, Math.max(-14, Math.min(14, near / 4))); if (scrollY !== was) move(); }
+    d.timer = requestAnimationFrame(tick);
+  }
+  function drop(keep) {
+    if (!d) return;
+    const { li, all, from, slot, timer } = d, to = keep ? d.to : from;
+    if (!keep) { d.y = d.start - scrollY; move(); }
+    const rest = d.rest; cancelAnimationFrame(timer); d = null;
+    const end = () => {
+      slot.remove(); list.classList.remove('is-sorting'); li.classList.remove('is-lifted', 'is-landing');
+      all.forEach((x) => { x.style.transform = ''; });
+      dropped(li, from, to, keep);
+    };
+    li.classList.add('is-landing'); li.style.transform = `translateY(${rest}px)`;
+    if (still.matches) end(); else setTimeout(end, 150);
+  }
+  list.addEventListener('pointerdown', (e) => {
+    const grab = e.target.closest('.grab'); if (!grab || e.button || d || list.classList.contains('is-sorting') || grab.getAttribute('aria-disabled') === 'true') return;
+    const li = grab.closest('li'), y = e.clientY; let up = false;
+    grab.setPointerCapture(e.pointerId);
+    const go = (ev) => { if (!d && !up && Math.abs(ev.clientY - y) > 4) lift(li, y); if (d) { d.y = ev.clientY; move(); } };
+    const stop = (ev) => {
+      up = true; for (const [t, f] of on) grab.removeEventListener(t, f); removeEventListener('keydown', esc, true);
+      if (d) { grab.dataset.dragged = '1'; setTimeout(() => delete grab.dataset.dragged, 50); drop(ev.type === 'pointerup'); }
+    };
+    const esc = (ev) => { if (ev.key === 'Escape' && d) { ev.preventDefault(); ev.stopPropagation(); up = true; drop(false); } };
+    const on = [['pointermove', go], ['pointerup', stop], ['pointercancel', stop]];
+    for (const [t, f] of on) grab.addEventListener(t, f); addEventListener('keydown', esc, true);
+  });
+  return { show(li, by) { lift(li, 300); d.fixed = true; d.y += by; move(); cancelAnimationFrame(d.timer); }, drop };
+}
+const $ = (id) => document.getElementById(id), list = $('list'), state = ui.state;
+const items = LAMPS.slice(0, 12);
+list.innerHTML = items.map((p) => { const name = ui.escape(p.name); return `<li data-id="${p.id}">
+  <button class="grab" type="button" aria-describedby="how">${ui.icon('grip')}</button><span class="n" aria-hidden="true"></span>${thumb(p)}
+  <span class="what"><b>${name}</b><small>${p.stock ? `${p.stock} in stock` : 'Sold out'}</small></span><span class="price">${ui.money(p.price)}</span>
+  <span class="moves"><button class="ui-btn ui-btn--ghost ui-btn--icon up" type="button" aria-label="Move ${name} up">${ui.icon('chevron-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon down" type="button" aria-label="Move ${name} down">${ui.icon('chevron-down')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon dots" type="button" data-ui-menu="move" data-ui-align="end" aria-label="More ways to move ${name}">${ui.icon('more')}</button></span></li>`; }).join('');
+const rows = () => [...list.children].filter((x) => x.matches('li')), lamp = (li) => LAMPS.find((p) => p.id === li.dataset.id);
+let sorted = false, fails = state === 'not-saved';
+
+function number() {
+  rows().forEach((li, i, all) => {
+    li.querySelector('.n').textContent = i + 1;
+    li.querySelector('.grab').setAttribute('aria-label', `Reorder ${lamp(li).name}, ${i + 1} of ${all.length}`);
+    li.querySelector('.grab').setAttribute('aria-disabled', sorted);
+    li.querySelector('.up').setAttribute('aria-disabled', sorted || i === 0); li.querySelector('.down').setAttribute('aria-disabled', sorted || i === all.length - 1);
+    li.querySelector('.dots').disabled = sorted;
+  });
+}
+let fade;
+function glow(li) { rows().forEach((x) => x.classList.toggle('is-moved', x === li)); clearTimeout(fade); fade = setTimeout(() => li.classList.remove('is-moved'), 2500); }
+function save() {
+  $('note').innerHTML = '';
+  if (!fails) { $('saved').innerHTML = `${ui.icon('check', 'sm')}Saved`; return; }
+  $('saved').textContent = 'Not saved';
+  $('note').innerHTML = `<div class="ui-alert ui-alert--bad" role="alert">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The new order is not saved</p><p>Shoppers still see the old order. Your order stays here until it is saved.</p></div><button class="ui-btn ui-btn--sm" type="button">Try again</button></div>`;
+  $('note').querySelector('button').onclick = () => { fails = false; save(); rows()[0].querySelector('.grab').focus(); };
+}
+/* before: the list as it was, for Undo */
+function told(li, from, to, before) {
+  number(); if (from === to) return;
+  save(); glow(li);
+  const p = lamp(li);
+  ui.toast(`${p.name} moved from ${from + 1} to ${to + 1}`, { action: 'Undo', onAction() { slide(list, () => list.append(...before)); number(); save(); glow(li); } });
+}
+function shift(li, to, focus) {
+  const all = rows(), from = all.indexOf(li);
+  if (sorted || to < 0 || to >= all.length) return;
+  slide(list, () => { if (to > from) all[to].after(li); else if (to < from) all[to].before(li); });
+  li.querySelector(focus).focus({ preventScroll: true }); li.scrollIntoView({ block: 'nearest' });
+  told(li, from, to, all);
+}
+
+/* Dragging */
+let before = [];
+const drag = sortable(list, {
+  held() { before = rows(); },
+  dropped(li, from, to, keep) {
+    if (to > from) before[to].after(li); else if (to < from) before[to].before(li);
+    li.querySelector('.grab').focus({ preventScroll: true });
+    told(li, from, to, before); if (!keep) ui.say('Put back');
+  },
+});
+
+/* Up and down. While the pointer stays still, more presses keep moving the same row and not the one that slid under it. */
+let last = null;
+list.addEventListener('pointermove', (e) => { if (last && Math.hypot(e.clientX - last.x, e.clientY - last.y) > 4) last = null; });
+list.addEventListener('click', (e) => {
+  const b = e.target.closest('.up, .down, .grab'); if (!b) return;
+  let li = b.closest('li'), way = b.classList.contains('down') ? 1 : -1;
+  if (b.matches('.grab')) { if (!sorted && !b.dataset.dragged) { if (e.detail) li.querySelector('.dots').click(); else hold(li); } return; }
+  if (e.detail && last && Date.now() - last.at < 1500 && last.way === way) li = last.li;
+  shift(li, rows().indexOf(li) + way, way > 0 ? '.down' : '.up');
+  last = e.detail ? { li, way, x: e.clientX, y: e.clientY, at: Date.now() } : null;
+});
+
+/* The menu */
+let mine = null;
+list.addEventListener('click', (e) => { const b = e.target.closest('.dots'); if (b) { mine = b.closest('li'); $('move-name').textContent = lamp(mine).name; const i = rows().indexOf(mine); $('move').querySelectorAll('[data-to]').forEach((x) => { x.disabled = /top|up/.test(x.dataset.to) ? i === 0 : i === items.length - 1; }); } }, true);
+$('move').addEventListener('click', (e) => {
+  const to = e.target.closest('[data-to]')?.dataset.to; if (!to) return;
+  const i = rows().indexOf(mine), li = mine;
+  setTimeout(() => shift(li, { top: 0, up: i - 1, down: i + 1, bottom: items.length - 1 }[to], '.dots'), 30);
+});
+
+/* The keyboard: pick up, move, drop */
+let held = null;
+function hold(li) { held = { li, before: rows() }; li.classList.add('is-held'); li.querySelector('.grab').setAttribute('aria-pressed', 'true'); ui.say(`${lamp(li).name} picked up, ${held.before.indexOf(li) + 1} of ${items.length}`); }
+function letGo(keep) {
+  if (!held) return; const { li, before: was } = held; held = null;
+  li.classList.remove('is-held'); const g = li.querySelector('.grab'); g.removeAttribute('aria-pressed');
+  if (!keep) { slide(list, () => list.append(...was)); g.focus(); number(); ui.say('Put back'); return; }
+  told(li, was.indexOf(li), rows().indexOf(li), was);
+}
+let moving = false;
+list.addEventListener('keydown', (e) => {
+  if (!e.target.matches('.grab') || sorted) return;
+  const li = e.target.closest('li');
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (held) letGo(true); else hold(li); return; }
+  if (!held) return;
+  if (e.key === 'Escape') { e.preventDefault(); letGo(false); return; }
+  const all = rows(), i = all.indexOf(li), to = { ArrowUp: i - 1, ArrowDown: i + 1, Home: 0, End: all.length - 1 }[e.key];
+  if (to === undefined) return; e.preventDefault(); if (to < 0 || to >= all.length || to === i) return;
+  moving = true; slide(list, () => { if (to > i) all[to].after(li); else all[to].before(li); }); e.target.focus({ preventScroll: true }); li.scrollIntoView({ block: 'nearest' }); moving = false;
+  number(); ui.say(`${to + 1} of ${all.length}`);
+});
+list.addEventListener('focusout', () => { if (held && !moving) setTimeout(() => { if (held && !held.li.contains(document.activeElement)) letGo(true); }); });
+
+/* Sorted by a rule: the order is worked out, so moving is off and says so */
+function byPrice() {
+  sorted = true; list.classList.add('is-sorted'); list.append(...rows().sort((a, b) => lamp(a).price - lamp(b).price));
+  $('note').innerHTML = `<div class="ui-alert">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">Sorted by price, so rows cannot be moved</p><p>Arrange by hand starts from the order you see now.</p></div><button class="ui-btn ui-btn--sm" type="button">Arrange by hand</button></div>`;
+  $('note').querySelector('button').onclick = () => { sorted = false; list.classList.remove('is-sorted'); number(); save(); rows()[0].querySelector('.grab').focus(); };
+}
+if (state === 'sorted-by-rule') byPrice();
+number();
+if (state === 'lifted') drag.show(rows()[4], -146);
+if (state === 'moved' || state === 'not-saved') queueMicrotask(() => { shift(rows()[4], 1, '.up'); clearTimeout(fade); });
+if (state === 'by-keyboard') { const li = rows()[4]; li.querySelector('.grab').focus(); hold(li); }
+</script>
+</body>
+</html>

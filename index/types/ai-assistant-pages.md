@@ -3,7 +3,7 @@
 
 Ask an AI for something, follow the answer, and find it again later.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: AI chat interface, chatbot page, copilot, AI sidebar, chat with artifacts, canvas, AI workspace, prompt library, prompt gallery, AI spreadsheet, bulk AI, assistant UI, LLM app layout.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Chat with a history sidebar (`chat-with-history-sidebar`)
 
-One conversation fills the page. All earlier ones are in a list at the side. Best for: A general assistant, asked about many different things in a day. Avoid when: The result is one text that is worked on for hours, or people already have the thing open in another part of your product.
+One conversation fills the page. All earlier ones are in a list at the side. Best for: A general assistant, asked about many different things in a day. Avoid when: The result is one text that is worked on for hours, or people already have the thing open in another part of your product. In the test: Nothing to learn. The talk is in the middle, the old ones are at the side, and the answer grows while the page stays still.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/chat-with-history-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/chat-with-history-sidebar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/chat-with-history-sidebar.html)
 
 ### 2. Assistant side panel (`assistant-side-panel`)
 
-A chat panel beside your app knows the open record and can change it. Best for: A product people already work in all day, that is given an assistant. Avoid when: The assistant is the whole product, or its answers are long texts.
+A chat panel beside your app knows the open record and can change it. Best for: A product people already work in all day, that is given an assistant. Avoid when: The assistant is the whole product, or its answers are long texts. In the test: It is about the order you see, so you ask in half sentences. The change came as a card first, and Undo was where the button had been.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/assistant-side-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/assistant-side-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/assistant-side-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/assistant-side-panel.html)
 
 ### 3. Chat beside a document canvas (`chat-with-document-canvas`)
 
-The text it writes opens beside the chat, and you can edit it there yourself. Best for: A text, table, page or program that goes through many small changes before it is used. Avoid when: Most questions are short and the answers are read once.
+The text it writes opens beside the chat, and you can edit it there yourself. Best for: A text, table, page or program that goes through many small changes before it is used. Avoid when: Most questions are short and the answers are read once. In the test: The text has a place of its own. A word was changed by typing it, and Compare showed exactly that word.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-document-canvas.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/chat-with-document-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/chat-with-document-canvas-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/chat-with-document-canvas.html)
 
 ### 4. Prompt home with templates (`prompt-home-with-templates`)
 
-A start page with one large question box and ready-made examples to fill in. Best for: People who use it now and then, and the first weeks for everybody. Avoid when: People come back many times a day in the middle of something: they would pass through this page each time.
+A start page with one large question box and ready-made examples to fill in. Best for: People who use it now and then, and the first weeks for everybody. Avoid when: People come back many times a day in the middle of something: they would pass through this page each time. In the test: A calm start: one box, three things left open, six examples. After sending it is an ordinary chat.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/prompt-home-with-templates.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/prompt-home-with-templates.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/prompt-home-with-templates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/prompt-home-with-templates.html)
 
 ### 5. AI project workspace (`ai-project-workspace`)
 
-One page holds the files, instructions and chats of one project. Best for: Weeks of work on the same material, alone or with a few others. Avoid when: Single questions, or material that changes every time.
+One page holds the files, instructions and chats of one project. Best for: Weeks of work on the same material, alone or with a few others. Avoid when: Single questions, or material that changes every time. In the test: It knew the rules of the job already. The file it used lights up beside the answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/ai-project-workspace.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/ai-project-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/ai-project-workspace-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/ai-project-workspace.html)
 
 ### 6. Batch prompt table (`batch-prompt-table`)
 
-A table where the AI fills a whole column, one answer for each row. Best for: The same small task for dozens to thousands of items: products, tickets, reviews, addresses. Avoid when: Each item needs a talk of its own, or there are fewer than about ten.
+A table where the AI fills a whole column, one answer for each row. Best for: The same small task for dozens to thousands of items: products, tickets, reviews, addresses. Avoid when: Each item needs a talk of its own, or there are fewer than about ten. In the test: A slower start, then 120 answers at once. The trial on three rows caught a question the rows cannot answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/batch-prompt-table.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/batch-prompt-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/batch-prompt-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/batch-prompt-table.html)
 
 ## Pitfalls
@@ -74,6 +74,33 @@ A table where the AI fills a whole column, one answer for each row. Best for: Th
 - Things it did on its own that look as if somebody had asked for them. Say when it runs and how to stop it.
 - A thumb up and a thumb down with nothing behind them. Ask what is wrong, and say who reads it.
 - Filling 500 rows with a question that nobody tried on three.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Giving an assistant to a product people already use: **Assistant side panel**. It was the only one that knew what "him" meant, because the order was open. The change showed on the page and came back with Undo.
+- Best for A general assistant asked about many things: **Chat with a history sidebar**. Old chats are always in view: two presses to an old one on a wide screen. Everything else took no more presses than anywhere else.
+- Best for One text that is changed many times: **Chat beside a document canvas**. The only one where a word is changed by typing it, compared with the version before, and taken back. On a phone it took the most presses.
+- Best for Weeks of work on the same files: **AI project workspace**. The answer had 30 days in it at once, from the instructions. In the others the wrong 14 days came first and had to be corrected.
+- Best for The same question for dozens of items: **Batch prompt table**. Three presses for 120 answers, with the doubtful ones marked. For one question it is the slowest.
+- Best for People who come rarely: **Prompt home with templates**. The box, what was left open and the examples are on one page. For regular use the way back to the start page is one step too many.
+
+Goals:
+1. Get the small print about sending goods back put into language anyone understands, in your own words. In the table: ask one thing about all the items.
+2. Cut it off halfway, then let it carry on.
+3. Dig up something it helped with weeks ago. You remember one or two words of it.
+4. One figure it gave looks odd. Find out where it comes from, and tell the people behind it that it is wrong.
+5. There is nothing left for you today. Get your words down all the same, so that they are dealt with once it is possible.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Chat with a history sidebar | 5/5 | 2.4 | 5/5 | 7 | 5/5 | 2.8 | 5/5 | 6.6 | 19 |
+| Assistant side panel | 5/5 | 2.4 | 5/5 | 6.6 | 5/5 | 2.6 | 5/5 | 6.6 | 6 |
+| Chat beside a document canvas | 5/5 | 2.4 | 5/5 | 6.4 | 5/5 | 3.2 | 5/5 | 5.8 | 17 |
+| Prompt home with templates | 5/5 | 2.4 | 5/5 | 6.8 | 5/5 | 2.6 | 5/5 | 6.6 | 6 |
+| AI project workspace | 5/5 | 2.6 | 5/5 | 6.8 | 5/5 | 2.8 | 5/5 | 6.6 | 20 |
+| Batch prompt table | 5/5 | 2.4 | 5/5 | 6.4 | 5/5 | 2.4 | 5/5 | 6.4 | 31 |
 
 ## Often used with it
 

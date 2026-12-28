@@ -88,9 +88,9 @@ Under 860 px the column goes. A line of 52 px sticks to the top edge with the cu
 
 ## Tested by agents, not by people
 
-- Feel: The whole handbook is in sight and the mark keeps up as you scroll. On a phone it shrinks to one line you have to notice.
-- Reached 6 of 10 goals, 0.9 presses on average, ease 4 of 7
-- Easy: Part 13 of 14 was one press away, and the right line was marked; The browser's Back returned to the exact scroll place; Shift+Tab from the text leads straight into the list
-- Hard: When a part folds its subheadings, the lines below move up, so a second press at the same place can miss; The last part stops about 300 px below the top edge, not at it; It says nothing about what the handbook belongs to
+- Feel: The whole handbook is in sight and the mark keeps up. On a phone it shrinks to one line you have to notice.
+- Reached 6 of 10 goals, 1 presses on average, ease 3.9 of 7
+- Easy: Security, nine parts on, was one press away and the right line was marked; Back returned to the same pixel and the same marked line; Two presses in a row on one line did no harm
+- Hard: When a part folds its subheadings, the lines below move, so a second press at the same place can miss; It says nothing about what the handbook belongs to
 - Still open: The list moves by up to four lines when the marked part changes; On a phone the name of the document is not on screen after scrolling
 - Verdict: ship

@@ -4,12 +4,12 @@
 Shows every category with its count. Pick one to see the entries.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who know what kind of thing they need, but no names.
 - Avoid when: There are fewer than about 60 entries, or most entries fit three categories at once.
-- Gains: The whole range is visible in one look, with sizes; Two presses to a comparable list; Search engines and people get a page for every category and job; Hardly any work once the categories are right
-- Costs: No business on the first screen; People must guess your names for things: a water stain is a roofer or a plumber; Large categories still need sorting on the next page
+- Gains: The whole range is visible in one look, with sizes; One press to a list that can be sorted four ways; Search engines and people get a page for every category and job; Hardly any work once the categories are right
+- Costs: No business on the first screen; People must guess your names for things: a water stain is a roofer or a plumber; One order at a time: near, cheap and well reviewed cannot be combined
 - Seen in: Zapier, GOV.UK
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/category-directory.html (add `?state=category`, `?state=empty-category`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/category-directory.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/category-directory-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Header, the same on every layout: name of the directory, search field, town at the right
-2. Title, and one line with the total and what is checked
+2. Title, and one line with the total
 3. The map: four groups side by side, each with a heading and a firm line. Under it one row per category: icon, name, count at the right, and the three most common jobs in grey
 4. "Could be two trades?": six everyday problems, each with the two categories that may solve it
 5. Category page: breadcrumb, name, total. Left, the jobs in this category with counts. Right, the order in words, a sort choice, and the rows
@@ -39,11 +39,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Orders: nearest, soonest free, best reviewed, lowest call-out. Best reviewed weighs the stars by the number of reviews
 - At most one paid place, on top, with the words "Paid place", within 25 km, and counted among the 20. The line above the list says so
 - A problem link opens the category with the matching job already chosen
-- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. Enter without choosing opens the full results
+- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. It knows everyday words as well: "tap" offers Plumbers, "ceiling" offers Plumbers, Painters and Roofers, "flue" offers Chimney sweeps. Enter without choosing opens the full results. If nobody has that name, the page offers the trades that do such work
 - The town at the top right changes every distance on the page without a reload and without moving the page
 - An entry not checked for more than a year says "Not checked since Mar 2022" in the list, and as a notice on its page
 - Back returns to the same scroll position, with the focus on the entry that was opened. The address holds page, filters, order and how many are shown
-- A business opens on its own page, the same in every layout: name, trade and town, the one line, what they do, two reviews, three others nearby. At the side: Call with the number as the one filled button, Copy the number, next free day, call-out price, stars, distance, licence check
+- A business opens on its own page, the same in every layout: name, trade and town, the one line, what they do, two reviews, three others nearby, with those booked up for over a month last. At the side: Call with the number as the one filled button, Copy the number, next free day, call-out price, stars, distance, licence check
 
 ## States
 
@@ -92,3 +92,12 @@ Groups stack, one category per row. Icons, counts and jobs stay. On the category
 - [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
 - [Shop by category tiles](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/category-tiles-first.md) in Shop home pages: A picture tile for each category, with links to its subcategories.
 - [Integration directory](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
+
+## Tested by agents, not by people
+
+- Feel: Like the front page of a good phone book. I always knew where I was, and the next page did the comparing.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 5.9 of 7
+- Easy: The first press was right for every goal; The empty category is on the map, says so, and leads to the nearest help; Changing the job or the order keeps the page still
+- Hard: Cheap, near and well reviewed cannot be combined, only one order at a time; On a phone the last group and the two-trades list are far down
+- Still open: Best reviewed can put somebody 16 km away or booked until March near the top
+- Verdict: ship

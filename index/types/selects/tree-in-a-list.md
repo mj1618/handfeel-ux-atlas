@@ -100,6 +100,7 @@ The same tree in a sheet of 80% of the screen, with search on top. Rows are 48 p
 - [Cascading select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/column-by-column.md): Pick a level and the next one opens in a column beside it.
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
 - [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
+- [Tree view](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
 
 ## Tested by agents, not by people
 

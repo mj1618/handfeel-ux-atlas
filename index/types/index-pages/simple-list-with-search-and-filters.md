@@ -4,7 +4,7 @@
 A search box, one Filter button and plain rows. Nothing to set up.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/index-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Small products, lists under a few hundred, and people who come rarely
 - Avoid when: A team sets the same filter every morning, or has to compare figures down a column
@@ -44,6 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 - By date, open records come first, late ones on top, those without a date after them, and finished ones last, latest first. A missing price or date never sorts to the top.
 - A record is late from the day after its date until it has left, packed or not.
 - The person can be changed on the record: press the name beside "Assigned to" and choose another, or "Nobody yet". The message offers Undo.
+- A double press on the next-step button counts once, so nothing skips a step.
 - A new record goes on top of what is on the screen, whatever the filters say, with the focus on it. The message offers "Open it".
 
 ## States
@@ -95,3 +96,11 @@ Almost the same page. Filter and order become square icon buttons beside the sea
 - [Simple table with clickable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
 - [Table with saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-saved-view-tabs.md): Tabs over the table hold the filters people use every day, each with its count.
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
+
+## Tested by agents, not by people
+
+- Feel: The easiest to read, and the same page on a phone. Slow once a question comes back.
+- Reached 10 of 10 goals, 4.4 presses on average, ease 5 of 7
+- Easy: Everything on the page was understood without trying it; The phone rows show every fact of the desk rows; The state is changed in the row
+- Hard: Late ones need the filter every time; No ticks: three orders took six presses; No sum
+- Verdict: ship

@@ -4,7 +4,7 @@
 Type a task with its date in one line, press Enter, tick it when done.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: One person's tasks or a short list inside a customer, order or project.
 - Avoid when: Several people need status and priority, or a task needs a discussion.
@@ -84,3 +84,12 @@ Rows are at least 48 px high with the date under the title. The Add button stays
 - [Grouped issue list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
 - [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
 - [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+
+## Tested by agents, not by people
+
+- Feel: As quick as a paper list: type, Enter, tick. The day in the words is understood and shown before saving.
+- Reached 8 of 10 goals, 1.3 presses on average, ease 4.9 of 7
+- Easy: Adding with a date took one line and Enter; Ticked rows wait a moment, and Undo names the task; Works the same on a phone
+- Hard: What is late does not come to the top; Three presses to move a date on a phone
+- Still open: A weekday in the middle of a sentence is taken as the date until its x is pressed
+- Verdict: ship

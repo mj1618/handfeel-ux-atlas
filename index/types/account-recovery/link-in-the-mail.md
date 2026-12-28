@@ -49,6 +49,7 @@ Rebuild it with the product's own components.
 ## States
 
 - ask: the email is filled in when it is known
+- sent here from a signed-out page: the address stays half hidden, with "Someone else" beside it, until the email has been opened
 - wrong address format: "That is not a whole address. It looks like name@example.com". It goes away as soon as the address is whole
 - sent: address, end time, Send again counting down
 - no email: Send again is on, three things to try

@@ -4,7 +4,7 @@
 Move tasks from the backlog into the next two weeks until the days are full.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A team that plans fixed periods and estimates its tasks.
 - Avoid when: Work arrives and is done the same day, or nobody estimates.
@@ -56,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One list at a time with a switch for Backlog and Sprint. The bar stays at the bottom while adding. Plus and x replace dragging.
+One list at a time with a switch for Backlog and Sprint. The bar stays at the bottom while adding. Plus and x replace dragging. After the start its button says "Change the plan".
 
 ## Accessibility
 
@@ -80,3 +80,11 @@ One list at a time with a switch for Backlog and Sprint. The bar stays at the bo
 
 - [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
 - [Grouped issue list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
+
+## Tested by agents, not by people
+
+- Feel: A planning table: each plus moves the bar, and too much is said in words with a way out.
+- Reached 2 of 10 goals, 0.4 presses on average, ease 2 of 7
+- Easy: Totals per team and per person follow every move; Too much comes with an offer that fixes it; Plus and x do all that dragging does
+- Hard: Says nothing about today; Tasks without an estimate count as nothing
+- Verdict: ship

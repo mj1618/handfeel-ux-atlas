@@ -75,11 +75,12 @@ Under 760 px it is one list with two views: "All 42", where a tick adds and remo
 ## The same job elsewhere
 
 - phone: One list with the views All and Selected, as described under phone.
-- tablet: Both lists side by side in landscape; drag across with a finger after a short hold.
+- tablet: Both lists side by side in landscape; drag across with a finger after a short hold. See [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
 
 ## Also consider
 
 - [Column chooser panel](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/pick-and-order-columns.md) in Saved views and columns: A panel beside the table lists every column: tick, drag into order, pin to the left.
+- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
 - [Search and add to a list](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/rows-under-the-search.md): A search box on top; each pick becomes a row below with its own settings.
 - [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md): Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
 

@@ -82,3 +82,4 @@ The channel comes first. A thread covers it as its own screen with Back. Below 9
 - [Channel with topics](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/topics-in-a-channel.md): Every message belongs to a named topic; read one topic at a time.
 - [Channel message list](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/channel-message-list.md): One row per message, all on the left, with name and time.
 - [Nested replies](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/nested-replies.md) in Discussion and question pages: Each reply is indented under the post it answers, and branches fold away.
+- [Comment thread](https://mj1618.github.io/handfeel-ui-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.

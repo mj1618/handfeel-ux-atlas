@@ -4,7 +4,7 @@
 A chat panel beside your app knows the open record and can change it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A product people already work in all day, that is given an assistant
 - Avoid when: The assistant is the whole product, or its answers are long texts
@@ -94,3 +94,12 @@ The panel covers the whole screen, opened by "Assistant" in the bar at the top. 
 - [Chat with a history sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md): One conversation fills the page. All earlier ones are in a list at the side.
 - [Layout with right side panel](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/with-a-side-helper.md) in App shells: Notes, customer and history beside the page, in a panel you open and close.
 - [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md): Let someone open or do anything quickly, without going through menus.
+
+## Tested by agents, not by people
+
+- Feel: It is about the order you see, so you ask in half sentences. The change came as a card first, and Undo was where the button had been.
+- Reached 10 of 10 goals, 2.5 presses on average, ease 6.6 of 7
+- Easy: "Give him the money back for the kettle" was understood from the open order; Change the order, then Undo: the row on the page changed and changed back in view; Closing takes one key and gives the page its full width
+- Hard: Eight sentences fill the panel more than once; long texts are cramped; On a phone the order is hidden while you ask
+- Still open: The clock for earlier chats is an icon alone; its name shows only on hover or focus
+- Verdict: ship

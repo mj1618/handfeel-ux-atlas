@@ -91,8 +91,8 @@ Same order, but the list is folded to its line and opens in place, one column wi
 ## Tested by agents, not by people
 
 - Feel: Short and calm: one part, then the name of the next. You always know it is part 4 of 14.
-- Reached 6 of 10 goals, 0.8 presses on average, ease 4.3 of 7
-- Easy: The name, the number of the part and the next part were all on the first screen; Part 13 took one press on a wide screen; Tab and Enter alone turned the pages, and focus landed on the new heading
-- Hard: On a phone the full list pushes the text off the screen while it is open; A quick double press on Next can skip a part; Text in other parts cannot be found without the one-page view
-- Still open: A double press on Next can go two parts ahead
+- Reached 6 of 10 goals, 0.6 presses on average, ease 4.1 of 7
+- Easy: Number of the part, its name and the next one were clear without a press; Any part took one press on a wide screen; A double press on Next turns one part only
+- Hard: On a phone the open list pushes the text off the screen; It does not remember which part you were in; Text in other parts cannot be found without the one-page view
+- Still open: The text names other parts, such as Equipment, without linking to them
 - Verdict: ship

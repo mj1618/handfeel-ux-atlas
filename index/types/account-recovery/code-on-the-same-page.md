@@ -46,7 +46,7 @@ Rebuild it with the product's own components.
 
 - sign in
 - code on its way: empty field, Send again counting down
-- wrong code: the digits are selected so that typing replaces them, tries left
+- wrong code: the digits are selected so that typing replaces them, tries left. Sending the same wrong code again does not use up a try
 - switched off, or too old: says which, Send again has the focus
 - code right: only the password is left to do
 - no email: after 30 seconds a line with the spam folder, another address and a phone number

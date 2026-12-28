@@ -3,18 +3,18 @@
 
 Find the right business, app or service among many you do not know.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 61 of 100, which is how likely a normal product needs this. Also called: listings, listing site, marketplace browse, app store, app directory, app marketplace, partner directory, business directory, provider directory, member directory, catalogue, find a tradesperson, find a professional.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+6 options, most useful first. Usefulness 61 of 100, which is how likely a normal product needs this. Also called: listings, listing site, marketplace browse, app store, app directory, app marketplace, partner directory, business directory, provider directory, member directory, catalogue, find a tradesperson, find a professional, leaderboard, curated picks, editor's picks, guided matching, provider quiz, alphabetical index, faceted directory.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If people know what kind of thing they need, but no names, and there are more than about 60 entries: **Category directory** (`category-directory`). One look shows the whole range, and one press gives a list where everything is comparable. It is the safe default.
-- If people compare on facts such as price, place and date, and every entry has those facts: **Filterable directory list** (`filterable-directory-list`). Three filters turn 1,800 entries into 15, and the columns line up for comparing.
-- If people come for ideas, and somebody on your team can choose new picks every week: **Curated collections directory** (`curated-collections-directory`). A named editor and a reason for each pick give a start to people who do not know what to look for.
-- If the choice is costly or urgent, and most people make it once: **Matching questionnaire directory** (`matching-questionnaire-directory`). Four easy questions replace a list nobody can judge, and each answer comes with its reasons.
-- If people come with a name: members, clinics, suppliers, terms: **A to Z directory** (`a-to-z-directory`). It is complete, never changes order, and nobody has to learn your categories.
-- If it is a community or a launch site, and what is popular now is the news: **Ranked list by votes** (`ranked-list-by-votes`). The order changes, so there is a reason to return. Do not use it alone for choices about safety, health or money.
+- If people know what kind of thing they need, but no names, and there are more than about 60 entries: **Category directory** (`category-directory`). One press gives a list with a day and a price on every row, and an empty category still says who to ask. It is the safe default.
+- If people compare on facts such as price, place and date, and every entry has those facts: **Filterable directory list** (`filterable-directory-list`). In the test four filters turned 1,800 entries into 9, all near, cheap and well reviewed. No other layout can combine limits.
+- If people come for ideas, and somebody on your team can choose new picks every week: **Curated collections directory** (`curated-collections-directory`). When the theme is right, one press is enough. When it is not, people scroll past everything to the categories, so keep those on the page.
+- If the choice is costly or urgent, and most people make it once: **Matching questionnaire directory** (`matching-questionnaire-directory`). Four presses gave three names with a phone number, a reason and a drawback each. No list had to be read.
+- If people come with a name: members, clinics, suppliers, terms: **A to Z directory** (`a-to-z-directory`). It shows former names beside the new ones, and nobody has to learn your categories. Without a name it is guesswork: open one, go back, open the next.
+- If it is a community or a launch site, and what is popular now is the news: **Ranked list by votes** (`ranked-list-by-votes`). It names a popular entry in one press, and the order gives a reason to return. It cannot answer cheap or near, so do not use it alone for costly choices.
 
 ## Compare
 
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Category directory (`category-directory`)
 
-Shows every category with its count. Pick one to see the entries. Best for: People who know what kind of thing they need, but no names. Avoid when: There are fewer than about 60 entries, or most entries fit three categories at once.
+Shows every category with its count. Pick one to see the entries. Best for: People who know what kind of thing they need, but no names. Avoid when: There are fewer than about 60 entries, or most entries fit three categories at once. In the test: Like the front page of a good phone book. I always knew where I was, and the next page did the comparing.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/category-directory.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/category-directory-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/category-directory.html)
 
 ### 2. Filterable directory list (`filterable-directory-list`)
 
-Every entry in one table, with filters at the side to make it short. Best for: People who compare on price, place and date, and entries that all have those facts. Avoid when: Entries share no facts, or half of the facts are missing or out of date.
+Every entry in one table, with filters at the side to make it short. Best for: People who compare on price, place and date, and entries that all have those facts. Avoid when: Entries share no facts, or half of the facts are missing or out of date. In the test: Dry at first, 1,800 of everything. After three choices it was the only layout where I was sure I had not missed a better one.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/filterable-directory-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/filterable-directory-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/filterable-directory-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/filterable-directory-list.html)
 
 ### 3. Curated collections directory (`curated-collections-directory`)
 
-An editor's themed picks come first, each with a reason. Categories follow. Best for: App shops, template shops and guides, where people want ideas and trust the publisher. Avoid when: The list has to be neutral, or nobody will choose new picks after the first month.
+An editor's themed picks come first, each with a reason. Categories follow. Best for: App shops, template shops and guides, where people want ideas and trust the publisher. Avoid when: The list has to be neutral, or nobody will choose new picks after the first month. In the test: Pleasant to read, and the reasons are worth more than stars. But it answers its own question first and mine second.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/curated-collections-directory.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/curated-collections-directory.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/curated-collections-directory-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/curated-collections-directory.html)
 
 ### 4. Matching questionnaire directory (`matching-questionnaire-directory`)
 
-Four short questions, then three entries, each with the reasons why it fits. Best for: Costly or urgent choices by people who make them once and cannot judge a list. Avoid when: People come with a name, or come back every week.
+Four short questions, then three entries, each with the reasons why it fits. Best for: Costly or urgent choices by people who make them once and cannot judge a list. Avoid when: People come with a name, or come back every week. In the test: The least work of all. Four easy answers, then three people with reasons and one honest drawback each.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/matching-questionnaire-directory.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/matching-questionnaire-directory.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/matching-questionnaire-directory-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/matching-questionnaire-directory.html)
 
 ### 5. A to Z directory (`a-to-z-directory`)
 
-All names in one alphabet, with letters to jump to and a field to narrow it. Best for: People who come with a name, and official lists that must be complete. Avoid when: People come with a need and no name, or there are more than about 3,000 entries.
+All names in one alphabet, with letters to jump to and a field to narrow it. Best for: People who come with a name, and official lists that must be complete. Avoid when: People come with a need and no name, or there are more than about 3,000 entries. In the test: With a name it could not be quicker. With a need it is pulling cards out of a drawer until one fits.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/a-to-z-directory.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/a-to-z-directory.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/a-to-z-directory-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/a-to-z-directory.html)
 
 ### 6. Ranked list by votes (`ranked-list-by-votes`)
 
-Entries are numbered by votes, for the week, the month or the year. Best for: Launches, tools and communities, where what is popular now is the news. Avoid when: The choice is about safety, health or money, or fewer than a few hundred people vote.
+Entries are numbered by votes, for the week, the month or the year. Best for: Launches, tools and communities, where what is popular now is the news. Avoid when: The choice is about safety, health or money, or fewer than a few hundred people vote. In the test: Number one is a comfortable answer, and it was a good one. As soon as I had a condition of my own the order was in the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/ranked-list-by-votes.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/ranked-list-by-votes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/ranked-list-by-votes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/ranked-list-by-votes.html)
 
 ## Pitfalls
@@ -71,6 +71,33 @@ Entries are numbered by votes, for the week, the month or the year. Best for: La
 - Descriptions written by the businesses themselves. Everybody is "leading". Ask for one line that says what they do.
 - Asking for a phone number before showing a single name.
 - Losing the place in the list after looking at one entry. Back must return to the same row.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Most directories: people know the kind of thing, not the name: **Category directory**. Every first press was right at both widths, all goals took 1 to 5 presses, and the empty category led to help in one press.
+- Best for People with several limits at once, such as price, place and rating: **Filterable directory list**. Four choices left 9 of 1,800 entries and all 9 fitted. Ranking needed 12 presses for the same goal, and A to Z needed three tries.
+- Best for A one-time, urgent or costly choice, and people on a phone: **Matching questionnaire directory**. A plumber's number in 4 presses without opening a page, against 5 to 9 elsewhere apart from the ranking. The same count at 390 px.
+- Best for People who come with a name, even half of it: **A to Z directory**. All layouts found the name in 3 presses, but only this one showed the former name too. It was the worst for a need: two or three entries opened before one fitted.
+- Best for App shops and guides where people want ideas: **Curated collections directory**. One press to a person with a written reason when the theme fitted. For a plain need the list of trades was about three phone screens down.
+- Best for Communities and launches where popular is the news: **Ranked list by votes**. A well reviewed plumber in 3 presses. It failed as soon as price mattered: 12 presses and two wrong entries.
+
+Goals:
+1. My kitchen tap won't stop dripping. Get somebody good who can be here within a few days, and their number.
+2. I need some power points put in. Who is cheap to get out here, well liked and not far away?
+3. A neighbour told me a name. I only remember Dunn. Find them and see whether somebody has looked at their licence.
+4. A brown mark is spreading on my ceiling and I do not know who does that. Get one person to ring and a reason to trust them.
+5. Hard case: I want my flue swept, and nobody in the list does it. What now?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Category directory | 5/5 | 3.6 | 5/5 | 6.2 | 5/5 | 3.6 | 5/5 | 5.6 | 0 |
+| Filterable directory list | 5/5 | 5 | 5/5 | 5.8 | 5/5 | 6.2 | 5/5 | 5.2 | 0 |
+| Curated collections directory | 5/5 | 3 | 5/5 | 5.2 | 5/5 | 3 | 5/5 | 4.6 | 0 |
+| Matching questionnaire directory | 5/5 | 3.4 | 5/5 | 5.8 | 5/5 | 3.4 | 5/5 | 5.8 | 0 |
+| A to Z directory | 5/5 | 4.8 | 4/5 | 4 | 5/5 | 4.8 | 4/5 | 4 | 8 |
+| Ranked list by votes | 5/5 | 4.8 | 4/5 | 5 | 5/5 | 4.8 | 4/5 | 5 | 4 |
 
 ## Often used with it
 

@@ -3,8 +3,8 @@
 
 Decide whether to go to an event, and get a place.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: event details page, event landing page, ticket page, conference page, invitation page, RSVP page, webinar registration page, event registration page, course dates page, tour dates, conference schedule, agenda page.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+5 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: event details page, event landing page, ticket page, conference page, invitation page, RSVP page, webinar registration page, event registration page, course dates page, tour dates, conference schedule, agenda page, event booking page, ticket sales page.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -18,39 +18,39 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Compare
 
-| Option | First screen shows | Steps to a place | What people choose | Room for details | After booking the page is | On a phone |
+| Option | First screen shows | Presses to a place | What people choose | Finding one talk | After booking the page is | On a phone |
 |---|---|---|---|---|---|---|
-| Event details with ticket box | Picture, story, price and button | Ticket, details, pay | Kind and number of tickets | Plenty | Your ticket | Good: box first, then a bar |
-| Webinar registration page | Date, video frame and form | Fill two fields | Nothing | Some | The live stream, then the recording | Good: form replaces the still |
-| Dates list for a repeating event | Every date with places left | Date, ticket, details, pay | A date, then a ticket | Below the list | Your date, marked | Good: long, but plain rows |
-| Event invitation page | Who asks, when, where, answer | One press | Yes, Maybe or No | Little, folded away | Your answer, still changeable | Best: fits one screen |
-| Schedule-first event page | What runs when, by room | Pick talks, details, pay | Sessions, then the ticket | Only per session | Your plan and what is on | Harder: rooms become one list |
+| Event details with ticket box | Picture, story, price and button | 2: ticket, then pay | Kind and number of tickets | One screen down | Your ticket | Good: box first, then a bar |
+| Webinar registration page | Date, video frame and form | 1, after two fields | Nothing | Short list below the form | The live stream, then the recording | Good: form replaces the still |
+| Dates list for a repeating event | Every date with places left | 3: date, continue, pay | A date, then a ticket | Far down, below all dates | Your date, marked | Good: long, but plain rows |
+| Event invitation page | Who asks, when, where, answer | 1: Yes | Yes, Maybe or No | Folded away, one press | Your answer, still changeable | Best: answer on the first screen |
+| Schedule-first event page | What runs when, by room | 2: ticket, then pay | Sessions, then the ticket | On the first screen | Your plan and what is on | Fair: a list by time |
 
 ## Options
 
 ### 1. Event details with ticket box (`event-details-with-ticket-box`)
 
-Read about the event on the left; date, price and button stay in a box on the right. Best for: Paid or limited events on one date: talks, classes, concerts, fairs, one-day conferences. Avoid when: The event repeats on many dates, or people come for single sessions of a large programme.
+Read about the event on the left; date, price and button stay in a box on the right. Best for: Paid or limited events on one date: talks, classes, concerts, fairs, one-day conferences. Avoid when: The event repeats on many dates, or people come for single sessions of a large programme. In the test: Calm and familiar. The box answers day, place and price, and turns into the ticket.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/event-details-with-ticket-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/event-details-with-ticket-box-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/event-details-with-ticket-box.html)
 
 ### 2. Webinar registration page (`webinar-registration-page`)
 
-Sign up with name and email; the same page later plays the stream and the recording. Best for: Free online talks, product demos, trainings and town halls, live or recorded. Avoid when: People come in person, pay, or choose between kinds of ticket.
+Sign up with name and email; the same page later plays the stream and the recording. Best for: Free online talks, product demos, trainings and town halls, live or recorded. Avoid when: People come in person, pay, or choose between kinds of ticket. In the test: Quick: two fields and done. It only answers for the seven streamed talks.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/webinar-registration-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/webinar-registration-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/webinar-registration-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/webinar-registration-page.html)
 
 ### 3. Dates list for a repeating event (`dates-list-for-a-repeating-event`)
 
-One description and a row for every date, each with places left and its own button. Best for: Courses, tours, shows and trainings that run again with the same content. Avoid when: There is one date, or there are so many that people think in days: then use a calendar with times.
+One description and a row for every date, each with places left and its own button. Best for: Courses, tours, shows and trainings that run again with the same content. Avoid when: There is one date, or there are so many that people think in days: then use a calendar with times. In the test: Like a timetable: find your town, press its button. The why comes last.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/dates-list-for-a-repeating-event.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/dates-list-for-a-repeating-event.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/dates-list-for-a-repeating-event-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/dates-list-for-a-repeating-event.html)
 
 ### 4. Event invitation page (`event-invitation-page`)
 
-Somebody invites you by name; answer Yes, Maybe or No with one press. Best for: Free events for people you know: members, customers, staff, partners, friends. Avoid when: People pay, choose between tickets, or find the page through search.
+Somebody invites you by name; answer Yes, Maybe or No with one press. Best for: Free events for people you know: members, customers, staff, partners, friends. Avoid when: People pay, choose between tickets, or find the page through search. In the test: A question from a person, answered with one press. Changing your mind is as easy.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-invitation-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/event-invitation-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/event-invitation-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/event-invitation-page.html)
 
 ### 5. Schedule-first event page (`schedule-first-event-page`)
 
-The programme by time and room fills the page; mark the talks you want. Best for: Conferences, festivals, open days and trade fairs with things running side by side. Avoid when: There is one talk or one stage, or the programme is not known yet.
+The programme by time and room fills the page; mark the talks you want. Best for: Conferences, festivals, open days and trade fairs with things running side by side. Avoid when: There is one talk or one stage, or the programme is not known yet. In the test: The talks sell it: you see at once what is on and what you would miss.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/schedule-first-event-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/schedule-first-event-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/schedule-first-event-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/schedule-first-event-page.html)
 
 ## Pitfalls
@@ -60,12 +60,40 @@ The programme by time and room fills the page; mark the talks you want. Best for
 - “Sold out” as a dead end. Offer the wait list, another date or the stream in the same place.
 - “Selling fast” without a number. Say how many are left, only when it is true and under about ten.
 - After paying, the page still says “Get ticket”. It should show the ticket, the way there and how to cancel.
+- Buying one more ticket replaces the first one on screen. Say what the person has, and add to it.
+- “Full refund until 11 February” with no button for it. Put cancelling beside the ticket.
 - A moved or cancelled event that only changes the date. Say it on top, strike the old date and say what happens to tickets.
 - The page disappears when the event is over. Link the recording or the next date; people still arrive from search.
 - “Maybe” counted as coming. Say that no place is held.
 - Asking for company, role and phone number before a free event. Each extra field costs sign-ups.
 - Building entry, steps, parking and food needs hidden in a PDF.
 - A calendar entry with the wrong hour, because the file has no time zone.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One event on one date with paid tickets: **Event details with ticket box**. Day, price and button in one box: a place in 2 presses, two people in 3, and the same box carried sold out, moved and cancelled
+- Best for Guests you know, at no cost to them: **Event invitation page**. 1 press to say yes and 1 to drop out, the fewest of all at both widths
+- Best for People who come for certain talks: **Schedule-first event page**. The only page with the wanted talk on the first screen (433 px down at 1280, 672 px on a phone; the others 946 px or more, folded, or not listed)
+- Best for The same event in several places or weeks: **Dates list for a repeating event**. Eight dates with places left side by side, and a free move to another date; it costs one press more (3)
+- Best for A free online event: **Webinar registration page**. Two fields and one press, one press to cancel, and the same page later held the stream and the recording
+- Best for Finding out what the event is about before anything else: **Event details with ticket box**. The only one with a picture, a description, the programme, the speakers and directions in reading order
+
+Goals:
+1. Could I make it? Find out which day it is, when I get out, and what it would set me back.
+2. Make sure a chair is mine, and see proof of it.
+3. I will soon have my first worker on the payroll. Does anybody cover that, and at what hour?
+4. Something came up: drop out, and be sure I am not left paying.
+5. Hard: a colleague wants to join me. Sort it out for both of us.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Event details with ticket box | 5/5 | 1.6 | 5/5 | 6.4 | 5/5 | 1.6 | 5/5 | 6 | 0 |
+| Webinar registration page | 5/5 | 2.2 | 5/5 | 5.6 | 5/5 | 2.2 | 5/5 | 5.6 | 0 |
+| Dates list for a repeating event | 5/5 | 2 | 5/5 | 5.6 | 5/5 | 2 | 5/5 | 5.4 | 0 |
+| Event invitation page | 5/5 | 1 | 5/5 | 6.6 | 5/5 | 1 | 5/5 | 6.6 | 0 |
+| Schedule-first event page | 5/5 | 1.6 | 5/5 | 6.4 | 5/5 | 1.6 | 5/5 | 6.2 | 0 |
 
 ## Often used with it
 

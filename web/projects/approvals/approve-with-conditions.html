@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve with conditions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+  h1, h2, h3, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .facts { display: grid; margin: 0; } .facts > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); line-height: 20px; }
+  .facts dt { color: var(--text-muted); } .facts dd { margin: 0; text-wrap: pretty; overflow-wrap: anywhere; } .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+
+/* This option */
+  .yes { max-width: 820px; margin-inline: auto; width: 100%; gap: var(--sp-6); }
+  .top { display: grid; gap: var(--sp-4); } .top__t { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; } .top__t b { font-size: var(--fs-24); line-height: var(--lh-24); font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); } .open { line-height: 22px; text-wrap: pretty; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); } .card__h { padding: 20px 24px 16px; display: grid; gap: 4px; } .card__h h2:focus { outline: 0; } .card__h p { line-height: 20px; text-wrap: pretty; } .ways { padding: 20px 24px 0; } .ways .ui-segment { display: flex; width: 100%; max-width: 420px; } .ways .ui-segment button { flex: 1; }
+  .conds { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .cond { display: grid; grid-template-columns: 24px minmax(0, 1fr) 176px; gap: 4px 14px; align-items: center; padding: 10px 24px; min-height: 56px; border-bottom: 1px solid var(--line); line-height: 20px; }
+  .cond__t { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; } .cond__t .ui-control { width: 112px; } .cond__t .ui-control.is-day { width: 148px; } .cond__t .ui-select { width: 176px; } .cond__t .is-own { flex: 1 1 220px; min-width: 0; } .cond__t label { cursor: pointer; } .cond > .ui-error { grid-column: 2 / -1; }
+  .now { font-size: var(--fs-13); color: var(--text-muted); text-align: right; } .now b { display: block; color: var(--text); font-weight: var(--fw-medium); } .cond.is-true .now b { color: var(--good); } .cond.is-false .now b { color: var(--bad); } .cond.is-false { background: color-mix(in oklab, var(--bad) 7%, var(--surface)); }
+  .mark { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--line-field) inset; } .mark .ui-icon { width: 14px; height: 14px; } .is-true .mark { background: var(--primary); color: var(--on-primary); box-shadow: none; } .is-false .mark { background: var(--bad); color: var(--surface); box-shadow: none; }
+  .until { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 12px 24px; border-bottom: 1px solid var(--line); line-height: 20px; } .until .ui-control { width: 148px; }
+  .end { padding: 16px 24px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } .end p { flex: 1 1 300px; line-height: 20px; text-wrap: pretty; } .end .ui-row { flex-wrap: wrap; } .end .ui-error { flex: 1 0 100%; }
+  .log { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; } .log li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; line-height: 20px; } .log time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { .ui-btn { min-height: 44px; } h1 { font-size: 22px; line-height: 28px; } .yes { padding-inline: 0; } .top, #logbox { padding-inline: 16px; } .card { border-radius: 0; border-inline: 0; } .card__h, .ways, .cond, .until, .end { padding-inline: 16px; } .cond { grid-template-columns: 24px minmax(0, 1fr); padding-block: 12px; align-items: start; } .cond > :first-child { padding-top: 10px; } .set .cond > :first-child { padding-top: 0; } .now { grid-column: 2; text-align: left; } .now b { display: inline; margin-right: 6px; } .cond__t { min-height: 40px; } .set .cond__t { min-height: 0; } .cond__t .ui-control { width: 132px; } .cond__t .ui-control.is-day, .until .ui-control { width: 164px; } .end .ui-row, .end .ui-btn { width: 100%; } .end .ui-btn { justify-content: center; } }
+</style>
+</head>
+<body>
+<main class="ui-page yes">
+  <header class="top"><div class="top__t"><h1>10 office chairs</h1><b id="sum">$3,490.00</b></div>
+    <span class="ui-person"><span class="ui-avatar ui-avatar--2" aria-hidden="true">MB</span><span class="ui-two ui-two--wrap"><span>Marcus Bell</span><small>Office manager, asked today at 9:12 am</small></span></span>
+    <p class="open">From Corliss Office Furniture, for the ten people who move upstairs on Monday 11 January.<span id="loose"> The final price and the delivery day are not confirmed yet.</span></p></header>
+  <section class="card" aria-label="Your answer" id="card"></section>
+  <section id="logbox" class="ui-stack" hidden><h2>What happened</h2><ol class="log" id="log"></ol></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc, money, date: D } = ui;
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const long = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${DAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]} ${d} ${MON[m - 1]}`; };
+const START = () => ({ way: 'if', on: { sum: 1, day: 1 }, max: 3700, day: '2027-01-08', who: 'Helen Marchetti', own: '', until: '2027-01-04' });
+let A, F, mode, log, timers = [], errs = {}, pressed = 0;
+const FACTS = () => ({ sum: 3490, day: '', who: false, own: false }), IDS = ['sum', 'day', 'who', 'own'], chosen = () => IDS.filter((i) => A.on[i]);
+const test = { sum: () => F.sum <= A.max, day: () => F.day ? F.day <= A.day : null, who: () => F.who || null, own: () => F.own || null };
+const words = { sum: () => `The total stays at or under ${money(A.max)}`, day: () => `Delivery is confirmed for ${long(A.day)} or earlier`, who: () => `${A.who} approves too`, own: () => A.own };
+const nowIs = { sum: () => [test.sum() ? 'True now' : 'Not true', `It is ${money(F.sum)}`], day: () => F.day ? [test.day() ? 'True now' : 'Not true', long(F.day)] : ['Not known yet', 'Corliss will confirm'], who: () => F.who ? ['True now', 'Approved just now'] : ['Not known yet', mode === 'ask' ? 'Is asked at once' : 'Was asked'], own: () => F.own ? ['Done', 'Marcus ticked it'] : ['Not known yet', 'Marcus ticks it'] };
+const cls = (t) => t === true ? ' is-true' : t === false ? ' is-false' : '', right = (i) => { const [a, b] = nowIs[i](); return `<span class="now" id="n-${i}"><b>${a}</b>${b}</span>`; };
+const nWords = (n) => ['no conditions', 'one condition', 'two conditions', 'three conditions', 'four conditions'][n];
+const day = (id, v, label) => `<div class="ui-control ui-control--sm is-day" data-ui-date id="${id}w"><input class="ui-input" id="${id}" aria-label="${label}" data-value="${v}" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar', 'sm')}</button></div>`;
+function ask() { const seg = [['yes', 'Yes'], ['if', 'Yes, if'], ['no', 'No']].map(([v, t]) => `<button type="button" aria-pressed="${A.way === v}" data-value="${v}">${t}</button>`).join('');
+  const row = (i, html) => `<li class="cond${cls(test[i]())}" data-c="${i}"><input class="ui-check" type="checkbox" id="c-${i}"${A.on[i] ? ' checked' : ''}><div class="cond__t">${html}</div>${right(i)}<p class="ui-error" id="e-${i}" hidden>${icon('alert', 'sm')}<span></span></p></li>`;
+  $('#card').innerHTML = `<div class="ways"><span class="ui-segment" role="group" aria-label="Your answer" id="ways">${seg}</span></div>
+    <div id="w-if"${A.way === 'if' ? '' : ' hidden'}><div class="card__h"><p>The order goes out by itself when everything you tick is true.</p></div>
+      <ul class="conds">${row('sum', `<label for="c-sum">The total stays at or under</label><div class="ui-control ui-control--sm"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="max" inputmode="decimal" autocomplete="off" value="${A.max.toLocaleString('en-AU')}" aria-label="Highest total" aria-describedby="e-sum"></div>`)}
+      ${row('day', `<label for="c-day">Delivery is confirmed by</label>${day('dd', A.day, 'Latest delivery day')}`)}
+      ${row('who', `<span class="ui-select ui-select--sm"><select id="who" aria-label="Who else"><option>Helen Marchetti</option><option>Tom Eriksen</option></select></span><label for="c-who">approves too</label>`)}
+      ${row('own', `<label for="c-own">Something else</label><input class="ui-input ui-input--sm is-own" id="own" aria-label="Your own condition" aria-describedby="e-own" placeholder="Such as: the old chairs are sold" value="${esc(A.own)}">`)}</ul>
+      <div class="until"><span>If that has not happened by</span>${day('un', A.until, 'Comes back to you on')}<span>it comes back to you.</span></div></div>
+    <div class="card__h" id="w-yes"${A.way === 'yes' ? '' : ' hidden'}><p>The order goes to Corliss today at 5:00 pm. If the price or the day changes later, you are asked again.</p></div>
+    <div class="card__h" id="w-no"${A.way === 'no' ? '' : ' hidden'}><div class="ui-field"><label class="ui-label" for="why">Why not? Marcus will read this.</label><textarea class="ui-textarea" id="why" rows="2" aria-describedby="e-no"></textarea></div></div>
+    <div class="end"><p id="tell" aria-live="polite"></p><div class="ui-row"><button class="ui-btn ui-btn--primary" id="send"></button></div><p class="ui-error" id="e-no" hidden>${icon('alert', 'sm')}<span>Write a reason</span></p></div>`;
+  $('#who').value = A.who; ui.enhance($('#card')); tell(); }
+function tell() { const n = chosen().length, b = $('#send'); IDS.forEach((i) => { const li = $(`[data-c="${i}"]`); li.className = 'cond' + (A.on[i] ? cls(test[i]()) : ''); $(`#n-${i}`).outerHTML = right(i); const e = $(`#e-${i}`); e.hidden = !errs[i]; $('span', e).textContent = errs[i] || ''; });
+  $('#max').toggleAttribute('aria-invalid', false); if (errs.sum) $('#max').setAttribute('aria-invalid', 'true'); if (errs.own) $('#own').setAttribute('aria-invalid', 'true'); else $('#own').removeAttribute('aria-invalid');
+  if (A.way === 'if') { $('#tell').textContent = !n ? 'Tick what must be true first.' : `If ${n === 1 ? 'it turns out false' : 'one of them turns out false'}, only that comes back to you.`; b.textContent = n ? `Approve with ${nWords(n)}` : 'Approve with conditions'; b.disabled = !n; b.className = 'ui-btn ui-btn--primary'; }
+  else { $('#tell').textContent = ''; b.disabled = false; b.textContent = A.way === 'yes' ? 'Approve $3,490.00' : 'Reject request'; b.className = 'ui-btn ' + (A.way === 'yes' ? 'ui-btn--primary' : 'ui-btn--danger'); } }
+function after() { const c = chosen(), t = c.filter((i) => test[i]()).length, bad = c.find((i) => test[i]() === false); let h, p, acts;
+  if (mode === 'wait') { h = `Approved, with ${nWords(c.length)}`; p = `${t} of ${c.length} true. The order goes out by itself when ${c.length === 1 ? 'it is' : 'all are'} true. If not by ${long(A.until)}, it comes back to you.`; acts = '<button class="ui-btn" data-do="change">Change conditions</button>'; }
+  if (mode === 'sent') { h = 'The order went out by itself'; p = `Everything you asked for was true, so nobody had to ask you again. Corliss confirmed ${F.day ? long(F.day) : 'the order'} and ${money(F.sum)}.`; acts = '<button class="ui-btn" data-do="view">Open the order</button>'; }
+  if (mode === 'bad') { h = 'One condition is not true'; p = bad === 'day' ? `Corliss can deliver on ${long(F.day)}. You asked for ${long(A.day)} or earlier. Nothing was ordered.` : `The final total is ${money(F.sum)}. You allowed up to ${money(A.max)}. Nothing was ordered.`; acts = `<button class="ui-btn ui-btn--primary" data-do="accept">${bad === 'day' ? 'Accept ' + long(F.day).replace(/^\w+ /, '') : 'Accept ' + money(F.sum)}</button><button class="ui-btn" data-do="reject">Reject request</button>`; }
+  if (mode === 'yes') { h = 'You approved $3,490.00'; p = 'The order goes to Corliss today at 5:00 pm. You can take it back until then.'; acts = '<button class="ui-btn" data-do="back">Take it back</button>'; }
+  if (mode === 'no') { h = 'You rejected this'; p = `Marcus was told${A.why ? `: “${A.why}”` : '.'}`; acts = '<button class="ui-btn" data-do="back">Change my answer</button>'; }
+  const rows = /wait|sent|bad/.test(mode) ? `<ul class="conds">${c.map((i) => { const x = test[i](); return `<li class="cond${cls(x)}"><span class="mark">${x === true ? icon('check') : x === false ? icon('x') : ''}</span><div class="cond__t">${esc(words[i]())}</div>${right(i)}</li>`; }).join('')}</ul>` : '';
+  $('#card').innerHTML = `<div class="set"><div class="card__h"><h2 tabindex="-1">${h}</h2><p class="ui-muted">${esc(p)}</p></div>${rows}<div class="end"><div class="ui-row">${acts}</div></div></div>`; }
+function draw(focus) { $('#loose').hidden = !/ask|wait/.test(mode) || F.sum !== 3490; $('#sum').textContent = money(F.sum); mode === 'ask' ? ask() : after(); $('#logbox').hidden = !log.length; $('#log').innerHTML = log.map(([a, b]) => `<li><time>${a}</time><span>${esc(b)}</span></li>`).join(''); if (focus) { const h = $('#card h2'); if (h) h.focus({ preventScroll: true }); else $('#ways [aria-pressed=true]').focus({ preventScroll: true }); } }
+const stop = () => { timers.forEach(clearTimeout); timers = []; };
+function check(quiet) { const c = chosen(); if (mode !== 'wait') return; if (c.some((i) => test[i]() === false)) { mode = 'bad'; stop(); } else if (c.every((i) => test[i]())) { mode = 'sent'; log.push(['10:31 am', 'The order went to Corliss']); stop(); } draw(); if (!quiet) ui.say($('#card h2').textContent); }
+/* The demo plays the next hour in ten seconds */
+const step = (ms, f, t, w) => timers.push(setTimeout(() => { f(); log.push([t, w]); check(); }, ms));
+function rest(ms) { if (A.on.who && !F.who) step(ms, () => { F.who = true; }, '10:28 am', `${A.who} approved`); if (A.on.own && !F.own) step(ms + 1500, () => { F.own = true; }, '10:29 am', `Marcus ticked: ${A.own}`); if (!F.day) step(ms + 3500, () => { F.day = '2027-01-07'; }, '10:31 am', 'Corliss confirmed Thursday 7 January'); }
+function play() { stop(); if (F.sum !== 3560) step(3500, () => { F.sum = 3560; }, '10:27 am', 'Corliss sent the final price: $3,560.00'); rest(5500); if (F.sum === 3560 && F.day) timers.push(setTimeout(check, 1500)); }
+$('#card').addEventListener('ui:change', (e) => { if (e.target.closest('#ways')) { A.way = e.detail.value; $('#w-if').hidden = A.way !== 'if'; $('#w-yes').hidden = A.way !== 'yes'; $('#w-no').hidden = A.way !== 'no'; $('#e-no').hidden = true; tell(); } const w = e.target.closest('#ddw, #unw'); if (w && typeof e.detail.value === 'string' && e.detail.value) { if (w.id === 'ddw') { A.day = e.detail.value; A.on.day = 1; $('#c-day').checked = true; } else A.until = e.detail.value; tell(); } });
+$('#card').addEventListener('input', (e) => { const t = e.target; if (t.id === 'own') { A.own = t.value; A.on.own = t.value.trim() ? 1 : 0; $('#c-own').checked = !!A.on.own; errs.own = ''; tell(); } if (t.id === 'max') { errs.sum = ''; const n = parseFloat(t.value.replace(/[$,\s]/g, '')); if (n > 0) A.max = n; A.on.sum = 1; $('#c-sum').checked = true; tell(); } });
+$('#card').addEventListener('change', (e) => { const t = e.target; if (/^c-/.test(t.id)) { A.on[t.id.slice(2)] = t.checked ? 1 : 0; errs[t.id.slice(2)] = ''; tell(); if (t.id === 'c-own' && t.checked && !A.own) $('#own').focus(); } if (t.id === 'who') { A.who = t.value; A.on.who = 1; $('#c-who').checked = true; tell(); } if (t.id === 'max') limit(); });
+const limit = () => { const n = parseFloat($('#max').value.replace(/[$,\s]/g, '')); errs.sum = !A.on.sum ? '' : !(n > 0) ? 'Type an amount, such as 3,700' : n < F.sum ? `It already costs ${money(F.sum)}. Allow at least that, or say no.` : ''; tell(); return !errs.sum; };
+$('#card').addEventListener('click', (e) => { const b = e.target.closest('#send, [data-do]'); if (!b || (e.detail && Date.now() - pressed < 500)) return; const d = b.dataset.do;
+  if (b.id === 'send') { if (A.way === 'no') { A.why = $('#why').value.trim(); if (!A.why) { $('#e-no').hidden = false; $('#why').setAttribute('aria-invalid', 'true'); $('#why').focus(); return; } mode = 'no'; } else if (A.way === 'yes') mode = 'yes'; else { if (!limit()) { $('#max').focus(); return; } if (A.on.own && !A.own.trim()) { errs.own = 'Write what must be true'; tell(); $('#own').focus(); return; } mode = 'wait'; log = [['10:25 am', `You approved with ${nWords(chosen().length)}`]]; play(); } }
+  if (d === 'change' || d === 'back') { stop(); mode = 'ask'; log = []; } if (d === 'view') { ui.toast('Order 7731 opens here'); return; }
+  if (d === 'accept') { const x = chosen().find((i) => test[i]() === false); if (x === 'day') A.day = F.day; else A.max = F.sum; log.push(['Just now', x === 'day' ? `You accepted ${long(F.day)}` : `You accepted ${money(F.sum)}`]); mode = 'wait'; rest(1500); check(true); }
+  if (d === 'reject') { stop(); mode = 'ask'; A.way = 'no'; log = []; }
+  pressed = Date.now(); draw(true); if (d === 'reject') $('#why').focus({ preventScroll: true }); });
+const load = () => { stop(); const s = ui.state; A = START(); F = FACTS(); errs = {}; log = []; mode = 'ask'; const first = ['10:25 am', 'You approved with two conditions'], price = ['10:27 am', 'Corliss sent the final price: $3,560.00'];
+  if (s === 'waiting') { mode = 'wait'; log = [first]; play(); } if (s === 'went-out') { mode = 'sent'; F = { sum: 3560, day: '2027-01-07' }; log = [first, price, ['10:31 am', 'Corliss confirmed Thursday 7 January'], ['10:31 am', 'The order went to Corliss']]; }
+  if (s === 'came-back') { mode = 'bad'; F = { sum: 3560, day: '2027-01-14' }; log = [first, price, ['10:31 am', 'Corliss can only deliver on Thursday 14 January']]; } if (s === 'plain-yes') A.way = 'yes'; draw(); };
+load(); document.addEventListener('ui:state', load);
+</script>
+</body>
+</html>

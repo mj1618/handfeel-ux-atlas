@@ -39,13 +39,17 @@
   .ui-option--note { cursor: default; color: var(--text-muted); }
   .full .ui-command__head { padding-left: 4px; }
   /* On a phone the count goes above the rows: the keyboard covers the bottom of the screen */
+  /* On a phone the field only opens the full screen, but it is not a read-only field and must not look like one */
+  .ui-combo > .ui-control:has(> .ui-input[readonly]):not(:focus-within) { background: var(--surface); border-color: var(--line-field); }
+  .ui-combo > .ui-control:has(> .ui-input[readonly]):focus-within { background: var(--surface); }
+  .ui-combo > .ui-control:has(> .ui-input[readonly][aria-invalid="true"]) { border-color: var(--bad); }
   @media (max-width: 640px) {
     .stage { padding: 24px 16px 40px; }
     .pick .ui-option { min-height: 60px; } .pick .ui-two > small { white-space: normal; }
     .full .ui-command__head { height: 60px; padding-right: 4px; } .full .pick__foot { order: -1; padding: 8px 16px; border-top: 0; border-bottom: 1px solid var(--line); background: var(--bg); }
   }
   .stage { min-height: 700px; }
-  .pick[popover] { --tall: 600px; }
+  .pick[popover] { --tall: 626px; }
   .pick .ui-option__end { display: flex; align-items: center; gap: var(--sp-3); font-variant-numeric: tabular-nums; }
   .stat { display: grid; justify-items: end; gap: 4px; }
   /* Open tickets, all on the same scale of ten, so two people can be compared by eye */
@@ -73,6 +77,8 @@
   const digits = (s) => s.replace(/\D/g, '');
   /** The words of a record, once with apostrophes and hyphens as spaces and once without them: O’Brien is found by "brien" and by "obrien". */
   const words = (s) => ` ${split(s).join(' ')} ${fold(s).replace(/[’'\-]/g, '')} `;
+  /** Each typed word needs a word of its own: "sarah s" is not Sarah alone. True when the names have enough words for those that start alike. */
+  const enough = (w, names) => w.every((x) => { const k = w.filter((y) => y.startsWith(x)).length; return k < 2 || split(names).filter((y) => y.startsWith(x)).length >= k; });
   /** The text as safe HTML with the matching word starts in <mark>. */
   function hit(text, q) {
     const w = split(q).sort((a, b) => b.length - a.length); if (!w.length) return esc(text);
@@ -216,7 +222,7 @@
 
   const field = combo(at('field'), {
     id: 'person', name: 'assignee', many: 'People and teams', placeholder: 'Search people or teams', icon: 'user', hint: '',
-    search: (q) => new Promise((yes) => setTimeout(() => yes([...STAFF].sort(byFree).concat(TEAMS).filter((p) => split(q).every((w) => p.text.includes(` ${w}`)))), 40)),
+    search: (q) => new Promise((yes) => setTimeout(() => yes([...STAFF].sort(byFree).concat(TEAMS).filter((p) => split(q).every((w) => p.text.includes(` ${w}`)) && enough(split(q), p.group ? p.name : `${p.name} ${p.team}`))), 40)),
     label: (p) => p.name,
     after: (p) => (p.group ? `${esc(inTeam(p))}. The first to take it gets it.` : p.back ? `Away. Back ${p.back}.` : `${status(p)} · ${tickets(p.open)}`),
     unfinished: () => 'Choose a person or a team from the list',

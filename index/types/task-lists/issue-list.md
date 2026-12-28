@@ -4,7 +4,7 @@
 One line per task, grouped by status, with every field changed in the row.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams that sort and hand out many tasks every day.
 - Avoid when: People have a handful of tasks, or never change status and priority.
@@ -88,3 +88,12 @@ Two-line rows: title, then marks, person and date. A Select button shows the box
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
 - [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+
+## Tested by agents, not by people
+
+- Feel: Dense and fast. Everything in the row can be pressed, and a letter does the same.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 5 of 7
+- Easy: Status, priority, person and date change in the row, for one or many; Opening a waiting task says who has the other one
+- Hard: The small marks have to be learned; A typed day is not understood, so a dated task takes two more presses
+- Still open: A day written in a new task stays plain text
+- Verdict: ship

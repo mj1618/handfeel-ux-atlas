@@ -24,7 +24,7 @@ html:has(dialog:modal) { overflow: hidden; }
 .drawer .ui-dialog__foot { min-height: 60px; } .drawer .ui-dialog__foot p { margin: 0; }
 /* A toast never lies on the drawer's own buttons. */
 .drawer .ui-toasts { right: auto; left: var(--sp-6); justify-items: start; } @media (max-width: 860px) { .drawer .ui-toasts { inset: auto 16px 84px; } .drawer:has(.ask) .ui-toasts { bottom: 124px; } }
-.ask { flex-wrap: wrap; } .ask p { flex: 1 0 100%; font-weight: var(--fw-medium); }
+.ask { flex-wrap: wrap; } .ask p { flex: 1 0 100%; min-width: 0; max-width: 100%; overflow-wrap: anywhere; font-weight: var(--fw-medium); }
 /* The first drawer steps aside, so its name stays readable at the edge of the second. */
 #first { transition: translate var(--dur-3) var(--ease-out), opacity var(--dur-2), display var(--dur-2) allow-discrete, overlay var(--dur-2) allow-discrete; }
 @media (min-width: 861px) { #first.is-under { translate: -84px 0; } #first.is-under::after { content: ""; position: fixed; inset: 0 -84px 0 auto; width: 84px; background: var(--surface-float); } }
@@ -101,7 +101,7 @@ function orderRows(list, popup) {
 const rowButton = (id) => $(`tr[data-id="${id}"] .open`);
 const TABLE = '<div class="ui-tablewrap"><table class="ui-table ui-table--reflow orders"><thead><tr><th>Customer</th><th>Status</th><th class="c-ship">Delivery</th><th class="is-num c-items">Items</th><th class="is-num">Total</th></tr></thead><tbody id="rows"></tbody></table></div>';
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const stepper = (id, label, n, extra = '') => `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="${label}, one fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="${id}" type="number" min="0" max="999" value="${n}" aria-label="${label}, quantity" ${extra}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="${label}, one more"><i data-ui-icon="plus sm"></i></button></div>`;
+const stepper = (id, label, n, extra = '') => `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="${label}, one fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="${id}" type="number" min="1" max="999" value="${n}" aria-label="${label}, quantity" ${extra}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="${label}, one more"><i data-ui-icon="plus sm"></i></button></div>`;
 
 /* ---- two drawers, one over the other ---- */
 $('#table').innerHTML = TABLE; const rows = $('#rows'), first = $('#first'), second = $('#second'), fBody = $('#f-body'), sBody = $('#s-body'), fFoot = $('#f-foot'), sFoot = $('#s-foot');
@@ -132,7 +132,7 @@ function drawItems(fresh) {
   sums();
 }
 function sums() { const o = byId(now); draft.items.forEach((i) => { $(`[data-line="${i.k}"]`).textContent = money(i.n * PRODUCTS[i.k].price); }); $('#sums').innerHTML = `<dt class="ui-muted">Delivery</dt><dd class="ui-num ui-muted">${SHIP[o.ship] ? money(SHIP[o.ship]) : 'Free'}</dd><dt class="ui-strong">Total</dt><dd class="ui-num ui-strong">${money(subtotal(draft.items) + SHIP[o.ship])}</dd>`; }
-fBody.addEventListener('input', (ev) => { if (ev.target.id === 'status') draft.status = ev.target.value; const k = ev.target.dataset.q; if (k) { draft.items.find((i) => i.k === k).n = Math.max(0, +ev.target.value || 0); sums(); } drawFirstFoot(); });
+fBody.addEventListener('input', (ev) => { if (ev.target.id === 'status') draft.status = ev.target.value; const k = ev.target.dataset.q; if (k) { draft.items.find((i) => i.k === k).n = Math.max(1, +ev.target.value || 1); sums(); } drawFirstFoot(); });
 fBody.addEventListener('click', (ev) => { const d = ev.target.closest('[data-product]'); if (d) openProduct(d.dataset.product); if (ev.target.closest('#add')) openProduct(null); });
 
 /* The second drawer: one product. It saves its own record; the order underneath keeps waiting, untouched. */
@@ -173,15 +173,17 @@ function saveFirst() {
   const e = byId(now), before = { status: e.status, items: e.items }, id = now; Object.assign(e, { status: draft.status, items: draft.items.filter((i) => i.n > 0) }); draft = null; rows.innerHTML = orderRows(ORDERS, 'dialog'); first.close('saved'); rowButton(id).focus({ preventScroll: true });
   ui.toast(`Order #${e.id} saved`, { action: 'Undo', onAction() { Object.assign(e, before); rows.innerHTML = orderRows(ORDERS, 'dialog'); rowButton(id)?.focus({ preventScroll: true }); } });
 }
-fFoot.addEventListener('click', (ev) => ({ cancel: leaveFirst, discard() { draft = null; first.close(''); rowButton(now)?.focus({ preventScroll: true }); }, stay() { drawFirstFoot(); $('#f-name').focus(); }, save: saveFirst })[ev.target.closest('[data-do]')?.dataset.do]?.());
-sFoot.addEventListener('click', (ev) => ({ cancel: leaveSecond, discard: () => back(), stay() { drawSecondFoot(); $('#s-name').focus(); }, save: saveProduct })[ev.target.closest('[data-do]')?.dataset.do]?.());
+fFoot.addEventListener('click', (ev) => ({ cancel: leaveFirst, discard() { draft = null; first.close(''); rowButton(now)?.focus({ preventScroll: true }); }, stay: () => resume(first), save: saveFirst })[ev.target.closest('[data-do]')?.dataset.do]?.());
+sFoot.addEventListener('click', (ev) => ({ cancel: leaveSecond, discard: () => back(), stay: () => resume(second), save: saveProduct })[ev.target.closest('[data-do]')?.dataset.do]?.());
 sBody.addEventListener('click', (ev) => { if (!ev.target.closest('[data-do="off"]')) return; const at = draft.items.findIndex((i) => i.k === product), [line] = draft.items.splice(at, 1); productWas = ''; second.close(''); drawItems(); drawFirstFoot(); ($$('[data-product]')[Math.min(at, draft.items.length - 1)] ?? $('#add')).focus(); ui.toast(`${PRODUCTS[line.k].name} removed`, { action: 'Undo', onAction() { if (!draft) return; draft.items.splice(at, 0, line); drawItems(line.k); drawFirstFoot(); $(`[data-product="${line.k}"]`).focus(); } }); });
 $('#shut').onclick = leaveFirst; $('#up').onclick = leaveSecond;
 
 /* One press, one level: Escape and a press outside only ever leave the drawer on top. */
 const asking = (d) => $('.ask', d);
+const fields = new Map(); [[fBody, first], [sBody, second]].forEach(([b, d]) => b.addEventListener('focusin', (ev) => fields.set(d, ev.target)));
+function resume(d) { d === second ? drawSecondFoot() : drawFirstFoot(); const f = fields.get(d); (f?.isConnected ? f : $('h2', d)).focus(); } // Keep editing goes back to where the typing stopped
 const leaveTop = () => (second.open ? leaveSecond() : leaveFirst());
-document.addEventListener('keydown', (ev) => { if (ev.key !== 'Escape' || !first.open) return; ev.preventDefault(); ev.stopPropagation(); const top = second.open ? second : first; if (asking(top)) (second.open ? drawSecondFoot() : drawFirstFoot(), $('h2', top).focus()); else leaveTop(); }, true);
+document.addEventListener('keydown', (ev) => { if (ev.key !== 'Escape' || !first.open) return; ev.preventDefault(); ev.stopPropagation(); const top = second.open ? second : first; if (asking(top)) resume(top); else leaveTop(); }, true);
 for (const d of [first, second]) { let down = false; const out = (ev) => ev.target === d && ev.clientX < d.getBoundingClientRect().left; d.addEventListener('pointerdown', (ev) => { down = out(ev); }); d.addEventListener('mousedown', (ev) => { if (out(ev)) ev.preventDefault(); }); d.addEventListener('click', (ev) => { const was = down; down = false; if (was && out(ev) && ev.detail < 2) leaveTop(); /* the second half of a double click is not a press outside */ }); d.addEventListener('cancel', (ev) => { if (ev.target === d) { ev.preventDefault(); if (!asking(d)) leaveTop(); } }); }
 rows.addEventListener('click', (ev) => { const tr = ev.target.closest('tr[data-id]'); if (tr) openOrder(tr.dataset.id); });
 

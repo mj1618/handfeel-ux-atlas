@@ -4,7 +4,7 @@
 A document of text and live charts that explains one question from top to bottom.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Reviews, one-time investigations and results that others have to believe
 - Avoid when: The same figures are needed every day
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The comparison is the same length of time directly before, so weekdays line up, or the same weekdays last year (364 days back). Today is compared with the same weekday last week up to the same minute
 - Everybody opens it for reading. Editing is a separate mode, so nothing is changed by accident
 - Done takes the shown period as the one the words were written for, and drops empty blocks
-- Enter in a text starts a new text block below. Pasted text loses its format
+- Enter in a text starts a new text block below, or goes to the empty one that is already there. Pasted text loses its format
 - The handle offers Move up, Move down and Delete. Delete can be undone
 - Ticks in the to-do list work while reading
 - A split chart has at most five lines
@@ -55,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column, no contents list. Edit stands beside the way back. While editing, the choices of a chart stand one below the other and the handle sits at the right edge.
+One column, no contents list. Edit stands beside the way back. While editing, the choices of a chart stand one below the other and the handle sits at the right edge. The names of the lines stand above a split chart, because they do not fit at the line ends.
 
 ## Accessibility
 
@@ -82,3 +82,11 @@ One column, no contents list. Edit stands beside the way back. While editing, th
 - [Metric tree](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-tree.md): One figure splits into its causes, column by column, the largest first.
 - [Metric explorer](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-explorer.md): Pick a measure, a split and limits at the side. One large chart answers.
 - [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a short article and leaves no question open. All of that was work somebody did before.
+- Reached 10 of 10 goals, 0.6 presses on average, ease 5.7 of 7
+- Easy: The first three sentences answer the first two goals; The table by source answers the hard goal by scrolling
+- Hard: The zero presses count for reading only. In an empty notebook none of the goals can be reached without writing it; With another period the numbers move and the sentences do not fit any more. The warning says so
+- Verdict: ship

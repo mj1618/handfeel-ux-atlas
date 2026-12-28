@@ -4,7 +4,7 @@
 My tasks under Overdue, Today, This week and Later, moved with one key.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: One person with tasks from many projects, customers or orders.
 - Avoid when: Most tasks have no date, or a team looks at the list together.
@@ -84,3 +84,11 @@ The same groups with two-line rows. The date button opens the choices; the key h
 - [Grouped issue list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
 - [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+
+## Tested by agents, not by people
+
+- Feel: Answers "what now?" before anything is pressed. Pushing a task to next week is two presses or one key.
+- Reached 8 of 10 goals, 1.2 presses on average, ease 5.6 of 7
+- Easy: Overdue and Today are on top; Moving a task is two presses, or W on the keyboard; A typed day puts the task in the right group
+- Hard: Does not show who else is involved or what a task waits for
+- Verdict: ship

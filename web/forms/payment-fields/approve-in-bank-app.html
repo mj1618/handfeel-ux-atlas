@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve in bank app</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 520px; margin-inline: auto; padding: 32px 24px 40px; }
+  h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } fieldset { padding: 0; border: 0; min-width: 0; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } :is(h1, h2, .ui-alert)[tabindex="-1"]:focus { outline: 0; }
+  .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; } .lead + * { margin-top: 20px; }
+  /* The card fields */
+  .card { gap: 18px 12px; } .card .ui-input { font-variant-numeric: tabular-nums; min-width: 0; }
+  .card .ui-field > .ui-help, .card .ui-field > .ui-error { margin: 0; }
+  .where { flex: none; width: 30px; height: 20px; color: var(--text-muted); } .where .spot { fill: var(--accent); } .where .line { fill: none; stroke: currentColor; stroke-width: 1.5; } .where .band { fill: currentColor; }
+  .stack { display: grid; gap: 18px; } .stack > .ui-btn { justify-self: start; }
+  .done { display: grid; gap: 14px; justify-items: start; } .done h2 { display: flex; align-items: center; gap: 8px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .done h2 .ui-icon { flex: none; color: var(--good); } .done .ui-dl { width: 100%; } .done p { color: var(--text-muted); text-wrap: pretty; }
+  .try { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: var(--fs-13); color: var(--text-muted); } .try button { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .try button:hover { color: var(--text); }
+  @media (max-width: 640px) { dialog[data-ui-strict] .ui-dialog__head { padding-top: 24px; } .try > span { flex-basis: 100%; } .try button { min-height: 44px; min-width: 44px; text-align: left; } .stack > .ui-btn { width: 100%; } }
+  main { max-width: 860px; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 56px; align-items: start; }
+  .f { margin-top: 20px; } .foot { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; } .open { display: none; }
+  .how { margin: 24px 0 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 10px; color: var(--text-muted); } .how li { counter-increment: n; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; } .how li::before { content: counter(n); display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--line-press); border-radius: 50%; font-size: var(--fs-12); font-variant-numeric: tabular-nums; }
+  .wait { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; } .wait .ui-spinner { margin-top: 5px; } .wait p { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; } .wait h1:focus { outline: 0; }
+  .phone { padding: 10px; border: 1px solid var(--line-press); border-radius: 28px; background: var(--surface-2); } .phone .scr { min-height: 372px; padding: 16px 14px; border-radius: 19px; background: var(--surface); display: flex; flex-direction: column; gap: 12px; }
+  .phone header { display: flex; align-items: center; gap: 8px; font-weight: var(--fw-strong); } .phone header .ui-icon { color: var(--text-muted); } .phone .idle { margin: auto; color: var(--text-muted); text-align: center; font-size: var(--fs-13); line-height: 18px; }
+  .phone h2 { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .phone dl { display: grid; gap: 8px; } .phone dt { color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; } .phone .two { margin-top: auto; display: grid; gap: 8px; }
+  figure { margin: 0; } figcaption { margin-bottom: 8px; color: var(--text-muted); font-size: var(--fs-13); text-align: center; }
+  @media (max-width: 760px) { main { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 20px 16px 40px; } figure { width: 100%; max-width: 300px; justify-self: center; } }
+  @media (max-width: 760px) { .foot .open { display: inline-flex; } }
+  @media (max-width: 640px) { .foot .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <div id="site">
+    <form id="ask" novalidate><h1>Pay from your bank app</h1><p class="lead">$128.00 after each cleaning visit. No card and no account number needed.</p>
+      <div id="no"></div>
+      <div class="ui-field f"><label class="ui-label" for="to">Mobile or email registered with your bank</label><input class="ui-input" id="to" autocomplete="tel" spellcheck="false" autocapitalize="off" aria-describedby="to-h to-e"><p class="ui-help" id="to-h">Bright Rooms sees this, not your account number.</p><p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="foot"><button class="ui-btn ui-btn--primary" id="send">Send request to my bank</button></div>
+      <ol class="how"><li>Your bank app shows the request</li><li>You check it and approve it there</li><li>This page moves on by itself</li></ol>
+      <p class="try"><span>Fill in a test number:</span><button type="button" data-t="0491 570 156">works</button><button type="button" data-t="0491 570 157">not linked to a bank</button></p>
+    </form>
+    <div id="waiting" hidden></div>
+    <form id="card" class="stack" novalidate hidden><h1>Add a card</h1><div data-note style="display:contents"></div><div data-card></div><button class="ui-btn ui-btn--primary" id="go">Add card</button><button class="ui-btn ui-btn--link" type="button" id="tobank">Pay from your bank app instead</button></form>
+    <div id="after"></div>
+  </div>
+  <figure><figcaption>On your phone</figcaption><div class="phone"><div class="scr" id="scr"></div></div></figure>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  /* ---- Card rules. The first digits give the kind, the grouping, the length and the code. ---- */
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms)), digits = (s) => s.replace(/\D/g, ''), esc = ui.escape;
+  const four = { min: 16, max: 16, gaps: [4, 8, 12], code: 3 };
+  function kindOf(d) {
+    if (/^3[47]/.test(d)) return { name: 'Charge', min: 15, max: 15, gaps: [4, 10], code: 4 };
+    if (/^3[0689]/.test(d)) return { name: 'Charge', min: 14, max: 14, gaps: [4, 10], code: 3 };
+    const name = d.length < 8 ? '' : /^(4000056|52008282)/.test(d) ? 'Debit' : 'Credit';
+    return /^6/.test(d) ? { ...four, name, max: 19, gaps: [4, 8, 12, 16] } : { ...four, name };
+  }
+  const luhn = (d) => [...d].reverse().reduce((sum, c, i) => { let n = +c * (i % 2 ? 2 : 1); return sum + (n > 9 ? n - 9 : n); }, 0) % 10 === 0;
+  const groupCard = (v) => { const d = digits(v), g = kindOf(d).gaps; return [...d].map((c, i) => (g.includes(i) ? ' ' : '') + c).join(''); };
+  function groupExpiry(v, deleting) {
+    let d = digits(v); if (!deleting && (/^\s*\d\s*[/. -]/.test(v) || d[0] > '1')) d = `0${d}`;
+    let y = d.slice(2); y = y.startsWith('20') ? (y.length > 3 ? y.slice(2, 4) : y) : y.slice(0, 2);
+    return d.slice(0, 2) + (y || (d.length > 1 && !deleting && /[/. -]\s*$/.test(v)) ? ` / ${y}` : '');
+  }
+  const TODAY = ui.date.today();
+  const problems = {
+    num(v) { const d = digits(v), k = kindOf(d);
+      if (!d) return 'Enter the card number';
+      if (!/^[2-6]/.test(d)) return 'Card numbers start with 2, 3, 4, 5 or 6. Check the first digit.';
+      if (d.length < k.min) return `${k.min - d.length === 1 ? '1 digit is' : `${k.min - d.length} digits are`} missing. This card has ${k.min}.`;
+      if (d.length > k.max) return `${d.length - k.max === 1 ? '1 digit' : `${d.length - k.max} digits`} too many. This card has ${k.max}.`;
+      return luhn(d) ? '' : 'A digit is wrong or swapped. Compare the number with your card.'; },
+    exp(v) { const [m, y] = [+digits(v).slice(0, 2), digits(v).slice(2)];
+      if (!digits(v)) return 'Enter the expiry date';
+      if (y.length !== 2) return 'Enter month and year, such as 08 / 28';
+      if (m < 1 || m > 12) return 'The month goes from 01 to 12';
+      if (new Date(2000 + +y, m, 1) <= TODAY) return `This card expired in ${ui.date.MONTHS[m - 1]} 20${y}`;
+      return +y > (TODAY.getFullYear() % 100) + 20 ? 'Check the year' : ''; },
+    code(v, k) { const n = digits(v).length; return n === k.code ? '' : `Enter the ${k.code} digits on the ${k.code === 4 ? 'front' : 'back'}`; },
+    name(v) { return !v.trim() ? 'Enter the name on the card' : /\d{4}/.test(v) ? 'This is a number. Enter the name on the card.' : ''; },
+  };
+  /* Groups digits while somebody types. Keeps the cursor, and keeps undo by typing the change instead of setting it. */
+  function groupWhileTyping(el, group) {
+    let before = el.value, own = false;
+    el.addEventListener('input', (e) => {
+      if (own) return; const type = e.inputType || '';
+      if (type.startsWith('history')) { before = el.value; return; }
+      let v = el.value, at = el.selectionStart ?? v.length; const deleting = type.startsWith('delete');
+      if (deleting && at < v.length && v.length < before.length && digits(v) === digits(before)) { // only a space went: take the digit beside it
+        const back = !type.includes('Forward'), i = back ? v.slice(0, at).search(/\d\D*$/) : at + v.slice(at).search(/\d/);
+        if (i >= 0) { v = v.slice(0, i) + v.slice(i + 1); at = back ? i : at; }
+      }
+      const right = digits(v.slice(at)).length, out = group(v, deleting);
+      let c = out.length; for (let n = 0; c > 0 && n < right; ) if (/\d/.test(out[--c])) n++;
+      if (out !== el.value) {
+        own = true; if (document.activeElement === el) {
+          const was = el.value; let a = 0, z = 0; while (a < out.length && was[a] === out[a]) a++; while (z < Math.min(out.length, was.length) - a && was.at(-1 - z) === out.at(-1 - z)) z++;
+          el.setSelectionRange(a, was.length - z); const put = out.slice(a, out.length - z); document.execCommand(put ? 'insertText' : 'delete', false, put);
+        }
+        if (el.value !== out) el.value = out; own = false;
+      }
+      if (document.activeElement === el) el.setSelectionRange(c, c); before = out;
+    });
+  }
+  const whereIsTheCode = (front) => `<svg class="where" viewBox="0 0 30 20" aria-hidden="true"><rect class="line" x="1" y="1" width="28" height="18" rx="3"/>${front ? '<path class="line" d="M5 14h9"/><rect class="spot" x="18" y="5" width="8" height="5" rx="1"/>' : '<path class="band" d="M1 4.500h28v3.500H1z"/><rect class="spot" x="18" y="11" width="8" height="5" rx="1"/>'}</svg>`;
+  let forms = 0;
+  function cardFields(host, start = {}) {
+    const n = ++forms, id = (k) => `card${n}-${k}`, $ = (k) => document.getElementById(id(k));
+    const error = (k) => `<p class="ui-error" id="${id(k)}-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>`;
+    const attrs = (k, auto, more = '') => `class="ui-input" id="${id(k)}" data-k="${k}" autocomplete="${auto}" value="${esc(start[k] || '')}" aria-describedby="${id(k)}-h ${id(k)}-e" ${more}`;
+    host.classList.add('ui-fields', 'card');
+    host.innerHTML = `<div class="ui-field"><label class="ui-label" for="${id('num')}">Card number</label><div class="ui-control"><i data-ui-icon="card"></i><input ${attrs('num', 'cc-number', 'inputmode="numeric" spellcheck="false"')}><span class="ui-control__affix" id="${id('num')}-h"></span></div>${error('num')}</div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="${id('exp')}">Expiry date</label><input ${attrs('exp', 'cc-exp', 'inputmode="numeric" placeholder="MM / YY"')}>${error('exp')}</div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="${id('code')}">Security code</label><div class="ui-control"><input ${attrs('code', 'cc-csc', 'inputmode="numeric" maxlength="4"')}><span id="${id('pic')}" style="display:contents"></span></div><p class="ui-help" id="${id('code')}-h"></p>${error('code')}</div>
+      <div class="ui-field"><label class="ui-label" for="${id('name')}">Name on card</label><input ${attrs('name', 'cc-name', 'autocapitalize="words" spellcheck="false"')}>${error('name')}</div>`;
+    host.querySelector(`#${id('exp')}`).setAttribute('aria-describedby', `${id('exp')}-e`); host.querySelector(`#${id('name')}`).setAttribute('aria-describedby', `${id('name')}-e`);
+    const el = Object.fromEntries(['num', 'exp', 'code', 'name'].map((k) => [k, host.querySelector(`#${id(k)}`)]));
+    let shown = '';
+    const kind = () => kindOf(digits(el.num.value));
+    const follow = () => { const k = kind(), key = k.name + k.code; if (key === shown) return; shown = key; host.querySelector(`#${id('num')}-h`).textContent = k.name; host.querySelector(`#${id('pic')}`).innerHTML = whereIsTheCode(k.code === 4); host.querySelector(`#${id('code')}-h`).textContent = `${k.code} digits on the ${k.code === 4 ? 'front' : 'back'}`; };
+    const say = (k, text) => { const e = host.querySelector(`#${id(k)}-e`), h = k === 'code' && host.querySelector(`#${id('code')}-h`); e.hidden = !text; e.lastElementChild.textContent = text; if (h) h.hidden = !!text; text ? el[k].setAttribute('aria-invalid', 'true') : el[k].removeAttribute('aria-invalid'); };
+    const wrong = (k) => problems[k](el[k].value, kind());
+    groupWhileTyping(el.num, groupCard); groupWhileTyping(el.exp, groupExpiry); groupWhileTyping(el.code, (v) => digits(v));
+    host.addEventListener('input', (e) => { const k = e.target.dataset.k; if (!k) return; if (k === 'num') follow(); if (el[k].hasAttribute('aria-invalid') && !wrong(k)) say(k, ''); });
+    host.addEventListener('focusout', (e) => { const k = e.target.dataset.k; if (!k || !e.target.value.trim()) return; if (k === 'num') el.num.value = groupCard(el.num.value); if (k === 'exp') el.exp.value = groupExpiry(el.exp.value); if (k === 'num' || !el[k].dataset.bank) say(k, wrong(k)); if (k === 'num' && el.code.value) say('code', wrong('code')); });
+    host.addEventListener('input', (e) => { delete e.target.dataset.bank; });
+    follow();
+    return {
+      el, say, kind,
+      check() { let first = null; for (const k in el) { const p = wrong(k); say(k, p); if (p && !first) first = el[k]; } return first; },
+      fill(v) { for (const k in v) { el[k].value = v[k]; say(k, ''); } follow(); },
+      bankSays(k, text) { say(k, text); el[k].dataset.bank = '1'; el[k].focus(); el[k].select(); },
+      get last() { return digits(el.num.value).slice(-4); }, get expiry() { return el.exp.value.replace(/ /g, ''); },
+    };
+  }
+  /* ---- The bank's answer, played by the numbers that payment providers publish for tests ---- */
+  const ANSWERS = { '4000000000000002': 'refused', '4000000000000127': 'code', '4000000000000069': 'expired', '4000000000003220': 'check' };
+  const refusal = (title, text) => `<div class="ui-alert ui-alert--bad" tabindex="-1" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div></div>`;
+  function bankCheck() {
+    const d = document.createElement('dialog'); d.className = 'ui-dialog ui-dialog--sm ui-dialog--sheet'; d.setAttribute('data-ui-strict', ''); d.setAttribute('aria-labelledby', 'bank-t');
+    d.innerHTML = `<form novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bank-t">Your bank wants to check it is you</h2></div><div class="ui-dialog__body stack"><p>We sent a 6-digit code to your mobile ending 156. Bright Rooms Cleaning is adding your card. Nothing is charged now.</p><div class="ui-field"><label class="ui-label" for="bank-c">Code from your bank</label><input class="ui-input ui-input--code" id="bank-c" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="bank-e" autofocus><p class="ui-error" id="bank-e" hidden><i data-ui-icon="alert sm"></i><span>Enter all 6 digits</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-no>Cancel</button><button class="ui-btn ui-btn--primary">Confirm</button></div></form>`;
+    document.body.append(d);
+    return new Promise((answer) => {
+      const input = d.querySelector('input'), e = d.querySelector('.ui-error');
+      d.querySelector('[data-no]').onclick = () => d.close('');
+      input.oninput = () => { if (digits(input.value).length === 6) { e.hidden = true; input.removeAttribute('aria-invalid'); } };
+      d.querySelector('form').onsubmit = (ev) => { ev.preventDefault(); if (digits(input.value).length < 6) { e.hidden = false; input.setAttribute('aria-invalid', 'true'); input.focus(); return; } d.close('yes'); };
+      d.addEventListener('close', () => { answer(d.returnValue === 'yes'); setTimeout(() => d.remove(), 300); });
+      d.showModal(); input.focus();
+    });
+  }
+  let sending = false;
+  async function sendCard(card, note, button) {
+    if (sending) return false; note.innerHTML = '';
+    const bad = card.check(); if (bad) { bad.focus(); return false; }
+    sending = true; button.setAttribute('aria-busy', 'true'); await wait(ui.state === 'default' ? 900 : 60); 
+    const a = ANSWERS[digits(card.el.num.value)]; let yes = !a;
+    const tell = (t, p) => { note.innerHTML = refusal(t, p); note.firstElementChild.focus(); };
+    if (a === 'refused') tell('Your bank refused this card', 'Nothing was charged. What you typed is still here. Try another card, or ask your bank why.');
+    if (a === 'code') card.bankSays('code', 'Your bank says this code is wrong');
+    if (a === 'expired') card.bankSays('exp', 'Your bank says this card has expired');
+    if (a === 'check') { yes = await bankCheck(); if (!yes) tell('Your bank has not confirmed the card', 'It was not added and nothing was charged. Press the button to try again, or use another card.'); }
+    button.removeAttribute('aria-busy'); sending = false; return yes;
+  }
+  const TESTS = { works: { num: '4242 4242 4242 4242', exp: '08 / 28', code: '123' }, refused: { num: '4000 0000 0000 0002', exp: '08 / 28', code: '123' }, 'wrong code': { num: '4000 0000 0000 0127', exp: '08 / 28', code: '999' }, 'bank check': { num: '4000 0000 0000 3220', exp: '08 / 28', code: '123' }, '15 digits': { num: '3782 822463 10005', exp: '11 / 29', code: '1234' } };
+  const tryRow = (list = Object.keys(TESTS)) => `<p class="try"><span>Fill in a test card:</span>${list.map((t) => `<button type="button" data-test="${t}">${t}</button>`).join('')}</p>`;
+  const testCard = (t) => ({ ...TESTS[t], name: 'Imogen Keller' });
+  const doneView = (title, rows, text, buttons = '') => `<div class="done"><h2 tabindex="-1">${ui.icon('check-circle')}<span>${title}</span></h2><dl class="ui-dl ui-dl--rows">${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p>${text}</p>${buttons}</div>`;
+  /* ---- This option ---- */
+  const $ = (id) => document.getElementById(id), to = $('to');
+  const say = (text) => { $('to-e').hidden = !text; $('to-h').hidden = !!text; $('to-e').lastElementChild.textContent = text; text ? to.setAttribute('aria-invalid', 'true') : to.removeAttribute('aria-invalid'); };
+  const tidy = (v) => { v = v.trim(); if (v.includes('@')) return v; let d = digits(v); if (d.startsWith('61')) d = `0${d.slice(2)}`; return d.length === 10 ? d.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3') : v; };
+  const wrong = (v) => (!v ? 'Enter your mobile number or email' : v.includes('@') ? (/^\S+@\S+\.\S+$/.test(v) ? '' : 'Enter the whole email address, such as name@example.com') : /^04\d\d \d{3} \d{3}$/.test(v) ? '' : 'Enter a mobile number with 10 digits, or an email address');
+  const phone = (html) => { $('scr').innerHTML = `<header>${ui.icon('bank')}<span>Harbour Bank</span></header>${html}`; };
+  const idle = (t = 'No requests yet.<br>Yours will appear here.') => phone(`<p class="idle">${t}</p>`);
+  const show = (id) => { for (const x of ['ask', 'waiting', 'card']) $(x).hidden = x !== id; if (id) $('after').innerHTML = ''; };
+  let busy = false;
+  /* The other way out appears once the request did not work */
+  const card2 = () => { if (!$('ask').querySelector('.other')) $('ask').querySelector('.foot').insertAdjacentHTML('beforeend', '<button class="ui-btn other" type="button" data-card-instead>Use a card instead</button>'); };
+  async function send() {
+    if (busy) return; to.value = tidy(to.value); const p = wrong(to.value); say(p); if (p) return to.focus();
+    $('no').innerHTML = ''; busy = true; $('send').setAttribute('aria-busy', 'true'); await wait(ui.state === 'default' ? 800 : 60); $('send').removeAttribute('aria-busy'); busy = false;
+    if (to.value === '0491 570 157') { say('No bank account is linked to this number. Try your email, or use a card.'); card2(); return to.focus(); }
+    $('waiting').innerHTML = `<div class="wait"><span class="ui-spinner" aria-hidden="true"></span><div><h1 tabindex="-1">Approve it in your bank app</h1><p>We sent the request to Harbour Bank for <span class="ui-num">${esc(to.value)}</span>. This page moves on when you approve.</p></div></div>
+      <dl class="ui-dl ui-dl--rows f"><div><dt>To</dt><dd>Bright Rooms Cleaning</dd></div><div><dt>Amount</dt><dd>$128.00 after each visit, never more than $180.00</dd></div><div><dt>Open until</dt><dd>Saturday 2 January</dd></div></dl>
+      <p class="ui-muted">You can close this page. We email you when it is approved.</p><div class="foot"><button class="ui-btn ui-btn--primary open" type="button" data-open>Open my bank app</button><button class="ui-btn" type="button" data-again>Send again</button><button class="ui-btn ui-btn--ghost" type="button" data-edit>Change number</button><button class="ui-btn ui-btn--ghost" type="button" data-card-instead>Use a card instead</button></div>`;
+    show('waiting'); $('waiting').querySelector('h1').focus(); request();
+  }
+  function request() { phone(`<h2>Allow Bright Rooms Cleaning to collect?</h2><dl><div><dt>Amount</dt><dd>$128.00 after each visit</dd></div><div><dt>Never more than</dt><dd>$180.00 at a time</dd></div><div><dt>From</dt><dd>Everyday account ending 456</dd></div><div><dt>Ends</dt><dd>When you stop it</dd></div></dl><div class="two"><button class="ui-btn ui-btn--primary" type="button" data-yes>Approve</button><button class="ui-btn" type="button" data-no>Decline</button></div>`); }
+  $('ask').addEventListener('submit', (e) => { e.preventDefault(); send(); });
+  to.addEventListener('blur', () => { if (to.value.trim()) { to.value = tidy(to.value); say(wrong(to.value)); } }); to.addEventListener('input', () => { if (to.hasAttribute('aria-invalid') && !wrong(tidy(to.value))) say(''); });
+  $('scr').addEventListener('click', (e) => {
+    if (e.target.closest('[data-yes]')) { idle('Approved.<br>Bright Rooms Cleaning can collect $128.00 after each visit.'); show(''); finish('Approved by your bank', [['Account', 'Harbour Bank, ending 456'], ['First payment', '$128.00 on Tuesday 5 January']], 'Nothing has been collected yet. You can stop it here or in your bank app.'); }
+    if (e.target.closest('[data-no]')) { idle('Declined.<br>Nothing was set up.'); back('The request was declined in your bank app'); }
+  });
+  function back(title) { show('ask'); $('no').innerHTML = `<div class="ui-alert ui-alert--warn f" role="alert" tabindex="-1"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>Nothing was set up. Send it again, or use a card.</p></div></div>`; card2(); $('no').firstElementChild.focus(); }
+  function finish(title, rows, text) { $('after').innerHTML = doneView(title, rows, text, '<button class="ui-btn" type="button" id="change">Change how you pay</button>'); $('after').querySelector('h2').focus(); $('change').onclick = () => { idle(); show('ask'); to.focus(); }; }
+  const card = cardFields(document.querySelector('[data-card]'));
+  $('site').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-t]'); if (t) { to.value = t.dataset.t; say(''); $('send').focus(); }
+    if (e.target.closest('[data-open]')) { document.querySelector('figure').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('scr').querySelector('[data-yes]')?.focus({ preventScroll: true }); }
+    if (e.target.closest('[data-again]')) { request(); ui.toast('Sent again. The earlier request no longer works.'); }
+    if (e.target.closest('[data-edit]')) { idle(); show('ask'); to.focus(); to.select(); }
+    if (e.target.closest('[data-card-instead]')) { idle(); show('card'); card.el.num.focus(); }
+    if (e.target.closest('#tobank')) { show('ask'); to.focus(); }
+  });
+  $('card').addEventListener('submit', async (e) => { e.preventDefault(); if (await sendCard(card, document.querySelector('[data-note]'), $('go'))) { show(''); finish('Card added', [['Card', `${card.kind().name} ending ${card.last}`], ['Expires', card.expiry]], 'It is charged $128.00 after each visit. Nothing was charged today.'); } });
+  idle();
+  if (ui.state !== 'default') { to.value = ui.state === 'not-linked' ? '0491 570 157' : '0491 570 156'; addEventListener('load', async () => { await send(); if (ui.state === 'expired') { idle('The request ran out on Saturday 2 January.'); back('The request ran out on Saturday 2 January'); } const b = { declined: '[data-no]', approved: '[data-yes]' }[ui.state]; if (b) $('scr').querySelector(b).click(); }); }
+</script>
+</body>
+</html>

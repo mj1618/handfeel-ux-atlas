@@ -4,12 +4,12 @@
 Sign up with name and email; the same page later plays the stream and the recording.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Free online talks, product demos, trainings and town halls, live or recorded
 - Avoid when: People come in person, pay, or choose between kinds of ticket
 - Gains: Two fields and one press; One address before, during and after: old links never go dead; People abroad see their own hours; The recording goes on bringing sign-ups
-- Costs: Many who register do not come, so reminders are part of the job; People weigh up their email address against the talk; You have to build three pages in one: form, room and recording; The video frame says little before the day
+- Costs: Many who register do not come, so reminders are part of the job; People weigh up their email address against the talk; You have to build three pages in one: form, room and recording; Two people are two registrations: the whole form again
 - Seen in: GoTo Webinar (form, then a personal join link), Livestorm (the replay opens in the same event)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/webinar-registration-page.html (add `?state=registered`, `?state=live`, `?state=recording`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/webinar-registration-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/webinar-registration-page-phone.jpg)
@@ -27,12 +27,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. The person picks their city if the guess is wrong; all hours on the page change
 2. They fill in two fields and press “Register”
-3. The form turns into “You are registered”: when to come back, where the link went, which reminders come, “Add to calendar”, cancel
-4. Every talk now has “Remind me”, for people who only want one or two of them
-5. On the day, the page has “Join the live stream” in the frame. One press starts picture and sound
-6. While it runs, the form’s place holds questions: write one, or press the thumb on somebody else’s
-7. Afterwards the page holds the recording. New visitors give an email to watch; people who registered watch at once
-8. A press on a talk jumps to it in the recording
+3. The form turns into “You are registered”: when to come back, where the link went, which reminders come, “Add to calendar”, “Register somebody else”, cancel
+4. “Register somebody else” brings the empty form back with “Back”. That person gets a link of their own, and the panel names both addresses
+5. Every talk now has “Remind me”, for people who only want one or two of them
+6. On the day, the page has “Join the live stream” in the frame. One press starts picture and sound
+7. While it runs, the form’s place holds questions: write one, or press the thumb on somebody else’s
+8. Afterwards the page holds the recording. New visitors give an email to watch; people who registered watch at once
+9. A press on a talk jumps to it in the recording
 
 ## Behaviour
 
@@ -98,3 +99,12 @@ Title, date and city first, then the form; the still picture is left out, becaus
 - [Live class page](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/live-class-page.md) in Lesson pages: The teacher’s screen large, questions and people beside it, the recording there later.
 - [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
+
+## Tested by agents, not by people
+
+- Feel: Quick: two fields and done. It only answers for the seven streamed talks.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.6 of 7
+- Easy: “Free” is in the heading of the form; Dropping out is one press, with Undo; Errors say what to add to the address
+- Hard: The hiring talk is not streamed; you read all seven titles to find that out, then a line points to the hall; A colleague needs the whole form again: 7 presses for two people
+- Still open: The strip under the video is light in dark themes, which makes it louder than the picture
+- Verdict: ship

@@ -4,12 +4,12 @@
 Four short questions, then three entries, each with the reasons why it fits.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Costly or urgent choices by people who make them once and cannot judge a list.
 - Avoid when: People come with a name, or come back every week.
-- Gains: Nobody has to read a list or know the right word; Three names with reasons are easy to decide between; Works very well on a phone; You learn what people need, and where nobody can help
-- Costs: Four presses before the first name; People ask why these three, so the reasons must be real; Useless without current free days and prices; Tempting to ask for a phone number, which ends the trust
+- Gains: Nobody has to read a list or know the right word; Three names, each with reasons, one drawback and a phone number, so there is no need to open a page; Works very well on a phone; You learn what people need, and where nobody can help
+- Costs: Four presses before the first name, and the first answer can be the wrong one: a ceiling stain is a leak or a roof; People ask why these three, so the reasons must be real; Useless without current free days and prices; Tempting to ask for a phone number, which ends the trust
 - Seen in: HomeAdvisor, Clutch
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/matching-questionnaire-directory.html (add `?state=result`, `?state=no-match`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/matching-questionnaire-directory.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/matching-questionnaire-directory-phone.jpg)
@@ -34,7 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- A press on an answer goes on at once, there is no Next button. Back goes one question back with the old answer marked
+- A press on an answer goes on at once, there is no Next button. The second press of a double press is ignored for 0.4 seconds, so it cannot answer the next question. Back goes one question back with the old answer marked
 - The number that fit falls with every answer: 1,800, 246, 91, 23
 - Hard limits: trade, job, free by that day, within 25 km. What matters most only sets the order
 - The order also weighs the stars by the number of reviews, so a cheap entry nobody has tried is not first
@@ -43,11 +43,11 @@ Rebuild it with the product's own components. Not tested yet.
 - No paid places, and no entry that was not checked this year or last
 - Change opens that one question and returns to the result. Another trade also asks for the job again
 - Nothing is stored and nobody is told. The answers are in the address, so a result can be shared
-- "Something else" opens the remaining trades as a second page of the same question
-- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. Enter without choosing opens the full results
+- "Something else" opens the remaining trades as a second page of the same question. A trade with nobody in it is there too and leads to who comes closest
+- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. It knows everyday words as well: "tap" offers Plumbers, "ceiling" offers Plumbers, Painters and Roofers, "flue" offers Chimney sweeps. Enter without choosing opens the full results. If nobody has that name, the page offers the trades that do such work
 - The town at the top right changes every distance on the page without a reload and without moving the page
 - Back returns to the same scroll position, with the focus on the entry that was opened. The address holds page, filters, order and how many are shown
-- A business opens on its own page, the same in every layout: name, trade and town, the one line, what they do, two reviews, three others nearby. At the side: Call with the number as the one filled button, Copy the number, next free day, call-out price, stars, distance, licence check
+- A business opens on its own page, the same in every layout: name, trade and town, the one line, what they do, two reviews, three others nearby, with those booked up for over a month last. At the side: Call with the number as the one filled button, Copy the number, next free day, call-out price, stars, distance, licence check
 
 ## States
 
@@ -92,3 +92,12 @@ One column of answers with at least 52 px each. The panel with answers goes belo
 - [Product finder quiz](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md): Ask an AI for something, follow the answer, and find it again later.
+
+## Tested by agents, not by people
+
+- Feel: The least work of all. Four easy answers, then three people with reasons and one honest drawback each.
+- Reached 10 of 10 goals, 3.4 presses on average, ease 5.8 of 7
+- Easy: Fewest presses for a need without a name, and the same on a phone; Every card says why, and what is not ideal; When nobody fits it says which single change helps
+- Hard: Somebody who does not know the cause has to guess at the first question; You see three, and have to trust how they were chosen
+- Still open: A problem that fits two trades, such as a stain on the ceiling, asks for one of them
+- Verdict: ship

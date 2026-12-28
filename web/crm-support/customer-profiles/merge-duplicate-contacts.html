@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge duplicate contacts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .who { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-4); align-items: center; }
+  .who__id { min-width: 0; display: grid; gap: 2px; } .who__id p { color: var(--text-muted); overflow-wrap: anywhere; }
+  .who__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (max-width: 860px) {
+    .ui-page > .ui-crumbs, .ui-page > nav:has(> .ui-crumbs) { display: none; }
+    h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-4); }
+    .who { grid-template-columns: auto minmax(0, 1fr); align-items: start; } .who__do { grid-column: 1 / -1; } .who__do > .ui-btn:not(.ui-btn--icon) { flex: 1; }
+  }
+  .how .ui-link, a.ui-link[style], .pair__more .ui-link, .side dd .ui-link { padding: 3px 0; margin: -1px 0; display: inline-block; }
+  .ui-page { max-width: 1120px; margin-inline: auto; width: 100%; box-sizing: border-box; } .top { display: grid; gap: 4px; } .top p { color: var(--text-muted); max-width: 70ch; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-8); align-items: start; }
+  .row { display: grid; grid-template-columns: 116px minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) 0; border-top: 1px solid var(--line); border-inline: 0; border-bottom: 0; margin: 0; min-width: 0; }
+  .row__name { padding: 10px 0 0; color: var(--text-muted); float: left; } .row--head { border: 0; align-items: start; padding-top: 0; } .row--head > .ui-person:nth-of-type(2) { grid-column: 2; } .result h2 + ul { margin-top: 6px; } .row--head .ui-two > small { white-space: normal; } .row--head .ui-two > :first-child { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 22px; white-space: normal; }
+  .val { display: flex; align-items: flex-start; gap: var(--sp-2); min-height: 40px; padding: 9px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; overflow-wrap: anywhere; min-width: 0; } .val:hover { background: var(--wash-1); } .val:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .val > span { min-width: 0; } .val .ui-radio { flex: none; margin-top: 1px; }
+  .val--fixed { cursor: default; border-color: var(--line); display: block; } .val--fixed:hover { background: none; } .val--fixed.is-kept { background: var(--wash-1); } .val small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .both { grid-column: 2 / -1; } .rule { grid-column: 2 / -1; color: var(--text-muted); font-size: var(--fs-13); }
+  .same summary { cursor: pointer; padding: var(--sp-3) 0; border-top: 1px solid var(--line); font-weight: var(--fw-medium); } .same .ui-dl { padding-bottom: var(--sp-3); }
+  .result { position: sticky; top: var(--sp-5); display: grid; gap: var(--sp-4); padding: var(--sp-5); border-radius: var(--r-lg); background: var(--bg); } .result h2 { font-size: var(--fs-14); line-height: 20px; } .result ul { display: grid; gap: 6px; } .result li { overflow-wrap: anywhere; } .result .ui-two > :first-child { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); white-space: normal; } .result small { color: var(--text-muted); font-size: var(--fs-13); }
+  .moves li { display: flex; justify-content: space-between; gap: var(--sp-3); } .moves span:last-child { font-variant-numeric: tabular-nums; } .result__do { display: grid; gap: var(--sp-2); }
+  .done { display: grid; gap: var(--sp-4); max-width: 640px; } .done ul { display: grid; gap: 8px; } .done li { display: flex; gap: var(--sp-2); } .done li .ui-icon { flex: none; color: var(--good); }
+  @media (max-width: 960px) { .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .result { position: static; } }
+  @media (max-width: 640px) { .row--head > .ui-person:nth-of-type(2) { grid-column: auto; } .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-2); } .row__name { grid-column: 1 / -1; padding: 0; width: 100%; } .row--head .row__name { display: none; } .both, .rule { grid-column: 1 / -1; } .val { padding: 9px 10px; } .row--head .ui-person { align-items: flex-start; } .row--head .ui-avatar { display: none; } .row--head { position: sticky; top: 56px; z-index: 2; background: var(--surface); padding-block: 8px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span>Harbour Office</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#">Inbox</a><a class="ui-tab" href="#">Orders</a><a class="ui-tab" href="#" aria-current="page">Customers</a><a class="ui-tab" href="#">Invoices</a><a class="ui-tab" href="#">Products</a></nav>
+  <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Search" data-demo><i data-ui-icon="search"></i></button><span class="ui-avatar ui-avatar--sm ui-avatar--1" title="Priya Raghunathan">PR</span></div>
+</header>
+<div class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#" aria-label="Back to duplicates"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Duplicates</span></div>
+<main class="ui-page">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#">Customers</a></li><li><a href="#">Possible duplicates</a></li><li aria-current="page">Marta Achterberg</li></ol></nav>
+  <div id="view" style="display:grid;gap:var(--sp-6)"></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same customer in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const P = {
+    marta: ['Marta Achterberg', 'MA', 4, 'Practice manager', 'Fitzroy', 'marta@lindqvistdental.example', '0491 570 156'],
+    henrik: ['Henrik Lindqvist', 'HL', 2, 'Owner', 'Head office', 'henrik@lindqvistdental.example', '0491 570 157'],
+    sunita: ['Sunita Rao', 'SR', 3, 'Finance manager', 'Head office', 'accounts@lindqvistdental.example', '(03) 5550 0142'],
+    jonah: ['Jonah Whitcombe', 'JW', 5, 'Facilities coordinator', 'Head office', 'jonah@lindqvistdental.example', '0491 570 158'],
+    tobias: ['Tobias Okonkwo', 'TO', 6, 'Practice manager', 'Brunswick', 'tobias@lindqvistdental.example', '0491 570 159'],
+    leila: ['Leila Haddad', 'LH', 1, 'Practice manager', 'Geelong', 'leila@lindqvistdental.example', '0491 570 110']
+  };
+  const name = (k) => P[k][0], first = (k) => name(k).split(' ')[0];
+  const face = (k, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${P[k][2]}" aria-hidden="true">${P[k][1]}</span>`;
+  const copy = (text) => navigator.clipboard?.writeText(text).catch(() => {});
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+
+  /* ---- this option ---- */
+  const A = 'Marta Achterberg', B = 'M. Achterberg';
+  const ROWS = [
+    { id: 'name', t: 'Name', a: A, b: B },
+    { id: 'email', t: 'Email', a: P.marta[5], b: 'marta.achterberg@mailbox.example', both: 'Keep both, and write to the chosen one' },
+    { id: 'job', t: 'Job', a: 'Practice manager', b: 'Office manager' },
+    { id: 'address', t: 'Delivers to', a: '214 Harrow Street, Fitzroy', b: 'Rear lane, 214 Harrow Street, Fitzroy', both: 'Keep both, and use the chosen one first' }];
+  let pick, both, busy = false;
+  const start = () => { pick = { name: 'a', email: 'a', job: 'a', address: 'a' }; both = { email: true, address: true }; };
+  const chosen = (r) => r[pick[r.id]], rest = (r) => r[pick[r.id] === 'a' ? 'b' : 'a'];
+  const val = (r, k) => `<label class="val"><input class="ui-radio" type="radio" name="${r.id}" value="${k}" ${pick[r.id] === k ? 'checked' : ''} aria-label="${r.t}: ${r[k]}, from ${k === 'a' ? A : B}"><span>${r[k]}</span></label>`;
+  const blocked = () => ui.state === 'cannot-merge';
+  function result() {
+    const line = (r) => `<li>${h(chosen(r))}${both[r.id] ? `<br><small>also ${h(rest(r))}</small>` : ''}</li>`;
+    $('#result').innerHTML = `<h2>After merging</h2><span class="ui-person">${face('marta', 'lg')}<span class="ui-two"><span>${chosen(ROWS[0])}</span><small>${chosen(ROWS[2])}</small></span></span><ul>${line(ROWS[1])}${line(ROWS[3])}<li>${P.marta[6]}</li><li>No offers or news by email</li></ul>`;
+  }
+  function ask() {
+    $('#view').innerHTML = `<header class="top"><h1>Are these the same person?</h1><p>They have the same mobile number and surname, and both work at Lindqvist Dental Group.</p></header>
+      ${blocked() ? `<div class="ui-alert ui-alert--warn">${icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">These two cannot be merged yet</p><p>${B} has a card payment in progress for order 4188. This usually clears within an hour. Your choices below are kept.</p></div></div>` : ''}
+      <div class="split"><form id="form" aria-label="Details that differ">
+        <div class="row row--head"><span class="row__name ui-sr">Contact</span><span class="ui-person">${face('marta', 'md')}<span class="ui-two"><span>${A}</span><small>34 orders since March 2021</small></span></span><span class="ui-person"><span class="ui-avatar ui-avatar--4" aria-hidden="true">MA</span><span class="ui-two"><span>${B}</span><small>1 order, added online on 3 December</small></span></span></div>
+        ${ROWS.map((r) => `<div class="row" role="radiogroup" aria-labelledby="l-${r.id}"><span class="row__name" id="l-${r.id}">${r.t}</span>${val(r, 'a')}${val(r, 'b')}${r.both ? `<label class="ui-choice both"><input class="ui-check" type="checkbox" data-both="${r.id}" ${both[r.id] ? 'checked' : ''}><span>${r.both}</span></label>` : ''}</div>`).join('')}
+        <div class="row"><span class="row__name">Offers by email</span><div class="val val--fixed">Yes<small>Since 3 February 2024</small></div><div class="val val--fixed is-kept">No<small>Since 3 December 2026</small></div><p class="rule">No is kept. Only the customer can turn this back on.</p></div>
+        <details class="same"><summary>3 details are the same</summary><dl class="ui-dl ui-dl--start"><dt>Mobile</dt><dd class="ui-num">${P.marta[6]}</dd><dt>Company</dt><dd>Lindqvist Dental Group</dd><dt>Pays within</dt><dd>30 days</dd></dl></details>
+      </form>
+      <aside class="result" aria-label="After merging"><div id="result" style="display:grid;gap:12px"></div>
+        <div><h2>Moves over from ${B}</h2><ul class="moves"><li><span>Order 4188</span><span>$318.00</span></li><li><span>Notes</span><span>1</span></li><li><span>Website log-in</span><span>1</span></li></ul></div>
+        <div class="result__do"><button class="ui-btn ui-btn--primary ui-btn--block" id="merge" ${blocked() ? 'disabled' : ''}>Merge into one contact</button><button class="ui-btn ui-btn--block" id="two">They are two people</button><p class="ui-small ui-muted">You can undo a merge for 30 days. Marta is not told about it.</p></div></aside></div>`;
+    result();
+  }
+  function finish(kind) {
+    const merged = kind === 'merged';
+    $('#view').innerHTML = `<section class="done"><div class="ui-stack ui-stack--sm"><h1 tabindex="-1">${merged ? `${A} is one contact again` : 'Kept as two people'}</h1><p class="ui-muted">${merged ? 'Merged just now by you. You can undo it until Wed 27 January.' : 'We will not suggest this pair again, unless one of them changes.'}</p></div>
+      <ul>${(merged ? ['35 orders, 9 notes and 2 cases are in one history', both.email ? `Both email addresses reach ${chosen(ROWS[0])}` : `Email goes to ${chosen(ROWS[1])}`, `A search for “${rest(ROWS[0])}” still finds this contact`] : [`${A} keeps 34 orders`, `${B} keeps 1 order`, 'Each one shows a note: not the same as the other']).map((t) => `<li>${icon('check')}<span>${h(t)}</span></li>`).join('')}</ul>
+      <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-demo>Next pair</button><button class="ui-btn" id="undo">${merged ? 'Undo the merge' : 'Undo'}</button></div></section>`;
+  }
+  const go = (kind) => { finish(kind); scrollTo(0, 0); $('.done h1').focus({ preventScroll: true }); };
+  document.addEventListener('change', (e) => { const el = e.target; if (el.type === 'radio' && el.name in pick) { pick[el.name] = el.value; result(); ui.say(`${ROWS.find((r) => r.id === el.name).t}: ${chosen(ROWS.find((r) => r.id === el.name))}`); } if (el.dataset?.both) { both[el.dataset.both] = el.checked; result(); } });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || busy) return;
+    if (b.id === 'merge') { busy = true; b.setAttribute('aria-busy', 'true'); setTimeout(() => { busy = false; go('merged'); }, 600); }
+    if (b.id === 'two') go('two');
+    if (b.id === 'undo') { ask(); $('#merge').focus({ preventScroll: true }); toast('Undone. They are two contacts again, and your choices are still here.'); }
+  });
+  const show = () => { start(); ui.state === 'merged' ? finish('merged') : ui.state === 'two-people' ? finish('two') : ask(); };
+  document.addEventListener('ui:state', show); show();
+}
+</script>
+</body>
+</html>

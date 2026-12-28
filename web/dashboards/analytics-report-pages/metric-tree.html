@@ -199,11 +199,11 @@ start(); if (ui.state === 'last-7-days') S.period = '7'; recall(S);
 /* How much of the change in sales comes from one driver. The three always add up to the whole change. */
 const mean = (a, b) => a === b ? a : a > 0 && b > 0 ? (a - b) / Math.log(a / b) : 0, val = (m, t) => m === 'visits' ? t.v : METRICS[m].of(t) || 0;
 const effect = (m, a, b) => m === 'sales' ? a.s - b.s : val(m, a) > 0 && val(m, b) > 0 ? mean(a.s, b.s) * Math.log(val(m, a) / val(m, b)) : 0;
-function children(node, by, R) {
+function children(node, by, R, every) {
   if (by === 'drivers') return DRIVERS.map((m) => ({ key: m, m, only: node.only, name: METRICS[m].name, now: node.now, then: node.then, eff: effect(m, node.now, node.then) })).sort((a, b) => Math.abs(b.eff) - Math.abs(a.eff));
   const a = count(R.all, node.only, by), b = count(R.allThen, node.only, by), all = a.map((t, i) => ({ key: String(i), m: node.m, only: { ...node.only, [by]: i }, name: DIMS[by].parts[i], now: t, then: b[i], eff: effect(node.m, t, b[i]) })).filter((x) => x.now.v + x.then.v).sort((x, y) => Math.abs(y.eff) - Math.abs(x.eff));
-  const top = all.length > 5 ? all.slice(0, 4) : all, rest = all.slice(top.length), left = node.eff - top.reduce((n, x) => n + x.eff, 0);
-  if (rest.length || Math.abs(left) > 50) top.push({ key: 'rest', plain: true, name: rest.length ? `${rest.length} other ${DIMS[by].many}` + (node.m === 'sales' ? '' : ' and a changed mix') : `A changed mix of ${DIMS[by].many}`, eff: left });
+  const top = all.length > 5 && !every ? all.slice(0, 4) : all, rest = all.slice(top.length), left = node.eff - top.reduce((n, x) => n + x.eff, 0);
+  if (rest.length || Math.abs(left) > 50) top.push({ key: 'rest', plain: true, more: rest.length, name: rest.length ? `${rest.length} other ${DIMS[by].many}` + (node.m === 'sales' ? '' : ' and a changed mix') : `A changed mix of ${DIMS[by].many}`, eff: left });
   return top;
 }
 const splitsOf = (n, used) => [...(n.m === 'sales' ? ['drivers'] : []), ...KEYS.filter((k) => n.only[k] == null)], nameBy = (by) => by === 'drivers' ? 'Visits, conversion and average order' : DIMS[by].name;
@@ -211,16 +211,17 @@ const money = (n) => (n < 0 ? '−$' : '+$') + whole(Math.abs(n));
 function build() {
   const R = range({ ...S, vs: S.vs === 'none' ? 'before' : S.vs }), a = count(R.all), b = count(R.allThen), root = { key: 'root', m: 'sales', only: {}, name: 'Sales', now: a, then: b, eff: a.s - b.s };
   if (path === 'auto') { path = [{ by: 'drivers' }]; const d = children(root, 'drivers', R)[0]; path[0].pick = d.key; path.push({ by: 'device' }); const x = children(d, 'device', R)[0]; path[1].pick = x.key; focus = 2; }
-  const cols = [{ list: [root] }]; let node = root; path.forEach((p, i) => { p.list = children(node, p.by, R); cols.push(p); const next = p.list.find((x) => x.key === p.pick); if (!next || next.plain) { path.length = i + 1; p.pick = null; return; } node = next; });
+  const cols = [{ list: [root] }]; let node = root; path.forEach((p, i) => { p.list = children(node, p.by, R, p.every); cols.push(p); const next = p.list.find((x) => x.key === p.pick); if (!next || next.plain) { path.length = i + 1; p.pick = null; return; } node = next; });
   return { R, cols, root };
 }
 const at = (cols, d) => d === 0 ? cols[0].list[0] : cols[d]?.list.find((x) => x.key === path[d - 1].pick);
 function drawAll() {
   const { R, cols, root } = build(), top = Math.max(...cols.slice(1).flatMap((c) => c.list.map((x) => Math.abs(x.eff))), 1); keep(S); while (focus && !at(cols, focus)) focus--;
   $('scope').textContent = scopeText(R);
+  const lead = cols[1]?.list[0], aside = lead && !lead.plain && path[0].pick && path[0].pick !== lead.key; // something else than the largest is picked: still name the largest
   const last = at(cols, path.filter((p) => p.pick).length), c = change('sales', root.now, root.then);
-  $('say').innerHTML = `Sales are <b>${c.text === 'same' ? 'the same as before' : `$${whole(Math.abs(root.eff))} ${root.eff < 0 ? 'lower' : 'higher'}, ${c.text}`}</b>.` + (last !== root && last ? ` ${last.m === 'sales' ? '' : METRICS[last.m].name + ' '}${last.m !== 'sales' && Object.keys(last.only).length ? ({ source: 'from ', place: 'in ' }[Object.keys(last.only).at(-1)] || 'on ') : ''}${onlyText(last.only) ? `<b>${onlyText(last.only)}</b>` : ''} alone made it <b>$${whole(Math.abs(last.eff))} ${last.eff < 0 ? 'lower' : 'higher'}</b>.` : ' Split a box to see what moved it.');
-  const node = (x, d, col) => { if (x.plain) return `<div class="node"><div style="padding:10px 12px"><span class="node__n">${x.name}</span>${bar(x, top)}</div></div>`; const c = change(x.m, x.now, x.then), open = d < cols.length - 1 && at(cols, d) === x, sp = splitsOf(x);
+  $('say').innerHTML = `Sales are <b>${c.text === 'same' ? 'the same as before' : `$${whole(Math.abs(root.eff))} ${root.eff < 0 ? 'lower' : 'higher'}, ${c.text}`}</b>.` + (aside ? ` The largest cause is <b>${lead.name}</b>, $${whole(Math.abs(lead.eff))} ${lead.eff < 0 ? 'lower' : 'higher'}.` : '') + (last !== root && last ? ` ${last.m === 'sales' ? '' : METRICS[last.m].name + ' '}${last.m !== 'sales' && Object.keys(last.only).length ? ({ source: 'from ', place: 'in ' }[Object.keys(last.only).at(-1)] || 'on ') : ''}${onlyText(last.only) ? `<b>${onlyText(last.only)}</b>` : ''} alone made it <b>$${whole(Math.abs(last.eff))} ${last.eff < 0 ? 'lower' : 'higher'}</b>.` : ' Split a box to see what moved it.');
+  const node = (x, d, col) => { if (x.plain) return `<div class="node"><div style="padding:10px 12px"><span class="node__n">${x.name}</span>${bar(x, top)}</div>${x.more ? `<button class="split" data-every="${d}">Show these ${x.more}${ui.icon('chevron-down', 'sm')}</button>` : ''}</div>`; const c = change(x.m, x.now, x.then), open = d < cols.length - 1 && at(cols, d) === x, sp = splitsOf(x);
     return `<div class="node${at(cols, d) === x && focus === d ? ' is-on' : ''}"><button data-d="${d}" data-key="${x.key}" aria-pressed="${at(cols, d) === x && focus === d}"><span class="node__n">${x.name}</span><b>${show(x.m, x.now)}</b><span class="chg">${c.text}</span><span class="was">was ${show(x.m, x.then)}</span>${d ? bar(x, top) : ''}</button>${sp.length ? `<button class="split" data-split="${d}" data-key="${x.key}" aria-label="Split ${x.name}">${open ? 'Split by ' + (path[d].by === 'drivers' ? 'driver' : DIMS[path[d].by].name.toLowerCase()) : 'Split'}${ui.icon('chevron-down', 'sm')}</button>` : ''}</div>`; };
   $('tree').after($('detail')); $('tree').innerHTML = `<svg aria-hidden="true"></svg>` + cols.map((k, d) => `<div class="col" data-d="${d}"><header>${d ? (k.by === 'drivers' ? 'Sales are made of' : 'By ' + DIMS[k.by].name.toLowerCase()) : 'Start'}${d && d === cols.length - 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-shut="${d}" aria-label="Close this column">${ui.icon('x', 'sm')}</button>` : ''}</header>${k.list.map((x) => node(x, d)).join('')}</div>`).join('');
   if (innerWidth <= 860) { // a narrow screen: what a box is made of opens right under that box, and so does its chart
@@ -238,7 +239,8 @@ function wires() { // a line from each opened box to the boxes it is made of
 let narrow = innerWidth <= 860; addEventListener('resize', () => { if (narrow !== innerWidth <= 860) { narrow = !narrow; drawAll(); } }); new ResizeObserver(wires).observe($('tree'));
 let asking = null;
 $('tree').addEventListener('click', (e) => {
-  const n = e.target.closest('[data-d][data-key]'), s = e.target.closest('[data-split]'), x = e.target.closest('[data-shut]');
+  const n = e.target.closest('[data-d][data-key]'), s = e.target.closest('[data-split]'), x = e.target.closest('[data-shut]'), m = e.target.closest('[data-every]');
+  if (m) { const d = +m.dataset.every, col = path[d - 1], had = col.list.length - 1; col.every = true; drawAll(); const l = $('tree').querySelectorAll(`[data-d="${d}"][data-key]`); l[had]?.focus(); ui.say(`All ${l.length} shown`); return; }
   if (x) { path.length = x.dataset.shut - 1; if (path.length) { focus = Math.min(focus, path.length); } else focus = 0; drawAll(); $('tree').querySelector(`[data-split="${x.dataset.shut - 1}"]`)?.focus({ preventScroll: true }); return; }
   if (n) { const d = +n.dataset.d; if (d && path[d - 1].pick !== n.dataset.key) { path[d - 1].pick = n.dataset.key; path.length = d; } focus = d; drawAll(); $('tree').querySelector(`[data-d="${d}"][data-key="${n.dataset.key}"]`)?.focus({ preventScroll: true }); ui.say('Chart shows ' + $('dh').textContent); return; }
   if (s) { asking = { d: +s.dataset.split, key: s.dataset.key }; const { cols } = build(), node = cols[asking.d].list.find((y) => y.key === asking.key), open = at(cols, asking.d) === node && path[asking.d]?.by; const R = range(S), best = splitsOf(node).map((by) => ({ by, w: by === 'drivers' ? 0 : Math.max(...children(node, by, R).filter((y) => !y.plain).map((y) => Math.abs(y.eff) / (Math.abs(node.eff) || 1))) })).sort((a, b) => b.w - a.w)[0];

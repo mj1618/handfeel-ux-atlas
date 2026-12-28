@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text colour menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 720px; margin: 0 auto; padding: 40px 24px; min-height: 620px; }
+  .ed { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  .bar .sep { width: 1px; height: 20px; margin: 0 4px; background: var(--line); }
+  .doc { min-height: 300px; padding: 28px 32px; border-radius: 0 0 calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px); max-width: none; box-shadow: none; font-size: var(--fs-16); line-height: 26px; outline: 0; }
+  .doc p { margin: 0 0 14px; } .doc:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+  .doc ::selection { background: color-mix(in oklab, var(--accent) 26%, transparent); }
+  .ed:not(:has(.doc:focus)) .doc { cursor: text; }
+  /* Split button: the letter puts on the colour under it, the arrow opens the menu */
+  .split { display: inline-flex; border-radius: var(--r-md); } .split:hover, .split:has([aria-expanded="true"]) { background: var(--wash-1); }
+  .split .ui-btn:first-child { padding-inline: 8px 4px; border-radius: var(--r-md) 0 0 var(--r-md); } .split .ui-btn:last-child { width: 24px; min-width: 24px; padding: 0; border-radius: 0 var(--r-md) var(--r-md) 0; }
+  .ink { display: grid; justify-items: center; gap: 1px; width: 20px; font-size: var(--fs-16); line-height: 17px; font-weight: var(--fw-strong); } .ink::after { content: ""; width: 18px; height: 4px; border-radius: 1px; background: var(--c); box-shadow: 0 0 0 1px color-mix(in oklab, var(--text) 16%, transparent); }
+
+  .cm { width: 296px; padding: 12px; } .cm > * + * { margin-top: 12px; }
+  .cm h3 { margin: 0 0 4px; font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .auto { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 0 6px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .auto:hover { background: var(--wash-1); } .auto i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 4px; background: var(--c); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 25%, transparent); }
+  .row { display: grid; grid-template-columns: repeat(8, 1fr); }
+  .dot { position: relative; display: grid; place-items: center; height: 34px; padding: 0; border: 0; border-radius: var(--r-md); background: none; cursor: pointer; }
+  .dot::before { content: ""; grid-area: 1/1; width: 24px; height: 24px; border-radius: 4px; background: var(--c); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 25%, transparent); }
+  .dot .ui-icon { grid-area: 1/1; z-index: 1; color: var(--ink); opacity: 0; stroke-width: 2.25; } .cm [aria-pressed="true"] .ui-icon { opacity: 1; } .auto .ui-icon { opacity: 0; }
+  .dot:hover::before { box-shadow: 0 0 0 2px var(--surface-float), 0 0 0 3px var(--line-field); }
+  .cm :is(.dot, .auto):focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .name { min-height: 18px; margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .cm__end { padding-top: 10px; border-top: 1px solid var(--line); }
+  .own { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; } .own .ui-control { padding-left: 5px; } .own .ui-input { font-family: var(--font-mono); }
+  .own__p { position: relative; flex: none; width: 26px; height: 26px; border-radius: 4px; background: var(--c); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 22%, transparent); } .own__p input { position: absolute; inset: -5px -3px; width: 32px; height: 36px; opacity: 0; cursor: pointer; } .own__p:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .own .ui-error { grid-column: 1/-1; margin: 0; }
+  @media (max-width: 640px) {
+    .wide { display: none; } .stage { padding: 16px; } .doc { padding: 20px 16px; } .split .ui-btn:last-child { width: 44px; }
+    .cm { width: auto; padding: 16px; } .row { grid-template-columns: repeat(8, 1fr); } .dot { height: 46px; } .dot::before { width: 32px; height: 32px; } .auto { min-height: 48px; } .own__p { width: 32px; height: 32px; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="ed">
+  <div class="bar" role="toolbar" aria-label="Format">
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-cmd="undo" aria-label="Undo"><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon wide" type="button" data-cmd="redo" aria-label="Redo"><i data-ui-icon="redo"></i></button>
+    <span class="sep"></span>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-cmd="bold" aria-pressed="false" aria-label="Bold"><i data-ui-icon="bold"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-cmd="italic" aria-pressed="false" aria-label="Italic"><i data-ui-icon="italic"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon wide" type="button" data-cmd="underline" aria-pressed="false" aria-label="Underline"><i data-ui-icon="underline"></i></button>
+    <span class="sep"></span>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon wide" type="button" data-cmd="insertUnorderedList" aria-pressed="false" aria-label="Bulleted list"><i data-ui-icon="list"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon wide" type="button" data-cmd="insertOrderedList" aria-pressed="false" aria-label="Numbered list"><i data-ui-icon="list-number"></i></button>
+    <span class="sep wide"></span>
+    <span class="split" id="split"><button class="ui-btn ui-btn--ghost" type="button" id="apply"><span class="ink" id="ink" aria-hidden="true">A</span></button><button class="ui-btn ui-btn--ghost" type="button" id="open" data-ui-popover="menu" data-ui-anchor="split" aria-label="Choose a text colour"><i data-ui-icon="chevron-down sm"></i></button></span>
+  </div>
+  <div class="ui-paper doc" id="doc" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Message to the customer" spellcheck="false"><p>Hello Ngozi,</p><p>Thank you for your order. Your invoice for the website design is attached.</p><p><b id="due">Please pay $2,310.00 by 11 January.</b></p><p>You can pay online or by bank transfer. Call me on 0491 570 006 if anything is unclear.</p><p>Malik Osei<br>Bellbird Trading</p></div>
+</div>
+<div class="ui-popover ui-popover--sheet cm" id="menu" popover aria-label="Text colour">
+  <button class="auto" type="button" data-name="Automatic" id="auto"><i></i><span>Automatic</span></button>
+  <div role="group" aria-labelledby="g1"><h3 id="g1">Your brand</h3><div class="row" id="brand"></div></div>
+  <div role="group" aria-labelledby="g2"><h3 id="g2">Standard</h3><div class="row" id="std"></div></div>
+  <div role="group" aria-labelledby="g3" id="usedbox"><h3 id="g3">Others in this message</h3><div class="row" id="used"></div></div>
+  <p class="name" id="nm" aria-hidden="true"></p>
+  <div class="cm__end"><button class="ui-btn ui-btn--ghost ui-btn--block" type="button" id="more">Other colour</button>
+    <form class="own" id="own" hidden novalidate><div class="ui-field"><label class="ui-label" for="code">Colour code</label><div class="ui-control"><span class="own__p" id="ownp"><input type="color" id="native" aria-label="Pick a colour"></span><input class="ui-input" id="code" autocomplete="off" spellcheck="false" maxlength="7" autocapitalize="characters" aria-describedby="code-e"></div></div><button class="ui-btn ui-btn--lg">Use</button><p class="ui-error" id="code-e" hidden>Use 6 letters or numbers, such as #0B7A82.</p></form></div>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], paint = (c) => '#' + c, LIGHT = 'FFFFFF', DARK = '12181B';
+  /* Every colour offered can be read as text on white */
+  const BRAND = [['Bellbird teal', '0B7A82'], ['Bellbird navy', '1F3A5F'], ['Bellbird rust', 'B24A12']];
+  const STD = [['Dark grey', '4A5459'], ['Red', 'C4322B'], ['Orange', 'B4500B'], ['Green', '2E7D42'], ['Blue', '2563C9'], ['Purple', '7A3FA8'], ['Pink', 'BE3475'], ['Brown', '85552F']];
+  const nameOf = (c) => (c === DARK ? 'Automatic' : [...BRAND, ...STD].find((x) => x[1] === c)?.[0] ?? paint(c));
+  const lum = (c) => { const [r, g, b] = [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16) / 255).map((x) => (x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4)); return .2126 * r + .7152 * g + .0722 * b; };
+  const inkOn = (c) => (1.05 / (lum(c) + .05) >= 3 ? LIGHT : DARK);
+  const doc = $('#doc'), menu = $('#menu'); let last = 'C4322B', range = null, own = [];
+  document.execCommand('styleWithCSS', false, true); document.execCommand('defaultParagraphSeparator', false, 'p');
+
+  /* The selection survives a trip through the menu */
+  const keep = () => { const s = getSelection(); if (s.rangeCount && doc.contains(s.anchorNode)) range = s.getRangeAt(0).cloneRange(); };
+  const back = () => { doc.focus({ preventScroll: true }); if (range) { const s = getSelection(); s.removeAllRanges(); s.addRange(range); } };
+  document.addEventListener('selectionchange', () => { keep(); if (document.activeElement === doc) marks(); });
+  const toCode = (css) => { const m = css.match(/\d+/g); return m ? m.slice(0, 3).map((n) => (+n).toString(16).padStart(2, '0')).join('').toUpperCase() : DARK; };
+  const current = () => { const n = range?.startContainer, at = n && (range.startOffset === n.length && n.nextSibling ? n.nextSibling : n), el = at?.nodeType === 3 ? at.parentElement : at; return el && doc.contains(el) ? toCode(getComputedStyle(el).color) : DARK; };
+  const marks = () => { for (const c of ['bold', 'italic', 'underline', 'insertUnorderedList', 'insertOrderedList']) $(`[data-cmd="${c}"]`).setAttribute('aria-pressed', document.queryCommandState(c)); };
+
+  function use(code, close = true) {
+    if (close) menu.hidePopover();
+    back(); const some = range && !range.collapsed, words = getSelection().toString().trim();
+    document.execCommand('foreColor', false, paint(code)); keep();
+    if (![...BRAND, ...STD].some((x) => x[1] === code) && code !== DARK && !own.includes(code)) own = [code, ...own].slice(0, 8);
+    if (code !== DARK) last = code; bar(); ui.say(some ? `${nameOf(code)} text` : `${nameOf(code)}, for what you type next`);
+  }
+  const bar = () => { $('#ink').style.setProperty('--c', paint(last)); const t = `Text colour: ${nameOf(last)}`; $('#apply').setAttribute('aria-label', t); $('#apply').title = t; };
+  const dot = (c, on) => `<button class="dot" type="button" style="--c:${paint(c)};--ink:${paint(inkOn(c))}" data-code="${c}" data-name="${nameOf(c)}" aria-label="${nameOf(c)}" aria-pressed="${on}">${ui.icon('check', 'sm')}</button>`;
+  function fill() {
+    const now = current(), used = [...new Set([...doc.querySelectorAll('[style*="color"], font')].map((e) => toCode(getComputedStyle(e).color)).concat(own))].filter((c) => c !== DARK && ![...BRAND, ...STD].some((x) => x[1] === c));
+    $('#auto').style.setProperty('--c', paint(DARK)); $('#auto').style.setProperty('--ink', paint(LIGHT)); $('#auto').dataset.code = DARK; $('#auto').setAttribute('aria-pressed', now === DARK); $('#auto i').innerHTML = ui.icon('check', 'sm');
+    $('#brand').innerHTML = BRAND.map((x) => dot(x[1], x[1] === now)).join(''); $('#std').innerHTML = STD.map((x) => dot(x[1], x[1] === now)).join('');
+    $('#usedbox').hidden = !used.length; $('#used').innerHTML = used.slice(0, 8).map((c) => dot(c, c === now)).join('');
+    const c = $$('.cm [data-code]'), on = c.find((b) => b.getAttribute('aria-pressed') === 'true') ?? c[0]; c.forEach((b) => { b.tabIndex = b === on ? 0 : -1; }); tell(on); return on;
+  }
+  const tell = (b) => { const n = b?.dataset.name; $('#nm').textContent = n && n !== 'Automatic' ? n : range?.collapsed ? 'Colours what you type next' : ''; };
+  const custom = (on) => { $('#own').hidden = !on; $('#more').hidden = on; $('#code-e').hidden = true; };
+  menu.addEventListener('beforetoggle', (e) => { if (e.newState === 'open') { custom(false); fill(); } });
+  menu.addEventListener('toggle', (e) => { if (e.newState === 'open') (menu.querySelector('[data-code][tabindex="0"]'))?.focus({ focusVisible: false }); });
+  menu.addEventListener('mousedown', (e) => { if (!e.target.closest('input, label')) e.preventDefault(); });
+  menu.addEventListener('pointerover', (e) => { const b = e.target.closest('[data-code]'); if (b) tell(b); }); menu.addEventListener('focusin', (e) => { if (e.target.dataset.code) tell(e.target); });
+  menu.addEventListener('pointerleave', () => tell(menu.querySelector('[aria-pressed="true"]')));
+  menu.addEventListener('click', (e) => { const b = e.target.closest('[data-code]'); if (b) use(b.dataset.code); });
+  /* One tab stop. Left and right walk through all colours, up and down go to the nearest one in the next row. */
+  menu.addEventListener('keydown', (e) => {
+    const b = e.target.closest('[data-code]'); if (!b) return; const all = $$('.cm [data-code]').filter((x) => x.offsetParent), i = all.indexOf(b), r = b.getBoundingClientRect(); let to;
+    if (e.key === 'ArrowRight') to = all[i + 1] ?? all[0]; else if (e.key === 'ArrowLeft') to = all.at(i - 1); else if (e.key === 'Home') to = all[0]; else if (e.key === 'End') to = all.at(-1);
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const d = e.key === 'ArrowDown' ? 1 : -1, x = b.id === 'auto' ? r.left + 16 : r.left + r.width / 2, far = all.map((o) => ({ o, q: o.getBoundingClientRect() })).filter(({ q }) => (q.top - r.top) * d > 4); const y = d > 0 ? Math.min(...far.map((f) => f.q.top)) : Math.max(...far.map((f) => f.q.top)); to = far.filter((f) => Math.abs(f.q.top - y) < 4).sort((m, n) => Math.abs(m.q.left + m.q.width / 2 - x) - Math.abs(n.q.left + n.q.width / 2 - x))[0]?.o; }
+    if (to) { e.preventDefault(); all.forEach((o) => { o.tabIndex = o === to ? 0 : -1; }); to.focus(); } else if (e.key.startsWith('Arrow')) e.preventDefault();
+  });
+  const read = (t) => { t = t.trim().replace(/^#/, ''); if (/^[0-9a-f]{3}$/i.test(t)) t = [...t].map((x) => x + x).join(''); return /^[0-9a-f]{6}$/i.test(t) ? t.toUpperCase() : null; };
+  const seed = (c) => { $('#code').value = paint(c); $('#native').value = paint(c).toLowerCase(); $('#ownp').style.setProperty('--c', paint(c)); };
+  $('#more').onclick = () => { custom(true); seed(last); $('#code').focus(); $('#code').select(); };
+  $('#native').oninput = (e) => seed(read(e.target.value)); $('#code').oninput = () => { const c = read($('#code').value); if (c) { $('#ownp').style.setProperty('--c', paint(c)); $('#code-e').hidden = true; } };
+  $('#own').onsubmit = (e) => { e.preventDefault(); const c = read($('#code').value); if (!c) { $('#code-e').hidden = false; return $('#code').focus(); } use(c); };
+
+  $('.bar').addEventListener('mousedown', (e) => e.preventDefault()); // a press on the toolbar does not take the selection away
+  $('#apply').onclick = () => use(last, false);
+  $$('[data-cmd]').forEach((b) => { b.onclick = () => { back(); document.execCommand(b.dataset.cmd); keep(); marks(); }; });
+
+  const select = (el) => { range = document.createRange(); range.selectNodeContents(el); };
+  addEventListener('load', () => {
+    bar(); const s = ui.state;
+    if (s === 'menu-closed') return;
+    if (s !== 'nothing-selected') { select($('#due')); back(); } else { range = document.createRange(); range.selectNodeContents(doc); range.collapse(false); back(); }
+    if (s === 'other-colour') { own = ['5B2A86', '0F766E']; }
+    menu.showPopover ? ui.show(menu, $('#split')) : 0;
+    if (s === 'other-colour') $('#more').click();
+  });
+</script>
+</body>
+</html>

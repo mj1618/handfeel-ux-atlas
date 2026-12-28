@@ -4,12 +4,12 @@
 Tabs over the table hold the filters people use every day, each with its count.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/index-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams that ask the same three to eight questions of a long list every day
 - Avoid when: The list is short, or people come once a month: tabs nobody made are only noise
 - Gains: The usual question is one press, and its count is visible before the press; Each question gets the columns it needs: waiting orders show the missing item and its day; The office and the warehouse look at the same list by the same name
-- Costs: Changed, saved, mine, everyone's: more to understand than on any other of these pages; Views pile up unless somebody tidies them; Tabs leave the screen from about seven, sooner on a phone; Counts for every tab have to be fetched and kept fresh
+- Costs: Changed, saved, mine, everyone's: more to understand than on any other of these pages; Views pile up unless somebody tidies them; A view hides columns too: total money was missing from "Waiting for stock"; Tabs leave the screen from about seven, sooner on a phone; Counts for every tab have to be fetched and kept fresh
 - Seen in: HubSpot record index pages, Shopify admin lists (index filters), BigCommerce product list (preset views)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/table-with-saved-view-tabs.html (add `?state=edited-view`, `?state=selected`, `?state=no-match`, `?state=first-use`, `?state=no-access`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/table-with-saved-view-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/table-with-saved-view-tabs-phone.jpg)
@@ -50,6 +50,7 @@ Rebuild it with the product's own components. Not tested yet.
 - By date, open records come first, late ones on top, those without a date after them, and finished ones last, latest first. A missing price or date never sorts to the top.
 - A record is late from the day after its date until it has left, packed or not.
 - The person can be changed on the record: press the name beside "Assigned to" and choose another, or "Nobody yet". The message offers Undo.
+- A double press on the next-step button counts once, so nothing skips a step.
 - A new record goes on top of what is on the screen, whatever the filters say, with the focus on it. The message offers "Open it".
 
 ## States
@@ -73,7 +74,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Tabs stay in one line that scrolls and fades at the right edge; a button beside it opens all views with their counts in a sheet. Each row becomes a card: tick box, customer and items, total at the right, then contact and date, then state and person. Columns and the plus are gone. Reset and Save view get a line of their own. The bar for ticked rows sits at the bottom, by the thumb.
+Tabs stay in one line that scrolls and fades at the right edge; a button beside it opens all views with their counts in a sheet. Each row becomes a card: tick box, customer and items, total at the right, then contact and date, then state and person. Columns and the plus are gone. Reset and Save view get a line of their own. The bar for ticked rows sits at the bottom, by the thumb. "Waiting for stock" shows the missing item and "Arrives tomorrow" in place of contact and state.
 
 ## Accessibility
 
@@ -106,3 +107,12 @@ Tabs stay in one line that scrolls and fades at the right edge; a button beside 
 - [Saved views dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-a-menu.md) in Saved views and columns: The page title is a button that opens all views, with search and who made each.
 - [List with summary figures on top](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/list-with-summary-figures-on-top.md): Totals over the list. Click one to see the rows behind it.
 - [Simple list with search and filters](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/simple-list-with-search-and-filters.md): A search box, one Filter button and plain rows. Nothing to set up.
+
+## Tested by agents, not by people
+
+- Feel: Calm and quick for known questions. Views, chips and Save view take a moment to understand.
+- Reached 10 of 10 goals, 4.2 presses on average, ease 5.3 of 7
+- Easy: The count on the tab answers how many before a press; Three orders were changed in one go, and one Undo took it back; The view for missing stock says what is missing and when it comes
+- Hard: No sum anywhere; A view can hide the column you need next; Changed, Reset and Save view appear as soon as a filter is touched
+- Still open: On a phone the plus and Columns are gone, so views can only be used there, not made or widened.
+- Verdict: ship

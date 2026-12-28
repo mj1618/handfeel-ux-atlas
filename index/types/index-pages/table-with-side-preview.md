@@ -4,7 +4,7 @@
 Click a row to see the record beside the table; arrow keys go to the next one.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/index-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Checking many records one after another, on a wide screen
 - Avoid when: The record needs the full width, or most of the work happens on phones
@@ -48,6 +48,7 @@ Rebuild it with the product's own components. Not tested yet.
 - By date, open records come first, late ones on top, those without a date after them, and finished ones last, latest first. A missing price or date never sorts to the top.
 - A record is late from the day after its date until it has left, packed or not.
 - The person can be changed on the record: press the name beside "Assigned to" and choose another, or "Nobody yet". The message offers Undo.
+- A double press on the next-step button counts once, so nothing skips a step.
 - A new record goes on top of what is on the screen, whatever the filters say, with the focus on it. The message offers "Open it".
 
 ## States
@@ -102,3 +103,11 @@ No pane under 900 px. A press opens the record as a page with the same head: bac
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+
+## Tested by agents, not by people
+
+- Feel: The best for reading many records: the answer appears and the list does not move.
+- Reached 10 of 10 goals, 4.4 presses on average, ease 5.2 of 7
+- Easy: Arrow keys walk through the records; Changes are made with the facts beside them; After a search the old record stays, marked Not in this list
+- Hard: Four columns are left of seven; On a phone it is a plain list with pages; No ticks and no sum
+- Verdict: ship

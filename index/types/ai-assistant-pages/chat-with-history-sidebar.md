@@ -4,7 +4,7 @@
 One conversation fills the page. All earlier ones are in a list at the side.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A general assistant, asked about many different things in a day
 - Avoid when: The result is one text that is worked on for hours, or people already have the thing open in another part of your product
@@ -98,3 +98,11 @@ Only the conversation is on the page. A menu button at the top left opens the wh
 - [AI project workspace](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/ai-project-workspace.md): One page holds the files, instructions and chats of one project.
 - [AI answers and sources](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md): Get an answer from an AI, see how far to trust it, and use it.
 - [App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md): Move around the product and still have room for the work.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn. The talk is in the middle, the old ones are at the side, and the answer grows while the page stays still.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 6.8 of 7
+- Easy: Finding an old chat: two words were enough, title hits came first, and Enter opened the first; The tinted 14 days opened the exact sentence in the terms; A double press on Send sent once and did not stop the answer
+- Hard: "Broken pan" gave four chats with the same title. Only the date and the order number tell them apart; After three questions the first text is far up the page
+- Verdict: ship

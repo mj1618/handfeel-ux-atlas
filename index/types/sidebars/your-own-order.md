@@ -87,6 +87,7 @@ The menu is a drawer without the three dots: there is no hover, and a wrong pres
 - [Contextual sidebar items](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/there-when-needed.md): An item appears in the menu only while something is waiting in it.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Inherited settings with overrides](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
+- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
 
 ## Tested by agents, not by people
 

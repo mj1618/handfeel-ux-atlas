@@ -55,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Enter in the amount refunds, after the checks
 - Tab goes amount, common amounts, reason, Cancel, Refund
-- Escape closes the dialog when nothing was typed
+- When it opens as a dialog over the order, Escape closes it as long as nothing was typed. The demo shows it as a page of its own
 
 ## On a phone
 
@@ -82,4 +82,5 @@ Fills the screen. Common amounts stand two by two, the number keypad opens, and 
 ## Also consider
 
 - [Item-by-item refund](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/item-by-item-refund.md): Set how many of each item come back, and the refund adds itself up beside them.
+- [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.

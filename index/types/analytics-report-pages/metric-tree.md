@@ -4,12 +4,12 @@
 One figure splits into its causes, column by column, the largest first.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Finding out why one main figure moved, and proving it to others
 - Avoid when: There is no main figure, or nothing to compare it with
 - Gains: Starts with the likely reason and says what it cost in dollars; Everything on the page adds up to the change, so nothing is left out; Good and bad effects are apart: more visits here, fewer orders there
-- Costs: People have to learn once how a rate becomes an amount of dollars; "A changed mix" needs a sentence of explanation; Three columns fill the screen, deeper ones scroll sideways; It shows where the fall is, not what somebody did
+- Costs: People have to learn once how a rate becomes an amount of dollars; "A changed mix" needs a sentence of explanation; Three columns fill the screen, deeper ones scroll sideways; It shows where the fall is, not what somebody did; Small parts are folded away: reaching one takes three presses, and the column gets very long
 - Seen in: Power BI, Mixpanel
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/metric-tree.html (add `?state=closed`, `?state=by-source`, `?state=last-7-days`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/metric-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/metric-tree-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Head: the question as title, "Why did sales change?", period, comparison and dates
-2. One sentence with the answer: how much sales changed, and how much the chosen cause made of it
+2. One sentence with the answer: how much sales changed, and how much the chosen cause made of it. When something else than the largest cause is chosen, the largest is named first
 3. Columns of boxes from left to right, joined by lines. First Sales, then Conversion rate, Visits and Average order, then the parts of the chosen box
 4. Box: name, value now, change, value before, a bar to the left or right for its effect on sales in dollars, and Split
 5. Chart of the chosen box over time, with the period before and the mark for the new checkout
@@ -36,10 +36,11 @@ Rebuild it with the product's own components. Not tested yet.
 - There is always a comparison: "No comparison" is not offered
 - Sales = visits × conversion rate × average order. The effect of each is the logarithmic share: (sales now − before) ÷ ln(sales now ÷ before) × ln(driver now ÷ before). The three add up exactly
 - For a part, the same sum is done with only its own sales. What is left over against the box before it is shown as "A changed mix of devices"
-- Largest effect first, up or down. At most four parts, the rest in one box with its sum
+- Largest effect first, up or down. With more than five parts, four are shown and the rest stand in one box with their sum. "Show these 4" opens them in the same column
 - A split can be used once on a way: under Phone, Device is not offered any more
 - Effects under a tenth of the largest stay grey, larger falls are red
 - Bars in all columns have the same scale
+- A new period keeps the opened boxes, sorts them again and names the new largest cause in the sentence
 
 ## States
 
@@ -62,12 +63,13 @@ Columns become nested boxes: what a box is made of opens right under it, a step 
 
 - Boxes are buttons with a pressed state. Their name reads value, change, value before and effect
 - The lines are decoration, the column title says the same: "By device"
-- A split is announced: "Split by Source"
+- A split is announced: "Split by Source". After "Show these 4" the focus is on the first new box and "All 8 shown" is announced
 - A chart is one tab stop with the role slider. Its value text reads the date, the value and the value before
 
 ## Wording
 
 - Answer first: "Sales are $16,906 lower, 4.2% down. Conversion rate on Phone alone made it $45,801 lower."
+- After a change of period: "The largest cause is Visits, $15,290 lower. Conversion rate on Phone alone made it $381 lower."
 - Say "made it lower", not "caused": the sum shows where, not why
 - "How it is counted" beside the figure opens three short sentences: what is in it, what is not, and when it is not shown
 
@@ -83,3 +85,12 @@ Columns become nested boxes: what a box is made of opens right under it, a step 
 - [Stat with breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
 - [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
 - [To-do cards and insights](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
+
+## Tested by agents, not by people
+
+- Feel: It tells you the reason before you ask, in dollars. After that it takes some learning.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 5.2 of 7
+- Easy: The first sentence answered the question: conversion on Phone made it $45,801 lower; More visits and fewer orders are apart, so the good news does not hide the bad
+- Hard: At 1280 px the chart with the day it began is below the boxes; Newsletter needs Split, Source and "Show these 4"; With Today chosen the sentence says Phone made it $838 higher, although phones are still broken; On the phone eight sources make a very long column
+- Still open: Right after a fault it compares two broken periods and finds nothing wrong
+- Verdict: ship-with-caveats

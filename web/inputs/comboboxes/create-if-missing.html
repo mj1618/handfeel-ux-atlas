@@ -39,6 +39,10 @@
   .ui-option--note { cursor: default; color: var(--text-muted); }
   .full .ui-command__head { padding-left: 4px; }
   /* On a phone the count goes above the rows: the keyboard covers the bottom of the screen */
+  /* On a phone the field only opens the full screen, but it is not a read-only field and must not look like one */
+  .ui-combo > .ui-control:has(> .ui-input[readonly]):not(:focus-within) { background: var(--surface); border-color: var(--line-field); }
+  .ui-combo > .ui-control:has(> .ui-input[readonly]):focus-within { background: var(--surface); }
+  .ui-combo > .ui-control:has(> .ui-input[readonly][aria-invalid="true"]) { border-color: var(--bad); }
   @media (max-width: 640px) {
     .stage { padding: 24px 16px 40px; }
     .pick .ui-option { min-height: 60px; } .pick .ui-two > small { white-space: normal; }
@@ -82,6 +86,8 @@
   const digits = (s) => s.replace(/\D/g, '');
   /** The words of a record, once with apostrophes and hyphens as spaces and once without them: O’Brien is found by "brien" and by "obrien". */
   const words = (s) => ` ${split(s).join(' ')} ${fold(s).replace(/[’'\-]/g, '')} `;
+  /** Each typed word needs a word of its own: "sarah s" is not Sarah alone. True when the names have enough words for those that start alike. */
+  const enough = (w, names) => w.every((x) => { const k = w.filter((y) => y.startsWith(x)).length; return k < 2 || split(names).filter((y) => y.startsWith(x)).length >= k; });
   /** The text as safe HTML with the matching word starts in <mark>. */
   function hit(text, q) {
     const w = split(q).sort((a, b) => b.length - a.length); if (!w.length) return esc(text);
@@ -231,7 +237,7 @@
   /** Text matches word starts of name, company, city and the email; a number matches anywhere in phone, customer number or postcode. */
   function matching(q) {
     const w = split(q), n = /[a-z]/i.test(q) ? '' : digits(q), mail = q.includes('@') ? fold(q.trim()) : '', no = /^c-?(\d+)$/i.exec(q.trim())?.[1];
-    return CUSTOMERS.filter((r) => (no ? r.no.slice(2).startsWith(no) : n ? r.nums.includes(n) : mail ? r.email.includes(mail) : w.every((x) => r.text.includes(` ${x}`) || (/\d/.test(x) && r.nums.includes(x)))));
+    return CUSTOMERS.filter((r) => (no ? r.no.slice(2).startsWith(no) : n ? r.nums.includes(n) : mail ? r.email.includes(mail) : (w.every((x) => r.text.includes(` ${x}`) || (/\d/.test(x) && r.nums.includes(x))) && enough(w, `${r.name} ${r.company} ${r.city}`))));
   }
   function find(q, max = 8) {
     const w = split(q), all = matching(q), whole = w.join(' ');
@@ -257,7 +263,7 @@
     return hit(r.company, q);
   }
   const customerRow = (r, q = '', on, pick) => ({ record: r, off: !!r.stop, on, run: () => pick(r),
-    html: `<span class="ui-two"><span>${hit(r.name, q)}</span><small>${detail(r, q)}</small></span><span class="ui-option__end">${r.stop ? esc(r.stop) : hit(r.city, q)}${on ? ui.icon('check', 'sm') : ''}</span>` });
+    html: `<span class="ui-two"><span>${hit(r.name, q)}</span><small>${detail(r, q)}</small></span><span class="ui-option__end">${r.stop ? esc(r.stop) : `<span>${hit(r.city, q)}</span>`}${on ? ui.icon('check', 'sm') : ''}</span>` });
   const RECENT = [4, 7, 8, 3, 0].map((i) => CUSTOMERS[i]);
   const people = (n) => `${count(n)} ${n === 1 ? 'customer' : 'customers'}`;
 

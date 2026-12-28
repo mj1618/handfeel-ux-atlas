@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comments beside the text: margin comments</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every comments option ---- */
+  body { margin: 0; background: var(--surface); }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .grow { flex: 1; min-width: 0; }
+  .linky { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .linky:hover { text-decoration: underline; }
+  .cm { grid-template-columns: 28px minmax(0, 1fr); gap: 2px 10px; padding: 8px 0; border-radius: var(--r-md); } .cm > .ui-avatar { width: 28px; height: 28px; font-size: 11px; }
+  .cm .ui-comment__head { flex-wrap: wrap; gap: 0 8px; min-height: 28px; padding-right: 32px; align-items: center; position: relative; } .cm .ui-comment__head > b { overflow-wrap: anywhere; } .cm .ui-comment__head > time, .cm .ui-comment__head > small { font-size: var(--fs-13); color: var(--text-muted); }
+  .cm__more { position: absolute; right: -4px; top: 0; } .cm__more.ui-btn { --_h: 28px; color: var(--text-muted); }
+  .cm .ui-comment__body { margin: 0; line-height: 21px; overflow-wrap: anywhere; white-space: pre-line; text-wrap: pretty; } .cm .ui-mention { white-space: normal; }
+  .cm.is-gone .ui-comment__body { color: var(--text-muted); font-style: italic; } .cm.is-lit { animation: lit 1.8s var(--ease-out); } @keyframes lit { 0%, 60% { background: var(--wash-accent); } }
+  .cm > .wr { grid-column: 2; }
+  .cm__bad { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; grid-column: 2; font-size: var(--fs-13); color: var(--bad); } .cm__bad > span { display: inline-flex; align-items: center; gap: 6px; font-weight: var(--fw-medium); }
+  .fold { margin-left: 38px; }
+  /* the box to write in: grows, names people, says who cannot see it */
+  .wr { min-width: 0; } .wr__box { border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); } .wr__box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .wr textarea { display: block; box-sizing: border-box; width: 100%; min-height: 40px; max-height: 200px; padding: 9px 12px; border: 0; outline: 0; background: none; resize: none; color: var(--text); font: inherit; line-height: 21px; field-sizing: content; } .wr textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .wr__warn { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin: 6px 0 0; font-size: var(--fs-13); } .wr__warn > span { display: inline-flex; align-items: center; gap: 6px; } .wr__warn .ui-icon { color: var(--warn); } .wr__warn[hidden] { display: none; }
+  .wr__foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; } .wr__foot > small { margin-right: auto; color: var(--text-muted); font-size: var(--fs-12); } .wr.is-idle .wr__foot { display: none; }
+  .who { width: 288px; max-width: calc(100vw - 16px); max-height: 264px; }
+  @media (pointer: coarse), (max-width: 640px) { .linky { min-height: 44px; } .wr textarea { font-size: 16px; min-height: 44px; } .wr__foot > small { display: none; } .cm__more.ui-btn { --_h: 44px; top: -8px; right: -12px; } .cm .ui-comment__head { padding-right: 36px; } }
+  @media (prefers-reduced-motion: reduce) { .cm.is-lit { animation: none; background: var(--wash-accent); } }
+  /* ---- this option ---- */
+  .sheet { display: grid; grid-template-columns: minmax(0, 620px) 312px; justify-content: center; gap: 0 56px; padding: 0 var(--sp-6) 80px; }
+  .bar { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; min-height: 56px; margin-bottom: 20px; border-bottom: 1px solid var(--line); } .bar > p { margin: 0; } .bar > div { display: flex; align-items: center; gap: 12px; } .bar h2 { flex: 1; margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .doc { font-size: 17px; line-height: 28px; } .doc h1 { margin: 0 0 14px; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .doc h2 { margin: 26px 0 4px; font-size: 18px; line-height: 26px; font-weight: var(--fw-strong); } .doc p { margin: 0; text-wrap: pretty; }
+  .blk { position: relative; } .blk__add { position: absolute; top: -2px; right: -44px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 32px; height: 32px; padding: 0 6px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); cursor: pointer; opacity: 0; } .blk__add span { display: none; } .blk:hover > .blk__add, .blk__add:focus-visible { opacity: 1; } .blk__add:hover { background: var(--wash-2); color: var(--text); } :is(h1, h2) + .blk__add { display: none; }
+  .hl { padding: 2px 0; border-bottom: 2px solid color-mix(in oklab, var(--c4) 75%, var(--surface)); background: color-mix(in oklab, var(--c4) 16%, var(--surface)); color: inherit; font-weight: inherit; text-decoration: none; cursor: pointer; border-radius: 2px 2px 0 0; } .hl.is-on { background: color-mix(in oklab, var(--c4) 24%, var(--surface)); border-bottom-color: var(--text); } .hl.is-done { background: none; border-bottom: 1px dashed var(--line-field); }
+  .margin { position: relative; } .card { position: absolute; left: 0; right: 0; box-sizing: border-box; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); transition: top var(--dur-2) var(--ease-out), left var(--dur-2) var(--ease-out); } .card.is-on { left: -16px; right: 16px; z-index: 2; border-color: transparent; background: var(--surface-float); box-shadow: 0 0 0 1px var(--edge), var(--shadow); } .margin.is-still .card { transition: none; }
+  .card__min { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 2px 10px; width: 100%; padding: 10px 14px 12px; border: 0; border-radius: inherit; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .card__min:hover { background: var(--wash-1); } .card__min .ui-avatar { width: 28px; height: 28px; font-size: 11px; grid-row: span 2; } .card__min b { font-weight: var(--fw-strong); } .card__min time, .card__min small { color: var(--text-muted); font-size: var(--fs-13); } .card__min small { display: block; margin-top: 2px; } .card__txt { margin: 2px 0 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 20px; overflow-wrap: anywhere; }
+  .card__top { display: flex; align-items: center; gap: 2px; min-height: 40px; padding: 4px 6px 0 14px; } .card__top > small { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-size: var(--fs-13); } .card__body { padding: 0 14px; } .card > .wr { padding: 6px 14px 14px; } .card__top .is-small { display: none; } .gone { margin: 0; padding: 8px 14px 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .gone s { color: var(--text); } .card__min .gone { grid-column: 1 / -1; padding: 0 0 6px; margin: 0; display: block; }
+  .pick { position: absolute; z-index: 5; } .pick .ui-btn { box-shadow: var(--shadow); } .pick[hidden] { display: none; } .none { margin: 0; color: var(--text-muted); line-height: 21px; }
+  @media (max-width: 1040px) {
+    .sheet { grid-template-columns: minmax(0, 620px); padding: 0 16px 40px; } .sheet:has(.card.is-on) { padding-bottom: 66dvh; } .bar { display: flex; margin-bottom: 16px; } .bar > p { flex: 1; min-width: 0; } .bar h2 { display: none; }
+    .blk { padding-right: 52px; } .blk__add { right: 0; min-width: 44px; height: 44px; top: -8px; opacity: 1; } .blk__add span { display: inline; } .blk__add.has { background: color-mix(in oklab, var(--c4) 16%, var(--surface)); color: var(--text); } .margin { position: static; } .margin .none { margin-top: 24px; }
+    .card { display: none; } .card.is-on { display: flex; flex-direction: column; position: fixed; inset: auto 0 0 !important; z-index: 10; max-width: 640px; max-height: 64dvh; margin: 0 auto; border-radius: 14px 14px 0 0; } .card.is-on > .card__body { overflow-y: auto; } .card__top { min-height: 52px; border-bottom: 1px solid var(--line); padding-top: 0; } .card__top .is-small { display: inline-flex; } .card > .wr { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+    .pick { position: fixed; inset: auto 16px 16px !important; } .pick .ui-btn { width: 100%; height: 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+<main class="sheet" id="sheet">
+  <header class="bar"><p class="ui-muted ui-small">Text for the sale page. Select words to comment on them.</p><div><h2 id="count"></h2><button class="linky" type="button" id="resolved"></button></div></header>
+  <article class="doc" id="doc"></article>
+  <aside class="margin is-still" id="margin" aria-label="Comments beside the text"></aside>
+  <div class="pick" id="pick" hidden><button class="ui-btn ui-btn--primary" type="button"><i data-ui-icon="chat sm"></i>Comment</button></div>
+</main>
+<script>
+/* ---- Fairlane Furniture, Monday 28 December 2026, 2:45 pm. The new year sale page goes live on Friday. You are Imogen Kerr. The same page and people in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const started = Date.now(), now = () => new Date(new Date(2026, 11, 28, 14, 45).getTime() + Date.now() - started);
+const at = (d, h, m = 0) => new Date(2026, 11, d, h, m);
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const clock = (d) => `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'am' : 'pm'}`;
+const dayText = (d) => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+const when = (d) => (d.toDateString() === now().toDateString() ? (now() - d < 60000 ? 'Just now' : clock(d)) : dayText(d));
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const PEOPLE = {
+  me: ['Imogen Kerr', 'Marketing', 1], priya: ['Priya Raghunathan', 'Sales', 5], malik: ['Malik Osei', 'Warehouse', 2], yuki: ['Yuki Tanabe', 'Accounts', 6],
+  lena: ['Lena Fischer', 'Designer, guest', 4], tom: ['Tom Halvorsen', 'Driver', 3], dele: ['Dele Ogunbanjo-Whitfield', 'Operations', 3],
+};
+const NO_ACCESS = new Set(['tom', 'dele']); // they cannot open this page yet
+const full = (id) => PEOPLE[id][0], first = (id) => full(id).split(' ')[0], who = (id) => (id === 'me' ? 'You' : first(id));
+const face = (id, size = '') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${full(id).split(/[ -]/).map((w) => w[0]).slice(0, 2).join('')}</span>`;
+const NAMED = new RegExp(`@(${Object.values(PEOPLE).map((p) => p[0]).join('|')})`, 'g');
+const rich = (text) => esc(text).replace(NAMED, (m) => `<span class="ui-mention">${m}</span>`);
+const named = (text) => [...text.matchAll(NAMED)].map((m) => Object.keys(PEOPLE).find((id) => full(id) === m[1]));
+let serial = 100; const newId = () => `n${++serial}`;
+const light = (node) => { if (!node) return; node.classList.remove('is-lit'); void node.offsetWidth; node.classList.add('is-lit'); setTimeout(() => node.classList.remove('is-lit'), 1900); };
+
+/* The box to write in. The text box is never drawn again, so undo and the cursor stay right. */
+const DRAFTS = new Map();
+function writer({ label, placeholder = '', send = 'Comment', value = '', draft = '', idle = false, extra = null, onSend, onCancel, onType }) {
+  const id = newId(), form = el(`<form class="wr ${idle ? 'is-idle' : ''}" data-ui-foot><label class="ui-sr" for="${id}">${esc(label)}</label><div class="wr__box"><textarea id="${id}" rows="1" placeholder="${esc(placeholder)}" aria-haspopup="listbox"></textarea></div><p class="wr__warn" role="status" hidden></p><div class="wr__foot"><small>${ui.keyText('mod+enter')} to send</small>${onCancel || idle ? '<button type="button" class="ui-btn ui-btn--sm" data-cancel>Cancel</button>' : ''}<button class="ui-btn ui-btn--primary ui-btn--sm" disabled>${esc(send)}</button></div></form>`);
+  const input = $('textarea', form), warn = $('.wr__warn', form), go = $('.wr__foot .ui-btn--primary', form), list = el(`<div class="ui-listbox who" role="listbox" aria-label="People" popover="manual"></div>`);
+  if (extra) $('.wr__foot', form).before(extra);
+  form.append(list); form.input = input; let refused = false;
+  const typed = () => { const m = /(?:^|\s)@([\p{L}]{0,20})$/u.exec(input.value.slice(0, input.selectionStart)); return m ? m[1].toLowerCase() : null; };
+  const nav = ui.listbox(input, list, { pick(o) { const to = input.selectionStart, from = input.value.slice(0, to).lastIndexOf('@'); input.setRangeText(`@${full(o.dataset.id)} `, from, to, 'end'); ui.hide(list); input.focus(); input.dispatchEvent(new Event('input', { bubbles: true })); } });
+  const people = () => {
+    const q = typed(); if (q === null) refused = false;
+    const hits = q === null || refused ? [] : Object.keys(PEOPLE).filter((p) => p !== 'me' && full(p).toLowerCase().split(/[ -]/).some((w) => w.startsWith(q)));
+    if (!hits.length) return ui.hide(list);
+    list.innerHTML = hits.map((p) => `<div class="ui-option" role="option" data-id="${p}">${face(p, 'ui-avatar--sm')}<span class="ui-two"><span>${esc(full(p))}</span><small>${esc(PEOPLE[p][1])}${NO_ACCESS.has(p) ? ', cannot open this page' : ''}</small></span></div>`).join('');
+    ui.show(list, $('.wr__box', form), { manual: true }); ui.place(list, $('.wr__box', form)); nav.refresh();
+  };
+  const check = () => {
+    go.disabled = !input.value.trim(); if (draft) DRAFTS.set(draft, input.value);
+    const out = [...new Set(named(input.value).filter((p) => NO_ACCESS.has(p)))]; warn.hidden = !out.length;
+    if (out.length && warn.dataset.for !== out.join()) warn.innerHTML = `<span>${icon('alert', 'sm')}${out.map(first).join(' and ')} cannot open this page and will not be told.</span><button type="button" class="linky" data-let>Let ${out.length > 1 ? 'them' : first(out[0])} view and comment</button>`;
+    warn.dataset.for = out.join(); onType?.(input.value, form);
+  };
+  input.addEventListener('input', () => { form.classList.remove('is-idle'); check(); people(); }); input.addEventListener('focus', () => form.classList.remove('is-idle')); input.addEventListener('blur', () => ui.hide(list));
+  const stop = () => { if (idle) { input.value = ''; check(); form.classList.add('is-idle'); input.blur(); } onCancel?.(); };
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (list.matches(':popover-open')) { refused = true; ui.hide(list); } else stop(); }
+    else if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); form.requestSubmit(); }
+  });
+  form.addEventListener('click', (e) => {
+    if (e.target.closest('[data-cancel]')) stop();
+    if (e.target.closest('[data-let]')) { const out = named(input.value).filter((p) => NO_ACCESS.has(p)); out.forEach((p) => NO_ACCESS.delete(p)); check(); ui.toast(`${out.map(first).join(' and ')} can now view and comment`, { kind: 'good' }); input.focus(); }
+  });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const text = input.value.trim(); if (!text) return; DRAFTS.delete(draft); input.value = ''; ui.hide(list); check(); if (idle) form.classList.add('is-idle'); onSend(text, form); });
+  input.value = DRAFTS.get(draft) || value; if (input.value) check();
+  return form;
+}
+
+/* One comment with its answers */
+const itemHtml = (c, menu = true) => (c.gone
+  ? `<div class="ui-comment cm is-gone" data-item="${c.id}">${face(c.by)}<div class="ui-comment__head"><b>${esc(full(c.by))}</b><time>${when(c.at)}</time></div><p class="ui-comment__body">Comment deleted</p></div>`
+  : `<div class="ui-comment cm" data-item="${c.id}">${face(c.by)}<div class="ui-comment__head"><b>${esc(full(c.by))}</b>${c.by === 'lena' ? '<span class="ui-badge">Guest</span>' : ''}<time title="${dayText(c.at)}, ${clock(c.at)}">${when(c.at)}${c.edited ? ', edited' : ''}</time>${menu ? `<button class="ui-btn ui-btn--ghost ui-btn--icon cm__more" type="button" data-ui-menu="more" data-ui-align="end" aria-label="More for the comment by ${esc(full(c.by))}">${icon('more', 'sm')}</button>` : ''}</div><p class="ui-comment__body">${rich(c.text)}</p>${c.failed ? `<div class="cm__bad"><span>${icon('alert', 'sm')}Not sent</span><button class="linky" type="button" data-again>Try again</button><button class="linky" type="button" data-drop>Delete</button></div>` : ''}</div>`);
+document.body.append(el('<div class="ui-menu" id="more" popover aria-label="Comment"></div>'));
+document.addEventListener('click', (e) => { // fill the shared menu just before it opens
+  const b = e.target.closest?.('[data-ui-menu="more"]'); if (!b) return;
+  const id = b.closest('[data-item]').dataset.item, mine = findItem(id)?.by === 'me', menu = document.getElementById('more'); menu.dataset.item = id;
+  menu.innerHTML = `${mine && findItem(id).text ? `<button class="ui-menu__item" data-act="edit">${icon('edit')}<span>Edit</span></button>` : ''}<button class="ui-menu__item" data-act="link">${icon('link')}<span>Copy link</span></button>${mine ? `<div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-act="delete">${icon('trash')}<span>Delete</span></button>` : ''}`;
+}, true);
+let THREADS = []; const findThread = (id) => THREADS.find((t) => t.items.some((c) => c.id === id)), findItem = (id) => findThread(id)?.items.find((c) => c.id === id);
+document.getElementById('more').addEventListener('click', (e) => {
+  const act = e.target.closest('[data-act]')?.dataset.act; if (!act) return;
+  const id = e.currentTarget.dataset.item, t = findThread(id), c = findItem(id), box = $(`[data-item="${id}"]`);
+  if (act === 'link') ui.toast('Link copied');
+  if (act === 'edit') {
+    const p = $('.ui-comment__body', box), close = () => { w.remove(); p.hidden = false; $('.cm__more', box)?.focus(); };
+    const w = writer({ label: 'Edit your comment', send: 'Save', value: c.text, onCancel: close, onSend(text) { if (text !== c.text) { c.text = text; c.edited = true; } close(); changed(t, 'edit'); $(`[data-item="${id}"] .cm__more`)?.focus(); } });
+    p.hidden = true; p.after(w); w.input.focus({ preventScroll: true }); w.input.setSelectionRange(9e3, 9e3);
+  }
+  if (act === 'delete') {
+    const i = THREADS.indexOf(t), alone = t.items.length === 1; if (alone) THREADS.splice(i, 1); else if (t.items[0] === c) c.gone = true; else c.hide = true;
+    changed(t, 'delete'); ui.toast('Comment deleted', { action: 'Undo', ms: 10000, onAction() { if (alone) THREADS.splice(i, 0, t); c.gone = c.hide = false; changed(t, 'undo'); } });
+  }
+});
+const itemsHtml = (t) => {
+  const l = t.items.filter((c) => !c.hide), cut = l.length > 5 && !t.all;
+  return cut ? `${itemHtml(l[0])}<button class="linky fold" type="button" data-all>Show ${l.length - 3} more replies</button>${l.slice(-2).map((c) => itemHtml(c)).join('')}` : l.map((c) => itemHtml(c)).join('');
+};
+/* The text of the sale page. Comments remember their words by paragraph, start and end. */
+const DOC = [
+  { id: 'h', tag: 'h1', text: 'New year sale' },
+  { id: 'intro', tag: 'p', text: 'Start the year with a table that fits everyone. From Friday 1 January to Monday 18 January, our tables, chairs and shelves are up to 30% off.' },
+  { id: 'h-price', tag: 'h2', text: 'Prices and stock' },
+  { id: 'price', tag: 'p', text: 'You see the sale price on every product, no code needed. When something sells out you can still order it at that price, and we deliver it with the next batch, usually in 6 to 8 weeks.' },
+  { id: 'h-delivery', tag: 'h2', text: 'Delivery' },
+  { id: 'delivery', tag: 'p', text: 'Delivery is free for orders over $500. Small items leave our warehouse on the next working day. For furniture, our driver calls you to agree on a day.' },
+  { id: 'h-returns', tag: 'h2', text: 'Returns' },
+  { id: 'returns', tag: 'p', text: 'Sale items can go back within 30 days, like everything else we sell. We collect furniture from your door for $65.' },
+  { id: 'h-help', tag: 'h2', text: 'Questions' },
+  { id: 'help', tag: 'p', text: 'Call us from Monday to Friday between the hours of 9 am and 5 pm, or write to hello@fairlane.example.' },
+];
+
+const small = matchMedia('(max-width: 1040px)'), doc = document.getElementById('doc'), margin = document.getElementById('margin'), pick = document.getElementById('pick'), sheet = document.getElementById('sheet');
+const on = (block, words) => { const start = DOC.find((b) => b.id === block).text.indexOf(words); return [{ block, start, end: start + words.length }]; };
+THREADS = [
+  { id: 't1', on: on('intro', 'Monday 18 January'), items: [{ id: 'a1', by: 'priya', at: at(23, 10, 5), text: 'It ends on Sunday the 17th.' }, { id: 'a2', by: 'lena', at: at(23, 11, 40), text: 'Will change it.' }] },
+  { id: 't2', on: on('delivery', 'free for orders over $500'), items: [{ id: 'b1', by: 'malik', at: at(28, 9, 12), text: '@Imogen Kerr we cannot deliver free to Tasmania. Can we say “on the mainland”?' }, { id: 'b2', by: 'priya', at: at(28, 9, 40), text: 'Two Hobart customers have already asked me about it.' }] },
+  { id: 't3', on: on('returns', 'for $65'), items: [{ id: 'c1', by: 'yuki', at: at(28, 13, 26), text: 'It has been $80 since October.' }] },
+  { id: 't4', on: on('price', 'usually in 6 to 8 weeks'), done: { by: 'malik' }, items: [{ id: 'd1', by: 'me', at: at(22, 15, 3), text: 'Is this still right for the oak tables?' }, { id: 'd2', by: 'malik', at: at(22, 16, 20), text: 'Yes, the next batch comes on 8 February.' }] },
+];
+if (ui.state === 'none') THREADS = [];
+if (ui.state === 'words-gone') { DOC.find((b) => b.id === 'returns').text = 'Sale items can go back within 30 days, like everything else we sell. We collect furniture from your door.'; const t = THREADS[2]; t.was = 'for $65'; t.on = [{ block: 'returns', start: 0, end: 0 }]; }
+if (ui.state === 'crowded') [['intro', 'fits everyone', 'dele', 'Do we have one for ten people?'], ['intro', 'tables, chairs and shelves', 'malik', 'The lamps are not in the sale, right?'], ['intro', 'up to 30% off', 'yuki', 'The oak table is only 25% off. “Up to” covers that.'], ['price', 'no code needed', 'priya', 'Good, people always ask.'], ['price', 'next batch', 'malik', 'Batch or delivery? Customers may not know what a batch is.'], ['price', 'You see the sale price', 'lena', 'Shorter: “Sale prices show on every product”.']].forEach(([b, w, by, text], i) => THREADS.push({ id: `x${i}`, on: on(b, w), items: [{ id: `x${i}a`, by, at: at(28, 10, 5 + i * 7), text }] }));
+let sel = null, draft = null, showDone = ui.state === 'resolved', picked = null; const cards = new Map(), boxes = new Map();
+const pos = (t) => DOC.findIndex((b) => b.id === t.on[0].block) * 1e4 + t.on[0].start, visible = () => [...THREADS.filter((t) => !t.done || showDone || t === sel), ...(draft ? [draft] : [])].sort((a, b) => pos(a) - pos(b)), head = (t) => t.items.find((c) => !c.hide);
+const quote = (t) => t.was ?? t.on.map((a) => DOC.find((b) => b.id === a.block).text.slice(a.start, a.end)).join(' ');
+
+/* Paragraphs, with the marked words cut into pieces where two comments overlap. Only paragraphs that changed are drawn. */
+const drawn = {};
+function text() {
+  const l = visible();
+  for (const b of DOC) {
+    const marks = l.flatMap((t) => t.on.filter((a) => a.block === b.id && a.end > a.start).map((a) => ({ ...a, t }))), cuts = [...new Set([0, b.text.length, ...marks.flatMap((m) => [m.start, m.end])])].sort((x, y) => x - y), seen = new Set();
+    const inner = cuts.slice(1).map((end, i) => { const start = cuts[i], ms = marks.filter((m) => m.start <= start && m.end >= end), part = esc(b.text.slice(start, end)); if (!ms.length) return part; const m = ms.find((x) => x.t === sel || x.t === draft) ?? ms.reduce((p, q) => (q.end - q.start < p.end - p.start ? q : p)), fresh = !seen.has(m.t); seen.add(m.t); return `<mark class="hl ${m.t === sel || m.t === draft ? 'is-on' : ''} ${m.t.done ? 'is-done' : ''}" data-t="${m.t.id}" ${fresh && m.t !== draft ? `tabindex="0" role="button" aria-label="${esc(quote(m.t))}: comment by ${esc(full(head(m.t).by))}"` : ''}>${part}</mark>`; }).join('');
+    const n = THREADS.filter((t) => !t.done && t.on.some((a) => a.block === b.id)).length, html = `<${b.tag}>${inner}</${b.tag}><button class="blk__add ${n ? 'has' : ''}" type="button" data-add="${b.id}" aria-label="${n ? `${many(n, 'comment')} on this paragraph` : 'Comment on this paragraph'}">${icon('chat', 'sm')}<span>${n || ''}</span></button>`;
+    if (drawn[b.id] === html) continue; drawn[b.id] = html; let node = $(`.blk[data-b="${b.id}"]`, doc); if (!node) { node = el(`<div class="blk" data-b="${b.id}"></div>`); doc.append(node); } const had = node.contains(document.activeElement) && document.activeElement.dataset.t; node.innerHTML = html; if (had) $(`.hl[data-t="${had}"][tabindex]`, node)?.focus({ preventScroll: true });
+  }
+}
+function card(t) {
+  let c = cards.get(t.id); if (!c) { c = el(`<section class="card" data-t="${t.id}"></section>`); cards.set(t.id, c); }
+  const open = t === sel || t === draft, gone = t.was ? `<p class="gone">These words are no longer in the text: <s>${esc(t.was)}</s></p>` : ''; c.classList.toggle('is-on', open); c.setAttribute('aria-label', t === draft ? 'New comment' : `Comment by ${full(head(t).by)}`);
+  if (!open) { const h = head(t), n = t.items.filter((x) => !x.hide).length - 1; c.innerHTML = `<button class="card__min" type="button" aria-expanded="false">${gone.replace(/p>/g, 'span>').replace('<p', '<span')}${face(h.by)}<span><b>${esc(full(h.by))}</b> <time>${when(h.at)}</time></span><span><span class="card__txt">${h.gone ? '<i>Comment deleted</i>' : rich(h.text)}</span>${t.done ? `<small>Resolved by ${t.done.by === 'me' ? 'you' : esc(first(t.done.by))}</small>` : n ? `<small>${many(n, 'reply', 'replies')}</small>` : ''}</span></button>`; return c; }
+  if (t === draft) { if (!c.firstChild) c.append(el(`<div class="card__top"><small>“${esc(quote(t))}”</small></div>`), box(t)); return c; }
+  if (!$('.card__body', c)) { c.replaceChildren(el(`<div class="card__top"><small>“${esc(quote(t))}”</small>${['-1,chevron-up,Comment before', '1,chevron-down,Next comment'].map((x) => { const [d, i, l] = x.split(','); return `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm is-small" type="button" data-go="${d}" aria-label="${l}">${icon(i)}</button>`; }).join('')}<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-done></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm is-small" type="button" data-shut aria-label="Close">${icon('x')}</button></div>`), ...(gone ? [el(gone)] : []), el('<div class="card__body"></div>'), box(t)); }
+  $('[data-done]', c).textContent = t.done ? 'Reopen' : 'Resolve'; $('.card__body', c).innerHTML = itemsHtml(t); return c;
+}
+function box(t) {
+  if (t === draft) return writer({ label: 'New comment', placeholder: 'What about these words?', draft: 'new', onCancel: () => { DRAFTS.delete('new'); drop(); draw(); }, onSend(text) { const n = { id: newId(), on: draft.on, items: [{ id: newId(), by: 'me', at: now(), text }] }; THREADS.push(n); drop(); draw(); if (!small.matches) light(cards.get(n.id)); $(`.hl[data-t="${n.id}"]`)?.focus({ preventScroll: true }); ui.say('Comment added'); } });
+  const w = writer({ label: `Reply to ${full(head(t).by)}`, placeholder: 'Reply', send: 'Reply', idle: true, draft: t.id, onSend(text) { const c = { id: newId(), by: 'me', at: now(), text }; t.items.push(c); draw(); const n = $(`[data-item="${c.id}"]`); n?.scrollIntoView({ block: 'nearest' }); light(n); w.input.focus({ preventScroll: true }); ui.say('Reply added'); } }); if (w.input.value) w.classList.remove('is-idle'); return w;
+}
+const drop = () => { if (draft) { cards.get(draft.id)?.remove(); cards.delete(draft.id); draft = null; } };
+/* Cards stand level with their words. The open one always does; the others make room above and below it. */
+function place() {
+  if (small.matches) return; const l = visible(), top = margin.getBoundingClientRect().top, hs = l.map((t) => cards.get(t.id).offsetHeight), want = l.map((t) => { const m = $(`.hl[data-t="${t.id}"]`, doc) ?? $(`.blk[data-b="${t.on[0].block}"]`, doc); return m.getBoundingClientRect().top - top - 8; }), y = [], i = Math.max(0, l.findIndex((t) => t === sel || t === draft));
+  if (l.length) { y[i] = Math.max(0, want[i]); for (let j = i + 1; j < l.length; j++) y[j] = Math.max(want[j], y[j - 1] + hs[j - 1] + 10); for (let j = i - 1; j >= 0; j--) y[j] = Math.min(want[j], y[j + 1] - hs[j] - 10); if (y[0] < -64) { const by = -64 - y[0]; for (let j = 0; j <= i; j++) y[j] += by; for (let j = i + 1; j < l.length; j++) y[j] = Math.max(y[j], y[j - 1] + hs[j - 1] + 10); } l.forEach((t, j) => { cards.get(t.id).style.top = `${y[j]}px`; }); }
+  margin.style.minHeight = l.length ? `${y.at(-1) + hs.at(-1) + 20}px` : '';
+}
+function draw() {
+  text(); const l = visible(), n = THREADS.filter((t) => !t.done).length, d = THREADS.length - n; document.getElementById('count').textContent = `${many(n, 'open comment')}`;
+  const b = document.getElementById('resolved'); b.hidden = !d; b.textContent = showDone ? 'Hide resolved' : `Show ${d} resolved`;
+  const nodes = l.map(card); $$('.card', margin).forEach((c) => nodes.includes(c) || c.remove()); $('.none', margin)?.remove(); nodes.forEach((c, i) => { if (margin.children[i] !== c) margin.insertBefore(c, margin.children[i] ?? null); }); if (!l.length) margin.append(el(`<p class="none">${THREADS.length ? 'Every comment is resolved.' : small.matches ? 'No comments yet. Press the speech bubble beside a paragraph, or select some words.' : 'No comments yet. Select some words in the text and press Comment.'}</p>`)); place();
+}
+function open(t, focus = true) { if (sel === t) return; if (draft && !DRAFTS.get('new')?.trim()) drop(); else if (draft) drop(); sel = t; draw(); const m = $(`.hl[data-t="${t.id}"]`, doc) ?? $(`.blk[data-b="${t.on[0].block}"]`, doc); if (small.matches) { const r = m.getBoundingClientRect(); scrollBy({ top: r.top - innerHeight * .16 }); } if (focus) { const c = cards.get(t.id); c.tabIndex = -1; c.focus({ preventScroll: !small.matches }); } }
+function shut(back = true) { const t = sel; sel = null; drop(); if (t?.items.every((c) => c.hide)) THREADS.splice(THREADS.indexOf(t), 1); draw(); if (back && t) $(`.hl[data-t="${t.id}"]`, doc)?.focus({ preventScroll: true }); }
+function start(anchors) { sel = null; drop(); draft = { id: newId(), on: anchors, items: [] }; pick.hidden = true; getSelection().removeAllRanges(); draw(); const c = cards.get(draft.id); if (small.matches) scrollBy({ top: $(`.hl[data-t="${draft.id}"]`, doc).getBoundingClientRect().top - innerHeight * .16 }); $('textarea', c).focus({ preventScroll: true }); }
+function changed(t) { if (sel === t && !THREADS.includes(t)) sel = null; draw(); }
+
+/* Selecting words shows one button, at the end of the selection. On a phone it stands at the bottom, clear of the system's own menu. */
+function anchors() {
+  const s = getSelection(); if (!s.rangeCount || s.isCollapsed) return null; const r = s.getRangeAt(0), out = [];
+  for (const b of $$('.blk', doc)) { const n = b.firstElementChild; if (!r.intersectsNode(n)) continue; const len = (node, off) => { const x = document.createRange(); x.selectNodeContents(n); x.setEnd(node, off); return x.toString().length; }, all = n.textContent; let a = n.contains(r.startContainer) ? len(r.startContainer, r.startOffset) : 0, z = n.contains(r.endContainer) ? len(r.endContainer, r.endOffset) : all.length; while (a < z && /\s/.test(all[a])) a++; while (z > a && /\s/.test(all[z - 1])) z--; if (z > a) out.push({ block: b.dataset.b, start: a, end: z }); }
+  return out.length ? { out, r } : null;
+}
+let wait; document.addEventListener('selectionchange', () => { clearTimeout(wait); wait = setTimeout(offer, 120); });
+let down = false; addEventListener('pointerdown', (e) => { down = !e.target.closest?.('#pick'); }); addEventListener('pointerup', () => { down = false; setTimeout(offer, 10); });
+function offer() { if (down && !small.matches) return; const a = anchors(); picked = a?.out ?? null; pick.hidden = !a; if (!a || small.matches) return; const q = [...a.r.getClientRects()].at(-1), s = sheet.getBoundingClientRect(); pick.style.left = `${Math.min(q.right - s.left - 20, s.width - 130)}px`; pick.style.top = `${q.bottom - s.top + 6}px`; }
+pick.addEventListener('pointerdown', (e) => e.preventDefault()); pick.addEventListener('click', () => picked && start(picked));
+doc.addEventListener('click', (e) => { if (!getSelection().isCollapsed) return; const m = e.target.closest('.hl'), b = e.target.closest('[data-add]'); if (m) { const t = THREADS.find((x) => x.id === m.dataset.t); if (t) open(t, false); } else if (b) { const t = small.matches && THREADS.find((x) => !x.done && x.on.some((a) => a.block === b.dataset.add)); t ? open(t) : start([{ block: b.dataset.add, start: 0, end: DOC.find((d) => d.id === b.dataset.add).text.length }]); } else if (sel) shut(false); });
+doc.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.hl')) { e.preventDefault(); open(THREADS.find((x) => x.id === e.target.dataset.t)); } });
+margin.addEventListener('click', (e) => {
+  const c = e.target.closest('.card'), t = THREADS.find((x) => x.id === c?.dataset.t); if (!t) return; if (e.target.closest('.card__min')) return open(t);
+  if (e.target.closest('[data-shut]')) shut(); if (e.target.closest('[data-all]')) { t.all = true; draw(); } const go = e.target.closest('[data-go]')?.dataset.go; if (go) { const l = visible(), n = l[(l.indexOf(t) + +go + l.length) % l.length]; open(n); $(`[data-go="${go}"]`, cards.get(n.id))?.focus({ preventScroll: true }); }
+  if (e.target.closest('[data-done]')) { const l = visible(), next = l[l.indexOf(t) + 1] ?? l[l.indexOf(t) - 1]; t.done = t.done ? null : { by: 'me' }; sel = null; draw(); ($(`.hl[data-t="${next?.id}"]`, doc) ?? document.getElementById('resolved')).focus({ preventScroll: true }); ui.toast(t.done ? 'Comment resolved' : 'Comment is open again', { action: 'Undo', onAction() { t.done = t.done ? null : { by: 'me' }; draw(); } }); }
+});
+document.getElementById('resolved').addEventListener('click', () => { showDone = !showDone; if (!showDone && sel?.done) sel = null; draw(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented && sel && !$('.ui-menu:popover-open')) shut(); });
+new ResizeObserver(place).observe(doc); new ResizeObserver(place).observe(margin); margin.addEventListener('input', place); small.addEventListener('change', () => { $$('.card', margin).forEach((c) => { c.style.top = ''; }); draw(); });
+draw(); const START = { default: 't2', 'words-gone': 't3', resolved: 't4', crowded: 'x2' }[ui.state]; if (START && !(small.matches && ui.state === 'default')) open(THREADS.find((t) => t.id === START), false);
+if (ui.state === 'writing') start(on('price', 'next batch')); setTimeout(() => margin.classList.remove('is-still'), 200);
+</script>
+</body>
+</html>

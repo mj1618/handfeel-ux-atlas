@@ -4,12 +4,12 @@
 Every entry in one table, with filters at the side to make it short.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who compare on price, place and date, and entries that all have those facts.
 - Avoid when: Entries share no facts, or half of the facts are missing or out of date.
-- Gains: From 1,800 to 15 in a few presses; Facts line up in columns, so differences show; Counts beside each filter say what it will do; A filtered list has an address and can be sent to somebody
-- Costs: The first screen is 1,800 of everything, and says little; Every entry needs complete, current facts; Dry: it gives no ideas and no opinion; On a phone the filters hide in a sheet and the columns are gone
+- Gains: The only layout that combines limits: from 1,800 to 9 with four filters; Facts line up in columns, so differences show; Counts beside each filter say what it will do; A filtered list has an address and can be sent to somebody
+- Costs: People have to know which trade they need: a stain on the ceiling is not in the filters; Every entry needs complete, current facts; Dry: it gives no ideas and no opinion; On a phone everything takes two more presses: the filters hide in a sheet and the columns are gone
 - Seen in: Clutch
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/filterable-directory-list.html (add `?state=filtered`, `?state=no-match`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/filterable-directory-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/filterable-directory-list-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Header, title and line as on every layout
-2. Filters, 248 px at the left: trade, job (once a trade is chosen), distance, free to come, call-out price, and three check boxes. Every choice has its count at the right
+2. Filters, 248 px at the left: trade, job (switched off and saying "Pick a trade first" until there is a trade), distance, free to come, call-out price, and three check boxes. Every choice has its count at the right
 3. Above the table: how many fit, and the order in words
 4. One chip for each filter in use, each removed with a press, and "Clear all" from two on
 5. Table: business with initials and one line, distance and town, next free day, call-out price, stars and number of reviews
@@ -25,7 +25,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Flow
 
-1. Choose a trade. The job filter appears, and all counts change.
+1. Choose a trade. The job filter can be used now, and all counts change. Nothing moves.
 2. Choose distance, day and price. The table changes at each press.
 3. Press a column head to put the lowest, nearest or best on top.
 4. Open two or three entries. Back brings the same filters and the same row.
@@ -39,16 +39,16 @@ Rebuild it with the product's own components. Not tested yet.
 - Any change goes back to page 1
 - Order: nearest first. Column heads choose distance, next free, call-out (lowest first) or reviews (best first, weighed by their number). Name is not sortable: that is the A to Z
 - At most one paid place on page 1. It has to fit the filters like any other, and says "Paid place"
-- Filters live in the address, separate from the header search
-- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. Enter without choosing opens the full results
+- Filters live in the address. A trade chosen in the header search opens this same table with that trade as the filter
+- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. It knows everyday words as well: "tap" offers Plumbers, "ceiling" offers Plumbers, Painters and Roofers, "flue" offers Chimney sweeps. Enter without choosing opens the full results. If nobody has that name, the page offers the trades that do such work
 - The town at the top right changes every distance on the page without a reload and without moving the page
 - An entry not checked for more than a year says "Not checked since Mar 2022" in the list, and as a notice on its page
 - Back returns to the same scroll position, with the focus on the entry that was opened. The address holds page, filters, order and how many are shown
-- A business opens on its own page, the same in every layout: name, trade and town, the one line, what they do, two reviews, three others nearby. At the side: Call with the number as the one filled button, Copy the number, next free day, call-out price, stars, distance, licence check
+- A business opens on its own page, the same in every layout: name, trade and town, the one line, what they do, two reviews, three others nearby, with those booked up for over a month last. At the side: Call with the number as the one filled button, Copy the number, next free day, call-out price, stars, distance, licence check
 
 ## States
 
-- Nobody fits: "Nobody fits all 4 filters", then each filter that helps when taken off, with how many that gives, best first, and "Clear all filters"
+- Nobody fits: "Nobody fits all 4 filters", then each filter that helps when taken off, with how many that gives, best first and the trade last, and "Clear all filters"
 - One entry: the table with one row, no page buttons
 - No reviews: "None yet", never 0 stars
 - Booked up for over a month: "Full until 26 Feb" instead of a date far away
@@ -93,3 +93,12 @@ A bar with "Filters 4" and the order stays on top while scrolling. Filters open 
 - [Results with filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
 - [Product list with specs](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
+
+## Tested by agents, not by people
+
+- Feel: Dry at first, 1,800 of everything. After three choices it was the only layout where I was sure I had not missed a better one.
+- Reached 10 of 10 goals, 5.6 presses on average, ease 5.5 of 7
+- Easy: Limits combine, and each count says what a press will leave; Facts line up in columns; Each filter comes off with one press, and Back keeps them all
+- Hard: You have to know the trade before the filters are any use; On a phone it needs the most presses, and columns become blocks
+- Still open: The loading rows described in the behaviour are not in the demo; A trade with nobody in it is not in the trade filter
+- Verdict: ship

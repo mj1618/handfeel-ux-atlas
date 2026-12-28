@@ -4,7 +4,7 @@
 A table where the AI fills a whole column, one answer for each row.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The same small task for dozens to thousands of items: products, tickets, reviews, addresses
 - Avoid when: Each item needs a talk of its own, or there are fewer than about ten
@@ -92,3 +92,11 @@ One column at a time with a switch, each row a small block, source above and ans
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - [Chat with a history sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md): One conversation fills the page. All earlier ones are in a list at the side.
+
+## Tested by agents, not by people
+
+- Feel: A slower start, then 120 answers at once. The trial on three rows caught a question the rows cannot answer.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6.4 of 7
+- Easy: The doubtful cells say why: the number changed, 1.7 became 1.5; Stop kept what was filled, and Go on carried on at the next row; The first trial shows whether the question works before 117 rows are spent
+- Hard: Nothing for a single question; With a fourth column and the pane open the cells get narrow, and the table scrolls sideways
+- Verdict: ship-with-caveats

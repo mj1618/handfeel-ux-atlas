@@ -33,6 +33,7 @@ td .ui-link { display: inline-block; padding: 4px 0; margin: -4px 0; } .owe td .
 @media (max-width: 704px) { .cur { font-weight: var(--fw-regular); } .bw { display: inline; } td.phone.phone { display: block; } }
 .paper { padding: var(--sp-6); display: grid; gap: var(--sp-5); } .paper h2 { font-size: var(--fs-20); line-height: 28px; } .paper header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3); } .paper b { font-weight: var(--fw-medium); } .paper p > b:not(:first-child) { display: block; }
 .gets { color: var(--accent); }
+.owe:has(> #open[hidden]) .panel .f > .ui-btn { justify-self: start; }
 @media (max-width: 860px) { .owe { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .panel { position: static; } .panel > * { padding: var(--sp-4); } }
 @media (max-width: 640px) { .tax .ui-toolbar h2 { flex: 1 0 100%; } .tax .ui-toolbar .ui-select { flex: 1; } .tax .ui-toolbar__end { flex: 1; } .tax .ui-toolbar__end .ui-btn { flex: 1; } td .ui-link { display: inline-block; padding: 12px 0; margin: -12px 0; } }
 </style>
@@ -57,8 +58,8 @@ const day = (d) => `${d.getDate()} ${M[d.getMonth()]}${Math.abs(d - today) > 180
 const money = (n) => ui.money(n), count = (n, one, many) => `${n} ${n === 1 ? one : many || `${one}s`}`;
 const icon = (n, s = '') => ui.icon(n, s);
 // One job at a time: the button turns, then the answer comes.
-function busy(b, then) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, 800); }
-document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); if (a.dataset.to) ui.toast(`This opens ${a.dataset.to}`); } });
+function busy(b, then) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); const box = $('#owe'); box.inert = true; setTimeout(() => { box.inert = false; b.removeAttribute('aria-busy'); then(); }, 800); }
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); if (a.dataset.to) ui.toast(`This opens ${a.dataset.to}`, { kind: 'info' }); } });
 // One list of everything that ever changed the balance. Open invoices and the running balance both come from it.
 const LINES = [
   ['2026-09-09', 'INV-1009', 'Pro plan, September', 48], ['2026-09-28', 'Payment', 'Bank transfer, INV-1009', -48],
@@ -73,7 +74,7 @@ const balance = () => round(open().reduce((s, l) => s + l.left, 0) - credit);
 const chosen = () => open().filter((l) => sel.has(l.no)), gross = () => round(chosen().reduce((s, l) => s + l.left, 0)), off = () => (useCredit ? Math.min(credit, gross()) : 0), full = () => round(gross() - off());
 // A smaller sum goes to the oldest invoice first.
 function spread(sum) { const got = {}; for (const l of chosen()) { const x = Math.min(l.left, round(sum)); got[l.no] = x; sum -= x; } return got; }
-const typed = () => (own === null ? full() : parseFloat(String(own).replace(/[$,\s]/g, '')) || 0);
+const typed = () => { if (own === null) return full(); const s = String(own).replace(/[$,\s]/g, ''); return /^\d*\.?\d*$/.test(s) ? round(+s || 0) : 0; };
 function head() {
   const b = balance(), l = open().filter((x) => late(x) > 0);
   $('#t').textContent = b > 0 ? `You owe ${money(b)}` : b < 0 ? `You have ${money(-b)} in credit` : 'Nothing to pay';
@@ -133,6 +134,7 @@ document.addEventListener('change', (e) => {
   const key = t.id ? `#${t.id}` : `[data-no="${t.dataset.no}"]`; if (t.id === 'all' || t.dataset.no) { done = null; own = null; err = ''; } rows(); panel(); $(key)?.focus(); ui.say(`To pay ${money(full())}`);
 });
 document.addEventListener('input', (e) => { if (e.target.id !== 'own') return; own = e.target.value; rows(); check(); if (way !== 'bank') $('#pay-t').textContent = `Pay ${money(typed())}`; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'own') { e.preventDefault(); $('[data-act=pay]').click(); } });
 document.addEventListener('click', (e) => { const v = e.target.closest('[data-inv]'); if (v) return invoice(v.dataset.inv, v); const b = e.target.closest('[data-act]'); if (!b) return;
   ({ part() { own = full().toFixed(2); rows(); panel(); $('#own').focus(); $('#own').select(); }, pay() { pay(b); }, more() { done = null; sel = new Set(open().map((l) => l.no)); rows(); panel(); $('#panel').focus(); }, receipt() { ui.toast('Receipt downloaded', { kind: 'good' }); }, get() { ui.toast('Statement downloaded as PDF', { kind: 'good' }); } })[b.dataset.act]?.(); });
 document.addEventListener('ui:state', () => {

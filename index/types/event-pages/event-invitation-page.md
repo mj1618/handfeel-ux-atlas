@@ -4,7 +4,7 @@
 Somebody invites you by name; answer Yes, Maybe or No with one press.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Free events for people you know: members, customers, staff, partners, friends
 - Avoid when: People pay, choose between tickets, or find the page through search
@@ -34,14 +34,14 @@ Rebuild it with the product's own components. Not tested yet.
 2. One press answers. The button gets a tick, and what follows opens right below
 3. Yes: “You are coming”, the ticket is in the mail, bring somebody, food or access needs, calendar, show ticket
 4. Maybe: no place is held, how many are left today, and when they are asked again
-5. No: thanks, and the free stream as a second way
+5. No: thanks, and the free stream as a second way. After a yes it adds “Your ticket is cancelled and your place is free again.”
 6. Another press changes the answer, up to the last day
 7. Full: the first button is “Join the wait list”, the second “I cannot come”; after joining, the place in the line
 
 ## Behaviour
 
 - The answer is saved with the press. There is no Send button
-- The buttons stay where they are and keep all answers visible
+- The buttons stay where they are and keep all answers visible. After joining the wait list the first one reads “On the wait list”
 - Never answer from the link in the mail alone: mail scanners open links. The mail’s button opens the page with that answer ready to press
 - A guest brought along counts as a place; the name can follow later
 - Fields save when the person leaves them, and the line under the field says “Saved”
@@ -98,3 +98,11 @@ The sheet fills the screen. Picture, host, title, when, where and the three answ
 - [Webinar registration page](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/webinar-registration-page.md): Sign up with name and email; the same page later plays the stream and the recording.
 - [Event details with ticket box](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md): Read about the event on the left; date, price and button stay in a box on the right.
 - [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
+
+## Tested by agents, not by people
+
+- Feel: A question from a person, answered with one press. Changing your mind is as easy.
+- Reached 10 of 10 goals, 1 presses on average, ease 6.6 of 7
+- Easy: Yes is one press, and the ticket is there at once; Dropping out is the button beside it; Bringing somebody is one tick and a name that saves itself
+- Hard: The programme is folded away near the end of the page; It only works for guests who pay nothing and need no choice
+- Verdict: ship

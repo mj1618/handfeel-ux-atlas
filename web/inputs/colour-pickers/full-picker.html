@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour field with hex input and picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 960px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: 288px minmax(0, 1fr) minmax(0, 1fr); gap: 32px 40px; align-items: start; }
+  .grid .big { grid-row: span 3; }
+  .cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+
+  /* The field: swatch, code, eyedropper in one box */
+  .cf .ui-control { padding-left: 5px; }
+  .chip { flex: none; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 4px; background: var(--c, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 22%, transparent); cursor: pointer; position: relative; }
+  .chip::after { content: ""; position: absolute; inset: -5px -3px; } /* a larger target than it looks */
+  .chip:hover { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 22%, transparent), 0 0 0 2px var(--surface), 0 0 0 3px var(--line-field); }
+  .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .chip:disabled { cursor: not-allowed; }
+  .chip.is-empty { background: linear-gradient(to top right, transparent calc(50% - 1px), var(--bad) 0 calc(50% + 1px), transparent 0) var(--surface); }
+  .cf .ui-input { font-family: var(--font-mono); }
+  .cf .ui-control.ro { background: var(--bg); border-color: var(--line); }
+
+  /* The panel */
+  .panel { width: 288px; max-width: 100%; display: grid; gap: 14px; }
+  .panel--inline { margin-top: 8px; padding: 16px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+  .area { position: relative; height: 168px; border-radius: var(--r-md); cursor: crosshair; touch-action: none; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 18%, transparent); }
+  .area:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .area b { position: absolute; width: 20px; height: 20px; margin: -10px; border: 3px solid var(--knob); border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px var(--knob-line), inset 0 0 0 1px var(--knob-line); pointer-events: none; }
+  .hue::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: var(--hues); } .hue::-moz-range-track { height: 12px; border-radius: 6px; background: var(--hues); }
+  .hue::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -4px; } .hue::-moz-range-thumb { width: 20px; height: 20px; }
+  .was { display: grid; grid-template-columns: 1fr 1fr; }
+  .was button, .was span { display: block; min-height: 40px; padding: 10px 12px; border: 0; font: inherit; font-size: var(--fs-13); line-height: 20px; text-align: left; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 14%, transparent); }
+  .was button { border-radius: var(--r-md) 0 0 var(--r-md); cursor: pointer; } .was span { border-radius: 0 var(--r-md) var(--r-md) 0; }
+  .was button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .was button:not(:disabled):hover { text-decoration: underline; } .was button:disabled { cursor: default; }
+  .rec p { margin: 0 0 6px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  .rec div { display: flex; flex-wrap: wrap; gap: 8px; } .rec .chip { width: 24px; height: 24px; }
+  .panel__code { display: none; }
+
+  /* Only the colour, with the code moved into the panel */
+  .cf--small .ui-control { width: 36px; } .cf--small .ui-control > :not(.chip) { display: none; } .cf--small .panel__code { display: block; }
+
+  .form { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 48px; max-width: 760px; margin: 0 auto; align-items: start; }
+  .form form { display: grid; gap: 20px; } .form form > .ui-btn { justify-self: start; }
+  .doc { overflow: hidden; border-radius: var(--r-md); box-shadow: 0 0 0 1px var(--line); }
+  .doc header { display: flex; justify-content: space-between; gap: 12px; padding: 20px 24px; background: var(--c); color: var(--ink); font-weight: var(--fw-strong); }
+  .doc dl { margin: 0; padding: 16px 24px 20px; } .doc .ui-totals { width: auto; }
+  @media (max-width: 860px) { .grid { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); } }
+  @media (max-width: 640px) {
+    .stage { padding: 24px 16px; } .grid { gap: 28px; }
+    .panel { width: auto; } .area { height: 200px; } .hue::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -8px; }
+    .was button, .was span { min-height: 44px; padding-block: 12px; } .rec .chip { width: 40px; height: 40px; } .cf .chip { width: 32px; height: 32px; } .cf--small .ui-control { width: 44px; }
+    .ui-popover .panel__code { display: block; } /* the sheet covers the field, so it brings the code along */
+    .form { grid-template-columns: minmax(0, 1fr); gap: 28px; } .form form > .ui-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="grid" data-ui-when="default forms">
+  <section class="big"><h2 class="cap">Open</h2><div data-cf='{"id":"a","label":"Brand colour","value":"0B7A82","open":true}'></div></section>
+  <section><h2 class="cap">Closed: press the colour, or type</h2><div data-cf='{"id":"b","label":"Brand colour","value":"2563C9","hint":"Used on invoices and emails."}'></div></section>
+  <section><h2 class="cap">Empty and optional</h2><div data-cf='{"id":"c","label":"Accent colour","optional":true,"hint":"Leave empty to use the brand colour."}'></div></section>
+  <section><h2 class="cap">Code not understood</h2><div data-cf='{"id":"d","label":"Brand colour","value":"C2560C","text":"#C2560","hint":"Used on invoices and emails."}'></div></section>
+  <section><h2 class="cap">Disabled</h2><div data-cf='{"id":"e","label":"Brand colour","value":"66727A","off":true,"hint":"Switch on own branding first."}'></div></section>
+  <section><h2 class="cap">Read-only, can be copied</h2><div data-cf='{"id":"f","label":"Brand colour","value":"7A3FA8","ro":true,"hint":"Set by the owner of this account."}'></div></section>
+  <section><h2 class="cap">Colour only, for narrow places</h2><div data-cf='{"id":"h","label":"Header colour","value":"1F3A5F","small":true}'></div></section>
+</div>
+
+<div class="form" data-ui-when="in-a-form pasted-value" hidden>
+  <form id="form" novalidate>
+    <div data-cf='{"id":"g","label":"Brand colour","value":"0B7A82","hint":"Used on invoices and emails.","shows":true}'></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg">Save colour</button>
+  </form>
+  <section><h2 class="cap">On your invoice</h2>
+    <div class="ui-paper doc" id="doc" style="padding:0;max-width:none"><header><span>Bellbird Trading</span><span class="ui-num">INV-2046</span></header>
+      <dl class="ui-totals"><dt>Website design</dt><dd>1,800.00</dd><dt>Photo shoot, half a day</dt><dd>300.00</dd><dt>GST</dt><dd>210.00</dd><div class="ui-totals__sum"><dt>Total AUD</dt><dd>2,310.00</dd></div></dl></div></section>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+  const paint = (code) => '#' + code, LIGHT = 'FFFFFF', DARK = '000000';
+  const rgb = (c) => [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16)), hex = (a) => a.map((n) => Math.round(n).toString(16).padStart(2, '0')).join('').toUpperCase();
+  const light = (c) => { const [r, g, b] = rgb(c).map((x) => { x /= 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  const inkOn = (c) => ((1.05) / (light(c) + .05) >= 4.5 ? LIGHT : DARK);
+  const toCode = ({ h, s, v }) => hex([5, 3, 1].map((n) => { const k = (n + h / 60) % 6; return 255 * v * (1 - s * Math.max(0, Math.min(k, 4 - k, 1))); }));
+  const toHsv = (code, hsv) => { const [r, g, b] = rgb(code).map((x) => x / 255), v = Math.max(r, g, b), d = v - Math.min(r, g, b); if (d) hsv.h = Math.round(60 * (v === r ? ((g - b) / d + 6) % 6 : v === g ? (b - r) / d + 2 : (r - g) / d + 4)) % 360; hsv.s = v ? d / v : 0; hsv.v = v; };
+  document.documentElement.style.setProperty('--hues', `linear-gradient(to right, ${[0, 60, 120, 180, 240, 300, 359].map((h) => paint(toCode({ h, s: 1, v: 1 }))).join(', ')})`);
+  document.documentElement.style.setProperty('--knob', paint(LIGHT)); document.documentElement.style.setProperty('--knob-line', paint(DARK));
+
+  /* Understands what people paste: hex with or without #, 3 or 6 digits, rgb(), hsl(), three numbers, colour names */
+  const dab = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  function read(text) {
+    let t = text.trim().replace(/;$/, '').replace(/^[a-z-]+:\s*/i, ''); if (!t) return null;
+    if (/^[0-9a-f]{3}$|^[0-9a-f]{4}$|^[0-9a-f]{6}$|^[0-9a-f]{8}$/i.test(t)) t = '#' + t;
+    else if (/^\d{1,3}[\s,]+\d{1,3}[\s,]+\d{1,3}$/.test(t)) { const n = t.split(/[\s,]+/).map(Number); if (n.some((x) => x > 255)) return null; t = `rgb(${n})`; }
+    if (!CSS.supports('color', t) || /^(currentcolor|inherit|initial|unset|revert|revert-layer|transparent|var\(.*)$/i.test(t)) return null;
+    dab.clearRect(0, 0, 1, 1); dab.fillStyle = t; dab.fillRect(0, 0, 1, 1); const d = dab.getImageData(0, 0, 1, 1).data; if (!d[3]) return null;
+    const thin = d[3] < 255; dab.globalCompositeOperation = 'source-over';
+    return { code: hex([...d].slice(0, 3)), thin, other: !/^#?[0-9a-f]{3,8}$/i.test(text.trim()) };
+  }
+  const whole = (t) => /^#?[0-9a-f]{6}$/i.test(t.trim()) || /^(rgb|hsl)a?\([^)]*\)$/i.test(t.trim());
+
+  const recent = ['2563C9', 'C2560C', '2E7D42', '7A3FA8', '12181B'], fields = {};
+  const remember = (code) => { const i = recent.indexOf(code); if (i >= 0) recent.splice(i, 1); recent.unshift(code); recent.length = Math.min(recent.length, 6); Object.values(fields).forEach((f) => f.drawRecent()); };
+
+  function field(box) {
+    const o = JSON.parse(box.dataset.cf), id = `cf-${o.id}`, dropper = 'EyeDropper' in window && !o.off && !o.ro;
+    const panel = `<div class="panel${o.open ? ' panel--inline' : ''}">
+        <div class="area" role="slider" tabindex="0" aria-label="Strength and brightness" aria-valuemin="0" aria-valuemax="100"><b></b></div>
+        <input class="ui-range hue" type="range" min="0" max="359" aria-label="Hue">
+        <div class="ui-field panel__code"><label class="ui-label" for="${id}-2">Colour code</label><input class="ui-input ui-mono" id="${id}-2" autocomplete="off" spellcheck="false" autocapitalize="characters"></div>
+        <div class="was"><button type="button">Before</button><span>Now</span></div>
+        <div class="rec" role="group" aria-label="Recent colours"><p>Recent</p><div></div></div></div>`;
+    box.className = `ui-field cf${o.small ? ' cf--small' : ''}`;
+    box.innerHTML = `<label class="ui-label" for="${o.small ? `${id}-b` : id}"><span>${o.label}${o.optional ? ' <span class="ui-muted" style="font-weight:400">(optional)</span>' : ''}</span></label>
+      <div class="ui-control${o.ro ? ' ro' : ''}"><button type="button" class="chip"${o.small ? ` id="${id}-b"` : ''}${o.ro ? ' disabled' : ''}${o.off ? ' disabled' : ''}${o.open || o.off || o.ro ? '' : ` data-ui-popover="${id}-p"`} aria-label="Open the colour picker"></button><input class="ui-input" id="${id}" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="${o.optional ? 'None' : ''}" aria-describedby="${id}-m"${o.off ? ' disabled' : ''}${o.ro ? ' readonly' : ''}>${dropper ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-drop aria-label="Pick a colour from the screen" data-ui-tip="Pick from the screen"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m11.5 5.5 3 3M12.8 6.8l1.9-1.9a1.8 1.8 0 0 0-2.6-2.6l-1.9 1.9M10.8 5.2 4 12v2.5L3 17l2.5-1H8l6.8-6.8"/></svg></button>` : ''}${o.ro ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-copy="${paint(o.value)}" aria-label="Copy the colour code"><i data-ui-icon="copy sm"></i></button>` : ''}</div>
+      <p class="ui-help" id="${id}-m"></p>${o.open ? panel : o.off || o.ro ? '' : `<div class="ui-popover ui-popover--sheet" id="${id}-p" popover aria-label="Pick a colour">${panel}</div>`}`;
+    const $ = (s) => box.querySelector(s), input = $(`#${id}`), second = $(`#${id}-2`), chip = $('.chip'), msg = $(`#${id}-m`), area = $('.area'), hue = $('.hue'), live = !!area;
+    const f = fields[o.id] = { code: o.value ?? null, before: o.value ?? null, hsv: { h: 200, s: .7, v: .6 } };
+    const tell = (text, bad) => { msg.className = bad ? 'ui-error' : 'ui-help'; msg.innerHTML = bad ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : text; msg.hidden = !text; input.setAttribute('aria-invalid', !!bad); };
+    f.draw = () => {
+      chip.classList.toggle('is-empty', !f.code); if (f.code) chip.style.setProperty('--c', paint(f.code)); else chip.style.removeProperty('--c');
+      if (!o.ro && !o.off) chip.setAttribute('aria-label', f.code ? `${paint(f.code)}. Open the colour picker` : 'No colour. Open the colour picker');
+      if (live) {
+        const { h, s, v } = f.hsv, dot = $('.area b');
+        area.style.background = `linear-gradient(to top, ${paint('000000')}, transparent), linear-gradient(to right, ${paint(LIGHT)}, ${paint(toCode({ h, s: 1, v: 1 }))})`;
+        dot.style.left = `${s * 100}%`; dot.style.top = `${(1 - v) * 100}%`; dot.style.setProperty('--c', paint(f.code ?? toCode(f.hsv)));
+        area.setAttribute('aria-valuenow', Math.round(s * 100)); area.setAttribute('aria-valuetext', `Strength ${Math.round(s * 100)}%, brightness ${Math.round(v * 100)}%`); hue.value = h;
+        const [was, now] = $('.was').children, side = (el, c, word) => { el.style.background = c ? paint(c) : ''; el.style.color = c ? paint(inkOn(c)) : ''; el.textContent = c ? word : `${word}: none`; };
+        side(was, f.before, 'Before'); side(now, f.code, 'Now'); was.disabled = f.before === f.code; was.setAttribute('aria-label', f.before ? `Go back to ${paint(f.before)}` : 'Go back to no colour');
+      }
+      if (o.shows) { const d = document.getElementById('doc'); d.style.setProperty('--c', paint(f.code ?? '66727A')); d.style.setProperty('--ink', paint(inkOn(f.code ?? '66727A'))); }
+    };
+    f.drawRecent = () => { if (live) $('.rec div').innerHTML = recent.map((c) => `<button type="button" class="chip" style="--c:${paint(c)}" data-code="${c}" aria-label="${paint(c)}" title="${paint(c)}"></button>`).join(''); };
+    /* from: the box being typed in is left alone */
+    f.set = (code, from) => { f.code = code; if (code && from !== 'panel') toHsv(code, f.hsv); for (const el of [input, second]) if (el && el !== from) el.value = code ? paint(code) : ''; if (code || o.optional) tell(o.hint ?? ''); f.draw(); };
+    const BAD = 'Use 6 letters or numbers, such as #0B7A82.';
+    f.settle = (el) => {
+      const t = el.value.trim(); if (f.code && t === paint(f.code)) return; if (!t) { if (o.optional) return f.set(null); el.value = ''; return tell('Enter a colour, or press the square to pick one.', true); }
+      const r = read(t); if (!r) return tell(BAD, true);
+      f.set(r.code); if (r.other || r.thin) tell(r.thin ? 'Transparency was left out: this colour is always solid.' : `Read from ${ui.escape(t)}.`);
+    };
+    for (const el of [input, second]) if (el) {
+      el.addEventListener('input', () => { if (whole(el.value)) { const r = read(el.value); if (r) f.set(r.code, el); } });
+      el.addEventListener('change', () => f.settle(el));
+      el.addEventListener('focus', () => { f.last = f.code; el.select(); });
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && el === second) { e.preventDefault(); f.settle(el); } if (e.key === 'Escape' && el === input && el.value !== (f.last ? paint(f.last) : '')) { e.preventDefault(); f.set(f.last ?? null); } });
+    }
+    if (dropper) $('[data-drop]').onclick = async () => { try { const r = await new EyeDropper().open(), got = read(r.sRGBHex); if (got) { f.before = f.code; f.set(got.code); remember(got.code); } } catch { /* Escape leaves the colour as it was */ } };
+    if (live) {
+      const apply = () => { for (const k of ['s', 'v']) f.hsv[k] = Math.min(1, Math.max(0, f.hsv[k])); f.set(toCode(f.hsv), 'panel'); };
+      const at = (e) => { const r = area.getBoundingClientRect(); f.hsv.s = (e.clientX - r.left) / r.width; f.hsv.v = 1 - (e.clientY - r.top) / r.height; apply(); };
+      area.addEventListener('pointerdown', (e) => { area.setPointerCapture(e.pointerId); at(e); }); area.addEventListener('pointermove', (e) => { if (area.hasPointerCapture(e.pointerId)) at(e); });
+      area.addEventListener('keydown', (e) => { const by = (e.shiftKey ? 10 : 1) / 100, go = { ArrowRight: ['s', by], ArrowLeft: ['s', -by], ArrowUp: ['v', by], ArrowDown: ['v', -by] }[e.key]; if (go) { e.preventDefault(); f.hsv[go[0]] += go[1]; apply(); } });
+      hue.addEventListener('input', () => { f.hsv.h = +hue.value; apply(); });
+      $('.was button').onclick = () => { f.set(f.before); area.focus({ focusVisible: false }); };
+      $('.rec').addEventListener('click', (e) => { const b = e.target.closest('[data-code]'); if (b) f.set(b.dataset.code); });
+      const pop = $('[popover]');
+      if (pop) pop.addEventListener('toggle', (e) => { if (e.newState === 'open') { f.before = f.code; f.drawRecent(); f.draw(); } else if (f.code && f.code !== f.before) remember(f.code); });
+      f.drawRecent();
+    }
+    f.set(f.code); tell(o.hint ?? '');
+    if (o.text) { input.value = o.text; f.settle(input); }
+    if (o.open) { f.before = '2563C9'; f.draw(); chip.onclick = () => area.focus(); }
+    if (live && !o.open) box.addEventListener('ui:open', () => f.draw());
+  }
+  document.querySelectorAll('[data-cf]').forEach(field);
+
+  document.getElementById('form').onsubmit = (e) => {
+    e.preventDefault(); const f = fields.g, input = document.getElementById('cf-g'); f.settle(input);
+    if (input.getAttribute('aria-invalid') === 'true') return input.focus();
+    remember(f.code); ui.toast(`Brand colour saved: ${paint(f.code)}`, { kind: 'good' });
+  };
+  const start = () => { if (ui.state === 'pasted-value') { const i = document.getElementById('cf-g'); i.value = ['rgb(190', '52', '117)'].join(', '); fields.g.settle(i); } };
+  document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

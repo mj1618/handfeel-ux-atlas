@@ -86,6 +86,6 @@ New idea, not seen in a product yet. Questions to you stay on top of the chat un
 
 ## Often used with it
 
-[Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
+[Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=message-threads. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.json

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reactions and a quick poll</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every comments option ---- */
+  body { margin: 0; background: var(--surface); }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .grow { flex: 1; min-width: 0; }
+  .linky { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .linky:hover { text-decoration: underline; }
+  .cm { grid-template-columns: 28px minmax(0, 1fr); gap: 2px 10px; padding: 8px 0; border-radius: var(--r-md); } .cm > .ui-avatar { width: 28px; height: 28px; font-size: 11px; }
+  .cm .ui-comment__head { flex-wrap: wrap; gap: 0 8px; min-height: 28px; padding-right: 32px; align-items: center; position: relative; } .cm .ui-comment__head > b { overflow-wrap: anywhere; } .cm .ui-comment__head > time, .cm .ui-comment__head > small { font-size: var(--fs-13); color: var(--text-muted); }
+  .cm__more { position: absolute; right: -4px; top: 0; } .cm__more.ui-btn { --_h: 28px; color: var(--text-muted); }
+  .cm .ui-comment__body { margin: 0; line-height: 21px; overflow-wrap: anywhere; white-space: pre-line; text-wrap: pretty; } .cm .ui-mention { white-space: normal; }
+  .cm.is-gone .ui-comment__body { color: var(--text-muted); font-style: italic; } .cm.is-lit { animation: lit 1.8s var(--ease-out); } @keyframes lit { 0%, 60% { background: var(--wash-accent); } }
+  .cm > .wr { grid-column: 2; }
+  .cm__bad { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; grid-column: 2; font-size: var(--fs-13); color: var(--bad); } .cm__bad > span { display: inline-flex; align-items: center; gap: 6px; font-weight: var(--fw-medium); }
+  .fold { margin-left: 38px; }
+  /* the box to write in: grows, names people, says who cannot see it */
+  .wr { min-width: 0; } .wr__box { border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); } .wr__box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .wr textarea { display: block; box-sizing: border-box; width: 100%; min-height: 40px; max-height: 200px; padding: 9px 12px; border: 0; outline: 0; background: none; resize: none; color: var(--text); font: inherit; line-height: 21px; field-sizing: content; } .wr textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .wr__warn { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin: 6px 0 0; font-size: var(--fs-13); } .wr__warn > span { display: inline-flex; align-items: center; gap: 6px; } .wr__warn .ui-icon { color: var(--warn); } .wr__warn[hidden] { display: none; }
+  .wr__foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; } .wr__foot > small { margin-right: auto; color: var(--text-muted); font-size: var(--fs-12); } .wr.is-idle .wr__foot { display: none; }
+  .who { width: 288px; max-width: calc(100vw - 16px); max-height: 264px; }
+  @media (pointer: coarse), (max-width: 640px) { .linky { min-height: 44px; } .wr textarea { font-size: 16px; min-height: 44px; } .wr__foot > small { display: none; } .cm__more.ui-btn { --_h: 44px; top: -8px; right: -12px; } .cm .ui-comment__head { padding-right: 36px; } }
+  @media (prefers-reduced-motion: reduce) { .cm.is-lit { animation: none; background: var(--wash-accent); } }
+  /* ---- this option ---- */
+  .page { max-width: 640px; margin: 0 auto; padding: 24px var(--sp-6) 32px; } .post { padding: 12px 0; border-bottom: 1px solid var(--line); } .post:last-of-type { border-bottom: 0; }
+  .signs { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+  .sign { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 32px; height: 30px; padding: 0 10px; border: 1px solid var(--line-press); border-radius: 15px; background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-touch-callout: none; } .sign:hover { background: var(--wash-1); } .sign[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .sign--add { padding: 0; border-color: transparent; color: var(--text-muted); gap: 1px; } .sign--add:hover, .sign--add[aria-expanded="true"] { background: var(--wash-2); color: var(--text); } .sign.is-pop .ui-icon { animation: pop .28s var(--ease-spring); } @keyframes pop { 0% { scale: .6; } }
+  .pal { display: flex; gap: 2px; padding: 4px; } .pal button { display: grid; justify-items: center; gap: 3px; min-width: 62px; padding: 9px 4px 6px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-12); line-height: 16px; cursor: pointer; } .pal button:hover { background: var(--wash-2); } .pal button[aria-pressed="true"] { background: var(--wash-accent); color: var(--accent); }
+  .names { min-width: 240px; } .names h3 { margin: 0 0 2px; display: flex; align-items: center; gap: 8px; font-size: var(--fs-13); font-weight: var(--fw-strong); } .names ul + h3 { margin-top: 12px; } .names li { padding: 5px 0; }
+  .poll { grid-column: 2; margin-top: 8px; padding: 14px 16px 12px; border: 1px solid var(--line); border-radius: var(--r-lg); } .poll h2, .poll legend { margin: 0; padding: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .poll fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } .poll__end { margin: 0 0 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .ans { position: relative; display: flex; align-items: center; gap: 10px; min-height: 40px; margin-top: 6px; padding: 6px 12px; box-sizing: border-box; border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; isolation: isolate; cursor: pointer; } .ans:hover { background: var(--wash-1); } .ans:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .ans input { flex: none; } .ans > span { min-width: 0; overflow-wrap: anywhere; } .ans > span:first-of-type { flex: 1; } .ans.is-mine { border-color: var(--accent); }
+  .ans::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 0; width: var(--v, 0%); background: var(--surface-2); transition: width var(--dur-3) var(--ease-out); } .ans.is-mine::before { background: var(--wash-accent); } .ans b { min-width: 20px; text-align: right; font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); } .is-over .ans { cursor: default; border-color: var(--line); } .is-over .ans:hover { background: none; } .is-over .ans.is-top { border-color: var(--text); } .is-over .ans.is-top > span:first-of-type { font-weight: var(--fw-strong); } .ans .ui-avatars { flex: none; }
+  .poll__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin-top: 8px; min-height: 28px; font-size: var(--fs-13); color: var(--text-muted); } .poll__foot > span { flex: 1 1 auto; } .add { display: flex; gap: 8px; margin-top: 8px; } .add input { flex: 1; min-width: 0; }
+  .new { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px 10px; margin-top: 12px; padding-top: 12px; } .new > .ui-avatar { width: 28px; height: 28px; font-size: 11px; margin-top: 7px; } .new__row { display: flex; align-items: flex-start; gap: 8px; } .new__row > .wr { flex: 1; } .new__row > .ui-btn { height: 41px; }
+  .make { display: grid; gap: 14px; } .make__a { display: grid; gap: 8px; } .make__a > div { display: flex; gap: 4px; } .make__a input { flex: 1; min-width: 0; } .make__two { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; } .make__two .ui-field { flex: 0 1 200px; } .make__two .ui-choice { min-height: 36px; align-items: center; }
+  @media (max-width: 640px) { .page { padding: 12px 16px 28px; } .sign { height: 40px; min-width: 44px; border-radius: 20px; } .poll { grid-column: 1 / -1; padding: 14px; } .ans { min-height: 48px; } .ans .ui-avatars { display: none; } .pal { width: 100%; flex-wrap: wrap; box-sizing: border-box; padding: 8px; } .pal button { flex: 1 1 30%; min-height: 60px; } .new__row { flex-wrap: wrap; } .new__row > .wr { flex: 1 1 100%; } .new__row > .ui-btn { height: 44px; } }
+  @media (prefers-reduced-motion: reduce) { .sign.is-pop .ui-icon { animation: none; } .ans::before { transition: none; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section id="posts" aria-label="Comments"></section>
+  <div class="new" id="new"></div>
+</main>
+<div class="ui-popover ui-popover--flush ui-popover--sheet" id="pal" popover aria-label="Pick a reaction"></div>
+<div class="ui-popover ui-popover--sheet names" id="names" popover aria-label="Who reacted" tabindex="-1"></div>
+<script>
+/* ---- Fairlane Furniture, Monday 28 December 2026, 2:45 pm. The new year sale page goes live on Friday. You are Imogen Kerr. The same page and people in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const started = Date.now(), now = () => new Date(new Date(2026, 11, 28, 14, 45).getTime() + Date.now() - started);
+const at = (d, h, m = 0) => new Date(2026, 11, d, h, m);
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const clock = (d) => `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'am' : 'pm'}`;
+const dayText = (d) => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+const when = (d) => (d.toDateString() === now().toDateString() ? (now() - d < 60000 ? 'Just now' : clock(d)) : dayText(d));
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const PEOPLE = {
+  me: ['Imogen Kerr', 'Marketing', 1], priya: ['Priya Raghunathan', 'Sales', 5], malik: ['Malik Osei', 'Warehouse', 2], yuki: ['Yuki Tanabe', 'Accounts', 6],
+  lena: ['Lena Fischer', 'Designer, guest', 4], tom: ['Tom Halvorsen', 'Driver', 3], dele: ['Dele Ogunbanjo-Whitfield', 'Operations', 3],
+};
+const NO_ACCESS = new Set(['tom', 'dele']); // they cannot open this page yet
+const full = (id) => PEOPLE[id][0], first = (id) => full(id).split(' ')[0], who = (id) => (id === 'me' ? 'You' : first(id));
+const face = (id, size = '') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${full(id).split(/[ -]/).map((w) => w[0]).slice(0, 2).join('')}</span>`;
+const NAMED = new RegExp(`@(${Object.values(PEOPLE).map((p) => p[0]).join('|')})`, 'g');
+const rich = (text) => esc(text).replace(NAMED, (m) => `<span class="ui-mention">${m}</span>`);
+const named = (text) => [...text.matchAll(NAMED)].map((m) => Object.keys(PEOPLE).find((id) => full(id) === m[1]));
+let serial = 100; const newId = () => `n${++serial}`;
+const light = (node) => { if (!node) return; node.classList.remove('is-lit'); void node.offsetWidth; node.classList.add('is-lit'); setTimeout(() => node.classList.remove('is-lit'), 1900); };
+
+/* The box to write in. The text box is never drawn again, so undo and the cursor stay right. */
+const DRAFTS = new Map();
+function writer({ label, placeholder = '', send = 'Comment', value = '', draft = '', idle = false, extra = null, onSend, onCancel, onType }) {
+  const id = newId(), form = el(`<form class="wr ${idle ? 'is-idle' : ''}" data-ui-foot><label class="ui-sr" for="${id}">${esc(label)}</label><div class="wr__box"><textarea id="${id}" rows="1" placeholder="${esc(placeholder)}" aria-haspopup="listbox"></textarea></div><p class="wr__warn" role="status" hidden></p><div class="wr__foot"><small>${ui.keyText('mod+enter')} to send</small>${onCancel || idle ? '<button type="button" class="ui-btn ui-btn--sm" data-cancel>Cancel</button>' : ''}<button class="ui-btn ui-btn--primary ui-btn--sm" disabled>${esc(send)}</button></div></form>`);
+  const input = $('textarea', form), warn = $('.wr__warn', form), go = $('.wr__foot .ui-btn--primary', form), list = el(`<div class="ui-listbox who" role="listbox" aria-label="People" popover="manual"></div>`);
+  if (extra) $('.wr__foot', form).before(extra);
+  form.append(list); form.input = input; let refused = false;
+  const typed = () => { const m = /(?:^|\s)@([\p{L}]{0,20})$/u.exec(input.value.slice(0, input.selectionStart)); return m ? m[1].toLowerCase() : null; };
+  const nav = ui.listbox(input, list, { pick(o) { const to = input.selectionStart, from = input.value.slice(0, to).lastIndexOf('@'); input.setRangeText(`@${full(o.dataset.id)} `, from, to, 'end'); ui.hide(list); input.focus(); input.dispatchEvent(new Event('input', { bubbles: true })); } });
+  const people = () => {
+    const q = typed(); if (q === null) refused = false;
+    const hits = q === null || refused ? [] : Object.keys(PEOPLE).filter((p) => p !== 'me' && full(p).toLowerCase().split(/[ -]/).some((w) => w.startsWith(q)));
+    if (!hits.length) return ui.hide(list);
+    list.innerHTML = hits.map((p) => `<div class="ui-option" role="option" data-id="${p}">${face(p, 'ui-avatar--sm')}<span class="ui-two"><span>${esc(full(p))}</span><small>${esc(PEOPLE[p][1])}${NO_ACCESS.has(p) ? ', cannot open this page' : ''}</small></span></div>`).join('');
+    ui.show(list, $('.wr__box', form), { manual: true }); ui.place(list, $('.wr__box', form)); nav.refresh();
+  };
+  const check = () => {
+    go.disabled = !input.value.trim(); if (draft) DRAFTS.set(draft, input.value);
+    const out = [...new Set(named(input.value).filter((p) => NO_ACCESS.has(p)))]; warn.hidden = !out.length;
+    if (out.length && warn.dataset.for !== out.join()) warn.innerHTML = `<span>${icon('alert', 'sm')}${out.map(first).join(' and ')} cannot open this page and will not be told.</span><button type="button" class="linky" data-let>Let ${out.length > 1 ? 'them' : first(out[0])} view and comment</button>`;
+    warn.dataset.for = out.join(); onType?.(input.value, form);
+  };
+  input.addEventListener('input', () => { form.classList.remove('is-idle'); check(); people(); }); input.addEventListener('focus', () => form.classList.remove('is-idle')); input.addEventListener('blur', () => ui.hide(list));
+  const stop = () => { if (idle) { input.value = ''; check(); form.classList.add('is-idle'); input.blur(); } onCancel?.(); };
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (list.matches(':popover-open')) { refused = true; ui.hide(list); } else stop(); }
+    else if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); form.requestSubmit(); }
+  });
+  form.addEventListener('click', (e) => {
+    if (e.target.closest('[data-cancel]')) stop();
+    if (e.target.closest('[data-let]')) { const out = named(input.value).filter((p) => NO_ACCESS.has(p)); out.forEach((p) => NO_ACCESS.delete(p)); check(); ui.toast(`${out.map(first).join(' and ')} can now view and comment`, { kind: 'good' }); input.focus(); }
+  });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const text = input.value.trim(); if (!text) return; DRAFTS.delete(draft); input.value = ''; ui.hide(list); check(); if (idle) form.classList.add('is-idle'); onSend(text, form); });
+  input.value = DRAFTS.get(draft) || value; if (input.value) check();
+  return form;
+}
+
+/* One comment with its answers */
+const itemHtml = (c, menu = true) => (c.gone
+  ? `<div class="ui-comment cm is-gone" data-item="${c.id}">${face(c.by)}<div class="ui-comment__head"><b>${esc(full(c.by))}</b><time>${when(c.at)}</time></div><p class="ui-comment__body">Comment deleted</p></div>`
+  : `<div class="ui-comment cm" data-item="${c.id}">${face(c.by)}<div class="ui-comment__head"><b>${esc(full(c.by))}</b>${c.by === 'lena' ? '<span class="ui-badge">Guest</span>' : ''}<time title="${dayText(c.at)}, ${clock(c.at)}">${when(c.at)}${c.edited ? ', edited' : ''}</time>${menu ? `<button class="ui-btn ui-btn--ghost ui-btn--icon cm__more" type="button" data-ui-menu="more" data-ui-align="end" aria-label="More for the comment by ${esc(full(c.by))}">${icon('more', 'sm')}</button>` : ''}</div><p class="ui-comment__body">${rich(c.text)}</p>${c.failed ? `<div class="cm__bad"><span>${icon('alert', 'sm')}Not sent</span><button class="linky" type="button" data-again>Try again</button><button class="linky" type="button" data-drop>Delete</button></div>` : ''}</div>`);
+document.body.append(el('<div class="ui-menu" id="more" popover aria-label="Comment"></div>'));
+document.addEventListener('click', (e) => { // fill the shared menu just before it opens
+  const b = e.target.closest?.('[data-ui-menu="more"]'); if (!b) return;
+  const id = b.closest('[data-item]').dataset.item, mine = findItem(id)?.by === 'me', menu = document.getElementById('more'); menu.dataset.item = id;
+  menu.innerHTML = `${mine && findItem(id).text ? `<button class="ui-menu__item" data-act="edit">${icon('edit')}<span>Edit</span></button>` : ''}<button class="ui-menu__item" data-act="link">${icon('link')}<span>Copy link</span></button>${mine ? `<div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-act="delete">${icon('trash')}<span>Delete</span></button>` : ''}`;
+}, true);
+let THREADS = []; const findThread = (id) => THREADS.find((t) => t.items.some((c) => c.id === id)), findItem = (id) => findThread(id)?.items.find((c) => c.id === id);
+document.getElementById('more').addEventListener('click', (e) => {
+  const act = e.target.closest('[data-act]')?.dataset.act; if (!act) return;
+  const id = e.currentTarget.dataset.item, t = findThread(id), c = findItem(id), box = $(`[data-item="${id}"]`);
+  if (act === 'link') ui.toast('Link copied');
+  if (act === 'edit') {
+    const p = $('.ui-comment__body', box), close = () => { w.remove(); p.hidden = false; $('.cm__more', box)?.focus(); };
+    const w = writer({ label: 'Edit your comment', send: 'Save', value: c.text, onCancel: close, onSend(text) { if (text !== c.text) { c.text = text; c.edited = true; } close(); changed(t, 'edit'); $(`[data-item="${id}"] .cm__more`)?.focus(); } });
+    p.hidden = true; p.after(w); w.input.focus({ preventScroll: true }); w.input.setSelectionRange(9e3, 9e3);
+  }
+  if (act === 'delete') {
+    const i = THREADS.indexOf(t), alone = t.items.length === 1; if (alone) THREADS.splice(i, 1); else if (t.items[0] === c) c.gone = true; else c.hide = true;
+    changed(t, 'delete'); ui.toast('Comment deleted', { action: 'Undo', ms: 10000, onAction() { if (alone) THREADS.splice(i, 0, t); c.gone = c.hide = false; changed(t, 'undo'); } });
+  }
+});
+const itemsHtml = (t) => {
+  const l = t.items.filter((c) => !c.hide), cut = l.length > 5 && !t.all;
+  return cut ? `${itemHtml(l[0])}<button class="linky fold" type="button" data-all>Show ${l.length - 3} more replies</button>${l.slice(-2).map((c) => itemHtml(c)).join('')}` : l.map((c) => itemHtml(c)).join('');
+};
+
+const SIGNS = { yes: ['thumb-up', 'Agree'], no: ['thumb-down', 'Disagree'], love: ['heart', 'Love it'], fun: ['smile', 'Funny'], look: ['eye', 'Looking'], done: ['check', 'Done'] };
+const TEAM = ['me', 'priya', 'malik', 'yuki', 'lena', 'dele', 'tom'], posts = document.getElementById('posts'), pal = document.getElementById('pal'), names = document.getElementById('names');
+const namesOf = (l) => { const n = [...l].sort((a, b) => (b === 'me') - (a === 'me')).map(who); return n.length > 4 ? `${n.slice(0, 3).join(', ')} and ${n.length - 3} others` : n.length > 1 ? `${n.slice(0, -1).join(', ')} and ${n.at(-1)}` : n[0]; };
+THREADS = [
+  { id: 'v2', items: [{ id: 'v2a', by: 'lena', at: at(28, 11, 30), text: 'Version 2 is ready. The sofa is bigger and the button says “Shop the sale”.' }], signs: { yes: ['priya', 'malik', 'yuki'], love: ['dele'] } },
+  { id: 'poll', items: [{ id: 'pa', by: 'priya', at: at(28, 13, 20), text: 'I need one title before 5 pm, so Lena can finish today.' }], signs: { look: ['lena'] }, poll: { q: 'Which title for the sale page?', by: 'priya', end: 'today at 5 pm', add: true, a: [{ t: 'New year sale', v: ['malik', 'yuki'] }, { t: 'Start the year at a new table', v: ['priya', 'lena', 'dele'] }, { t: 'Up to 30% off furniture', v: [] }] } },
+];
+const P = THREADS[1].poll;
+if (ui.state === 'voted') P.a[0].v.push('me'); if (ui.state === 'closed') { P.a[0].v.push('me', 'tom'); P.over = 'priya'; } if (ui.state === 'tie') { P.a[0].v.push('me'); P.over = 'time'; }
+const signsHtml = (t) => `<div class="signs" data-signs>${Object.entries(t.signs ?? {}).filter(([, l]) => l.length).map(([k, l]) => `<button class="sign" type="button" data-sign="${k}" aria-pressed="${l.includes('me')}" data-ui-tip="${esc(namesOf(l))}" aria-label="${SIGNS[k][1]}, ${many(l.length, 'person', 'people')}">${icon(SIGNS[k][0], 'sm')}${l.length}</button>`).join('')}<button class="sign sign--add" type="button" data-ui-popover="pal" data-pal aria-label="Add a reaction" data-ui-tip="Add a reaction">${icon('smile')}</button></div>`;
+function pollHtml(p, id) {
+  const n = new Set(p.a.flatMap((x) => x.v)).size, mine = p.a.some((x) => x.v.includes('me')), open = mine || p.over || p.peek, top = Math.max(...p.a.map((x) => x.v.length)), wins = p.a.filter((x) => x.v.length === top && top);
+  const end = p.over ? (wins.length > 1 ? `It is a tie. ${p.by === 'me' ? 'You decide' : `${first(p.by)} decides`}.` : top ? `${p.over === 'time' ? 'Time is up' : `${who(p.over)} closed the vote`}: ${esc(wins[0].t)}, ${top} of ${n} votes.` : 'Closed. Nobody voted.') : `${p.several ? 'Pick as many as you like' : 'Pick one'}. ${p.end ? `Open until ${p.end}.` : `Open until ${p.by === 'me' ? 'you close it' : `${first(p.by)} closes it`}.`}`;
+  return `<fieldset ${p.over ? 'disabled' : ''}><legend>${esc(p.q)}</legend><p class="poll__end">${end}</p>${p.a.map((x, i) => `<label class="ans ${x.v.includes('me') ? 'is-mine' : ''} ${p.over && wins.includes(x) ? 'is-top' : ''}" style="--v:${open && n ? Math.round(x.v.length / n * 100) : 0}%">${p.over ? '' : `<input class="${p.several ? 'ui-check' : 'ui-radio'}" type="${p.several ? 'checkbox' : 'radio'}" name="${id}" value="${i}" ${x.v.includes('me') ? 'checked' : ''}>`}<span>${esc(x.t)}</span>${open ? `${x.v.length ? `<span class="ui-avatars" aria-hidden="true">${x.v.slice(0, 4).map((v) => face(v, 'ui-avatar--xs')).join('')}</span>` : ''}<b aria-label="${many(x.v.length, 'vote')}">${x.v.length}</b>` : ''}</label>`).join('')}</fieldset>`
+    + `<div class="poll__foot"><span>${n} of ${TEAM.length} voted</span>${!p.over && p.add && p.a.length < 6 ? '<button class="linky" type="button" data-more>Add an answer</button>' : ''}${!open && n ? '<button class="linky" type="button" data-peek>Show the result</button>' : ''}${open && n ? '<button class="linky" type="button" data-ui-popover="names" data-names>Who voted</button>' : ''}${mine && !p.over && !p.several ? '<button class="linky" type="button" data-unvote>Take my vote back</button>' : ''}${p.by === 'me' ? (p.over ? '<button class="linky" type="button" data-reopen>Reopen</button>' : '<button class="linky" type="button" data-close>Close the vote</button>') : ''}</div>`;
+}
+const views = new Map();
+function view(t) {
+  const n = el(`<article class="post" data-post="${t.id}"></article>`);
+  const draw = () => { const f = document.activeElement, had = n.contains(f) ? f.dataset.sign ?? (f.name ? `#${f.value}` : null) : null; n.setAttribute('aria-label', `Comment by ${full(t.items[0].by)}`); n.innerHTML = itemHtml(t.items[0]); const c = n.firstChild; if (!t.items[0].text) $('.ui-comment__body', c).remove(); if (t.poll) c.append(el(`<div class="poll ${t.poll.over ? 'is-over' : ''}">${pollHtml(t.poll, t.id)}</div>`)); if (!t.items[0].gone) c.append(el(signsHtml(t))); if (had) (had[0] === '#' ? $(`input[value="${had.slice(1)}"]`, n) : $(`[data-sign="${had}"]`, n) ?? $('.sign--add', n))?.focus({ preventScroll: true }); };
+  n.addEventListener('change', (e) => { const i = +e.target.value, p = t.poll; if (!p || !e.target.name) return; if (!p.several) p.a.forEach((x, k) => { x.v = x.v.filter((v) => v !== 'me' || k === i); }); const x = p.a[i]; if (e.target.checked) { if (!x.v.includes('me')) x.v.push('me'); } else x.v = x.v.filter((v) => v !== 'me'); draw(); ui.say(e.target.checked ? `Voted for ${x.t}` : 'Vote taken back'); });
+  n.addEventListener('click', (e) => {
+    const on = (s) => e.target.closest(s), p = t.poll;
+    if (on('.sign:not(.sign--add)')) { if (held) { held = false; return; } toggle(t, on('.sign').dataset.sign); }
+    if (on('[data-unvote]')) { p.a.forEach((x) => { x.v = x.v.filter((v) => v !== 'me'); }); draw(); $('input', n).focus({ preventScroll: true }); }
+    if (on('[data-peek]')) { p.peek = true; draw(); $('input', n).focus({ preventScroll: true }); }
+    if (on('[data-close]')) { p.over = 'me'; draw(); $('[data-reopen]', n).focus({ preventScroll: true }); ui.say('The vote is closed'); } if (on('[data-reopen]')) { p.over = null; draw(); $('[data-close]', n).focus({ preventScroll: true }); }
+    if (on('[data-more]')) { const f = el('<form class="add"><input class="ui-input ui-input--sm" aria-label="Another answer" maxlength="80" placeholder="Another answer"><button class="ui-btn ui-btn--sm">Add and vote</button></form>'); $('fieldset', n).after(f); on('[data-more]').hidden = true; $('input', f).focus({ preventScroll: true }); f.addEventListener('keydown', (k) => { if (k.key === 'Escape') { draw(); $('[data-more]', n).focus({ preventScroll: true }); } }); f.addEventListener('submit', (s) => { s.preventDefault(); const v = $('input', f).value.trim(); if (!v) return; let x = p.a.find((a) => a.t.toLowerCase() === v.toLowerCase()); if (!x) p.a.push(x = { t: v, v: [] }); if (!p.several) p.a.forEach((a) => { a.v = a.v.filter((q) => q !== 'me'); }); if (!x.v.includes('me')) x.v.push('me'); draw(); $(`input[value="${p.a.indexOf(x)}"]`, n).focus({ preventScroll: true }); }); }
+  });
+  return { n, draw };
+}
+function toggle(t, k) { t.signs ??= {}; const l = t.signs[k] ??= [], i = l.indexOf('me'); i < 0 ? l.push('me') : l.splice(i, 1); if (!l.length) delete t.signs[k]; const v = views.get(t.id); v.draw(); const b = $(`[data-sign="${k}"]`, v.n); if (i < 0) b?.classList.add('is-pop'); (b ?? $('.sign--add', v.n)).focus({ preventScroll: true }); ui.say(i < 0 ? `You reacted: ${SIGNS[k][1]}` : 'Reaction taken back'); }
+/* Hold a reaction to see the names. With a mouse or the keyboard they show in the tooltip. */
+let held = false, timer; posts.addEventListener('pointerdown', (e) => { const b = e.target.closest('.sign:not(.sign--add)'); held = false; clearTimeout(timer); if (b && e.pointerType !== 'mouse') timer = setTimeout(() => { held = true; fillNames(b); ui.show(names, b); }, 450); }); for (const x of ['pointerup', 'pointercancel', 'pointerleave']) posts.addEventListener(x, () => clearTimeout(timer)); posts.addEventListener('contextmenu', (e) => { if (e.target.closest('.sign')) e.preventDefault(); });
+function fillNames(b) { const t = THREADS.find((x) => x.id === b.closest('.post').dataset.post), list = (l) => `<ul class="plain">${l.map((p) => `<li class="ui-person">${face(p, 'ui-avatar--sm')}<span>${p === 'me' ? 'You' : esc(full(p))}</span></li>`).join('')}</ul>`; names.innerHTML = b.matches('[data-names]') ? t.poll.a.filter((x) => x.v.length).map((x) => `<h3>${esc(x.t)}</h3>${list(x.v)}`).join('') : Object.entries(t.signs).map(([k, l]) => `<h3>${icon(SIGNS[k][0], 'sm')}${SIGNS[k][1]}</h3>${list(l)}`).join(''); }
+let target = null; document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-pal], [data-names]'); if (!b) return; if (b.matches('[data-names]')) return fillNames(b); target = THREADS.find((x) => x.id === b.closest('.post').dataset.post); pal.innerHTML = `<div class="pal" role="group" aria-label="Reactions">${Object.entries(SIGNS).map(([k, [i, l]]) => `<button type="button" data-k="${k}" aria-pressed="${!!target.signs?.[k]?.includes('me')}">${icon(i)}<span>${l}</span></button>`).join('')}</div>`; }, true);
+pal.addEventListener('click', (e) => { const k = e.target.closest('[data-k]')?.dataset.k; if (k) { ui.hide(pal); toggle(target, k); } });
+pal.addEventListener('keydown', (e) => { const l = $$('button', pal), i = l.indexOf(document.activeElement), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && i >= 0) { e.preventDefault(); l[(i + d + l.length) % l.length].focus(); } });
+function changed(t) { if (!THREADS.includes(t)) { views.get(t.id).n.remove(); return; } const v = views.get(t.id); if (!v.n.isConnected) return draw(); v.draw(); }
+function draw() { const l = THREADS.map((t) => { if (!views.has(t.id)) { views.set(t.id, view(t)); views.get(t.id).draw(); } return views.get(t.id).n; }); l.forEach((n, i) => posts.children[i] !== n && posts.insertBefore(n, posts.children[i] ?? null)); }
+
+/* Below: a comment, or a question with answers to press */
+const place = document.getElementById('new');
+function compose() {
+  const w = writer({ label: 'Write a comment', placeholder: 'Write a comment', idle: true, draft: 'new', onSend(text) { add({ items: [{ id: newId(), by: 'me', at: now(), text }] }); w.input.focus({ preventScroll: true }); } }), row = el('<div class="new__row"></div>'), b = el(`<button class="ui-btn" type="button" id="ask">${icon('chart', 'sm')}Start a poll</button>`); b.addEventListener('click', () => make(w.input.value.trim())); row.append(w, b); place.replaceChildren(el(face('me')), row);
+}
+function add(t) { t.id = newId(); THREADS.push(t); draw(); const n = views.get(t.id).n; light(n.firstChild); n.scrollIntoView({ block: 'nearest' }); }
+function make(q = '') {
+  const line = (i) => `<div><input class="ui-input" aria-label="Answer ${i + 1}" placeholder="Answer ${i + 1}" maxlength="80"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-rm aria-label="Remove answer ${i + 1}">${icon('x', 'sm')}</button></div>`;
+  const f = el(`<form class="make"><div class="ui-field"><label class="ui-label" for="q">Question</label><input class="ui-input" id="q" maxlength="120" value="${esc(q)}"></div><div class="ui-field"><span class="ui-label" id="al">Answers</span><div class="make__a" role="group" aria-labelledby="al">${line(0)}${line(1)}</div><button class="linky" type="button" data-plus>${icon('plus', 'sm')}Add an answer</button></div><div class="make__two"><div class="ui-field"><label class="ui-label" for="end">Open until</label><span class="ui-select"><select id="end"><option value="today at 5 pm">Today at 5 pm</option><option value="tomorrow at noon">Tomorrow at noon</option><option value="Friday at 5 pm">Friday at 5 pm</option><option value="">I close it</option></select></span></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="sev"><span>People can pick several</span></label></div><p class="ui-error" id="pe" role="alert" hidden></p><div class="ui-form__actions"><button class="ui-btn ui-btn--primary">Start the poll</button><button class="ui-btn" type="button" data-stop>Cancel</button></div></form>`);
+  place.replaceChildren(el(face('me')), f); const rows = $('.make__a', f), sync = () => { [...rows.children].forEach((r, i) => { const a = $('input', r), b = $('button', r); a.setAttribute('aria-label', `Answer ${i + 1}`); a.placeholder = `Answer ${i + 1}`; b.setAttribute('aria-label', `Remove answer ${i + 1}`); b.hidden = rows.children.length < 3; }); $('[data-plus]', f).hidden = rows.children.length > 5; }; sync();
+  const more = () => { rows.append(el(line(rows.children.length))); sync(); $('input', rows.lastChild).focus(); }, stop = () => { compose(); document.getElementById('ask').focus({ preventScroll: true }); };
+  f.addEventListener('click', (e) => { if (e.target.closest('[data-plus]')) more(); if (e.target.closest('[data-rm]')) { const r = e.target.closest('[data-rm]').parentElement, near = r.previousElementSibling ?? r.nextElementSibling; r.remove(); sync(); $('input', near).focus(); } if (e.target.closest('[data-stop]')) stop(); });
+  f.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); stop(); } if (e.key === 'Enter' && e.target.closest('.make__a') && e.target.matches('input')) { e.preventDefault(); const nx = e.target.parentElement.nextElementSibling; nx ? $('input', nx).focus() : e.target.value.trim() && rows.children.length < 6 ? more() : 0; } });
+  f.addEventListener('submit', (e) => { e.preventDefault(); const qi = $('#q', f), all = $$('input', rows), a = [...new Set(all.map((i) => i.value.trim()).filter(Boolean))], err = $('#pe', f), bad = !qi.value.trim() ? [qi, 'Write a question first.'] : a.length < 2 ? [all.find((i) => !i.value.trim()) ?? all[1], 'Give at least two different answers.'] : null; [qi, ...all].forEach((i) => i.removeAttribute('aria-invalid')); err.hidden = !bad; if (bad) { err.innerHTML = `${icon('alert', 'sm')}<span>${bad[1]}</span>`; bad[0].setAttribute('aria-invalid', true); bad[0].focus(); return; } const t = { items: [{ id: newId(), by: 'me', at: now(), text: '' }], poll: { q: qi.value.trim(), by: 'me', end: $('#end', f).value, several: $('#sev', f).checked, a: a.map((x) => ({ t: x, v: [] })) } }; compose(); add(t); $('input', views.get(t.id).n).focus({ preventScroll: true }); ui.say('Poll started'); });
+  f.addEventListener('input', (e) => { e.target.removeAttribute('aria-invalid'); $('#pe', f).hidden = true; }); $('#q', f).focus({ preventScroll: true });
+}
+draw(); compose(); if (ui.state === 'new-poll') { make('When do we take the photos?'); const i = $$('.make__a input'); i[0].value = 'Tuesday 5 January'; i[1].value = 'Wednesday 6 January'; place.scrollIntoView({ block: 'nearest' }); }
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock history with running balance</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pic { flex: none; display: block; width: 40px; height: 40px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 62%, var(--surface)); fill: var(--tone); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .pic--red { --tone: color-mix(in oklab, var(--bad) 45%, var(--surface)); } .pic--blue { --tone: color-mix(in oklab, var(--info) 45%, var(--surface)); } .pic--sun { --tone: color-mix(in oklab, var(--warn) 45%, var(--surface)); } .pic--leaf { --tone: color-mix(in oklab, var(--good) 40%, var(--surface)); } .pic--wood { --tone: color-mix(in oklab, var(--warn) 24%, var(--surface)); } .pic--plain { --tone: var(--surface); }
+  .ui-page { max-width: 1040px; margin-inline: auto; } .head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; } .head .pic { width: 56px; height: 56px; padding: 6px; } .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .head p { margin: 0; color: var(--text-muted); } .head > div { flex: 1 1 200px; min-width: 0; } .head > .pics { flex: none; }
+  .plot { position: relative; margin: 12px 0 0; } .log [data-open] { min-height: 28px; height: auto; min-width: 28px; padding: 0; color: inherit; text-align: left; white-space: normal; justify-content: flex-start; } .log [data-open], .log [data-open]:hover { background: none; } .log [data-open]:hover { text-decoration: underline; } .plot svg { display: block; width: 100%; height: 168px; overflow: visible; } .plot .g { stroke: var(--line); } .plot .l { fill: none; stroke: var(--text); stroke-width: 1.75; vector-effect: non-scaling-stroke; } .plot .f { fill: color-mix(in oklab, var(--text) 6%, transparent); }
+  .plot button { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; border-radius: 50%; } .plot button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--surface); border: 2px solid var(--text); box-sizing: border-box; } .plot button:hover::before, .plot button[aria-pressed="true"]::before { width: 13px; height: 13px; background: var(--accent); border-color: var(--accent); } .plot .tag { position: absolute; transform: translate(-50%, -100%); margin-top: -12px; white-space: nowrap; font-size: var(--fs-12); font-weight: var(--fw-medium); pointer-events: none; background: var(--bg); padding: 0 4px; }
+  .plot .y { position: absolute; left: 0; transform: translateY(-100%); font-size: var(--fs-12); color: var(--text-muted); font-variant-numeric: tabular-nums; background: var(--bg); padding-right: 4px; } .plot .x { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-12); margin-top: 8px; }
+  .log tr.ev { cursor: pointer; } .log tr.is-open > td { border-bottom-color: transparent; } .log tr:is(.is-open, .is-open + .ui-table__expand) > td { background: var(--wash-1); } .log td.chg { font-weight: var(--fw-strong); } .log .aft { color: var(--text-muted); } .log td:first-child { white-space: nowrap; } .log small.fixed { color: var(--text-muted); font-size: var(--fs-13); display: block; } .log tr.is-new > td { animation: in 1s var(--ease-out); } @keyframes in { from { background: var(--wash-accent); } } .log .phone { display: none; }
+  .more { display: grid; gap: 12px; padding: 4px 0; max-width: 560px; } .more ul { list-style: none; margin: 0; padding: 0; } .more li { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid var(--line); } .more li:last-child { border: 0; } .more p { margin: 0; }
+  .older { text-align: center; } .res { margin: 0; display: grid; gap: 6px; } .res div { display: flex; justify-content: space-between; } .res dt { color: var(--text-muted); } .res dd { margin: 0; font-variant-numeric: tabular-nums; }
+  @container ui-table (max-width: 640px) { .log tbody tr.ev { padding: 12px 4px; } .log tbody tr.ui-table__expand { display: block; padding: 0 16px 16px; background: var(--wash-1); } .log tr.is-open { background: var(--wash-1); } .log tbody tr.is-open { border-bottom: 0; } .log tr.is-open > td { background: none !important; } .log tbody tr.ui-table__expand > td { display: block; padding: 0; background: none !important; } .log .phone { display: block; } }
+  @media (max-width: 640px) { .head .ui-select { flex: 1 1 100%; } .plot svg { height: 132px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><span class="pics" id="pic"></span><div><h1 id="name"></h1><p id="now"></p></div><span class="ui-select"><select id="where" aria-label="Place"><option value="wh">Warehouse</option><option value="city">City shop</option><option value="harb">Harbour shop</option></select></span></header>
+  <figure class="plot" id="plot"></figure>
+  <div class="ui-figs" role="tablist" aria-label="Show changes" id="figs"></div>
+  <div class="ui-tablewrap" id="list"></div>
+  <p class="older"><button class="ui-btn" id="older">Show older changes</button></p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="fix" aria-labelledby="fixt"><button class="ui-sheet__grip" type="button"></button><form id="fixf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="fixt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p style="margin:0" id="fixp"></p><div class="ui-field"><label class="ui-label" for="fn">It should have been</label><input class="ui-input ui-input--num" id="fn" inputmode="numeric" autocomplete="off" autofocus><p class="ui-error" id="fe" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="fw">What went wrong <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="fw" autocomplete="off"></div><dl class="res" id="fr" aria-live="polite"></dl></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="fg">Add the correction</button></div></form></dialog>
+<script>
+  // Pinecone Outdoor Toys: a warehouse and two shops, on Monday 28 December 2026. The same products in every option.
+  const PLACES = [['wh', 'Warehouse'], ['city', 'City shop'], ['harb', 'Harbour shop']], placeName = Object.fromEntries(PLACES);
+  const SUPPLIERS = { lark: { name: 'Larkfield Toys', days: 6, min: 300, mail: 'orders@larkfield.example' }, bright: { name: 'Brightwater Sports', days: 10, min: 1200, mail: 'trade@brightwater.example' }, oak: { name: 'Oakhand Woodcraft', days: 21, min: 500, mail: 'hello@oakhand.example' } };
+  // code: name, version, barcode, shelf, drawing, tone, cost, units in a box, supplier, sold in a week, low from, then [in stock, promised, set aside, on the way] per place
+  const P = Object.fromEntries([
+    ['SKP', 'Skipping rope', '2.4 m', '9350021004017', '2A', 'rope', 'red', 4.2, 12, 'lark', 14, 24, [10, 2, 0, 0], [6, 0, 0, 0], [4, 0, 0, 0]],
+    ['RSW', 'Rope swing', 'Natural', '9350021004024', '2B', 'swing', 'wood', 21, 4, 'oak', 3, 8, [20, 6, 0, 0], [0, 0, 0, 0], [3, 0, 0, 0]],
+    ['KTB', 'Box kite', 'Red', '9350021004031', '2C', 'boxkite', 'red', 14, 10, 'lark', 6, 12, [9, 3, 0, 40], [4, 0, 0, 0], [2, 0, 1, 0]],
+    ['KTD', 'Delta kite', 'Rainbow', '9350021004048', '2C', 'kite', 'blue', 11, 10, 'lark', 4, 8, [16, 1, 0, 20], [5, 0, 0, 0], [3, 0, 0, 0]],
+    ['FRB', 'Foam frisbee', 'Orange', '9350021004055', '3A', 'frisbee', 'sun', 3.1, 24, 'bright', 9, 24, [64, 4, 0, 0], [18, 0, 0, 0], [11, 0, 0, 0]],
+    ['FTB', 'Football', 'Size 5', '9350021004062', '3A', 'ball', 'plain', 13.5, 10, 'bright', 7, 14, [8, 2, 1, 0], [3, 0, 0, 0], [2, 1, 0, 0]],
+    ['BAD', 'Badminton set', '4 players', '9350021004079', '3B', 'racket', 'leaf', 19, 6, 'bright', 2, 4, [9, 0, 0, 0], [2, 0, 0, 0], [1, 0, 0, 0]],
+    ['SKT', 'Garden skittles', 'Set of 9', '9350021004086', '1A', 'skittles', 'wood', 17, 6, 'oak', 3, 6, [12, 1, 0, 0], [14, 3, 0, 0], [2, 0, 0, 0]],
+    ['BUB', 'Bubble refill', '1 litre', '9350021004093', '2D', 'bottle', 'blue', 2.6, 12, 'lark', 11, 24, [31, 0, 0, 24], [9, 0, 0, 0], [0, 0, 0, 0]],
+    ['CHK', 'Pavement chalk', '20 sticks', '9350021004109', '2D', 'chalk', 'sun', 2.2, 24, 'lark', 8, 24, [26, 3, 0, 48], [0, 0, 0, 0], [5, 0, 0, 0]],
+    ['SCR', 'Scooter', 'Red', '9350021004116', '4A', 'scooter', 'red', 58, 2, 'bright', 2, 4, [7, 1, 0, 0], [1, 0, 0, 0], [1, 0, 0, 0]],
+    ['SCB', 'Scooter', 'Blue', '9350021004123', '4A', 'scooter', 'blue', 58, 2, 'bright', 2, 4, [11, 0, 0, 0], [2, 0, 0, 0], [0, 0, 0, 0]],
+    ['HPS', 'Hula hoop', '70 cm', '9350021004130', '1B', 'hoop', 'sun', 3.8, 20, 'lark', 5, 15, [22, 0, 0, 0], [8, 1, 0, 0], [6, 0, 0, 0]],
+    ['HPL', 'Hula hoop', '90 cm', '9350021004147', '1B', 'hoop', 'blue', 4.4, 20, 'lark', 4, 12, [19, 2, 0, 20], [7, 0, 0, 0], [4, 0, 0, 0]],
+    ['BKT', 'Bucket and spade', 'Yellow', '9350021004154', '2A', 'bucket', 'sun', 3.4, 12, 'lark', 13, 24, [14, 6, 0, 0], [0, 0, 0, 0], [3, 0, 0, 0]],
+    ['GLV', 'Gardening gloves', 'Ages 4 to 6', '9350021004161', '2D', 'glove', 'leaf', 3, 12, 'lark', 2, 6, [18, 0, 0, 12], [4, 0, 0, 0], [4, 0, 0, 0]],
+    ['WTR', 'Water blaster', '800 ml', '9350021004178', '3B', 'blaster', 'leaf', 7.2, 12, 'bright', 10, 12, [15, 3, 0, 24], [-2, 0, 0, 0], [6, 0, 0, 0]],
+    ['CRK', 'Cricket set', 'Junior', '9350021004185', '3B', 'bat', 'wood', 23, 4, 'bright', 3, 6, [10, 1, 1, 0], [3, 0, 0, 0], [4, 0, 0, 0]],
+    ['TNT', 'Play tent', 'Forest', '9350021004192', '4B', 'tent', 'leaf', 41, 2, 'oak', 1, 2, [0, 0, 0, 0], [1, 0, 0, 0], [0, 0, 0, 0]],
+    ['BEM', 'Balance beam and stepping stones', 'Set for nurseries and schools', '9350021004208', '4B', 'beam', 'wood', 128, 1, 'oak', .5, 1, [2, 2, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+    ['TRM', 'Trampoline', '3 m', '9350021004215', '4C', 'tramp', 'blue', 170, 1, 'bright', .5, 1, [4, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+  ].map(([id, name, ver, code, shelf, art, tone, cost, pack, sup, week, low, wh, city, harb]) => [id, { id, name, ver, code, shelf, art, tone, cost, pack, sup, week, low, at: { wh, city, harb } }]));
+  const DRAW = {
+    rope: '<path d="M11 14C4 34 20 42 24 30s14-10 14 2" fill="none" stroke-width="2.4"/><rect x="8" y="5" width="6" height="12" rx="3" transform="rotate(12 11 11)"/><rect x="35" y="30" width="6" height="12" rx="3" transform="rotate(-8 38 36)"/>',
+    swing: '<path d="M15 5l-3 28M33 5l3 28M9 5h30" fill="none"/><rect x="7" y="32" width="34" height="6" rx="2"/>',
+    boxkite: '<path d="M14 6l14 3v11l-14-3zM28 9l8-4v11l-8 4zM14 27l14 3v11l-14-3zM28 30l8-4v11l-8 4z"/><path d="M14 17v10M28 20v10M36 16v10" fill="none"/>',
+    kite: '<path d="M24 6L5 28l19-6 19 6z"/><path d="M24 6v16M24 22c0 8 6 6 5 12s-5 4-4 9" fill="none"/>',
+    frisbee: '<ellipse cx="24" cy="24" rx="19" ry="11"/><ellipse cx="24" cy="22" rx="11" ry="5.5" fill="none"/>',
+    ball: '<circle cx="24" cy="24" r="17"/><path d="M24 16l7 5-3 8h-8l-3-8z" fill="currentColor"/><path d="M24 16V7M31 21l9-3M28 29l5 9M20 29l-5 9M17 21l-9-3" fill="none"/>',
+    racket: '<ellipse cx="18" cy="16" rx="10" ry="11"/><path d="M12 9l12 14M9 16h18M18 5v22M24 25l13 17" fill="none"/><path d="M35 9l7 5-6 6z"/>',
+    skittles: '<path d="M14 8a4 4 0 0 1 4 4c0 4 4 9 4 18 0 6-1 10-2 10H8c-1 0-2-4-2-10 0-9 4-14 4-18a4 4 0 0 1 4-4zM11 17h6"/><circle cx="34" cy="32" r="8"/>',
+    bottle: '<path d="M18 6h8v7h-8zM15 13h14a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4z"/><path d="M11 23h22M11 33h22" fill="none"/><circle cx="39" cy="10" r="3"/>',
+    chalk: '<path d="M10 20V9h6v11M18 20V6h6v14M26 20V9h6v11M34 20V12h5v8"/><path d="M7 20h34v20H7z"/>',
+    scooter: '<path d="M28 7h9M32 7l5 27M12 34h18l6-8" fill="none" stroke-width="2.4"/><circle cx="11" cy="37" r="4.5"/><circle cx="38" cy="37" r="4.5"/>',
+    hoop: '<path fill-rule="evenodd" d="M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36zm0 5a13 13 0 1 1 0 26 13 13 0 0 1 0-26z"/>',
+    bucket: '<path d="M8 19h22l-3 21H11z"/><path d="M8 19a11 11 0 0 1 22 0M39 6v20" fill="none"/><path d="M35 26h8v9a4 4 0 0 1-8 0z"/>',
+    glove: '<path d="M14 42V29l-6-8c-2-3 2-6 4-3l4 4V9a3 3 0 0 1 6 0v9-11a3 3 0 0 1 6 0v11-8a3 3 0 0 1 6 0v18c0 6-3 8-3 14z"/><path d="M14 36h17" fill="none"/>',
+    blaster: '<path d="M4 18h9v-3h22v3h5v8H28l-2 13h-9l2-13H13v-2H4z"/><rect x="17" y="7" width="15" height="8" rx="3"/>',
+    bat: '<path d="M31 5l5 3-6 10-5-3zM24 14l8 5-13 22c-2 3-10-2-8-5z"/><circle cx="37" cy="36" r="5"/>',
+    tent: '<path d="M24 7L5 39h38z"/><path d="M24 17l-7 22h14z" fill="currentColor"/>',
+    beam: '<path d="M4 20h40v5H4zM8 25h5v8H8zM35 25h5v8h-5z"/><ellipse cx="14" cy="39" rx="7" ry="3"/><ellipse cx="33" cy="39" rx="7" ry="3"/>',
+    tramp: '<ellipse cx="24" cy="20" rx="20" ry="8"/><path d="M4 20v4c0 4 9 8 20 8s20-4 20-8v-4M10 29v11M38 29v11M24 32v9" fill="none"/>' };
+  const esc = ui.escape, by = (id) => document.getElementById(id), TODAY = ui.date.today();
+  const pic = (id) => `<svg class="pic pic--${P[id].tone}" viewBox="0 0 48 48" aria-hidden="true">${DRAW[P[id].art]}</svg>`;
+  const full = (id) => `${P[id].name}, ${P[id].ver}`;
+  const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${Math.abs(n) === 1 ? one : many}`;
+  const num = (n) => String(n).replace('-', '−'), plus = (n) => n > 0 ? `+${n}` : num(n);
+  const dayOf = (n, long) => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : (([d]) => `${ui.date.DAYS[d.getDay()].slice(0, long ? 9 : 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, long ? 9 : 3)}`)([ui.date.addDays(TODAY, n)]);
+  // One count at one place: for sale = in stock - promised - set aside
+  const forSale = ([hand, promised, aside]) => hand - promised - aside;
+  // day from today, time, kind, what, by, change, details. Newest first; the stock after each change is worked out from today's count
+  const LOG = { wh: [
+    [0, '10:12 am', 'sold', 'Sold online', 'Order #5139', -1, [['Order #5139, Hana Pillai', -1]]], [0, '9:05 am', 'moved', 'Moved to Harbour shop', 'Malik Osei', -2],
+    [-2, '', 'sold', '5 sales', 'Online', -6, [['Order #5133, Noah Barker', -1], ['Order #5131, Little Oaks Nursery', -2], ['Order #5130, Clara Vogel', -1], ['Order #5129, Theo Demir', -1], ['Order #5128, Mei Tanaka', -1]]], [-4, '3:40 pm', 'sold', 'Returned', 'Order #5088', 1, [['Order #5088, Finn Costa. Not used, back on the shelf', 1]]],
+    [-5, '', 'sold', '3 sales', 'Online', -4, [['Order #5112, Isla Fraser', -1], ['Order #5109, Bayside Primary School', -2], ['Order #5104, Dev Kapoor', -1]]], [-7, '4:20 pm', 'fixed', 'Broken', 'Imogen Kerr', -1, null, 'Rope frayed, thrown away'], [-10, '', 'sold', '2 sales', 'Online', -2, [['Order #5087, Aidan Byrne', -1], ['Order #5081, Zoe Haddad', -1]]],
+    [-14, '11:02 am', 'came', 'Delivery from Oakhand Woodcraft', 'Malik Osei', 24, null, 'PO-1168, 6 boxes of 4'], [-17, '', 'sold', '3 sales', 'Online', -3, [['Order #5060, Ruby Mensah', -1], ['Order #5058, Oscar Bell', -1], ['Order #5057, Farah Aziz', -1]]], [-20, '', 'sold', '2 sales', 'Online', -2, [['Order #5041, Elsie Murphy', -1], ['Order #5040, Jonah Keane', -1]]],
+    [-24, '2:15 pm', 'moved', 'Moved to City shop', 'Imogen Kerr', -4], [-28, '5:30 pm', 'fixed', 'Counted the shelf', 'Malik Osei', -2, null, 'Expected 22, found 20'], [-32, '', 'sold', '4 sales', 'Online', -5, [['Order #4987, Hugo Rossi', -2], ['Order #4985, Nora Doyle', -1], ['Order #4982, Kofi Zhang', -1], ['Order #4980, Alice Walker', -1]]], [-38, '', 'sold', '3 sales', 'Online', -3, [['Order #4951, Marcus Hall', -1], ['Order #4950, Leila Stewart', -1], ['Order #4944, Tane Moreau', -1]]],
+    [-42, '10:35 am', 'came', 'Delivery from Oakhand Woodcraft', 'Malik Osei', 20, null, 'PO-1139, 5 boxes of 4'], [-46, '', 'sold', '4 sales', 'Online', -6, [['Order #4912, Sunny Days Childcare', -3], ['Order #4910, Callum Ashworth', -1], ['Order #4907, Ingrid Papadakis', -1], ['Order #4903, Yusuf Nguyen', -1]]], [-53, '', 'sold', '3 sales', 'Online', -4, [['Order #4870, Amelia Sorensen', -2], ['Order #4866, Mateo Fraser', -1], ['Order #4861, Chloe Winters', -1]]] ],
+    city: [[-4, '1:20 pm', 'sold', 'Sold', 'Till 1, Ruby Costa', -1, [['Receipt 20418', -1]]], [-9, '', 'sold', '2 sales', 'Till 1, Ruby Costa', -2, [['Receipt 20377', -1], ['Receipt 20369', -1]]], [-19, '11:48 am', 'sold', 'Sold', 'Till 2, Tane Walker', -1, [['Receipt 20254', -1]]], [-24, '2:15 pm', 'moved', 'Moved from Warehouse', 'Imogen Kerr', 4]],
+    harb: [[0, '9:05 am', 'moved', 'Moved from Warehouse', 'Malik Osei', 2], [-6, '12:10 pm', 'sold', 'Sold', 'Till 1, Tane Walker', -1, [['Receipt 8821', -1]]], [-28, '4:55 pm', 'fixed', 'Counted the shelf', 'Tane Walker', 0, null, 'Expected 2, found 2']] };
+  const OLDER = [[-61, '9:50 am', 'fixed', 'Broken', 'Imogen Kerr', -1, null, 'Seat cracked'], [-66, '', 'sold', '5 sales', 'Online', -5, [['Order #4790 to #4811', -5]]], [-73, '11:15 am', 'came', 'First delivery from Oakhand Woodcraft', 'Malik Osei', 26, null, 'PO-1097. The count starts here']];
+  const KINDS = { all: 'All changes', came: 'Delivered', sold: 'Sold, less returns', moved: 'Moved', fixed: 'Broken or corrected' }, ID = 'RSW';
+  let place, kind, open, ev, older, fixing, fresh;
+  function load() { const src = [...LOG[place], ...(older && place === 'wh' ? OLDER : [])]; let left = P[ID].at[place][0]; ev = src.map((x, i) => { const [d, time, k, what, who, n, parts, note] = x, e = { i, d, time, k, what, who, n, parts, note, after: left }; left -= n; return e; }); ev.start = left; }
+  const when = (e) => `${dayOf(e.d)}${e.time ? `, ${e.time}` : ''}`;
+  function chart() {
+    const from = older && place === 'wh' ? 77 : 56, max = Math.max(...ev.map((e) => e.after), ev.start, 4), top = Math.ceil(max / 10) * 10, x = (d) => (from + d + .5) / (from + .5) * 100, y = (v) => 100 - v / top * 100;
+    const old = [...ev].reverse(); let path = `M0 ${y(ev.start)}`; old.forEach((e) => { path += `H${Math.max(0, x(e.d)).toFixed(2)}V${y(e.after).toFixed(2)}`; }); path += 'H100';
+    const on = ev.find((e) => e.i === open), dots = ev.filter((e) => kind === 'all' ? e.k !== 'sold' || e === on : e.k === kind);
+    by('plot').innerHTML = `<div style="position:relative"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${[0, top / 2, top].map((v) => `<path class="g" vector-effect="non-scaling-stroke" d="M0 ${y(v)}H100"/>`).join('')}<path class="f" d="${path}V100H0Z"/><path class="l" d="${path}"/></svg>${[top / 2, top].map((v) => `<span class="y" style="top:${y(v)}%">${v}</span>`).join('')}${dots.map((e) => `<button data-dot="${e.i}" aria-pressed="${e === on}" aria-label="${when(e)}: ${e.what}, ${plus(e.n)}" style="left:${x(e.d)}%;top:${y(e.after)}%"></button>`).join('')}${on ? `<span class="tag" style="left:${Math.min(92, Math.max(8, x(on.d)))}%;top:${y(on.after)}%">${plus(on.n)}, then ${num(on.after)}</span>` : ''}</div><div class="x"><span>${dayOf(-from)}</span><span>In stock at ${placeName[place]}</span><span>Today</span></div>`;
+  }
+  function detail(e) {
+    const list = e.parts ? `<ul>${e.parts.map(([t, n]) => `<li><a class="ui-link" href="#order">${t}</a><span class="ui-num">${plus(n)}</span></li>`).join('')}</ul>` : '';
+    return `<div class="more">${e.note ? `<p>${esc(e.note)}</p>` : ''}${list}${e.k === 'sold' ? '<p class="ui-small ui-muted">To change a sale, open its order.</p>' : e.fix ? '' : `<div class="ui-row ui-row--wrap">${e.k === 'came' ? '<button class="ui-btn ui-btn--sm" data-go="The delivery">Open the delivery</button>' : ''}${e.n ? `<button class="ui-btn ui-btn--sm" data-fix="${e.i}">Correct this</button>` : ''}</div>`}</div>`;
+  }
+  function draw() {
+    const s = P[ID].at[place]; by('now').textContent = `${s[0]} in stock${s[1] ? `, ${s[1]} promised, ${forSale(s)} for sale` : ''}`; chart();
+    by('figs').querySelectorAll('.ui-fig').forEach((f) => { const k = f.dataset.value, l = ev.filter((e) => e.k === k); f.querySelector('b').textContent = k === 'all' ? ev.length : plus(l.reduce((t, e) => t + e.n, 0)); });
+    const rows = ev.filter((e) => kind === 'all' || e.k === kind);
+    by('list').innerHTML = rows.length ? `<table class="ui-table ui-table--reflow log"><thead><tr><th>When</th><th>What happened</th><th>By</th><th class="is-num">Change</th><th class="is-num">In stock after</th></tr></thead><tbody>${rows.map((e) => `<tr class="ev ${e.i === open ? 'is-open' : ''} ${e === fresh ? 'is-new' : ''}" data-ev="${e.i}"><td>${when(e)}</td><td data-m="title"><button class="ui-btn ui-btn--link"  aria-expanded="${e.i === open}" data-open="${e.i}">${esc(e.what)}</button>${e.fixed ? `<small class="fixed">${e.fixed}</small>` : ''}</td><td class="ui-muted">${esc(e.who)}</td><td class="is-num chg" data-m="end">${plus(e.n)}</td><td class="is-num aft" data-m="meta-end">${num(e.after)}<span class="ui-sr"> in stock after</span></td><td class="phone" data-m="meta">${when(e)} · ${esc(e.who)}</td></tr>${e.i === open ? `<tr class="ui-table__expand"><td></td><td colspan="4">${detail(e)}</td></tr>` : ''}`).join('')}</tbody></table>` : `<div class="ui-empty"><h3>${kind === 'came' ? 'No deliveries' : kind === 'moved' ? 'Nothing moved' : 'No such changes'} here in 8 weeks</h3></div>`;
+    by('older').parentElement.hidden = place !== 'wh' || older; if (older && place === 'wh') by('list').insertAdjacentHTML('beforeend', '<p class="ui-small ui-muted" style="text-align:center;margin:16px 0 0">This is the first change. Nothing is ever deleted.</p>');
+  }
+  function pick(i, focusRow) { open = open === i && !focusRow ? null : i; draw(); const r = by('list').querySelector(`[data-open="${i}"]`); r?.focus({ preventScroll: !focusRow }); if (focusRow) r?.closest('tr').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  function figs() { by('figs').innerHTML = Object.entries(KINDS).map(([k, t]) => `<button class="ui-fig" role="tab" data-value="${k}" aria-selected="${k === kind}" aria-controls="list"><b></b><span>${t}</span></button>`).join(''); }
+  // A wrong entry stays; a second one puts it right
+  function openFix(i) { fixing = ev.find((e) => e.i === i); by('fixt').textContent = 'Correct this change'; by('fixp').textContent = `${when(fixing)}: ${fixing.what}, ${plus(fixing.n)}.`; by('fn').value = ''; by('fw').value = ''; by('fe').hidden = true; preview(); ui.open('fix'); }
+  const should = () => { const v = by('fn').value.trim(); return /^\d+$/.test(v) ? Math.sign(fixing.n) * Number(v) : null; };
+  function preview() { const s = should(), h = P[ID].at[place][0], d = s === null ? 0 : s - fixing.n; by('fr').innerHTML = s === null ? '' : `<div><dt>Added today</dt><dd><b>${d ? plus(d) : '0'}</b></dd></div><div><dt>In stock at ${placeName[place]}</dt><dd>${h}${d ? ` → <b>${num(h + d)}</b>` : ''}</dd></div>`; }
+  by('fn').addEventListener('input', () => { by('fe').hidden = true; by('fn').removeAttribute('aria-invalid'); preview(); });
+  function apply(e, s, why) { const d = s - e.n, src = LOG[place]; src.find((x) => x[0] === e.d && x[1] === e.time && x[3] === e.what).fixed = `Corrected today: ${Math.abs(s)}, not ${Math.abs(e.n)}`; src.unshift([0, '11:20 am', 'fixed', `Correction: ${Math.abs(s)}, not ${Math.abs(e.n)}`, 'You', d, null, `${why ? why + '. ' : ''}Puts right “${e.what}” of ${dayOf(e.d)}`]); src[0].fix = true; P[ID].at[place][0] += d; reload(); fresh = ev[0]; }
+  function reload() { load(); [...LOG[place]].forEach((x, i) => { ev[i].fixed = x.fixed; ev[i].fix = x.fix; }); }
+  by('fixf').addEventListener('submit', (e) => { e.preventDefault(); const s = should(); const bad = s === null ? 'Enter a whole number.' : s === fixing.n ? 'That is what it says already.' : ''; if (bad) { by('fe').hidden = false; by('fe').querySelector('span').textContent = bad; by('fn').setAttribute('aria-invalid', 'true'); by('fn').focus(); return; } const at = place, f = fixing; ui.close('fix'); apply(f, s, by('fw').value.trim()); kind = 'all'; open = 0; figs(); draw(); fresh = null; scrollTo({ top: 0, behavior: 'smooth' });
+    ui.toast('Correction added', { action: 'Undo', onAction() { const x = LOG[at].shift(); P[ID].at[at][0] -= x[5]; delete LOG[at].find((y) => y[0] === f.d && y[3] === f.what && y.fixed).fixed; open = null; reload(); draw(); } }); });
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#order"]')) { e.preventDefault(); ui.toast('The order opens here'); return; } const b = e.target.closest('button'), r = e.target.closest('tr.ev'); if (!b) { if (r && !String(getSelection())) pick(Number(r.dataset.ev)); return; } if (b.dataset.open) pick(Number(b.dataset.open)); else if (b.dataset.dot) pick(Number(b.dataset.dot), true); else if (b.dataset.fix) openFix(Number(b.dataset.fix)); else if (b.dataset.go) ui.toast(`${b.dataset.go} opens here`); else if (b.id === 'older') { older = true; reload(); draw(); by('list').querySelector('[data-ev="17"] button')?.focus(); } });
+  by('where').addEventListener('change', () => { place = by('where').value; open = null; reload(); draw(); });
+  by('figs').addEventListener('ui:change', (e) => { if (e.detail.value === kind) return; kind = e.detail.value; open = null; draw(); });
+  const KEEP = JSON.stringify([LOG, P[ID].at]);
+  function begin() {
+    const s = ui.state, [l, a] = JSON.parse(KEEP); Object.assign(LOG, l); P[ID].at = a; place = s === 'nothing-delivered' ? 'harb' : 'wh'; by('where').value = place; kind = s === 'only-corrections' ? 'fixed' : s === 'nothing-delivered' ? 'came' : 'all'; older = s === 'older'; open = null; reload();
+    by('pic').innerHTML = pic(ID); by('name').textContent = full(ID); if (s === 'default') open = 7; if (s === 'corrected') { apply(ev[7], 22, 'One box was short'); open = 0; } figs(); draw(); if (s === 'correct') setTimeout(() => openFix(7), 50);
+  }
+  begin(); document.addEventListener('ui:state', begin);
+</script>
+</body>
+</html>

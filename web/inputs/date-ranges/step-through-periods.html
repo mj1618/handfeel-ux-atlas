@@ -25,8 +25,9 @@
   .figure { margin: 0; min-height: 24px; font-size: var(--fs-16); color: var(--text-muted); text-align: center; } .figure b { color: var(--text); font-weight: var(--fw-strong); }
   .rest { display: grid; gap: 12px; border-top: 1px solid var(--line); padding-top: 22px; } .rest > div { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center; gap: 12px; } .rest .cap { margin: 0; }
   .jump { width: 340px; max-height: 288px; overflow: auto; overscroll-behavior: contain; padding-top: 0; } .jump .ui-menu__label { position: sticky; top: 0; background: var(--surface-float); z-index: 1; } .jump .ui-menu__item small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .jump .ui-menu__item[aria-checked="true"] { background: var(--wash-accent); }
+  .ui-popover .ui-cal__day:disabled { text-decoration: none; }
   @media (max-width: 640px) {
-    .main .rowp, .rowp { grid-template-columns: minmax(0, 1fr); gap: 8px; } .main .rowp > .stepper { grid-column: 1; } .rowp > .ui-btn { justify-self: center; }
+    .rowp { grid-template-columns: minmax(0, 1fr); gap: 8px; } .main .rowp { display: contents; } .main .rowp > .stepper { grid-column: 1; } .main .figure { order: 1; } .main .rowp > [data-now] { order: 2; justify-self: center; } .rowp > .ui-btn { justify-self: center; }
     .stepper [data-label] { height: auto !important; min-height: 48px; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0; line-height: 18px; padding: 5px 30px; } .stepper > .ui-btn { height: auto !important; } .stepper > .ui-btn--icon { width: 48px; } .stepper [data-label] .ui-icon { position: absolute; right: 10px; top: calc(50% - 8px); } .stepper small { font-size: var(--fs-13); }
     .rest > div { grid-template-columns: minmax(0, 1fr); gap: 6px; } .rest { gap: 18px; } .jump { width: auto; } .main .ui-segment { width: 100%; } .main .ui-segment > button { flex: 1; padding: 0 4px; }
   }
@@ -114,7 +115,10 @@ document.addEventListener('DOMContentLoaded', () => {
         for (let d = U().b(last); d >= first; d = add(U().a(d), -1)) { const a = U().a(d), g = U().group?.(a); if (g && g !== group) html += `<div class="ui-menu__label">${group = g}</div>`; const on = iso(a) === iso(start()); html += `<button type="button" class="ui-menu__item" role="menuitemradio" aria-checked="${on}" data-day="${iso(a)}"><span>${(U().item ?? U().name)(a)}</span><small>${U().when(a, d) || (today >= a && today <= d ? 'so far' : '')}</small></button>`; }
         list.innerHTML = html;
       }
-      ui.show(list, label); label.setAttribute('aria-expanded', true); const on = $('[aria-checked="true"], .ui-cal__day[tabindex="0"]', list); on.scrollIntoView({ block: 'center' }); on.focus({ focusVisible: false });
+      ui.show(list, label); label.setAttribute('aria-expanded', true); const on = $('[aria-checked="true"], .ui-cal__day[tabindex="0"]', list); on.scrollIntoView({ block: 'center' });
+      /* Never open on a heading whose own periods are scrolled away: then the group you are in comes first. */
+      const mine = $$('.ui-menu__label', list).findLast((h) => h.compareDocumentPosition(on) & 4), top = mine?.nextElementSibling, room = top ? top.offsetTop - list.scrollTop : 0;
+      if (room > 0 && room < mine.offsetHeight * 2 + 8) list.scrollTop = top.offsetTop - mine.offsetHeight; on.focus({ focusVisible: false });
     }
     label.addEventListener('click', () => (list.matches(':popover-open') ? ui.hide(list) : list.dataset.shut === 'now' ? 0 : open()));
     label.addEventListener('pointerdown', () => { list.dataset.shut = list.matches(':popover-open') ? 'now' : ''; }); label.addEventListener('keydown', () => { list.dataset.shut = ''; });

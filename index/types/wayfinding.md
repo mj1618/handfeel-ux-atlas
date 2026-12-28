@@ -35,12 +35,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Breadcrumbs (`breadcrumbs`)
 
-One line of links from the top level down to this page. Best for: Products with three or more levels, where people arrive deep from search, email or a shared link. Avoid when: The product is flat, or the page is a step in a form. In the test: You read it without noticing it. One press up always lands where the word says, and nothing needs explaining.
+One line of links from the top level down to this page. Best for: Products with three or more levels, where people arrive deep from search, email or a shared link. Avoid when: The product is flat, or the page is a step in a form. In the test: You read it without noticing. One press up lands exactly where the word says.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/breadcrumbs.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/breadcrumbs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/breadcrumbs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/breadcrumbs.html)
 
 ### 2. Sticky table of contents (`sticky-table-of-contents`)
 
-The page's headings stay beside the text, and the one you are reading is marked. Best for: Handbooks, help articles, policies, contracts and reports with 8 to 30 headings. Avoid when: The page is under about three screens long. In the test: The whole handbook is in sight and the mark keeps up as you scroll. On a phone it shrinks to one line you have to notice.
+The page's headings stay beside the text, and the one you are reading is marked. Best for: Handbooks, help articles, policies, contracts and reports with 8 to 30 headings. Avoid when: The page is under about three screens long. In the test: The whole handbook is in sight and the mark keeps up. On a phone it shrinks to one line you have to notice.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-table-of-contents.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-table-of-contents-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/sticky-table-of-contents.html)
 
 ### 3. Back link (`back-link`)
@@ -50,7 +50,7 @@ One link that returns to the list you came from, with its filter and scroll plac
 
 ### 4. Recently viewed menu (`recently-viewed-menu`)
 
-A clock button on every page lists the last ten records you opened. Best for: CRM, accounting, help desk and shop admin, where people jump between the same few records of different kinds all day. Avoid when: The product has five pages or one kind of record: the browser's Back or a back link is enough. In the test: Whatever you had a moment ago is the first row, invoice or customer or report. It feels like a second memory, for records only.
+A clock button on every page lists the last ten records you opened. Best for: CRM, accounting, help desk and shop admin, where people jump between the same few records of different kinds all day. Avoid when: The product has five pages or one kind of record: the browser's Back or a back link is enough. In the test: Whatever you had a moment ago is near the top, invoice or customer or report. A second memory, for records only.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/recently-viewed-menu.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/recently-viewed-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/recently-viewed-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/recently-viewed-menu.html)
 
 ### 5. Sticky section navigation (`sticky-section-navigation`)
@@ -60,7 +60,7 @@ A row of section links stays at the top and marks the section in view. Best for:
 
 ### 6. Return to draft bar (`return-to-draft-bar`)
 
-New idea, not seen in a product yet. Leave a half-filled form to fix something, and a bar takes you back to it. Best for: Long forms that depend on things set up elsewhere: invoices, orders, quotes, bookings, new staff. Avoid when: The missing thing is small: let people create it in a dialog and never leave the form. In the test: You walk off in the middle of an invoice and nothing is lost. One press puts the cursor back, and the new tax rate is already in.
+New idea, not seen in a product yet. Leave a half-filled form to fix something, and a bar takes you back to it. Best for: Long forms that depend on things set up elsewhere: invoices, orders, quotes, bookings, new staff. Avoid when: The missing thing is small: let people create it in a dialog and never leave the form. In the test: You walk off in the middle of an invoice and nothing is lost. One press puts the cursor back in the same field.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/return-to-draft-bar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/return-to-draft-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/return-to-draft-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/return-to-draft-bar.html)
 
 ### 7. Breadcrumbs with dropdowns (`breadcrumb-dropdowns`)
@@ -92,32 +92,32 @@ One part per page, with a list of parts on top and the next part named at the en
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Many levels, and people who land deep inside: **Breadcrumbs**. The only one that showed every level above at once, and one step out took one press at both widths
-- Best for Looking something up in one long page: **Sticky table of contents**. Part 13 of 14 took one press, and Back returned to the exact line
-- Best for Working through a filtered list, record by record: **Back link**. Two presses to open a record and return, with filter, scroll place and row all kept
+- Best for Many levels, and people who land deep inside: **Breadcrumbs**. It showed every level above at once, and one step out took one press at both widths. It takes the least room of all
+- Best for Looking something up in one long page: **Sticky table of contents**. Any of 14 parts and its subheadings one press away, and Back returned to the same line
+- Best for Working through a filtered list, record by record: **Back link**. One press back, with filter, scroll place and row all kept. No other option keeps the list
+- Best for Jumping between records of different kinds: **Recently viewed menu**. Two presses back to a record after three others in between. The back link knows only the list, the dropdowns only customers
+- Best for One long record with a few parts and one main action: **Sticky section navigation**. One press to any part on a phone too, where the contents list needs two, and the main button stays on screen
+- Best for Leaving a half-filled form to set something up: **Return to draft bar**. The new idea held up again: one press from four pages away brought back the text and the cursor, and it filled in the tax rate made on the way
 - Best for The same page for one customer after another: **Breadcrumbs with dropdowns**. Two presses, against three with plain breadcrumbs; on a phone three against four
-- Best for One long record with a few sections and one main action: **Sticky section navigation**. One press to any section on a phone too, where the contents list needs two, and the main button stays on screen
 - Best for A guide read in order: **Guide split into pages**. The next part is named where the text ends, and "Part 4 of 14" was clear without a press
-- Best for Going back and forth between a few records of different kinds: **Recently viewed menu**. Two presses to any of the last ten, whatever their kind. The back link only knows the list it came from, and the dropdown breadcrumbs only customers
-- Best for Leaving a half-filled form to set something up: **Return to draft bar**. The idea held up: the only one that brought back typed text, scroll place and cursor in one press from two pages away, and it filled in the tax rate made on the way
 
 Goals:
-1. Tell me what I am looking at and what it belongs to
-2. Take me one step out from here, to whatever holds this
-3. Get me straight to a topic much further on, skipping what is in between
-4. Have a look at something else, then put me exactly where I was
-5. Hard: show me this same thing, but for a different firm
+1. Tell me what I am looking at and where it sits
+2. Get me out of here, to whatever this is part of
+3. Skip to a particular bit I know is in here somewhere
+4. Show me this same thing for a different firm
+5. Hard: I have been in three or four other places since. Put me back at what I was busy with, exactly as I left it
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Breadcrumbs | 4/5 | 1.2 | 4/5 | 4.8 | 4/5 | 1.4 | 4/5 | 4.4 | 0 |
-| Sticky table of contents | 3/5 | 0.6 | 3/5 | 4.4 | 3/5 | 1.2 | 3/5 | 3.6 | 0 |
-| Back link | 4/5 | 1 | 4/5 | 5.2 | 4/5 | 1 | 4/5 | 5.2 | 0 |
-| Recently viewed menu | 4/5 | 1.2 | 4/5 | 4.4 | 4/5 | 1.2 | 4/5 | 4.4 | 0 |
-| Sticky section navigation | 3/5 | 0.6 | 3/5 | 4.6 | 3/5 | 0.6 | 3/5 | 4 | 0 |
-| Return to draft bar | 3/5 | 0.8 | 3/5 | 4 | 3/5 | 0.8 | 3/5 | 4 | 0 |
-| Breadcrumbs with dropdowns | 4/5 | 1.2 | 4/5 | 5.6 | 4/5 | 1.8 | 4/5 | 4.6 | 0 |
-| Guide split into pages | 3/5 | 0.6 | 3/5 | 4.4 | 3/5 | 1 | 3/5 | 4.2 | 0 |
+| Breadcrumbs | 3/5 | 0.8 | 3/5 | 4.2 | 3/5 | 1 | 3/5 | 3.8 | 0 |
+| Sticky table of contents | 3/5 | 0.8 | 3/5 | 4.2 | 3/5 | 1.2 | 3/5 | 3.6 | 0 |
+| Back link | 3/5 | 0.6 | 3/5 | 4 | 3/5 | 0.6 | 3/5 | 4 | 0 |
+| Recently viewed menu | 3/5 | 0.8 | 3/5 | 3.4 | 3/5 | 0.8 | 3/5 | 3.4 | 0 |
+| Sticky section navigation | 3/5 | 0.8 | 3/5 | 4.4 | 3/5 | 0.8 | 3/5 | 4.2 | 0 |
+| Return to draft bar | 2/5 | 0.2 | 2/5 | 3 | 2/5 | 0.2 | 2/5 | 3 | 0 |
+| Breadcrumbs with dropdowns | 3/5 | 0.6 | 3/5 | 4.6 | 3/5 | 1 | 3/5 | 3.8 | 0 |
+| Guide split into pages | 3/5 | 0.4 | 3/5 | 4.2 | 3/5 | 0.8 | 3/5 | 4 | 0 |
 
 ## Often used with it
 

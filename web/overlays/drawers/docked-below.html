@@ -45,7 +45,7 @@ html, body { height: 100%; } body { display: flex; flex-direction: column; min-h
 .plain { display: grid; grid-template-columns: 72px 1fr; gap: 6px var(--sp-3); margin: 0; } .plain dt, .plain dd { margin: 0; } .plain dt { color: var(--text-muted); }
 .pick { display: grid; place-content: center; justify-items: center; gap: 4px; height: 100%; } .pick p { margin: 0; }
 .low[aria-expanded="true"]:not(:hover) { background: none; }
-.only-cards { display: none; } @container ui-table (max-width: 640px) { .only-cards { display: inline; } }
+.only-cards { display: none; } @container ui-table (max-width: 640px) { .only-cards { display: inline; } .only-rows { display: none; } }
 .grand { display: flex; justify-content: flex-end; gap: var(--sp-4); margin: var(--sp-3) 0 0; padding-right: 12px; }
 .back { display: none; } .dock .ui-stepper { margin-block: 2px; } .short { white-space: nowrap; }
 @media (min-width: 861px) { .ui-toasts { bottom: calc(var(--dock, 0px) + 16px); } }
@@ -55,7 +55,7 @@ html, body { height: 100%; } body { display: flex; flex-direction: column; min-h
   .dock__bar { display: grid; grid-template-columns: auto 1fr auto auto; height: auto; padding: var(--sp-2); gap: 0; } .dock__bar .step { grid-row: 1; } .dock__bar .prev { grid-column: 3; } .dock__bar .next { grid-column: 4; }
   .dock__name { grid-column: 1 / -1; grid-row: 2; display: block; padding: var(--sp-1) var(--sp-2); } .dock__name > * { white-space: normal; display: block; } .dock .ui-tabs { grid-column: 1 / -1; grid-row: 3; margin: 0; padding: 0 var(--sp-2); height: 44px; }
   .dock__bar h2 { font-size: var(--fs-20); line-height: var(--lh-20); }
-  .dock__body > div { padding: 0 0 var(--sp-6); } .facts3 { grid-template-columns: 1fr; padding: var(--sp-4) var(--sp-4) var(--sp-8) !important; gap: var(--sp-6); }
+  .grand { padding-right: 16px; } .dock__body > div { padding: 0 0 var(--sp-6); } .facts3 { grid-template-columns: 1fr; padding: var(--sp-4) var(--sp-4) var(--sp-8) !important; gap: var(--sp-6); }
 }
 </style>
 </head>
@@ -128,7 +128,7 @@ function orderRows(list, popup) {
 const rowButton = (id) => $(`tr[data-id="${id}"] .open`);
 const TABLE = '<div class="ui-tablewrap"><table class="ui-table ui-table--reflow orders"><thead><tr><th>Customer</th><th>Status</th><th class="c-ship">Delivery</th><th class="is-num c-items">Items</th><th class="is-num">Total</th></tr></thead><tbody id="rows"></tbody></table></div>';
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const stepper = (id, label, n, extra = '') => `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="${label}, one fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="${id}" type="number" min="0" max="999" value="${n}" aria-label="${label}, quantity" ${extra}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="${label}, one more"><i data-ui-icon="plus sm"></i></button></div>`;
+const stepper = (id, label, n, extra = '') => `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="${label}, one fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="${id}" type="number" min="1" max="999" value="${n}" aria-label="${label}, quantity" ${extra}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="${label}, one more"><i data-ui-icon="plus sm"></i></button></div>`;
 
 /* ---- the panel below the page ---- */
 const rows = $('#rows'), dock = $('#dock'), over = $('#over'), grab = $('.grab'), narrow = matchMedia('(max-width: 860px)');
@@ -137,7 +137,7 @@ let now = null, height = 0, low = false;
 const head = (o) => `${o.name}, ${dayName(o.day).replace(/^(Today|Yesterday)$/, (s) => s.toLowerCase())} ${o.time}`;
 function drawRows() {
   const at = document.activeElement?.closest?.('tr[data-id]')?.dataset.id;
-  rows.innerHTML = ORDERS.map((o) => `<tr data-id="${o.id}"><td class="ui-num">#${o.id}</td><td class="clip" data-m="title"><button type="button" class="open">${esc(o.name)}</button></td><td data-m="meta"><span class="only-cards">#${o.id}, </span>${dayName(o.day)}, ${o.time}</td><td data-m="status">${statusMark(o.status)}</td><td>${o.ship}</td><td class="clip">${esc(o.address)}</td><td class="clip c-less">${esc(o.email)}</td><td class="ui-num">${o.phone}</td><td class="is-num">${count(o)}</td><td class="is-num" data-m="end">${money(total(o))}</td></tr>`).join('');
+  rows.innerHTML = ORDERS.map((o) => `<tr data-id="${o.id}"><td class="ui-num">#${o.id}</td><td class="clip" data-m="title"><button type="button" class="open">${esc(o.name)}</button></td><td data-m="meta"><span class="only-cards">#${o.id}, ${dayName(o.day).replace(/^(Today|Yesterday)$/, (s) => s.toLowerCase())} ${o.time}</span><span class="only-rows">${dayName(o.day)}, ${o.time}</span></td><td data-m="status">${statusMark(o.status)}</td><td>${o.ship}</td><td class="clip">${esc(o.address)}</td><td class="clip c-less">${esc(o.email)}</td><td class="ui-num">${o.phone}</td><td class="is-num">${count(o)}</td><td class="is-num" data-m="end">${money(total(o))}</td></tr>`).join('');
   mark(); if (at) rowButton(at)?.focus({ preventScroll: true });
 }
 function mark() { $$('tr[data-id]', rows).forEach((tr) => { const on = tr.dataset.id === now; on ? tr.setAttribute('aria-current', 'true') : tr.removeAttribute('aria-current'); $('.open', tr).setAttribute('aria-expanded', on && !low); }); }
@@ -191,7 +191,7 @@ function flush() {
   last.lk = { e, f, before };
 }
 $('#t-event').addEventListener('input', (e) => { if (e.target.id === 'st') change('status', e.target.value); if (e.target.id === 'note') change('note', e.target.value); });
-$('#t-order').addEventListener('input', (e) => { const k = e.target.dataset.q; if (k && e.target.value !== '') change('items', byId(now).items.map((i) => (i.k === k ? { k, n: Math.max(0, +e.target.value) } : i))); });
+$('#t-order').addEventListener('input', (e) => { const k = e.target.dataset.q; if (k && e.target.value !== '') change('items', byId(now).items.map((i) => (i.k === k ? { k, n: Math.max(1, +e.target.value) } : i))); });
 $('#t-order').addEventListener('change', (e) => { const k = e.target.dataset.pack; if (!k) return; const id = `${now}:${k}`; e.target.checked ? ready.add(id) : ready.delete(id); });
 dock.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || b.getAttribute('aria-disabled') === 'true') return; ({ prev: () => step(-1), next: () => step(1), close, low: () => { fold(!low); if (!low && now) reveal(now); } })[b.dataset.do](); });
 rows.addEventListener('click', (e) => { const tr = e.target.closest('tr[data-id]'); if (!tr) return; const id = tr.dataset.id; if (low) { fold(false); if (id === now) return reveal(id); } else if (id === now) return $('#dk-name').focus(); show(id); if (!narrow.matches) rowButton(id).focus({ preventScroll: true }); });

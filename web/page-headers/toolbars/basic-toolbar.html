@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basic toolbar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by the toolbar options: the quote being edited, and one row of tools */
+  body { background: var(--bg); }
+  .win { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .tb { display: flex; align-items: center; gap: 2px; min-width: 0; padding: 6px; background: var(--surface); }
+  .win > .tb:first-child { border-radius: var(--r-lg) var(--r-lg) 0 0; border-bottom: 1px solid var(--line); }
+  .tb__g { display: flex; align-items: center; gap: 2px; min-width: 0; }
+  .tb__g + .tb__g { margin-left: 6px; padding-left: 7px; border-left: 1px solid var(--line); }
+  .tb .ui-btn { flex: none; } .tb .ui-btn:not(.ui-btn--icon) { padding-inline: 10px; }
+  :is([data-tool], [data-look]).ui-btn:is([aria-pressed="true"], [aria-pressed="mixed"]) { color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, var(--surface)); }
+  :is([data-tool], [data-look]).ui-btn[aria-pressed="mixed"] { background: none; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 45%, var(--surface)); }
+  .stylebtn > [data-ui-label], .stylebtn > [data-style-now] { min-width: 78px; text-align: left; }
+  .doc { outline: 0; font-size: 15px; line-height: 24px; overflow-wrap: anywhere; }
+  .doc > :first-child { margin-top: 0; } .doc > :last-child { margin-bottom: 0; }
+  .doc p, .doc ul, .doc ol, .doc .tw, .doc figure { margin: 0 0 12px; }
+  .doc h2 { margin: 24px 0 6px; font-size: 20px; line-height: 28px; font-weight: var(--fw-strong); } .doc h3 { margin: 20px 0 4px; font-size: 16px; line-height: 24px; font-weight: var(--fw-strong); }
+  .doc ul, .doc ol { padding-left: 24px; } .doc ul { list-style: disc; } .doc ol { list-style: decimal; } .doc li { padding-left: 4px; }
+  .doc b { font-weight: var(--fw-strong); } .doc a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .doc mark { padding: 1px 0; color: inherit; font-weight: inherit; text-decoration: none; background: color-mix(in oklab, var(--warn) 26%, var(--surface)); } .doc mark.cmt { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); border-bottom: 2px solid var(--accent); cursor: pointer; }
+  .doc hr { margin: 20px 0; border: 0; border-top: 1px solid var(--line-press); }
+  .doc table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; } .doc :is(th, td) { height: 36px; padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .doc th { font-size: 13px; font-weight: var(--fw-medium); color: var(--text-muted); border-bottom-color: var(--line-press); } .doc .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; overflow-wrap: normal; }
+  .doc tfoot td { font-weight: var(--fw-strong); border-bottom: 0; }
+  .doc figure { width: 100%; border-radius: var(--r-md); cursor: pointer; } .doc figure svg { display: block; width: 100%; height: auto; border-radius: var(--r-md); background: var(--surface-2); }
+  .doc figure[data-size="small"] { width: 40%; } .doc figure[data-size="medium"] { width: 65%; } .doc figure[data-align="center"] { margin-inline: auto; } .doc figure[data-align="right"] { margin-left: auto; }
+  .doc figure.is-picked { outline: 2px solid var(--accent); outline-offset: 3px; }
+  ::highlight(kept) { background-color: color-mix(in oklab, var(--accent) 24%, var(--surface)); }
+  .doc ::selection { background: color-mix(in oklab, var(--accent) 24%, var(--surface)); }
+  .ui-menu__item .ui-two small { white-space: normal; }
+  @media (hover: none) { .ui-menu__item > kbd { display: none; } }
+  @media (max-width: 640px) { .doc .n { padding-inline: 4px; } .doc :is(th, td):first-child { padding-left: 0; } .doc :is(th, td):last-child { padding-right: 0; } }
+/* This option */
+  .page { max-width: 1080px; margin: 0 auto; padding: 24px; display: grid; gap: 24px; } .page > section { min-width: 0; }
+  .cap { margin: 0 0 8px; font-size: var(--fs-13); color: var(--text-muted); } .cap b { color: var(--text); font-weight: var(--fw-strong); }
+  .doc { padding: 16px 20px; }
+  .rec .ui-btn--danger-quiet { margin-left: auto; } .lone { border-radius: var(--r-lg) !important; border-bottom: 0 !important; }
+  .list { padding: 8px; gap: 8px; flex-wrap: wrap; } .list .ui-control { width: 260px; } .list .ui-btn--primary { margin-left: auto; } .list + .ui-tablewrap .ui-table { margin: 0; } .list-empty { padding: 24px 16px; text-align: center; } .list-empty p { margin: 0 0 12px; }
+  @media (min-width: 720px) { .win .ui-table td:first-child { padding-left: 16px; } .win .ui-table td:last-child { padding-right: 16px; } } .win .ui-table tr:last-child td { border-bottom: 0; }
+  .looks { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; } .looks > div { display: grid; justify-items: center; align-content: start; gap: 6px; font-size: var(--fs-13); color: var(--text-muted); text-align: center; padding: 12px 4px; } .is-ring { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 640px) {
+    .page { padding: 16px 12px 24px; } .tb { padding: 4px; } #bar .tb__g { flex: 1; gap: 0; } #bar .tb__g + .tb__g { margin-left: 2px; padding-left: 2px; } #bar [data-tool] { flex: 1 1 36px; width: auto; min-width: 0; padding: 0; } #bar .tb__g:nth-child(2) { flex: 1.5; } #bar .tb__g:last-child { flex: .5; }
+    .rec { gap: 0; } .rec .ui-btn { flex: 1 1 0 !important; min-width: 0; flex-direction: column; gap: 2px; height: 56px; padding: 4px 2px !important; font-size: 12px; } .rec .ui-btn > .ui-icon { margin: 0 !important; } .rec .ui-btn--danger-quiet { margin-left: 0; } .rec .long { display: none; }
+    .list .ui-control { width: 100%; order: 9; } .list .ui-btn > .ui-icon:first-child:not(:only-child) { display: none; } .wide { display: none; } .looks { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 class="ui-sr">Basic toolbar</h1>
+  <section><p class="cap"><b>Icons</b> for tools everybody knows</p>
+    <div class="win"><div class="tb" id="bar" role="toolbar" aria-label="Text tools"></div>
+      <div class="doc" id="doc" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Note on the quote" spellcheck="false"><p>Thank you for showing us around on <b>14 December</b>. We deliver on Monday 18 January 2027 and need the room empty from 7:30 am.</p></div></div></section>
+  <section><p class="cap"><b>Icons and words</b> for actions on a record</p>
+    <div class="win"><div class="tb rec lone" id="rec" role="toolbar" aria-label="Quote Q-2046">
+      <button class="ui-btn ui-btn--ghost" type="button" data-do="Quote Q-2046 is open for editing"><i data-ui-icon="edit"></i><span>Edit</span></button><button class="ui-btn ui-btn--ghost" type="button" data-do="Copied as quote Q-2051"><i data-ui-icon="copy"></i><span>Duplicate</span></button><button class="ui-btn ui-btn--ghost" type="button" data-do="Quote Q-2046.pdf downloaded" data-slow><i data-ui-icon="download"></i><span>PDF</span></button><button class="ui-btn ui-btn--ghost" type="button" data-do="Quote Q-2046 sent to the printer"><i data-ui-icon="printer"></i><span>Print</span></button><button class="ui-btn ui-btn--danger-quiet" type="button" data-do="Quote Q-2046 deleted" data-undo><i data-ui-icon="trash"></i><span>Delete</span></button></div></div></section>
+  <section><p class="cap"><b>Search, filter and sort</b> above a list</p>
+    <div class="win"><div class="tb list" id="list" role="toolbar" aria-label="Quotes">
+      <button class="ui-btn" type="button" data-ui-menu="m-status"><i data-ui-icon="filter"></i><span data-ui-label>Any status</span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn" type="button" data-ui-menu="m-sort"><i data-ui-icon="sort"></i><span data-ui-label>Newest first</span><i data-ui-icon="chevron-down sm"></i></button>
+      <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a quote" placeholder="Find a quote"></div>
+      <button class="ui-btn ui-btn--primary" type="button" data-do="Quote Q-2051 started"><i data-ui-icon="plus"></i><span>New<span class="wide"> quote</span></span></button></div>
+      <div class="ui-tablewrap"><table class="ui-table ui-table--compact ui-table--reflow" id="quotes" aria-label="Quotes"><tbody></tbody></table></div><div class="list-empty" id="none" hidden><p></p><button class="ui-btn ui-btn--sm" type="button">Show all quotes</button></div></div></section>
+  <section><p class="cap"><b>How a tool looks</b> in each state</p>
+    <div class="win looks" id="looks"></div></section>
+</main>
+<div class="ui-menu" id="m-status" popover aria-label="Status"></div><div class="ui-menu" id="m-sort" popover aria-label="Sort"></div>
+<script>
+/* ---- Shared by the toolbar options: a small real editor. The option itself follows below. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const DRAWN = {
+  'align-left': '<path d="M3 5h14M3 10h8M3 15h11"/>', 'align-center': '<path d="M3 5h14M6 10h8M4.5 15h11"/>', 'align-right': '<path d="M3 5h14M9 10h8M6 15h11"/>',
+  strike: '<path d="M3 10h14M14 6.2C13.4 4.9 12 4 10 4 7.7 4 6.2 5.1 6.2 6.900c0 1.4.9 2.3 2.6 3.100M6 13.600C6.5 15.1 8 16 10 16c2.4 0 4-1.2 4-3"/>',
+  marker: '<path d="M8 12.5 6.5 11l7-7.5 3 3L9 13.5 8 12.500ZM6.5 11 5 14.500l3.5-1M3 17.500h14"/>', clear: '<path d="M5 4h10M10 4 8.3 13M12.5 12.500l4 4M16.5 12.500l-4 4"/>',
+  'row-below': '<rect x="3" y="3.5" width="14" height="6" rx="1.5"/><path d="M10 12.500v5M7.5 15h5"/>', 'row-above': '<rect x="3" y="10.5" width="14" height="6" rx="1.5"/><path d="M10 2.500v5M7.5 5h5"/>',
+  'row-off': '<rect x="3" y="3.5" width="14" height="6" rx="1.5"/><path d="m8 13 4 4M12 13l-4 4"/>', 'col-right': '<rect x="3.5" y="3" width="6" height="14" rx="1.5"/><path d="M15 7.500v5M12.5 10h5"/>', 'col-off': '<rect x="3.5" y="3" width="6" height="14" rx="1.5"/><path d="m13 8 4 4M17 8l-4 4"/>',
+  spelling: '<path d="M3 11 6 4l3 7M4 9h4M11.5 4v7h2.200a2 2 0 0 0 0-4h-2.200M9.5 15l2 2 4.5-4.5"/>', rule: '<path d="M3 10h14M5 5h10M5 15h10" /><path d="M3 10h14" stroke-width="2.4"/>', alt: '<rect x="3" y="4" width="14" height="12" rx="1.5"/><path d="M6 9h8M6 12h5"/>',
+  small: '<rect x="3" y="3.5" width="14" height="13" rx="1.5" stroke-dasharray="2 2.2"/><rect x="5" y="9.5" width="5" height="5" rx=".8"/>', medium: '<rect x="3" y="3.5" width="14" height="13" rx="1.5" stroke-dasharray="2 2.2"/><rect x="5" y="7" width="8" height="7.5" rx=".8"/>', full: '<rect x="3" y="3.5" width="14" height="13" rx="1.5"/>',
+};
+const ic = (name, sm) => (DRAWN[name] ? `<svg class="ui-icon${sm ? ' ui-icon--sm' : ''}" viewBox="0 0 20 20" aria-hidden="true">${DRAWN[name]}</svg>` : ui.icon(name, sm ? 'sm' : undefined));
+const PICS = {
+  desk: ['Drawing of the oak reception desk', '<svg viewBox="0 0 480 200" aria-hidden="true"><g fill="none" stroke="var(--line-press)" stroke-width="2"><path d="M0 164h480"/><path d="M52 34h96v62H52zM100 34v62M52 65h96"/></g><g stroke="var(--text-muted)" stroke-width="2" stroke-linejoin="round"><path fill="color-mix(in oklab, var(--c4) 30%, var(--surface))" d="M186 92h204v72H186z"/><path fill="color-mix(in oklab, var(--c4) 48%, var(--surface))" d="M176 80h224v12H176z"/><path fill="var(--surface)" d="M316 40h52v30h-52z"/><path fill="none" d="M342 70v10M328 80h28M254 92v72M322 92v72"/></g></svg>'],
+  plan: ['Floor plan with the desk opposite the door', '<svg viewBox="0 0 480 200" aria-hidden="true"><g fill="none" stroke="var(--text-muted)" stroke-width="3"><path d="M300 176H60V24h360v152h-60"/></g><g stroke="var(--text-muted)" stroke-width="2"><path fill="none" d="M300 176a60 60 0 0 1 60-60v60"/><path fill="color-mix(in oklab, var(--c4) 40%, var(--surface))" d="M270 48h110v26H270z"/><g fill="var(--surface)"><path d="M84 48h24v24H84zM84 82h24v24H84zM84 116h24v24H84zM128 48h24v24h-24z"/></g></g></svg>'],
+};
+const doc = $('#doc'), drawPics = () => $$('figure', doc).forEach((f) => { const [name, art] = PICS[f.dataset.pic]; if (!f.firstChild) f.innerHTML = art; f.setAttribute('role', 'img'); f.setAttribute('aria-label', f.dataset.alt ?? name); });
+drawPics(); const FIRST = doc.innerHTML;
+
+/* The place in the text: the live selection, or the last one when the focus is in a tool */
+let keep = null, picked = null, past = [], future = [], burst = 0, painters = [];
+const BLOCK = 'p, h2, h3, li, td, th', el1 = (n) => (n?.nodeType === 1 ? n : n?.parentElement);
+const live = () => { const s = getSelection(); return s.rangeCount && doc.contains(s.anchorNode) && doc.contains(s.focusNode) ? s.getRangeAt(0) : null; };
+const range = () => live() ?? (keep?.startContainer.isConnected && doc.contains(keep.startContainer) ? keep : null);
+const at = (sel) => { if (picked) return null; const r = range(), x = r && el1(r.startContainer)?.closest(sel); return x && x !== doc && doc.contains(x) ? x : null; };
+function mark(a, ai, b = a, bi = ai) { const r = document.createRange(); r.setStart(a, ai); r.setEnd(b, bi); keep = r.cloneRange(); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+const caret = (el, end) => { const r = document.createRange(); r.selectNodeContents(el); r.collapse(!end); mark(r.startContainer, r.startOffset); };
+function texts(r) {
+  const out = [], w = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT); let n;
+  while (r && (n = w.nextNode())) if (n.data.trim() && r.intersectsNode(n)) { const a = n === r.startContainer ? r.startOffset : 0, b = n === r.endContainer ? r.endOffset : n.length; if (b > a) out.push([n, a, b]); }
+  return out;
+}
+/** What a text tool works on: the marked words, or the word the cursor is in. */
+function target() {
+  const r = range(); if (!r || !r.collapsed) return texts(r);
+  const n = r.startContainer; if (n.nodeType !== 3) return [];
+  let a = r.startOffset, b = a; while (a && /[\w'%]/.test(n.data[a - 1])) a--; while (b < n.length && /[\w'%]/.test(n.data[b])) b++;
+  return b > a ? [[n, a, b]] : [];
+}
+const blocks = () => { const r = range(); if (!r || picked) return []; const all = texts(r).map(([n]) => n.parentElement.closest(BLOCK)); return [...new Set(all.length ? all : [el1(r.startContainer)?.closest(BLOCK)])].filter((b) => b && doc.contains(b)); };
+/** Takes n out of el, which goes on before and after it. */
+function lift(n, el) {
+  const r = document.createRange(); r.setStartBefore(el); r.setEndBefore(n); const a = r.extractContents(); r.setStartAfter(n); r.setEndAfter(el); const b = r.extractContents();
+  if (a.textContent.trim() || a.textContent === ' ') el.before(a); if (b.textContent.trim() || b.textContent === ' ') el.after(b); el.replaceWith(...el.childNodes);
+}
+const has = (tag) => { const l = target().map(([n]) => !!n.parentElement.closest(tag)); return l.length ? (l.every(Boolean) ? true : l.some(Boolean) ? 'mixed' : false) : !!at(tag); };
+function wrap(tag, add, set) {
+  const r = range(), list = target(); if (!list.length) return []; const lone = r.collapsed && [r.startContainer, r.startOffset], made = [];
+  const nodes = list.map(([n, a, b]) => { if (b < n.length) n.splitText(b); return a ? n.splitText(a) : n; });
+  for (const n of nodes) { let old; while ((old = n.parentElement.closest(tag)) && doc.contains(old)) lift(n, old); if (add) { const [name, cls] = tag.split(':')[0].split('.'), w = document.createElement(name); if (cls) w.className = cls; set?.(w); n.replaceWith(w); w.append(n); made.push(w); } }
+  if (lone) { const n = nodes[0], i = lone[1] - list[0][1]; mark(n, Math.max(0, Math.min(n.length, i))); } else mark(nodes[0], 0, nodes.at(-1), nodes.at(-1).length);
+  return made;
+}
+/** Changes elements but leaves the text nodes alone, so the selection can be put back. */
+function keepPlace(change) { const r = range(), [a, ai, b, bi] = [r.startContainer, r.startOffset, r.endContainer, r.endOffset]; change(); if (a.isConnected && b.isConnected) mark(a, ai, b, bi); }
+const retag = (el, tag) => { const x = document.createElement(tag); if (el.style.textAlign) x.style.textAlign = el.style.textAlign; x.append(...el.childNodes); el.replaceWith(x); return x; };
+const unlist = (li) => { const l = li.closest('ul, ol'), p = retag(li, 'p'); lift(p, l); return p; };
+function toList(kind) {
+  const on = kind.toLowerCase(); keepPlace(() => {
+    const bs = blocks(); if (bs.every((b) => b.closest(on))) { bs.forEach(unlist); return; }
+    let list = null; for (const b of bs) { if (b.matches('li')) { const l = b.parentElement; if (!l.matches(on)) list = retag(l, on); else list = l; continue; } const li = retag(b, 'li'), before = li.previousElementSibling; if (list && before === list) list.append(li); else { list = document.createElement(on); li.replaceWith(list); list.append(li); } }
+  });
+}
+const rows = () => { if (picked) return []; const r = range(), set = new Set(texts(r).map(([n]) => n.parentElement.closest('tbody tr'))); if (!set.size || r.collapsed) { const x = at('tbody tr'); return x ? [x] : []; } return [...set].filter(Boolean); };
+const chosenLink = () => at('a');
+
+/* Undo: one step for each tool, one for each stretch of typing */
+const path = (n) => { const p = []; for (; n && n !== doc; n = n.parentNode) p.unshift([...n.parentNode.childNodes].indexOf(n)); return p; }, node = (p) => p.reduce((n, i) => n?.childNodes[i], doc);
+const snap = () => { const r = range(), pic = picked && $$('figure', doc).indexOf(picked); picked?.classList.remove('is-picked'); const s = { html: doc.innerHTML, sel: r && [path(r.startContainer), r.startOffset, path(r.endContainer), r.endOffset], pic }; picked?.classList.add('is-picked'); return s; };
+const step = () => { past.push(snap()); if (past.length > 100) past.shift(); future = []; burst = 0; };
+function restore(s) { doc.innerHTML = s.html; picked = null; keep = null; if (typeof s.pic === 'number') pick($$('figure', doc)[s.pic]); else if (s.sel) try { mark(node(s.sel[0]), s.sel[1], node(s.sel[2]), s.sel[3]); } catch { /* the place is gone */ } }
+const back = () => { future.push(snap()); restore(past.pop()); burst = 0; }, again = () => { past.push(snap()); restore(future.pop()); burst = 0; };
+const pick = (f) => { picked?.classList.remove('is-picked'); picked = f ?? null; if (f) { f.classList.add('is-picked'); getSelection().removeAllRanges(); keep = null; } };
+const letGo = () => { pick(null); keep = null; getSelection().removeAllRanges(); if (doc.contains(document.activeElement)) document.activeElement.blur(); paint(); };
+
+/* The amounts follow the figures */
+const num = (t) => Number(t.replace(/[^\d.]/g, '')) || 0, cash = (n) => ui.money(n, '');
+const total = () => { const t = $('#items', doc); if (!t?.tFoot) return; const col = [...t.tHead.rows[0].cells].findIndex((c) => c.textContent === 'Amount'); if (col < 3) return; let sum = 0; for (const r of t.tBodies[0].rows) { const v = num(r.cells[1].textContent) * num(r.cells[2].textContent); sum += v; const c = r.cells[col]; if (c && c.textContent !== cash(v) && r.cells[1].textContent.trim()) c.textContent = cash(v); } const s = t.tFoot.rows[0].cells[1]; if (s.textContent !== cash(sum)) s.textContent = cash(sum); };
+
+const needText = () => (picked ? 'Not for pictures. Click in some text.' : !range() ? 'Click in the text first.' : null);
+const needTable = () => (at('tbody tr') ? null : at('table') ? 'Click in a row under the headings.' : 'Click in a table first.');
+const needPic = () => (picked ? null : 'Click a picture first.');
+const inline = (tag) => ({ edits: true, off: needText, on: () => has(tag), run: () => wrap(tag, has(tag) !== true) });
+const insert = (x) => { const b = picked ?? at('.tw') ?? at('ul, ol') ?? blocks()[0]; if (b) b.after(x); else doc.append(x); return x; };
+const STYLES = { p: 'Normal text', h2: 'Heading', h3: 'Subheading' };
+const T = {
+  undo: { icon: 'undo', label: 'Undo', key: 'mod+z', off: () => (past.length ? null : 'Nothing to undo yet.'), run: back },
+  redo: { icon: 'redo', label: 'Redo', key: 'mod+shift+z', off: () => (future.length ? null : 'Nothing to redo.'), run: again },
+  style: { label: (v) => STYLES[v], radio: true, edits: true, off: () => needText() ?? (at('table') ? 'Table cells have one style.' : null), on: (v) => blocks().every((b) => b.matches(v)) && blocks().length > 0, run: (v) => keepPlace(() => blocks().forEach((b) => { const p = b.matches('li') ? unlist(b) : b; if (!p.matches(v)) retag(p, v); })) },
+  bold: { icon: 'bold', label: 'Bold', key: 'mod+b', ...inline('b'), off: () => needText() ?? (at('h2, h3') ? 'Headings are always bold.' : null) },
+  italic: { icon: 'italic', label: 'Italic', key: 'mod+i', ...inline('i') }, underline: { icon: 'underline', label: 'Underline', key: 'mod+u', ...inline('u') },
+  strike: { icon: 'strike', label: 'Strikethrough', key: 'mod+shift+x', ...inline('s') }, highlight: { icon: 'marker', label: 'Highlight', key: 'mod+shift+h', ...inline('mark:not(.cmt)') },
+  clear: { icon: 'clear', label: 'Clear formatting', key: 'mod+\\', edits: true, off: needText, run: () => { ['b', 'i', 'u', 's', 'mark:not(.cmt)'].forEach((t) => has(t) && wrap(t, false)); blocks().forEach((b) => (b.style.textAlign = '')); } },
+  align: { icon: (v) => `align-${v}`, label: (v) => ({ left: 'Align left', center: 'Align centre', right: 'Align right' })[v], radio: true, edits: true, off: () => (picked ? null : needText()), on: (v) => (picked ? picked.dataset.align === v : blocks().length > 0 && blocks().every((b) => { const a = getComputedStyle(b).textAlign; return (a === 'start' ? 'left' : a) === v; })), run: (v) => { if (picked) picked.dataset.align = v; else blocks().forEach((b) => { b.style.textAlign = v; }); } },
+  bullets: { icon: 'list', label: 'Bulleted list', key: 'mod+shift+8', edits: true, off: () => needText() ?? (at('table') ? 'Not inside a table.' : null), on: () => blocks().length > 0 && blocks().every((b) => b.closest('ul')), run: () => toList('ul') },
+  numbers: { icon: 'list-number', label: 'Numbered list', key: 'mod+shift+7', edits: true, off: () => needText() ?? (at('table') ? 'Not inside a table.' : null), on: () => blocks().length > 0 && blocks().every((b) => b.closest('ol')), run: () => toList('ol') },
+  link: { icon: 'link', label: 'Link', key: 'mod+k', asks: true, off: () => needText() ?? (target().length ? null : 'Mark some words first.'), on: () => !!chosenLink(), run: (v, by) => ask('link', by) },
+  comment: { icon: 'chat', label: 'Comment', key: 'mod+alt+m', asks: true, off: () => needText() ?? (target().length ? null : 'Mark some words first.'), run: (v, by) => ask('comment', by) },
+  image: { icon: 'image', label: 'Picture', edits: true, run: () => { const f = insert(Object.assign(document.createElement('figure'), { contentEditable: 'false' })); Object.assign(f.dataset, { pic: 'plan', size: 'medium', align: 'left' }); drawPics(); pick(f); f.scrollIntoView({ block: 'nearest' }); } },
+  table: { icon: 'table', label: 'Table', edits: true, run: () => { const w = insert(Object.assign(document.createElement('div'), { className: 'tw', innerHTML: `<table><thead><tr><th>Heading</th><th>Heading</th><th>Heading</th></tr></thead><tbody>${'<tr><td><br></td><td><br></td><td><br></td></tr>'.repeat(2)}</tbody></table>` })); pick(null); caret($('td', w)); w.scrollIntoView({ block: 'nearest' }); } },
+  line: { icon: 'rule', label: 'Dividing line', edits: true, run: () => insert(document.createElement('hr')).scrollIntoView({ block: 'nearest' }) },
+  rowBelow: { icon: 'row-below', label: 'Row below', edits: true, off: needTable, run: () => newRow('after') }, rowAbove: { icon: 'row-above', label: 'Row above', edits: true, off: needTable, run: () => newRow('before') },
+  rowDelete: { icon: 'row-off', label: () => (rows().length > 1 ? `Delete ${rows().length} rows` : 'Delete row'), edits: true, danger: true, off: () => needTable() ?? (rows().length === at('tbody').rows.length ? 'A table needs at least one row.' : null), run: () => { const l = rows(), n = l.at(-1).nextElementSibling ?? l[0].previousElementSibling; l.forEach((r) => r.remove()); caret(n.cells[0], true); total(); ui.say(`${l.length} deleted`); } },
+  colRight: { icon: 'col-right', label: 'Column right', edits: true, off: needTable, run: () => { const c = at('td'), i = c.cellIndex, t = c.closest('table'); if (t.rows[0].cells.length > 5) return ui.toast('Six columns are the most that fit on the page.'); [...t.tHead.rows, ...t.tBodies[0].rows].forEach((r) => { const x = document.createElement(r.cells[0].tagName); x.innerHTML = r.parentElement.tagName === 'THEAD' ? 'Heading' : '<br>'; r.cells[i].after(x); }); if (t.tFoot) { const f = t.tFoot.rows[0].cells[0]; if (i < f.colSpan) f.colSpan++; else t.tFoot.rows[0].append(document.createElement('td')); } caret(c.nextElementSibling); } },
+  colDelete: { icon: 'col-off', label: 'Delete column', edits: true, danger: true, off: () => { const why = needTable(), c = at('td'); return why ?? (c.closest('#items') && ['Item', 'Qty', 'Price', 'Amount'].includes(c.closest('table').rows[0].cells[c.cellIndex]?.textContent) ? 'The total needs this column.' : c.closest('tr').cells.length < 2 ? 'A table needs at least one column.' : null); }, run: () => { const c = at('td'), i = c.cellIndex, t = c.closest('table'), n = c.previousElementSibling ?? c.nextElementSibling; [...t.tHead.rows, ...t.tBodies[0].rows].forEach((r) => r.cells[i]?.remove()); if (t.tFoot) { const f = t.tFoot.rows[0].cells[0]; if (i < f.colSpan) f.colSpan--; else t.tFoot.rows[0].lastElementChild.remove(); } caret(n, true); } },
+  size: { icon: (v) => v, label: (v) => ({ small: 'Small', medium: 'Medium', full: 'Full width' })[v], radio: true, edits: true, off: needPic, on: (v) => picked?.dataset.size === v, run: (v) => { picked.dataset.size = v; } },
+  replace: { icon: 'refresh', label: 'Replace', edits: true, off: needPic, run: () => { picked.dataset.pic = picked.dataset.pic === 'desk' ? 'plan' : 'desk'; delete picked.dataset.alt; picked.innerHTML = ''; drawPics(); } },
+  alt: { icon: 'alt', label: 'Description', asks: true, off: needPic, run: (v, by) => ask('alt', by) },
+  remove: { icon: 'trash', label: 'Remove', edits: true, danger: true, off: needPic, run: () => { const f = picked, n = f.nextElementSibling ?? f.previousElementSibling; pick(null); f.remove(); if (n) caret(n); } },
+  spelling: { icon: 'spelling', label: 'Check spelling', on: () => doc.spellcheck, run: () => { doc.spellcheck = !doc.spellcheck; ui.toast(doc.spellcheck ? 'Spelling is checked while you type' : 'Spelling is no longer checked', { replace: 'say' }); } },
+  print: { icon: 'printer', label: 'Print', key: 'mod+p', run: () => ui.toast('Quote Q-2046 sent to the printer: 1 page', { replace: 'say' }) },
+  pdf: { icon: 'download', label: 'Download PDF', run: () => ui.toast('Quote Q-2046.pdf downloaded', { kind: 'good', replace: 'say' }) },
+};
+function newRow(where) { const l = rows(), row = where === 'after' ? l.at(-1) : l[0], x = row.cloneNode(true); [...x.cells].forEach((c) => { c.innerHTML = '<br>'; }); row[where](x); caret(x.cells[0]); }
+const val = (x, v) => (typeof x === 'function' ? x(v) : x);
+
+function act(id, v, by) {
+  const t = T[id], why = t.off?.(v); if (why) { ui.toast(`${val(t.label, v)}: ${why.charAt(0).toLowerCase()}${why.slice(1)}`, { replace: 'say' }); return; }
+  const from = document.activeElement, tool = from?.closest?.('[role="toolbar"], .ui-popover') && !doc.contains(from) && from.matches(':focus-visible') ? from : null;
+  if (t.edits) step(); t.run(v, by); paint();
+  if (t.asks) return; if (tool?.isConnected && tool.getClientRects().length) tool.focus({ preventScroll: true }); else if (range() || picked) doc.focus({ preventScroll: true });
+  if (picked) getSelection().removeAllRanges();
+}
+
+/* One tool as a button or as a menu row */
+const button = (id, { v, words, big, cls = '' } = {}) => { const t = T[id], name = val(t.label, v); return `<button class="ui-btn ui-btn--ghost ${words || big ? '' : 'ui-btn--icon'} ${cls}" type="button" data-tool="${id}"${v ? ` data-v="${v}"` : ''} aria-label="${name}">${ic(val(t.icon, v))}${words || big ? `<span>${name}</span>` : ''}</button>`; };
+const item = (id, { v, name } = {}) => { const t = T[id]; return `<button class="ui-menu__item" type="button" data-tool="${id}"${v ? ` data-v="${v}"` : ''} role="${t.on ? (t.radio ? 'menuitemradio' : 'menuitemcheckbox') : 'menuitem'}">${t.on ? ui.icon('check') : t.icon ? ic(val(t.icon, v)) : ''}<span class="ui-two"><span>${name ?? val(t.label, v)}</span><small hidden></small></span>${t.key ? `<kbd>${ui.keyText(t.key)}</kbd>` : ''}</button>`; };
+const styleMenu = () => ['p', 'h2', 'h3'].map((v) => item('style', { v })).join('');
+const styleButton = (menu = 'm-style') => `<button class="ui-btn ui-btn--ghost stylebtn" type="button" data-ui-menu="${menu}" aria-label="Text style"><span data-style-now>Normal text</span>${ui.icon('chevron-down', 'sm')}</button>`;
+function paintTool(b) {
+  const t = T[b.dataset.tool], v = b.dataset.v, why = t.off?.(v) ?? null, name = val(t.label, v), row = b.matches('.ui-menu__item'), set = (k, x) => { if (b.getAttribute(k) !== String(x)) b.setAttribute(k, x); };
+  if (why) set('aria-disabled', true); else b.removeAttribute('aria-disabled');
+  if (t.on) set(row ? 'aria-checked' : 'aria-pressed', why && !/bold/.test(why) ? false : why ? true : t.on(v));
+  if (row) { const s = $('small', b); if (s) { s.hidden = !why; s.textContent = why ?? ''; } const n = $('.ui-two > span', b); if (!b.dataset.name && n && typeof t.label === 'function' && n.textContent !== name) n.textContent = name; return; }
+  const words = $('span', b), bare = !words || !words.getClientRects().length; if (words && words.textContent !== name) words.textContent = name; set('aria-label', why ? `${name}. ${why}` : name);
+  if (why || bare || t.key) { set('data-ui-tip', why ? `${name}: ${why.charAt(0).toLowerCase()}${why.slice(1)}` : name); if (t.key && !why) set('data-ui-tip-key', t.key); else b.removeAttribute('data-ui-tip-key'); } else b.removeAttribute('data-ui-tip');
+}
+function paint() {
+  const now = Object.keys(STYLES).filter((v) => blocks().some((b) => b.matches(v))), label = picked ? 'Picture' : at('table') ? 'Table text' : now.length > 1 ? 'Mixed' : now.length ? STYLES[now[0]] : at('li') ? 'List' : 'Normal text';
+  $$('[data-style-now]').forEach((x) => { x.textContent = label; }); $$('[data-tool]').forEach(paintTool);
+  if (window.Highlight && CSS.highlights) { if (keep && !keep.collapsed && document.activeElement !== doc && keep.startContainer.isConnected) CSS.highlights.set('kept', new Highlight(keep)); else CSS.highlights.delete('kept'); }
+  painters.forEach((f) => f());
+}
+
+/* A question that belongs to the words: the address of a link, a comment, the description of a picture */
+const ASKS = { link: ['Address', 'Add link', 'northgateclinic.example', () => chosenLink()?.getAttribute('href') ?? ''], comment: ['Comment', 'Add comment', 'Write to your team', () => ''], alt: ['Describe the picture', 'Save', 'Said aloud by screen readers', () => picked.dataset.alt ?? picked.getAttribute('aria-label')] };
+let asking = null, held = null;
+const goBack = () => { doc.focus({ preventScroll: true }); if (picked) getSelection().removeAllRanges(); else if (held?.[0].isConnected) mark(...held); };
+const answer = (kind, text) => {
+  text = text.trim(); if (kind === 'alt') { step(); picked.dataset.alt = text; drawPics(); return paint(); }
+  if (kind === 'link') { step(); const href = text && !/^(https?:|mailto:|#|\/)/.test(text) ? `https://${text}` : text; if (chosenLink()) { const a = chosenLink(); if (href) a.setAttribute('href', href); else a.replaceWith(...a.childNodes); } else if (href) wrap('a', true, (a) => a.setAttribute('href', href)); }
+  if (kind === 'comment' && text) { step(); wrap('mark.cmt', true, (m) => { m.dataset.note = text; }); ui.toast('Comment added', { kind: 'good', replace: 'say' }); }
+  paint();
+};
+let ask = (kind, by) => {
+  const [label, go, hint, now] = ASKS[kind], old = now(); let pop = $('#ask'); if (!pop) { document.body.insertAdjacentHTML('beforeend', '<form class="ui-popover ui-popover--sheet" id="ask" popover novalidate></form>'); pop = $('#ask');
+    pop.addEventListener('submit', (e) => { e.preventDefault(); const k = asking, t = $('input', pop).value; asking = null; ui.hide(pop); goBack(); answer(k, t); held = null; });
+    pop.addEventListener('click', (e) => { if (e.target.closest('[data-off]')) { asking = null; ui.hide(pop); goBack(); answer('link', ''); held = null; } });
+    pop.addEventListener('toggle', (e) => { if (e.newState === 'closed' && asking) { asking = null; goBack(); held = null; paint(); } }); }
+  const r = range(); held = r && [r.startContainer, r.startOffset, r.endContainer, r.endOffset]; asking = kind; pop.setAttribute('aria-label', label); pop.innerHTML = `<div class="ui-field"><label class="ui-label" for="ask-in">${label}</label><input class="ui-input" id="ask-in" placeholder="${hint}" autocomplete="off" value="${ui.escape(old)}"></div><div class="ui-row" style="margin-top:12px"><button class="ui-btn ui-btn--primary" type="submit">${kind === 'link' && old ? 'Save link' : go}</button>${kind === 'link' && old ? '<button class="ui-btn ui-btn--ghost" type="button" data-off>Remove link</button>' : ''}</div>`;
+  const box = !by?.getClientRects().length && (picked ?? keep)?.getBoundingClientRect(); ui.show(pop, by?.getClientRects().length ? by : doc, box ? { at: { x: box.left, y: box.bottom + 4 } } : {}); $('input', pop).focus(); $('input', pop).select();
+};
+
+/* The editor's own events */
+document.addEventListener('selectionchange', () => { const r = live(); if (!r || doc.contentEditable !== 'true') return; if (picked) { getSelection().removeAllRanges(); return; } keep = r.cloneRange(); paint(); });
+document.addEventListener('mousedown', (e) => { if (e.target.closest('[data-tool], .stylebtn, [role="toolbar"] [data-ui-menu]')) e.preventDefault(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-tool]'); if (!b) return; if (b.matches('[role="menuitemcheckbox"]') && b.getAttribute('aria-disabled') !== 'true') { let m = b.closest('.ui-menu[popover]'); while (m?.parentElement.closest('.ui-menu[popover]')) m = m.parentElement.closest('.ui-menu[popover]'); if (m) ui.hide(m); } act(b.dataset.tool, b.dataset.v, b); });
+doc.addEventListener('mousedown', (e) => { const f = e.target.closest('figure'); if (f) { e.preventDefault(); pick(f); doc.focus({ preventScroll: true }); getSelection().removeAllRanges(); paint(); } else if (picked) { pick(null); paint(); } });
+doc.addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault(); });
+doc.addEventListener('beforeinput', (e) => { if (/^history/.test(e.inputType)) { e.preventDefault(); act(e.inputType === 'historyUndo' ? 'undo' : 'redo'); return; } if (/^format/.test(e.inputType)) { e.preventDefault(); return; } if (picked) { e.preventDefault(); if (/^delete/.test(e.inputType)) act('remove'); return; } if (e.inputType === 'insertParagraph' && at('table')) { e.preventDefault(); return; } if (!burst) step(); clearTimeout(burst); burst = setTimeout(() => { burst = 0; }, 900); });
+doc.addEventListener('input', () => { total(); paint(); });
+doc.addEventListener('paste', (e) => { e.preventDefault(); const t = e.clipboardData.getData('text/plain'); if (t) document.execCommand('insertText', false, t); });
+doc.addEventListener('focus', paint); doc.addEventListener('blur', paint);
+document.addEventListener('keydown', (e) => {
+  if (e.defaultPrevented || (!doc.contains(e.target) && e.target !== document.body && !e.target.closest('[role="toolbar"], [role="menubar"]'))) return;
+  if (picked && doc.contains(e.target)) { if (/^(Delete|Backspace)$/.test(e.key)) { e.preventDefault(); return act('remove'); } if (e.key === 'Escape') { e.preventDefault(); return letGo(); } if (/^Arrow/.test(e.key)) { e.preventDefault(); const up = /Up|Left/.test(e.key), n = up ? picked.previousElementSibling : picked.nextElementSibling; if (n) { pick(null); caret(n, up); paint(); } return; } }
+  if (e.key === 'Tab' && at('td') && doc.contains(e.target)) { const c = $$('tbody td', at('table')), n = c[c.indexOf(at('td')) + (e.shiftKey ? -1 : 1)]; if (n) { e.preventDefault(); caret(n, true); paint(); } return; }
+  for (const [id, t] of Object.entries(T)) if (t.key && !t.native && ui.isKey(e, t.key)) { e.preventDefault(); return act(id, undefined, $$(`[data-tool="${id}"].ui-btn`).find((b) => b.getClientRects().length)); }
+});
+document.execCommand?.('defaultParagraphSeparator', false, 'p');
+
+/* A toolbar is one Tab stop. Left and Right move inside it, Escape goes back to the text. */
+function rove(bar, down) {
+  const all = () => $$('button, input, select, [tabindex]', bar).filter((x) => x.getClientRects().length && !x.closest('.ui-menu, .ui-popover')), one = (x) => { $$('button, input, select, [tabindex]', bar).forEach((b) => { b.tabIndex = b === x ? 0 : -1; }); };
+  const home = () => { const l = all(); if (!l.some((x) => x.tabIndex === 0)) one(l.find((x) => x.getAttribute('aria-disabled') !== 'true') ?? l[0]); }; one(all().find((x) => x.getAttribute('aria-disabled') !== 'true') ?? all()[0]);
+  bar.addEventListener('focusin', (e) => all().includes(e.target) && one(e.target));
+  bar.addEventListener('keydown', (e) => {
+    const l = all(), i = l.indexOf(e.target); if (i < 0) return; if (e.key === 'Escape') { e.preventDefault(); return doc.focus({ preventScroll: true }); }
+    const typing = e.target.matches('input:not([type="checkbox"])'), to = { [down ? 'ArrowDown' : 'ArrowRight']: i + 1, [down ? 'ArrowUp' : 'ArrowLeft']: i - 1, Home: 0, End: l.length - 1 }[e.key]; if (to === undefined || typing) return;
+    e.preventDefault(); l[(to + l.length) % l.length].focus();
+  });
+  painters.push(home); return { all, home };
+}
+/** Tools that do not fit go into a More menu: least important first (the lowest data-rank), in the order of the row. */
+function fold(bar, menu, more, { words = true } = {}) {
+  let last = ''; const units = () => $$('[data-rank]', bar), groups = () => $$('.tb__g:not([data-more])', bar);
+  const run = () => {
+    const wide = bar.clientWidth; if (!wide) return; const had = document.activeElement, box = more.closest('[data-more]') ?? more;
+    units().forEach((u) => { u.hidden = false; }); groups().forEach((g) => { g.hidden = false; }); box.hidden = true; if (words) bar.classList.remove('is-tight');
+    const edge = () => bar.getBoundingClientRect().right - parseFloat(getComputedStyle(bar).paddingRight) + 0.5, over = () => [...bar.children].some((c) => c.getClientRects().length && c.getBoundingClientRect().right > edge());
+    if (words && over()) bar.classList.add('is-tight');
+    if (over()) { box.hidden = false; for (const u of units().sort((a, b) => a.dataset.rank - b.dataset.rank)) { if (!over()) break; u.hidden = true; groups().forEach((g) => { g.hidden = !$$('[data-rank]', g).some((x) => !x.hidden); }); } }
+    const gone = units().filter((u) => u.hidden), key = gone.map((u) => u.dataset.tool + (u.dataset.v ?? '')).join();
+    if (key !== last) { last = key; let g = null; const parts = gone.map((u) => { const p = u.closest('.tb__g'), sep = g && p !== g ? '<div class="ui-menu__sep"></div>' : ''; g = p; return sep + (u.matches('.stylebtn') ? styleMenu() : item(u.dataset.tool, { v: u.dataset.v })); }); menu.innerHTML = parts.join(''); if (menu.matches(':popover-open')) ui.hide(menu); }
+    if (had?.closest?.('[data-rank]')?.hidden) more.focus({ preventScroll: true }); more.dataset.n = gone.length; paint();
+  };
+  new ResizeObserver(run).observe(bar.parentElement); run(); return run;
+}
+const states = (list) => { let wait; const go = () => { clearTimeout(wait); wait = setTimeout(() => { doc.innerHTML = FIRST; past = []; future = []; pick(null); keep = null; (list[ui.state] ?? list.default)?.(); paint(); }, 20); }; document.addEventListener('ui:state', go); go(); };
+/** Marks words in the text: for the demo states. */
+const find = (words, only) => { const w = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const i = n.data.indexOf(words); if (i >= 0) return mark(n, i, n, only ? i : i + words.length); } };
+
+/* ---- This option ---- */
+const bar = $('#bar'), g = (name, ...b) => `<div class="tb__g" role="group" aria-label="${name}">${b.join('')}</div>`;
+bar.innerHTML = g('History', button('undo'), button('redo')) + g('Text', button('bold'), button('italic'), button('underline')) + g('Lists', button('bullets'), button('numbers')) + g('Insert', button('link'));
+rove(bar); rove($('#rec')); rove($('#list'));
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const done = () => ui.toast(b.dataset.do, { kind: 'good', replace: 'say', ...('undo' in b.dataset ? { kind: undefined, action: 'Undo', onAction: () => ui.toast('Quote Q-2046 is back', { replace: 'say' }) } : {}) });
+  if ('slow' in b.dataset) { b.setAttribute('aria-busy', true); setTimeout(() => { b.removeAttribute('aria-busy'); done(); }, 900); } else done();
+});
+/* The list under the third toolbar */
+const QUOTES = [['Q-2050', 'Bellbird Primary School', 'Sent', 4290, 28], ['Q-2049', 'Okafor and Daughters Accounting', 'Draft', 13777.61, 23], ['Q-2047', 'Riverbend Physiotherapy', 'Accepted', 2184.5, 18], ['Q-2046', 'Northgate Dental Clinic', 'Sent', 5610, 14]];
+const SORTS = { 'Newest first': (a, b) => b[4] - a[4], 'Highest amount': (a, b) => b[3] - a[3], 'Customer, A to Z': (a, b) => a[1].localeCompare(b[1]) }; let status = 'Any status', order = 'Newest first';
+const choice = (l, now) => l.map((x) => `<button class="ui-menu__item" type="button" role="menuitemradio" aria-checked="${x === now}"><i data-ui-icon="check"></i><span>${x}</span></button>`).join('');
+$('#m-status').innerHTML = choice(['Any status', 'Draft', 'Sent', 'Accepted'], status); $('#m-sort').innerHTML = choice(Object.keys(SORTS), order);
+function list() {
+  const q = $('#q').value.trim(), l = QUOTES.filter((x) => (status === 'Any status' || x[2] === status) && ui.matches(`${x[0]} ${x[1]}`, q)).sort(SORTS[order]);
+  $('#quotes tbody').innerHTML = l.map((x) => `<tr><td data-m="meta"><span class="ui-num">${x[0]}</span></td><td data-m="title">${ui.mark(x[1], q)}</td><td data-m="meta-end">${x[2]}</td><td class="is-num" data-m="end">${ui.money(x[3])}</td></tr>`).join(''); $('#quotes').hidden = !l.length; $('#none').hidden = !!l.length; $('#none p').textContent = `No ${status === 'Any status' ? '' : `${status.toLowerCase()} `}quotes${q ? ` match “${q}”` : ''}.`;
+}
+$('#q').addEventListener('input', () => { list(); ui.say(`${$$('#quotes tr').length} quotes`); });
+$('#m-status').addEventListener('click', (e) => { const i = e.target.closest('button'); if (i) { status = i.textContent.trim(); list(); } }); $('#m-sort').addEventListener('click', (e) => { const i = e.target.closest('button'); if (i) { order = i.textContent.trim(); list(); } });
+$('#none button').addEventListener('click', () => { $('#q').value = ''; status = 'Any status'; $$('#m-status button').forEach((x, i) => x.setAttribute('aria-checked', !i)); $('#list [data-ui-label]').textContent = status; list(); $('#q').focus(); });
+/* The states, drawn side by side */
+const look = (icon, name, attrs = '', words = name) => `<div><button class="ui-btn ui-btn--ghost ui-btn--icon ${/ring|hover/.test(attrs) ? attrs : ''}" type="button" ${/ring|hover/.test(attrs) ? '' : attrs}${/data-ui-tip/.test(attrs) ? '' : ` aria-label="${name}"`}>${ic(icon)}</button><span>${words}</span></div>`;
+$('#looks').innerHTML = look('bold', 'Rest') + look('bold', 'Pointer on it', 'is-hover') + look('bold', 'Focus', 'is-ring') + look('bold', 'On', 'data-look aria-pressed="true"') + look('bold', 'On for some of the words', 'data-look aria-pressed="mixed"', 'Partly on') + look('bold', 'Off', 'aria-disabled="true" data-ui-tip="Bold: headings are always bold."', 'Off, says why') + look('download', 'Working', 'aria-busy="true"');
+const paint0 = list; paint0();
+const say = (n, q) => () => { status = n; $('#q').value = q; $('#list [data-ui-label]').textContent = n; $$('#m-status button').forEach((x) => x.setAttribute('aria-checked', x.textContent.trim() === n)); list(); };
+const first = () => { say('Any status', '')(); find('14 December'); };
+states({ default: first, 'nothing-selected': () => { say('Any status', '')(); letGo(); }, 'partly-bold': () => { say('Any status', '')(); const p = $('p', doc), b = $('b', p); mark(p.firstChild, p.firstChild.length - 7, b.firstChild, 11); }, 'no-results': () => { first(); say('Draft', 'dental')(); } });
+</script>
+</body>
+</html>

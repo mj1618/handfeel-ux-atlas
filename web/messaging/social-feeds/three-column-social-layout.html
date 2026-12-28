@@ -37,9 +37,9 @@
   .day { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-12); line-height: 14px; color: var(--text-muted); } .day b { font-size: var(--fs-16); line-height: 20px; color: var(--text); }
   .event .ui-two { flex: 1; min-width: 0; }
   /* answers */
-  .thread { display: grid; gap: 14px; padding: 14px 0 8px; border-top: 1px solid var(--line); }
+  .thread { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; gap: 14px; padding: 14px 0 8px; border-top: 1px solid var(--line); }
   .thread .ui-comment { gap: 2px 10px; } .thread .ui-comment > .ui-avatar { grid-row: span 2; } .thread__none { margin: 0; color: var(--text-muted); }
-  .answer { display: flex; align-items: flex-end; gap: 8px; } .answer .ui-textarea { flex: 1; min-width: 0; min-height: var(--h-md); padding-block: 5px; resize: none; field-sizing: content; height: auto; max-height: 140px; }
+  .answer { display: flex; align-items: flex-end; gap: 8px; } .answer .ui-textarea { flex: 1; width: 0; min-width: 0; min-height: var(--h-md); padding-block: 5px; resize: none; field-sizing: content; height: auto; max-height: 140px; }
   /* a short film */
   .film { position: relative; display: block; width: 100%; height: 100%; } .film__pic { position: absolute; inset: 0; }
   .film__bar { position: absolute; inset: auto 0 0; height: 4px; background: color-mix(in oklab, var(--strong) 40%, transparent); } .film__bar i { display: block; height: 100%; width: 0; background: var(--on-strong); }
@@ -78,16 +78,17 @@
   #head:has(.ui-sr) { position: absolute; }
   .mid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); padding-bottom: 48px; } .mid h1 { margin: 0; }
   .right { display: grid; gap: 20px; } .block { display: grid; gap: 10px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); min-width: 0; } .block h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .block p { margin: 0; }
-  .pick { display: grid; gap: 2px; padding: 8px; margin: 0 -8px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .pick:hover { background: var(--wash-1); } .pick > span:first-child { font-weight: var(--fw-medium); line-height: 19px; text-wrap: pretty; } .pick + .pick { margin-top: -8px; }
+  .pick { display: grid; gap: 2px; padding: 8px; margin: 0 -8px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .pick:hover { background: var(--wash-1); } .pick > span:first-child { font-weight: var(--fw-medium); line-height: 19px; text-wrap: pretty; } .pick + .pick { margin-top: -8px; } .pick--all { margin: 0; padding: 14px 0 4px; border-top: 1px solid var(--line); border-radius: 0; } .pick--all > span:first-child { font-weight: var(--fw-strong); }
   .who { display: flex; align-items: center; gap: 10px; min-width: 0; } .who .ui-two { flex: 1; min-width: 0; }
   .ask { display: grid; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); } .ask__in { display: flex; align-items: center; gap: 12px; } .ask__in button { flex: 1; justify-content: flex-start; color: var(--text-muted); font-weight: var(--fw-regular); border-color: var(--line-field); }
   .grouphead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .grouphead > div { flex: 1; min-width: 0; } .grouphead p { margin: 2px 0 0; }
   .feed { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
   .end { display: grid; justify-items: center; gap: 6px; padding: 20px 16px; text-align: center; } .end p { margin: 0; } .end .ui-btn { margin-top: 8px; }
-  .fresh { position: sticky; top: 68px; z-index: 5; height: 0; display: grid; justify-items: center; }
-  .in-feed { display: none; }
+  /* The pill sits on the seam between the post box and the first post: it covers no name and moves nothing. */
+  .fresh { --g: 16px; position: sticky; top: calc(86px + var(--g) / 2); z-index: 5; height: 0; margin-bottom: calc(var(--g) * -1); display: grid; justify-items: center; } .fresh .ui-btn { height: var(--h-md); transform: translateY(calc(-50% - var(--g) / 2 + var(--d, 0px))); } .end .is-wait { background: var(--surface-2); color: var(--text); }
+  .in-feed { display: none; gap: 8px; }
   @media (max-width: 1159px) { .wrap { grid-template-columns: 208px minmax(0, 640px); } .right { display: none; } .in-feed { display: grid; } }
-  @media (max-width: 859px) { .left { display: none; } .wrap { grid-template-columns: minmax(0, 640px); padding: 16px 0 88px; } .mid { gap: 12px; } .grouphead, .mid > h1 { margin-inline: 16px; } }
+  @media (max-width: 859px) { .left { display: none; } .wrap { grid-template-columns: minmax(0, 640px); padding: 16px 0 88px; } .mid { gap: 12px; } .fresh { --g: 12px; --d: 2px; } .grouphead, #head > h1 { margin-inline: 16px; } }
   @media (max-width: 679px) { .ask, .feed .post, .block { border-inline: 0; border-radius: 0; } .feed { gap: 8px; } .ask__in > .ui-avatar { display: none; } }
 </style>
 </head>
@@ -300,8 +301,8 @@ const numbered = (html, list) => { let n = 0; return html.replace(/<article clas
 /* ---- what buttons do ---- */
 const A = {
   like(id) { S.liked.has(id) ? S.liked.delete(id) : S.liked.add(id); paint(id); },
-  save(id) { const on = !S.saved.has(id); on ? S.saved.add(id) : S.saved.delete(id); paint(id); App.saved?.(id, on); ui.toast(on ? 'Saved. Find it under your picture, top right.' : 'Taken out of your saved posts', { action: 'Undo', onAction: () => { on ? S.saved.delete(id) : S.saved.add(id); paint(id); App.saved?.(id, !on); } }); },
-  thread(id, b) { if (b.closest('[data-view="full"]')) return $('textarea', b.closest('.post')).focus(); S.open.has(id) ? S.open.delete(id) : S.open.add(id); paint(id); },
+  save(id) { const on = !S.saved.has(id); on ? S.saved.add(id) : S.saved.delete(id); paint(id); App.saved?.(id, on); ui.toast(on ? `Saved. Find it under ${App.savedIn ?? 'your picture, top right'}.` : 'Taken out of your saved posts', { action: 'Undo', onAction: () => { on ? S.saved.delete(id) : S.saved.add(id); paint(id); App.saved?.(id, !on); } }); },
+  thread(id, b) { if (b.closest('[data-view="full"]')) return $('textarea', b.closest('.post')).focus(); S.open.has(id) ? S.open.delete(id) : S.open.add(id); paint(id); if (S.open.has(id) && !get(id).re.length) $(`[data-id="${id}"] .answer textarea`)?.focus({ preventScroll: true }); },
   full(id) { S.full.add(id); paint(id); const el = $(`[data-id="${id}"] .post__text`); el.tabIndex = -1; el.focus({ preventScroll: true }); },
   play(id, b) { Film.toggle(b.closest('.film')); },
   read(id) { openPost(id); },
@@ -335,11 +336,13 @@ function openPost(id, list = run) {
   run = list; const p = get(id), at = list.indexOf(id), d = $('#reader'); S.seen?.add(id); App.opened?.(id);
   d.classList.toggle('is-pictured', !!(p.pic || p.film || p.img)); d.classList.toggle('ui-dialog--xl', !!(p.pic || p.film || p.img)); d.classList.toggle('ui-dialog--lg', !(p.pic || p.film || p.img));
   $('.read', d).innerHTML = `<div class="read__bar"><h2 class="ui-muted">${esc(GROUPS[p.group][0])}</h2>${list.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-step="-1" aria-label="Post before" ${at < 1 ? 'disabled' : ''}>${icon('chevron-left')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-step="1" aria-label="Next post" ${at === list.length - 1 ? 'disabled' : ''}>${icon('chevron-right')}</button>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div>${card(p, { all: true })}`;
-  if (!d.open) { ui.open('reader', document.activeElement); $('.post', d).focus({ focusVisible: false }); } d.scrollTop = 0;
+  if (!d.open) { ui.open('reader', document.activeElement); history.pushState({ read: 1 }, ''); $('.post', d).focus({ focusVisible: false }); } d.scrollTop = 0;
 }
 $('#reader').addEventListener('click', (e) => { const b = e.target.closest('[data-step]'); if (b) { const s = b.dataset.step; openPost(run[run.indexOf($('#reader .post').dataset.id) + +s]); ($(`#reader [data-step="${s}"]:enabled`) ?? $('#reader .post')).focus(); } });
 $('#reader').addEventListener('keydown', (e) => { if (e.target.matches('textarea')) return; const s = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (s) $(`#reader [data-step="${s}"]:enabled`)?.click(); });
-$('#reader').addEventListener('close', () => { if (Film.el) Film.pause(); });
+$('#reader').addEventListener('close', () => { if (Film.el) Film.pause(); if (history.state?.read) history.back(); });
+/* The Back button of the browser closes the post. It does not leave the feed. */
+addEventListener('popstate', () => { if ($('#reader').open && !history.state?.read) ui.close('reader'); });
 
 const composer = (k) => `<form class="compose" id="${k}-form"><div class="ui-field"><label class="ui-label" for="${k}-t">Title</label><input class="ui-input" id="${k}-t" maxlength="90" placeholder="Say it in one line"></div><div class="ui-field"><label class="ui-label" for="${k}-x">Text <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="${k}-x" rows="3"></textarea></div><div class="ui-field"><label class="ui-label" for="${k}-g">Group</label><span class="ui-select"><select id="${k}-g">${Object.entries(GROUPS).filter(([g]) => g !== 'news').map(([g, [n]]) => `<option value="${g}">${n}</option>`).join('')}</select></span></div><div class="compose__pic" hidden></div><div class="compose__foot"><label class="ui-btn compose__file">${icon('image')}Add a picture<input type="file" accept="image/*" aria-label="Add a picture"></label>${k === 'in' ? '<button class="ui-btn is-end" type="button" data-cancel>Cancel</button>' : '<span class="is-end"></span>'}<button class="ui-btn ui-btn--primary">Post</button></div></form>`;
 function wire(k, done) {
@@ -374,7 +377,7 @@ document.addEventListener('click', (e) => { if (e.target.closest('.brand')) { e.
 /* ---- this layout ---- */
 $('#topbar').outerHTML = topBar(false);
 let place = 'home', older = 0, waiting = [], last = LAST;
-const joined = new Set(['show', 'pack', 'market', 'money', 'news']), follows = new Set(['mei', 'leila']), seen = new Set();
+const joined = new Set(Object.keys(GROUPS)), follows = new Set(['mei', 'leila']), seen = new Set();
 const ABOUT = { show: 'Windows, shelves, tables and signs. Show what you tried and say what happened.', pack: 'Parcels, couriers, returns and what survives the post.', market: 'Email, signs, markets and getting people back.', money: 'Tills, stock counts, tax and prices.', supply: 'Who sells what, at which minimum order.', news: 'Written by the organisers: events, parking, council.' };
 const HOST = { show: 'grace', pack: 'mei', market: 'leila', money: 'josie', supply: 'arjun', news: 'team' };
 App.group = () => (GROUPS[place] && place !== 'news' ? place : null);
@@ -399,27 +402,38 @@ const aboutGroup = () => `<section class="block"><h2>About this group</h2><p>${A
 function sides() {
   $('#nav').innerHTML = `<ul class="ui-nav">${link('home', 'home', 'Home', 0)}${link('open', 'help', 'Questions to answer', open().length)}${link('events', 'calendar', 'Events', 0)}${link('saved', 'bookmark', 'Saved', 0)}</ul><p class="ui-nav__label">Your groups</p><ul class="ui-nav">${Object.entries(GROUPS).filter(([k]) => joined.has(k)).map(([k, [n]]) => link(k, GI[k], n, unread(k))).join('')}<li><button class="ui-nav__item" data-ui-dialog="groups" style="width:100%">${icon('plus')}<span>Find groups</span></button></li></ul>`;
   $('#right').innerHTML = GROUPS[place] ? aboutGroup() + popular() + coming() : coming() + popular() + people();
-  $('#tabs').innerHTML = [['home', 'home', 'Home'], ['groups', 'users', 'Groups'], ['events', 'calendar', 'Events'], ['saved', 'bookmark', 'Saved']].map(([k, i, n]) => `<a href="#${k}" data-place="${k}" ${place === k || (k === 'groups' && GROUPS[place]) ? 'aria-current="page"' : ''}>${icon(i)}<span>${n}</span></a>`).join('');
+  $('#tabs').innerHTML = [['home', 'home', 'Home'], ['groups', 'users', 'Groups'], ['events', 'calendar', 'Events'], ['saved', 'bookmark', 'Saved']].map(([k, i, n]) => `<a href="#${k}" data-place="${k}" ${place === k || (k === 'groups' && (GROUPS[place] || place === 'open')) ? 'aria-current="page"' : ''}>${icon(i)}<span>${n}</span></a>`).join('');
 }
 const groupRows = () => Object.entries(GROUPS).map(([k, [n, m]]) => `<div class="who"><a class="ui-two ui-link--quiet" href="#${k}" data-place="${k}" style="color:inherit"><span class="ui-strong">${n}</span><small>${plural(m, 'member')}${unread(k) && joined.has(k) ? `, ${unread(k)} new` : ''}</small></a><button class="ui-btn ui-btn--sm" data-join="${k}" aria-pressed="${joined.has(k)}" aria-label="${joined.has(k) ? 'Leave' : 'Join'} ${n}">${joined.has(k) ? 'Joined' : 'Join'}</button></div>`).join('');
 
+/** What waits, in the place that is open. */
+const pending = () => waiting.filter((p) => (place === 'home' ? joined.has(p.group) : place === p.group));
+/** The end never says "up to date" while something waits. */
+const endOf = (list, fresh, old) => { const g = GROUPS[place], n = pending().length, more = place !== 'home' || old ? '' : '<button class="ui-btn" id="older">Show older posts</button>';
+  if (n) return `<span class="tick is-wait">${icon('arrow-up')}</span><p class="ui-strong">${plural(n, 'new post')} came in while you were reading</p><p class="ui-muted">You have seen everything before that.</p><button class="ui-btn" data-fresh>Show ${plural(n, 'new post')}</button>${more}`;
+  return `${list || place === 'home' ? `<span class="tick">${icon('check')}</span>` : ''}<p class="ui-strong">${place === 'saved' ? (list ? 'That is everything you saved' : 'Nothing saved yet') : place === 'open' ? (list ? 'No other questions are waiting' : 'Every question has an answer') : g ? `That is every post in ${g[0]}` : 'You are up to date'}</p>${place === 'home' ? `<p class="ui-muted">${fresh ? 'That was everything since yesterday, 6:00 pm.' : 'Nothing new in your groups since 9:40 am today.'}</p>${more}` : place === 'saved' && !list ? '<p class="ui-muted">Press Save under a post to keep it here.</p>' : ''}`; };
+let ends = [0, 0, 0];
+const pill = () => { const n = pending().length; $('#fresh').hidden = !n; $('#fresh-b').innerHTML = `${icon('arrow-up', 'sm')}Show ${plural(n, 'new post')}`; };
 App.render = () => {
   App.inGroup = !!GROUPS[place]; const g = GROUPS[place];
   let list = shown().filter((p) => (g ? p.group === place : place === 'open' ? openQ(p) : place === 'saved' ? S.saved.has(p.id) : joined.has(p.group) || p.who === ME)), whole = place !== 'home';
   const fresh = whole ? list : list.filter((p) => p.at > last), rest = whole ? [] : list.filter((p) => p.at <= last), old = rest.slice(0, older);
-  $('#head').innerHTML = g ? `<div class="grouphead"><div><h1 class="ui-title" tabindex="-1">${g[0]}</h1><p class="ui-small ui-muted">${plural(g[1] + (joined.has(place) && place === 'supply' ? 1 : 0), 'member')}</p></div><button class="ui-btn ${joined.has(place) ? '' : 'ui-btn--primary'}" data-join="${place}" aria-pressed="${joined.has(place)}">${joined.has(place) ? `${icon('check', 'sm')}Joined` : 'Join group'}</button></div>` : `<h1 class="${place === 'home' ? 'ui-sr' : 'ui-title'}" tabindex="-1">${{ home: 'Home', open: 'Questions to answer', events: 'Events', saved: 'Saved posts', groups: 'Groups' }[place]}</h1>`;
+  $('#head').innerHTML = g ? `<div class="grouphead"><div><h1 class="ui-title" tabindex="-1">${g[0]}</h1><p class="ui-small ui-muted">${plural(g[1], 'member')}</p></div><button class="ui-btn ${joined.has(place) ? '' : 'ui-btn--primary'}" data-join="${place}" aria-pressed="${joined.has(place)}">${joined.has(place) ? `${icon('check', 'sm')}Joined` : 'Join group'}</button></div>` : `<h1 class="${place === 'home' ? 'ui-sr' : 'ui-title'}" tabindex="-1">${{ home: 'Home', open: 'Questions to answer', events: 'Events', saved: 'Saved posts', groups: 'Groups' }[place]}</h1>`;
   ask.hidden = ['events', 'saved', 'groups', 'open', 'news'].includes(place);
-  const html = fresh.map((p) => card(p)); if (place === 'home') html.splice(3, 0, popular('in-feed')); if (place === 'home' && html.length < 4) html.push(coming('in-feed'));
-  $('#body').innerHTML = place === 'groups' ? `<div class="block">${groupRows()}</div>` : place === 'events' ? `<div class="feed" role="feed" aria-label="Events">${coming()}${card(get('p4'))}</div>`
+  const html = fresh.map((p) => card(p)); if (place === 'home' && fresh.length > 2) html.splice(3, 0, popular('in-feed'));
+  ends = [list.length, fresh.length, old.length];
+  $('#body').innerHTML = place === 'groups' ? `<div class="block">${groupRows()}<button class="pick pick--all" data-place="open"><span>Questions to answer</span><span class="ui-small ui-muted">${open().length} open, from all groups</span></button></div>` : place === 'events' ? `<div class="feed" role="feed" aria-label="Events">${coming()}${card(get('p4'))}</div>`
     : `<div class="feed" role="feed" aria-label="Posts">${numbered(html.join(''), fresh)}</div>` + (place === 'home' && !joined.size ? `<div class="ui-empty">${ui.art('people')}<h3>Your feed is empty because you are in no groups</h3><p>Join two or three. You can leave with one press.</p></div><div class="block">${groupRows()}</div>`
-    : `<div class="end">${list.length || place === 'home' ? `<span class="tick">${icon('check')}</span>` : ''}<p class="ui-strong">${place === 'saved' ? (list.length ? 'That is everything you saved' : 'Nothing saved yet') : place === 'open' ? (list.length ? 'No other questions are waiting' : 'Every question has an answer') : g ? `That is every post in ${g[0]}` : 'You are up to date'}</p>${place === 'home' ? `<p class="ui-muted">${fresh.length ? 'That was everything since yesterday, 6:00 pm.' : 'Nothing new in your groups since 9:40 am today.'}</p>${old.length ? '' : '<button class="ui-btn" id="older">Show older posts</button>'}` : place === 'saved' && !list.length ? '<p class="ui-muted">Press Save under a post to keep it here.</p>' : ''}</div>`)
+    : `<div class="end" id="end">${endOf(...ends)}</div>`)
+    + (place === 'home' && fresh.length < 3 ? `<div class="in-feed">${popular()}${coming()}</div>` : '')
     + (old.length ? `<div class="feed" role="feed" id="old" aria-label="Older posts">${numbered(old.map((p) => card(p)).join(''), old)}</div>${rest.length > old.length ? '<div class="end"><button class="ui-btn" id="older">Show 10 more</button></div>' : ''}` : '')
-    + (place === 'home' && !fresh.length && joined.size ? `<section class="block"><h2>From a group you are not in: Suppliers</h2>${S.posts.filter((p) => p.group === 'supply').slice(0, 2).map((p) => `<button class="pick" data-act="read" data-of="${p.id}"><span>${esc(p.title)}</span><span class="ui-small ui-muted">${esc(name(p.who))}, ${when(p.at)}</span></button>`).join('')}<div><button class="ui-btn ui-btn--sm" data-join="supply">Join Suppliers</button></div></section>` : '');
-  sides(); $('#gr-b').innerHTML = groupRows(); $('#fresh').hidden = !waiting.length; $('#fresh-b').innerHTML = `${icon('arrow-up', 'sm')}Show ${plural(waiting.length, 'new post')}`;
+    + (place === 'home' && !fresh.length && joined.size && !joined.has('supply') ? `<section class="block"><h2>From a group you are not in: Suppliers</h2>${S.posts.filter((p) => p.group === 'supply').slice(0, 2).map((p) => `<button class="pick" data-act="read" data-of="${p.id}"><span>${esc(p.title)}</span><span class="ui-small ui-muted">${esc(name(p.who))}, ${when(p.at)}</span></button>`).join('')}<div><button class="ui-btn ui-btn--sm" data-join="supply">Join Suppliers</button></div></section>` : '');
+  sides(); $('#gr-b').innerHTML = groupRows(); pill();
 };
-/* Each place remembers how far down it was. */
-const spot = {};
-function go(to) { spot[place] = scrollY; if (GROUPS[place]) seen.add(place); place = to; App.render(); scrollTo(0, spot[to] ?? 0); $('#head h1').focus({ preventScroll: true, focusVisible: false }); }
+/* Each place remembers how far down it was, and the browser's Back goes to the place before. */
+history.scrollRestoration = 'manual'; addEventListener('popstate', () => { const to = history.state?.place ?? first0; if (!history.state?.read && to !== place) go(to, true); });
+const spot = {}, first0 = state === 'group' ? 'pack' : 'home';
+function go(to, back) { spot[place] = scrollY; if (!back && to !== place) history.pushState({ place: to }, ''); if (GROUPS[place]) seen.add(place); place = to; App.render(); scrollTo(0, spot[to] ?? 0); $('#head h1').focus({ preventScroll: true, focusVisible: false }); }
 document.addEventListener('click', (e) => {
   const l = e.target.closest('[data-place]'), j = e.target.closest('[data-join]'), f = e.target.closest('[data-follow]');
   if (l) { e.preventDefault(); ui.close('groups'); go(l.dataset.place); }
@@ -428,12 +442,12 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('#older')) { const at = $$('#old .post').length; older += 10; App.render(); $$('#old .post')[at]?.focus({ preventScroll: true, focusVisible: false }); }
 });
 App.went = () => { sides(); if (place === 'home' || place === 'events') redraw(); $('#right [data-act="going"]')?.focus({ preventScroll: true }); };
-App.saved = () => place === 'saved' && redraw();
-const arrive = (p) => { if (waiting.includes(p) || S.posts.includes(p)) return; waiting.unshift(p); if (place === 'home') { $('#fresh').hidden = false; $('#fresh-b').innerHTML = `${icon('arrow-up', 'sm')}Show ${plural(waiting.length, 'new post')}`; } ui.say(plural(waiting.length, 'new post')); };
-$('#fresh-b').addEventListener('click', () => { const f = waiting[0]; S.posts.unshift(...waiting); waiting = []; place = 'home'; App.render(); scrollTo(0, 0); $(`[data-id="${f.id}"]`)?.focus({ preventScroll: true, focusVisible: false }); });
+App.savedIn = 'Saved'; App.saved = () => place === 'saved' && redraw();
+const arrive = (p) => { if (waiting.includes(p) || S.posts.includes(p)) return; waiting.unshift(p); pill(); const end = $('#end'); if (end) end.innerHTML = endOf(...ends); if (joined.has(p.group)) ui.say(plural(waiting.length, 'new post')); };
+document.addEventListener('click', (e) => { if (!e.target.closest('#fresh-b, [data-fresh]')) return; const l = pending(); S.posts.unshift(...l); waiting = waiting.filter((p) => !l.includes(p)); App.render(); scrollTo(0, 0); $(`[data-id="${l[0].id}"]`)?.focus({ preventScroll: true, focusVisible: false }); });
 
 if (state === 'group') place = 'pack';
-if (state === 'quiet') last = '2026-12-28T09:40';
+if (state === 'quiet') { last = '2026-12-28T09:40'; joined.delete('supply'); }
 if (state === 'empty') joined.clear();
 App.render();
 if (state === 'default' && !hf.preview) setTimeout(() => arrive(WAITING[2]), 9000);

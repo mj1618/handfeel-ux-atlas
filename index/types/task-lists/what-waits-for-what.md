@@ -4,7 +4,7 @@
 A map of which task waits for which, and the one that holds up the most.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Work with a fixed end date, where people hand things on to each other.
 - Avoid when: Tasks are independent, or nobody will keep the links up to date.
@@ -78,3 +78,12 @@ No map. Three groups instead: Can start now, Waiting (with what for), Done. A ta
 
 - [Task detail page](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/a-page-for-a-task.md): One page for one task: description, subtasks, files, comments and history.
 - [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
+
+## Tested by agents, not by people
+
+- Feel: The best answer to "who holds us up?", with the button to ask that person beside it.
+- Reached 8 of 10 goals, 0.9 presses on average, ease 5 of 7
+- Easy: The blocking task, its person and its age are read without a press; Marking it done says who can start now; A clear list instead of the map on a phone
+- Hard: New tasks have to come from somewhere else; Links need upkeep to be true
+- Still open: No way to add a task from here
+- Verdict: ship-with-caveats

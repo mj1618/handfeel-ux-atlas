@@ -68,6 +68,6 @@ The teacher’s screen large, questions and people beside it, the recording ther
 
 ## Often used with it
 
-[Course home pages](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages.md), [Video and audio pages](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md)
+[Course home pages](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages.md), [Video and audio pages](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=lesson-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages.json

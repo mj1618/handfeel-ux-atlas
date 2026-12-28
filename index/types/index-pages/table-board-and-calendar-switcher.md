@@ -4,12 +4,12 @@
 Show the same filtered records as a table, a board or a calendar.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/index-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Records with a state and a date that several roles plan with
 - Avoid when: The records have no real stages and no date, or everybody would use the table anyway
 - Gains: Each role sees its own shape of the same records: the office the table, the packers the board, the planner the calendar; Moving a card changes the state, moving it to a day changes the date; Records without a date are visible in one place
-- Costs: Three layouts to build, test and keep equal, and three more for the phone; Board and calendar show few facts and get full from about 20 a column or 3 a day; Neither of them can sort or add up
+- Costs: Three layouts to build, test and keep equal, and three more for the phone; Board and calendar show few facts and get full from about 20 a column or 3 a day On a phone one state shows at a time, so two records of one customer can sit in two tabs; Neither of them can sort or add up
 - Seen in: Notion databases (table, board, calendar and more), Linear (list and board), HubSpot index pages (table and board views)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/table-board-and-calendar-switcher.html (add `?state=table`, `?state=calendar`, `?state=no-date`, `?state=no-match`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/table-board-and-calendar-switcher.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/table-board-and-calendar-switcher-phone.jpg)
@@ -47,7 +47,9 @@ Rebuild it with the product's own components. Not tested yet.
 - If the filters hide matches of the search, say so under the results: "17 more orders with “kestrel” outside these filters. Search all orders".
 - A record is late from the day after its date until it has left, packed or not.
 - The person can be changed on the record: press the name beside "Assigned to" and choose another, or "Nobody yet". The message offers Undo.
+- A double press on the next-step button counts once, so nothing skips a step.
 - A new record goes on top of what is on the screen, whatever the filters say, with the focus on it. The message offers "Open it".
+- The arrows on an opened record follow the page: column by column on the board.
 
 ## States
 
@@ -70,7 +72,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The switch takes the full width under the search box. Table: cards of three lines. Board: one state at a time, chosen in a line of tabs with counts, no dragging: the three dots move a card. Calendar: small month grid with the number of records under each day, red if one is late; the pressed day is listed below, then those without a date.
+The switch takes the full width under the search box. Table: cards of three lines. Board: one state at a time, chosen in a line of tabs with counts, no dragging: the three dots move a card. Calendar: small month grid with the number of records under each day, red if one is late; the pressed day is listed below, then those without a date. After a search or a filter the board turns to the first state that has an answer.
 
 ## Accessibility
 
@@ -102,3 +104,12 @@ The switch takes the full width under the search box. Table: cards of three line
 - [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
 - [Grid and list toggle](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/grid-or-list.md) in Card grids: One button switches the same items between picture cards and rows.
 - [Sections by status](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/sections-by-status.md): Rows grouped under their status, each with a button for the next step.
+
+## Tested by agents, not by people
+
+- Feel: The board gives the best overview of the work. On a phone much of that is lost.
+- Reached 10 of 10 goals, 3.7 presses on average, ease 4.6 of 7
+- Easy: Dragging three cards to Shipped was the shortest way; Late ones are counted in every column; The calendar shows what has no date
+- Hard: Nothing adds up; On a phone one state at a time, so results sit in several tabs; Names are cut short in the calendar
+- Still open: On a phone the message after a change covers the menu of the lowest card until it is closed or fades; the list can be scrolled clear.
+- Verdict: ship-with-caveats

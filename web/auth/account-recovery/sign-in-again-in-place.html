@@ -141,7 +141,7 @@
   const head = (at) => { scrollTo(0, 0); (typeof at === 'string' ? $(at) : at)?.focus({ preventScroll: true }); };
 
   /* Errors sit under their field and are read out with it */
-  const wrong = (input, text) => { const e = id(input.id + '-e'); input.toggleAttribute('aria-invalid', !!text); if (text) input.setAttribute('aria-invalid', 'true'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; if (text) { input.focus(); ui.say(e.textContent); } return !!text; };
+  const wrong = (input, text) => { const e = id(input.id + '-e'); input.toggleAttribute('aria-invalid', !!text); if (text) input.setAttribute('aria-invalid', 'true'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; if (text) { input.focus(); if (input.id.endsWith('-pw')) input.select(); ui.say(e.textContent); } return !!text; }; // a wrong password is selected: typing replaces it
   const busy = (b, ms = 500) => new Promise((ok) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ok(); }, ms); });
   const mailLike = (v) => /^\S+@\S+\.\S+$/.test(v);
   const COMMON = ['password', 'passwordpassword', 'password123', 'password1234', '1234567890', '12345678910', 'qwertyuiop', 'officeoffice', 'iloveyou123', 'letmein1234', 'northside1', 'northside12'];
@@ -215,7 +215,7 @@
     e.preventDefault();
     if (!id('by-code').hidden) return tryCode();
     const p = id('in-pw'); if (wrong(p, p.value ? '' : 'Type your password')) return;
-    await busy(id('in-go')); if (wrong(p, p.value === OLD ? '' : 'That is not the password for this account')) { p.select(); return; } passed();
+    await busy(id('in-go')); if (wrong(p, p.value === OLD ? '' : 'That is not the password for this account')) return; passed();
   };
   const tryCode = () => { const c = id('code'), v = c.value; if (wrong(c, v.length < 6 ? 'The code has six digits' : testCode(v))) { c.select(); if (code.tries < 1 || clock.now() > code.until) { code.again = 0; } return; } passed(); };
   id('code').oninput = () => { const c = id('code'), v = c.value.replace(/\D/g, '').slice(0, 6); if (c.value !== v) c.value = v; if (v.length === 6) tryCode(); else { c.removeAttribute('aria-invalid'); id('code-e').hidden = true; } };

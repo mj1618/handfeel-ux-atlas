@@ -3,7 +3,7 @@
 
 Write down what has to be done, know what is next, and get it done.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 8 options, most useful first. Usefulness 77 of 100, which is how likely a normal product needs this. Also called: to-do list, todo list, task list, my tasks, issue list, issue tracker, checklist, shared checklist, subtasks, outline, task detail, issue detail, backlog, sprint planning, capacity planning, task dependencies, blocked tasks, quick add.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -33,42 +33,42 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Quick-add to-do list (`type-and-tick`)
 
-Type a task with its date in one line, press Enter, tick it when done. Best for: One person's tasks or a short list inside a customer, order or project. Avoid when: Several people need status and priority, or a task needs a discussion.
+Type a task with its date in one line, press Enter, tick it when done. Best for: One person's tasks or a short list inside a customer, order or project. Avoid when: Several people need status and priority, or a task needs a discussion. In the test: As quick as a paper list: type, Enter, tick. The day in the words is understood and shown before saving.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/type-and-tick.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/type-and-tick.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/type-and-tick-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/type-and-tick.html)
 
 ### 2. Grouped issue list (`issue-list`)
 
-One line per task, grouped by status, with every field changed in the row. Best for: Teams that sort and hand out many tasks every day. Avoid when: People have a handful of tasks, or never change status and priority.
+One line per task, grouped by status, with every field changed in the row. Best for: Teams that sort and hand out many tasks every day. Avoid when: People have a handful of tasks, or never change status and priority. In the test: Dense and fast. Everything in the row can be pressed, and a letter does the same.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/issue-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/issue-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/issue-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/issue-list.html)
 
 ### 3. Tasks grouped by due date (`by-when`)
 
-My tasks under Overdue, Today, This week and Later, moved with one key. Best for: One person with tasks from many projects, customers or orders. Avoid when: Most tasks have no date, or a team looks at the list together.
+My tasks under Overdue, Today, This week and Later, moved with one key. Best for: One person with tasks from many projects, customers or orders. Avoid when: Most tasks have no date, or a team looks at the list together. In the test: Answers "what now?" before anything is pressed. Pushing a task to next week is two presses or one key.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/by-when.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/by-when.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/by-when-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/by-when.html)
 
 ### 4. Task detail page (`a-page-for-a-task`)
 
-One page for one task: description, subtasks, files, comments and history. Best for: Tasks that take days, involve several people or need approval. Avoid when: A task is one line that is done in minutes: then edit it in the list.
+One page for one task: description, subtasks, files, comments and history. Best for: Tasks that take days, involve several people or need approval. Avoid when: A task is one line that is done in minutes: then edit it in the list. In the test: Calm and complete. The notice says why the task is stuck and who has to act.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/a-page-for-a-task.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/a-page-for-a-task.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/a-page-for-a-task-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/a-page-for-a-task.html)
 
 ### 5. Nested tasks (outline) (`nested-subtasks`)
 
-Tasks inside tasks: Tab moves one level in, Enter starts the next. Best for: Breaking a large piece of work into parts, alone or in a meeting. Avoid when: Tasks are independent, or people change them mostly on a phone.
+Tasks inside tasks: Tab moves one level in, Enter starts the next. Best for: Breaking a large piece of work into parts, alone or in a meeting. Avoid when: Tasks are independent, or people change them mostly on a phone. In the test: Good for thinking in parts with the keyboard. A new unrelated task has to look for its place.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/nested-subtasks.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/nested-subtasks.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/nested-subtasks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/nested-subtasks.html)
 
 ### 6. Live shared checklist (`shared-list-that-holds-still`)
 
-Several people tick one list at once; rows never move, each tick shows who. Best for: A run-through done together: a server move, an opening, a handover, an event. Avoid when: One person works on it, or tasks take days and need dates.
+Several people tick one list at once; rows never move, each tick shows who. Best for: A run-through done together: a server move, an opening, a handover, an event. Avoid when: One person works on it, or tasks take days and need dates. In the test: Steady: names and times appear, and no row moves. It is clear which step is free.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/shared-list-that-holds-still.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/shared-list-that-holds-still.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/shared-list-that-holds-still-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/shared-list-that-holds-still.html)
 
 ### 7. Task dependencies (`what-waits-for-what`)
 
-A map of which task waits for which, and the one that holds up the most. Best for: Work with a fixed end date, where people hand things on to each other. Avoid when: Tasks are independent, or nobody will keep the links up to date.
+A map of which task waits for which, and the one that holds up the most. Best for: Work with a fixed end date, where people hand things on to each other. Avoid when: Tasks are independent, or nobody will keep the links up to date. In the test: The best answer to "who holds us up?", with the button to ask that person beside it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/what-waits-for-what.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/what-waits-for-what.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/what-waits-for-what-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/what-waits-for-what.html)
 
 ### 8. Sprint planning from backlog (`what-fits-in`)
 
-Move tasks from the backlog into the next two weeks until the days are full. Best for: A team that plans fixed periods and estimates its tasks. Avoid when: Work arrives and is done the same day, or nobody estimates.
+Move tasks from the backlog into the next two weeks until the days are full. Best for: A team that plans fixed periods and estimates its tasks. Avoid when: Work arrives and is done the same day, or nobody estimates. In the test: A planning table: each plus moves the bar, and too much is said in words with a way out.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/what-fits-in.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/what-fits-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/what-fits-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/what-fits-in.html)
 
 ## Pitfalls
@@ -84,8 +84,39 @@ Move tasks from the backlog into the next two weeks until the days are full. Bes
 - A day typed into a task that silently loses to the group it was typed in
 - A date or person that is shown in the row but can only be changed somewhere else
 
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Writing something down before it is forgotten: **Quick-add to-do list**. One line and Enter, and "thursday" became the date by itself. Elsewhere the day stayed as plain words, except in the list by due date.
+- Best for Knowing what to do next, for one person: **Tasks grouped by due date**. Late and today stood on top before any press. Pushing a task out by a week took two presses at both sizes.
+- Best for A team that changes many tasks every day: **Grouped issue list**. Status, priority, person and date all changed in the row, for one task or for three at once. Four of the five goals read well; what to do next was only fair.
+- Best for Understanding why one task is stuck: **Task detail page**. The notice under the title named the other task, who has it and its date without a press. It is no place for new tasks, so pair it with a list.
+- Best for Finding who holds up the whole project: **Task dependencies**. The box on top answered it without a press, and the button beside it opens a message to that person. New tasks cannot be added there.
+- Best for Several people going through the same steps now: **Live shared checklist**. The first free step was plain, and rows kept their place while others ticked. It has no dates.
+- Best for Deciding how much a team takes on: **Sprint planning from backlog**. Totals followed every move and it offered what to put back. It did not help with today: four of the five goals were not possible.
+- Best for Breaking one big thing into parts: **Nested tasks (outline)**. Enter and Tab built the parts without a mouse. For picking the next task it did not help.
+
+Goals:
+1. Something just came up for Thursday: ring the electrician. Get it out of my head.
+2. I have ten free minutes. What should I pick up now?
+3. I finished one. No, I had not: put it back.
+4. I will not get to one of these in time. Push it out by about seven days.
+5. The card payment work is stuck. What holds it up, and who has to act?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Quick-add to-do list | 4/5 | 1.2 | 4/5 | 5 | 4/5 | 1.4 | 4/5 | 4.8 | 0 |
+| Grouped issue list | 5/5 | 1.6 | 5/5 | 5 | 5/5 | 1.6 | 5/5 | 5 | 0 |
+| Tasks grouped by due date | 4/5 | 1.2 | 4/5 | 5.6 | 4/5 | 1.2 | 4/5 | 5.6 | 0 |
+| Task detail page | 3/5 | 1.2 | 3/5 | 4.6 | 3/5 | 1.2 | 3/5 | 4.6 | 2 |
+| Nested tasks (outline) | 3/5 | 1.2 | 3/5 | 4.2 | 3/5 | 1 | 3/5 | 4 | 0 |
+| Live shared checklist | 3/5 | 0.8 | 3/5 | 3.8 | 3/5 | 0.8 | 3/5 | 3.8 | 0 |
+| Task dependencies | 4/5 | 0.8 | 4/5 | 5 | 4/5 | 1 | 4/5 | 5 | 0 |
+| Sprint planning from backlog | 1/5 | 0.4 | 1/5 | 2 | 1/5 | 0.4 | 1/5 | 2 | 0 |
+
 ## Often used with it
 
-[Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
+[Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=task-lists. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.json

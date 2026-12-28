@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve, reject or ask</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+  h1, h2, h3, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .facts { display: grid; margin: 0; } .facts > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); line-height: 20px; }
+  .facts dt { color: var(--text-muted); } .facts dd { margin: 0; text-wrap: pretty; overflow-wrap: anywhere; } .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+
+/* This option */
+  .req { max-width: 1040px; margin-inline: auto; width: 100%; gap: var(--sp-6); }
+  .top { display: grid; gap: var(--sp-3); } .top__title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; } .by { display: flex; align-items: center; gap: 10px; min-width: 0; } .by > span:last-child { min-width: 0; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-6) 56px; align-items: start; }
+  .sum { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); } .sum b { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .bar { display: flex; gap: 2px; height: 8px; margin: 8px 0 6px; } .bar i { flex: var(--v) 1 0; border-radius: 2px; background: var(--line); } .bar .is-spent { background: var(--line-field); } .bar .is-this { background: var(--primary); }
+  .file { justify-self: start; margin-top: var(--sp-4); }
+  .panel { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); background: var(--surface); }
+  .panel__say { display: grid; gap: 4px; } .panel__say p { line-height: 20px; text-wrap: pretty; } .panel__say h2:focus { outline: none; }
+  #passb { justify-self: center; margin-top: -8px; }
+  .verdict { display: flex; gap: 12px; align-items: flex-start; } .verdict > i { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); } .verdict.is-yes > i { background: var(--primary); color: var(--on-primary); }
+  .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .acts .ui-btn { justify-content: center; } .acts .is-wide { grid-column: 1 / -1; }
+  .picks { display: flex; flex-wrap: wrap; gap: 6px; }
+  .talk { display: grid; gap: var(--sp-4); margin: 0; padding: var(--sp-4) 0 0; border-top: 1px solid var(--line); list-style: none; } .talk li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 2px 10px; } .talk .ui-avatar { grid-row: 1 / 4; } .talk p { line-height: 20px; overflow-wrap: anywhere; text-wrap: pretty; } .talk time { color: var(--text-muted); font-size: var(--fs-13); margin-left: 6px; } .talk .ui-btn { justify-self: start; margin-top: 6px; }
+  .diff { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .diff th { font-weight: var(--fw-regular); color: var(--text-muted); text-align: right; font-size: var(--fs-13); } .diff th:first-child { text-align: left; font-size: inherit; } .diff td { text-align: right; } .diff td:last-child { font-weight: var(--fw-strong); } .diff :is(th, td) { padding: 8px 0 8px 12px; border-bottom: 1px solid var(--line); } .diff :is(th, td):first-child { padding-left: 0; }
+  .ui-paper { padding: var(--sp-6); } .ui-paper table { width: 100%; border-collapse: collapse; margin: 20px 0; } .ui-paper :is(td, th) { padding: 8px 0; text-align: left; border-bottom: 1px solid var(--line); font-weight: var(--fw-regular); } .ui-paper :is(td, th):last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) {
+    .cols { grid-template-columns: minmax(0, 1fr); } .req { padding-bottom: 136px; } html { scroll-padding-bottom: 136px; }
+    .acts.is-main { position: fixed; z-index: 5; inset: auto 0 0 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+    .panel { padding: var(--sp-4); }
+  }
+  @media (max-width: 640px) { .ui-btn { min-height: 44px; } h1 { font-size: 22px; line-height: 28px; } .facts > div { grid-template-columns: 88px minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page req">
+  <header class="top">
+    <div class="top__title"><h1 id="title">10 office chairs</h1><span id="badge"></span></div>
+    <div class="by"><span class="ui-avatar ui-avatar--2" id="who-f" aria-hidden="true">MB</span><span class="ui-two ui-two--wrap"><span id="who-n">Marcus Bell</span><small id="who-s">Office manager, asked today at 9:12 am</small></span></div>
+  </header>
+  <div class="cols">
+    <section aria-label="The request">
+      <div class="sum"><b id="sum">$3,490.00</b><span class="ui-muted">Purchase request 318</span></div>
+      <dl class="facts">
+        <div><dt>What</dt><dd><span id="what">10 task chairs, black, $349.00 each</span><small>Delivery included</small></dd></div>
+        <div><dt>Why</dt><dd>Ten people move to the second floor on Monday 11 January. The chairs downstairs stay there.</dd></div>
+        <div><dt>Supplier</dt><dd>Corliss Office Furniture<small>14 earlier orders. Two other quotes were $3,720.00 and $4,150.00.</small></dd></div>
+        <div><dt>Answer by</dt><dd>Monday 4 January<small>Later, the chairs come after the move.</small></dd></div>
+        <div><dt>Budget</dt><dd><span id="left"></span><span class="bar" aria-hidden="true"><i class="is-spent" style="--v:4310"></i><i class="is-this" id="bar-this" style="--v:3490"></i><i id="bar-left" style="--v:1400"></i></span><small>Second floor, $9,200.00. Spent so far: $4,310.00.</small></dd></div>
+      </dl>
+      <button class="ui-btn file" data-ui-dialog="quote"><i data-ui-icon="file"></i>Open the quote</button>
+    </section>
+    <aside class="panel" aria-label="Your answer">
+      <div class="panel__say" id="say" aria-live="polite"></div>
+      <div id="diff" hidden></div>
+      <form id="ask" class="ui-stack" hidden>
+        <div class="ui-field"><label class="ui-label" for="q">Your question to Marcus</label><textarea class="ui-textarea" id="q" rows="3" aria-describedby="q-e"></textarea><p class="ui-error" id="q-e" hidden><i data-ui-icon="alert sm"></i><span>Write what you want to know</span></p></div>
+        <div class="picks" role="group" aria-label="Often asked"><button type="button" class="ui-btn ui-btn--sm" data-q="Is there a cheaper choice?">Cheaper choice?</button><button type="button" class="ui-btn ui-btn--sm" data-q="What happens if one breaks?">If one breaks?</button><button type="button" class="ui-btn ui-btn--sm" data-q="Can it wait until February?">Can it wait?</button></div>
+        <div class="ui-row"><button class="ui-btn ui-btn--primary">Send question</button><button class="ui-btn ui-btn--ghost" type="button" data-back>Cancel</button></div>
+      </form>
+      <form id="no" class="ui-stack" hidden>
+        <fieldset class="ui-choices"><legend>Why not? Marcus will read this.</legend>
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="It costs too much"><span>It costs too much</span></label>
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="We do not need it now"><span>We do not need it now</span></label>
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="Choose another supplier"><span>Choose another supplier</span></label>
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="Another reason"><span>Another reason</span></label></fieldset>
+        <div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint" id="note-h">Optional</span></label><textarea class="ui-textarea" id="note" rows="2" aria-describedby="no-e"></textarea></div>
+        <p class="ui-error" id="no-e" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+        <div class="ui-row"><button class="ui-btn ui-btn--danger">Reject request</button><button class="ui-btn ui-btn--ghost" type="button" data-back>Cancel</button></div>
+      </form>
+      <div class="acts" id="acts"></div>
+      <button class="ui-btn ui-btn--ghost" id="passb" data-ui-menu="pass">Pass to somebody else</button>
+      <ol class="talk" id="talk" aria-label="Questions and answers" hidden></ol>
+    </aside>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="pass" popover><div class="ui-menu__label">Who should decide instead?</div>
+  <button class="ui-menu__item" data-to="Helen Marchetti"><span class="ui-two"><span>Helen Marchetti</span><small>Finance director, any amount</small></span></button>
+  <button class="ui-menu__item" data-to="Tom Eriksen"><span class="ui-two"><span>Tom Eriksen</span><small>Your deputy, up to $5,000</small></span></button></div>
+<dialog class="ui-dialog" id="quote" aria-labelledby="quote-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="quote-t">Quote from Corliss</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><article class="ui-paper"><h3 class="ui-title">Quote 2281</h3><p class="ui-muted">Corliss Office Furniture, 22 December 2026</p>
+    <table><tbody><tr><td><span id="pq">10</span> task chairs, black</td><td id="ps">3,490.00</td></tr><tr><td>Delivery, Thursday 7 January</td><td>0.00</td></tr><tr><th><b>Total AUD</b></th><th><b id="pt">3,490.00</b></th></tr></tbody></table><p class="ui-small">Five-year warranty on frame and gas lift. This price is good until Monday 4 January 2027.</p></article></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), { icon, escape: esc, money } = ui;
+const ANSWERS = [[/cheap|cost|price|less|quote/i, 'I asked two others, and they were dearer. Corliss has a simpler chair at $289, but the back does not adjust.'], [/break|broken|warranty|guarantee|repair/i, 'They have a five-year warranty on the frame and the gas lift. Corliss swaps a broken one within a week.'], [/wait|later|february|when|date/i, 'Not really. Ten people start upstairs on 11 January and would have nothing to sit on.']];
+const PEOPLE = { you: ['You', 'DB', 4], marcus: ['Marcus', 'MB', 2] };
+const Q = 'What happens if one breaks?';
+let st, prev, timer, pressed = 0;
+const base = () => ({ mode: 'waiting', talk: [], qty: 10, form: '' });
+const START = {
+  waiting: () => base(),
+  'asked-back': () => ({ ...base(), mode: 'asked', talk: [{ p: 'you', at: '10:25 am', t: Q }] }),
+  answered: () => ({ ...base(), mode: 'answered', talk: [{ p: 'you', at: '10:25 am', t: Q }, { p: 'marcus', at: '10:41 am', t: ANSWERS[1][1] }] }),
+  approved: () => ({ ...base(), mode: 'approved' }),
+  declined: () => ({ ...base(), mode: 'declined', why: 'Choose another supplier', note: 'Please ask Norrland too, they delivered the desks.' }),
+  'changed-after-yes': () => ({ ...base(), mode: 'changed', qty: 12 }),
+  'own-request': () => ({ ...base(), mode: 'own' }),
+  'already-decided': () => ({ ...base(), mode: 'gone' }),
+};
+const btn = (id, words, cls = '') => `<button class="ui-btn ${cls}" data-do="${id}">${words}</button>`;
+const MAIN = (yes) => btn('yes', yes, 'ui-btn--primary is-wide') + btn('ask', icon('chat') + 'Ask') + btn('no', icon('x') + 'Reject');
+const say = (h, p, kind) => kind ? `<div class="verdict is-${kind}"><i>${icon(kind === 'yes' ? 'check' : kind === 'no' ? 'x' : kind)}</i><div class="panel__say"><h2 tabindex="-1">${h}</h2>${p}</div></div>` : `<h2 tabindex="-1">${h}</h2>${p}`;
+const HAPPENS = '<p class="ui-muted">If you approve, the order goes to Corliss today at 5:00 pm.</p>';
+const VIEW = {
+  waiting: () => [say('Your answer', HAPPENS), MAIN('Approve $3,490.00'), 'Waiting for you'],
+  asked: () => [say('Waiting for Marcus', '<p class="ui-muted">Your question was sent. The request stays open, and you can still decide.</p>'), MAIN('Approve $3,490.00'), 'Question asked'],
+  answered: () => [say('Marcus answered', '<p class="ui-muted">Read it below, then decide. If you approve, the order goes out today at 5:00 pm.</p>'), MAIN('Approve $3,490.00'), 'Waiting for you'],
+  approved: () => [say('You approved $' + (st.qty * 349).toLocaleString('en-AU') + '.00', '<p>The order goes to Corliss today at 5:00 pm. Marcus was told.</p><p class="ui-muted">You can take it back until then.</p>', 'yes'), btn('undo', 'Take it back', 'is-wide'), 'Approved'],
+  declined: () => [say('You rejected this', `<p>${esc(st.why)}${st.note ? '. ' + esc(st.note) : ''}</p><p class="ui-muted">Marcus was told. He can change it and send it again.</p>`, 'no'), btn('undo', 'Change my answer', 'is-wide'), 'Rejected'],
+  changed: () => [say('Changed after you approved', '<p class="ui-muted">Marcus changed the number of chairs at 10:15 am. Your approval covers only the first version.</p>'), btn('yes', 'Approve the change', 'ui-btn--primary is-wide') + btn('ask', icon('chat') + 'Ask') + btn('keep', 'Keep 10 chairs'), 'Waiting for you'],
+  own: () => [say('Helen Marchetti decides this one', '<p class="ui-muted">You asked for it yourself, and nobody approves their own request. Helen has had it since 9:12 am.</p>'), btn('remind', st.reminded ? 'Reminder sent' : 'Remind Helen', 'is-wide') + btn('drop', 'Withdraw request', 'is-wide'), 'Waiting for Helen'],
+  gone: () => [say('Helen Marchetti already approved this', '<p>Today at 10:02 am. The order goes to Corliss at 5:00 pm.</p><p class="ui-muted">One answer was enough, so there is nothing left for you to do.</p>', 'yes'), '', 'Approved'],
+  passed: () => [say(`${st.to} decides now`, `<p class="ui-muted">You passed it on just now. ${st.to.split(' ')[0]} and Marcus were told.</p>`, 'arrow-right'), btn('undo', 'Take it back', 'is-wide'), 'Passed on'],
+  dropped: () => [say('You withdrew this request', '<p class="ui-muted">Nobody has to do anything.</p>', 'no'), btn('undo', 'Put it back', 'is-wide'), 'Withdrawn'],
+};
+const STATUS = { Approved: 'ui-status--done', Rejected: 'ui-status--stopped', Withdrawn: 'ui-status--stopped', 'Question asked': 'ui-status--part', 'Passed on': 'ui-status--part' };
+const talk = () => { const ol = $('#talk'); ol.hidden = !st.talk.length; ol.innerHTML = st.talk.map((m) => { const p = PEOPLE[m.p]; return `<li><span class="ui-avatar ui-avatar--sm ui-avatar--${p[2]}" aria-hidden="true">${p[1]}</span><span><b>${p[0]}</b><time>${m.at}</time></span><p>${esc(m.t)}</p></li>`; }).join(''); };
+function draw(focus) {
+  const [s, acts, badge] = VIEW[st.mode](), total = st.qty * 349, open = /waiting|asked|answered|changed/.test(st.mode);
+  $('#say').innerHTML = s; $('#say').hidden = !!st.form; $('#ask').hidden = st.form !== 'ask'; $('#no').hidden = st.form !== 'no';
+  const a = $('#acts'); a.hidden = !!st.form || !acts; a.className = 'acts' + (open ? ' is-main' : ''); a.innerHTML = acts ; $('#passb').hidden = !!st.form || !open || st.mode === 'changed';
+  $('#badge').innerHTML = `<span class="ui-status ${STATUS[badge] || ''}">${badge}</span>`;
+  $('#title').textContent = `${st.qty} office chairs`; $('#what').textContent = `${st.qty} task chairs, black, $349.00 each`; $('#sum').textContent = money(total); $('#left').innerHTML = `<b class="ui-num">${money(4890 - total)}</b> left after this`; $('#bar-this').style.setProperty('--v', total); $('#bar-left').style.setProperty('--v', 4890 - total);
+  $('#pq').textContent = st.qty; $('#ps').textContent = $('#pt').textContent = money(total, '');
+  const own = st.mode === 'own' || st.own; $('#who-f').className = 'ui-avatar ui-avatar--' + (own ? 4 : 2); $('#who-f').textContent = own ? 'DB' : 'MB'; $('#who-n').textContent = own ? 'You' : 'Marcus Bell'; $('#who-s').textContent = own ? 'Operations manager, asked today at 9:12 am' : 'Office manager, asked today at 9:12 am';
+  $('#diff').hidden = st.mode !== 'changed' || !!st.form;
+  if (st.mode === 'changed') $('#diff').innerHTML = `<table class="diff"><thead><tr><td></td><th scope="col">You approved</th><th scope="col">Now</th></tr></thead><tbody><tr><th scope="row">Chairs</th><td>10</td><td>12</td></tr><tr><th scope="row">Total</th><td>3,490.00</td><td>4,188.00</td></tr><tr><th scope="row">Difference</th><td></td><td>+698.00</td></tr></tbody></table><p class="fine" style="margin-top:12px">Marcus wrote: “Two people from the warehouse move up as well.”</p>`;
+  talk();
+  if (focus) { const h = $('#say h2'); if (h) { h.focus({ preventScroll: true }); if (innerWidth <= 860) $('.panel').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }
+}
+const go = (next) => { prev = st; st = { ...st, form: '', ...next }; pressed = Date.now(); draw(true); };
+const form = (f) => { st.form = f; draw(); const el = f === 'ask' ? $('#q') : $('#no input'); if (f) { el.focus({ preventScroll: true }); $('#' + f).scrollIntoView({ block: 'center' }); } };
+$('#acts').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || Date.now() - pressed < 500) return; const d = b.dataset.do;
+  if (d === 'yes') { clearTimeout(timer); go({ mode: 'approved' }); }
+  if (d === 'ask' || d === 'no') form(d);
+  if (d === 'undo') { const back = prev && prev.mode !== st.mode ? prev : { ...base(), talk: st.talk }; st = { ...back, form: '' }; prev = null; pressed = Date.now(); draw(true); ui.say('Taken back. The request is open again.'); }
+  if (d === 'keep') { go({ mode: 'approved', qty: 10 }); ui.toast('10 chairs stay approved. Marcus was told.'); }
+  if (d === 'remind' && !st.reminded) { st.reminded = true; draw(true); ui.say('Reminder sent to Helen'); }
+  if (d === 'drop') go({ mode: 'dropped', own: true });
+});
+$('#acts').addEventListener('keydown', () => { pressed = 0; });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-back], [data-q], [data-to]'); if (!b) return;
+  if ('back' in b.dataset) { const f = st.form; form(''); $(`#acts [data-do=${f}]`)?.focus({ preventScroll: true }); }
+  if (b.dataset.q) { const t = $('#q'); t.value = b.dataset.q; $('#q-e').hidden = true; t.removeAttribute('aria-invalid'); t.focus(); }
+  if (b.dataset.to) go({ mode: 'passed', to: b.dataset.to });
+});
+$('#ask').addEventListener('submit', (e) => { e.preventDefault(); const t = $('#q'), v = t.value.trim(); $('#q-e').hidden = !!v; t.toggleAttribute('aria-invalid', !v); if (!v) { t.setAttribute('aria-invalid', 'true'); t.focus(); return; }
+  t.value = ''; const back = st.mode; go({ mode: back === 'changed' ? 'changed' : 'asked', talk: [...st.talk, { p: 'you', at: 'just now', t: v }] }); ui.toast('Question sent to Marcus');
+  timer = setTimeout(() => { if (!/asked|changed/.test(st.mode)) return; const a = (ANSWERS.find(([r]) => r.test(v)) || [0, 'I do not know yet. I will ask Corliss and write it here this afternoon.'])[1]; st.talk = [...st.talk, { p: 'marcus', at: 'just now', t: a }]; if (st.mode === 'asked') st.mode = 'answered'; draw(); ui.say('Marcus answered: ' + a); }, 5000); });
+$('#no').addEventListener('submit', (e) => { e.preventDefault(); const why = $('[name=why]:checked'), note = $('#note').value.trim(), other = why && why.value === 'Another reason'; const bad = !why ? 'Choose a reason' : other && !note ? 'Write the reason in the note' : ''; $('#no-e').hidden = !bad; $('#no-e span').textContent = bad; if (bad) { (why ? $('#note') : $('#no input')).focus(); return; }
+  clearTimeout(timer); go({ mode: 'declined', why: other ? note : why.value, note: other ? '' : note }); });
+$('#no').addEventListener('change', () => { const w = $('[name=why]:checked'); $('#note-h').textContent = w && w.value === 'Another reason' ? '' : 'Optional'; $('#no-e').hidden = true; });
+const load = () => { clearTimeout(timer); prev = null; st = (START[ui.state] || START.waiting)(); draw(); };
+load(); document.addEventListener('ui:state', load);
+</script>
+</body>
+</html>

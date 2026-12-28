@@ -38,6 +38,10 @@
   .ui-option--note { cursor: default; color: var(--text-muted); }
   .full .ui-command__head { padding-left: 4px; }
   /* On a phone the count goes above the rows: the keyboard covers the bottom of the screen */
+  /* On a phone the field only opens the full screen, but it is not a read-only field and must not look like one */
+  .ui-combo > .ui-control:has(> .ui-input[readonly]):not(:focus-within) { background: var(--surface); border-color: var(--line-field); }
+  .ui-combo > .ui-control:has(> .ui-input[readonly]):focus-within { background: var(--surface); }
+  .ui-combo > .ui-control:has(> .ui-input[readonly][aria-invalid="true"]) { border-color: var(--bad); }
   @media (max-width: 640px) {
     .pick .ui-option { min-height: 60px; } .pick .ui-two > small { white-space: normal; }
     .full .ui-command__head { height: 60px; padding-right: 4px; } .full .pick__foot { order: -1; padding: 8px 16px; border-top: 0; border-bottom: 1px solid var(--line); background: var(--bg); }
@@ -85,6 +89,8 @@
   const digits = (s) => s.replace(/\D/g, '');
   /** The words of a record, once with apostrophes and hyphens as spaces and once without them: O’Brien is found by "brien" and by "obrien". */
   const words = (s) => ` ${split(s).join(' ')} ${fold(s).replace(/[’'\-]/g, '')} `;
+  /** Each typed word needs a word of its own: "sarah s" is not Sarah alone. True when the names have enough words for those that start alike. */
+  const enough = (w, names) => w.every((x) => { const k = w.filter((y) => y.startsWith(x)).length; return k < 2 || split(names).filter((y) => y.startsWith(x)).length >= k; });
   /** The text as safe HTML with the matching word starts in <mark>. */
   function hit(text, q) {
     const w = split(q).sort((a, b) => b.length - a.length); if (!w.length) return esc(text);
@@ -246,7 +252,7 @@
   /** Text matches word starts of name, company, city and the email; a number matches anywhere in phone, customer number or postcode. */
   function matching(q) {
     const w = split(q), n = /[a-z]/i.test(q) ? '' : digits(q), mail = q.includes('@') ? fold(q.trim()) : '', no = /^c-?(\d+)$/i.exec(q.trim())?.[1];
-    return CUSTOMERS.filter((r) => (no ? r.no.slice(2).startsWith(no) : n ? r.nums.includes(n) : mail ? r.email.includes(mail) : w.every((x) => r.text.includes(` ${x}`) || (/\d/.test(x) && r.nums.includes(x)))));
+    return CUSTOMERS.filter((r) => (no ? r.no.slice(2).startsWith(no) : n ? r.nums.includes(n) : mail ? r.email.includes(mail) : (w.every((x) => r.text.includes(` ${x}`) || (/\d/.test(x) && r.nums.includes(x))) && enough(w, `${r.name} ${r.company} ${r.city}`))));
   }
   function find(q, max = 8) {
     const w = split(q), all = matching(q), whole = w.join(' ');
@@ -273,7 +279,7 @@
     return hit(r.company, q);
   }
   const customerRow = (r, q = '', on, pick) => ({ record: r, off: !!r.stop, on, run: () => pick(r),
-    html: `<span class="ui-two"><span>${hit(r.name, q)}</span><small>${detail(r, q)}</small></span><span class="ui-option__end">${r.stop ? esc(r.stop) : hit(r.city, q)}${on ? ui.icon('check', 'sm') : ''}</span>` });
+    html: `<span class="ui-two"><span>${hit(r.name, q)}</span><small>${detail(r, q)}</small></span><span class="ui-option__end">${r.stop ? esc(r.stop) : `<span>${hit(r.city, q)}</span>`}${on ? ui.icon('check', 'sm') : ''}</span>` });
 
   /* ---------- The business register: a few companies written by hand, the rest made up. The numbers fail the official check sum on purpose, so none can belong to a real company. ---------- */
   const three = (s) => s.replace(/(\d{3})(?=\d)/g, '$1 ');
@@ -305,7 +311,7 @@
   /** The register as a service: name words in any order, a town to narrow it, or the start of either number. */
   function lookUp(q) {
     const w = split(q), n = /[a-z]/i.test(q) ? '' : digits(q);
-    const all = REGISTER.filter((r) => !known.has(r) && (n ? r.nums.split('|').some((x) => x.startsWith(n)) : w.every((x) => r.text.includes(` ${x}`))));
+    const all = REGISTER.filter((r) => !known.has(r) && (n ? r.nums.split('|').some((x) => x.startsWith(n)) : w.every((x) => r.text.includes(` ${x}`)) && enough(w, `${r.name} ${r.city}`)));
     const score = (r) => (r.closed ? 8 : 0) + (legal(r.name) === legal(q) ? 0 : legal(r.name).startsWith(w.join(' ')) ? 1 : 2);
     const rows = all.map((r) => [score(r), r]).sort((a, b) => a[0] - b[0] || a[1].name.length - b[1].name.length || a[1].name.localeCompare(b[1].name)).map((x) => x[1]);
     // One or two wrong letters, only when nothing fits
@@ -332,6 +338,8 @@
     const yours = (g) => by[g] === 'you' || by[g] === 'edited';
     const line = (o) => [o.street, [o.city, o.code].filter(Boolean).join(' ')].filter(Boolean).join(', ');
     const has = (g) => GROUPS[g].some((k) => el(k).value.trim()), text = (g, o) => (g === 'place' ? line(o) : o[g]);
+    /** The same but for spaces, commas and capitals: a pasted number is not a different number. */
+    const bare = (s) => fold(s).replace(/[\s,.]/g, ''), same = (g, a, b) => bare(text(g, a)) === bare(text(g, b));
 
     function paint() {
       const reg = chosen && !chosen.email ? chosen : null, mine = chosen?.email ? chosen : null;
@@ -346,7 +354,7 @@
       card.innerHTML = `<div class="details__head"><p>From the business register today</p><button class="ui-btn ui-btn--sm" type="button" data-edit aria-label="Edit company details">Edit</button></div>
         ${reg.closed ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">This company closed on ${longDay(reg.closed)}</p><p>Check that it is the right one before you invoice it.</p></div></div>` : ''}
         <dl>${field.cut ? fact('Legal name', esc(reg.name)) : ''}${Object.keys(GROUPS).map((g) => { const own = yours(g), label = g === 'place' ? (own ? 'Address' : 'Registered address') : big(CALLED[g]);
-          return fact(`${label}${own ? ', yours' : ''}`, esc(text(g, now)) || 'Empty', own && text(g, now) !== text(g, reg) ? `<dd class="other"><span>The register has ${esc(text(g, reg))}</span><button class="ui-btn ui-btn--sm" type="button" data-take="${g}" aria-label="Use this ${CALLED[g]} from the register">Use this</button></dd>` : ''); }).join('')}</dl>
+          return fact(`${label}${own ? ', yours' : ''}`, esc(text(g, now)) || 'Empty', own && !same(g, now, reg) ? `<dd class="other"><span>The register has ${esc(text(g, reg))}</span><button class="ui-btn ui-btn--sm" type="button" data-take="${g}" aria-label="Use this ${CALLED[g]} from the register">Use this</button></dd>` : ''); }).join('')}</dl>
         ${signUp ? '<p class="card__note">Next, we check that you work there. Choosing a company does not prove it.</p>' : ''}`;
     }
     const remember = (typed) => { before = { typed, chosen, editing, by: { ...by }, copied, values: get() }; };
@@ -355,15 +363,15 @@
     const undo = ' <button type="button" class="ui-link" data-undo>Undo</button>';
 
     const said = () => { const of = (own) => Object.keys(GROUPS).filter((g) => yours(g) === own).map((g) => CALLED[g]), filled = of(false), kept = of(true); return `${filled.length ? `${big(inWords(filled))} filled in.` : ''}${kept.length ? ` Your ${inWords(kept)} kept.` : ''}`; };
+    const says = (r) => (r.email ? 'Nothing to fill in: their details are on file.' : said());
     function choose(r) {
       if (r === chosen) { field.set(r); return; }
       remember(field.words || ''); empty(); chosen = r; editing = false;
       if (!r.email) for (const [g, keys] of Object.entries(GROUPS)) {
-        if (by[g] === 'you' && has(g) && text(g, get()) !== text(g, r)) continue;
+        if (by[g] === 'you' && has(g) && !same(g, get(), r)) continue;
         keys.forEach((k) => { el(k).value = r[k]; }); by[g] = 'register';
       }
-      const says = r.email ? 'Nothing to fill in: their details are on file.' : said();
-      field.set(r); field.tell(says + undo); paint(); hf.announce(`${r.email ? r.company : r.name}. ${r.closed ? `This company closed on ${longDay(r.closed)}. ` : ''}${says}`);
+      field.set(r); paint(); hf.announce(`${r.email ? r.company : r.name}. ${r.closed ? `This company closed on ${longDay(r.closed)}. ` : ''}${says(r)}`);
     }
     /** The name as typed, and nothing in the fields that belongs to another company. */
     function byHand(name, go) {
@@ -375,7 +383,7 @@
     }
 
     const own = (r, q) => ({ record: r, off: !!r.stop, on: r === chosen, run: () => choose(r),
-      html: `<span class="ui-two"><span>${hit(r.company, q)}</span><small>${/\d{2}/.test(q) && !/[abd-z]/i.test(q) ? hitNumber(r.phone, q) : hit(r.name, q)}</small></span><span class="ui-option__end">${r.stop ? esc(r.stop) : hit(r.city, q)}${r === chosen ? ui.icon('check', 'sm') : ''}</span>` });
+      html: `<span class="ui-two"><span>${hit(r.company, q)}</span><small>${/\d{2}/.test(q) && !/[abd-z]/i.test(q) ? hitNumber(r.phone, q) : hit(r.name, q)}</small></span><span class="ui-option__end">${r.stop ? esc(r.stop) : `<span>${hit(r.city, q)}</span>`}${r === chosen ? ui.icon('check', 'sm') : ''}</span>` });
     const row = (r, q) => { const n = /[a-z]/i.test(q) ? '' : digits(q), tax = n && !digits(r.number).startsWith(n);
       return { record: r, on: r === chosen, run: () => choose(r), html: `<span class="ui-two"><span>${hit(r.name, q)}</span><small>${hit(r.city, q)} · <span class="ui-num">${tax ? `Tax no. ${hitNumber(r.tax, q)}` : hitNumber(r.number, n)}</span></small></span><span class="ui-option__end">${r.closed ? `Closed ${r.closed.slice(0, 4)}` : 'Active'}${r === chosen ? ui.icon('check', 'sm') : ''}</span>` }; };
     const last = () => ({ last: true, rows: [{ key: 'hand', run: () => { const name = field.words.trim(); field.shut(); byHand(name, true); }, html: `${ui.icon('edit')}<span class="ui-option__text">Enter it myself</span>` }] });
@@ -383,7 +391,7 @@
 
     const field = combo($('.ui-combo', form), {
       id: `${id}-company`, name: 'company', many: 'Companies', placeholder: 'Name, company number or tax number', hint: 'Fills in the company number, tax number and address',
-      label: (r) => (r.email ? r.company : r.name), after: () => '',
+      label: (r) => (r.email ? r.company : r.name), after: (r) => says(r) + (before ? undo : ''),
       search: (q) => {
         const few = !/[a-z]/i.test(q) && digits(q).length < 5, mine = signUp || few ? { rows: [], total: 0 } : find(q, 2), short = q.replace(/\s/g, '').length < 3;
         const later = short ? Promise.resolve('short') : Date.now() < quietTill ? Promise.resolve('down') : new Promise((yes) => { if (!silent) setTimeout(() => yes(lookUp(q)), 220); });
@@ -414,11 +422,12 @@
         if (!el('drop').value || el('drop').value === copied) { el('drop').value = p.values.drop; copied = p.copied; } else copied = '';
         editing = p.editing; chosen = p.chosen; if (chosen) field.set(chosen); else { field.set(null); field.keep(p.typed); } paint(); field.input.focus(); field.input.select(); hf.announce('Undone'); }
       if ('edit' in b.dataset) { editing = true; paint(); el('number').focus(); }
-      if ('done' in b.dataset) { editing = false; paint(); $('[data-edit]', card).focus(); }
-      if (b.dataset.take) { const g = b.dataset.take; GROUPS[g].forEach((k) => { el(k).value = chosen[k]; }); by[g] = 'register'; paint(); field.tell(said() + undo); $('[data-edit]', card).focus(); hf.announce(`${big(CALLED[g])} from the register`); }
+      if ('done' in b.dataset) { editing = false; paint(); field.tell(says(chosen) + (before ? undo : '')); $('[data-edit]', card).focus(); }
+      if (b.dataset.take) { const g = b.dataset.take; GROUPS[g].forEach((k) => { el(k).value = chosen[k]; }); by[g] = 'register'; paint(); field.tell(said() + (before ? undo : '')); $('[data-edit]', card).focus(); hf.announce(`${big(CALLED[g])} from the register`); }
       if ('same' in b.dataset) { copied = el('drop').value = line(get()); paint(); el('drop').focus(); }
     });
-    plain.addEventListener('input', (e) => { const k = e.target.id.slice(id.length + 1), g = Object.keys(GROUPS).find((x) => GROUPS[x].includes(k)); by[g] = has(g) && chosen && text(g, get()) === text(g, chosen) ? 'register' : by[g] === 'register' || by[g] === 'edited' ? 'edited' : has(g) || chosen ? 'you' : ''; paint(); });
+    plain.addEventListener('input', (e) => { const k = e.target.id.slice(id.length + 1), g = Object.keys(GROUPS).find((x) => GROUPS[x].includes(k)); by[g] = has(g) && chosen && !chosen.email && same(g, get(), chosen) ? 'register' : by[g] === 'register' || by[g] === 'edited' ? 'edited' : has(g) || chosen ? 'you' : ''; paint();
+      if (chosen && before) { before = null; $('[data-undo]', form)?.remove(); } }); // a correction ends Undo, so that one press cannot take it away
     el('drop').addEventListener('input', paint);
     paint();
     return { field, choose, form, own(values) { for (const [k, v] of Object.entries(values)) { el(k).value = v; el(k).dispatchEvent(new Event('input', { bubbles: true })); } }, edit() { $('[data-edit]', card).click(); } };

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided contract signing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- shared by the options of this type ---- */
+body { background: var(--surface); }
+p, h1, h2, h3, h4, dl, dd { margin: 0; } p { text-wrap: pretty; }
+[tabindex="-1"]:focus { outline: 0; }
+.top { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+.top__brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: var(--fw-strong); }
+.top__end { margin-left: auto; flex: none; }
+.pg { max-width: 1160px; margin-inline: auto; width: 100%; gap: var(--sp-6); }
+.hd { display: grid; gap: var(--sp-1); } .hd h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; } .hd p { color: var(--text-muted); max-width: 68ch; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: var(--sp-12); align-items: start; }
+.main { display: grid; gap: var(--sp-8); grid-template-columns: minmax(0, 1fr); min-width: 0; } .blk { display: grid; gap: var(--sp-3); grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.blk > h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.side { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); min-width: 0; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.sum { display: grid; gap: 2px; } .sum > span { color: var(--text-muted); } .sum strong { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.lines { width: 100%; border-collapse: collapse; } .lines :is(th, td) { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: var(--fw-regular); }
+.lines td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: var(--sp-4); } .lines small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.lines tfoot :is(th, td) { font-weight: var(--fw-strong); } .lines tfoot tr:last-child :is(th, td) { border-bottom: 3px double var(--text); } .lines tfoot tr:first-child :is(th, td) { border-top: 1px solid var(--text); }
+.plain { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); } .plain li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; } .plain .ui-icon { color: var(--text-muted); }
+.pay { margin: 0; padding: 0; list-style: none; } .pay li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .pay small { grid-column: 1; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .pay b { font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+.next { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); } .next li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: var(--sp-3); } .next time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.dock { display: none; }
+.form { display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .side { position: static; } }
+@media (max-width: 860px) {
+  .top { padding: 0 var(--sp-4); min-height: 56px; } .hd h1 { font-size: 22px; line-height: 28px; }
+  .dock { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 10px var(--sp-4); border-top: 1px solid var(--line-press); background: var(--surface); } .dock > div { display: grid; min-width: 0; } .dock b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .dock small { color: var(--text-muted); font-size: var(--fs-13); } .dock[hidden] { display: none; }
+  html { scroll-padding-bottom: 88px; }
+}
+@media (max-width: 640px) { .next li { grid-template-columns: minmax(0, 1fr); gap: 0; } .top__end span { display: none; } }
+.sg { display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
+.sg__how { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); font-weight: var(--fw-medium); }
+.sg__box { position: relative; height: 132px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); overflow: hidden; display: grid; } .sg__box::after { content: ""; position: absolute; left: 20px; right: 20px; bottom: 34px; border-top: 1px solid var(--line-press); pointer-events: none; }
+.sg__box[aria-invalid="true"] { border-color: var(--bad); } .sg__box svg { width: 100%; height: 100%; } .sg__box.is-draw { touch-action: none; cursor: crosshair; }
+.sg__box > .hint { position: absolute; left: 20px; bottom: 8px; color: var(--text-muted); font-size: var(--fs-13); pointer-events: none; } .sg__box > .ui-btn { position: absolute; right: 6px; top: 6px; z-index: 1; }
+.ink { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.script { font-family: "Snell Roundhand", "Segoe Script", "Bradley Hand", "Brush Script MT", cursive; font-style: italic; font-size: 36px; line-height: 44px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sg__box .script { position: absolute; left: 20px; right: 20px; bottom: 36px; padding-right: 8px; }
+.signed { display: inline-grid; justify-items: start; min-width: 0; max-width: 100%; } .signed svg { height: 60px; width: auto; max-width: 100%; }
+/* ---- this option ---- */
+.top { position: sticky; top: 0; z-index: 6; background: var(--surface); } .bar { margin-left: auto; display: flex; align-items: center; gap: var(--sp-3); } .bar__n { font-variant-numeric: tabular-nums; }
+.desk { display: grid; grid-template-columns: 220px minmax(0, 760px); gap: var(--sp-8); justify-content: center; padding: var(--sp-6) var(--sp-8) var(--sp-16); background: var(--bg); min-height: calc(100vh - 61px); }
+.map { position: sticky; top: 84px; align-self: start; display: grid; gap: var(--sp-4); } .map ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; } .map button.pgl { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; width: 100%; min-height: 40px; padding: 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .map button.pgl:hover { background: var(--wash-1); } .map small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .map .ui-icon { color: var(--text-muted); } .map .is-ok .ui-icon { color: var(--good); }
+.pages { display: grid; gap: var(--sp-5); min-width: 0; } .sheet { max-width: none; padding: 48px 56px; display: grid; gap: var(--sp-4); scroll-margin-top: 80px; } .sheet h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .sheet h3 { font-size: var(--fs-14); font-weight: var(--fw-strong); } .sheet__n { color: var(--text-muted); font-size: var(--fs-13); text-align: right; }
+.fld { scroll-margin: 200px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; padding-top: var(--sp-3); border-top: 1px solid var(--line); }
+.tag { position: relative; display: inline-flex; align-items: center; gap: 8px; min-width: 132px; min-height: 48px; padding: 6px 14px; border: 1px dashed var(--accent); border-radius: var(--r-md); background: var(--wash-accent); color: inherit; font: inherit; font-weight: var(--fw-medium); cursor: pointer; } .tag:hover { border-style: solid; } .tag.is-now { border: 2px solid var(--accent); padding: 5px 13px; } .tag.is-ok { border: 1px solid var(--line); background: none; } .tag .script { font-size: 26px; line-height: 34px; } .tag--sig { min-width: min(100%, 280px); min-height: 72px; } .tag--sig .script { font-size: 34px; line-height: 44px; } .tag svg:not(.ui-icon) { height: 52px; width: auto; max-width: 240px; }
+.pickq { display: grid; gap: var(--sp-2); border: 1px dashed var(--accent); background: var(--wash-accent); border-radius: var(--r-md); padding: var(--sp-3) var(--sp-4); margin: 0; min-width: 0; scroll-margin: 200px; } .pickq legend { padding: 0; float: left; font-weight: var(--fw-medium); margin-bottom: 4px; } .pickq.is-ok { border: 1px solid var(--line); background: none; } .pickq.is-now { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sigs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); } .sigs > div { display: grid; gap: 4px; align-content: start; min-width: 0; } .sigs .script { font-size: 34px; line-height: 44px; min-height: 72px; display: grid; align-items: center; }
+.end { max-width: 640px; margin: 0 auto; }
+@media (max-width: 960px) { .desk { grid-template-columns: minmax(0, 760px); } .map { display: none; } }
+@media (max-width: 860px) { .desk { padding: var(--sp-3) var(--sp-2) var(--sp-6); } .sheet { padding: var(--sp-6) var(--sp-4); } .bar .ui-btn--primary, .bar__n { display: none; } }
+@media (max-width: 640px) { .fld, .sigs { grid-template-columns: minmax(0, 1fr); } .tag { justify-content: center; } .fld > .tag { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div id="app"></div>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the job: the same one in every option of this type ---- */
+const { icon, toast, money, state } = ui, esc = ui.escape, D = ui.date;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const app = $('#app'), is = (...s) => s.includes(state), many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const CO = { name: 'Northside Bathrooms', by: 'Marco Bellini', phone: '(03) 5550 0148' };
+const JOB = { no: 'Q-1048', title: 'Bathroom renovation', where: '14 Banksia Street, Thornbury', who: 'Sarah Whitfield', mail: 'sarah@whitfield.example', sent: '2026-12-21', until: '2027-01-20', start: '2027-02-08', end: '2027-02-23' };
+/* price and cost are for one unit, without GST */
+const LINES = [
+  { id: 'strip', name: 'Strip-out and disposal', note: 'Old tiles, bath, vanity and toilet, skip included', qty: 1, unit: 'job', price: 1450, cost: 980 },
+  { id: 'plumb', name: 'Plumbing', note: 'New pipes and drain, same positions as now', qty: 1, unit: 'job', price: 2600, cost: 1900 },
+  { id: 'seal', name: 'Waterproofing', note: 'With certificate', qty: 1, unit: 'job', price: 980, cost: 720 },
+  { id: 'elec', name: 'Electrical', note: 'Fan, 3 ceiling lights, 2 power points', qty: 1, unit: 'job', price: 1180, cost: 850 },
+  { id: 'tiles', name: 'Wall and floor tiles', note: 'Laid to the ceiling, matt white, 300 by 600 mm', qty: 28, unit: 'm²', price: 145, cost: 104 },
+  { id: 'shower', name: 'Walk-in shower', note: 'Fixed glass 1,200 mm, rain shower and hand shower', qty: 1, unit: 'pc', price: 2050, cost: 1480 },
+  { id: 'vanity', name: 'Vanity with basin', note: 'Oak, 900 mm, two drawers', qty: 1, unit: 'pc', price: 1240, cost: 890 },
+  { id: 'toilet', name: 'Toilet', note: 'Wall-faced, soft-close seat', qty: 1, unit: 'pc', price: 690, cost: 520 },
+  { id: 'taps', name: 'Taps and fittings', note: 'Brushed nickel', qty: 1, unit: 'set', price: 860, cost: 640 },
+  { id: 'paint', name: 'Painting', note: 'Ceiling, door and frame', qty: 1, unit: 'job', price: 430, cost: 310 }
+];
+const cents = (n) => Math.round(n * 100) / 100, inc = (n) => cents(n * 1.1), lineInc = (l) => inc(l.qty * l.price), gstIn = (t) => cents(t / 11);
+const FULL = LINES.reduce((s, l) => s + lineInc(l), 0);
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const day = (s) => { const d = D.fromIso(s); return `${WD[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; }, dayY = (s) => `${day(s)} ${s.slice(0, 4)}`;
+const daysTo = (s) => Math.round((D.fromIso(s) - D.today()) / 864e5), NOW = D.iso(D.today());
+const top = () => `<header class="top"><div class="top__brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span>${CO.name}</span></div><a class="ui-btn top__end" href="tel:+61355500148" aria-label="Call ${CO.by}, ${CO.phone}">${icon('phone')}<span>${CO.phone}</span></a></header>`;
+const linesTable = (total = FULL) => `<table class="lines"><caption class="ui-sr">What the price covers</caption><tbody>${LINES.map((l) => `<tr><th scope="row">${l.name}<small>${l.qty > 1 ? `${l.qty} ${l.unit}. ` : ''}${l.note}</small></th><td>${money(lineInc(l))}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">Total<small>Includes GST of ${money(gstIn(total))}</small></th><td>${money(total)}</td></tr></tfoot></table>`;
+const notIn = () => `<section class="blk"><h2>Not included</h2><ul class="plain"><li>${icon('minus')}<span>Asbestos. If we find any, we stop and give you a price first.</span></li><li>${icon('minus')}<span>Moving walls, doors or the window</span></li><li>${icon('minus')}<span>Repairs outside the bathroom</span></li></ul></section>`;
+const payPlan = (t = FULL) => { const a = cents(t * .2), b = cents(t * .5); return `<ul class="pay"><li><span>Deposit, 20%</span><b>${money(a)}</b><small>7 days after you accept</small></li><li><span>When the tiles are laid, 50%</span><b>${money(b)}</b><small>About Wed 17 Feb</small></li><li><span>When you have checked the finished room, 30%</span><b>${money(cents(t - a - b))}</b><small>About ${day(JOB.end)}</small></li></ul>`; };
+const nextSteps = (t = FULL) => `<ol class="next"><li><time>This week</time><span>${CO.by.split(' ')[0]} sends the invoice for the deposit of ${money(cents(t * .2))}</span></li><li><time>${day('2027-01-14')}</time><span>He comes to measure and check the colours with you</span></li><li><time>${day(JOB.start)}</time><span>Work starts. It takes 12 working days</span></li></ol>`;
+
+/* A signature, typed or drawn. value() gives { name, mark } or null after showing what is missing. */
+const signBox = (host, { name = '', initials = false, mode = 'type' } = {}) => {
+  let strokes = [], cur = null;
+  host.className = 'sg';
+  host.innerHTML = `<div class="ui-field"><label class="ui-label" for="sg-name">Your full name</label><input class="ui-input" id="sg-name" autocomplete="name" value="${esc(name)}"><p class="ui-error" id="sg-name-e" hidden>${icon('alert', 'sm')}<span>Write your first and last name</span></p></div>
+    <div class="ui-field"><div class="sg__how"><span id="sg-l">Your signature</span><span class="ui-segment" role="group" aria-label="How to sign"><button type="button" data-value="type" aria-pressed="${mode === 'type'}">Type</button><button type="button" data-value="draw" aria-pressed="${mode === 'draw'}">Draw</button></span></div>
+    <div class="sg__box" role="group" aria-labelledby="sg-l"><span class="script" aria-hidden="true"></span><svg hidden aria-hidden="true"></svg><span class="hint"></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" hidden>Clear</button></div><p class="ui-error" id="sg-e" hidden>${icon('alert', 'sm')}<span>Draw your signature in the box, or choose Type</span></p></div>`;
+  const input = $('#sg-name', host), box = $('.sg__box', host), svg = $('svg', box), script = $('.script', box), clear = $('.ui-btn', box), hint = $('.hint', box);
+  const path = (s) => s.length > 1 ? `M${s.map((p) => p.join(' ')).join('L')}` : `M${s[0].join(' ')}l.1 .1`;
+  const show = () => {
+    const draw = mode === 'draw'; box.classList.toggle('is-draw', draw); svg.toggleAttribute('hidden', !draw); script.hidden = draw; clear.hidden = !draw || !strokes.length;
+    script.textContent = input.value.trim(); hint.textContent = draw ? (strokes.length ? '' : 'Sign here with a finger or the mouse') : input.value.trim() ? 'Your typed name is your signature' : 'Your name appears here as you type it';
+    svg.innerHTML = strokes.map((s) => `<path class="ink" d="${path(s)}"/>`).join('');
+  };
+  const at = (e) => { const b = box.getBoundingClientRect(); return [Math.round(e.clientX - b.left), Math.round(e.clientY - b.top)]; };
+  box.addEventListener('pointerdown', (e) => { if (mode !== 'draw' || e.target.closest('button')) return; e.preventDefault(); box.setPointerCapture(e.pointerId); cur = [at(e)]; strokes.push(cur); $('#sg-e', host).hidden = true; box.removeAttribute('aria-invalid'); show(); });
+  box.addEventListener('pointermove', (e) => { if (cur) { cur.push(at(e)); show(); } });
+  for (const t of ['pointerup', 'pointercancel']) box.addEventListener(t, () => { cur = null; });
+  clear.onclick = () => { strokes = []; show(); ui.say('Signature cleared'); };
+  input.oninput = () => { if (input.value.trim().includes(' ')) { $('#sg-name-e', host).hidden = true; input.removeAttribute('aria-invalid'); } show(); };
+  host.addEventListener('ui:change', (e) => { if (!e.detail?.value) return; mode = e.detail.value; $('#sg-e', host).hidden = true; box.removeAttribute('aria-invalid'); show(); });
+  const mark = () => {
+    if (mode === 'type') return `<span class="script">${esc(input.value.trim())}</span>`;
+    const p = strokes.flat(), x = p.map((q) => q[0]), y = p.map((q) => q[1]), l = Math.min(...x) - 4, t = Math.min(...y) - 4;
+    return `<svg viewBox="${l} ${t} ${Math.max(...x) - l + 4} ${Math.max(...y) - t + 4}" role="img" aria-label="Drawn signature">${strokes.map((s) => `<path class="ink" d="${path(s)}"/>`).join('')}</svg>`;
+  };
+  show();
+  return { value() {
+    const n = input.value.trim(), noName = !/\S\s+\S/.test(n), noInk = mode === 'draw' && !strokes.length;
+    $('#sg-name-e', host).hidden = !noName; $('#sg-e', host).hidden = !noInk;
+    noName ? (input.setAttribute('aria-invalid', 'true'), input.setAttribute('aria-describedby', 'sg-name-e')) : (input.removeAttribute('aria-invalid'), input.removeAttribute('aria-describedby')); noInk ? box.setAttribute('aria-invalid', 'true') : box.removeAttribute('aria-invalid');
+    if (noName) { input.focus(); return null; } if (noInk) { $('button[data-value="type"]', host).focus(); return null; }
+    return { name: n, mark: mark(), initials: n.split(/\s+/).map((w) => w[0].toUpperCase()).join('').slice(0, 3) };
+  } };
+};
+
+/* ---- this option ---- */
+const F = CO.by.split(' ')[0];
+const PAGES = [['p1', 'Price', ['i1']], ['p2', 'Before we start', ['skip', 'pets']], ['p3', 'Not included', ['i2']], ['p4', 'Signatures', ['sig']]];
+const MUST = ['i1', 'skip', 'i2', 'sig'], NAMES = { i1: 'Initials for the price', skip: 'Where the skip goes', i2: 'Initials for what is not included', sig: 'Your signature' };
+const script = (t) => `<span class="script">${t}</span>`;
+let me = null, got = {}, started = false, over = is('finished') ? 'done' : is('second-signer') ? 'other' : is('declined') ? 'no' : '', box, at = '';
+if (is('halfway')) { me = { name: JOB.who, mark: script(JOB.who), initials: 'SW' }; got = { i1: 1, skip: 'On the driveway' }; started = true; }
+if (is('ready')) { me = { name: JOB.who, mark: script(JOB.who), initials: 'SW' }; got = { i1: 1, skip: 'On the driveway', i2: 1, sig: 1 }; started = true; }
+const left = () => MUST.filter((k) => !got[k]), full = () => !left().length;
+const tag = (k, sig) => `<button type="button" class="tag${sig ? ' tag--sig' : ''}" id="${k}" data-tag="${k}"></button>`;
+const sheet = (i, body) => `<section class="ui-paper sheet" id="${PAGES[i][0]}" aria-label="Page ${i + 1}, ${PAGES[i][1]}">${body}<p class="sheet__n">Page ${i + 1} of 4</p></section>`;
+
+const end = () => {
+  const t = over === 'no' ? ['You declined to sign', `${F} has been told. The agreement stays here until ${day(JOB.until)} in case you change your mind.`, 'x-circle', ''] : over === 'other' ? ['You have signed. James still has to', `We sent the link to james@whitfield.example. The agreement counts once both of you have signed.`, 'clock', 'info'] : ['Agreement signed by everybody', `A copy is on its way to ${JOB.mail}. This link shows the signed agreement for 12 months.`, 'check-circle', 'good'];
+  app.innerHTML = `${top()}<main class="ui-page ui-page--narrow pg"><div class="ui-alert${t[3] ? ` ui-alert--${t[3]}` : ''}" role="status">${icon(t[2])}<div class="ui-alert__body"><p class="ui-alert__title" id="h" tabindex="-1">${t[0]}</p><p>${t[1]}</p></div></div>
+    <div class="hd"><h1>Renovation agreement, ${JOB.where}</h1><p>For quote ${JOB.no}, ${money(FULL)}, with ${CO.name}.</p></div>
+    ${over === 'no' ? `<div><button class="ui-btn ui-btn--primary" id="re">Open the agreement again</button></div>` : `<section class="blk"><h2>Signatures</h2><ul class="pay"><li><span>${CO.by}, ${CO.name}</span><b>Mon 21 Dec, 9:40 am</b></li><li><span>${esc(me?.name ?? JOB.who)}</span><b>Mon 28 Dec, 4:12 pm</b></li>${over === 'other' ? '<li><span>James Whitfield</span><b>Not signed yet</b></li>' : ''}</ul></section>${over === 'other' ? '<div><button class="ui-btn" id="again">Send James the link again</button></div>' : `<section class="blk"><h2>What happens next</h2>${nextSteps()}</section><div><button class="ui-btn" onclick="print()">${icon('printer')}Print or save as PDF</button></div>`}`}</main>`;
+  if ($('#re')) $('#re').onclick = () => { over = ''; draw(); }; if ($('#again')) $('#again').onclick = () => toast('Link sent to James again');
+};
+const draw = () => {
+  if (over) return end();
+  app.innerHTML = `<header class="top"><div class="top__brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span class="ui-truncate">Renovation agreement</span></div><div class="bar"><span class="bar__n" aria-live="polite"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More">${icon('more')}</button><button class="ui-btn ui-btn--primary" data-next></button></div></header>
+    <div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" id="later">${icon('clock')}<span>Finish later</span></button><button class="ui-menu__item" id="pr">${icon('printer')}<span>Print or save as PDF</span></button><a class="ui-menu__item" href="tel:+61355500148">${icon('phone')}<span>Call ${F}, ${CO.phone}</span></a><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-ui-dialog="no">${icon('x')}<span>Decline to sign</span></button></div>
+    <div class="desk"><nav class="map" aria-label="Pages"><ol></ol><p class="quiet">From ${CO.name}, for ${JOB.who}. Sign by ${day(JOB.until)}.</p></nav><main class="pages">
+      ${sheet(0, `<h1 class="ui-title">Renovation agreement</h1><p>Between ${CO.name} and ${JOB.who}, for the bathroom at ${JOB.where}. It follows quote ${JOB.no} of ${dayY(JOB.sent)}.</p><h2>1. Price</h2><p>The price for all the work in the quote is <b>${money(FULL)}</b>. It includes GST of ${money(gstIn(FULL))}. It only changes if both sides agree in writing.</p>${payPlan().replace('7 days after you accept', '7 days after everybody has signed')}<div class="fld"><p>I have read the price and the three payments.</p>${tag('i1')}</div>`)}
+      ${sheet(1, `<h2>2. Before we start</h2><p>Work starts ${dayY(JOB.start)} and takes 12 working days, Monday to Friday from 7:30 am to 4 pm. There is no water in the bathroom during that time. The kitchen tap and the second toilet keep working.</p><p>We cover the floor from the front door to the bathroom, and clean up every afternoon.</p><fieldset class="pickq" id="skip"><legend>Where may we put the skip for the first 4 days?</legend>${['On the driveway', 'On the street, we get the permit'].map((t) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="skip" value="${t}"${got.skip === t ? ' checked' : ''}><span>${t}</span></label>`).join('')}</fieldset><div class="ui-field"><label class="ui-label" for="pets">Anything we should know? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="pets" placeholder="A dog, a baby who sleeps at noon" value="${esc(got.pets ?? '')}"></div>`)}
+      ${sheet(2, `<h2>3. Not included</h2><ul class="plain"><li>${icon('minus')}<span>Asbestos. If we find any, we stop, show you, and give you a price before we go on.</span></li><li>${icon('minus')}<span>Moving walls, doors or the window</span></li><li>${icon('minus')}<span>Repairs outside the bathroom</span></li></ul><h2>4. Changes</h2><p>If you want something different, or we find something nobody could see, we write down the price and the extra days first. Nothing changes until you agree in writing.</p><h2>5. Guarantee and cancelling</h2><p>Our work is guaranteed for 7 years, and products for as long as their maker says. You can cancel free of charge until the deposit is paid.</p><div class="fld"><p>I know what is not included.</p>${tag('i2')}</div>`)}
+      ${sheet(3, `<h2>6. Signatures</h2><p>By signing, both sides accept this agreement. An online signature counts the same as one on paper.</p><div class="sigs"><div><span class="quiet">For ${CO.name}</span>${script(CO.by)}<span>${CO.by}</span><span class="quiet">Signed ${dayY(JOB.sent)}</span></div><div class="fld--sig"><span class="quiet">Customer</span>${tag('sig', true)}<span id="sig-n"></span><span class="quiet" id="sig-d"></span></div></div>`)}</main></div>
+    <div class="dock"><div><b class="dock__n"></b><small>Sign by ${day(JOB.until)}</small></div><button class="ui-btn ui-btn--primary" data-next></button></div>
+    <dialog class="ui-dialog ui-dialog--sheet" id="make" data-ui-strict><form id="mf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Make your signature</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body"><div id="sg"></div><p class="quiet" style="margin-top:12px">You make it once. After that one press puts it, or your initials, where they belong.</p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Use this signature</button></div></form></dialog>
+    <dialog class="ui-dialog ui-dialog--sheet" id="fin"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Sign and send the agreement?</h2></div><div class="ui-dialog__body form"><p>You agree to a renovation for <b>${money(FULL)}</b>, starting ${day(JOB.start)}. Nothing is charged now.</p><p>You cannot change your answers after this.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep reading</button><button class="ui-btn ui-btn--primary" data-ui-close="go">Sign and send</button></div></dialog>
+    <dialog class="ui-dialog ui-dialog--sheet" id="no"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Decline to sign?</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="nw">What is wrong with it? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="nw" rows="3"></textarea><p class="ui-help">${F} reads this. If one point is wrong, calling him is often quicker.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Go back</button><button class="ui-btn ui-btn--danger" data-ui-close="no">Decline to sign</button></div></dialog>`;
+  $('#make').addEventListener('ui:open', () => { box = signBox($('#sg'), { name: me?.name ?? '' }); setTimeout(() => $('#sg-name').focus()); });
+  $('#mf').onsubmit = (e) => { e.preventDefault(); const v = box.value(); if (!v) return; me = v; got[at] = 1; ui.close('make'); fill(); };
+  $('#fin').addEventListener('close', (e) => { if (e.target.returnValue === 'go') { over = 'done'; draw(); scrollTo(0, 0); setTimeout(() => $('#h').focus()); } });
+  $('#no').addEventListener('close', (e) => { if (e.target.returnValue === 'no') { over = 'no'; draw(); scrollTo(0, 0); } });
+  $('#later').onclick = () => toast(`Saved. The same link opens it here until ${day(JOB.until)}`); $('#pr').onclick = () => print();
+  $('#skip').onchange = (e) => { got.skip = e.target.value; started = true; fill(); }; $('#pets').oninput = (e) => { got.pets = e.target.value; };
+  fill();
+};
+const fill = () => {
+  const l = left(), next = l[0];
+  for (const k of ['i1', 'i2', 'sig']) { const b = document.getElementById(k), sig = k === 'sig', ok = got[k]; b.className = `tag${sig ? ' tag--sig' : ''}${ok ? ' is-ok' : started && next === k ? ' is-now' : ''}`; b.innerHTML = ok ? (sig ? me.mark : script(me.initials)) : `${icon('edit')}${sig ? 'Sign here' : 'Initial here'}`; b.setAttribute('aria-label', ok ? `${NAMES[k]}, done. Press to take away` : `${NAMES[k]}, ${sig ? 'sign' : 'initial'} here`); }
+  $('#skip').className = `pickq${got.skip ? ' is-ok' : started && next === 'skip' ? ' is-now' : ''}`;
+  $('#sig-n').textContent = got.sig ? me.name : ''; $('#sig-d').textContent = got.sig ? `Signed ${dayY(NOW)}` : 'The date is added when you sign';
+  const words = !started ? `${MUST.length} places to fill in` : l.length ? `${MUST.length - l.length} of ${MUST.length} done` : 'All filled in';
+  $('.bar__n').textContent = words; $('.dock__n').textContent = words; $$('[data-next]').forEach((b) => { b.textContent = !started ? 'Start' : l.length ? 'Next' : 'Finish'; });
+  $('.map ol').innerHTML = PAGES.map(([id, t, f]) => { const todo = f.filter((k) => l.includes(k)).length; return `<li class="${todo ? '' : 'is-ok'}"><button type="button" class="pgl" data-pg="${id}">${icon(todo ? 'file' : 'check')}<span>${t}<br><small>${todo ? `${many(todo, 'place')} to fill in` : 'Done'}</small></span></button></li>`; }).join('');
+};
+const go = (el, focus) => { el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); focus?.focus({ preventScroll: true }); };
+app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if ('next' in d) { started = true; const k = left()[0]; fill(); if (!k) { ui.open('fin', b); return; } const el = document.getElementById(k); go(el, k === 'skip' ? $('input', el) : el); }
+  else if (d.pg) document.getElementById(d.pg).scrollIntoView({ block: 'start' });
+  else if (d.tag) { const k = d.tag; started = true; if (got[k]) { delete got[k]; fill(); toast(`${NAMES[k]} taken away`, { action: 'Undo', onAction() { got[k] = 1; fill(); } }); } else if (me) { got[k] = 1; fill(); ui.say(`${NAMES[k]} filled in. ${left().length} left`); } else { at = k; ui.open('make', b); } } });
+draw();
+if (is('halfway')) requestAnimationFrame(() => $('#i2').scrollIntoView({ block: 'center' }));
+if (is('ready')) requestAnimationFrame(() => $('#sig').scrollIntoView({ block: 'center' }));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ready-made colour themes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1000px; margin: 0 auto; padding: 40px 24px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 48px; align-items: start; }
+  form { display: grid; gap: 24px; } fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } legend { padding: 0; margin-bottom: 10px; font-weight: var(--fw-medium); }
+  .cap { margin: 0 0 12px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(108px, 45%), 1fr)); gap: 16px 14px; }
+  .set { position: relative; display: grid; align-content: start; gap: 6px; cursor: pointer; font-size: var(--fs-13); line-height: 18px; }
+  .set input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  /* A tiny sheet in the four colours, so the set is seen in use and not as four squares */
+  .mini { display: grid; grid-template-rows: 26px 1fr; height: 84px; overflow: hidden; border-radius: var(--r-md); background: var(--back); box-shadow: 0 0 0 1px var(--line-press); }
+  .mini > span:first-child { background: var(--main); }
+  .mini > span:last-child { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 10px; } .mini em { height: 14px; width: 34px; border-radius: 3px; background: var(--accent-c); } .mini u { align-self: start; width: 60%; height: 5px; border-radius: 3px; background: var(--words); box-shadow: 0 10px 0 -1px var(--words); }
+  .set:hover .mini { box-shadow: 0 0 0 1px var(--text-muted); } .set :checked ~ .mini { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); } .set :focus-visible ~ .mini { outline: 2px solid var(--accent); outline-offset: 5px; }
+  .set__n { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 18px; } .set__n .ui-icon { display: none; } .set :checked ~ .set__n { font-weight: var(--fw-medium); } .set :checked ~ .set__n .ui-icon { display: block; } .set__n small { font-size: var(--fs-12); font-weight: var(--fw-regular); color: var(--text-muted); }
+
+  .roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line-press); border-radius: var(--r-md); }
+  .role { position: relative; display: grid; gap: 6px; padding: 10px; font-size: var(--fs-13); line-height: 18px; cursor: pointer; } .role + .role { border-left: 1px solid var(--line); }
+  .role i { display: block; height: 28px; border-radius: 4px; background: var(--r); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 20%, transparent); } .role input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .role:hover { background: var(--wash-1); } .role:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+  .roles__h { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 32px; margin-bottom: 6px; } .roles__h h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+
+  .doc { overflow: hidden; padding: 0; max-width: none; border-radius: var(--r-md); background: var(--back); color: var(--words); }
+  .doc header { display: flex; justify-content: space-between; align-items: end; gap: 16px; padding: 24px 28px; background: var(--main); color: var(--on-main); } .doc header b { display: block; font-size: var(--fs-20); line-height: 26px; }
+  .doc__in { display: grid; gap: 18px; padding: 24px 28px 28px; } .doc__in p { margin: 0; } .doc .due { font-size: var(--fs-24); line-height: 30px; font-weight: var(--fw-strong); }
+  .lines { display: grid; grid-template-columns: 1fr auto; gap: 8px 0; margin: 0; } .lines dd { margin: 0; text-align: right; } .lines .sum { padding-top: 8px; border-top: 1px solid currentColor; font-weight: var(--fw-strong); }
+  .pay { justify-self: start; padding: 9px 16px; border-radius: var(--r-md); background: var(--accent-c); color: var(--on-accent-c); font-weight: var(--fw-medium); }
+  @media (min-width: 861px) { form > .ui-btn { justify-self: start; } }
+  @media (max-width: 860px) {
+    .stage { padding: 0 16px 24px; } .two { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .show { order: -1; position: sticky; top: 0; z-index: 5; margin: 0 -16px; padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .show .cap, .lines, .doc__who { display: none; } .doc header { padding: 12px 16px; } .doc header b { font-size: var(--fs-16); line-height: 22px; } .doc__in { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 12px 16px; } .doc .due { font-size: var(--fs-16); line-height: 22px; } .pay { padding: 6px 12px; }
+    form > .ui-btn { width: 100%; } .role { padding: 8px; } .role i { height: 32px; }
+  }
+</style>
+</head>
+<body>
+<main class="stage" id="all">
+<!-- handfeel:component:start -->
+<div class="two">
+  <form id="form" novalidate>
+    <fieldset><legend>Colour theme</legend><div class="sets" id="sets"></div></fieldset>
+    <section aria-labelledby="rh"><div class="roles__h"><h2 id="rh">Change one colour</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="reset" hidden>Reset theme</button></div>
+      <div class="roles" id="roles"></div><p class="ui-help" id="tip" style="margin:8px 0 0"></p></section>
+    <button class="ui-btn ui-btn--primary ui-btn--lg">Save theme</button>
+  </form>
+  <section class="show" aria-label="Your invoice in this theme"><h2 class="cap">On your invoice</h2>
+    <div class="ui-paper doc"><header><span><b>Bellbird Trading</b>Tax invoice</span><span class="ui-num">INV-2046</span></header>
+      <div class="doc__in"><p class="doc__who">Okafor and Daughters<br>Due 11 January 2027</p><p class="due ui-num">$2,310.00</p>
+        <dl class="lines ui-num"><dt>Website design</dt><dd>1,800.00</dd><dt>Photo shoot, half a day</dt><dd>300.00</dd><dt>GST</dt><dd>210.00</dd><dt class="sum">Total AUD</dt><dd class="sum">2,310.00</dd></dl>
+        <span class="pay">Pay now</span></div></div></section>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+  const $ = (s) => document.querySelector(s), paint = (c) => '#' + c, LIGHT = 'FFFFFF', DARK = '000000';
+  /* Each theme is four colours that were chosen together: header, button, background, words */
+  const SETS = [['Teal and rust', '0B6B73', 'B24A12', 'FFFFFF', '1B2A2E'], ['Navy and gold', '1F3A5F', 'E3A72F', 'FFFFFF', '1B2433'], ['Forest', '2B5C3A', '2B5C3A', 'F6F4EC', '22301F'], ['Black and white', '16191B', '16191B', 'FFFFFF', '16191B'], ['Sky', 'CFE4F5', '1D5FA8', 'FFFFFF', '17324D'], ['Terracotta', 'A8472A', '3D4F3C', 'FBF3EC', '3B2620'], ['Plum', '5D2E5F', 'A83A6B', 'FBF6FA', '33203A'], ['Sand', 'E8DCC6', '6B4B2A', 'FDFBF6', '3A2F22']].map(([name, ...c]) => ({ name, c }));
+  const ROLES = ['Header', 'Button', 'Background', 'Text'];
+  const lum = (c) => { const [r, g, b] = [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16) / 255).map((x) => (x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4)); return .2126 * r + .7152 * g + .0722 * b; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); }, inkOn = (c) => (ratio(c, LIGHT) >= 4.5 ? LIGHT : DARK);
+  let at = 0; const mine = {}; // changes are kept for each theme
+  const now = (i = at) => mine[i] ?? SETS[i].c;
+  const vars = (c) => ({ '--main': c[0], '--on-main': inkOn(c[0]), '--accent-c': c[1], '--on-accent-c': inkOn(c[1]), '--back': c[2], '--words': c[3] });
+  const put = (el, c) => { for (const [k, v] of Object.entries(vars(c))) el.style.setProperty(k, paint(v)); };
+
+  $('#sets').innerHTML = SETS.map((s, i) => `<label class="set"><input type="radio" name="set" value="${i}" aria-label="${s.name}"><span class="mini" aria-hidden="true"><span></span><span><u></u><em></em></span></span><span class="set__n">${ui.icon('check', 'sm')}<span>${s.name}</span><small hidden>Changed</small></span></label>`).join('');
+  $('#roles').innerHTML = ROLES.map((r, i) => `<label class="role"><i></i><span>${r}</span><input type="color" data-role="${i}" aria-label="${r} colour"></label>`).join('');
+  function draw() {
+    const c = now(); put($('.doc'), c);
+    document.querySelectorAll('.set').forEach((el, i) => { put(el, now(i)); el.querySelector('input').checked = i === at; el.querySelector('small').hidden = !mine[i]; });
+    document.querySelectorAll('.role').forEach((el, i) => { el.style.setProperty('--r', paint(c[i])); el.querySelector('input').value = paint(c[i]).toLowerCase(); });
+    $('#reset').hidden = !mine[at];
+    const low = ratio(c[2], c[3]); $('#tip').innerHTML = low < 4.5 ? `${ui.icon('alert', 'sm')} The text is hard to read on this background. Choose a darker text or a lighter background.` : 'Text on the header and the button turns white or dark by itself.'; $('#tip').className = low < 4.5 ? 'ui-error' : 'ui-help';
+  }
+  $('#sets').onchange = (e) => { at = +e.target.value; draw(); };
+  $('#roles').oninput = (e) => { const c = [...now()]; c[+e.target.dataset.role] = e.target.value.slice(1).toUpperCase(); if (c.every((x, i) => x === SETS[at].c[i])) delete mine[at]; else mine[at] = c; draw(); };
+  $('#reset').onclick = () => { const was = mine[at], i = at; delete mine[at]; draw(); $(`[name="set"][value="${at}"]`).focus({ focusVisible: false }); ui.toast(`${SETS[i].name} is back to its own colours`, { action: 'Undo', onAction() { mine[i] = was; draw(); } }); };
+  $('#form').onsubmit = (e) => { e.preventDefault(); ui.toast(`Theme saved: ${SETS[at].name}${mine[at] ? ', with your changes' : ''}`, { kind: 'good' }); };
+  const start = () => { for (const k in mine) delete mine[k]; at = 0; if (ui.state === 'one-colour-changed') mine[0] = ['0B6B73', '7A3FA8', 'FFFFFF', '1B2A2E']; if (ui.state === 'text-too-light') { at = 7; mine[7] = ['E8DCC6', '6B4B2A', 'FDFBF6', 'B9A98C']; } draw(); };
+  document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

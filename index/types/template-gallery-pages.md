@@ -12,7 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If templates look different from each other and people choose by eye: **Template grid with filters** (`template-grid-with-filters`). Many filled-in pictures at once. Works for 12 and for thousands. Start here.
 - If people know their task but not which template fits it: **Template categories sidebar** (`template-categories-sidebar`). Purposes narrow it down, and one line per template says when to use it.
 - If A template has a lot inside, or people regret their choice afterwards: **Template preview and use** (`template-preview-and-use`). They see it with their own name, dates and parts before anything is made.
-- If the same people start the same few things every week: **Template strip above recent files** (`template-strip-above-recent-files`). Their last five are on the page they open anyway. Keep a grid behind it.
+- If the same people start the same few things every week: **Template strip above recent files** (`template-strip-above-recent-files`). Their last five are on the page they open anyway, two presses from a new project. Keep a grid behind it.
 - If hundreds of templates by many makers, and visitors without a plan: **Editorial template collections** (`editorial-template-collections`). Sets give ideas and names give trust. Only with an editor who keeps it fresh.
 - If every case is different, or searches often find nothing: **Describe it to start** (`describe-it-to-start`). A sentence always gives a start. Keep the templates under it for when drafts miss.
 
@@ -23,7 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Template grid with filters | Seven filled-in pictures | 12 to thousands | Open its preview | Look, or filter by purpose | Two pictures across | Medium |
 | Template categories sidebar | One purpose, four templates | 20 to some hundreds | Read its line, or open it | Go through the purposes | Purposes scroll sideways | Medium, plus writing lines |
 | Template preview and use | One template, large and live | Up to about 60 | Already open, with your dates | Step through with one key | List, then a full page | Large |
-| Template strip above recent files | Your last five, your projects | Five often, others behind | Open its preview | Open all, look through groups | Strip scrolls sideways | Small |
+| Template strip above recent files | Your last five, your projects | Five often, others behind | Name first; tasks behind a link | Open all, look through groups | Strip scrolls sideways | Small |
 | Editorial template collections | One picked set | Hundreds and more | Editor's sentence, or open it | Read the collections | One long column | Medium, plus an editor |
 | Describe it to start | An empty field | Any, even none | Read three drafts in full | Say it in your words | Drafts folded, stacked | Large, plus an AI service |
 
@@ -46,7 +46,7 @@ Names at the left, a large live preview at the right that takes your name and da
 
 ### 4. Template strip above recent files (`template-strip-above-recent-files`)
 
-One row of starters above your recent projects; a button opens all templates in place. Best for: Tools people open every day to make another one of the same few things: documents, projects, designs, reports. Avoid when: New customers have to discover what is possible, or starting something new is rare.
+One row of starters above your recent projects; a press asks for a name, and it is made. Best for: Tools people open every day to make another one of the same few things: documents, projects, designs, reports. Avoid when: New customers have to discover what is possible, or starting something new is rare.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-strip-above-recent-files.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/template-strip-above-recent-files.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/template-strip-above-recent-files-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/template-strip-above-recent-files.html)
 
 ### 5. Editorial template collections (`editorial-template-collections`)
@@ -66,11 +66,12 @@ Say what you need in a sentence, get three drafts, with close templates under th
 - Fixed dates inside a template. Store days from the start, and ask for the start.
 - Finding out about the plan only after pressing Use. Say it on the card, and offer the closest one that works.
 - Losing the place: closing a preview must return to the same card, filter and scroll position.
-- Searching names only. People type "holiday" or a task from inside, so search those too.
+- Searching names only, or exact letters only. People type "holiday", "hire" or a task from inside, so search those too.
 - Creating the project on the first press without a name. It leaves ten called "Client onboarding".
 - Sorting by newest. Most used first helps more people.
 - Not saying who made a template and what it can see, when strangers can publish.
 - Nothing said when no template fits. Offer blank, or a way to describe it.
+- A suggested name that is not selected. People type into it and make "Client onboardVale Dentaling".
 
 ## Often used with it
 

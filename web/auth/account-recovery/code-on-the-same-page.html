@@ -142,7 +142,7 @@
   const head = (at) => { scrollTo(0, 0); (typeof at === 'string' ? $(at) : at)?.focus({ preventScroll: true }); };
 
   /* Errors sit under their field and are read out with it */
-  const wrong = (input, text) => { const e = id(input.id + '-e'); input.toggleAttribute('aria-invalid', !!text); if (text) input.setAttribute('aria-invalid', 'true'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; if (text) { input.focus(); ui.say(e.textContent); } return !!text; };
+  const wrong = (input, text) => { const e = id(input.id + '-e'); input.toggleAttribute('aria-invalid', !!text); if (text) input.setAttribute('aria-invalid', 'true'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; if (text) { input.focus(); if (input.id.endsWith('-pw')) input.select(); ui.say(e.textContent); } return !!text; }; // a wrong password is selected: typing replaces it
   const busy = (b, ms = 500) => new Promise((ok) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ok(); }, ms); });
   const mailLike = (v) => /^\S+@\S+\.\S+$/.test(v);
   const COMMON = ['password', 'passwordpassword', 'password123', 'password1234', '1234567890', '12345678910', 'qwertyuiop', 'officeoffice', 'iloveyou123', 'letmein1234', 'northside1', 'northside12'];

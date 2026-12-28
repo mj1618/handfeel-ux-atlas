@@ -4,7 +4,7 @@
 A start page with one large question box and ready-made examples to fill in.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who use it now and then, and the first weeks for everybody
 - Avoid when: People come back many times a day in the middle of something: they would pass through this page each time
@@ -96,3 +96,11 @@ The same order in one column. Cards become rows with lines between them, blanks 
 - [Template gallery pages](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
 - [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md): Tell people why nothing is here, and what to do next.
 - [AI project workspace](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/ai-project-workspace.md): One page holds the files, instructions and chats of one project.
+
+## Tested by agents, not by people
+
+- Feel: A calm start: one box, three things left open, six examples. After sending it is an ordinary chat.
+- Reached 10 of 10 goals, 2.5 presses on average, ease 6.7 of 7
+- Easy: The box is the first thing on the page and takes any wording; What was left open is named, "One number to check"; An example opened with the first blank in focus
+- Hard: Each new question starts by going back to the start page; Older chats are only in a search window
+- Verdict: ship

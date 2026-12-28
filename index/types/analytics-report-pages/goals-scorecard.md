@@ -4,12 +4,12 @@
 One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams that meet every week to talk about what is behind
 - Avoid when: Nobody has agreed on targets, or people want to explore
-- Gains: The talk starts with the goals that are behind; A name and a note stand beside every figure; Eight small bars show whether it is one bad week or a habit
-- Costs: Only as good as the targets, and somebody has to agree on them; Says nothing about figures nobody made a goal; The reason is a note that somebody must write
+- Gains: The talk starts with the goals that are behind; A name and a note stand beside every figure; Eight small bars show whether it is one bad week or a habit; An opened goal names the parts that cost it most, largest first
+- Costs: Only as good as the targets, and somebody has to agree on them; Says nothing about figures nobody made a goal; It shows where the fall is. Why it happened is a note that somebody must write; Only four parts are listed, and they cannot be opened further
 - Seen in: Power BI
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/goals-scorecard.html (add `?state=opened`, `?state=no-targets`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/goals-scorecard.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/goals-scorecard-phone.jpg)
@@ -19,14 +19,14 @@ Rebuild it with the product's own components. Not tested yet.
 1. Head: title, whose goals, period, Add goal, and one line: "2 of 7 goals are behind."
 2. Table in four groups: Behind, Close, On track, No target
 3. Row: arrow and name, Now, Target, Difference, Last 8 weeks as bars with the target as a dashed line, Looked after by
-4. Opened row: chart per week with the target line, the four parts that fell most, and the notes with a field for a new one
+4. Opened row: chart per week with the change on the period before and the target line, the four parts that pulled it down most, and the notes with a field for a new one
 5. One line that explains Behind, Close and the bars
 
 ## Flow
 
 1. Read from the top: the worst goal is the first row
 2. Press a goal: it opens in place, one at a time
-3. Read the parts that fell and the note, or write one and press Add
+3. Read the parts that pulled it down and the note, or write one and press Add
 4. Press a target to change it in a small box with the average of the last 12 weeks. The row moves to its new group, with Undo
 
 ## Behaviour
@@ -37,13 +37,14 @@ Rebuild it with the product's own components. Not tested yet.
 - The bars always show the last 8 full weeks, whatever the period. A bar that missed the target is red
 - A target more than five times above or below the usual value is asked back once: "Press Save again to keep it."
 - Each goal has exactly one person
-- The parts under a goal are compared with the period before, and only parts with more than 6% of the visits count
+- The parts under a goal are ranked by what they cost the whole, not by percentage, so Phone comes before a small state that fell further. For a rate that is the fall times the visits. Only parts with more than 6% of the visits count
+- Filling in all targets touches only goals without one, and Undo takes away only those
 
 ## States
 
 - Default: eight goals in four groups
 - Opened: conversion rate with chart, parts and a note
-- No targets: every row offers "Set target", and one button fills all in at 5% above the average of 12 weeks
+- No targets: every row offers "Set target", and one button fills all in at 5% above the average of 12 weeks. It is offered only while no goal at all has a target
 - A person without goals: "Tom Halloran has no goals"
 
 ## Keyboard
@@ -54,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Each goal is a card: name and value, then target and gap, then the eight bars in full width. The person is left out of the closed card. The opened part follows under it.
+Each goal is a card: name and value, then target and gap, then the eight bars in full width. The person is left out of the closed card. The opened part follows under it. Add goal shrinks to a plus, so the period stays readable.
 
 ## Accessibility
 
@@ -82,3 +83,12 @@ Each goal is a card: name and value, then target and gap, then the eight bars in
 - [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
 - [Metric tree](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-tree.md): One figure splits into its causes, column by column, the largest first.
 - [Report table with owners](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-table-with-owners.md) in Report library pages: A sortable table shows who owns each report, who reads it and when it is sent.
+
+## Tested by agents, not by people
+
+- Feel: A good start of a meeting: the worst goal is on top and has a name beside it. You cannot dig from here.
+- Reached 8 of 10 goals, 1 presses on average, ease 4.6 of 7
+- Easy: Six grey bars and two red ones say when it began before anything is opened; The opened goal puts Phone first, and the note says why it broke
+- Hard: The mailing list question only worked because "Sales from the newsletter" happens to be a goal, and it answers in sales, not in the rate; The shortest period is 7 days, so today cannot be seen; The month before is only shown after a goal is opened
+- Still open: The parts under a goal cannot be opened further. Link them to a report in a real product
+- Verdict: ship

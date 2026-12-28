@@ -26,18 +26,18 @@ Rebuild it with the product's own components.
 1. Somebody is typing. The session ends, and the next automatic save is refused.
 2. The bar appears. They finish the sentence.
 3. They press "Continue to payment", or Sign in on the bar. The dialog opens with the cursor in the password.
-4. They sign in. The dialog closes, everything is saved, and the button they had pressed carries on to payment.
+4. They sign in. The dialog closes, everything is saved, and the button they had pressed carries on to payment. A press on Pay is the exception: they come back to the button and press it again, so money never moves by itself.
 5. From the bar instead, they are put back in the same field with the cursor where it was.
 
 ## Behaviour
 
 - Never open the dialog by itself. It opens only when the person presses something that needs the server, or the bar.
 - The page learns that the session is gone from a refused save. Automatic saving runs 0.7 seconds after the last key.
-- Hold the refused request and send it again after signing in. Nobody presses twice.
+- Hold the refused request and send it again after signing in. Nobody presses twice, except for Pay.
 - The account is fixed: this work belongs to one person, so there is no way to change it in the dialog.
 - A press outside does not close the dialog. Escape and "Not now" do. The page stays editable, the bar stays, and the next save asks again.
 - The code route works in the same dialog: six digits, 10 minutes, five tries, a new one after 30 seconds. The sixth right digit signs in without a press.
-- After signing in say so once in a toast that does not cover the page's own button. Do not reload the page.
+- After signing in say so once, in a place that does not cover the page's own button. Do not reload the page.
 
 ## States
 
@@ -45,7 +45,7 @@ Rebuild it with the product's own components.
 - signed out, still typing: bar, and "Not saved"
 - dialog with the password, and with the code
 - wrong password: "That is not the password for this account". If a changed password is why the session ended, say that instead
-- saved: dialog gone, toast, and the next step or the same field
+- saved: dialog gone, then the same field with a toast, or the next step with "You are signed in" as a line at its top and what they typed summed up beside a Change button
 
 ## Keyboard
 
@@ -56,7 +56,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The dialog is a sheet from the bottom with its two buttons side by side. The page's own button sticks to the bottom edge with "Not saved" beside it, so the state is always in view.
+The dialog is a sheet from the bottom with its two buttons side by side. The page's own button sticks to the bottom edge with "Not saved" beside it, so the state is always in view. No toast on the payment step: it would lie on the Pay button.
 
 ## Accessibility
 

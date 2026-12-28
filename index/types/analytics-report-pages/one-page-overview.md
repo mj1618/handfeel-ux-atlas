@@ -4,12 +4,12 @@
 Figures, one chart and four ranked lists. Press a row and the whole page follows.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Owners and small teams who read the numbers themselves, without training
 - Avoid when: Questions need several conditions at once, or thousands of rows
 - Gains: Nothing to choose before the first answer; One press on a figure or a row, and everything on the page follows; The four lists show at once which part moved
-- Costs: Shallow by choice: one part per list, five figures; The lists are long on a phone, and the chart is out of sight while you press them; Everybody can filter it, so two people may quote different figures
+- Costs: Shallow by choice: one part per list, five figures; On a phone the lists start a full screen below the figures, and the chart is out of sight while you press them; Everybody can filter it, so two people may quote different figures
 - Seen in: Plausible Analytics
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/one-page-overview.html (add `?state=phone-only`, `?state=today`, `?state=new-shop`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/one-page-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/one-page-overview-phone.jpg)
@@ -87,3 +87,12 @@ Sales gets the full width, the other four figures stand two by two. Lists follow
 - [Metric explorer](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-explorer.md): Pick a measure, a split and limits at the side. One large chart answers.
 - [Metric tree](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-tree.md): One figure splits into its causes, column by column, the largest first.
 - [Metric tabs over a chart](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
+
+## Tested by agents, not by people
+
+- Feel: You read, you press what looks wrong, and the page answers. It never asks you to set anything up.
+- Reached 10 of 10 goals, 1 presses on average, ease 5.7 of 7
+- Easy: The drop and the mark on 14 December are on the first screen; One press on Phone turned the source list into the answer for the hard goal; The pressed row stayed under the pointer, and the filter bar stayed in view
+- Hard: On the phone the device list starts at about 900 px, below the first screen; Today shows phones 77% up, because last Monday was already broken. You have to remember the normal rate; Lists of rates are ordered by visits, and nothing on the page says so
+- Still open: A small change of a rate can read "1.2%, 1.4% down, was 1.2%", because rates are rounded to one decimal. The same in every option; The order of rate lists is not explained on the page
+- Verdict: ship

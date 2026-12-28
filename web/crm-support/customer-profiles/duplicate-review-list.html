@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duplicate review list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .who { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-4); align-items: center; }
+  .who__id { min-width: 0; display: grid; gap: 2px; } .who__id p { color: var(--text-muted); overflow-wrap: anywhere; }
+  .who__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (max-width: 860px) {
+    .ui-page > .ui-crumbs, .ui-page > nav:has(> .ui-crumbs) { display: none; }
+    h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-4); }
+    .who { grid-template-columns: auto minmax(0, 1fr); align-items: start; } .who__do { grid-column: 1 / -1; } .who__do > .ui-btn:not(.ui-btn--icon) { flex: 1; }
+  }
+  .how .ui-link, a.ui-link[style], .pair__more .ui-link, .side dd .ui-link { padding: 3px 0; margin: -1px 0; display: inline-block; }
+  .ui-page { max-width: 1080px; margin-inline: auto; width: 100%; box-sizing: border-box; } .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--sp-2) var(--sp-6); } .top p { color: var(--text-muted); } .prog { flex: 0 1 220px; display: grid; gap: 6px; }
+  .sure { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-4); align-items: center; padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--bg); } .sure p { color: var(--text-muted); } .sure__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .sure ul { grid-column: 1 / -1; border-top: 1px solid var(--line); } .sure li { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 2px var(--sp-3); align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .sure li:last-child { border: 0; } .sure li span:last-child { color: var(--text-muted); font-size: var(--fs-13); }
+  .pairs { display: grid; gap: var(--sp-3); } .pair { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-5); padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .pair:focus-within { border-color: var(--text-muted); } .pair:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .pair h3 { grid-column: 1 / -1; } .recs { display: grid; } .rec { display: grid; grid-template-columns: 20px minmax(0, 1.15fr) minmax(0, 1.6fr) 118px 74px; gap: 2px var(--sp-3); align-items: center; min-height: 40px; cursor: pointer; overflow-wrap: anywhere; } .rec + .rec { border-top: 1px solid var(--line); } .rec b { font-weight: var(--fw-medium); } .rec > span { justify-self: start; } .rec .is-eq { background: var(--wash-accent); border-radius: var(--r-sm); padding: 1px 6px; margin-left: -6px; } .rec > :last-child { justify-self: end; color: var(--text-muted); white-space: nowrap; }
+  .pair__do { display: grid; gap: 6px; align-content: center; min-width: 116px; } .pair__more { color: var(--text-muted); font-size: var(--fs-13); grid-column: 1 / -1; }
+  .pair.is-done { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding-block: 8px; border-color: var(--line); } .pair.is-done p { flex: 1; min-width: 0; } .pair.is-done > .ui-icon { color: var(--good); flex: none; }
+  .keys { color: var(--text-muted); font-size: var(--fs-13); display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); }
+  @media (max-width: 1000px) { .rec { grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1fr) auto; padding: 8px 0; } .rec > :nth-child(3) { grid-area: 2 / 2; } .rec > :nth-child(4) { grid-area: 1 / 3 / 3; } .rec > :last-child { grid-area: 1 / 4 / 3; } }
+  @media (max-width: 860px) { .pair, .sure { padding: var(--sp-4); } .pair { grid-template-columns: minmax(0, 1fr); } .pair__do { display: flex; flex-direction: row-reverse; } .pair__do .ui-btn { flex: 1; } .keys { display: none; } .prog { flex: 1 1 100%; }
+    .rec { grid-template-columns: 20px minmax(0, 1fr) auto; padding: 10px 0; } .rec > :nth-child(3) { grid-area: 2 / 2 / auto / -1; } .rec > :nth-child(4) { grid-area: 3 / 2 / auto / -1; } .rec > :last-child { grid-area: 1 / 3; } .sure { grid-template-columns: minmax(0, 1fr); } .sure li { grid-template-columns: auto minmax(0, 1fr); } .sure li span:nth-child(3), .sure li span:nth-child(4) { grid-column: 2; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span>Harbour Office</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#">Inbox</a><a class="ui-tab" href="#">Orders</a><a class="ui-tab" href="#" aria-current="page">Customers</a><a class="ui-tab" href="#">Invoices</a><a class="ui-tab" href="#">Products</a></nav>
+  <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Search" data-demo><i data-ui-icon="search"></i></button><span class="ui-avatar ui-avatar--sm ui-avatar--1" title="Priya Raghunathan">PR</span></div>
+</header>
+<div class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#" aria-label="Back to customers"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Customers</span></div>
+<main class="ui-page">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#">Customers</a></li><li aria-current="page">Possible duplicates</li></ol></nav>
+  <header class="top"><div><h1>Possible duplicates</h1><p id="lead"></p></div><div class="prog" id="prog"><progress class="ui-progress" max="18" value="0" id="bar" aria-label="Pairs done"></progress></div></header>
+  <div id="sure"></div>
+  <section aria-labelledby="chk-t" id="check"><div class="ui-heading" style="margin-bottom:12px"><h2 id="chk-t"></h2><p class="keys" style="font-weight:400"><span><kbd class="ui-kbd">J</kbd> <kbd class="ui-kbd">K</kbd> next, back</span><span><kbd class="ui-kbd">M</kbd> merge</span><span><kbd class="ui-kbd">D</kbd> two people</span></p></div><div class="pairs" id="pairs"></div></section>
+  <div id="empty" hidden></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same customer in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const P = {
+    marta: ['Marta Achterberg', 'MA', 4, 'Practice manager', 'Fitzroy', 'marta@lindqvistdental.example', '0491 570 156'],
+    henrik: ['Henrik Lindqvist', 'HL', 2, 'Owner', 'Head office', 'henrik@lindqvistdental.example', '0491 570 157'],
+    sunita: ['Sunita Rao', 'SR', 3, 'Finance manager', 'Head office', 'accounts@lindqvistdental.example', '(03) 5550 0142'],
+    jonah: ['Jonah Whitcombe', 'JW', 5, 'Facilities coordinator', 'Head office', 'jonah@lindqvistdental.example', '0491 570 158'],
+    tobias: ['Tobias Okonkwo', 'TO', 6, 'Practice manager', 'Brunswick', 'tobias@lindqvistdental.example', '0491 570 159'],
+    leila: ['Leila Haddad', 'LH', 1, 'Practice manager', 'Geelong', 'leila@lindqvistdental.example', '0491 570 110']
+  };
+  const name = (k) => P[k][0], first = (k) => name(k).split(' ')[0];
+  const face = (k, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${P[k][2]}" aria-hidden="true">${P[k][1]}</span>`;
+  const copy = (text) => navigator.clipboard?.writeText(text).catch(() => {});
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+
+  /* ---- this option ---- */
+  const rec = (n, e, p, o) => ({ n, e, p, o });
+  const PAIRS = [
+    ['Same mobile and surname', rec('Marta Achterberg', 'marta@lindqvistdental.example', '0491 570 156', 34), rec('M. Achterberg', 'marta.achterberg@mailbox.example', '0491 570 156', 1), 'p'],
+    ['Same email, different first name', rec('Tobias Okonkwo', 'brunswick@lindqvistdental.example', '0491 570 159', 19), rec('Nadia Ferrante', 'brunswick@lindqvistdental.example', '', 2), 'e'],
+    ['Same name, different company', rec('James Nguyen', 'james@calderaccounting.example', '(03) 5550 0177', 6), rec('James Nguyen', 'j.nguyen@oakridgecollege.example', '(02) 5550 0131', 3), 'n'],
+    ['Names spelled almost the same, same phone', rec('Catherine Holloway', 'cath@hollowaydesign.example', '(03) 5550 0164', 11), rec('Katharine Holloway', 'studio@hollowaydesign.example', '(03) 5550 0164', 4), 'p'],
+    ['Same name, one email ends in .con', rec('Pietro Conti', 'pietro@contiandsons.example', '0491 570 313', 8), rec('Pietro Conti', 'pietro@contiandsons.con', '', 0), 'n'],
+    ['Same mobile, different names', rec('Ruth Ashdown', 'ruth@ashdownlegal.example', '0491 570 737', 15), rec('Declan Ashdown', 'declan@ashdownlegal.example', '0491 570 737', 5), 'p'],
+    ['Similar name, same delivery address', rec('Greta Weiss', 'greta.weiss@mailbox.example', '', 2), rec('Greta Weiss-Lang', 'g.weisslang@northsidephysio.example', '(03) 5550 0119', 7), '']];
+  const SURE = [['Sunita Rao', 'accounts@lindqvistdental.example', 21, 1], ['Owen Pryce', 'owen@pryceplumbing.example', 9, 1], ['Bridget Quill', 'bridget@quillbooks.example', 14, 2], ['Kofi Mensah', 'kofi@mensahphoto.example', 3, 1], ['Lucia Marin', 'lucia@marinpilates.example', 6, 0], ['Emil Brandt', 'emil@brandtoptics.example', 12, 1], ['Hana Sato', 'hana@satoceramics.example', 5, 1], ['Colm Keane', 'colm@keanebuilders.example', 27, 3], ['Vera Sokol', 'vera@sokoldance.example', 4, 0], ['Idris Farah', 'idris@farahtutoring.example', 8, 1], ['Maeve Lynch', 'maeve@lynchvets.example', 16, 2]];
+  let did, keep, sure, look;
+  const start = () => { did = {}; keep = PAIRS.map(() => 0); keep[6] = 1; sure = 'ask'; look = ui.state === 'certain-open'; if (ui.state === 'part-done') { did = { 0: 'm', 1: 'd' }; sure = 'done'; } if (ui.state === 'all-done') { PAIRS.forEach((_, i) => { did[i] = [1, 2, 5].includes(i) ? 'd' : 'm'; }); sure = 'done'; } };
+  const count = () => Object.keys(did).length + (sure === 'done' ? 11 : 0), who = (i) => PAIRS[i][1 + keep[i]].n;
+  const orders = (n) => n === 1 ? '1 order' : n ? `${n} orders` : 'No orders';
+  function pair(i) {
+    const [why, a, b, eq] = PAIRS[i], d = did[i];
+    if (d) return `<article class="pair is-done" data-i="${i}" tabindex="-1">${icon('check')}<p>${d === 'm' ? `Merged into <b>${who(i)}</b>, ${orders(a.o + b.o)}` : a.n === b.n ? `Kept as two people called <b>${a.n}</b>` : `<b>${a.n}</b> and <b>${b.n}</b> are two people`}</p><button class="ui-btn ui-btn--ghost ui-btn--sm" data-undo="${i}">Undo</button></article>`;
+    const one = (r, k) => `<label class="rec"><input class="ui-radio" type="radio" name="k${i}" value="${k}" ${keep[i] === k ? 'checked' : ''} aria-label="Keep ${r.n}, ${r.e}"><b><span class="${eq === 'n' ? 'is-eq' : ''}">${r.n}</span></b><span class="${eq === 'e' ? 'is-eq' : ''}">${r.e}</span><span class="ui-num ${eq === 'p' ? 'is-eq' : ''} ${r.p ? '' : 'ui-muted'}">${r.p || 'No phone'}</span><span>${orders(r.o)}</span></label>`;
+    return `<article class="pair" data-i="${i}" tabindex="-1" aria-labelledby="h${i}"><h3 id="h${i}">${why}</h3><div class="recs" role="radiogroup" aria-label="Which one to keep">${one(a, 0)}${one(b, 1)}</div><div class="pair__do"><button class="ui-btn" data-merge="${i}">Merge</button><button class="ui-btn ui-btn--ghost" data-two="${i}">Two people</button></div><p class="pair__more"><span data-kept>Keeps ${who(i)}.</span> <button class="ui-link" data-demo>Compare all details</button></p></article>`;
+  }
+  function draw() {
+    const none = ui.state === 'none-found', n = count(), left = 18 - n, open = PAIRS.length - Object.keys(did).length;
+    $('#prog').hidden = none; $('#bar').value = n; $('#sure').hidden = $('#check').hidden = none;
+    $('#lead').textContent = none ? 'We look every night.' : left ? `${left} pairs to look at, ${n} done` : 'All 18 pairs are done';
+    $('#sure').innerHTML = sure === 'done' ? `<div class="sure"><div><h2>11 certain pairs merged</h2><p>Same name and same email. The older contact was kept each time.</p></div><div class="sure__do"><button class="ui-btn" id="un-all">Undo all 11</button></div></div>`
+      : `<div class="sure"><div><h2>11 pairs are almost certainly the same</h2><p>Same name and same email. Each merge keeps the older contact.</p></div><div class="sure__do"><button class="ui-btn ui-btn--ghost" id="look" aria-expanded="${look}">${look ? 'Hide them' : 'Look at them'}</button><button class="ui-btn ui-btn--primary" id="all">Merge all 11</button></div>${look ? `<ul>${SURE.map(([a, e, o, p]) => `<li>${icon('user', 'sm')}<span>${a}</span><span>${e}</span><span>${o + p} orders in all</span></li>`).join('')}</ul>` : ''}</div>`;
+    $('#chk-t').textContent = open ? `Check ${open === 1 ? 'this one' : `these ${open}`} yourself` : 'You checked all 7';
+    $('#pairs').innerHTML = PAIRS.map((_, i) => pair(i)).join('');
+    $('#empty').hidden = !none; if (none) $('#empty').innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h3>No duplicates</h3><p>We compared 2,418 customers last night at 2:00 am. New pairs turn up here.</p><div class="ui-empty__actions"><button class="ui-btn" data-demo>Merge two contacts yourself</button></div></div>`;
+  }
+  const redraw = (i) => { $(`.pair[data-i="${i}"]`).outerHTML = pair(i); const n = count(), open = PAIRS.length - Object.keys(did).length; $('#bar').value = n; $('#lead').textContent = 18 - n ? `${18 - n} pairs to look at, ${n} done` : 'All 18 pairs are done'; $('#chk-t').textContent = open ? `Check ${open === 1 ? 'this one' : `these ${open}`} yourself` : 'You checked all 7'; };
+  const at = (i) => $(`.pair[data-i="${i}"]`);
+  function settle(i, how) { did[i] = how; redraw(i); ui.say(at(i).querySelector('p').textContent); const next = PAIRS.map((_, k) => k).filter((k) => !did[k]); const to = next.find((k) => k > i) ?? next[0]; (to === undefined ? $('h1') : at(to)).focus({ preventScroll: true }); if (to !== undefined) at(to).scrollIntoView({ block: 'nearest' }); }
+  $('h1').tabIndex = -1;
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.merge) settle(+b.dataset.merge, 'm'); if (b.dataset.two) settle(+b.dataset.two, 'd');
+    if (b.dataset.undo) { const i = +b.dataset.undo; delete did[i]; redraw(i); at(i).focus({ preventScroll: true }); ui.say('Undone'); }
+    if (b.id === 'look') { look = !look; draw(); $('#look').focus(); }
+    if (b.id === 'all') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { sure = 'done'; look = false; draw(); $('#un-all').focus(); ui.say('11 pairs merged'); }, 700); }
+    if (b.id === 'un-all') { sure = 'ask'; draw(); $('#all').focus(); ui.say('Undone. 11 pairs are back.'); }
+  });
+  document.addEventListener('change', (e) => { const p = e.target.closest('.pair'); if (p && e.target.type === 'radio') { const i = +p.dataset.i; keep[i] = +e.target.value; p.querySelector('[data-kept]').textContent = `Keeps ${who(i)}${PAIRS[i][1].n === PAIRS[i][2].n ? `, ${PAIRS[i][1 + keep[i]].e}` : ''}.`; } });
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input:not([type=radio]), textarea') || ui.state === 'none-found') return;
+    const cur = document.activeElement.closest?.('.pair'), i = cur ? +cur.dataset.i : -1, k = e.key.toLowerCase();
+    if (k === 'j' || k === 'k') { const to = Math.max(0, Math.min(PAIRS.length - 1, k === 'j' ? i + 1 : i - 1)); at(to).focus({ preventScroll: true }); at(to).scrollIntoView({ block: 'nearest' }); e.preventDefault(); }
+    if (cur && !did[i] && (k === 'm' || k === 'd')) { e.preventDefault(); settle(i, k); }
+  });
+  document.addEventListener('ui:state', () => { start(); draw(); });
+  start(); draw();
+}
+</script>
+</body>
+</html>

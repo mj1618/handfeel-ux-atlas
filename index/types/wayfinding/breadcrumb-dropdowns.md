@@ -90,7 +90,8 @@ Above the title stands one button, 44 px high: "Customers / Bellbird Foods" and 
 ## Tested by agents, not by people
 
 - Feel: Swap the customer and the page stays put. Quick on a wide screen; on a phone it is a small detour through a sheet.
-- Reached 8 of 10 goals, 1.5 presses on average, ease 5.1 of 7
-- Easy: The same page for another firm took two presses, the fewest from an open page without passing through a list; Typing "oak" and Enter opened Oakline Furniture; A firm without projects opened its main page and said why
+- Reached 6 of 10 goals, 0.8 presses on average, ease 4.2 of 7
+- Easy: The same page for another firm took two presses; Three letters and Enter opened the first match, on the phone too; A firm without projects opened its main page and said why
 - Hard: Name and arrow are two targets side by side that do different things; On a phone one step out takes two presses, where plain breadcrumbs take one
+- Still open: The focus ring of the sheet's handle is cut to a line across the sheet (a fault of the shared kit)
 - Verdict: ship

@@ -4,12 +4,12 @@
 All names in one alphabet, with letters to jump to and a field to narrow it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who come with a name, and official lists that must be complete.
 - Avoid when: People come with a need and no name, or there are more than about 3,000 entries.
 - Gains: Complete, neutral and predictable; The fastest way to a name, even half remembered; The browser's own search works, and so does printing; Hardly any upkeep
-- Costs: No help at all in choosing; Two seconds to find, but no facts to compare; Businesses call themselves "1st Choice" or "AAA" to be on top; Very long on a phone
+- Costs: No help at all in choosing; No facts in the list: price, day and stars show only after opening a name; Businesses call themselves "1st Choice" or "AAA" to be on top; Very long on a phone
 - Seen in: NHS, GOV.UK
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/a-to-z-directory.html (add `?state=letter`, `?state=narrowed`, `?state=no-match`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/a-to-z-directory.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/a-to-z-directory-phone.jpg)
@@ -35,20 +35,20 @@ Rebuild it with the product's own components. Not tested yet.
 - Order: "The" is ignored, accents and signs too, capital letters make no difference. Same names are ordered by town
 - Names that begin with a number come after Z
 - Columns read downwards. Parts have at most about 42 names, so a column is never longer than a screen
-- The field matches the beginning of any word in the name, from the first letter typed, without Enter. It does not look at trades or towns: the trade choice does that
+- The field matches any part of the name, from the first letter typed, without Enter. It does not look at trades or towns: the trade choice does that
 - The filled letter follows the scrolling
 - A former or second name is a line of its own that leads to the same business, and is not counted
 - Closed businesses stay for a year, with "Closed Jun 2026" in place of the trade
 - No paid places. The line at the right says so
 - The town at the top right changes nothing in this list. It counts on the page of a business, for distance and for others nearby
 - Back returns to the same scroll position, with the focus on the entry that was opened. The address holds page, filters, order and how many are shown
-- A business opens on its own page, the same in every layout: name, trade and town, the one line, what they do, two reviews, three others nearby. At the side: Call with the number as the one filled button, Copy the number, next free day, call-out price, stars, distance, licence check
+- A business opens on its own page, the same in every layout: name, trade and town, the one line, what they do, two reviews, three others nearby, with those booked up for over a month last. At the side: Call with the number as the one filled button, Copy the number, next free day, call-out price, stars, distance, licence check
 
 ## States
 
 - A letter without names stays in the row in grey and is no link
 - Narrowed: "2 businesses of 1,800", and only the letters that are left
-- No name fits: "No name has “chimney” in it", says that only names are searched, and offers all names again
+- No name fits: "No name has “ceiling” in it", says that only names are searched, offers the trades that word belongs to, and all names again
 - Fewer than about 30 names: leave out the letters and show one list
 - More than about 3,000: one page per letter
 
@@ -88,3 +88,11 @@ One column. The letters become a strip that scrolls sideways, stays on top and m
 - [Live list filter](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/narrows-the-list.md) in Search and results: The list below gets shorter with every letter you type.
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
 - [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md): Shows every category with its count. Pick one to see the entries.
+
+## Tested by agents, not by people
+
+- Feel: With a name it could not be quicker. With a need it is pulling cards out of a drawer until one fits.
+- Reached 10 of 10 goals, 4.8 presses on average, ease 4 of 7
+- Easy: Half a name is enough, and former names are listed; The letters stay on top and follow the page; Back returns to the same name
+- Hard: Nothing to choose by: no price, day or stars in the list; Opening one, going back and opening the next is the only way to compare
+- Verdict: ship

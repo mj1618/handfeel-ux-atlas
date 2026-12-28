@@ -4,7 +4,7 @@
 Rows grouped under their status, each with a button for the next step.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/index-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Working through a day: four to six clear states, each with one usual next step
 - Avoid when: People compare or sort across all records, or one state holds almost everything
@@ -47,7 +47,9 @@ Rebuild it with the product's own components. Not tested yet.
 - By date, open records come first, late ones on top, those without a date after them, and finished ones last, latest first. A missing price or date never sorts to the top.
 - A record is late from the day after its date until it has left, packed or not.
 - The person can be changed on the record: press the name beside "Assigned to" and choose another, or "Nobody yet". The message offers Undo.
+- A double press on the next-step button counts once, so nothing skips a step.
 - A new record goes on top of what is on the screen, whatever the filters say, with the focus on it. The message offers "Open it".
+- The arrows on an opened record follow the page: section by section.
 
 ## States
 
@@ -69,7 +71,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Under the search box a line of section names with counts sticks to the top and scrolls sideways; a press jumps there. Rows are cards with the next step as a button at the right, by the thumb. The quiet lines in the heads go.
+Under the search box a line of section names with counts sticks to the top and scrolls sideways; a press jumps there. Rows are cards with the next step as a button at the right, by the thumb. The quiet lines in the heads go. The person stands after the contact: "Teague Rowntree, with Rosa".
 
 ## Accessibility
 
@@ -98,3 +100,11 @@ Under the search box a line of section names with counts sticks to the top and s
 - [Order list by next action](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
 - [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
 - [Tasks grouped by due date](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
+
+## Tested by agents, not by people
+
+- Feel: Feels like a to-do list. Each row says what to press next.
+- Reached 10 of 10 goals, 3.3 presses on average, ease 5.2 of 7
+- Easy: Marking three orders shipped took three presses; The page stayed still and each line kept its own Undo; The section name says what the state means for you
+- Hard: Late orders are in four places; No sum, and no order across all sections; On a phone about four orders fit on a screen, so the sections are far apart
+- Verdict: ship

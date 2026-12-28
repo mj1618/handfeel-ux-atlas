@@ -17,14 +17,14 @@
   .panel .ui-tabs { background: none; gap: 24px; } .panel .ui-tab { height: 51px; font-size: var(--fs-16); }
   #count { align-self: center; } #count.is-bad { color: var(--bad); }
   .add { display: grid; grid-template-columns: minmax(0, 1fr) 160px auto; gap: 0 12px; align-items: end; padding: 14px 16px 16px; border-bottom: 1px solid var(--line); }
-  .add .ui-error { grid-column: 1 / -1; margin: 8px 0 0; }
+  .add .ui-error { grid-column: 1 / -1; margin: 8px 0 0; } .add:has(#sum[aria-invalid]) .ui-error { grid-column: 2 / -1; } /* under the field it is about */
   .page { min-height: 392px; }
   /* Every row always keeps room for its mark, so nothing moves when the mark comes or goes. */
   .orders { table-layout: fixed; } .orders th:nth-child(1) { width: 86px; } .orders th:nth-child(3) { width: 104px; } .orders th:nth-child(4) { width: 74px; } .orders th:nth-child(5) { width: 224px; } .orders th:nth-child(6) { width: 104px; }
   .orders :is(td, th):first-child { padding-left: 16px; } .orders :is(td, th):last-child { padding-right: 16px; } .orders td { height: 45px; padding-block: 0; } .orders th { height: 38px; }
   .orders tbody tr:last-child > * { border-bottom: 0; } .orders .who { max-width: 0; } .orders .no.is-new { color: var(--text-muted); }
   .pack { display: inline-flex; vertical-align: middle; align-items: center; gap: 8px; } .pack__word { display: none; } .pack [aria-disabled="true"] { cursor: not-allowed; background: var(--surface-2); border-color: var(--line); }
-  .mark { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-height: 28px; font-size: var(--fs-13); border-radius: var(--r-sm); }
+  .mark { display: flex; align-items: center; justify-content: flex-end; gap: 6px; width: fit-content; margin-left: auto; min-height: 28px; font-size: var(--fs-13); border-radius: var(--r-sm); }
   .mark:focus { outline: 0; } .mark:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .mark__say { display: inline-flex; align-items: center; gap: 5px; color: var(--text-muted); white-space: nowrap; } .mark.is-bad .mark__say { color: var(--bad); font-weight: var(--fw-medium); margin-right: 4px; }
   .mark__do { display: flex; gap: 6px; }
@@ -33,7 +33,8 @@
   .demo { display: flex; align-items: center; justify-content: center; gap: 8px 12px; margin-top: 20px; color: var(--text-muted); font-size: var(--fs-13); } [data-preview] .demo { display: none; }
   @media (max-width: 640px) {
     main { padding: 16px 12px 24px; }
-    .add { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; } .add .ui-field:first-child { grid-column: 1 / -1; } .add .ui-btn, #count { min-height: 44px; } .add .ui-error { margin: 0; }
+    .add { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; } .add .ui-field:first-child { grid-column: 1 / -1; } .add .ui-btn, #count { min-height: 44px; }
+    .add .ui-error, .add:has(#sum[aria-invalid]) .ui-error { grid-column: 1 / -1; margin: -4px 0 0; } .add:has(#who[aria-invalid]) > :not(:first-child, .ui-error) { order: 1; }
     .demo { flex-direction: column; } .demo .ui-segment { width: 100%; } .demo .ui-segment > button { flex: 1; height: 44px; }
   }
   /* Phone rows: name and total, then number and status, then Packed. The mark has the right side of the last two lines. */
@@ -99,14 +100,14 @@ function send(r, kind, { ran = 0 } = {}) {
   after(ms - ran, () => { const seen = r.state === 'saving'; fails ? lost(r) : kept(r); if (fails) hf.announce(`${thing(r)} was not saved`); else if (seen) hf.announce(`${thing(r)} saved`); });
   draw(r);
 }
-function kept(r) { r.no ??= `#${next++}`; r.state = ''; r.server = r.packed; draw(r); }
-function lost(r) { r.state = 'failed'; draw(r); }
+function kept(r) { r.no ??= `#${next++}`; r.state = ''; r.why = false; r.server = r.packed; draw(r); }
+function lost(r) { r.state = 'failed'; r.why = false; draw(r); }
 
 /* ---- One row. Only its own cells change, so focus and everything around it stay where they are. ---- */
 const rowEl = (r) => $(`#r${r.id}`);
 function make(r) {
   const el = document.createElement('tr'); el.id = `r${r.id}`; el.style.setProperty('--len', ui.money(r.sum).length); const who = ui.escape(r.who);
-  el.innerHTML = `<td class="ui-num no" data-m="meta"></td><td class="ui-truncate who" data-m="title" title="${who}">${who}</td><td class="st" data-m="meta-end"><span class="ui-status ${dot[r.st]}">${r.st}</span></td><td class="pk" data-m="status"><label class="pack"><input class="ui-check" type="checkbox" aria-label="Packed, ${who}"><span class="pack__word" aria-hidden="true">Packed</span></label></td><td class="mk" data-m="status-end"><div class="mark" tabindex="-1"></div></td><td class="is-num sum" data-m="end">${ui.money(r.sum)}</td>`;
+  el.innerHTML = `<td class="ui-num no" data-m="meta"></td><td class="ui-truncate who" data-m="title" title="${who}">${who}</td><td class="st" data-m="meta-end"><span class="ui-status ${dot[r.st]}">${r.st}</span></td><td class="pk" data-m="status"><label class="pack"><input class="ui-check" type="checkbox" aria-label="Packed, ${who}"><span class="pack__word" aria-hidden="true">Packed</span></label></td><td class="mk" data-m="status-end"><div class="mark"></div></td><td class="is-num sum" data-m="end">${ui.money(r.sum)}</td>`;
   return el;
 }
 function draw(r) {
@@ -114,16 +115,17 @@ function draw(r) {
   const no = $('.no', el), box = $('.ui-check', el), mark = $('.mark', el), had = mark.contains(document.activeElement);
   no.textContent = r.no ?? 'New'; no.classList.toggle('is-new', !r.no);
   box.checked = r.packed; r.no ? box.removeAttribute('aria-disabled') : box.setAttribute('aria-disabled', 'true');
-  const failed = r.state === 'failed', back = r.kind === 'add' ? 'Remove' : 'Undo', name = ui.escape(thing(r)), wait = 'Save it before packing';
+  const failed = r.state === 'failed', back = r.kind === 'add' ? 'Remove' : 'Undo', name = ui.escape(thing(r));
   mark.classList.toggle('is-bad', failed);
   mark.innerHTML = failed ? `<span class="mark__say">${r.why ? 'Save first' : 'Not saved'}</span><span class="mark__do"><button type="button" class="ui-btn ui-btn--sm" data-retry aria-label="Try again, ${name}">Try again</button><button type="button" class="ui-btn ui-btn--sm" data-back aria-label="${back}, ${name}">${back}</button></span>`
     : r.why ? `<span class="mark__say">Pack it once it is saved</span>` : r.state === 'saving' ? `<span class="mark__say">${ui.icon('clock', 'sm')}Saving</span>` : '';
+  mark.innerHTML ? mark.setAttribute('tabindex', '-1') : mark.removeAttribute('tabindex');
   if (had) (mark.innerHTML ? mark : box).focus({ preventScroll: true }); // the button under the focus is gone: stay in the row, never on an empty space
   count();
 }
 
 /* ---- The count that follows along: to other pages, and on this page when a row that failed is scrolled out of sight. ---- */
-const hidden = (r) => { const b = rowEl(r)?.getBoundingClientRect(); return !!b && (b.bottom < 72 || b.top > innerHeight - 20); };
+const hidden = (r) => { const b = rowEl(r)?.querySelector('.mark__say')?.getBoundingClientRect(); return !!b && (b.top < 48 || b.bottom > innerHeight); }; // the words "Not saved" have to be in sight, not just a part of the row
 function count() {
   const here = !$('#page-orders').hidden, lostOnes = rows.filter((r) => r.state === 'failed'), bad = lostOnes.length, on = rows.filter((r) => r.state === 'saving').length, el = $('#count');
   el.hidden = here ? !lostOnes.some(hidden) : !(bad || on); el.classList.toggle('is-bad', !!bad);

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approval thresholds</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+  h1, h2, h3, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .facts { display: grid; margin: 0; } .facts > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); line-height: 20px; }
+  .facts dt { color: var(--text-muted); } .facts dd { margin: 0; text-wrap: pretty; overflow-wrap: anywhere; } .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+
+/* This option */
+  body { background: var(--surface); }
+  .set { max-width: 1120px; margin-inline: auto; width: 100%; gap: var(--sp-6); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8) 48px; align-items: start; }
+  .levels { margin: 0; padding: 0; list-style: none; } .head, .lvl { display: grid; grid-template-columns: 176px minmax(0, 1fr) 116px 36px; gap: 4px 20px; align-items: start; padding: 14px 12px; border-bottom: 1px solid var(--line); } .head { padding-block: 8px; color: var(--text-muted); font-size: var(--fs-13); } .head > :nth-child(3), .lvl__n { text-align: right; }
+  .lvl.is-hit { background: var(--wash-accent); } .lvl__sum { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 32px; } .lvl__sum > span { white-space: nowrap; min-width: 48px; } .lvl__sum .ui-control { width: 108px; min-width: 0; } .lvl__sum .ui-input { min-width: 0; } .lvl__sum b { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+  .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-height: 32px; } .chain > .then { color: var(--text-muted); font-size: var(--fs-13); } .chain .ui-token { min-height: 28px; } .chain .is-gone { text-decoration: line-through; }
+  .lvl__n { line-height: 20px; padding-top: 6px; font-variant-numeric: tabular-nums; } .lvl__n small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .lvl .ui-error, .lvl__bad { grid-column: 1 / -1; } .lvl__bad { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--bad); line-height: 20px; margin-top: 4px; } .lvl__bad > span { flex: 1 1 240px; }
+  .on-phone { display: none; }
+  .try { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); } .path { margin: 0; padding: 0; list-style: none; } .path li { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 12px; padding-bottom: 16px; line-height: 20px; } .path li:last-child { padding-bottom: 0; } .path li:not(:last-child)::before { content: ""; position: absolute; left: 13px; top: 32px; bottom: 4px; width: 2px; background: var(--line); } .path small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .path .ui-avatar { grid-row: 1 / 3; } .path .is-end { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: var(--on-primary); } .path .is-stop { background: var(--bad); color: var(--surface); } .path li > span:last-child { padding-top: 4px; }
+  @media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .ui-btn { min-height: 44px; } .head { display: none; } .on-phone { display: inline; } .lvl { grid-template-columns: minmax(0, 1fr) 44px; padding: 16px 12px; margin-inline: -12px; gap: 8px 12px; } .lvl > .lvl__sum { grid-column: 1; } .lvl > .lvl__x { grid-column: 2; grid-row: 1; } .chain, .lvl__n { grid-column: 1 / -1; } .lvl__n { text-align: left; padding: 0; color: var(--text-muted); font-size: var(--fs-13); } .lvl__n small { display: inline; margin-left: 4px; } .lvl:first-of-type { border-top: 1px solid var(--line); } .lvl__sum .ui-control { width: 132px; } .chain .ui-token { min-height: 36px; } }
+</style>
+</head>
+<body>
+<main class="ui-page set">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Who approves purchases</h1></div><p class="ui-pagehead__lead">The amount decides who is asked. People are asked in the order shown.</p></header>
+  <div class="cols">
+    <section aria-label="Limits">
+      <div class="head" aria-hidden="true"><span>Amount</span><span>Who must approve</span><span>Last 90 days</span><span></span></div>
+      <ol class="levels" id="levels"></ol>
+      <div class="ui-spread" style="padding-top:12px"><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add a limit</button></div>
+      <p class="fine" style="margin-top:20px">Nobody approves their own purchase. It goes to the next person up instead.</p>
+    </section>
+    <form class="try" id="try" aria-label="Try an example"><h2>Try an example</h2>
+      <div class="ui-field"><label class="ui-label" for="amt">Purchase of</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off"></div></div>
+      <div class="ui-field"><label class="ui-label" for="by">Asked for by</label><span class="ui-select"><select id="by"><option value="marcus">Marcus Bell, office manager</option><option value="tom">Tom Eriksen, warehouse lead</option><option value="dana">Dana Brooks, operations manager</option></select></span></div>
+      <ol class="path" id="path" aria-live="polite" aria-label="What happens"></ol></form>
+  </div>
+  <div class="ui-savebar" id="bar" hidden><p id="bar-t"></p><button class="ui-btn" id="undo">Discard</button><button class="ui-btn ui-btn--primary" id="save">Save limits</button></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="who" popover><div class="ui-menu__label">Who must approve?</div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc, money } = ui;
+const P = { dana: ['Dana Brooks', 'Operations manager', 'DB', 4], helen: ['Helen Marchetti', 'Finance director', 'HM', 5], tom: ['Tom Eriksen', 'Warehouse lead', 'TE', 1], aisha: ['Aisha Rahman', 'Head of sales', 'AR', 3], owner: ['Ines Duarte', 'Owner', 'ID', 6], marcus: ['Marcus Bell', 'Office manager', 'MB', 2] };
+const RANK = ['tom', 'aisha', 'dana', 'helen', 'owner'];
+/* 58 purchases of the last 90 days */
+const PAST = [12, 18, 24, 29, 35, 38, 42, 47, 55, 61, 64, 72, 78, 85, 89, 96, 104, 118, 125, 133, 140, 152, 165, 178, 186, 199, 210, 224, 238, 249, 262, 280, 299, 315, 340, 362, 388, 410, 435, 460, 495, 540, 620, 710, 780, 860, 940, 1180, 1450, 1890, 2150, 2480, 3100, 3490, 4200, 5600, 6480, 8900];
+const START = () => [{ max: 500, who: [] }, { max: 5000, who: ['dana'] }, { max: Infinity, who: ['dana', 'helen'] }];
+let L, saved, gone, errs = {}, forLevel = 0, swap = null;
+const fmt = (n) => '$' + n.toLocaleString('en-AU', { maximumFractionDigits: 2 });
+const num = (t) => { const n = parseFloat(String(t).replace(/[$,\s]/g, '')); return n > 0 && isFinite(n) ? n : NaN; };
+const at = (n, set = L) => set.findIndex((l) => n <= l.max), count = (set) => set.map((_, i) => PAST.filter((p) => at(p, set) === i).length);
+const names = (w) => w.length ? w.map((x) => P[x][0]).join(', then ') : 'nobody', key = (s) => JSON.stringify(s.map((l) => [String(l.max), l.who]));
+function levels() {
+  const now = count(L), was = saved.length === L.length ? count(saved) : null, hit = at(num($('#amt').value));
+  $('#levels').innerHTML = L.map((l, i) => { const lo = i ? L[i - 1].max : 0, last = i === L.length - 1, bad = l.who.includes(gone);
+    return `<li class="lvl${i === hit ? ' is-hit' : ''}" data-i="${i}">
+      <div class="lvl__sum">${last ? `<b>Over ${fmt(lo)}</b>` : `<span>Up to</span><div class="ui-control ui-control--sm"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" data-max="${i}" inputmode="decimal" autocomplete="off" value="${errs[i] ? esc(errs[i].v) : l.max.toLocaleString('en-AU')}" aria-label="Limit ${i + 1}, up to"${errs[i] ? ` aria-invalid="true" aria-describedby="e${i}"` : ''}></div>`}</div>
+      <div class="chain">${l.who.length ? l.who.map((w, j) => `${j ? '<span class="then">then</span>' : ''}<span class="ui-token${w === gone ? ' ui-token--bad' : ''}"><span class="${w === gone ? 'is-gone' : ''}">${P[w][0]}</span><button type="button" data-off="${w}" aria-label="Remove ${P[w][0]} from ${last ? 'over ' + fmt(lo) : 'up to ' + fmt(l.max)}">${icon('x', 'sm')}</button></span>`).join('') : '<span class="ui-muted">Nobody, it is ordered at once</span>'}${l.who.length < 3 ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="who" data-put="${i}" aria-label="Add somebody ${last ? 'over ' + fmt(lo) : 'up to ' + fmt(l.max)}">${icon('plus', 'sm')}Add</button>` : ''}</div>
+      <div class="lvl__n">${now[i]} purchase${now[i] === 1 ? '' : 's'}<span class="on-phone"> in the last 90 days</span>${was && was[i] !== now[i] ? `<small>was ${was[i]}</small>` : ''}</div>
+      <div class="lvl__x">${last ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-del="${i}" aria-label="Remove the limit ${fmt(l.max)}">${icon('trash', 'sm')}</button>`}</div>
+      ${errs[i] ? `<p class="ui-error" id="e${i}">${icon('alert', 'sm')}<span>${errs[i].t}</span></p>` : ''}
+      ${bad ? `<div class="lvl__bad"><span>${P[gone][0]} left on 18 December. A purchase of $6,480.00 is stuck here.</span><button class="ui-btn ui-btn--sm" data-ui-menu="who" data-put="${i}" data-swap="${gone}">Choose somebody else</button></div>` : ''}</li>`; }).join('');
+  ui.enhance($('#levels')); const bad = Object.values(errs).some(Boolean); $('#bar').hidden = !bad && key(L) === key(saved); $('#bar-t').textContent = bad ? 'One limit needs a correction first' : 'For new purchases. The 2 that are waiting keep their approver.'; $('#save').disabled = bad;
+}
+function path() {
+  const n = num($('#amt').value), by = $('#by').value, li = (a, t, s) => `<li>${a}<span>${t}<small>${s}</small></span></li>`, face = (p) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${P[p][3]}" aria-hidden="true">${P[p][2]}</span>`;
+  if (!n) { $('#path').innerHTML = '<li style="display:block" class="ui-muted">Type an amount to see who is asked.</li>'; return; }
+  const l = L[at(n)], steps = []; let stop = '';
+  for (const w of l.who) { let p = w, why = P[w][1]; if (w === by) { p = RANK.slice(RANK.indexOf(w) + 1).find((x) => x !== gone && !l.who.includes(x)); if (!p) continue; why = `Instead of ${P[w][0].split(' ')[0]}, who asked for it`; if (l.who.some((x) => x !== w && RANK.indexOf(x) > RANK.indexOf(w))) continue; } if (p === gone) { stop = P[p][0]; steps.push(['gone', p]); break; } steps.push([p, why]); }
+  $('#path').innerHTML = li(face(by), `<b>${P[by][0]}</b> asks for ${fmt(n)}`, P[by][1]) + steps.map(([p, why]) => p === 'gone' ? li(`<span class="is-end is-stop">${icon('alert', 'sm')}</span>`, '<b>It stops here</b>', `${P[why][0]} has left, so nobody can approve it`) : li(face(p), `<b>${P[p][0]}</b> approves`, why)).join('') + (stop ? '' : li(`<span class="is-end">${icon('check', 'sm')}</span>`, '<b>The order goes out</b>', steps.length ? 'As soon as everybody above said yes' : 'At once. Nobody is asked.'));
+}
+const draw = () => { levels(); path(); };
+const limit = (i, v) => { const n = num(v), lo = i ? L[i - 1].max : 0, hi = L[i + 1].max; t = isNaN(n) ? 'Type an amount, such as 500' : n <= lo ? `Must be more than ${fmt(lo)}` : n >= hi ? `Must be less than ${fmt(hi)}` : ''; if (t) errs[i] = { t, v }; else { delete errs[i]; L[i].max = n; } };
+$('#levels').addEventListener('change', (e) => { if (e.target.dataset.max === undefined) return; const i = +e.target.dataset.max, v = e.target.value; limit(i, v); setTimeout(() => { const f = document.activeElement, sel = f && f.dataset && f.dataset.max !== undefined ? `[data-max="${f.dataset.max}"]` : null; draw(); if (sel) $(sel).focus({ preventScroll: true }); if (!errs[i]) ui.say(`${count(L)[i]} purchases of the last 90 days fall under this limit`); }); });
+$('#levels').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset.max !== undefined) { e.preventDefault(); e.target.dispatchEvent(new Event('change', { bubbles: true })); } });
+$('#levels').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.closest('.lvl').dataset.i;
+  if (b.dataset.off) { L[i].who = L[i].who.filter((w) => w !== b.dataset.off); draw(); $(`[data-put="${i}"]`).focus({ preventScroll: true }); }
+  if (b.dataset.del !== undefined) { const snap = L; L = L.filter((_, j) => j !== i); errs = {}; draw(); $('#add').focus({ preventScroll: true }); ui.toast(`Limit removed. ${i ? 'These purchases' : 'Small purchases'} now need ${names(L[i].who)}.`, { action: 'Undo', onAction() { L = snap; draw(); } }); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-put]'); if (!b) return; forLevel = +b.dataset.put; swap = b.dataset.swap || null; $('#who').innerHTML = `<div class="ui-menu__label">${swap ? 'Who approves instead?' : 'Who must approve?'}</div>` + RANK.filter((p) => p !== gone && !L[forLevel].who.includes(p)).reverse().map((p) => `<button class="ui-menu__item" role="menuitem" data-p="${p}"><span class="ui-two"><span>${P[p][0]}</span><small>${P[p][1]}</small></span></button>`).join(''); }, true);
+$('#who').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (!b) return; const l = L[forLevel]; if (swap) L.forEach((x) => { if (x.who.includes(swap)) x.who = x.who.map((w) => w === swap ? b.dataset.p : w).filter((w, i, a) => a.indexOf(w) === i); }); else l.who = [...l.who, b.dataset.p].sort((a, c) => RANK.indexOf(a) - RANK.indexOf(c)); draw(); setTimeout(() => $(`[data-put="${forLevel}"]`)?.focus({ preventScroll: true })); });
+$('#add').onclick = () => { const top = L.length > 1 ? L[L.length - 2].max : 500, n = L.length > 1 ? top * 2 : 500; L.splice(L.length - 1, 0, { max: n, who: [...L[L.length - 1].who] }); draw(); const f = $(`[data-max="${L.length - 2}"]`); f.focus(); f.select(); };
+$('#undo').onclick = () => { L = saved.map((l) => ({ ...l })); errs = {}; draw(); $('#add').focus({ preventScroll: true }); };
+$('#save').onclick = () => { const was = saved; saved = L.map((l) => ({ ...l, who: [...l.who] })); draw(); $('#add').focus({ preventScroll: true }); ui.toast('Limits saved', { action: 'Undo', ms: 10000, onAction() { L = was.map((l) => ({ ...l })); saved = was; draw(); } }); };
+$('#amt').addEventListener('input', () => { path(); const h = at(num($('#amt').value)); $$('.lvl').forEach((x, i) => x.classList.toggle('is-hit', i === h)); }); $('#by').addEventListener('change', path); $('#try').addEventListener('submit', (e) => e.preventDefault());
+const load = () => { const s = ui.state; gone = s === 'nobody-left' ? 'helen' : ''; errs = {}; L = START(); saved = START(); $('#amt').value = s === 'nobody-left' ? '6,480.00' : '3,490.00'; $('#by').value = s === 'own-purchase' ? 'dana' : 'marcus'; if (s === 'new-limit') L[0].max = 1000; if (s === 'wrong-limit') limit(0, '8,000'); draw(); };
+load(); document.addEventListener('ui:state', load);
+</script>
+</body>
+</html>

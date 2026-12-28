@@ -4,7 +4,7 @@
 The text it writes opens beside the chat, and you can edit it there yourself.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A text, table, page or program that goes through many small changes before it is used
 - Avoid when: Most questions are short and the answers are read once
@@ -43,13 +43,14 @@ Rebuild it with the product's own components. Not tested yet.
 - Sentences you typed are yours. A change to the whole text leaves them alone and says so: "I left sentence 3 alone, because you wrote it yourself." Asking for that sentence by name does change it.
 - Compare is always against the version before. It is word by word, and off for version 1.
 - Close gives the whole width to the chat; any version card opens the document again.
-- Doubtful facts are marked in the text (here: 14 days, where the shop settings say 30).
+- Doubtful facts are tinted in the text (here: 14 days, where the shop settings say 30). Pressing one opens the sentence it was taken from and puts the cursor there; the first letter typed closes it.
 - Earlier chats come back with their document and its versions.
 
 ## States
 
 - New: chat alone, 728 px wide, with one sentence that says when a document opens
 - Writing: news line with Stop, and Stop in the box as well
+- Stopped: the half text stays in view, "This is not a version yet, and version 1 is kept", with "Go on writing" and "Back to version 1"
 - Edited: the version menu says who made each: "Version 3, by you"
 - Compared
 - Older version on show
@@ -96,3 +97,12 @@ One at a time, with a switch at the top: Chat, Document. Finishing a version nev
 - [Chat with a history sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md): One conversation fills the page. All earlier ones are in a list at the side.
 - [AI project workspace](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/ai-project-workspace.md): One page holds the files, instructions and chats of one project.
 - [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
+
+## Tested by agents, not by people
+
+- Feel: The text has a place of its own. A word was changed by typing it, and Compare showed exactly that word.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 6.1 of 7
+- Easy: Typing into a sentence, undo with the keyboard, typing again: the cursor stayed where it was; Compare named one changed sentence of eight; Reopening an old chat brought its document and versions back
+- Hard: Two places to look at while it writes; On a phone checking a figure and reporting it means going back and forth between two views
+- Still open: Typing and then undoing all of it still leaves a new version that is the same as the one before
+- Verdict: ship-with-caveats

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinned annotations: comments on the exact spot</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every comments option ---- */
+  body { margin: 0; background: var(--surface); }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .grow { flex: 1; min-width: 0; }
+  .linky { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .linky:hover { text-decoration: underline; }
+  .cm { grid-template-columns: 28px minmax(0, 1fr); gap: 2px 10px; padding: 8px 0; border-radius: var(--r-md); } .cm > .ui-avatar { width: 28px; height: 28px; font-size: 11px; }
+  .cm .ui-comment__head { flex-wrap: wrap; gap: 0 8px; min-height: 28px; padding-right: 32px; align-items: center; position: relative; } .cm .ui-comment__head > b { overflow-wrap: anywhere; } .cm .ui-comment__head > time, .cm .ui-comment__head > small { font-size: var(--fs-13); color: var(--text-muted); }
+  .cm__more { position: absolute; right: -4px; top: 0; } .cm__more.ui-btn { --_h: 28px; color: var(--text-muted); }
+  .cm .ui-comment__body { margin: 0; line-height: 21px; overflow-wrap: anywhere; white-space: pre-line; text-wrap: pretty; } .cm .ui-mention { white-space: normal; }
+  .cm.is-gone .ui-comment__body { color: var(--text-muted); font-style: italic; } .cm.is-lit { animation: lit 1.8s var(--ease-out); } @keyframes lit { 0%, 60% { background: var(--wash-accent); } }
+  .cm > .wr { grid-column: 2; }
+  .cm__bad { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; grid-column: 2; font-size: var(--fs-13); color: var(--bad); } .cm__bad > span { display: inline-flex; align-items: center; gap: 6px; font-weight: var(--fw-medium); }
+  .fold { margin-left: 38px; }
+  /* the box to write in: grows, names people, says who cannot see it */
+  .wr { min-width: 0; } .wr__box { border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); } .wr__box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .wr textarea { display: block; box-sizing: border-box; width: 100%; min-height: 40px; max-height: 200px; padding: 9px 12px; border: 0; outline: 0; background: none; resize: none; color: var(--text); font: inherit; line-height: 21px; field-sizing: content; } .wr textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .wr__warn { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin: 6px 0 0; font-size: var(--fs-13); } .wr__warn > span { display: inline-flex; align-items: center; gap: 6px; } .wr__warn .ui-icon { color: var(--warn); } .wr__warn[hidden] { display: none; }
+  .wr__foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; } .wr__foot > small { margin-right: auto; color: var(--text-muted); font-size: var(--fs-12); } .wr.is-idle .wr__foot { display: none; }
+  .who { width: 288px; max-width: calc(100vw - 16px); max-height: 264px; }
+  @media (pointer: coarse), (max-width: 640px) { .linky { min-height: 44px; } .wr textarea { font-size: 16px; min-height: 44px; } .wr__foot > small { display: none; } .cm__more.ui-btn { --_h: 44px; top: -8px; right: -12px; } .cm .ui-comment__head { padding-right: 36px; } }
+  @media (prefers-reduced-motion: reduce) { .cm.is-lit { animation: none; background: var(--wash-accent); } }
+  /* ---- the design under review: a draft of the sale page, drawn here ---- */
+  .mk { container: mk / inline-size; position: relative; border: 1px solid var(--line); background: var(--surface); color: var(--text); overflow: hidden; } .mk p, .mk h2, .mk h3 { margin: 0; }
+  .mk svg.fur { display: block; width: 100%; height: auto; } .fur .f1 { fill: color-mix(in oklab, var(--c1) 62%, var(--surface)); } .fur .f2 { fill: color-mix(in oklab, var(--c1) 82%, var(--text)); } .fur .f3 { fill: color-mix(in oklab, var(--c4) 55%, var(--surface)); } .fur .f4 { fill: color-mix(in oklab, var(--c4) 72%, var(--text)); } .fur .f5 { fill: color-mix(in oklab, var(--c1) 26%, var(--surface)); }
+  .mk__nav { display: flex; align-items: center; gap: 20px; padding: 14px 24px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); } .mk__nav b { margin-right: auto; color: var(--text); font-size: var(--fs-14); }
+  .mk__hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 24px; padding: 32px 24px; background: color-mix(in oklab, var(--c1) 9%, var(--surface)); } .mk__hero h2 { font-size: var(--fs-32); line-height: 1.12; font-weight: var(--fw-strong); letter-spacing: -.01em; } .mk__hero p { margin-top: 10px; line-height: 21px; } .mk__btn { display: inline-block; margin-top: 16px; padding: 9px 16px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-weight: var(--fw-medium); } .mk__pic { justify-self: end; width: 100%; } .mk__pic.is-small { width: 56%; }
+  .mk__goods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 24px; } .mk__good svg { padding: 14px 18px; box-sizing: border-box; background: var(--bg); border-radius: var(--r-md); } .mk__good h3 { margin-top: 10px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .mk__good p { font-variant-numeric: tabular-nums; line-height: 20px; } .mk__good s { margin-left: 6px; color: var(--text-muted); }
+  .mk__bar { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 16px 24px; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 19px; } .mk [data-spot] > b { display: block; font-weight: var(--fw-strong); } .mk__hours { padding: 14px 24px; border-top: 1px solid var(--line); font-size: var(--fs-13); }
+  @container mk (max-width: 480px) { .mk__nav { gap: 14px; padding: 12px 16px; } .mk__nav span:nth-of-type(n+3) { display: none; } .mk__hero { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 24px 16px; } .mk__hero h2 { font-size: 28px; } .mk__pic { justify-self: start; } .mk__goods { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 16px; } .mk__good { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 14px; align-content: center; } .mk__good svg { grid-row: span 2; padding: 10px; } .mk__good h3 { align-self: end; margin: 0; } .mk__bar { padding: 14px 16px; } .mk__hours { padding: 14px 16px; } }
+  /* ---- this option ---- */
+  .rev { display: grid; grid-template-columns: minmax(0, 1fr) 320px; height: 100dvh; } .rev > * { min-width: 0; min-height: 0; }
+  .canvas { display: flex; flex-direction: column; background: var(--surface-2); } .bar { display: flex; align-items: center; gap: 12px; flex: none; min-height: 52px; padding: 6px var(--sp-5); border-bottom: 1px solid var(--line); background: var(--surface); } .bar h1 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); line-height: 20px; }
+  .aim { display: flex; align-items: center; flex-wrap: wrap; gap: 0 12px; flex: none; min-height: 44px; padding: 4px var(--sp-5); background: var(--strong); color: var(--on-strong); } .aim[hidden] { display: none; } .aim span { flex: 1; min-width: 0; } .aim button { min-height: 32px; padding: 0 12px; border: 1px solid currentColor; border-radius: var(--r-md); background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); cursor: pointer; }
+  .scroll { position: relative; flex: 1; overflow: auto; overscroll-behavior: contain; } .stage { position: relative; max-width: 760px; margin: 24px auto; padding: 0 var(--sp-5); } .stage .mk { cursor: crosshair; user-select: none; }
+  .pin { position: absolute; z-index: 2; display: grid; place-items: center; width: 28px; height: 28px; margin: -28px 0 0 0; padding: 0; border: 2px solid var(--surface); border-radius: 14px 14px 14px 3px; background: var(--primary); color: var(--on-primary); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-strong); line-height: 1; cursor: pointer; box-shadow: var(--shadow); } .pin::before { content: ""; position: absolute; inset: -8px; }
+  .pin[aria-expanded="true"] { z-index: 4; outline: 2px solid var(--primary); outline-offset: 2px; } .pin.is-done { background: var(--surface); color: var(--text); border-color: var(--line-field); } .pin.is-draft { z-index: 5; } .pin.is-aim { animation: bob .9s ease-in-out infinite alternate; } @keyframes bob { to { translate: 0 -4px; } } .pin.is-new::after { content: ""; position: absolute; top: -6px; right: -6px; width: 10px; height: 10px; border: 2px solid var(--surface); border-radius: 50%; background: var(--accent-2); }
+  .talk { position: absolute; z-index: 6; box-sizing: border-box; display: flex; flex-direction: column; width: 320px; max-height: 440px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: 0 0 0 1px var(--edge), var(--shadow); } .talk[hidden] { display: none; } .talk__head { display: flex; align-items: center; gap: 2px; flex: none; min-height: 44px; padding: 4px 6px 4px 14px; border-bottom: 1px solid var(--line); } .talk__head b { flex: 1; font-weight: var(--fw-strong); } .talk__body { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 14px 0; } .talk .wr { flex: none; padding: 8px 14px 14px; }
+  .was { margin: 8px 0 4px; font-size: var(--fs-13); color: var(--text-muted); } .was .mk { margin-top: 6px; color: var(--text); border-radius: var(--r-md); } .was .mk p { border: 0; padding: 10px 12px; } .was .linky { margin-top: 2px; }
+  .list { display: flex; flex-direction: column; border-left: 1px solid var(--line); background: var(--surface); } .list__top { flex: none; padding: 0 var(--sp-4); } .list__all { flex: 1; overflow-y: auto; }
+  .row { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; width: 100%; padding: 12px var(--sp-4); border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .row:hover { background: var(--wash-1); } .row[aria-current="true"] { background: var(--wash-accent); } .row:focus-visible { outline-offset: -2px; }
+  .row__n { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 12px 12px 12px 3px; background: var(--primary); color: var(--on-primary); font-size: var(--fs-12); font-weight: var(--fw-strong); } .row__n.is-done { background: none; box-shadow: inset 0 0 0 1px var(--line-field); color: var(--text); } .row__h { display: flex; align-items: baseline; gap: 8px; min-width: 0; } .row__h b { font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .row__h time { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .row__t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 20px; overflow-wrap: anywhere; } .row small { color: var(--text-muted); font-size: var(--fs-13); }
+  .grp { margin: 0; padding: 16px var(--sp-4) 6px; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); } .none { margin: 0; padding: 24px var(--sp-4); color: var(--text-muted); line-height: 21px; } .foot { display: none; }
+  @media (max-width: 860px) {
+    .rev { grid-template-columns: minmax(0, 1fr); } .stage { margin: 12px auto 32px; padding: 0 12px; } .stage:has(.talk:not([hidden])) { margin-bottom: 64dvh; } .bar { padding-inline: var(--sp-4); } .aim { padding-inline: var(--sp-4); } .aim button { min-height: 44px; } .aim .keys, .bar .ui-btn { display: none; }
+    .foot { display: flex; gap: 8px; flex: none; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .foot > * { flex: 1; } .pin { width: 32px; height: 32px; margin-top: -32px; border-radius: 16px 16px 16px 3px; }
+    .talk { position: fixed; inset: auto 0 0 !important; width: auto; max-height: 62dvh; border-radius: 14px 14px 0 0; } .talk .wr { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+    .list { display: none; } .rev.is-list .list { display: flex; border: 0; } .rev.is-list .canvas { display: none; } .list__back { display: inline-flex !important; } .row { min-height: 64px; }
+  }
+  .list__head { display: flex; align-items: center; gap: 4px; min-height: 52px; } .list__head h2 { margin: 0; font-size: var(--fs-16); font-weight: var(--fw-strong); } .list__back.ui-btn { display: none; margin-left: -10px; }
+  @media (prefers-reduced-motion: reduce) { .pin.is-aim { animation: none; } }
+</style>
+</head>
+<body>
+<div class="rev" id="rev">
+  <main class="canvas">
+    <div class="bar"><h1 class="grow">New year sale page <span class="ui-muted" id="ver" style="font-weight:400"></span></h1><button class="ui-btn ui-btn--sm" type="button" data-add data-ui-tip="Put a pin on the page" data-ui-tip-key="c"><i data-ui-icon="pin sm"></i>Add a comment</button></div>
+    <div class="aim" id="aim" hidden><span id="aimText" role="status"></span><button type="button" id="aimStop">Cancel</button></div>
+    <div class="scroll" id="scroll"><div class="stage" id="stage"><div class="mk" id="mk"></div><section class="talk" id="talk" role="dialog" aria-label="Comment" tabindex="-1" hidden></section></div></div>
+    <div class="foot"><button class="ui-btn ui-btn--lg" type="button" id="openList"></button><button class="ui-btn ui-btn--lg ui-btn--primary" type="button" data-add><i data-ui-icon="plus"></i>Add a comment</button></div>
+  </main>
+  <aside class="list" aria-label="All comments"><div class="list__top"><div class="list__head"><button class="ui-btn ui-btn--ghost ui-btn--icon list__back" type="button" aria-label="Back to the page"><i data-ui-icon="arrow-left"></i></button><h2>Comments</h2></div>
+    <div class="ui-tabs" role="tablist" aria-label="Which comments"><button class="ui-tab" role="tab" aria-controls="rows" data-value="open">Open <span class="ui-tab__n" id="nOpen"></span></button><button class="ui-tab" role="tab" aria-controls="rows" data-value="done" id="tabDone">Resolved <span class="ui-tab__n" id="nDone"></span></button></div></div>
+    <div class="list__all" id="rows"></div></aside>
+</div>
+<script>
+/* ---- Fairlane Furniture, Monday 28 December 2026, 2:45 pm. The new year sale page goes live on Friday. You are Imogen Kerr. The same page and people in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const started = Date.now(), now = () => new Date(new Date(2026, 11, 28, 14, 45).getTime() + Date.now() - started);
+const at = (d, h, m = 0) => new Date(2026, 11, d, h, m);
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const clock = (d) => `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'am' : 'pm'}`;
+const dayText = (d) => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+const when = (d) => (d.toDateString() === now().toDateString() ? (now() - d < 60000 ? 'Just now' : clock(d)) : dayText(d));
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const PEOPLE = {
+  me: ['Imogen Kerr', 'Marketing', 1], priya: ['Priya Raghunathan', 'Sales', 5], malik: ['Malik Osei', 'Warehouse', 2], yuki: ['Yuki Tanabe', 'Accounts', 6],
+  lena: ['Lena Fischer', 'Designer, guest', 4], tom: ['Tom Halvorsen', 'Driver', 3], dele: ['Dele Ogunbanjo-Whitfield', 'Operations', 3],
+};
+const NO_ACCESS = new Set(['tom', 'dele']); // they cannot open this page yet
+const full = (id) => PEOPLE[id][0], first = (id) => full(id).split(' ')[0], who = (id) => (id === 'me' ? 'You' : first(id));
+const face = (id, size = '') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${full(id).split(/[ -]/).map((w) => w[0]).slice(0, 2).join('')}</span>`;
+const NAMED = new RegExp(`@(${Object.values(PEOPLE).map((p) => p[0]).join('|')})`, 'g');
+const rich = (text) => esc(text).replace(NAMED, (m) => `<span class="ui-mention">${m}</span>`);
+const named = (text) => [...text.matchAll(NAMED)].map((m) => Object.keys(PEOPLE).find((id) => full(id) === m[1]));
+let serial = 100; const newId = () => `n${++serial}`;
+const light = (node) => { if (!node) return; node.classList.remove('is-lit'); void node.offsetWidth; node.classList.add('is-lit'); setTimeout(() => node.classList.remove('is-lit'), 1900); };
+
+/* The box to write in. The text box is never drawn again, so undo and the cursor stay right. */
+const DRAFTS = new Map();
+function writer({ label, placeholder = '', send = 'Comment', value = '', draft = '', idle = false, extra = null, onSend, onCancel, onType }) {
+  const id = newId(), form = el(`<form class="wr ${idle ? 'is-idle' : ''}" data-ui-foot><label class="ui-sr" for="${id}">${esc(label)}</label><div class="wr__box"><textarea id="${id}" rows="1" placeholder="${esc(placeholder)}" aria-haspopup="listbox"></textarea></div><p class="wr__warn" role="status" hidden></p><div class="wr__foot"><small>${ui.keyText('mod+enter')} to send</small>${onCancel || idle ? '<button type="button" class="ui-btn ui-btn--sm" data-cancel>Cancel</button>' : ''}<button class="ui-btn ui-btn--primary ui-btn--sm" disabled>${esc(send)}</button></div></form>`);
+  const input = $('textarea', form), warn = $('.wr__warn', form), go = $('.wr__foot .ui-btn--primary', form), list = el(`<div class="ui-listbox who" role="listbox" aria-label="People" popover="manual"></div>`);
+  if (extra) $('.wr__foot', form).before(extra);
+  form.append(list); form.input = input; let refused = false;
+  const typed = () => { const m = /(?:^|\s)@([\p{L}]{0,20})$/u.exec(input.value.slice(0, input.selectionStart)); return m ? m[1].toLowerCase() : null; };
+  const nav = ui.listbox(input, list, { pick(o) { const to = input.selectionStart, from = input.value.slice(0, to).lastIndexOf('@'); input.setRangeText(`@${full(o.dataset.id)} `, from, to, 'end'); ui.hide(list); input.focus(); input.dispatchEvent(new Event('input', { bubbles: true })); } });
+  const people = () => {
+    const q = typed(); if (q === null) refused = false;
+    const hits = q === null || refused ? [] : Object.keys(PEOPLE).filter((p) => p !== 'me' && full(p).toLowerCase().split(/[ -]/).some((w) => w.startsWith(q)));
+    if (!hits.length) return ui.hide(list);
+    list.innerHTML = hits.map((p) => `<div class="ui-option" role="option" data-id="${p}">${face(p, 'ui-avatar--sm')}<span class="ui-two"><span>${esc(full(p))}</span><small>${esc(PEOPLE[p][1])}${NO_ACCESS.has(p) ? ', cannot open this page' : ''}</small></span></div>`).join('');
+    ui.show(list, $('.wr__box', form), { manual: true }); ui.place(list, $('.wr__box', form)); nav.refresh();
+  };
+  const check = () => {
+    go.disabled = !input.value.trim(); if (draft) DRAFTS.set(draft, input.value);
+    const out = [...new Set(named(input.value).filter((p) => NO_ACCESS.has(p)))]; warn.hidden = !out.length;
+    if (out.length && warn.dataset.for !== out.join()) warn.innerHTML = `<span>${icon('alert', 'sm')}${out.map(first).join(' and ')} cannot open this page and will not be told.</span><button type="button" class="linky" data-let>Let ${out.length > 1 ? 'them' : first(out[0])} view and comment</button>`;
+    warn.dataset.for = out.join(); onType?.(input.value, form);
+  };
+  input.addEventListener('input', () => { form.classList.remove('is-idle'); check(); people(); }); input.addEventListener('focus', () => form.classList.remove('is-idle')); input.addEventListener('blur', () => ui.hide(list));
+  const stop = () => { if (idle) { input.value = ''; check(); form.classList.add('is-idle'); input.blur(); } onCancel?.(); };
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (list.matches(':popover-open')) { refused = true; ui.hide(list); } else stop(); }
+    else if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); form.requestSubmit(); }
+  });
+  form.addEventListener('click', (e) => {
+    if (e.target.closest('[data-cancel]')) stop();
+    if (e.target.closest('[data-let]')) { const out = named(input.value).filter((p) => NO_ACCESS.has(p)); out.forEach((p) => NO_ACCESS.delete(p)); check(); ui.toast(`${out.map(first).join(' and ')} can now view and comment`, { kind: 'good' }); input.focus(); }
+  });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const text = input.value.trim(); if (!text) return; DRAFTS.delete(draft); input.value = ''; ui.hide(list); check(); if (idle) form.classList.add('is-idle'); onSend(text, form); });
+  input.value = DRAFTS.get(draft) || value; if (input.value) check();
+  return form;
+}
+
+/* One comment with its answers */
+const itemHtml = (c, menu = true) => (c.gone
+  ? `<div class="ui-comment cm is-gone" data-item="${c.id}">${face(c.by)}<div class="ui-comment__head"><b>${esc(full(c.by))}</b><time>${when(c.at)}</time></div><p class="ui-comment__body">Comment deleted</p></div>`
+  : `<div class="ui-comment cm" data-item="${c.id}">${face(c.by)}<div class="ui-comment__head"><b>${esc(full(c.by))}</b>${c.by === 'lena' ? '<span class="ui-badge">Guest</span>' : ''}<time title="${dayText(c.at)}, ${clock(c.at)}">${when(c.at)}${c.edited ? ', edited' : ''}</time>${menu ? `<button class="ui-btn ui-btn--ghost ui-btn--icon cm__more" type="button" data-ui-menu="more" data-ui-align="end" aria-label="More for the comment by ${esc(full(c.by))}">${icon('more', 'sm')}</button>` : ''}</div><p class="ui-comment__body">${rich(c.text)}</p>${c.failed ? `<div class="cm__bad"><span>${icon('alert', 'sm')}Not sent</span><button class="linky" type="button" data-again>Try again</button><button class="linky" type="button" data-drop>Delete</button></div>` : ''}</div>`);
+document.body.append(el('<div class="ui-menu" id="more" popover aria-label="Comment"></div>'));
+document.addEventListener('click', (e) => { // fill the shared menu just before it opens
+  const b = e.target.closest?.('[data-ui-menu="more"]'); if (!b) return;
+  const id = b.closest('[data-item]').dataset.item, mine = findItem(id)?.by === 'me', menu = document.getElementById('more'); menu.dataset.item = id;
+  menu.innerHTML = `${mine && findItem(id).text ? `<button class="ui-menu__item" data-act="edit">${icon('edit')}<span>Edit</span></button>` : ''}<button class="ui-menu__item" data-act="link">${icon('link')}<span>Copy link</span></button>${mine ? `<div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-act="delete">${icon('trash')}<span>Delete</span></button>` : ''}`;
+}, true);
+let THREADS = []; const findThread = (id) => THREADS.find((t) => t.items.some((c) => c.id === id)), findItem = (id) => findThread(id)?.items.find((c) => c.id === id);
+document.getElementById('more').addEventListener('click', (e) => {
+  const act = e.target.closest('[data-act]')?.dataset.act; if (!act) return;
+  const id = e.currentTarget.dataset.item, t = findThread(id), c = findItem(id), box = $(`[data-item="${id}"]`);
+  if (act === 'link') ui.toast('Link copied');
+  if (act === 'edit') {
+    const p = $('.ui-comment__body', box), close = () => { w.remove(); p.hidden = false; $('.cm__more', box)?.focus(); };
+    const w = writer({ label: 'Edit your comment', send: 'Save', value: c.text, onCancel: close, onSend(text) { if (text !== c.text) { c.text = text; c.edited = true; } close(); changed(t, 'edit'); $(`[data-item="${id}"] .cm__more`)?.focus(); } });
+    p.hidden = true; p.after(w); w.input.focus({ preventScroll: true }); w.input.setSelectionRange(9e3, 9e3);
+  }
+  if (act === 'delete') {
+    const i = THREADS.indexOf(t), alone = t.items.length === 1; if (alone) THREADS.splice(i, 1); else if (t.items[0] === c) c.gone = true; else c.hide = true;
+    changed(t, 'delete'); ui.toast('Comment deleted', { action: 'Undo', ms: 10000, onAction() { if (alone) THREADS.splice(i, 0, t); c.gone = c.hide = false; changed(t, 'undo'); } });
+  }
+});
+const itemsHtml = (t) => {
+  const l = t.items.filter((c) => !c.hide), cut = l.length > 5 && !t.all;
+  return cut ? `${itemHtml(l[0])}<button class="linky fold" type="button" data-all>Show ${l.length - 3} more replies</button>${l.slice(-2).map((c) => itemHtml(c)).join('')}` : l.map((c) => itemHtml(c)).join('');
+};
+/* The page people talk about. Version 2 is what the designer sent back. data-spot names a place, so a comment can find it again in the next version. */
+const FUR = {
+  sofa: '<svg class="fur" viewBox="0 0 320 150" aria-hidden="true"><rect class="f5" x="30" y="136" width="260" height="6" rx="3"/><rect class="f1" x="46" y="28" width="228" height="70" rx="14"/><rect class="f2" x="158.500" y="32" width="3" height="50"/><rect class="f1" x="24" y="56" width="40" height="66" rx="14"/><rect class="f1" x="256" y="56" width="40" height="66" rx="14"/><rect class="f2" x="56" y="82" width="103" height="28" rx="8"/><rect class="f2" x="161" y="82" width="103" height="28" rx="8"/><rect class="f1" x="50" y="104" width="220" height="18" rx="5"/><path class="f4" d="M58 122h10l-3 16h-5zM252 122h10l-2 16h-5z"/><rect class="f3" x="76" y="48" width="42" height="38" rx="8" transform="rotate(-9 97 67)"/></svg>',
+  table: '<svg class="fur" viewBox="0 0 160 96" aria-hidden="true"><rect class="f3" x="10" y="26" width="140" height="10" rx="3"/><rect class="f4" x="22" y="36" width="116" height="7"/><path class="f4" d="M22 43h9l-3 43h-6zM129 43h9v43h-6z"/></svg>',
+  chair: '<svg class="fur" viewBox="0 0 160 96" aria-hidden="true"><rect class="f1" x="50" y="10" width="60" height="52" rx="12"/><rect class="f1" x="38" y="38" width="18" height="38" rx="8"/><rect class="f1" x="104" y="38" width="18" height="38" rx="8"/><rect class="f2" x="54" y="52" width="52" height="18" rx="6"/><path class="f4" d="M46 76h7l-2 12h-4zM107 76h7l-1 12h-4z"/></svg>',
+  shelf: '<svg class="fur" viewBox="0 0 160 96" aria-hidden="true"><rect class="f3" x="24" y="28" width="112" height="7" rx="2"/><rect class="f3" x="24" y="68" width="112" height="7" rx="2"/><path class="f4" d="M36 35h5v10h-5zM119 35h5v10h-5zM36 75h5v10h-5zM119 75h5v10h-5z"/><path class="f2" d="M46 10h8v18h-8zM56 6h7v22h-7z"/><path class="f1" d="M65 12h9v16h-9z"/><circle class="f5" cx="104" cy="58" r="10"/></svg>',
+};
+const TALE = { // place -> what stands there in version 1 and 2
+  date: ['Up to 30% off tables, chairs and shelves. Ends Monday 18 January.', 'Up to 30% off tables, chairs and shelves. Ends Sunday 17 January.'],
+  button: ['Learn more', 'Shop the sale'], table: ['$980', '$890'], shelf: ['$126', '$162'],
+};
+const part = {
+  title: () => '<h2 data-spot="title">New year sale</h2>',
+  date: (v) => `<p data-spot="date">${TALE.date[v - 1]}</p>`,
+  button: (v) => `<span class="mk__btn" data-spot="button">${TALE.button[v - 1]}</span>`,
+  picture: (v) => `<div class="mk__pic ${v === 1 ? 'is-small' : ''}" data-spot="picture">${FUR.sofa}</div>`,
+  table: (v) => `<div class="mk__good" data-spot="table">${FUR.table}<h3>Oak dining table</h3><p>${TALE.table[v - 1]}<s>$1,190</s></p></div>`,
+  chair: () => `<div class="mk__good" data-spot="chair">${FUR.chair}<h3>Linen armchair</h3><p>$448<s>$640</s></p></div>`,
+  shelf: (v) => `<div class="mk__good" data-spot="shelf">${FUR.shelf}<h3>Wall shelf</h3><p>${TALE.shelf[v - 1]}<s>$180</s></p></div>`,
+  delivery: () => '<p data-spot="delivery"><b>Free delivery over $500</b>Small items arrive in 2 to 4 days</p>',
+  returns: () => '<p data-spot="returns"><b>30 days to change your mind</b>We collect furniture from your door</p>',
+  hours: () => '<p class="mk__hours" data-spot="hours">Showroom open every day, 10 am to 5 pm</p>',
+};
+const mockPage = (v) => `<div class="mk__nav" data-spot="menu"><b>Fairlane Furniture</b><span>Tables</span><span>Chairs</span><span>Shelves</span><span>Basket</span></div><div class="mk__hero" data-spot="hero"><div>${part.title()}${part.date(v)}${part.button(v)}</div>${part.picture(v)}</div><div class="mk__goods" data-spot="goods">${part.table(v)}${part.chair()}${part.shelf(v)}</div><div class="mk__bar">${part.delivery()}${part.returns()}</div>${v === 1 ? part.hours() : ''}`;
+
+const V = ui.state === 'spot-gone' ? 2 : 1, small = matchMedia('(max-width: 860px)'), stage = document.getElementById('stage'), mk = document.getElementById('mk'), talk = document.getElementById('talk'), scroll = document.getElementById('scroll'), rows = document.getElementById('rows'), rev = document.getElementById('rev');
+document.getElementById('ver').textContent = `Version ${V}`; mk.innerHTML = mockPage(V);
+THREADS = [
+  { id: 't1', n: 1, spot: 'date', x: 96, y: 60, items: [{ id: 'a1', by: 'priya', at: at(23, 10, 5), text: 'The sale ends on Sunday 17 January, not on Monday 18.' }, { id: 'a2', by: 'lena', at: at(23, 11, 40), text: 'Thanks, that comes with the next version.' }] },
+  { id: 't2', n: 2, spot: 'picture', x: 80, y: 22, items: [{ id: 'b1', by: 'me', at: at(24, 13, 12), text: 'Could the sofa be bigger? It is the first thing people should see.' }] },
+  { id: 't3', n: 3, spot: 'table', x: 74, y: 99, items: [{ id: 'c1', by: 'yuki', at: at(24, 9, 18), text: '$890 in the price list, not $980.' }, { id: 'c2', by: 'lena', at: at(24, 10, 2), text: 'Typing mistake, sorry. @Yuki Tanabe are the other two right?' }, { id: 'c3', by: 'yuki', at: at(24, 10, 20), text: 'Yes, both.' }] },
+  { id: 't4', n: 4, spot: 'button', x: 85, y: 20, done: { by: 'lena' }, items: [{ id: 'd1', by: 'me', at: at(24, 13, 15), text: '“Shop the sale” says more than “Learn more”.' }, { id: 'd2', by: 'lena', at: at(24, 16, 30), text: 'Agreed.' }] },
+  { id: 't5', n: 5, spot: 'delivery', x: 94, y: 40, fresh: true, items: [{ id: 'e1', by: 'malik', at: at(28, 9, 12), text: 'We cannot deliver free to Tasmania. Can the page say “on the mainland”?' }, { id: 'e2', by: 'priya', at: at(28, 9, 40), text: 'Two Hobart customers have already asked me about it.' }] },
+  { id: 't6', n: 6, spot: 'hours', x: 80, y: 60, items: [{ id: 'f1', by: 'yuki', at: at(24, 14, 5), text: 'Are we open on Tuesday 26 January? That is a public holiday.' }] },
+];
+if (ui.state === 'none') THREADS = [];
+let sel = null, tab = ui.state === 'resolved' ? 'done' : 'open', draft = null, aiming = null, box = null;
+const shownPins = () => THREADS.filter((t) => (tab === 'done') === !!t.done), spotOf = (t) => $(`[data-spot="${t.spot}"]`, mk), first1 = (t) => t.items.find((c) => !c.hide);
+const spotXY = (t) => { const s = spotOf(t); if (!s) return null; const a = s.getBoundingClientRect(), b = stage.getBoundingClientRect(); return { x: a.left - b.left + a.width * t.x / 100, y: a.top - b.top + a.height * t.y / 100 }; };
+
+/* Pins stand on a part of the page, in percent of that part. When the page changes or gets narrow they go with it. */
+function pins() {
+  const all = [...shownPins(), ...(draft ? [draft] : [])], seen = []; $$('.pin', stage).forEach((p) => all.some((t) => t.id === p.dataset.t) || p.remove());
+  for (const t of all) {
+    const p = spotXY(t); let b = $(`.pin[data-t="${t.id}"]`, stage); if (!p) { b?.remove(); continue; }
+    while (seen.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < 26)) p.x += 27; p.x = Math.min(p.x, stage.clientWidth - 32); seen.push(p);
+    if (!b) { b = el(`<button class="pin" type="button" data-t="${t.id}"></button>`); stage.insertBefore(b, talk); }
+    b.style.left = `${p.x}px`; b.style.top = `${p.y}px`; b.classList.toggle('is-new', !!t.fresh); b.classList.toggle('is-done', !!t.done); b.classList.toggle('is-draft', t === draft); b.classList.toggle('is-aim', t === draft && !!aiming);
+    if (t === draft) { b.innerHTML = icon('plus', 'sm'); b.setAttribute('aria-label', 'New pin. Move it with the arrow keys, then press Enter.'); }
+    else { b.textContent = t.n; b.setAttribute('aria-label', `Comment ${t.n} by ${full(first1(t).by)}${t.fresh ? ', new' : ''}`); b.setAttribute('aria-expanded', sel === t); }
+  }
+  if (!talk.hidden) placeTalk();
+}
+function placeTalk() {
+  const t = draft ?? sel; if (small.matches) { talk.style.left = talk.style.top = ''; return; }
+  const p = t && spotXY(t), w = talk.offsetWidth, W = stage.clientWidth, h = talk.offsetHeight, view = { top: scroll.scrollTop - stage.offsetTop + 8, bottom: scroll.scrollTop - stage.offsetTop + scroll.clientHeight - 8 };
+  if (!p) { talk.style.left = `${W - w - 24}px`; talk.style.top = `${Math.max(view.top + 12, 0)}px`; return; }
+  const right = p.x + 40, left = p.x - w - 12; talk.style.left = `${right + w <= W + 40 ? right : left >= -10 ? left : Math.max(0, W - w)}px`;
+  const low = right + w > W + 40 && left < -10; let y = low ? p.y + 10 : p.y - 34; if (y + h > view.bottom) y = Math.max(low ? p.y - 40 - h : view.top, view.bottom - h); talk.style.top = `${Math.max(y, view.top)}px`;
+}
+function list() {
+  const open = THREADS.filter((t) => !t.done), done = THREADS.filter((t) => t.done); document.getElementById('nOpen').textContent = open.length; document.getElementById('nDone').textContent = done.length; document.getElementById('openList').textContent = `Comments, ${open.length} open`;
+  const row = (t) => { const c = first1(t), n = t.items.filter((x) => !x.hide).length - 1; return `<button class="row" type="button" data-t="${t.id}" ${sel === t ? 'aria-current="true"' : ''}><span class="row__n ${t.done ? 'is-done' : ''}">${t.n}</span><span><span class="row__h"><b>${esc(full(c.by))}</b><time>${when(c.at)}</time>${t.fresh ? '<span class="ui-badge ui-badge--accent">New</span>' : ''}</span><span class="row__t">${c.gone ? '<i>Comment deleted</i>' : rich(c.text)}</span>${n ? `<small>${many(n, 'reply', 'replies')}</small>` : ''}</span></button>`; };
+  const l = tab === 'done' ? done : open, here = l.filter(spotOf), lost = l.filter((t) => !spotOf(t));
+  rows.innerHTML = l.length ? here.map(row).join('') + (lost.length ? `<h3 class="grp">Their place is no longer on the page</h3>${lost.map(row).join('')}` : '') : `<p class="none">${tab === 'done' ? 'Nothing is resolved yet.' : THREADS.length ? 'Every comment is resolved.' : 'No comments yet. Press the page where you want to say something.'}</p>`;
+}
+const draw = () => { pins(); list(); };
+function open(t, { focus = 'talk' } = {}) {
+  if (draft && box?.input.value.trim() && !sel) DRAFTS.set('pin', box.input.value); draft = null; aim(null); sel = t; t.fresh = false; rev.classList.remove('is-list');
+  const l = shownPins(), i = l.indexOf(t), gone = !spotOf(t); talk.hidden = false; talk.setAttribute('aria-label', `Comment ${t.n}`);
+  talk.innerHTML = `<div class="talk__head"><b>Comment ${t.n}</b>${l.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-go="-1" aria-label="Comment before">${icon('chevron-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-go="1" aria-label="Next comment">${icon('chevron-down')}</button>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-done>${t.done ? 'Reopen' : 'Resolve'}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-shut aria-label="Close">${icon('x')}</button></div><div class="talk__body">${gone ? `<div class="was">Version ${V} no longer has this part:<div class="mk">${part[t.spot]?.(1) ?? ''}</div><button class="linky" type="button" data-again-pin>Pin it to another place</button></div>` : ''}<div data-items>${itemsHtml(t)}</div></div>`;
+  box = writer({ label: `Reply to comment ${t.n}`, placeholder: 'Reply', send: 'Reply', idle: true, draft: t.id, onSend(text) { const c = { id: newId(), by: 'me', at: now(), text }; t.items.push(c); changed(t); const n = $(`[data-item="${c.id}"]`, talk); n.scrollIntoView({ block: 'nearest' }); light(n); box.input.focus({ preventScroll: true }); ui.say('Reply added'); } }); if (box.input.value) box.classList.remove('is-idle');
+  talk.append(box); draw(); reveal(t); if (focus === 'talk') talk.focus({ preventScroll: true }); $(`.row[data-t="${t.id}"]`)?.scrollIntoView({ block: 'nearest' });
+}
+function reveal(t) { const p = spotXY(t); if (!p) return; const y = p.y + stage.offsetTop, room = small.matches ? scroll.clientHeight * .3 : scroll.clientHeight - 80; if (small.matches ? true : y < scroll.scrollTop + 40 || y > scroll.scrollTop + room) scroll.scrollTo({ top: small.matches ? y - room : y - scroll.clientHeight / 2 }); requestAnimationFrame(placeTalk); }
+function shut(back = true) { const t = sel; talk.hidden = true; sel = draft = null; aim(null); draw(); if (back && t) $(`.pin[data-t="${t.id}"]`)?.focus({ preventScroll: true }); }
+
+/* A new pin: press the page, or start with the button and use the arrow keys */
+function aim(why) { aiming = why; const bar = document.getElementById('aim'); bar.hidden = !why; if (why) document.getElementById('aimText').innerHTML = small.matches ? 'Tap the place on the page' : 'Press the place on the page<span class="keys">, or move the pin with the arrow keys and press Enter</span>'; }
+function startAim(why) {
+  sel = null; talk.hidden = true; rev.classList.remove('is-list'); const r = scroll.getBoundingClientRect(), m = mk.getBoundingClientRect(); draft = { id: 'draft' }; aim(why); setDraft(m.left + m.width / 2, Math.min(r.top + r.height * .45, m.bottom - 30)); $('.pin.is-draft').focus({ preventScroll: true }); list();
+}
+function setDraft(x, y) { const m = mk.getBoundingClientRect(); x = Math.min(Math.max(x, m.left + 4), m.right - 4); y = Math.min(Math.max(y, m.top + 4), m.bottom - 4); const s = document.elementsFromPoint(x, y).map((n) => n.closest?.('#mk [data-spot]')).find(Boolean) ?? $$('[data-spot]', mk).find((n) => { const a = n.getBoundingClientRect(); return y >= a.top && y <= a.bottom; }); if (!s) return; const a = s.getBoundingClientRect(); Object.assign(draft, { spot: s.dataset.spot, x: (x - a.left) / a.width * 100, y: (y - a.top) / a.height * 100 }); pins(); }
+function write() {
+  if (aiming?.items) { const t = aiming; Object.assign(t, { spot: draft.spot, x: draft.x, y: draft.y }); draft = null; aim(null); open(t); ui.toast(`Comment ${t.n} has a new place`, { kind: 'good' }); return; }
+  aim(null); sel = null; talk.hidden = false; talk.setAttribute('aria-label', 'New comment'); talk.innerHTML = '<div class="talk__head"><b>New comment</b></div>';
+  box = writer({ label: 'New comment', placeholder: 'What about this place?', draft: 'pin', onCancel: () => { DRAFTS.delete('pin'); shut(false); }, onSend(text) { const t = { id: newId(), n: Math.max(0, ...THREADS.map((x) => x.n)) + 1, spot: draft.spot, x: draft.x, y: draft.y, items: [{ id: newId(), by: 'me', at: now(), text }] }; THREADS.push(t); draft = null; if (tab === 'done') setTab('open'); talk.hidden = true; draw(); $(`.pin[data-t="${t.id}"]`).focus({ preventScroll: true }); $(`.row[data-t="${t.id}"]`)?.scrollIntoView({ block: 'nearest' }); ui.say(`Comment ${t.n} added`); } });
+  talk.append(box); draw(); reveal(draft); box.input.focus({ preventScroll: true });
+}
+const setTab = (v) => { tab = v; $$('.list [role=tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.value === v)); };
+const step = (d) => { const l = shownPins(), i = l.indexOf(sel); open(l[(i + d + l.length) % l.length], { focus: '' }); $(`[data-go="${d}"]`, talk)?.focus({ preventScroll: true }); };
+function changed(t) { if (!THREADS.includes(t)) { if (sel === t) shut(false); } else if (sel === t && !talk.hidden) { $('[data-items]', talk).innerHTML = itemsHtml(t); placeTalk(); } draw(); }
+function toggleDone(t) {
+  const l = shownPins(), i = l.indexOf(t); t.done = t.done ? null : { by: 'me' }; shut(false); const next = shownPins()[Math.min(i, l.length - 2)]; if (!small.matches) ($(`.row[data-t="${next?.id}"]`) ?? $('.list [role=tab][aria-selected=true]'))?.focus({ preventScroll: true });
+  ui.toast(t.done ? `Comment ${t.n} resolved` : `Comment ${t.n} is open again`, { action: 'Undo', onAction() { t.done = t.done ? null : { by: 'me' }; draw(); } });
+}
+mk.addEventListener('click', (e) => { // with a finger a pin needs the button first, so scrolling and tapping stay harmless
+  if (small.matches && !aiming) { if (!talk.hidden && !draft) shut(false); return; }
+  const typed = draft && !aiming; if (!typed) { sel = null; if (!draft) draft = { id: 'draft' }; } setDraft(e.clientX, e.clientY); if (typed) { placeTalk(); box.input.focus({ preventScroll: true }); } else write();
+});
+stage.addEventListener('click', (e) => { const p = e.target.closest('.pin'); if (!p) return; if (p.dataset.t === 'draft') return aiming && write(); const t = THREADS.find((x) => x.id === p.dataset.t); sel === t ? shut() : open(t); });
+stage.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d || !aiming || !e.target.matches('.pin.is-draft')) return; e.preventDefault(); const p = spotXY(draft), b = stage.getBoundingClientRect(), n = e.shiftKey ? 40 : 10; setDraft(b.left + p.x + d[0] * n, b.top + p.y + d[1] * n); $('.pin.is-draft').scrollIntoView({ block: 'nearest' }); });
+talk.addEventListener('click', (e) => { const on = (s) => e.target.closest(s); if (on('[data-shut]')) shut(); else if (on('[data-go]')) step(+on('[data-go]').dataset.go); else if (on('[data-done]')) toggleDone(sel); else if (on('[data-all]')) { sel.all = true; changed(sel); } else if (on('[data-again-pin]')) startAim(sel); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented && !$('.ui-menu:popover-open')) { if (!talk.hidden || draft) shut(); } if (e.key === 'c' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input, textarea')) { e.preventDefault(); startAim('new'); } });
+rows.addEventListener('click', (e) => { const b = e.target.closest('.row'); if (b) open(THREADS.find((t) => t.id === b.dataset.t)); });
+$('.list').addEventListener('ui:change', (e) => { if (!e.target.matches('[role=tab], [role=tablist]')) return; tab = e.detail.value; if (sel && !shownPins().includes(sel)) { talk.hidden = true; sel = null; } draw(); });
+$$('[data-add]').forEach((b) => b.addEventListener('click', () => startAim('new'))); document.getElementById('aimStop').addEventListener('click', () => { const t = aiming; shut(false); if (t?.items) open(t); }); document.getElementById('openList').addEventListener('click', () => { shut(false); rev.classList.add('is-list'); $('.list__back').focus(); }); $('.list__back').addEventListener('click', () => { rev.classList.remove('is-list'); document.getElementById('openList').focus(); });
+new ResizeObserver(() => pins()).observe(mk); small.addEventListener('change', () => draw());
+if (tab === 'done') $('#tabDone').setAttribute('aria-selected', 'true');
+draw();
+const START = { default: 't3', 'spot-gone': 't6', resolved: 't4' }[ui.state]; const go = () => { if (START && !(ui.state === 'default' && small.matches)) open(THREADS.find((t) => t.id === START), { focus: '' }); if (ui.state === 'new-pin') { draft = { id: 'draft', spot: 'chair', x: 40, y: 95 }; write(); } if (ui.state === 'aiming') startAim('new'); };
+requestAnimationFrame(go);
+</script>
+</body>
+</html>

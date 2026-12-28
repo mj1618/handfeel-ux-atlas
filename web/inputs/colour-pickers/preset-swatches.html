@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swatch palette</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 920px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 36px 32px; }
+  .cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+
+  /* The palette */
+  .pal { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .pal legend { display: flex; gap: 8px; width: 100%; margin-bottom: 8px; padding: 0; font-weight: var(--fw-medium); }
+  .pal legend output { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .pal__row { display: grid; grid-template-columns: repeat(5, 40px); margin: 0 -4px; }
+  .sw { position: relative; display: grid; place-items: center; height: 40px; cursor: pointer; }
+  .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+  .sw i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--r-md); background: var(--c); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 18%, transparent); }
+  .sw i .ui-icon { opacity: 0; stroke-width: 2.25; }
+  .sw:hover i { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--line-field); }
+  .sw :checked ~ i { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); } .sw :checked ~ i .ui-icon { opacity: 1; }
+  .sw :focus-visible ~ i { outline: 2px solid var(--accent); outline-offset: 5px; }
+  .sw--none i { background: none; color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--line-field); } .sw--none i .ui-icon { opacity: 1; }
+  .pal--off .sw { cursor: not-allowed; } .pal--off .sw:hover i { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 18%, transparent); } .pal--off .sw :checked ~ i { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--line-field); }
+  .pal--off .sw:not(:has(:checked)) i { background: color-mix(in oklab, var(--c) 30%, var(--surface)); }
+  .pal .ui-help { margin: 8px 0 0; min-height: 18px; }
+  /* Names beside the colours */
+  .pal--names .pal__row { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 -8px; }
+  .pal--names .sw { grid-template-columns: auto minmax(0, 1fr); gap: 10px; justify-items: start; height: 32px; padding: 0 8px; border-radius: var(--r-md); }
+  .pal--names .sw i { width: 18px; height: 18px; border-radius: 50%; } .pal--names .sw i .ui-icon { display: none; }
+  .pal--names .sw:hover { background: var(--wash-1); } .pal--names .sw:hover i { box-shadow: none; }
+  .pal--names .sw:has(:checked) { background: var(--wash-accent); font-weight: var(--fw-medium); } .pal--names .sw :checked ~ i { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--text); }
+  .pal--names .sw:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; } .pal--names .sw :focus-visible ~ i { outline: 0; }
+
+  /* A label painted from one colour: pale ground, strong dot, readable words, in light and dark */
+  .tag { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 3px 10px 3px 8px; border: 0; border-radius: 12px; background: color-mix(in oklab, var(--c) 14%, var(--surface)); color: color-mix(in oklab, var(--c) 40%, var(--text)); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); }
+  .tag::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px color-mix(in oklab, var(--text) 18%, transparent); }
+  .tag > span { min-width: 0; overflow-wrap: anywhere; }
+  button.tag { min-height: 32px; border-radius: 16px; padding-inline: 12px 8px; font-family: inherit; cursor: pointer; } button.tag:hover { background: color-mix(in oklab, var(--c) 22%, var(--surface)); }
+  .tag--none { --c: var(--line-field); color: var(--text); background: var(--surface-2); } .tag--none::before { background: none; box-shadow: inset 0 0 0 1px var(--line-field); }
+
+  .make { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; max-width: 680px; margin: 0 auto; }
+  .make form { display: grid; gap: 20px; align-content: start; }
+  .look { min-height: 56px; display: grid; place-items: center; padding: 14px; border-radius: var(--r-lg); background: var(--bg); }
+  .has { display: grid; justify-items: start; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .acts { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .acts p { margin: 0; }
+  @media (max-width: 640px) {
+    .stage { padding: 24px 16px; }
+    .pal__row { grid-template-columns: repeat(5, minmax(44px, 56px)); margin: 0 -8px; } .sw { height: 52px; } .sw i { width: 36px; height: 36px; }
+    .pal--names .sw { height: 44px; }
+    .make { grid-template-columns: minmax(0, 1fr); gap: 28px; } button.tag { min-height: 44px; border-radius: 22px; } .acts .ui-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="grid" data-ui-when="default forms">
+  <section><h2 class="cap">In a form</h2><div data-pal='{"id":"p1","label":"Label colour","value":"Teal"}'></div></section>
+  <section><h2 class="cap">With names</h2><div data-pal='{"id":"p2","label":"Calendar colour","value":"Blue","names":true}'></div></section>
+  <section><h2 class="cap">Opened from the thing itself</h2>
+    <p class="ui-small ui-muted" style="margin:0 0 10px">Press the label to change its colour.</p>
+    <button class="tag" id="own" data-ui-popover="pop" aria-describedby="own-c"><span>Waiting on customer</span><i data-ui-icon="chevron-down sm"></i></button><span class="ui-sr" id="own-c"></span>
+    <div class="ui-popover ui-popover--sheet" id="pop" popover aria-label="Colour of Waiting on customer"><div data-pal='{"id":"p3","label":"Label colour","value":"Orange","closes":true}'></div></div></section>
+  <section><h2 class="cap">With “no colour”</h2><div data-pal='{"id":"p4","label":"Row colour","value":"None","none":true}'></div></section>
+  <section><h2 class="cap">Says which are taken</h2><div data-pal='{"id":"p5","label":"Label colour","value":"Purple","used":true}'></div></section>
+  <section><h2 class="cap">Disabled</h2><div data-pal='{"id":"p6","label":"Label colour","value":"Green","off":"Only project owners can change labels."}'></div></section>
+</div>
+
+<div class="make" data-ui-when="new-label all-used" hidden>
+  <form id="make" novalidate>
+    <div class="look"><span class="tag" id="look"><span></span></span></div>
+    <div class="ui-field"><label class="ui-label" for="name">Label name</label><input class="ui-input" id="name" autocomplete="off" maxlength="40" aria-describedby="name-e"><p class="ui-error" id="name-e" hidden>Enter a name for the label.</p></div>
+    <div data-pal='{"id":"p7","label":"Colour","used":true}'></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Create label</button></div>
+  </form>
+  <section><h2 class="cap">Labels in this project</h2><ul class="has" id="has"></ul></section>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+  /* The palette is content. A label keeps the name of its colour, so each theme can paint it its own way. */
+  const LIGHT = 'FFFFFF', DARK = '12181B';
+  const COLOURS = [['Red', 'C4322B'], ['Orange', 'C2560C'], ['Yellow', 'F0B429', DARK], ['Green', '2E7D42'], ['Teal', '0B7A82'], ['Blue', '2563C9'], ['Purple', '7A3FA8'], ['Pink', 'BE3475'], ['Brown', '85552F'], ['Grey', '66727A']].map(([name, code, ink = LIGHT]) => ({ name, code: '#' + code, ink: '#' + ink }));
+  const of = (name) => COLOURS.find((c) => c.name === name);
+  const paint = (el, name) => { const c = of(name); el.classList.toggle('tag--none', !c); if (c) el.style.setProperty('--c', c.code); else el.style.removeProperty('--c'); };
+
+  let labels = [['Urgent', 'Red'], ['Design', 'Purple'], ['Waiting on customer', 'Orange'], ['Paid', 'Green'], ['Website', 'Blue']];
+  const usedBy = (name) => labels.filter((l) => l[1] === name).map((l) => l[0]);
+  const useText = (name) => { const u = usedBy(name); return !u.length ? `${name} is not used yet` : `${name} is used by ${u[0]}${u.length > 1 ? ` and ${u.length - 1} more` : ''}`; };
+
+  const pals = {};
+  document.querySelectorAll('[data-pal]').forEach((box) => {
+    const o = JSON.parse(box.dataset.pal), all = [...(o.none ? [{ name: 'None' }, ...COLOURS.slice(0, -1)] : COLOURS)];
+    box.innerHTML = `<fieldset class="pal${o.names ? ' pal--names' : ''}${o.off ? ' pal--off' : ''}"${o.off ? ' disabled' : ''}><legend>${o.label}${o.names ? '' : '<output></output>'}</legend>
+      <div class="pal__row">${all.map((c) => `<label class="sw${c.code ? '' : ' sw--none'}"${c.code ? ` style="--c:${c.code};--ink:${c.ink}"` : ''}><input type="radio" name="${o.id}" value="${c.name}"${o.names ? '' : ` aria-label="${c.code ? c.name : 'No colour'}"`}><i>${c.code ? ui.icon('check', 'sm') : ui.icon('x', 'sm')}</i>${o.names ? `<span>${c.name}</span>` : ''}</label>`).join('')}</div>
+      ${o.used || o.off ? `<p class="ui-help" id="${o.id}-h">${o.off ?? ''}</p>` : ''}</fieldset>`;
+    const set = box.firstElementChild, out = set.querySelector('output'), help = o.used && set.querySelector('.ui-help');
+    if (o.used || o.off) set.setAttribute('aria-describedby', `${o.id}-h`);
+    const say = (name) => { if (out) out.textContent = name === 'None' ? 'No colour' : name ?? ''; if (help) help.textContent = name ? useText(name) : ''; };
+    const p = pals[o.id] = { value: o.value, set(v) { p.value = v; set.querySelector(`[value="${v}"]`).checked = true; say(v); box.dispatchEvent(new CustomEvent('picked', { detail: v })); }, box };
+    set.addEventListener('change', (e) => p.set(e.target.value));
+    /* The mouse can read a name before choosing; leaving puts the chosen name back */
+    if (!o.names && !o.off) { set.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse') return; say(e.target.closest('.sw')?.querySelector('input').value ?? p.value); }); set.addEventListener('pointerleave', () => say(p.value)); }
+    /* In a popover a press chooses and closes; arrow keys only choose, Enter closes */
+    if (o.closes) { const pop = box.closest('[popover]'); pop.addEventListener('toggle', (e) => { if (e.newState === 'open') set.querySelector(':checked')?.focus({ focusVisible: false }); }); set.addEventListener('click', (e) => { if (e.target.matches('input') && e.detail > 0) setTimeout(() => pop.hidePopover(), 160); }); set.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pop.hidePopover(); } }); }
+  });
+  const chip = document.getElementById('own');
+  pals.p3.box.addEventListener('picked', (e) => { paint(chip, e.detail); document.getElementById('own-c').textContent = `Colour: ${e.detail}`; });
+  for (const p of Object.values(pals)) if (p.value) p.set(p.value);
+
+  /* Making a label: the first free colour is already chosen */
+  const form = document.getElementById('make'), name = document.getElementById('name'), look = document.getElementById('look'), err = document.getElementById('name-e');
+  const list = (fresh) => { document.getElementById('has').innerHTML = labels.map(([n, c]) => `<li><span class="tag" style="--c:${of(c).code}"><span>${ui.escape(n)}</span></span></li>`).join(''); if (fresh) document.getElementById('has').lastElementChild.scrollIntoView({ block: 'nearest' }); };
+  const nextFree = () => COLOURS.map((c) => ({ name: c.name, n: usedBy(c.name).length })).reduce((a, b) => (b.n < a.n ? b : a)).name;
+  const draw = () => { look.firstElementChild.textContent = name.value.trim() || 'Label name'; };
+  pals.p7.box.addEventListener('picked', (e) => paint(look, e.detail));
+  const wrong = (on) => { err.hidden = !on; name.setAttribute('aria-invalid', on); };
+  name.oninput = () => { draw(); if (name.value.trim()) wrong(false); };
+  form.onsubmit = (e) => {
+    e.preventDefault(); const n = name.value.trim(); if (!n) { wrong(true); return name.focus(); }
+    const same = labels.find((l) => l[0].toLowerCase() === n.toLowerCase()); err.textContent = same ? `There is already a label called ${same[0]}.` : 'Enter a name for the label.';
+    if (same) { wrong(true); return name.focus(); }
+    const added = [n, pals.p7.value]; labels.push(added); list(true); name.value = ''; draw(); pals.p7.set(nextFree()); name.focus();
+    ui.toast(`Label ${n} created`, { action: 'Undo', onAction() { labels = labels.filter((l) => l !== added); list(); pals.p7.set(nextFree()); } });
+  };
+  function start() {
+    if (ui.state === 'all-used') labels = [['Urgent', 'Red'], ['Design', 'Purple'], ['Waiting on customer', 'Orange'], ['Paid', 'Green'], ['Website', 'Blue'], ['Quote', 'Yellow'], ['Delivery', 'Teal'], ['Photo shoot', 'Pink'], ['Print', 'Brown'], ['On hold', 'Grey'], ['Second approval by the accounts team', 'Red']];
+    list(); name.value = ui.state === 'new-label' ? 'Delivery' : ''; draw(); pals.p7.set(nextFree()); pals.p5.set('Purple');
+  }
+  document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

@@ -4,12 +4,12 @@
 An editor's themed picks come first, each with a reason. Categories follow.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: App shops, template shops and guides, where people want ideas and trust the publisher.
 - Avoid when: The list has to be neutral, or nobody will choose new picks after the first month.
 - Gains: Gives a start to people who cannot name what they need; A reason in words says more than stars; New entries get seen before they have reviews; Something new every week
-- Costs: Somebody has to choose, write and check every week; Shows about 25 of 1,800 entries; Everybody left out will ask why; Old picks look neglected very soon
+- Costs: Somebody has to choose, write and check every week; Shows about 25 of 1,800 entries. Everybody else scrolls down to the categories, about three screens on a phone; Everybody left out will ask why; Old picks look neglected very soon
 - Seen in: Shopify App Store, Notion
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/curated-collections-directory.html (add `?state=collection-open`, `?state=earlier-collections`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/curated-collections-directory.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/curated-collections-directory-phone.jpg)
@@ -38,11 +38,11 @@ Rebuild it with the product's own components. Not tested yet.
 - A pick that closes leaves by itself, and the editor is told. Under 3 picks the collection is taken off the front page
 - A pick that is booked up stays, with "Full until 15 Feb"
 - Themes are situations ("For houses built before 1950") rather than categories
-- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. Enter without choosing opens the full results
+- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. It knows everyday words as well: "tap" offers Plumbers, "ceiling" offers Plumbers, Painters and Roofers, "flue" offers Chimney sweeps. Enter without choosing opens the full results. If nobody has that name, the page offers the trades that do such work
 - The town at the top right changes every distance on the page without a reload and without moving the page
 - An entry not checked for more than a year says "Not checked since Mar 2022" in the list, and as a notice on its page
 - Back returns to the same scroll position, with the focus on the entry that was opened. The address holds page, filters, order and how many are shown
-- A business opens on its own page, the same in every layout: name, trade and town, the one line, what they do, two reviews, three others nearby. At the side: Call with the number as the one filled button, Copy the number, next free day, call-out price, stars, distance, licence check
+- A business opens on its own page, the same in every layout: name, trade and town, the one line, what they do, two reviews, three others nearby, with those booked up for over a month last. At the side: Call with the number as the one filled button, Copy the number, next free day, call-out price, stars, distance, licence check
 
 ## States
 
@@ -86,3 +86,12 @@ The new collection fills the first screen: picture, name, line, button, then the
 - [Template gallery pages](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
 - [Hero banner with product rows](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md) in Shop home pages: One big offer on top, then rows of products you can add straight away.
 - [Featured post with card grid](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/featured-post-and-grid.md) in Blog and news front pages: One large post at the top, then all others as cards with pictures.
+
+## Tested by agents, not by people
+
+- Feel: Pleasant to read, and the reasons are worth more than stars. But it answers its own question first and mine second.
+- Reached 10 of 10 goals, 3 presses on average, ease 4.9 of 7
+- Easy: One press to a person with a reason, when the theme fits; The same business has another reason in each collection
+- Hard: A plain need means scrolling past all the picks; The picks show no price until the collection is opened
+- Still open: Success depends on this week's theme, so it needs the search and the list of trades on the same page
+- Verdict: ship-with-caveats

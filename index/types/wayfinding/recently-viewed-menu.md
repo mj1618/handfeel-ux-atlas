@@ -96,9 +96,9 @@ The button keeps its word and stays in the top bar. The menu comes up as a sheet
 
 ## Tested by agents, not by people
 
-- Feel: Whatever you had a moment ago is the first row, invoice or customer or report. It feels like a second memory, for records only.
-- Reached 8 of 10 goals, 1.2 presses on average, ease 4.4 of 7
-- Easy: Any of ten records of four kinds took two presses, from any page; Recent and Enter went back and forth between two records, three times in a row; The deleted invoice was gone from the list, and Undo brought it back; Arrow keys, End, a first letter, Enter and Escape all worked
-- Hard: It does not keep a scroll place; It says nothing about where a record belongs; On the first day it is empty
+- Feel: Whatever you had a moment ago is near the top, invoice or customer or report. A second memory, for records only.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 3.4 of 7
+- Easy: After three other records the first one was the fourth row: two presses; Clear the list came back whole with Undo; Arrow keys, Enter and Escape all worked, and a deleted invoice was missing from the list
+- Hard: It opens a record at the top, not where you were; "You edited it" goes when you only look at the record again; On the first day it is empty
 - Still open: Clearing at sign-out and hiding records without permission are described, but cannot be tried in the demo
 - Verdict: ship

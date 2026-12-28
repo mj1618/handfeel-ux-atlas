@@ -61,8 +61,8 @@ const day = (d) => `${d.getDate()} ${M[d.getMonth()]}${Math.abs(d - today) > 180
 const money = (n) => ui.money(n), count = (n, one, many) => `${n} ${n === 1 ? one : many || `${one}s`}`;
 const icon = (n, s = '') => ui.icon(n, s);
 // One job at a time: the button turns, then the answer comes.
-function busy(b, then) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, 800); }
-document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); if (a.dataset.to) ui.toast(`This opens ${a.dataset.to}`); } });
+function busy(b, then) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); const box = $('#list'); box.inert = true; setTimeout(() => { box.inert = false; b.removeAttribute('aria-busy'); then(); }, 800); }
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); if (a.dataset.to) ui.toast(`This opens ${a.dataset.to}`, { kind: 'info' }); } });
 // Number, date and code in one box. Moves on by itself, and back with Backspace.
 const TRY = { works: '4242424242424242', refused: '4000000000000002', bank: '4000002760003184' };
 function cardField(host, { last4 = '', name = 'Card details' } = {}) {

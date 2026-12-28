@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote builder with margin</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- shared by the options of this type ---- */
+body { background: var(--surface); }
+p, h1, h2, h3, h4, dl, dd { margin: 0; } p { text-wrap: pretty; }
+[tabindex="-1"]:focus { outline: 0; }
+.top { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+.top__brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: var(--fw-strong); }
+.top__end { margin-left: auto; flex: none; }
+.pg { max-width: 1160px; margin-inline: auto; width: 100%; gap: var(--sp-6); }
+.hd { display: grid; gap: var(--sp-1); } .hd h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; } .hd p { color: var(--text-muted); max-width: 68ch; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: var(--sp-12); align-items: start; }
+.main { display: grid; gap: var(--sp-8); grid-template-columns: minmax(0, 1fr); min-width: 0; } .blk { display: grid; gap: var(--sp-3); grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.blk > h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.side { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); min-width: 0; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.sum { display: grid; gap: 2px; } .sum > span { color: var(--text-muted); } .sum strong { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.lines { width: 100%; border-collapse: collapse; } .lines :is(th, td) { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: var(--fw-regular); }
+.lines td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: var(--sp-4); } .lines small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.lines tfoot :is(th, td) { font-weight: var(--fw-strong); } .lines tfoot tr:last-child :is(th, td) { border-bottom: 3px double var(--text); } .lines tfoot tr:first-child :is(th, td) { border-top: 1px solid var(--text); }
+.plain { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); } .plain li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; } .plain .ui-icon { color: var(--text-muted); }
+.pay { margin: 0; padding: 0; list-style: none; } .pay li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .pay small { grid-column: 1; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .pay b { font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+.next { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); } .next li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: var(--sp-3); } .next time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.dock { display: none; }
+.form { display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .side { position: static; } }
+@media (max-width: 860px) {
+  .top { padding: 0 var(--sp-4); min-height: 56px; } .hd h1 { font-size: 22px; line-height: 28px; }
+  .dock { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 10px var(--sp-4); border-top: 1px solid var(--line-press); background: var(--surface); } .dock > div { display: grid; min-width: 0; } .dock b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .dock small { color: var(--text-muted); font-size: var(--fs-13); } .dock[hidden] { display: none; }
+  html { scroll-padding-bottom: 88px; }
+}
+@media (max-width: 640px) { .next li { grid-template-columns: minmax(0, 1fr); gap: 0; } .top__end span { display: none; } }
+/* ---- this option ---- */
+.pg { max-width: 1280px; } .meta { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-8); } .meta div { display: grid; } .meta dt { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 276px; gap: var(--sp-6); align-items: start; }
+.own { background: var(--surface-2); } .g { --cols: minmax(150px, 1fr) 62px 44px 92px 100px 92px 78px 36px; }
+.g__h, .g__r { display: grid; grid-template-columns: var(--cols); } .g__h { font-size: var(--fs-13); color: var(--text-muted); } .g__h span { padding: 6px 8px; } .g__h .n { text-align: right; } .g__h .own { border-radius: 0; }
+.g__top { display: grid; grid-template-columns: var(--cols); font-size: var(--fs-13); } .g__top span { grid-column: 6 / 9; display: flex; align-items: center; gap: 6px; padding: 8px 8px 0; border-radius: var(--r-lg) var(--r-lg) 0 0; font-weight: var(--fw-medium); }
+.g__r { align-items: stretch; } #rows { border-top: 1px solid var(--line); } .g__r > * { display: flex; align-items: center; min-width: 0; } .g__r > .tot { justify-content: flex-end; padding: 0 8px; font-variant-numeric: tabular-nums; } .g__r > .unit { color: var(--text-muted); font-size: var(--fs-13); padding-left: 2px; } .g__r .own { padding: 0 2px; } .g__r .own:last-child { justify-content: center; }
+.c { width: 100%; min-width: 0; height: 34px; margin: 4px 0; padding: 0 7px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; } .c:hover:not([readonly]) { border-color: var(--line-press); } .c:focus { border-color: var(--accent); background: var(--surface); outline: 2px solid color-mix(in oklab, var(--accent) 30%, transparent); outline-offset: 0; } .c--n { text-align: right; font-variant-numeric: tabular-nums; }
+.g__l { border-bottom: 1px solid var(--line); } .is-low .c[data-f="margin"] { color: var(--bad); font-weight: var(--fw-strong); }
+.tip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 10px; margin-bottom: 6px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); } .tip span { flex: 1 1 220px; }
+.add { padding: 10px 0; max-width: 420px; } .under { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8); align-items: start; padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+.disc { display: flex; justify-content: flex-end; align-items: center; gap: 6px; } .disc .ui-control { width: 84px; } .under .ui-totals { align-items: center; }
+.mine { border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); position: sticky; top: var(--sp-4); } .mine h2 { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); font-weight: var(--fw-medium); } .mine h3 { font-size: var(--fs-13); font-weight: var(--fw-medium); }
+.big { display: grid; } .big strong { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .is-under .big strong { color: var(--bad); }
+.goal { position: relative; height: 8px; border-radius: 4px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-press); } .goal i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--text-muted); } .is-under .goal i { background: var(--bad); } .goal u { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); }
+.goal__t { display: flex; justify-content: space-between; font-size: var(--fs-13); color: var(--text-muted); margin-top: 6px; } .low { margin: 0; padding: 0; list-style: none; } .low button { display: flex; justify-content: space-between; gap: 8px; width: 100%; min-height: 32px; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; } .low button:hover span { text-decoration: underline; text-underline-offset: 3px; } .low b { font-variant-numeric: tabular-nums; font-weight: var(--fw-medium); }
+.card { display: none; } .short { display: none; } .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); } .f2 .own { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3) var(--sp-4); padding: var(--sp-3); border-radius: var(--r-lg); } .f2 .own p { grid-column: 1 / -1; }
+@media (max-width: 1120px) { .work { grid-template-columns: minmax(0, 1fr); } .mine { position: static; grid-template-columns: 1fr 1fr; } .mine h2 { grid-column: 1 / -1; } }
+@media (max-width: 860px) {
+  .g__top, .g__h { display: none; } .g__r { display: block; } .g__r > * { display: none; } .g__r > .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); width: 100%; padding: 12px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .card small { color: var(--text-muted); font-size: var(--fs-13); } .card b { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; text-align: right; } .card small:last-child { text-align: right; } .is-low .card small:last-child { color: var(--bad); font-weight: var(--fw-medium); }
+  .under { grid-template-columns: minmax(0, 1fr); } .mine { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .ui-pagehead__actions .send { display: none; } .low button { min-height: 44px; align-items: center; } .add { max-width: none; } .disc .ui-control { width: 104px; }
+}
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div id="app"></div>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the job: the same one in every option of this type ---- */
+const { icon, toast, money, state } = ui, esc = ui.escape, D = ui.date;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const app = $('#app'), is = (...s) => s.includes(state), many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const CO = { name: 'Northside Bathrooms', by: 'Marco Bellini', phone: '(03) 5550 0148' };
+const JOB = { no: 'Q-1048', title: 'Bathroom renovation', where: '14 Banksia Street, Thornbury', who: 'Sarah Whitfield', mail: 'sarah@whitfield.example', sent: '2026-12-21', until: '2027-01-20', start: '2027-02-08', end: '2027-02-23' };
+/* price and cost are for one unit, without GST */
+const LINES = [
+  { id: 'strip', name: 'Strip-out and disposal', note: 'Old tiles, bath, vanity and toilet, skip included', qty: 1, unit: 'job', price: 1450, cost: 980 },
+  { id: 'plumb', name: 'Plumbing', note: 'New pipes and drain, same positions as now', qty: 1, unit: 'job', price: 2600, cost: 1900 },
+  { id: 'seal', name: 'Waterproofing', note: 'With certificate', qty: 1, unit: 'job', price: 980, cost: 720 },
+  { id: 'elec', name: 'Electrical', note: 'Fan, 3 ceiling lights, 2 power points', qty: 1, unit: 'job', price: 1180, cost: 850 },
+  { id: 'tiles', name: 'Wall and floor tiles', note: 'Laid to the ceiling, matt white, 300 by 600 mm', qty: 28, unit: 'm²', price: 145, cost: 104 },
+  { id: 'shower', name: 'Walk-in shower', note: 'Fixed glass 1,200 mm, rain shower and hand shower', qty: 1, unit: 'pc', price: 2050, cost: 1480 },
+  { id: 'vanity', name: 'Vanity with basin', note: 'Oak, 900 mm, two drawers', qty: 1, unit: 'pc', price: 1240, cost: 890 },
+  { id: 'toilet', name: 'Toilet', note: 'Wall-faced, soft-close seat', qty: 1, unit: 'pc', price: 690, cost: 520 },
+  { id: 'taps', name: 'Taps and fittings', note: 'Brushed nickel', qty: 1, unit: 'set', price: 860, cost: 640 },
+  { id: 'paint', name: 'Painting', note: 'Ceiling, door and frame', qty: 1, unit: 'job', price: 430, cost: 310 }
+];
+const cents = (n) => Math.round(n * 100) / 100, inc = (n) => cents(n * 1.1), lineInc = (l) => inc(l.qty * l.price), gstIn = (t) => cents(t / 11);
+const FULL = LINES.reduce((s, l) => s + lineInc(l), 0);
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const day = (s) => { const d = D.fromIso(s); return `${WD[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; }, dayY = (s) => `${day(s)} ${s.slice(0, 4)}`;
+const daysTo = (s) => Math.round((D.fromIso(s) - D.today()) / 864e5), NOW = D.iso(D.today());
+const top = () => `<header class="top"><div class="top__brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span>${CO.name}</span></div><a class="ui-btn top__end" href="tel:+61355500148" aria-label="Call ${CO.by}, ${CO.phone}">${icon('phone')}<span>${CO.phone}</span></a></header>`;
+const linesTable = (total = FULL) => `<table class="lines"><caption class="ui-sr">What the price covers</caption><tbody>${LINES.map((l) => `<tr><th scope="row">${l.name}<small>${l.qty > 1 ? `${l.qty} ${l.unit}. ` : ''}${l.note}</small></th><td>${money(lineInc(l))}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">Total<small>Includes GST of ${money(gstIn(total))}</small></th><td>${money(total)}</td></tr></tfoot></table>`;
+const notIn = () => `<section class="blk"><h2>Not included</h2><ul class="plain"><li>${icon('minus')}<span>Asbestos. If we find any, we stop and give you a price first.</span></li><li>${icon('minus')}<span>Moving walls, doors or the window</span></li><li>${icon('minus')}<span>Repairs outside the bathroom</span></li></ul></section>`;
+const payPlan = (t = FULL) => { const a = cents(t * .2), b = cents(t * .5); return `<ul class="pay"><li><span>Deposit, 20%</span><b>${money(a)}</b><small>7 days after you accept</small></li><li><span>When the tiles are laid, 50%</span><b>${money(b)}</b><small>About Wed 17 Feb</small></li><li><span>When you have checked the finished room, 30%</span><b>${money(cents(t - a - b))}</b><small>About ${day(JOB.end)}</small></li></ul>`; };
+const nextSteps = (t = FULL) => `<ol class="next"><li><time>This week</time><span>${CO.by.split(' ')[0]} sends the invoice for the deposit of ${money(cents(t * .2))}</span></li><li><time>${day('2027-01-14')}</time><span>He comes to measure and check the colours with you</span></li><li><time>${day(JOB.start)}</time><span>Work starts. It takes 12 working days</span></li></ol>`;
+
+/* ---- this option ---- */
+const GOAL = 25, FLOOR = 15, BOSS = 'Elena Moretti', F = JOB.who.split(' ')[0];
+const SHELF = [{ name: 'Heated towel rail', note: 'On its own switch', unit: 'pc', price: 380, cost: 262 }, { name: 'Mirror with light', note: '800 by 700 mm', unit: 'pc', price: 140, cost: 92 }, { name: 'Niche in the shower wall', note: 'Tiled, 600 by 300 mm', unit: 'pc', price: 260, cost: 170 }, { name: 'Extra power point', note: '', unit: 'pc', price: 120, cost: 74 }, { name: 'Heated floor', note: 'With a timer', unit: 'm²', price: 210, cost: 156 }, { name: 'Freestanding bath', note: '1,600 mm', unit: 'pc', price: 2150, cost: 1590 }, { name: 'Labour', note: '', unit: 'h', price: 95, cost: 58 }];
+let lines = is('empty') ? [] : LINES.map((l) => ({ ...l })), off = 0, kind = 'pct', phase = is('sent') ? 'sent' : is('needs-approval') ? 'asked' : 'draft', uid = 0;
+if (is('below-goal')) off = 8;
+if (is('needs-approval')) off = 18;
+if (is('below-cost')) lines.find((l) => l.id === 'tiles').cost = 152;
+lines.forEach((l) => { l.key = ++uid; });
+const ro = () => phase !== 'draft';
+const num = (t) => { const n = parseFloat(String(t).replace(/[^0-9.-]/g, '')); return Number.isFinite(n) ? n : 0; };
+const m = (l) => l.price ? (l.price - l.cost) / l.price * 100 : 0, pct = (n) => `${(Math.round(n * 10) / 10).toFixed(1).replace('-', '−')}%`, two = (n) => money(n, '');
+const sums = () => { const sub = cents(lines.reduce((s, l) => s + l.qty * l.price, 0)), cost = cents(lines.reduce((s, l) => s + l.qty * l.cost, 0)), less = cents(Math.min(sub, kind === 'pct' ? sub * off / 100 : off)), net = cents(sub - less), gst = cents(net * .1); return { sub, cost, less, net, gst, all: cents(net + gst), earn: cents(net - cost), margin: net ? (net - cost) / net * 100 : 0 }; };
+const show = { name: (l) => l.name, qty: (l) => String(l.qty), price: (l) => two(l.price), cost: (l) => two(l.cost), margin: (l) => pct(m(l)) };
+const cell = (l, f, label) => `<input class="c${f === 'name' ? '' : ' c--n'}" data-f="${f}" data-k="${l.key}" value="${esc(show[f](l))}" aria-label="${label}, ${esc(l.name || 'new line')}"${f === 'name' ? '' : ' inputmode="decimal"'}${ro() ? ' readonly' : ''} autocomplete="off">`;
+const row = (l) => `<div class="g__l" data-l="${l.key}"><div class="g__r"><div>${cell(l, 'name', 'Item')}</div><div>${cell(l, 'qty', 'Quantity')}</div><div class="unit">${l.unit}</div><div>${cell(l, 'price', 'Price')}</div><div class="tot"></div><div class="own">${cell(l, 'cost', 'Your cost')}</div><div class="own">${cell(l, 'margin', 'Your margin')}</div><div class="own">${ro() ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-del="${l.key}" aria-label="Remove ${esc(l.name || 'line')}">${icon('trash', 'sm')}</button>`}</div><button class="card" data-edit="${l.key}"></button></div><div class="tipbox" aria-live="polite"></div></div>`;
+const by = (k) => lines.find((l) => l.key === +k);
+
+const draw = () => {
+  app.innerHTML = `<main class="ui-page pg"><header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#quotes">Quotes</a></li><li aria-current="page">${JOB.no}</li></ol></nav><div class="ui-pagehead__title"><h1>${JOB.title}</h1><span class="ui-badge" id="badge">${{ draft: 'Draft', asked: 'Waiting for approval', sent: 'Sent' }[phase]}</span></div><div class="ui-pagehead__actions"><button class="ui-btn" id="see"${lines.length ? '' : ' disabled'}>${icon('eye')}See as customer</button>${phase === 'draft' ? `<button class="ui-btn ui-btn--primary send" data-send></button>` : ''}</div></header>
+    ${phase === 'sent' ? `<div class="ui-alert ui-alert--good" role="status">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Sent to ${JOB.mail} today, 4:12 pm</p><p>Not opened yet. ${F} sees the price, not your costs or margin.</p></div><button class="ui-btn ui-btn--sm" id="v2">Edit as version 2</button></div>` : phase === 'asked' ? `<div class="ui-alert ui-alert--info" role="status">${icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">${BOSS} has to approve this quote</p><p>The margin is under ${FLOOR}%. Nothing has been sent to ${F}.</p></div><button class="ui-btn ui-btn--sm" id="v2">Take it back</button></div>` : ''}
+    <dl class="meta"><div><dt>Customer</dt><dd>${JOB.who}</dd></div><div><dt>Address</dt><dd>${JOB.where}</dd></div><div><dt>Valid until</dt><dd>${dayY(JOB.until)}</dd></div></dl>
+    <div class="work"><div><div class="g" role="group" aria-label="Quote lines">
+      <div class="g__top"><span class="own">${icon('eye-off', 'sm')}Only you see this</span></div><div class="g__h" aria-hidden="true"><span>Item</span><span class="n">Qty</span><span></span><span class="n">Price</span><span class="n">Total</span><span class="n own">Your cost</span><span class="n own">Margin</span><span class="own"></span></div><div id="rows">${lines.map(row).join('')}</div></div>
+      ${lines.length ? '' : `<div class="ui-empty"><h3>No lines yet</h3><p>Add an item from your price list, or type a new one.</p></div>`}
+      ${ro() ? '' : `<div class="add"><div class="ui-combo" data-ui-combo data-ui-create="Add “{}” as a new item" id="add"><div class="ui-control"><i data-ui-icon="plus"></i><input class="ui-input" id="add-in" aria-label="Add an item" placeholder="Add an item"></div><div class="ui-listbox" role="listbox" aria-label="Price list">${SHELF.map((s, i) => `<div class="ui-option" role="option" data-value="${i}" data-label="${s.name}"><span class="ui-two"><span>${s.name}</span><small>${s.note || 'Per ' + s.unit}</small></span><span class="ui-option__end">${money(s.price)}</span></div>`).join('')}</div></div></div>`}
+      <div class="under"><p class="quiet">Prices are without GST. ${F} sees them with GST.</p><dl class="ui-totals"><dt>Subtotal</dt><dd id="t-sub"></dd><dt id="d-l">Discount</dt><dd><span class="disc"><span class="ui-control ui-control--sm"><input class="ui-input ui-input--num" id="off" inputmode="decimal" value="${off || ''}" placeholder="0" aria-labelledby="d-l"${ro() ? ' readonly' : ''}></span><span class="ui-segment" role="group" aria-label="Discount in"><button type="button" data-value="pct" aria-pressed="${kind === 'pct'}"${ro() ? ' disabled' : ''}>%</button><button type="button" data-value="sum" aria-pressed="${kind === 'sum'}"${ro() ? ' disabled' : ''}>$</button></span></span></dd><dt>GST 10%</dt><dd id="t-gst"></dd><div class="ui-totals__sum"><dt>${F} pays</dt><dd id="t-all"></dd></div></dl></div></div>
+      <aside class="mine own" id="mine" aria-label="Your margin, only you see this"><h2>${icon('eye-off', 'sm')}Only you see this</h2><div class="big"><span>You earn</span><strong id="m-earn"></strong><span id="m-pct"></span></div><div><div class="goal"><i></i><u style="left:calc(${GOAL / 40 * 100}% - 1px)"></u></div><p class="goal__t"><span>0%</span><span>Your goal is ${GOAL}%</span><span>40%</span></p></div><div class="blk" id="m-say" aria-live="polite"></div><div><h3>Lowest margins</h3><ul class="low" id="low"></ul></div></aside></div></main>
+    ${phase === 'draft' ? `<div class="dock"><div><b id="k-all"></b><small id="k-m"></small></div><button class="ui-btn ui-btn--primary" data-send></button></div>` : ''}
+    <dialog class="ui-dialog ui-dialog--sheet" id="line"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Edit line</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body" id="line-b"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" id="line-x">Remove line</button><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+    <dialog class="ui-dialog ui-dialog--lg" id="view"><div class="ui-dialog__head"><h2 class="ui-dialog__title">What ${F} sees</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body" id="view-b"></div></dialog>
+    <dialog class="ui-dialog ui-dialog--sheet" id="out"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="out-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body form" id="out-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep editing</button><button class="ui-btn ui-btn--primary" id="out-go"></button></div></dialog>`;
+  wire(); fresh();
+};
+/* figures change in place, so the field being typed in is never touched */
+const fresh = () => {
+  const s = sums(), set = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; }, under = lines.length && s.margin < GOAL;
+  for (const l of lines) {
+    const el = $(`[data-l="${l.key}"]`); if (!el) continue;
+    $('.tot', el).textContent = two(l.qty * l.price); el.classList.toggle('is-low', l.price > 0 && m(l) < FLOOR);
+    $('.card', el).innerHTML = `<span>${esc(l.name)}</span><b>${money(l.qty * l.price)}</b><small>${l.qty} ${l.unit} at ${money(l.price)}</small><small>${m(l) < 0 ? 'Below cost' : `Margin ${pct(m(l))}`}</small>`;
+    $$(`[data-k="${l.key}"]`).forEach((i) => { if (i !== document.activeElement) i.value = show[i.dataset.f](l); });
+  }
+  set('t-sub', two(s.sub)); set('t-gst', two(s.gst)); set('t-all', money(s.all)); set('k-all', money(s.all)); set('k-m', `You earn ${money(s.earn)}, ${pct(s.margin)}`);
+  set('m-earn', money(s.earn)); set('m-pct', `${pct(s.margin)} of ${money(s.net)}`); $('#mine').classList.toggle('is-under', !!under); $('.goal i').style.width = `${Math.max(0, Math.min(100, s.margin / 40 * 100))}%`;
+  const lost = lines.filter((l) => l.price < l.cost), room = Math.floor(s.net - s.cost / (1 - GOAL / 100)), up = s.sub ? (s.cost / (1 - GOAL / 100) + s.less) / s.sub : 1;
+  const say = !lines.length ? '<p class="quiet">Add lines to see what you earn.</p>' : lost.length ? `<p><b>${esc(lost[0].name)} ${lost.length > 1 ? `and ${many(lost.length - 1, 'other line')} are` : 'is'} below cost.</b> You lose ${money(lost.reduce((a, l) => a + l.qty * (l.cost - l.price), 0))} on ${lost.length > 1 ? 'them' : 'it'}.</p>${ro() ? '' : `<button class="ui-btn ui-btn--sm" data-fix="${lost[0].key}">Set price to keep ${GOAL}%</button>`}`
+    : under ? `<p><b>${pct(GOAL - s.margin).replace('%', '')} points under your goal.</b> ${s.margin < FLOOR ? `Under ${FLOOR}%, ${BOSS} has to approve.` : 'You can still send it.'}</p>${ro() ? '' : `<button class="ui-btn ui-btn--sm" data-up="${up}">Raise all prices to reach ${GOAL}%</button>`}` : ro() ? '' : `<p>You can take off <b>${money(room)}</b> more and still make ${GOAL}%.</p>`;
+  if ($('#m-say').dataset.was !== say) { $('#m-say').innerHTML = say; $('#m-say').dataset.was = say; }
+  $('#low').parentElement.hidden = !lines.length; $('#low').innerHTML = [...lines].filter((l) => l.price).sort((a, b) => m(a) - m(b)).slice(0, 3).map((l) => `<li><button data-go="${l.key}"><span>${esc(l.name)}</span><b>${pct(m(l))}</b></button></li>`).join('');
+  $$('[data-send]').forEach((b) => { b.textContent = lines.length && s.margin < FLOOR ? 'Ask for approval' : 'Send quote'; b.disabled = !lines.length; });
+};
+const tip = (l, html) => { const t = $(`[data-l="${l.key}"] .tipbox`); if (t) t.innerHTML = html ? `<div class="tip">${html}</div>` : ''; const s = $('#line-tip'); if (s) s.innerHTML = html ? `<div class="tip">${html}</div>` : ''; };
+const remove = (k) => { const at = lines.findIndex((l) => l.key === +k), [l] = lines.splice(at, 1); $(`[data-l="${k}"]`).remove(); fresh(); const rows = $$('#rows .c[data-f="name"]'); (rows[Math.min(at, rows.length - 1)] ?? $('#add-in')).focus(); toast(`${l.name || 'Line'} removed`, { action: 'Undo', onAction() { lines.splice(at, 0, l); draw(); } }); };
+const add = (l) => { const n = { qty: 1, ...l, key: ++uid }; lines.push(n); if (lines.length === 1) draw(); else { $('#rows').insertAdjacentHTML('beforeend', row(n)); fresh(); } const phone = matchMedia('(max-width: 860px)').matches; setTimeout(() => { if (phone) sheet(n.key); else { const i = $(`#rows [data-k="${n.key}"][data-f="${n.price ? 'qty' : 'price'}"]`); i.focus(); i.select(); } }); };
+const sheet = (k) => { const l = by(k), f = (id, label) => `<div class="ui-field"><label class="ui-label" for="s-${id}">${label}</label><input class="ui-input${id === 'name' ? '' : ' ui-input--num'}" id="s-${id}" data-f="${id}" data-k="${k}" value="${esc(show[id](l))}"${id === 'name' ? '' : ' inputmode="decimal"'}${ro() ? ' readonly' : ''}></div>`;
+  $('#line-b').innerHTML = `<div class="form">${f('name', 'Item')}<div class="f2">${f('qty', `Quantity, ${l.unit}`)}${f('price', 'Price')}<div class="own"><p class="quiet">Only you see this</p>${f('cost', 'Your cost')}${f('margin', 'Margin')}</div></div><div id="line-tip"></div></div>`; $('#line-x').hidden = ro(); $('#line-x').onclick = () => { ui.close('line'); remove(k); }; ui.open('line', $(`[data-edit="${k}"]`)); };
+const wire = () => {
+  const on = (id, fn) => { const e = document.getElementById(id); if (e) e.onclick = fn; };
+  on('v2', () => { const was = phase; phase = 'draft'; draw(); toast(was === 'sent' ? 'Version 2 started. Sarah still sees version 1' : 'The request is taken back'); });
+  on('see', () => { const s = sums(), k = s.sub ? s.net / s.sub : 1; $('#view-b').innerHTML = `<table class="lines"><tbody>${lines.map((l) => `<tr><th scope="row">${esc(l.name)}<small>${l.qty > 1 ? `${l.qty} ${l.unit}. ` : ''}${l.note ?? ''}</small></th><td>${money(inc(l.qty * l.price))}</td></tr>`).join('')}${s.less ? `<tr><th scope="row">Discount</th><td>${money(-inc(s.less))}</td></tr>` : ''}</tbody><tfoot><tr><th scope="row">Total<small>Includes GST of ${money(s.gst)}</small></th><td>${money(s.all)}</td></tr></tfoot></table>`; ui.open('view', $('#see')); });
+  $$('[data-send]').forEach((b) => { b.onclick = () => { const s = sums(), ask = s.margin < FLOOR;
+    $('#out-t').textContent = ask ? `Ask ${BOSS} to approve?` : `Send this quote to ${F}?`; $('#out-go').textContent = ask ? 'Ask for approval' : `Send ${money(s.all)} quote`;
+    $('#out-b').innerHTML = `${ask ? `<p>You would earn ${money(s.earn)}, ${pct(s.margin)}. Under ${FLOOR}% somebody else has to agree. ${F} gets nothing until then.</p>` : `${s.margin < GOAL ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p>You earn ${pct(s.margin)}, and your goal is ${GOAL}%.</p></div></div>` : ''}<dl class="ui-dl"><dt>To</dt><dd>${JOB.mail}</dd><dt>Total with GST</dt><dd class="ui-num">${money(s.all)}</dd><dt>Valid until</dt><dd>${day(JOB.until)}</dd></dl>`}<div class="ui-field"><label class="ui-label" for="msg">${ask ? 'Why this price?' : 'Message'} <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="msg" rows="3">${ask ? '' : `Hello ${F}, here is the quote for your bathroom. Call me with any question.`}</textarea></div>`;
+    ui.open('out', b); $('#out-go').onclick = () => { phase = ask ? 'asked' : 'sent'; ui.close('out'); draw(); scrollTo(0, 0); }; }; });
+  const pick = $('#add'); if (pick) pick.addEventListener('ui:change', (e) => { const c = e.detail?.chosen?.[0]; if (!c) return; const made = c.created ? { name: c.label, note: '', unit: 'pc', price: 0, cost: 0 } : { ...SHELF[+c.value] }; queueMicrotask(() => { pick.uiSet?.(''); $('#add-in').value = ''; add(made); }); });
+  $('#off').oninput = (e) => { off = Math.max(0, num(e.target.value)); if (kind === 'pct') off = Math.min(100, off); fresh(); };
+  $('.disc').addEventListener('ui:change', (e) => { if (!e.detail?.value || e.detail.value === kind) return; const s = sums(); kind = e.detail.value; off = kind === 'pct' ? Math.round(s.less / (s.sub || 1) * 1000) / 10 : s.less; $('#off').value = off || ''; fresh(); });
+};
+app.addEventListener('focusin', (e) => { if (e.target.matches('.c[data-f]')) { e.target.dataset.was = e.target.value; if (e.target.dataset.f !== 'name' && !ro()) e.target.select(); const l = by(e.target.dataset.k); e.target._m = l && l.price ? m(l) : 0; } else if (e.target.matches('#line-b [data-f]')) { const l = by(e.target.dataset.k); e.target._m = l.price ? m(l) : 0; } });
+app.addEventListener('input', (e) => { const { f, k } = e.target.dataset; if (!f || ro()) return; const l = by(k), v = e.target.value;
+  if (f === 'name') l.name = v; else if (f === 'margin') { const p = Math.min(95, num(v.replace('−', '-'))); if (l.cost) l.price = Math.round(l.cost / (1 - p / 100)); } else l[f] = Math.max(0, num(v)); fresh(); });
+app.addEventListener('change', (e) => { const { f, k } = e.target.dataset; if (!f || ro()) return; const l = by(k), was = e.target._m; e.target.value = show[f](l);
+  if (f === 'cost' && was > 0 && m(l) < was - .5 && l.price) { const p = Math.round(l.cost / (1 - was / 100)); tip(l, `<span>Your margin on this line went from ${pct(was)} to ${pct(m(l))}. Raise the price to ${money(p)}?</span><button class="ui-btn ui-btn--sm" data-raise="${k}" data-p="${p}">Raise price</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-leave="${k}">Leave it</button>`); } else if (f !== 'name' && f !== 'qty') tip(l, ''); });
+app.addEventListener('focusout', (e) => { const { f, k } = e.target.dataset ?? {}; if (f && by(k)) e.target.value = show[f](by(k)); });
+app.addEventListener('keydown', (e) => { if (!e.target.matches('.c[data-f]')) return; const step = e.key === 'Enter' ? (e.shiftKey ? -1 : 1) : e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+  if (e.key === 'Escape') { e.target.value = e.target.dataset.was; e.target.dispatchEvent(new Event('input', { bubbles: true })); e.target.select(); return; } if (!step) return; e.preventDefault(); const all = $$(`#rows .c[data-f="${e.target.dataset.f}"]`), to = all[all.indexOf(e.target) + step]; to ? to.focus() : step > 0 && $('#add-in')?.focus(); });
+app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.del) remove(d.del); else if (d.edit) sheet(d.edit); else if (d.leave) { tip(by(d.leave), ''); $(`${$('#line').open ? '#line' : '#rows'} [data-f="cost"][data-k="${d.leave}"]`)?.focus(); }
+  else if (d.raise) { const l = by(d.raise), old = l.price; l.price = +d.p; tip(l, ''); fresh(); $(`${$('#line').open ? '#line' : '#rows'} [data-f="price"][data-k="${d.raise}"]`)?.focus(); toast(`Price is now ${money(l.price)}`, { action: 'Undo', onAction() { l.price = old; fresh(); } }); }
+  else if (d.fix) { const l = by(d.fix), old = l.price; l.price = Math.ceil(l.cost / (1 - GOAL / 100)); fresh(); toast(`${l.name}: price is now ${money(l.price)}`, { action: 'Undo', onAction() { l.price = old; fresh(); } }); }
+  else if (d.up) { const old = lines.map((l) => l.price); lines.forEach((l) => { l.price = Math.ceil(l.price * +d.up); }); fresh(); toast('All prices raised', { action: 'Undo', onAction() { lines.forEach((l, i) => { l.price = old[i] ?? l.price; }); fresh(); } }); }
+  else if (d.go) { if (matchMedia('(max-width: 860px)').matches) sheet(d.go); else $(`#rows [data-k="${d.go}"][data-f="${ro() ? 'name' : 'price'}"]`).focus(); } });
+draw();
+}
+</script>
+</body>
+</html>

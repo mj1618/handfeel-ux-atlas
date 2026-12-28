@@ -25,7 +25,7 @@ html:has(dialog:modal) { overflow: hidden; }
 .drawer .ui-dialog__foot p { margin: 0; }
 /* A toast never lies on the drawer's own buttons. */
 .drawer .ui-toasts { right: auto; left: var(--sp-6); justify-items: start; } @media (max-width: 860px) { .drawer .ui-toasts { inset: auto 16px 84px; } .drawer:has(.ask) .ui-toasts { bottom: 124px; } }
-.ask { flex-wrap: wrap; } .ask p { flex: 1 0 100%; font-weight: var(--fw-medium); }
+.ask { flex-wrap: wrap; } .ask p { flex: 1 0 100%; min-width: 0; max-width: 100%; overflow-wrap: anywhere; font-weight: var(--fw-medium); }
 @media (min-width: 481px) { .ui-fields > .c-email { grid-column: span 4; } .ui-fields > .c-phone { grid-column: span 2; } }
 .kind { display: flex; align-items: center; gap: var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); }
 .kind .ui-two { flex: 1; } .kind:last-child { border-bottom: 0; }
@@ -118,7 +118,7 @@ const changesText = (n) => `${n} ${n === 1 ? 'change' : 'changes'}`;
 function drawFoot() {
   asking = false;
   foot.className = 'ui-dialog__foot'; foot.removeAttribute('role'); foot.removeAttribute('aria-label');
-  if (viewOnly) { foot.innerHTML = '<p class="is-start ui-small ui-muted">Only managers can change a sent order</p><button class="ui-btn" type="button" data-do="close">Close</button>'; return; }
+  if (viewOnly) { foot.innerHTML = '<p class="is-start ui-small ui-muted">You can view orders, not change them</p><button class="ui-btn" type="button" data-do="close">Close</button>'; return; }
   foot.innerHTML = '<p class="is-start ui-small ui-muted" id="n"></p><button class="ui-btn" type="button" data-do="close">Cancel</button><button class="ui-btn ui-btn--primary" type="submit" form="form" id="save"><span>Save changes</span></button>';
   tally();
 }
@@ -135,12 +135,12 @@ function drawBody(o) {
     <div class="ui-fields">
       <div class="ui-field is-half is-keep"><label class="ui-label" for="status">Status</label><span class="ui-select"><select id="status" name="status">${options(STATUSES, o.status)}</select></span></div>
       <div class="ui-field is-half is-keep"><label class="ui-label" for="ship">Delivery</label><span class="ui-select"><select id="ship" name="ship">${options(Object.keys(SHIP), o.ship)}</select></span></div>
-      <div class="ui-field"><label class="ui-label" for="name">Name</label><input class="ui-input" id="name" name="name" value="${esc(o.name)}"></div>
+      <div class="ui-field"><label class="ui-label" for="name">Name</label><input class="ui-input" id="name" name="name" value="${esc(o.name)}"><p class="ui-error" id="n-err" hidden><i data-ui-icon="alert sm"></i><span>Enter a name</span></p></div>
       <div class="ui-field c-email"><label class="ui-label" for="email">Email</label><input class="ui-input" id="email" name="email" type="email" value="${esc(o.email)}"><p class="ui-error" id="e-err" hidden><i data-ui-icon="alert sm"></i><span>Enter a full email address</span></p></div>
       <div class="ui-field c-phone"><label class="ui-label" for="phone">Phone</label><input class="ui-input" id="phone" name="phone" type="tel" value="${o.phone}"></div>
       <div class="ui-field"><label class="ui-label" for="address">Address</label><input class="ui-input" id="address" name="address" value="${esc(o.address)}"></div>
     </div>
-    <section><h3 class="ui-heading">Items</h3><div>${o.items.map((i) => { const p = PRODUCTS[i.k]; return `<div class="kind"><span class="ui-two ui-two--wrap"><span>${esc(p.name)}</span><small>${money(p.price)}</small></span>${stepper(`q-${i.k}`, esc(p.name), i.n, `name="q-${i.k}"`)}</div>`; }).join('')}</div><dl class="sums" id="sums" style="margin-top:var(--sp-3)"></dl></section>
+    <section><h3 class="ui-heading">Items</h3><div>${o.items.map((i) => { const p = PRODUCTS[i.k]; return `<div class="kind"><span class="ui-two ui-two--wrap"><span>${esc(p.name)}</span><small>${money(p.price)}</small></span>${stepper(`q-${i.k}`, esc(p.name), i.n, `name="q-${i.k}"`)}</div>`; }).join('')}</div><p class="ui-error" id="i-err" hidden><i data-ui-icon="alert sm"></i><span>Keep at least one item in the order</span></p><dl class="sums" id="sums" style="margin-top:var(--sp-3)"></dl></section>
     <div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" name="note" rows="3">${esc(o.note)}</textarea></div>
   </form>`;
   sums(); was = JSON.stringify(read());
@@ -183,24 +183,30 @@ function apply(o, v) {
   o.items = o.items.filter((i) => i.n > 0); rows.innerHTML = orderRows(ORDERS, 'dialog');
 }
 let saving = false;
+/* Checked on Save. A message goes away as soon as its field is right again. */
+const CHECKS = [['#n-err', '#name'], ['#e-err', '#email'], ['#i-err', '[id^="q-"]']];
+const wrong = (v) => [!v.name.trim(), !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim()), byId(now).items.every((i) => !(+v[`q-${i.k}`] > 0))];
+const clearRight = () => { const v = read(); if (!v) return; const bad = wrong(v); CHECKS.forEach(([err, el], i) => { if (!bad[i] && !$(err).hidden) { $(err).hidden = true; $(el, body).removeAttribute('aria-invalid'); $(el, body).removeAttribute('aria-describedby'); } }); };
+let field = null; body.addEventListener('focusin', (ev) => { field = ev.target; });
+const resume = () => { drawFoot(); (field?.isConnected ? field : $('#d-name')).focus(); }; // Keep editing goes back to where the typing stopped
 body.addEventListener('submit', (ev) => {
   ev.preventDefault(); if (saving) return;
-  const e = byId(now), v = read(), bad = !/^\S+@\S+\.\S+$/.test(v.email);
-  $('#e-err').hidden = !bad; $('#email').setAttribute('aria-invalid', bad); $('#email').setAttribute('aria-describedby', 'e-err');
-  if (bad) { drawFoot(); $('#email').focus(); return; }
+  const e = byId(now), v = read(), bad = wrong(v);
+  CHECKS.forEach(([err, el], i) => { $(err).hidden = !bad[i]; if (bad[i]) { $(el, body).setAttribute('aria-invalid', 'true'); $(el, body).setAttribute('aria-describedby', err.slice(1)); } });
+  if (bad.some(Boolean)) { drawFoot(); $(CHECKS[bad.indexOf(true)][1], body).focus(); return; }
   const n = changes(), before = structuredClone(e); saving = true; $('#save').setAttribute('aria-busy', 'true');
   setTimeout(() => {
     saving = false; const id = now; apply(e, v); was = ''; drawer.close('saved'); rowButton(id)?.focus({ preventScroll: true });
     ui.toast(`Order #${e.id} saved`, { action: 'Undo', onAction() { Object.assign(e, before); rows.innerHTML = orderRows(ORDERS, 'dialog'); ui.toast('Changes undone'); rowButton(id)?.focus({ preventScroll: true }); } });
   }, 450);
 });
-body.addEventListener('input', () => { if (asking) drawFoot(); if (!$('#e-err').hidden && /^\S+@\S+\.\S+$/.test($('#email').value)) { $('#e-err').hidden = true; $('#email').removeAttribute('aria-invalid'); } sums(); tally(); });
-body.addEventListener('change', () => { if ($('#sums')) sums(); tally(); }); body.addEventListener('ui:change', tally); body.addEventListener('focusout', () => setTimeout(tally));
+body.addEventListener('input', () => { if (asking) drawFoot(); clearRight(); sums(); tally(); });
+body.addEventListener('change', () => { if ($('#sums')) sums(); tally(); }); body.addEventListener('ui:change', () => { clearRight(); tally(); }); body.addEventListener('focusout', () => setTimeout(tally));
 drawer.addEventListener('click', (ev) => {
   const what = ev.target.closest('[data-do]')?.dataset.do;
   if (what === 'close') wantClose();
   if (what === 'discard') { was = ''; drawer.close(''); }
-  if (what === 'stay') { drawFoot(); $('#d-name').focus(); }
+  if (what === 'stay') resume();
   if (what === 'retry') { broken = false; load(byId(now)); $('#d-name').focus(); }
 });
 $('#shut').onclick = wantClose;
@@ -211,7 +217,7 @@ drawer.addEventListener('click', (ev) => { if (downOut && out(ev) && ev.detail <
 const floating = () => $('[popover]:popover-open:not(.ui-toasts)');
 document.addEventListener('keydown', (ev) => {
   if (!drawer.open) return;
-  if (ev.key === 'Escape' && !floating()) { ev.preventDefault(); ev.stopPropagation(); if (asking) { drawFoot(); $('#d-name').focus(); } else wantClose(); }
+  if (ev.key === 'Escape' && !floating()) { ev.preventDefault(); ev.stopPropagation(); if (asking) resume(); else wantClose(); }
   if (ui.isKey(ev, 'mod+enter') && $('#form')) { ev.preventDefault(); if (changes()) $('#form').requestSubmit(); }
 }, true);
 drawer.addEventListener('cancel', (ev) => { if (ev.target !== drawer) return; ev.preventDefault(); if (!floating()) wantClose(); });

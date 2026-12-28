@@ -43,7 +43,7 @@
       <span class="ui-select is-wide" id="edgeBox"><select id="edge" aria-label="Where it ends"></select></span>
     </div>
     <p class="means" id="means" role="status"></p>
-    <div class="lock"><label class="ui-choice"><input class="ui-check" type="checkbox" id="lock"><span id="lockText"></span></label></div>
+    <div class="lock"><label class="ui-choice"><input class="ui-check" type="checkbox" id="lock"><span>Keep these dates, do not move</span></label></div>
     <div class="moves" id="moves"></div>
     <div class="more"><p>Other rules</p><div id="ex"></div></div>
   </div>
@@ -101,7 +101,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function draw() {
     parts(); const good = Number.isInteger(rule.n) && rule.n >= 1 && rule.n <= MOST[rule.unit]; n.toggleAttribute('aria-invalid', false);
-    $('#lockText').textContent = `Keep these dates${fixed ? '' : ', do not move'}`;
     $('#ex').innerHTML = OTHERS.map((r, i) => `<button type="button" class="ex" data-i="${i}" aria-pressed="${!fixed && same(r, rule)}"><b>${words(r)}</b><small>${text(dates(r, today))}</small></button>`).join('');
     means.classList.toggle('is-bad', !good); $('#moves').classList.toggle('is-stale', !good); lock.disabled = !good; if (!good) { n.setAttribute('aria-invalid', true); means.innerHTML = `${icon('alert', 'sm')}<span>Enter a whole number from 1 to ${MOST[rule.unit]}.</span>`; return; }
     const now = fixed ?? dates(rule, today), count = rule.dir === 'next' ? '' : `, ${many(total(now.a ?? FIRST, now.b).n, 'booking')}`;
@@ -117,7 +116,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   const change = (k, v) => { rule = { ...rule, [k]: v }; draw(); };
   dir.onchange = () => change('dir', dir.value); unit.onchange = () => change('unit', unit.value); edge.onchange = () => change('edge', edge.value);
-  n.addEventListener('focus', () => n.select()); n.addEventListener('input', () => change('n', /^\d+$/.test(n.value.trim()) ? +n.value : NaN));
+  n.addEventListener('focus', () => n.select()); /* An empty box is somebody about to type, not a mistake yet: it waits until they leave. */
+  const typed = () => change('n', /^\d+$/.test(n.value.trim()) ? +n.value : NaN); n.addEventListener('input', () => n.value.trim() && typed()); n.addEventListener('blur', () => { if (!n.value.trim()) typed(); });
   n.addEventListener('keydown', (e) => { const k = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (!k) return; e.preventDefault(); const v = Math.min(MOST[rule.unit], Math.max(1, (rule.n || 0) + k)); n.value = v; change('n', v); });
   lock.onchange = () => { fixed = lock.checked ? dates(rule, today) : null; draw(); lock.focus(); };
   $('#ex').addEventListener('click', (e) => { const b = e.target.closest('.ex'); if (!b) return; fixed = null; rule = { ...OTHERS[b.dataset.i] }; draw(); $(`.ex[data-i="${b.dataset.i}"]`).focus(); });

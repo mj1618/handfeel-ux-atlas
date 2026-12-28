@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer context panel beside a conversation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .who { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-4); align-items: center; }
+  .who__id { min-width: 0; display: grid; gap: 2px; } .who__id p { color: var(--text-muted); overflow-wrap: anywhere; }
+  .who__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (max-width: 860px) {
+    .ui-page > .ui-crumbs, .ui-page > nav:has(> .ui-crumbs) { display: none; }
+    h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-4); }
+    .who { grid-template-columns: auto minmax(0, 1fr); align-items: start; } .who__do { grid-column: 1 / -1; } .who__do > .ui-btn:not(.ui-btn--icon) { flex: 1; }
+  }
+  .how .ui-link, a.ui-link[style], .pair__more .ui-link, .side dd .ui-link { padding: 3px 0; margin: -1px 0; display: inline-block; }
+  html, body { height: 100%; } body { overflow: hidden; }
+  .work { display: grid; grid-template-columns: minmax(0, 1fr) 348px; height: 100dvh; } .work.is-shut { grid-template-columns: minmax(0, 1fr) 48px; }
+  .talk { display: flex; flex-direction: column; min-width: 0; min-height: 0; } .mails { flex: 1; } #fold { background: none; } #fold:hover { background: var(--wash-2); } .talk__head { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-6); border-bottom: 1px solid var(--line); }
+  .talk__head h1 { font-size: var(--fs-16); line-height: 22px; } .talk__head > div { flex: 1; min-width: 0; } .talk__head p { color: var(--text-muted); font-size: var(--fs-13); }
+  .mails { overflow: auto; padding: var(--sp-5) var(--sp-6); display: grid; gap: var(--sp-6); align-content: start; } .mail { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 2px var(--sp-3); max-width: 720px; } .mail > .ui-avatar { grid-row: 1 / 3; } .mail b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .mail time { color: var(--text-muted); font-size: var(--fs-13); } .mail div { grid-column: 2 / -1; display: grid; gap: var(--sp-2); }
+  .reply { margin: 0 var(--sp-6) var(--sp-5); border: 1px solid var(--line-field); border-radius: var(--r-lg); } .reply:has(textarea:focus) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .reply textarea { display: block; width: 100%; min-height: 84px; max-height: 220px; field-sizing: content; padding: 12px 14px; border: 0; outline: 0; resize: none; background: none; color: inherit; font: inherit; line-height: 20px; } .reply textarea::placeholder { color: var(--text-muted); opacity: 1; } .reply > div { display: flex; justify-content: flex-end; padding: 0 8px 8px; }
+  .panel { border-left: 1px solid var(--line); overflow: auto; min-width: 0; background: var(--surface); } .panel__in { padding: var(--sp-4) var(--sp-5) var(--sp-8); display: grid; gap: var(--sp-5); }
+  .panel__bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 0 var(--sp-3) 0 var(--sp-5); background: var(--surface); } .is-shut .panel__bar { padding: 0; justify-content: center; } .is-shut :is(.panel__in, .panel__bar h2) { display: none; }
+  .known { display: grid; gap: var(--sp-2); } .known .ui-two > :first-child { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); white-space: normal; } .known .ui-two > small { white-space: normal; } .how { display: flex; flex-wrap: wrap; gap: 0 6px; color: var(--text-muted); font-size: var(--fs-13); }
+  .part > h3 { margin-bottom: 2px; } .thing { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-2); align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .thing:last-child { border: 0; } .thing p { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .thing b { font-weight: var(--fw-medium); } .thing .is-late { color: var(--bad); }
+  .thing > div { min-width: 0; } .say { display: flex; align-items: flex-start; gap: 6px; padding: 8px 10px; border-radius: var(--r-md); background: var(--wash-1); } .say .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+  .cand { display: grid; gap: 8px; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .cand p { color: var(--text-muted); font-size: var(--fs-13); } .cand .ui-btn { justify-self: start; }
+  .strip { display: none; } details.part summary { cursor: pointer; font-weight: var(--fw-strong); padding: 6px 0; } details.part { border-top: 1px solid var(--line); padding-top: 8px; }
+  @media (max-width: 860px) {
+    .work, .work.is-shut { grid-template-columns: minmax(0, 1fr); } .panel { display: none; } .talk__head { padding-inline: var(--sp-4); } .mails { padding: var(--sp-4); } .reply { margin: 0 var(--sp-4) var(--sp-4); }
+    .strip { display: flex; align-items: center; gap: var(--sp-3); width: 100%; padding: 10px var(--sp-4); border: 0; border-bottom: 1px solid var(--line); background: var(--wash-1); color: inherit; text-align: left; min-height: 56px; } .strip .ui-two { flex: 1; } .strip small { white-space: normal; } #sheet .panel__in { padding-inline: 0; padding-top: 0; }
+  }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="work" id="work">
+  <section class="talk" aria-label="Conversation">
+    <header class="talk__head"><div><h1 class="ui-truncate" id="subject"></h1><p class="ui-truncate" id="from"></p></div><button class="ui-btn ui-btn--sm" id="close">Close case</button></header>
+    <button class="strip" id="strip" aria-haspopup="dialog"></button>
+    <div class="mails" id="mails"></div>
+    <form class="reply" id="reply"><textarea id="text" aria-label="Your reply" placeholder="Write a reply"></textarea><div><button class="ui-btn ui-btn--primary">Send reply</button></div></form>
+  </section>
+  <aside class="panel" aria-label="Customer"><div class="panel__bar"><h2>Customer</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="fold" aria-expanded="true" aria-label="Hide the customer panel" data-ui-key="]"><i data-ui-icon="chevrons-right"></i></button></div><div class="panel__in" data-panel></div></aside>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Customer"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Customer</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="panel__in" data-panel></div></div></dialog>
+<div class="ui-menu ui-menu--sheet" id="other" popover aria-label="Choose another customer"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Name, email or phone" aria-label="Find a customer"></label><div role="menu" aria-label="Customers" id="other-list"></div><p class="ui-menu__none" hidden>No customer matches that</p></div>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same customer in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const P = {
+    marta: ['Marta Achterberg', 'MA', 4, 'Practice manager', 'Fitzroy', 'marta@lindqvistdental.example', '0491 570 156'],
+    henrik: ['Henrik Lindqvist', 'HL', 2, 'Owner', 'Head office', 'henrik@lindqvistdental.example', '0491 570 157'],
+    sunita: ['Sunita Rao', 'SR', 3, 'Finance manager', 'Head office', 'accounts@lindqvistdental.example', '(03) 5550 0142'],
+    jonah: ['Jonah Whitcombe', 'JW', 5, 'Facilities coordinator', 'Head office', 'jonah@lindqvistdental.example', '0491 570 158'],
+    tobias: ['Tobias Okonkwo', 'TO', 6, 'Practice manager', 'Brunswick', 'tobias@lindqvistdental.example', '0491 570 159'],
+    leila: ['Leila Haddad', 'LH', 1, 'Practice manager', 'Geelong', 'leila@lindqvistdental.example', '0491 570 110']
+  };
+  const name = (k) => P[k][0], first = (k) => name(k).split(' ')[0];
+  const face = (k, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${P[k][2]}" aria-hidden="true">${P[k][1]}</span>`;
+  const copy = (text) => navigator.clipboard?.writeText(text).catch(() => {});
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+
+  /* ---- this option ---- */
+  const MARTA = { k: 'marta', how: 'Known by her email address', line: 'Fitzroy clinic, Lindqvist Dental Group', say: ['clock', 'Prefers email. Call only before 8:30 am or after 4 pm.'],
+    now: [['Case 812, new armrest', 'With the courier, arrives tomorrow', 'The new armrest is with the courier and should arrive tomorrow, Tuesday 29 December. You can follow it here: track.harbour.example/812'], ['Order 4182, 6 task chairs', '$2,370.00, comes on Tue 5 January', 'Your order 4182 with 6 task chairs comes on Tuesday 5 January.'], ['Invoice INV-2046', '<span class="is-late">$1,284.50, 6 days overdue</span>', 'Here is a copy of invoice INV-2046 for $1,284.50, which was due on 22 December.']],
+    last: [['Malik sent a new armrest', '22 Dec'], ['Marta wrote about the broken chair', '17 Dec'], ['Priya called about a quote for March', '30 Nov']], facts: [['Customer since', 'March 2021'], ['Bought this year', '$12,640.00'], ['Orders', '34'], ['Looked after by', 'Priya Raghunathan']] };
+  const TOBIAS = { k: 'tobias', how: 'Chosen by you', line: 'Brunswick clinic, Lindqvist Dental Group', say: ['truck', 'Deliver to Albion Road, side gate.'], now: [['Order 4175, 8 treatment stools', '$2,834.00, delivered 18 December', 'Your order 4175 with 8 treatment stools was delivered on 18 December.']], last: [['Tobias confirmed the delivery', '18 Dec']], facts: [['Customer since', 'August 2022'], ['Bought this year', '$11,315.00'], ['Orders', '19'], ['Looked after by', 'Priya Raghunathan']] };
+  const other = (k, line, how) => ({ k, how, line, now: [], last: [], facts: [['Looked after by', 'Priya Raghunathan']] });
+  let who, tries, sent, saved;
+  const isMystery = () => ui.state === 'unknown' || ui.state === 'several-found';
+  const start = () => { who = isMystery() ? null : ui.state === 'loading' ? 'wait' : MARTA; sent = []; saved = false; };
+  const sender = () => ui.state === 'unknown' ? 'n.ferreira77@mailbox.example' : ui.state === 'several-found' ? 'reception@lindqvistdental.example' : P.marta[5];
+  const BODY = { unknown: ['Do you deliver to Ballarat?', ['Hello, I am opening a small practice in Ballarat in February and need two desks and four chairs.', 'Do you deliver there, and what does it cost?', 'Nadia']], 'several-found': ['Paper order for this month', ['Hi, can you send the same paper as last time, please? We are down to the last box.', 'Thanks']] };
+  const MAIL = () => BODY[ui.state] ?? ['Armrest for the chair', ['Hi, do you know when the new armrest will be here? I am at the clinic until Wednesday and then away until 11 January.', 'Marta']];
+  function panel() {
+    if (who === 'wait') return `<div class="known" role="status" aria-label="Looking for the customer"><span class="ui-skel" style="width:70%"></span><span class="ui-skel" style="width:90%"></span></div><div class="ui-stack ui-stack--sm"><span class="ui-skel" style="width:50%"></span><span class="ui-skel"></span><span class="ui-skel"></span></div>`;
+    if (!who && ui.state === 'unknown') return `<div class="known"><h3>No customer has this address</h3><p class="ui-muted">${sender()} has not written before.</p></div>
+      <div class="ui-stack ui-stack--sm"><button class="ui-btn ui-btn--block" data-new>${icon('user-plus')}Save as a new customer</button><button class="ui-btn ui-btn--block" data-ui-menu="other">Link to a customer</button></div><section class="part"><h3>From the message</h3><dl class="ui-dl"><dt>Name</dt><dd>Nadia</dd><dt>Place</dt><dd>Ballarat</dd></dl></section>`;
+    if (!who) return `<div class="known"><h3>2 customers use this address</h3><p class="ui-muted">Who wrote? Nothing is filled in until you choose.</p></div>
+      ${[['tobias', 'Brunswick clinic', 'Last bought paper on 3 December', TOBIAS], ['marta', 'Fitzroy clinic', 'Last bought paper on 26 May', MARTA]].map(([k, a, b]) => `<div class="cand"><span class="ui-person">${face(k)}<span class="ui-two"><span>${name(k)}</span><small>${a}</small></span></span><p>${b}</p><button class="ui-btn ui-btn--sm" data-is="${k}">It is ${first(k)}</button></div>`).join('')}
+      <button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="other" style="justify-self:start">Somebody else</button>`;
+    const nm = who.name ?? name(who.k);
+    return `<div class="known"><span class="ui-person">${who.k ? face(who.k, 'lg') : '<span class="ui-avatar ui-avatar--lg ui-avatar--1" aria-hidden="true">N</span>'}<span class="ui-two"><span>${nm}</span><small>${who.line}</small></span></span><p class="how"><span>${who.how}.</span><button class="ui-link" data-ui-menu="other">Not ${nm.split(' ')[0]}?</button></p></div>
+      ${who.say ? `<p class="say">${icon(who.say[0], 'sm')}<span>${who.say[1]}</span></p>` : ''}
+      <section class="part"><h3>Open now</h3>${who.now.map(([t, s], i) => `<div class="thing"><div><b>${t}</b><p>${s}</p></div><button class="ui-btn ui-btn--sm" data-put="${i}" data-ui-tip="Put into the reply" aria-label="Put ${t} into the reply">Insert</button></div>`).join('') || '<p class="ui-muted">Nothing open.</p>'}</section>
+      ${who.last.length ? `<section class="part"><h3>Last contact</h3><dl class="ui-dl">${who.last.map(([t, d]) => `<dt style="color:inherit">${t}</dt><dd class="ui-muted" style="white-space:nowrap">${d}</dd>`).join('')}</dl></section>` : ''}
+      <details class="part"><summary>Account</summary><dl class="ui-dl">${who.facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></details>
+      <a class="ui-link" href="#" style="justify-self:start">Open the full profile</a>`;
+  }
+  const EARLIER = `<article class="mail">${face('marta', 'md')}<b>Marta Achterberg</b><time>17 Dec</time><div><p>One of the chairs came with a broken armrest. Can you send only the part? We need the chair itself.</p></div></article><article class="mail"><span class="ui-avatar ui-avatar--3">MO</span><b>Malik Osei</b><time>22 Dec</time><div><p>Sorry about that. A new left armrest is on its way. It clicks in without tools, and you can throw the old one away.</p></div></article>`;
+  function draw() {
+    const [subject, text] = MAIL();
+    $('#subject').textContent = subject; $('#from').textContent = `From ${sender()}`;
+    $('#mails').innerHTML = `${isMystery() ? '' : EARLIER}<article class="mail">${who?.k ? face(who.k, 'md') : `<span class="ui-avatar">${icon('user', 'sm')}</span>`}<b>${who?.k ? name(who.k) : sender()}</b><time>Today, 1:52 pm</time><div>${text.map((p) => `<p>${p}</p>`).join('')}</div></article>${sent.map((s) => `<article class="mail"><span class="ui-avatar ui-avatar--1">PR</span><b>Priya Raghunathan</b><time>Just now</time><div><p style="white-space:pre-line">${h(s)}</p></div></article>`).join('')}`;
+    $$('[data-panel]').forEach((el) => { el.innerHTML = panel(); });
+    const late = who?.now?.length;
+    $('#strip').innerHTML = `${who?.k ? face(who.k) : icon('user')}<span class="ui-two"><span>${who === 'wait' ? 'Looking for the customer' : who ? (who.name ?? name(who.k)) : ui.state === 'unknown' ? 'Not a customer yet' : '2 customers use this address'}</span><small>${who === 'wait' ? 'One moment' : who ? (late ? `${late} open. ${who.now[0][0]}` : 'Nothing open') : 'Say who this is'}</small></span>${icon('chevron-right', 'sm')}`;
+    $('#other-list').innerHTML = Object.keys(P).map((k) => `<button class="ui-menu__item" data-is="${k}" data-words="${P[k][5]} ${P[k][6]}">${face(k, 'xs')}<span>${name(k)}</span><span class="ui-menu__end">${P[k][4]}</span></button>`).join('');
+  }
+  function choose(k) { const was = who; who = k === 'marta' ? { ...MARTA, how: 'Chosen by you' } : k === 'tobias' ? TOBIAS : other(k, `${P[k][4]}, Lindqvist Dental Group`, 'Chosen by you'); draw(); ui.say(`Customer is ${name(k)}`);
+    toast(`This message now belongs to ${name(k)}`, { action: 'Undo', onAction() { who = was; draw(); } }); }
+  document.addEventListener('click', (e) => {
+    const is = e.target.closest('[data-is]'), put = e.target.closest('[data-put]');
+    if (is) { choose(is.dataset.is); setTimeout(() => (($('#sheet').open ? $('#sheet') : $('.panel')).querySelector('.how .ui-link'))?.focus({ preventScroll: true }), 40); }
+    if (put) { const t = $('#text'), s = who.now[put.dataset.put][2]; if ($('#sheet').open) ui.close('sheet'); setTimeout(() => { t.focus(); const gap = t.value && t.selectionStart > 0 && !/\s$/.test(t.value.slice(0, t.selectionStart)) ? '\n\n' : ''; if (!document.execCommand('insertText', false, gap + s)) t.setRangeText(gap + s, t.selectionStart, t.selectionEnd, 'end'); ui.say('Put into the reply'); }, 30); }
+    if (e.target.closest('[data-new]')) { who = { name: 'Nadia', how: 'Saved just now', line: 'New customer, Ballarat', now: [], last: [], facts: [['Looked after by', 'Priya Raghunathan']] }; draw(); (($('#sheet').open ? $('#sheet') : $('.panel')).querySelector('.how .ui-link'))?.focus({ preventScroll: true }); toast('Nadia saved as a customer', { action: 'Undo', onAction() { who = null; draw(); } }); }
+    if (e.target.closest('#strip')) ui.open('sheet', $('#strip'));
+    if (e.target.closest('#fold')) { const shut = $('#work').classList.toggle('is-shut'), b = $('#fold'); b.setAttribute('aria-expanded', !shut); b.setAttribute('aria-label', `${shut ? 'Show' : 'Hide'} the customer panel`); b.innerHTML = icon(shut ? 'user' : 'chevrons-right'); }
+    if (e.target.closest('#close')) toast('Case closed', { action: 'Undo', onAction() {} });
+  });
+  $('#reply').addEventListener('submit', (e) => { e.preventDefault(); const t = $('#text'); if (!t.value.trim()) { t.focus(); return; } sent.push(t.value.trim()); t.value = ''; draw(); $('#mails').scrollTo(0, 1e6); toast('Reply sent'); });
+  document.addEventListener('ui:state', () => { start(); draw(); });
+  start(); draw();
+}
+</script>
+</body>
+</html>

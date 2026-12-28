@@ -4,12 +4,12 @@
 Pick a measure, a split and limits at the side. One large chart answers.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Marketers and analysts who bring their own questions
 - Avoid when: People only want to know if things are normal today
 - Gains: Goes as deep as the data: any measure, any split, four limits; Lines of the parts lie in one chart, so the one that breaks away is seen; "Only this" goes one level deeper in one press; A link opens the same view for somebody else
-- Costs: Useless until you know what to ask. Start with a filled-in example; Easy to end up with 12 visits in a limit. It has to say so; Two people can build two different answers
+- Costs: Useless until you know what to ask. Start with a filled-in example; Easy to end up with 12 visits in a limit. It has to say so; Two people can build two different answers; On a phone every new measure takes three presses: open the sheet, choose, close it
 - Seen in: Google Analytics, Amplitude
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/metric-explorer.html (add `?state=one-line`, `?state=many-parts`, `?state=too-few`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/metric-explorer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/metric-explorer-phone.jpg)
@@ -34,7 +34,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Period and comparison sit at the top right and count for everything on the page. Periods: Today, Last 7 days, Last 28 days, Last 12 weeks. Full days only: 28 days end yesterday
 - The comparison is the same length of time directly before, so weekdays line up, or the same weekdays last year (364 days back). Today is compared with the same weekday last week up to the same minute
 - A change is written as a percentage of the earlier value plus the earlier value itself. Only a fall of 10% or more, on at least 300 earlier visits, is red
-- At most five lines and "Everything else" in grey. "Show" lists what is in it
+- At most five lines and "Everything else" in grey. "Show" lists what is in it, without lines of their own
+- A part keeps its colour when the measure or the period changes, so Phone does not turn into Computer
 - Parts are ranked by the measure, rates by visits
 - One point per day. Weekly at 12 weeks, and as the start value for a rate or average split into more than three parts, because thin parts jump from day to day. The same when a limit leaves fewer than 100 visits a day
 - A new split or limit brings all lines back
@@ -84,3 +85,12 @@ Only the result is shown. A bar at the bottom names the choice, "Change: Visits 
 - [Metric tree](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-tree.md): One figure splits into its causes, column by column, the largest first.
 - [Report menu with standard reports](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/report-menu.md): A list of named reports at the side. Each one has the same chart and table.
 - [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
+
+## Tested by agents, not by people
+
+- Feel: The clearest picture of what broke: one line falls off and two do not. You have to know what to ask.
+- Reached 10 of 10 goals, 2 presses on average, ease 5.3 of 7
+- Easy: "Only this" set the limit and moved the split on in one press; Three lines in one chart made the cause obvious; No Run button, every choice answers at once
+- Hard: The second goal was tried from the state without a split, because the opening example already shows the answer; The newsletter is folded into "Everything else (3)" and needs a press on Show and some scrolling; On the phone a new measure takes three presses
+- Still open: Parts opened from "Everything else" have no line in the chart
+- Verdict: ship

@@ -84,5 +84,6 @@ One column. The conditions stand two by two, 44 px high, without the number keys
 
 ## Also consider
 
+- [Receive purchase order](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/what-arrived.md) in Stock and receiving: The order is the checklist: press All here, and type only what is missing or damaged.
 - [Scan-to-pack station](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
 - [Item-by-item refund](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/item-by-item-refund.md): Set how many of each item come back, and the refund adds itself up beside them.

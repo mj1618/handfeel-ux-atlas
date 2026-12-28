@@ -3,7 +3,7 @@
 
 See all orders, customers or invoices, narrow them down, and open or change the right ones.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 92 of 100, which is how likely a normal product needs this. Also called: index page, list view, resource index, table page, records page, admin list, browse page, collection page, object list, overview list.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -14,49 +14,49 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people go through record after record: checking, approving, answering: **Table with side preview** (`table-with-side-preview`). The next record is one arrow key away and the place in the list is never lost.
 - If records have stages and dates, and office, packers and planner all use the page: **Table, board and calendar switcher** (`table-board-and-calendar-switcher`). One filter serves three shapes. Build it only if somebody will really live in the board or the calendar.
 - If the first question is "how much", as with invoices, stock or rent: **List with summary figures on top** (`list-with-summary-figures-on-top`). The sum answers it, and pressing the sum shows the rows it is made of.
-- If the page is a day's work, and each state has one usual next step: **Sections by status** (`sections-by-status`). It reads like a to-do list and moves a record on with one press.
+- If the page is a day's work, and each state has one usual next step: **Sections by status** (`sections-by-status`). It reads like a to-do list and moves a record on with one press. The other lists need two, or a menu.
 
 ## Compare
 
-| Option | See only late ones | Check eight in a row | Change one status | Compare across the list | On a phone | Work to build |
-|---|---|---|---|---|---|---|
-| Table with saved view tabs | 1 press, count on the tab | Open one, then page arrows | 2 presses, or many at once | Sort any column | Tabs scroll, sheet lists all | High: views, sharing, counts |
-| Simple list with search and filters | Filter: 2 presses | Open one, then page arrows | 2 presses in the row | Four fixed orders | Nearly the same page | Low |
-| Table with side preview | Filter: 2 presses | 1 press, then 7 arrow keys | 1 press in the pane | Four columns while open | No pane, opens a page | Medium: pane and page |
-| Table, board and calendar switcher | Filter: 2 presses | Open, back, open the next | Drag it, or 2 presses | Only in the table | One column or day at once | Highest: three layouts |
-| List with summary figures on top | 1 press on the sum | Open one, then page arrows | 2 presses, or many at once | Sort, with totals at the foot | Figures scroll, rows start lower | Medium: sums must be right |
-| Sections by status | First in each section | Read down the page | 1 press in the row | Sorts inside a section only | Jump line, one button per row | Medium: rows move between sections |
+| Option | See only late ones | Check eight in a row | Change one status | Compare across the list | Know the sum of money | On a phone | Work to build |
+|---|---|---|---|---|---|---|---|
+| Table with saved view tabs | 1 press, count on the tab | Open one, then page arrows | 2 presses, or many at once | Sort any column | Add up the Total column | Tabs scroll, sheet lists all | High: views, sharing, counts |
+| Simple list with search and filters | 3 presses through Filter | Open one, then page arrows | 2 presses in the row | Four fixed orders | Add up by hand | Nearly the same page | Low |
+| Table with side preview | 3 presses through Filter | 1 press, then 7 arrow keys | 1 press in the pane | Four columns while open | Add up the Total column | No pane, opens a page | Medium: pane and page |
+| Table, board and calendar switcher | 3 presses through Filter | Open one, then page arrows | Drag it, or 2 presses | Only in the table | Add up by hand | One column or day at once | Highest: three layouts |
+| List with summary figures on top | 1 press on the sum | Open one, then page arrows | 2 presses, or many at once | Sort, with totals at the foot | On the page, no press | Figures scroll, rows start lower | Medium: sums must be right |
+| Sections by status | Counted per section, or Filter | Open one, then page arrows | 1 press in the row | Sorts inside a section only | Add up inside a section | Jump line, one button per row | Medium: rows move between sections |
 
 ## Options
 
 ### 1. Table with saved view tabs (`table-with-saved-view-tabs`)
 
-Tabs over the table hold the filters people use every day, each with its count. Best for: Teams that ask the same three to eight questions of a long list every day. Avoid when: The list is short, or people come once a month: tabs nobody made are only noise.
+Tabs over the table hold the filters people use every day, each with its count. Best for: Teams that ask the same three to eight questions of a long list every day. Avoid when: The list is short, or people come once a month: tabs nobody made are only noise. In the test: Calm and quick for known questions. Views, chips and Save view take a moment to understand.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-saved-view-tabs.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/table-with-saved-view-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/table-with-saved-view-tabs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/table-with-saved-view-tabs.html)
 
 ### 2. Simple list with search and filters (`simple-list-with-search-and-filters`)
 
-A search box, one Filter button and plain rows. Nothing to set up. Best for: Small products, lists under a few hundred, and people who come rarely. Avoid when: A team sets the same filter every morning, or has to compare figures down a column.
+A search box, one Filter button and plain rows. Nothing to set up. Best for: Small products, lists under a few hundred, and people who come rarely. Avoid when: A team sets the same filter every morning, or has to compare figures down a column. In the test: The easiest to read, and the same page on a phone. Slow once a question comes back.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/simple-list-with-search-and-filters.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/simple-list-with-search-and-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/simple-list-with-search-and-filters-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/simple-list-with-search-and-filters.html)
 
 ### 3. Table with side preview (`table-with-side-preview`)
 
-Click a row to see the record beside the table; arrow keys go to the next one. Best for: Checking many records one after another, on a wide screen. Avoid when: The record needs the full width, or most of the work happens on phones.
+Click a row to see the record beside the table; arrow keys go to the next one. Best for: Checking many records one after another, on a wide screen. Avoid when: The record needs the full width, or most of the work happens on phones. In the test: The best for reading many records: the answer appears and the list does not move.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-side-preview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/table-with-side-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/table-with-side-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/table-with-side-preview.html)
 
 ### 4. Table, board and calendar switcher (`table-board-and-calendar-switcher`)
 
-Show the same filtered records as a table, a board or a calendar. Best for: Records with a state and a date that several roles plan with. Avoid when: The records have no real stages and no date, or everybody would use the table anyway.
+Show the same filtered records as a table, a board or a calendar. Best for: Records with a state and a date that several roles plan with. Avoid when: The records have no real stages and no date, or everybody would use the table anyway. In the test: The board gives the best overview of the work. On a phone much of that is lost.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-board-and-calendar-switcher.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/table-board-and-calendar-switcher.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/table-board-and-calendar-switcher-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/table-board-and-calendar-switcher.html)
 
 ### 5. List with summary figures on top (`list-with-summary-figures-on-top`)
 
-Totals over the list. Click one to see the rows behind it. Best for: Lists of money or stock where the total is the reason to look. Avoid when: Nobody would add the records up: a count beside the title is enough.
+Totals over the list. Click one to see the rows behind it. Best for: Lists of money or stock where the total is the reason to look. Avoid when: Nobody would add the records up: a count beside the title is enough. In the test: The only page that answered the money question at once. The rest is an ordinary table.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/list-with-summary-figures-on-top.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/list-with-summary-figures-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/list-with-summary-figures-on-top-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/list-with-summary-figures-on-top.html)
 
 ### 6. Sections by status (`sections-by-status`)
 
-Rows grouped under their status, each with a button for the next step. Best for: Working through a day: four to six clear states, each with one usual next step. Avoid when: People compare or sort across all records, or one state holds almost everything.
+Rows grouped under their status, each with a button for the next step. Best for: Working through a day: four to six clear states, each with one usual next step. Avoid when: People compare or sort across all records, or one state holds almost everything. In the test: Feels like a to-do list. Each row says what to press next.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/sections-by-status.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/sections-by-status.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/sections-by-status-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/sections-by-status.html)
 
 ## Pitfalls
@@ -71,6 +71,33 @@ Rows grouped under their status, each with a button for the next step. Best for:
 - Every column for everybody. Seven is a lot: name, who, state, date, person, money, number.
 - A colour for every state. Then nothing stands out, and the late ones least of all.
 - All six layouts on one page. Choose one, add at most a second: tabs and preview go together, tabs and figures want the same place.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A team that asks the same questions every day: **Table with saved view tabs**. Late orders and their number took one press, and three orders were changed together with one Undo.
+- Best for A first version, a short list or mostly phones: **Simple list with search and filters**. Every goal was reached with nothing to learn, and the phone page is nearly the same page.
+- Best for Checking one record after another: **Table with side preview**. The answer appeared beside the list with one press and the list did not move. Only on a wide screen.
+- Best for Planning work by stage and by day: **Table, board and calendar switcher**. Three drags recorded what had left, and late work is counted in each column. On a phone it was the slowest.
+- Best for Questions about money: **List with summary figures on top**. The only one that gave the sum without any press. In the others nine numbers had to be added by hand.
+- Best for Working through the day, one step after another: **Sections by status**. One press moved an order on, with Undo in its place. The others needed two presses, a drag or ticks.
+
+Goals:
+1. Which jobs have we let slip, and how many are there?
+2. The baker is on the phone: why have they not got their racks, and when will they?
+3. The van has just left with the jobs for Pelican, North Quay and Halcyon. Record that.
+4. How much money is stuck because parts have not come in?
+5. Hard: Rosa is off sick. Find only what she has to get out in the next few days, and hand the first one to Dele.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Table with saved view tabs | 5/5 | 4 | 5/5 | 5.4 | 5/5 | 4.4 | 4/5 | 5.2 | 1 |
+| Simple list with search and filters | 5/5 | 4.4 | 5/5 | 5 | 5/5 | 4.4 | 5/5 | 5 | 0 |
+| Table with side preview | 5/5 | 4.4 | 5/5 | 5.4 | 5/5 | 4.4 | 5/5 | 5 | 0 |
+| Table, board and calendar switcher | 5/5 | 3 | 5/5 | 5.2 | 5/5 | 4.4 | 5/5 | 4 | 0 |
+| List with summary figures on top | 5/5 | 3.2 | 5/5 | 6.2 | 5/5 | 3.2 | 5/5 | 6 | 0 |
+| Sections by status | 5/5 | 3.2 | 5/5 | 5.2 | 5/5 | 3.4 | 5/5 | 5.2 | 0 |
 
 ## Often used with it
 

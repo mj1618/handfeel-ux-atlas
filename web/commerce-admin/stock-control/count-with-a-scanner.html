@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barcode stocktake</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pic { flex: none; display: block; width: 40px; height: 40px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 62%, var(--surface)); fill: var(--tone); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .pic--red { --tone: color-mix(in oklab, var(--bad) 45%, var(--surface)); } .pic--blue { --tone: color-mix(in oklab, var(--info) 45%, var(--surface)); } .pic--sun { --tone: color-mix(in oklab, var(--warn) 45%, var(--surface)); } .pic--leaf { --tone: color-mix(in oklab, var(--good) 40%, var(--surface)); } .pic--wood { --tone: color-mix(in oklab, var(--warn) 24%, var(--surface)); } .pic--plain { --tone: var(--surface); }
+  body { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); }
+  .top { display: flex; align-items: center; gap: 24px; padding: 12px 24px; background: var(--surface); border-bottom: 1px solid var(--line); } .top h1 { margin: 0; font-size: var(--fs-16); font-weight: var(--fw-strong); white-space: nowrap; } .top h1 span { font-weight: var(--fw-regular); color: var(--text-muted); } .top .ui-btn:last-child { margin-left: auto; }
+  .aisles { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; } .aisles button { display: grid; gap: 0; text-align: left; padding: 4px 12px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; cursor: pointer; white-space: nowrap; line-height: 18px; } .aisles small { color: var(--text-muted); font-size: var(--fs-12); } .aisles button:hover { background: var(--wash-1); } .aisles [aria-current] { background: var(--wash-accent); border-color: var(--accent); }
+  .work { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 28px 24px; display: grid; grid-template: "scan list" auto "tray list" 1fr / minmax(0, 1fr) 400px; gap: 24px 32px; align-items: start; } .scan { grid-area: scan; display: grid; gap: 16px; min-width: 0; } .side { grid-area: list; min-width: 0; } .tray { grid-area: tray; }
+  .now { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); padding: 24px; display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; min-height: 236px; } .now .pic { width: 120px; height: 120px; padding: 12px; stroke-width: 1.1; }
+  .now h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-regular); } .now h2 b { display: block; font-size: 28px; line-height: 34px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .now p { margin: 4px 0 0; color: var(--text-muted); }
+  .big { text-align: right; } .big output { display: block; font-size: 72px; line-height: 76px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.03em; } .big.is-hit output { animation: hop .28s var(--ease-out); } @keyframes hop { from { transform: scale(1.14); } } .big span { color: var(--text-muted); font-size: var(--fs-13); }
+  .now .fix { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 8px; }
+  .now.is-bad { background: color-mix(in oklab, var(--bad) 8%, var(--surface)); border-color: var(--bad); grid-template-columns: minmax(0, 1fr); align-content: center; } .now.is-idle { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; align-content: center; } .now.is-idle > .ui-icon { width: 48px; height: 48px; color: var(--text-muted); }
+  .note { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .note .ui-input { flex: 1 1 220px; width: auto; }
+  .side header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; } .side h2 { margin: 0; font-size: var(--fs-16); font-weight: var(--fw-strong); } .cnt { list-style: none; margin: 0 0 20px; padding: 0; border-top: 1px solid var(--line-press); } .cnt button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 4px; min-height: 52px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .cnt button:hover { background: var(--wash-1); } .cnt .pic { width: 32px; height: 32px; padding: 3px; } .cnt b { margin-left: auto; font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .cnt [aria-current] { background: var(--wash-accent); } .cnt .none { padding: 16px 4px; color: var(--text-muted); }
+  .tray { font-size: var(--fs-13); color: var(--text-muted); } .tray p { margin: 0 0 8px; } .tray div { display: flex; flex-wrap: wrap; gap: 6px; } .tray .ui-btn { font-weight: var(--fw-regular); }
+  .check { flex: 1; width: 100%; max-width: 900px; margin: 0 auto; padding: 32px 24px 110px; } .check > h2 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .check > p { margin: 4px 0 24px; color: var(--text-muted); }
+  .diff { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .diff > li { display: grid; grid-template-columns: minmax(0, 1fr) 84px 84px 100px 236px; gap: 4px 16px; align-items: center; padding: 14px 4px; border-bottom: 1px solid var(--line); } .diff .prod { display: flex; gap: 12px; align-items: center; min-width: 0; } .diff .n { text-align: right; font-variant-numeric: tabular-nums; } .diff .n small, .diff .d small { display: block; color: var(--text-muted); font-size: var(--fs-12); } .diff .d { text-align: right; font-weight: var(--fw-strong); font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .diff .d small { font-weight: var(--fw-regular); } .diff .a { display: flex; gap: 8px; justify-content: flex-end; align-items: center; } .diff .tip { grid-column: 1 / -1; margin: 0 0 0 52px; color: var(--text-muted); font-size: var(--fs-13); } .diff.is-two > li { grid-template-columns: minmax(0, 1fr) auto; }
+  .foot { position: fixed; inset: auto 0 0; background: var(--surface); border-top: 1px solid var(--line-press); } .foot div { max-width: 900px; margin: 0 auto; padding: 12px 24px; display: flex; gap: 8px; align-items: center; } .foot span { flex: 1; min-width: 0; color: var(--text-muted); }
+  @media (max-width: 860px) {
+    .top { flex-wrap: wrap; gap: 8px 12px; padding: 10px 16px; } .top h1 { flex: 1; } .top nav { order: 3; flex-basis: 100%; min-width: 0; } .work { grid-template: "scan" auto "tray" auto "list" auto / minmax(0, 1fr); padding: 16px 16px 96px; gap: 20px; } .fin { position: fixed; inset: auto 0 0; z-index: 2; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line-press); } .tray div { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 2px 16px; scrollbar-width: none; } .tray .ui-btn { flex: none; } .diff .a { order: 2; }
+    .now { grid-template-columns: 72px minmax(0, 1fr) auto; padding: 16px; gap: 8px 14px; min-height: 188px; } .now .pic { width: 72px; height: 72px; padding: 8px; } .now h2 b { font-size: 20px; line-height: 26px; } .big output { font-size: 52px; line-height: 56px; } .now .fix .ui-btn { flex: 1 1 auto; }
+    .diff > li { grid-template-columns: repeat(3, auto) 1fr; } .diff .prod, .diff .a { grid-column: 1 / -1; } .diff .a { justify-content: stretch; margin-top: 6px; } .diff .a .ui-btn { flex: 1; } .diff .n, .diff .d { text-align: left; } .diff .tip { margin-left: 0; } .diff.is-two > li { grid-template-columns: minmax(0, 1fr); } .check { padding: 20px 16px 150px; } .foot div { flex-wrap: wrap; padding: 12px 16px; } .foot span { flex-basis: 100%; } .foot .ui-btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="ui-banner" id="off" hidden><p></p></div>
+<header class="top"><h1>Stocktake <span>Warehouse</span></h1><nav aria-label="Aisles"><ul class="aisles" id="aisles"></ul></nav><button class="ui-btn" id="pause">Pause</button></header>
+<main id="main"><div class="work" id="work">
+  <section class="scan" aria-label="Scan"><div class="ui-field"><label class="ui-label" for="code" id="codel">Scan every item, or scan one and type how many</label><div class="ui-control ui-control--xl"><i data-ui-icon="barcode"></i><input class="ui-input" id="code" autocomplete="off" spellcheck="false" inputmode="numeric" placeholder="Ready to scan"></div></div><div class="now" id="now" role="status"></div></section>
+  <div class="tray"><p>No scanner in this demo: press a product to scan it.</p><div id="tray"></div></div>
+  <section class="side" aria-label="Counted so far"><header><h2>Counted in aisle 2</h2><span class="ui-muted ui-num" id="total"></span></header><ul class="cnt" id="cnt"></ul><div class="fin" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="finish">Finish aisle 2</button></div></section>
+</div><section class="check" id="check" hidden></section></main>
+<div class="foot" id="foot" data-ui-foot hidden><div></div></div>
+<script>
+  // Pinecone Outdoor Toys: a warehouse and two shops, on Monday 28 December 2026. The same products in every option.
+  const PLACES = [['wh', 'Warehouse'], ['city', 'City shop'], ['harb', 'Harbour shop']], placeName = Object.fromEntries(PLACES);
+  const SUPPLIERS = { lark: { name: 'Larkfield Toys', days: 6, min: 300, mail: 'orders@larkfield.example' }, bright: { name: 'Brightwater Sports', days: 10, min: 1200, mail: 'trade@brightwater.example' }, oak: { name: 'Oakhand Woodcraft', days: 21, min: 500, mail: 'hello@oakhand.example' } };
+  // code: name, version, barcode, shelf, drawing, tone, cost, units in a box, supplier, sold in a week, low from, then [in stock, promised, set aside, on the way] per place
+  const P = Object.fromEntries([
+    ['SKP', 'Skipping rope', '2.4 m', '9350021004017', '2A', 'rope', 'red', 4.2, 12, 'lark', 14, 24, [10, 2, 0, 0], [6, 0, 0, 0], [4, 0, 0, 0]],
+    ['RSW', 'Rope swing', 'Natural', '9350021004024', '2B', 'swing', 'wood', 21, 4, 'oak', 3, 8, [20, 6, 0, 0], [0, 0, 0, 0], [3, 0, 0, 0]],
+    ['KTB', 'Box kite', 'Red', '9350021004031', '2C', 'boxkite', 'red', 14, 10, 'lark', 6, 12, [9, 3, 0, 40], [4, 0, 0, 0], [2, 0, 1, 0]],
+    ['KTD', 'Delta kite', 'Rainbow', '9350021004048', '2C', 'kite', 'blue', 11, 10, 'lark', 4, 8, [16, 1, 0, 20], [5, 0, 0, 0], [3, 0, 0, 0]],
+    ['FRB', 'Foam frisbee', 'Orange', '9350021004055', '3A', 'frisbee', 'sun', 3.1, 24, 'bright', 9, 24, [64, 4, 0, 0], [18, 0, 0, 0], [11, 0, 0, 0]],
+    ['FTB', 'Football', 'Size 5', '9350021004062', '3A', 'ball', 'plain', 13.5, 10, 'bright', 7, 14, [8, 2, 1, 0], [3, 0, 0, 0], [2, 1, 0, 0]],
+    ['BAD', 'Badminton set', '4 players', '9350021004079', '3B', 'racket', 'leaf', 19, 6, 'bright', 2, 4, [9, 0, 0, 0], [2, 0, 0, 0], [1, 0, 0, 0]],
+    ['SKT', 'Garden skittles', 'Set of 9', '9350021004086', '1A', 'skittles', 'wood', 17, 6, 'oak', 3, 6, [12, 1, 0, 0], [14, 3, 0, 0], [2, 0, 0, 0]],
+    ['BUB', 'Bubble refill', '1 litre', '9350021004093', '2D', 'bottle', 'blue', 2.6, 12, 'lark', 11, 24, [31, 0, 0, 24], [9, 0, 0, 0], [0, 0, 0, 0]],
+    ['CHK', 'Pavement chalk', '20 sticks', '9350021004109', '2D', 'chalk', 'sun', 2.2, 24, 'lark', 8, 24, [26, 3, 0, 48], [0, 0, 0, 0], [5, 0, 0, 0]],
+    ['SCR', 'Scooter', 'Red', '9350021004116', '4A', 'scooter', 'red', 58, 2, 'bright', 2, 4, [7, 1, 0, 0], [1, 0, 0, 0], [1, 0, 0, 0]],
+    ['SCB', 'Scooter', 'Blue', '9350021004123', '4A', 'scooter', 'blue', 58, 2, 'bright', 2, 4, [11, 0, 0, 0], [2, 0, 0, 0], [0, 0, 0, 0]],
+    ['HPS', 'Hula hoop', '70 cm', '9350021004130', '1B', 'hoop', 'sun', 3.8, 20, 'lark', 5, 15, [22, 0, 0, 0], [8, 1, 0, 0], [6, 0, 0, 0]],
+    ['HPL', 'Hula hoop', '90 cm', '9350021004147', '1B', 'hoop', 'blue', 4.4, 20, 'lark', 4, 12, [19, 2, 0, 20], [7, 0, 0, 0], [4, 0, 0, 0]],
+    ['BKT', 'Bucket and spade', 'Yellow', '9350021004154', '2A', 'bucket', 'sun', 3.4, 12, 'lark', 13, 24, [14, 6, 0, 0], [0, 0, 0, 0], [3, 0, 0, 0]],
+    ['GLV', 'Gardening gloves', 'Ages 4 to 6', '9350021004161', '2D', 'glove', 'leaf', 3, 12, 'lark', 2, 6, [18, 0, 0, 12], [4, 0, 0, 0], [4, 0, 0, 0]],
+    ['WTR', 'Water blaster', '800 ml', '9350021004178', '3B', 'blaster', 'leaf', 7.2, 12, 'bright', 10, 12, [15, 3, 0, 24], [-2, 0, 0, 0], [6, 0, 0, 0]],
+    ['CRK', 'Cricket set', 'Junior', '9350021004185', '3B', 'bat', 'wood', 23, 4, 'bright', 3, 6, [10, 1, 1, 0], [3, 0, 0, 0], [4, 0, 0, 0]],
+    ['TNT', 'Play tent', 'Forest', '9350021004192', '4B', 'tent', 'leaf', 41, 2, 'oak', 1, 2, [0, 0, 0, 0], [1, 0, 0, 0], [0, 0, 0, 0]],
+    ['BEM', 'Balance beam and stepping stones', 'Set for nurseries and schools', '9350021004208', '4B', 'beam', 'wood', 128, 1, 'oak', .5, 1, [2, 2, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+    ['TRM', 'Trampoline', '3 m', '9350021004215', '4C', 'tramp', 'blue', 170, 1, 'bright', .5, 1, [4, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+  ].map(([id, name, ver, code, shelf, art, tone, cost, pack, sup, week, low, wh, city, harb]) => [id, { id, name, ver, code, shelf, art, tone, cost, pack, sup, week, low, at: { wh, city, harb } }]));
+  const DRAW = {
+    rope: '<path d="M11 14C4 34 20 42 24 30s14-10 14 2" fill="none" stroke-width="2.4"/><rect x="8" y="5" width="6" height="12" rx="3" transform="rotate(12 11 11)"/><rect x="35" y="30" width="6" height="12" rx="3" transform="rotate(-8 38 36)"/>',
+    swing: '<path d="M15 5l-3 28M33 5l3 28M9 5h30" fill="none"/><rect x="7" y="32" width="34" height="6" rx="2"/>',
+    boxkite: '<path d="M14 6l14 3v11l-14-3zM28 9l8-4v11l-8 4zM14 27l14 3v11l-14-3zM28 30l8-4v11l-8 4z"/><path d="M14 17v10M28 20v10M36 16v10" fill="none"/>',
+    kite: '<path d="M24 6L5 28l19-6 19 6z"/><path d="M24 6v16M24 22c0 8 6 6 5 12s-5 4-4 9" fill="none"/>',
+    frisbee: '<ellipse cx="24" cy="24" rx="19" ry="11"/><ellipse cx="24" cy="22" rx="11" ry="5.5" fill="none"/>',
+    ball: '<circle cx="24" cy="24" r="17"/><path d="M24 16l7 5-3 8h-8l-3-8z" fill="currentColor"/><path d="M24 16V7M31 21l9-3M28 29l5 9M20 29l-5 9M17 21l-9-3" fill="none"/>',
+    racket: '<ellipse cx="18" cy="16" rx="10" ry="11"/><path d="M12 9l12 14M9 16h18M18 5v22M24 25l13 17" fill="none"/><path d="M35 9l7 5-6 6z"/>',
+    skittles: '<path d="M14 8a4 4 0 0 1 4 4c0 4 4 9 4 18 0 6-1 10-2 10H8c-1 0-2-4-2-10 0-9 4-14 4-18a4 4 0 0 1 4-4zM11 17h6"/><circle cx="34" cy="32" r="8"/>',
+    bottle: '<path d="M18 6h8v7h-8zM15 13h14a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4z"/><path d="M11 23h22M11 33h22" fill="none"/><circle cx="39" cy="10" r="3"/>',
+    chalk: '<path d="M10 20V9h6v11M18 20V6h6v14M26 20V9h6v11M34 20V12h5v8"/><path d="M7 20h34v20H7z"/>',
+    scooter: '<path d="M28 7h9M32 7l5 27M12 34h18l6-8" fill="none" stroke-width="2.4"/><circle cx="11" cy="37" r="4.5"/><circle cx="38" cy="37" r="4.5"/>',
+    hoop: '<path fill-rule="evenodd" d="M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36zm0 5a13 13 0 1 1 0 26 13 13 0 0 1 0-26z"/>',
+    bucket: '<path d="M8 19h22l-3 21H11z"/><path d="M8 19a11 11 0 0 1 22 0M39 6v20" fill="none"/><path d="M35 26h8v9a4 4 0 0 1-8 0z"/>',
+    glove: '<path d="M14 42V29l-6-8c-2-3 2-6 4-3l4 4V9a3 3 0 0 1 6 0v9-11a3 3 0 0 1 6 0v11-8a3 3 0 0 1 6 0v18c0 6-3 8-3 14z"/><path d="M14 36h17" fill="none"/>',
+    blaster: '<path d="M4 18h9v-3h22v3h5v8H28l-2 13h-9l2-13H13v-2H4z"/><rect x="17" y="7" width="15" height="8" rx="3"/>',
+    bat: '<path d="M31 5l5 3-6 10-5-3zM24 14l8 5-13 22c-2 3-10-2-8-5z"/><circle cx="37" cy="36" r="5"/>',
+    tent: '<path d="M24 7L5 39h38z"/><path d="M24 17l-7 22h14z" fill="currentColor"/>',
+    beam: '<path d="M4 20h40v5H4zM8 25h5v8H8zM35 25h5v8h-5z"/><ellipse cx="14" cy="39" rx="7" ry="3"/><ellipse cx="33" cy="39" rx="7" ry="3"/>',
+    tramp: '<ellipse cx="24" cy="20" rx="20" ry="8"/><path d="M4 20v4c0 4 9 8 20 8s20-4 20-8v-4M10 29v11M38 29v11M24 32v9" fill="none"/>' };
+  const esc = ui.escape, by = (id) => document.getElementById(id), TODAY = ui.date.today();
+  const pic = (id) => `<svg class="pic pic--${P[id].tone}" viewBox="0 0 48 48" aria-hidden="true">${DRAW[P[id].art]}</svg>`;
+  const full = (id) => `${P[id].name}, ${P[id].ver}`;
+  const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${Math.abs(n) === 1 ? one : many}`;
+  const num = (n) => String(n).replace('-', '−'), plus = (n) => n > 0 ? `+${n}` : num(n);
+  const dayOf = (n, long) => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : (([d]) => `${ui.date.DAYS[d.getDay()].slice(0, long ? 9 : 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, long ? 9 : 3)}`)([ui.date.addDays(TODAY, n)]);
+  // One count at one place: for sale = in stock - promised - set aside
+  const forSale = ([hand, promised, aside]) => hand - promised - aside;
+  const HERE = Object.keys(P).filter((id) => P[id].shelf[0] === '2'), WANT = Object.fromEntries(HERE.map((id) => [id, P[id].at.wh[0]]));
+  const AISLES = [[1, 'Malik, finished'], [2, 'You'], [3, 'Imogen, counting'], [4, 'Nobody yet']];
+  let C, last, order, unknown, mode, again, ok, twice, msg, hop;
+  const sum = () => Object.values(C).reduce((a, b) => a + b, 0), diffs = () => Object.keys(C).filter((id) => C[id] !== (WANT[id] ?? 0) || twice.has(id)).sort((a, b) => Math.abs((C[b] - (WANT[b] ?? 0)) * P[b].cost) - Math.abs((C[a] - (WANT[a] ?? 0)) * P[a].cost));
+  const focus = () => { if (mode === 'count') by('code').focus({ preventScroll: true }); };
+  function draw() {
+    const counting = mode === 'count'; by('work').hidden = !counting; by('work').style.display = counting ? '' : 'none'; by('check').hidden = counting; by('foot').hidden = counting || mode === 'finished';
+    by('aisles').innerHTML = AISLES.map(([n, w]) => `<li><button data-aisle="${n}" ${n === 2 ? 'aria-current="true"' : ''}>Aisle ${n}<small>${n === 2 && mode === 'finished' ? 'You, finished' : w}</small></button></li>`).join('');
+    if (!counting) { ({ missing: drawMissing, differs: drawDiffs, finished: drawFinished })[mode](); ui.enhance(by('check')); return; }
+    by('codel').textContent = again ? `Count ${full(again)} again, from the first one` : 'Scan every item, or scan one and type how many';
+    const p = last && P[last], n = by('now');
+    if (msg) { n.className = 'now is-bad'; n.innerHTML = msg.kind === 'aisle' ? `<div><h2><b>${full(msg.id)}</b></h2><p>This belongs on shelf ${P[msg.id].shelf}. Put it back there, or count it here if it stays.</p><div class="note"><button class="ui-btn" data-counthere="${msg.id}">Count it here</button><button class="ui-btn" data-skip>I will put it back</button></div></div>` : `<div><h2><b>No product has this code</b></h2><p class="ui-mono">${esc(msg.code)}</p><form class="note" id="nf"><input class="ui-input" id="what" aria-label="What is it?" placeholder="What is it? Such as: red yo-yo, 3 of them"><button class="ui-btn">Note it down</button><button class="ui-btn ui-btn--ghost" type="button" data-skip>Skip</button></form></div>`; }
+    else if (!p) { n.className = 'now is-idle'; n.innerHTML = `${ui.icon('barcode')}<div><h2><b>Start at shelf 2A</b></h2><p>Any order is fine. You see what differs at the end.</p></div>`; }
+    else { n.className = 'now'; n.innerHTML = `${pic(last)}<div><h2>${p.name}<b>${p.ver}</b></h2><p>Shelf ${p.shelf}</p></div><div class="big ${hop ? 'is-hit' : ''}"><output>${C[last]}</output><span>counted</span></div><div class="fix"><button class="ui-btn ui-btn--lg" data-add="-1" ${C[last] ? '' : 'disabled'}>${ui.icon('minus', 'sm')}One less</button><button class="ui-btn ui-btn--lg" data-add="1">${ui.icon('plus', 'sm')}One more</button>${p.pack > 1 ? `<button class="ui-btn ui-btn--lg" data-add="${p.pack}">${ui.icon('box', 'sm')}Full box of ${p.pack}</button>` : ''}</div>`; }
+    hop = false; by('total').textContent = some(sum(), 'item');
+    by('cnt').innerHTML = (order.map((id) => `<li><button data-pick="${id}" ${id === last && !msg ? 'aria-current="true"' : ''}>${pic(id)}<span class="ui-two"><span>${P[id].name}</span><small>${P[id].ver}</small></span><b>${C[id]}</b></button></li>`).join('') || '<li class="none">Nothing yet.</li>') + unknown.map((u) => `<li><button data-unknown>${ui.icon('help')}<span class="ui-two"><span>${esc(u.what)}</span><small>Unknown code ${esc(u.code)}</small></span></button></li>`).join('');
+    by('finish').textContent = again ? 'Done counting it' : 'Finish aisle 2'; by('finish').disabled = !again && !order.length;
+    by('tray').innerHTML = (again ? [again] : HERE).map((id) => `<button class="ui-btn ui-btn--sm" data-scan="${P[id].code}">${full(id)}</button>`).join('') + (again ? '' : `<button class="ui-btn ui-btn--sm" data-scan="${P.SCR.code}">From another aisle</button><button class="ui-btn ui-btn--sm" data-scan="4006381333931">Unknown code</button>`);
+  }
+  const item = (id) => `<span class="prod">${pic(id)}<span class="ui-two ui-two--wrap"><span>${P[id].name}</span><small>${P[id].ver}, shelf ${P[id].shelf}</small></span></span>`;
+  function drawMissing() {
+    const m = HERE.filter((id) => !(id in C));
+    by('check').innerHTML = `<h2 tabindex="-1" id="ct">${some(m.length, 'product')} not scanned in aisle 2</h2><p>They should be on these shelves. Look once more, or say there are none.</p><ul class="diff is-two">${m.map((id) => `<li>${item(id)}<span class="a"><button class="ui-btn" data-find="${id}">Found some, count them</button><button class="ui-btn" data-zero="${id}">There are none</button></span></li>`).join('')}</ul>`;
+    by('foot').firstElementChild.innerHTML = '<span></span><button class="ui-btn ui-btn--lg" id="back">Back to counting</button>';
+  }
+  const hint = (id) => { const x = C[id] - (WANT[id] ?? 0), k = P[id].pack; return x && k > 2 && Math.abs(x) === k ? `Exactly one full box of ${k} ${x < 0 ? 'less. Is there a closed box on the top shelf?' : 'more. Was a box counted twice?'}` : id === 'KTD' ? '1 was sold online while you counted. That is already taken off.' : ''; };
+  function drawDiffs() {
+    const d = diffs(), open = d.filter((id) => !ok.has(id)).length, real = d.filter((id) => C[id] !== (WANT[id] ?? 0)).length, same = Object.keys(C).length - real, money = d.reduce((t, id) => t + (C[id] - (WANT[id] ?? 0)) * P[id].cost, 0);
+    by('check').innerHTML = `<h2 tabindex="-1" id="ct">${real ? `${some(real, 'product')} ${real === 1 ? 'differs' : 'differ'}` : 'Everything matches'}</h2><p>${same} of ${Object.keys(C).length} are exactly as expected${real ? '. Count these again, or accept your count' : ''}.${unknown.length ? ` ${some(unknown.length, 'unknown code')} noted for Imogen.` : ''}</p>
+      <ul class="diff">${d.map((id) => { const w = WANT[id] ?? 0, x = C[id] - w; return `<li>${item(id)}<span class="n"><small>Expected</small>${w}</span><span class="n"><small>Counted</small>${C[id]}</span><span class="d"><small>${x ? `${x < 0 ? '−' : '+'}${ui.money(Math.abs(x) * P[id].cost)}` : 'Matches'}</small>${x ? plus(x) : '0'}</span><span class="a">${ok.has(id) ? `<span class="ui-muted">${ui.icon('check', 'sm')} ${twice.has(id) ? 'Counted twice' : 'Accepted'}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-unok="${id}">Change</button>` : `<button class="ui-btn" data-again="${id}">Count again</button><button class="ui-btn" data-ok="${id}">Accept ${C[id]}</button>`}</span>${hint(id) && !ok.has(id) && !twice.has(id) ? `<p class="tip">${hint(id)}</p>` : ''}</li>`; }).join('')}</ul>`;
+    by('foot').firstElementChild.innerHTML = `<span>${open ? `${open} still to decide` : `Stock value changes by ${money < 0 ? '−' : '+'}${ui.money(Math.abs(money))}`}</span><button class="ui-btn ui-btn--lg" id="back">Back to counting</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="save" ${open ? 'disabled' : ''}>Update stock</button>`;
+  }
+  function drawFinished() { const d = diffs().filter((id) => C[id] !== (WANT[id] ?? 0)); by('check').innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h3>Aisle 2 is done</h3><p>${sum()} items counted, ${some(d.length, 'count')} corrected. Aisle 3 is being counted by Imogen, and nobody has aisle 4 yet.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary ui-btn--lg" data-aisle="4">Count aisle 4</button><button class="ui-btn ui-btn--lg" id="report">See the corrections</button></div></div>`; }
+  function count(id, n, set) { C[id] = Math.max(0, set ? n : (C[id] ?? 0) + n); order = [id, ...order.filter((x) => x !== id)]; last = id; msg = null; hop = true; draw(); ui.say(`${full(id)}, ${C[id]}`); }
+  function scan(text) {
+    const q = text.trim(); if (!q) return;
+    if (/^\d{1,4}$/.test(q)) { if (last && !msg) count(last, Number(q), true); else ui.toast('Scan a product first, then type how many', { kind: 'warn' }); return; }
+    const id = Object.keys(P).find((x) => P[x].code === q);
+    if (!id) { msg = { kind: 'unknown', code: q }; draw(); ui.say('No product has this code'); } else if (again && id !== again) ui.toast(`That is ${full(id)}. You are counting ${full(again)}`, { kind: 'bad' }); else if (!HERE.includes(id) && !(id in C)) { msg = { kind: 'aisle', id }; draw(); ui.say('Wrong shelf'); } else count(id, 1);
+  }
+  const go = (m) => { mode = m; msg = null; draw(); scrollTo(0, 0); if (m === 'count') focus(); else by('ct')?.focus({ preventScroll: true }); };
+  const toCheck = () => go(HERE.some((id) => !(id in C)) ? 'missing' : 'differs');
+  by('code').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const v = by('code').value; by('code').value = ''; scan(v); } if (e.key === 'Escape') by('code').value = ''; });
+  document.addEventListener('submit', (e) => { e.preventDefault(); const w = by('what').value.trim(); if (!w) { by('what').focus(); return; } unknown.push({ code: msg.code, what: w }); msg = null; draw(); focus(); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) { if (!e.target.closest('input, label') && !String(getSelection())) focus(); return; } const d = b.dataset;
+    if (d.scan) { scan(d.scan); if (!msg) focus(); else by('what')?.focus(); } else if (d.add) { count(last, Number(d.add)); focus(); } else if (d.pick) { last = d.pick; msg = null; draw(); focus(); }
+    else if ('skip' in d) { msg = null; draw(); focus(); } else if (d.counthere) { count(d.counthere, 1); focus(); } else if ('unknown' in d) ui.toast('Imogen gets this note with the finished count');
+    else if (b.id === 'finish') { if (again) { twice.add(again); const id = again; again = null; if (C[id] === before || C[id] === WANT[id]) { ok.add(id); } go('differs'); } else toCheck(); }
+    else if (d.find) { last = d.find; C[last] = 0; order = [last, ...order]; go('count'); } else if (d.zero) { C[d.zero] = 0; order.push(d.zero); toCheck(); }
+    else if (d.again) { again = d.again; before = C[again]; ok.delete(again); C[again] = 0; last = again; go('count'); } else if (d.ok) { ok.add(d.ok); draw(); (by('check').querySelector('[data-ok]') ?? by('save')).focus({ preventScroll: true }); } else if (d.unok) { ok.delete(d.unok); draw(); by('check').querySelector(`[data-ok="${d.unok}"]`).focus({ preventScroll: true }); }
+    else if (b.id === 'back') { go('count'); } else if (b.id === 'save') { go('finished'); ui.toast('Warehouse stock is up to date'); } else if (b.id === 'report') ui.toast('The list of corrections opens here');
+    else if (b.id === 'pause') ui.toast(`${some(sum(), 'item')} saved. Carry on from any device`); else if (d.aisle && d.aisle !== '2') { const [n, w] = AISLES[d.aisle - 1]; ui.toast(n === 4 ? 'Aisle 4 is yours now' : n === 3 ? 'Imogen is counting aisle 3. Ask her before you join' : 'Aisle 1 is finished. 2 corrections'); }
+  });
+  let before = null;
+  function begin() {
+    const s = ui.state; C = {}; order = []; last = null; unknown = []; again = null; ok = new Set(); twice = new Set(); msg = null; mode = 'count';
+    const put = (o) => { Object.assign(C, o); order = Object.keys(C).reverse(); last = order[0]; };
+    if (!['ready', 'differs', 'finished', 'not-scanned'].includes(s)) put({ SKP: 10, BKT: 11, RSW: 20, KTB: 9, KTD: 11 });
+    if (['differs', 'finished', 'not-scanned'].includes(s)) { put({ SKP: 10, BKT: 11, RSW: 20, KTB: 9, KTD: 17, BUB: 19, CHK: 26 }); if (s !== 'not-scanned') { C.GLV = 18; order.unshift('GLV'); } mode = s === 'not-scanned' ? 'missing' : s; if (s === 'finished') ok = new Set(['BKT', 'KTD', 'BUB']); }
+    if (s === 'unknown-code') msg = { kind: 'unknown', code: '4006381333931' };
+    by('off').hidden = s !== 'offline'; by('off').firstElementChild.textContent = `No signal. Your ${sum()} scans are kept on this device and sent when it is back.`; draw(); focus();
+  }
+  begin(); document.addEventListener('ui:state', begin);
+</script>
+</body>
+</html>

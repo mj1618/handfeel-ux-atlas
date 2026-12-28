@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relationship map of a customer's people</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .who { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-4); align-items: center; }
+  .who__id { min-width: 0; display: grid; gap: 2px; } .who__id p { color: var(--text-muted); overflow-wrap: anywhere; }
+  .who__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (max-width: 860px) {
+    .ui-page > .ui-crumbs, .ui-page > nav:has(> .ui-crumbs) { display: none; }
+    h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-4); }
+    .who { grid-template-columns: auto minmax(0, 1fr); align-items: start; } .who__do { grid-column: 1 / -1; } .who__do > .ui-btn:not(.ui-btn--icon) { flex: 1; }
+  }
+  .how .ui-link, a.ui-link[style], .pair__more .ui-link, .side dd .ui-link { padding: 3px 0; margin: -1px 0; display: inline-block; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .bar > :last-child { margin-left: auto; }
+  .main { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: var(--sp-6); align-items: start; }
+  .left { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); min-width: 0; } .canvas { overflow: auto; padding: 12px 12px 12px 4px; margin: -8px -4px 0; } .map { position: relative; margin-inline: auto; } .map svg { position: absolute; inset: 0; pointer-events: none; } .map path { fill: none; stroke: var(--line-press); stroke-width: 1.5; }
+  .node { position: absolute; box-sizing: border-box; width: var(--w); min-height: 92px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; align-content: start; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; line-height: 18px; text-align: left; cursor: pointer; touch-action: pan-x pan-y; overflow-wrap: anywhere; } .node:hover { background: var(--wash-1); background-color: color-mix(in oklab, var(--text) 4%, var(--surface)); }
+  .node b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: var(--fw-strong); } .node > small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; } .node.is-gap > small { white-space: normal; } .node small { font-size: var(--fs-13); color: var(--text-muted); } .node[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .node.is-over { border-color: var(--accent); background: var(--wash-accent); } .node.is-drag { z-index: 3; box-shadow: var(--shadow); cursor: grabbing; } .node.is-gone, .node.is-gap { border-style: dashed; border-color: var(--line-field); } .node.is-gone b { color: var(--text-muted); text-decoration: line-through; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; } .node .is-cold { color: var(--warn); } .node.is-out { border-color: var(--line); } .node.is-out b { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .num { display: inline-grid; place-items: center; width: 20px; height: 20px; flex: none; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-size: var(--fs-12); font-weight: var(--fw-strong); } .node .num { position: absolute; right: -8px; top: -8px; }
+  .path { display: flex; flex-wrap: wrap; gap: 8px var(--sp-2); align-items: center; } .path li { display: flex; align-items: center; gap: 6px; } .path li > .ui-icon { color: var(--text-muted); }
+  .tree ul { padding-left: 22px; border-left: 1px solid var(--line); margin-left: 15px; } .tree .line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: center; width: 100%; min-height: 56px; padding: 6px 10px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; } .tree .line:hover { background: var(--wash-1); } .tree .line[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .tree .line .tags { justify-content: flex-end; margin: 0; } .tree .ui-two > small { white-space: normal; }
+  .card { display: grid; gap: var(--sp-4); padding-left: var(--sp-6); border-left: 1px solid var(--line); } .card .ui-two > :first-child { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); white-space: normal; } .card .ui-two > small { white-space: normal; } .card fieldset { margin: 0; }
+  #sheet .card { padding: 0; border: 0; } .hint { color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 1099px) { .main { grid-template-columns: minmax(0, 1fr); } .main > .card, #view, .hint { display: none; } }
+  @media (max-width: 480px) { .tree ul { padding-left: 8px; margin-left: 12px; } .tree .line { grid-template-columns: auto minmax(0, 1fr); padding-inline: 6px; } .tree .line .tags { grid-column: 2; justify-content: flex-start; } .bar > :last-child { margin: 0; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span>Harbour Office</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#">Inbox</a><a class="ui-tab" href="#">Orders</a><a class="ui-tab" href="#" aria-current="page">Customers</a><a class="ui-tab" href="#">Invoices</a><a class="ui-tab" href="#">Products</a></nav>
+  <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Search" data-demo><i data-ui-icon="search"></i></button><span class="ui-avatar ui-avatar--sm ui-avatar--1" title="Priya Raghunathan">PR</span></div>
+</header>
+<div class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#" aria-label="Back to lindqvist dental group"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Lindqvist Dental Group</span></div>
+<main class="ui-page ui-page--wide">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#">Companies</a></li><li><a href="#">Lindqvist Dental Group</a></li><li aria-current="page">People</li></ol></nav>
+  <header class="who" style="grid-template-columns:minmax(0,1fr) auto"><div class="who__id"><h1>Who decides at Lindqvist Dental Group</h1><p>Who answers to whom, and what each person does when we sell them something.</p></div><div class="who__do"><button class="ui-btn" id="add">Add person</button></div></header>
+  <div id="alert" hidden></div>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="Show" id="mode"><button aria-pressed="true" data-value="people">Everybody</button><button aria-pressed="false" data-value="path">Path of an order</button></span><span id="amount-slot" hidden><span class="ui-segment" role="group" aria-label="Order value" id="amount"><button aria-pressed="false" data-value="low">Up to $2,000</button><button aria-pressed="true" data-value="high">Over $2,000</button></span></span><span class="ui-segment" role="group" aria-label="View" id="view"><button aria-pressed="true" data-value="map">Map</button><button aria-pressed="false" data-value="list">List</button></span></div>
+  <div class="main"><div class="left"><ol class="path" id="path" hidden aria-label="Path of an order"></ol><div id="stage"></div><div class="ui-row ui-row--wrap" id="gaps" hidden></div><p class="hint" id="hint"></p></div><aside class="card" id="card" aria-label="Chosen person"></aside></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Person"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Person</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="card" id="card2"></div></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="new" aria-labelledby="new-t"><button class="ui-sheet__grip" type="button"></button><form method="dialog" id="new-f"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="new-t">Add a person</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="n1">Name</label><input class="ui-input" id="n1" required autofocus></div><div class="ui-field"><label class="ui-label" for="n2">Job <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="n2"></div><div class="ui-field"><label class="ui-label" for="n3">Answers to</label><span class="ui-select"><select id="n3"></select></span></div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add person</button></div></form></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same customer in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const P = {
+    marta: ['Marta Achterberg', 'MA', 4, 'Practice manager', 'Fitzroy', 'marta@lindqvistdental.example', '0491 570 156'],
+    henrik: ['Henrik Lindqvist', 'HL', 2, 'Owner', 'Head office', 'henrik@lindqvistdental.example', '0491 570 157'],
+    sunita: ['Sunita Rao', 'SR', 3, 'Finance manager', 'Head office', 'accounts@lindqvistdental.example', '(03) 5550 0142'],
+    jonah: ['Jonah Whitcombe', 'JW', 5, 'Facilities coordinator', 'Head office', 'jonah@lindqvistdental.example', '0491 570 158'],
+    tobias: ['Tobias Okonkwo', 'TO', 6, 'Practice manager', 'Brunswick', 'tobias@lindqvistdental.example', '0491 570 159'],
+    leila: ['Leila Haddad', 'LH', 1, 'Practice manager', 'Geelong', 'leila@lindqvistdental.example', '0491 570 110']
+  };
+  const name = (k) => P[k][0], first = (k) => name(k).split(' ')[0];
+  const face = (k, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${P[k][2]}" aria-hidden="true">${P[k][1]}</span>`;
+  const copy = (text) => navigator.clipboard?.writeText(text).catch(() => {});
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+
+  /* ---- this option ---- */
+  const ROLES = { approves: 'Approves', checks: 'Checks', orders: 'Orders', pays: 'Pays', receives: 'Receives' };
+  const person = (id, n, job, up, roles, last, more = {}) => ({ id, n, job, up, roles, last, ...more });
+  const FULL = () => [person('henrik', 'Henrik Lindqvist', 'Owner', null, ['approves'], '30 Nov'), person('marta', 'Marta Achterberg', 'Manager, Fitzroy', 'henrik', ['orders'], 'Today'), person('tobias', 'Tobias Okonkwo', 'Manager, Brunswick', 'henrik', ['orders'], '18 Dec'), person('leila', 'Leila Haddad', 'Manager, Geelong', 'henrik', ['orders'], '26 Oct'), person('jonah', 'Jonah Whitcombe', 'Facilities', 'henrik', ['checks'], '15 Dec'), person('sunita', 'Sunita Rao', 'Finance manager', 'henrik', ['pays'], '9 Dec'),
+    person('elspeth', 'Elspeth Moray', 'Receptionist', 'marta', ['receives'], '4 Dec'), person('nadia', 'Nadia Ferrante', 'Dental nurse', 'tobias', [], '19 Nov'), person('ines', 'Ines Duarte', 'Accounts assistant', 'sunita', [], null)];
+  let all, sel, mode, view, amount, from, justDragged = false;
+  const get = (id) => all.find((p) => p.id === id), kids = (id) => all.filter((p) => p.up === id), withRole = (r) => all.find((p) => p.roles.includes(r) && !p.gone);
+  const start = () => { all = FULL(); sel = 'henrik'; mode = 'people'; view = ui.state === 'list' ? 'list' : 'map'; amount = 'high'; from = 'marta';
+    if (ui.state === 'path-of-an-order') mode = 'path'; if (ui.state === 'someone-left') { Object.assign(get('jonah'), { gone: true, last: 'Left 23 Dec' }); sel = 'jonah'; }
+    if (ui.state === 'one-person') { all = [person('marta', 'Marta Achterberg', 'Manager, Fitzroy', null, ['orders'], 'Today')]; sel = 'marta'; }
+    for (const [id, v] of [['mode', mode], ['view', view], ['amount', amount]]) $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+  const steps = () => (amount === 'high' ? [['orders', get(from)], ['checks', withRole('checks')], ['approves', withRole('approves')], ['pays', withRole('pays')]] : [['orders', get(from)], ['pays', withRole('pays')]]);
+  const below = (id, x) => { for (let p = get(x); p; p = get(p.up)) if (p.id === id) return true; return false; };
+  const avatar = (p, s) => P[p.id] ? face(p.id, s) : `<span class="ui-avatar ui-avatar--${s} ui-avatar--${(p.n.length % 6) + 1}" aria-hidden="true">${h(p.n.split(' ').map((w) => w[0]).join('').slice(0, 2))}</span>`;
+  const tags = (p) => p.roles.map((r) => `<span class="ui-badge ${r === 'approves' ? 'ui-badge--accent' : ''}">${ROLES[r]}</span>`).join('');
+  const talk = (p) => p.gone ? p.last : p.last ? `Spoke ${p.last === 'Today' ? 'today' : p.last}` : 'Never spoken';
+  const num = (p) => { const i = mode === 'path' ? steps().findIndex((s) => s[1]?.id === p.id) : -1; return i < 0 ? '' : `<span class="num" aria-label="Step ${i + 1}">${i + 1}</span>`; };
+  let W = 160; const GX = 16, HGT = 112, GY = 40;
+  function map() {
+    const cols = (p) => { const k = kids(p.id); return k.length ? k.reduce((s, c) => s + cols(c), 0) : 1; }, n = all.length === 1 ? 2 : all.filter((p) => !p.up).reduce((s, p) => s + cols(p), 0);
+    W = Math.max(132, Math.min(160, Math.floor(($('#stage').clientWidth - 16 - (n - 1) * GX) / n)));
+    let x = 0, deep = 0; const at = {};
+    const place = (p, d) => { deep = Math.max(deep, d); const k = kids(p.id); if (!k.length) at[p.id] = [x++ * (W + GX), d]; else { k.forEach((c) => place(c, d + 1)); at[p.id] = [(at[k[0].id][0] + at[k.at(-1).id][0]) / 2, d]; } };
+    const lone = all.length === 1; let gaps = '';
+    if (lone) { at.marta = [0, 1]; x = 2; deep = 1; gaps = [['approves', 'Who approves?', (W + GX) / 2, 0], ['pays', 'Who pays?', W + GX, 1]].map(([r, t, l, d]) => `<button class="node is-gap" data-gap="${r}" style="left:${l}px;top:${d * (HGT + GY)}px"><b>${t}</b><small>Not known yet. Add a name.</small></button>`).join(''); } else all.filter((p) => !p.up).forEach((p) => place(p, 0));
+    const w = x * (W + GX) - GX, hh = (deep + 1) * (HGT + GY) - GY;
+    const line = (a, b) => { const ax = a[0] + W / 2, ay = a[1] * (HGT + GY) + HGT - 8, bx = b[0] + W / 2, by = b[1] * (HGT + GY), my = by - 18; return `<path d="M${ax} ${ay}V${my}H${bx}V${by}"/>`; };
+    const lines = lone ? line([(W + GX) / 2, 0], [0, 1]) + line([(W + GX) / 2, 0], [W + GX, 1]) : all.filter((p) => p.up).map((p) => line(at[p.up], at[p.id])).join('');
+    const was = $('.canvas')?.scrollLeft;
+    $('#stage').innerHTML = `<div class="canvas"><div class="map" style="--w:${W}px;width:${w}px;height:${hh}px"><svg width="${w}" height="${hh}" aria-hidden="true">${lines}</svg>${all.map((p) => `<button class="node ${p.gone ? 'is-gone' : ''} ${mode === 'path' && !num(p) ? 'is-out' : ''}" data-id="${p.id}" aria-pressed="${p.id === sel}" aria-label="${h(`${p.n}, ${p.job}. ${p.roles.length ? `${p.roles.map((r) => ROLES[r]).join(', ')}. ` : ''}${talk(p)}${p.up ? `. Answers to ${get(p.up).n}` : ''}`)}" style="left:${at[p.id][0]}px;top:${at[p.id][1] * (HGT + GY)}px;height:${HGT - 8}px">${num(p)}<b>${h(p.n)}</b><small>${h(p.job)}</small>${p.roles.length ? `<span class="tags">${tags(p)}</span>` : `<small class="${p.last ? '' : 'is-cold'}">${talk(p)}</small>`}</button>`).join('')}${gaps}</div></div>`;
+    const c = $('.canvas'), l = at[sel]?.[0] ?? 0; c.scrollLeft = was ?? 0; if (l < c.scrollLeft || l + W + 16 > c.scrollLeft + c.clientWidth) c.scrollLeft = l - (c.clientWidth - W) / 2;
+  }
+  function list() {
+    const li = (p) => `<li><button class="line" data-id="${p.id}" aria-pressed="${p.id === sel}">${avatar(p, 'sm')}<span class="ui-two"><span>${h(p.n)}</span><small>${h(p.job)}, ${talk(p).toLowerCase().replace(/ (nov|dec|oct)/, (m) => ` ${m[1].toUpperCase()}${m.slice(2)}`)}</small></span><span class="tags">${mode === 'path' ? num(p) : tags(p)}</span></button>${kids(p.id).length ? `<ul>${kids(p.id).map(li).join('')}</ul>` : ''}</li>`;
+    $('#stage').innerHTML = `<ul class="tree">${all.filter((p) => !p.up).map(li).join('')}</ul>`;
+  }
+  const narrow = matchMedia('(max-width: 1099px)');
+  function card() {
+    const p = get(sel); if (!p) return;
+    const html = (n) => p.gone ? `<span class="ui-person">${avatar(p, 'lg')}<span class="ui-two"><span>${h(p.n)}</span><small>${h(p.job)}. Left on 23 December.</small></span></span><p>${first('jonah')} checked every order over $2,000. Nobody does that now.</p><div class="ui-field"><label class="ui-label" for="take${n}">Who does it now?</label><span class="ui-select"><select id="take${n}" data-take><option value="">Not known yet</option>${all.filter((q) => !q.gone).map((q) => `<option value="${q.id}">${h(q.n)}</option>`).join('')}</select></span></div>`
+      : `<span class="ui-person">${avatar(p, 'lg')}<span class="ui-two"><span>${h(p.n)}</span><small>${h(p.job)}. ${talk(p)}.</small></span></span><div class="ui-row"><button class="ui-btn ui-btn--sm" data-demo>${icon('mail', 'sm')}Email</button><button class="ui-btn ui-btn--sm" data-demo>${icon('phone', 'sm')}Call</button></div>
+      <fieldset class="ui-choices"><legend>What ${h(p.n.split(' ')[0])} does with an order</legend>${Object.entries({ orders: 'Orders', checks: 'Checks it', approves: 'Approves over $2,000', pays: 'Pays the invoice', receives: 'Receives the goods' }).map(([r, t]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-r="${r}" ${p.roles.includes(r) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</fieldset>
+      <div class="ui-field"><label class="ui-label" for="up${n}">Answers to</label><span class="ui-select"><select id="up${n}" data-up><option value="">Nobody</option>${all.filter((q) => !below(p.id, q.id) && !q.gone).map((q) => `<option value="${q.id}" ${p.up === q.id ? 'selected' : ''}>${h(q.n)}</option>`).join('')}</select></span></div>`;
+    $('#card').innerHTML = html(1); $('#card2').innerHTML = html(2);
+  }
+  function path() {
+    $('#path').hidden = mode !== 'path'; $('#amount-slot').hidden = mode !== 'path';
+    const does = { orders: 'orders', checks: 'checks it', approves: 'approves it', pays: 'pays' };
+    $('#path').innerHTML = steps().map(([r, p], i) => `<li>${i ? icon('arrow-right', 'sm') : ''}<span class="num">${i + 1}</span><span>${p ? `<b>${h(p.n.split(' ')[0])}</b> ${does[r]}` : `<b>Nobody</b> ${does[r]}`}</span></li>`).join('');
+  }
+  function draw() {
+    const gone = all.find((p) => p.gone);
+    $('#alert').hidden = !gone; $('#alert').innerHTML = gone ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${gone.n} left. Nobody checks orders over $2,000 now.</p><p>Order 4182 was checked before he left. The next one has nobody.</p></div><button class="ui-btn ui-btn--sm" id="fix">Choose somebody</button></div>` : '';
+    narrow.matches || view === 'list' ? list() : map(); card();
+    const miss = [['approves', 'Who approves?'], ['pays', 'Who pays?']].filter(([r]) => !gone && !withRole(r)); $('#gaps').hidden = !miss.length || (all.length === 1 && !!$('.map')); $('#gaps').innerHTML = `<span class="ui-muted">Not known yet:</span>${miss.map(([r, t]) => `<button class="ui-btn" data-gap="${r}">${t}</button>`).join('')}`; path();
+    $('#hint').textContent = all.length === 1 ? '' : mode === 'path' ? 'Press Marta, Tobias or Leila to see the path of their orders.' : view === 'map' ? 'Drag a person onto the one they answer to, or choose it at the right.' : ''; $('#hint').hidden = !$('#hint').textContent;
+  }
+  function edit(fn, said, focus) { const was = structuredClone(all), ws = sel; fn(); draw(); const back = () => $(focus) ?? $(`[data-id="${sel}"]`); back()?.focus({ preventScroll: true }); setTimeout(() => back()?.focus({ preventScroll: true }), 60); toast(said, { at: $('#sheet').open ? 'top' : undefined, action: 'Undo', onAction() { all = was; sel = ws; draw(); back()?.focus({ preventScroll: true }); } }); }
+  const answers = (id, up) => { const p = get(id); edit(() => { p.up = up || null; sel = id; }, up ? `${p.n} answers to ${get(up).n}` : `${p.n} answers to nobody`, $('#sheet').open ? '#sheet [data-up]' : document.activeElement?.matches('[data-up]') ? '#card [data-up]' : `[data-id="${id}"]`); };
+  document.addEventListener('click', (e) => {
+    const n = e.target.closest('[data-id]'), g = e.target.closest('[data-gap]');
+    if (n && !justDragged) { sel = n.dataset.id; if (mode === 'path' && get(sel).roles.includes('orders')) from = sel; draw(); $(`[data-id="${sel}"]`).focus({ preventScroll: true }); if (narrow.matches) ui.open('sheet', $(`[data-id="${sel}"]`)); }
+    if (g || e.target.closest('#add')) { $('#new-f').reset(); $('#new-f').dataset.role = g?.dataset.gap ?? ''; $('#new-t').textContent = g ? (g.dataset.gap === 'pays' ? 'Who pays?' : 'Who approves?') : 'Add a person'; $('#n3').innerHTML = `<option value="">Nobody</option>${all.filter((q) => !q.gone).map((q) => `<option value="${q.id}" ${q.id === (g ? '' : sel) ? 'selected' : ''}>${h(q.n)}</option>`).join('')}`; ui.open('new', e.target.closest('button')); }
+    if (e.target.closest('#fix')) { sel = all.find((p) => p.gone).id; draw(); if (narrow.matches) ui.open('sheet', $('#fix')); setTimeout(() => $(narrow.matches ? '#card2 [data-take]' : '#card [data-take]').focus(), 40); }
+  });
+  $('#new-f').addEventListener('submit', () => { const n = $('#n1').value.trim(); if (!n) return; const id = `p${all.length}-${n.length}`, r = $('#new-f').dataset.role; edit(() => { all.push(person(id, n, $('#n2').value.trim() || 'Job not known', $('#n3').value || null, r ? [r] : [], null)); if (r === 'approves') all.forEach((p) => { if (p.id !== id && !p.up) p.up = id; }); sel = id; }, `${n} added`, `[data-id="${id}"]`); });
+  document.addEventListener('change', (e) => {
+    const el = e.target, p = get(sel);
+    if (el.dataset?.r) edit(() => { p.roles = el.checked ? Object.keys(ROLES).filter((r) => p.roles.includes(r) || r === el.dataset.r) : p.roles.filter((r) => r !== el.dataset.r); }, `${p.n}: ${p.roles.includes(el.dataset.r) ? 'no longer ' : ''}${ROLES[el.dataset.r].toLowerCase()}`, `${el.closest('#sheet') ? '#card2' : '#card'} [data-r="${el.dataset.r}"]`);
+    if ('up' in (el.dataset ?? {})) answers(sel, el.value);
+    if ('take' in (el.dataset ?? {}) && el.value) { const to = el.value; if ($('#sheet').open) ui.close('sheet'); edit(() => { all.filter((q) => q.up === p.id).forEach((q) => { q.up = to; }); const t = get(to); p.roles.forEach((r) => t.roles.includes(r) || t.roles.push(r)); all = all.filter((q) => q !== p); sel = to; }, `${get(to).n} now checks orders over $2,000`, `[data-id="${to}"]`); }
+  });
+  for (const id of ['mode', 'view', 'amount']) $(`#${id}`).addEventListener('ui:change', (e) => { const v = e.detail.value; if (id === 'mode') mode = v; if (id === 'view') view = v; if (id === 'amount') amount = v; draw(); });
+  document.addEventListener('keydown', (e) => { const n = e.target.closest?.('.node[data-id]'); if (!n || !e.key.startsWith('Arrow')) return; const p = get(n.dataset.id), row = p.up ? kids(p.up) : [p], i = row.indexOf(p); const to = { ArrowUp: get(p.up), ArrowDown: kids(p.id)[0], ArrowLeft: row[i - 1], ArrowRight: row[i + 1] }[e.key]; e.preventDefault(); if (to) $(`.node[data-id="${to.id}"]`).focus(); });
+  /* drag a person onto the one they answer to */
+  document.addEventListener('pointerdown', (e) => {
+    const n = e.target.closest('.node[data-id]'); if (!n || e.button || e.pointerType === 'touch' || mode === 'path') return; const id = n.dataset.id; let on = false, over = null; justDragged = false;
+    const move = (m) => { const dx = m.clientX - e.clientX, dy = m.clientY - e.clientY; if (!on && Math.hypot(dx, dy) < 6) return; on = true; n.classList.add('is-drag'); n.style.translate = `${dx}px ${dy}px`; n.style.pointerEvents = 'none'; const t = document.elementFromPoint(m.clientX, m.clientY)?.closest('.node[data-id]'); over?.classList.remove('is-over'); over = t && !below(id, t.dataset.id) && !get(t.dataset.id).gone ? t : null; over?.classList.add('is-over'); };
+    const up = (ev) => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); if (!on) return; justDragged = true; setTimeout(() => { justDragged = false; }, 50); n.style.translate = n.style.pointerEvents = ''; n.classList.remove('is-drag'); if (over && ev.type === 'pointerup' && over.dataset.id !== get(id).up) answers(id, over.dataset.id); else over?.classList.remove('is-over'); };
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  });
+  narrow.addEventListener('change', draw); let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide && $('.map')) { wide = innerWidth; map(); } });
+  document.addEventListener('ui:state', () => { start(); draw(); });
+  start(); draw();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve a whole plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+  h1, h2, h3, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .facts { display: grid; margin: 0; } .facts > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); line-height: 20px; }
+  .facts dt { color: var(--text-muted); } .facts dd { margin: 0; text-wrap: pretty; overflow-wrap: anywhere; } .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+
+/* This option */
+  .plan { max-width: 860px; margin-inline: auto; width: 100%; gap: var(--sp-5); }
+  .plan h1:focus { outline: 0; } .lead { margin-top: 6px; line-height: 22px; text-wrap: pretty; }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .steps { margin: 0; padding: 0; list-style: none; } .step { display: grid; grid-template-columns: 24px minmax(0, 1fr) 92px; gap: 0 14px; padding: 12px 20px; border-bottom: 1px solid var(--line); line-height: 20px; } .step:last-child { border-bottom: 0; }
+  .step > :first-child { display: grid; place-items: center; height: 20px; } .step__t { min-width: 0; } .step__t b { font-weight: var(--fw-medium); } .step__t label { cursor: pointer; } .step small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .step__c { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .step.is-out .step__t b, .step.is-out .step__c { color: var(--text-muted); text-decoration: line-through; } .step.is-wait .step__t b { color: var(--text-muted); } .step.is-now { background: var(--wash-accent); }
+  .step .final { display: flex; align-items: center; gap: 6px; color: var(--warn) !important; font-weight: var(--fw-medium); } .final .ui-icon { flex: none; } .askme { width: calc(100% + 106px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin-top: 6px; } .askme .ui-choice { padding: 0; font-size: var(--fs-13); }
+  .mark { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--line-field) inset; } .mark.is-ok { background: var(--primary); color: var(--on-primary); box-shadow: none; } .mark.is-skip { box-shadow: none; color: var(--text-muted); } .mark.is-bad { background: var(--bad); color: var(--surface); box-shadow: none; } .mark .ui-icon { width: 14px; height: 14px; }
+  .foot { position: sticky; bottom: 16px; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px; box-shadow: var(--shadow); } .foot > div:first-child { flex: 1 1 300px; min-width: 0; line-height: 20px; } .foot b { font-variant-numeric: tabular-nums; } .foot .fine { margin-top: 2px; } .foot .ui-progress { margin-top: 10px; width: 100%; } .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  html { scroll-padding-bottom: 130px; }
+  @media (max-width: 640px) { .ui-btn { min-height: 44px; } h1 { font-size: 22px; line-height: 28px; } .step { grid-template-columns: 24px minmax(0, 1fr) auto; padding: 14px 16px; gap: 0 12px; } .foot { margin-inline: -16px; bottom: 0; border-radius: 0; border-width: 1px 0 0; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); box-shadow: none; } .btns { width: 100%; } .btns .ui-btn { flex: 1 1 auto; justify-content: center; } .plan { padding-bottom: 0; } .askme { width: auto; } .askme .ui-choice { min-height: 40px; align-items: center; } html { scroll-padding-bottom: 190px; } }
+</style>
+</head>
+<body>
+<main class="ui-page plan">
+  <header><h1 id="title" tabindex="-1"></h1><p class="lead ui-muted" id="lead"></p></header>
+  <ol class="steps box" id="steps" aria-label="Steps"></ol>
+  <div class="foot box" id="foot" data-ui-foot></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), { icon, escape: esc, money } = ui;
+/* id, what, detail, cost, needs, cannot be undone, what it says when done, how it is undone, undone text */
+const STEPS = [
+  { id: 1, t: 'Order 10 office chairs', d: 'Corliss Office Furniture. Can be cancelled until Monday 4 January.', c: 3490, done: 'Order 7731 sent to Corliss', back: 'Order cancelled' },
+  { id: 2, t: 'Book the electrician for ten power sockets', d: 'Ferndale Electrical, Wednesday 6 January. Free to cancel until the day before.', c: 620, done: 'Booked for Wednesday 6 January, 8:00 am', back: 'Booking cancelled' },
+  { id: 3, t: 'Order a second Wi-Fi point', d: 'Can be sent back within 30 days.', c: 180, done: 'Ordered, arrives Tuesday 5 January', back: 'Order cancelled' },
+  { id: 4, t: 'Book two movers for the desks', d: 'Saturday 9 January, after the sockets are in.', c: 540, needs: 2, done: 'Booked for Saturday 9 January, 9:00 am', back: 'Booking cancelled' },
+  { id: 5, t: 'Give ten people access to the second floor', d: 'From Monday 11 January. Can be switched off at any time.', c: 0, done: 'Access set for ten people', back: 'Access switched off' },
+  { id: 6, t: 'End the contract for the storage room', d: 'It is empty after the move, and saves $190.00 a month.', c: 0, needs: 4, final: 1, done: 'Notice sent, ends on 31 January' },
+  { id: 7, t: 'Email the new seating plan to all 64 staff', d: '“From Monday 11 January, ten of us sit on the second floor.”', c: 0, needs: 4, final: 1, done: 'Sent to 64 people' },
+];
+let on, ask, st, mode, timer, stopped, pressed = 0, failAt = 0;
+const by = (id) => STEPS.find((s) => s.id === id), blocked = (s) => s.needs && !on.has(s.needs), live = () => STEPS.filter((s) => on.has(s.id) && !blocked(s));
+const sum = (l) => l.reduce((n, s) => n + s.c, 0), pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, wait = (s) => s.final && ask.has(s.id);
+const list = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+function steps() {
+  $('#steps').innerHTML = STEPS.map((s) => { const b = blocked(s), out = !on.has(s.id) || b, x = st[s.id];
+    if (mode === 'plan') return `<li class="step${out ? ' is-out' : ''}"><span><input class="ui-check" type="checkbox" id="s${s.id}" data-id="${s.id}"${out ? '' : ' checked'}${b ? ' disabled' : ''}></span><div class="step__t"><label for="s${s.id}"><b>${s.id}. ${esc(s.t)}</b></label>${b ? `<small>Left out too: it needs step ${s.needs}.</small>` : `<small>${esc(s.d)}</small>`}${s.final && !out ? `<div class="askme"><small class="final">${icon('lock', 'sm')}Cannot be undone</small><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-ask="${s.id}"${ask.has(s.id) ? ' checked' : ''}><span>Ask me again just before</span></label></div>` : ''}</div><span class="step__c">${s.c ? money(s.c) : '<span class="ui-muted">Free</span>'}</span></li>`;
+    const m = { ok: `<span class="mark is-ok">${icon('check')}</span>`, now: '<span class="ui-spinner" role="img" aria-label="Working"></span>', bad: `<span class="mark is-bad">${icon('x')}</span>`, ask: `<span class="mark is-bad" style="background:var(--warn)">${icon('pause')}</span>`, back: `<span class="mark is-skip">${icon('undo')}</span>`, skip: `<span class="mark is-skip">${icon('minus')}</span>` }[x] || '<span class="mark"></span>';
+    const txt = { ok: s.done, now: 'Working on it', bad: 'Ferndale has no free day before the move. Nothing was booked.', ask: 'Waiting for you. This cannot be undone.', back: s.back, skip: out ? 'Not in the plan' : 'Not done' }[x] || 'Not started';
+    return `<li class="step is-${x === 'ok' ? 'ok' : x === 'now' || x === 'ask' || x === 'bad' ? 'now' : x === 'skip' ? 'wait' : 'wait'}"${x === 'now' ? ' aria-current="step"' : ''}><span>${m}</span><div class="step__t"><b>${s.id}. ${esc(s.t)}</b><small>${esc(txt)}</small></div><span class="step__c">${x === 'ok' && mode === 'done' && !s.final ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-back="${s.id}" aria-label="Undo step ${s.id}">Undo</button>` : x === 'ok' && s.c ? money(s.c) : x === 'ok' && s.final ? '<span class="ui-muted">Final</span>' : ''}</span></li>`; }).join('');
+}
+function foot() {
+  const l = live(), total = sum(l), finals = l.filter((s) => s.final), asks = finals.filter(wait), ok = STEPS.filter((s) => st[s.id] === 'ok'), cur = STEPS.find((s) => st[s.id] === 'ask' || st[s.id] === 'bad'), f = $('#foot');
+  const left = finals.filter((s) => !wait(s)).map((s) => s.id);
+  if (mode === 'plan') { $('#title').textContent = 'Move ten people to the second floor'; $('#lead').textContent = 'Marcus Bell prepared this plan. Nothing has happened yet. Untick what you do not want.';
+    f.innerHTML = l.length ? `<div><b>${pl(l.length, 'step')}, ${money(total)}</b><p class="fine">${!finals.length ? 'Every step can be undone.' : [asks.length ? `You are asked again before step${asks.length > 1 ? 's' : ''} ${list(asks.map((s) => s.id))}.` : '', left.length ? `Step${left.length > 1 ? 's' : ''} ${list(left)} cannot be undone and will run without asking.` : ''].join(' ')}</p></div><div class="btns"><button class="ui-btn" data-do="no">Reject plan</button><button class="ui-btn ui-btn--primary" data-do="yes">Approve ${pl(l.length, 'step')}</button></div>` : '<div><b>No step is ticked</b><p class="fine">Tick at least one, or reject the plan.</p></div><div class="btns"><button class="ui-btn" data-do="no">Reject plan</button></div>'; }
+  if (mode === 'run') { const all = l.length; $('#title').textContent = cur ? (st[cur.id] === 'bad' ? `Step ${cur.id} did not work` : `Step ${cur.id} needs your yes`) : 'Working through the plan'; $('#lead').textContent = `${ok.length} of ${pl(all, 'step')} done.`;
+    f.innerHTML = cur && st[cur.id] === 'ask' ? `<div><b>${esc(cur.t)}?</b><p class="fine">${cur.id === 6 ? 'The room is gone after 31 January. The movers are booked for 9 January.' : 'The email cannot be called back.'}</p></div><div class="btns"><button class="ui-btn" data-do="skip">Skip it</button><button class="ui-btn ui-btn--primary" data-do="go">${cur.id === 6 ? 'End the contract' : 'Send to 64 people'}</button></div>`
+      : cur ? `<div><b>The plan stopped at step ${cur.id}</b><p class="fine">Step 4 waits for it, and steps 6 and 7 wait for step 4. ${pl(ok.length, 'step')} stay${ok.length === 1 ? 's' : ''} done.</p></div><div class="btns"><button class="ui-btn" data-do="skipbad">Go on without it</button><button class="ui-btn ui-btn--primary" data-do="again">Try again</button></div>`
+      : `<div><b>${ok.length} of ${all} done, ${money(sum(ok))} spent</b><progress class="ui-progress" max="${all}" value="${ok.length}" aria-label="Steps done"></progress></div><div class="btns"><button class="ui-btn" data-do="stop">${icon('pause')}Stop</button></div>`; }
+  if (mode === 'done') { const n = ok.length, skipped = l.filter((s) => st[s.id] !== 'ok' && st[s.id] !== 'back').length; $('#title').textContent = stopped ? 'You stopped the plan' : skipped ? `${n} of ${pl(l.length, 'step')} done` : 'The plan is done'; $('#lead').textContent = stopped ? 'What was done stays done. You can undo it step by step.' : 'Marcus got the same list. Undo a step if you need to.';
+    f.innerHTML = `<div><b>${pl(n, 'step')} done, ${money(sum(ok))}</b><p class="fine">${skipped ? `${pl(skipped, 'step')} not done.` : 'Finished today at 10:26 am.'}</p></div><div class="btns">${skipped && stopped ? '<button class="ui-btn ui-btn--primary" data-do="resume">Go on with the plan</button>' : ''}</div>`; }
+  if (mode === 'no') { $('#title').textContent = 'You rejected the plan'; $('#lead').textContent = 'Nothing was ordered, booked or sent. Marcus was told.'; f.innerHTML = '<div><b>No step was done</b></div><div class="btns"><button class="ui-btn" data-do="reopen">Open it again</button></div>'; }
+}
+const draw = (focus) => { $('#steps').hidden = mode === 'no'; steps(); foot(); if (focus) { $('#title').focus({ preventScroll: true }); if (focus === 'top') scrollTo({ top: 0, behavior: 'smooth' }); } };
+function next() { clearTimeout(timer); const s = live().find((x) => !st[x.id] || st[x.id] === 'now');
+  if (!s) { mode = 'done'; STEPS.forEach((x) => { st[x.id] = st[x.id] || 'skip'; }); draw(true); ui.say($('#title').textContent); return; }
+  if (wait(s) && st[s.id] !== 'now') { st[s.id] = 'ask'; draw(); ui.say(`Step ${s.id} needs your yes`); return; }
+  st[s.id] = 'now'; draw(); timer = setTimeout(() => { if (failAt === s.id) { failAt = 0; st[s.id] = 'bad'; draw(); ui.say(`Step ${s.id} did not work. The plan stopped.`); return; } st[s.id] = 'ok'; next(); }, 1300); }
+$('#steps').addEventListener('change', (e) => { const t = e.target, id = +(t.dataset.id || t.dataset.ask); if (t.dataset.id) { t.checked ? on.add(id) : on.delete(id); const dep = STEPS.filter((s) => s.needs === id && on.has(s.id)).map((s) => s.id); draw(); $(`#s${id}`).focus({ preventScroll: true }); ui.say(t.checked ? `Step ${id} is back in` : `Step ${id} is out${dep.length ? `, and step ${list(dep)} with it` : ''}. ${$('#foot b').textContent}`); } else { t.checked ? ask.add(id) : ask.delete(id); foot(); } });
+$('#steps').addEventListener('click', (e) => { const b = e.target.closest('[data-back]'); if (!b) return; const id = +b.dataset.back, need = STEPS.filter((s) => s.needs === id && st[s.id] === 'ok' && !s.final); [id, ...need.map((s) => s.id)].forEach((i) => { st[i] = 'back'; }); draw(true); ui.toast(`${by(id).back}${need.length ? `, and step ${list(need.map((s) => s.id))} with it` : ''}`); });
+$('#foot').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || (e.detail && Date.now() - pressed < 500)) return; pressed = Date.now(); const d = b.dataset.do, cur = STEPS.find((s) => st[s.id] === 'ask' || st[s.id] === 'bad');
+  if (d === 'yes') { st = {}; STEPS.forEach((s) => { if (!live().includes(s)) st[s.id] = 'skip'; }); mode = 'run'; stopped = false; draw('top'); next(); }
+  if (d === 'no') { mode = 'no'; draw('top'); } if (d === 'reopen') { mode = 'plan'; draw('top'); }
+  if (d === 'go') { st[cur.id] = 'now'; $('#title').focus({ preventScroll: true }); next(); }
+  if (d === 'skip') { st[cur.id] = 'skip'; $('#title').focus({ preventScroll: true }); next(); } if (d === 'again') { st[cur.id] = ''; next(); $('#title').focus({ preventScroll: true }); }
+  if (d === 'skipbad') { st[cur.id] = 'skip'; const drop = [cur.id]; STEPS.forEach((s) => { if (drop.includes(s.needs)) { st[s.id] = 'skip'; drop.push(s.id); } }); next(); $('#title').focus({ preventScroll: true }); }
+  if (d === 'stop') { clearTimeout(timer); STEPS.forEach((s) => { if (st[s.id] === 'now' || !st[s.id]) st[s.id] = 'skip'; }); mode = 'done'; stopped = true; draw(true); }
+  if (d === 'resume') { live().forEach((s) => { if (st[s.id] === 'skip') st[s.id] = ''; }); mode = 'run'; stopped = false; draw(true); next(); } });
+const load = () => { clearTimeout(timer); const s = ui.state; on = new Set(STEPS.map((x) => x.id)); ask = new Set([6, 7]); st = {}; mode = 'plan'; stopped = false; failAt = 0; const ok = (...a) => a.forEach((i) => { st[i] = 'ok'; });
+  if (s === 'some-left-out') { on.delete(4); }
+  if (s === 'running') { mode = 'run'; ok(1, 2); draw(); return next(); }
+  if (s === 'asks-again') { mode = 'run'; ok(1, 2, 3, 4, 5); st[6] = 'ask'; } if (s === 'failed') { mode = 'run'; ok(1); st[2] = 'bad'; }
+  if (s === 'done') { mode = 'done'; ok(1, 2, 3, 4, 5, 6, 7); } draw(); };
+load(); document.addEventListener('ui:state', load);
+</script>
+</body>
+</html>

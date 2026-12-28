@@ -4,7 +4,7 @@
 One page for one task: description, subtasks, files, comments and history.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Tasks that take days, involve several people or need approval.
 - Avoid when: A task is one line that is done in minutes: then edit it in the list.
@@ -85,3 +85,12 @@ One column. Side fields become buttons under the title. The comment field is fix
 - [Grouped issue list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
 - [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
+- [Comment thread](https://mj1618.github.io/handfeel-ui-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
+
+## Tested by agents, not by people
+
+- Feel: Calm and complete. The notice says why the task is stuck and who has to act.
+- Reached 6 of 10 goals, 1.2 presses on average, ease 4.6 of 7
+- Easy: The reason for waiting is the first thing under the title; Every field changes in place with Undo; Reopen is where Mark as done was
+- Hard: Not a place for something new; Shows nothing about the other tasks
+- Verdict: ship

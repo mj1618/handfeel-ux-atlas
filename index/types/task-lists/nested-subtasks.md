@@ -4,7 +4,7 @@
 Tasks inside tasks: Tab moves one level in, Enter starts the next.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Breaking a large piece of work into parts, alone or in a meeting.
 - Avoid when: Tasks are independent, or people change them mostly on a phone.
@@ -85,3 +85,13 @@ A bar above the keyboard has buttons for level in, level out, up and down. Each 
 
 - [Quick-add to-do list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/type-and-tick.md): Type a task with its date in one line, press Enter, tick it when done.
 - [Task detail page](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/a-page-for-a-task.md): One page for one task: description, subtasks, files, comments and history.
+- [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
+
+## Tested by agents, not by people
+
+- Feel: Good for thinking in parts with the keyboard. A new unrelated task has to look for its place.
+- Reached 6 of 10 goals, 1.1 presses on average, ease 4.1 of 7
+- Easy: Enter and Tab build the list without a mouse; Date and person can be changed in the row or its menu
+- Hard: Nothing says what comes next; "Add a task" is below a long list; Deep rows get narrow on a phone
+- Still open: On a phone the way to add a task is far down the page
+- Verdict: ship-with-caveats

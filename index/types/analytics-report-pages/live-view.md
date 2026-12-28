@@ -4,12 +4,12 @@
 What happens right now, minute by minute, with today beside last Monday.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The first hours of a launch, a sale or a change
 - Avoid when: Decisions about weeks and months, or finding a reason
 - Gains: A broken checkout shows within minutes; Today is compared with the same weekday until the same minute; New orders arrive in a list, so it is easy to trust
-- Costs: Watched far more than used; Small numbers jump, and people see a story in them; Last Monday had the same problem, so it looks normal here
+- Costs: Watched far more than used; Small numbers jump, and people see a story in them; Last Monday had the same problem, so today looks normal. Devices show no earlier rate at all
 - Seen in: Google Analytics, Plausible Analytics, Ghost
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/live-view.html (add `?state=paused`, `?state=stale`, `?state=night`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/live-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/live-view-phone.jpg)
@@ -33,6 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Looked up once a second, redrawn only when something happened or a minute is over
 - The bar of the current minute is an outline until the minute is full
+- "Right now" and "Now" change to the time of the figures while it is paused or not live: "Visits at 2:31 pm"
 - "Right now" is any visit that started in the last 5 minutes
 - No sound, no counting animation. Only new orders are tinted
 - A conversion rate on fewer than 100 visits is not shown. It says "Too few". A point in a chart needs 20 visits, and when most points have fewer, a sentence stands in place of the line
@@ -78,3 +79,12 @@ The large number, then the bars in full width, then today, orders, devices and s
 - [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
 - [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md): Show that content or a change is on its way, and what to do when it is slow or fails.
+
+## Tested by agents, not by people
+
+- Feel: Alive and quick to read, and no help with why. A second page beside a report, never the only one.
+- Reached 2 of 10 goals, 0 presses on average, ease 2.1 of 7
+- Easy: Phones at 1.3% beside computers at 4.0% stand there without a press; Pause holds the figures and counts what came in since
+- Hard: No period, no filter and no earlier rate per device; Nothing says what is counted in the totals; On the phone the devices come after seven orders, at about 1250 px
+- Still open: A usual rate beside each device would show that 1.3% is low
+- Verdict: ship-with-caveats

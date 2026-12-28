@@ -4,7 +4,7 @@
 One page holds the files, instructions and chats of one project.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Weeks of work on the same material, alone or with a few others
 - Avoid when: Single questions, or material that changes every time
@@ -92,3 +92,11 @@ One column. The side column becomes one row under the box, "14 files and instruc
 - [Chat beside a document canvas](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-document-canvas.md): The text it writes opens beside the chat, and you can edit it there yourself.
 - [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
 - [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
+
+## Tested by agents, not by people
+
+- Feel: It knew the rules of the job already. The file it used lights up beside the answer.
+- Reached 10 of 10 goals, 2.7 presses on average, ease 6.7 of 7
+- Easy: The files used are marked at the side, and one press shows the passage; Search found the lawyer chat from one word, and says 1 of 10 chats
+- Hard: Three levels: project, chat, message; On a phone the files are behind a row, so the marking beside the answer is lost
+- Verdict: ship

@@ -79,12 +79,13 @@ The same rule leaves three or four names and More at 390 px. The menu has 44 px 
 - tablet: Same rule. Upright shows fewer names than lying down, and turning keeps the open one in the row.
 - phone: The bottom bar version of the same idea, for the main areas of an app. See [Bottom tab bar with More](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bar-with-more.md) in Phone navigation: Four places in the bar, the rest in a sheet under More. You choose which four.
 - tv: Do not hide any: the row scrolls with the focus.
-- desktop: The same folding for buttons.
+- desktop: The same folding for buttons. See [Overflow toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/folds-into-more.md) in Toolbars and menu bars: When the row gets narrow, the least used tools move into a More menu.
 
 ## Also consider
 
 - [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md): Section names in one row; press one to show its content below.
 - [Vertical tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/down-the-side.md): Section names in a list on the left, with groups and a tick when complete.
+- [Overflow toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/folds-into-more.md) in Toolbars and menu bars: When the row gets narrow, the least used tools move into a More menu.
 - [Bottom tab bar with More](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bar-with-more.md) in Phone navigation: Four places in the bar, the rest in a sheet under More. You choose which four.
 
 ## Tested by agents, not by people

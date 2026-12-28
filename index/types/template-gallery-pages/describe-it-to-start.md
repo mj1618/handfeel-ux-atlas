@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Work that differs every time, and people who know their goal but not what the product calls it
 - Avoid when: People come to copy a known form, or a wrong step does harm, such as in tax, safety or law
 - Gains: Nothing to look through and no names to know; Dates and numbers from the sentence are already filled in; Always an answer, also when no template fits
-- Costs: Drafts have to be read before they are trusted; An empty field gives no idea of what is possible; Waiting, and a cost for every try
+- Costs: A sentence can be misread, so what was understood, the drafts and the dates all have to be checked; An empty field gives no idea of what is possible; Waiting, and a cost for every try
 - Seen in: TeamGantt, Taskade (AI Project Studio)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/describe-it-to-start.html (add `?state=three-drafts`, `?state=none-fits`, `?state=too-short`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/describe-it-to-start.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/describe-it-to-start-phone.jpg)
@@ -34,8 +34,10 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Three drafts that differ in size: Short holds what cannot be left out, Standard follows the closest template and names it, Thorough adds checks and a look back.
-- With an end date the start is worked back from it. If a draft would begin in the past, it starts next Monday and says "Ends after Fri 12 Mar" under its button.
-- Without an end date it starts next Monday, and says so.
+- A date after "starting" or "from" is the start; any other date is the end. A month alone means its last day: "in March" is 31 March. With an end the start is worked back from it. If a draft would begin in the past, it starts next Monday and says "Ends after Fri 12 Mar" under its button.
+- Without any date it starts next Monday, and says so.
+- The line with what was understood names the template the drafts really follow. If the closest one is to be filled in, such as a sales pipeline, a note sends people to it and the drafts are a plain order of work.
+- The suggested name is the first part of the sentence without its date, or the name of the template when that is too long.
 - Fewer than one telling word: no drafts, but a question at the field: "Say a little more: what has to be finished, and by when?"
 - Nothing is created until Create project. The drafts are gone when the page is left.
 - If writing fails or takes over 15 seconds, show the close templates, which need no AI, and keep the sentence.

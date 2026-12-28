@@ -34,7 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Each filter value shows how many it would leave, counted with the other filters on. Values that lead to nothing are left out.
 - A set filter has a strong edge, so it is seen without opening it.
-- Search takes every word in any order, first in names, then in purposes and other words for the same thing ("holiday" finds "Leave and cover plan"), then in the tasks inside. A hit inside says which: Has the task “Order catering”.
+- Search takes every word in any order, first in names, then in purposes and other words for the same thing ("holiday" finds "Leave and cover plan", "hire" finds "Hiring pipeline"), then in the tasks inside. A hit inside says which: Has the task “Order catering”.
 - With a search the best match comes first; otherwise the most used.
 - 24 cards at a time, then Show 24 more with "24 of 336 shown". The focus moves to the first new card.
 - While a search or filter is on, the blank tile gives way to a line under the results: None of these? Start with a blank project.

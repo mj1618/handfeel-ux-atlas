@@ -53,7 +53,7 @@ const money = (n) => ui.money(n), count = (n, one, many) => `${n} ${n === 1 ? on
 const icon = (n, s = '') => ui.icon(n, s);
 // One job at a time: the button turns, then the answer comes.
 function busy(b, then) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, 800); }
-document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); if (a.dataset.to) ui.toast(`This opens ${a.dataset.to}`); } });
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); if (a.dataset.to) ui.toast(`This opens ${a.dataset.to}`, { kind: 'info' }); } });
 const NEXT = fromIso('2027-01-09'), UNTIL = addDays(NEXT, -1);
 let S, how, months, why;
 // Yearly: 480.00 paid on 9 September for 365 days. What is not used is given back if they end it today.
@@ -99,9 +99,9 @@ document.addEventListener('ui:change', (e) => { if (e.target.closest('#long')) {
 document.addEventListener('submit', (e) => { e.preventDefault(); why = 'sent'; reason(); });
 document.addEventListener('click', (e) => {
   const w = e.target.closest('[data-why]'), b = e.target.closest('[data-act]');
-  if (w) { why = w.dataset.why; reason(); $(`[data-why="${why}"]`).focus(); return; } if (!b) return;
-  ({ go() { busy(b, done); }, export() { busy(b, () => ui.toast('We are packing 1.2 GB. The link comes by email in about 10 minutes.', { kind: 'info' })); },
-    back() { busy(b, () => { const p = how; how = 'cancel'; why = ''; draw(); ui.toast(p === 'today' ? 'Pro is on again. The refund was stopped.' : `Nothing changes. The next payment is $48.00 on ${day(NEXT)}.`, { kind: 'good' }); $('[name=how]:checked').focus({ preventScroll: true }); scrollTo(0, 0); }); } })[b.dataset.act]?.();
+  if (w) { const text = $('#t')?.value || ''; why = w.dataset.why; reason(); $('#t').value = text; $(`[data-why="${why}"]`).focus(); return; } if (!b) return;
+  ({ go() { $('#page').inert = true; busy(b, () => { $('#page').inert = false; done(); }); }, export() { busy(b, () => ui.toast('We are packing 1.2 GB. The link comes by email in about 10 minutes.', { kind: 'info' })); },
+    back() { busy(b, () => { const p = how; how = 'cancel'; why = ''; draw(); ui.toast(p === 'today' ? 'Pro is on again. The refund was stopped.' : S === 'yearly' ? `Nothing changes. The next payment is $480.00 on ${day(YEAR.to)}.` : `Nothing changes. The next payment is $48.00 on ${day(NEXT)}.`, { kind: 'good' }); $('[name=how]:checked').focus({ preventScroll: true }); scrollTo(0, 0); }); } })[b.dataset.act]?.();
 });
 document.addEventListener('ui:state', () => {
   const s = ui.state; S = s === 'yearly' ? s : 'default'; how = ['pause', 'paused'].includes(s) ? 'pause' : 'cancel'; months = 2; why = '';

@@ -4,12 +4,12 @@
 A list of named reports at the side. Each one has the same chart and table.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Companies where many people answer the same questions every week
 - Avoid when: There are fewer than five reports, or people do not know the names
 - Gains: One name per question: "open Sales by source" is enough in a meeting; Full table with all five measures and a total that adds up; Period and limit stay on from report to report; Own versions can be saved with a name
-- Costs: You have to know that Conversion by device is the report you need; Lists grow for years and nobody deletes; Two measures or two splits side by side are not possible
+- Costs: You have to know that Conversion by device is the report you need; A row press limits the open report to that one row. The next question needs another report; Lists grow for years and nobody deletes; Two measures or two splits side by side are not possible
 - Seen in: Google Analytics
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/report-menu.html (add `?state=phone-only`, `?state=saved`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/report-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/report-menu-phone.jpg)
@@ -83,3 +83,12 @@ The report comes first with "All reports" above its title, which opens the list 
 - [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
 - [Reports by category](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/reports-by-category.md) in Report library pages: Every report is a line of text under a heading such as Sales or Money.
 - [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
+
+## Tested by agents, not by people
+
+- Feel: Calm and predictable. Every answer is there, once you know the name of the report that holds it.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.3 of 7
+- Easy: The full table shows visits, orders, rate and sales in one row; The limit on Phone stayed on in the next report; Typing "conv dev" and Enter opened the right report
+- Hard: Nothing on the first report points to devices. You have to pick that report yourself; Pressing Phone leaves a table with one row, and the next step is back in the list; On the phone every change of report goes through the drawer
+- Still open: After a row press there is no offer to split that part by something else
+- Verdict: ship

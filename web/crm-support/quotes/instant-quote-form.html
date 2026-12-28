@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instant quote form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- shared by the options of this type ---- */
+body { background: var(--surface); }
+p, h1, h2, h3, h4, dl, dd { margin: 0; } p { text-wrap: pretty; }
+[tabindex="-1"]:focus { outline: 0; }
+.top { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+.top__brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: var(--fw-strong); }
+.top__end { margin-left: auto; flex: none; }
+.pg { max-width: 1160px; margin-inline: auto; width: 100%; gap: var(--sp-6); }
+.hd { display: grid; gap: var(--sp-1); } .hd h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; } .hd p { color: var(--text-muted); max-width: 68ch; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: var(--sp-12); align-items: start; }
+.main { display: grid; gap: var(--sp-8); grid-template-columns: minmax(0, 1fr); min-width: 0; } .blk { display: grid; gap: var(--sp-3); grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.blk > h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.side { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); min-width: 0; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.sum { display: grid; gap: 2px; } .sum > span { color: var(--text-muted); } .sum strong { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.lines { width: 100%; border-collapse: collapse; } .lines :is(th, td) { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: var(--fw-regular); }
+.lines td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: var(--sp-4); } .lines small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.lines tfoot :is(th, td) { font-weight: var(--fw-strong); } .lines tfoot tr:last-child :is(th, td) { border-bottom: 3px double var(--text); } .lines tfoot tr:first-child :is(th, td) { border-top: 1px solid var(--text); }
+.plain { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); } .plain li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; } .plain .ui-icon { color: var(--text-muted); }
+.pay { margin: 0; padding: 0; list-style: none; } .pay li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .pay small { grid-column: 1; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .pay b { font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+.next { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); } .next li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: var(--sp-3); } .next time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.dock { display: none; }
+.form { display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .side { position: static; } }
+@media (max-width: 860px) {
+  .top { padding: 0 var(--sp-4); min-height: 56px; } .hd h1 { font-size: 22px; line-height: 28px; }
+  .dock { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 10px var(--sp-4); border-top: 1px solid var(--line-press); background: var(--surface); } .dock > div { display: grid; min-width: 0; } .dock b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .dock small { color: var(--text-muted); font-size: var(--fs-13); } .dock[hidden] { display: none; }
+  html { scroll-padding-bottom: 88px; }
+}
+@media (max-width: 640px) { .next li { grid-template-columns: minmax(0, 1fr); gap: 0; } .top__end span { display: none; } }
+/* ---- this option ---- */
+.qs { display: grid; gap: var(--sp-8); } .q { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: var(--sp-3); } .q legend { padding: 0; margin-bottom: var(--sp-3); font-size: var(--fs-16); font-weight: var(--fw-strong); }
+.os { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 178px), 1fr)); gap: var(--sp-3); } .q .ui-choice--card { align-items: flex-start; }
+.range { font: var(--fw-strong) 28px/36px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .sum .range { font-size: 28px; line-height: 36px; }
+.scale { position: relative; height: 8px; border-radius: 4px; background: var(--surface-2); } .scale i { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--primary); transition: left var(--dur-2) var(--ease-out), right var(--dur-2) var(--ease-out); } .scale__t { display: flex; justify-content: space-between; margin-top: 6px; }
+.made { margin: 0; padding: 0; list-style: none; } .made li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: 8px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; } .made li > :last-child { font-variant-numeric: tabular-nums; text-align: right; } .made .is-open { color: var(--text-muted); }
+.slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); } .slots .ui-choice { padding: 10px; }
+.visit { border-top: 1px solid var(--text); padding-top: var(--sp-6); scroll-margin-top: 16px; }
+@media (max-width: 960px) { .side .ui-btn--lg { display: none; } } @media (min-width: 861px) and (max-width: 960px) { .side .ui-btn--lg { display: inline-flex; } } @media (max-width: 640px) { .slots { grid-template-columns: minmax(0, 1fr); } .os { gap: var(--sp-2); } .qs { gap: var(--sp-6); } }
+@media (prefers-reduced-motion: reduce) { .scale i { transition: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div id="app"></div>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the job: the same one in every option of this type ---- */
+const { icon, toast, money, state } = ui, esc = ui.escape, D = ui.date;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const app = $('#app'), is = (...s) => s.includes(state), many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const CO = { name: 'Northside Bathrooms', by: 'Marco Bellini', phone: '(03) 5550 0148' };
+const JOB = { no: 'Q-1048', title: 'Bathroom renovation', where: '14 Banksia Street, Thornbury', who: 'Sarah Whitfield', mail: 'sarah@whitfield.example', sent: '2026-12-21', until: '2027-01-20', start: '2027-02-08', end: '2027-02-23' };
+/* price and cost are for one unit, without GST */
+const LINES = [
+  { id: 'strip', name: 'Strip-out and disposal', note: 'Old tiles, bath, vanity and toilet, skip included', qty: 1, unit: 'job', price: 1450, cost: 980 },
+  { id: 'plumb', name: 'Plumbing', note: 'New pipes and drain, same positions as now', qty: 1, unit: 'job', price: 2600, cost: 1900 },
+  { id: 'seal', name: 'Waterproofing', note: 'With certificate', qty: 1, unit: 'job', price: 980, cost: 720 },
+  { id: 'elec', name: 'Electrical', note: 'Fan, 3 ceiling lights, 2 power points', qty: 1, unit: 'job', price: 1180, cost: 850 },
+  { id: 'tiles', name: 'Wall and floor tiles', note: 'Laid to the ceiling, matt white, 300 by 600 mm', qty: 28, unit: 'm²', price: 145, cost: 104 },
+  { id: 'shower', name: 'Walk-in shower', note: 'Fixed glass 1,200 mm, rain shower and hand shower', qty: 1, unit: 'pc', price: 2050, cost: 1480 },
+  { id: 'vanity', name: 'Vanity with basin', note: 'Oak, 900 mm, two drawers', qty: 1, unit: 'pc', price: 1240, cost: 890 },
+  { id: 'toilet', name: 'Toilet', note: 'Wall-faced, soft-close seat', qty: 1, unit: 'pc', price: 690, cost: 520 },
+  { id: 'taps', name: 'Taps and fittings', note: 'Brushed nickel', qty: 1, unit: 'set', price: 860, cost: 640 },
+  { id: 'paint', name: 'Painting', note: 'Ceiling, door and frame', qty: 1, unit: 'job', price: 430, cost: 310 }
+];
+const cents = (n) => Math.round(n * 100) / 100, inc = (n) => cents(n * 1.1), lineInc = (l) => inc(l.qty * l.price), gstIn = (t) => cents(t / 11);
+const FULL = LINES.reduce((s, l) => s + lineInc(l), 0);
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const day = (s) => { const d = D.fromIso(s); return `${WD[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; }, dayY = (s) => `${day(s)} ${s.slice(0, 4)}`;
+const daysTo = (s) => Math.round((D.fromIso(s) - D.today()) / 864e5), NOW = D.iso(D.today());
+const top = () => `<header class="top"><div class="top__brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span>${CO.name}</span></div><a class="ui-btn top__end" href="tel:+61355500148" aria-label="Call ${CO.by}, ${CO.phone}">${icon('phone')}<span>${CO.phone}</span></a></header>`;
+const linesTable = (total = FULL) => `<table class="lines"><caption class="ui-sr">What the price covers</caption><tbody>${LINES.map((l) => `<tr><th scope="row">${l.name}<small>${l.qty > 1 ? `${l.qty} ${l.unit}. ` : ''}${l.note}</small></th><td>${money(lineInc(l))}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">Total<small>Includes GST of ${money(gstIn(total))}</small></th><td>${money(total)}</td></tr></tfoot></table>`;
+const notIn = () => `<section class="blk"><h2>Not included</h2><ul class="plain"><li>${icon('minus')}<span>Asbestos. If we find any, we stop and give you a price first.</span></li><li>${icon('minus')}<span>Moving walls, doors or the window</span></li><li>${icon('minus')}<span>Repairs outside the bathroom</span></li></ul></section>`;
+const payPlan = (t = FULL) => { const a = cents(t * .2), b = cents(t * .5); return `<ul class="pay"><li><span>Deposit, 20%</span><b>${money(a)}</b><small>7 days after you accept</small></li><li><span>When the tiles are laid, 50%</span><b>${money(b)}</b><small>About Wed 17 Feb</small></li><li><span>When you have checked the finished room, 30%</span><b>${money(cents(t - a - b))}</b><small>About ${day(JOB.end)}</small></li></ul>`; };
+const nextSteps = (t = FULL) => `<ol class="next"><li><time>This week</time><span>${CO.by.split(' ')[0]} sends the invoice for the deposit of ${money(cents(t * .2))}</span></li><li><time>${day('2027-01-14')}</time><span>He comes to measure and check the colours with you</span></li><li><time>${day(JOB.start)}</time><span>Work starts. It takes 12 working days</span></li></ol>`;
+
+/* ---- this option ---- */
+const F = CO.by.split(' ')[0];
+/* every answer adds a lowest and a highest amount, with GST */
+const QS = [
+  { id: 'size', q: 'How big is the bathroom?', short: 'Size', o: [['s', 'Up to 4 m²', 'A shower, a basin and a toilet', 7200, 8400], ['m', '4 to 7 m²', 'Room for a bath too', 9000, 10400], ['l', 'Over 7 m²', 'Two people at the same time', 12000, 14000]] },
+  { id: 'move', q: 'Does anything change place?', short: 'Layout', o: [['same', 'No, all stays where it is', 'Pipes are reused', 0, 0], ['move', 'Toilet, shower or basin moves', 'New drains in the floor', 1800, 3200], ['wall', 'A wall, door or window moves', 'Needs a look first', 0, 0]] },
+  { id: 'wash', q: 'Shower, bath or both?', short: 'Shower and bath', o: [['shower', 'Walk-in shower', '', 2100, 2600], ['bath', 'Bath with a shower over it', '', 2300, 3000], ['both', 'Both', '', 4600, 5600]] },
+  { id: 'look', q: 'How should it look?', short: 'Finish', o: [['simple', 'Simple', 'White tiles to 1.2 m, white vanity', 2400, 3000], ['mid', 'Middle', 'Tiles to the ceiling, oak vanity', 4200, 5200], ['high', 'High', 'Stone or large tiles, custom vanity', 7600, 10400]] },
+  { id: 'age', q: 'When was the house built?', short: 'Age of the house', o: [['new', '1990 or later', '', 0, 400], ['old', 'Before 1990', 'We test for asbestos', 400, 2600], ['dunno', 'I do not know', '', 0, 2600]] }
+];
+const pickAll = { size: 'm', move: 'same', wash: 'shower', look: 'mid', age: 'new' };
+let a = is('answered', 'visit', 'sent') ? { ...pickAll } : is('outside') ? { size: 'm', move: 'wall' } : {}, visit = is('visit'), sent = is('sent') ? { slot: 'Thu 14 Jan, 9:00 am', name: JOB.who } : null;
+const near = (n) => Math.round(n / 100) * 100, big = (n) => money(n).replace('.00', '');
+const opt = (q) => q.o.find((o) => o[0] === a[q.id]), span = (q) => { const o = opt(q); return o ? [o[3], o[4]] : [Math.min(...q.o.map((x) => x[3])), Math.max(...q.o.map((x) => x[4]))]; };
+const range = () => QS.reduce((s, q) => { const [l, h] = span(q); return [s[0] + l, s[1] + h]; }, [0, 0]).map(near), LO = 11000, HI = 36000;
+const count = () => QS.filter((q) => a[q.id]).length, outside = () => a.move === 'wall';
+const SLOTS = ['Tue 12 Jan, 4:30 pm', 'Thu 14 Jan, 9:00 am', 'Fri 15 Jan, 1:00 pm'];
+
+const thanks = () => { const [l, h] = range(); app.innerHTML = `${top()}<main class="ui-page ui-page--narrow pg"><div class="ui-alert ui-alert--good" role="status">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title" id="h" tabindex="-1">${F} visits you on ${sent.slot}</p><p>${sent.mail ? `The details are on their way to ${esc(sent.mail)}.` : 'The details are on their way by email.'}</p></div></div>
+  <div class="hd"><h1>${outside() ? 'Your bathroom, price after the visit' : `Your estimate: ${big(l)} to ${big(h)}`}</h1><p>The visit takes about 30 minutes and is free. You get one fixed price within 2 working days after it.</p></div><section class="blk"><h2>What you told us</h2><ul class="made">${QS.filter(opt).map((q) => `<li><span>${q.short}</span><span>${opt(q)[1]}</span></li>`).join('')}</ul></section><section class="blk"><h2>What the visit can change</h2><ul class="plain"><li>${icon('search')}<span>The state of the pipes and the floor under the tiles</span></li><li>${icon('search')}<span>The exact size, for tiles and glass</span></li></ul></section><div><button class="ui-btn" id="over">Change my answers</button></div></main>`; $('#over').onclick = () => { sent = null; visit = false; draw(); }; };
+const draw = () => {
+  if (sent) return thanks();
+  app.innerHTML = `${top()}<main class="ui-page pg"><div class="cols"><div class="main"><div class="hd"><h1>What will a new bathroom cost?</h1><p>Answer five questions. The price follows as you go. You do not have to leave your name.</p></div>
+    <form class="qs" id="qs">${QS.map((q, i) => `<fieldset class="q" id="q-${q.id}"><legend>${i + 1}. ${q.q}</legend><div class="os">${q.o.map((o) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="${q.id}" value="${o[0]}"${a[q.id] === o[0] ? ' checked' : ''}><span class="ui-choice__text"><span>${o[1]}</span>${o[2] ? `<span class="ui-small ui-muted">${o[2]}</span>` : ''}</span></label>`).join('')}</div></fieldset>`).join('')}</form>
+    <section class="blk visit" id="visit" tabindex="-1" hidden><h2>Get a fixed price</h2><p>${F} comes for 30 minutes, free of charge. You get one fixed price within 2 working days after that.</p><form class="form" id="vf" novalidate>
+      <fieldset class="q"><legend class="ui-label">When suits you?</legend><div class="slots">${SLOTS.map((s, i) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="slot" value="${s}"${i ? '' : ' checked'}><span>${s}</span></label>`).join('')}</div></fieldset>
+      <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="n">Name</label><input class="ui-input" id="n" autocomplete="name"><p class="ui-error" id="n-e" hidden>${icon('alert', 'sm')}<span>Write your name</span></p></div><div class="ui-field is-half"><label class="ui-label" for="m">Email</label><input class="ui-input" id="m" type="email" autocomplete="email"><p class="ui-error" id="m-e" hidden>${icon('alert', 'sm')}<span>Write an email address, such as name@company.example</span></p></div><div class="ui-field"><label class="ui-label" for="ad">Address of the bathroom</label><input class="ui-input" id="ad" autocomplete="street-address"><p class="ui-error" id="ad-e" hidden>${icon('alert', 'sm')}<span>Write the street and the suburb</span></p></div></div><div><button class="ui-btn ui-btn--primary ui-btn--lg">Book the free visit</button></div></form></section></div>
+    <aside class="side" aria-label="Your estimate"><div class="sum" aria-live="polite" id="est"></div><div id="sc"><div class="scale"><i></i></div><p class="scale__t quiet"><span>${big(LO)}</span><span>${big(HI)}</span></p></div><div class="blk"><h2 id="mh"></h2><ul class="made" id="made"></ul></div><button class="ui-btn ui-btn--lg" data-go></button><p class="quiet">An estimate, not an offer. Prices include GST and come from bathrooms we finished in 2026.</p></aside></div></main>
+    <div class="dock"><div><b id="dk"></b><small id="dks"></small></div><button class="ui-btn" data-go></button></div>`;
+  $('#qs').onchange = (e) => { a[e.target.name] = e.target.value; fresh(); };
+  $('#vf').onsubmit = (e) => { e.preventDefault(); const bad = [['n', /\S/], ['m', /^\S+@\S+\.\S+$/], ['ad', /\S\s*\S/]].filter(([id, re]) => { const el = document.getElementById(id), no = !re.test(el.value.trim()); $(`#${id}-e`).hidden = !no; no ? (el.setAttribute('aria-invalid', 'true'), el.setAttribute('aria-describedby', `${id}-e`)) : (el.removeAttribute('aria-invalid'), el.removeAttribute('aria-describedby')); return no; }); if (bad.length) { document.getElementById(bad[0][0]).focus(); return; } sent = { slot: $('[name=slot]:checked').value, name: $('#n').value, mail: $('#m').value.trim() }; draw(); scrollTo(0, 0); setTimeout(() => $('#h').focus()); };
+  $$('[data-go]').forEach((b) => { b.onclick = () => { if (!outside() && count() < 5) { const q = QS.find((x) => !a[x.id]), f = $(`#q-${q.id}`); f.scrollIntoView({ block: 'center', behavior: 'smooth' }); $('input', f).focus({ preventScroll: true }); return; } visit = true; fresh(); $('#visit').scrollIntoView({ block: 'start' }); $('[name=slot]').focus({ preventScroll: true }); }; });
+  fresh();
+};
+const fresh = () => {
+  const [l, h] = range(), n = count(), out = outside(), left = QS.filter((q) => !opt(q)), text = `${big(l)} to ${big(h)}`;
+  $('#est').innerHTML = out ? `<span>Your price</span><strong class="range">After a visit</strong><span class="quiet">Moving a wall, door or window depends on what holds up the roof. ${F} has to look, and that is free.</span>` : `<span>${n === 5 ? 'Your estimate' : n ? 'So far' : 'Bathrooms like these cost'}</span><strong class="range">${text}</strong><span class="quiet">${n === 5 ? 'A visit turns it into one fixed price' : `${many(5 - n, 'question')} left. Each one narrows it`}</span>`;
+  $('#sc').hidden = out; const i = $('.scale i'); i.style.left = `${Math.max(0, (l - LO) / (HI - LO) * 100)}%`; i.style.right = `${Math.max(0, (HI - h) / (HI - LO) * 100)}%`;
+  $('#mh').textContent = out ? 'What you told us' : 'What makes the price';
+  $('#made').innerHTML = QS.map((q) => { const o = opt(q); return `<li class="${o ? '' : 'is-open'}"><span>${q.short}${o ? `: ${o[1].toLowerCase().replace('i do', 'I do')}` : ''}</span><span>${out ? '' : !o ? 'Not answered' : o[4] ? `${big(o[3])} to ${big(o[4])}` : 'Nothing extra'}</span></li>`; }).join('');
+  const ready = out || n === 5, words = ready ? 'Get a fixed price' : n ? 'Next question' : 'Start'; $$('[data-go]').forEach((b) => { b.textContent = words; b.classList.toggle('ui-btn--primary', !visit || !ready); b.hidden = visit && ready; });
+  $('#dk').textContent = out ? 'Price after a visit' : text; $('#dks').textContent = n === 5 ? 'Your estimate' : `${n} of 5 answered`;
+  $('#visit').hidden = !(visit && ready); $('.dock').hidden = visit && ready;
+};
+draw();
+if (is('visit')) requestAnimationFrame(() => $('#visit').scrollIntoView({ block: 'start' }));
+if (is('outside')) requestAnimationFrame(() => $('#q-move').scrollIntoView({ block: 'center' }));
+}
+</script>
+</body>
+</html>

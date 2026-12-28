@@ -23,7 +23,7 @@ html { scroll-padding-top: 80px; } body { background: var(--surface); }
 .wiki { max-width: 720px; min-width: 0; } .wiki h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
 :is(h1, h2, h3)[tabindex="-1"]:focus { outline: 0; }
 .wiki__top { display: flex; align-items: flex-start; gap: var(--sp-3); } .wiki__name { flex: 1; min-width: 0; } .wiki__do { display: flex; gap: var(--sp-2); flex: none; }
-.wiki__crumbs { margin-bottom: var(--sp-3); } .ui-crumbs a { display: inline-block; padding: 2px 0; } .wiki__sum { margin: 4px 0 0; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.wiki__crumbs { margin-bottom: var(--sp-3); } .ui-crumbs a { display: inline-block; padding: 2px 0; } .ui-crumbs li[aria-current] { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .wiki__sum { margin: 4px 0 0; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
 .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-4); margin: var(--sp-4) 0 0; padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
 .facts > span { display: inline-flex; align-items: center; gap: 6px; } .facts b { color: var(--text); font-weight: var(--fw-medium); }
 .mark { display: inline-flex; align-items: center; gap: 6px; } .mark > .ui-icon { flex: none; } .mark--ok > .ui-icon { color: var(--good); } .mark--due > .ui-icon { color: var(--warn); } .mark--late > .ui-icon, .mark--none > .ui-icon { color: var(--bad); }
@@ -34,6 +34,7 @@ html { scroll-padding-top: 80px; } body { background: var(--surface); }
 .body table { width: 100%; max-width: 560px; margin: 0 0 var(--sp-4); border-collapse: collapse; font-size: var(--fs-14); line-height: 20px; } .body :is(th, td) { padding: 9px 16px 9px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-variant-numeric: tabular-nums; } .body th { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
 .body .note { padding: 10px 14px; border-radius: var(--r-md); background: var(--surface-2); max-width: none; font-size: var(--fs-14); line-height: 22px; }
 .body.is-edit { margin-inline: -12px; padding: 12px; border: 1px solid var(--line-field); border-radius: var(--r-md); outline: 0; } .body.is-edit:focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.wiki:has(.is-edit) > :is(.props, .trust) { display: none; }
 h1.is-edit { margin: -4px -8px !important; padding: 4px 8px; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line-field); outline: 0; } h1.is-edit:focus { box-shadow: inset 0 0 0 2px var(--accent); }
 .tools { position: sticky; top: 64px; z-index: 6; display: flex; gap: 4px; width: max-content; margin-top: var(--sp-4); padding: 4px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-float); }
 .keep { position: sticky; bottom: 0; z-index: 7; display: flex; align-items: center; gap: var(--sp-2); margin: var(--sp-6) -12px 0; padding: 12px; border-top: 1px solid var(--line); background: var(--surface); } .keep .ui-input { flex: 1; min-width: 0; }
@@ -45,7 +46,7 @@ h1.is-edit { margin: -4px -8px !important; padding: 4px 8px; border-radius: var(
   .only-phone { display: inline-flex; } .top { padding: 0 var(--sp-3); gap: var(--sp-1); } .top .find, .top .not-phone { display: none; }
   .wiki h1 { font-size: 22px; line-height: 28px; }
 }
-@media (max-width: 560px) { .wiki__crumbs [aria-current] { display: none; } .wiki__top { flex-direction: column; } .wiki__name { flex: none; } .keep { flex-wrap: wrap; } .keep .ui-input { flex: 1 0 100%; } .keep .ui-btn { flex: 1; } }
+@media (max-width: 560px) { .wiki__crumbs li[aria-current] { display: none; } .wiki__top { flex-direction: column; } .wiki__name { flex: none; } .keep { flex-wrap: wrap; } .keep .ui-input { flex: 1 0 100%; } .keep .ui-btn { flex: 1; } }
 
 /* ---- this option: Wiki pages as a database table ---- */
 main { outline: 0; min-width: 0; } .bar { padding: var(--sp-5) var(--sp-6) 0; } .bar h1 { margin: 0 0 var(--sp-3); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
@@ -366,7 +367,7 @@ document.addEventListener('click', (e) => {
   if ((b = at('[data-sort]'))) { const k = b.dataset.sort; sort = sort[0] === k ? [k, -sort[1]] : [k, k === 'reads' ? -1 : 1]; drawData(); $(`[data-sort="${k}"]`).focus(); drawPeek(); }
   if (at('#reset, #reset2')) { F.kind = F.topic = F.owner = ''; $('#narrow').value = ''; $('#narrow').parentElement.querySelector('[data-ui-clear]').hidden = true; if (at('#reset2')) view = 'all'; redraw(); }
   if ((b = at('[data-step]'))) { const n = step(+b.dataset.step); if (n) go(`p/${n.id}`); } if (at('[data-shut]')) go('');
-  if ((b = at('[data-mass]'))) { const ids = [...picked]; if (b.dataset.mass === 'none') { picked.clear(); drawData(); } else { const ok = ids.filter((id) => !gone(page(id))); picked.clear(); if (ok.length) setProps(ok, setCheck, `${many(ok)} marked as checked${ok.length < ids.length ? `. ${ids.length - ok.length} without an owner left as they were` : ''}.`); else { redraw(); ui.toast('Give them an owner first', { kind: 'warn' }); } } }
+  if ((b = at('[data-mass]'))) { const ids = [...picked]; if (b.dataset.mass === 'none') { picked.clear(); drawData(); } else { const ok = ids.filter((id) => !gone(page(id))); picked.clear(); if (ok.length) setProps(ok, setCheck, `${many(ok)} marked as checked${ok.length < ids.length ? `. ${ids.length - ok.length} without an owner left as they were` : ''}.`); else { redraw(); ui.toast('Give them an owner first', { kind: 'warn' }); } } $('#all')?.focus({ preventScroll: true }); }
   if ((b = at('[data-give]'))) { const ids = [...picked]; picked.clear(); setProps(ids, (p) => { p.owner = b.dataset.give; }, `${name(b.dataset.give)} looks after ${many(ids)} now.`); }
   if ((b = at('[data-to]'))) { const id = b.closest('[data-id]').dataset.id; $('#tomenu').innerHTML = `<div class="ui-menu__label">${TITLE[group]}</div>${COLS[group]().filter((c) => canDrop(c)).map((c) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${colOf(page(id)) === c}" data-into="${c}">${ui.icon('check')}<span>${esc(colName(c))}</span></button>`).join('')}`; $('#tomenu').dataset.id = id; ui.show($('#tomenu'), b, { align: 'end' }); $('#tomenu .ui-menu__item').focus(); }
   if ((b = at('[data-into]'))) { ui.hide($('#tomenu')); drop($('#tomenu').dataset.id, b.dataset.into); }

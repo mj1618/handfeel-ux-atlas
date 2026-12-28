@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Suggested has at most four, each with its reason in bold: "Your team did this 4 times since October". No reason, no suggestion.
 - A template may stand under two purposes. All templates counts it once.
 - Typing always searches all purposes. The counts in the sidebar become hits, purposes without hits cannot be pressed, and pressing one narrows the hits.
-- Search takes every word in any order, first in names, then in purposes and other words for the same thing ("holiday" finds "Leave and cover plan"), then in the tasks inside. A hit inside says which: Has the task “Order catering”.
+- Search takes every word in any order, first in names, then in purposes and other words for the same thing ("holiday" finds "Leave and cover plan", "hire" finds "Hiring pipeline"), then in the tasks inside. A hit inside says which: Has the task “Order catering”.
 - Order inside a purpose: most used first.
 - A template above the plan stays in the list, with a lock and "Business plan" in its facts. It can be previewed. Instead of Use it offers "See the Business plan" and the closest template on the present plan.
 - Tasks hold working days counted from the start, never fixed dates. Weekends are skipped. A day typed without a year that is already over means next year.

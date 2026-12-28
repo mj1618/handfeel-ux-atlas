@@ -34,7 +34,7 @@
   .phonebar { display: none; } .ui-dialog .setup { border: 0; padding: 0; } .ui-dialog .setup > .ui-spread { display: none; }
   @media (max-width: 860px) { .ui-page { grid-template-columns: minmax(0, 1fr); padding: 0; min-height: 0; } .ui-page > .setup { display: none; } .result { padding: var(--sp-4) var(--sp-4) 96px; } .setup .ui-choice { min-height: 44px; }
     .phonebar { position: fixed; z-index: 6; inset: auto 0 0; display: flex; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); } .phonebar .ui-btn { flex: 1; min-width: 0; } }
-  @media (max-width: 640px) { .rows.ui-table tbody tr { grid-template-columns: 24px minmax(0, 1fr) auto; padding-inline: 0; } .bar .end { margin-left: 0; } .rows tfoot { display: none; } }
+  @media (max-width: 640px) { .rows.ui-table tbody tr { grid-template-columns: 24px minmax(0, 1fr) auto; padding-inline: 0; } .bar .end { margin-left: 0; } .bar #howat { margin-left: -10px; } .rows tr:not(:has([data-m="check"])) [data-m="title"] { grid-column: 1 / 3; } .rows tfoot { display: none; } }
 </style>
 </head>
 <body>
@@ -212,7 +212,7 @@ const trend = (el, R, m, only, o = {}) => lineChart(el, { name: METRICS[m].name,
 const onlyText = (only) => Object.entries(only).map(([k, i]) => DIMS[k].parts[i]).join(', ');
 
 /* ---- This layout ---- */
-const S = { period: '28', vs: 'before', metric: 'rate', by: 'device', grain: '', only: {} }, hidden = new Set(); let allParts = false;
+const S = { period: '28', vs: 'before', metric: 'rate', by: 'device', grain: '', only: {} }, hidden = new Set(); let allParts = false, hues = {};
 if (ui.state === 'one-line') S.by = ''; if (ui.state === 'many-parts') { S.by = 'page'; S.metric = 'visits'; } if (ui.state === 'too-few') { S.only = { device: 2, source: 4, place: 6 }; S.by = ''; }
 recall(S);
 const $ = (id) => document.getElementById(id), LINES = 5;
@@ -236,7 +236,9 @@ function drawAll() {
   if (!by) { trend($('line'), R, m, S.only, { height: 340 }); table(R, m, null); return; }
   const parts = count(R.all, minus(S.only, by), by), before = R.then && count(R.allThen, minus(S.only, by), by), size = (t) => M.ratio === 'v' ? t.v : M.ratio === 'o' ? t.o : M.of(t);
   const order = parts.map((t, i) => i).filter((i) => parts[i].v && (S.only[by] == null || S.only[by] === i)).sort((a, b) => size(parts[b]) - size(parts[a])), top = order.length > LINES + 1 ? order.slice(0, LINES) : order, rest = order.slice(top.length);
-  const rows = top.map((i, n) => ({ id: String(i), i, name: DIMS[by].parts[i], colour: n + 1, now: parts[i], then: before && before[i] }));
+  const old = hues[by] || {}, hue = hues[by] = Object.fromEntries(top.filter((i) => old[i]).map((i) => [i, old[i]])); // a part keeps its colour when the measure or the period changes
+  top.forEach((i) => { hue[i] ??= [1, 2, 3, 4, 5, 6].find((c) => !Object.values(hue).includes(c)); });
+  const rows = top.map((i) => ({ id: String(i), i, name: DIMS[by].parts[i], colour: hue[i], now: parts[i], then: before && before[i] }));
   const add = (l) => l.reduce((a, t) => ({ v: a.v + t.v, o: a.o + t.o, s: a.s + t.s }), { v: 0, o: 0, s: 0 });
   if (rest.length) rows.push({ id: 'rest', name: `Everything else (${rest.length})`, rest, colour: 0, now: add(rest.map((i) => parts[i])), then: before && add(rest.map((i) => before[i])) });
   const only = minus(S.only, by), perPoint = R.now.map((p) => count(p.pieces, only, by)), val = (t) => m === 'rate' && t.v < 20 ? null : M.of(t);

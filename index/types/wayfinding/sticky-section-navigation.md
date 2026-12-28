@@ -85,8 +85,7 @@ The same bar at the top edge. It scrolls sideways, its edges fade to show there 
 ## Tested by agents, not by people
 
 - Feel: Six words, one press each, and the page glides there. The name and the main button stay with you.
-- Reached 6 of 10 goals, 0.6 presses on average, ease 4.3 of 7
-- Easy: Any section took one press, on a phone too; The customer's name and New invoice stayed on screen after scrolling; The browser's Back returned to the exact scroll place
-- Hard: It looks like tabs, though everything is on one page; The last three sections share the final screen, so the pressed one does not reach the top; No way out to the list
-- Still open: On a phone the word Notes is 40 px wide, 4 px under the target size
+- Reached 6 of 10 goals, 0.8 presses on average, ease 4.3 of 7
+- Easy: Any part took one press, on a phone too; Back returned to the same pixel; The last short part was marked at the end of the page
+- Hard: It looks like tabs, though everything is on one page; The last parts share the final screen, so the pressed one does not reach the top; No way out to the list
 - Verdict: ship

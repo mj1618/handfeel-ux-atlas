@@ -85,5 +85,6 @@ Same order, without faces in the list. The tabs share the width. "Hide questions
 ## Also consider
 
 - [Channel message list](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/channel-message-list.md): One row per message, all on the left, with name and time.
+- [Assigned comments](https://mj1618.github.io/handfeel-ui-library/index/types/comments/comment-with-a-job.md) in Comments and mentions: Name a person and a day in a comment; it stays on their list until it is done.
 - [Actionable notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/answer-on-the-spot.md) in Notification centres: Approve, decline or reply with buttons in the row.
 - [AI summary inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/summary-first.md) in Inbox pages: A page of things to do and to know, each linked to its message.

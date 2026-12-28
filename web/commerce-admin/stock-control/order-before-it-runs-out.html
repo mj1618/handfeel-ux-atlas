@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reorder suggestions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pic { flex: none; display: block; width: 40px; height: 40px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 62%, var(--surface)); fill: var(--tone); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .pic--red { --tone: color-mix(in oklab, var(--bad) 45%, var(--surface)); } .pic--blue { --tone: color-mix(in oklab, var(--info) 45%, var(--surface)); } .pic--sun { --tone: color-mix(in oklab, var(--warn) 45%, var(--surface)); } .pic--leaf { --tone: color-mix(in oklab, var(--good) 40%, var(--surface)); } .pic--wood { --tone: color-mix(in oklab, var(--warn) 24%, var(--surface)); } .pic--plain { --tone: var(--surface); }
+  .ui-page { max-width: 1140px; margin-inline: auto; padding-bottom: 80px; } .cover { display: flex; align-items: center; gap: 8px; } .cover label { white-space: nowrap; }
+  .sup { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .sup > header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 16px 20px; border-bottom: 1px solid var(--line); } .sup h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .sup header > div { flex: 1 1 260px; min-width: 0; } .sup header p { margin: 0; color: var(--text-muted); } .sup header .sumup { flex: none; text-align: right; } .sumup b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+  .rows { list-style: none; margin: 0; padding: 0; } .rows > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px) 170px 84px 36px; gap: 4px 24px; align-items: center; padding: 16px 12px 16px 20px; border-bottom: 1px solid var(--line); } .rows > li:last-child { border: 0; }
+  .prod { display: flex; gap: 12px; align-items: center; min-width: 0; } .prod p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); } .prod b { font-weight: var(--fw-medium); }
+  .line { position: relative; height: 10px; border-radius: 5px; background: var(--surface-2); margin: 0 0 8px; } .line span { position: absolute; top: 0; bottom: 0; } .line .have { left: 0; background: color-mix(in oklab, var(--text) 62%, var(--surface)); border-radius: 5px 0 0 5px; } .line .gap { background: repeating-linear-gradient(135deg, var(--bad) 0 2px, color-mix(in oklab, var(--bad) 18%, var(--surface)) 2px 5px); } .line .more { background: color-mix(in oklab, var(--accent) 38%, var(--surface)); border-radius: 0 5px 5px 0; transition: width var(--dur-2) var(--ease-out); } .line .van { width: 2px; top: -4px; bottom: -4px; background: var(--text); }
+  .when p { margin: 0; font-size: var(--fs-13); line-height: 18px; } .when .bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-13); } .key li { display: flex; align-items: center; gap: 8px; } .key i { width: 22px; height: 8px; border-radius: 2px; } .key .k1 { background: color-mix(in oklab, var(--text) 62%, var(--surface)); } .key .k2 { background: repeating-linear-gradient(135deg, var(--bad) 0 2px, color-mix(in oklab, var(--bad) 18%, var(--surface)) 2px 5px); } .key .k3 { background: color-mix(in oklab, var(--accent) 38%, var(--surface)); } .key .k4 { width: 2px; height: 16px; background: var(--text); margin: 0 10px; }
+  .qty .ui-stepper { width: 128px; } .qty .ui-stepper input { flex: 1; min-width: 0; width: auto; font-weight: var(--fw-strong); } .qty small { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; color: var(--text-muted); font-size: var(--fs-12); min-height: 24px; } .qty small .ui-btn { min-height: 24px; height: auto; padding: 0; font-size: var(--fs-12); } .cost { text-align: right; font-variant-numeric: tabular-nums; }
+  .short { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 20px; border-top: 1px solid var(--line); background: color-mix(in oklab, var(--warn) 7%, var(--surface)); border-radius: 0 0 var(--r-lg) var(--r-lg); } .short p { margin: 0; flex: 1 1 260px; }
+  .sent { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 16px 20px; } .sent > .ui-icon { color: var(--good); } .sent div { flex: 1 1 240px; } .sent p { margin: 0; color: var(--text-muted); }
+  .calc { width: 320px; max-width: 100%; } .calc dl { margin: 10px 0 0; display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; } .calc dt { color: var(--text-muted); } .calc dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; } .calc .t { border-top: 1px solid var(--line-press); padding-top: 8px; font-weight: var(--fw-strong); color: var(--text); }
+  .mail { list-style: none; margin: 0; padding: 0; } .mail li { display: flex; gap: 16px; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); } .mail li:last-child { border-bottom: 2px solid var(--line-press); } .mail b { font-variant-numeric: tabular-nums; }
+  @media (max-width: 900px) { .rows > li { grid-template-columns: minmax(0, 1fr) auto 40px; gap: 14px 12px; padding: 16px 8px 16px 16px; } .when { grid-column: 1 / -1; grid-row: 2; padding-right: 8px; } .qty { grid-column: 1; grid-row: 3; } .cost { grid-column: 2 / -1; grid-row: 3; align-self: start; padding: 12px 8px 0 0; } .prod { grid-column: 1 / 3; } .qty .ui-stepper { width: 156px; } .sup > header, .short, .sent { padding: 14px 16px; } .sup header .ui-btn { flex: 1 1 auto; } .sup header .sumup { text-align: left; } .calc { width: 100%; } .cover { width: 100%; } .cover .ui-select { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>What to order</h1></div><div class="ui-pagehead__actions cover"><label for="cover">Order enough for</label><span class="ui-select"><select id="cover"><option value="14">2 weeks</option><option value="28">4 weeks</option><option value="42">6 weeks</option></select></span></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <ul class="key" id="key"><li><i class="k1"></i>Your stock lasts</li><li><i class="k4"></i>Delivery, if ordered today</li><li><i class="k2"></i>Days without</li><li><i class="k3"></i>With this order</li></ul>
+  <div class="ui-stack ui-stack--lg" id="list"></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="why" popover><div class="calc" id="whyin"></div></div>
+<div class="ui-menu ui-menu--sheet" id="later" popover><button class="ui-menu__item" data-later="week"><i data-ui-icon="clock"></i><span>Ask me again in a week</span></button><button class="ui-menu__item" data-later="stop"><i data-ui-icon="x"></i><span>Stop ordering this product</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="send" aria-labelledby="sendt"><button class="ui-sheet__grip" type="button"></button><form id="sendf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sendt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><ul class="mail" id="mail"></ul><dl class="ui-dl" id="facts"></dl><div class="ui-field"><label class="ui-label" for="words">Message <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="words" rows="2"></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send order</button></div></form></dialog>
+<script>
+  // Pinecone Outdoor Toys: a warehouse and two shops, on Monday 28 December 2026. The same products in every option.
+  const PLACES = [['wh', 'Warehouse'], ['city', 'City shop'], ['harb', 'Harbour shop']], placeName = Object.fromEntries(PLACES);
+  const SUPPLIERS = { lark: { name: 'Larkfield Toys', days: 6, min: 300, mail: 'orders@larkfield.example' }, bright: { name: 'Brightwater Sports', days: 10, min: 1200, mail: 'trade@brightwater.example' }, oak: { name: 'Oakhand Woodcraft', days: 21, min: 500, mail: 'hello@oakhand.example' } };
+  // code: name, version, barcode, shelf, drawing, tone, cost, units in a box, supplier, sold in a week, low from, then [in stock, promised, set aside, on the way] per place
+  const P = Object.fromEntries([
+    ['SKP', 'Skipping rope', '2.4 m', '9350021004017', '2A', 'rope', 'red', 4.2, 12, 'lark', 14, 24, [10, 2, 0, 0], [6, 0, 0, 0], [4, 0, 0, 0]],
+    ['RSW', 'Rope swing', 'Natural', '9350021004024', '2B', 'swing', 'wood', 21, 4, 'oak', 3, 8, [20, 6, 0, 0], [0, 0, 0, 0], [3, 0, 0, 0]],
+    ['KTB', 'Box kite', 'Red', '9350021004031', '2C', 'boxkite', 'red', 14, 10, 'lark', 6, 12, [9, 3, 0, 40], [4, 0, 0, 0], [2, 0, 1, 0]],
+    ['KTD', 'Delta kite', 'Rainbow', '9350021004048', '2C', 'kite', 'blue', 11, 10, 'lark', 4, 8, [16, 1, 0, 20], [5, 0, 0, 0], [3, 0, 0, 0]],
+    ['FRB', 'Foam frisbee', 'Orange', '9350021004055', '3A', 'frisbee', 'sun', 3.1, 24, 'bright', 9, 24, [64, 4, 0, 0], [18, 0, 0, 0], [11, 0, 0, 0]],
+    ['FTB', 'Football', 'Size 5', '9350021004062', '3A', 'ball', 'plain', 13.5, 10, 'bright', 7, 14, [8, 2, 1, 0], [3, 0, 0, 0], [2, 1, 0, 0]],
+    ['BAD', 'Badminton set', '4 players', '9350021004079', '3B', 'racket', 'leaf', 19, 6, 'bright', 2, 4, [9, 0, 0, 0], [2, 0, 0, 0], [1, 0, 0, 0]],
+    ['SKT', 'Garden skittles', 'Set of 9', '9350021004086', '1A', 'skittles', 'wood', 17, 6, 'oak', 3, 6, [12, 1, 0, 0], [14, 3, 0, 0], [2, 0, 0, 0]],
+    ['BUB', 'Bubble refill', '1 litre', '9350021004093', '2D', 'bottle', 'blue', 2.6, 12, 'lark', 11, 24, [31, 0, 0, 24], [9, 0, 0, 0], [0, 0, 0, 0]],
+    ['CHK', 'Pavement chalk', '20 sticks', '9350021004109', '2D', 'chalk', 'sun', 2.2, 24, 'lark', 8, 24, [26, 3, 0, 48], [0, 0, 0, 0], [5, 0, 0, 0]],
+    ['SCR', 'Scooter', 'Red', '9350021004116', '4A', 'scooter', 'red', 58, 2, 'bright', 2, 4, [7, 1, 0, 0], [1, 0, 0, 0], [1, 0, 0, 0]],
+    ['SCB', 'Scooter', 'Blue', '9350021004123', '4A', 'scooter', 'blue', 58, 2, 'bright', 2, 4, [11, 0, 0, 0], [2, 0, 0, 0], [0, 0, 0, 0]],
+    ['HPS', 'Hula hoop', '70 cm', '9350021004130', '1B', 'hoop', 'sun', 3.8, 20, 'lark', 5, 15, [22, 0, 0, 0], [8, 1, 0, 0], [6, 0, 0, 0]],
+    ['HPL', 'Hula hoop', '90 cm', '9350021004147', '1B', 'hoop', 'blue', 4.4, 20, 'lark', 4, 12, [19, 2, 0, 20], [7, 0, 0, 0], [4, 0, 0, 0]],
+    ['BKT', 'Bucket and spade', 'Yellow', '9350021004154', '2A', 'bucket', 'sun', 3.4, 12, 'lark', 13, 24, [14, 6, 0, 0], [0, 0, 0, 0], [3, 0, 0, 0]],
+    ['GLV', 'Gardening gloves', 'Ages 4 to 6', '9350021004161', '2D', 'glove', 'leaf', 3, 12, 'lark', 2, 6, [18, 0, 0, 12], [4, 0, 0, 0], [4, 0, 0, 0]],
+    ['WTR', 'Water blaster', '800 ml', '9350021004178', '3B', 'blaster', 'leaf', 7.2, 12, 'bright', 10, 12, [15, 3, 0, 24], [-2, 0, 0, 0], [6, 0, 0, 0]],
+    ['CRK', 'Cricket set', 'Junior', '9350021004185', '3B', 'bat', 'wood', 23, 4, 'bright', 3, 6, [10, 1, 1, 0], [3, 0, 0, 0], [4, 0, 0, 0]],
+    ['TNT', 'Play tent', 'Forest', '9350021004192', '4B', 'tent', 'leaf', 41, 2, 'oak', 1, 2, [0, 0, 0, 0], [1, 0, 0, 0], [0, 0, 0, 0]],
+    ['BEM', 'Balance beam and stepping stones', 'Set for nurseries and schools', '9350021004208', '4B', 'beam', 'wood', 128, 1, 'oak', .5, 1, [2, 2, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+    ['TRM', 'Trampoline', '3 m', '9350021004215', '4C', 'tramp', 'blue', 170, 1, 'bright', .5, 1, [4, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+  ].map(([id, name, ver, code, shelf, art, tone, cost, pack, sup, week, low, wh, city, harb]) => [id, { id, name, ver, code, shelf, art, tone, cost, pack, sup, week, low, at: { wh, city, harb } }]));
+  const DRAW = {
+    rope: '<path d="M11 14C4 34 20 42 24 30s14-10 14 2" fill="none" stroke-width="2.4"/><rect x="8" y="5" width="6" height="12" rx="3" transform="rotate(12 11 11)"/><rect x="35" y="30" width="6" height="12" rx="3" transform="rotate(-8 38 36)"/>',
+    swing: '<path d="M15 5l-3 28M33 5l3 28M9 5h30" fill="none"/><rect x="7" y="32" width="34" height="6" rx="2"/>',
+    boxkite: '<path d="M14 6l14 3v11l-14-3zM28 9l8-4v11l-8 4zM14 27l14 3v11l-14-3zM28 30l8-4v11l-8 4z"/><path d="M14 17v10M28 20v10M36 16v10" fill="none"/>',
+    kite: '<path d="M24 6L5 28l19-6 19 6z"/><path d="M24 6v16M24 22c0 8 6 6 5 12s-5 4-4 9" fill="none"/>',
+    frisbee: '<ellipse cx="24" cy="24" rx="19" ry="11"/><ellipse cx="24" cy="22" rx="11" ry="5.5" fill="none"/>',
+    ball: '<circle cx="24" cy="24" r="17"/><path d="M24 16l7 5-3 8h-8l-3-8z" fill="currentColor"/><path d="M24 16V7M31 21l9-3M28 29l5 9M20 29l-5 9M17 21l-9-3" fill="none"/>',
+    racket: '<ellipse cx="18" cy="16" rx="10" ry="11"/><path d="M12 9l12 14M9 16h18M18 5v22M24 25l13 17" fill="none"/><path d="M35 9l7 5-6 6z"/>',
+    skittles: '<path d="M14 8a4 4 0 0 1 4 4c0 4 4 9 4 18 0 6-1 10-2 10H8c-1 0-2-4-2-10 0-9 4-14 4-18a4 4 0 0 1 4-4zM11 17h6"/><circle cx="34" cy="32" r="8"/>',
+    bottle: '<path d="M18 6h8v7h-8zM15 13h14a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4z"/><path d="M11 23h22M11 33h22" fill="none"/><circle cx="39" cy="10" r="3"/>',
+    chalk: '<path d="M10 20V9h6v11M18 20V6h6v14M26 20V9h6v11M34 20V12h5v8"/><path d="M7 20h34v20H7z"/>',
+    scooter: '<path d="M28 7h9M32 7l5 27M12 34h18l6-8" fill="none" stroke-width="2.4"/><circle cx="11" cy="37" r="4.5"/><circle cx="38" cy="37" r="4.5"/>',
+    hoop: '<path fill-rule="evenodd" d="M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36zm0 5a13 13 0 1 1 0 26 13 13 0 0 1 0-26z"/>',
+    bucket: '<path d="M8 19h22l-3 21H11z"/><path d="M8 19a11 11 0 0 1 22 0M39 6v20" fill="none"/><path d="M35 26h8v9a4 4 0 0 1-8 0z"/>',
+    glove: '<path d="M14 42V29l-6-8c-2-3 2-6 4-3l4 4V9a3 3 0 0 1 6 0v9-11a3 3 0 0 1 6 0v11-8a3 3 0 0 1 6 0v18c0 6-3 8-3 14z"/><path d="M14 36h17" fill="none"/>',
+    blaster: '<path d="M4 18h9v-3h22v3h5v8H28l-2 13h-9l2-13H13v-2H4z"/><rect x="17" y="7" width="15" height="8" rx="3"/>',
+    bat: '<path d="M31 5l5 3-6 10-5-3zM24 14l8 5-13 22c-2 3-10-2-8-5z"/><circle cx="37" cy="36" r="5"/>',
+    tent: '<path d="M24 7L5 39h38z"/><path d="M24 17l-7 22h14z" fill="currentColor"/>',
+    beam: '<path d="M4 20h40v5H4zM8 25h5v8H8zM35 25h5v8h-5z"/><ellipse cx="14" cy="39" rx="7" ry="3"/><ellipse cx="33" cy="39" rx="7" ry="3"/>',
+    tramp: '<ellipse cx="24" cy="20" rx="20" ry="8"/><path d="M4 20v4c0 4 9 8 20 8s20-4 20-8v-4M10 29v11M38 29v11M24 32v9" fill="none"/>' };
+  const esc = ui.escape, by = (id) => document.getElementById(id), TODAY = ui.date.today();
+  const pic = (id) => `<svg class="pic pic--${P[id].tone}" viewBox="0 0 48 48" aria-hidden="true">${DRAW[P[id].art]}</svg>`;
+  const full = (id) => `${P[id].name}, ${P[id].ver}`;
+  const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${Math.abs(n) === 1 ? one : many}`;
+  const num = (n) => String(n).replace('-', '−'), plus = (n) => n > 0 ? `+${n}` : num(n);
+  const dayOf = (n, long) => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : (([d]) => `${ui.date.DAYS[d.getDay()].slice(0, long ? 9 : 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, long ? 9 : 3)}`)([ui.date.addDays(TODAY, n)]);
+  // One count at one place: for sale = in stock - promised - set aside
+  const forSale = ([hand, promised, aside]) => hand - promised - aside;
+  const SPAN = 63; let cover, rows, sent, sending, menuFor;
+  const have = (id) => PLACES.reduce((t, [k]) => t + forSale(P[id].at[k]) + P[id].at[k][3], 0), day = (id) => P[id].week / 7, lasts = (id) => Math.max(0, Math.floor(have(id) / day(id))), wait = (id) => SUPPLIERS[P[id].sup].days;
+  const wish = (id, c = cover) => { const n = Math.ceil(day(id) * (wait(id) + c) - have(id)); return n <= 0 ? 0 : Math.ceil(n / P[id].pack) * P[id].pack; };
+  const due = (id) => lasts(id) <= wait(id) + 7 && wish(id) > 0;
+  const arrive = (s) => { let n = SUPPLIERS[s].days; while ([0, 6].includes(ui.date.addDays(TODAY, n).getDay())) n++; return n; };
+  const rate = (w) => w >= 1 ? `sells ${w} a week` : `sells 1 every ${Math.round(1 / w)} weeks`;
+  const packs = (id, n) => P[id].pack > 1 ? n % P[id].pack ? `Sold in ${P[id].pack}s: ${Math.ceil(n / P[id].pack) * P[id].pack}?` : some(n / P[id].pack, 'box', 'boxes') + ` of ${P[id].pack}` : '';
+  const qty = (r) => Math.max(0, Number(r.q) || 0), total = (s) => rows.filter((r) => P[r.id].sup === s).reduce((t, r) => t + qty(r) * P[r.id].cost, 0);
+  const pct = (d) => Math.min(100, d / SPAN * 100);
+  function when(r) {
+    const l = lasts(r.id), w = arrive(P[r.id].sup), gap = w - l, from = Math.max(l, w), to = from + qty(r) / day(r.id) + 0;
+    const end = l >= w ? l + qty(r) / day(r.id) : w + qty(r) / day(r.id);
+    return `<div class="line" aria-hidden="true"><span class="have" style="width:${pct(l)}%"></span>${gap > 0 ? `<span class="gap" style="left:${pct(l)}%;width:${pct(w) - pct(l)}%"></span>` : ''}${qty(r) ? `<span class="more" style="left:${pct(from)}%;width:${Math.max(0, pct(end) - pct(from))}%"></span>` : ''}<span class="van" style="left:${pct(w)}%"></span></div>
+      <p>${l ? `Runs out <b>${dayOf(l)}</b>` : '<b class="bad">None left</b>'}${gap > 0 ? `. <span class="bad">${some(gap, 'day')} without</span>` : `, ${some(-gap, 'day')} after delivery`}</p><p class="ui-muted">${qty(r) ? `With this order: until ${end > 90 ? 'April or later' : dayOf(Math.round(end))}` : 'Nothing ordered'}</p>`;
+  }
+  const under = (r) => r.mine && qty(r) !== wish(r.id) && !r.extra ? `<span>Suggested ${wish(r.id)}</span><button class="ui-btn ui-btn--link" data-back="${r.id}">Use it</button>` : `${packs(r.id, qty(r)) ? `<span>${packs(r.id, qty(r))}</span>` : ''}${r.extra ? '' : `<button class="ui-btn ui-btn--link" data-why="${r.id}">Why ${qty(r)}?</button>`}`;
+  const line = (r) => `<li data-id="${r.id}"><div class="prod">${pic(r.id)}<div><b>${full(r.id)}</b><p>${have(r.id)} left${P[r.id].at.wh[3] ? ', on the way included' : ''}, ${rate(P[r.id].week)}</p></div></div><div class="when">${when(r)}</div>
+    <div class="qty"><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-by="-${P[r.id].pack}" aria-label="${P[r.id].pack} fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" inputmode="numeric" autocomplete="off" data-q="${r.id}" value="${qty(r)}" aria-label="${full(r.id)}: how many to order"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-by="${P[r.id].pack}" aria-label="${P[r.id].pack} more">${ui.icon('plus', 'sm')}</button></div><small>${under(r)}</small></div>
+    <div class="cost">${ui.money(qty(r) * P[r.id].cost)}</div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="later" data-menu="${r.id}" aria-label="Not now: ${full(r.id)}">${ui.icon('more')}</button></li>`;
+  const urgency = (s) => Math.max(...rows.filter((r) => P[r.id].sup === s).map((r) => arrive(s) - lasts(r.id)));
+  const sups = () => Object.keys(SUPPLIERS).filter((s) => sent[s] || rows.some((r) => P[r.id].sup === s)).sort((a, b) => (sent[a] ? 1 : 0) - (sent[b] ? 1 : 0) || (sent[a] ? 0 : urgency(b) - urgency(a)));
+  const foot = (s) => { const lack = SUPPLIERS[s].min - total(s); return lack > 0 && total(s) > 0 ? `<div class="short"><p><b>${ui.money(lack)} below their minimum of ${ui.money(SUPPLIERS[s].min)}.</b> Fill up with what runs out next?</p><button class="ui-btn" data-fill="${s}">Fill up the order</button></div>` : ''; };
+  function draw() {
+    const list = sups(), first = list.find((s) => !sent[s]), n = rows.length; by('key').hidden = !first; by('key').style.display = first ? '' : 'none';
+    by('lead').textContent = first ? `${some(n, 'product')} to order now, worked out from the last 8 weeks of sales` : '';
+    by('list').innerHTML = !list.length ? `<div class="ui-empty"><i data-ui-art="done"></i><h3>Nothing to order today</h3><p>All 21 products last until after their next delivery. Look again next Monday.</p></div>` : list.map((s) => { const S = SUPPLIERS[s];
+      if (sent[s]) return `<section class="sup sent">${ui.icon('check-circle')}<div><h2>PO-${sent[s].po} sent to ${S.name}</h2><p>${ui.money(sent[s].sum)}, expected ${dayOf(arrive(s), true)}</p></div><button class="ui-btn" data-view="${sent[s].po}">View order</button></section>`;
+      return `<section class="sup" data-sup="${s}"><header><div><h2>${S.name}</h2><p>Delivers in ${S.days} days, minimum ${ui.money(S.min).replace('.00', '')}</p></div><div class="sumup"><b>${ui.money(total(s))}</b></div><button class="ui-btn ${s === first ? 'ui-btn--primary' : ''}" data-send="${s}" ${total(s) ? '' : 'disabled'}>Review and send</button></header><ul class="rows">${rows.filter((r) => P[r.id].sup === s).sort((a, b) => lasts(a.id) - wait(a.id) - lasts(b.id) + wait(b.id)).map(line).join('')}</ul><div data-foot>${foot(s)}</div></section>`; }).join('');
+    ui.enhance(by('list'));
+  }
+  const find = (id) => rows.find((r) => r.id === id);
+  // While somebody types, only what depends on the number is written again
+  function around(r) { const li = by('list').querySelector(`li[data-id="${r.id}"]`), s = P[r.id].sup, box = li.closest('.sup'); li.querySelector('.when').innerHTML = when(r); li.querySelector('.cost').textContent = ui.money(qty(r) * P[r.id].cost); li.querySelector('.qty small').innerHTML = under(r); box.querySelector('.sumup b').textContent = ui.money(total(s)); box.querySelector('[data-foot]').innerHTML = foot(s); box.querySelector('[data-send]').disabled = !total(s); }
+  by('list').addEventListener('input', (e) => { const id = e.target.dataset.q; if (!id) return; const r = find(id), v = e.target.value.trim(); e.target.setAttribute('aria-invalid', !/^\d*$/.test(v)); r.q = /^\d+$/.test(v) ? Number(v) : 0; r.mine = true; around(r); });
+  by('list').addEventListener('keydown', (e) => { if (e.target.dataset.q && e.key === 'Enter') { const all = [...by('list').querySelectorAll('[data-q]')], n = all[all.indexOf(e.target) + 1]; n?.focus(); n?.select(); } });
+  by('cover').addEventListener('change', () => { cover = Number(by('cover').value); const kept = rows.filter((r) => r.mine).length; rows.forEach((r) => { if (!r.mine && !r.extra) r.q = wish(r.id); }); draw(); if (kept) ui.toast(`${some(kept, 'number')} you typed ${kept === 1 ? 'stays' : 'stay'} as you left ${kept === 1 ? 'it' : 'them'}`); });
+  function why(id, el) { const need = day(id) * (wait(id) + cover); by('whyin').innerHTML = `<b>Why ${wish(id)}?</b><dl><dt>Sales a week, last 8 weeks</dt><dd>${P[id].week}</dd><dt>Weeks to cover: ${wait(id)} days for delivery and ${cover / 7} weeks after</dt><dd>${((wait(id) + cover) / 7).toFixed(1)}</dd><dt>Needed</dt><dd>${Math.ceil(need)}</dd><dt>For sale or on the way</dt><dd>− ${have(id)}</dd><dt>${P[id].pack > 1 ? `Rounded up to boxes of ${P[id].pack}` : 'Sold one by one'}</dt><dd>+ ${wish(id) - (Math.ceil(need) - have(id))}</dd><dt class="t">Order</dt><dd class="t">${wish(id)}</dd></dl>`; ui.show(by('why'), el); }
+  function openSend(s) { sending = s; const S = SUPPLIERS[s], r = rows.filter((x) => P[x.id].sup === s && qty(x)); by('sendt').textContent = `Order from ${S.name}`; by('mail').innerHTML = r.map((x) => `<li><span>${qty(x)} × ${full(x.id)}</span><span class="ui-num">${ui.money(qty(x) * P[x.id].cost)}</span></li>`).join('') + `<li><b>Total without tax</b><b>${ui.money(total(s))}</b></li>`; by('facts').innerHTML = `<dt>Goes to</dt><dd>${S.mail}</dd><dt>Deliver to</dt><dd>Warehouse</dd><dt>Expected</dt><dd>${dayOf(arrive(s), true)}</dd>`; by('words').value = ''; ui.open('send'); }
+  by('sendf').addEventListener('submit', (e) => { e.preventDefault(); const s = sending; ui.close('send'); sent[s] = { po: 1190 + Object.keys(sent).length, sum: total(s) }; rows = rows.filter((r) => P[r.id].sup !== s); draw(); ui.toast(`Order sent to ${SUPPLIERS[s].name}`, { replace: true }); by('list').querySelector('.ui-btn')?.focus({ preventScroll: true }); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.by) { const f = b.parentElement.querySelector('input'), r = find(f.dataset.q), p = P[r.id].pack, n = qty(r); r.q = Math.max(0, d.by > 0 ? (Math.floor(n / p) + 1) * p : (Math.ceil(n / p) - 1) * p); r.mine = true; f.value = r.q; f.setAttribute('aria-invalid', 'false'); around(r); }
+    else if (d.why) why(d.why, b); else if (d.back) { const r = find(d.back); r.q = wish(r.id); r.mine = false; by('list').querySelector(`[data-q="${r.id}"]`).value = r.q; around(r); } else if (d.menu) menuFor = d.menu; else if (d.send) openSend(d.send);
+    else if (d.fill) { const s = d.fill, was = JSON.stringify(rows), names = []; for (const id of Object.keys(P).filter((x) => P[x].sup === s && !find(x)).sort((a, c) => lasts(a) - lasts(c))) { if (total(s) >= SUPPLIERS[s].min) break; const q = wish(id, cover + 28); if (q) { rows.push({ id, q, extra: true, mine: false }); names.push(id); } } draw(); ui.toast(`${some(names.length, 'product')} added`, { action: 'Undo', onAction() { rows = JSON.parse(was); draw(); } }); }
+    else if (d.later) { const was = JSON.stringify(rows), id = menuFor; rows = rows.filter((r) => r.id !== id); draw(); ui.toast(d.later === 'week' ? `${full(id)} comes back on ${dayOf(7)}` : `${full(id)} is no longer suggested`, { action: 'Undo', onAction() { rows = JSON.parse(was); draw(); } }); } else if (d.view) ui.toast(`PO-${d.view} opens here`);
+  });
+  function begin() {
+    const s = ui.state; cover = 28; by('cover').value = '28'; sent = {}; rows = s === 'nothing-to-order' ? [] : Object.keys(P).filter(due).map((id) => ({ id, q: wish(id), mine: false }));
+    if (s === 'changed') Object.assign(find('SKP'), { q: 96, mine: true }); if (s === 'sent') { sent.oak = { po: 1190, sum: total('oak') }; rows = rows.filter((r) => P[r.id].sup !== 'oak'); }
+    draw(); if (s === 'why') setTimeout(() => why('SKP', by('list').querySelector('[data-why="SKP"]')), 80); if (s === 'review') setTimeout(() => openSend('lark'), 50);
+  }
+  begin(); document.addEventListener('ui:state', begin);
+</script>
+</body>
+</html>

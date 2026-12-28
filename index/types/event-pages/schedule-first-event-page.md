@@ -4,11 +4,11 @@
 The programme by time and room fills the page; mark the talks you want.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Conferences, festivals, open days and trade fairs with things running side by side
 - Avoid when: There is one talk or one stage, or the programme is not known yet
-- Gains: The reason to go is the first thing you see; What overlaps is visible at a glance; The plan tells people which ticket they need; The same page is of use on the day itself
+- Gains: The reason to go is the first thing you see; What overlaps is visible at a glance; The plan tells people which ticket they need; The same page is of use on the day itself; A ticket is still only two presses away, without marking anything
 - Costs: Says little to people who do not know the event; A grid does not fit a phone: it needs a second form, a list by time; More than about five rooms no longer fit side by side; The programme must be finished, and be kept right
 - Seen in: PyCon US (days, start times and rooms), FOSDEM (days, rooms and what is on now), pretalx (starred talks, own calendar file), EventMobi (warning when two sessions overlap)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/schedule-first-event-page.html (add `?state=marked`, `?state=clash`, `?state=friday`, `?state=now`)
@@ -32,9 +32,9 @@ Rebuild it with the product's own components. Not tested yet.
 3. A press on the talk itself opens it: time, room, seats, text, speaker, and what runs at the same time
 4. Marking a second talk at the same time is allowed. Both get a warning in words, and the bar counts them and offers “Choose one”
 5. “My plan” shows only what is marked, as a list by time. Overlapping ones stand together with “Keep this one” on each, and Undo afterwards
-6. The bar names the cheapest ticket that covers the plan; the payment window opens with it
-7. After paying, the header says “You are going” with “Show ticket”, and the bar goes away
-8. If a workshop is added later, the bar comes back with “Add the workshop, $70”
+6. The bar names the cheapest ticket that covers the plan. The payment window opens with it and asks how many, from 1 to 8; the line, the total and the button count along
+7. After paying, the header says “You are going” with “Show ticket”, and the bar goes away. Below the ticket: “Cancel for a full refund”, which asks once and names the amount. The plan stays
+8. If a workshop is added later, the bar comes back with “Add the workshop, $70”, for everybody on the order
 
 ## Behaviour
 
@@ -48,6 +48,8 @@ Rebuild it with the product's own components. Not tested yet.
 - A change of room or time is shown in the talk, and people who marked it get a message
 - Messages stand above the bar at the bottom, never on it
 - More than five rooms: choose rooms, or group them into tracks
+- A number over 8 is put back to 8 and shown first; the same press does not pay
+- On the day itself the ticket says “Refunds closed on 11 February.” in place of the cancel button
 
 ## States
 
@@ -63,13 +65,13 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Tab: day, topic, view, then talks in order of time and room; each talk, then its plus
-- Left and Right: day and view
+- Enter or Space on a day or a view: switch to it. Each is a stop of its own
 - Enter on a talk: open it; Escape: back to that talk
 - Space or Enter on the plus: mark or unmark, focus stays there
 
 ## On a phone
 
-No grid. A list by start time, with the time staying on top: title, speaker, room and end, and a 44 px plus. So people still compare what runs at the same time. The bar at the bottom has two buttons side by side. On the day “Earlier today” is folded and the list opens at now.
+No grid. A list by start time, with the time staying on top: title, speaker, room and end, and a 44 px plus. Coffee and lunch stand between the times as a quiet line. Talks at one time stand below each other, so overlaps are read, not seen. The bar at the bottom has two buttons side by side. On the day “Earlier today” is folded and the list opens at now.
 
 ## Accessibility
 
@@ -98,3 +100,12 @@ No grid. A list by start time, with the time staying on top: title, speaker, roo
 - [Event details with ticket box](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md): Read about the event on the left; date, price and button stay in a box on the right.
 - [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - [Trip itinerary by day](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/trip-itinerary-by-day.md) in My bookings and trips pages: One trip, day by day and hour by hour, with the ways between and the free time.
+
+## Tested by agents, not by people
+
+- Feel: The talks sell it: you see at once what is on and what you would miss.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.3 of 7
+- Easy: The hiring talk is on the first screen at both widths; Overlaps are named in words, and My plan lets you keep one; The bar names the ticket that fits your plan
+- Hard: Nothing on the first screen says what the day is about; On a phone the rooms become one list, so what overlaps has to be read
+- Still open: Somebody who has a ticket cannot add another one from the page; A workshop added later is bought for everybody on the order
+- Verdict: ship

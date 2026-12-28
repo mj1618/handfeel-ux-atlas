@@ -4,7 +4,7 @@
 Totals over the list. Click one to see the rows behind it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/index-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Lists of money or stock where the total is the reason to look
 - Avoid when: Nobody would add the records up: a count beside the title is enough
@@ -49,6 +49,7 @@ Rebuild it with the product's own components. Not tested yet.
 - By date, open records come first, late ones on top, those without a date after them, and finished ones last, latest first. A missing price or date never sorts to the top.
 - A record is late from the day after its date until it has left, packed or not.
 - The person can be changed on the record: press the name beside "Assigned to" and choose another, or "Nobody yet". The message offers Undo.
+- A double press on the next-step button counts once, so nothing skips a step.
 - A new record goes on top of what is on the screen, whatever the filters say, with the focus on it. The message offers "Open it".
 
 ## States
@@ -106,3 +107,11 @@ The strip scrolls sideways, two and a half figures wide and about 90 px high; th
 - [Table with saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-saved-view-tabs.md): Tabs over the table hold the filters people use every day, each with its count.
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+
+## Tested by agents, not by people
+
+- Feel: The only page that answered the money question at once. The rest is an ordinary table.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 6.1 of 7
+- Easy: $17,885 was there before any press; The sums follow the search and the filter; The total at the foot agrees with the figure
+- Hard: On a phone the third figure is half hidden; Rows start lower on every visit
+- Verdict: ship

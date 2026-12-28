@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer profile with highlights</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .who { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-4); align-items: center; }
+  .who__id { min-width: 0; display: grid; gap: 2px; } .who__id p { color: var(--text-muted); overflow-wrap: anywhere; }
+  .who__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (max-width: 860px) {
+    .ui-page > .ui-crumbs, .ui-page > nav:has(> .ui-crumbs) { display: none; }
+    h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-4); }
+    .who { grid-template-columns: auto minmax(0, 1fr); align-items: start; } .who__do { grid-column: 1 / -1; } .who__do > .ui-btn:not(.ui-btn--icon) { flex: 1; }
+  }
+  .how .ui-link, a.ui-link[style], .pair__more .ui-link, .side dd .ui-link { padding: 3px 0; margin: -1px 0; display: inline-block; }
+  .know { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: calc(var(--sp-2) * -1); } .know[hidden] { display: none; }
+  .know li { display: flex; align-items: flex-start; gap: 6px; padding: 5px 10px; border-radius: var(--r-md); background: var(--wash-1); min-width: 0; } .know .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+  .now h2 { margin-bottom: var(--sp-2); }
+  .now ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
+  .now li { display: grid; grid-template-rows: auto 1fr auto; gap: 4px; min-width: 0; padding: var(--sp-4); box-shadow: 1px 1px 0 var(--line); }
+  .now h3 { font-size: var(--fs-16); line-height: 22px; letter-spacing: -.006em; } .now p { color: var(--text-muted); } .now .ui-btn { justify-self: start; margin-top: var(--sp-2); } .now .is-late { color: var(--bad); font-weight: var(--fw-medium); }
+  .now__done { display: flex; align-items: center; gap: 6px; min-height: 32px; margin-top: var(--sp-2); color: var(--good); font-weight: var(--fw-medium); }
+  .hist { display: grid; gap: var(--sp-4); } .jot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); }
+  .ev { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 2px var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); } .ev:last-child { border: 0; }
+  .ev > .ui-icon { margin: 0 2px; color: var(--text-muted); } .ev time { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .ev p { grid-column: 2 / -1; color: var(--text-muted); overflow-wrap: anywhere; } .ev b { font-weight: var(--fw-medium); }
+  .side { display: grid; gap: var(--sp-6); align-content: start; } .side .ui-dl { gap: 8px var(--sp-4); } .side dd { overflow-wrap: anywhere; } .side .ui-heading { margin-bottom: var(--sp-1); }
+  .ok { display: flex; align-items: flex-start; gap: var(--sp-2); padding: 6px 0; } .ok .ui-icon { flex: none; margin-top: 1px; } .ok .is-yes { color: var(--good); } .ok .is-no { color: var(--text-muted); } .ok small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .callcard { display: grid; gap: var(--sp-3); width: 280px; max-width: 100%; } .callcard strong { font-size: var(--fs-20); }
+  @media (max-width: 640px) { .callcard { width: auto; } }
+  @media (max-width: 860px) { .now ul { border-radius: var(--r-md); } .side .ui-dl { grid-template-columns: 112px minmax(0, 1fr); } .side .ui-dl dd { text-align: left; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span>Harbour Office</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#">Inbox</a><a class="ui-tab" href="#">Orders</a><a class="ui-tab" href="#" aria-current="page">Customers</a><a class="ui-tab" href="#">Invoices</a><a class="ui-tab" href="#">Products</a></nav>
+  <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Search" data-demo><i data-ui-icon="search"></i></button><span class="ui-avatar ui-avatar--sm ui-avatar--1" title="Priya Raghunathan">PR</span></div>
+</header>
+<div class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#" aria-label="Back to customers"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Customers</span></div>
+<main class="ui-page ui-page--wide">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#">Customers</a></li><li aria-current="page" id="crumb">Marta Achterberg</li></ol></nav>
+  <header class="who" id="who"></header>
+  <ul class="know" id="know" aria-label="Good to know"></ul>
+  <div id="alert" hidden></div>
+  <section class="now" id="now" aria-labelledby="now-t"></section>
+  <div class="ui-with-aside">
+    <section class="hist" aria-labelledby="hist-t">
+      <div class="ui-heading"><h2 id="hist-t" tabindex="-1">History</h2><span class="ui-segment" role="group" aria-label="Show" id="kind"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="order">Orders</button><button aria-pressed="false" data-value="talk">Messages</button><button aria-pressed="false" data-value="note">Notes</button></span></div>
+      <form class="jot" id="jot"><input class="ui-input" id="note" aria-label="Add a note for the team" placeholder="Add a note for the team" autocomplete="off"><button class="ui-btn ui-btn--lg">Add note</button></form>
+      <div id="list"></div>
+    </section>
+    <aside class="side" id="side" aria-label="Details"></aside>
+  </div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="call" popover aria-label="Call Marta"><div class="callcard" id="callcard"></div></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="More"><button class="ui-menu__item" data-demo><i data-ui-icon="edit"></i><span>Edit details</span></button><button class="ui-menu__item" data-demo><i data-ui-icon="users"></i><span>Merge with another contact</span></button><button class="ui-menu__item" data-demo><i data-ui-icon="download"></i><span>Export her data</span></button></div>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same customer in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const P = {
+    marta: ['Marta Achterberg', 'MA', 4, 'Practice manager', 'Fitzroy', 'marta@lindqvistdental.example', '0491 570 156'],
+    henrik: ['Henrik Lindqvist', 'HL', 2, 'Owner', 'Head office', 'henrik@lindqvistdental.example', '0491 570 157'],
+    sunita: ['Sunita Rao', 'SR', 3, 'Finance manager', 'Head office', 'accounts@lindqvistdental.example', '(03) 5550 0142'],
+    jonah: ['Jonah Whitcombe', 'JW', 5, 'Facilities coordinator', 'Head office', 'jonah@lindqvistdental.example', '0491 570 158'],
+    tobias: ['Tobias Okonkwo', 'TO', 6, 'Practice manager', 'Brunswick', 'tobias@lindqvistdental.example', '0491 570 159'],
+    leila: ['Leila Haddad', 'LH', 1, 'Practice manager', 'Geelong', 'leila@lindqvistdental.example', '0491 570 110']
+  };
+  const name = (k) => P[k][0], first = (k) => name(k).split(' ')[0];
+  const face = (k, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${P[k][2]}" aria-hidden="true">${P[k][1]}</span>`;
+  const copy = (text) => navigator.clipboard?.writeText(text).catch(() => {});
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+
+  /* ---- this option ---- */
+  const HISTORY = [
+    ['note', 'note', 'Malik Osei', 'added a note', 'Sent a new left armrest. She keeps the chair, no pick-up needed.', '22 Dec', 'edit'],
+    ['order', 'order', '', '<b>Order 4182</b> placed online, $2,370.00', '6 task chairs, black. For the new treatment rooms. Henrik Lindqvist approved it.', '21 Dec', 'cart'],
+    ['talk', 'talk', 'Marta', 'wrote by email', 'One of the chairs came with a broken armrest. Can you send only the part? We need the chair itself.', '17 Dec', 'mail'],
+    ['talk', 'talk', 'Priya Raghunathan', 'called, 6 minutes', 'She plans two more rooms for March and would like a quote in January.', '30 Nov', 'phone'],
+    ['order', 'order', '', '<b>Invoice INV-2046</b> sent, $1,284.50', 'For order 4127. Due 22 December.', '22 Nov', 'receipt'],
+    ['order', 'order', '', '<b>Order 4127</b> delivered', 'Paper, gloves and 2 filing cabinets.', '20 Nov', 'truck'],
+    ['order', 'order', '', '<b>Order 3968</b> delivered, paid in 17 days', 'Reception desk and 4 visitor chairs.', '9 Sep', 'truck'],
+    ['note', 'note', 'Imogen Kerr', 'added a note', 'Invoices go to Sunita Rao in finance. Marta gets a copy.', '2 Sep', 'edit']];
+  const KNOW = [['clock', 'Call before 8:30 am or after 4 pm'], ['truck', 'Deliver to the rear lane, not the front door'], ['chat', 'Prefers email to phone']];
+  let mode = ui.state, notes = [], kind = 'all', done = {};
+  const fresh = () => mode === 'new', hold = () => mode === 'on-hold', left = () => mode === 'left-company';
+  const NOW = () => fresh() ? [['order', 'Order 4190 is waiting to be packed', '2 monitor arms, $318.00. Placed today at 11:20 am.', 'Open the order']]
+    : left() ? [['order', 'Order 4182 still has her name on it', '6 task chairs, to be delivered on Tue 5 January.', 'Change to Tobias', 'Tobias is now the contact for order 4182']]
+    : [['invoice', hold() ? 'Invoice INV-1988 is 48 days overdue' : 'Invoice INV-2046 is overdue', hold() ? '<span class="is-late">$1,284.50, was due Tue 10 November.</span> 3 reminders sent.' : '<span class="is-late">$1,284.50, was due Tue 22 December.</span> She usually pays in 19 days.', hold() ? 'Call finance' : 'Send a reminder', hold() ? '' : 'Reminder sent to Marta and Sunita'],
+       ['case', 'New armrest arrives tomorrow', 'Case 812: a chair came with a broken armrest on 17 December.', 'Open the case'],
+       ['order', hold() ? 'Order 4182 is waiting for the payment' : 'Order 4182 comes on Tue 5 January', '6 task chairs, $2,370.00, to the Fitzroy clinic.', 'Open the order']];
+  function draw() {
+    const nm = fresh() ? 'Nadia Ferreira' : name('marta');
+    $('#crumb').textContent = nm;
+    $('#who').innerHTML = `${fresh() ? '<span class="ui-avatar ui-avatar--lg ui-avatar--1" aria-hidden="true">NF</span>' : face('marta', 'lg')}<div class="who__id"><h1>${nm}</h1><p>${fresh() ? 'New customer. First order today at 11:20 am.' : left() ? 'Was practice manager at <a class="ui-link" href="#">Lindqvist Dental Group</a> until 23 December 2026' : 'Practice manager at <a class="ui-link" href="#">Lindqvist Dental Group</a>, Fitzroy. Customer since March 2021.'}</p></div>
+      <div class="who__do"><button class="ui-btn" ${fresh() || left() ? 'data-demo' : 'data-ui-popover="call"'}>${icon('phone')}Call</button><button class="ui-btn" data-demo>${icon('mail')}Email</button><button class="ui-btn ui-btn--primary" data-demo ${hold() || left() ? 'disabled' : ''}>New order</button><button class="ui-btn ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More for this customer">${icon('more')}</button></div>`;
+    $('#know').hidden = fresh() || left();
+    $('#know').innerHTML = KNOW.map(([ic, s]) => `<li>${icon(ic, 'sm')}<span>${s}</span></li>`).join('');
+    $('#alert').hidden = !(hold() || left());
+    $('#alert').innerHTML = hold() ? `<div class="ui-alert ui-alert--bad">${icon('lock')}<div class="ui-alert__body"><p class="ui-alert__title">New orders are stopped until $1,284.50 is paid</p><p>Imogen Kerr stopped them on Mon 14 December. She can lift it for one order.</p></div><button class="ui-btn ui-btn--sm" data-demo>Ask Imogen</button></div>`
+      : left() ? `<div class="ui-alert ui-alert--warn">${icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">Marta left the company on Wed 23 December</p><p>Write to Tobias Okonkwo instead. He looks after Fitzroy for now.</p></div><button class="ui-btn ui-btn--sm" data-demo>Open Tobias</button></div>` : '';
+    drawNow(); drawList(); drawSide();
+  }
+  function drawNow() {
+    $('#now').innerHTML = `<h2 id="now-t">Open now</h2><ul>${NOW().map(([k, t, p, b, said]) => `<li><h3>${t}</h3><p>${p}</p>${done[k] ? `<span class="now__done" data-done="${k}" tabindex="-1">${icon('check', 'sm')}${done[k]}</span>` : `<button class="ui-btn ui-btn--sm" ${said ? `data-act="${k}" data-said="${said}"` : 'data-demo'}>${b}</button>`}</li>`).join('')}</ul>`;
+  }
+  const row = ([, , by, what, text, when, ic]) => `<article class="ev">${icon(ic)}<div>${by ? `<b>${h(by)}</b> ` : ''}${what}</div><time>${when}</time>${text ? `<p>${h(text)}</p>` : ''}</article>`;
+  function drawList() {
+    if (mode === 'history-failed') { $('#list').innerHTML = `<div class="ui-alert ui-alert--bad">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The history did not load</p><p>Her details and open matters on this page are up to date.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>`; return; }
+    const base = fresh() ? [['order', 'order', '', '<b>Order 4190</b> placed online, $318.00', '2 monitor arms. Paid by card.', 'Today', 'cart']] : hold() ? HISTORY.map((e) => e[3].includes('INV-2046') ? ['order', 'order', '', '<b>Invoice INV-1988</b> sent, $1,284.50', 'For order 4009. Due 10 November.', '11 Oct', 'receipt'] : e[3].includes('4127') ? ['order', 'order', '', '<b>Order 4009</b> delivered', 'Paper, gloves and 2 filing cabinets.', '9 Oct', 'truck'] : e) : HISTORY;
+    const rows = [...notes, ...base].filter((e) => kind === 'all' || e[0] === kind);
+    $('#list').innerHTML = rows.map(row).join('') || `<p class="ui-muted">${kind === 'note' ? 'No notes yet. The first one goes in the box above.' : 'Nothing here yet.'}</p>`;
+  }
+  const ok = (yes, t, s) => `<li class="ok"><span class="${yes ? 'is-yes' : 'is-no'}">${icon(yes ? 'check' : 'x', 'sm')}</span><span>${t}<small>${s}</small></span></li>`;
+  function drawSide() {
+    const m = P.marta;
+    $('#side').innerHTML = `
+      <section><div class="ui-heading"><h2>Contact</h2></div><dl class="ui-dl"><dt>Email</dt><dd><a class="ui-link" href="mailto:${fresh() ? 'nadia.ferreira@mailbox.example' : m[5]}">${fresh() ? 'nadia.ferreira@mailbox.example' : m[5]}</a></dd><dt>Mobile</dt><dd class="ui-num">${fresh() ? '<span class="ui-muted">Not given</span>' : m[6]}</dd>${fresh() ? '' : '<dt>Delivers to</dt><dd>214 Harrow Street, Fitzroy</dd><dt>Looked after by</dt><dd>Priya Raghunathan</dd>'}</dl></section>
+      <section><div class="ui-heading"><h2>Money</h2></div><dl class="ui-dl"><dt>Owes now</dt><dd class="ui-num">${fresh() ? '$0.00' : '$1,284.50'}</dd><dt>Bought this year</dt><dd class="ui-num">${fresh() ? '$318.00' : '$12,640.00'}</dd>${fresh() ? '' : '<dt>Orders</dt><dd>34 since 2021</dd><dt>Pays in</dt><dd>19 days on average</dd>'}</dl></section>
+      <section><div class="ui-heading"><h2>May we write to her?</h2></div><ul>${ok(true, 'About orders and deliveries', 'Always, by email')}${fresh() ? ok(false, 'Offers and news', 'She left the box empty today') : ok(true, 'Offers and news', 'She said yes on 3 February 2024, on our website')}${ok(false, 'Text messages', fresh() ? 'No mobile number' : 'She said no on 12 June 2025')}</ul></section>`;
+    $('#callcard').innerHTML = `<div class="ui-alert ui-alert--warn">${icon('clock')}<div class="ui-alert__body"><p>It is 2:10 pm. She is with patients until 4 pm.</p></div></div><div><span class="ui-muted">Mobile</span><br><strong class="ui-num">${m[6]}</strong></div><div class="ui-row ui-row--wrap"><a class="ui-btn ui-btn--primary" href="tel:0491570156" id="dial">Call anyway</a><button class="ui-btn" id="later">Remind me at 4 pm</button></div>`;
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-act]'), b = e.target.closest('button, a');
+    if (a) { const k = a.dataset.act; done[k] = a.dataset.said; drawNow(); if (k === 'invoice') { notes.unshift(['talk', 'talk', 'You', 'sent a reminder for INV-2046', '', 'Just now', 'send']); drawList(); } $(`[data-done="${k}"]`)?.focus({ preventScroll: true }); toast(a.dataset.said, { action: 'Undo', onAction() { delete done[k]; if (k === 'invoice') notes = notes.filter((n) => n[6] !== 'send'); drawNow(); drawList(); $(`[data-act="${k}"]`)?.focus(); } }); }
+    if (b?.id === 'again') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { mode = 'default'; drawList(); $('#hist-t').focus({ preventScroll: true }); ui.say('History loaded'); }, 600); }
+    if (b?.id === 'later') { ui.hide($('#call')); toast('We remind you today at 4 pm', { action: 'Undo', onAction() {} }); }
+    if (b?.id === 'dial') { e.preventDefault(); ui.hide($('#call')); toast(`Calling ${P.marta[6]}`, { kind: 'info' }); }
+  });
+  $('#kind').addEventListener('ui:change', (e) => { kind = e.detail.value; drawList(); });
+  $('#jot').addEventListener('submit', (e) => { e.preventDefault(); const t = $('#note').value.trim(); if (!t) { $('#note').focus(); return; } const n = ['note', 'note', 'You', 'added a note', t, 'Just now', 'edit']; notes.unshift(n); $('#note').value = ''; if (kind !== 'all' && kind !== 'note') { $('#kind [data-value="all"]').click(); } drawList(); toast('Note added', { action: 'Undo', onAction() { notes = notes.filter((x) => x !== n); drawList(); } }); });
+  document.addEventListener('ui:state', () => { mode = ui.state; notes = []; done = {}; draw(); });
+  draw();
+}
+</script>
+</body>
+</html>

@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Supplier bills, receipts, card payments and shared costs, where the total is on paper and the lines are up to you
 - Avoid when: The total is what you are trying to find out, as on a quote, an order or your own invoice
 - Gains: Nobody works out the remainder on a calculator; A sum that disagrees with the paper shows at once and cannot be posted; Amounts and percentages mix in one list
-- Costs: “Put the rest here” makes the sum agree even when another line is wrong; People must know whether tax is inside the total; No quantity, price or pasting, only what it is for and how much
+- Costs: “Put the rest here” makes the sum agree even when another line is wrong; People must know whether tax is inside the total; No quantity, unit price or tax per line, only what it is for and how much
 - Seen in: Expensify, Counta, Tiller, Quicken
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/split-a-total.html (add `?state=start`, `?state=even`, `?state=too-much`, `?state=all-placed`, `?state=many`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/split-a-total.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/split-a-total-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components.
 3. Column names: What it is for, Amount, Share.
 4. One row for each line: what it is for (free text here; an account, project or person in your product), amount with $, share with %, a place for “Put the rest here”, and Remove.
 5. Under a firm line, in the Amount column and in the largest figures on the page: “Left to place $86.00”. Below it, small: “$1,154.00 of $1,240.00 placed”.
-6. Then Add line and Split evenly, with room beside them for what the split did.
+6. Then Add line and Split evenly, with room beside them for what the split did. Until then it says “Rows from a spreadsheet can be pasted in”.
 7. A bar at the bottom of the window: saved or not, Save as draft, Post bill.
 
 ## Flow
@@ -48,6 +48,7 @@ Rebuild it with the product's own components.
 - Post bill can always be pressed. With a remainder it does not post, says how much is not on a line and goes to the line to fill. With too much it goes to the amount typed last. Empty lines are ignored.
 - For 500 ms after Enter has led to Post bill it takes no press, so a doubled Enter does not post.
 - Remove takes the line away at once, with Undo. For 500 ms after that no Remove works, so a doubled press does not take the next line too.
+- Rows pasted into any box become lines: the first words are the purpose, the last number is the amount, and a heading row is skipped. The remainder shows at once whether the list agrees with the paper. Undo takes the pasted lines away, except those changed since.
 - A line below zero is allowed, for a discount or a credit on the bill.
 
 ## States
@@ -71,7 +72,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Each line takes two rows: purpose and Remove, then amount, share and “Put the rest here”. Left to place stays above the two buttons. While the keyboard is open the buttons go away and the figure sits on top of the keys. There is no Tab, so the button does its work.
+Each line takes two rows: purpose and Remove, then amount, share and “Put the rest here”. Left to place stays above the two buttons, and the page scrolls so that the box with the cursor is never behind it. While the keyboard is open the buttons go away and the figure sits on top of the keys. There is no Tab, so Enter or the button does its work.
 
 ## Accessibility
 

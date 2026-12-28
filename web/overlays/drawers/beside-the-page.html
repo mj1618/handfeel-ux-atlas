@@ -201,7 +201,8 @@ function swap() { const id = now; pin = null; now = id; doPin(); }
 document.addEventListener('keydown', (e) => {
   const typing = e.target.matches('input, textarea, select, [role=separator]'), inRow = e.target.closest?.('tr[data-id]');
   if (e.key === 'Escape' && !$('[popover]:popover-open:not(.ui-toasts)')) {
-    if (e.target.closest?.('#panel') && !narrow.matches) { e.preventDefault(); flush(); (rowButton(now) ?? find).focus(); } else if (now) { e.preventDefault(); hide(); }
+    if (e.target === find && find.value) { e.preventDefault(); find.value = ''; find.dispatchEvent(new Event('input', { bubbles: true })); } // first the search, then the panel
+    else if (e.target.closest?.('#panel') && !narrow.matches) { e.preventDefault(); flush(); (rowButton(now) ?? find).focus(); } else if (now) { e.preventDefault(); hide(); }
     return;
   }
   if (typing || e.metaKey || e.ctrlKey || e.altKey) return;

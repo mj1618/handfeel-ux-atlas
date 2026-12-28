@@ -4,7 +4,7 @@
 Several people tick one list at once; rows never move, each tick shows who.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A run-through done together: a server move, an opening, a handover, an event.
 - Avoid when: One person works on it, or tasks take days and need dates.
@@ -82,3 +82,11 @@ Rows are at least 64 px high and the whole row is the target. Name and time stan
 
 - [Quick-add to-do list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/type-and-tick.md): Type a task with its date in one line, press Enter, tick it when done.
 - [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+
+## Tested by agents, not by people
+
+- Feel: Steady: names and times appear, and no row moves. It is clear which step is free.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 3.8 of 7
+- Easy: The next free step is plain; Taking off somebody else's tick asks first; Rows hold still while others tick
+- Hard: No dates at all; Done steps keep pushing the open ones down until they are hidden
+- Verdict: ship

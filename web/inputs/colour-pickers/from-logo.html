@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colours from your logo</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 960px; margin: 0 auto; padding: 40px 24px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 48px; align-items: start; }
+  form { display: grid; gap: 24px; } fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  legend, .h { display: block; padding: 0; margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  .cap { margin: 0 0 12px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .logo { display: grid; place-items: center; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); max-width: none; box-shadow: none; }
+  .logo canvas { display: block; max-width: 100%; height: auto; cursor: crosshair; }
+  .logo__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; margin-top: 8px; } .logo__foot p { margin: 0; }
+  .file { position: relative; overflow: hidden; } .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; } .file:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .found { display: flex; flex-wrap: wrap; gap: 14px 12px; }
+  .fc { position: relative; display: grid; justify-items: center; gap: 6px; width: 60px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); cursor: pointer; }
+  .fc input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .fc i { display: grid; place-items: center; width: 100%; height: 40px; border-radius: var(--r-md); background: var(--c); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 20%, transparent); } .fc .ui-icon { opacity: 0; stroke-width: 2.25; }
+  .fc:hover i { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--line-field); } .fc :checked ~ i { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); } .fc :checked ~ i .ui-icon { opacity: 1; } .fc :checked ~ span { color: var(--text); font-weight: var(--fw-medium); } .fc :focus-visible ~ i { outline: 2px solid var(--accent); outline-offset: 5px; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .try > p { width: 100%; margin: 0; } #bad { margin: 8px 0 0; } .try { padding-top: 20px; border-top: 1px solid var(--line); }
+  .doc { overflow: hidden; padding: 0; max-width: none; border-radius: var(--r-md); }
+  .doc__logo { padding: 20px 28px 14px; } .doc__logo canvas { display: block; height: 40px; width: auto; max-width: 100%; } .doc__logo b { font-size: var(--fs-20); line-height: 40px; }
+  .band { display: flex; justify-content: space-between; gap: 16px; padding: 10px 28px; background: var(--main); color: var(--on-main); font-weight: var(--fw-medium); }
+  .doc__in { display: grid; gap: 18px; padding: 22px 28px 28px; } .doc__in p { margin: 0; } .due { font-size: var(--fs-24); line-height: 30px; font-weight: var(--fw-strong); } .doc .ui-totals { width: auto; }
+  .pay { justify-self: start; padding: 9px 16px; border-radius: var(--r-md); background: var(--second); color: var(--on-second); font-weight: var(--fw-medium); }
+  @media (min-width: 861px) { form > .ui-btn { justify-self: start; } }
+  @media (max-width: 860px) {
+    .stage { padding: 0 16px 24px; } .two { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    /* The effect stays in sight as a strip on top */
+    .show { order: -1; position: sticky; top: 0; z-index: 5; margin: 0 -16px; padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .show .cap, .doc__logo, .doc .ui-totals, .doc__in > p:first-child { display: none; } .band { padding: 10px 16px; } .doc__in { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 12px 16px; } .due { font-size: var(--fs-16); line-height: 22px; } .pay { padding: 6px 12px; } form > .ui-btn { width: 100%; }
+    .found { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); } .fc { width: auto; } .fc i { height: 44px; }
+  }
+</style>
+</head>
+<body>
+<main class="stage" id="all">
+<!-- handfeel:component:start -->
+<div class="two">
+  <form id="form" novalidate>
+    <section id="drop" hidden><h2 class="h">Your logo</h2>
+      <label class="ui-drop"><i data-ui-icon="upload"></i><b>Drop your logo here</b><span>or choose a file: PNG, JPG or SVG, up to 5 MB</span><input type="file" id="f1" accept="image/*" aria-label="Choose your logo" aria-describedby="bad"></label>
+      <p class="ui-error" id="bad" role="alert" hidden></p></section>
+    <section id="has"><h2 class="h">Your logo</h2>
+      <div class="ui-paper logo"><canvas id="logo" role="img" aria-label="Your logo"></canvas></div>
+      <div class="logo__foot"><p class="ui-help" id="hint"></p><label class="ui-btn ui-btn--sm file">Replace logo<input type="file" id="f2" accept="image/*" aria-label="Replace logo"></label></div></section>
+    <fieldset id="fs1"><legend>Main colour</legend><div class="found" id="r1"></div></fieldset>
+    <fieldset id="fs2"><legend>Button colour</legend><div class="found" id="r2"></div></fieldset>
+    <button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Save colours</button>
+    <div class="try"><p class="ui-small ui-muted">Sample logos to try</p><button class="ui-btn ui-btn--sm" type="button" data-try="two">Two colours</button><button class="ui-btn ui-btn--sm" type="button" data-try="black">Black only</button><button class="ui-btn ui-btn--sm" type="button" data-try="many">Many colours</button></div>
+  </form>
+  <section class="show" aria-label="Your invoice in these colours"><h2 class="cap">On your invoice</h2>
+    <div class="ui-paper doc"><div class="doc__logo" id="dl"></div><div class="band"><span>Tax invoice</span><span class="ui-num">INV-2046</span></div>
+      <div class="doc__in"><p>Okafor and Daughters<br><span class="ui-muted">Due 11 January 2027</span></p><p class="due ui-num">$2,310.00</p>
+        <dl class="ui-totals"><dt>Website design</dt><dd>1,800.00</dd><dt>Photo shoot, half a day</dt><dd>300.00</dd><dt>GST</dt><dd>210.00</dd><div class="ui-totals__sum"><dt>Total AUD</dt><dd>2,310.00</dd></div></dl>
+        <span class="pay">Pay now</span></div></div></section>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+  const $ = (s) => document.querySelector(s), paint = (c) => '#' + c, LIGHT = 'FFFFFF', DARK = '000000';
+  const rgb = (c) => [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16)), hex = (a) => a.map((n) => Math.round(n).toString(16).padStart(2, '0')).join('').toUpperCase();
+  const lum = (c) => { const [r, g, b] = rgb(c).map((x) => { x /= 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  const inkOn = (c) => (1.05 / (lum(c) + .05) >= 4.5 ? LIGHT : DARK), grey = (c) => { const v = rgb(c); return Math.max(...v) - Math.min(...v) < 24; }, far = (a, b) => Math.hypot(...a.map((x, i) => x - b[i]));
+  /* A plain word for a colour, so that two people can talk about it */
+  function nameOf(c) {
+    const [r, g, b] = rgb(c), M = Math.max(r, g, b), m = Math.min(r, g, b), d = M - m, l = (M + m) / 510; if (d < 24) return l < .2 ? 'Black' : l > .85 ? 'White' : 'Grey';
+    const h = 60 * (M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4), n = h < 14 || h >= 345 ? 'Red' : h < 38 ? 'Orange' : h < 66 ? 'Yellow' : h < 162 ? 'Green' : h < 197 ? 'Teal' : h < 250 ? 'Blue' : h < 295 ? 'Purple' : 'Pink';
+    return l < .25 && n === 'Blue' ? 'Navy' : l < .35 && n === 'Pink' ? 'Maroon' : l < .4 && /Orange|Yellow/.test(n) ? 'Brown' : n;
+  }
+  const logo = $('#logo'), pen = logo.getContext('2d', { willReadFrequently: true });
+
+  /* Sample logos, drawn here */
+  const shape = (color, draw) => { pen.fillStyle = paint(color); pen.beginPath(); draw(); pen.fill(); };
+  const word = (text, color, x) => { pen.fillStyle = paint(color); pen.font = `600 44px ${getComputedStyle(document.body).fontFamily}`; pen.textBaseline = 'middle'; pen.fillText(text, x, 52); };
+  const size = (w, h) => { logo.width = w; logo.height = h; pen.clearRect(0, 0, w, h); };
+  const LOGOS = {
+    two() { size(300, 100); shape('0B7A82', () => { pen.arc(46, 50, 38, Math.PI / 2, Math.PI * 2); pen.lineTo(46, 50); }); shape('D9641E', () => { pen.moveTo(52, 56); pen.arc(52, 56, 32, 0, Math.PI / 2); }); word('Bellbird', '1F3A5F', 108); },
+    black() { size(300, 100); shape('16191B', () => { pen.arc(46, 50, 38, Math.PI / 2, Math.PI * 2); pen.lineTo(46, 50); }); shape('16191B', () => { pen.moveTo(52, 56); pen.arc(52, 56, 32, 0, Math.PI / 2); }); word('Bellbird', '16191B', 108); },
+    many() { size(300, 100); ['C4322B', 'F0B429', '2E7D42', '2563C9', '7A3FA8', '0B9AA5'].forEach((c, i) => shape(c, () => { const a = i * Math.PI / 3; pen.ellipse(46 + 21 * Math.cos(a), 50 + 21 * Math.sin(a), 20, 11, a, 0, Math.PI * 2); })); word('Bellbird', '16191B', 108); },
+  };
+
+  /* Count the colours, leave out the paper, join near ones, keep up to six that cover at least 2% */
+  function count() {
+    const { width: w, height: h } = logo, d = pen.getImageData(0, 0, w, h).data, px = (x, y) => d.slice((y * w + x) * 4, (y * w + x) * 4 + 4), corners = [px(0, 0), px(w - 1, 0), px(0, h - 1), px(w - 1, h - 1)];
+    const paper = corners.every((c) => c[3] > 200 && far([...c].slice(0, 3), [...corners[0]].slice(0, 3)) < 12) ? [...corners[0]].slice(0, 3) : null, bins = new Map(); let all = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      const c = [d[i], d[i + 1], d[i + 2]]; if (d[i + 3] < 250 || Math.min(...c) > 243 || (paper && far(c, paper) < 40)) continue;
+      const k = c.map((x) => x >> 3).join(), b = bins.get(k) ?? { n: 0, s: [0, 0, 0] }; b.n++; c.forEach((x, j) => { b.s[j] += x; }); bins.set(k, b); all++;
+    }
+    const out = []; for (const b of [...bins.values()].sort((a, z) => z.n - a.n)) { const c = b.s.map((x) => x / b.n), near = out.find((o) => far(o.c, c) < 56); if (near) near.n += b.n; else out.push({ c, n: b.n }); }
+    return out.filter((o) => o.n / all >= .02).sort((a, z) => z.n - a.n).slice(0, 6).map((o) => ({ code: hex(o.c) }));
+  }
+
+  let colours = [], main = null, second = null, loaded = true;
+  const row = (id, name, value) => { $(id).innerHTML = colours.map((c) => `<label class="fc" style="--c:${paint(c.code)};--ink:${paint(inkOn(c.code))}"><input type="radio" name="${name}" value="${c.code}"${c.code === value ? ' checked' : ''} aria-label="${nameOf(c.code)}, ${paint(c.code)}"><i>${ui.icon('check', 'sm')}</i><span>${nameOf(c.code)}</span></label>`).join(''); };
+  function preview() {
+    const m = main ?? '66727A', s = second ?? '66727A';
+    for (const [k, v] of [['--main', m], ['--on-main', inkOn(m)], ['--second', s], ['--on-second', inkOn(s)]]) $('#all').style.setProperty(k, paint(v));
+  }
+  function draw() {
+    $('#drop').hidden = loaded; for (const id of ['#has', '#fs1', '#fs2', '#save']) $(id).hidden = !loaded; $('.try').hidden = false;
+    if (loaded) { row('#r1', 'main', main); row('#r2', 'second', second); const c = document.createElement('canvas'); c.width = logo.width; c.height = logo.height; c.getContext('2d').drawImage(logo, 0, 0); c.setAttribute('aria-hidden', 'true'); $('#dl').replaceChildren(c); } else $('#dl').innerHTML = '<b>Bellbird Trading</b>';
+    preview();
+  }
+  function take() {
+    colours = count(); const n = colours.length, bright = colours.filter((c) => !grey(c.code));
+    if (!n) return refuse('We found no colour in this logo: it is all white. Use the dark version of your logo.');
+    main = (bright[0] ?? colours[0]).code; second = (bright[1] ?? bright[0] ?? colours[0]).code; loaded = true; $('#bad').hidden = true;
+    if (!bright.length) { colours.push(...['0B7A82', '2563C9', 'C4322B', '2E7D42'].map((code) => ({ code }))); }
+    $('#hint').textContent = bright.length ? 'A colour is missing? Press it in the logo.' : 'Your logo is black only. Stay with black, or add a colour.';
+    draw(); ui.say(`${n} ${n === 1 ? 'colour' : 'colours'} found in your logo.`);
+  }
+  function refuse(text) { loaded = false; main = second = null; $('#bad').innerHTML = `${ui.icon('alert', 'sm')}<span>${text}</span>`; $('#bad').hidden = false; draw(); }
+  function open(file) {
+    if (!file) return; if (!file.type.startsWith('image/')) return refuse(`${ui.escape(file.name)} is not a picture. Use a PNG, JPG or SVG.`); if (file.size > 5e6) return refuse(`${ui.escape(file.name)} is larger than 5 MB. Export a smaller one.`);
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { const w = img.naturalWidth || 300, h = img.naturalHeight || 100, k = Math.min(300 / w, 140 / h); size(Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k))); pen.drawImage(img, 0, 0, logo.width, logo.height); URL.revokeObjectURL(url); take(); };
+    img.onerror = () => { URL.revokeObjectURL(url); refuse(`${ui.escape(file.name)} could not be opened. Try to export it as a PNG.`); }; img.src = url;
+  }
+  document.addEventListener('ui:files', (e) => open(e.detail.files[0])); $('#f2').onchange = (e) => { open(e.target.files[0]); e.target.value = ''; };
+  document.querySelectorAll('[data-try]').forEach((b) => { b.onclick = () => { LOGOS[b.dataset.try](); take(); }; });
+  $('#form').addEventListener('change', (e) => { if (e.target.name === 'main') main = e.target.value; else if (e.target.name === 'second') second = e.target.value; else return; preview(); });
+  /* A small patch of colour that the count left out can be pressed in the logo itself */
+  logo.onclick = (e) => {
+    const r = logo.getBoundingClientRect(), d = pen.getImageData(Math.floor((e.clientX - r.left) * logo.width / r.width), Math.floor((e.clientY - r.top) * logo.height / r.height), 1, 1).data; if (d[3] < 200) return;
+    const code = hex([...d].slice(0, 3)), same = colours.find((c) => far(rgb(c.code), rgb(code)) < 12); if (!same) colours.push({ code });
+    main = (same ?? { code }).code; draw(); ui.say(`${paint(main)} is now the main colour.`);
+  };
+  $('#form').onsubmit = (e) => { e.preventDefault(); ui.toast(`Colours saved: ${paint(main)} and ${paint(second)}`, { kind: 'good' }); };
+  function start() {
+    const s = ui.state;
+    if (s === 'no-logo') { loaded = false; main = second = null; $('#bad').hidden = true; return draw(); }
+    if (s === 'wrong-file') return refuse('Price list 2027.pdf is not a picture. Use a PNG, JPG or SVG.');
+    LOGOS[s === 'black-only' ? 'black' : s === 'many-colours' ? 'many' : 'two'](); take();
+  }
+  document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>
