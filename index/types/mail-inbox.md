@@ -111,7 +111,7 @@ One pane at a time. The list is first, folders are a menu on the title, and a me
 
 - Full-width list (`mail-inbox/full-width-list`): One line per message across the page; a message opens as its own page. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/full-width-list.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/full-width-list.jpg)
 - Split inbox (`mail-inbox/split-by-kind`): Tabs for People, Updates, Receipts and Reading, each shown its own way. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/split-by-kind.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/split-by-kind.jpg)
-- record-pages/through-the-list (not in the index yet)
+- Record page with previous and next (`record-pages/through-the-list`): A bar with Previous, Next and "7 of 23" walks through the list you came from. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/through-the-list.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/through-the-list.jpg)
 
 ### 2. Full-width list (`mail-inbox/full-width-list`)
 
@@ -192,7 +192,7 @@ Rows get three lines: sender and time, subject, one line of text. A "Select" but
 
 - Three-pane inbox (`mail-inbox/three-pane`): Folders, message list and the open message sit side by side. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/three-pane.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/three-pane.jpg)
 - Split inbox (`mail-inbox/split-by-kind`): Tabs for People, Updates, Receipts and Reading, each shown its own way. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/split-by-kind.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/split-by-kind.jpg)
-- data-tables/tick-and-act (not in the index yet)
+- Table with row selection and bulk actions (`data-tables/tick-and-act`): Tick rows, and the header turns into a bar of actions for everything you selected. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/tick-and-act.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/tick-and-act.jpg)
 
 ### 3. Conversation inbox (`mail-inbox/chat-style`)
 
@@ -272,7 +272,7 @@ The people list is the first screen, a conversation the second, with Back, Later
 
 - Three-pane inbox (`mail-inbox/three-pane`): Folders, message list and the open message sit side by side. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/three-pane.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/three-pane.jpg)
 - Board by stage (`mail-inbox/board-by-stage`): Messages are cards in columns: New, To answer, Waiting, Done. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/board-by-stage.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/board-by-stage.jpg)
-- record-pages/story-and-facts (not in the index yet)
+- Main column with details sidebar (`record-pages/story-and-facts`): Activity in the wide column, editable details in a sidebar next to it. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/story-and-facts.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/story-and-facts.jpg)
 
 ### 4. Split inbox (`mail-inbox/split-by-kind`)
 
@@ -600,7 +600,7 @@ One column at a time, chosen with tabs that show the count. No dragging: the men
 
 - Conversation inbox (`mail-inbox/chat-style`): People on the left, one running chat with each person on the right. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/chat-style.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/chat-style.jpg)
 - Three-pane inbox (`mail-inbox/three-pane`): Folders, message list and the open message sit side by side. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/three-pane.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/three-pane.jpg)
-- data-tables/grouped-rows (not in the index yet)
+- Table with grouped rows (`data-tables/grouped-rows`): Rows sit under group headings that show a count and totals and can be collapsed. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/grouped-rows.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/grouped-rows.jpg)
 
 ## Pitfalls
 
@@ -636,7 +636,7 @@ Not separate options. Vary these yourself.
 - Notification centres (`notification-centres`): Show people what is new, and take them to it. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md)
 - Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md)
 - Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
-- toasts (not in the index yet)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
 - Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md)
 - Sidebars (`sidebars`): Let people move between the pages of a product and see where they are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
 

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Previous and next only</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1020px; margin-inline: auto; padding: var(--sp-8) var(--sp-6); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 44px; margin-bottom: var(--sp-2); }
+  .top p { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .top .ui-select { width: auto; }
+  .is-back { background: var(--wash-accent) !important; }
+  .ui-table [data-order] { padding-block: 6px; }
+  [data-order] { color: var(--text); text-decoration: none; } tr:hover [data-order] { text-decoration: underline; }
+  /* One order */
+  .order h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; } .order h2:focus { outline: none; }
+  .order__head { display: flex; align-items: center; gap: var(--sp-3); } .order__when { margin: 2px 0 var(--sp-5); color: var(--text-muted); }
+  .order .ui-table { margin-top: var(--sp-5); }
+  @media (max-width: 640px) { .stage { padding: var(--sp-4); } }
+  .ui-table .ui-status { white-space: nowrap; } .ui-table--reflow td { height: 44px; }
+  @media (max-width: 640px) { .ui-table--reflow tbody tr { padding-inline: 0; } .ui-table--reflow tbody :is([data-m="title"], [data-m="meta"]) { grid-column: 1 / 3; } }
+  .top__end { display: flex; gap: var(--sp-2); } .top__end .ui-control { width: 160px; }
+  .bar { position: sticky; bottom: 0; z-index: 3; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--sp-4); padding: 14px 0; background: var(--surface); font-variant-numeric: tabular-nums; }
+  .bar__span { grid-column: 2; text-align: center; } .bar__older { grid-column: 3; justify-self: end; } .bar__newer { display: flex; gap: var(--sp-1); grid-row: 1; }
+  .fresh { display: flex; justify-content: center; margin-bottom: var(--sp-2); }
+  .is-new { color: var(--accent); font-weight: var(--fw-medium); }
+  .last { margin: 0; padding: var(--sp-3) 0 0; color: var(--text-muted); text-align: center; }
+  #trouble:empty { display: none; }
+  @media (max-width: 640px) {
+    .top { flex-wrap: wrap; } .top__end { width: 100%; } .top__end > * { flex: 1; width: auto !important; }
+    .bar { grid-template-columns: 1fr 1fr; gap: var(--sp-2); padding: 10px 0; } .bar__span { grid-column: 1 / -1; font-size: var(--fs-13); } .bar__newer { grid-row: 2; } .bar__newer #newer, .bar__older { flex: 1; width: 100%; --_h: 48px; justify-content: center; } .bar__older { grid-column: 2; }
+    #newest { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="stage" id="list">
+  <div class="top"><p id="total"></p><div class="top__end"><div class="ui-control" data-ui-date id="dayBox"><input class="ui-input" id="day" placeholder="Go to a day" aria-label="Go to a day" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><span class="ui-select"><select id="pay" aria-label="Payment"></select></span></div></div>
+  <div id="trouble"></div>
+  <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow" aria-label="Orders" style="table-layout:fixed"><colgroup><col style="width:92px"><col><col style="width:200px"><col style="width:120px"><col style="width:120px"></colgroup>
+        <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Payment</th><th class="is-num">Total</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="last" id="last" hidden></p>
+  <nav class="bar" id="bar" aria-label="Newer and older orders">
+    <div class="bar__newer"><button class="ui-btn ui-btn--lg" id="newer"><i data-ui-icon="chevron-left sm"></i>Newer</button><button class="ui-btn ui-btn--lg ui-btn--ghost" id="newest">Newest</button></div>
+    <span class="bar__span" id="span"></span>
+    <button class="ui-btn ui-btn--lg bar__older" id="older">Older<i data-ui-icon="chevron-right sm"></i></button>
+  </nav>
+</main>
+<main class="stage" id="one" hidden>
+  <button class="ui-btn ui-btn--ghost" id="back" style="margin:0 0 var(--sp-3) -10px"><i data-ui-icon="chevron-left sm"></i>Back to orders</button>
+  <div id="one-body"></div>
+</main>
+<script>
+(() => {
+  /* ---------- 1,248 invented orders, newest first, from a fixed seed: every option of this type shows the same ones ---------- */
+  const $ = (s) => document.querySelector(s);
+  const TOTAL = 1248, LATER = 3; /* LATER: orders that come in while you look */
+  const num = (n) => n.toLocaleString('en-AU');
+  const random = (seed) => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const PEOPLE = ['Priya Raghunathan', 'Tom Whitlock', 'Bellbird Primary School', 'Margaux Oyelaran', 'Daniel Okafor', 'Ailsa McKinnon', 'Hannah Lindqvist', 'Marcus Bell', 'Northside Physiotherapy', 'Sofia Marchetti', 'James Tran', 'Whitfield, Abernathy and Partners Architects', 'Leila Haddad', 'Chris Nowak', 'Emma Doyle', 'Rafael Moreno', 'Grace Kim', 'Oliver Stone', 'Wattle Street Dental', 'Nina Petrov', 'Ben Carter', 'Aisha Rahman', 'Luca Romano', 'Zoe Harris'];
+  const GOODS = [['Desk lamp, black', 79], ['Office chair, grey', 289], ['Notebook, pack of 5', 24.5], ['Standing desk, 140 cm', 549], ['Monitor arm', 129], ['Filing cabinet, 3 drawers', 219], ['Whiteboard, 90 × 60 cm', 94.9], ['Cable tray', 18.75]];
+  const ORDERS = (() => {
+    const r = random(77), list = []; let at = new Date(+ui.date.today()); at.setHours(14, 14);
+    for (let i = 0; i < TOTAL + LATER; i++) {
+      const g0 = Math.floor(r() * GOODS.length), lines = Array.from({ length: 1 + Math.floor(r() * 3) }, (_, n) => { const g = GOODS[(g0 + n * 3) % GOODS.length]; return { name: g[0], price: g[1], count: 1 + Math.floor(r() * r() * 4) }; });
+      const k = i - LATER; /* 48 unpaid and 4 refunded, spread out */
+      const pay = k >= 0 && k % 26 === 9 ? 'Unpaid' : k === 41 || k === 300 || k === 742 || k === 1100 ? 'Refunded' : 'Paid';
+      list.push({ no: 10000 + TOTAL + LATER - i, who: PEOPLE[Math.floor(r() * PEOPLE.length)], lines, total: lines.reduce((s, l) => s + l.price * l.count, 0), pay });
+      if (k < 0) list[i].at = new Date(+at + (LATER - i) * 6 * 60000); else { list[i].at = new Date(+at); at = new Date(+at - (12 - Math.log(1 - r()) * (240 + k * 1.7)) * 60000); }
+    }
+    return list;
+  })();
+  const byNo = (no) => ORDERS.find((o) => o.no === Number(no));
+  const thisYear = ui.date.today().getFullYear();
+  const clock = (d) => `${((d.getHours() + 11) % 12) + 1}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'am' : 'pm'}`;
+  const day = (d) => ui.date.text(d, d.getFullYear() !== thisYear);
+  const stamp = (d) => `${day(d)}, ${clock(d)}`;
+  const status = (o) => (o.pay === 'Unpaid' ? '<span class="ui-badge ui-badge--warn">Unpaid</span>' : `<span class="ui-badge${o.pay === 'Refunded' ? '' : ' ui-badge--plain'}">${o.pay}</span>`);
+  const live = (pay, from = LATER) => ORDERS.slice(from).filter((o) => !pay || o.pay === pay);
+  const PAYS = '<option value="">All orders</option><option>Unpaid</option><option>Refunded</option>';
+
+  /* ---------- The address: place, filter and open order are always in it ---------- */
+  const address = {
+    get: (key) => new URLSearchParams(location.search).get(key),
+    href: (change) => { const q = new URLSearchParams(location.search); q.delete('state'); Object.entries(change).forEach(([k, v]) => (v ? q.set(k, v) : q.delete(k))); return `?${q}`; },
+    /* The entry that is left remembers the scroll place and the order, the new one starts clean */
+    push: (change, keep) => { history.replaceState({ ...history.state, ...keep }, ''); history.pushState({ inside: true }, '', address.href(change)); },
+    replace: (change) => history.replaceState(history.state, '', address.href(change))
+  };
+  history.scrollRestoration = 'manual';
+  const plainClick = (e) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button);
+  const orderHtml = (o) => `<article class="order"><div class="order__head"><h2 tabindex="-1">Order #${o.no}</h2>${status(o)}</div><p class="order__when">${stamp(o.at)}, ${ui.escape(o.who)}</p>
+    <table class="ui-table"><thead><tr><th>Item</th><th class="is-num">Quantity</th><th class="is-num">Amount</th></tr></thead><tbody>${o.lines.map((l) => `<tr><td>${l.name}</td><td class="is-num">${l.count}</td><td class="is-num">${ui.money(l.price * l.count)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="2">Total</td><td class="is-num">${ui.money(o.total)}</td></tr></tfoot></table></article>`;
+  const row = (o) => `<tr><td class="ui-num">#${o.no}</td><td data-m="title"><a class="ui-truncate" style="display:block" href="${address.href({ order: o.no })}" data-order="${o.no}">${ui.escape(o.who)}</a></td><td class="ui-num" data-m="meta">${stamp(o.at)}</td><td data-m="meta-end">${status(o)}</td><td class="is-num" data-m="end">${ui.money(o.total)}</td></tr>`;
+  const ghost = `<tr aria-hidden="true">${['title', '', 'meta', 'meta-end', 'end'].map((m, i) => `<td${m ? ` data-m="${m}"` : ''}><span class="ui-skel" style="width:${[60, 70, 55, 50, 60][i]}%;min-width:44px;margin-block:5px${i === 4 ? ';margin-left:auto' : ''}"></span></td>`).join('')}</tr>`;
+  /* Opening an order and coming back to the same place */
+  function showOrder(o) { $('#list').hidden = true; $('#one').hidden = false; $('#one-body').innerHTML = orderHtml(o); document.title = `Order #${o.no}`; scrollTo(0, 0); $('#one-body h2').focus({ preventScroll: true }); }
+  $('#back').onclick = () => { if (history.state?.inside) history.back(); else { address.replace({ order: null }); fromAddress(); } };
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[data-order]'); if (!a || !plainClick(e)) return; e.preventDefault(); const o = byNo(a.dataset.order); address.push({ order: o.no }, { y: scrollY, row: o.no }); showOrder(o); });
+  /* The order you opened has the focus and a tint, and the page is where it was */
+  function comeBack(state) {
+    const link = state?.row && document.querySelector(`a[data-order="${state.row}"]`); scrollTo(0, state?.y || 0); if (!link) return;
+    link.closest('tr, li').classList.add('is-back'); link.focus({ preventScroll: true });
+    const box = link.getBoundingClientRect(); if (box.top < 0 || box.bottom > innerHeight) link.scrollIntoView({ block: 'center' });
+  }
+
+  /* ---------- Previous and next only ----------
+     A page has no number. It is "the 5 orders from this one on", so it holds the same rows tomorrow. */
+  const SIZE = 5, LIMIT = 1000, at = { from: null, pay: '' };
+  let head = LATER, ready = LATER, found = [], ticket = 0, wait = 220, broken = false, fresh = false; /* head: how many of the newest orders are not in the list yet. ready: how many are still to come */
+  const start = () => { if (!at.from) return 0; const i = found.findIndex((o) => o.no <= at.from); return i < 0 ? Math.max(0, found.length - SIZE) : i; };
+
+  function drawFresh() {
+    const n = ORDERS.slice(ready, head).filter((o) => !at.pay || o.pay === at.pay).length; if (!n || broken) return;
+    $('#trouble').innerHTML = `<div class="fresh"><button class="ui-btn ui-btn--soft" id="fresh"><i data-ui-icon="arrow-up sm"></i>Show ${n} new ${n === 1 ? 'order' : 'orders'}</button></div>`;
+    $('#fresh').onclick = () => { head = ready; fresh = true; to(null, true); $('#rows a').focus({ preventScroll: true, focusVisible: false }); };
+  }
+  function draw({ quiet, done } = {}) {
+    const mine = ++ticket, i = start(), rows = found.slice(i, i + SIZE), more = found.length > i + SIZE;
+    $('#total').textContent = `${found.length > LIMIT ? `More than ${num(LIMIT)}` : num(found.length)} ${at.pay ? `${at.pay.toLowerCase()} ` : ''}orders`;
+    $('#bar').style.display = found.length > SIZE ? '' : 'none';
+    ['newest', 'newer'].forEach((id) => $(`#${id}`).setAttribute('aria-disabled', !i)); $('#newest').style.visibility = i ? '' : 'hidden'; $('#older').setAttribute('aria-disabled', !more);
+    const show = () => {
+      if (mine !== ticket) return; clearTimeout(slow); $('#rows').removeAttribute('aria-busy'); $('#trouble').innerHTML = '';
+      if (broken) {
+        $('#wrap').hidden = true; $('#span').textContent = '';
+        $('#trouble').innerHTML = '<div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">These orders did not load</p><p>Your place in the list is kept.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>';
+        $('#again').onclick = () => { broken = false; draw(); $('#older').focus({ preventScroll: true, focusVisible: false }); }; return;
+      }
+      $('#wrap').hidden = false; $('#rows').innerHTML = rows.map(row).join('');
+      if (fresh) rows.forEach((o, k) => { if (ORDERS.indexOf(o) < LATER) $('#rows').children[k].querySelector('[data-m="meta"]').insertAdjacentHTML('beforeend', ' <span class="is-new">New</span>'); });
+      const a = rows[0].at, b = rows.at(-1).at, span = `${stamp(a)} to ${day(a) === day(b) ? clock(b) : stamp(b)}`;
+      $('#span').textContent = span; document.title = `Orders, ${span}`;
+      $('#last').hidden = more || found.length <= SIZE; $('#last').textContent = `That is the oldest ${at.pay ? `${at.pay.toLowerCase()} ` : ''}order.`;
+      if (!i) drawFresh(); if (!quiet) ui.say(`Orders from ${span}`); done?.();
+    };
+    const slow = setTimeout(() => { if (mine === ticket) { $('#wrap').hidden = false; $('#rows').innerHTML = ghost.repeat(rows.length); } }, 1000);
+    if (quiet) return show();
+    $('#rows').setAttribute('aria-busy', 'true'); setTimeout(show, wait);
+  }
+  function to(no, quiet, byDay) { at.from = no; if (!byDay) $('#dayBox').uiSet?.(''); address.push({ from: no }, { y: scrollY }); found = live(at.pay, head); draw({ quiet, done: () => { const y = $('.top').getBoundingClientRect().top + scrollY - 12; if (scrollY > y) scrollTo(0, y); } }); }
+  const off = (el) => el.getAttribute('aria-disabled') === 'true';
+  $('#older').onclick = (e) => { if (!off(e.currentTarget)) { fresh = false; to(found[start() + SIZE].no); } };
+  /* The newest page is always a full one, so it can share rows with the page after it */
+  $('#newer').onclick = (e) => { if (off(e.currentTarget)) return; const i = start() - SIZE; to(i <= 0 ? null : found[i].no); };
+  $('#newest').onclick = () => { to(null); $('#older').focus({ preventScroll: true, focusVisible: false }); };
+  $('#dayBox').addEventListener('ui:change', (e) => { const v = e.detail.value; if (!v) return; const end = ui.date.addDays(ui.date.fromIso(v), 1), hit = found.find((o) => o.at < end); if (hit) to(hit === found[0] ? null : hit.no, false, true); else ui.toast(`There are no orders before ${ui.date.text(end)}`, { kind: 'info' }); });
+  $('#pay').innerHTML = PAYS;
+  $('#pay').onchange = (e) => { at.pay = e.target.value; at.from = null; address.push({ pay: at.pay, from: null }, { y: scrollY }); $('#dayBox').uiSet?.(''); found = live(at.pay, head); draw(); };
+
+  function fromAddress(state) {
+    const o = byNo(address.get('order')); if (o) return showOrder(o);
+    $('#one').hidden = true; $('#list').hidden = false;
+    Object.assign(at, { pay: address.get('pay') || '', from: byNo(address.get('from'))?.no || null }); $('#pay').value = at.pay; found = live(at.pay, head);
+    draw({ quiet: wait < 1000 && !broken, done: () => comeBack(state) });
+  }
+  addEventListener('popstate', (e) => fromAddress(e.state));
+  /* Asks for newer orders every 30 seconds. They wait behind a button: rows never move by themselves */
+  setTimeout(() => { if (ready) { ready = 0; if (!$('#list').hidden && !start()) { drawFresh(); ui.say(`${LATER} new orders`); } } }, 30000);
+
+  const START = { default: {}, middle: { from: 10871 }, oldest: { from: 10005 }, 'new-orders': {}, 'known-total': { pay: 'Unpaid' }, slow: { from: 11243 }, failed: { from: 11243 } };
+  document.addEventListener('ui:state', (e) => {
+    const s = e.detail.state; wait = s === 'slow' ? 3000 : 220; broken = s === 'failed'; fresh = false; head = LATER; ready = s === 'new-orders' ? 0 : LATER;
+    if (s !== 'default') history.replaceState(null, '', address.href({ order: null, pay: null, from: null, ...START[s] }));
+    fromAddress(history.state);
+  });
+})();
+</script>
+</body>
+</html>

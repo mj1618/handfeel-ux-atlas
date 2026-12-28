@@ -114,7 +114,7 @@ The panel is a sheet from the bottom, 88% high, with a title, rows of 56 px and 
 
 **The same job elsewhere**
 
-- phone: A sheet with search, ticks and Done; or a full page of ticks when the list is long. See menus/sheet-from-below (not in the index yet)
+- phone: A sheet with search, ticks and Done; or a full page of ticks when the list is long. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/sheet-from-below.jpg)
 - tv: A full-height column at the side; OK ticks a row, Back closes, the count stays in the heading. No search box unless there is voice.
 - terminal: A list of ticks: Space ticks, "a" ticks all, Enter confirms, and the choice is left behind as one line of text.
 
@@ -212,7 +212,7 @@ Same field with chips 36 px high. The list opens directly under it and shows abo
 - Checkbox dropdown with a count (`multi-selects/ticks-with-a-count`): Closed, it is one line that says "6 groups chosen". Open, it is a searchable list of ticks that stays open. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
 - Search and add to a list (`multi-selects/rows-under-the-search`): One search box on top. Each pick drops into a list below as a row, with room for its own detail, such as places or a role. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/rows-under-the-search.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/rows-under-the-search.jpg)
 - Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- search-boxes/words-become-filters (not in the index yet)
+- Search with filter tokens (`search-boxes/words-become-filters`): Type status:unpaid and it turns into a filter chip inside the search field. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/words-become-filters.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/words-become-filters.jpg)
 
 ### 3. Search and add to a list (`multi-selects/rows-under-the-search`)
 
@@ -373,7 +373,7 @@ The panel is a sheet from the bottom, 84% high; the cursor does not go into the 
 
 **The same job elsewhere**
 
-- phone: The same list in a sheet; long-press a record to tick several, then Tag in the bar at the bottom. See menus/sheet-from-below (not in the index yet)
+- phone: The same list in a sheet; long-press a record to tick several, then Tag in the bar at the bottom. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/sheet-from-below.jpg)
 - voice: "Tag this as gardening." When the word is new it asks: "There is no tag gardning. Use Gardening?".
 
 **Also consider**

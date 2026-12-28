@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breadcrumbs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.skip { position: absolute; left: 8px; top: 8px; z-index: 30; padding: 8px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); transform: translateY(-80px); }
+.skip:focus { transform: none; }
+h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+:is(h1, h2, h3)[tabindex="-1"]:focus { outline: 0; }
+.prose { font-size: var(--fs-16); line-height: 26px; max-width: 66ch; }
+.prose h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+.prose > h2:not(:first-child) { margin-top: var(--sp-8); }
+.prose h3 { margin: var(--sp-6) 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.prose p { margin: 0 0 var(--sp-3); }
+.prose :is(ul, ol) { margin: 0 0 var(--sp-3); padding-left: 22px; } .prose li { margin-bottom: 6px; padding-left: 4px; } .prose li::marker { color: var(--text-muted); }
+@media (max-width: 860px) { .site { padding: 0 var(--sp-4); } h1 { font-size: 22px; line-height: 28px; } }
+.ui-crumbs a { padding-block: 4px; }
+.lead { margin: 4px 0 0; color: var(--text-muted); max-width: 64ch; }
+#main { outline: 0; max-width: 920px; margin-inline: auto; display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8) var(--sp-6); padding: var(--sp-8); }
+.ex { min-width: 0; } .ex:nth-child(-n+2) { grid-column: 1 / -1; }
+.ex figcaption { display: flex; align-items: center; min-height: 24px; margin-bottom: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); } .ex figcaption button { margin-left: auto; }
+.ex { margin: 0; } .ex .box { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-4) var(--sp-5) var(--sp-5); }
+.ex h2 { margin: var(--sp-1) 0 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; } .ex:first-child h2 { font-size: var(--fs-24); line-height: 32px; }
+.kids { max-height: 312px; overflow: auto; margin: var(--sp-3) calc(var(--sp-2) * -1) 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.kids a { display: flex; align-items: center; min-height: 44px; padding: 0 var(--sp-2); border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; } .kids li:last-child a { border: 0; } .kids a:hover { background: var(--wash-1); } .kids a:focus-visible { outline-offset: -2px; } .kids .ui-icon { margin-left: auto; color: var(--text-muted); }
+.phone { width: 320px; max-width: 100%; } .narrow { display: none; }
+.trail .ui-crumbs { font-size: var(--fs-14); overflow: hidden; margin: -4px; padding: 4px; min-height: 36px; }
+.trail li { flex: none; } .trail li:last-child { flex: 0 1 auto; min-width: 0; } .trail [aria-current] { overflow: hidden; text-overflow: ellipsis; }
+.trail li[hidden] { display: none; } .trail li a { display: inline-flex; align-items: center; justify-content: center; min-height: 28px; min-width: 24px; }
+.fold { height: 24px; min-width: 28px; padding: 0 6px; border: 0; border-radius: var(--r-sm); background: var(--wash-1); color: var(--text); display: inline-grid; place-items: center; cursor: pointer; } .fold:is(:hover, [aria-expanded="true"]) { background: var(--wash-3); }
+.up { display: flex; align-items: center; gap: var(--sp-2); min-height: 36px; }
+.up > a { display: flex; align-items: center; gap: 4px; flex: 1; min-width: 0; min-height: 44px; margin-left: -4px; color: var(--text); text-decoration: none; } .up > a > .ui-icon { color: var(--text-muted); flex: none; }
+.lev .ui-menu__item { padding-left: calc(12px + var(--deep) * 14px); max-width: 420px; } .lev .ui-menu__item > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .lev [aria-current] { font-weight: var(--fw-strong); }
+@media (max-width: 480px) { .wide { display: none; } .narrow { display: inline; } .ex:nth-child(n+4) { display: none; } }
+@media (max-width: 760px) { #main { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); gap: var(--sp-6); } .ex .box { padding: var(--sp-3) var(--sp-4) var(--sp-4); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-skip>Skip to the page</a>
+<main id="main" tabindex="-1" aria-label="Breadcrumbs"></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+history.scrollRestoration = 'manual';
+const here = () => decodeURIComponent(location.hash.slice(1));
+document.addEventListener('click', (e) => { if (e.target.closest('[data-skip]')) { e.preventDefault(); $('#main').focus(); $('#main').scrollIntoView(); } });
+/* ---- the business: 38 customers with four invoices each ---- */
+const CUSTOMERS = `Acorn Property Group;Mia Larsson;Leeds|Ashworth Dental;Daniel Osei;York|Beacon Legal;Ruth Kaplan;Leeds|Bellbird Foods;Priya Raman;Bristol|Bright Path Tutoring;Tom Baker;Cardiff|Calder Physiotherapy;Anna Kowalski;Leeds|Carter and Sons Plumbing;Joe Carter;Hull|Cedar Lane Bakery;Sofia Marino;Bath|Clearview Windows;Mark Ellison;York|Corner House Cafe;Lena Vogel;Bristol|Delta Freight;Omar Haddad;Hull|Eastfield School;Grace Mensah;York|Elm Street Books;Nora Quinn;Bath|Everest Travel;Sanjay Thapa;Leeds|Fairview Hotel;Chloe Martin;Bath|Garland Events;Isaac Cole;Bristol|Greenway Gardens;Helen Frost;Cardiff|Harbour Fitness;Luca Ferri;Hull|Hillcrest Vets;Emily Tran;York|Ivory Interiors;Zara Hussain;Leeds|Juniper Skincare;Freya Lind;Bristol|Kestrel Cycles;Ben Ashby;Bath|Lakeside Clinic;Maria Santos;Cardiff|Linden Architects;Paul Weber;Leeds|Maple Tree Nursery;Aisha Bello;York|Metro Cleaning;Victor Hale;Hull|Northgate Motors;Kate Dolan;Leeds|Oakline Furniture;Peter Lindqvist;Bristol|Okafor and Daughters;Ada Okafor;Cardiff|Parkside Pharmacy;Ravi Shah;York|Pine Valley Lodge;Laura Jensen;Bath|Quayside Studios;Finn Murray;Hull|Rosewood Catering;Jade Turner;Bristol|Sterling Accountants;Hugo Blanc;Leeds|Summit Outdoor;Erin Walsh;Cardiff|Tidewater Seafood;Marco Silva;Hull|Vantage Security;Sam Whitfield;York|Willow and Finch International Trading Company;Olivia Grant;Bristol`.split('|').map((s) => {
+  const [name, contact, city] = s.split(';'); return { id: name.toLowerCase().replace(/ /g, '-'), name, contact, city, mail: `${contact.split(' ')[0].toLowerCase()}@${name.split(' ')[0].toLowerCase()}.example` };
+});
+const TODAY = ui.date.today(), addDays = ui.date.addDays, customer = (id) => CUSTOMERS.find((c) => c.id === id);
+const day = (d) => `${d.getDate()}\u00a0${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : `\u00a0${d.getFullYear()}`}`;
+const INVOICES = CUSTOMERS.flatMap((c, i) => [0, 1, 2, 3].map((j) => {
+  const sent = addDays(TODAY, -(j * 31 + (i * 5) % 29 + 1)), due = addDays(sent, 14), paid = j ? (i * 7 + j) % 11 !== 0 : i % 4 === 0;
+  return { c, sent, due, amount: 180 + ((i * 37 + j * 53) % 90) * 55.5, state: paid ? 'paid' : due < TODAY ? 'overdue' : 'due' };
+})).sort((a, b) => b.sent - a.sent).map((x, n) => ({ ...x, id: `inv-${2199 - n}`, name: `INV-${2199 - n}` }));
+const stateText = (x) => (x.state === 'paid' ? '<span class="ui-badge">Paid</span>' : x.state === 'overdue' ? '<span class="ui-badge ui-badge--bad">Overdue</span>' : '<span class="ui-badge ui-badge--outline">Due</span>');
+
+/* ---- the pages. A page knows its one parent; the trail is read from that, never from where you came from ---- */
+const LONG = 'Master services agreement with all signed appendices';
+const NAMES = { invoices: 'Invoices', projects: 'Projects', files: 'Files', website: 'Website redesign', packaging: 'Packaging 2027', contracts: 'Contracts', pictures: 'Pictures', agreement: 'Service agreement 2027', signed: LONG, 'page-1': 'Page 1', brief: 'Project brief' };
+const KIDS = { projects: ['website', 'packaging'], website: ['brief', 'files'], packaging: ['brief'], files: ['contracts', 'pictures'], contracts: ['agreement', 'signed'], signed: ['page-1'] };
+const last = (p) => p.split('/').at(-1), nameOf = (p) => (p === 'home' ? 'Home' : p === 'home/customers' ? 'Customers' : customer(last(p))?.name ?? invoice(p)?.name ?? NAMES[last(p)]);
+const invoice = (p) => INVOICES.find((x) => x.id === last(p));
+function kids(p) {
+  const k = last(p), up = last(p.split('/').slice(0, -1).join('/'));
+  if (p === 'home') return ['home/customers']; if (p === 'home/customers') return CUSTOMERS.map((c) => `${p}/${c.id}`);
+  if (customer(k)) return ['invoices', 'projects'].map((x) => `${p}/${x}`);
+  if (k === 'invoices') return INVOICES.filter((x) => x.c.id === up).map((x) => `${p}/${x.id}`);
+  return (KIDS[k] ?? []).map((x) => `${p}/${x}`);
+}
+const levels = (p) => p.split('/').map((_, i, all) => all.slice(0, i + 1).join('/'));
+/** A long parent keeps its beginning and its last word. */
+const short = (s, max = 24) => (s.length <= max ? s : `${s.slice(0, max - 10).trimEnd()}…${s.split(' ').at(-1).slice(-12)}`);
+
+/* ---- one trail ---- */
+const MOST = 5, B = 'home/customers/bellbird-foods';
+class Trail {
+  constructor(id, says, start, o = {}) {
+    const [wide, narrow = wide] = says;
+    Object.assign(this, { id, start, at: start, o }); const el = this.el = document.createElement('figure'); el.className = 'ex';
+    el.innerHTML = `<figcaption><span class="wide">${wide}</span><span class="narrow">${narrow}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-again hidden>Start again</button></figcaption><div class="box${o.phone ? ' phone' : ''}"><nav class="trail" aria-label="Breadcrumb, ${wide.toLowerCase()}"></nav><h2 tabindex="-1"></h2>${o.kids ? '<ul class="kids"></ul>' : ''}</div><div class="ui-menu ui-menu--sheet lev" id="${id}" popover aria-label="Levels above this page"></div>`;
+    el.addEventListener('click', (e) => { const a = e.target.closest('[data-to]'); if (a) { e.preventDefault(); this.go(a.dataset.to); } if (e.target.closest('[data-again]')) this.go(this.start); });
+    $('#main').append(el); this.draw(); new ResizeObserver(() => { if (!$('.lev', el).matches(':popover-open')) this.trail(); }).observe($('.box', el));
+  }
+  go(p) { this.at = p; this.draw(); $('h2', this.el).focus({ preventScroll: true }); }
+  draw() {
+    $('h2', this.el).textContent = nameOf(this.at); $('[data-again]', this.el).hidden = this.at === this.start || this.o.kids; this.trail();
+    if (this.o.kids) { const k = kids(this.at); $('.kids', this.el).hidden = !k.length; $('.kids', this.el).scrollTop = 0; $('.kids', this.el).innerHTML = k.map((p) => `<li><a href="#" data-to="${p}"><span>${esc(nameOf(p))}</span><i data-ui-icon="chevron-right sm"></i></a></li>`).join(''); }
+  }
+  trail() {
+    const nav = $('.trail', this.el), path = levels(this.at), end = path.length - 1, one = this.o.phone || nav.clientWidth < 340, icon = this.o.icon;
+    nav.hidden = !end; if (!end) return; const link = (p) => `<a href="#" data-to="${p}"${short(nameOf(p)) !== nameOf(p) ? ` aria-label="${esc(nameOf(p))}" title="${esc(nameOf(p))}"` : ''}>`;
+    if (one) nav.innerHTML = `<div class="up"><a href="#" data-to="${path[end - 1]}"><i data-ui-icon="chevron-left sm"></i><span class="ui-truncate"><span class="ui-sr">Up to </span>${esc(nameOf(path[end - 1]))}</span></a>${end > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="${this.id}" data-ui-align="end">All levels</button>` : ''}</div>`;
+    else nav.innerHTML = `<ol class="ui-crumbs">${path.map((p, i) => (i === end ? `<li><span aria-current="page" title="${esc(nameOf(p))}">${esc(nameOf(p))}</span></li>`
+      : `<li data-i="${i}">${i === 0 && icon ? `<a href="#" data-to="${p}" aria-label="Home" title="Home">${ui.icon('home', 'sm')}</a>` : `${link(p)}${esc(short(nameOf(p)))}</a>`}</li>${i === 0 ? `<li class="more" hidden><button class="fold" data-ui-menu="${this.id}">${ui.icon('more', 'sm')}</button></li>` : ''}`)).join('')}</ol>`;
+    // Fold from the second level on: until five things are left, then until the row fits. The parent and the page itself never fold.
+    const ol = $('ol', nav); let hidden = 0;
+    if (ol) { const now = $('[aria-current]', ol), wide = () => ol.scrollWidth > ol.clientWidth + 1 || now.scrollWidth > now.clientWidth + 1;
+      while (hidden < end - 2 && (path.length - hidden + (hidden ? 1 : 0) > MOST || wide())) { hidden++; $(`[data-i="${hidden}"]`, ol).hidden = true; $('.more', ol).hidden = false; }
+      if (hidden) $('.fold', ol).setAttribute('aria-label', `Show ${hidden} more level${hidden === 1 ? '' : 's'}`); }
+    $('.lev', this.el).innerHTML = (one ? path : path.slice(1, hidden + 1)).map((p, i) => (one && i === end ? `<div class="ui-menu__item" style="--deep:${i}" aria-current="page"><span>${esc(nameOf(p))}</span></div>` : `<a class="ui-menu__item" style="--deep:${i}" href="#" data-to="${p}"><span>${esc(nameOf(p))}</span></a>`)).join('');
+  }
+}
+new Trail('t1', ['Standard: every level is a link, the last one is this page', 'On a phone: a link to the level above'], `${B}/projects`, { kids: true });
+const deep = new Trail('t2', ['Many levels: the middle folds into a menu', 'Many levels: one link up, the rest under All levels'], `${B}/projects/website/files/contracts/agreement`);
+new Trail('t3', ['Long names are shortened', 'Long names are cut at the end'], `${B}/projects/website/files/contracts/signed/page-1`);
+new Trail('t4', ['With a home icon'], `${B}/invoices`, { icon: true });
+new Trail('t5', ['On a phone: a link to the level above'], `${B}/projects/website/files`, { phone: true });
+if (ui.state === 'open-menu') addEventListener('load', () => setTimeout(() => $('[data-ui-menu]', deep.el).click(), 60));
+</script>
+</body>
+</html>

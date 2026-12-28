@@ -161,7 +161,7 @@
   }
   ['dd', 'mm', 'yy'].forEach((k, i) => id(k).addEventListener('input', () => { id(k).value = id(k).value.replace(/\D/g, ''); if (i < 2 && id(k).value.length === 2) id(['mm', 'yy'][i]).focus(); dob(); }));
   for (const f of ['dd', 'mm', 'yy', 'rel', 'med']) id(f).addEventListener('change', () => { keep(); saveNote(); });
-  for (const f of ['full', 'mail', 'who', 'tel']) { id(f).addEventListener('input', () => err(f, '')); id(f).addEventListener('change', () => { keep(); saveNote(); }); }
+  for (const f of ['full', 'mail', 'who', 'tel']) { id(f).addEventListener('input', () => { err(f, ''); keep(); saveNote(); }); id(f).addEventListener('change', () => { keep(); saveNote(); }); }
 
   function check(n) {
     keep(); let bad = null; const need = (ok, el) => { if (!ok && !bad) bad = el; };
@@ -200,7 +200,7 @@
     const feeNext = li('is-next', 'You take your first card payment', 'As soon as you are approved');
     if (state === 'in-review') { say('We are checking your application', `You get an answer by Thursday 31 December, at ${data.mail}. You can close this page.`); id('line').innerHTML = LINE('', li('is-now', 'Priya Shah reads it', 'Answer by Thursday 31 December'), feeNext); }
     if (state === 'more-needed') { say('We need one more thing', 'Send it by Monday 11 January. Your application stays open until then.'); id('line').innerHTML = LINE('', li('is-done', 'Read by Priya Shah', 'Today') + li('is-now', 'You send a new photo', 'By Monday 11 January'), feeNext); }
-    if (state === 'waiting-list') { say('Approved. You are number 6 in the queue', 'We open new accounts in order, and yours should be ready by Monday 4 January. We email you when it is.'); id('line').innerHTML = LINE('', li('is-done', 'Read by Priya Shah', 'Tuesday 29 December') + li('is-now', 'Waiting for your account to open', 'About Monday 4 January'), feeNext); $('#withdraw').textContent = 'Leave the queue'; }
+    if (state === 'waiting-list') { say('Approved. You are number 6 in the queue', 'We open new accounts in order, and yours should be ready by Monday 4 January. We email you when it is.'); id('line').innerHTML = LINE('', li('is-done', 'Read by Priya Shah', 'Tuesday 29 December') + li('is-now', 'Waiting for your account to open', 'About Monday 4 January'), li('is-next', 'You take your first card payment', 'The day it opens')); $('#withdraw').textContent = 'Leave the queue'; }
     if (state === 'approved') { say(`You are approved, ${first}`, 'You can take card payments from today. Connect your bank account, so the money can reach you.'); rows = FIRST; id('mean-t').textContent = 'Start here'; id('leave').hidden = true; id('line').innerHTML = LINE('', li('is-done', 'Approved by Priya Shah', 'Wednesday 30 December'), li('is-now', 'You connect your bank account', $('[name=pay]:checked').value === 'four' ? 'We pay you every Friday' : 'We pay you every day')); }
     drawRows(); scrollTo(0, 0); if (focus) id('after-t').focus();
   }

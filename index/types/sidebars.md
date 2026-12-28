@@ -667,7 +667,7 @@ Not separate options. Vary these yourself.
 - Navbars (`navbars`): See where you are and get to the main pages, search and your account. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md)
 - Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
 - Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
-- Breadcrumbs and page contents (`wayfinding`): Know where this page sits, step up a level or across to the next record, and jump to a part of a long page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md)
+- Breadcrumbs and page contents (`wayfinding`): Show people where they are, and let them go up a level or jump to a part of the page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md)
 - Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
 
 ## Sources

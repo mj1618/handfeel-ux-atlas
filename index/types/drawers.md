@@ -114,7 +114,7 @@ Fills the screen. Head and footer stay fixed. Status and delivery still share a 
 
 - Push side panel (`drawers/beside-the-page`): Pushes the page aside. The list stays usable and the panel follows your clicks. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/beside-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/beside-the-page.jpg)
 - Scrollable dialog with sticky footer (`dialogs/long-with-fixed-ends`): Long text scrolls in the middle while the title and buttons stay in place. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel/web/overlays/dialogs/long-with-fixed-ends.html), [picture](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/long-with-fixed-ends.jpg)
-- data-tables/opens-in-the-row (not in the index yet)
+- Table with expandable rows (`data-tables/opens-in-the-row`): Click a row to unfold its details underneath, without leaving the table. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/opens-in-the-row.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/opens-in-the-row.jpg)
 - table-filters/sheet-with-a-count (not in the index yet)
 - baskets/drawer-after-adding (not in the index yet)
 
@@ -207,7 +207,7 @@ Under 860 px the panel covers the list like a page, with "Orders" and a back arr
 - Modal drawer (`drawers/over-the-page`): Slides over the dimmed page. Finish or close it to go back. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/over-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/over-the-page.jpg)
 - Table with side peek (`list-and-detail/peek-from-a-table`): A wide table; press a row and a panel slides over its right side. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/peek-from-a-table.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/peek-from-a-table.jpg)
 - Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/two-panes.jpg)
-- record-pages/through-the-list (not in the index yet)
+- Record page with previous and next (`record-pages/through-the-list`): A bar with Previous, Next and "7 of 23" walks through the list you came from. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/through-the-list.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/through-the-list.jpg)
 
 ### 3. Bottom sheet with snap points (`drawers/half-open-sheet`)
 
@@ -296,7 +296,7 @@ Made for it. On a wide screen it becomes a 400 px card at the bottom left with t
 **Also consider**
 
 - maps/list-with-map (not in the index yet)
-- menus/sheet-from-below (not in the index yet)
+- Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/sheet-from-below.jpg)
 - Modal drawer (`drawers/over-the-page`): Slides over the dimmed page. Finish or close it to go back. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/over-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/over-the-page.jpg)
 - Three-Stop Map Sheet (`detent-place-sheet`): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/), [notes](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/preview.jpg)
 
@@ -381,7 +381,7 @@ Under 860 px it covers the table like a page: "Orders" with a back arrow, previo
 **Also consider**
 
 - Push side panel (`drawers/beside-the-page`): Pushes the page aside. The list stays usable and the panel follows your clicks. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/beside-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/beside-the-page.jpg)
-- data-tables/opens-in-the-row (not in the index yet)
+- Table with expandable rows (`data-tables/opens-in-the-row`): Click a row to unfold its details underneath, without leaving the table. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/opens-in-the-row.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/opens-in-the-row.jpg)
 - Resizable split panes (`list-and-detail/dividers-you-can-move`): Drag the line between two panes to make one wider; fold away what you do not need. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/dividers-you-can-move.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/dividers-you-can-move.jpg)
 
 ### 5. Stacked drawers (`drawers/drawer-over-drawer`)
@@ -496,19 +496,19 @@ Not separate options. Vary these yourself.
 - page-examples/shop-orders-screen (not in the index yet)
 - page-examples/crm-screen (not in the index yet)
 - page-examples/logistics-screen (not in the index yet)
-- data-tables (not in the index yet)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
 - order-handling (not in the index yet)
 
 ## Goes with
 
-- data-tables (not in the index yet)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
 - List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md)
 - table-filters (not in the index yet)
 - form-layouts (not in the index yet)
 - saving-changes (not in the index yet)
 - Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
 - maps (not in the index yet)
-- toasts (not in the index yet)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
 
 ## Sources
 

@@ -22,7 +22,7 @@ Better evidence, more time and tokens. Worth asking them once per session; witho
 
 | Option | What you enter | How | Best range | Effort for a usual answer | On a phone |
 |---|---|---|---|---|---|
-| Date input with calendar | One date | Type it or pick from a month | Today to a year ahead | 3 keys or 2 presses | Good: field first |
+| Date input with calendar | One date | Type, or pick from a month | Today to a year ahead | 3 keys or 2 presses | Good: field first |
 | Time picker with durations | Start and end time | Type or pick from a list | One day or night | 2 presses each | Good: tall list rows |
 | Day, month and year fields | One known date | Type into three boxes | Any year | 6 to 8 keys | Very good: number keys |
 | Quick date menu | One near date | Pick a named day | The next few weeks | 2 presses | Very good: bottom sheet |
@@ -69,7 +69,7 @@ A text field you can type a date into, with a button that opens a calendar.
 - 6/7 is read in local order. It asks only when both orders give a day that may be chosen; if one is impossible or out of range it takes the other in silence.
 - A weekday that does not match its date is refused: "14 May is a Friday."
 - Distance is exact up to 20 days, then in weeks, then in months, with "about" when it is rounded.
-- The panel never opens by itself. While it is open and the box is typed in, it stays and turns to the date being written. A press elsewhere or Escape closes it.
+- The panel never opens by itself. While it is open and the box is typed in, it turns to the date being written and repeats the reading at its foot. It closes when a question has to be asked, on Escape, and on a press elsewhere.
 - Days that cannot be chosen are pale but can be reached; pressing one says why at the foot of the panel. The month arrows stop at the first and last month allowed.
 - A finished date is selected whole when the box gets focus, so typing replaces it.
 

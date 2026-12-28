@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table with row selection and bulk actions: data tables</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+/* The table sits in one frame with its own head and foot. On a phone the frame runs to the edges. */
+.frame { position: relative; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-width: 0; overflow: clip; }
+.frame .ui-table > thead th { border-bottom-color: var(--line-press); }
+.frame .ui-table > tbody:last-child > tr:last-child > * { border-bottom: 0; }
+.frame__foot { display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; padding: 6px 8px 6px 12px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.frame__foot > :first-child { flex: 1; min-width: 0; }
+.ui-page { gap: var(--sp-4); }
+.phone { display: none; }
+@media (max-width: 640px) {
+  .phone { display: revert; } .desk { display: none !important; }
+  .frame { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; }
+  .frame__foot { padding-left: 16px; }
+}
+@media (max-width: 480px) { .ui-pagehead__actions { flex: none; } }
+input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box has its own cross */
+/* On a phone each row is a short list item: name and figure, second line, state */
+@container ui-table (max-width: 640px) {
+  .frame .ui-table.ui-table--reflow tbody tr { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 16px; }
+  .frame .ui-table--reflow tbody :is([data-m="title"], [data-m="meta"], [data-m="status"]) { grid-column: 1; }
+  .frame .ui-table--reflow tbody :is([data-m="end"], [data-m="meta-end"]) { grid-column: 2; }
+  .frame .ui-table--reflow tbody [data-m="status"] { margin-top: 2px; }
+}
+
+.pick thead th { height: 44px; position: sticky; top: 0; z-index: 1; border-bottom: 0; box-shadow: inset 0 -1px var(--line-press); }
+.pick .is-check { width: 44px; padding-left: 14px; }
+.pick td b { font-weight: var(--fw-strong); } .pick td.name { font-weight: var(--fw-medium); }
+.pick td.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick tbody tr.is-new { animation: was 2.4s var(--ease-out); }
+@keyframes was { from { background: color-mix(in srgb, var(--good) 16%, transparent); } }
+@media (min-width: 641px) { .pick { table-layout: fixed; min-width: 720px; } .pick th:nth-child(2) { width: 30%; } .pick th:nth-child(4) { width: 140px; } .pick th:nth-child(6) { width: 92px; } .pick th:nth-child(7) { width: 148px; } }
+/* The actions lie over the head: no row moves when the first box is ticked */
+.over { position: sticky; top: 0; z-index: 3; height: 0; }
+.over > * { position: absolute; inset: -1px -1px auto; height: 45px; border-radius: 0; }
+.over .ui-bulk { padding-left: 15px; gap: 6px; }
+.over .ui-bulk > .sum { margin: 0 6px 0 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.over .ui-bulk > .sum span { opacity: 1; font-weight: var(--fw-regular); }
+.over .ui-bulk .end { margin-left: auto; }
+.done { display: flex; align-items: center; gap: 10px; padding: 0 6px 0 14px; background: color-mix(in oklab, var(--good) 10%, var(--surface)); box-shadow: inset 0 -1px var(--line-press); }
+.done > .ui-icon { color: var(--good); }
+.done p { margin: 0; flex: 1; min-width: 0; }
+.ui-menu .why { margin: 0; padding: 8px 8px 6px; max-width: 260px; font-size: var(--fs-13); color: var(--text-muted); }
+.hint { color: var(--text-muted); }
+.pageall { display: none; }
+@container ui-table (max-width: 640px) {
+  .frame .pick.ui-table.ui-table--reflow tbody tr { grid-template-columns: 20px minmax(0, 1fr) auto; }
+  .frame .pick.ui-table--reflow tbody :is([data-m="title"], [data-m="meta"], [data-m="status"]) { grid-column: 2; } .frame .pick.ui-table--reflow tbody [data-m="end"] { grid-column: 3; }
+  .pick.ui-table--reflow tbody td.is-check { padding: 1px 0 0; }
+  .pick.ui-table--reflow tbody :is(.cat, .name) { max-width: none; }
+}
+@media (max-width: 640px) {
+  .ui-toolbar .ui-select { flex: 1; }
+  /* The actions come to the thumb */
+  .over { position: fixed; top: auto; bottom: 0; left: 0; right: 0; height: auto; }
+  .over > * { position: static; height: auto; min-height: 60px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)) 16px; }
+  .over .ui-bulk { flex-wrap: wrap; } .over .ui-bulk > .sum { margin: 0; flex: 1; } .over .ui-bulk > .ui-check, .over .ui-bulk__sep { display: none; }
+  .over .ui-bulk #everything { order: 5; flex-basis: 100%; justify-content: flex-start; }
+  .over .ui-bulk .end { margin: 0; }
+  .done { background: color-mix(in oklab, var(--good) 14%, var(--surface)); border-top: 1px solid var(--line-press); box-shadow: none; }
+  .ui-page { padding-bottom: 96px; }
+  .pageall { display: flex; align-items: center; gap: 14px; min-height: 44px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--bg); cursor: pointer; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Products</h1></div></header>
+  <div class="ui-toolbar">
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a product" placeholder="Product, SKU or supplier" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <span class="ui-select"><select id="state" aria-label="Status"><option value="">Any status</option></select></span>
+  </div>
+  <section class="frame" id="frame" aria-label="Products">
+    <div class="over">
+      <div class="ui-bulk" id="bulk" role="toolbar" aria-label="For the selected products" hidden>
+        <input class="ui-check" type="checkbox" id="all-2" aria-label="Every product on this page">
+        <b class="sum" id="sum"></b><button class="ui-btn ui-btn--sm" id="everything"></button><span class="ui-bulk__sep"></span>
+        <button class="ui-btn ui-btn--sm" id="offer" data-ui-menu="m-offer"><span>Put on sale</span><i data-ui-icon="chevron-down sm"></i></button>
+        <button class="ui-btn ui-btn--sm" id="withdraw">Archive</button>
+        <button class="ui-btn ui-btn--sm ui-btn--icon end" id="none" data-ui-tip="Clear selection" data-ui-tip-key="escape"><i data-ui-icon="x sm"></i></button>
+      </div>
+      <div class="done" id="done" hidden><i data-ui-icon="check-circle"></i><p id="done-text"></p><button class="ui-btn ui-btn--sm" id="undo">Undo</button><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" id="bye" aria-label="Dismiss"><i data-ui-icon="x sm"></i></button></div>
+    </div>
+    <label class="pageall"><input class="ui-check" type="checkbox" id="all-3"><span id="all-3-text"></span></label>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow pick" id="table">
+      <caption class="ui-sr">Products. Tick rows to act on several at once.</caption>
+      <thead><tr><th class="is-check"><input class="ui-check" type="checkbox" id="all-1" aria-label="Every product on this page"></th><th scope="col">Product</th><th scope="col">Category</th><th scope="col">Status</th><th scope="col">Supplier</th><th scope="col" class="is-num">In stock</th><th scope="col" class="is-num">Price</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="frame__foot"><span id="range"></span><button class="ui-btn ui-btn--sm" id="prev">Previous</button><button class="ui-btn ui-btn--sm" id="next">Next</button></div>
+  </section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="m-offer" popover aria-label="Discount"></div>
+
+<script>
+/* The same 340 products in every option of this type: the product list of an invented online shop for the home. */
+const TODAY = ui.date.fromIso('2026-12-28');
+const day = (offset) => ui.date.addDays(TODAY, offset);
+const dayText = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const STATES = {
+  active: { text: 'Active', mark: ' ui-status--done ui-status--good' },
+  low: { text: 'Low stock', mark: ' ui-status--part ui-status--warn' },
+  out: { text: 'Out of stock', mark: ' ui-status--stopped ui-status--bad' },
+  draft: { text: 'Draft', mark: '' },
+  archived: { text: 'Archived', mark: ' ui-status--done' },
+};
+const SUPPLIERS = ['Harbour Textiles', 'Oak and Iron', 'Clayworks Studio', 'Brightside Lighting', 'Northgate Trading', 'Lindqvist and Daughters', 'Paper Lane'];
+const PRODUCTS = (() => {
+  let seed = 88340; // always the same numbers
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const between = (a, b, dp = 0) => +(a + rnd() * (b - a)).toFixed(dp);
+  const pick = (list) => list[Math.floor(rnd() * list.length)];
+  // category, suppliers, sizes, colours, then products with price and grams
+  const kinds = [
+    ['Clothing', [0, 5], ['S', 'M', 'L', 'XL'], ['white', 'navy', 'black', 'olive', 'grey', 'sand'], [['Cotton T-shirt', 29, 180], ['Linen shirt', 79, 240], ['Wool jumper', 119, 520], ['Fleece hoodie', 89, 610], ['Denim jacket', 139, 900], ['Rain jacket', 159, 480], ['Chino shorts', 59, 310], ['Pyjama set', 69, 420], ['Lounge pants', 55, 360], ['Bathrobe', 99, 1100]]],
+    ['Bedding', [0, 5], ['Single', 'Double', 'Queen', 'King'], ['white', 'grey', 'sage', 'blush', 'navy', 'natural'], [['Linen sheet set', 189, 1900], ['Quilt cover', 129, 1300], ['Cotton blanket', 89, 1500], ['Waffle bedspread', 109, 1700], ['Pillowcase pair', 39, 260], ['Mattress protector', 65, 1200]]],
+    ['Bathroom', [0, 4], ['Hand', 'Bath', 'Sheet'], ['white', 'grey', 'sage', 'navy', 'sand', 'rust'], [['Cotton towel', 25, 520], ['Bath mat', 35, 700], ['Waffle towel', 29, 380]]],
+    ['Kitchen', [2, 1, 4], null, ['white', 'black', 'speckled', 'blue', 'green', 'cream'], [['Ceramic mug', 16, 340], ['Dinner plate', 22, 620], ['Cereal bowl', 18, 410], ['Serving platter', 48, 1150], ['Cast-iron pan', 95, 2600], ['Salad bowl', 54, 980], ['Teapot', 62, 860], ['Salt and pepper set', 28, 300], ['Bread bin', 74, 1800], ['Oven dish', 45, 1400], ['Water jug', 42, 900], ['Tea towel pair', 19, 160], ['Apron', 36, 220]]],
+    ['Lighting', [3, 1], null, ['white', 'black', 'brass', 'green', 'grey', 'red'], [['Table lamp', 85, 1600], ['Desk lamp', 69, 1300], ['Floor lamp', 179, 5200], ['Pendant light', 129, 1900], ['Wall light', 95, 1100], ['Night light', 24, 210]]],
+    ['Furniture', [1, 4, 5], null, ['oak', 'walnut', 'black', 'white', 'grey', 'green'], [['Side table', 149, 6400], ['Dining chair', 189, 5800], ['Bar stool', 129, 5100], ['Bookshelf', 299, 21000], ['Coat rack', 89, 3900], ['Storage bench', 259, 16500], ['Desk', 399, 27000], ['Shoe rack', 79, 3600]]],
+    ['Decor', [2, 6, 4], null, ['white', 'black', 'natural', 'green', 'pink', 'blue'], [['Vase', 38, 780], ['Picture frame', 27, 450], ['Scented candle', 32, 380], ['Cushion cover', 34, 190], ['Wall mirror', 119, 4200], ['Plant pot', 26, 950], ['Wool rug', 249, 7400], ['Woven basket', 45, 700]]],
+    ['Stationery', [6], null, ['black', 'navy', 'red', 'green', 'grey', 'pink'], [['Notebook', 18, 260], ['Desk organiser', 39, 640], ['Weekly planner', 24, 310]]],
+  ];
+  const all = kinds.flatMap(([category, sup, sizes, colours, items]) => items.flatMap(([name, price, grams]) => { const cost = between(.34, .62, 3); return colours.map((c) => ({ name: `${name}, ${c}`, category, sup, sizes, price, costAt: cost, grams })); }));
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  const at = all.findIndex((p) => p.name === 'Rain jacket, navy'); [all[334], all[at]] = [all[at], all[334]]; all[334].name = 'Waterproof hooded rain jacket with taped seams and travel pouch, navy';
+  return all.slice(0, 340).map((k, i) => {
+    const n = i + 1, r = rnd(), late = n > 300;
+    let state = late ? (r < .56 ? 'active' : r < .7 ? 'low' : r < .8 ? 'out' : 'draft') : (r < .7 ? 'active' : r < .81 ? 'low' : r < .88 ? 'out' : r < .92 ? 'draft' : 'archived');
+    if (n === 339 || n === 338) state = 'active'; if (n === 335) state = 'active'; if (n === 337) state = 'low';
+    const names = k.sizes ?? ['One size'], per = Math.max(3, Math.round(420 / Math.sqrt(k.price) / names.length)); // cheap things are held in larger numbers
+    const stock = { active: () => names.map(() => between(per * .5, per * 2)), low: () => names.map((_, j) => (j ? between(0, 3) : between(1, 5))), out: () => names.map(() => 0), draft: () => names.map(() => (rnd() < .4 ? between(per * .5, per) : 0)), archived: () => names.map(() => 0) }[state]();
+    const p = { n, sku: 1000 + n, name: k.name, category: k.category, supplier: SUPPLIERS[pick(k.sup)], state, price: k.price, cost: +(k.price * k.costAt).toFixed(2), grams: k.grams, warehouse: pick(['Sydney', 'Sydney', 'Perth']), bay: `${pick(['A', 'B', 'C', 'D'])}${between(1, 24)}`, sizes: names.map((name, j) => ({ name, stock: stock[j] })), stock: stock.reduce((a, b) => a + b, 0), added: day(Math.round(-300 + n * .87)) };
+    p.margin = +((1 - p.cost / p.price) * 100).toFixed(1); p.worth = +(p.cost * p.stock).toFixed(2);
+    if (state === 'low' || state === 'out') Object.assign(p, { onOrder: Math.round(per * names.length / 10) * 10 + 10, due: day(between(3, 16)) });
+    if (state !== 'draft') {
+      const pace = state === 'archived' ? 0 : between(4, 900 / Math.sqrt(k.price)) * (rnd() < .15 ? 1.7 : .8);
+      p.weeks = Array.from({ length: 8 }, (_, w) => Math.round(pace / 4.3 * (1 + (w - 4) * .07) * (.7 + rnd() * .6)));
+      p.sold = p.weeks.slice(4).reduce((a, b) => a + b, 0); p.sales = p.sold * p.price; p.returns = between(.4, k.category === 'Clothing' ? 11 : 4.5, 1); p.rating = between(3.4, 4.9, 1); p.reviews = between(3, 460);
+      p.lastSold = day(state === 'archived' ? -between(40, 90) : -between(0, 3));
+    }
+    return p;
+  });
+})();
+const CATEGORIES = [...new Set(PRODUCTS.map((p) => p.category))].sort();
+const esc = ui.escape;
+const num = (n, dp = 0) => (n == null ? '' : n.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp }));
+const money = (n) => (n == null ? '' : ui.money(n));
+const none = (why = 'Not known yet') => `<span class="ui-muted" aria-hidden="true">–</span><span class="ui-sr">${why}</span>`;
+const stateMark = (p) => `<span class="ui-status${STATES[p.state].mark}">${STATES[p.state].text}</span>`;
+const products = (n) => `${num(n)} ${n === 1 ? 'product' : 'products'}`;
+const words = (p) => `${p.name} ${p.sku} ${p.category} ${p.supplier}`; // what a search looks through
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const PER_PAGE = 25;
+const byN = new Map(PRODUCTS.map((l) => [l.n, l])), open = [...PRODUCTS].reverse();
+const view = { q: '', state: '', page: 0 };
+let shown = [], part = [], last = null, fresh = [], undo = null, timer;
+const chosen = new Set(); // Belongs to the person, not to the page: it stays through paging, searching and filtering
+
+$('state').insertAdjacentHTML('beforeend', Object.entries(STATES).map(([k, s]) => `<option value="${k}">${s.text}</option>`).join(''));
+
+function draw() {
+  shown = open.filter((l) => (!view.state || l.state === view.state) && ui.matches(words(l), view.q));
+  const pages = Math.max(1, Math.ceil(shown.length / PER_PAGE)); view.page = Math.min(view.page, pages - 1);
+  const from = view.page * PER_PAGE; part = shown.slice(from, from + PER_PAGE);
+  $('rows').innerHTML = part.map((l) => `<tr data-n="${l.n}"${fresh.includes(l.n) ? ' class="is-new"' : ''}>
+    <td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="${esc(l.name)}"></td>
+    <td class="name" data-m="title">${ui.mark(l.name, view.q)}</td>
+    <td class="cat ui-truncate" data-m="meta">${ui.mark(l.category, view.q)}</td>
+    <td data-m="status">${stateMark(l)}</td>
+    <td class="to ui-truncate">${ui.mark(l.supplier, view.q)}</td>
+    <td class="is-num">${num(l.stock)}</td>
+    <td class="is-num" data-m="end">${l.off ? `<s class="ui-muted"><span class="ui-sr">was </span>${money(l.price)}</s> <b>${money(l.price * (1 - l.off / 100))}</b>` : money(l.price)}</td></tr>`).join('') || '<tr><td colspan="7" data-m="title" style="height:120px;text-align:center" class="ui-muted">No product matches. What you selected is still selected.</td></tr>';
+  fresh = [];
+  $('range').innerHTML = (shown.length > PER_PAGE ? `${from + 1} to ${from + part.length} of ${products(shown.length)}` : products(shown.length)) + '<span class="hint desk" id="hint" hidden>&ensp;Hold Shift and tick another to select all between.</span>';
+  $('prev').disabled = view.page === 0; $('next').disabled = view.page >= pages - 1;
+  sync();
+}
+/* One place that shows what is chosen */
+function sync() {
+  const list = [...chosen].map((n) => byN.get(n)), here = part.filter((l) => chosen.has(l.n)).length, elsewhere = chosen.size - here;
+  for (const tr of $('rows').querySelectorAll('tr[data-n]')) { const is = chosen.has(+tr.dataset.n); tr.setAttribute('aria-selected', is); tr.querySelector('.ui-check').checked = is; }
+  for (const id of ['all-1', 'all-2', 'all-3']) { $(id).checked = part.length > 0 && here === part.length; $(id).indeterminate = here > 0 && here < part.length; $(id).disabled = !part.length; }
+  $('all-3-text').textContent = `All ${part.length} on this page`;
+  $('bulk').hidden = !chosen.size; if (chosen.size) $('done').hidden = true;
+  const covered = matchMedia('(min-width: 641px)').matches && (chosen.size > 0 || !$('done').hidden);
+  document.querySelector('#table thead').style.visibility = covered ? 'hidden' : '';
+  $('sum').innerHTML = `${num(chosen.size)} selected<span>${elsewhere && here !== chosen.size && !everyShown() ? `, ${elsewhere} not on this page` : ''}</span>`;
+  // All on this page is not all there is: say so, and offer the rest in the same place
+  const all = $('everything'); all.hidden = !(here === part.length && part.length < shown.length);
+  all.textContent = everyShown() ? `Only the ${part.length} on this page` : `Select all ${num(shown.length)}${view.state ? ` ${STATES[view.state].text.toLowerCase()}` : view.q ? ' found' : ''}`;
+  const can = list.filter(CAN.offer), hint = $('hint'); if (hint) hint.hidden = chosen.size !== 1;
+  $('m-offer').innerHTML = `<p class="why">${can.length ? `${can.length === list.length ? `All ${list.length} can go on sale.` : `${can.length} of ${list.length} can go on sale. The rest: ${why(list.filter((l) => !CAN.offer(l)))}.`}` : `None of these can go on sale: ${why(list)}.`}</p>${[10, 20, 30, 0].map((b) => `<button class="ui-menu__item" role="menuitem" data-off="${b}"${can.length ? '' : ' disabled'}><span>${b ? `${b}% off` : 'End the sale'}</span></button>`).join('')}`;
+}
+const everyShown = () => shown.length > part.length && shown.every((l) => chosen.has(l.n));
+const CAN = { offer: (l) => l.state === 'active' || l.state === 'low', withdraw: (l) => l.state !== 'archived' };
+const why = (list) => Object.entries(list.reduce((a, l) => ({ ...a, [l.state]: (a[l.state] ?? 0) + 1 }), {})).map(([k, n]) => `${n} ${{ out: `${n === 1 ? 'is' : 'are'} out of stock`, draft: n === 1 ? 'is a draft' : 'are drafts', archived: `${n === 1 ? 'is' : 'are'} archived already` }[k] ?? STATES[k].text.toLowerCase()}`).join(', ');
+const told = () => { clearTimeout(timer); timer = setTimeout(() => ui.say(chosen.size ? `${$('sum').textContent}. Press A for the actions.` : 'Nothing selected'), 250); };
+
+/* Ticking: one, a run with Shift, the page, everything that matches */
+$('rows').addEventListener('click', (e) => {
+  const box = e.target.closest('.ui-check'); if (!box) return;
+  const n = +box.closest('tr').dataset.n, at = part.findIndex((l) => l.n === n), was = part.findIndex((l) => l.n === last);
+  const run = e.shiftKey && was >= 0 ? part.slice(Math.min(at, was), Math.max(at, was) + 1) : [part[at]];
+  run.forEach((l) => (box.checked ? chosen.add(l.n) : chosen.delete(l.n)));
+  last = n; sync(); told();
+});
+for (const id of ['all-1', 'all-2', 'all-3']) $(id).addEventListener('change', (e) => {
+  const on = e.target.checked, had = document.activeElement?.id; part.forEach((l) => (on ? chosen.add(l.n) : chosen.delete(l.n))); sync(); told();
+  if (had === 'all-1' && on) $('all-2').focus(); if (had === 'all-2' && $('bulk').hidden) $('all-1').focus();
+});
+$('everything').addEventListener('click', () => {
+  if (everyShown()) { chosen.clear(); part.forEach((l) => chosen.add(l.n)); } else shown.forEach((l) => chosen.add(l.n));
+  sync(); told();
+});
+const clear = () => { const back = $('bulk').contains(document.activeElement); chosen.clear(); sync(); told(); if (back) ($('all-1').offsetParent ? $('all-1') : $('all-3')).focus(); };
+$('none').addEventListener('click', clear);
+$('frame').addEventListener('keydown', (e) => {
+  const boxes = [...$('rows').querySelectorAll('.ui-check')], at = boxes.indexOf(e.target), step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+  if (e.key === 'Escape' && chosen.size) return clear();
+  if (at < 0) return;
+  if (step) { e.preventDefault(); const to = boxes[at + step]; to?.focus(); if (to && e.shiftKey) { [at, at + step].forEach((i) => (e.target.checked || !chosen.size ? chosen.add(part[i].n) : chosen.delete(part[i].n))); last = part[at + step].n; sync(); told(); } }
+  if (e.key.toLowerCase() === 'a' && !e.metaKey && !e.ctrlKey && chosen.size) { e.preventDefault(); $('offer').focus(); }
+});
+
+/* Acting: do what can be done, say what was left out, keep a way back */
+function act(list, change, text) {
+  const before = list.map((l) => [l, { ...l }]), out = [...chosen].map((n) => byN.get(n)).filter((l) => !list.includes(l)), picked = [...chosen];
+  list.forEach(change); fresh = list.map((l) => l.n);
+  undo = () => { before.forEach(([l, old]) => { for (const k of Object.keys(l)) delete l[k]; Object.assign(l, old); }); picked.forEach((n) => chosen.add(n)); $('done').hidden = true; draw(); ui.say('Undone. The same products are selected again.'); ($('offer').offsetParent ? $('offer') : $('all-1')).focus(); };
+  $('done-text').textContent = `${text}${out.length ? ` ${out.length} left as ${out.length === 1 ? 'it was' : 'they were'}: ${why(out)}.` : ''}`;
+  chosen.clear(); $('done').hidden = false; draw(); ui.say($('done-text').textContent); $('undo').focus({ focusVisible: false });
+}
+$('m-offer').addEventListener('click', (e) => {
+  const off = e.target.closest('[data-off]')?.dataset.off; if (off == null) return;
+  const list = [...chosen].map((n) => byN.get(n)).filter(CAN.offer);
+  ui.hide($('m-offer')); act(list, (l) => { l.off = +off; }, +off ? `${products(list.length)} now ${off}% off.` : `The sale has ended for ${products(list.length)}.`);
+});
+$('withdraw').addEventListener('click', () => {
+  const list = [...chosen].map((n) => byN.get(n)).filter(CAN.withdraw);
+  if (!list.length) return ui.toast(`Nothing to archive: ${why([...chosen].map((n) => byN.get(n)))}.`, { kind: 'info' });
+  act(list, (l) => { l.state = 'archived'; l.off = 0; }, `${products(list.length)} archived.`);
+});
+$('undo').addEventListener('click', () => undo?.());
+$('bye').addEventListener('click', () => { $('done').hidden = true; sync(); $('rows').querySelector('.ui-check')?.focus({ focusVisible: false }); });
+
+const filter = () => { view.q = $('q').value.trim(); view.state = $('state').value; view.page = 0; last = null; draw(); };
+$('q').addEventListener('input', filter); $('state').addEventListener('change', filter);
+const turn = (by) => { view.page += by; last = null; draw(); scrollTo(0, 0); if (chosen.size) told(); };
+$('prev').onclick = () => turn(-1); $('next').onclick = () => turn(1);
+addEventListener('resize', sync);
+
+if (ui.state === 'some' || ui.state === 'default') [339, 338, 337, 336, 334, 333, 332, 331].filter((n) => byN.has(n)).forEach((n) => chosen.add(n));
+draw();
+if (ui.state === 'all-on-page' || ui.state === 'all-matching') { (ui.state === 'all-matching' ? shown : part).forEach((l) => chosen.add(l.n)); sync(); }
+if (ui.state === 'done') { part.slice(1, 9).forEach((l) => chosen.add(l.n)); const list = [...chosen].map((n) => byN.get(n)).filter(CAN.offer); addEventListener('load', () => act(list, (l) => { l.off = 20; }, `${products(list.length)} now 20% off.`)); }
+</script>
+</body>
+</html>

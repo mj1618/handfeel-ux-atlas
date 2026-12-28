@@ -116,7 +116,7 @@ Fills the screen with the field at the top and a close button. Rows are at least
 
 - Command palette with action panel (`launchers/action-panel`): Find a record, then press Cmd+K again to see everything you can do to it. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/action-panel.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/action-panel.jpg)
 - Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/jump-box.jpg)
-- search-boxes/everything-by-kind (not in the index yet)
+- Grouped global search (`search-boxes/everything-by-kind`): One search over customers, orders, items and suppliers, grouped by kind. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/everything-by-kind.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/everything-by-kind.jpg)
 
 ### 2. Global search in the top bar (`launchers/jump-box`)
 
@@ -200,8 +200,8 @@ The field stays in the top bar beside the menu button. Tapping it opens the sear
 **Also consider**
 
 - Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/command-palette.jpg)
-- search-boxes/everything-by-kind (not in the index yet)
-- search-boxes/results-page (not in the index yet)
+- Grouped global search (`search-boxes/everything-by-kind`): One search over customers, orders, items and suppliers, grouped by kind. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/everything-by-kind.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/everything-by-kind.jpg)
+- Search results page (`search-boxes/results-page`): Results get their own page, with filters, sorting and a link to share. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/results-page.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/results-page.jpg)
 - Search-centred navbar (`navbars/search-in-the-middle`): A wide search field fills the middle, with only a few links beside it. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/search-in-the-middle.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/search-in-the-middle.jpg)
 
 ### 3. Command palette with action panel (`launchers/action-panel`)
@@ -286,8 +286,8 @@ The launcher fills the screen. Each row has a dots button and the foot has a lar
 **Also consider**
 
 - Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/command-palette.jpg)
-- menus/with-search-inside (not in the index yet)
-- menus/actions-on-the-row (not in the index yet)
+- Searchable menu (`menus/with-search-inside`): A search field on top of the menu. Type a few letters, press Enter. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/with-search-inside.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/with-search-inside.jpg)
+- Row action with overflow menu (`menus/actions-on-the-row`): Each row shows its main action as a button, with the rest behind three dots. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/actions-on-the-row.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/actions-on-the-row.jpg)
 
 ### 4. Slash menu (`launchers/slash-menu`)
 
@@ -450,7 +450,7 @@ This is the phone form. On a wide screen use the command palette or the action p
 
 **Also consider**
 
-- menus/sheet-from-below (not in the index yet)
+- Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/sheet-from-below.jpg)
 - Bottom sheet with snap points (`drawers/half-open-sheet`): Drag it to one of three heights, so a list and a map share the screen. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/half-open-sheet.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/half-open-sheet.jpg)
 - phone-navigation/bottom-bar (not in the index yet)
 
@@ -659,9 +659,9 @@ Not separate options. Vary these yourself.
 
 - Sidebars (`sidebars`): Let people move between the pages of a product and see where they are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
 - Navbars (`navbars`): See where you are and get to the main pages, search and your account. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md)
-- search-boxes (not in the index yet)
-- menus (not in the index yet)
-- toasts (not in the index yet)
+- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md)
+- Menus (`menus`): Let people see what they can do with something, and do it. [Page](https://mj1618.github.io/handfeel/index/types/menus.md)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
 - text-editors (not in the index yet)
 - phone-navigation (not in the index yet)
 

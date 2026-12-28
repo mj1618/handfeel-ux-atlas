@@ -114,7 +114,7 @@ The label moves to the right of the name on the first line, the row button sits 
 
 - State with its reason (`status-labels/state-with-reason`): The label carries why and since when, so nobody opens the record just to find out. Pressing it gives one more line and the next step. [Page](https://mj1618.github.io/handfeel/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/state-with-reason.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/state-with-reason.jpg)
 - The worst one speaks for all (`status-labels/worst-one-speaks`): One label stands for a whole group and shows its worst member, with a count. Settle that one and the next worst speaks. [Page](https://mj1618.github.io/handfeel/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/worst-one-speaks.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/worst-one-speaks.jpg)
-- data-tables/read-and-open (not in the index yet)
+- Simple table with clickable rows (`data-tables/read-and-open`): A plain table with few columns. Click anywhere in a row to open that record. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/read-and-open.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/read-and-open.jpg)
 
 ### 2. State with its reason (`status-labels/state-with-reason`)
 
@@ -272,7 +272,7 @@ The label sits at the right of the row, 44 px high. The menu comes up from the b
 
 **The same job elsewhere**
 
-- phone: The menu becomes a sheet from the bottom edge. See menus/sheet-from-below (not in the index yet)
+- phone: The menu becomes a sheet from the bottom edge. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/sheet-from-below.jpg)
 - phone: When one move is by far the most common, a swipe on the row makes it. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/preview.jpg)
 - desktop: On a board, dragging the card to another column is the same change. See WIP-Limit Kanban with Split Columns (`wip-limit-kanban`): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel/components/desktop/wip-limit-kanban/), [notes](https://mj1618.github.io/handfeel/components/desktop/wip-limit-kanban/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/wip-limit-kanban/preview.jpg)
 - voice: Bike 7 is back. The answer repeats the new state and offers undo.
@@ -281,7 +281,7 @@ The label sits at the right of the row, 44 px high. The menu comes up from the b
 
 - State with its reason (`status-labels/state-with-reason`): The label carries why and since when, so nobody opens the record just to find out. Pressing it gives one more line and the next step. [Page](https://mj1618.github.io/handfeel/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/state-with-reason.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/state-with-reason.jpg)
 - Select with descriptions (`selects/rich-rows`): Each option shows a second line, a price, or why it is unavailable. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/rich-rows.jpg)
-- menus/short-action-list (not in the index yet)
+- Dropdown menu (`menus/short-action-list`): Press a button, and a short list of actions opens under it. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/short-action-list.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/short-action-list.jpg)
 
 ### 4. The worst one speaks for all (`status-labels/worst-one-speaks`)
 
@@ -559,15 +559,15 @@ Not separate options. Vary these yourself.
 - logistics-screen (not in the index yet)
 - order-handling (not in the index yet)
 - support-inboxes (not in the index yet)
-- record-pages (not in the index yet)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
 
 ## Goes with
 
-- data-tables (not in the index yet)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
 - Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md)
 - status-trackers (not in the index yet)
 - table-filters (not in the index yet)
-- menus (not in the index yet)
+- Menus (`menus`): Let people see what they can do with something, and do it. [Page](https://mj1618.github.io/handfeel/index/types/menus.md)
 
 ## Sources
 

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Right-click context menu: menus</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* A row that is off can still be reached, and says why underneath */
+  .ui-menu__item[aria-disabled="true"], .ui-menu__item[aria-disabled="true"] > .ui-icon { color: var(--text-muted); cursor: not-allowed; }
+  .ui-menu .ui-menu__item[aria-disabled="true"]:is(:hover, :focus) { background: var(--wash-1); }
+  /* The pointer moves the focus, so only the row with the focus is lit. A finger lights nothing until it presses. */
+  .ui-menu .ui-menu__item:hover:not(:focus, [aria-expanded="true"]) { background: none; }
+  @media (pointer: coarse) { .ui-menu .ui-menu__item:focus:not(:focus-visible, :active) { background: none; } }
+  body { background: var(--surface); }
+  main { width: min(760px, 100%); margin: 0 auto; padding: 32px 24px; }
+  .bar { display: flex; align-items: center; gap: 8px; min-height: 40px; margin-bottom: 8px; } .bar h1 { flex: 1; margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .tray { min-height: 400px; border-top: 1px solid var(--line-press); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline: 0; }
+  .tile { display: grid; grid-template-columns: 20px 88px minmax(0, 1fr) auto 80px; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border-bottom: 1px solid var(--line); cursor: default; touch-action: manipulation; }
+  .tile .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tile:hover { background: var(--wash-1); }
+  .tile[aria-selected="true"] { background: var(--wash-accent); }
+  .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .tick { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--line-field); color: var(--on-primary); } .tick .ui-icon { width: 14px; height: 14px; stroke-width: 2.25; visibility: hidden; }
+  [aria-selected="true"] > .tick { background: var(--primary); border-color: var(--primary); } [aria-selected="true"] > .tick .ui-icon { visibility: visible; }
+  @media (min-width: 640.02px) { #here { width: 232px; } }
+  @media (max-width: 640px) { main { padding: 16px; } .tile { grid-template-columns: 20px minmax(0, 1fr) auto; padding: 10px 4px; } .tile .who { white-space: normal; } .tile .no, .tile .sum { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="bar"><h1 id="count" aria-live="polite"></h1><button type="button" class="ui-btn ui-btn--ghost" id="clear">Clear</button><button type="button" class="ui-btn" id="actions" aria-haspopup="menu" aria-expanded="false" aria-controls="here">Actions<i data-ui-icon="chevron-down sm"></i></button></div>
+  <div class="tray" id="tray" role="listbox" aria-multiselectable="true" aria-label="Invoices"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="here" popover="manual" role="menu" aria-label="Actions"></div>
+<script>
+(() => {
+  /* ---- The same invoices in every option ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const TODAY = '2026-12-28', STATUS = { draft: 'Draft', sent: 'Sent', overdue: 'Overdue', paid: 'Paid', void: 'Void' };
+  let INVOICES = [
+    { no: 'INV-2046', who: 'Harbour Bakery', total: 1240, due: '2026-12-14', status: 'overdue' },
+    { no: 'INV-2047', who: 'Bellbird Primary School', total: 3885.5, due: '2027-01-08', status: 'sent' },
+    { no: 'INV-2048', who: 'Juniper Hotels, Western Region Head Office', total: 12460, due: '2027-01-15', status: 'draft' },
+    { no: 'INV-2049', who: 'Cooper & Lane Architects', total: 640, due: '2026-12-21', status: 'paid' },
+    { no: 'INV-2050', who: 'Meridian Health Clinic', total: 2118.75, due: '2026-12-19', status: 'overdue' },
+    { no: 'INV-2051', who: 'Tilley Plumbing', total: 385, due: '2027-01-22', status: 'sent' },
+  ];
+  const get = (no) => INVOICES.find((i) => i.no === no);
+  const day = (iso) => new Date(`${iso}T12:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
+  const badge = (i) => `<span class="ui-badge${i.status === 'overdue' ? ' ui-badge--bad' : ''}">${STATUS[i.status]}</span>`;
+
+  /* ---- What the rows do. Every change can be taken back. ---- */
+  const askBox = document.body.appendChild(Object.assign(document.createElement('dialog'), { className: 'ui-dialog ui-dialog--sm ui-dialog--sheet' }));
+  /** Asks something first. Gives the answers, or null when the person thought better of it. */
+  function ask({ title, body, ok, keep = 'Cancel', danger }) {
+    askBox.innerHTML = `<form method="dialog"><button type="button" class="ui-sheet__grip"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">${ui.escape(title)}</h2></div><div class="ui-dialog__body">${body}</div>
+      <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close${danger ? ' autofocus' : ''}>${keep}</button><button class="ui-btn ui-btn--${danger ? 'danger' : 'primary'}" value="ok">${ok}</button></div></form>`;
+    return new Promise((answer) => {
+      askBox.addEventListener('close', () => answer(askBox.returnValue === 'ok' ? Object.fromEntries(new FormData($('form', askBox))) : null), { once: true });
+      ui.open(askBox);
+    });
+  }
+  function change(list, how, text) {
+    const before = INVOICES.map((i) => ({ ...i })); how(list); render();
+    $$('.ui-toast').forEach((t) => t.remove()); // an older Undo would take this change back as well
+    ui.toast(text, { action: 'Undo', onAction: () => { INVOICES = before; render(); ui.say('Undone'); home(list); } });
+  }
+  const set = (what) => (list) => list.forEach((i) => Object.assign(i, what));
+  /** kind: remind, send, paid, pdf, copy, edit, remove, void. list: the invoices it is for. */
+  async function act(kind, list) {
+    const one = list[0], many = list.length > 1, name = many ? `${list.length} invoices` : one.no;
+    if (kind === 'remind') ui.toast(many ? `${list.length} reminders emailed` : `Reminder emailed to ${one.who}`);
+    if (kind === 'pdf') ui.toast(many ? `${list.length} PDFs are downloading` : `${one.no}.pdf is downloading`);
+    if (kind === 'send') change(list, set({ status: 'sent' }), many ? `${name} sent` : `${name} sent to ${one.who}`);
+    if (kind === 'paid') change(list, set({ status: 'paid' }), `${name} marked as paid`);
+    if (kind === 'copy') change(list, () => { let n = Math.max(...INVOICES.map((i) => +i.no.slice(4))); list.forEach((i) => INVOICES.push({ ...i, no: `INV-${++n}`, status: 'draft', due: '2027-01-27' })); }, many ? `${name} copied as drafts` : `Copied to a new draft, INV-${Math.max(...INVOICES.map((i) => +i.no.slice(4))) + 1}`);
+    if (kind === 'remove') change(list, () => { INVOICES = INVOICES.filter((i) => !list.includes(i)); }, many ? `${name} deleted` : `Draft ${name} deleted`);
+    if (kind === 'edit') {
+      const a = await ask({ title: `Edit ${name}`, ok: 'Save', body: `<div class="ui-field"><label class="ui-label" for="f-due">Due date</label><span class="ui-select"><select id="f-due" name="due">${[one.due, '2027-01-04', '2027-01-11', '2027-01-27', '2027-02-26'].map((d) => `<option value="${d}">${day(d)}</option>`).join('')}</select></span></div>` });
+      if (a && a.due !== one.due) change(list, set({ due: a.due, status: one.status === 'overdue' ? 'sent' : one.status }), `${name} is now due ${day(a.due)}`);
+    }
+    if (kind === 'void') {
+      const a = await ask({ title: `Void ${name}?`, ok: many ? `Void ${list.length}` : 'Void invoice', keep: many ? 'Keep them' : 'Keep it', danger: true, body: `<p>${many ? 'These customers no longer owe' : `${ui.escape(one.who)} no longer owes`} ${ui.money(list.reduce((n, i) => n + i.total, 0))}. The ${many ? 'numbers stay' : 'number stays'} in your records.</p>` });
+      if (a) change(list, set({ status: 'void' }), `${name} voided`);
+    }
+    home(list);
+  }
+  /** The rows of the menu for one invoice, always in the same order: [kind, icon, text, why it is off]. */
+  const rowsFor = (i) => [
+    ['edit', 'edit', 'Edit…', i.status === 'paid' ? 'Paid invoices are locked' : i.status === 'void' && 'It is void'], ['copy', 'copy', 'Duplicate'], ['pdf', 'download', 'Download PDF'], 0,
+    i.status === 'draft' ? ['remove', 'trash', 'Delete draft'] : ['void', 'x-circle', 'Void…', i.status === 'paid' ? 'Refund the payment first' : i.status === 'void' && 'It is void already'],
+  ];
+  const drawRow = (r) => (r ? `<button type="button" class="ui-menu__item${/remove|void/.test(r[0]) && !r[3] ? ' ui-menu__item--danger' : ''}" role="menuitem" data-do="${r[0]}"${r[3] ? ' aria-disabled="true"' : ''}>${ui.icon(r[1])}${r[3] ? `<span class="ui-two ui-two--wrap"><span>${r[2]}</span><small>${r[3]}</small></span>` : `<span>${r[2]}</span>`}</button>` : '<div class="ui-menu__sep" role="separator"></div>');
+  /** After a redraw the pressed button may be a new one: put the focus on it. */
+  const home = (list) => setTimeout(() => { if (document.activeElement === document.body || !document.activeElement) starter(list)?.focus({ preventScroll: true, focusVisible: false }); });
+  /* One highlight, not two: the row under the pointer is also the row the keys go on from. */
+  document.addEventListener('pointermove', (e) => { const i = e.pointerType === 'mouse' && e.target.closest?.('.ui-menu[popover] .ui-menu__item'); if (i && i !== document.activeElement) i.focus({ preventScroll: true, focusVisible: false }); });
+  const tray = $('#tray'), menu = $('#here'), chosen = new Set(); let last = 0, by = null;
+  const tiles = () => $$('.tile', tray), starter = (list) => (by === $('#actions') && !by.disabled ? by : $(`[data-id="${list[0]?.no}"]`) ?? tiles()[last]);
+  const picked = () => INVOICES.filter((o) => chosen.has(o.no));
+  function render() {
+    const on = document.activeElement?.closest?.('.tile')?.dataset.id;
+    if (tiles().map((t) => t.dataset.id).join() !== INVOICES.map((o) => o.no).join()) {
+      tray.innerHTML = INVOICES.map((o, i) => `<div class="tile" role="option" tabindex="${i ? -1 : 0}" data-id="${o.no}"><span class="tick">${ui.icon('check')}</span><span class="no ui-num ui-muted">${o.no}</span><span class="who">${ui.escape(o.who)}</span><span class="sum ui-num">${ui.money(o.total)}</span><span class="st"></span></div>`).join('');
+      [...chosen].forEach((n) => get(n) || chosen.delete(n)); last = Math.min(last, INVOICES.length - 1); if (on) $(`[data-id="${on}"]`)?.focus({ focusVisible: false });
+    }
+    tiles().forEach((t) => { t.setAttribute('aria-selected', chosen.has(t.dataset.id)); $('.st', t).innerHTML = badge(get(t.dataset.id)); });
+    $('#count').textContent = chosen.size ? `${chosen.size} selected` : 'Invoices';
+    $('#clear').hidden = !chosen.size; $('#actions').disabled = !chosen.size;
+  }
+  function pick(i, { add, range } = {}) {
+    const list = tiles(), id = list[i].dataset.id;
+    if (range) { if (!add) chosen.clear(); for (let k = Math.min(i, last); k <= Math.max(i, last); k++) chosen.add(list[k].dataset.id); }
+    else { if (add) chosen.has(id) ? chosen.delete(id) : chosen.add(id); else { chosen.clear(); chosen.add(id); } last = i; }
+    render();
+  }
+  const go = (i) => { const l = tiles(); l.forEach((t, k) => { t.tabIndex = k === i ? 0 : -1; }); l[i].focus(); };
+
+  /* ---- The menu: about what is chosen. A row that fits none of it is left out; one that fits some says how many. ---- */
+  function fill(space) {
+    const list = picked(), n = list.length, as = (...st) => list.filter((o) => st.includes(o.status)), of = (some) => (some.length < n ? ` ${some.length} of ${n}` : '');
+    const draft = as('draft'), late = as('overdue'), owed = as('sent', 'overdue');
+    const top = [draft.length && ['send', 'send', `Send${of(draft)}`, draft], late.length && ['remind', 'mail', n > 1 ? `Send ${late.length} reminder${late.length > 1 ? 's' : ''}` : 'Send reminder', late], owed.length && ['paid', 'check-circle', `Mark${of(owed)} as paid`, owed], n === 1 && !as('paid', 'void').length && ['edit', 'edit', 'Edit…', list], ['copy', 'copy', n > 1 ? `Duplicate ${n}` : 'Duplicate', list], ['pdf', 'download', n > 1 ? `Download ${n} PDFs` : 'Download PDF', list]];
+    const low = [owed.length && ['void', 'x-circle', `Void${of(owed)}…`, owed], draft.length && ['remove', 'trash', `Delete ${n > 1 ? `${draft.length} ` : ''}draft${draft.length > 1 ? 's' : ''}`, draft]].filter(Boolean);
+    const rows = space ? [['all', 'check', 'Select all'], ['pdf-all', 'download', 'Download all as PDF']] : [...top.filter(Boolean), ...(low.length ? [0, ...low] : [])];
+    menu.setAttribute('aria-label', space ? 'All invoices' : `Actions for ${n > 1 ? `${n} invoices` : list[0].no}`);
+    menu.innerHTML = (space || n < 2 ? '' : `<div class="ui-menu__label" role="presentation">${n} invoices</div>`) + rows.map((r) => (r ? `<button type="button" class="ui-menu__item${/void|remove/.test(r[0]) ? ' ui-menu__item--danger' : ''}" role="menuitem">${ui.icon(r[1])}<span>${r[2]}</span></button>` : '<div class="ui-menu__sep" role="separator"></div>')).join('');
+    $$('.ui-menu__item', menu).forEach((b, i) => { const r = rows.filter(Boolean)[i]; b.onclick = () => setTimeout(() => {
+      if (r[0] === 'all') { INVOICES.forEach((o) => chosen.add(o.no)); render(); } else if (r[0] === 'pdf-all') act('pdf', INVOICES); else act(r[0], r[3]);
+    }); });
+  }
+  function open(from, at, space) {
+    ui.hide(menu); by = from; fill(space);
+    if (at) ui.show(menu, document.body, { at }); else ui.show(menu, from, { align: 'end' });
+    $('#actions').setAttribute('aria-expanded', from === $('#actions')); $('.ui-menu__item', menu).focus({ focusVisible: false });
+  }
+  function close() { if (!menu.matches(':popover-open')) return; const inside = menu.contains(document.activeElement); ui.hide(menu); if (inside) by?.focus({ preventScroll: true, focusVisible: false }); }
+  menu.addEventListener('toggle', (e) => { if (e.newState === 'closed') { $('#actions').setAttribute('aria-expanded', false); if (document.activeElement === document.body) by?.focus({ preventScroll: true, focusVisible: false }); } });
+  /** What was pressed becomes what is chosen, unless it was part of it already. */
+  function openAt(t, at) {
+    if (!t) return open(tiles()[last], at, true);
+    const i = tiles().indexOf(t); if (!chosen.has(t.dataset.id)) pick(i); go(i); open(t, at);
+  }
+  let touching = false;
+  tray.addEventListener('contextmenu', (e) => { if (e.shiftKey) return; e.preventDefault(); if (!touching) openAt(e.target.closest('.tile'), { x: e.clientX, y: e.clientY }); });
+  $('#actions').onclick = () => (menu.matches(':popover-open') ? close() : open($('#actions')));
+  $('#clear').onclick = () => { chosen.clear(); render(); go(last); };
+
+  // A press outside only closes the menu; it does not also choose the tile it landed on.
+  let swallow = false;
+  document.addEventListener('pointerdown', (e) => { swallow = false; if (menu.matches(':popover-open') && !menu.contains(e.target) && !e.target.closest('#actions')) { close(); swallow = e.button === 0; } }, true);
+  document.addEventListener('click', (e) => { if (swallow) { swallow = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  document.addEventListener('scroll', (e) => { if (!menu.contains(e.target)) close(); }, true);
+  menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); close(); } });
+
+  /* ---- Choosing ---- */
+  tray.addEventListener('click', (e) => { const t = e.target.closest('.tile'); if (!t) { if (e.target === tray) { chosen.clear(); render(); } return; } const i = tiles().indexOf(t); go(i); pick(i, { add: e.ctrlKey || e.metaKey || touching, range: e.shiftKey }); });
+  tray.addEventListener('pointerdown', (e) => {
+    touching = e.pointerType !== 'mouse'; const t = e.target.closest('.tile'); if (!touching || !t) return;
+    const x = e.clientX, y = e.clientY, timer = setTimeout(() => { stop(); swallowTap(); navigator.vibrate?.(10); openAt(t, { x, y }); }, 450);
+    const stop = () => { clearTimeout(timer); for (const n of ['pointerup', 'pointercancel', 'pointermove']) removeEventListener(n, off); };
+    const off = (m) => { if (m.type !== 'pointermove' || Math.hypot(m.clientX - x, m.clientY - y) > 8) stop(); };
+    for (const n of ['pointerup', 'pointercancel', 'pointermove']) addEventListener(n, off);
+  });
+  const swallowTap = () => addEventListener('pointerup', () => { swallow = true; setTimeout(() => { swallow = false; }, 60); }, { once: true });
+  tray.addEventListener('keydown', (e) => {
+    const l = tiles(), i = l.indexOf(document.activeElement); if (i < 0) return;
+    const cols = l.filter((t) => t.offsetTop === l[0].offsetTop).length, to = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + cols, ArrowUp: i - cols, Home: 0, End: l.length - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); const n = Math.max(0, Math.min(l.length - 1, to)); go(n); if (e.shiftKey) pick(n, { range: true }); }
+    else if (e.key === ' ') { e.preventDefault(); pick(i, { add: true }); }
+    else if (e.key.toLowerCase() === 'a' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); INVOICES.forEach((o) => chosen.add(o.no)); render(); }
+    else if (e.key === 'Escape' && chosen.size) { chosen.clear(); render(); }
+    else if (e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey) || e.key === 'Enter') { e.preventDefault(); const r = l[i].getBoundingClientRect(); openAt(l[i], { x: r.left + 24, y: r.top + 32 }); }
+  });
+  render();
+  document.addEventListener('ui:state', () => setTimeout(() => {
+    const at = (id, dx, dy) => { const t = $(`[data-id="${id}"]`), r = t.getBoundingClientRect(); openAt(t, { x: r.left + dx, y: r.top + dy }); };
+    if (ui.state === 'several') { chosen.clear(); ['INV-2046', 'INV-2047', 'INV-2048'].forEach((id) => chosen.add(id)); render(); }
+    if (ui.state === 'one') at('INV-2046', 240, 24); else if (ui.state === 'several' || hf.preview) { if (hf.preview) { ['INV-2046', 'INV-2047', 'INV-2048'].forEach((id) => chosen.add(id)); render(); } at('INV-2047', 240, 24); }
+    if (ui.state === 'empty-space') { const r = tray.getBoundingClientRect(); openAt(null, { x: r.left + 200, y: Math.min(innerHeight - 100, tiles().at(-1).getBoundingClientRect().bottom + 20) }); }
+  }));
+})();
+</script>
+</body>
+</html>

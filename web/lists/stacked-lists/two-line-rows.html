@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two-line rows</title>
+<title>Two-line list</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -15,73 +15,66 @@
   .record .ui-pagehead { display: grid; gap: 4px; }
   .record h1:focus { outline: 0; }
   .record .ui-card__body { padding-block: 4px; }
-  @media (max-width: 640px) { .ui-page { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-4); } }
+
+  /* The list, and beside it the other usual forms of the same row */
+  #list-page { max-width: 1144px; margin-inline: auto; }
+  .show { display: grid; grid-template-columns: minmax(0, 1fr) 344px; gap: var(--sp-8); align-items: start; }
+  .show.is-alone { grid-template-columns: minmax(0, 720px); justify-content: center; }
+  .main { display: grid; gap: var(--sp-4); }
+  .forms { display: grid; gap: var(--sp-5); }
+  .forms h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-13); line-height: var(--lh-13); font-weight: var(--fw-regular); color: var(--text-muted); }
   .tools { display: flex; align-items: center; gap: var(--sp-4); }
-  .tools > .ui-control { flex: 0 1 320px; }
+  .tools > .ui-control { flex: 0 1 280px; }
   .tools > p { margin: 0 0 0 auto; }
+
   /* The link covers the row; the menu button lies on top of it. */
-  .row { min-height: 64px; padding-right: var(--sp-2); }
+  .row { position: relative; min-height: 64px; }
+  .main .row { padding-right: var(--sp-2); }
   .row a { color: inherit; text-decoration: none; }
-  .row .name { margin-block: -2px; padding-block: 2px; }
   .row a::after { content: ""; position: absolute; inset: 0; }
   .row a:focus-visible { outline: 0; }
   .row a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .row .name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-weight: var(--fw-medium); line-height: 20px; }
-  .row .when { flex: none; text-align: right; font-variant-numeric: tabular-nums; }
+  .row .name { margin-block: -2px; padding-block: 2px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-weight: var(--fw-medium); line-height: 20px; }
+  .row .end { flex: none; margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; }
+  .row > .ui-icon { flex: none; color: var(--text-muted); }
   .row > .ui-btn { z-index: 1; color: var(--text-muted); }
-  .row.is-new { animation: arrive 2.4s ease-out; }
-  @keyframes arrive { 0%, 40% { background: var(--wash-accent); } }
   mark { background: color-mix(in oklab, var(--accent) 22%, transparent); color: inherit; border-radius: 2px; }
   .more { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); }
   .more > span { color: var(--text-muted); font-size: var(--fs-13); }
   .skel { display: grid; gap: 10px; flex: 1; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+  @media (max-width: 960px) { .show { grid-template-columns: minmax(0, 720px); justify-content: center; } }
   @media (max-width: 640px) {
+    .ui-page { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-4); }
     .tools { display: grid; gap: var(--sp-2); }
     .tools > p { margin: 0; }
-    .ui-pagehead__actions { flex: none; }
-    #list-page > .ui-card { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; }
+    #list-page .ui-card { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; }
   }
 </style>
 </head>
 <body>
-<main class="ui-page ui-page--narrow" id="list-page">
-  <header class="ui-pagehead">
-    <div class="ui-pagehead__title"><h1>Families</h1></div>
-    <div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="add"><i data-ui-icon="plus"></i>Add a family</button></div>
-  </header>
-  <div class="tools" id="tools">
-    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Name or food to avoid" aria-label="Find a family" autocomplete="off"></div>
-    <p class="ui-muted ui-small" id="count" role="status"></p>
+<main class="ui-page" id="list-page">
+  <div class="show" id="show">
+    <section class="main">
+      <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Orders</h1></div></header>
+      <div class="tools" id="tools">
+        <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Customer or order number" aria-label="Find an order" autocomplete="off"></div>
+        <p class="ui-muted ui-small" id="count" role="status"></p>
+      </div>
+      <div class="ui-card" id="card"></div>
+    </section>
+    <aside class="forms" id="forms" aria-label="Other usual forms" hidden></aside>
   </div>
-  <div class="ui-card" id="card"></div>
 </main>
 <main class="ui-page ui-page--narrow record" id="record" hidden></main>
 
 <div class="ui-menu" id="row-menu" popover aria-label="Actions">
-  <button class="ui-menu__item" id="print"><i data-ui-icon="printer"></i><span>Print the label</span></button>
-  <button class="ui-menu__item" data-ui-menu="days"><i data-ui-icon="calendar"></i><span>Change the day</span></button>
-  <div class="ui-menu" id="days" popover aria-label="Collection day"></div>
+  <button class="ui-menu__item" id="print"><i data-ui-icon="printer"></i><span>Print packing slip</span></button>
+  <button class="ui-menu__item" data-ui-menu="days"><i data-ui-icon="calendar"></i><span>Change delivery day</span></button>
+  <div class="ui-menu" id="days" popover aria-label="Delivery day"></div>
 </div>
-
-<dialog class="ui-dialog ui-dialog--sheet" id="add">
-  <button class="ui-sheet__grip" type="button"></button>
-  <form method="dialog" id="add-form" novalidate>
-    <div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a family</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
-    <div class="ui-dialog__body">
-      <div class="ui-field"><label class="ui-label" for="a-name">Name, surname first</label><input class="ui-input" id="a-name" autocomplete="off" autofocus aria-describedby="a-err"><p class="ui-error" id="a-err" hidden>Enter a name so the parcel can be labelled.</p></div>
-      <div class="pair">
-        <div class="ui-field"><label class="ui-label" for="a-people">People</label><input class="ui-input ui-input--num" id="a-people" type="number" min="1" max="20" value="1"></div>
-        <div class="ui-field"><label class="ui-label" for="a-day">First collection</label><span class="ui-select"><select id="a-day"></select></span></div>
-      </div>
-      <div class="ui-field"><label class="ui-label" for="a-avoid">Food to avoid <span class="ui-label__hint">If any</span></label><input class="ui-input" id="a-avoid" autocomplete="off"></div>
-    </div>
-    <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="add">Add the family</button></div>
-  </form>
-</dialog>
 <script>
-/* Partridge Street Food Bank. The same 61 households in every option of this type.
-   name | people | food to avoid | day | time | already collected */
+/* An online shop's orders. The same 61 in every option of this type.
+   customer | items | delivery note | delivery day | total | already packed */
 const DAYS = [
   { word: 'Today', short: 'Today', date: 'Monday 28 December' },
   { word: 'Tomorrow', short: 'Tomorrow', date: 'Tuesday 29 December' },
@@ -90,193 +83,192 @@ const DAYS = [
   { word: 'Saturday', short: 'Sat 2 Jan', date: '2 January' },
   { word: 'Monday', short: 'Mon 4 Jan', date: '4 January' },
 ];
-const HOUSEHOLDS = `
-Bellamy, Ruth|1|Low salt|0|9:00 am|y
-Haddad family|6|Halal|0|9:15 am|y
-Kowalczyk family|3||0|9:45 am|y
-Adeyemi family|5|No nuts|0|10:30 am
-Mbeki-Lindgren family|4|No milk, baby formula stage 2|0|10:45 am
-Prasad family|7|Vegetarian, no egg|0|11:00 am
-Tierney, Colm|1||0|11:30 am
-Zhang family|4||0|11:45 am
-Nakamura, Aiko|2|No gluten|0|12:15 pm
-Abara family|4||1|9:00 am
-Castellanos family|5|No fish|1|9:15 am
-Doyle, Bernadette|1|Soft food|1|9:30 am
-Eriksen family|3||1|9:45 am
-Farah family|8|Halal, no nuts|1|10:00 am
-Gallagher family|4||1|10:15 am
-Ismail family|5|Halal|1|10:30 am
-Jovanovic, Mila|2|Baby food|1|10:45 am
-Lombardi family|3|No gluten|1|11:00 am
-Morrow, Desmond|1|No sugar|1|11:15 am
-Nguyen family|6||1|11:30 am
-Okonkwo family|4|No shellfish|1|11:45 am
-Rasmussen, Birgit|1||1|12:00 pm
-Vasquez family|5|No milk|1|12:15 pm
-Abdullahi family|7|Halal|3|9:00 am
-Bianchi, Teodoro|1||3|9:10 am
-Chaudhry family|5|Halal, no egg|3|9:20 am
-Demir family|4|Halal|3|9:30 am
-Fitzwilliam, Peggy|1|Low salt, soft food|3|9:40 am
-Greene family|3||3|9:50 am
-Hollis family|6|No nuts|3|10:00 am
-Kaplan family|4|Kosher|3|10:20 am
-Lindqvist, Sven|2||3|10:40 am
-Mutasa family|5||3|11:00 am
-O'Halloran family|7|No gluten|3|11:20 am
-Petrov family|3|No milk|3|11:40 am
-Rahman family|6|Halal|3|12:00 pm
-Silva family|4||3|12:20 pm
-Tamihana family|5|No fish|3|12:40 pm
-Whitlock, Edna|1|No sugar|3|1:00 pm
-Achterberg family|3||4|9:00 am
-Barrow, Joan|1||4|9:15 am
-Coelho family|4|No egg|4|9:30 am
-Dimitriou family|5||4|9:45 am
-Georgiou, Eleni|2|Vegetarian|4|10:00 am
-Hussain family|6|Halal|4|10:15 am
-Kelleher family|4||4|10:30 am
-Lau family|3|No peanuts|4|10:45 am
-Moreau family|5||4|11:00 am
-Pereira family|4|No gluten|4|11:15 am
-Sorensen, Axel|1||4|11:30 am
-Yilmaz family|5|Halal|4|11:45 am
-Beaumont family|3||5|9:00 am
-Clarke, Winifred|1|Soft food|5|9:15 am
-Faletau family|9||5|9:30 am
-Hartigan family|4|No milk|5|9:45 am
-Jankowski family|5||5|10:00 am
-Mensah family|6|No shellfish|5|10:15 am
-Novak, Petra|2||5|10:30 am
-Rossi family|3|No nuts|5|10:45 am
-Sandhu family|7|Vegetarian|5|11:00 am
-Walsh family|4||5|11:15 am`.trim().split('\n').map((line, i) => {
-  const [name, people, avoid, day, time, done] = line.split('|');
-  return { id: i + 1, name, people: +people, avoid, day: +day, time, done: !!done };
+const ORDERS = `
+Bennett Dental|2||0|96.40|y
+Harbour Cafe|6||0|412.00|y
+Kingsley Legal|3||0|178.90|y
+Adams Accounting|5|Leave at reception|0|248.50
+Maple Street Physiotherapy|4|Call before delivery, use the side door|0|1284.00
+Parker Architects|7||0|639.20
+Tran Family Pharmacy|1||0|42.00
+Westside Gym|4||0|315.75
+Nolan Interiors|2|Signature needed|0|1890.00
+Archer Plumbing|4||1|204.30
+Carter and Sons|5||1|356.00
+Daniel Osei|1|Leave at the door|1|38.50
+Elm Park Primary School|12|Deliver to the office|1|1046.80
+Farrow Travel|3||1|129.00
+Green Lane Florist|4||1|187.60
+Ivy House Bakery|5|Before 8 am|1|274.10
+Jasmine Patel|2||1|64.00
+Lakeside Veterinary Clinic|3||1|421.90
+Mitchell Motors|1||1|89.00
+Northgate Library|6|Loading dock at the back|1|508.25
+Oakwood Hotel|14||1|2310.00
+Rivera Studio|1||1|55.00
+Valley Child Care|5|Ring the bell|1|236.45
+Atlas Couriers|7||3|468.00
+Blake Morrison|1||3|24.90
+Clearwater Pools|5||3|392.40
+Dunbar Electrical|4||3|266.00
+Emma Lindgren|1|Leave with a neighbour|3|47.80
+Garden Room Cafe|3||3|158.00
+Highfield Medical Centre|9|Signature needed|3|1122.60
+Kirby Printing|4||3|303.20
+Lewis Tailoring|2||3|74.00
+Morgan Property Group|5||3|680.00
+Orchard Early Learning|7|Deliver to the office|3|519.95
+Priya Raman|3||3|112.30
+Redwood Brewing|6||3|742.00
+Summit Outdoor|4||3|398.60
+Taylor Hughes|1||3|31.00
+Windsor Theatre|5|Stage door|3|287.00
+Anchor Marine|3||4|214.70
+Bayside Yoga|1||4|58.00
+Copper Kettle Tea Rooms|4||4|196.20
+Donovan Roofing|5||4|433.00
+Grace Whitfield|2||4|69.90
+Hopkins Hardware|6||4|577.40
+Juniper Skin Clinic|4||4|348.00
+Lantern Books|3||4|143.50
+Meadow Farm Shop|5||4|262.00
+Pinewood Dental|4||4|311.80
+Sofia Alvarez|1||4|27.50
+Young and Partners|5||4|604.00
+Ashford Cleaning|3||5|138.60
+Bridge Street Deli|2||5|92.00
+Fairview Aged Care|9|Loading dock at the back|5|1405.00
+Hudson Freight|4||5|326.90
+Ingram Surveyors|5||5|451.00
+Newton Tutoring|6||5|218.40
+Oliver Grant|1||5|36.00
+Stone Bridge Builders|8||5|987.50
+Union Square Dentists|3|Before 9 am|5|254.00
+Zenith Cycles|4||5|379.00`.trim().split('\n').map((line, i) => {
+  const [name, items, note, day, total, done] = line.split('|');
+  return { id: 1040 + i, name, items: +items, note, day: +day, total: +total, done: !!done };
 });
-const people = (n) => (n === 1 ? '1 person' : `${n} people`);
-/* People first in every row, so the same fact is always in the same place. The line wraps and is never cut: it holds allergies. */
-const support = (h) => [people(h.people), h.avoid && h.avoid[0].toLowerCase() + h.avoid.slice(1)].filter(Boolean).join(', ');
-const initials = (h) => { const two = h.name.replace(/[^A-Za-z]/g, '').slice(0, 2); return two[0].toUpperCase() + two.slice(1).toLowerCase(); };
+const items = (n) => (n === 1 ? '1 item' : `${n} items`);
+/* The number first in every row, so the same fact is always in the same place. The line wraps and is never cut: it can hold a delivery note. */
+const support = (o) => [`#${o.id}`, items(o.items), o.note && o.note[0].toLowerCase() + o.note.slice(1)].filter(Boolean).join(', ');
+const initials = (name) => name.split(' ').filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
 const when = (day) => (day < 2 ? DAYS[day].word.toLowerCase() : DAYS[day].short);
-const crates = (n) => (n < 3 ? '1 crate' : n < 6 ? '2 crates' : '3 crates');
 
-const PAGE = 20, state = ui.state;
+/* The other usual forms: what stands at the start of the row, and what stands at the end */
+const FORMS = [
+  { title: 'People, with a status', rows: [
+    { id: 'person-1', face: 'MO', name: 'Marguerite Osei', sub: 'Owner', end: 'Active', lead: 'Team member', facts: [['Role', 'Owner'], ['Status', 'Active']] },
+    { id: 'person-2', face: 'TL', name: 'Tobias Lindqvist', sub: 'Warehouse', end: 'Active', lead: 'Team member', facts: [['Role', 'Warehouse'], ['Status', 'Active']] },
+    { id: 'person-3', face: 'PN', name: 'Priyanka Nair', sub: 'Accounts', badge: 'Invited', lead: 'Team member', facts: [['Role', 'Accounts'], ['Status', 'Invited, has not joined yet']] }] },
+  { title: 'Files, with an icon and a date', rows: [
+    { id: 'file-1', icon: 'file', name: 'Price list 2027.pdf', sub: '1.2 MB', end: 'Today', lead: 'File', facts: [['Size', '1.2 MB'], ['Changed', 'Today']] },
+    { id: 'file-2', icon: 'image', name: 'Shop front.jpg', sub: '3.8 MB', end: '22 Dec', lead: 'File', facts: [['Size', '3.8 MB'], ['Changed', '22 December']] }] },
+  { title: 'Settings, with an arrow', rows: [
+    { id: 'set-1', name: 'Payments', sub: 'Card and bank transfer', arrow: true, lead: 'Settings', facts: [['Accepted', 'Card and bank transfer']] },
+    { id: 'set-2', name: 'Delivery', sub: '4 zones, free over $100', arrow: true, lead: 'Settings', facts: [['Zones', '4'], ['Free delivery', 'Over $100']] },
+    { id: 'set-3', name: 'Notifications', sub: 'Email only', arrow: true, lead: 'Settings', facts: [['Sent by', 'Email']] }] },
+];
+
+const FIRST = 9, PAGE = 20, state = ui.state;
 const $ = (id) => document.getElementById(id);
-let list = HOUSEHOLDS.map((h) => ({ ...h })), shown = 12, menuFor = null, fresh = 0;
-if (state === 'one') list = list.slice(3, 4);
+let list = ORDERS.filter((o) => !o.done).map((o) => ({ ...o })), shown = FIRST, menuFor = null;
+if (state === 'one') list = list.slice(0, 1);
 if (state === 'empty') list = [];
 if (state === 'long') {
-  list = list.slice(3, 11);
-  Object.assign(list[1], { name: 'Featherstonehaugh-Wojciechowska family, staying with Grandmother Bronte until March', people: 11, avoid: 'No nuts, no sesame, no gluten, halal, baby formula stage 1 and stage 2' });
-  Object.assign(list[3], { name: 'Ng', people: 1, avoid: '' });
+  list = list.slice(0, 8);
+  Object.assign(list[1], { name: 'Featherstonehaugh, Wojciechowska and Partners Chartered Accountants, Melbourne Office', items: 124, note: 'Call the front desk before delivery, use the side door on Maple Street and ask for Bronte', total: 128450 });
+  Object.assign(list[3], { name: 'Ng', items: 1, note: '', total: 4 });
 }
-if (state === 'many') {
-  const first = ['Agnes', 'Bilal', 'Chiara', 'Dov', 'Esme', 'Femi', 'Greta', 'Hugo', 'Ines', 'Jarek', 'Kofi', 'Lena', 'Magnus', 'Noor', 'Otis', 'Pilar', 'Quentin', 'Rosa', 'Samir', 'Tess', 'Uma', 'Viktor', 'Wren', 'Yusuf'];
-  list = first.flatMap((f, i) => HOUSEHOLDS.slice(3).map((h, k) => ({ ...h, id: i * 100 + k + 1, name: i ? `${h.name.split(/,| family/)[0]}, ${f}` : h.name, people: i ? 1 + (k * 7 + i) % 8 : h.people }))).sort((a, b) => a.day - b.day || a.id - b.id);
-}
-const everyone = () => list;
-const minutes = (t) => { const [, h, m, p] = /(\d+):(\d+) (.)/.exec(t); return (h % 12 + (p === 'p' ? 12 : 0)) * 60 + +m; };
-const soonest = (a, b) => a.done - b.done || a.day - b.day || minutes(a.time) - minutes(b.time);
+if (state === 'many') list = Array.from({ length: 24 }, (_, i) => list.map((o, k) => ({ ...o, id: 1043 + i * 58 + k }))).flat().sort((a, b) => a.day - b.day || a.id - b.id);
 
-function rows() {
+const hits = () => { const q = $('find').value.trim(); return list.filter((o) => ui.matches(`${o.name} ${support(o)}`, q)); };
+function row(o) {
   const q = $('find').value.trim();
-  return list.filter((h) => !h.done && ui.matches(`${h.name} ${support(h)}`, q)).sort(soonest);
-}
-function row(h) {
-  const q = $('find').value.trim();
-  return `<li class="ui-list__row ui-list__row--link row${h.id === fresh ? ' is-new' : ''}" data-id="${h.id}">
-    ${state === 'no-picture' ? '' : `<span class="ui-avatar" aria-hidden="true">${ui.escape(initials(h))}</span>`}
-    <span class="ui-two ui-two--wrap"><a class="name" href="#family-${h.id}">${ui.mark(h.name, q)}</a><small>${ui.mark(support(h), q)}</small></span>
-    <span class="ui-two when"><span>${DAYS[h.day].short}</span><small>${h.time}</small></span>
-    <button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="row-menu" data-ui-align="end" aria-label="Actions for ${ui.escape(h.name)}">${ui.icon('more')}</button>
+  return `<li class="ui-list__row ui-list__row--link row" data-id="${o.id}">
+    ${state === 'no-picture' ? '' : `<span class="ui-avatar" aria-hidden="true">${initials(o.name)}</span>`}
+    <span class="ui-two ui-two--wrap"><a class="name" href="#order-${o.id}">${ui.mark(o.name, q)}</a><small>${ui.mark(support(o), q)}</small></span>
+    <span class="ui-two end"><span>${ui.money(o.total)}</span><small class="day">${DAYS[o.day].short}</small></span>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="row-menu" data-ui-align="end" aria-label="Actions for ${ui.escape(o.name)}, order ${o.id}">${ui.icon('more')}</button>
   </li>`;
 }
 function paint() {
-  const card = $('card'), q = $('find').value.trim(), all = rows(), part = all.slice(0, shown), n = list.filter((h) => !h.done).length;
+  const card = $('card'), q = $('find').value.trim(), all = hits(), part = all.slice(0, shown), n = list.length;
   $('tools').hidden = n < 2;
-  $('count').textContent = q ? `${all.length} of ${n.toLocaleString('en-AU')} families` : `${n.toLocaleString('en-AU')} ${n === 1 ? 'family' : 'families'}, soonest collection first`;
+  $('count').textContent = q ? `${all.length} of ${n.toLocaleString('en-AU')} orders` : `${n.toLocaleString('en-AU')} orders to pack, soonest first`;
   if (!n) {
-    card.innerHTML = `<div class="ui-empty">${ui.icon('users')}<h3>No families yet</h3><p>Add the first one here. Families who sign up at the door also show up in this list.</p></div>`;
+    card.innerHTML = `<div class="ui-empty">${ui.icon('inbox')}<h3>No orders to pack</h3><p>New orders from the shop show up here.</p></div>`;
   } else if (!all.length) {
-    card.innerHTML = `<div class="ui-empty">${ui.icon('search')}<h3>Nobody matches “${ui.escape(q)}”</h3><p>Try the surname, or a food such as nuts or milk.</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show everybody</button></div></div>`;
+    card.innerHTML = `<div class="ui-empty">${ui.icon('search')}<h3>No order matches “${ui.escape(q)}”</h3><p>Try part of the customer's name, or the order number.</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all orders</button></div></div>`;
     $('clear').onclick = () => { $('find').value = ''; paint(); $('find').focus(); };
   } else {
-    card.innerHTML = `<ul class="ui-list" aria-label="Families">${part.map(row).join('')}</ul>${part.length < all.length ? `<div class="more"><button class="ui-btn" id="more">Show ${Math.min(PAGE, all.length - part.length)} more</button><span class="ui-num">${part.length} of ${all.length.toLocaleString('en-AU')}</span></div>` : ''}`;
+    card.innerHTML = `<ul class="ui-list" aria-label="Orders">${part.map(row).join('')}</ul>${part.length < all.length ? `<div class="more"><button class="ui-btn" id="more">Show ${Math.min(PAGE, all.length - part.length)} more</button><span class="ui-num">${part.length} of ${all.length.toLocaleString('en-AU')}</span></div>` : ''}`;
     if ($('more')) $('more').onclick = () => {
       const next = all[shown].id; shown += PAGE; paint();
-      card.querySelector(`a[href="#family-${next}"]`).focus({ preventScroll: true, focusVisible: false });
+      card.querySelector(`a[href="#order-${next}"]`).focus({ preventScroll: true, focusVisible: false });
       hf.announce(`${Math.min(shown, all.length)} of ${all.length} shown`);
     };
   }
 }
-$('find').addEventListener('input', () => { shown = 12; paint(); });
+$('find').addEventListener('input', () => { shown = FIRST; paint(); });
 
 /* One menu for all rows. It learns which row it is for when its button is pressed. */
-document.addEventListener('click', (e) => { const by = e.target.closest('.row > .ui-btn'); if (by) aim(by); }, true);
-document.addEventListener('keydown', (e) => { const by = e.target.closest?.('.row > .ui-btn'); if (by) aim(by); }, true);
-function aim(by) {
-  menuFor = list.find((h) => h.id === +by.closest('li').dataset.id);
-  $('days').innerHTML = '';
-}
+for (const t of ['click', 'keydown']) document.addEventListener(t, (e) => {
+  const by = e.target.closest?.('.main .row > .ui-btn'); if (by) menuFor = list.find((o) => o.id === +by.closest('li').dataset.id);
+}, true);
 /* Filled as it opens: a ticked day inside the closed submenu would catch the focus meant for the first item. */
 $('days').addEventListener('beforetoggle', (e) => {
   if (e.newState === 'open') $('days').innerHTML = DAYS.map((d, i) => (d.closed ? '' : `<button class="ui-menu__item" role="menuitemradio" aria-checked="${i === menuFor.day}" data-day="${i}">${ui.icon('check', 'sm')}<span>${d.short}</span></button>`)).join('');
 });
-$('print').onclick = () => ui.toast(`Label for ${menuFor.name} sent to the printer`);
+$('print').onclick = () => ui.toast(`Packing slip for ${menuFor.name} sent to the printer`);
 $('days').onclick = (e) => {
   const to = e.target.closest('[data-day]'); if (!to || +to.dataset.day === menuFor.day) return;
-  const h = menuFor, was = h.day; h.day = +to.dataset.day;
+  const o = menuFor, was = o.day;
   /* The row keeps its place until the list is next opened: a row that jumps away looks deleted. */
-  const cell = $('card').querySelector(`[data-id="${h.id}"] .when > span`); cell.textContent = DAYS[h.day].short;
-  ui.toast(`${h.name} now collects ${when(h.day)}, ${h.time}`, { action: 'Undo', onAction: () => { h.day = was; const c = $('card').querySelector(`[data-id="${h.id}"] .when > span`); if (c) c.textContent = DAYS[was].short; } });
+  const set = (day) => { o.day = day; const c = $('card').querySelector(`[data-id="${o.id}"] .day`); if (c) c.textContent = DAYS[day].short; };
+  set(+to.dataset.day);
+  ui.toast(`${o.name} is now delivered ${when(o.day)}`, { action: 'Undo', onAction: () => set(was) });
 };
 
-$('a-day').innerHTML = DAYS.map((d, i) => (d.closed ? '' : `<option value="${i}"${i === 1 ? ' selected' : ''}>${d.short}</option>`)).join('');
-$('add').addEventListener('ui:open', () => { $('add-form').reset(); $('a-err').hidden = true; $('a-name').removeAttribute('aria-invalid'); });
-$('add-form').onsubmit = (e) => {
-  const name = $('a-name').value.trim();
-  if (!name) { e.preventDefault(); $('a-err').hidden = false; $('a-name').setAttribute('aria-invalid', true); $('a-name').focus(); return; }
-  const h = { id: Math.max(0, ...list.map((x) => x.id)) + 1, name, people: Math.max(1, +$('a-people').value || 1), avoid: $('a-avoid').value.trim(), day: +$('a-day').value, time: '12:45 pm', done: false };
-  list.push(h); fresh = h.id; $('find').value = ''; shown = Math.max(shown, rows().indexOf(h) + 1); paint(); fresh = 0;
-  setTimeout(() => { const a = $('card').querySelector(`a[href="#family-${h.id}"]`); a.scrollIntoView({ block: 'center' }); a.focus({ preventScroll: true }); });
-  ui.toast(`${name} added, first collection ${when(h.day)}, ${h.time}`);
-};
+if (state === 'default') {
+  $('forms').hidden = false;
+  $('forms').innerHTML = FORMS.map((f) => `<section><h2>${f.title}</h2><div class="ui-card"><ul class="ui-list">${f.rows.map((r) => `<li class="ui-list__row ui-list__row--link row">
+    ${r.face ? `<span class="ui-avatar" aria-hidden="true">${r.face}</span>` : r.icon ? ui.icon(r.icon) : ''}
+    <span class="ui-two ui-two--wrap"><a class="name" href="#${r.id}">${r.name}</a><small>${r.sub}</small></span>
+    <span class="end ui-small ui-muted">${r.badge ? `<span class="ui-badge">${r.badge}</span>` : r.arrow ? ui.icon('chevron-right', 'sm') : r.end}</span></li>`).join('')}</ul></div></section>`).join('');
+} else $('show').classList.add('is-alone');
 
-/* A row is a real link (#family-4), so Back, a new tab and a shared address all work.
+const find = (hash) => {
+  const order = /^#order-(\d+)$/.exec(hash); if (order) return orderPage(list.find((o) => o.id === +order[1]));
+  const r = FORMS.flatMap((f) => f.rows).find((x) => `#${x.id}` === hash); return r && { title: r.name, lead: r.lead, facts: r.facts };
+};
+/* A row is a real link (#order-1048), so Back, a new tab and a shared address all work.
    Coming back puts the list where it was, with the focus on the row that was opened. */
 const listPage = document.getElementById('list-page'), record = document.getElementById('record');
-let place = 0, lastRow = 0;
+let place = 0, lastHash = '';
 history.scrollRestoration = 'manual';
 function route() {
-  const id = +(/^#family-(\d+)$/.exec(location.hash)?.[1] ?? 0), h = everyone().find((x) => x.id === id);
-  if (h) {
+  const page = find(location.hash);
+  if (page) {
     if (record.hidden) place = scrollY;
-    lastRow = id;
-    const line = h.done ? `Collected today at ${h.time}.` : `Collects ${h.day < 2 ? DAYS[h.day].word.toLowerCase() : `${DAYS[h.day].word} ${DAYS[h.day].date}`} at ${h.time}.`;
-    record.innerHTML = `<a class="ui-btn ui-btn--ghost back" href="#list">${ui.icon('arrow-left')}${listPage.querySelector('h1').textContent}</a>
-      <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${ui.escape(h.name)}</h1></div><p class="ui-pagehead__lead">${line}</p></header>
-      <div class="ui-card"><div class="ui-card__body"><dl class="ui-dl ui-dl--rows">
-        <div><dt>Household</dt><dd>${people(h.people)}</dd></div>
-        <div><dt>Food to avoid</dt><dd>${ui.escape(h.avoid || 'Nothing')}</dd></div>
-        <div><dt>Parcel</dt><dd>${crates(h.people)}</dd></div>
-        <div><dt>Before that</dt><dd>${h.id % 9 === 4 ? 'Missed Monday 21 December' : 'Monday 21 December, picked up'}</dd></div>
-      </dl></div></div>`;
+    lastHash = location.hash;
+    record.innerHTML = `<a class="ui-btn ui-btn--ghost back" href="#list">${ui.icon('arrow-left')}Orders</a>
+      <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${ui.escape(page.title)}</h1></div><p class="ui-pagehead__lead">${ui.escape(page.lead)}</p></header>
+      <div class="ui-card"><div class="ui-card__body"><dl class="ui-dl ui-dl--rows">${page.facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${ui.escape(b)}</dd></div>`).join('')}</dl></div></div>`;
     listPage.hidden = true; record.hidden = false; scrollTo(0, 0);
     record.querySelector('h1').focus({ preventScroll: true });
   } else if (!record.hidden) {
     record.hidden = true; listPage.hidden = false; scrollTo(0, place);
-    listPage.querySelector(`a[href="#family-${lastRow}"]`)?.focus({ preventScroll: true });
+    listPage.querySelector(`a[href="${lastHash}"]`)?.focus({ preventScroll: true });
   }
 }
+const orderPage = (o) => o && { title: o.name, lead: `Order #${o.id}, ${o.done ? 'packed today' : `delivery ${o.day < 2 ? when(o.day) : `${DAYS[o.day].word} ${DAYS[o.day].date}`}`}.`, facts: [['Total', ui.money(o.total)], ['Items', String(o.items)], ['Delivery', `${DAYS[o.day].word}, ${DAYS[o.day].date}`], ['Delivery note', o.note || 'None'], ['Status', o.done ? 'Packed' : 'To pack']] };
 addEventListener('hashchange', route);
 
-const wait = () => { $('tools').hidden = true; $('card').innerHTML = `<ul class="ui-list" aria-hidden="true">${[46, 34, 52, 40, 30, 48].map((w) => `<li class="ui-list__row row"><span class="ui-skel ui-skel--circle"></span><span class="skel"><span class="ui-skel" style="width:${w}%"></span><span class="ui-skel" style="width:${w * .6}%"></span></span><span class="ui-skel" style="width:56px;margin-right:16px"></span></li>`).join('')}</ul><p class="ui-sr" role="status">Loading families</p>`; };
+const wait = () => { $('tools').hidden = true; $('card').innerHTML = `<ul class="ui-list" aria-hidden="true">${[46, 34, 52, 40, 30, 48].map((w) => `<li class="ui-list__row row"><span class="ui-skel ui-skel--circle"></span><span class="skel"><span class="ui-skel" style="width:${w}%"></span><span class="ui-skel" style="width:${w * .6}%"></span></span><span class="ui-skel" style="width:56px;margin-right:16px"></span></li>`).join('')}</ul><p class="ui-sr" role="status">Loading orders</p>`; };
 if (state === 'loading') wait();
 else if (state === 'error') {
   $('tools').hidden = true;
-  $('card').innerHTML = `<div class="ui-empty">${ui.icon('alert')}<h3>The list did not load</h3><p>Nobody has been removed. The connection dropped on the way.</p><div class="ui-empty__actions"><button class="ui-btn" id="again">Try again</button></div></div>`;
+  $('card').innerHTML = `<div class="ui-empty">${ui.icon('alert')}<h3>The orders did not load</h3><p>Nothing is lost. The connection dropped on the way.</p><div class="ui-empty__actions"><button class="ui-btn" id="again">Try again</button></div></div>`;
   $('again').onclick = () => { wait(); setTimeout(() => { paint(); $('card').querySelector('a').focus({ preventScroll: true }); }, 900); };
 } else { paint(); route(); }
 </script>

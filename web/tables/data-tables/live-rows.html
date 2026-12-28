@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live-updating table: data tables</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+/* The table sits in one frame with its own head and foot. On a phone the frame runs to the edges. */
+.frame { position: relative; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-width: 0; overflow: clip; }
+.frame .ui-table > thead th { border-bottom-color: var(--line-press); }
+.frame .ui-table > tbody:last-child > tr:last-child > * { border-bottom: 0; }
+.frame__foot { display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; padding: 6px 8px 6px 12px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.frame__foot > :first-child { flex: 1; min-width: 0; }
+.ui-page { gap: var(--sp-4); }
+.phone { display: none; }
+@media (max-width: 640px) {
+  .phone { display: revert; } .desk { display: none !important; }
+  .frame { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; }
+  .frame__foot { padding-left: 16px; }
+}
+@media (max-width: 480px) { .ui-pagehead__actions { flex: none; } }
+input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box has its own cross */
+/* On a phone each row is a short list item: name and figure, second line, state */
+@container ui-table (max-width: 640px) {
+  .frame .ui-table.ui-table--reflow tbody tr { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 16px; }
+  .frame .ui-table--reflow tbody :is([data-m="title"], [data-m="meta"], [data-m="status"]) { grid-column: 1; }
+  .frame .ui-table--reflow tbody :is([data-m="end"], [data-m="meta-end"]) { grid-column: 2; }
+  .frame .ui-table--reflow tbody [data-m="status"] { margin-top: 2px; }
+}
+
+.frame { overflow: visible; }
+/* One line of fixed height: what the table is doing, and what is waiting. Nothing below it ever moves because of it */
+.strip { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: var(--sp-3); height: 52px; padding: 0 8px 0 12px; background: var(--surface); border-bottom: 1px solid var(--line); border-radius: var(--r-lg) var(--r-lg) 0 0; font-variant-numeric: tabular-nums; }
+.strip > .now { min-width: 0; } .strip .wait { display: flex; align-items: center; gap: var(--sp-3); margin-left: auto; white-space: nowrap; } .strip .wait.is-none { visibility: hidden; }
+.strip.is-off { background: color-mix(in oklab, var(--bad) 8%, var(--surface)); }
+.strip.is-paused { background: var(--bg); }
+.live-t thead th { position: sticky; top: 52px; z-index: 2; border-bottom: 0; box-shadow: inset 0 -1px var(--line-press); }
+.live-t td { transition: background-color 1.6s var(--ease-out); }
+.live-t td.is-new { background: color-mix(in oklab, var(--accent) 14%, transparent); transition-duration: 0s; }
+.live-t [data-m="title"] .ui-two > span { font-weight: var(--fw-medium); }
+.live-t .big { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+.live-t .up { padding-left: 0; text-align: left; font-size: var(--fs-13); } .live-t .up span { display: inline-flex; align-items: center; gap: 2px; font-weight: var(--fw-medium); color: color-mix(in oklab, var(--good) 72%, var(--text)); } .live-t .up .ui-icon { width: 14px; height: 14px; }
+.live-t .is-old, .live-t .is-shut td { color: var(--text-muted); } .live-t .few { color: var(--warn); font-weight: var(--fw-medium); }
+@media (min-width: 641px) { .live-t { table-layout: fixed; min-width: 640px; } .live-t th:nth-child(1) { width: 34%; } .live-t th:nth-child(4) { width: 72px; padding: 0; } .live-t th:nth-child(6) { width: 128px; } .live-t th:nth-child(7) { width: 116px; } }
+@container ui-table (max-width: 640px) {
+  .frame .live-t.ui-table.ui-table--reflow tbody tr { grid-template-columns: minmax(0, 1fr) 52px auto; column-gap: 6px; }
+  .frame .live-t.ui-table--reflow tbody td[data-m="end"] { grid-column: 3; } .frame .live-t.ui-table--reflow tbody td[data-m="meta-end"] { grid-column: 2 / 4; } .frame .live-t.ui-table--reflow tbody td[data-m="up"] { grid-column: 2; grid-row: 1; justify-self: end; }
+  .frame .live-t.ui-table--reflow tbody td[data-m="meta"] { text-align: left; }
+  .live-t.ui-table--reflow td.is-new { background: none; } .live-t.ui-table--reflow tr:has(.is-new) { background: color-mix(in oklab, var(--accent) 12%, transparent); } .live-t.ui-table--reflow tr { transition: background-color 1.6s; }
+}
+@media (max-width: 640px) { .strip { border-radius: 0; padding: 0 12px 0 16px; gap: 8px; } .strip .wait { gap: 8px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Sales today</h1></div>
+    <div class="ui-pagehead__actions"><span class="ui-select"><select id="order" aria-label="Order"><option value="sold">Most sold first</option><option value="sales">Highest sales first</option><option value="stock">Lowest stock first</option><option value="name">Name, A to Z</option></select></span></div></header>
+  <section class="frame" aria-label="Sales today by product">
+    <div class="strip" id="strip"><span class="now ui-truncate" id="now"></span><button class="ui-btn ui-btn--sm" id="pause"></button>
+      <span class="wait is-none" id="wait"><span id="wait-t" class="ui-muted"></span><button class="ui-btn ui-btn--sm" id="put">Sort again</button></span></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow live-t" id="table">
+      <caption class="ui-sr">Sales today by product. Figures change by themselves; rows only move when you press Sort again.</caption>
+      <thead><tr><th scope="col">Product</th><th scope="col" class="is-num">Price</th><th scope="col" class="is-num">Sold today</th><th scope="col"><span class="ui-sr">Change</span></th><th scope="col" class="is-num">Sales today</th><th scope="col" class="is-num">In stock</th><th scope="col" class="is-num">Last sale</th></tr></thead>
+      <tbody id="rows"></tbody></table></div>
+  </section>
+</main>
+
+<script>
+/* The same 340 products in every option of this type: the product list of an invented online shop for the home. */
+const TODAY = ui.date.fromIso('2026-12-28');
+const day = (offset) => ui.date.addDays(TODAY, offset);
+const dayText = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const STATES = {
+  active: { text: 'Active', mark: ' ui-status--done ui-status--good' },
+  low: { text: 'Low stock', mark: ' ui-status--part ui-status--warn' },
+  out: { text: 'Out of stock', mark: ' ui-status--stopped ui-status--bad' },
+  draft: { text: 'Draft', mark: '' },
+  archived: { text: 'Archived', mark: ' ui-status--done' },
+};
+const SUPPLIERS = ['Harbour Textiles', 'Oak and Iron', 'Clayworks Studio', 'Brightside Lighting', 'Northgate Trading', 'Lindqvist and Daughters', 'Paper Lane'];
+const PRODUCTS = (() => {
+  let seed = 88340; // always the same numbers
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const between = (a, b, dp = 0) => +(a + rnd() * (b - a)).toFixed(dp);
+  const pick = (list) => list[Math.floor(rnd() * list.length)];
+  // category, suppliers, sizes, colours, then products with price and grams
+  const kinds = [
+    ['Clothing', [0, 5], ['S', 'M', 'L', 'XL'], ['white', 'navy', 'black', 'olive', 'grey', 'sand'], [['Cotton T-shirt', 29, 180], ['Linen shirt', 79, 240], ['Wool jumper', 119, 520], ['Fleece hoodie', 89, 610], ['Denim jacket', 139, 900], ['Rain jacket', 159, 480], ['Chino shorts', 59, 310], ['Pyjama set', 69, 420], ['Lounge pants', 55, 360], ['Bathrobe', 99, 1100]]],
+    ['Bedding', [0, 5], ['Single', 'Double', 'Queen', 'King'], ['white', 'grey', 'sage', 'blush', 'navy', 'natural'], [['Linen sheet set', 189, 1900], ['Quilt cover', 129, 1300], ['Cotton blanket', 89, 1500], ['Waffle bedspread', 109, 1700], ['Pillowcase pair', 39, 260], ['Mattress protector', 65, 1200]]],
+    ['Bathroom', [0, 4], ['Hand', 'Bath', 'Sheet'], ['white', 'grey', 'sage', 'navy', 'sand', 'rust'], [['Cotton towel', 25, 520], ['Bath mat', 35, 700], ['Waffle towel', 29, 380]]],
+    ['Kitchen', [2, 1, 4], null, ['white', 'black', 'speckled', 'blue', 'green', 'cream'], [['Ceramic mug', 16, 340], ['Dinner plate', 22, 620], ['Cereal bowl', 18, 410], ['Serving platter', 48, 1150], ['Cast-iron pan', 95, 2600], ['Salad bowl', 54, 980], ['Teapot', 62, 860], ['Salt and pepper set', 28, 300], ['Bread bin', 74, 1800], ['Oven dish', 45, 1400], ['Water jug', 42, 900], ['Tea towel pair', 19, 160], ['Apron', 36, 220]]],
+    ['Lighting', [3, 1], null, ['white', 'black', 'brass', 'green', 'grey', 'red'], [['Table lamp', 85, 1600], ['Desk lamp', 69, 1300], ['Floor lamp', 179, 5200], ['Pendant light', 129, 1900], ['Wall light', 95, 1100], ['Night light', 24, 210]]],
+    ['Furniture', [1, 4, 5], null, ['oak', 'walnut', 'black', 'white', 'grey', 'green'], [['Side table', 149, 6400], ['Dining chair', 189, 5800], ['Bar stool', 129, 5100], ['Bookshelf', 299, 21000], ['Coat rack', 89, 3900], ['Storage bench', 259, 16500], ['Desk', 399, 27000], ['Shoe rack', 79, 3600]]],
+    ['Decor', [2, 6, 4], null, ['white', 'black', 'natural', 'green', 'pink', 'blue'], [['Vase', 38, 780], ['Picture frame', 27, 450], ['Scented candle', 32, 380], ['Cushion cover', 34, 190], ['Wall mirror', 119, 4200], ['Plant pot', 26, 950], ['Wool rug', 249, 7400], ['Woven basket', 45, 700]]],
+    ['Stationery', [6], null, ['black', 'navy', 'red', 'green', 'grey', 'pink'], [['Notebook', 18, 260], ['Desk organiser', 39, 640], ['Weekly planner', 24, 310]]],
+  ];
+  const all = kinds.flatMap(([category, sup, sizes, colours, items]) => items.flatMap(([name, price, grams]) => { const cost = between(.34, .62, 3); return colours.map((c) => ({ name: `${name}, ${c}`, category, sup, sizes, price, costAt: cost, grams })); }));
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  const at = all.findIndex((p) => p.name === 'Rain jacket, navy'); [all[334], all[at]] = [all[at], all[334]]; all[334].name = 'Waterproof hooded rain jacket with taped seams and travel pouch, navy';
+  return all.slice(0, 340).map((k, i) => {
+    const n = i + 1, r = rnd(), late = n > 300;
+    let state = late ? (r < .56 ? 'active' : r < .7 ? 'low' : r < .8 ? 'out' : 'draft') : (r < .7 ? 'active' : r < .81 ? 'low' : r < .88 ? 'out' : r < .92 ? 'draft' : 'archived');
+    if (n === 339 || n === 338) state = 'active'; if (n === 335) state = 'active'; if (n === 337) state = 'low';
+    const names = k.sizes ?? ['One size'], per = Math.max(3, Math.round(420 / Math.sqrt(k.price) / names.length)); // cheap things are held in larger numbers
+    const stock = { active: () => names.map(() => between(per * .5, per * 2)), low: () => names.map((_, j) => (j ? between(0, 3) : between(1, 5))), out: () => names.map(() => 0), draft: () => names.map(() => (rnd() < .4 ? between(per * .5, per) : 0)), archived: () => names.map(() => 0) }[state]();
+    const p = { n, sku: 1000 + n, name: k.name, category: k.category, supplier: SUPPLIERS[pick(k.sup)], state, price: k.price, cost: +(k.price * k.costAt).toFixed(2), grams: k.grams, warehouse: pick(['Sydney', 'Sydney', 'Perth']), bay: `${pick(['A', 'B', 'C', 'D'])}${between(1, 24)}`, sizes: names.map((name, j) => ({ name, stock: stock[j] })), stock: stock.reduce((a, b) => a + b, 0), added: day(Math.round(-300 + n * .87)) };
+    p.margin = +((1 - p.cost / p.price) * 100).toFixed(1); p.worth = +(p.cost * p.stock).toFixed(2);
+    if (state === 'low' || state === 'out') Object.assign(p, { onOrder: Math.round(per * names.length / 10) * 10 + 10, due: day(between(3, 16)) });
+    if (state !== 'draft') {
+      const pace = state === 'archived' ? 0 : between(4, 900 / Math.sqrt(k.price)) * (rnd() < .15 ? 1.7 : .8);
+      p.weeks = Array.from({ length: 8 }, (_, w) => Math.round(pace / 4.3 * (1 + (w - 4) * .07) * (.7 + rnd() * .6)));
+      p.sold = p.weeks.slice(4).reduce((a, b) => a + b, 0); p.sales = p.sold * p.price; p.returns = between(.4, k.category === 'Clothing' ? 11 : 4.5, 1); p.rating = between(3.4, 4.9, 1); p.reviews = between(3, 460);
+      p.lastSold = day(state === 'archived' ? -between(40, 90) : -between(0, 3));
+    }
+    return p;
+  });
+})();
+const CATEGORIES = [...new Set(PRODUCTS.map((p) => p.category))].sort();
+const esc = ui.escape;
+const num = (n, dp = 0) => (n == null ? '' : n.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp }));
+const money = (n) => (n == null ? '' : ui.money(n));
+const none = (why = 'Not known yet') => `<span class="ui-muted" aria-hidden="true">–</span><span class="ui-sr">${why}</span>`;
+const stateMark = (p) => `<span class="ui-status${STATES[p.state].mark}">${STATES[p.state].text}</span>`;
+const products = (n) => `${num(n)} ${n === 1 ? 'product' : 'products'}`;
+const words = (p) => `${p.name} ${p.sku} ${p.category} ${p.supplier}`; // what a search looks through
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+let seed = 26; const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+const pick = (a) => a[Math.floor(rnd() * a.length)];
+const TINT = 4000, RISE = 30000; // how long a change is tinted, and how long its size stays beside it
+let clock = (14 * 60 + 41) * 60; // seconds since midnight: 2:41 pm
+const time = (s, sec) => `${Math.floor(s / 3600) % 12 || 12}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}${sec ? `:${String(s % 60).padStart(2, '0')}` : ''} pm`;
+/* `real` is what the shop knows, `seen` is what the table shows. The table stops following while you pause */
+const real = PRODUCTS.filter((p) => p.state === 'active').slice(-14).map((p, i) => { const sold = 38 - i * 2 - Math.floor(rnd() * 2); return { n: p.n, name: p.name, category: p.category, price: p.price, sold, stock: i === 3 ? 4 : i === 8 ? 9 : p.stock + 20, last: clock - 60 - Math.floor(rnd() * 40) * 60, rise: 0, when: -1e9 }; });
+const seen = new Map(real.map((p) => [p.n, { ...p }]));
+let order = [], mode = 'live', stoppedAt = 0, missed = 0, lastSale = clock - 6, said = 0;
+const ORDER = { sold: (a, b) => b.sold - a.sold, sales: (a, b) => b.sold * b.price - a.sold * a.price, stock: (a, b) => a.stock - b.stock, name: (a, b) => a.name.localeCompare(b.name) };
+const sorted = () => [...seen.values()].sort((a, b) => ORDER[$('order').value](a, b) || a.n - b.n).map((p) => p.n);
+/* The fewest rows that would have to move: all, less the longest run that is already right */
+function outOfPlace() { const want = sorted(), run = []; for (const n of order) { const p = want.indexOf(n), i = run.findIndex((x) => x > p); if (i < 0) run.push(p); else run[i] = p; } return order.length - run.length; }
+
+const stock = (p) => (p.stock <= 0 ? 'Sold out' : p.stock < 10 ? `<span class="few">${p.stock} left</span>` : `${num(p.stock)}<span class="phone"> in stock</span>`);
+const rise = (p) => (performance.now() - p.when < RISE && p.rise ? `<span>${ui.icon('arrow-up')}${p.rise}</span>` : '');
+function draw() {
+  $('rows').innerHTML = order.map((n) => {
+    const p = seen.get(n), old = mode === 'off' ? ' is-old' : '';
+    return `<tr data-n="${n}"${p.stock <= 0 ? ' class="is-shut"' : ''}><td data-m="title"><span class="ui-two"><span class="ui-truncate">${esc(p.name)}</span><small class="desk">${p.category}</small></span></td>
+    <td class="is-num">${money(p.price)}</td><td class="is-num big${old}" data-m="end">${p.sold}</td><td class="up" data-m="up">${rise(p)}</td>
+    <td class="is-num${old}" data-m="meta">${money(p.sold * p.price)}</td><td class="is-num${old}" data-m="meta-end">${stock(p)}</td><td class="is-num${old}">${time(p.last)}</td></tr>`;
+  }).join('');
+}
+/* Only the cells that changed are touched, so marked text, focus or a screen reader's place is not lost */
+function update(p) {
+  const tr = $('rows').querySelector(`[data-n="${p.n}"]`), c = tr.cells, three = [c[2], c[3], c[4]];
+  c[2].textContent = p.sold; c[3].innerHTML = rise(p); c[4].textContent = money(p.sold * p.price); c[5].innerHTML = stock(p); c[6].textContent = time(p.last); tr.classList.toggle('is-shut', p.stock <= 0);
+  three.forEach((x) => x.classList.add('is-new'));
+  clearTimeout(tr.tint); clearTimeout(tr.gone);
+  tr.tint = setTimeout(() => three.forEach((x) => x.classList.remove('is-new')), TINT); tr.gone = setTimeout(() => { c[3].textContent = ''; }, RISE);
+}
+function strip() {
+  const s = $('strip'); s.classList.toggle('is-off', mode === 'off'); s.classList.toggle('is-paused', mode === 'paused');
+  const html = mode === 'off' ? `<span class="ui-status ui-status--stopped ui-status--bad">No connection</span><span class="ui-muted"> since ${time(stoppedAt)}<span class="desk">. These figures may be out of date.</span></span>`
+    : mode === 'paused' ? `<b style="font-weight:600">Paused</b><span class="ui-muted"><span class="desk"> at ${time(stoppedAt)}</span>, ${missed} ${missed === 1 ? 'sale' : 'sales'} since</span>`
+      : `<span class="ui-status ui-status--done ui-status--good">Live</span><span class="ui-muted desk">&ensp;last sale ${time(lastSale, 1)}</span>`;
+  if ($('now').innerHTML !== html) $('now').innerHTML = html;
+  const word = { live: 'Pause', paused: 'Resume', off: 'Try again' }[mode]; if ($('pause').textContent !== word) $('pause').textContent = word;
+  const n = mode === 'live' ? outOfPlace() : 0; $('wait').classList.toggle('is-none', !n);
+  if (n) $('wait-t').innerHTML = `${n}<span class="desk"> ${n === 1 ? 'row' : 'rows'}</span> out of order`;
+}
+/* Somebody buys one to three of a product */
+function sale(show = true) {
+  const p = pick(real.filter((x) => x.stock > 0)); if (!p) return; const n = Math.min(p.stock, pick([1, 1, 1, 2, 2, 3]));
+  Object.assign(p, { sold: p.sold + n, stock: p.stock - n, rise: n, last: clock, when: performance.now() });
+  if (mode !== 'live') { missed++; return strip(); }
+  lastSale = clock; said++; seen.set(p.n, { ...p }); if (show) { update(seen.get(p.n)); strip(); }
+}
+/* Following again: everything that changed meanwhile is marked at once, in place */
+function resume() {
+  const now = performance.now(), changed = real.filter((p) => p.sold !== seen.get(p.n).sold); mode = 'live'; if (changed.length) lastSale = Math.max(...changed.map((p) => p.last));
+  changed.forEach((p) => seen.set(p.n, { ...p, rise: p.sold - seen.get(p.n).sold, when: now })); draw(); changed.forEach((p) => update(seen.get(p.n))); strip();
+}
+function putInOrder() {
+  const was = new Map([...$('rows').children].map((tr) => [tr.dataset.n, tr.getBoundingClientRect().top]));
+  order = sorted(); const rows = $('rows'); order.forEach((n) => rows.append(rows.querySelector(`[data-n="${n}"]`)));
+  if (!hf.reducedMotion) for (const tr of rows.children) { const dy = was.get(tr.dataset.n) - tr.getBoundingClientRect().top; if (dy) tr.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+  strip(); ui.say(`Sorted. ${seen.get(order[0]).name} is first.`);
+}
+$('put').addEventListener('click', () => { putInOrder(); $('pause').focus({ preventScroll: true, focusVisible: false }); });
+$('order').addEventListener('change', putInOrder);
+$('pause').addEventListener('click', () => {
+  if (mode === 'live') { mode = 'paused'; stoppedAt = clock; missed = 0; strip(); ui.say('Paused. The figures stand still.'); }
+  else if (mode === 'paused') { const n = missed; resume(); ui.say(`Live again, ${n} ${n === 1 ? 'sale' : 'sales'} came in`); }
+  else { $('pause').setAttribute('aria-busy', true); setTimeout(() => { $('pause').removeAttribute('aria-busy'); resume(); ui.say('Connected again'); }, 900); }
+});
+addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'p' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.matches('input, select')) $('pause').click(); });
+
+/* Start in order. Every state but the steady one begins after a few sales */
+order = sorted();
+if (ui.state !== 'steady') for (let i = 0; i < 9; i++) sale(false);
+draw();
+if (ui.state === 'changed' || ui.state === 'default') [...seen.values()].filter((p) => p.when > 0).slice(0, 5).forEach(update);
+if (ui.state === 'paused' || ui.state === 'no-connection') { stoppedAt = clock; mode = ui.state === 'paused' ? 'paused' : 'off'; if (mode === 'paused') for (let i = 0; i < 4; i++) sale(); draw(); }
+strip();
+/* Time passes, unless nobody is looking */
+setInterval(() => {
+  if (hf.paused) return; clock++;
+  if (clock % 30 === 0 && said && mode === 'live') { const top = [...seen.values()].sort(ORDER.sold)[0]; ui.say(`${said} new ${said === 1 ? 'sale' : 'sales'}. ${top.name} leads with ${top.sold} sold.`); said = 0; }
+}, 1000);
+(function next() { setTimeout(() => { if (!hf.paused) sale(); next(); }, 1400 + rnd() * 2200); })();
+</script>
+</body>
+</html>

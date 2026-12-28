@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dropdown menu: menus</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* A row that is off can still be reached, and says why underneath */
+  .ui-menu__item[aria-disabled="true"], .ui-menu__item[aria-disabled="true"] > .ui-icon { color: var(--text-muted); cursor: not-allowed; }
+  .ui-menu .ui-menu__item[aria-disabled="true"]:is(:hover, :focus) { background: var(--wash-1); }
+  /* The pointer moves the focus, so only the row with the focus is lit. A finger lights nothing until it presses. */
+  .ui-menu .ui-menu__item:hover:not(:focus, [aria-expanded="true"]) { background: none; }
+  @media (pointer: coarse) { .ui-menu .ui-menu__item:focus:not(:focus-visible, :active) { background: none; } }
+  body { background: var(--surface); }
+  main { display: grid; grid-template-columns: repeat(3, 264px); justify-content: center; gap: 40px 56px; padding: 40px 24px; }
+  .spec { min-width: 0; min-height: 260px; }
+  .cap { margin: 0 0 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .spec .ui-menu { width: 248px; margin-top: 4px; }
+  .spec .ui-menu.is-long { max-height: 190px; }
+  .said { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; color: var(--text-muted); } .said .ui-icon { color: var(--good); }
+  @media (max-width: 960px) { main { grid-template-columns: repeat(2, minmax(0, 264px)); gap: 32px; } }
+  @media (max-width: 640px) { main { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 24px 16px 40px; } .spec { min-height: 0; } .spec .ui-menu { width: min(300px, 100%); } }
+</style>
+</head>
+<body>
+<main id="all"></main>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  /* [text, icon, keys, what is said afterwards, more]. A string is a group heading, 0 a divider. */
+  const FORMS = [
+    { id: 'plain', cap: 'Basic', button: 'Actions', rows: [['Edit', 0, 0, 'INV-2046 opened to edit'], ['Duplicate', 0, 0, 'Copied to INV-2052'], ['Download PDF', 0, 0, 'INV-2046.pdf is downloading'], ['Send reminder', 0, 0, 'Reminder emailed']] },
+    { id: 'icons', cap: 'With icons, shortcuts and a red last row', button: 'Actions', rows: [['Edit', 'edit', 'e', 'INV-2046 opened to edit'], ['Duplicate', 'copy', 'mod+d', 'Copied to INV-2052'], ['Download PDF', 'download', 'mod+s', 'INV-2046.pdf is downloading'], 0, ['Delete', 'trash', 'backspace', 'INV-2046 deleted', { danger: true }]] },
+    { id: 'groups', cap: 'With group headings', button: 'Actions', rows: ['Invoice', ['Edit', 0, 0, 'INV-2046 opened to edit'], ['Duplicate', 0, 0, 'Copied to INV-2052'], 'Send', ['Email to customer', 0, 0, 'Emailed to Harbour Bakery'], ['Copy link', 0, 0, 'Link copied']] },
+    { id: 'off', cap: 'Disabled row, with the reason', button: 'Actions', rows: [['Edit', 'edit', 0, '', { off: 'Paid invoices are locked' }], ['Duplicate', 'copy', 0, 'Copied to INV-2052'], ['Download PDF', 'download', 0, 'INV-2046.pdf is downloading'], 0, ['Delete', 'trash', 0, '', { off: 'Refund the payment first' }]] },
+    { id: 'two', cap: 'Two-line rows', button: 'Send', rows: [['Send now', 0, 0, 'Sent to Harbour Bakery', { sub: 'Email to Harbour Bakery' }], ['Schedule', 0, 0, 'Goes out tomorrow at 9:00 am', { sub: 'Tomorrow at 9:00 am' }], ['Mark as sent', 0, 0, 'Marked as sent. No email went out', { sub: 'No email goes out' }]] },
+    { id: 'long', cap: 'Long list, scrolls', button: 'Move to project', rows: ['Website redesign', 'Spring campaign', 'Office move', 'Payroll change', 'Annual report', 'New price list', 'Customer survey', 'Trade fair', 'Staff training', 'Warehouse fit-out'].map((p) => [p, 0, 0, `Moved to ${p}`]) },
+  ];
+  const row = (r) => {
+    if (!r) return '<div class="ui-menu__sep" role="separator"></div>';
+    if (typeof r === 'string') return `<div class="ui-menu__label" role="presentation">${r}</div>`;
+    const [text, icon, keys, said, more = {}] = r, sub = more.off ?? more.sub;
+    return `<button type="button" class="ui-menu__item${more.danger ? ' ui-menu__item--danger' : ''}" role="menuitem" tabindex="-1" data-said="${ui.escape(said)}"${more.off ? ' aria-disabled="true"' : ''}>${icon ? ui.icon(icon) : ''}${sub ? `<span class="ui-two ui-two--wrap"><span>${text}</span><small>${sub}</small></span>` : `<span>${text}</span>`}${keys ? `<kbd data-ui-kbd="${keys}"></kbd>` : ''}</button>`;
+  };
+  $('#all').innerHTML = FORMS.map((f) => `<section class="spec" id="${f.id}"><h2 class="cap">${f.cap}</h2>
+    <button type="button" class="ui-btn start" aria-haspopup="menu" aria-expanded="true" aria-controls="m-${f.id}" aria-describedby="c-${f.id}">${f.button}${ui.icon('chevron-down', 'sm')}</button><span id="c-${f.id}" hidden>${f.cap}</span>
+    <div class="ui-menu${f.rows.length > 7 ? ' is-long' : ''}" id="m-${f.id}" role="menu" aria-label="${f.button}: ${f.cap}">${f.rows.map(row).join('')}</div><p class="said" role="status" hidden></p></section>`).join('');
+
+  /* All six stand open to be compared. From the first press on, each one behaves as a real menu does. */
+  const menu = (s) => $('.ui-menu', s), rows = (s) => $$('.ui-menu__item', s);
+  let live = null; // the one that was opened by a press
+  function open(s, last) { if (live && live !== s) close(live); live = s; $('.said', s).hidden = true; menu(s).hidden = false; menu(s).scrollTop = 0; $('.start', s).setAttribute('aria-expanded', true); (last ? rows(s).at(-1) : rows(s)[0]).focus({ focusVisible: false }); }
+  function close(s, back) { menu(s).hidden = true; $('.start', s).setAttribute('aria-expanded', false); if (live === s) live = null; if (back) $('.start', s).focus({ focusVisible: false }); }
+  document.addEventListener('click', (e) => {
+    const s = e.target.closest('.spec'), it = e.target.closest('.ui-menu__item'); if (!s) return;
+    if (e.target.closest('.start')) return menu(s).hidden ? open(s) : close(s, true);
+    if (!it || it.getAttribute('aria-disabled') === 'true') return;
+    close(s, true); const p = $('.said', s); p.hidden = false; p.innerHTML = `${ui.icon('check-circle', 'sm')}${ui.escape(it.dataset.said)}`;
+  });
+  document.addEventListener('pointerdown', (e) => { const s = e.target.closest('.spec'); if (live && !live.contains(e.target)) close(live); if (s && e.target.closest('.ui-menu')) live = s; });
+  document.addEventListener('pointermove', (e) => { const i = e.pointerType === 'mouse' && e.target.closest?.('.ui-menu__item'); if (i && i !== document.activeElement) i.focus({ preventScroll: true, focusVisible: false }); });
+  document.addEventListener('keydown', (e) => {
+    const s = e.target.closest?.('.spec'); if (!s) return;
+    if (e.key === 'Escape' && !menu(s).hidden) { e.preventDefault(); close(s, true); }
+    if (e.target.matches('.start') && /^Arrow(Down|Up)$/.test(e.key)) { e.preventDefault(); open(s, e.key === 'ArrowUp'); }
+    if (e.key === 'Tab' && e.target.closest('.ui-menu')) close(s, true);
+  });
+  document.addEventListener('ui:state', () => setTimeout(() => {
+    const all = $$('.spec');
+    if (ui.state === 'closed' || ui.state === 'done') all.forEach((s) => close(s));
+    if (ui.state === 'done') $('#plain .start').click(), rows($('#plain'))[1].click();
+    if (ui.state === 'keyboard') rows($('#icons'))[1].focus({ focusVisible: true });
+  }));
+})();
+</script>
+</body>
+</html>

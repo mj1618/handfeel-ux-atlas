@@ -286,9 +286,9 @@ Label above the value, result to the right of the label. The pencil is always th
 **Also consider**
 
 - Hint first, error after (`text-fields/hint-then-error`): Help stands above the box before you type; if the answer is wrong, the fix takes its place once you leave, and goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/hint-then-error.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/hint-then-error.jpg)
-- record-pages/story-and-facts (not in the index yet)
+- Main column with details sidebar (`record-pages/story-and-facts`): Activity in the wide column, editable details in a sidebar next to it. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/story-and-facts.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/story-and-facts.jpg)
 - Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
-- data-tables (not in the index yet)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
 
 ### 4. Tidies what you type (`text-fields/tidies-what-you-type`)
 
@@ -567,7 +567,7 @@ Not separate options. Vary these yourself.
 
 - form-layouts (not in the index yet)
 - Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
-- record-pages (not in the index yet)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
 - message-composers (not in the index yet)
 - Multi-step forms (`multi-step-forms`): Get someone through a long form in parts, without losing answers or giving up. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md)
 

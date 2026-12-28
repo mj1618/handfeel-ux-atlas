@@ -146,6 +146,8 @@
   }
   for (const r of rows) {
     const el = $(r.id); let start;
+    // A tap in the empty space left of a right-aligned number means the end, not the start
+    el.addEventListener('click', () => { if (el.selectionEnd === 0) el.setSelectionRange(el.value.length, el.value.length); });
     el.addEventListener('focus', (e) => { start = { n: r.n, sum: r.sum }; if (r.sum && !r.error) { el.value = r.sum; typing(r); setTimeout(() => { if (document.activeElement === el) el.select(); }); } });
     el.addEventListener('input', () => typing(r));
     leaving.on(el, () => settle(r));

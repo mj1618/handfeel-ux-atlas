@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the figures are made of, Applegarth Cider Works</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .big small { margin-left: 1px; font-size: var(--fs-16); font-weight: var(--fw-regular); line-height: 1; letter-spacing: 0; color: var(--text-muted); }
+  .is-good { color: var(--good); } .is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+
+  /* this option */
+  .figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+  .fig { position: relative; display: grid; align-content: start; min-width: 0; padding: 14px 16px; border: 0; border-left: 1px solid var(--line); background: none; color: inherit; text-align: left; cursor: pointer; } .fig:first-child { border-left: 0; padding-left: 0; }
+  .fig:hover { background: var(--wash-1); } .fig[aria-expanded="true"] { background: var(--wash-2); } .fig[aria-expanded="true"]:first-child, .fig:hover:first-child { box-shadow: -16px 0 var(--wash-1); } .fig[aria-expanded="true"]:first-child { box-shadow: -16px 0 var(--wash-2); }
+  .fig > .name { display: flex; align-items: center; gap: 4px; font-weight: var(--fw-medium); line-height: 20px; } .fig > .name .ui-icon { color: var(--text-muted); transition: transform var(--dur-1) var(--ease-out); } .fig[aria-expanded="true"] .ui-icon { transform: rotate(180deg); }
+  .fig > .sub { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .fig:focus-visible { outline-offset: -2px; }
+  /* The sum. Three columns: what, how many, how much. Every row that is not a single record is a button. */
+  .sum { max-width: 760px; } .sum ul { margin: 0; padding: 0; list-style: none; }
+  .row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto 128px; align-items: center; gap: 0 var(--sp-2); width: 100%; min-height: 44px; padding: 4px 8px 4px calc(8px + var(--d, 0) * 28px); border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; text-align: left; font: inherit; }
+  button.row { cursor: pointer; } button.row:hover { background: var(--wash-1); } .row > .ui-icon { color: var(--text-muted); transition: transform var(--dur-1) var(--ease-out); } .row[aria-expanded="true"] > .ui-icon { transform: rotate(90deg); }
+  .row > .n { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .row > .v { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .row.is-part > .t { font-weight: var(--fw-medium); }
+  .row:focus-visible { outline-offset: -2px; border-radius: var(--r-sm); }
+  .row.is-record { min-height: 40px; } .row.is-total { border-top: 1px solid var(--text); border-bottom: 3px double var(--text); font-weight: var(--fw-strong); min-height: 48px; } .row.is-open > .v { color: var(--warn); } .row.is-open > .ui-icon { color: var(--warn); }
+  .row.is-more > .t { color: var(--text-muted); } .row.is-more .ui-btn { margin-left: var(--sp-2); }
+  .sum h2 { margin: 0 0 var(--sp-2); padding-left: 8px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .rule { margin: var(--sp-3) 0 0; padding-left: 8px; color: var(--text-muted); font-size: var(--fs-13); }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  @media (max-width: 640px) {
+    .figs { grid-template-columns: 1fr 1fr; } .fig { padding: 12px; } .fig:nth-child(odd) { padding-left: 0; border-left: 0; } .fig:nth-child(-n+2) { border-bottom: 1px solid var(--line); } .fig .big { font-size: var(--fs-24); line-height: 32px; } .fig:first-child:is(:hover, [aria-expanded="true"]) { box-shadow: none; }
+    .fig:nth-child(odd):is(:hover, [aria-expanded="true"]) { margin-left: calc(var(--sp-4) * -1); padding-left: var(--sp-4); }
+    .row { grid-template-columns: 20px minmax(0, 1fr) auto; padding-left: calc(var(--d, 0) * 16px); padding-right: 0; min-height: 52px; } .row > :first-child { grid-column: 1; grid-row: 1 / span 2; } .row > .t { grid-column: 2; grid-row: 1; } .row > .n { grid-column: 2; grid-row: 2; white-space: normal; } .row > .v { grid-column: 3; grid-row: 1 / span 2; } .row > .t:not(:has(+ .n:not(:empty))) { grid-row: 1 / span 2; } .row > .n:empty { display: none; }
+    .row.is-more { row-gap: 4px; padding-block: 8px; } .row.is-more .ui-btn { margin: 0; } .sum h2, .rule { padding-left: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1>December so far</h1><p>1 to 28 December, up to 2:40 pm today. Press a figure to see what it is made of.</p></div></header>
+  <div>
+    <div class="figs" id="figs"></div>
+    <section class="sum" id="sum" hidden aria-labelledby="sum-h" style="margin-top:var(--sp-6)"></section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="record"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="r-t"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="r-b"></div></dialog>
+
+<script>
+  /* Applegarth Cider Works, 1 to 28 December 2026, up to 2:40 pm on the 28th. The same numbers in every option of this type. */
+  const DAYS = {
+    sales: [[822,1002,1121,1748,1983,1747,958,1194,1503,1603,2183,2878,2155,1295,1364,2124,2493,2641,3856,2871,1849,2170,1654,1523,166,1257,1342,814], [731,939,912,937,2039,1850,1632,921,1094,1130,1344,2257,2840,2185,1092,1629,1943,1974,2475,3238,2817,1322,1559,985,129,954,2025,952]],
+    orders: [[10,14,15,21,28,22,13,15,17,19,28,33,28,15,17,25,30,36,49,38,25,27,21,19,2,16,20,9], [13,14,14,17,26,28,22,14,16,17,23,30,37,31,16,23,26,31,43,50,45,23,22,16,2,15,27,14]],
+    litres: [[65,89,97,138,180,148,89,94,124,126,202,227,193,101,114,174,220,235,344,240,170,175,135,124,14,116,122,64], [69,80,75,90,168,153,132,75,92,101,124,191,234,196,101,146,160,172,224,279,238,120,132,88,12,87,164,77]],
+    returns: [[0,1,0,0,2,1,0,1,0,1,2,6,1,0,1,1,0,2,1,1,0,1,2,1,0,0,1,1], [1,0,0,1,0,1,1,0,1,0,1,1,2,0,0,1,1,0,1,2,1,0,1,0,0,1,1,0]],
+  };
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const sum = (a) => a.reduce((t, n) => t + n, 0);
+  const n0 = (n, d = 0) => n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const dayName = (i, long) => { const d = ui.date.fromIso(`2026-12-${String(i + 1).padStart(2, '0')}`), w = ui.date.DAYS[d.getDay()]; return long ? `${w} ${i + 1} December` : `${w.slice(0, 3)} ${i + 1} Dec`; };
+
+  /* ---- the records: 612 orders, 27 returns, 189 discounts. Everything on the page is added up from these, never typed in. ---- */
+  let seed = 41; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const FIRST = 'Tamsin Wendell Ines Joaquim Saoirse Odette Pavel Mireille Dashiell Rosalind Theo Anneliese Fergus Ottoline Lachlan Birdie Marguerite Emeka Linnea Gideon Willa Basil Verity Cormac Zofia Idris'.split(' ');
+  const FAMILY = 'Oduya Marchetti Falkenrath Teal Lindqvist Vanterpool Hartigan Asante Ngata Petrakis Bramwell Okoro Delacroix Reyes Ferreira Castellane Yilmaz Sandoval Abernathy Stavros Ostrander Whitcombe Nakashima'.split(' ');
+  const PUBS = 'Bellbird Bottle Shop|The Quarry Hotel|Cobble and Vine|Hollis and Daughters|Station Street Cellars|Orchard Lane Grocers|Priory Park Tennis Club|Copperfield Kitchen|Moonah Street Deli|The Lamplighter|Harrow Street Social Club and Community Garden|Saltbush Dining|The Tin Shed'.split('|');
+  const pick = (a) => a[Math.floor(rnd() * a.length)], cents = (n) => Math.round(n * 100) / 100, add = (a, k) => cents(sum(a.map((r) => r[k])));
+  /* n different amounts that add up to exactly the total, in steps of step */
+  function share(n, total, step) { const w = Array.from({ length: n }, () => .35 + rnd() ** 5 * 5), t = sum(w), v = w.map((x) => Math.max(step, Math.round(x / t * total / step) * step)), i = v.indexOf(Math.max(...v)); v[i] = cents(v[i] + total - sum(v)); return v; }
+  const spread = (k) => { const d = DAYS[k][0].flatMap((n, i) => Array(n).fill(i)); for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } return d; };
+
+  const back = `Broken in transit|44.00,72.00,96.50,44.00,54.00,132.00,44.00,81.00,64.00,118.00,48.00\nWrong cider sent|72.00,54.00,216.00,48.00,39.00\nChanged their mind|54.00,36.00,96.50,64.00,81.00\nCame too late|96.50,128.00,54.00,72.00\nNever collected|81.00,186.00`.split('\n').map((l) => { const [why, v] = l.split('|'); return [why, v.split(',').map(Number)]; });
+  const backDays = spread('returns'); let b = 0;
+  const returns = back.map(([why, v]) => ({ name: why, records: v.map((amount) => ({ kind: 'return', no: 0, who: `${pick(FIRST)} ${pick(FAMILY)}`, day: backDays[b++], amount, count: 1, why })) }));
+  const OFF = [['Trade, 10 cases or more', 21, 2312.4], ['Welcome code, first order', 84, 604.8], ['Cider club members', 57, 498.6], ['Christmas hamper offer', 18, 270], ['Staff', 9, 88.2]];
+  const off = OFF.map(([name, n, total]) => ({ name, records: share(n, total, .1).map((amount) => ({ kind: 'discount', no: 0, amount: cents(amount), count: 1, why: name })) }));
+  const net = sum(DAYS.sales[0]), gone = cents(sum(returns.map((g) => add(g.records, 'amount')))), less = cents(sum(off.map((g) => add(g.records, 'amount')))), gross = cents(net + gone + less);
+  const days = spread('orders'); let o = 0;
+  const WAYS = [['Online shop', 431, .425, 1366], ['Trade customers', 38, .435, 2134], ['Cellar door', 143]]; let gLeft = gross, lLeft = sum(DAYS.litres[0]);
+  const orders = WAYS.map(([name, n, part, l], i) => {
+    const money = i < 2 ? Math.round(gross * part) : cents(gLeft), litres = i < 2 ? l : lLeft; gLeft -= money; lLeft -= litres;
+    const a = share(n, money, .5).sort((x, y) => y - x), v = share(n, litres, .5).sort((x, y) => y - x);
+    return { name, records: a.map((amount, k) => ({ kind: 'order', no: 0, who: i === 1 ? pick(PUBS) : `${pick(FIRST)} ${pick(FAMILY)}`, day: days[o++], amount, litres: v[k], count: 1, why: name })) };
+  });
+  orders.flatMap((g) => g.records).sort((x, y) => x.day - y.day).forEach((r, i) => { r.no = 5501 + i; });
+  /* A return belongs to an order from at least three days before; a discount to the order it was given on, once each */
+  returns.flatMap((g) => g.records).forEach((r) => { const top = 5501 + sum(DAYS.orders[0].slice(0, Math.max(0, r.day - 2))); r.no = top - 1 - Math.floor(rnd() * 90); });
+  const free = orders.map((g) => [...g.records].sort((x, y) => (x.no * 7919) % 613 - (y.no * 7919) % 613));
+  off.forEach((g, i) => g.records.forEach((r) => { const from = free[i ? 0 : 1].shift(); Object.assign(r, { no: from.no, who: from.who, day: from.day }); }));
+
+  const money = (n) => ui.money(n), litre = (n) => `${n0(n, n % 1 ? 1 : 0)} L`, one = (n) => n0(n);
+  const TREE = {
+    sales: { name: 'Net sales', show: `$${n0(net)}`, sub: 'After returns and discounts', f: money, k: 'amount', total: net, parts: [{ name: 'Orders', word: 'order', groups: orders }, { name: 'Less returns', word: 'return', minus: true, groups: returns }, { name: 'Less discounts', word: 'discount', minus: true, groups: off }], rule: 'Without GST and delivery. An order counts on the day it was placed, paid or not.' },
+    orders: { name: 'Orders', show: n0(sum(DAYS.orders[0])), sub: 'Placed, not cancelled', f: one, k: 'count', total: sum(DAYS.orders[0]), parts: orders.map((g) => ({ ...g, word: 'order' })), rule: 'An order with several parcels counts once.' },
+    litres: { name: 'Cider sold', show: `${n0(sum(DAYS.litres[0]))}<small> L</small>`, sub: 'Bottles, cans and kegs', f: litre, k: 'litres', total: sum(DAYS.litres[0]), parts: orders.map((g) => ({ ...g, word: 'order' })), rule: 'Returned bottles are not taken off. Tastings and breakages are not in it.' },
+    returns: { name: 'Returns', show: String(sum(DAYS.returns[0])), sub: 'Parcels that came back', f: one, k: 'count', total: sum(DAYS.returns[0]), parts: returns.map((g) => ({ ...g, word: 'return' })), rule: 'Counted on the day the warehouse opened the parcel.' },
+  };
+  if (ui.state === 'not-explained') { TREE.sales.parts[0].groups[2].records.shift(); TREE.sales.hole = 'The cellar door till has not sent every order yet. Next try at 3:00 pm.'; }
+
+  let which = null; const open = new Set(), more = {}; // open rows by path, and how many records each list shows
+  const all = (p) => (p.records ? p.records : p.groups.flatMap((g) => g.records)), STEP = 8;
+  const words = (n, w) => `${n0(n)} ${w}${n === 1 ? '' : 's'}`;
+
+  function rows(t, p, path, d, minus) {
+    const list = all(p), v = add(list, t.k), is = open.has(path), sign = minus && v ? '−' : '', id = `row-${path.replace(/\W/g, '-')}`;
+    let h = `<li><button type="button" class="row${d ? '' : ' is-part'}" id="${id}" style="--d:${d}" data-path="${path}" aria-expanded="${is}">${ui.icon('chevron-right', 'sm')}<span class="t">${p.name}</span><span class="n">${t.k === 'count' ? '' : words(list.length, p.word)}</span><span class="v">${sign}${t.f(v)}</span></button>`;
+    if (is && p.groups) h += `<ul aria-label="${p.name}">${p.groups.map((g, i) => rows(t, { ...g, word: p.word }, `${path}.${i}`, d + 1, minus)).join('')}</ul>`;
+    if (is && p.records) {
+      const sorted = [...p.records].sort((x, y) => y[t.k] - x[t.k] || y.day - x.day || y.no - x.no), n = more[path] ?? STEP, shown = sorted.slice(0, n), rest = sorted.slice(n);
+      h += `<ul aria-label="${p.name}">${shown.map((r, i) => `<li><button type="button" class="row is-record" style="--d:${d + 1}" data-rec="${path}:${p.records.indexOf(r)}" aria-haspopup="dialog"><span></span><span class="t">${ui.escape(r.who)}</span><span class="n">${r.no}, ${dayName(r.day)}</span><span class="v">${sign}${t.f(r[t.k])}</span></button></li>`).join('')}
+        ${rest.length ? `<li><div class="row is-more" style="--d:${d + 1}"><span></span><span class="t">${n0(rest.length)} more, each ${t.f(rest[0][t.k])} or less<button type="button" class="ui-btn ui-btn--sm" data-more="${path}">Show ${Math.min(rest.length, 20)} more</button></span><span class="n"></span><span class="v">${sign}${t.f(add(rest, t.k))}</span></div></li>` : ''}</ul>`;
+    }
+    return `${h}</li>`;
+  }
+  function draw() {
+    $('#figs').innerHTML = Object.entries(TREE).map(([k, t]) => `<button type="button" class="fig" data-fig="${k}" aria-expanded="${k === which}" aria-controls="sum"><span class="name">${t.name}${ui.icon('chevron-down', 'sm')}</span><span class="big">${t.show}</span><span class="sub">${t.sub}</span></button>`).join('');
+    const t = TREE[which], box = $('#sum'); box.hidden = !t; if (!t) return;
+    const got = cents(sum(t.parts.map((p) => (p.minus ? -1 : 1) * add(all(p), t.k)))), hole = cents(t.total - got);
+    box.innerHTML = `<div class="top"><h2 id="sum-h">${t.name}, added up</h2></div><ul>${t.parts.map((p, i) => rows(t, p, `${which}.${i}`, 0, p.minus)).join('')}
+      ${hole ? `<li><div class="row is-open">${ui.icon('alert', 'sm')}<span class="t">Not explained yet</span><span class="n"></span><span class="v">${hole < 0 ? '−' : ''}${t.f(Math.abs(hole))}</span></div></li>` : ''}
+      <li><div class="row is-total"><span></span><span class="t">${t.name}</span><span class="n"></span><span class="v">${t.f(t.total)}</span></div></li></ul><p class="rule">${hole ? `${t.hole} ` : ''}${t.rule}</p>`;
+  }
+  const shut = () => { const k = which; which = null; draw(); $(`[data-fig="${k}"]`)?.focus(); };
+
+  $('#figs').addEventListener('click', (e) => { const k = e.target.closest('[data-fig]')?.dataset.fig; if (!k) return; which = which === k ? null : k; draw(); $(`[data-fig="${k}"]`).focus(); });
+  $('#sum').addEventListener('click', (e) => {
+    const r = e.target.closest('[data-path]'), m = e.target.closest('[data-more]'), rec = e.target.closest('[data-rec]');
+    if (r) { const p = r.dataset.path; if (!open.delete(p)) open.add(p); draw(); $(`[data-path="${p}"]`).focus(); }
+    if (m) { const p = m.dataset.more, n = more[p] ?? STEP; more[p] = n + 20; draw(); $$(`[data-rec^="${p}:"]`)[n]?.focus(); }
+    if (rec) show(rec);
+  });
+  $('main').addEventListener('keydown', (e) => {
+    const r = e.target.closest('[data-path]');
+    if (r && ((e.key === 'ArrowRight' && !open.has(r.dataset.path)) || (e.key === 'ArrowLeft' && open.has(r.dataset.path)))) { e.preventDefault(); r.click(); return; }
+    if (e.key === 'ArrowLeft' && e.target.closest('.row')) { const up = e.target.closest('ul').closest('li')?.querySelector('[data-path]'); if (up) { e.preventDefault(); up.focus(); } }
+    if (['ArrowDown', 'ArrowUp'].includes(e.key) && e.target.closest('.sum')) { const l = $$('.sum button'), n = l[l.indexOf(e.target) + (e.key === 'ArrowDown' ? 1 : -1)]; if (n) { e.preventDefault(); n.focus(); } }
+    if (e.key === 'Escape' && which) { e.preventDefault(); shut(); }
+  });
+  function show(el) {
+    const [path, i] = el.dataset.rec.split(':'), steps = path.split('.'); let p = TREE[steps[0]].parts[steps[1]]; if (steps[2]) p = p.groups[steps[2]];
+    const r = p.records[i], line = (a, v) => `<dt>${a}</dt><dd>${v}</dd>`;
+    $('#r-t').textContent = r.kind === 'return' ? `Return of order ${r.no}` : `Order ${r.no}`;
+    $('#r-b').innerHTML = `<dl class="ui-dl">${line('Customer', ui.escape(r.who))}${line(r.kind === 'return' ? 'Opened' : 'Placed', dayName(r.day, true))}${r.kind === 'order' ? line('Sold through', r.why) + line('Cider', litre(r.litres)) + line('Before returns and discounts', money(r.amount)) : line('Reason', r.why) + line(r.kind === 'return' ? 'Refunded' : 'Taken off', money(r.amount))}</dl>
+      <p class="ui-small ui-muted" style="margin:0">Counts as ${p.minus || path.startsWith('sales.1') || path.startsWith('sales.2') ? '−' : ''}${TREE[steps[0]].f(r[TREE[steps[0]].k])} in ${TREE[steps[0]].name.toLowerCase()}, under ${p.name}.</p>`;
+    ui.open('record', el);
+  }
+
+  if (ui.state !== 'closed') which = 'sales';
+  if (ui.state === 'single-records') { open.add('sales.1'); open.add('sales.1.0'); }
+  draw();
+</script>
+</body>
+</html>

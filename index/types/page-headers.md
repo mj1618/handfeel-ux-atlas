@@ -264,7 +264,7 @@ Two by two instead of a row that scrolls, because a hidden figure answers nothin
 
 **The same job elsewhere**
 
-- phone: Two by two under the large title, or only the one figure that needs something. See stat-tiles/press-to-filter (not in the index yet)
+- phone: Two by two under the large title, or only the one figure that needs something. See Stat tiles as filters (`stat-tiles/press-to-filter`): Tiles above a list count its rows and filter them. Several can be on, and pressing again lets go. [Page](https://mj1618.github.io/handfeel/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/press-to-filter.html), [picture](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/press-to-filter.jpg)
 - watch: One figure per screen, the most urgent first. Its label opens the matching list.
 - wall screen: The same four figures fill the screen, without buttons. See Wall display dashboard (`dashboards/live-on-the-wall`): A few very large numbers that update by themselves, for a screen on the wall. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/live-on-the-wall.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/live-on-the-wall.jpg)
 - voice: Asked for the plants, it says only what is above zero: fourteen to reorder and five unwell.
@@ -273,7 +273,7 @@ Two by two instead of a row that scrolls, because a hidden figure answers nothin
 
 - A title that answers (`page-headers/title-answers`): The heading is the answer to the question people came with, worked out from the data, and it changes as they do the work. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-answers.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-answers.jpg)
 - Title and one action (`page-headers/title-and-action`): The name of the page and the one thing people come to do. Everything else steps back into a menu, in order of importance. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-and-action.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-and-action.jpg)
-- stat-tiles/press-to-filter (not in the index yet)
+- Stat tiles as filters (`stat-tiles/press-to-filter`): Tiles above a list count its rows and filter them. Several can be on, and pressing again lets go. [Page](https://mj1618.github.io/handfeel/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/press-to-filter.html), [picture](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/press-to-filter.jpg)
 - saved-views/views-as-tabs (not in the index yet)
 
 ### 4. A title that answers (`page-headers/title-answers`)
@@ -554,7 +554,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- data-tables (not in the index yet)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
 - Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md)
 - Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
 - order-handling (not in the index yet)
@@ -565,10 +565,10 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- record-pages (not in the index yet)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
 - App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md)
 - Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
-- Breadcrumbs and page contents (`wayfinding`): Know where this page sits, step up a level or across to the next record, and jump to a part of a long page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md)
+- Breadcrumbs and page contents (`wayfinding`): Show people where they are, and let them go up a level or jump to a part of the page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md)
 - toolbars (not in the index yet)
 - table-filters (not in the index yet)
 - saved-views (not in the index yet)

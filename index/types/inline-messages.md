@@ -409,7 +409,7 @@ Not separate options. Vary these yourself.
 ## Used in
 
 - Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
-- record-pages (not in the index yet)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
 - form-layouts (not in the index yet)
 - stock-control (not in the index yet)
 - order-handling (not in the index yet)
@@ -419,7 +419,7 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- toasts (not in the index yet)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
 - banners (not in the index yet)
 - Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 - Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)

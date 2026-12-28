@@ -16,7 +16,7 @@ Better evidence, more time and tokens. Worth asking them once per session; witho
 - If it is mostly read, as often on a phone as on a desk, or shown in a narrow panel: **Tabs that become an accordion** (`becomes-a-list-on-phone`). When narrow, all names and their short answers can be seen, and several can be open
 - If names are long, fall into groups, or each part has to be completed: **Vertical tabs** (`down-the-side`). Only a list has room for full names, group headings and a tick at each
 - If the tabs are records people opened themselves and go between all day: **Closable document tabs** (`open-documents`). Then they must be able to close, pin and get them back, which fixed tabs never need
-- If people have to compare the sections, or read them in order: **record-pages/sections-on-one-page** (`record-pages/sections-on-one-page`). Tabs hide all but one. Headings on one page hide nothing
+- If people have to compare the sections, or read them in order: **Single-page record with section navigation** (`record-pages/sections-on-one-page`). Tabs hide all but one. Headings on one page hide nothing
 
 ## Compare
 
@@ -118,7 +118,7 @@ The same row, 44 px high, slides sideways. The edge where more waits fades out a
 
 - Tabs with a More menu (`tabs/rest-under-more`): Tabs that do not fit go into a More menu at the end of the row. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/rest-under-more.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/rest-under-more.jpg)
 - Tabs that become an accordion (`tabs/becomes-a-list-on-phone`): Tabs on a wide screen, an accordion of the same sections on a narrow one. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
-- record-pages/sections-on-one-page (not in the index yet)
+- Single-page record with section navigation (`record-pages/sections-on-one-page`): Everything on one long page, with a list of sections beside it. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/sections-on-one-page.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/sections-on-one-page.jpg)
 - Title with its sections (`page-headers/title-with-tabs`): The page and its parts are one block. The name stays, and the action in the corner changes with the part you are in. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-with-tabs.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-with-tabs.jpg)
 - switchers/short-list (not in the index yet)
 
@@ -288,7 +288,7 @@ This is the phone form: 60 px headings over the full width, open parts between t
 
 - Horizontal tabs (`tabs/in-one-row`): Section names in one row; press one to show its content below. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/in-one-row.jpg)
 - Accordion with value summary (`accordions/heading-with-an-answer`): Each closed row shows its current value; open it to change that value. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel/web/data-display/accordions/heading-with-an-answer.html), [picture](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/heading-with-an-answer.jpg)
-- record-pages/sections-on-one-page (not in the index yet)
+- Single-page record with section navigation (`record-pages/sections-on-one-page`): Everything on one long page, with a list of sections beside it. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/sections-on-one-page.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/sections-on-one-page.jpg)
 - Table with side peek (`list-and-detail/peek-from-a-table`): A wide table; press a row and a panel slides over its right side. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/peek-from-a-table.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/peek-from-a-table.jpg)
 
 ### 4. Vertical tabs (`tabs/down-the-side`)
@@ -497,7 +497,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- record-pages/tabbed-record (not in the index yet)
+- Tabbed record page (`record-pages/tabbed-record`): The header stays; messages, parts, files and money each get a tab. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/tabbed-record.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/tabbed-record.jpg)
 - Title with its sections (`page-headers/title-with-tabs`): The page and its parts are one block. The name stays, and the action in the corner changes with the part you are in. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-with-tabs.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-with-tabs.jpg)
 - crm-screen/account-in-full (not in the index yet)
 - accounting-screen/invoice-workspace (not in the index yet)
@@ -505,7 +505,7 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- record-pages (not in the index yet)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
 - Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
 - Accordions and show more (`accordions`): Let people skim what there is and open only what they need. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md)
 - switchers (not in the index yet)

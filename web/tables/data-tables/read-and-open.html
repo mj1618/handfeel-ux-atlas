@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple table with clickable rows: data tables</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+/* The table sits in one frame with its own head and foot. On a phone the frame runs to the edges. */
+.frame { position: relative; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-width: 0; overflow: clip; }
+.frame .ui-table > thead th { border-bottom-color: var(--line-press); }
+.frame .ui-table > tbody:last-child > tr:last-child > * { border-bottom: 0; }
+.frame__foot { display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; padding: 6px 8px 6px 12px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.frame__foot > :first-child { flex: 1; min-width: 0; }
+.ui-page { gap: var(--sp-4); }
+.phone { display: none; }
+@media (max-width: 640px) {
+  .phone { display: revert; } .desk { display: none !important; }
+  .frame { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; }
+  .frame__foot { padding-left: 16px; }
+}
+@media (max-width: 480px) { .ui-pagehead__actions { flex: none; } }
+input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box has its own cross */
+/* On a phone each row is a short list item: name and figure, second line, state */
+@container ui-table (max-width: 640px) {
+  .frame .ui-table.ui-table--reflow tbody tr { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 16px; }
+  .frame .ui-table--reflow tbody :is([data-m="title"], [data-m="meta"], [data-m="status"]) { grid-column: 1; }
+  .frame .ui-table--reflow tbody :is([data-m="end"], [data-m="meta-end"]) { grid-column: 2; }
+  .frame .ui-table--reflow tbody [data-m="status"] { margin-top: 2px; }
+}
+
+/* The whole row leads to the product; the name is the one real link */
+.list tbody tr { cursor: pointer; }
+.list tbody tr > td:first-child { max-width: 0; width: 44%; }
+.list .to { padding: 3px 0; margin: -3px 0; color: inherit; text-decoration: none; font-weight: var(--fw-medium); border-radius: 2px; }
+.list .to b { font-weight: var(--fw-strong); }
+.list tbody tr:hover .to { text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; }
+.list tbody tr:has(.to:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+.list .to:focus-visible { outline: 0; }
+.list tbody tr.is-back { background: var(--wash-accent); }
+.list .sup { max-width: 220px; }
+.list thead th { position: sticky; top: 0; z-index: 1; border-bottom: 0; box-shadow: inset 0 -1px var(--line-press); }
+.skel td { cursor: default; }
+.skel .ui-skel { max-width: 100%; } .skel .is-num .ui-skel { margin-left: auto; }
+.note { min-height: 416px; align-content: center; }
+.record { display: grid; gap: var(--sp-8); max-width: 960px; }
+.record .ui-heading { margin-bottom: var(--sp-1); }
+.record .ui-cols { --min: 300px; --gap: var(--sp-6) var(--sp-12); align-items: start; }
+.facts dd { font-variant-numeric: tabular-nums; }
+.where { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.where .ui-row { gap: var(--sp-1); }
+#record h1 { font-size: var(--fs-24); line-height: 32px; } #record h1:focus { outline: 0; }
+.title p { margin: 4px 0 0; }
+@container ui-table (max-width: 640px) {
+  .frame .list.ui-table--reflow tbody td[data-m="title"] { grid-row: 1 / span 2; width: auto; max-width: none; }
+  .frame .list.ui-table--reflow tbody td[data-m="status"] { grid-column: 1 / -1; }
+  .list.ui-table--reflow [data-m="status"] .ui-row { gap: 6px; min-width: 0; }
+}
+@media (max-width: 640px) { .ui-toolbar .ui-select { flex: 1; } .note { min-height: 320px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" id="list">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Products</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="add" data-ui-dialog="new"><i data-ui-icon="plus"></i>Add product</button></div>
+  </header>
+  <div class="ui-toolbar" id="tools">
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a product" placeholder="Product, SKU or supplier" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <span class="ui-select"><select id="state" aria-label="Status"><option value="">Any status</option></select></span>
+    <div class="ui-toolbar__end"><span class="ui-select"><select id="order" aria-label="Order"><option value="new">Newest first</option><option value="name">Name, A to Z</option><option value="sold">Best selling first</option><option value="stock">Lowest stock first</option></select></span></div>
+  </div>
+  <section class="frame" aria-label="Products">
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow list" id="table">
+      <caption class="ui-sr">Products in the shop</caption>
+      <thead><tr><th scope="col">Product</th><th scope="col">Status</th><th scope="col">Supplier</th><th scope="col" class="is-num">In stock</th><th scope="col" class="is-num">Price</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="ui-empty note" id="note" hidden></div>
+    <div class="frame__foot" id="foot"><span id="range" role="status"></span><button class="ui-btn ui-btn--sm" id="prev">Previous</button><button class="ui-btn ui-btn--sm" id="next">Next</button></div>
+  </section>
+</main>
+
+<main class="ui-page ui-page--wide" id="record" hidden></main>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="new"><button class="ui-sheet__grip" type="button"></button>
+  <form method="dialog" id="new-form">
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a product</h2></div>
+    <div class="ui-dialog__body">
+      <div class="ui-field"><label class="ui-label" for="n-name">Name</label><input class="ui-input" id="n-name" required autofocus></div>
+      <div class="ui-field"><label class="ui-label" for="n-price">Price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input" id="n-price" inputmode="decimal" pattern="[0-9]+([.][0-9]{1,2})?" required></div><p class="ui-help">Saved as a draft. Customers see it once you make it active.</p></div>
+    </div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Add product</button></div>
+  </form>
+</dialog>
+
+<script>
+/* The same 340 products in every option of this type: the product list of an invented online shop for the home. */
+const TODAY = ui.date.fromIso('2026-12-28');
+const day = (offset) => ui.date.addDays(TODAY, offset);
+const dayText = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const STATES = {
+  active: { text: 'Active', mark: ' ui-status--done ui-status--good' },
+  low: { text: 'Low stock', mark: ' ui-status--part ui-status--warn' },
+  out: { text: 'Out of stock', mark: ' ui-status--stopped ui-status--bad' },
+  draft: { text: 'Draft', mark: '' },
+  archived: { text: 'Archived', mark: ' ui-status--done' },
+};
+const SUPPLIERS = ['Harbour Textiles', 'Oak and Iron', 'Clayworks Studio', 'Brightside Lighting', 'Northgate Trading', 'Lindqvist and Daughters', 'Paper Lane'];
+const PRODUCTS = (() => {
+  let seed = 88340; // always the same numbers
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const between = (a, b, dp = 0) => +(a + rnd() * (b - a)).toFixed(dp);
+  const pick = (list) => list[Math.floor(rnd() * list.length)];
+  // category, suppliers, sizes, colours, then products with price and grams
+  const kinds = [
+    ['Clothing', [0, 5], ['S', 'M', 'L', 'XL'], ['white', 'navy', 'black', 'olive', 'grey', 'sand'], [['Cotton T-shirt', 29, 180], ['Linen shirt', 79, 240], ['Wool jumper', 119, 520], ['Fleece hoodie', 89, 610], ['Denim jacket', 139, 900], ['Rain jacket', 159, 480], ['Chino shorts', 59, 310], ['Pyjama set', 69, 420], ['Lounge pants', 55, 360], ['Bathrobe', 99, 1100]]],
+    ['Bedding', [0, 5], ['Single', 'Double', 'Queen', 'King'], ['white', 'grey', 'sage', 'blush', 'navy', 'natural'], [['Linen sheet set', 189, 1900], ['Quilt cover', 129, 1300], ['Cotton blanket', 89, 1500], ['Waffle bedspread', 109, 1700], ['Pillowcase pair', 39, 260], ['Mattress protector', 65, 1200]]],
+    ['Bathroom', [0, 4], ['Hand', 'Bath', 'Sheet'], ['white', 'grey', 'sage', 'navy', 'sand', 'rust'], [['Cotton towel', 25, 520], ['Bath mat', 35, 700], ['Waffle towel', 29, 380]]],
+    ['Kitchen', [2, 1, 4], null, ['white', 'black', 'speckled', 'blue', 'green', 'cream'], [['Ceramic mug', 16, 340], ['Dinner plate', 22, 620], ['Cereal bowl', 18, 410], ['Serving platter', 48, 1150], ['Cast-iron pan', 95, 2600], ['Salad bowl', 54, 980], ['Teapot', 62, 860], ['Salt and pepper set', 28, 300], ['Bread bin', 74, 1800], ['Oven dish', 45, 1400], ['Water jug', 42, 900], ['Tea towel pair', 19, 160], ['Apron', 36, 220]]],
+    ['Lighting', [3, 1], null, ['white', 'black', 'brass', 'green', 'grey', 'red'], [['Table lamp', 85, 1600], ['Desk lamp', 69, 1300], ['Floor lamp', 179, 5200], ['Pendant light', 129, 1900], ['Wall light', 95, 1100], ['Night light', 24, 210]]],
+    ['Furniture', [1, 4, 5], null, ['oak', 'walnut', 'black', 'white', 'grey', 'green'], [['Side table', 149, 6400], ['Dining chair', 189, 5800], ['Bar stool', 129, 5100], ['Bookshelf', 299, 21000], ['Coat rack', 89, 3900], ['Storage bench', 259, 16500], ['Desk', 399, 27000], ['Shoe rack', 79, 3600]]],
+    ['Decor', [2, 6, 4], null, ['white', 'black', 'natural', 'green', 'pink', 'blue'], [['Vase', 38, 780], ['Picture frame', 27, 450], ['Scented candle', 32, 380], ['Cushion cover', 34, 190], ['Wall mirror', 119, 4200], ['Plant pot', 26, 950], ['Wool rug', 249, 7400], ['Woven basket', 45, 700]]],
+    ['Stationery', [6], null, ['black', 'navy', 'red', 'green', 'grey', 'pink'], [['Notebook', 18, 260], ['Desk organiser', 39, 640], ['Weekly planner', 24, 310]]],
+  ];
+  const all = kinds.flatMap(([category, sup, sizes, colours, items]) => items.flatMap(([name, price, grams]) => { const cost = between(.34, .62, 3); return colours.map((c) => ({ name: `${name}, ${c}`, category, sup, sizes, price, costAt: cost, grams })); }));
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  const at = all.findIndex((p) => p.name === 'Rain jacket, navy'); [all[334], all[at]] = [all[at], all[334]]; all[334].name = 'Waterproof hooded rain jacket with taped seams and travel pouch, navy';
+  return all.slice(0, 340).map((k, i) => {
+    const n = i + 1, r = rnd(), late = n > 300;
+    let state = late ? (r < .56 ? 'active' : r < .7 ? 'low' : r < .8 ? 'out' : 'draft') : (r < .7 ? 'active' : r < .81 ? 'low' : r < .88 ? 'out' : r < .92 ? 'draft' : 'archived');
+    if (n === 339 || n === 338) state = 'active'; if (n === 335) state = 'active'; if (n === 337) state = 'low';
+    const names = k.sizes ?? ['One size'], per = Math.max(3, Math.round(420 / Math.sqrt(k.price) / names.length)); // cheap things are held in larger numbers
+    const stock = { active: () => names.map(() => between(per * .5, per * 2)), low: () => names.map((_, j) => (j ? between(0, 3) : between(1, 5))), out: () => names.map(() => 0), draft: () => names.map(() => (rnd() < .4 ? between(per * .5, per) : 0)), archived: () => names.map(() => 0) }[state]();
+    const p = { n, sku: 1000 + n, name: k.name, category: k.category, supplier: SUPPLIERS[pick(k.sup)], state, price: k.price, cost: +(k.price * k.costAt).toFixed(2), grams: k.grams, warehouse: pick(['Sydney', 'Sydney', 'Perth']), bay: `${pick(['A', 'B', 'C', 'D'])}${between(1, 24)}`, sizes: names.map((name, j) => ({ name, stock: stock[j] })), stock: stock.reduce((a, b) => a + b, 0), added: day(Math.round(-300 + n * .87)) };
+    p.margin = +((1 - p.cost / p.price) * 100).toFixed(1); p.worth = +(p.cost * p.stock).toFixed(2);
+    if (state === 'low' || state === 'out') Object.assign(p, { onOrder: Math.round(per * names.length / 10) * 10 + 10, due: day(between(3, 16)) });
+    if (state !== 'draft') {
+      const pace = state === 'archived' ? 0 : between(4, 900 / Math.sqrt(k.price)) * (rnd() < .15 ? 1.7 : .8);
+      p.weeks = Array.from({ length: 8 }, (_, w) => Math.round(pace / 4.3 * (1 + (w - 4) * .07) * (.7 + rnd() * .6)));
+      p.sold = p.weeks.slice(4).reduce((a, b) => a + b, 0); p.sales = p.sold * p.price; p.returns = between(.4, k.category === 'Clothing' ? 11 : 4.5, 1); p.rating = between(3.4, 4.9, 1); p.reviews = between(3, 460);
+      p.lastSold = day(state === 'archived' ? -between(40, 90) : -between(0, 3));
+    }
+    return p;
+  });
+})();
+const CATEGORIES = [...new Set(PRODUCTS.map((p) => p.category))].sort();
+const esc = ui.escape;
+const num = (n, dp = 0) => (n == null ? '' : n.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp }));
+const money = (n) => (n == null ? '' : ui.money(n));
+const none = (why = 'Not known yet') => `<span class="ui-muted" aria-hidden="true">–</span><span class="ui-sr">${why}</span>`;
+const stateMark = (p) => `<span class="ui-status${STATES[p.state].mark}">${STATES[p.state].text}</span>`;
+const products = (n) => `${num(n)} ${n === 1 ? 'product' : 'products'}`;
+const words = (p) => `${p.name} ${p.sku} ${p.category} ${p.supplier}`; // what a search looks through
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const PER_PAGE = 25;
+let all = ui.state === 'empty' ? [] : PRODUCTS, mode = { loading: 'loading', failed: 'failed' }[ui.state] ?? 'ready';
+const view = { q: ui.state === 'no-match' ? 'surfboard' : '', state: '', order: 'new', page: 0 };
+let shown = [], cameFrom = null, scrollWas = 0;
+
+$('state').insertAdjacentHTML('beforeend', Object.entries(STATES).map(([k, s]) => `<option value="${k}">${s.text}</option>`).join(''));
+$('q').value = view.q;
+
+const ORDER = { new: (a, b) => b.n - a.n, name: (a, b) => a.name.localeCompare(b.name), sold: (a, b) => (b.sold ?? -1) - (a.sold ?? -1), stock: (a, b) => a.stock - b.stock || b.n - a.n };
+
+function row(l) {
+  const q = view.q;
+  return `<tr data-n="${l.n}"${l.n === cameFrom ? ' class="is-back"' : ''}>
+    <td data-m="title"><span class="ui-two"><a class="to" href="#product-${l.sku}">${ui.mark(l.name, q)}</a><small>${ui.mark(l.category, q)}, SKU ${ui.mark(String(l.sku), q)}</small></span></td>
+    <td data-m="status"><span class="ui-row">${stateMark(l)}</span></td>
+    <td class="sup ui-truncate">${l.supplier ? ui.mark(l.supplier, q) : none('No supplier yet')}</td>
+    <td class="is-num" data-m="meta-end">${num(l.stock)}<span class="phone"> in stock</span></td>
+    <td class="is-num" data-m="end">${money(l.price)}</td></tr>`;
+}
+const waiting = () => Array.from({ length: 8 }, (_, i) => `<tr class="skel"><td data-m="title"><span class="ui-two" style="gap:8px"><span class="ui-skel" style="width:${[190, 220, 170, 205][i % 4]}px"></span><span class="ui-skel" style="width:${[96, 120, 84][i % 3]}px"></span></span></td><td><span class="ui-skel" style="width:84px"></span></td><td><span class="ui-skel" style="width:${[120, 96, 140][i % 3]}px"></span></td><td class="is-num"><span class="ui-skel" style="width:56px"></span></td><td class="is-num" data-m="end"><span class="ui-skel" style="width:72px"></span></td></tr>`).join('');
+
+function note(icon, title, body, actions) {
+  $('note').innerHTML = `${icon}<h3>${title}</h3><p>${body}</p><div class="ui-empty__actions">${actions}</div>`;
+}
+function draw() {
+  const inState = all.filter((l) => !view.state || l.state === view.state);
+  shown = inState.filter((l) => ui.matches(words(l), view.q)).sort(ORDER[view.order]);
+  const pages = Math.max(1, Math.ceil(shown.length / PER_PAGE));
+  view.page = Math.min(view.page, pages - 1);
+  const from = view.page * PER_PAGE, part = shown.slice(from, from + PER_PAGE);
+  const rows = mode === 'ready' && part.length > 0;
+  $('table').hidden = !(rows || mode === 'loading');
+  $('table').setAttribute('aria-busy', mode === 'loading');
+  $('note').hidden = rows || mode === 'loading';
+  $('foot').hidden = !rows;
+  $('tools').hidden = !all.length; $('add').hidden = !all.length;
+  $('rows').innerHTML = mode === 'loading' ? waiting() : part.map(row).join('');
+  if (rows) $('range').textContent = shown.length > PER_PAGE ? `${from + 1} to ${from + part.length} of ${products(shown.length)}` : products(shown.length);
+  $('prev').disabled = view.page === 0; $('next').disabled = view.page >= pages - 1;
+  $('prev').hidden = $('next').hidden = pages === 1;
+  if (mode === 'failed') note(ui.icon('alert'), 'The products did not load', 'The server did not answer. Nothing has changed or been lost.', '<button class="ui-btn" id="again">Try again</button>');
+  else if (!all.length) note(ui.art('box'), 'No products yet', 'Everything you sell is listed here, with its stock and price.', '<button class="ui-btn ui-btn--primary" data-ui-dialog="new">Add your first product</button>');
+  else if (!part.length) {
+    const others = view.state ? all.filter((l) => ui.matches(words(l), view.q)).length : 0;
+    note(ui.icon('search'), view.q ? `No product matches “${esc(view.q)}”` : `No product has the status ${STATES[view.state].text}`, others ? `${products(others)} with another status ${others === 1 ? 'does' : 'do'}.` : 'Try a product name, a SKU or a supplier.',
+      `${others ? '<button class="ui-btn" id="anystate">Look in every status</button>' : ''}<button class="ui-btn" id="clear">${view.q ? 'Clear the search' : 'Show every product'}</button>`);
+  }
+}
+
+/* Filters start again on the first page */
+$('q').addEventListener('input', () => { view.q = $('q').value.trim(); view.page = 0; draw(); });
+$('state').addEventListener('change', () => { view.state = $('state').value; view.page = 0; draw(); });
+$('order').addEventListener('change', () => { view.order = $('order').value; view.page = 0; draw(); });
+const turn = (by) => { view.page += by; draw(); scrollTo({ top: 0 }); $('rows').querySelector('a')?.focus({ preventScroll: true }); };
+$('prev').onclick = () => turn(-1); $('next').onclick = () => turn(1);
+$('note').addEventListener('click', (e) => {
+  const id = e.target.closest('button')?.id;
+  if (id === 'again') { mode = 'loading'; draw(); ui.say('Loading the products'); setTimeout(() => { mode = 'ready'; draw(); ui.say(`${products(shown.length)} loaded`); $('q').focus(); }, 1100); }
+  if (id === 'clear') { view.q = $('q').value = ''; if (!shown.length) view.state = $('state').value = ''; $('q').dispatchEvent(new Event('input', { bubbles: true })); $('q').focus(); }
+  if (id === 'anystate') { view.state = $('state').value = ''; draw(); $('q').focus(); }
+});
+
+/* The row answers as its link does, also to Ctrl, Cmd and the middle button. Marking text is not a press. */
+$('rows').addEventListener('click', (e) => {
+  const tr = e.target.closest('tr[data-n]');
+  if (!tr || e.target.closest('a, button, input') || String(getSelection())) return;
+  const a = tr.querySelector('.to');
+  if (e.metaKey || e.ctrlKey || e.shiftKey) open(a.href, '_blank'); else a.click();
+});
+$('rows').addEventListener('auxclick', (e) => { const tr = e.target.closest('tr[data-n]'); if (tr && e.button === 1 && !e.target.closest('a')) open(tr.querySelector('.to').href, '_blank'); });
+$('rows').addEventListener('keydown', (e) => {
+  const step = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!step || !e.target.matches('.to')) return;
+  const links = [...$('rows').querySelectorAll('.to')], to = links[links.indexOf(e.target) + step];
+  e.preventDefault(); to?.focus();
+});
+
+/* The product: a page of its own with an address, so Back and a new tab both work */
+const fact = (name, value) => `<div><dt>${name}</dt><dd>${value}</dd></div>`;
+function drawRecord(l) {
+  const at = shown.indexOf(l), before = shown[at - 1], after = shown[at + 1];
+  $('record').innerHTML = `<div class="where"><a class="ui-btn ui-btn--ghost" href="#" id="back" style="margin-left:-12px">${ui.icon('arrow-left')}Products</a>
+    ${at < 0 ? '' : `<span class="ui-row"><span class="ui-muted ui-num">${num(at + 1)} of ${num(shown.length)}</span>
+    <a class="ui-btn ui-btn--ghost ui-btn--icon"${before ? ` href="#product-${before.sku}" data-step` : ' aria-disabled="true"'} role="link" id="rec-prev" aria-label="Previous product in the list">${ui.icon('chevron-up')}</a>
+    <a class="ui-btn ui-btn--ghost ui-btn--icon"${after ? ` href="#product-${after.sku}" data-step` : ' aria-disabled="true"'} role="link" id="rec-next" aria-label="Next product in the list">${ui.icon('chevron-down')}</a></span>`}</div>
+  <div class="record">
+    <header class="title"><div class="ui-row ui-row--wrap" style="gap:4px 16px"><h1 class="ui-title" tabindex="-1">${esc(l.name)}</h1>${stateMark(l)}</div><p class="ui-muted">${esc(l.category)}, SKU ${l.sku}, added ${dayText(l.added)}</p></header>
+    <div class="ui-cols">
+      <section><h2 class="ui-heading">Price and sales</h2><dl class="ui-dl ui-dl--rows facts">${fact('Price', `<b>${money(l.price)}</b>`)}${fact('Cost', l.cost ? money(l.cost) : 'Not set yet')}${l.cost ? fact('Margin', `${num(l.margin, 1)}%`) : ''}${l.sold == null ? '' : fact('Sold, last 30 days', num(l.sold)) + fact('Sales, last 30 days', money(l.sales))}</dl></section>
+      <section><h2 class="ui-heading">Stock</h2><dl class="ui-dl ui-dl--rows facts">${l.sizes.map((x) => fact(x.name, `${num(x.stock)} in stock`)).join('')}${l.onOrder ? fact('On order', `${l.onOrder}, due ${dayText(l.due)}`) : ''}${fact('Supplier', l.supplier ? esc(l.supplier) : 'Not set yet')}</dl></section>
+    </div>
+  </div>`;
+}
+function route() {
+  const l = all.find((x) => `#product-${x.sku}` === location.hash), was = !$('record').hidden;
+  if (l) {
+    if (!was) scrollWas = scrollY;
+    cameFrom = l.n; if (!shown.length) draw();
+    drawRecord(l); $('list').hidden = true; $('record').hidden = false;
+    if (!was) { scrollTo(0, 0); $('record').querySelector('h1').focus({ preventScroll: true }); }
+  } else if (was) {
+    // Back where you were: same page, same height, and the row you opened (or stepped to) is marked and has the focus.
+    const at = shown.findIndex((x) => x.n === cameFrom); if (at >= 0) view.page = Math.floor(at / PER_PAGE);
+    $('record').hidden = true; $('list').hidden = false; draw(); scrollTo(0, scrollWas);
+    const a = $('rows').querySelector(`[data-n="${cameFrom}"] .to`); a?.focus({ preventScroll: true }); a?.scrollIntoView({ block: 'nearest' });
+  }
+}
+$('record').addEventListener('click', (e) => {
+  const a = e.target.closest('a'); if (!a) return;
+  if (!a.hasAttribute('href')) return e.preventDefault();
+  if (a.id === 'back') { e.preventDefault(); history.pushState(null, '', location.pathname + location.search); route(); }
+  // Stepping through products does not fill the browser's history: Back still means back to the list.
+  if ('step' in a.dataset) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); route(); $(a.id).focus(); ui.say(document.querySelector('#record h1').textContent); }
+});
+addEventListener('keydown', (e) => {
+  if ($('record').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+  const id = { j: 'rec-next', k: 'rec-prev', Escape: 'back' }[e.key]; if (id) { e.preventDefault(); $(id)?.click(); }
+});
+addEventListener('hashchange', route); addEventListener('popstate', route);
+
+$('new-form').addEventListener('submit', () => {
+  const n = Math.max(0, ...all.map((l) => l.n)) + 1, name = $('n-name').value.trim();
+  all = [{ n, sku: 1000 + n, name, category: 'No category', supplier: '', price: +$('n-price').value, state: 'draft', stock: 0, sizes: [{ name: 'One size', stock: 0 }], added: TODAY }, ...all];
+  $('new-form').reset(); Object.assign(view, { q: '', state: '', order: 'new', page: 0 }); for (const id of ['q', 'state']) $(id).value = ''; $('q').dispatchEvent(new Event('input', { bubbles: true })); $('order').value = 'new';
+  cameFrom = n; draw(); scrollTo(0, 0); ui.toast(`${name} added as a draft`);
+});
+draw(); route();
+</script>
+</body>
+</html>

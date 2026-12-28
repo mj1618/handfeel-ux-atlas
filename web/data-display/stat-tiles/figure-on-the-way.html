@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>December goals, Applegarth Cider Works</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .big small { margin-left: 1px; font-size: var(--fs-16); font-weight: var(--fw-regular); line-height: 1; letter-spacing: 0; color: var(--text-muted); }
+  .is-good { color: var(--good); } .is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+
+  /* this option */
+  .goals { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+  .goal { min-width: 0; padding: var(--sp-5) 0 var(--sp-6); border-bottom: 1px solid var(--line); } .goal:nth-child(odd) { padding-right: var(--sp-8); } .goal:nth-child(even) { padding-left: var(--sp-8); border-left: 1px solid var(--line); }
+  .top { display: flex; align-items: center; justify-content: space-between; min-height: 28px; } .top h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .top .ui-btn { margin-right: -10px; color: var(--text-muted); }
+  .goal .big { margin: 0; } .of { font-size: var(--fs-14); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); white-space: normal; margin-left: 1px; }
+  /* The track is the whole goal. The upright mark is where the plan says it should be now; a gap up to it is what is missing. */
+  .track { position: relative; height: 8px; margin: 14px 0 34px; border-radius: 4px; background: var(--surface-2); }
+  .track > i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--c1); } .track > .short { border-radius: 0; background: color-mix(in oklab, var(--warn) 45%, var(--surface)); } .track.is-done > i { background: var(--good); } .track.is-over > i { background: var(--bad); }
+  .track > .mark { position: absolute; top: -5px; width: 2px; height: 18px; margin-left: -1px; border-radius: 1px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); }
+  .track > .tag { position: absolute; top: 15px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .said { margin: 0; line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .said b { display: flex; align-items: center; gap: 6px; font-weight: var(--fw-strong); color: var(--text); } .said b .ui-icon { flex: none; } .said b.is-good { color: var(--good); } .said b.is-warn { color: var(--warn); } .said b.is-bad { color: var(--bad); }
+  .said .ui-btn { margin-top: var(--sp-3); }
+  .edit { width: min(340px, calc(100vw - 32px)); } .edit form { display: grid; gap: var(--sp-4); } .edit .acts { display: flex; gap: var(--sp-2); }
+  @media (max-width: 640px) { .goals { grid-template-columns: minmax(0, 1fr); } .goal:nth-child(n) { padding: var(--sp-3) 0 var(--sp-5); border-left: 0; } .goal .big { font-size: var(--fs-24); line-height: 32px; } .top { min-height: 44px; } .track { margin-top: 12px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1>December goals</h1><p id="span">Day 28 of 31, up to 2:40 pm today</p></div></header>
+  <div class="goals" id="goals"></div>
+</main>
+<div id="pops"></div>
+
+<script>
+  /* Applegarth Cider Works, 1 to 28 December 2026, up to 2:40 pm on the 28th. The same numbers in every option of this type. */
+  const DAYS = {
+    sales: [[822,1002,1121,1748,1983,1747,958,1194,1503,1603,2183,2878,2155,1295,1364,2124,2493,2641,3856,2871,1849,2170,1654,1523,166,1257,1342,814], [731,939,912,937,2039,1850,1632,921,1094,1130,1344,2257,2840,2185,1092,1629,1943,1974,2475,3238,2817,1322,1559,985,129,954,2025,952]],
+    orders: [[10,14,15,21,28,22,13,15,17,19,28,33,28,15,17,25,30,36,49,38,25,27,21,19,2,16,20,9], [13,14,14,17,26,28,22,14,16,17,23,30,37,31,16,23,26,31,43,50,45,23,22,16,2,15,27,14]],
+    litres: [[65,89,97,138,180,148,89,94,124,126,202,227,193,101,114,174,220,235,344,240,170,175,135,124,14,116,122,64], [69,80,75,90,168,153,132,75,92,101,124,191,234,196,101,146,160,172,224,279,238,120,132,88,12,87,164,77]],
+    returns: [[0,1,0,0,2,1,0,1,0,1,2,6,1,0,1,1,0,2,1,1,0,1,2,1,0,0,1,1], [1,0,0,1,0,1,1,0,1,0,1,1,2,0,0,1,1,0,1,2,1,0,1,0,0,1,1,0]],
+  };
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const sum = (a) => a.reduce((t, n) => t + n, 0);
+  const n0 = (n, d = 0) => n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const dayName = (i, long) => { const d = ui.date.fromIso(`2026-12-${String(i + 1).padStart(2, '0')}`), w = ui.date.DAYS[d.getDay()]; return long ? `${w} ${i + 1} December` : `${w.slice(0, 3)} ${i + 1} Dec`; };
+
+  /* kind reach: get there. kind under: stay below. likeLast: the share of last December's total that was in by this moment. */
+  let NOW = 27.61, today = 28; // days gone since 1 December, to the hour, so a morning is not called a bad day
+  let goals = [
+    { id: 'sales', name: 'Net sales', pre: '$', now: sum(DAYS.sales[0]), goal: 56000, by: 31, kind: 'reach', likeLast: .905, plan: 'even' },
+    { id: 'litres', name: 'Cider sold', unit: ' L', now: sum(DAYS.litres[0]), goal: 4300, by: 31, kind: 'reach', likeLast: .9, plan: 'even' },
+    { id: 'club', name: 'Cider club sign-ups', now: 61, goal: 60, by: 31, kind: 'reach', hit: 26, plan: 'even' },
+    { id: 'returns', name: 'Returns', now: sum(DAYS.returns[0]), goal: 30, by: 31, kind: 'under', plan: 'even' },
+  ];
+  const say = (g, n) => `${n < 0 ? '−' : ''}${g.pre ?? ''}${n0(Math.abs(n))}${g.unit ?? ''}`;
+  /* A plan is never exact to the dollar, so it is said in round numbers */
+  const about = (g, n) => { const m = n >= 1000 ? 100 : 1; return say(g, Math.round(n / m) * m); };
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+  function work(g) {
+    if (!g.goal) return null;
+    const ended = g.by < today, gone = Math.min(1, NOW / g.by), plan = g.goal * (g.plan === 'last' ? g.likeLast : gone);
+    const diff = g.now - plan, close = Math.abs(diff) <= g.goal * .02, rate = g.now / Math.min(NOW, g.by), end = g.plan === 'last' ? g.now / g.likeLast : rate * g.by, need = (g.goal - g.now) / (g.by - NOW), r = { plan, at: Math.min(1, plan / g.goal), full: Math.min(1, g.now / g.goal) };
+    const pace = `At this pace: ${about(g, end)} on ${g.by} December.`;
+    if (g.kind === 'under') {
+      if (g.now > g.goal) return { ...r, over: true, mark: false, tone: 'bad', icon: 'alert', word: `Over the limit by ${say(g, g.now - g.goal)}`, more: ended ? `It ended on ${g.by} December.` : pace };
+      if (ended) return { ...r, done: true, mark: false, tone: 'good', icon: 'check-circle', word: 'Stayed under', more: `${say(g, g.goal - g.now)} to spare on ${g.by} December.` };
+      if (diff > 0 && !close) return { ...r, mark: true, tone: 'warn', icon: 'alert', word: 'Going too fast', more: `${say(g, g.goal - g.now)} left until ${g.by} December. ${pace}` };
+      return { ...r, mark: true, tone: '', icon: 'check', word: 'Within the limit, just', more: `${say(g, g.goal - g.now)} left until ${g.by} December.` };
+    }
+    if (g.now >= g.goal) { const early = g.by - (g.hit ?? today - 1) - 1; return { ...r, done: true, mark: false, tone: 'good', icon: 'check-circle', word: `Reached on ${dayName(g.hit ?? today - 1, true)}`, more: early > 0 ? `${plural(early, 'day')} early${g.now > g.goal ? `, and ${say(g, g.now - g.goal)} over since` : ''}.` : 'On the last day.' }; }
+    if (ended) return { ...r, mark: false, tone: 'bad', icon: 'x-circle', word: `Missed by ${say(g, g.goal - g.now)}`, more: `It ended on ${dayName(g.by - 1, true)} at ${Math.round(r.full * 100)}%.` };
+    if (NOW < 3) return { ...r, mark: true, tone: '', icon: 'clock', word: 'Too early to say', more: 'The first verdict comes after three days.' };
+    if (close) return { ...r, mark: true, tone: '', icon: 'check', word: 'On plan', more: pace };
+    if (diff > 0) return { ...r, mark: true, tone: 'good', icon: 'trend-up', word: `Ahead by ${about(g, diff)}`, more: pace };
+    return { ...r, mark: true, short: true, tone: 'warn', icon: 'alert', word: `Behind by ${about(g, -diff)}`, more: `${about(g, need)} a day would still reach it. So far it is ${about(g, rate)} a day.` };
+  }
+
+  function draw() {
+    $('#goals').innerHTML = goals.map((g) => {
+      const w = work(g), pct = (n) => `${(n * 100).toFixed(1)}%`;
+      const head = `<div class="top"><h2>${g.name}</h2>${w ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-popover="edit-${g.id}" data-ui-align="end" id="change-${g.id}" aria-label="Change the goal for ${g.name.toLowerCase()}">Change goal</button>` : ''}</div>`;
+      if (!w) return `<section class="goal" aria-label="${g.name}">${head}<p class="big">${say(g, g.now)}</p><div class="said" style="margin-top:14px"><div>No goal yet. In November it was ${say(g, g.before)}.</div><button type="button" class="ui-btn" data-ui-popover="edit-${g.id}" id="change-${g.id}" aria-label="Set a goal for ${g.name.toLowerCase()}">Set a goal</button></div></section>`;
+      const tag = `${g.kind === 'under' ? 'No more than' : 'Should be'} ${about(g, w.plan)} by now`;
+      return `<section class="goal" aria-label="${g.name}">${head}
+        <p class="big">${say(g, g.now)}<span class="of"> ${g.kind === 'under' ? `at most ${say(g, g.goal)} by ${g.by} December` : `of ${say(g, g.goal)} by ${g.by} December`}</span></p>
+        <div class="track${w.done ? ' is-done' : w.over ? ' is-over' : ''}" role="img" aria-label="${Math.round(g.now / g.goal * 100)}% of the ${g.kind === 'under' ? 'limit' : 'goal'}${w.mark ? `. ${tag}` : ''}">
+          <i style="width:${pct(w.full)}"></i>${w.short ? `<i class="short" style="left:${pct(w.full)};width:${pct(w.at - w.full)}"></i>` : ''}
+          ${w.mark ? `<span class="mark" style="left:${pct(w.at)}"></span><span class="tag" style="${w.at > .5 ? `right:${pct(1 - w.at)}` : `left:${pct(w.at)}`}">${tag}</span>` : ''}</div>
+        <p class="said"${w.mark ? '' : ' style="margin-top:-16px"'}><b class="${w.tone ? `is-${w.tone}` : ''}">${ui.icon(w.icon, 'sm')}${w.word}</b>${w.more}</p></section>`;
+    }).join('');
+    $('#pops').innerHTML = goals.map((g) => `<div class="ui-popover edit" id="edit-${g.id}" popover aria-label="Goal for ${g.name.toLowerCase()}"><form data-g="${g.id}" novalidate>
+      <div class="ui-field"><label class="ui-label" for="n-${g.id}">${g.kind === 'under' ? 'Stay under' : 'Reach'}</label><div class="ui-control">${g.pre ? `<span class="ui-control__affix">${g.pre}</span>` : ''}<input class="ui-input" id="n-${g.id}" inputmode="numeric" autocomplete="off" value="${g.goal ? n0(g.goal) : ''}" autofocus>${g.unit ? `<span class="ui-control__affix">${g.unit.trim()}</span>` : ''}</div><p class="ui-error" id="e-${g.id}" hidden>Type a number above 0.</p></div>
+      <div class="ui-field"><label class="ui-label" for="d-${g.id}">By</label><span class="ui-select"><select id="d-${g.id}">${[...new Set([g.by ?? 31, 29, 30, 31])].sort().map((d) => `<option value="${d}"${d === (g.by ?? 31) ? ' selected' : ''}>${dayName(d - 1, true)}</option>`).join('')}</select></span></div>
+      ${g.likeLast ? `<fieldset class="ui-choices"><legend>Where it should be on the way</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="p-${g.id}" value="even"${g.plan === 'even' ? ' checked' : ''}><span>The same amount every day</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="p-${g.id}" value="last"${g.plan === 'last' ? ' checked' : ''}><span>Spread like last December</span></label></fieldset>` : ''}
+      <div class="acts"><button class="ui-btn ui-btn--primary">${g.goal ? 'Change goal' : 'Set goal'}</button><button type="button" class="ui-btn" data-ui-close>Cancel</button></div></form></div>`).join('');
+  }
+  $('#pops').addEventListener('submit', (e) => {
+    e.preventDefault(); const g = goals.find((x) => x.id === e.target.dataset.g), i = $(`#n-${g.id}`), n = Number(i.value.replace(/[^\d.]/g, '')), was = { ...g };
+    if (!n) { i.setAttribute('aria-invalid', true); i.setAttribute('aria-describedby', `e-${g.id}`); $(`#e-${g.id}`).hidden = false; return i.focus(); }
+    g.goal = n; g.by = Number($(`#d-${g.id}`).value); g.plan = $(`[name="p-${g.id}"]:checked`)?.value ?? 'even';
+    if (g.by !== 31) g.plan = 'even'; // last December is only known for the whole month
+    const back = () => { draw(); $(`#change-${g.id}`).focus(); };
+    $(`#edit-${g.id}`).hidePopover(); back();
+    ui.toast(`${g.name}: ${work(g).word.toLowerCase()} with the ${was.goal ? 'new' : 'first'} goal`, { action: 'Undo', onAction: () => { Object.keys(g).forEach((k) => delete g[k]); Object.assign(g, was); back(); } });
+  });
+
+  $('#pops').addEventListener('input', (e) => { if (Number(e.target.value.replace(/[^\d.]/g, ''))) { e.target.removeAttribute('aria-invalid'); $('.ui-error', e.target.closest('form')).hidden = true; } });
+
+  if (ui.state === 'first-days') { NOW = 1.61; today = 2; $('#span').textContent = 'Day 2 of 31, up to 2:40 pm today'; const two = (k) => sum(DAYS[k][0].slice(0, 2)); Object.assign(goals[0], { now: two('sales') }); Object.assign(goals[1], { now: two('litres') }); Object.assign(goals[2], { now: 4, hit: undefined }); goals[3].now = 1; goals[3].goal = 30; }
+  if (ui.state === 'ended') { goals[0].by = 24; goals[0].goal = 44000; goals[0].now = sum(DAYS.sales[0].slice(0, 24)); goals[0].hit = 23; goals[1].by = 24; goals[1].now = sum(DAYS.litres[0].slice(0, 24)); goals[1].goal = 4000; Object.assign(goals[2], { by: 24, now: 60, hit: 23 }); Object.assign(goals[3], { goal: 25 }); }
+  if (ui.state === 'no-goal') { Object.assign(goals[0], { goal: null, before: 35240 }); }
+  if (ui.state === 'first-days') { const f = work; work = (g) => { const r = f(g); return g.kind === 'under' ? { ...r, tone: '', icon: 'clock', word: 'Too early to say', more: 'The first verdict comes after three days.' } : r; }; }
+  draw();
+</script>
+</body>
+</html>

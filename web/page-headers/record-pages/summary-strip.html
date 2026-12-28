@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-03-12">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record page: highlights strip</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .rec { gap: var(--sp-5); padding-top: var(--sp-5); }
+  .rec p { margin: 0; text-wrap: pretty; }
+  .head { display: grid; gap: var(--sp-1); }
+  .head__row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-6); }
+  .head__id { flex: 1 1 420px; min-width: 0; display: grid; gap: 4px; }
+  .head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; }
+  .head__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--sp-4); color: var(--text-muted); }
+  .head__meta .ui-status { color: var(--text); font-weight: var(--fw-medium); }
+  .head__meta .ui-link, .ui-crumbs a, dd .ui-link { display: inline-block; padding: 2px 0; margin: -2px 0; }
+  .next { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-6); padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--bg); }
+  .next__text { flex: 1 1 320px; min-width: 0; }
+  .next h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .next h2:focus, .head h1:focus { outline: 0; }
+  .next p { color: var(--text-muted); max-width: 68ch; }
+  .next__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .shots { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .shot { width: 112px; padding: 0; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--bg); cursor: zoom-in; }
+  .shot svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+  .shot:hover { border-color: var(--text-muted); }
+  .lines { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .lines td { padding: 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .lines td:last-child { text-align: right; white-space: nowrap; padding-left: var(--sp-4); }
+  .lines tr:last-child td { border: 0; }
+  .lines .is-sum td { font-weight: var(--fw-strong); border-top: 1px solid var(--text); border-bottom: 0; }
+  @media (max-width: 860px) {
+    .rec { padding-top: var(--sp-4); }
+    .rec > .ui-crumbs, .head > .ui-crumbs { display: none; }
+    .head h1 { font-size: 22px; line-height: 28px; }
+    .next { padding: var(--sp-4); }
+  }
+  @media (max-width: 480px) { .next__do { width: 100%; } .next__do > .ui-btn { flex: 1; } }
+  .ev { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 2px 12px; padding-bottom: var(--sp-5); }
+  .ev:last-child { padding-bottom: 0; }
+  .ev > .ui-icon { width: 24px; padding: 0 4px; height: 20px; color: var(--text-muted); stroke-width: 1.75; }
+  .ev > time { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  .ev__h { padding-top: 2px; } .ev--small .ev__h { padding: 0; color: var(--text-muted); } .ev > time { padding-top: 2px; } .ev--small > time { padding: 0; }
+  .ev__h b { font-weight: var(--fw-strong); } .ev--small b { font-weight: var(--fw-medium); color: var(--text); }
+  .ev__b { grid-column: 2 / -1; max-width: 72ch; overflow-wrap: anywhere; }
+  .ev--in .ev__b { margin-top: 6px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .ev .shots { margin-top: 6px; }
+  .rec { gap: var(--sp-6); }
+  .strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .cell { position: relative; display: grid; align-content: start; gap: 2px; min-width: 0; padding: 12px 12px 14px 16px; border: 0; border-left: 1px solid var(--line); border-radius: 0; background: none; text-align: left; cursor: pointer; }
+  .cell:first-child { border-left: 0; }
+  .cell:is(:hover, [aria-expanded="true"]) { background: var(--wash-1); }
+  .cell:focus-visible { outline-offset: -2px; }
+  .cell__l { display: flex; align-items: center; gap: 4px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .cell__l .ui-icon { margin-left: auto; opacity: .7; } .cell:is(:hover, [aria-expanded="true"]) .cell__l .ui-icon { opacity: 1; }
+  .cell__v { font-size: 18px; line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.01em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .cell__s { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .cell--bad { background: color-mix(in oklab, var(--bad) 8%, var(--surface)); } .cell--bad:is(:hover, [aria-expanded="true"]) { background: color-mix(in oklab, var(--bad) 13%, var(--surface)); }
+  .cell--bad :is(.cell__l, .cell__v) { color: var(--bad); } .cell--bad .cell__s { color: var(--text); }
+  .cell--none .cell__v { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .ui-popover { width: min(340px, calc(100vw - 16px)); } .ui-popover > .ui-stack { gap: var(--sp-3); } .ui-popover h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; }
+  .ui-popover--cal { width: max-content; }
+  .low { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-8) var(--sp-12); } .low > section { min-width: 0; }
+  .low h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .low .ui-heading { margin-bottom: var(--sp-3); }
+  .low .ui-dl--rows > div:first-child { padding-top: 0; }
+  @media (max-width: 1100px) { .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cell:nth-child(3n + 1) { border-left: 0; } .cell:nth-child(n + 4) { border-top: 1px solid var(--line); } }
+  @media (max-width: 860px) { .low { grid-template-columns: minmax(0, 1fr); } .more { display: none; } .head__do { width: 100%; } .head__do > .ui-btn:not(.more) { flex: 1; } }
+  @media (max-width: 600px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cell { padding: 10px 10px 12px 12px; border-left: 1px solid var(--line) !important; } .cell:nth-child(odd) { border-left: 0 !important; } .cell:nth-child(n + 3) { border-top: 1px solid var(--line); } .cell__v { font-size: var(--fs-16); line-height: 22px; } }
+  .head__do { display: flex; gap: var(--sp-2); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span>Fieldhouse IT</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#" aria-current="page">Jobs</a><a class="ui-tab" href="#">Customers</a><a class="ui-tab" href="#">Stock</a><a class="ui-tab" href="#">Invoices</a><a class="ui-tab" href="#">Reports</a></nav>
+  <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Search"><i data-ui-icon="search"></i></button><span class="ui-avatar ui-avatar--sm ui-avatar--1" title="Dev Raman">DR</span></div>
+</header>
+<div class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#" aria-label="Back to jobs"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Repair 2207</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="m-more" data-ui-align="end" aria-label="More for this job"><i data-ui-icon="more"></i></button></div>
+<main class="ui-page ui-page--wide rec">
+  <header class="head" id="head"></header>
+  <div id="gone" hidden></div>
+  <section class="strip" id="strip" aria-label="Six facts about this job"></section>
+  <div class="low"><section aria-labelledby="last-t"><div class="ui-heading"><h2 id="last-t">Latest activity</h2></div><div id="last"></div><button class="ui-btn ui-btn--ghost ui-btn--sm" id="all" aria-expanded="false" style="margin:12px 0 0 26px"></button></section><section aria-labelledby="rest-t"><div class="ui-heading"><h2 id="rest-t">Other details</h2></div><dl class="ui-dl ui-dl--rows" id="rest"></dl></section></div>
+  <div id="pops"></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the job: the same record in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const at = (iso) => ui.date.fromIso(iso);
+  const day = (iso) => { const d = at(iso); return `${WEEK[d.getDay()]} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`; };
+  const away = (iso) => { const n = Math.round((at(iso) - ui.date.today()) / 864e5); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n === -1 ? 'yesterday' : n > 0 ? `in ${n} days` : `${-n} days ago`; };
+  const PEOPLE = { dev: ['Dev Raman', 'DR', 1], mirela: ['Mirela Kos', 'MK', 5], ottilie: ['Ottilie Brandt', 'OB', 6], tomas: ['Tomas Arvedson', 'TA', 4] };
+  const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+  const who = (p) => PEOPLE[p][0], first = (p) => who(p).split(' ')[0];
+
+  let job = {
+    no: 2207, item: 'Office laptop, 14-inch', customer: 'Hartwell Property Group', contact: 'tomas', phone: '0491 570 006', email: 'tomas@hartwell.example',
+    fault: 'Shuts down after half an hour of use.', serial: 'HB14-03318', warranty: 'Ended 14 August 2025', condition: 'Scratch on the lid. F7 key is missing.',
+    wanted: '2026-03-20', arrived: '2026-03-06', carer: 'mirela', shelf: 'Bay 3, shelf B', step: 'asked', card: false, archived: false, paid: 85,
+    lines: [['Memory module', 2, 236], ['Fan cable', 1, 14], ['Repair, 2 hours', 1, 190], ['Clean and test', 1, 46]],
+    story: [
+      { d: '2026-03-11', t: '2:05 pm', by: 'dev', kind: 'call', text: 'Called Tomas. No answer, so I left a voicemail.' },
+      { d: '2026-03-11', t: '8:50 am', by: 'dev', kind: 'change', text: 'changed Due back from Fri 27 March to Fri 20 March' },
+      { d: '2026-03-10', t: '4:31 pm', by: 'tomas', kind: 'in', text: 'Thanks. That is more than I can sign off alone, so I will ask our manager on Thursday. It is for a new colleague, so we do need it back on the 20th.' },
+      { d: '2026-03-10', t: '10:12 am', by: 'ottilie', kind: 'out', text: 'Sent the price to Tomas: $486.00 with GST.' },
+      { d: '2026-03-09', t: '3:40 pm', by: 'mirela', kind: 'files', text: 'added 2 photos', shots: ['card', 'desk'] },
+      { d: '2026-03-09', t: '11:05 am', by: 'mirela', kind: 'note', text: 'Ran it for forty minutes. It shuts down as soon as it gets warm. Both memory modules fail the test when hot. Everything else is fine.' },
+      { d: '2026-03-06', t: '9:24 am', by: 'ottilie', kind: 'money', text: 'took $85.00 by card for the first check' },
+      { d: '2026-03-06', t: '9:20 am', by: 'dev', kind: 'note', text: 'Came in with its charger. No bag.' }]
+  };
+  const price = () => job.lines.reduce((s, l) => s + l[2], 0), owed = () => price() - job.paid;
+
+  const yes = () => ['agreed', 'ordered'].includes(job.step), num = (n) => `<span class="ui-num">${money(n)}</span>`;
+  const priceText = () => !job.lines.length ? '<span class="ui-muted">Not set yet</span>' : `${num(price())}<span class="ui-muted">${yes() ? 'agreed' : job.step === 'refused' ? 'turned down' : 'not agreed yet'}</span>`;
+  const owedText = () => !job.lines.length || job.step === 'refused' ? num(0) : `${num(owed())}${yes() ? '' : '<span class="ui-muted">if they say yes</span>'}`;
+
+  /* where it stands, and the one thing to do next */
+  const STEPS = {
+    asked: { mark: 'ui-status--part ui-status--warn', word: 'Waiting for approval', title: () => `Get approval for ${money(price())}`, why: () => 'Tomas is asking his manager today. The new module takes 6 days, so a yes by Friday keeps the 20th.', act: ['Record their answer', 'answer'], also: ['Call Tomas', 'call'] },
+    later: { mark: 'ui-status--part ui-status--warn', word: 'Waiting for approval', title: () => 'Ask again on Mon 16 March', why: () => 'Tomas wants to speak to his manager first. We will put it at the top of your list that morning.', act: ['Record their answer', 'answer'], also: ['Call Tomas', 'call'] },
+    agreed: { mark: 'ui-status--part ui-status--info', word: 'Repairing', title: () => 'Order one memory module', why: () => 'The job needs two and one is on the shelf. Ordered today, it arrives Wed 18 March.', act: ['Order the module', 'order'] },
+    ordered: { mark: 'ui-status--part ui-status--info', word: 'Repairing', title: () => 'Nothing to do until the module arrives', why: () => 'Expected Wed 18 March. Mirela has 2 hours set aside on Thursday.' },
+    refused: { mark: 'ui-status--stopped', word: 'Going back unrepaired', title: () => job.told ? 'Wait until they pick it up' : 'Tell them it can be picked up', why: () => 'They said no to the price. The check is already paid, so there is nothing left to pay.', get act() { return job.told ? null : ['Tell Tomas', 'write']; } }
+  };
+  const step = () => STEPS[job.step];
+  const mark = () => job.archived ? '<span class="ui-status ui-status--stopped">Archived</span>' : `<span class="ui-status ${step().mark}">${step().word}</span>`;
+  const next = () => { const s = step(); return job.archived ? '' : `<section class="next" id="next" aria-label="Next step"><div class="next__text"><h2 tabindex="-1">${s.title()}</h2><p>${s.why()}</p></div>${s.act ? `<div class="next__do">${s.also ? `<button class="ui-btn" data-do="${s.also[1]}">${s.also[0]}</button>` : ''}<button class="ui-btn ui-btn--primary" data-do="${s.act[1]}">${s.act[0]}</button></div>` : ''}</section>`; };
+  const gone = () => job.archived ? `<div class="ui-alert">${icon('archive')}<div class="ui-alert__body"><p class="ui-alert__title">This job is archived</p><p>You can read everything. To change something, bring it back first.</p></div><button class="ui-btn ui-btn--sm" data-do="restore">Bring back</button></div>` : '';
+
+  /* change something, say so, and offer the way back */
+  let noted = null; /* one Undo at a time: taking back an older change would take the newer ones with it */
+  function change(fn, said, focus = '#next h2', undo = true) {
+    const before = structuredClone(job); fn(job); render(); if (focus) setTimeout(() => $(focus)?.focus({ preventScroll: true }), 60);
+    noted?.remove(); noted = said ? toast(said, undo ? { action: 'Undo', onAction() { job = before; render(); ui.say('Undone'); } } : {}) : null;
+  }
+  const tell = (kind, text, by = 'dev', more = {}) => job.story.unshift({ d: ui.date.iso(ui.date.today()), t: 'just now', by, kind, text, ...more });
+
+  /* drawn, not photographed: no outside files in a demo */
+  const DRAW = {
+    desk: ['The laptop, open', '<rect width="160" height="120" fill="var(--p0)"/><rect x="32" y="14" width="96" height="52" rx="4" fill="var(--p3)"/><rect x="37" y="19" width="86" height="42" rx="1" fill="var(--p1)"/><path d="M32 67h96l10 39H22z" fill="var(--p2)"/><g fill="var(--p3)">' + Array.from({ length: 40 }, (_, i) => `<rect x="${41 + (i % 10) * 8}" y="${72 + Math.floor(i / 10) * 5.5}" width="6" height="3.5" rx=".8"/>`).join('') + '</g><rect x="66" y="96" width="28" height="8" rx="1.500" fill="var(--p1)"/>'],
+    card: ['The faulty memory module', '<rect width="160" height="120" fill="var(--p0)"/><path d="M30 24h100v62H30z" fill="var(--p4)"/><g fill="var(--p3)"><rect x="42" y="36" width="24" height="14" rx="1"/><rect x="76" y="36" width="14" height="14" rx="1"/><rect x="100" y="34" width="18" height="24" rx="1"/><rect x="42" y="60" width="38" height="8" rx="1"/></g><g fill="var(--p5)">' + Array.from({ length: 12 }, (_, i) => `<rect x="${36 + i * 7.5}" y="86" width="4.500" height="12"/>`).join('') + '</g><circle cx="98" cy="90" r="14" fill="none" stroke="var(--p6)" stroke-width="2.500"/>'],
+    plate: ['Serial number label', '<rect width="160" height="120" fill="var(--p2)"/><rect x="28" y="32" width="104" height="56" rx="3" fill="var(--p0)"/><g fill="var(--p3)"><circle cx="35" cy="39" r="2"/><circle cx="125" cy="39" r="2"/><circle cx="35" cy="81" r="2"/><circle cx="125" cy="81" r="2"/><rect x="46" y="44" width="42" height="5"/><rect x="46" y="55" width="66" height="3" opacity=".5"/><rect x="46" y="66" width="68" height="11" opacity=".85"/></g>'],
+    side: ['Scratch on the lid', '<rect width="160" height="120" fill="var(--p0)"/><path d="M22 22h116v80H22z" fill="var(--p2)"/><rect x="22" y="96" width="116" height="6" fill="var(--p1)"/><path d="m62 48 34 22m-26-14 14 14" stroke="var(--p0)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="79" cy="60" r="25" fill="none" stroke="var(--p6)" stroke-width="2.500"/>']
+  };
+  const paint = '--p0:color-mix(in oklab,var(--text) 7%,var(--surface));--p1:color-mix(in oklab,var(--text) 34%,var(--surface));--p2:color-mix(in oklab,var(--text) 20%,var(--surface));--p3:color-mix(in oklab,var(--text) 72%,var(--surface));--p4:color-mix(in oklab,var(--c6) 55%,var(--surface));--p5:color-mix(in oklab,var(--c4) 70%,var(--surface));--p6:var(--c2)';
+  const drawing = (k) => `<svg viewBox="0 0 160 120" style="${paint}" aria-hidden="true">${DRAW[k][1]}</svg>`;
+  const shot = (k) => `<button class="shot" data-shot="${k}" aria-label="Open photo: ${DRAW[k][0]}">${drawing(k)}</button>`;
+  const lines = () => `<table class="lines"><tbody>${job.lines.map(([n, q, a]) => `<tr><td>${n}${q > 1 ? `, ${q}` : ''}</td><td>${money(a)}</td></tr>`).join('')}<tr class="is-sum"><td>Total with GST</td><td>${money(price())}</td></tr></tbody></table>`;
+
+  document.body.insertAdjacentHTML('beforeend', `
+  <div class="ui-menu ui-menu--sheet" id="m-more" popover aria-label="More for this job"><button class="ui-menu__item" data-do="print">${icon('printer')}<span>Print the job card</span></button><button class="ui-menu__item" data-do="copy">${icon('link')}<span>Copy a link to this job</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="archive">${icon('archive')}<span>Archive this job</span></button></div>
+  <dialog class="ui-dialog ui-dialog--sheet" id="d-answer" aria-labelledby="d-answer-t"><button class="ui-sheet__grip" data-ui-close></button><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-answer-t">What did Hartwell say?</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div>
+    <div class="ui-dialog__body"><p>We asked for ${money(price())} on Tue 10 March.</p>
+      <fieldset class="ui-choices ui-choices--list"><legend class="ui-sr">Their answer</legend>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="agreed" checked><span class="ui-choice__text"><span>Yes, go ahead</span><span class="ui-help">The repair can start.</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="refused"><span class="ui-choice__text"><span>No, send it back unrepaired</span><span class="ui-help">They pay nothing more.</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="later"><span class="ui-choice__text"><span>Not yet</span><span class="ui-help">We remind you on Mon 16 March.</span></span></label></fieldset>
+      <div class="ui-field"><label class="ui-label" for="a-who">Who said it</label><input class="ui-input" id="a-who" value="Tomas Arvedson"></div></div>
+    <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="save" id="a-save">Save their yes</button></div></form></dialog>
+  <dialog class="ui-dialog ui-dialog--lg" id="d-shot" aria-labelledby="d-shot-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-shot-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body"><div id="d-shot-p"></div></div></dialog>`);
+  const ANSWERS = { agreed: ['Save their yes', 'said yes to $486.00', 'They said yes. The repair can start.'], refused: ['Save their no', 'said no to $486.00', 'They said no. The laptop goes back as it is.'], later: ['Save and remind me', 'has not decided yet', 'We will remind you on Mon 16 March.'] };
+  $('#d-answer').addEventListener('change', (e) => { if (e.target.name === 'a') $('#a-save').textContent = ANSWERS[e.target.value][0]; });
+  $('#d-answer form').addEventListener('submit', (e) => { const a = $('input[name=a]:checked').value, by = $('#a-who').value.trim() || who(job.contact); change((j) => { j.step = a === 'agreed' && j.card ? 'ordered' : a; tell('call', `${by} ${ANSWERS[a][1]}.`); }, ANSWERS[a][2]); });
+  const ACTS = {
+    answer: (b) => ui.open('d-answer', b), print: () => window.print(),
+    call: () => toast(`${who(job.contact)}, ${job.phone}`, { kind: 'info', action: 'Copy number', onAction: () => navigator.clipboard?.writeText(job.phone).catch(() => {}) }),
+    write: () => change((j) => { j.told = true; tell('out', 'Told Tomas the laptop can be picked up.'); }, 'Message sent to Tomas', '#next h2', false),
+    order: () => change((j) => { j.card = true; if (j.step === 'agreed') j.step = 'ordered'; tell('note', 'Ordered one memory module. Expected Wed 18 March.'); }, 'Memory module ordered, expected Wed 18 March'),
+    archive: () => change((j) => { j.archived = true; }, 'Job archived', 'h1'), restore: () => change((j) => { j.archived = false; }, 'Job is back', 'h1'),
+    copy: () => { navigator.clipboard?.writeText(location.href).catch(() => {}); toast('Link copied'); }
+  };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'), s = e.target.closest('[data-shot]'); if (e.target.closest('a[href="#"]')) e.preventDefault();
+    if (b && ACTS[b.dataset.do]) ACTS[b.dataset.do](b);
+    if (s) { $('#d-shot-t').textContent = DRAW[s.dataset.shot][0]; $('#d-shot-p').innerHTML = drawing(s.dataset.shot); ui.open('d-shot', s); }
+  });
+  const ICONS = { change: 'edit', money: 'cash', files: 'image', call: 'phone', out: 'send' };
+  const HEADS = { in: 'wrote by email', reply: 'wrote to Tomas by email', callnote: 'logged a call' };
+  function entry(e, when = e.t) {
+    const small = e.kind in ICONS, text = h(e.text), low = e.kind === 'out' || (e.kind === 'call' && !/^[A-Z][\w-]+ [A-Z][\w-]+ (said|has) /.test(e.text));
+    const head = small ? (low ? `<b>${who(e.by)}</b> ${text[0].toLowerCase()}${text.slice(1)}` : e.kind === 'call' ? text : `<b>${who(e.by)}</b> ${text}`) : `<b>${who(e.by)}</b>${HEADS[e.kind] ? ` <span class="ui-muted">${HEADS[e.kind]}</span>` : ''}`;
+    return `<article class="ev ev--${e.kind}${small ? ' ev--small' : ''}${e.t === 'just now' && e === job.story[0] ? ' is-new' : ''}">${small ? icon(ICONS[e.kind]) : face(e.by)}<div class="ev__h">${head}</div><time>${when}</time>${small ? '' : `<div class="ev__b">${text}</div>`}${e.shots ? `<div class="ev__b shots">${e.shots.map(shot).join('')}</div>` : ''}</article>`;
+  }
+
+  /* ---- this option ---- */
+  let all = false, late = ui.state === 'warning', told = false, money_ = 'ok', since = 'Since Mon 9 March';
+  const SHELVES = ['Bay 1, bench', 'Bay 2, shelf A', 'Bay 3, shelf A', 'Bay 3, shelf B', 'Test room', 'Van'], TEAM = ['mirela', 'dev', 'ottilie'];
+  const pick = (id, list, now) => `<span class="ui-select"><select id="${id}">${list.map(([v, n]) => `<option value="${v}"${v === now ? ' selected' : ''}>${n}</option>`).join('')}</select></span>`;
+  const act = () => { const s = step(); return s.act && !job.archived ? `<div class="ui-row"><button class="ui-btn ui-btn--primary" data-do="${s.act[1]}">${s.act[0]}</button></div>` : ''; };
+  /* label, value, line under it, what a press opens */
+  const FACTS = () => ({
+    warn: ['Will be late', 'Mon 23 March', told ? 'Tomas was told today' : '3 days after they need it', `<h2>Ready Mon 23 March, wanted Fri 20 March</h2><p class="ui-muted">The maker has moved the memory module from the 18th to the 20th. The repair takes one working day after that. A new colleague starts on the 23rd.</p>${told ? '<p>Told Tomas today.</p>' : '<div class="ui-row"><button class="ui-btn ui-btn--primary" data-tell>Tell Tomas</button><button class="ui-btn" data-lend>Lend them a laptop</button></div>'}`, 'bad'],
+    now: ['Status', step().word, { asked: 'Price sent 2 days ago', later: 'Ask again Mon 16 March', agreed: 'One part to order', ordered: late ? 'Waiting for the module' : 'Part due Wed 18 March', refused: 'Nothing left to pay' }[job.step], `<h2>${step().title()}</h2><p class="ui-muted">${late ? 'Now expected Fri 20 March. Mirela can start on Monday 23 March.' : step().why()}</p>${act()}`],
+    wanted: ['Due back', job.wanted ? day(job.wanted) : 'No date yet', job.wanted ? `${away(job.wanted)[0].toUpperCase()}${away(job.wanted).slice(1)}` : 'Ask Tomas', job.archived ? '<h2>They open on Sat 21 March</h2>' : `<div class="ui-cal" data-ui-calendar data-value="${job.wanted ?? ''}" data-min="2026-03-12" id="cal"></div>`, job.wanted ? '' : 'none'],
+    price: money_ === 'ok' ? ['Price', money(price()), yes() ? 'Agreed' : job.step === 'refused' ? 'Turned down' : 'Not agreed yet', `<h2>How it adds up</h2>${lines()}`] : ['Price', money_ === 'wait' ? 'Loading' : 'Not loaded', money_ === 'wait' ? 'One moment' : 'Press to try again', null, 'none'],
+    owed: money_ === 'ok' ? ['Balance due', money(job.step === 'refused' ? 0 : owed()), `${money(job.paid)} paid`, `<h2>One payment so far</h2><p>${money(job.paid)} by card on Fri 6 March, for the first check. It comes off the price.</p>${yes() ? '' : `<p class="ui-muted">${job.step === 'refused' ? 'They said no, so nothing more is due.' : `${money(owed())} is due only if they say yes.`}</p>`}`] : ['Balance due', money_ === 'wait' ? 'Loading' : 'Not loaded', money_ === 'wait' ? 'One moment' : 'Press to try again', null, 'none'],
+    shelf: ['Location', job.shelf || 'Not noted', job.shelf ? since : 'Look for it', job.archived ? '<h2>Moved here by Mirela</h2>' : `<div class="ui-field"><label class="ui-label" for="s-shelf">Move it to</label>${pick('s-shelf', [...(job.shelf ? [] : [['', 'Choose a place']]), ...SHELVES.map((s) => [s, s])], job.shelf)}</div><p class="ui-help">Last moved by Mirela on Mon 9 March.</p>`, job.shelf ? '' : 'none'],
+    carer: ['Assigned to', job.carer ? who(job.carer) : 'Nobody yet', job.carer ? 'In until 4 pm' : 'Give it to someone', job.archived ? `<h2>${who(job.carer)}</h2>` : `<div class="ui-field"><label class="ui-label" for="s-carer">Give it to</label>${pick('s-carer', [...(job.carer ? [] : [['', 'Choose a person']]), ...TEAM.map((p) => [p, who(p)])], job.carer)}</div>`, job.carer ? '' : 'none']
+  });
+  const ORDER = () => late ? ['warn', 'now', 'wanted', 'price', 'owed', 'shelf'] : ['now', 'wanted', 'price', 'owed', 'shelf', 'carer'];
+  function render() {
+    const F = FACTS(), s = step();
+    $('#head').innerHTML = `<ol class="ui-crumbs"><li><a href="#">Jobs</a></li><li aria-current="page">Repair ${job.no}</li></ol><div class="head__row"><div class="head__id"><h1 tabindex="-1">${h(job.item)}</h1><div class="head__meta">${job.archived ? mark() : ''}<span>For <a class="ui-link" href="#">${h(job.customer)}</a></span><span><a class="ui-link" href="tel:0491570006">${job.phone}</a></span></div></div><div class="head__do">${late && !told ? '<button class="ui-btn ui-btn--primary" data-tell>Tell Tomas</button>' : ''}${job.archived || !s.act ? '' : `${s.also ? `<button class="ui-btn" data-do="${s.also[1]}">${s.also[0]}</button>` : ''}<button class="ui-btn ui-btn--primary" id="main" data-do="${s.act[1]}">${s.act[0]}</button>`}<button class="ui-btn ui-btn--icon more" data-ui-menu="m-more" data-ui-align="end" aria-label="More for this job">${icon('more')}</button></div></div>`;
+    $('#gone').hidden = !job.archived; $('#gone').innerHTML = gone();
+    $('#strip').innerHTML = ORDER().map((k) => { const [l, v, sub, pop, tone] = F[k]; return `<button class="cell${tone ? ` cell--${tone}` : ''}" id="c-${k}" ${pop ? `data-ui-popover="pop-${k}"` : `data-retry${money_ === 'wait' ? ' aria-busy="true"' : ''}`}><span class="cell__l">${tone === 'bad' ? icon('alert', 'sm').replace('class="', 'style="margin:0" class="') : ''}${l}${icon(pop ? 'chevron-down' : 'refresh', 'sm')}</span><span class="cell__v">${h(v)}</span><span class="cell__s">${sub}</span></button>`; }).join('');
+    $('#pops').innerHTML = ORDER().filter((k) => F[k][3]).map((k) => `<div class="ui-popover${k === 'wanted' && !job.archived ? ' ui-popover--cal' : ''}" popover id="pop-${k}" aria-label="${F[k][0]}"><div class="ui-stack">${F[k][3]}</div></div>`).join('');
+    $('#last').innerHTML = job.story.slice(0, all ? 99 : 3).map((e) => entry(e, e.t === 'just now' ? e.t : day(e.d).slice(4))).join(''); $('#all').textContent = all ? 'Show the last three' : `All ${job.story.length}, back to 6 March`; $('#all').hidden = job.story.length <= 3; $('#all').setAttribute('aria-expanded', all);
+    $('#rest').innerHTML = [['Fault', h(job.fault)], ...(late ? [['Assigned to', who(job.carer)]] : []), ['Contact', `${who(job.contact)}<br><a class="ui-link" href="mailto:${h(job.email)}">${h(job.email)}</a>`], ['Serial number', job.serial], ['Warranty', job.warranty], ['Condition', h(job.condition)], ['Came in', `${day(job.arrived)}, taken in by Dev`]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  }
+  const put = (k, v, name, say) => { ui.close(`pop-${k}`); change((j) => { tell('change', `changed ${name} from ${say(j[k]) || 'nothing'} to ${say(v)}`); j[k] = v; if (k === 'shelf') since = 'Moved just now'; }, `${name}: ${say(v)}`, `#c-${k}`); };
+  $('#pops').addEventListener('change', (e) => { if (e.target.id === 's-shelf' && e.target.value) put('shelf', e.target.value, 'Location', (v) => v); if (e.target.id === 's-carer' && e.target.value) put('carer', e.target.value, 'Assigned to', (v) => v && who(v)); });
+  $('#pops').addEventListener('ui:change', (e) => { if (e.target.id === 'cal' && e.detail.value && e.detail.value !== job.wanted) put('wanted', e.detail.value, 'Due back', (v) => v && day(v)); });
+  $('#pops').addEventListener('click', (e) => { if (e.target.closest('[data-do]')) ui.close(e.target.closest('.ui-popover').id);
+    if (e.target.closest('[data-lend]')) { ui.close('pop-warn'); change(() => tell('note', 'Loan laptop 16 set aside for Hartwell, Fri 20 to Mon 23 March.'), 'Loan laptop 16 is set aside for the 20th', '#c-warn'); } });
+  $('#strip').addEventListener('click', (e) => { if (!e.target.closest('[data-retry]') || money_ === 'wait') return; const id = e.target.closest('.cell').id; money_ = 'wait'; render(); $(`#${id}`).focus(); setTimeout(() => { money_ = 'ok'; render(); $(`#${id}`)?.focus(); ui.say(`Price ${money(price())}, still to pay ${money(owed())}`); }, 900); });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-tell]')) { ui.close('pop-warn'); change(() => { told = true; tell('reply', 'The module is late, so your laptop will be ready on Mon 23 March, not the 20th. We can lend you one until then.'); }, 'Sent to Tomas', '#c-warn', false); }
+  });
+  $('#all').addEventListener('click', () => { all = !all; render(); });
+  ({ warning() { job.step = 'ordered'; job.card = true; job.story.unshift({ d: '2026-03-12', t: '8:15 am', by: 'ottilie', kind: 'change', text: 'heard from the maker: the module ships two days late' }, { d: '2026-03-11', t: '4:20 pm', by: 'dev', kind: 'call', text: 'Called Tomas. He said yes to $486.00.' }); },
+    wrapped() { job.item = 'Office laptop, 14-inch, with docking station, second charger and privacy screen for the front desk of the head office'; job.customer = 'Hartwell Property Group, Residential Lettings and Block Management for the Northern and Eastern Regions'; job.shelf = 'Outside store behind the test room, rack 12, lower shelf'; since = 'Kept with its boxes'; job.lines = [['Memory modules for the whole office', 24, 11842], ['Repair, 9 days', 1, 6840], ['Clean and test', 1, 1068.5]]; PEOPLE.mirela[0] = 'Mirela Kos-Vandermolen'; },
+    missing() { job.wanted = null; job.shelf = ''; job.carer = null; }, 'not-loaded'() { money_ = 'fail'; }, archived() { job.archived = true; job.step = 'refused'; } })[ui.state]?.();
+  render();
+}
+</script>
+</body>
+</html>

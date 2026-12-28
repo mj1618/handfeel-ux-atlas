@@ -477,7 +477,7 @@ Not separate options. Vary these yourself.
 - analytics-screen (not in the index yet)
 - toolbars (not in the index yet)
 - Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
-- data-tables (not in the index yet)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
 - kanban (not in the index yet)
 - Pricing and plan pickers (`plan-pickers`): Let someone compare plans, see the full price and choose or change one. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md)
 

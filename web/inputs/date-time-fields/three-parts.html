@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const r = read(); for (const [k, i] of Object.entries(box)) { if (r.bad?.includes(k)) i.setAttribute('aria-invalid', true); else i.removeAttribute('aria-invalid'); }
     below.innerHTML = r.date ? `<p class="back"><b>${full(r.date)}</b>, ${age(r.date)} years old</p>`
       : `<p class="back is-bad">${icon('alert', 'sm')}<span>${r.say}</span></p>${r.turned ? `<button type="button" class="ui-btn ui-btn--sm" id="turn">Use ${full(r.turned)}</button>` : ''}`;
-    if (r.turned) $('#turn').onclick = () => { fill(r.turned.getDate(), r.turned.getMonth() + 1, r.turned.getFullYear()); box.y.focus(); };
+    if (r.turned) $('#turn').onclick = () => { fill(r.turned.getDate(), r.turned.getMonth() + 1, r.turned.getFullYear()); box.y.focus(); box.y.select(); };
     return r;
   }
   function fill(d, m, y) { box.d.value = d; box.m.value = m; box.y.value = y; judge(); }
@@ -102,6 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const t = e.clipboardData.getData('text').trim(), a = /^(\d{1,2})[\s/.-]+(\w+)[\s/.-]+(\d{4}|\d{2})$/.exec(t), b = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t);
     if (a || b) { e.preventDefault(); if (a) fill(a[1], a[2], a[3]); else fill(+b[3], +b[2], b[1]); box.y.focus(); }
   });
+  below.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) e.preventDefault(); }); // leaving the box must not redraw the button under the press
   set.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) judge(); });
 
   const S = new URLSearchParams(location.search).get('state') ?? 'filled';

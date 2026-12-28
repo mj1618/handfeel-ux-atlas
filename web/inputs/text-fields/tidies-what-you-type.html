@@ -129,7 +129,7 @@ function tidy(id, hint, read) {
   /* On leaving the box, or straight after pasting into an empty one */
   function leave(quiet) {
     const raw = el.value.trim(); if (!raw) { el.value = ''; line.replaceChildren(); if (!el.hasAttribute('aria-invalid')) say(); return false; }
-    if (raw === kept || (asTyped && raw === asTyped.text)) { line.style.visibility = ''; return true; }
+    const same = asTyped && raw === asTyped.text; if (raw === kept || (same && line.firstChild)) { line.style.visibility = ''; return true; }
     const r = read(raw); line.style.visibility = '';
     if (r.error) { line.replaceChildren(); const was = msg.textContent; say(r.error); if (!quiet && was !== r.error) hf.announce(r.error); return false; }
     const before = asTyped && r.text === asTyped.text ? asTyped.raw : raw; // coming back and leaving again keeps the first text
@@ -141,7 +141,7 @@ function tidy(id, hint, read) {
     $('.ui-btn', line)?.addEventListener('click', () => {
       kept = el.value = before; asTyped = null; line.className = 'read'; line.innerHTML = '<p><s>Kept exactly as you typed it</s></p>'; hf.announce('Put back. We keep it exactly as you typed it.'); el.focus();
     });
-    if (!quiet) hf.announce(`${r.text}. ${r.as ?? ''}`);
+    if (!quiet && !same) hf.announce(`${r.text}. ${r.as ?? ''}`);
     return true;
   }
   el.onblur = () => landed(() => { if (document.activeElement !== el) leave(); });

@@ -125,7 +125,7 @@ The bar moves to the bottom edge in two lines: count and Clear, then two actions
 
 - Bulk action with exceptions (`bulk-actions/some-cannot`): Before it runs, it shows which records will go, which will not, and why. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/some-cannot.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/some-cannot.jpg)
 - Bulk edit form (`bulk-actions/change-many-at-once`): One form for many records. Only the fields you touch are changed. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/change-many-at-once.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/change-many-at-once.jpg)
-- data-tables/tick-and-act (not in the index yet)
+- Table with row selection and bulk actions (`data-tables/tick-and-act`): Tick rows, and the header turns into a bar of actions for everything you selected. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/tick-and-act.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/tick-and-act.jpg)
 - toolbars/changes-with-selection (not in the index yet)
 
 ### 2. Bulk edit form (`bulk-actions/change-many-at-once`)
@@ -309,7 +309,7 @@ The dialog is a sheet. The left-out list comes first, because it is the news; th
 
 - Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
 - Batch run (choose the job first) (`bulk-actions/pick-the-action-first`): Choose a job and get only the records that are ready for it, already ticked. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/pick-the-action-first.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/pick-the-action-first.jpg)
-- Says why it is not ready (`buttons/says-why-not-ready`): A button that cannot run yet stays reachable, says what is missing and takes you there. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/says-why-not-ready.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/says-why-not-ready.jpg)
+- Disabled button with reason (`buttons/says-why-not-ready`): A button that cannot run yet stays reachable, says what is missing and takes you there. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/says-why-not-ready.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/says-why-not-ready.jpg)
 - long-jobs/partly-done (not in the index yet)
 
 ### 4. Batch run (choose the job first) (`bulk-actions/pick-the-action-first`)
@@ -528,13 +528,13 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- data-tables (not in the index yet)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
 - table-filters (not in the index yet)
-- toasts (not in the index yet)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
 - Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
 - Checkboxes and switches (`checkboxes-switches`): Turn things on or off, or pick any number from a visible list. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md)
 - long-jobs (not in the index yet)
-- pagination (not in the index yet)
+- Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md)
 
 ## Sources
 

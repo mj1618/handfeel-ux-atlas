@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#day').textContent = short(date);
     people.forEach((p, i) => {
       const l = local(ms, p.city.zone), b = $(`[data-city="${i}"]`), box = $(`#t${i}`), n = gap(mine.d, l.d), more = ahead(ms, p.city.zone) - ahead(ms, people[0].city.zone), bad = odd(l.min);
-      b.innerHTML = `<span class="ui-truncate">${p.city.name}</span>${icon('chevron-down', 'sm')}`; b.setAttribute('aria-label', `Place for ${p.who}: ${p.city.name}`);
+      if (b.textContent.trim() !== p.city.name) b.innerHTML = `<span class="ui-truncate">${p.city.name}</span>${icon('chevron-down', 'sm')}`; /* never redrawn under a press */ b.setAttribute('aria-label', `Place for ${p.who}: ${p.city.name}`);
       box.setAttribute('aria-label', `Time for ${p.who}, in ${p.city.name}`); if (i !== skip) { box.value = clock(l.min); box.removeAttribute('aria-invalid'); }
       const when = n ? `<b>${n > 0 ? 'The next day' : 'The day before'}</b>, ${short(l.d)}` : i ? 'Same day' : short(l.d);
       $(`#n${i}`).innerHTML = `<span>${i && same ? 'Same time as you' : `${when}${i ? `, ${part(more)} ${more > 0 ? 'ahead' : 'behind'}` : ''}`}</span>${bad ? `<span class="is-odd">${bad}</span>` : ''}`;

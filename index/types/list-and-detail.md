@@ -123,8 +123,8 @@ Under 720 px the list and the item are two screens. Pressing a row opens the ite
 - Table with side peek (`list-and-detail/peek-from-a-table`): A wide table; press a row and a panel slides over its right side. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/peek-from-a-table.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/peek-from-a-table.jpg)
 - Three-pane layout (`list-and-detail/three-panes`): Folders, then the list, then the item, all side by side. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/three-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/three-panes.jpg)
 - Push side panel (`drawers/beside-the-page`): Pushes the page aside. The list stays usable and the panel follows your clicks. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/beside-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/beside-the-page.jpg)
-- record-pages/through-the-list (not in the index yet)
-- data-tables/opens-in-the-row (not in the index yet)
+- Record page with previous and next (`record-pages/through-the-list`): A bar with Previous, Next and "7 of 23" walks through the list you came from. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/through-the-list.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/through-the-list.jpg)
+- Table with expandable rows (`data-tables/opens-in-the-row`): Click a row to unfold its details underneath, without leaving the table. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/opens-in-the-row.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/opens-in-the-row.jpg)
 
 ### 2. Table with side peek (`list-and-detail/peek-from-a-table`)
 
@@ -210,8 +210,8 @@ The table becomes a list with two lines a row: name and time, cottage and dates 
 - Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/two-panes.jpg)
 - Push side panel (`drawers/beside-the-page`): Pushes the page aside. The list stays usable and the panel follows your clicks. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/beside-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/beside-the-page.jpg)
 - Modal drawer (`drawers/over-the-page`): Slides over the dimmed page. Finish or close it to go back. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/over-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/over-the-page.jpg)
-- data-tables/opens-in-the-row (not in the index yet)
-- record-pages/through-the-list (not in the index yet)
+- Table with expandable rows (`data-tables/opens-in-the-row`): Click a row to unfold its details underneath, without leaving the table. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/opens-in-the-row.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/opens-in-the-row.jpg)
+- Record page with previous and next (`record-pages/through-the-list`): A bar with Previous, Next and "7 of 23" walks through the list you came from. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/through-the-list.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/through-the-list.jpg)
 
 ### 3. Three-pane layout (`list-and-detail/three-panes`)
 
@@ -514,13 +514,13 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- data-tables (not in the index yet)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
 - Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md)
-- search-boxes (not in the index yet)
+- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md)
 - table-filters (not in the index yet)
-- record-pages (not in the index yet)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
 - Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
-- toasts (not in the index yet)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
 - Sidebars (`sidebars`): Let people move between the pages of a product and see where they are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
 - App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md)
 

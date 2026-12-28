@@ -126,7 +126,7 @@ The field opens a full screen: back arrow, the text box with the keyboard up, th
 - Pick by who is free (`comboboxes/who-is-free`): People are listed with their load and absence, and one is suggested with the reason, so work goes to someone who can take it. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/who-is-free.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/who-is-free.jpg)
 - Look it up in a table (`comboboxes/table-lookup`): A button beside the field opens a real table with columns, sorting and filters, then brings the answer back into the form. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/table-lookup.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/table-lookup.jpg)
 - Paste, scan or type a code (`comboboxes/paste-or-scan-to-find`): The field takes a scanner, a camera or a pasted number, and a complete code opens the record at once, with no list between. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/paste-or-scan-to-find.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg)
-- search-boxes/suggests-as-you-type (not in the index yet)
+- Search with autosuggest (`search-boxes/suggests-as-you-type`): A panel under the field suggests searches and shows top products as you type. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/suggests-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/suggests-as-you-type.jpg)
 - Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/jump-box.jpg)
 
 ### 2. Add it if it is missing (`comboboxes/create-if-missing`)
@@ -386,7 +386,7 @@ The dialog is the whole screen. Filters fold behind a button that says how many 
 **Also consider**
 
 - Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- data-tables (not in the index yet)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
 - table-filters/row-of-dropdowns (not in the index yet)
 - Dual list box (transfer list) (`multi-selects/two-lists`): What is out on the left, what is in on the right, numbered. Both can be reviewed, and the order can be changed. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/two-lists.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/two-lists.jpg)
 
@@ -520,7 +520,7 @@ Not separate options. Vary these yourself.
 - Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 - Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md)
 - address-fields (not in the index yet)
-- search-boxes (not in the index yet)
+- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md)
 
 ## Sources
 

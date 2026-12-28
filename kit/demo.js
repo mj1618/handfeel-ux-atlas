@@ -1,4 +1,4 @@
-/* Handfeel demo runtime (window.hf). Load it in <head>, not deferred, so the theme is set before first paint.
+/* handfeel-ui-library demo runtime (window.hf). Load it in <head>, not deferred, so the theme is set before first paint.
    Contract: docs/component-spec.md section 6. Message protocol and examples: scripts/README.md. */
 (function () {
   'use strict';

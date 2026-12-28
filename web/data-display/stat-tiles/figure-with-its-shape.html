@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>December by day, Applegarth Cider Works</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .big small { margin-left: 1px; font-size: var(--fs-16); font-weight: var(--fw-regular); line-height: 1; letter-spacing: 0; color: var(--text-muted); }
+  .is-good { color: var(--good); } .is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+
+  /* this option */
+  .reading { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-2); min-height: 32px; margin: 0; color: var(--text-muted); } .reading b { color: var(--text); font-weight: var(--fw-strong); }
+  .figs { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+  .fig { min-width: 0; padding: var(--sp-5) 0 var(--sp-5); border-bottom: 1px solid var(--line); } .fig:nth-child(odd) { padding-right: var(--sp-8); } .fig:nth-child(even) { padding-left: var(--sp-8); border-left: 1px solid var(--line); }
+  .fig h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .fig .big { margin: 0; }
+  .part { font-size: var(--fs-13); color: var(--warn); }
+  .spark { position: relative; height: 72px; margin-top: var(--sp-2); border-radius: var(--r-sm); cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .spark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .line { fill: none; stroke: var(--c1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .line.is-open { stroke-dasharray: 1 5; } .fill { fill: var(--c1); opacity: .1; }
+  .bar { fill: var(--c1); } .bar.is-open { fill: none; stroke: var(--c1); stroke-width: 1.5; stroke-dasharray: 2 2; } .has-day .bar:not(.is-on) { fill: color-mix(in oklab, var(--c1) 45%, var(--surface)); } .has-day .bar.is-open:not(.is-on) { fill: none; }
+  .dot { fill: var(--c1); stroke: var(--surface); stroke-width: 2; } .dot.is-open { fill: var(--surface); stroke: var(--c1); }
+  .base { stroke: var(--line-press); } .cross { stroke: var(--text); } .gap { fill: var(--wash-2); }
+  .ends { display: flex; justify-content: space-between; margin-top: 4px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  .ends .now { flex: 1; text-align: center; font-size: var(--fs-13); line-height: 20px; margin-top: -2px; } .ends b { color: var(--text); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) {
+    .head { position: sticky; top: 0; z-index: 2; margin: calc(var(--sp-5) * -1) calc(var(--sp-4) * -1) 0; padding: var(--sp-3) var(--sp-4) var(--sp-2); background: var(--surface); gap: 0; } .head p:not(.reading) { display: none; }
+    .reading { width: 100%; justify-content: flex-start; min-height: 40px; } .reading .ui-btn { margin-left: auto; }
+    .demo { gap: 0; } .figs { grid-template-columns: minmax(0, 1fr); } .fig:nth-child(n) { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: var(--sp-3) 0; border-left: 0; }
+    .fig .big { font-size: var(--fs-24); line-height: 32px; } .big small { font-size: var(--fs-14); } .spark, .ends, .part { grid-column: 1 / -1; } .spark { height: 60px; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head">
+    <div><h1>December so far</h1><p>1 to 28 December, up to 2:40 pm today</p></div>
+    <p class="reading" id="reading"></p>
+  </header>
+  <div class="figs" id="figs"></div>
+</main>
+
+<script>
+  /* Applegarth Cider Works, 1 to 28 December 2026, up to 2:40 pm on the 28th. The same numbers in every option of this type. */
+  const DAYS = {
+    sales: [[822,1002,1121,1748,1983,1747,958,1194,1503,1603,2183,2878,2155,1295,1364,2124,2493,2641,3856,2871,1849,2170,1654,1523,166,1257,1342,814], [731,939,912,937,2039,1850,1632,921,1094,1130,1344,2257,2840,2185,1092,1629,1943,1974,2475,3238,2817,1322,1559,985,129,954,2025,952]],
+    orders: [[10,14,15,21,28,22,13,15,17,19,28,33,28,15,17,25,30,36,49,38,25,27,21,19,2,16,20,9], [13,14,14,17,26,28,22,14,16,17,23,30,37,31,16,23,26,31,43,50,45,23,22,16,2,15,27,14]],
+    litres: [[65,89,97,138,180,148,89,94,124,126,202,227,193,101,114,174,220,235,344,240,170,175,135,124,14,116,122,64], [69,80,75,90,168,153,132,75,92,101,124,191,234,196,101,146,160,172,224,279,238,120,132,88,12,87,164,77]],
+    returns: [[0,1,0,0,2,1,0,1,0,1,2,6,1,0,1,1,0,2,1,1,0,1,2,1,0,0,1,1], [1,0,0,1,0,1,1,0,1,0,1,1,2,0,0,1,1,0,1,2,1,0,1,0,0,1,1,0]],
+  };
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const sum = (a) => a.reduce((t, n) => t + n, 0);
+  const n0 = (n, d = 0) => n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const dayName = (i, long) => { const d = ui.date.fromIso(`2026-12-${String(i + 1).padStart(2, '0')}`), w = ui.date.DAYS[d.getDay()]; return long ? `${w} ${i + 1} December` : `${w.slice(0, 3)} ${i + 1} Dec`; };
+
+  const FIGS = [
+    { id: 'sales', name: 'Net sales', show: (n) => `$${n0(n)}` },
+    { id: 'orders', name: 'Orders', show: (n) => `${n0(n)} orders`, one: '1 order' },
+    { id: 'litres', name: 'Cider sold', unit: 'L', show: (n) => `${n0(n)} L` },
+    { id: 'returns', name: 'Returns', bars: true, show: (n) => (n ? `${n} returns` : 'no returns'), one: '1 return' },
+  ].map((f) => ({ ...f, v: [...DAYS[f.id][0]] }));
+  const few = ui.state === 'three-days', wait = ui.state === 'loading', N = 28;
+  if (ui.state === 'gap-in-data') { FIGS[2].v[7] = FIGS[2].v[8] = null; FIGS[2].part = 'Without 8 and 9 December. The bottling line sent no count.'; }
+  if (few) { FIGS.forEach((f) => { f.v.length = 3; }); $('.head p').textContent = '1 to 3 December, up to 2:40 pm today'; }
+  const LAST = FIGS[0].v.length - 1; // today, not over yet
+
+  let day = null, pinned = null; // the day all four lines read, and the one that stays when the pointer leaves
+  const say = (f, i) => (f.v[i] === null ? 'no count' : f.v[i] === 1 && f.one ? f.one : f.show(f.v[i])) + (i === LAST ? ' so far' : '');
+  const most = (f) => { const i = f.v.indexOf(Math.max(...f.v)); return `Most: <b>${say(f, i)}</b>, ${dayName(i)}`; };
+
+  $('#figs').setAttribute('aria-busy', wait);
+  $('#figs').innerHTML = FIGS.map((f) => `<section class="fig" aria-label="${f.name}"><h2>${f.name}</h2>
+    <p class="big">${wait ? '<span class="ui-skel" style="width:112px;height:24px;margin:8px 0"></span>' : `${f.id === 'sales' ? '$' : ''}${n0(sum(f.v))}${f.unit ? `<small> ${f.unit}</small>` : ''}`}</p>
+    ${wait ? '<div class="spark" style="display:grid;align-items:end"><span class="ui-skel" style="height:36px"></span></div><div class="ends">&nbsp;</div>'
+      : `<div class="spark" data-f="${f.id}" role="slider" tabindex="0" aria-label="${f.name} by day" aria-valuemin="1" aria-valuemax="${LAST + 1}"><svg aria-hidden="true"></svg></div>
+    <div class="ends"><span>1 Dec</span><span class="now"></span><span>${few ? '7 Dec' : 'Today'}</span></div>`}
+    ${f.part ? `<div class="part">${f.part}</div>` : ''}</section>`).join('');
+
+  function curve(f, el) {
+    const W = el.clientWidth, H = el.clientHeight, top = 6, hi = Math.max(...f.v, f.bars ? 4 : 1), slot = W / (few ? 7 : N);
+    const x = (i) => slot * (i + .5), y = (v) => H - 1 - (v / hi) * (H - top - 1);
+    let s = `<line class="base" x1="0" x2="${W}" y1="${H - .5}" y2="${H - .5}"/>`;
+    if (f.bars) {
+      const w = Math.min(14, slot - 4);
+      s += f.v.map((v, i) => (v ? `<rect class="bar${i === LAST ? ' is-open' : ''}${i === day ? ' is-on' : ''}" x="${x(i) - w / 2}" y="${y(v)}" width="${w}" height="${H - 1 - y(v)}" rx="1.5"/>` : '')).join('');
+      if (day !== null && !f.v[day]) s += `<line class="cross" x1="${x(day)}" x2="${x(day)}" y1="${H - 9}" y2="${H}"/>`;
+    } else {
+      const holes = f.v.map((v, i) => (v === null ? i : -1)).filter((i) => i >= 0);
+      if (holes.length) s += `<rect class="gap" x="${slot * holes[0]}" y="0" width="${slot * holes.length}" height="${H - 1}"/>`;
+      const runs = [[]]; f.v.slice(0, LAST).forEach((v, i) => { if (v === null) runs.push([]); else runs.at(-1).push([x(i), y(v)]); });
+      const path = (p) => `M${p.map((c) => c.map((n) => n.toFixed(1)).join(' ')).join('L')}`;
+      runs.filter((r) => r.length).forEach((r) => { if (!few) s += `<path class="fill" d="${path(r)}L${r.at(-1)[0]} ${H - 1}L${r[0][0]} ${H - 1}z"/>`; if (r.length > 1 && !few) s += `<path class="line" d="${path(r)}"/>`; });
+      if (few) s += f.v.slice(0, LAST).map((v, i) => `<circle class="dot" cx="${x(i)}" cy="${y(v)}" r="5"/>`).join('');
+      else s += `<path class="line is-open" d="${path([[x(LAST - 1), y(f.v[LAST - 1])], [x(LAST), y(f.v[LAST])]])}"/>`;
+      if (day !== null) s += `<line class="cross" x1="${x(day)}" x2="${x(day)}" y1="0" y2="${H}"/>`;
+      s += `<circle class="dot is-open" cx="${x(LAST)}" cy="${y(f.v[LAST])}" r="4"/>`;
+      if (day !== null && f.v[day] !== null && day !== LAST) s += `<circle class="dot" cx="${x(day)}" cy="${y(f.v[day])}" r="5"/>`;
+    }
+    const svg = $('svg', el); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s; svg.classList.toggle('has-day', day !== null);
+  }
+  function draw() {
+    if (wait) return;
+    FIGS.forEach((f) => {
+      const el = $(`[data-f="${f.id}"]`), i = day ?? LAST;
+      curve(f, el); el.setAttribute('aria-valuenow', i + 1); el.setAttribute('aria-valuetext', `${dayName(i, true)}, ${say(f, i)}`);
+      $('.now', el.nextElementSibling).innerHTML = day !== null ? `${dayName(day)}: <b>${say(f, day)}</b>` : few ? 'The line starts after a week' : most(f);
+    });
+    if (day === null) $('#reading').textContent = matchMedia('(pointer: coarse)').matches || innerWidth < 640 ? 'Touch a line to read one day' : 'Point at a line to read one day in all four';
+    else if (!$('#reading b') || $('#reading').dataset.k !== `${day}|${pinned}`) $('#reading').innerHTML = `<b>${dayName(day, true)}</b>${pinned === null ? '' : '<button type="button" class="ui-btn ui-btn--sm" id="back">Back to the month</button>'}`;
+    $('#reading').dataset.k = day === null ? '' : `${day}|${pinned}`;
+  }
+  const read = (d) => { if (d !== day) { day = d; draw(); } };
+  const pin = (d) => { pinned = d; day = d; draw(); };
+
+  $$('.spark[data-f]').forEach((el) => {
+    const at = (e) => { const b = el.getBoundingClientRect(); return Math.max(0, Math.min(LAST, Math.floor((e.clientX - b.left) / b.width * (few ? 7 : N)))); };
+    let from = null, moved = false;
+    el.addEventListener('pointerdown', (e) => { from = e.clientX; moved = false; if (e.pointerType !== 'mouse') { el.setPointerCapture(e.pointerId); if (pinned === null) read(at(e)); } });
+    el.addEventListener('pointermove', (e) => { if (from !== null && Math.abs(e.clientX - from) > 6) moved = true; if (e.pointerType === 'mouse' || (from !== null && moved)) read(at(e)); });
+    el.addEventListener('pointerup', (e) => { if (from === null) return; from = null; const d = at(e); pin(!moved && pinned === d ? null : d); if (pinned === null && e.pointerType === 'mouse') read(d); });
+    el.addEventListener('pointercancel', () => { from = null; read(pinned); });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { from = null; read(el.matches(':focus-visible') && pinned === null ? day : pinned); } });
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible') && day === null) read(LAST); });
+    el.addEventListener('blur', () => { if (from === null) read(pinned); });
+    el.addEventListener('keydown', (e) => {
+      const i = day ?? LAST, to = { ArrowLeft: i - 1, ArrowDown: i - 1, ArrowRight: i + 1, ArrowUp: i + 1, PageDown: i - 7, PageUp: i + 7, Home: 0, End: LAST }[e.key];
+      if (to !== undefined) { e.preventDefault(); const d = Math.max(0, Math.min(LAST, to)); if (pinned !== null) pin(d); else read(d); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pinned = pinned === null ? i : null; day = i; draw(); }
+      else if (e.key === 'Escape') { e.preventDefault(); pin(null); }
+    });
+  });
+  $('#reading').addEventListener('click', (e) => { if (e.target.closest('#back')) { pin(null); ui.say('Back to the month'); } });
+  new ResizeObserver(draw).observe($('#figs'));
+  if (ui.state === 'one-day-pinned') day = pinned = 11;
+  draw();
+</script>
+</body>
+</html>

@@ -17,7 +17,15 @@
     "disabled button",
     "follow button",
     "toggle button",
-    "inline confirm"
+    "inline confirm",
+    "button hierarchy",
+    "secondary button",
+    "ghost button",
+    "danger button",
+    "submit button with spinner",
+    "button with dropdown",
+    "inactive button",
+    "tap again to confirm"
   ],
   "tags": [
     "action",
@@ -51,7 +59,7 @@
     {
       "if": "It switches something on for one person and they may switch it off again: follow, watch, save, subscribe",
       "use": "stays-on",
-      "because": "The button is the control and the status in one, and the way back is the same press."
+      "because": "The button is the control and the status in one, and the way back is the same press. Guard it against double-clicks."
     },
     {
       "if": "It is a small risky act, repeated down a list, and it cannot be undone",
@@ -71,7 +79,7 @@
     "rows": {
       "ranked-actions": [
         "1",
-        "Runs, so offer Undo or a dialog",
+        "Runs, with Undo in the text. The risky one asks first",
         "On the page, where the button was",
         "Only the filled button",
         "A row of two to four",
@@ -79,7 +87,7 @@
       ],
       "reports-its-own-progress": [
         "1",
-        "Runs once. More presses are ignored",
+        "Runs once, more presses are ignored. No way back in the button",
         "In the button, reason beside it",
         "The label",
         "One button and one line of text",
@@ -91,11 +99,11 @@
         "Beside the button",
         "The label. The arrow only if it does not fit",
         "One button and 36 px",
-        "Full width, versions in a sheet from below"
+        "Full width, versions in a sheet at the bottom"
       ],
       "says-why-not-ready": [
         "1 when ready",
-        "Opens the list of what is missing",
+        "Not ready: opens the list. Ready: runs, no way back",
         "Under the button",
         "What is missing, as links",
         "One button and a line for each condition",
@@ -103,7 +111,7 @@
       ],
       "stays-on": [
         "1 on, 1 off",
-        "Press again and it is off",
+        "Press again and it is off. A double-click counts once",
         "In the button and the line beside it",
         "One word",
         "One small button in a row",
@@ -111,7 +119,7 @@
       ],
       "press-again-to-confirm": [
         "2",
-        "Nothing. It goes back after 4 seconds",
+        "Nothing. It goes back after 4 seconds. After the second press there is no way back",
         "In the row",
         "What will happen, after the first press",
         "One small button in a row",
@@ -137,7 +145,10 @@
     "A button that changes width while it works, so everything beside it jumps.",
     "Labels like OK, Yes and Submit. Name the act: Confirm firing, Keep firing.",
     "A spinner without a word, or a tick before the server has answered.",
-    "Relying on the button to stop a double order. It helps, but the server has to refuse the second one too."
+    "Relying on the button to stop a double order. It helps, but the server has to refuse the second one too.",
+    "A finished button in the same grey as a blocked one. It looks as if nothing happened.",
+    "Undo next to \"was emailed\". Send later, or do not offer it.",
+    "Messages in the corner that lie on top of the next button."
   ],
   "usedIn": [
     "page-headers",
@@ -240,7 +251,7 @@
   "variants": [
     {
       "id": "ranked-actions",
-      "name": "Ranked actions",
+      "name": "Primary, secondary and quiet buttons",
       "usefulness": 100,
       "idea": "Weight and place alone tell which action is the main one, so nobody has to read every label first.",
       "bestFor": "Any page, dialog or row with two to four actions",
@@ -271,9 +282,11 @@
         "flow": [
           "The person sees one filled button and presses it.",
           "The button gives way to \"Confirmed\" in the same place and at the same width. The line under the title says what happens next and holds Undo.",
-          "Move firing opens a dialog with the free days. The first is chosen, and the main button names it: \"Move to Saturday\".",
+          "Move firing opens a dialog with the free days. The first is chosen, and the main button names it: \"Move to Saturday\". After it the title shows the new day, and the line under it says \"Moved from Thursday\" with Undo.",
           "Cancel firing opens a small dialog that says who is told and what is freed. There the filled button is red, and \"Keep firing\" has the focus.",
-          "After cancelling, the page keeps one button: \"Bring firing back\"."
+          "After cancelling, the page keeps one button: \"Bring firing back\".",
+          "Print sheet and the small print buttons answer in themselves: a tick and \"Printing\" for 2.5 seconds, at the same width.",
+          "Accept or Decline in a row turns into the word \"Accepted\" or \"Declined\". The line under the name says what is true now and holds Undo."
         ],
         "behaviour": [
           "One filled button per area: one for the page, one for an open dialog. Rows never have one.",
@@ -283,20 +296,22 @@
           "More than four actions: keep the main and one or two others, and put the rest in a menu with three dots.",
           "After the act no other button moves or appears under the pointer. Undo sits elsewhere, beside the message.",
           "A long label takes a second line inside the button. It is never cut off. Buttons wrap below the title before they shrink.",
-          "Hover and pressed states change the fill only, never the size."
+          "Hover and pressed states change the fill only, never the size.",
+          "A small act answers where it was pressed. A message in a corner of the screen can cover the buttons under it, so none is used here.",
+          "Undo takes back the last thing first: the confirmation, then the move."
         ],
         "states": [
           "Open: three ranks in the corner",
           "Done: \"Confirmed\" with a tick where the main button was, Undo in the text",
-          "Cancelled: the text says so, one outlined button brings it back",
+          "Cancelled: the text says so, the row buttons go, \"Every shelf is free\", and one outlined button brings it back",
           "Long labels: two lines, same ranks",
-          "Row answered: the two buttons turn into the answer in words, and the row keeps its height"
+          "Row answered: the two buttons turn into the answer in words, Undo stands under the name, and the row keeps its height"
         ],
         "keyboard": [
           "Tab: goes through the buttons in the order they are seen",
           "Enter or Space: presses",
           "Escape: closes a dialog without doing anything",
-          "After the act, focus goes to the message or back to the button that opened the dialog"
+          "After the act, focus goes to the message or to the title that changed. After Undo it goes back to the button"
         ],
         "phone": "Under 560 px of room the main action comes first at full width, 44 px high. Default and quiet share the line below in halves, both outlined. The risky action takes the full width at the end of the page. Two equal row actions go under the text, half each.",
         "a11y": [
@@ -349,7 +364,7 @@
     },
     {
       "id": "reports-its-own-progress",
-      "name": "Reports its own progress",
+      "name": "Loading button",
       "usefulness": 92,
       "idea": "The button itself says working, then done or failed, so the answer appears where the person is looking.",
       "bestFor": "Saves and sends that take between half a second and ten seconds",
@@ -362,11 +377,11 @@
         ],
         "costs": [
           "Four labels and a reason to write for each button",
-          "Useless once the person has left the page, so long jobs need more"
+          "Useless once the person has left the page, so long jobs need more",
+          "The finished button has no room for a way back"
         ]
       },
       "seenIn": [
-        "Wise (converting money)",
         "GitHub Primer"
       ],
       "spec": {
@@ -379,7 +394,7 @@
           "Press. At once the label turns to \"Confirming\" with a spinner.",
           "It worked: \"Confirmed\" with a tick, and the line says \"All 6 people were emailed at 2:41 pm.\"",
           "It failed: the button says \"Try again\", and the line gives the reason in red and what was not done.",
-          "It cannot work at all (somebody else took the time): the button offers the way on, \"Pick a day\", not a retry."
+          "It cannot work at all (somebody else took the kiln): the button offers the way on, \"Pick a day\". It opens a short list of free days, and picking one changes the day in the row and starts the work at once."
         ],
         "behaviour": [
           "The width is that of the longest label and never changes.",
@@ -390,7 +405,8 @@
           "An act that repeats (save) shows done for 2 seconds, then returns to its label. It returns at once when something is edited.",
           "Every button in a list has its own progress. Several can run at the same time.",
           "What was typed stays after a failure.",
-          "The server must also refuse the same request twice. The button alone is no guarantee."
+          "The server must also refuse the same request twice. The button alone is no guarantee.",
+          "There is no Undo in the button: done takes its place. If the act can be taken back, put Undo in the line beside it."
         ],
         "states": [
           "Idle: label, and the consequence beside it",
@@ -398,7 +414,7 @@
           "Slow: the same, and a line after 4 seconds",
           "Done: tick and past tense on a pale green ground",
           "Failed: Try again, reason in red",
-          "Refused: another way on, reason in red"
+          "Refused: \"Pick a day\" with a list of free days, reason in red"
         ],
         "keyboard": [
           "Enter or Space: starts, and is ignored while it works",
@@ -413,7 +429,7 @@
         ],
         "copy": [
           "Confirm firing, Confirming, Confirmed: one verb in three tenses.",
-          "A failure says what did not happen: \"The kiln did not answer. Nothing was confirmed.\"",
+          "A failure says what did not happen: \"The kiln did not answer. Nothing was confirmed.\" and \"Kiln 3 was taken at 2:38 pm. Nothing was confirmed.\"",
           "Never \"Success!\" and never only \"Error\"."
         ]
       },
@@ -453,7 +469,7 @@
     },
     {
       "id": "split-with-default",
-      "name": "Usual action with an arrow for others",
+      "name": "Split button",
       "usefulness": 76,
       "idea": "One press does the usual thing. The arrow beside it holds the less usual versions of the same act.",
       "bestFor": "One act with two to five versions, where one is chosen most of the time",
@@ -483,7 +499,7 @@
           "Text on the left of the button: the result with Undo, or the note that the usual version has changed."
         ],
         "flow": [
-          "Press the main part: the usual version runs. The button goes, and the text says \"Confirmed. Odalys was emailed.\" with Undo.",
+          "Press the main part: the usual version runs. The button goes, and the text says \"Confirmed. Odalys gets the email at 5:00 pm.\" with Undo.",
           "Or press the arrow and then a version: it runs at once, without a second press on the button.",
           "On the next slot the button shows that last choice, and the text beside it says \"Your last choice is kept. Go back to emailing\".",
           "Next and previous sit in the head of the card, far from the button, so a double press cannot confirm the next slot too."
@@ -494,8 +510,10 @@
           "Two to five versions of the same act. Anything else belongs in another menu.",
           "The last choice is remembered per person, not per team, and only when it was picked by hand.",
           "When the label has changed because of memory, say so beside the button until the person goes back or picks again.",
-          "Untick \"Keep my last choice\" and the button stays as it is from then on.",
-          "The arrow is on the outer side. The menu opens upwards when there is no room below."
+          "Untick \"Keep my last choice\" and the button goes back to the standard version at once. Later picks run without changing it.",
+          "The arrow is on the outer side. The menu opens upwards when there is no room below.",
+          "Do not offer Undo for something already sent. Here the email leaves at 5:00 pm, so Undo is honest.",
+          "A held key counts once. For half a second after a confirm the next button does nothing, so a double Enter does not skip past the result."
         ],
         "states": [
           "Closed: usual version on the button",
@@ -508,7 +526,8 @@
           "Enter or Space: runs the usual version, or opens the list on the arrow",
           "Down on the arrow: opens the list at the first version. Up: at the last",
           "Up, Down, Home, End, first letter: move in the list",
-          "Escape: closes and gives the focus back to the arrow"
+          "Escape: closes and gives the focus back to the arrow",
+          "After the act the focus goes to \"Next slot\", or to Undo on the last one"
         ],
         "phone": "Main part takes the full width, the arrow is 48 px wide. The list comes up as a sheet from below, with 48 px rows. The text goes above the button.",
         "a11y": [
@@ -556,7 +575,7 @@
     },
     {
       "id": "says-why-not-ready",
-      "name": "Says why it is not ready",
+      "name": "Disabled button with reason",
       "usefulness": 72,
       "idea": "A button that cannot run yet stays reachable, says what is missing and takes you there.",
       "bestFor": "Forms and steps with a condition people may miss",
@@ -588,14 +607,14 @@
           "They press \"Choose a shelf\". Focus jumps to the first shelf that is free.",
           "They choose one. The line turns into a tick with \"Bottom shelf\", the count goes to \"1 thing left\".",
           "With the last thing done the button turns into the filled main button, in the same place: \"Ready to confirm\".",
-          "Press: \"Confirmed\", and the text says who was emailed."
+          "Press: the button turns pale green with a tick and \"Confirmed\", and the text says who was emailed."
         ],
         "behaviour": [
           "The list is closed until the first press, then it stays open and follows every change.",
           "Order of the lines is the order of the fields.",
           "Met conditions stay in the list with their value, they do not vanish.",
           "A wrong value counts as missing and says what would be right: \"Lower the temperature to 1,280 or less\".",
-          "After the first press the missing fields also say \"Needed to confirm\" beside their label.",
+          "After the first press the missing fields also say \"Needed to confirm\" beside their label. A wrong value gets a red border and a short reason there: \"Too hot for Kiln 2\".",
           "A condition only time can meet has no link. It says when, and offers \"Tell me\".",
           "The button turns ready with the keystroke that completes it, not when the field is left.",
           "Up to about four conditions. With more, use an ordinary button and a list of errors."
@@ -605,7 +624,7 @@
           "Explained: list open, two links",
           "Waiting: own part done, one line with a clock and a time",
           "Ready: filled, list all ticks",
-          "Confirmed: fields locked, result in the text"
+          "Confirmed: fields locked, pale green button with a tick, result in the text. It must not be grey, or it looks like not ready"
         ],
         "keyboard": [
           "Tab: reaches the button although it is not ready",
@@ -663,7 +682,7 @@
     },
     {
       "id": "stays-on",
-      "name": "Stays on until pressed again",
+      "name": "Toggle button (follow, watch, save)",
       "usefulness": 66,
       "idea": "The button is control and status in one: it switches at once, stays that way, and the same press takes it back.",
       "bestFor": "Follow, watch, save, subscribe, join: light things one person switches for themselves",
@@ -694,7 +713,8 @@
           "If saving fails, the button goes back to \"Watch\" by itself, and the line says in red that it is not on."
         ],
         "behaviour": [
-          "It switches with the press and saves 300 ms after the last one. On, off, on sends one message.",
+          "It switches with the press and saves 600 ms after the last one. On and off again within that time sends nothing.",
+          "A second press within 400 ms is taken for a double-click and ignored, and a held key counts once. Without this a double-click ends where it began, and nobody notices.",
           "\"Stop\" shows only when the pointer has left and come back, never right after the press that switched it on.",
           "The width is that of the longest word and never changes.",
           "No question before switching off. If switching off loses something, it is the wrong control.",
@@ -758,7 +778,7 @@
     },
     {
       "id": "press-again-to-confirm",
-      "name": "Press again to confirm",
+      "name": "Two-press confirm button",
       "usefulness": 50,
       "idea": "The first press arms the button in place, and the second does it. No dialog gets in the way.",
       "bestFor": "Small risky actions repeated down a list, that cannot be undone",

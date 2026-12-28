@@ -3,7 +3,7 @@
 
 Do the next thing, know which of several actions is the main one, and see that the press worked.
 
-6 options: Ranked actions, Reports its own progress, Usual action with an arrow for others, Says why it is not ready, Stays on until pressed again, Press again to confirm. Most useful first. Address: `buttons`. Usefulness: 100 of 100. Section: Elements. Also called: action button, call to action, CTA, submit button, primary button, icon button, split button, loading button, disabled button, follow button, toggle button, inline confirm.
+6 options: Primary, secondary and quiet buttons, Loading button, Split button, Disabled button with reason, Toggle button (follow, watch, save), Two-press confirm button. Most useful first. Address: `buttons`. Usefulness: 100 of 100. Section: Elements. Also called: action button, call to action, CTA, submit button, primary button, icon button, split button, loading button, disabled button, follow button, toggle button, inline confirm, button hierarchy, secondary button, ghost button, danger button, submit button with spinner, button with dropdown, inactive button, tap again to confirm.
 Try them side by side: https://mj1618.github.io/handfeel/?type=buttons
 
 Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
@@ -11,27 +11,27 @@ Better evidence, more time and tokens. Worth asking them once per session; witho
 
 ## Choose
 
-- If two to four actions share a page, a dialog or a row: **Ranked actions** (`ranked-actions`). This is the base for every other option: one filled button per area, the rest step back, and the risky one stands apart.
-- If the press goes to a server and the answer takes longer than half a second: **Reports its own progress** (`reports-its-own-progress`). People look at what they just pressed. An answer there stops second presses and the hunt for a message somewhere else.
-- If one act has two to five versions, and most people want the same one most of the time: **Usual action with an arrow for others** (`split-with-default`). The usual version costs one press. The others are two presses away, and there is still one button on the page.
-- If the action needs something people may have missed, in a form or a step: **Says why it is not ready** (`says-why-not-ready`). A grey button leaves them guessing. This one lists what is missing and takes them to it.
-- If it switches something on for one person and they may switch it off again: follow, watch, save, subscribe: **Stays on until pressed again** (`stays-on`). The button is the control and the status in one, and the way back is the same press.
-- If it is a small risky act, repeated down a list, and it cannot be undone: **Press again to confirm** (`press-again-to-confirm`). Two presses in one spot are faster than a dialog per row, and one slip does nothing. If it can be undone, do it at once and offer Undo instead.
+- If two to four actions share a page, a dialog or a row: **Primary, secondary and quiet buttons** (`ranked-actions`). This is the base for every other option: one filled button per area, the rest step back, and the risky one stands apart.
+- If the press goes to a server and the answer takes longer than half a second: **Loading button** (`reports-its-own-progress`). People look at what they just pressed. An answer there stops second presses and the hunt for a message somewhere else.
+- If one act has two to five versions, and most people want the same one most of the time: **Split button** (`split-with-default`). The usual version costs one press. The others are two presses away, and there is still one button on the page.
+- If the action needs something people may have missed, in a form or a step: **Disabled button with reason** (`says-why-not-ready`). A grey button leaves them guessing. This one lists what is missing and takes them to it.
+- If it switches something on for one person and they may switch it off again: follow, watch, save, subscribe: **Toggle button (follow, watch, save)** (`stays-on`). The button is the control and the status in one, and the way back is the same press. Guard it against double-clicks.
+- If it is a small risky act, repeated down a list, and it cannot be undone: **Two-press confirm button** (`press-again-to-confirm`). Two presses in one spot are faster than a dialog per row, and one slip does nothing. If it can be undone, do it at once and offer Undo instead.
 
 ## Compare
 
 | Option | Presses for the usual case | What a slip does | Where the answer appears | What has to be read first | Room it needs | On a phone |
 |---|---|---|---|---|---|---|
-| Ranked actions | 1 | Runs, so offer Undo or a dialog | On the page, where the button was | Only the filled button | A row of two to four | Main action full width, others under it |
-| Reports its own progress | 1 | Runs once. More presses are ignored | In the button, reason beside it | The label | One button and one line of text | Same, reason above the button |
-| Usual action with an arrow for others | 1, or 2 for another version | Runs the usual version, Undo beside it | Beside the button | The label. The arrow only if it does not fit | One button and 36 px | Full width, versions in a sheet from below |
-| Says why it is not ready | 1 when ready | Opens the list of what is missing | Under the button | What is missing, as links | One button and a line for each condition | List under a full-width button |
-| Stays on until pressed again | 1 on, 1 off | Press again and it is off | In the button and the line beside it | One word | One small button in a row | Same, without the word on hover |
-| Press again to confirm | 2 | Nothing. It goes back after 4 seconds | In the row | What will happen, after the first press | One small button in a row | Same, both presses under one thumb |
+| Primary, secondary and quiet buttons | 1 | Runs, with Undo in the text. The risky one asks first | On the page, where the button was | Only the filled button | A row of two to four | Main action full width, others under it |
+| Loading button | 1 | Runs once, more presses are ignored. No way back in the button | In the button, reason beside it | The label | One button and one line of text | Same, reason above the button |
+| Split button | 1, or 2 for another version | Runs the usual version, Undo beside it | Beside the button | The label. The arrow only if it does not fit | One button and 36 px | Full width, versions in a sheet at the bottom |
+| Disabled button with reason | 1 when ready | Not ready: opens the list. Ready: runs, no way back | Under the button | What is missing, as links | One button and a line for each condition | List under a full-width button |
+| Toggle button (follow, watch, save) | 1 on, 1 off | Press again and it is off. A double-click counts once | In the button and the line beside it | One word | One small button in a row | Same, without the word on hover |
+| Two-press confirm button | 2 | Nothing. It goes back after 4 seconds. After the second press there is no way back | In the row | What will happen, after the first press | One small button in a row | Same, both presses under one thumb |
 
 ## Options
 
-### 1. Ranked actions (`buttons/ranked-actions`)
+### 1. Primary, secondary and quiet buttons (`buttons/ranked-actions`)
 
 Weight and place alone tell which action is the main one, so nobody has to read every label first.
 
@@ -55,9 +55,11 @@ Weight and place alone tell which action is the main one, so nobody has to read 
 
 1. The person sees one filled button and presses it.
 2. The button gives way to "Confirmed" in the same place and at the same width. The line under the title says what happens next and holds Undo.
-3. Move firing opens a dialog with the free days. The first is chosen, and the main button names it: "Move to Saturday".
+3. Move firing opens a dialog with the free days. The first is chosen, and the main button names it: "Move to Saturday". After it the title shows the new day, and the line under it says "Moved from Thursday" with Undo.
 4. Cancel firing opens a small dialog that says who is told and what is freed. There the filled button is red, and "Keep firing" has the focus.
 5. After cancelling, the page keeps one button: "Bring firing back".
+6. Print sheet and the small print buttons answer in themselves: a tick and "Printing" for 2.5 seconds, at the same width.
+7. Accept or Decline in a row turns into the word "Accepted" or "Declined". The line under the name says what is true now and holds Undo.
 
 **Behaviour**
 
@@ -69,21 +71,23 @@ Weight and place alone tell which action is the main one, so nobody has to read 
 - After the act no other button moves or appears under the pointer. Undo sits elsewhere, beside the message.
 - A long label takes a second line inside the button. It is never cut off. Buttons wrap below the title before they shrink.
 - Hover and pressed states change the fill only, never the size.
+- A small act answers where it was pressed. A message in a corner of the screen can cover the buttons under it, so none is used here.
+- Undo takes back the last thing first: the confirmation, then the move.
 
 **States**
 
 - Open: three ranks in the corner
 - Done: "Confirmed" with a tick where the main button was, Undo in the text
-- Cancelled: the text says so, one outlined button brings it back
+- Cancelled: the text says so, the row buttons go, "Every shelf is free", and one outlined button brings it back
 - Long labels: two lines, same ranks
-- Row answered: the two buttons turn into the answer in words, and the row keeps its height
+- Row answered: the two buttons turn into the answer in words, Undo stands under the name, and the row keeps its height
 
 **Keyboard**
 
 - Tab: goes through the buttons in the order they are seen
 - Enter or Space: presses
 - Escape: closes a dialog without doing anything
-- After the act, focus goes to the message or back to the button that opened the dialog
+- After the act, focus goes to the message or to the title that changed. After Undo it goes back to the button
 
 **On a phone**
 
@@ -112,12 +116,12 @@ Under 560 px of room the main action comes first at full width, 44 px high. Defa
 
 **Also consider**
 
-- Usual action with an arrow for others (`buttons/split-with-default`): One press does the usual thing. The arrow beside it holds the less usual versions of the same act. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/split-with-default.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/split-with-default.jpg)
-- menus/short-action-list (not in the index yet)
+- Split button (`buttons/split-with-default`): One press does the usual thing. The arrow beside it holds the less usual versions of the same act. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/split-with-default.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/split-with-default.jpg)
+- Dropdown menu (`menus/short-action-list`): Press a button, and a short list of actions opens under it. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/short-action-list.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/short-action-list.jpg)
 - toolbars/folds-into-more (not in the index yet)
 - Title and one action (`page-headers/title-and-action`): The name of the page and the one thing people come to do. Everything else steps back into a menu, in order of importance. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-and-action.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-and-action.jpg)
 
-### 2. Reports its own progress (`buttons/reports-its-own-progress`)
+### 2. Loading button (`buttons/reports-its-own-progress`)
 
 The button itself says working, then done or failed, so the answer appears where the person is looking.
 
@@ -125,8 +129,8 @@ The button itself says working, then done or failed, so the answer appears where
 - Best for: Saves and sends that take between half a second and ten seconds
 - Avoid when: The job runs for minutes or has stages. Give it a place of its own, outside the button
 - Gains: No doubt whether the press worked; A second press during the work does nothing; A failure is shown beside the way to retry
-- Costs: Four labels and a reason to write for each button; Useless once the person has left the page, so long jobs need more
-- Seen in: Wise (converting money), GitHub Primer
+- Costs: Four labels and a reason to write for each button; Useless once the person has left the page, so long jobs need more; The finished button has no room for a way back
+- Seen in: GitHub Primer
 - Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/buttons/reports-its-own-progress.html (add `?state=working`, `?state=done`, `?state=failed`)
 - Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/reports-its-own-progress.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/reports-its-own-progress-phone.jpg)
 
@@ -141,7 +145,7 @@ The button itself says working, then done or failed, so the answer appears where
 1. Press. At once the label turns to "Confirming" with a spinner.
 2. It worked: "Confirmed" with a tick, and the line says "All 6 people were emailed at 2:41 pm."
 3. It failed: the button says "Try again", and the line gives the reason in red and what was not done.
-4. It cannot work at all (somebody else took the time): the button offers the way on, "Pick a day", not a retry.
+4. It cannot work at all (somebody else took the kiln): the button offers the way on, "Pick a day". It opens a short list of free days, and picking one changes the day in the row and starts the work at once.
 
 **Behaviour**
 
@@ -154,6 +158,7 @@ The button itself says working, then done or failed, so the answer appears where
 - Every button in a list has its own progress. Several can run at the same time.
 - What was typed stays after a failure.
 - The server must also refuse the same request twice. The button alone is no guarantee.
+- There is no Undo in the button: done takes its place. If the act can be taken back, put Undo in the line beside it.
 
 **States**
 
@@ -162,7 +167,7 @@ The button itself says working, then done or failed, so the answer appears where
 - Slow: the same, and a line after 4 seconds
 - Done: tick and past tense on a pale green ground
 - Failed: Try again, reason in red
-- Refused: another way on, reason in red
+- Refused: "Pick a day" with a list of free days, reason in red
 
 **Keyboard**
 
@@ -183,7 +188,7 @@ In a card foot the line goes above the button and the button takes the full widt
 **Wording**
 
 - Confirm firing, Confirming, Confirmed: one verb in three tenses.
-- A failure says what did not happen: "The kiln did not answer. Nothing was confirmed."
+- A failure says what did not happen: "The kiln did not answer. Nothing was confirmed." and "Kiln 3 was taken at 2:38 pm. Nothing was confirmed."
 - Never "Success!" and never only "Error".
 
 **The same job elsewhere**
@@ -198,7 +203,7 @@ In a card foot the line goes above the button and the button takes the full widt
 - toasts/follows-the-job (not in the index yet)
 - saving-changes/saves-itself (not in the index yet)
 
-### 3. Usual action with an arrow for others (`buttons/split-with-default`)
+### 3. Split button (`buttons/split-with-default`)
 
 One press does the usual thing. The arrow beside it holds the less usual versions of the same act.
 
@@ -221,7 +226,7 @@ One press does the usual thing. The arrow beside it holds the less usual version
 
 **Flow**
 
-1. Press the main part: the usual version runs. The button goes, and the text says "Confirmed. Odalys was emailed." with Undo.
+1. Press the main part: the usual version runs. The button goes, and the text says "Confirmed. Odalys gets the email at 5:00 pm." with Undo.
 2. Or press the arrow and then a version: it runs at once, without a second press on the button.
 3. On the next slot the button shows that last choice, and the text beside it says "Your last choice is kept. Go back to emailing".
 4. Next and previous sit in the head of the card, far from the button, so a double press cannot confirm the next slot too.
@@ -233,8 +238,10 @@ One press does the usual thing. The arrow beside it holds the less usual version
 - Two to five versions of the same act. Anything else belongs in another menu.
 - The last choice is remembered per person, not per team, and only when it was picked by hand.
 - When the label has changed because of memory, say so beside the button until the person goes back or picks again.
-- Untick "Keep my last choice" and the button stays as it is from then on.
+- Untick "Keep my last choice" and the button goes back to the standard version at once. Later picks run without changing it.
 - The arrow is on the outer side. The menu opens upwards when there is no room below.
+- Do not offer Undo for something already sent. Here the email leaves at 5:00 pm, so Undo is honest.
+- A held key counts once. For half a second after a confirm the next button does nothing, so a double Enter does not skip past the result.
 
 **States**
 
@@ -250,6 +257,7 @@ One press does the usual thing. The arrow beside it holds the less usual version
 - Down on the arrow: opens the list at the first version. Up: at the last
 - Up, Down, Home, End, first letter: move in the list
 - Escape: closes and gives the focus back to the arrow
+- After the act the focus goes to "Next slot", or to Undo on the last one
 
 **On a phone**
 
@@ -274,11 +282,11 @@ Main part takes the full width, the arrow is 48 px wide. The list comes up as a 
 
 **Also consider**
 
-- Ranked actions (`buttons/ranked-actions`): Weight and place alone tell which action is the main one, so nobody has to read every label first. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/ranked-actions.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/ranked-actions.jpg)
-- menus/short-action-list (not in the index yet)
+- Primary, secondary and quiet buttons (`buttons/ranked-actions`): Weight and place alone tell which action is the main one, so nobody has to read every label first. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/ranked-actions.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/ranked-actions.jpg)
+- Dropdown menu (`menus/short-action-list`): Press a button, and a short list of actions opens under it. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/short-action-list.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/short-action-list.jpg)
 - Plain list (`choice-lists/plain-list`): Short labels under one question, read from top to bottom, with nothing to open and nothing chosen for you. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/plain-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/plain-list.jpg)
 
-### 4. Says why it is not ready (`buttons/says-why-not-ready`)
+### 4. Disabled button with reason (`buttons/says-why-not-ready`)
 
 A button that cannot run yet stays reachable, says what is missing and takes you there.
 
@@ -305,7 +313,7 @@ A button that cannot run yet stays reachable, says what is missing and takes you
 3. They press "Choose a shelf". Focus jumps to the first shelf that is free.
 4. They choose one. The line turns into a tick with "Bottom shelf", the count goes to "1 thing left".
 5. With the last thing done the button turns into the filled main button, in the same place: "Ready to confirm".
-6. Press: "Confirmed", and the text says who was emailed.
+6. Press: the button turns pale green with a tick and "Confirmed", and the text says who was emailed.
 
 **Behaviour**
 
@@ -313,7 +321,7 @@ A button that cannot run yet stays reachable, says what is missing and takes you
 - Order of the lines is the order of the fields.
 - Met conditions stay in the list with their value, they do not vanish.
 - A wrong value counts as missing and says what would be right: "Lower the temperature to 1,280 or less".
-- After the first press the missing fields also say "Needed to confirm" beside their label.
+- After the first press the missing fields also say "Needed to confirm" beside their label. A wrong value gets a red border and a short reason there: "Too hot for Kiln 2".
 - A condition only time can meet has no link. It says when, and offers "Tell me".
 - The button turns ready with the keystroke that completes it, not when the field is left.
 - Up to about four conditions. With more, use an ordinary button and a list of errors.
@@ -324,7 +332,7 @@ A button that cannot run yet stays reachable, says what is missing and takes you
 - Explained: list open, two links
 - Waiting: own part done, one line with a clock and a time
 - Ready: filled, list all ticks
-- Confirmed: fields locked, result in the text
+- Confirmed: fields locked, pale green button with a tick, result in the text. It must not be grey, or it looks like not ready
 
 **Keyboard**
 
@@ -363,7 +371,7 @@ Text, then the button at full width, then the list under it with 44 px lines. Wh
 - Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/beside-each-field.jpg)
 - usage-limits/locked-but-visible (not in the index yet)
 
-### 5. Stays on until pressed again (`buttons/stays-on`)
+### 5. Toggle button (follow, watch, save) (`buttons/stays-on`)
 
 The button is control and status in one: it switches at once, stays that way, and the same press takes it back.
 
@@ -389,7 +397,8 @@ The button is control and status in one: it switches at once, stays that way, an
 
 **Behaviour**
 
-- It switches with the press and saves 300 ms after the last one. On, off, on sends one message.
+- It switches with the press and saves 600 ms after the last one. On and off again within that time sends nothing.
+- A second press within 400 ms is taken for a double-click and ignored, and a held key counts once. Without this a double-click ends where it began, and nobody notices.
 - "Stop" shows only when the pointer has left and come back, never right after the press that switched it on.
 - The width is that of the longest word and never changes.
 - No question before switching off. If switching off loses something, it is the wrong control.
@@ -436,7 +445,7 @@ Same row and same button, 36 px high with a 44 px touch area. No "Stop", because
 - Multi-select toggle group (`segmented-controls/many-on-at-once`): Each button turns on or off by itself, so several can be on together. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/many-on-at-once.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/many-on-at-once.jpg)
 - notification-preferences/three-levels (not in the index yet)
 
-### 6. Press again to confirm (`buttons/press-again-to-confirm`)
+### 6. Two-press confirm button (`buttons/press-again-to-confirm`)
 
 The first press arms the button in place, and the second does it. No dialog gets in the way.
 
@@ -525,6 +534,9 @@ The same. The button is 36 px high with a 44 px touch area, and both presses lan
 - Labels like OK, Yes and Submit. Name the act: Confirm firing, Keep firing.
 - A spinner without a word, or a tick before the server has answered.
 - Relying on the button to stop a double order. It helps, but the server has to refuse the second one too.
+- A finished button in the same grey as a blocked one. It looks as if nothing happened.
+- Undo next to "was emailed". Send later, or do not offer it.
+- Messages in the corner that lie on top of the next button.
 
 ## Small variations
 
@@ -544,16 +556,16 @@ Not separate options. Vary these yourself.
 - Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
 - Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md)
 - form-layouts (not in the index yet)
-- data-tables (not in the index yet)
-- record-pages (not in the index yet)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
 - checkouts (not in the index yet)
 
 ## Goes with
 
-- menus (not in the index yet)
+- Menus (`menus`): Let people see what they can do with something, and do it. [Page](https://mj1618.github.io/handfeel/index/types/menus.md)
 - Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md)
 - Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
-- toasts (not in the index yet)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
 - Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 - Segmented controls and toggles (`segmented-controls`): Switch between a few close choices, or turn several on and off. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md)
 

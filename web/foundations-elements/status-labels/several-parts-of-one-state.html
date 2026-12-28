@@ -1,24 +1,24 @@
 <!doctype html>
-<html lang="en" data-theme="plain">
+<html lang="en" data-theme="plain" data-today="2026-12-28">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hires this week</title>
+<title>Two-part status badge</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .demo { max-width: 944px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; gap: var(--sp-4); }
+  .demo { max-width: 768px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
   .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
   .bar .ui-select { width: 176px; }
   .bar #odd { margin-left: auto; }
-  th.c-hire { width: 120px; } th.is-num { width: 112px; }
+  th.c-no { width: 88px; }
   thead th:first-child { border-top-left-radius: calc(var(--r-lg) - 1px); } thead th:last-child { border-top-right-radius: calc(var(--r-lg) - 1px); }
   .of { display: none; }
   td.pairs { width: 1px; padding-block: 8px !important; }
-  /* One label, two halves. Money is always left, bikes always right, and the line between them falls in the same place in every row. */
+  /* One label, two halves. Payment is always left, delivery always right, and the line between them falls in the same place in every row. */
   .pair { display: grid; grid-template-columns: var(--left, auto) var(--right, auto); padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); text-align: left; cursor: pointer; }
   .pair:is(:hover, [aria-expanded="true"]) { border-color: var(--text-muted); }
   .half { --_c: var(--text-muted); display: flex; align-items: center; gap: 7px; min-height: 28px; padding: 3px 10px; font-size: var(--fs-13); line-height: 18px; white-space: nowrap; }
@@ -37,10 +37,8 @@
   .side b { font-weight: var(--fw-strong); } .side span { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-wrap: pretty; }
   .side .ui-btn { justify-self: start; margin-top: var(--sp-3); }
   @media (max-width: 640px) {
-    .demo { padding: var(--sp-5) 0; }
-    .ui-pagehead, .bar { padding-inline: var(--sp-4); }
+    .demo { padding: var(--sp-4); }
     .bar .ui-select { flex: 1; width: auto; } .bar #odd { margin-left: 0; flex: 1 0 100%; }
-    .ui-card { border-radius: 0; border-inline: 0; }
     .of { display: block; padding: var(--sp-3) var(--sp-4) 0; font-weight: var(--fw-strong); }
     .ui-table--reflow tbody .pairs { grid-column: 2 / span 2; width: auto; padding: 0 !important; margin-top: 8px; }
     .pair { width: 100%; grid-template-columns: 1fr 1fr !important; } .half { min-height: 42px; white-space: normal; }
@@ -51,68 +49,67 @@
 </head>
 <body>
 <main class="demo">
-  <div class="ui-pagehead"><h1>Hires this week</h1></div>
+  <h1 class="ui-sr">Orders</h1>
   <div class="bar">
-    <label class="ui-select ui-select--sm"><span class="ui-sr">Money</span><select id="fMoney"></select></label>
-    <label class="ui-select ui-select--sm"><span class="ui-sr">Bikes</span><select id="fBikes"></select></label>
+    <label class="ui-select ui-select--sm"><span class="ui-sr">Payment</span><select id="fMoney"></select></label>
+    <label class="ui-select ui-select--sm"><span class="ui-sr">Delivery</span><select id="fShip"></select></label>
     <button type="button" class="ui-btn" id="odd" aria-pressed="false"></button>
   </div>
   <div class="ui-card">
     <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--card ui-table--reflow">
-      <thead><tr><th class="c-hire">Hire</th><th>Customer</th><th class="is-num">Total</th><th>Money and bikes</th></tr></thead>
+      <thead><tr><th class="c-no">Order</th><th>Customer</th><th>Payment and delivery</th></tr></thead>
       <tbody id="rows"></tbody></table></div>
-    <div class="ui-empty" id="none" hidden><i data-ui-icon="filter"></i><h3 id="noneTitle"></h3><p>The two filters work together.</p><div class="ui-empty__actions"><button type="button" class="ui-btn" id="clear">Show all hires</button></div></div>
+    <div class="ui-empty" id="none" hidden><i data-ui-icon="filter"></i><h3 id="noneTitle"></h3><p>The two filters work together.</p><div class="ui-empty__actions"><button type="button" class="ui-btn" id="clear">Show all orders</button></div></div>
   </div>
 </main>
 <div id="pops"></div>
 
 <script>
   const $ = (id) => document.getElementById(id), e = ui.escape, cash = (n) => ui.money(n);
-  // Two independent facts per hire. Each has its own words, and "bad" only when that half needs somebody.
+  // Two independent facts per order. Each has its own words, and "bad" only when that half needs somebody.
   const MONEY = { paid: ['Paid', 'ui-status--done'], part: ['Deposit paid', 'ui-status--part'], bill: ['Invoiced', 'ui-status--part'], unpaid: ['Not paid', '', 'alert'], declined: ['Card declined', '', 'x-circle'], refunded: ['Refunded', 'ui-status--stopped'] };
-  const BIKES = { back: ['Back', 'ui-status--done'], some: ['Some back', 'ui-status--part'], out: ['Out', 'ui-status--part'], late: ['Overdue', '', 'clock'] };
-  const hires = [
-    { n: 318, who: 'Aroha Ngata', count: 1, total: 64, money: 'paid', mText: 'By card today, 9:04 am.', bikes: 'out', bText: 'Bike 7, due today at 5:00 pm.' },
-    { n: 317, who: 'Thornbury School', count: 14, total: 980, money: 'bill', mText: 'Invoice sent Monday, due 28 July.', bikes: 'some', back: 12, bText: 'Bikes 11 and 47 are still out, due today at 5:00 pm.' },
-    { n: 316, who: 'Priya Raghunathan', count: 2, total: 128, money: 'declined', mText: 'Refused twice today, 10:20 am.', bikes: 'out', bText: 'Bikes 31 and 20, due today at 5:00 pm.' },
-    { n: 314, who: 'Mei-Ling Castellanos', count: 1, total: 45, money: 'paid', mText: 'By card today, 8:50 am.', bikes: 'late', late: '45 min', bText: 'Bike 44, due today at 1:55 pm. No answer to 2 calls.' },
-    { n: 311, who: 'Oskar Lindgren', count: 1, total: 64, money: 'refunded', mText: 'Given back Monday, 4:15 pm, by Tobias Lindqvist.', bikes: 'out', bText: 'Bike 22, due today at 5:00 pm.' },
-    { n: 307, who: 'Hana Takahashi', count: 1, total: 92, money: 'paid', mText: 'By card today, 1:10 pm.', bikes: 'back', bText: 'Bike 26, today at 1:10 pm.' },
-    { n: 305, who: 'Lucía Fernández', count: 2, total: 76, money: 'unpaid', mText: 'Nothing taken. The bikes came back on Monday.', bikes: 'back', bText: 'Bikes 3 and 5, Monday at 4:40 pm.' },
-    { n: 296, who: 'Bartholomew Fitzgerald-Nakamura', count: 1, total: 210, money: 'part', mText: '$60.00 on Friday. $150.00 is still to pay.', bikes: 'late', late: '3 days', bText: 'Bike 18, due Saturday at 5:00 pm.' },
+  const SHIP = { none: ['Not shipped', ''], packing: ['Packing', 'ui-status--part'], some: ['Partly shipped', 'ui-status--part'], late: ['Late', '', 'clock'], shipped: ['Shipped', 'ui-status--done'], stopped: ['Stopped', 'ui-status--stopped'] };
+  const orders = [
+    { n: 1048, who: 'Priya Raghunathan', total: 128, money: 'paid', mText: 'By card today, 9:04 am.', ship: 'none', sText: '2 items, promised for Wednesday.' },
+    { n: 1047, who: 'Aroha Ngata', total: 64, money: 'declined', mText: 'Refused twice today, 10:20 am.', ship: 'packing', sText: '1 item, promised for tomorrow.' },
+    { n: 1046, who: 'Thornbury School', total: 980, money: 'bill', mText: 'Invoice sent Monday, due 18 January.', ship: 'some', done: 12, count: 14, sText: '2 desk lamps are still to come.' },
+    { n: 1045, who: 'Mei-Ling Castellanos', total: 45, money: 'paid', mText: 'By card on Thursday, 8:50 am.', ship: 'late', late: '2 days', sText: 'Promised for Saturday. Not picked up yet.' },
+    { n: 1044, who: 'Oskar Lindgren', total: 64, money: 'refunded', mText: 'Given back today, 11:15 am, by Tobias Lindqvist.', ship: 'packing', sText: '1 item, on the packing list since 9:30 am.' },
+    { n: 1043, who: 'Bartholomew Fitzgerald-Nakamura', total: 210, money: 'part', mText: '$60.00 on Friday. $150.00 is still to pay.', ship: 'shipped', sText: 'Picked up today at 1:10 pm.' },
+    { n: 1042, who: 'Lucía Fernández', total: 76, money: 'unpaid', mText: 'Nothing taken yet.', ship: 'shipped', sText: 'Picked up on Wednesday at 4:40 pm.' },
   ];
-  if (ui.state === 'long-text') { MONEY.part[0] = 'Anzahlung eingegangen'; MONEY.refunded[0] = 'Vollständig zurückerstattet'; MONEY.declined[0] = 'Kartenzahlung abgelehnt'; MONEY.paid[0] = 'Bezahlt'; MONEY.bill[0] = 'In Rechnung gestellt'; MONEY.unpaid[0] = 'Nicht bezahlt'; BIKES.back[0] = 'Zurückgegeben'; BIKES.out[0] = 'Noch nicht zurückgegeben'; BIKES.late[0] = 'Überfällig seit'; hires.forEach((h) => { h.late = { '45 min': '45 Min.', '3 days': '3 Tagen' }[h.late]; }); }
+  if (ui.state === 'long-text') { Object.entries({ part: 'Anzahlung eingegangen', refunded: 'Vollständig erstattet', declined: 'Karte abgelehnt', paid: 'Bezahlt', bill: 'In Rechnung gestellt', unpaid: 'Nicht bezahlt' }).forEach(([k, w]) => { MONEY[k][0] = w; }); Object.entries({ none: 'Noch nicht versendet', packing: 'Wird verpackt', shipped: 'Versendet', late: 'Verspätet seit' }).forEach(([k, w]) => { SHIP[k][0] = w; }); orders.forEach((h) => { if (h.late) h.late = '2 Tagen'; }); }
   const german = ui.state === 'long-text' ? ' lang="de"' : '';
 
-  const clash = (h) => (h.money === 'refunded' && h.bikes !== 'back' ? (german ? 'Erstattet, aber das Rad fehlt noch' : 'Refunded, but the bike is still out') : h.money === 'unpaid' && h.bikes === 'back' ? (german ? 'Zurückgegeben, aber nie bezahlt' : 'Back, but never paid for') : '');
+  const clash = (h) => (h.money === 'refunded' && !['stopped', 'none'].includes(h.ship) ? (german ? 'Erstattet, wird aber noch verpackt' : 'Refunded, but still being packed') : h.money === 'unpaid' && h.ship === 'shipped' ? (german ? 'Versendet, aber nie bezahlt' : 'Shipped, but never paid for') : '');
   const badMoney = (h) => ['unpaid', 'declined'].includes(h.money);
   const wordM = (h) => MONEY[h.money][0];
-  const wordB = (h) => (h.bikes === 'some' ? german ? `${h.back} von ${h.count} zurück` : `${h.back} of ${h.count} back` : h.bikes === 'late' ? `${BIKES.late[0]} ${h.late}` : BIKES[h.bikes][0]);
+  const wordB = (h) => (h.ship === 'some' ? german ? `${h.done} von ${h.count} versendet` : `${h.done} of ${h.count} shipped` : h.ship === 'late' ? `${SHIP.late[0]} ${h.late}` : SHIP[h.ship][0]);
   const half = (word, [, mark, icon], bad) => `<span class="half${bad ? ' is-bad' : ''}">${bad ? ui.icon(icon) + word : `<span class="ui-status ${mark}">${word}</span>`}</span>`;
 
   let oddOnly = false;
-  const fill = (sel, any, words, key) => { const v = sel.value || 'any'; sel.innerHTML = `<option value="any">${any}</option>` + Object.entries(words).filter(([k]) => hires.some((h) => h[key] === k) || k === v).map(([k, w]) => `<option value="${k}">${w[0]} (${hires.filter((h) => h[key] === k).length})</option>`).join(''); sel.value = v; };
+  const fill = (sel, any, words, key) => { const v = sel.value || 'any'; sel.innerHTML = `<option value="any">${any}</option>` + Object.entries(words).filter(([k]) => orders.some((h) => h[key] === k) || k === v).map(([k, w]) => `<option value="${k}">${w[0]} (${orders.filter((h) => h[key] === k).length})</option>`).join(''); sel.value = v; };
 
   function act(h) {
-    const money = { unpaid: [`Record ${cash(h.total)}`, `${cash(h.total)} recorded at 2:40 pm.`], declined: [`Take ${cash(h.total)} again`, 'Went through today, 2:40 pm.'], part: ['Take $150.00', 'In full, today at 2:40 pm.'], bill: ['Mark as paid', 'Marked as paid today, 2:40 pm.'], refunded: h.bikes === 'back' ? null : [`Charge ${cash(h.total)} again`, 'Charged again today, 2:40 pm.'], paid: null }[h.money];
-    const bikes = { out: h.count > 1 ? 'Both are back' : 'It is back', late: 'It is back', some: `The other ${h.count - h.back} are back`, back: null }[h.bikes];
-    return { money, bikes };
+    const money = { unpaid: [`Record ${cash(h.total)}`, `${cash(h.total)} recorded at 2:40 pm.`], declined: [`Take ${cash(h.total)} again`, 'Went through today, 2:40 pm.'], part: ['Take $150.00', 'In full, today at 2:40 pm.'], bill: ['Mark as paid', 'Marked as paid today, 2:40 pm.'], refunded: h.ship === 'stopped' ? null : [`Charge ${cash(h.total)} again`, 'Charged again today, 2:40 pm.'], paid: null }[h.money];
+    const ship = h.money === 'refunded' && h.ship === 'packing' ? ['Stop packing', 'stopped', 'Taken off the packing list today, 2:40 pm.'] : { none: ['Start packing', 'packing', 'On the packing list since 2:40 pm.'], packing: ['Mark shipped', 'shipped', 'Picked up today, 2:40 pm.'], late: ['Mark shipped', 'shipped', 'Picked up today, 2:40 pm.'], some: ['Ship the rest', 'shipped', 'All 14 are on their way since 2:40 pm.'] }[h.ship];
+    return { money, ship };
   }
   function draw(focus) {
-    fill($('fMoney'), 'Any money state', MONEY, 'money'); fill($('fBikes'), 'Any bike state', BIKES, 'bikes');
-    const odd = hires.filter(clash).length;
+    fill($('fMoney'), 'Any payment', MONEY, 'money'); fill($('fShip'), 'Any delivery', SHIP, 'ship');
+    const odd = orders.filter(clash).length;
     $('odd').hidden = !odd && !oddOnly; $('odd').textContent = odd ? `${odd} ${odd === 1 ? 'does' : 'do'} not add up` : 'All of them add up'; $('odd').setAttribute('aria-pressed', oddOnly);
-    const m = $('fMoney').value, b = $('fBikes').value;
-    const shown = hires.filter((h) => (m === 'any' || h.money === m) && (b === 'any' || h.bikes === b) && (!oddOnly || clash(h) || h.kept));
-    $('rows').innerHTML = shown.map((h) => { const c = clash(h); return `<tr><td class="ui-num ui-muted" data-m="meta">Hire ${h.n}</td>
-      <td data-m="title"><span class="ui-two"><span>${e(h.who)}</span><small>${h.count} ${h.count === 1 ? 'bike' : 'bikes'}</small></span></td><td class="is-num" data-m="end">${cash(h.total)}</td>
-      <td class="pairs" data-m="status"${german}><button type="button" class="pair" id="pair-${h.n}" data-ui-popover="pop-${h.n}" aria-label="Hire ${h.n}. Money: ${wordM(h)}. ${h.count === 1 ? 'Bike' : 'Bikes'}: ${wordB(h)}.${c ? ` ${c}.` : ''}">${half(wordM(h), MONEY[h.money], badMoney(h))}${half(wordB(h), BIKES[h.bikes], h.bikes === 'late')}</button>
+    const m = $('fMoney').value, b = $('fShip').value;
+    const shown = orders.filter((h) => (m === 'any' || h.money === m) && (b === 'any' || h.ship === b) && (!oddOnly || clash(h) || h.kept));
+    $('rows').innerHTML = shown.map((h) => { const c = clash(h); return `<tr><td class="ui-num ui-muted" data-m="meta">#${h.n}</td>
+      <td data-m="title"><span class="ui-two"><span>${e(h.who)}</span><small class="ui-num">${cash(h.total)}</small></span></td>
+      <td class="pairs" data-m="status"${german}><button type="button" class="pair" id="pair-${h.n}" data-ui-popover="pop-${h.n}" aria-label="Order ${h.n}. Payment: ${wordM(h)}. Delivery: ${wordB(h)}.${c ? ` ${c}.` : ''}">${half(wordM(h), MONEY[h.money], badMoney(h))}${half(wordB(h), SHIP[h.ship], h.ship === 'late')}</button>
       ${c ? `<div class="clash">${ui.icon('alert')}${c}</div>` : ''}</td></tr>`; }).join('');
-    $('pops').innerHTML = shown.map((h) => { const a = act(h), c = clash(h); return `<div class="ui-popover pop" id="pop-${h.n}" popover aria-label="Hire ${h.n}, ${e(h.who)}"><div class="of">${e(h.who)}, hire ${h.n}</div>${c ? `<p>${ui.icon('alert')}<span>${c}. ${h.money === 'refunded' ? 'Get the bike back, or charge for the hire again.' : 'Ask for the money before the hire is closed.'}</span></p>` : ''}
-      <div class="sides"><section class="side"><h3>Money</h3><b>${wordM(h)}</b><span>${h.mText}</span>${a.money ? `<button type="button" class="ui-btn ui-btn--sm" data-n="${h.n}" data-do="money">${a.money[0]}</button>` : ''}</section>
-      <section class="side"><h3>${h.count === 1 ? 'Bike' : 'Bikes'}</h3><b>${wordB(h)}</b><span>${h.bText}</span>${a.bikes ? `<button type="button" class="ui-btn ui-btn--sm" data-n="${h.n}" data-do="bikes">${a.bikes}</button>` : ''}</section></div></div>`; }).join('');
+    $('pops').innerHTML = shown.map((h) => { const a = act(h), c = clash(h); return `<div class="ui-popover pop" id="pop-${h.n}" popover aria-label="Order ${h.n}, ${e(h.who)}"><div class="of">${e(h.who)}, order ${h.n}</div>${c ? `<p>${ui.icon('alert')}<span>${c}. ${h.money === 'refunded' ? 'Stop the packing, or charge the customer again.' : 'Ask for the money before the order is closed.'}</span></p>` : ''}
+      <div class="sides"><section class="side"><h3>Payment</h3><b>${wordM(h)}</b><span>${h.mText}</span>${a.money ? `<button type="button" class="ui-btn ui-btn--sm" data-n="${h.n}" data-do="money">${a.money[0]}</button>` : ''}</section>
+      <section class="side"><h3>Delivery</h3><b>${wordB(h)}</b><span>${h.sText}</span>${a.ship ? `<button type="button" class="ui-btn ui-btn--sm" data-n="${h.n}" data-do="ship">${a.ship[0]}</button>` : ''}</section></div></div>`; }).join('');
     $('wrap').hidden = !shown.length; $('none').hidden = shown.length > 0;
-    $('noneTitle').textContent = m === 'any' || b === 'any' ? 'No hire matches' : `No hire is both “${MONEY[m][0]}” and “${BIKES[b][0]}”`;
+    $('noneTitle').textContent = m === 'any' || b === 'any' ? 'No order matches' : `No order is both “${MONEY[m][0]}” and “${SHIP[b][0]}”`;
     fit();
     if (focus) ($(`pair-${focus}`) ?? $('fMoney')).focus();
   }
@@ -126,19 +123,19 @@
 
   $('pops').onclick = (ev) => {
     const t = ev.target.closest('[data-do]'); if (!t) return;
-    const h = hires.find((x) => x.n === Number(t.dataset.n)), was = { ...h }, a = act(h);
-    if (t.dataset.do === 'money') { h.money = 'paid'; h.mText = a.money[1]; } else { h.bikes = 'back'; h.bText = `Checked in today, 2:40 pm.`; }
+    const h = orders.find((x) => x.n === Number(t.dataset.n)), was = { ...h }, a = act(h);
+    if (t.dataset.do === 'money') { h.money = 'paid'; h.mText = a.money[1]; } else { h.ship = a.ship[1]; h.sText = a.ship[2]; }
     h.kept = true; draw(h.n);
     document.querySelectorAll('.ui-toast').forEach((t) => t.remove()); // one undo at a time, always for the last change
-    ui.toast(t.dataset.do === 'money' ? `Hire ${h.n} is paid` : `Hire ${h.n}: ${h.count === 1 ? 'bike' : 'all bikes'} back`, { action: 'Undo', onAction: () => { Object.assign(h, was); draw(h.n); } });
+    ui.toast(t.dataset.do === 'money' ? `Order ${h.n} is paid` : `Order ${h.n}: ${SHIP[h.ship][0].toLowerCase()}`, { action: 'Undo', onAction: () => { Object.assign(h, was); draw(h.n); } });
   };
-  const clean = () => hires.forEach((h) => { h.kept = false; });
-  $('fMoney').onchange = $('fBikes').onchange = () => { clean(); draw(); ui.say(`${$('rows').children.length} hires`); };
+  const clean = () => orders.forEach((h) => { h.kept = false; });
+  $('fMoney').onchange = $('fShip').onchange = () => { clean(); draw(); ui.say(`${$('rows').children.length} orders`); };
   $('odd').onclick = () => { oddOnly = !oddOnly; clean(); draw(); };
-  $('clear').onclick = () => { $('fMoney').value = $('fBikes').value = 'any'; oddOnly = false; draw(318); };
+  $('clear').onclick = () => { $('fMoney').value = $('fShip').value = 'any'; oddOnly = false; draw(1048); };
   draw();
-  if (ui.state === 'nothing-matches') { $('fMoney').value = 'declined'; $('fBikes').value = 'back'; draw(); }
-  if (ui.state === 'conflict') addEventListener('load', () => $('pair-311').click());
+  if (ui.state === 'nothing-matches') { $('fMoney').value = 'declined'; $('fShip').value = 'some'; draw(); }
+  if (ui.state === 'conflict') addEventListener('load', () => $('pair-1044').click());
 </script>
 </body>
 </html>

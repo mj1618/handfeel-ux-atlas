@@ -114,7 +114,7 @@ This is the phone form. Rows are at least 64 px high and the whole row is the ta
 **The same job elsewhere**
 
 - tablet: The list keeps its two lines at the left and the record opens beside it instead of over it. See List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md)
-- desktop: The two lines unfold into columns again, and a press on the row still opens the record. See data-tables/read-and-open (not in the index yet)
+- desktop: The two lines unfold into columns again, and a press on the row still opens the record. See Simple table with clickable rows (`data-tables/read-and-open`): A plain table with few columns. Click anywhere in a row to open that record. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/read-and-open.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/read-and-open.jpg)
 - phone: When rows need one quick action each, a swipe can do it without opening them. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/preview.jpg)
 - watch: Name and one figure on a row, the next five by date only. No search, no totals.
 - voice: Ask for one record by name and hear its first line; “more” reads the other facts in the order of the record.
@@ -208,7 +208,7 @@ This is the phone form. Turned sideways it shows more columns by itself, but it 
 
 **The same job elsewhere**
 
-- desktop: The same table with room: the first column and heads stay, and sideways scrolling starts only at many columns. See data-tables/sort-and-compare (not in the index yet)
+- desktop: The same table with room: the first column and heads stay, and sideways scrolling starts only at many columns. See Sortable table with sticky header (`data-tables/sort-and-compare`): Click a column header to sort. Header, first column and totals stay in view. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/sort-and-compare.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/sort-and-compare.jpg)
 - tablet: The same form with six or seven columns visible; the arrows can go.
 - desktop: For hundreds of rows at once: thin bars, with a lens that shows the real values. See Table Lens Data Grid (`table-lens-grid`): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel/components/desktop/table-lens-grid/), [notes](https://mj1618.github.io/handfeel/components/desktop/table-lens-grid/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/table-lens-grid/preview.jpg)
 - tv: Arrow keys of the remote move by one column, the focused row is marked, and nothing scrolls until the focus reaches the edge.
@@ -299,7 +299,7 @@ This is the phone form, with 12 px at the edges and between cards. From about 56
 **The same job elsewhere**
 
 - tablet: The same cards two or three abreast, all of one height. See card-grids (not in the index yet)
-- desktop: The labels go back into the column heads and the button becomes the last column. See data-tables (not in the index yet)
+- desktop: The labels go back into the column heads and the button becomes the last column. See Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
 - watch: One card per screen, turned with the crown; four fields at most, the button last.
 - print: Two cards abreast that never break over a page, for a driver’s clipboard.
 
@@ -387,7 +387,7 @@ This is the phone form: two columns beside the customer at 360 to 430 px. From a
 
 **The same job elsewhere**
 
-- desktop: With all columns visible, the row opens for things that were never columns: notes, photos, history. See data-tables/opens-in-the-row (not in the index yet)
+- desktop: With all columns visible, the row opens for things that were never columns: notes, photos, history. See Table with expandable rows (`data-tables/opens-in-the-row`): Click a row to unfold its details underneath, without leaving the table. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/opens-in-the-row.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/opens-in-the-row.jpg)
 - tablet: The same rule gives four to six columns; the arrow goes away when nothing is folded.
 - car: The same idea of rank: when attention is short, lower-ranked text leaves the row first. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel/components/car/driving-state-list/preview.jpg)
 
@@ -395,7 +395,7 @@ This is the phone form: two columns beside the customer at 360 to 430 px. From a
 
 - Two-line mobile rows (`small-screen-tables/two-line-rows`): Each row becomes a two-line list item. Press it to see every field. [Page](https://mj1618.github.io/handfeel/index/types/small-screen-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/small-screen-tables/two-line-rows.html), [picture](https://mj1618.github.io/handfeel/web/tables/small-screen-tables/previews/two-line-rows.jpg)
 - Horizontal scroll with fixed column (`small-screen-tables/fixed-name-column`): The name column stays in place while the other columns scroll sideways. [Page](https://mj1618.github.io/handfeel/index/types/small-screen-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/small-screen-tables/fixed-name-column.html), [picture](https://mj1618.github.io/handfeel/web/tables/small-screen-tables/previews/fixed-name-column.jpg)
-- data-tables/opens-in-the-row (not in the index yet)
+- Table with expandable rows (`data-tables/opens-in-the-row`): Click a row to unfold its details underneath, without leaving the table. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/opens-in-the-row.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/opens-in-the-row.jpg)
 
 ### 5. Column picker table (`small-screen-tables/pick-the-column`)
 
@@ -473,7 +473,7 @@ This is the phone form; the picker is 44 px high. In a wider space the picker op
 
 **The same job elsewhere**
 
-- desktop: Pressing a column head does the same with all columns in view. See data-tables/sort-and-compare (not in the index yet)
+- desktop: Pressing a column head does the same with all columns in view. See Sortable table with sticky header (`data-tables/sort-and-compare`): Click a column header to sort. Header, first column and totals stay in view. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/sort-and-compare.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/sort-and-compare.jpg)
 - desktop: With room for a real chart, the ranked bars stand beside the table. See bar-share-charts (not in the index yet)
 - watch: One figure per screen with the top three names; the crown steps to the next figure.
 - voice: “Which invoice is the largest?” gets the first row and the average as the answer.
@@ -522,12 +522,12 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- data-tables (not in the index yet)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
 - table-filters (not in the index yet)
 - Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md)
-- record-pages (not in the index yet)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
 - Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md)
-- pagination (not in the index yet)
+- Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md)
 
 ## Sources
 

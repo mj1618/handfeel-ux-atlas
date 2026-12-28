@@ -147,7 +147,7 @@
 
   $('here').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) start(b.dataset.id); if (e.target.closest('#group')) { drawList(); ui.show($('list'), $('group'), { align: 'end' }); $('list').querySelector('button').focus({ focusVisible: false }); } });
   const drawList = () => { $('list').innerHTML = `<h2>${here.length} others here</h2>${here.map((x) => `<button type="button" data-id="${x.id}">${face(PEOPLE[x.id])}<span class="ui-two"><span>${ui.escape(PEOPLE[x.id].name)}</span><small>${doing(x).replace(/^./, (l) => l.toUpperCase())}</small></span><b>${follow === x.id ? 'Stop' : 'Follow'}</b></button>`).join('')}`; };
-  $('list').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) { ui.close('list'); start(b.dataset.id); } });
+  $('list').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) { ui.close('list'); start(b.dataset.id); setTimeout(() => { if (document.activeElement === document.body) (follow ? $('stop') : $('group'))?.focus({ focusVisible: false }); }, 60); } });
   $('stop').onclick = () => end(); $('mine').onclick = () => end(true);
   // Any move of your own ends it: scrolling, pressing a cell, typing.
   for (const t of ['wheel', 'touchmove', 'pointerdown']) sheet.addEventListener(t, () => end(), { passive: true });

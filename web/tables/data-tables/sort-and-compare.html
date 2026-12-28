@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sortable table with sticky header: data tables</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+/* The table sits in one frame with its own head and foot. On a phone the frame runs to the edges. */
+.frame { position: relative; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-width: 0; overflow: clip; }
+.frame .ui-table > thead th { border-bottom-color: var(--line-press); }
+.frame .ui-table > tbody:last-child > tr:last-child > * { border-bottom: 0; }
+.frame__foot { display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; padding: 6px 8px 6px 12px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.frame__foot > :first-child { flex: 1; min-width: 0; }
+.ui-page { gap: var(--sp-4); }
+.phone { display: none; }
+@media (max-width: 640px) {
+  .phone { display: revert; } .desk { display: none !important; }
+  .frame { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; }
+  .frame__foot { padding-left: 16px; }
+}
+@media (max-width: 480px) { .ui-pagehead__actions { flex: none; } }
+input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box has its own cross */
+/* On a phone each row is a short list item: name and figure, second line, state */
+@container ui-table (max-width: 640px) {
+  .frame .ui-table.ui-table--reflow tbody tr { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 16px; }
+  .frame .ui-table--reflow tbody :is([data-m="title"], [data-m="meta"], [data-m="status"]) { grid-column: 1; }
+  .frame .ui-table--reflow tbody :is([data-m="end"], [data-m="meta-end"]) { grid-column: 2; }
+  .frame .ui-table--reflow tbody [data-m="status"] { margin-top: 2px; }
+}
+
+/* The table fills the window and scrolls inside itself, so head, first column and totals can stay */
+body { overflow: hidden; }
+.fit { height: 100dvh; padding: var(--sp-6) var(--sp-8); gap: var(--sp-3); grid-template-rows: auto auto minmax(0, 1fr); }
+.frame { display: grid; min-height: 0; }
+.scroll { overflow: auto; overscroll-behavior: contain; scroll-padding: 40px 0 44px 240px; }
+.scroll:focus-visible { outline-offset: -2px; border-radius: var(--r-lg); }
+.wide { border-collapse: separate; border-spacing: 0; --_row: 36px; font-size: var(--fs-13); }
+.wide th, .wide td { white-space: nowrap; }
+.wide thead th { position: sticky; top: 0; z-index: 2; height: 40px; }
+.wide thead small { font-size: var(--fs-12); line-height: 1; font-weight: var(--fw-regular); }
+.wide tfoot > tr > * { position: sticky; bottom: 0; z-index: 2; height: 44px; background: var(--surface); border-top: 1px solid var(--line-press); }
+.wide tfoot small { margin-right: 4px; color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-regular); }
+.wide .pin { position: sticky; left: 0; z-index: 1; width: 240px; min-width: 240px; max-width: 240px; overflow: hidden; text-overflow: ellipsis; font-weight: var(--fw-medium); text-align: left; background: var(--surface); }
+.wide :is(thead, tfoot) .pin { z-index: 3; }
+.scroll.is-moved .pin { box-shadow: 1px 0 var(--line-press); }
+.scroll.is-moved thead .pin { box-shadow: 1px 0 var(--line-press), inset 0 -1px var(--line-press); }
+.wide .by-1 { background: var(--wash-accent); }
+.wide thead .by-1 { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.wide tfoot .by-1 { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.wide tbody tr:hover { background: var(--wash-1); }
+.wide tbody tr:hover .pin { background: color-mix(in srgb, var(--text) 4%, var(--surface)); }
+.wide .long { max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+.wide .ui-sort { min-height: 28px; }
+.wide .ui-sort sup { font-size: 11px; line-height: 0; font-weight: var(--fw-strong); vertical-align: baseline; position: relative; top: -.4em; }
+.more { position: absolute; inset: 0 0 0 auto; width: 32px; pointer-events: none; z-index: 4; background: linear-gradient(to left, var(--wash-3), transparent); opacity: 0; transition: opacity var(--dur-2); }
+.more.is-on { opacity: 1; }
+.order { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); min-height: 32px; }
+.order > span { color: var(--text-muted); }
+.order .ui-chip .ui-icon { width: 14px; height: 14px; }
+@media (max-width: 640px) {
+  .fit { padding: var(--sp-4) var(--sp-4) 0; }
+  .wide .pin { width: 160px; min-width: 160px; max-width: 160px; padding-left: 16px; line-height: 18px; white-space: normal; } .wide tbody .pin > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .fit > .ui-toolbar .ui-control { order: 1; }
+  .wide { --_row: 48px; } .wide thead th { height: 44px; } .wide .ui-sort { min-height: 40px; }
+  .scroll { scroll-padding-left: 160px; }
+  .frame { border-bottom: 0; }
+  .order { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--sp-4) * -1); padding: 2px var(--sp-4); scrollbar-width: none; } .order > * { flex: none; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page fit">
+  <header class="ui-toolbar">
+    <h1 class="ui-title" style="margin-right:auto">Products</h1>
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a product" placeholder="Product, SKU or supplier" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <span class="ui-select"><select id="cat" aria-label="Category"><option value="">Any category</option></select></span>
+  </header>
+  <div class="order" id="order" role="group" aria-label="Order of the rows"></div>
+  <section class="frame" aria-label="Products">
+    <div class="scroll" id="scroll" tabindex="0" role="region" aria-label="Products, scrolls both ways">
+      <table class="ui-table wide" id="table">
+        <caption class="ui-sr">Products with prices, sales and stock. Column heads are buttons that sort.</caption>
+        <thead id="head"></thead><tbody id="rows"></tbody><tfoot id="foot"></tfoot>
+      </table>
+    </div>
+    <div class="more" id="more"></div>
+  </section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="then" popover aria-label="Then sort by"></div>
+
+<script>
+/* The same 340 products in every option of this type: the product list of an invented online shop for the home. */
+const TODAY = ui.date.fromIso('2026-12-28');
+const day = (offset) => ui.date.addDays(TODAY, offset);
+const dayText = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const STATES = {
+  active: { text: 'Active', mark: ' ui-status--done ui-status--good' },
+  low: { text: 'Low stock', mark: ' ui-status--part ui-status--warn' },
+  out: { text: 'Out of stock', mark: ' ui-status--stopped ui-status--bad' },
+  draft: { text: 'Draft', mark: '' },
+  archived: { text: 'Archived', mark: ' ui-status--done' },
+};
+const SUPPLIERS = ['Harbour Textiles', 'Oak and Iron', 'Clayworks Studio', 'Brightside Lighting', 'Northgate Trading', 'Lindqvist and Daughters', 'Paper Lane'];
+const PRODUCTS = (() => {
+  let seed = 88340; // always the same numbers
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const between = (a, b, dp = 0) => +(a + rnd() * (b - a)).toFixed(dp);
+  const pick = (list) => list[Math.floor(rnd() * list.length)];
+  // category, suppliers, sizes, colours, then products with price and grams
+  const kinds = [
+    ['Clothing', [0, 5], ['S', 'M', 'L', 'XL'], ['white', 'navy', 'black', 'olive', 'grey', 'sand'], [['Cotton T-shirt', 29, 180], ['Linen shirt', 79, 240], ['Wool jumper', 119, 520], ['Fleece hoodie', 89, 610], ['Denim jacket', 139, 900], ['Rain jacket', 159, 480], ['Chino shorts', 59, 310], ['Pyjama set', 69, 420], ['Lounge pants', 55, 360], ['Bathrobe', 99, 1100]]],
+    ['Bedding', [0, 5], ['Single', 'Double', 'Queen', 'King'], ['white', 'grey', 'sage', 'blush', 'navy', 'natural'], [['Linen sheet set', 189, 1900], ['Quilt cover', 129, 1300], ['Cotton blanket', 89, 1500], ['Waffle bedspread', 109, 1700], ['Pillowcase pair', 39, 260], ['Mattress protector', 65, 1200]]],
+    ['Bathroom', [0, 4], ['Hand', 'Bath', 'Sheet'], ['white', 'grey', 'sage', 'navy', 'sand', 'rust'], [['Cotton towel', 25, 520], ['Bath mat', 35, 700], ['Waffle towel', 29, 380]]],
+    ['Kitchen', [2, 1, 4], null, ['white', 'black', 'speckled', 'blue', 'green', 'cream'], [['Ceramic mug', 16, 340], ['Dinner plate', 22, 620], ['Cereal bowl', 18, 410], ['Serving platter', 48, 1150], ['Cast-iron pan', 95, 2600], ['Salad bowl', 54, 980], ['Teapot', 62, 860], ['Salt and pepper set', 28, 300], ['Bread bin', 74, 1800], ['Oven dish', 45, 1400], ['Water jug', 42, 900], ['Tea towel pair', 19, 160], ['Apron', 36, 220]]],
+    ['Lighting', [3, 1], null, ['white', 'black', 'brass', 'green', 'grey', 'red'], [['Table lamp', 85, 1600], ['Desk lamp', 69, 1300], ['Floor lamp', 179, 5200], ['Pendant light', 129, 1900], ['Wall light', 95, 1100], ['Night light', 24, 210]]],
+    ['Furniture', [1, 4, 5], null, ['oak', 'walnut', 'black', 'white', 'grey', 'green'], [['Side table', 149, 6400], ['Dining chair', 189, 5800], ['Bar stool', 129, 5100], ['Bookshelf', 299, 21000], ['Coat rack', 89, 3900], ['Storage bench', 259, 16500], ['Desk', 399, 27000], ['Shoe rack', 79, 3600]]],
+    ['Decor', [2, 6, 4], null, ['white', 'black', 'natural', 'green', 'pink', 'blue'], [['Vase', 38, 780], ['Picture frame', 27, 450], ['Scented candle', 32, 380], ['Cushion cover', 34, 190], ['Wall mirror', 119, 4200], ['Plant pot', 26, 950], ['Wool rug', 249, 7400], ['Woven basket', 45, 700]]],
+    ['Stationery', [6], null, ['black', 'navy', 'red', 'green', 'grey', 'pink'], [['Notebook', 18, 260], ['Desk organiser', 39, 640], ['Weekly planner', 24, 310]]],
+  ];
+  const all = kinds.flatMap(([category, sup, sizes, colours, items]) => items.flatMap(([name, price, grams]) => { const cost = between(.34, .62, 3); return colours.map((c) => ({ name: `${name}, ${c}`, category, sup, sizes, price, costAt: cost, grams })); }));
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  const at = all.findIndex((p) => p.name === 'Rain jacket, navy'); [all[334], all[at]] = [all[at], all[334]]; all[334].name = 'Waterproof hooded rain jacket with taped seams and travel pouch, navy';
+  return all.slice(0, 340).map((k, i) => {
+    const n = i + 1, r = rnd(), late = n > 300;
+    let state = late ? (r < .56 ? 'active' : r < .7 ? 'low' : r < .8 ? 'out' : 'draft') : (r < .7 ? 'active' : r < .81 ? 'low' : r < .88 ? 'out' : r < .92 ? 'draft' : 'archived');
+    if (n === 339 || n === 338) state = 'active'; if (n === 335) state = 'active'; if (n === 337) state = 'low';
+    const names = k.sizes ?? ['One size'], per = Math.max(3, Math.round(420 / Math.sqrt(k.price) / names.length)); // cheap things are held in larger numbers
+    const stock = { active: () => names.map(() => between(per * .5, per * 2)), low: () => names.map((_, j) => (j ? between(0, 3) : between(1, 5))), out: () => names.map(() => 0), draft: () => names.map(() => (rnd() < .4 ? between(per * .5, per) : 0)), archived: () => names.map(() => 0) }[state]();
+    const p = { n, sku: 1000 + n, name: k.name, category: k.category, supplier: SUPPLIERS[pick(k.sup)], state, price: k.price, cost: +(k.price * k.costAt).toFixed(2), grams: k.grams, warehouse: pick(['Sydney', 'Sydney', 'Perth']), bay: `${pick(['A', 'B', 'C', 'D'])}${between(1, 24)}`, sizes: names.map((name, j) => ({ name, stock: stock[j] })), stock: stock.reduce((a, b) => a + b, 0), added: day(Math.round(-300 + n * .87)) };
+    p.margin = +((1 - p.cost / p.price) * 100).toFixed(1); p.worth = +(p.cost * p.stock).toFixed(2);
+    if (state === 'low' || state === 'out') Object.assign(p, { onOrder: Math.round(per * names.length / 10) * 10 + 10, due: day(between(3, 16)) });
+    if (state !== 'draft') {
+      const pace = state === 'archived' ? 0 : between(4, 900 / Math.sqrt(k.price)) * (rnd() < .15 ? 1.7 : .8);
+      p.weeks = Array.from({ length: 8 }, (_, w) => Math.round(pace / 4.3 * (1 + (w - 4) * .07) * (.7 + rnd() * .6)));
+      p.sold = p.weeks.slice(4).reduce((a, b) => a + b, 0); p.sales = p.sold * p.price; p.returns = between(.4, k.category === 'Clothing' ? 11 : 4.5, 1); p.rating = between(3.4, 4.9, 1); p.reviews = between(3, 460);
+      p.lastSold = day(state === 'archived' ? -between(40, 90) : -between(0, 3));
+    }
+    return p;
+  });
+})();
+const CATEGORIES = [...new Set(PRODUCTS.map((p) => p.category))].sort();
+const esc = ui.escape;
+const num = (n, dp = 0) => (n == null ? '' : n.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp }));
+const money = (n) => (n == null ? '' : ui.money(n));
+const none = (why = 'Not known yet') => `<span class="ui-muted" aria-hidden="true">–</span><span class="ui-sr">${why}</span>`;
+const stateMark = (p) => `<span class="ui-status${STATES[p.state].mark}">${STATES[p.state].text}</span>`;
+const products = (n) => `${num(n)} ${n === 1 ? 'product' : 'products'}`;
+const words = (p) => `${p.name} ${p.sku} ${p.category} ${p.supplier}`; // what a search looks through
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+/* What each column holds, how it sorts, and what stands under it */
+const total = (k) => (list) => list.reduce((a, l) => a + (l[k] ?? 0), 0);
+const per = (k, by) => (list) => { const n = total(by)(list); return n ? list.reduce((a, l) => a + (l[k] ?? 0) * (l[by] ?? 0), 0) / n : null; }; // an average that counts big sellers for more
+const COLS = [
+  { k: 'name', name: 'Product', cell: (l) => `<span>${ui.mark(l.name, view.q)}</span>`, text: 1 },
+  { k: 'category', name: 'Category', text: 1 },
+  { k: 'price', name: 'Price', unit: '$', num: 2 },
+  { k: 'sold', name: 'Sold', unit: '30 days', num: 0, foot: total('sold') },
+  { k: 'sales', name: 'Sales', unit: '$', num: 0, foot: total('sales') },
+  { k: 'margin', name: 'Margin', unit: '%', num: 1, avg: per('margin', 'sales') },
+  { k: 'stock', name: 'In stock', num: 0, foot: total('stock') },
+  { k: 'returns', name: 'Returns', unit: '%', num: 1, avg: per('returns', 'sold') },
+  { k: 'rating', name: 'Rating', unit: 'of 5', num: 1, avg: per('rating', 'reviews') },
+  { k: 'reviews', name: 'Reviews', num: 0, foot: total('reviews') },
+  { k: 'cost', name: 'Cost', unit: '$', num: 2 },
+  { k: 'worth', name: 'Stock value', unit: '$', num: 0, foot: total('worth') },
+  { k: 'supplier', name: 'Supplier', text: 1 },
+  { k: 'state', name: 'Status', cell: (l) => stateMark(l), rank: (l) => Object.keys(STATES).indexOf(l.state), text: 1, up: 'active first', down: 'archived first' },
+];
+const col = (k) => COLS.find((c) => c.k === k);
+const way = (c, dir) => (dir === 'up' ? c.up ?? (c.text ? 'A to Z' : 'low to high') : c.down ?? (c.text ? 'Z to A' : 'high to low'));
+const first = (c) => (c.text ? 'up' : 'down'); // names start at A, figures start with the highest
+let sort = { 'by-name': [], 'two-sorts': [['category', 'up'], ['sales', 'down']] }[ui.state] ?? [['sales', 'down']];
+const view = { q: '', cat: ui.state === 'totals' ? 'Kitchen' : '' };
+
+$('cat').insertAdjacentHTML('beforeend', CATEGORIES.map((k) => `<option>${k}</option>`).join('')); $('cat').value = view.cat;
+
+function compare(a, b) {
+  for (const [k, dir] of sort.length ? sort : [['name', 'up']]) {
+    const c = col(k), get = (l) => (l[k] == null ? null : c.rank ? c.rank(l) : l[k]), x = get(a), y = get(b);
+    if (x === y) continue;
+    if (x === null) return 1; if (y === null) return -1; // what is not known stays at the end, both ways
+    return (typeof x === 'string' ? x.localeCompare(y) : x - y) * (dir === 'up' ? 1 : -1);
+  }
+  return a.name.localeCompare(b.name);
+}
+const kls = (c, i) => `${i ? '' : 'pin'}${c.num != null ? ' is-num' : ''}${c.k === 'supplier' ? ' long' : ''}${sort[0]?.[0] === c.k ? ' by-1' : ''}`.trim();
+const val = (c, l) => (c.cell ? c.cell(l) : l[c.k] == null ? none('Not on sale yet') : c.num != null ? num(l[c.k], c.num) : ui.mark(String(l[c.k]), view.q));
+
+function draw() {
+  const list = PRODUCTS.filter((l) => (!view.cat || l.category === view.cat) && ui.matches(words(l), view.q)).sort(compare);
+  $('head').innerHTML = `<tr>${COLS.map((c, i) => {
+    const at = sort.findIndex(([k]) => k === c.k), dir = sort[at]?.[1];
+    return `<th scope="col" class="${kls(c, i)}"${at === 0 ? ` aria-sort="${dir === 'up' ? 'ascending' : 'descending'}"` : ''}><button class="ui-sort" data-k="${c.k}"${dir ? ' style="color:var(--text)"' : ''}><span>${c.name}${c.unit ? ` <small>${c.unit}</small>` : ''}</span><svg class="ui-icon" aria-hidden="true"${dir ? ` style="opacity:1;rotate:${dir === 'up' ? 180 : 0}deg"` : ''}><use href="#i-arrow-down"/></svg>${sort.length > 1 && at >= 0 ? `<sup>${at + 1}</sup>` : ''}${at > 0 ? `<span class="ui-sr">sorted ${at === 1 ? 'second' : 'third'}, ${way(c, dir)}</span>` : ''}</button></th>`;
+  }).join('')}</tr>`;
+  $('rows').innerHTML = list.length ? list.map((l) => `<tr>${COLS.map((c, i) => (i ? `<td class="${kls(c, i)}"${/long/.test(kls(c, i)) && String(l[c.k] ?? '').length > 27 ? ` title="${esc(l[c.k])}"` : ''}>${val(c, l)}</td>` : `<th scope="row" class="${kls(c, i)}"${l.name.length > 32 ? ` title="${esc(l.name)}"` : ''}>${val(c, l)}</th>`)).join('')}</tr>`).join('')
+    : `<tr><td colspan="${COLS.length}" style="height:160px"><span class="ui-row" style="position:sticky;left:12px;width:max-content">No product matches. <button class="ui-btn ui-btn--sm" id="clear">Show every product</button></span></td></tr>`;
+  $('foot').innerHTML = `<tr>${COLS.map((c, i) => {
+    const v = c.foot?.(list) ?? null, a = c.avg?.(list) ?? null;
+    const say = !i ? products(list.length) : v !== null ? num(v, c.num) : a !== null ? `<small>avg</small>${num(a, c.num)}` : '';
+    return i ? `<td class="${kls(c, i)}">${say}</td>` : `<th scope="row" class="pin${sort[0]?.[0] === 'name' ? ' by-1' : ''}">${say}</th>`;
+  }).join('')}</tr>`;
+  drawOrder(); edges();
+}
+function drawOrder() {
+  $('order').innerHTML = `<span>Sorted by</span>${sort.length ? sort.map(([k, dir], i) => `${i ? '<span>then</span>' : ''}<span class="ui-chip" style="color:var(--text)"><button type="button" data-flip="${k}" aria-label="${col(k).name}, ${way(col(k), dir)}. Turn around">${col(k).name} <b>${way(col(k), dir)}</b>${ui.icon('up-down')}</button><button type="button" data-drop="${k}" aria-label="Stop sorting by ${col(k).name}">${ui.icon('x', 'sm')}</button></span>`).join('') : '<b style="font-weight:500">name</b>'}
+    ${sort.length < 3 ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" id="add" data-ui-menu="then">${ui.icon('plus')}${sort.length ? 'Then by' : 'Choose a column'}</button>` : ''}`;
+  $('then').innerHTML = COLS.filter((c) => !sort.some(([k]) => k === c.k)).map((c) => `<button class="ui-menu__item" role="menuitem" data-k="${c.k}"><span>${c.name}</span><kbd>${way(c, first(c))}</kbd></button>`).join('');
+}
+const told = () => ui.say(sort.length ? `Sorted by ${sort.map(([k, d]) => `${col(k).name}, ${way(col(k), d)}`).join(', then ')}` : 'Back in order of name');
+function resort(next, focus) {
+  sort = next; const x = $('scroll').scrollLeft; draw(); $('scroll').scrollTo(x, 0); lead(); told();
+  if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
+}
+const flip = (d) => (d === 'up' ? 'down' : 'up');
+$('head').addEventListener('click', (e) => {
+  const k = e.target.closest('.ui-sort')?.dataset.k; if (!k) return;
+  const at = sort.findIndex(([x]) => x === k), one = [k, at >= 0 ? flip(sort[at][1]) : first(col(k))];
+  if (e.shiftKey && sort.length && !(at === 0 && sort.length === 1)) resort(at >= 0 ? sort.map((s, i) => (i === at ? one : s)) : [...sort, one].slice(0, 3), `[data-k="${k}"]`);
+  else resort([at > 0 ? [k, sort[at][1]] : one], `[data-k="${k}"]`);
+});
+$('order').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.flip) resort(sort.map((s) => (s[0] === b.dataset.flip ? [s[0], flip(s[1])] : s)), `[data-flip="${b.dataset.flip}"]`);
+  if (b.dataset.drop) resort(sort.filter((s) => s[0] !== b.dataset.drop), '#add');
+});
+$('then').addEventListener('click', (e) => { const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; ui.hide($('then')); resort([...sort, [k, first(col(k))]], `[data-flip="${k}"]`); });
+$('q').addEventListener('input', () => { view.q = $('q').value.trim(); draw(); $('scroll').scrollTop = 0; });
+$('cat').addEventListener('change', () => { view.cat = $('cat').value; draw(); $('scroll').scrollTop = 0; ui.say($('foot').querySelector('th').textContent); });
+$('rows').addEventListener('click', (e) => { if (e.target.id === 'clear') { view.q = $('q').value = ''; view.cat = $('cat').value = ''; draw(); $('q').focus(); } });
+/* The column that leads the order is never out of view */
+function lead() { const s = $('scroll'), th = $('head').querySelector('.by-1:not(.pin)'), pin = $('head').querySelector('.pin').offsetWidth; if (!th) return; const x = th.offsetLeft; if (x < s.scrollLeft + pin || x + th.offsetWidth > s.scrollLeft + s.clientWidth) s.scrollLeft = x - pin; }
+/* A line beside the first column once something is under it, and a shade where more columns follow */
+function edges() { const s = $('scroll'); s.classList.toggle('is-moved', s.scrollLeft > 0); $('more').classList.toggle('is-on', s.scrollLeft + s.clientWidth < s.scrollWidth - 2); }
+$('scroll').addEventListener('scroll', edges, { passive: true }); addEventListener('resize', edges);
+draw(); lead();
+</script>
+</body>
+</html>

@@ -194,7 +194,7 @@ Filters wrap below the search. Suggestions are full-width rows, tall enough for 
 
 **Also consider**
 
-- search-boxes/narrows-the-list (not in the index yet)
+- Live list filter (`search-boxes/narrows-the-list`): The list below gets shorter with every letter you type. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/narrows-the-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/narrows-the-list.jpg)
 - table-filters/sheet-with-a-count (not in the index yet)
 - First-use empty state (`empty-states/first-use-one-step`): Says nothing is here yet and gives one button to add the first item. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/first-use-one-step.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/first-use-one-step.jpg)
 
@@ -537,10 +537,10 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- data-tables (not in the index yet)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
 - Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md)
 - Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md)
-- search-boxes (not in the index yet)
+- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md)
 - support-inboxes (not in the index yet)
 - Notification centres (`notification-centres`): Show people what is new, and take them to it. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md)
 - integrations (not in the index yet)
@@ -550,13 +550,13 @@ Not separate options. Vary these yourself.
 - Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel/index/types/loading.md)
 - Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md)
 - table-filters (not in the index yet)
-- search-boxes (not in the index yet)
-- data-tables (not in the index yet)
+- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
 - Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md)
 - imports-exports (not in the index yet)
 - setup-checklists (not in the index yet)
 - first-run (not in the index yet)
-- toasts (not in the index yet)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
 
 ## Sources
 

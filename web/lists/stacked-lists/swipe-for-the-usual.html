@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Swipe for the usual</title>
+<title>Swipe actions list</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -13,18 +13,17 @@
   #page { max-width: 760px; }
   .ui-pagehead { display: grid; gap: 4px; }
   .lead b { color: var(--text); font-weight: var(--fw-medium); }
-  .hint { display: none; align-items: center; gap: var(--sp-2); margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .hint { display: flex; align-items: center; gap: var(--sp-2); margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
   .hint > span { flex: 1; }
   .ui-card { overflow: clip; }
 
   /* The face of a row narrows as the action grows beside it. The name keeps its start, so you always see whose row it is. */
-  .item { position: relative; display: flex; overflow: hidden; border-bottom: 1px solid var(--line); touch-action: pan-y; scroll-margin: 60px; }
+  .item { position: relative; display: flex; overflow: hidden; border-bottom: 1px solid var(--line); touch-action: pan-y; user-select: none; -webkit-user-select: none; scroll-margin: 60px; }
   .ui-list > .item:last-child { border-bottom: 0; }
   .item:focus { outline: 0; }
   .item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .face { flex: 1; min-width: 0; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); overflow: hidden; }
   .top { position: relative; display: flex; align-items: center; gap: var(--sp-3); min-height: 64px; padding: 8px var(--sp-3) 8px var(--sp-4); }
-  .item.is-held { user-select: none; -webkit-user-select: none; }
   .open { flex: 1; min-width: 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
   .open::after { content: ""; position: absolute; inset: 0; }
   /* While a row is swiped the name keeps its width, and the time and the button are pushed out of the way instead */
@@ -36,11 +35,13 @@
   .item:not([data-side]) .ui-two > * { white-space: normal; }
   .time { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .top > .ui-btn { z-index: 1; }
+  /* The panel takes over from the buttons while it is open */
+  .item[data-side] .top > .ui-btn { opacity: 0; pointer-events: none; }
 
   .act { flex: 0 0 auto; width: 0; padding: 0; border: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: var(--fw-medium); white-space: nowrap; cursor: pointer;
     --_c: var(--good); background: color-mix(in oklab, var(--_c) 14%, var(--surface)); color: var(--_c); }
   .act--later { --_c: var(--warn); order: 2; }
-  .act--picked { order: 0; } .face { order: 1; }
+  .act--packed { order: 0; } .face { order: 1; }
   .act.is-sure { background: var(--_c); color: var(--surface); }
   .act:focus-visible { outline-offset: -4px; outline-color: currentColor; }
   .item:not(.is-held) .act { transition: width var(--dur-2) var(--ease-out); }
@@ -66,8 +67,8 @@
   @media (max-width: 640px) {
     .ui-page { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-4); }
     .ui-card { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; }
-    .hint:not([hidden]) { display: flex; }
     .desk { display: none; }
+    .item[data-side] .time { opacity: 0; }
     .top > .tick { width: 44px; --_h: 44px; border-radius: 50%; color: var(--good); }
     .more div > .ui-btn { flex: 1; }
   }
@@ -76,16 +77,16 @@
 <body>
 <main class="ui-page ui-page--narrow" id="page">
   <header class="ui-pagehead">
-    <div class="ui-pagehead__title"><h1>Collections today</h1></div>
+    <div class="ui-pagehead__title"><h1>Orders to pack today</h1></div>
     <p class="ui-pagehead__lead lead" id="lead"></p>
   </header>
-  <p class="hint" id="hint"><span>Swipe right when a parcel is picked up, left for not today.</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="known" aria-label="Hide this tip"><i data-ui-icon="x sm"></i></button></p>
+  <p class="hint" id="hint"><span>Swipe or drag a row: right when it is packed, left to move it to tomorrow.</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="known" aria-label="Hide this tip"><i data-ui-icon="x sm"></i></button></p>
   <div class="ui-card" id="card"></div>
   <div class="ui-card done" id="done"></div>
 </main>
 <script>
-/* Partridge Street Food Bank. The same 61 households in every option of this type.
-   name | people | food to avoid | day | time | already collected */
+/* An online shop's orders. The same 61 in every option of this type.
+   customer | items | delivery note | delivery day | total | already packed */
 const DAYS = [
   { word: 'Today', short: 'Today', date: 'Monday 28 December' },
   { word: 'Tomorrow', short: 'Tomorrow', date: 'Tuesday 29 December' },
@@ -94,114 +95,113 @@ const DAYS = [
   { word: 'Saturday', short: 'Sat 2 Jan', date: '2 January' },
   { word: 'Monday', short: 'Mon 4 Jan', date: '4 January' },
 ];
-const HOUSEHOLDS = `
-Bellamy, Ruth|1|Low salt|0|9:00 am|y
-Haddad family|6|Halal|0|9:15 am|y
-Kowalczyk family|3||0|9:45 am|y
-Adeyemi family|5|No nuts|0|10:30 am
-Mbeki-Lindgren family|4|No milk, baby formula stage 2|0|10:45 am
-Prasad family|7|Vegetarian, no egg|0|11:00 am
-Tierney, Colm|1||0|11:30 am
-Zhang family|4||0|11:45 am
-Nakamura, Aiko|2|No gluten|0|12:15 pm
-Abara family|4||1|9:00 am
-Castellanos family|5|No fish|1|9:15 am
-Doyle, Bernadette|1|Soft food|1|9:30 am
-Eriksen family|3||1|9:45 am
-Farah family|8|Halal, no nuts|1|10:00 am
-Gallagher family|4||1|10:15 am
-Ismail family|5|Halal|1|10:30 am
-Jovanovic, Mila|2|Baby food|1|10:45 am
-Lombardi family|3|No gluten|1|11:00 am
-Morrow, Desmond|1|No sugar|1|11:15 am
-Nguyen family|6||1|11:30 am
-Okonkwo family|4|No shellfish|1|11:45 am
-Rasmussen, Birgit|1||1|12:00 pm
-Vasquez family|5|No milk|1|12:15 pm
-Abdullahi family|7|Halal|3|9:00 am
-Bianchi, Teodoro|1||3|9:10 am
-Chaudhry family|5|Halal, no egg|3|9:20 am
-Demir family|4|Halal|3|9:30 am
-Fitzwilliam, Peggy|1|Low salt, soft food|3|9:40 am
-Greene family|3||3|9:50 am
-Hollis family|6|No nuts|3|10:00 am
-Kaplan family|4|Kosher|3|10:20 am
-Lindqvist, Sven|2||3|10:40 am
-Mutasa family|5||3|11:00 am
-O'Halloran family|7|No gluten|3|11:20 am
-Petrov family|3|No milk|3|11:40 am
-Rahman family|6|Halal|3|12:00 pm
-Silva family|4||3|12:20 pm
-Tamihana family|5|No fish|3|12:40 pm
-Whitlock, Edna|1|No sugar|3|1:00 pm
-Achterberg family|3||4|9:00 am
-Barrow, Joan|1||4|9:15 am
-Coelho family|4|No egg|4|9:30 am
-Dimitriou family|5||4|9:45 am
-Georgiou, Eleni|2|Vegetarian|4|10:00 am
-Hussain family|6|Halal|4|10:15 am
-Kelleher family|4||4|10:30 am
-Lau family|3|No peanuts|4|10:45 am
-Moreau family|5||4|11:00 am
-Pereira family|4|No gluten|4|11:15 am
-Sorensen, Axel|1||4|11:30 am
-Yilmaz family|5|Halal|4|11:45 am
-Beaumont family|3||5|9:00 am
-Clarke, Winifred|1|Soft food|5|9:15 am
-Faletau family|9||5|9:30 am
-Hartigan family|4|No milk|5|9:45 am
-Jankowski family|5||5|10:00 am
-Mensah family|6|No shellfish|5|10:15 am
-Novak, Petra|2||5|10:30 am
-Rossi family|3|No nuts|5|10:45 am
-Sandhu family|7|Vegetarian|5|11:00 am
-Walsh family|4||5|11:15 am`.trim().split('\n').map((line, i) => {
-  const [name, people, avoid, day, time, done] = line.split('|');
-  return { id: i + 1, name, people: +people, avoid, day: +day, time, done: !!done };
+const ORDERS = `
+Bennett Dental|2||0|96.40|y
+Harbour Cafe|6||0|412.00|y
+Kingsley Legal|3||0|178.90|y
+Adams Accounting|5|Leave at reception|0|248.50
+Maple Street Physiotherapy|4|Call before delivery, use the side door|0|1284.00
+Parker Architects|7||0|639.20
+Tran Family Pharmacy|1||0|42.00
+Westside Gym|4||0|315.75
+Nolan Interiors|2|Signature needed|0|1890.00
+Archer Plumbing|4||1|204.30
+Carter and Sons|5||1|356.00
+Daniel Osei|1|Leave at the door|1|38.50
+Elm Park Primary School|12|Deliver to the office|1|1046.80
+Farrow Travel|3||1|129.00
+Green Lane Florist|4||1|187.60
+Ivy House Bakery|5|Before 8 am|1|274.10
+Jasmine Patel|2||1|64.00
+Lakeside Veterinary Clinic|3||1|421.90
+Mitchell Motors|1||1|89.00
+Northgate Library|6|Loading dock at the back|1|508.25
+Oakwood Hotel|14||1|2310.00
+Rivera Studio|1||1|55.00
+Valley Child Care|5|Ring the bell|1|236.45
+Atlas Couriers|7||3|468.00
+Blake Morrison|1||3|24.90
+Clearwater Pools|5||3|392.40
+Dunbar Electrical|4||3|266.00
+Emma Lindgren|1|Leave with a neighbour|3|47.80
+Garden Room Cafe|3||3|158.00
+Highfield Medical Centre|9|Signature needed|3|1122.60
+Kirby Printing|4||3|303.20
+Lewis Tailoring|2||3|74.00
+Morgan Property Group|5||3|680.00
+Orchard Early Learning|7|Deliver to the office|3|519.95
+Priya Raman|3||3|112.30
+Redwood Brewing|6||3|742.00
+Summit Outdoor|4||3|398.60
+Taylor Hughes|1||3|31.00
+Windsor Theatre|5|Stage door|3|287.00
+Anchor Marine|3||4|214.70
+Bayside Yoga|1||4|58.00
+Copper Kettle Tea Rooms|4||4|196.20
+Donovan Roofing|5||4|433.00
+Grace Whitfield|2||4|69.90
+Hopkins Hardware|6||4|577.40
+Juniper Skin Clinic|4||4|348.00
+Lantern Books|3||4|143.50
+Meadow Farm Shop|5||4|262.00
+Pinewood Dental|4||4|311.80
+Sofia Alvarez|1||4|27.50
+Young and Partners|5||4|604.00
+Ashford Cleaning|3||5|138.60
+Bridge Street Deli|2||5|92.00
+Fairview Aged Care|9|Loading dock at the back|5|1405.00
+Hudson Freight|4||5|326.90
+Ingram Surveyors|5||5|451.00
+Newton Tutoring|6||5|218.40
+Oliver Grant|1||5|36.00
+Stone Bridge Builders|8||5|987.50
+Union Square Dentists|3|Before 9 am|5|254.00
+Zenith Cycles|4||5|379.00`.trim().split('\n').map((line, i) => {
+  const [name, items, note, day, total, done] = line.split('|');
+  return { id: 1040 + i, name, items: +items, note, day: +day, total: +total, done: !!done };
 });
-const people = (n) => (n === 1 ? '1 person' : `${n} people`);
-/* People first in every row, so the same fact is always in the same place. The line wraps and is never cut: it holds allergies. */
-const support = (h) => [people(h.people), h.avoid && h.avoid[0].toLowerCase() + h.avoid.slice(1)].filter(Boolean).join(', ');
-const initials = (h) => { const two = h.name.replace(/[^A-Za-z]/g, '').slice(0, 2); return two[0].toUpperCase() + two.slice(1).toLowerCase(); };
+const items = (n) => (n === 1 ? '1 item' : `${n} items`);
+/* The number first in every row, so the same fact is always in the same place. The line wraps and is never cut: it can hold a delivery note. */
+const support = (o) => [`#${o.id}`, items(o.items), o.note && o.note[0].toLowerCase() + o.note.slice(1)].filter(Boolean).join(', ');
+const initials = (name) => name.split(' ').filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
 const when = (day) => (day < 2 ? DAYS[day].word.toLowerCase() : DAYS[day].short);
-const crates = (n) => (n < 3 ? '1 crate' : n < 6 ? '2 crates' : '3 crates');
 
 const $ = (id) => document.getElementById(id), state = ui.state;
-const NOW = '10:24 am', KINDS = { picked: { word: 'Picked up', icon: 'check' }, later: { word: 'Not today', icon: 'calendar' } };
+const NOW = '10:24 am', KINDS = { packed: { word: 'Packed', icon: 'check', go: 'packed' }, later: { word: 'Tomorrow', icon: 'calendar', go: 'move to tomorrow' } };
 /* over: what was decided. at: when. tidy: the row has gone down to Done. */
-const today = HOUSEHOLDS.filter((h) => h.day === 0).map((h) => ({ ...h, over: h.done ? 'picked' : null, at: h.time, tidy: h.done, bad: false }));
+const today = ORDERS.filter((h) => h.day === 0).map((h, i) => ({ ...h, over: h.done ? 'packed' : null, at: ['8:50 am', '9:05 am', '9:40 am'][i], tidy: h.done, bad: false }));
 const get = (id) => today.find((h) => h.id === +id);
 const el = (id) => document.querySelector(`#card [data-id="${id}"]`);
-const result = (h) => (h.over === 'picked' ? `Picked up at ${h.at}` : 'Moved to tomorrow, 12:30 pm');
+const result = (h) => (h.over === 'packed' ? `Packed at ${h.at}` : 'Moved to tomorrow');
 let offline = state === 'not-saved', tidyTimer;
 
-const facts = (h) => `<dl class="ui-dl ui-dl--start"><dt>Parcel</dt><dd>${crates(h.people)}, shelf ${1 + h.id % 4}</dd><dt>Avoid</dt><dd>${ui.escape(h.avoid || 'Nothing')}</dd><dt>Last time</dt><dd>${h.id % 9 === 4 ? 'Missed Monday 21 December' : 'Monday 21 December, picked up'}</dd></dl>`;
+const facts = (h) => `<dl class="ui-dl ui-dl--start"><dt>Order</dt><dd>#${h.id}</dd><dt>Items</dt><dd>${h.items}</dd><dt>Delivery note</dt><dd>${ui.escape(h.note || 'None')}</dd></dl>`;
 function inside(h) {
   const name = ui.escape(h.name);
   if (h.over && !h.bad) return `<div class="face"><div class="top"><div class="ui-two" style="flex:1"><b>${name}</b><span class="said said--${h.over}">${ui.icon(KINDS[h.over].icon, 'sm')}${result(h)}<button class="ui-btn ui-btn--link" data-do="undo" aria-label="Undo, ${name}">Undo</button></span></div></div>${h.open ? `<div class="more">${facts(h)}</div>` : ''}</div>`;
-  return `<button type="button" class="act act--picked" data-do="picked" tabindex="-1" aria-hidden="true"></button>
+  return `<button type="button" class="act act--packed" data-do="packed" tabindex="-1" aria-hidden="true"></button>
     <button type="button" class="act act--later" data-do="later" tabindex="-1" aria-hidden="true"></button>
     <div class="face"><div class="top">
       <button type="button" class="open" aria-expanded="${!!h.open}" data-do="open"><span class="ui-two"><b>${name}</b><small>${ui.escape(support(h))}</small></span></button>
-      ${h.bad ? `<span class="said said--bad">${ui.icon('alert', 'sm')}Not saved<button class="ui-btn ui-btn--link" data-do="${h.bad}" aria-label="Try again, ${name}">Try again</button></span>` : `<span class="time">${h.time}</span>`}
-      <button type="button" class="ui-btn ui-btn--sm desk" data-do="later" aria-label="Not today, ${name}">Not today</button>
-      <button type="button" class="ui-btn ui-btn--sm desk" data-do="picked" aria-label="Picked up, ${name}">Picked up</button>
-      <button type="button" class="ui-btn ui-btn--icon tick" data-do="picked" aria-label="Picked up, ${name}">${ui.icon('check')}</button>
+      ${h.bad ? `<span class="said said--bad">${ui.icon('alert', 'sm')}Not saved<button class="ui-btn ui-btn--link" data-do="${h.bad}" aria-label="Try again, ${name}">Try again</button></span>` : `<span class="time">${ui.money(h.total)}</span>`}
+      <button type="button" class="ui-btn ui-btn--sm desk" data-do="later" aria-label="Move to tomorrow, ${name}">Move to tomorrow</button>
+      <button type="button" class="ui-btn ui-btn--sm desk" data-do="packed" aria-label="Packed, ${name}">Packed</button>
+      <button type="button" class="ui-btn ui-btn--icon tick" data-do="packed" aria-label="Packed, ${name}">${ui.icon('check')}</button>
     </div>${h.open ? `<div class="more">${facts(h)}
-      <div><button type="button" class="ui-btn" data-do="later">Not today</button><button type="button" class="ui-btn ui-btn--primary" data-do="picked">Picked up</button></div></div>` : ''}</div>`;
+      <div><button type="button" class="ui-btn" data-do="later">Move to tomorrow</button><button type="button" class="ui-btn ui-btn--primary" data-do="packed">Packed</button></div></div>` : ''}</div>`;
 }
 function draw(h) {
   const li = el(h.id); if (!li) return;
   li.className = `item${h.over && !h.bad ? ' is-over' : ''}${h.back ? ' is-back' : ''}`; li.removeAttribute('data-side'); li.style.minHeight = ''; li.innerHTML = inside(h);
 }
 function lead() {
-  const left = today.filter((h) => !h.over || h.bad).length, picked = today.filter((h) => h.over === 'picked' && !h.bad).length, later = today.filter((h) => h.over === 'later' && !h.bad).length;
-  $('lead').innerHTML = `<b>${left ? `${left} to hand over` : 'Nothing left to hand over'}</b>, ${picked} picked up${later ? `, ${later} moved to tomorrow` : ''}`;
+  const left = today.filter((h) => !h.over || h.bad).length, packed = today.filter((h) => h.over === 'packed' && !h.bad).length, later = today.filter((h) => h.over === 'later' && !h.bad).length;
+  $('lead').innerHTML = `<b>${left ? `${left} to pack` : 'Nothing left to pack'}</b>, ${packed} packed${later ? `, ${later} moved to tomorrow` : ''}`;
 }
 function paint() {
   const live = today.filter((h) => !h.tidy), done = today.filter((h) => h.tidy);
-  $('card').innerHTML = live.length ? `<ul class="ui-list" aria-label="To hand over">${live.map((h) => `<li class="item" data-id="${h.id}" tabindex="-1"></li>`).join('')}</ul>`
-    : `<div class="ui-empty">${ui.icon('check-circle')}<h3>Every parcel is dealt with</h3><p>The next collection is tomorrow at 9:00 am.</p></div>`;
+  $('card').innerHTML = live.length ? `<ul class="ui-list" aria-label="To pack">${live.map((h) => `<li class="item" data-id="${h.id}" tabindex="-1"></li>`).join('')}</ul>`
+    : `<div class="ui-empty">${ui.icon('check-circle')}<h3>All packed for today</h3><p>${14 + today.filter((h) => h.over === 'later').length} orders are due tomorrow.</p></div>`;
   live.forEach(draw);
   const wasOpen = $('done').querySelector('details')?.open;
   $('done').hidden = !done.length;
@@ -252,7 +252,7 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && past.length) { e.preventDefault(); undo(past.at(-1)); }
-  if (e.key === 'Escape') shut();
+  if (e.key === 'Escape' || e.key === 'Tab') shut();
 });
 $('known').onclick = () => { $('hint').hidden = true; };
 
@@ -261,24 +261,24 @@ const REST = 120, SHOW = 48, EDGE = 24, SLOP = 10;
 let held = null, swiped = false;
 const sure = (li) => Math.min(li.clientWidth * .55, 260);
 function side(li, x, stage) {
-  const h = get(li.dataset.id), kind = x > 0 ? 'picked' : 'later';
+  const kind = x > 0 ? 'packed' : 'later';
+  if (x && !li.dataset.side) li.style.minHeight = `${li.offsetHeight}px`; // before the panel narrows the text
   for (const b of li.querySelectorAll('.act')) {
     const on = b.dataset.do === kind && x !== 0; b.style.width = on ? `${Math.abs(x)}px` : 0; b.classList.toggle('is-sure', on && stage !== 'show');
-    if (on) { const text = `${ui.icon(KINDS[kind].icon, 'sm')}<span>${stage === 'sure' ? `Let go: ${KINDS[kind].word.toLowerCase()}` : KINDS[kind].word}</span>`; if (b.dataset.text !== text) { b.dataset.text = text; b.innerHTML = text; } }
+    if (on) { const text = `${ui.icon(KINDS[kind].icon, 'sm')}<span>${stage === 'sure' ? `Let go: ${KINDS[kind].go}` : KINDS[kind].word}</span>`; if (b.dataset.text !== text) { b.dataset.text = text; b.innerHTML = text; } }
   }
-  if (x) { if (!li.dataset.side) li.style.minHeight = `${li.offsetHeight}px`; li.dataset.side = kind; } else { delete li.dataset.side; li.style.minHeight = ''; }
+  if (x) li.dataset.side = kind; else { delete li.dataset.side; li.style.minHeight = ''; }
 }
 /* Only one row shows an action at a time */
 function shut(except) { document.querySelectorAll('.item[data-side]').forEach((li) => li !== except && side(li, 0)); }
 addEventListener('scroll', () => !held?.on && shut(), { passive: true });
-const canSwipe = (e) => e.pointerType !== 'mouse' || innerWidth <= 640;
 
 $('card').addEventListener('pointerdown', (e) => {
   swiped = false; const li = e.target.closest('.item');
-  shut(li); if (!li || held || e.button || !canSwipe(e) || (get(li.dataset.id).over && !get(li.dataset.id).bad)) return;
+  shut(li); if (!li || held || e.button || (get(li.dataset.id).over && !get(li.dataset.id).bad)) return;
   /* The outer edges belong to the phone's own back gesture */
   if (e.clientX < EDGE || e.clientX > innerWidth - EDGE) return;
-  held = { li, id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, base: li.dataset.side ? (li.dataset.side === 'picked' ? REST : -REST) : 0, on: false, dx: 0 };
+  held = { li, id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, base: li.dataset.side ? (li.dataset.side === 'packed' ? REST : -REST) : 0, on: false, dx: 0 };
 });
 addEventListener('pointermove', (e) => {
   if (!held || e.pointerId !== held.id) return;
@@ -300,20 +300,21 @@ function let_go(e) {
   g.li.classList.remove('is-held');
   if (e.type === 'pointercancel') return side(g.li, g.base, 'rest');
   /* A flick is too quick to have read the words, so it only shows the button */
-  if (g.stage === 'sure' && e.timeStamp - g.t > 250) return decide(g.li.dataset.id, g.dx > 0 ? 'picked' : 'later');
+  if (g.stage === 'sure' && e.timeStamp - g.t > 250) return decide(g.li.dataset.id, g.dx > 0 ? 'packed' : 'later');
   const x = Math.abs(g.dx) < SHOW ? 0 : Math.sign(g.dx) * REST;
-  side(g.li, x, 'rest'); if (x) hf.announce(`${KINDS[x > 0 ? 'picked' : 'later'].word}, button shown`);
+  side(g.li, x, 'rest'); if (x) hf.announce(`${KINDS[x > 0 ? 'packed' : 'later'].word}, button shown`);
 }
 addEventListener('pointerup', let_go); addEventListener('pointercancel', let_go);
 
-if (state === 'all-done') today.forEach((h) => { h.over ||= h.id === 6 ? 'later' : 'picked'; h.tidy = true; });
-if (state === 'done') Object.assign(get(4), { over: 'picked', at: NOW });
-if (state === 'undone') { get(4).back = true; }
-if (state === 'done' || state === 'all-done' || state === 'undone') $('hint').hidden = true;
+if (state === 'all-done') today.forEach((h) => { h.over ||= h.id === 1045 ? 'later' : 'packed'; h.tidy = true; });
+if (state === 'done') Object.assign(get(1043), { over: 'packed', at: NOW });
+if (state === 'undone') { get(1043).back = true; }
+if (state === 'rest' || state === 'done' || state === 'all-done' || state === 'undone') $('hint').hidden = true;
 paint();
-if (state === 'swiped') side(el(4), REST, 'rest');
-if (state === 'undone') document.querySelector('#card .open small').textContent = 'Back on the list. ' + support(get(4));
-if (state === 'not-saved') { $('hint').hidden = true; Object.assign(get(4), { over: 'picked', bad: 'picked', at: NOW }); paint(); }
+/* First visit: two rows rest open, one each way, until the first touch, press or Escape. The swipe is on show before anybody has to guess it. */
+if (state === 'default') { side(el(1043), REST, 'rest'); side(el(1045), -REST, 'rest'); }
+if (state === 'undone') document.querySelector('#card .open small').textContent = 'Back on the list. ' + support(get(1043));
+if (state === 'not-saved') { $('hint').hidden = true; Object.assign(get(1043), { over: 'packed', bad: 'packed', at: NOW }); paint(); }
 </script>
 </body>
 </html>

@@ -292,7 +292,7 @@ The box stays under the top bar and does not open the keyboard by itself. The ma
 - Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/menu-and-page.jpg)
 - Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
 - Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/jump-box.jpg)
-- search-boxes/suggests-as-you-type (not in the index yet)
+- Search with autosuggest (`search-boxes/suggests-as-you-type`): A panel under the field suggests searches and shows top products as you type. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/suggests-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/suggests-as-you-type.jpg)
 
 ### 4. In a window over the work (`settings-pages/in-a-window`)
 
@@ -500,7 +500,7 @@ Not separate options. Vary these yourself.
 - team-members (not in the index yet)
 - permissions (not in the index yet)
 - Checkboxes and switches (`checkboxes-switches`): Turn things on or off, or pick any number from a visible list. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md)
-- search-boxes (not in the index yet)
+- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md)
 
 ## Sources
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A stream with an end</title>
+<title>Feed with new-posts button</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -57,28 +57,28 @@
 <body>
 <main class="ui-page ui-page--narrow" id="list-page">
   <div class="waiting" id="waiting"></div>
-  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="title" tabindex="-1">Noticeboard</h1></div></header>
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="title" tabindex="-1">Team updates</h1></div></header>
   <div id="trouble" hidden></div>
   <div id="feed" role="feed" aria-labelledby="title" aria-busy="false"></div>
   <section class="end" id="end"></section>
 </main>
 <script>
-/* Partridge Street Food Bank: what the team tells each other. Newest first. */
+/* What the team of an online shop tells each other. Newest first. */
 const PEOPLE = { mo: ['Marguerite Osei', 'MO', 1], tl: ['Tobias Lindqvist', 'TL', 2], pn: ['Priyanka Nair', 'PN', 5], fb: ['Fergus Boyle', 'FB', 6], wl: ['Wen Jia Lau', 'WL', 3] };
 const POSTS = [
-  { id: 'umbrella', by: 'fb', at: '10:26 am', day: 0, title: 'Blue umbrella left at the door', text: ['It is behind the desk. Somebody from the 9:45 am collection, I think.'], thanks: 0, arrives: true },
-  { id: 'milk', by: 'pn', at: '10:12 am', day: 0, title: 'The milk is here', text: ['Forty litres of long-life milk on shelf 4. Please put two in every parcel for four people or more.'], thanks: 2, waiting: true },
-  { id: 'van', by: 'tl', at: '9:55 am', day: 0, title: 'Van is back, deliveries from 1 pm', text: ['The new battery is in. If you promised somebody a morning drop, ring them before you leave the desk.'], thanks: 5, waiting: true, replies: [['mo', '10:02 am', 'Thank you. I have rung Mrs Whitlock, she is happy with the afternoon.']] },
-  { id: 'nuts', by: 'mo', at: '9:20 am', day: 0, title: 'Adeyemi family: no nuts at all', text: ['Their youngest reacted to a cereal bar last week. Take out anything that says “may contain”, not only the obvious ones.'], thanks: 3, waiting: true },
-  { id: 'monday', by: 'mo', at: '8:40 am', day: 0, title: 'Nine parcels today, fourteen tomorrow', text: ['First collection is at 9:00 am. Two of us at the desk until noon, please, and one on the shelves.'], thanks: 4 },
-  { id: 'short', by: 'pn', at: 'Sunday 4:15 pm', day: 1, title: 'What we are short of this week', text: ['If anybody passes the wholesaler, these three first.'], need: [['Tinned fruit', '6 left'], ['Nappies, size 4', '1 pack left'], ['Cooking oil', 'None']], thanks: 1, replies: [['fb', 'Sunday 5:02 pm', 'I can bring oil on Tuesday.'], ['pn', 'Sunday 5:10 pm', 'Perfect. Ten bottles would last us to the new year.']] },
-  { id: 'rota', by: 'wl', at: 'Sunday 11:30 am', day: 1, title: 'Rota for January', text: ['Thank you for sending your days so quickly. Mondays and Tuesdays are full. Thursdays still need one person on the desk from 9:00 am to 11:00 am, and one driver after lunch.', 'Saturday 2 January is a short day: we open at 9:00 am and lock up at noon. Come at 8:30 am if you can help to unpack, because the bread arrives early and there is nobody to let the baker in.', 'If you need to swap, ask in a reply here rather than by message, so that everybody can see who is coming. I change the rota once a day, in the evening.'], thanks: 6 },
-  { id: 'thanks', by: 'mo', at: 'Thursday 5:45 pm', day: 4, title: 'We gave out 41 parcels this week', text: ['The most in one week since we opened. We are closed until Monday. Go home and rest.'], thanks: 11 },
+  { id: 'closed', by: 'fb', at: '10:26 am', title: 'Office closed on Friday 1 January', text: ['Orders placed that day go out on Saturday. The phone goes to voicemail.'], likes: 0, arrives: true },
+  { id: 'prices', by: 'pn', at: '10:12 am', title: 'The 2027 price list is live', text: ['Paper and packaging went up by 3%. Quotes sent before today keep the old price.'], likes: 2, waiting: true },
+  { id: 'cards', by: 'tl', at: '9:55 am', title: 'Card payments work again', text: ['The fault was fixed at 9:40 am. Three orders failed overnight, so please ask those customers to pay again.'], likes: 5, waiting: true, replies: [['mo', '10:02 am', 'Thank you. I have emailed all three.']] },
+  { id: 'contact', by: 'mo', at: '9:20 am', title: 'New contact at Nolan Interiors', text: ['Elise Nolan now approves their orders. Her phone number is on the customer page.'], likes: 3, waiting: true },
+  { id: 'today', by: 'mo', at: '8:40 am', title: 'Nine deliveries today, fourteen tomorrow', text: ['The courier comes at 2:00 pm. Please have everything for today packed by 1:30 pm.'], likes: 4 },
+  { id: 'stock', by: 'pn', at: 'Thursday 4:15 pm', title: 'Low stock this week', text: ['New stock arrives on Thursday. Until then, please do not promise next-day delivery on these.'], need: [['A4 paper', '6 boxes left'], ['Packing tape', '1 box left'], ['Mailing bags', 'None']], likes: 1, replies: [['fb', 'Thursday 5:02 pm', 'Can we take mailing bags off the website for now?'], ['pn', 'Thursday 5:10 pm', 'Done. They come back on when the delivery is in.']] },
+  { id: 'roster', by: 'wl', at: 'Thursday 11:30 am', title: 'Roster for January', text: ['Thank you for sending your days so quickly. Mondays and Tuesdays are full. Thursdays still need one person on the phones from 9:00 am to 11:00 am, and one in the warehouse after lunch.', 'Saturday 2 January is a short day: we open at 9:00 am and close at noon. Come at 8:30 am if you can help to unpack, because the first delivery arrives early.', 'If you need to swap, ask in a reply here rather than by message, so that everybody can see who is working. I update the roster once a day, in the evening.'], likes: 6 },
+  { id: 'sales', by: 'mo', at: 'Wednesday 5:45 pm', title: 'Best December so far', text: ['Sales are up 12% on last year. Thank you, everybody, and enjoy the break.'], likes: 11 },
 ];
 const OLDER = [
-  { id: 'freezer', by: 'fb', at: 'Tuesday 22 December', title: 'Freezer 2 works again', text: ['It was the door seal. Bread can go back in there.'], thanks: 3 },
-  { id: 'school', by: 'wl', at: 'Monday 21 December', title: 'Bellbird Primary brought 60 tins', text: ['They are on the trolley by the back door. The date is checked on about half of them.'], thanks: 8 },
-  { id: 'keys', by: 'tl', at: 'Friday 18 December', title: 'Van keys live in the top drawer now', text: ['Not on the hook. The hook came off the wall.'], thanks: 2 },
+  { id: 'returns', by: 'fb', at: 'Tuesday 22 December', title: 'Returns are now 60 days', text: ['Up from 30. The website and the packing slip already say so.'], likes: 3 },
+  { id: 'welcome', by: 'wl', at: 'Monday 21 December', title: 'Welcome Hana, our new accountant', text: ['Hana works Monday to Wednesday and looks after invoices and refunds.'], likes: 8 },
+  { id: 'printer', by: 'tl', at: 'Friday 18 December', title: 'The label printer has moved', text: ['It is now next to the packing bench. The old one is only for invoices.'], likes: 2 },
 ];
 const $ = (id) => document.getElementById(id), feed = $('feed'), state = ui.state;
 const seen = new Set(POSTS.filter((p) => !p.waiting && !p.arrives).map((p) => p.id).concat(OLDER.map((p) => p.id)));
@@ -88,7 +88,7 @@ const above = (n) => (n === 1 ? '1 more post is waiting at the top.' : `${n} mor
 
 const face = (k, size = '') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[k][2]}" aria-hidden="true">${PEOPLE[k][1]}</span>`;
 function post(p, i, all) {
-  const thanks = p.thanks + mine.has(p.id), n = p.replies?.length ?? 0, cut = p.text.length > 2 && !full.has(p.id);
+  const likes = p.likes + mine.has(p.id), n = p.replies?.length ?? 0, cut = p.text.length > 2 && !full.has(p.id);
   return `${p.id === lineBefore ? '<div class="line" id="line">You read to here</div>' : ''}
   <article class="ui-card post" id="${p.id}" tabindex="-1" aria-labelledby="t-${p.id}" aria-describedby="b-${p.id}" aria-posinset="${i + 1}" aria-setsize="${all.length}">
     <header>${face(p.by)}<span class="ui-two"><b>${PEOPLE[p.by][0]}</b><small>${p.at}</small></span>${seen.has(p.id) ? '' : '<span class="unread" role="img" aria-label="New"></span>'}</header>
@@ -97,7 +97,7 @@ function post(p, i, all) {
     ${cut ? '<button class="ui-btn ui-btn--link rest" data-do="rest">Read the rest</button>' : ''}
     ${p.need ? `<dl class="need">${p.need.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>` : ''}
     <footer>
-      <button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="thanks" aria-pressed="${mine.has(p.id)}">${ui.icon('heart')}Thanks${thanks ? ` <span class="ui-num">${thanks}</span>` : ''}</button>
+      <button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="like" aria-pressed="${mine.has(p.id)}">${ui.icon('heart')}Like${likes ? ` <span class="ui-num">${likes}</span>` : ''}</button>
       <button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="replies" aria-expanded="${open.has(p.id)}">${ui.icon('chat')}${n ? `${n} ${n === 1 ? 'reply' : 'replies'}` : 'Reply'}</button>
     </footer>
     ${open.has(p.id) ? `<div class="replies">${(p.replies ?? []).map(([k, at, text]) => `<div class="ui-comment">${face(k, 'ui-avatar--sm')}<div class="ui-comment__head"><b>${PEOPLE[k][0]}</b><time>${at}</time></div><p class="ui-comment__body">${ui.escape(text)}</p></div>`).join('')}
@@ -109,9 +109,9 @@ function paint() {
   feed.querySelectorAll('.unread').forEach((d) => watch.observe(d.closest('.post').querySelector('footer')));
   const n = shown.length;
   $('end').innerHTML = !n ? '' : older
-    ? `<p>That is everything. The noticeboard began on Friday 18 December.</p>`
-    : `${waiting.length ? '' : ui.icon('check-circle')}<h2>${waiting.length ? 'No more below' : 'You are up to date'}</h2><p>${waiting.length ? above(waiting.length) : 'That was everything since Thursday 24 December.'}</p><button class="ui-btn" id="older">Show older posts</button>`;
-  if ($('older')) $('older').onclick = () => { shown = shown.concat(OLDER); older = true; paint(); $('freezer').focus({ preventScroll: true, focusVisible: false }); hf.announce('3 older posts shown'); };
+    ? `<p>That is everything. The first update was on Friday 18 December.</p>`
+    : `${waiting.length ? '' : ui.icon('check-circle')}<h2>${waiting.length ? 'No more below' : 'You are up to date'}</h2><p>${waiting.length ? above(waiting.length) : 'That was everything since Wednesday 23 December.'}</p><button class="ui-btn" id="older">Show older posts</button>`;
+  if ($('older')) $('older').onclick = () => { shown = shown.concat(OLDER); older = true; paint(); $('returns').focus({ preventScroll: true, focusVisible: false }); hf.announce('3 older posts shown'); };
 }
 /* One post at a time is drawn again, so nothing else on the screen can move. */
 function redraw(id, then) {
@@ -152,7 +152,7 @@ function arrive() {
 feed.addEventListener('click', (e) => {
   const b = e.target.closest('[data-do]'); if (!b) return;
   const id = b.closest('.post').id, did = b.dataset.do;
-  if (did === 'thanks') { mine.has(id) ? mine.delete(id) : mine.add(id); redraw(id, '[data-do=thanks]'); }
+  if (did === 'like') { mine.has(id) ? mine.delete(id) : mine.add(id); redraw(id, '[data-do=like]'); }
   if (did === 'rest') { full.add(id); redraw(id); $(id).focus({ preventScroll: true, focusVisible: false }); }
   if (did === 'replies') { const opened = !open.has(id); opened ? open.add(id) : open.delete(id); redraw(id, opened && !shown.find((p) => p.id === id).replies ? '.replies input' : '[data-do=replies]'); if (opened) $(id).querySelector('.replies').scrollIntoView({ block: 'nearest' }); }
 });
@@ -176,7 +176,7 @@ const trouble = () => {
   $('again').onclick = () => { $('again').setAttribute('aria-busy', true); setTimeout(() => { $('trouble').innerHTML = ''; $('trouble').hidden = true; waiting = POSTS.filter((p) => p.waiting); paint(); offer(); $('show').focus({ preventScroll: true }); }, 900); };
 };
 if (state === 'loading') skeleton();
-else if (state === 'empty') { shown = []; waiting = []; feed.removeAttribute('role'); feed.innerHTML = `<div class="ui-empty">${ui.icon('chat')}<h3>Nothing on the noticeboard yet</h3><p>When somebody on the team writes a post, it shows here.</p></div>`; }
+else if (state === 'empty') { shown = []; waiting = []; feed.removeAttribute('role'); feed.innerHTML = `<div class="ui-empty">${ui.icon('chat')}<h3>No updates yet</h3><p>When somebody on the team writes a post, it shows here.</p></div>`; }
 else if (state === 'offline') { waiting = []; paint(); trouble(); }
 else if (state === 'reading') { showNew(); }
 else if (state === 'end') { showNew(); POSTS.forEach((p) => seen.add(p.id)); lineBefore = null; paint(); addEventListener('load', () => $('end').scrollIntoView({ block: 'end', behavior: 'instant' })); }

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress toast, invoices</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { display: grid; place-items: center; min-height: 100dvh; background: var(--bg); }
+  .stage { position: relative; display: flex; flex-direction: column; width: min(600px, calc(100vw - 24px)); height: var(--tall, 300px); margin: 24px 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .bar { display: flex; align-items: center; gap: var(--sp-2); padding: 4px var(--sp-3) 0 var(--sp-4); border-bottom: 1px solid var(--line); }
+  .bar > .ui-tabs { flex: 1; background: none; } .bar .ui-tab { height: 44px; } .bar .ui-tab::after { bottom: 0; }
+  .bar:has(#tab-paid[aria-selected="true"]) [data-do="all"] { visibility: hidden; }
+  .scroll { flex: 1; min-height: 0; overflow: auto; padding: 0 var(--sp-4) 100px; }
+  .rows { margin: 0; padding: 0; list-style: none; }
+  .row { display: flex; align-items: center; gap: var(--sp-4); min-height: 56px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .row > .ui-two { flex: 1; min-width: 0; }
+  .row__end { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-2); flex: none; }
+  .slot { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 92px; padding: 0; white-space: nowrap; user-select: none; }
+  .row .is-said { color: var(--text-muted); } .is-said .ui-icon { color: var(--good); }
+  .row.is-back { animation: back 2.4s var(--ease-out); } @keyframes back { 0%, 50% { background: var(--wash-accent); box-shadow: -8px 0 var(--wash-accent), 8px 0 var(--wash-accent); } }
+  .row small.is-bad { color: var(--bad); white-space: normal; } .row__sum { display: none; }
+  @media (max-width: 640px) { .row { gap: var(--sp-3); } .row > .ui-num { display: none; } .row__sum { display: inline; } }
+  /* The messages. Bottom left, because the row buttons are on the right. */
+  .toasts { position: absolute; z-index: 50; left: 16px; bottom: 16px; width: 400px; }
+  .toasts ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+  .toast { width: 100%; max-width: none; min-height: 60px; padding: 10px 10px 10px 14px; touch-action: pan-y; }
+  .toast:focus { outline: 0; } .toast:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .toast > :is(.ui-icon, .ui-spinner) { flex: none; } .toast.ui-toast--warn > .ui-icon { color: var(--warn); } .toast.ui-toast--info > .ui-icon { color: var(--info); }
+  .toast__text { flex: 1; min-width: 0; } .toast__text p { margin: 0; font-weight: var(--fw-medium); text-wrap: pretty; }
+  .toast__text small { display: block; overflow: hidden; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); text-overflow: ellipsis; }
+  .toast__text .ui-progress { margin-top: 7px; }
+  .toast__acts { display: flex; gap: var(--sp-2); flex: none; }
+  .toast--two { flex-wrap: wrap; row-gap: 8px; } .toast--two > .toast__acts { order: 9; flex-basis: 100%; padding-left: 30px; } .toast--two > .toast__text { flex-basis: 200px; }
+  .toast--two > .ui-icon { align-self: flex-start; margin-top: 1px; } .toast--two small { white-space: normal; }
+  @media (max-width: 640px) { .toasts { left: 10px; right: 10px; bottom: 10px; width: auto; } .toasts.is-over-keys { bottom: calc(var(--keys) + 8px); } }
+  .stage { --tall: 320px; }
+  .sent { max-height: 46dvh; margin: 0; padding: 0; overflow: auto; list-style: none; } .sent li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .mails { display: grid; gap: var(--sp-3); }
+  @media (max-width: 640px) { .bar { flex-wrap: wrap; padding-bottom: 12px; padding-right: var(--sp-4); } .bar > .ui-tabs { flex-basis: 100%; } .bar > .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <h1 class="ui-sr">Invoices</h1>
+  <div class="bar"><div class="ui-tabs" role="tablist" aria-label="Invoices"><button class="ui-tab" role="tab" id="tab-todo" aria-controls="todo" data-value="todo">Unpaid <span class="ui-tab__n" id="n-todo"></span></button><button class="ui-tab" role="tab" id="tab-paid" aria-controls="paid" data-value="paid">Paid <span class="ui-tab__n" id="n-paid"></span></button></div><button class="ui-btn ui-btn--sm" id="pdf"><i data-ui-icon="download"></i><span>Save as PDF</span></button><button class="ui-btn ui-btn--sm" id="make"><i data-ui-icon="send"></i><span>Send 80 reminders</span></button></div>
+  <div class="scroll" id="todo"></div><div class="scroll" id="paid" hidden></div>
+</main>
+<dialog class="ui-dialog" id="sent"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sent-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><ul class="sent" id="sent-l" tabindex="0" aria-label="Reminders sent"></ul></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Close</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="mails"><form method="dialog" id="mails-f"><div class="ui-dialog__head"><h2 class="ui-dialog__title">4 customers have no email</h2></div>
+  <div class="ui-dialog__body"><div class="mails" id="mails-l"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary">Send 4 reminders</button></div></form></dialog>
+<script>
+/* ---------- A short list of invoices to press on ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NAMES = ['Mason Plumbing', 'City Print', 'Riverside Vets', 'Summit Fitness', 'Corner Bookshop', 'Greenway Cafe', 'Harbour Bakery', 'Northside Dental', 'Bellbird Primary School', 'Lakeside Property Management and Maintenance Services', 'Okafor Consulting', 'Parkview Pharmacy'];
+const SUMS = [420, 1285.5, 96, 4290, 730, 2150.75, 58.4, 13777.61, 310, 864, 1920, 245];
+const invoices = Array.from({ length: 20 }, (_, i) => ({ n: 2040 + i, name: NAMES[i % 12], sum: ui.money(SUMS[(i * 5 + 6) % 12]), due: ui.date.text(ui.date.addDays(ui.date.today(), i - 9)).replace(/ \d{4}$/, ''), paid: i < 6, at: 'yesterday', seq: i }));
+const inv = (n) => invoices.find((o) => o.n === n), code = (n) => `INV-${n}`;
+const t0 = performance.now(), now = () => { const m = 881 + Math.floor((performance.now() - t0) / 60000); return `${((Math.floor(m / 60) + 11) % 12) + 1}:${String(m % 60).padStart(2, '0')} pm`; };
+const todo = () => invoices.filter((o) => !o.paid);
+let seq = 100, quietUntil = 0, settleTimer;
+
+/* What a row shows at its end. An option may replace this. */
+let rowEnd = (o) => o.hold ? `<span class="slot is-said">${ui.icon('check', 'sm')}Paid</span>` : `<button class="ui-btn slot" data-do="pay" data-n="${o.n}" data-key="c${o.n}" aria-label="Mark paid, ${code(o.n)}">Mark paid</button>`;
+let rowNote = (o) => o.bad ? `<small class="is-bad">Not saved. ${o.bad}</small>` : `<small class="ui-num">${code(o.n)}<span class="row__sum">, ${o.sum}</span>, due ${o.due}</small>`;
+let extra = () => '';
+const rowHtml = (o, end) => `<li class="row${o.back ? ' is-back' : ''}" data-row="${o.n}"><span class="ui-two"><span title="${ui.escape(o.name)}">${ui.escape(o.name)}</span>${end ? `<small class="ui-num">${code(o.n)}<span class="row__sum">, ${o.sum}</span>, paid ${o.at}</small>` : rowNote(o)}</span><span class="ui-num">${o.sum}</span><span class="row__end">${end ?? rowEnd(o)}</span></li>`;
+function draw() {
+  const key = document.activeElement?.dataset?.key, open = invoices.filter((o) => !o.paid || o.hold);
+  $('#n-todo').textContent = todo().length; $('#n-paid').textContent = 20 - todo().length;
+  $('#todo').innerHTML = `${extra()}${open.length ? `<ul class="rows">${open.map((o) => rowHtml(o)).join('')}</ul>` : '<div class="ui-empty"><h2 class="ui-title">Everything is paid</h2><p>New invoices turn up here.</p></div>'}`;
+  $('#paid').innerHTML = `<ul class="rows">${invoices.filter((o) => o.paid).sort((a, b) => b.seq - a.seq).map((o) => rowHtml(o, `<button class="ui-btn ui-btn--ghost" data-do="back" data-n="${o.n}" data-key="b${o.n}" aria-label="Mark unpaid, ${code(o.n)}">Mark unpaid</button>`)).join('')}</ul>`;
+  if (key && document.activeElement === document.body) $(`[data-key="${key}"]`)?.focus({ preventScroll: true });
+}
+
+/* Finished rows keep their place while you work, and close up together 1.2 s after the last press.
+   So the next "Mark paid" never slides under a pointer that is still pressing. */
+let rowsStay = false;
+function settle() {
+  if (rowsStay) return; clearTimeout(settleTimer);
+  settleTimer = setTimeout(() => {
+    invoices.filter((o) => o.hold).map((o) => $(`#todo [data-row="${o.n}"]`)).filter(Boolean).forEach((r) => { r.style.overflow = 'hidden'; r.animate([{ height: `${r.offsetHeight}px` }, { height: 0, minHeight: 0, paddingBlock: 0, opacity: 0 }], { duration: still ? 1 : 180, easing: 'ease-out', fill: 'forwards' }); });
+    setTimeout(() => { invoices.forEach((o) => { o.hold = false; }); quietUntil = performance.now() + 300; draw(); }, still ? 1 : 180);
+  }, 1200);
+}
+
+/* ---------- What can be done, and taken back ---------- */
+const past = []; // every action of today, the newest last
+let answer = () => {}; // each option says here how it answers
+const paidText = (ns) => ns.length === 1 ? `${code(ns[0])} marked as paid` : `${ns.length} invoices marked as paid`;
+function markPaid(ns, silent) {
+  const a = { ns, text: paidText(ns), sub: ns.length === 1 ? `${inv(ns[0]).name}, ${inv(ns[0]).sum}` : `${code(ns[0])} and ${ns.length - 1} more`, at: now() };
+  ns.forEach((n) => Object.assign(inv(n), { paid: true, hold: !silent || rowsStay, at: a.at, seq: ++seq, bad: '', back: false }));
+  past.push(a); draw(); if (!silent) { settle(); ui.say(`${a.text}.`); } answer(a, silent); return a;
+}
+const backText = (a) => a.ns.length === 1 ? `${code(a.ns[0])} is unpaid again` : `${a.ns.length} invoices are unpaid again`;
+function putBack(ns) {
+  ns.forEach((n) => Object.assign(inv(n), { paid: false, hold: false, back: true })); draw();
+  setTimeout(() => ns.forEach((n) => { inv(n).back = false; }), 2400);
+}
+const onTab = () => $('[role="tab"][aria-selected="true"]');
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const what = b.dataset.do, n = +b.dataset.n;
+  if (performance.now() < quietUntil && e.detail) return;
+  if (what === 'pay') { const all = $$('#todo [data-do="pay"]'), next = all[all.indexOf(b) + 1] ?? all[all.indexOf(b) - 1], k = next?.dataset.key; markPaid([n]); ($(`[data-key="${k}"]`) ?? onTab()).focus({ preventScroll: true }); $(`[data-key="${k}"]`)?.scrollIntoView({ block: 'nearest' }); }
+  if (what === 'all' && todo().length) { markPaid(todo().map((o) => o.n)); if (!b.isConnected) onTab().focus(); }
+  if (what === 'back') { const all = $$('#paid [data-do="back"]'), k = (all[all.indexOf(b) + 1] ?? all[all.indexOf(b) - 1])?.dataset.key; putBack([n]); ($(`[data-key="${k}"]`) ?? onTab()).focus({ preventScroll: true }); wentBack(n); }
+});
+let wentBack = () => {};
+document.addEventListener('keydown', (e) => { if (e.repeat && (e.key === 'Enter' || e.key === ' ') && e.target.matches?.('[data-do], .toast button')) e.preventDefault(); }); // a held key marks one invoice, not ten
+const showTab = (name) => $(`#tab-${name}`).click();
+/* Ctrl or Cmd+Z takes back the last thing, and pressed again the one before it. */
+let takeBack = () => {};
+document.addEventListener('keydown', (e) => { if (!ui.isKey(e, 'mod+z') || e.target.matches?.('input, textarea')) return; const a = past.findLast((x) => !x.undone && x.ns.length); if (a) { e.preventDefault(); takeBack(a); } });
+
+/* ---------- The messages ---------- */
+($('.stage') ?? document.body).insertAdjacentHTML('beforeend', '<section class="toasts" aria-label="Messages" hidden><ol></ol></section><div class="ui-sr" role="alert" id="urgent"></div>');
+const box = $('.toasts'), list = $('ol', box), live = new Map(); // toast -> what it holds
+const canHover = matchMedia('(hover: hover)').matches;
+let held = false, finger = false, cameFrom = null, onLayout = () => {}, onLeave = null;
+const shout = (text) => { $('#urgent').textContent = ''; setTimeout(() => { $('#urgent').textContent = text; }, 60); setTimeout(() => { if ($('#urgent').textContent === text) $('#urgent').textContent = ''; }, 6000); };
+
+const iconOf = (name) => name ? ui.icon(name) : '';
+/** slot: a new message takes the place of the old one in the same slot. ms: 0 stays. */
+function toast(o) {
+  const el = document.createElement('li'); el.className = 'ui-toast toast'; el.tabIndex = -1;
+  const t = { el, ms: 0, kind: 'good', close: true, actions: [], ...o, update(p) { Object.assign(t, p); t.changed = performance.now(); if (p.ms) t.left = p.ms; paint(t); return t; }, remove: () => drop(t) };
+  t.left = t.ms;
+  if (t.slot) for (const x of [...live.values()]) if (x.slot === t.slot) drop(x, true);
+  live.set(el, t); box.hidden = false;
+  paint(t); t.stays ? list.append(el) : list.prepend(el); // what stays is at the edge of the screen, so it never moves
+  onLayout(); return t;
+}
+function paint(t) {
+  const { el } = t, was = el.contains(document.activeElement);
+  el.className = `ui-toast toast ui-toast--${t.kind}${t.actions.length > 1 ? ' toast--two' : ''}`; el.style.animation = t.shown ? 'none' : ''; t.shown = true;
+  el.innerHTML = `${t.busy ? '<span class="ui-spinner" aria-hidden="true"></span>' : iconOf({ bad: 'x-circle', warn: 'alert', info: 'info', back: 'undo', plain: 'send', none: '' }[t.kind] ?? 'check-circle')}
+    <div class="toast__text"><p>${ui.escape(t.text)}</p>${t.sub ? `<small class="ui-num" title="${ui.escape(t.sub)}">${ui.escape(t.sub)}</small>` : ''}${t.of ? `<progress class="ui-progress" max="${t.of}" value="${t.done}" aria-label="${ui.escape(t.text)}"></progress>` : ''}</div>
+    ${t.actions.length ? `<div class="toast__acts">${t.actions.map((a, i) => `<button type="button" class="ui-btn ui-btn--sm" data-act="${i}">${a.label}</button>`).join('')}</div>` : ''}
+    ${t.close ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-act="x" aria-label="Close: ${ui.escape(t.text)}">${ui.icon('x', 'sm')}</button>` : ''}`;
+  if (was) goBack(); onLayout();
+}
+function drop(t, swap) {
+  if (!live.has(t.el)) return; const was = t.el.contains(document.activeElement);
+  live.delete(t.el); t.el.remove(); box.hidden = !live.size;
+  if (was && !swap) { const next = list.querySelector('button'); next ? next.focus() : goBack(); }
+  onLayout();
+}
+list.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'); if (!b) return; const t = live.get(b.closest('.toast'));
+  if (e.detail && performance.now() - t.changed < (e.detail > 1 ? 600 : 250)) return; // the words changed under the pointer: this press was meant for the old button
+  if (b.dataset.act === 'x') { t.onClose?.(); if (!onLeave?.(t)) drop(t); } else t.actions[+b.dataset.act]?.run(t);
+});
+
+/* One clock for all. It stands still while a message is pointed at, touched or focused, and while the page is out of sight. */
+const watched = () => held || finger || document.hidden || hf.paused || (canHover && box.matches(':hover')) || !!(box.contains(document.activeElement) && document.activeElement.matches(':focus-visible')) || extraPause();
+let extraPause = () => false, before = performance.now(), wasWatched = false;
+setInterval(() => {
+  const at = performance.now(), dt = at - before, stop = watched(); before = at;
+  if (wasWatched && !stop) [...live.values()].filter((t) => t.ms).reverse().forEach((t) => { t.left = Math.max(t.left, 3000); }); // at least 3 s more after a look
+  wasWatched = stop; if (stop) return;
+  for (const t of [...live.values()]) if (t.ms && (t.left -= dt) <= 0) drop(t);
+}, 100);
+/* For the opening picture the clock waits for the first sign of a person. */
+const hold = () => { held = true; for (const ev of ['pointermove', 'pointerdown', 'keydown']) addEventListener(ev, () => { held = false; }, { once: true }); };
+
+/* F6 goes to the newest message and back again. Escape goes back too; the message stays. */
+box.addEventListener('focusin', (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) cameFrom = e.relatedTarget; });
+function goBack() { const k = cameFrom?.dataset?.key, el = cameFrom?.isConnected && cameFrom.offsetParent ? cameFrom : k && $(`[data-key="${k}"]`); (el || onTab()).focus({ preventScroll: true }); }
+document.addEventListener('keydown', (e) => {
+  const inside = box.contains(document.activeElement);
+  if (e.key === 'F6' && live.size) { e.preventDefault(); if (inside) goBack(); else { if (document.activeElement !== document.body) cameFrom = document.activeElement; const newest = [...live.values()].at(-1).el; (newest.querySelector('button') ?? newest).focus(); } }
+  if (e.key === 'Escape' && inside) { e.preventDefault(); goBack(); }
+});
+
+/* A finger pushes a message off to either side. One that cannot be closed only gives a little. */
+let sw = null;
+list.addEventListener('pointerdown', (e) => { finger = e.pointerType !== 'mouse'; if (!finger || e.target.closest('button')) return; const t = live.get(e.target.closest('.toast')); if (t) sw = { t, x: e.clientX, at: performance.now(), dx: 0 }; });
+addEventListener('pointermove', (e) => { if (!sw) return; const d = e.clientX - sw.x; sw.dx = sw.t.close ? d : d / 6; if (Math.abs(d) > 6) sw.t.el.style.translate = `${sw.dx}px 0`; });
+const lift = (e) => { finger = false; if (!sw) return; const { t, dx, at } = sw; sw = null; if (e.type === 'pointerup' && t.close && (Math.abs(dx) > 110 || Math.abs(dx) / (performance.now() - at) > .6 && Math.abs(dx) > 30)) { t.onClose?.(); if (!onLeave?.(t)) drop(t); } else { t.el.style.transition = 'translate var(--dur-2) var(--ease-out)'; t.el.style.translate = ''; } };
+addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
+
+/* On a phone the messages stand above the keyboard when it is open. */
+visualViewport?.addEventListener('resize', () => { const keys = innerHeight - visualViewport.height - visualViewport.offsetTop; box.classList.toggle('is-over-keys', keys > 80); box.style.setProperty('--keys', `${keys}px`); });
+
+/* ---------- Done, with a way back ---------- */
+const LIFE = 8000, SHORT = 5000; let undoTakes = 150, told = false;
+function doneToast(a, silent) {
+  a.toast = toast({ slot: 'done', text: a.text, sub: a.sub, ms: LIFE, actions: [{ label: 'Undo', run: () => takeBack(a) }] });
+  if (!silent && !told) { told = true; ui.say(`${a.text}. Press F6 to reach Undo.`); }
+}
+takeBack = (a) => {
+  if (a.undone) return; a.undone = true; // a second press does nothing
+  const t = a.toast && live.has(a.toast.el) ? a.toast : (a.toast = toast({ slot: 'done', kind: 'back', text: backText(a), sub: a.sub, ms: SHORT }));
+  if (undoTakes > 300) t.update({ busy: true, text: a.ns.length === 1 ? `Marking ${code(a.ns[0])} as unpaid` : `Marking ${a.ns.length} invoices as unpaid`, actions: [], ms: 0, close: false }); else t.update({ actions: [] });
+  setTimeout(() => { putBack(a.ns); t.update({ busy: false, kind: 'back', text: backText(a), actions: [], ms: SHORT, close: true }); ui.say(`${backText(a)}.`); }, undoTakes);
+};
+answer = doneToast;
+wentBack = (n) => { toast({ slot: 'done', kind: 'back', text: backText({ ns: [n] }), sub: `${inv(n).name}, ${inv(n).sum}`, ms: SHORT }); ui.say(`${backText({ ns: [n] })}.`); };
+
+/* ---------- This option ---------- */
+/* One message per job. It changes from working to done, partly done or stopped, and never moves. */
+const ALL = 80, make = $('#make'), pdf = $('#pdf'), MISSING = [1, 4, 6, 10];
+const job = { done: 0, ends: 'done', timer: 0, toast: null, running: false, made: 0 };
+const scene = ui.state;
+const label = (text) => { $('span', make).textContent = text; };
+function run(from = 0, to = ALL, wait = 0) {
+  Object.assign(job, { done: from, running: true }); label('Sending reminders'); make.setAttribute('aria-disabled', 'true');
+  const face = { slot: 'job', stays: true, kind: 'plain', text: 'Sending reminders', of: ALL, ms: 0, close: false, actions: [{ label: 'Cancel', run: cancel }] };
+  const paintIt = () => { const sub = `${job.done} of ${ALL}`; if (job.toast && live.has(job.toast.el)) { const { el } = job.toast; if (job.toast.running) { $('small', el).textContent = sub; $('progress', el).value = job.done; job.toast.sub = sub; } else job.toast.update({ ...face, sub, done: job.done, running: true }); } else job.toast = toast({ ...face, sub, done: job.done, running: true }); };
+  paintIt(); ui.say(from ? `Sending the other ${ALL - from} reminders.` : `Sending ${ALL} reminders.`); clearInterval(job.timer);
+  setTimeout(() => { if (!job.running) return; job.timer = setInterval(() => {
+    job.done++; paintIt(); if (job.done === 40) ui.say('Half the reminders are sent.');
+    if (job.done >= to) finish('done');
+  }, 110); }, wait);
+}
+function finish(how) {
+  clearInterval(job.timer); job.running = false; make.removeAttribute('aria-disabled'); const t = job.toast, base = { running: false, busy: false, of: 0, close: true };
+  if (how === 'done') { job.made = ALL; label('View reminders'); t.update({ ...base, kind: 'good', text: `${ALL} reminders sent`, sub: `Today at ${now()}`, actions: [{ label: 'View', run: openSent }] }); ui.say(`${ALL} reminders sent. Press F6 to view them.`); }
+  if (how === 'partly') { job.made = 76; label('View reminders'); t.update({ ...base, kind: 'warn', text: '76 of 80 reminders sent', sub: '4 customers have no email address.', actions: [{ label: 'Add 4 emails', run: () => ui.open('mails') }, { label: 'View 76', run: openSent }] }); shout('76 of 80 reminders sent. 4 customers have no email address.'); }
+  if (how === 'failed') { label('Send 80 reminders'); t.update({ ...base, kind: 'bad', text: `Stopped at ${job.done} of ${ALL} reminders`, sub: 'The mail service did not answer.', actions: [{ label: `Send the other ${ALL - job.done}`, run: () => run(job.done) }] }); t.el.classList.add('toast--two'); shout(`Stopped at ${job.done} of ${ALL} reminders. The mail service did not answer.`); }
+}
+function cancel() { clearInterval(job.timer); job.running = false; make.removeAttribute('aria-disabled'); label('Send 80 reminders'); const n = job.done; job.toast.update({ running: false, of: 0, close: true, kind: 'plain', text: 'Sending cancelled', sub: `${n} of ${ALL} were already sent`, ms: LIFE, actions: [{ label: 'Go on', run: () => run(n) }] }); ui.say('Sending cancelled.'); }
+function openSent(t) {
+  $('#sent-t').textContent = `${job.made} reminders sent`;
+  $('#sent-l').innerHTML = Array.from({ length: job.made }, (_, i) => `<li><span class="ui-truncate">${ui.escape(NAMES[(i * 7) % 12])}</span><span class="ui-num ui-muted">INV-${1980 + i}</span></li>`).join('');
+  ui.open('sent', make); if (t && job.made === ALL) t.remove();
+}
+$('#mails-l').innerHTML = MISSING.map((n) => `<div class="ui-field"><label class="ui-label" for="k${n}">${ui.escape(NAMES[n])}</label><input class="ui-input" id="k${n}" type="email" required placeholder="name@company.example"></div>`).join('');
+$('#mails-f').addEventListener('submit', () => run(76));
+make.onclick = () => { if (job.running) return; if (job.made) openSent(job.toast && live.has(job.toast.el) ? job.toast : null); else run(); };
+
+/* A short job without a count: nothing for the first 0.4 s, then a spinner, then the answer. */
+pdf.onclick = () => {
+  if (pdf.getAttribute('aria-busy') === 'true') return; pdf.setAttribute('aria-busy', 'true');
+  const wait = setTimeout(() => { toast({ slot: 'pdf', kind: 'plain', busy: true, text: 'Making invoices.pdf', ms: 0, close: false }); ui.say('Making invoices.pdf.'); }, 400);
+  setTimeout(() => { clearTimeout(wait); pdf.removeAttribute('aria-busy'); const t = [...live.values()].find((x) => x.slot === 'pdf'), done = { busy: false, kind: 'good', text: 'invoices.pdf downloaded', ms: SHORT, close: true }; t ? t.update(done) : toast({ slot: 'pdf', ...done }); ui.say('invoices.pdf downloaded.'); }, 2600);
+};
+draw();
+if (scene === 'default' || scene === 'working') run(34, ALL, 3000);
+else { job.toast = toast({ slot: 'job', stays: true, kind: 'plain', text: '' }); job.done = scene === 'failed' ? 34 : ALL; finish(scene); }
+</script>
+</body>
+</html>

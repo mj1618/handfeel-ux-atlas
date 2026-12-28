@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open orders, Applegarth Cider Works</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .big small { margin-left: 1px; font-size: var(--fs-16); font-weight: var(--fw-regular); line-height: 1; letter-spacing: 0; color: var(--text-muted); }
+  .is-good { color: var(--good); } .is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+
+  /* this option */
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); }
+  .tile { display: grid; grid-template-columns: minmax(0, 1fr) 18px; align-content: start; min-width: 0; padding: 12px 14px 12px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); text-align: left; color: inherit; cursor: pointer; }
+  .tile:hover { background: var(--wash-1); } .tile[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+  .tile > .name { font-weight: var(--fw-medium); line-height: 20px; }
+  /* The box says "you can switch this on, and more than one" before anything is pressed */
+  .tile > .box { width: 18px; height: 18px; border: 1px solid var(--line-field); border-radius: var(--r-sm); display: grid; place-items: center; background: var(--surface); color: transparent; } .tile[aria-pressed="true"] > .box { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+  .tile > .big, .tile > .sum { grid-column: 1 / -1; } .tile > .sum { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; } .tile.is-zero > .big { color: var(--text-muted); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-height: 32px; margin-bottom: var(--sp-2); } .bar h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .bar .ui-num { margin-left: auto; color: var(--text-muted); }
+  .orders { table-layout: fixed; } .orders th:nth-child(1) { width: 36%; } .orders th:nth-child(2) { width: 30%; } .orders th:nth-child(3) { width: 14%; } .orders th:nth-child(4) { width: 20%; }
+  .orders :is(th, td):first-child { padding-left: 0; } .orders :is(th, td):last-child { padding-right: 0; text-align: right; }
+  .orders .ui-two small { white-space: nowrap; } .late { color: var(--bad); }
+  .head .ui-control { width: 260px; }
+  .nothing { padding: var(--sp-10) var(--sp-4); text-align: center; color: var(--text-muted); border-top: 1px solid var(--line); } .nothing b { display: block; margin-bottom: 4px; color: var(--text); font-weight: var(--fw-strong); } .nothing .ui-btn { margin-top: var(--sp-4); }
+  @media (max-width: 860px) { .tiles { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) {
+    .head .ui-control { width: 100%; } .tiles { gap: var(--sp-2); } .tile { padding: 10px 12px; } .tile > .big { font-size: var(--fs-24); line-height: 32px; }
+    .orders.ui-table--reflow tbody tr { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; padding: 12px 0; } .orders.ui-table--reflow tbody :is([data-m="end"], [data-m="status-end"]) { padding-left: 12px; } .orders.ui-table--reflow [data-m="status"] { align-self: center; }
+    .bar .ui-num { margin-left: 0; width: 100%; } .bar { row-gap: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1>Open orders</h1><p>Everything that still needs somebody, today at 2:40 pm</p></div>
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" placeholder="Customer or order number" aria-label="Find an open order" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></header>
+  <div class="tiles" id="tiles" role="group" aria-label="Show only these orders"></div>
+  <section>
+    <div class="bar"><h2 id="what" aria-live="polite"></h2><button type="button" class="ui-btn ui-btn--sm" id="all" hidden>Show all</button><span class="ui-num" id="total"></span></div>
+    <div id="list"></div>
+  </section>
+</main>
+
+<script>
+  /* Applegarth Cider Works, 1 to 28 December 2026, up to 2:40 pm on the 28th. The same numbers in every option of this type. */
+  const DAYS = {
+    sales: [[822,1002,1121,1748,1983,1747,958,1194,1503,1603,2183,2878,2155,1295,1364,2124,2493,2641,3856,2871,1849,2170,1654,1523,166,1257,1342,814], [731,939,912,937,2039,1850,1632,921,1094,1130,1344,2257,2840,2185,1092,1629,1943,1974,2475,3238,2817,1322,1559,985,129,954,2025,952]],
+    orders: [[10,14,15,21,28,22,13,15,17,19,28,33,28,15,17,25,30,36,49,38,25,27,21,19,2,16,20,9], [13,14,14,17,26,28,22,14,16,17,23,30,37,31,16,23,26,31,43,50,45,23,22,16,2,15,27,14]],
+    litres: [[65,89,97,138,180,148,89,94,124,126,202,227,193,101,114,174,220,235,344,240,170,175,135,124,14,116,122,64], [69,80,75,90,168,153,132,75,92,101,124,191,234,196,101,146,160,172,224,279,238,120,132,88,12,87,164,77]],
+    returns: [[0,1,0,0,2,1,0,1,0,1,2,6,1,0,1,1,0,2,1,1,0,1,2,1,0,0,1,1], [1,0,0,1,0,1,1,0,1,0,1,1,2,0,0,1,1,0,1,2,1,0,1,0,0,1,1,0]],
+  };
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const sum = (a) => a.reduce((t, n) => t + n, 0);
+  const n0 = (n, d = 0) => n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const dayName = (i, long) => { const d = ui.date.fromIso(`2026-12-${String(i + 1).padStart(2, '0')}`), w = ui.date.DAYS[d.getDay()]; return long ? `${w} ${i + 1} December` : `${w.slice(0, 3)} ${i + 1} Dec`; };
+
+  /* number|customer|placed|state|why|amount. Every open order is in exactly one state, so the four tiles add up to the list. */
+  const STATES = { unpaid: { name: 'Unpaid', job: 'Mark as paid', done: 'paid', next: 'pack', why: 'Paid just now' }, pack: { name: 'To pack', job: 'Mark as packed', done: 'packed' }, stock: { name: 'Waiting for stock', job: 'Stock is here', done: 'ready to pack', next: 'pack', why: 'Stock came just now' }, back: { name: 'Returned', job: 'Refund', done: 'refunded' } };
+  const ROWS = `6112|Bellbird Bottle Shop|Today, 2:18 pm|pack|Express, courier at 4 pm|186.00
+6111|Tamsin Oduya|Today, 1:52 pm|pack|Standard post|54.00
+6110|Harrow Street Social Club and Community Garden|Today, 12:40 pm|unpaid|Due 11 January|1240.00
+6109|Wendell Marchetti|Today, 11:26 am|pack|Standard post|72.00
+6108|Ines Falkenrath|Today, 10:05 am|pack|Gift note to print|96.50
+6107|Joaquim Teal|Today, 9:47 am|stock|Perry 2025, expected 30 Dec|64.00
+6105|The Quarry Hotel|Today, 8:31 am|unpaid|Due 11 January|885.60
+6104|Saoirse Lindqvist|Today, 8:02 am|pack|Standard post|48.00
+6103|Odette Vanterpool|Yesterday|pack|Standard post|118.00
+6102|Pavel Hartigan|Yesterday|pack|Pick-up tomorrow|36.00
+6099|Mireille Asante|Yesterday|stock|Perry 2025, expected 30 Dec|128.00
+6098|Cobble and Vine|Yesterday|pack|Two pallets|2310.00
+6096|Dashiell Ngata|Yesterday|back|Two bottles broken|44.00
+6094|Rosalind Petrakis|Yesterday|pack|Standard post|81.00
+6091|Theo Bramwell|Sat 26 Dec|pack|Standard post|54.00
+6090|Hollis and Daughters|Sat 26 Dec|unpaid|Due 9 January|432.00
+6088|Anneliese Okoro|Sat 26 Dec|pack|Standard post|67.50
+6087|Fergus Delacroix|Sat 26 Dec|back|Wrong cider sent|72.00
+6083|Ottoline Reyes|Thu 24 Dec|pack|Address checked today|54.00
+6081|Station Street Cellars|Thu 24 Dec|unpaid|Due 7 January|1098.00
+6079|Lachlan Ferreira|Thu 24 Dec|stock|Keg coupler, no date yet|215.00
+6077|Birdie Castellane|Thu 24 Dec|pack|Standard post|39.00
+6074|Marguerite Yilmaz|Wed 23 Dec|back|Came too late|96.50
+6071|Orchard Lane Grocers|Wed 23 Dec|pack|One pallet|1450.00
+6066|Emeka Sandoval|Wed 23 Dec|back|Two bottles broken|44.00
+6060|Priory Park Tennis Club|Tue 22 Dec|unpaid|Due 5 January|318.00
+6052|Linnea Abernathy|Mon 21 Dec|stock|Keg coupler, no date yet|215.00
+6044|Copperfield Kitchen|Sat 19 Dec|unpaid|Due 2 January|764.40
+6031|Gideon Stavros|Fri 18 Dec|back|Changed their mind|54.00
+6012|Willa Ostrander|Thu 17 Dec|back|Two bottles broken|44.00
+5987|Moonah Street Deli|Mon 14 Dec|unpaid|Due today|276.00
+5941|Basil Whitcombe|Fri 11 Dec|back|Never collected|81.00
+5836|The Lamplighter|Fri 27 Nov|unpaid|17 days late|690.00
+5790|Verity Nakashima|Mon 23 Nov|unpaid|21 days late|128.00`;
+  let rows = ROWS.split('\n').map((r) => { const [no, who, placed, state, why, amount] = r.split('|'); return { no, who, placed, state, why, amount: Number(amount) }; });
+  const on = new Set({ pressed: ['unpaid'], 'two-pressed': ['unpaid', 'pack'], 'none-left': ['stock'] }[ui.state] ?? []);
+  if (ui.state === 'none-left') rows = rows.filter((r) => r.state !== 'stock');
+  const e = ui.escape, wait = ui.state === 'loading', orders = (n) => `${n} order${n === 1 ? '' : 's'}`;
+  const query = () => $('#find').value.trim(), hits = () => rows.filter((r) => !query() || ui.matches(`${r.no} ${r.who}`, query()));
+
+  function draw() {
+    const found = hits(), q = query(), shown = on.size ? found.filter((r) => on.has(r.state)) : found;
+    /* One list, counted twice: the tiles and the rows can never disagree. */
+    $('#tiles').innerHTML = Object.entries(STATES).map(([k, s]) => {
+      const mine = found.filter((r) => r.state === k), all = rows.filter((r) => r.state === k).length;
+      return `<button type="button" class="tile${mine.length ? '' : ' is-zero'}" data-k="${k}" aria-pressed="${on.has(k)}"${wait ? ' disabled' : ''}><span class="name">${s.name}</span><span class="box">${ui.icon('check', 'sm')}</span>
+        ${wait ? '<span class="big"><span class="ui-skel" style="width:40px;height:22px;margin:9px 0"></span></span><span class="sum"><span class="ui-skel" style="width:72px;margin:5px 0"></span></span>' : `<span class="big">${mine.length}${q ? `<small> of ${all}</small>` : ''}</span><span class="sum">${ui.money(sum(mine.map((r) => r.amount)))}</span>`}</button>`;
+    }).join('');
+    const names = [...Object.keys(STATES)].filter((k) => on.has(k)).map((k) => STATES[k].name), what = names.length ? names.map((n, i) => (i ? n[0].toLowerCase() + n.slice(1) : n)).join(', ').replace(/, ([^,]*)$/, ' and $1') : 'All open orders';
+    const h = wait ? 'Open orders' : on.size ? `${what}: ${orders(shown.length)}` : q ? `${orders(shown.length)} of ${rows.length}` : `All ${orders(shown.length)}`; if ($('#what').textContent !== h) $('#what').textContent = h;
+    $('#total').textContent = wait || !shown.length ? '' : `Together ${ui.money(sum(shown.map((r) => r.amount)))}`;
+    $('#all').hidden = !on.size;
+    if (wait) { $('#list').innerHTML = `<div aria-busy="true">${'<div style="display:grid;grid-template-columns:36% 30% 1fr;align-items:center;height:52px;border-top:1px solid var(--line)"><span class="ui-skel" style="width:55%"></span><span class="ui-skel" style="width:45%"></span><span class="ui-skel" style="width:64px"></span></div>'.repeat(6)}</div>`; return; }
+    if (!shown.length) {
+      const elsewhere = q && on.size ? found.length : 0;
+      $('#list').innerHTML = `<div class="nothing"><b>${q ? `Nothing for “${e(q)}”${on.size ? ` in ${what.toLowerCase()}` : ''}` : on.size > 1 ? 'Nothing left in these' : `${{ unpaid: 'Nothing is unpaid', pack: 'Everything is packed', stock: 'Nothing waits for stock', back: 'No returns to refund' }[[...on][0]] ?? 'No open orders'}`}</b>${elsewhere ? `${orders(elsewhere)} in the other tiles ${elsewhere === 1 ? 'matches' : 'match'}.` : rows.length ? `There ${rows.length === 1 ? 'is' : 'are'} ${orders(rows.length)} open in all.` : 'New ones appear here by themselves.'}${rows.length ? `<br><button type="button" class="ui-btn" id="reset">${elsewhere ? 'Search in all' : 'Show all open orders'}</button>` : ''}</div>`;
+      return;
+    }
+    $('#list').innerHTML = `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow orders"><thead><tr><th>Customer</th><th>State</th><th class="is-num">Amount</th><th><span class="ui-sr">Next step</span></th></tr></thead><tbody>${shown.map((r) => `<tr data-no="${r.no}">
+      <td data-m="title"><span class="ui-two"><span>${ui.mark(r.who, q)}</span><small>${ui.mark(r.no, q)}, ${r.placed.replace('Today', 'today').replace('Yesterday', 'yesterday')}</small></span></td>
+      <td data-m="status"><span class="ui-two"><span>${STATES[r.state].name}</span><small${/late|Due today/.test(r.why) && r.state === 'unpaid' ? ' class="late"' : ''}>${e(r.why)}</small></span></td>
+      <td class="is-num" data-m="end">${ui.money(r.amount)}</td>
+      <td data-m="status-end"><button type="button" class="ui-btn ui-btn--sm" data-do aria-label="${STATES[r.state].job}: ${r.no}, ${e(r.who)}">${STATES[r.state].job}</button></td></tr>`).join('')}</tbody></table></div>`;
+  }
+  let last = -1000;
+  const remember = () => { if (ui.state === 'default') history.replaceState(null, '', on.size ? `#show=${[...on].join('+')}` : location.pathname + location.search); };
+  const all = () => { on.clear(); remember(); draw(); };
+
+  $('#tiles').addEventListener('click', (ev) => {
+    const k = ev.target.closest('.tile')?.dataset.k; if (!k) return;
+    if (!on.delete(k)) on.add(k);
+    remember(); draw(); $(`[data-k="${k}"]`).focus();
+  });
+  $('#tiles').addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && on.size) { const k = document.activeElement.dataset.k; all(); $(`[data-k="${k}"]`)?.focus(); } });
+  $('#all').addEventListener('click', () => { all(); $('.tile').focus(); });
+  $('#find').addEventListener('input', draw);
+  $('#list').addEventListener('click', (ev) => {
+    if (ev.target.closest('#reset')) { all(); return $('.tile').focus(); }
+    const b = ev.target.closest('[data-do]'); if (!b || ev.timeStamp - last < 500) return; // the next order slides under the pointer: a double press must not take it along
+    last = ev.timeStamp;
+    const tr = b.closest('tr'), i = $$('#list tbody tr').indexOf(tr), at = rows.findIndex((r) => r.no === tr.dataset.no), r = rows[at], was = { ...r }, s = STATES[r.state];
+    if (s.next) { r.state = s.next; r.why = s.why; } else rows.splice(at, 1);
+    draw();
+    /* The keyboard stays where the work is: on the same line, which now holds the next order */
+    const left = $$('#list [data-do]'); (left[Math.min(i, left.length - 1)] ?? $('#reset') ?? $('.tile'))?.focus({ preventScroll: true });
+    $$('.ui-toast').forEach((t) => t.remove());
+    ui.toast(`${was.no}, ${was.who}: ${s.done}`, { action: 'Undo', onAction() { if (s.next) Object.assign(r, was); else rows.splice(at, 0, r); draw(); $(`[data-no="${r.no}"] [data-do]`)?.focus(); } });
+  });
+  if (ui.state === 'default') (location.hash.match(/^#show=(.+)/)?.[1] ?? '').split('+').forEach((k) => STATES[k] && on.add(k));
+  draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basic toast, invoices</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The messages. Bottom left, because the row buttons are on the right. */
+  .toasts { position: absolute; z-index: 50; left: 16px; bottom: 16px; width: 400px; }
+  .toasts ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+  .toast { width: 100%; max-width: none; min-height: 60px; padding: 10px 10px 10px 14px; touch-action: pan-y; }
+  .toast:focus { outline: 0; } .toast:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .toast > :is(.ui-icon, .ui-spinner) { flex: none; } .toast.ui-toast--warn > .ui-icon { color: var(--warn); } .toast.ui-toast--info > .ui-icon { color: var(--info); }
+  .toast__text { flex: 1; min-width: 0; } .toast__text p { margin: 0; font-weight: var(--fw-medium); text-wrap: pretty; }
+  .toast__text small { display: block; overflow: hidden; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); text-overflow: ellipsis; }
+  .toast__text .ui-progress { margin-top: 7px; }
+  .toast__acts { display: flex; gap: var(--sp-2); flex: none; }
+  .toast--two { flex-wrap: wrap; row-gap: 8px; } .toast--two > .toast__acts { order: 9; flex-basis: 100%; padding-left: 30px; } .toast--two > .toast__text { flex-basis: 200px; }
+  .toast--two > .ui-icon { align-self: flex-start; margin-top: 1px; } .toast--two small { white-space: normal; }
+  @media (max-width: 640px) { .toasts { left: 10px; right: 10px; bottom: 10px; width: auto; } .toasts.is-over-keys { bottom: calc(var(--keys) + 8px); } }
+  body { background: var(--surface); } main { max-width: 920px; margin: 0 auto; padding: 32px 24px 104px; }
+  .kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px 32px; margin: 0; padding: 0; list-style: none; }
+  .kind { display: grid; grid-template-rows: auto 1fr; gap: 6px; } .kind__name { display: flex; align-items: center; justify-content: space-between; } .kind__name h2 { margin: 0; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .kind .toast { align-self: start; animation: none; border: 1px solid var(--line); }
+  .toasts { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; } @media (max-width: 640px) { main { padding: 20px 16px 112px; } .toasts { left: 12px; right: 12px; bottom: 12px; translate: none; } }
+</style>
+</head>
+<body>
+
+<main><h1 class="ui-sr">Kinds of toast</h1><ul class="kinds" id="kinds"></ul></main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const onTab = () => $('#kinds button');
+
+/* ---------- The messages ---------- */
+($('.stage') ?? document.body).insertAdjacentHTML('beforeend', '<section class="toasts" aria-label="Messages" hidden><ol></ol></section><div class="ui-sr" role="alert" id="urgent"></div>');
+const box = $('.toasts'), list = $('ol', box), live = new Map(); // toast -> what it holds
+const canHover = matchMedia('(hover: hover)').matches;
+let held = false, finger = false, cameFrom = null, onLayout = () => {}, onLeave = null;
+const shout = (text) => { $('#urgent').textContent = ''; setTimeout(() => { $('#urgent').textContent = text; }, 60); setTimeout(() => { if ($('#urgent').textContent === text) $('#urgent').textContent = ''; }, 6000); };
+
+const iconOf = (name) => name ? ui.icon(name) : '';
+/** slot: a new message takes the place of the old one in the same slot. ms: 0 stays. */
+function toast(o) {
+  const el = document.createElement('li'); el.className = 'ui-toast toast'; el.tabIndex = -1;
+  const t = { el, ms: 0, kind: 'good', close: true, actions: [], ...o, update(p) { Object.assign(t, p); t.changed = performance.now(); if (p.ms) t.left = p.ms; paint(t); return t; }, remove: () => drop(t) };
+  t.left = t.ms;
+  if (t.slot) for (const x of [...live.values()]) if (x.slot === t.slot) drop(x, true);
+  live.set(el, t); box.hidden = false;
+  paint(t); t.stays ? list.append(el) : list.prepend(el); // what stays is at the edge of the screen, so it never moves
+  onLayout(); return t;
+}
+function paint(t) {
+  const { el } = t, was = el.contains(document.activeElement);
+  el.className = `ui-toast toast ui-toast--${t.kind}${t.actions.length > 1 ? ' toast--two' : ''}`; el.style.animation = t.shown ? 'none' : ''; t.shown = true;
+  el.innerHTML = `${t.busy ? '<span class="ui-spinner" aria-hidden="true"></span>' : iconOf({ bad: 'x-circle', warn: 'alert', info: 'info', back: 'undo', plain: 'send', none: '' }[t.kind] ?? 'check-circle')}
+    <div class="toast__text"><p>${ui.escape(t.text)}</p>${t.sub ? `<small class="ui-num" title="${ui.escape(t.sub)}">${ui.escape(t.sub)}</small>` : ''}${t.of ? `<progress class="ui-progress" max="${t.of}" value="${t.done}" aria-label="${ui.escape(t.text)}"></progress>` : ''}</div>
+    ${t.actions.length ? `<div class="toast__acts">${t.actions.map((a, i) => `<button type="button" class="ui-btn ui-btn--sm" data-act="${i}">${a.label}</button>`).join('')}</div>` : ''}
+    ${t.close ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-act="x" aria-label="Close: ${ui.escape(t.text)}">${ui.icon('x', 'sm')}</button>` : ''}`;
+  if (was) goBack(); onLayout();
+}
+function drop(t, swap) {
+  if (!live.has(t.el)) return; const was = t.el.contains(document.activeElement);
+  live.delete(t.el); t.el.remove(); box.hidden = !live.size;
+  if (was && !swap) { const next = list.querySelector('button'); next ? next.focus() : goBack(); }
+  onLayout();
+}
+list.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'); if (!b) return; const t = live.get(b.closest('.toast'));
+  if (e.detail && performance.now() - t.changed < (e.detail > 1 ? 600 : 250)) return; // the words changed under the pointer: this press was meant for the old button
+  if (b.dataset.act === 'x') { t.onClose?.(); if (!onLeave?.(t)) drop(t); } else t.actions[+b.dataset.act]?.run(t);
+});
+
+/* One clock for all. It stands still while a message is pointed at, touched or focused, and while the page is out of sight. */
+const watched = () => held || finger || document.hidden || hf.paused || (canHover && box.matches(':hover')) || !!(box.contains(document.activeElement) && document.activeElement.matches(':focus-visible')) || extraPause();
+let extraPause = () => false, before = performance.now(), wasWatched = false;
+setInterval(() => {
+  const at = performance.now(), dt = at - before, stop = watched(); before = at;
+  if (wasWatched && !stop) [...live.values()].filter((t) => t.ms).reverse().forEach((t) => { t.left = Math.max(t.left, 3000); }); // at least 3 s more after a look
+  wasWatched = stop; if (stop) return;
+  for (const t of [...live.values()]) if (t.ms && (t.left -= dt) <= 0) drop(t);
+}, 100);
+/* For the opening picture the clock waits for the first sign of a person. */
+const hold = () => { held = true; for (const ev of ['pointermove', 'pointerdown', 'keydown']) addEventListener(ev, () => { held = false; }, { once: true }); };
+
+/* F6 goes to the newest message and back again. Escape goes back too; the message stays. */
+box.addEventListener('focusin', (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) cameFrom = e.relatedTarget; });
+function goBack() { const k = cameFrom?.dataset?.key, el = cameFrom?.isConnected && cameFrom.offsetParent ? cameFrom : k && $(`[data-key="${k}"]`); (el || onTab()).focus({ preventScroll: true }); }
+document.addEventListener('keydown', (e) => {
+  const inside = box.contains(document.activeElement);
+  if (e.key === 'F6' && live.size) { e.preventDefault(); if (inside) goBack(); else { if (document.activeElement !== document.body) cameFrom = document.activeElement; const newest = [...live.values()].at(-1).el; (newest.querySelector('button') ?? newest).focus(); } }
+  if (e.key === 'Escape' && inside) { e.preventDefault(); goBack(); }
+});
+
+/* A finger pushes a message off to either side. One that cannot be closed only gives a little. */
+let sw = null;
+list.addEventListener('pointerdown', (e) => { finger = e.pointerType !== 'mouse'; if (!finger || e.target.closest('button')) return; const t = live.get(e.target.closest('.toast')); if (t) sw = { t, x: e.clientX, at: performance.now(), dx: 0 }; });
+addEventListener('pointermove', (e) => { if (!sw) return; const d = e.clientX - sw.x; sw.dx = sw.t.close ? d : d / 6; if (Math.abs(d) > 6) sw.t.el.style.translate = `${sw.dx}px 0`; });
+const lift = (e) => { finger = false; if (!sw) return; const { t, dx, at } = sw; sw = null; if (e.type === 'pointerup' && t.close && (Math.abs(dx) > 110 || Math.abs(dx) / (performance.now() - at) > .6 && Math.abs(dx) > 30)) { t.onClose?.(); if (!onLeave?.(t)) drop(t); } else { t.el.style.transition = 'translate var(--dur-2) var(--ease-out)'; t.el.style.translate = ''; } };
+addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
+
+/* On a phone the messages stand above the keyboard when it is open. */
+visualViewport?.addEventListener('resize', () => { const keys = innerHeight - visualViewport.height - visualViewport.offsetTop; box.classList.toggle('is-over-keys', keys > 80); box.style.setProperty('--keys', `${keys}px`); });
+
+/* ---------- This option ---------- */
+/* Every kind stands still here, so they can be compared. "Show" lets one rise at the bottom, with its real clock. */
+const KINDS = [
+  ['Text only', { kind: 'none', text: 'Link copied', ms: 5000 }],
+  ['Success', { kind: 'good', text: 'Invoice INV-2046 sent', ms: 5000 }],
+  ['Information', { kind: 'info', text: 'A new version is ready', act: 'Reload', ms: 0 }],
+  ['Warning', { kind: 'warn', text: 'You will be signed out in 5 minutes', act: 'Stay', ms: 0 }],
+  ['Error', { kind: 'bad', text: 'Customer not saved', sub: 'You are offline.', act: 'Try again', ms: 0 }],
+  ['With an action', { kind: 'good', text: 'Task created', sub: 'Call Harbour Bakery', act: 'View', ms: 8000 }],
+  ['Loading', { kind: 'none', busy: true, text: 'Saving changes', close: false, ms: 0 }],
+  ['Long text', { kind: 'good', text: 'Lakeside Property Management and Maintenance Services was added to Monthly statements', ms: 8000 }]];
+const slow = { 'Try again': ['Saving customer', 'Customer saved'], Reload: ['Loading the new version', 'You have the newest version'], Stay: ['', 'You stay signed in'], View: ['', 'Opened the task'] };
+function show(o) {
+  const t = toast({ slot: 'only', ...o, actions: o.act ? [{ label: o.act, run: (x) => { const [wait, end] = slow[o.act]; x.update({ kind: 'none', busy: !!wait, text: wait || end, sub: '', actions: [], close: !wait, ms: wait ? 0 : 5000 }); if (wait) setTimeout(() => { x.update({ busy: false, kind: 'good', text: end, close: true, ms: 5000 }); ui.say(`${end}.`); }, 1400); } }] : [] });
+  if (o.busy) setTimeout(() => { if (live.has(t.el)) { t.update({ busy: false, kind: 'good', text: 'Changes saved', close: true, ms: 5000 }); ui.say('Changes saved.'); } }, 1800);
+  o.kind === 'bad' ? shout(`${o.text}. ${o.sub}`) : ui.say(`${o.text}.${o.act ? ` Press F6 to reach ${o.act}.` : ''}`);
+}
+$('#kinds').innerHTML = KINDS.map(([name], i) => `<li class="kind"><div class="kind__name"><h2>${name}</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" data-show="${i}" data-key="s${i}" aria-label="Show: ${name}">Show</button></div><div class="ui-toast toast" role="group" aria-label="${name}, example"></div></li>`).join('');
+$$('#kinds .toast').forEach((el, i) => { const o = KINDS[i][1]; paint({ el, close: true, ...o, actions: o.act ? [{ label: o.act }] : [] }); });
+/* The buttons of an example do the same as those of the live one. The example itself stays. */
+$('#kinds').addEventListener('click', (e) => { const s = e.target.closest('[data-show]'), a = e.target.closest('[data-act]'); if (s) show(KINDS[+s.dataset.show][1]); if (a) { const i = $$('#kinds .toast').indexOf(a.closest('.toast')); if (a.dataset.act !== 'x') { show(KINDS[i][1]); [...live.values()].at(-1).actions[0].run([...live.values()].at(-1)); } } });
+if (ui.state === 'live') { show(KINDS[5][1]); hold(); }
+</script>
+</body>
+</html>

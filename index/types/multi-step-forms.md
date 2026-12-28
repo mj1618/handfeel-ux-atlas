@@ -26,7 +26,7 @@ Better evidence, more time and tokens. Worth asking them once per session; witho
 | Review and submit step | Every answer, no fields | The end: only gaps are listed | Change opens it in its row | A good place to stop | A tick and Send | Label above answer, Change beside it |
 | One question per page | One question | “Question 3 of 13 to 14” | Back, or Your answers | Back at the same question | One per question, 11 to 14 | Best fit: one large button |
 | Accordion form | Open part and all earlier answers | Four titles on one page | Change opens it in place | Not made for it | One per part, 4 | Same page, narrower |
-| Task list form | The whole job as a list | “3 of 8 done”, one state each | Open the task again | Made for it | Two per task: in, back | Same list, state under name |
+| Task list form | The whole job as a list | “3 of 8 done”, task states | Open the task again | Made for it | Two per task: in, back | Same list, state under name |
 
 ## Options
 

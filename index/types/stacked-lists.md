@@ -121,7 +121,7 @@ The card runs from edge to edge and loses its corners. Search goes above the cou
 
 **Also consider**
 
-- data-tables/read-and-open (not in the index yet)
+- Simple table with clickable rows (`data-tables/read-and-open`): A plain table with few columns. Click anywhere in a row to open that record. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/read-and-open.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/read-and-open.jpg)
 - Under headings (`stacked-lists/under-headings`): Rows gather under days or letters. The heading stays while its rows pass, and an index at the side jumps to it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/under-headings.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/under-headings.jpg)
 - card-grids/even-grid (not in the index yet)
 - Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/two-panes.jpg)
@@ -212,7 +212,7 @@ The card runs to the left edge, headings stay pinned. By name, the strip keeps a
 **Also consider**
 
 - Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/two-line-rows.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/two-line-rows.jpg)
-- data-tables/grouped-rows (not in the index yet)
+- Table with grouped rows (`data-tables/grouped-rows`): Rows sit under group headings that show a count and totals and can be collapsed. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/grouped-rows.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/grouped-rows.jpg)
 - timelines/newest-first-with-notes (not in the index yet)
 - calendars/plain-agenda (not in the index yet)
 
@@ -304,7 +304,7 @@ Posts run from edge to edge with a gap of page colour between them. The pill sta
 - While you were away summary (`notification-centres/since-you-were-here`): After days away, a few sentences say what changed and what needs you. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel/web/feedback/notification-centres/since-you-were-here.html), [picture](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/since-you-were-here.jpg)
 - timelines/newest-first-with-notes (not in the index yet)
 - message-threads/rows-in-a-channel (not in the index yet)
-- pagination/load-more (not in the index yet)
+- Load more button (`pagination/load-more`): A button at the end adds the next rows under the ones you have. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel/web/navigation/pagination/load-more.html), [picture](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/load-more.jpg)
 
 ### 4. Swipe for the usual (`stacked-lists/swipe-for-the-usual`)
 
@@ -396,7 +396,7 @@ This is the phone form. From 641 px up the round tick becomes two buttons with w
 **Also consider**
 
 - triage-queues/one-at-a-time (not in the index yet)
-- menus/actions-on-the-row (not in the index yet)
+- Row action with overflow menu (`menus/actions-on-the-row`): Each row shows its main action as a button, with the rest behind three dots. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/actions-on-the-row.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/actions-on-the-row.jpg)
 - Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
 - Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/do-it-and-offer-undo.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg)
 
@@ -438,7 +438,7 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- pagination (not in the index yet)
+- Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md)
 - table-filters (not in the index yet)
 - Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
 - Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel/index/types/loading.md)

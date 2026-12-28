@@ -19,7 +19,8 @@
   .ui-stepper .ui-btn { --_h: calc(var(--h-xl) - 2px); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .ui-stepper .ui-btn[aria-disabled="true"] { background: none; }
   .ui-stepper > .ui-input.ui-input { width: 64px; height: calc(var(--h-xl) - 2px); font-size: var(--fs-16); }
-  .ui-stepper:has([aria-invalid="true"]), .ui-stepper:has([aria-invalid="true"]):focus-within { border-color: var(--bad); box-shadow: none; }
+  .stage .ui-stepper.ui-stepper:has([aria-invalid="true"]) { border-color: var(--bad); box-shadow: none; }
+  .stage .ui-stepper.ui-stepper:has(.ui-input[aria-invalid="true"]:focus) { box-shadow: inset 0 0 0 1px var(--bad); }
   .msg { display: flex; flex-wrap: wrap; gap: 4px 16px; min-height: 18px; }
   .msg > p { flex: 1 0 100%; }
   .msg .ui-btn--link { height: 24px; font-size: var(--fs-13); padding: 0; }
@@ -87,7 +88,10 @@
   }
   let quiet; const tell = (i) => { clearTimeout(quiet); quiet = setTimeout(() => hf.announce(`${i.n}. ${rest(i)}`), 500); };
   const setTo = (i, n) => { i.n = i.kept = n; draw(i); tell(i); };
-  const bad = (i, text, options) => { i.n = i.kept; i.error = true; put(i.id, 'bad', text, options.map((v) => [`Use ${v}`, () => setTo(i, v)])); };
+  const bad = (i, text, options) => { i.n = i.kept; i.error = true;
+    // The buttons step from the number on show, so they must look ready for it
+    const shown = Number($(i.id).value) || i.kept; for (const b of $(i.id).parentElement.querySelectorAll('[data-by]')) b.setAttribute('aria-disabled', b.dataset.by < 0 ? shown <= i.min : shown >= i.max);
+    put(i.id, 'bad', text, options.map((v) => [`Use ${v}`, () => setTo(i, v)])); };
 
   /** One step. From an odd number it goes to the next whole pack that way. False when it can go no further. */
   function step(i, dir, times = 1) {

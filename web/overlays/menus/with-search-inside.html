@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Searchable menu: menus</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* A row that is off can still be reached, and says why underneath */
+  .ui-menu__item[aria-disabled="true"], .ui-menu__item[aria-disabled="true"] > .ui-icon { color: var(--text-muted); cursor: not-allowed; }
+  .ui-menu .ui-menu__item[aria-disabled="true"]:is(:hover, :focus) { background: var(--wash-1); }
+  /* The pointer moves the focus, so only the row with the focus is lit. A finger lights nothing until it presses. */
+  .ui-menu .ui-menu__item:hover:not(:focus, [aria-expanded="true"]) { background: none; }
+  @media (pointer: coarse) { .ui-menu .ui-menu__item:focus:not(:focus-visible, :active) { background: none; } }
+  body { background: var(--surface); }
+  main { width: min(340px, 100%); margin: 0 auto; padding: 40px 0; min-height: 480px; }
+  #move { max-width: 100%; } #move span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  #projects { width: 340px; overflow: hidden; }
+  #projects[popover]:popover-open { display: flex; flex-direction: column; max-height: min(348px, calc(100dvh - 16px)); }
+  .find { display: flex; align-items: center; gap: 8px; flex: none; height: 44px; padding: 0 12px; border-bottom: 1px solid var(--line); color: var(--text-muted); }
+  .find input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--text); }
+  .find input::placeholder { color: var(--text-muted); opacity: 1; }
+  #found { flex: 1; min-height: 0; padding: 4px; }
+  #found .ui-listbox__label { background: var(--surface-float); }
+  #found .ui-option { gap: 10px; min-height: 32px; } #found .code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #found small { font-size: var(--fs-13); color: var(--text-muted); }
+  #found [aria-disabled="true"] { cursor: not-allowed; } #found [aria-disabled="true"] .code { color: var(--text-muted); }
+  #found mark { background: none; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--accent); }
+  .none { margin: 0; padding: 16px 12px; color: var(--text-muted); text-wrap: pretty; } .none b { color: var(--text); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) {
+    main { padding: 24px 16px; }
+    /* Held to the top, where the on-screen keyboard cannot cover it */
+    #projects[popover] { left: 8px !important; right: 8px; top: 8px !important; width: auto; max-width: none; max-height: 52dvh !important; }
+    #projects::backdrop { background: rgb(10 15 17 / .44); }
+    .find { height: 52px; } .find input { font-size: 16px; } #found .ui-option { min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <button type="button" class="ui-btn" id="move" data-ui-popover="projects"></button>
+</main>
+<div class="ui-popover ui-popover--flush" id="projects" popover role="dialog" aria-label="Move to project">
+  <label class="find"><i data-ui-icon="search sm"></i><input id="q" type="text" autofocus autocomplete="off" spellcheck="false" placeholder="Find a project" aria-label="Find a project" role="combobox" aria-expanded="true" aria-controls="found" aria-autocomplete="list" enterkeyhint="done"></label>
+  <div class="ui-listbox" id="found" role="listbox" aria-label="Projects"></div>
+</div>
+<script>
+(() => {
+  /* ---- The same invoices in every option ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const TODAY = '2026-12-28', STATUS = { draft: 'Draft', sent: 'Sent', overdue: 'Overdue', paid: 'Paid', void: 'Void' };
+  let INVOICES = [
+    { no: 'INV-2046', who: 'Harbour Bakery', total: 1240, due: '2026-12-14', status: 'overdue' },
+    { no: 'INV-2047', who: 'Bellbird Primary School', total: 3885.5, due: '2027-01-08', status: 'sent' },
+    { no: 'INV-2048', who: 'Juniper Hotels, Western Region Head Office', total: 12460, due: '2027-01-15', status: 'draft' },
+    { no: 'INV-2049', who: 'Cooper & Lane Architects', total: 640, due: '2026-12-21', status: 'paid' },
+    { no: 'INV-2050', who: 'Meridian Health Clinic', total: 2118.75, due: '2026-12-19', status: 'overdue' },
+    { no: 'INV-2051', who: 'Tilley Plumbing', total: 385, due: '2027-01-22', status: 'sent' },
+  ];
+  const get = (no) => INVOICES.find((i) => i.no === no);
+  const day = (iso) => new Date(`${iso}T12:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
+  const badge = (i) => `<span class="ui-badge${i.status === 'overdue' ? ' ui-badge--bad' : ''}">${STATUS[i.status]}</span>`;
+  /* 28 customers with 5 kinds of work: 140 projects. A few are closed. */
+  const WHO = ['Harbour Bakery', 'Bellbird School', 'Juniper Hotels', 'Cooper & Lane', 'Meridian Health', 'Tilley Plumbing', 'Northside Dental', 'Oakfield Council', 'Pacific Freight', 'Redgum Winery', 'Silverline Gym', 'Summit Insurance', 'Tandem Cycles', 'Union Books', 'Valley Foods', 'Westgate Motors', 'Yarra Legal', 'Zenith Travel', 'Acorn Childcare', 'Birch & Co', 'Clearwater Pools', 'Dalton Homes', 'Eastern Timber', 'Fernhill Farm', 'Granite Works', 'Hillview Vets', 'Ironbark Coffee', 'Kestrel Media'];
+  const PROJECTS = WHO.flatMap((w, a) => ['Website redesign', 'Annual report', 'Spring campaign', 'Office move', 'Photo shoot'].map((t, b) => ({ code: `${w}: ${t}`, name: t, who: w, full: (a * 5 + b) % 23 === 7 })));
+  let recent = ['Harbour Bakery: Website redesign', 'Juniper Hotels: Annual report', 'Yarra Legal: Office move'];
+  let chosen = null;
+
+  function render() {
+    const b = $('#move'), p = chosen && PROJECTS.find((x) => x.code === chosen);
+    b.innerHTML = `${ui.icon(p ? 'check' : 'folder', 'sm')}<span>${p ? ui.escape(p.name) : 'Move to project'}</span>${ui.icon('chevron-down', 'sm')}`;
+    if (p) b.setAttribute('aria-label', `In project ${chosen}. Change`); else b.removeAttribute('aria-label');
+  }
+
+  const q = $('#q'), found = $('#found');
+  const words = (s) => s.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean);
+  const option = (s, query) => {
+    const here = chosen === s.code, m = (t) => (query ? ui.mark(t, query) : ui.escape(t));
+    return `<div class="ui-option" role="option" aria-selected="${here}" data-code="${ui.escape(s.code)}"${s.full || here ? ' aria-disabled="true"' : ''}><span class="code">${m(s.name)}</span><small>${here ? 'Current' : s.full ? 'Closed' : m(s.who)}</small></div>`;
+  };
+  const list = ui.listbox(q, found, { pick: (o) => choose(o.dataset.code), first: false });
+  function look() {
+    const query = q.value.trim(), w = words(query);
+    if (!w.length) {
+      found.innerHTML = `<div class="ui-listbox__label" role="presentation">Recent</div>${recent.map((c) => PROJECTS.find((s) => s.code === c)).filter(Boolean).map((s) => option(s)).join('')}<div class="ui-listbox__label" role="presentation">All projects</div>${PROJECTS.map((s) => option(s)).join('')}`;
+      list.refresh(); return;
+    }
+    // Every typed word has to start some word of the row. Recent ones come first.
+    const at = (s) => (recent.indexOf(s.code) + 1 || 9), hit = PROJECTS.filter((s) => { const t = words(s.code); return w.every((x) => t.some((y) => y.startsWith(x))); }).sort((a, b) => at(a) - at(b));
+    const can = query.length > 2;
+    found.innerHTML = hit.map((s) => option(s, query)).join('') || `<p class="none">No project matches <b>${ui.escape(query)}</b></p>${can ? `<div class="ui-option" role="option" aria-selected="false" data-create data-code="${ui.escape(query)}">${ui.icon('plus')}<span class="code">Create “${ui.escape(query)}”</span></div>` : ''}`;
+    list.refresh(); list.set(list.all()[0], false); // from the first letter on, Enter takes the first one that can be used
+    ui.say(hit.length ? `${hit.length} ${hit.length === 1 ? 'project' : 'projects'}` : can ? 'No match. You can create it.' : 'No match');
+  }
+  function choose(code) {
+    const was = { chosen, recent }, made = !PROJECTS.some((s) => s.code === code);
+    if (made) PROJECTS.unshift({ code, name: code, who: 'New' });
+    chosen = code; recent = [code, ...recent.filter((c) => c !== code)].slice(0, 3);
+    ui.hide($('#projects')); render(); $('#move').focus({ focusVisible: false });
+    $$('.ui-toast').forEach((t) => t.remove());
+    const p = PROJECTS.find((s) => s.code === code);
+    ui.toast(made ? `${code} created, and the invoice moved to it` : `Moved to ${p.name}, ${p.who}`, { action: 'Undo', onAction: () => { ({ chosen, recent } = was); if (made) PROJECTS.splice(PROJECTS.findIndex((s) => s.code === code), 1); render(); $('#move').focus({ focusVisible: false }); } });
+  }
+  q.addEventListener('input', look);
+  $('#projects').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') { q.value = ''; look(); } });
+  render();
+  document.addEventListener('ui:state', () => setTimeout(() => {
+    const query = { open: '', filtered: 'web', none: 'zz', create: 'Trade fair 2027' }[ui.state] ?? (hf.preview ? '' : null);
+    if (query === null) return;
+    $('#move').click(); if (query) { q.value = query; look(); }
+  }));
+})();
+</script>
+</body>
+</html>

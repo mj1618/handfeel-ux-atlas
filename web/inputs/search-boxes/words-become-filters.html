@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders, searched with words that become filters</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1120px; margin-inline: auto; gap: var(--sp-4); }
+  .field { position: relative; } .box { height: auto; min-height: 44px; flex-wrap: nowrap; align-items: flex-start; padding: 0 7px 0 11px; cursor: text; } .box > .ui-icon { margin-top: 11px; } .box > .ui-btn { margin: 7px 0 0; --_h: 28px; }
+  .line { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 7px 0; } .line input { flex: 1 1 60px; width: 60px; min-width: 60px; height: 28px; padding: 0 2px; border: 0; outline: 0; background: none; color: inherit; font-size: inherit; } .line input::placeholder { color: var(--text-muted); opacity: 1; } .line input.is-mid { flex: 0 0 auto; }
+  .tok { display: inline-flex; max-width: 100%; height: 28px; border-radius: var(--r-sm); background: var(--surface-2); font-size: var(--fs-13); } .tok > button { min-width: 0; padding: 0 2px 0 8px; border: 0; border-radius: var(--r-sm); background: none; cursor: text; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tok > button:hover { background: var(--wash-1); } .tok span { color: var(--text-muted); } .tok b { font-weight: var(--fw-medium); } .tok .x { flex: none; display: grid; place-items: center; width: 24px; padding: 0; color: var(--text-muted); cursor: pointer; } .tok .x:hover { color: var(--text); background: var(--wash-2); }
+  .tok--bad { background: color-mix(in oklab, var(--bad) 10%, var(--surface)); color: var(--bad); } .tok--bad span { color: inherit; } .tok--bad b { text-decoration: underline wavy 1px; text-underline-offset: 3px; }
+  .panel { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; width: min(560px, 100%); max-height: 384px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .panel .ui-option > .key { flex: 0 0 96px; font-weight: var(--fw-medium); } .panel .ui-option > .say { flex: 1; min-width: 0; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .panel .ui-option > .val { flex: 1; min-width: 0; } .panel mark { text-decoration: none; } .panel p { margin: 0; padding: 8px; color: var(--text-muted); }
+  .bad { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; } .bad li { display: grid; grid-template-columns: 16px auto auto; justify-content: start; align-items: center; gap: 4px 10px; } .bad li > .ui-icon { color: var(--bad); }
+  .sum { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); min-height: 32px; } .sum p { flex: 1; margin: 0; } .sum b { font-weight: var(--fw-strong); }
+  .ui-table a { display: inline-block; padding-block: 3px; margin-block: -3px; color: inherit; font-weight: var(--fw-medium); text-decoration: none; } .ui-table a:hover { text-decoration: underline; text-underline-offset: 3px; } .foot { display: flex; justify-content: center; }
+  @media (max-width: 640px) { .bad li { align-items: start; } .bad li > .ui-icon { margin-top: 2px; } .bad .ui-btn { grid-column: 2; justify-self: start; } .ui-table--reflow tbody tr { grid-template-columns: minmax(0, 1fr) auto; padding-inline: 0; } .ui-table--reflow :is([data-m="title"], [data-m="meta"]) { grid-column: 1; } .ui-table--reflow :is([data-m="end"], [data-m="meta-end"]) { grid-column: 2; } .tok, .line input { height: 36px; } .tok .x { width: 36px; } .box > .ui-icon { margin-top: 15px; } .box > .ui-btn { margin-top: 5px; --_h: 40px; } .panel .ui-option { min-height: 44px; } .panel .ui-option > .key { flex: 0 0 auto; } .box { padding-right: 3px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Orders</h1></div></header>
+  <div role="search" class="ui-stack ui-stack--sm">
+    <div class="field" id="field"><div class="ui-control box" id="box"><i data-ui-icon="search"></i><div class="line" id="line"></div><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="clear" aria-label="Clear search" hidden><i data-ui-icon="x sm"></i></button></div>
+      <div class="ui-listbox panel" id="list" role="listbox" aria-label="Suggestions" hidden></div></div>
+    <ul class="bad" id="bad" role="status"></ul>
+  </div>
+  <div class="sum" id="sum"></div>
+  <div class="ui-tablewrap" id="wrap"></div>
+</main>
+<script>
+{
+  /* ---- the shop: 3,400 items, made the same way every time ---- */
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const ITEMS = [];
+  const PREFIX = { Paper: 'PA', Pens: 'PE', Notebooks: 'NB', Filing: 'FI', 'Desk accessories': 'DA', 'Envelopes and labels': 'EL', 'Ink and toner': 'IN', Furniture: 'FU' };
+  const maker = (cat, pic, name) => ({ Paper: /Recycled|Copy/.test(name) ? 'Harlow Paper Mill' : 'Westgate Papers', Pens: /marker|Highlighter/.test(name) ? 'Brightline' : 'Penrose Pens', Notebooks: /Recycled|Legal/.test(name) ? 'Harlow Paper Mill' : 'Fieldnote Press', Filing: 'Archway Filing', 'Envelopes and labels': 'Westgate Papers', 'Ink and toner': 'Clearprint Supplies', Furniture: 'Standish Furniture' })[cat] ?? 'Archway Filing';
+  const count = {}, HUES = { black: 8, white: 0, grey: 7, blue: 1, red: 5, green: 6, yellow: 4, orange: 2, purple: 3, pink: 5, kraft: 2, cream: 4, oak: 4, walnut: 2, silver: 7, clear: 0, cyan: 1, magenta: 5 };
+  const add = (cat, pic, hue, name, price, about, sold = 0, stock) => {
+    const n = count[cat] = (count[cat] ?? 1000) + 1, r = rnd();
+    ITEMS.push({ i: ITEMS.length, cat, pic, hue: HUES[hue] ?? hue, name, price: Math.round(price * 20) / 20, about, code: `${PREFIX[cat]}-${n}`, maker: maker(cat, pic, name),
+      stock: stock ?? (r < .07 ? 0 : r < .16 ? Math.ceil(r * 40) : Math.round(12 + rnd() * 380)), sold: Math.round(sold * 10 + rnd() * 30) });
+  };
+  const each = (packs, rate, make) => { for (const p of packs) make(p, rate * Math.pow(p, .86)); }, colours = (s) => s.split(', ');
+  for (const [n, hue, rate, about, sold] of [
+    ['Copy paper, white', 0, 1, 'Everyday paper for printers and copiers. Does not jam.', 98], ['Recycled copy paper, white', 6, 1.1, '100% recycled, and just as white.', 80], ['Premium printer paper, white', 1, 1.7, 'Smooth and heavy, for reports and proposals.', 62],
+    ['Photo paper, gloss', 3, 5.2, 'Dries at once and keeps its colour.', 44], ['Photo paper, matt', 3, 4.9, 'No glare, for prints behind glass.', 35], ['Presentation card, white', 0, 3.4, 'Stiff card for covers and signs.', 30], ['Letterhead paper, cream', 4, 2.6, 'Lightly textured, for letters that matter.', 21],
+  ]) for (const [size, k] of [['A4', 1], ['A3', 2], ['A5', .6]]) for (const g of [80, 120]) each([100, 500, 2500], rate * k * g / 80 * .12, (p, price) => add('Paper', 'paper', hue, `${n}, ${size}, ${g} gsm, ${p} sheets`, price, about, sold - Math.abs(k - 1) * 10 - g / 10 - Math.abs(p - 500) / 200));
+  for (const c of colours('blue, green, yellow, pink, orange, purple, grey, red')) for (const [size, k] of [['A4', 1], ['A3', 2]]) each([100, 500], .19 * k, (p, price) => add('Paper', 'paper', c, `Coloured paper, ${c}, ${size}, 80 gsm, ${p} sheets`, price, 'For notices, flyers and craft.', 26 - k * 3));
+  for (const [n, pic, rate, about, sold] of [['Ballpoint pen', 'pen', .6, 'The everyday pen. Writes for two kilometres.', 97], ['Gel pen', 'pen', 1.6, 'Smooth, dark and quick to dry.', 88], ['Rollerball pen', 'pen', 2.4, 'Flows like ink, with no pressure.', 52], ['Fineliner', 'pen', 1.9, 'A fine tip for drawing and notes.', 41], ['Highlighter', 'marker', 1.3, 'Does not smudge ink or toner.', 70], ['Permanent marker', 'marker', 1.8, 'For boxes, plastic and metal.', 58], ['Whiteboard marker', 'marker', 1.9, 'Wipes off cleanly, even next week.', 66]])
+    for (const c of colours(n === 'Highlighter' ? 'yellow, pink, green, blue, orange, purple' : 'black, blue, red, green, purple, orange')) for (const t of ['fine', 'medium', 'broad']) each([5, 12, 50], rate, (p, price) => add('Pens', pic, c, `${n}, ${c}, ${t}, pack of ${p}`, price, about, sold - (HUES[c] % 7) * 3 - (t === 'medium' ? 0 : 6) - Math.abs(p - 12) / 6));
+  for (const [n, rate, about, sold] of [['Spiral notebook', 3.2, 'Lies flat. 80 gsm paper that takes a pen on both sides.', 84], ['Hardcover notebook', 8.9, 'A stitched spine and a ribbon. 100 gsm paper.', 72], ['Recycled notebook', 3.6, 'Recycled paper and a card cover.', 48], ['Legal pad', 2.4, 'Ruled paper that tears off cleanly.', 40], ['Meeting notebook', 6.5, 'Room for the date, who came and what to do next.', 33]])
+    for (const [size, k] of [['A4', 1], ['A5', .75], ['A6', .5]]) for (const r of ['ruled', 'plain', 'grid']) for (const c of colours('black, blue, red, grey')) each([1, 5, 10], rate * k, (p, price) => add('Notebooks', 'notebook', c, `${n}, ${size}, ${r}, ${c}${p > 1 ? `, pack of ${p}` : ', single'}`, price, about, sold - (1 - k) * 12 - (r === 'ruled' ? 0 : 8) - { blue: 0, black: 2, red: 4, grey: 6 }[c] - p));
+  for (const [n, pic, rate, about, sold] of [['Ring binder', 'binder', 4.2, 'Two rings. Holds 190 sheets of A4 paper.', 76], ['Lever arch file', 'binder', 5.1, 'Holds 500 sheets of A4 paper, with a label on the spine.', 82], ['Document wallet', 'folder', .9, 'Keeps A4 paper together with a press stud.', 47], ['Suspension file', 'folder', 1.2, 'Hangs in any filing cabinet. Tabs included.', 45], ['Display book', 'binder', 3.8, '20 clear pockets for A4 paper.', 29], ['Recycled folder', 'folder', .7, 'Recycled card, for A4 paper.', 38]])
+    for (const c of colours('black, blue, red, green, yellow, grey, white, orange')) each([1, 5, 10, 25], rate, (p, price) => add('Filing', pic, c, `${n}, ${c}${p > 1 ? `, pack of ${p}` : ', single'}`, price, about, sold - (HUES[c] % 8) * 2 - Math.abs(p - 5) / 4));
+  for (const [n, hue, price, about, sold, stock] of [
+    ['Stapler, desktop, black', 8, 14.5, 'Staples up to 25 sheets.', 88, 84], ['Stapler, desktop, blue', 1, 14.5, 'Staples up to 25 sheets.', 61, 41], ['Stapler, desktop, red', 5, 14.5, 'Staples up to 25 sheets.', 52, 6], ['Stapler, mini, black', 8, 6.9, 'Fits in a pencil case.', 47, 120], ['Stapler, mini, blue', 1, 6.9, 'Fits in a pencil case.', 31, 37],
+    ['Stapler, heavy duty, 100 sheets', 7, 58, 'For reports and booklets.', 34, 9], ['Stapler, heavy duty, 200 sheets', 7, 89, 'For reports and booklets.', 14, 0], ['Stapler, long arm', 8, 42, 'Reaches the middle of an A3 sheet.', 18, 18], ['Stapler, electric', 8, 76, 'Staples as soon as the paper is in.', 22, 11], ['Stapler, flat clinch, grey', 7, 24, 'Leaves the back flat, so paper stacks neatly.', 26, 64], ['Stapler and hole punch set', 8, 29.9, 'The two together, for a new desk.', 43, 22], ['Stapler, no staples needed', 6, 19.9, 'Folds up to 5 sheets together.', 16, 33],
+  ]) add('Desk accessories', 'stapler', hue, n, price, about, sold, stock);
+  for (const [n, pic, price, about, sold] of [['Hole punch, 2 hole', 'stapler', 12.5, 'Punches 20 sheets.', 55], ['Desk lamp, LED', 'lamp', 49, 'Three brightness levels and a USB socket.', 63], ['Letter tray', 'tray', 9.8, 'Stacks as high as you need.', 50], ['Pen holder', 'tray', 6.5, 'Three compartments.', 37], ['Monitor stand', 'tray', 39, 'Lifts a screen by 12 cm.', 58], ['Desk mat', 'folder', 24, 'Wipes clean. 80 by 40 cm.', 46], ['Waste paper bin', 'tray', 15.5, 'Holds 15 litres.', 28], ['Tape dispenser', 'stapler', 8.9, 'Heavy enough to use with one hand.', 32]]) for (const c of colours('black, white, grey, blue')) add('Desk accessories', pic, c, `${n}, ${c}`, price, about, sold - HUES[c]);
+  for (const [n, rate] of [['Staples, 26/6', .004], ['Paper clips, 33 mm', .02], ['Bulldog clips, 25 mm', .2], ['Drawing pins', .03], ['Rubber bands', .02], ['Sticky tape, clear', 1.2]]) each([10, 100, 1000, 5000], rate * 2.4, (p, price) => add('Desk accessories', 'box', 7, `${n}, pack of ${p}`, price + 1.5, 'Always worth a spare box.', 34 - p / 300));
+  for (const [size, k] of [['C4', 1.8], ['C5', 1.2], ['C6', .9], ['DL', 1]]) for (const c of colours('white, kraft, cream, recycled')) for (const t of ['plain', 'window', 'peel and seal']) each([25, 100, 500], .22 * k, (p, price) => add('Envelopes and labels', 'envelope', c === 'recycled' ? 6 : c, `${c === 'recycled' ? 'Recycled envelope' : `Envelope, ${c}`}, ${size}, ${t}, pack of ${p}`, price, size === 'C4' ? 'Takes A4 paper without a fold.' : size === 'C5' ? 'Takes A4 paper folded once.' : size === 'C6' ? 'Takes A4 paper folded twice.' : 'Takes A4 paper folded in three.', 54 - k * 8 - p / 60));
+  for (const n of ['Address label', 'Shipping label', 'File label', 'Round label', 'Return label', 'Fragile sticker']) for (const c of colours('white, clear, yellow, kraft')) for (const z of ['small', 'medium', 'large']) each([100, 500, 1000], .06, (p, price) => add('Envelopes and labels', 'label', c, `${n}, ${c}, ${z}, pack of ${p}`, price + 2, 'On A4 sheets, for laser and inkjet printers.', 36 - p / 100));
+  for (const [n, pic, price, about, sold] of [['Office chair, mesh back', 'chair', 189, 'Adjusts five ways. Ten year warranty.', 74], ['Office chair, high back', 'chair', 249, 'Head and lower back support for long days.', 49], ['Meeting chair', 'chair', 95, 'Stacks four high.', 40], ['Drafting stool', 'chair', 139, 'For counters and standing desks.', 19]]) for (const c of colours('black, grey, blue, green')) add('Furniture', pic, c, `${n}, ${c}`, price, about, sold - HUES[c]);
+  for (const [n, pic, price, about, sold] of [['Desk', 'desk', 219, 'A cable tray and a drawer.', 52], ['Standing desk, electric', 'desk', 549, 'From 65 to 130 cm in 12 seconds.', 68], ['Meeting table', 'desk', 399, 'Seats six.', 21], ['Bookcase, 4 shelves', 'cabinet', 159, 'Shelves move up and down.', 30], ['Filing cabinet, 3 drawers', 'cabinet', 199, 'Locks. Takes A4 suspension files.', 43]]) for (const c of colours('white, oak, walnut, black')) for (const w of n.startsWith('Filing') ? ['40 cm'] : ['100 cm', '120 cm', '160 cm']) add('Furniture', pic, c, `${n}, ${c}, ${w}`, price * (1 + parseInt(w) / 900), about, sold - HUES[c]);
+  /* Ink for many printers brings the shop to exactly 3,400 */
+  for (let i = 0; ITEMS.length < 3400; i++) { const c = ['black', 'cyan', 'magenta', 'yellow'][i % 4], t = Math.floor(i / 4) % 2, p = [1, 2, 4][Math.floor(i / 8) % 3], m = 110 + Math.floor(i / 24) * 5; add('Ink and toner', 'ink', c, `${t ? 'Toner cartridge' : 'Ink cartridge'} ${m}, ${c}${p > 1 ? `, pack of ${p}` : ', single'}`, (t ? 68 : 24) * Math.pow(p, .9), t ? 'Prints about 2,300 pages.' : 'Prints about 400 pages.', 40 - i / 24); }
+
+  /* ---- finding: every word must be there, small slips are forgiven ---- */
+  const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const split = (s) => norm(s).split(/[^a-z0-9]+/).filter(Boolean);
+  const stem = (w) => (w.length > 4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
+  const has = (hay, w) => (w.length < 3 ? (' ' + hay).includes(' ' + w) : hay.includes(stem(w)));
+  const index = (list, text) => { const vocab = new Map(); for (const r of list) { const w = split(text(r)); r.hay = w.join(' '); for (const x of new Set(w)) vocab.set(x, (vocab.get(x) ?? 0) + 1); } list.vocab = vocab; };
+  const apart = (a, b, max) => { if (Math.abs(a.length - b.length) > max) return 9; let p2, p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1); } p2 = p; p = c; } return p.at(-1); };
+  /** The words, with a slip put right when nothing in the list contains the word as typed. */
+  const mend = (list, words) => words.map((w) => {
+    if (w.length < 4 || /\d/.test(w) || [...list.vocab.keys()].some((v) => has(v, w))) return w;
+    let best = w, score = 9; const max = w.length < 8 ? 1 : 2;
+    for (const [v, n] of list.vocab) { const d = apart(w, v, max); if (d <= max && d - n / 1e5 < score) { score = d - n / 1e5; best = v; } }
+    return best;
+  });
+  const search = (list, q, { exact } = {}) => {
+    const typed = split(q), words = exact ? typed : mend(list, typed), fixed = words.some((w, i) => w !== typed[i]);
+    return { words, fixed, asked: q.trim(), used: fixed ? words.join(' ') : q.trim(), hits: words.length ? list.filter((r) => words.every((w) => has(r.hay, w))) : list };
+  };
+  /** Marks the words. One or two letters count only at the start of a word. */
+  const hi = (text, words) => {
+    const list = (words ?? []).filter(Boolean).sort((a, b) => b.length - a.length).map((w) => (w.length < 3 ? `(?<![a-z0-9])${w}` : stem(w) === w ? w : `${stem(w)}s?`)); if (!list.length) return ui.escape(text);
+    const plain = [...text].map((c) => norm(c)[0] ?? c).join(''), re = new RegExp(list.join('|'), 'gi'); let out = '', at = 0;
+    for (const m of plain.matchAll(re)) { out += ui.escape(text.slice(at, m.index)) + `<mark>${ui.escape(text.slice(m.index, m.index + m[0].length))}</mark>`; at = m.index + m[0].length; }
+    return out + ui.escape(text.slice(at));
+  };
+  const num = (n) => n.toLocaleString('en-AU'), many = (n, one, more = one + 's') => `${num(n)} ${n === 1 ? one : more}`;
+  /* ---- customers, suppliers and two years of orders ---- */
+  const PLACES = ['Castlemaine', 'Northcote', 'Geelong', 'Hobart', 'Fremantle', 'Ballarat', 'Newtown', 'Unley', 'Daylesford', 'Bendigo', 'Launceston', 'Toowoomba'];
+  const CUSTOMERS = `Harlow and Finch Homewares|Owen Finch;Brightside Dental|Priya Harlow;Bellbird Primary School|Tamsin Oduya;Okafor Plumbing|Chidi Okafor;Hotel Marri|Ines Calloway;The Kettle Room Café|Lena Brandt;Saltbush Gifts|Marcus Adeyemi;Little River Accounting|Hana Sorensen;Quill Design Studio|Theo Marchetti;Eastside Physio|Nora Dunne;Fernhill Medical Centre|Aroha Tamihana;Moss Architects|Gwen Pellegrini;Paper Lantern Events|Yusuf Demir;Wren Property Group|Dilys Morgan;Nightjar Books|Petra Novak;Thornbury Community Centre|Joel Nakamura;Sunday Media|Bea Lindholm;Glasshouse Events|Rafael Ortega;Oat and Olive|Nina Vasquez;Hearth Supply Co|Callum Reid;Margaux Oyelaran|;Bartholomew Fitzgerald-Nakamura|;Ailsa McKinnon|;Rosa Beaumont|;Dev Chaudhary|;Freya Holm|;Tobias Lindgren|;Zainab Yusuf|;Gus Petrakis|;Maeve Costigan|`.split(';').map((s, i) => { const [name, contact] = s.split('|'); return { i, name, contact, town: PLACES[i % 12], trade: !!contact, email: `${norm(contact || name).split(' ')[0].replace(/[^a-z]/g, '')}@${contact ? split(name).filter((w) => !['the', 'and', 'co'].includes(w)).slice(0, 2).join('') : 'post'}.example`, orders: [], owes: 0 }; });
+  const SUPPLIERS = [['Harlow Paper Mill', 'Ruth Aldous', 'Harlow Road, Shepparton'], ['Westgate Papers', 'Pat Greville', 'Griffith'], ['Penrose Pens', 'Imran Shah', 'Williamstown'], ['Brightline', 'Claire Vautrin', 'Adelaide'], ['Fieldnote Press', 'Moira Tennant', 'Hobart'], ['Archway Filing', 'Anders Lund', 'Dandenong'], ['Clearprint Supplies', 'Sean Doyle', 'Newcastle'], ['Standish Furniture', 'Lucy Marsh', 'Ballarat']].map(([name, contact, town], i) => ({ i, name, contact, town }));
+  const ORDERS = [], DAY = 864e5, NOW = Date.UTC(2026, 11, 28);
+  const NOTES = { 4177: 'Please match the Harlow folders from last time.', 4169: 'Leave at the front desk.', 4158: 'Ring the side bell.', 4120: 'No prices on the slip, please.' };
+  for (let n = 0, ago = 0; n < 420; n++) {
+    const no = 4182 - n; ago += rnd() < .45 ? 0 : 1 + Math.floor(rnd() * 2); const r = rnd(), c = CUSTOMERS[n === 0 ? 0 : n === 5 ? 20 : r < .055 ? 0 : r < .08 ? 1 : 2 + Math.floor(rnd() * 28)];
+    const lines = Array.from({ length: 1 + Math.floor(rnd() * (c.trade ? 7 : 3)) }, () => ({ it: ITEMS[Math.floor(rnd() * 3400)], qty: 1 + Math.floor(rnd() * (c.trade ? 6 : 2)) }));
+    const total = Math.round(lines.reduce((s, l) => s + l.it.price * l.qty, 0) * 100) / 100, x = rnd();
+    const pay = n === 0 ? 'unpaid' : ago < 40 && c.trade ? (x < .55 ? 'unpaid' : x < .65 ? 'part-paid' : 'paid') : x < .035 ? 'refunded' : x < .06 && c.trade ? 'unpaid' : 'paid';
+    const o = { no, c, ago, date: new Date(NOW - ago * DAY), lines, total, pay, count: lines.reduce((s, l) => s + l.qty, 0), pack: ago < 2 ? 'to pack' : ago < 4 && x < .3 ? 'part sent' : ago < 9 && x > .94 ? 'on hold' : 'sent', from: c.trade ? 'trade' : x < .7 ? 'online' : 'shop', late: pay === 'unpaid' && ago > 30, note: NOTES[no] ?? '', to: n === 5 ? '14 Harlow Street, Northcote' : `${c.name === 'Bellbird Primary School' ? 'Office, ' : ''}${3 + (c.i * 17) % 90} ${['High', 'Barker', 'Station', 'Mostyn', 'Queen', 'Wharf'][c.i % 6]} Street, ${c.town}` };
+    ORDERS.push(o); c.orders.push(o); if (pay === 'unpaid') c.owes += total; if (pay === 'part-paid') c.owes += total / 2;
+  }
+  const day = (d) => `${d.getUTCDate()} ${ui.date.MONTHS[d.getUTCMonth()].slice(0, 3)}${d.getUTCFullYear() === 2026 ? '' : ` ${d.getUTCFullYear()}`}`;
+  const initials = (s) => split(s).filter((w) => !['the', 'and'].includes(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+  const PAY = { unpaid: ['warn', 'Unpaid'], 'part-paid': ['warn', 'Part paid'], refunded: ['', 'Refunded'], paid: ['', 'Paid'] };
+  const payText = (o) => (o.late ? '<span class="ui-badge ui-badge--bad">Overdue</span>' : o.pay === 'paid' ? '<span class="ui-muted">Paid</span>' : `<span class="ui-badge ui-badge--${PAY[o.pay][0] || 'outline'}">${PAY[o.pay][1]}</span>`);
+
+  /* ---- what can be asked ---- */
+  const cash = (v) => { const n = parseFloat(String(v).replace(/[$,\s]/g, '')); return /^\$?[\d,]+(\.\d+)?$/.test(String(v).trim()) ? n : null; };
+  const when = (v) => { const w = norm(v).trim(), t = new Date(NOW), back = (n) => new Date(NOW - n * DAY); if (w === 'today') return t; if (w === 'yesterday') return back(1); const m = /^(\d+) days? ago$/.exec(w); if (m) return back(+m[1]); const p = ui.date.parse(v); return p ? new Date(Date.UTC(p.getFullYear() - (p.getTime() > NOW + DAY ? 1 : 0), p.getMonth(), p.getDate())) : null; };
+  const dash = (s) => norm(s).replace(/[\s-]+/g, '-'), DATES = ['today', '7 days ago', '30 days ago', '1 Dec', '1 Jan'];
+  const KEYS = {
+    status: { say: 'unpaid, part-paid, overdue, paid', values: ['unpaid', 'part-paid', 'overdue', 'paid', 'refunded'], test: (o, v) => (v === 'overdue' ? o.late : o.pay === v) },
+    customer: { say: 'a name, or part of one', free: true, values: CUSTOMERS.map((c) => c.name), test: (o, v) => has(split(`${o.c.name} ${o.c.contact}`).join(' '), split(v).join(' ')) },
+    over: { say: 'an amount, such as 200', num: true, values: ['100', '250', '500', '1000'], read: cash, test: (o, v) => o.total > cash(v), show: (v) => ui.money(cash(v)).replace('.00', '') },
+    under: { say: 'an amount, such as 50', num: true, values: ['50', '100', '250'], read: cash, test: (o, v) => o.total < cash(v), show: (v) => ui.money(cash(v)).replace('.00', '') },
+    after: { say: 'a date, such as 1 Dec or 7 days ago', free: true, date: true, values: DATES, read: when, test: (o, v) => o.date >= when(v) },
+    before: { say: 'a date, such as 1 Dec or 30 days ago', free: true, date: true, values: DATES, read: when, test: (o, v) => o.date < when(v) },
+    item: { say: 'something in the order, such as a stapler', free: true, any: true, values: ['stapler', 'copy paper', 'notebook', 'ink cartridge', 'envelope', 'office chair'], test: (o, v) => o.lines.some((l) => split(v).every((w) => has(split(l.it.name).join(' '), w))) },
+    packing: { say: 'to-pack, part-sent, on-hold, sent', values: ['to-pack', 'part-sent', 'on-hold', 'sent'], test: (o, v) => dash(o.pack) === v },
+    from: { say: 'online, trade or shop', values: ['online', 'trade', 'shop'], test: (o, v) => o.from === v },
+  };
+  index(ORDERS, (o) => `${o.no} ${o.c.name} ${o.c.contact} ${o.to} ${o.note}`);
+  const near = (w, list) => { let b = null, s = 9; for (const x of list) { const d = x.startsWith(w) || w.startsWith(x) ? 1 : apart(w, x, 2); if (d < s && d <= 2) { s = d; b = x; } } return b; };
+
+  const $ = (id) => document.getElementById(id), line = $('line'), list = $('list'), box = $('box'), LOT = 20;
+  const input = Object.assign(document.createElement('input'), { id: 'q', type: 'text', autocomplete: 'off', spellcheck: false }); input.setAttribute('autocapitalize', 'off'); for (const [k, v] of Object.entries({ role: 'combobox', 'aria-label': 'Search orders', 'aria-autocomplete': 'list', 'aria-controls': 'list', 'aria-expanded': 'false', 'data-ui-key': '/' })) input.setAttribute(k, v);
+  let toks = [], pos = 0, show = LOT;
+
+  /** Text to a token: key:value, -key:value, or plain words. It also says what is wrong with it. */
+  function token(raw) {
+    const m = /^(-?)([a-z]+):(.*)$/i.exec(raw.trim()); if (!m) return { key: 'text', value: raw.trim().replace(/^"|"$/g, '') };
+    const key = m[2].toLowerCase(), t = { key, value: m[3].trim().replace(/^"|"$/g, ''), not: !!m[1] }, K = KEYS[key];
+    if (!K) { const k = near(key, Object.keys(KEYS)); return { ...t, bad: `Orders have no “${m[2]}” to search by.`, fix: k && `${k}:${t.value}` }; }
+    if (!t.value) return { ...t, bad: `${key} needs ${K.say.replace(/^(\w+), .*/, 'a value, such as $1')}.` };
+    if (K.read) return K.read(t.value) === null ? { ...t, bad: `${key} needs ${K.say}, not “${t.value}”.` } : t;
+    if (!K.free) { const v = dash(t.value); if (!K.values.includes(v)) { const n = near(v, K.values); return { ...t, bad: `${key} cannot be “${t.value}”. It can be ${K.values.join(', ').replace(/, ([\w-]+)$/, ' or $1')}.`, fix: n && `${key}:${n}` }; } t.value = v; }
+    return t;
+  }
+  const raw = (t) => (t.key === 'text' ? (/\s/.test(t.value) ? `"${t.value}"` : t.value) : `${t.not ? '-' : ''}${t.key}:${/\s/.test(t.value) ? `"${t.value}"` : t.value}`);
+  const parse = (s) => (s.match(/-?[a-z]+:"[^"]*"|"[^"]*"|\S+/gi) ?? []).map(token);
+  const words = () => toks.filter((t) => t.key === 'text').flatMap((t) => split(t.value));
+  const label = (t) => (KEYS[t.key]?.show && !t.bad ? KEYS[t.key].show(t.value) : t.value);
+
+  /* The same name twice means either. Different names must all be true. */
+  function hits(all, text = '') {
+    const good = all.filter((t) => !t.bad), by = {}; for (const t of good) (by[`${t.not ? '-' : ''}${t.key}`] ??= []).push(t);
+    const w = [...good.filter((t) => t.key === 'text').flatMap((t) => split(t.value)), ...split(text)];
+    return ORDERS.filter((o) => w.every((x) => has(o.hay, x)) && Object.entries(by).every(([k, l]) => k === 'text' || (k[0] === '-' ? l.every((t) => !KEYS[t.key].test(o, t.value)) : l.some((t) => KEYS[t.key].test(o, t.value)))));
+  }
+
+  /* ---- drawing ---- */
+  function drawLine() {
+    const held = document.activeElement === input; line.querySelectorAll('.tok').forEach((x) => x.remove());
+    const make = (t, i) => { const s = document.createElement('span'); s.className = `tok${t.bad ? ' tok--bad' : ''}`; s.innerHTML = `<button type="button" tabindex="-1" data-edit="${i}" aria-label="Change ${ui.escape(raw(t))}">${t.key === 'text' ? `<b>${ui.escape(t.value)}</b>` : `<span>${ui.escape(t.key)}${t.not ? ' not' : ''}</span> <b>${ui.escape(label(t)) || '?'}</b>`}</button><button type="button" class="x" tabindex="-1" data-drop="${i}" aria-label="Remove ${ui.escape(raw(t))}">${ui.icon('x', 'sm')}</button>`; return s; };
+    if (!input.isConnected) line.append(input); toks.slice(0, pos).forEach((t, i) => input.before(make(t, i))); line.append(...toks.slice(pos).map((t, i) => make(t, i + pos)));
+    input.classList.toggle('is-mid', pos < toks.length); fit(); input.placeholder = toks.length ? '' : 'Name or number, or status:unpaid'; $('clear').hidden = !toks.length && !input.value;
+    const wrong = toks.filter((t) => t.bad);
+    $('bad').innerHTML = wrong.map((t) => `<li>${ui.icon('alert', 'sm')}<span>${ui.escape(t.bad[0].toUpperCase() + t.bad.slice(1))} Left out for now.</span>${t.fix ? `<button type="button" class="ui-btn ui-btn--sm" data-fix="${toks.indexOf(t)}">Use ${ui.escape(t.fix)}</button>` : ''}</li>`).join('');
+    if (held && document.activeElement !== input) input.focus();
+  }
+  const fit = () => { input.style.width = pos < toks.length ? `${Math.max(12, input.value.length * 8 + 16)}px` : ''; };
+  const naming = (v) => { const w = norm(v).replace(/^-/, '').trim(); return w.length > 1 && Object.keys(KEYS).some((k) => k.startsWith(w)); };
+  const live = () => (input.value.includes(':') || naming(input.value) ? '' : input.value); // half a filter does not count yet
+  function drawRows() {
+    const r = hits(toks, live()), w = [...words(), ...split(live())], sum = r.reduce((s, o) => s + o.total, 0), any = toks.length || input.value.trim();
+    $('sum').innerHTML = `<p><b>${many(r.length, 'order')}</b>${r.length ? `<span class="ui-muted">, ${ui.money(sum)} in all</span>` : ''}</p>${toks.length ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="${ui.escape(toks.map(raw).join(' '))}">${ui.icon('copy', 'sm')}Copy search</button>` : ''}`;
+    $('wrap').innerHTML = r.length ? `<table class="ui-table ui-table--reflow" aria-label="Orders"><thead><tr><th>Order</th><th>Customer</th><th>Placed</th><th>Packing</th><th>Payment</th><th class="is-num">Total</th></tr></thead><tbody>${r.slice(0, show).map((o) => { const x = w.filter((y) => !has(split(`${o.no} ${o.c.name}`).join(' '), y)), why = x.length ? [['Contact: ', o.c.contact], ['Deliver to ', o.to], ['Note: ', o.note]].find(([, t]) => x.some((y) => has(split(t).join(' '), y))) : null; return `<tr><td data-m="meta" class="ui-num">#${hi(String(o.no), w)}</td><td data-m="title"><span class="ui-two"><a href="#order">${hi(o.c.name, w)}</a>${why ? `<small>${why[0]}${hi(why[1], x)}</small>` : ''}</span></td><td>${day(o.date)}</td><td>${o.pack === 'sent' ? '<span class="ui-muted">Sent</span>' : o.pack[0].toUpperCase() + o.pack.slice(1)}</td><td data-m="meta-end">${payText(o)}</td><td class="is-num" data-m="end">${ui.money(o.total)}</td></tr>`; }).join('')}</tbody></table>${r.length > show ? `<div class="foot" style="padding-top:16px"><button type="button" class="ui-btn" id="more">Show ${Math.min(LOT, r.length - show)} more</button></div>` : ''}` : nothing(any);
+    try { const u = new URL(location), s = toks.map(raw).join(' '); s ? u.searchParams.set('q', s) : u.searchParams.delete('q'); history.replaceState(null, '', u); } catch { /* opened from disk */ }
+  }
+  /* Nothing left: say which one to take away, with what that would bring back */
+  function nothing() {
+    const text = input.value.trim(), open = toks.map((t, i) => [i, t, hits(toks.filter((x) => x !== t), live()).length]).filter(([, t, n]) => !t.bad && n).sort((a, b) => b[2] - a[2]).slice(0, 3);
+    return `<div class="ui-empty">${ui.art('search')}<h3>No order fits ${toks.length + !!text > 1 ? 'all of that' : `“${ui.escape(text || label(toks[0] ?? { value: '' }))}”`}</h3><p>${open.length ? 'Take one away to see more.' : 'We looked at order numbers, customers, addresses and notes.'}</p><div class="ui-empty__actions" style="flex-wrap:wrap;justify-content:center">${open.map(([i, t, n]) => `<button type="button" class="ui-btn" data-drop="${i}">Without ${ui.escape(raw(t))} <span class="ui-count">${n}</span></button>`).join('') || '<button type="button" class="ui-btn" data-clear>Clear search</button>'}</div></div>`;
+  }
+
+  /* ---- suggestions ---- */
+  const nav = ui.listbox(input, list, { pick: (o) => choose(o), first: false });
+  const row = (put, inside, end = '', more = '') => `<div class="ui-option" role="option" data-put="${ui.escape(put)}" ${more}>${inside}${end !== '' ? `<span class="ui-option__end ui-num">${end}</span>` : ''}</div>`;
+  function suggest() {
+    const v = input.value.trimStart(), m = /^(-?)([a-z]+):(.*)$/i.exec(v), n = (t) => hits([...toks, t], '').length; let out = '', first = true;
+    if (m && KEYS[m[2].toLowerCase()]) {
+      const key = m[2].toLowerCase(), K = KEYS[key], q = norm(m[3]).replace(/"/g, '').trim(), pre = `${m[1]}${key}:`; const fit = K.values.filter((x) => !q || (K.num ? false : has(split(x).join(' '), split(q).join(' ')))), ok = q && (K.read ? K.read(m[3]) !== null : K.free);
+      const val = (x, text) => { const t = token(pre + x); return row(pre + x, `<span class="val">${text}</span>`, n(t)); };
+      out = `<div class="ui-listbox__label">${key}${m[1] ? ' is not' : ''}</div>` + (ok && !fit.some((x) => norm(x) === q) ? val(m[3].trim(), K.read ? `${key} <b>${ui.escape(K.show ? K.show(m[3]) : day(K.read(m[3])))}</b>` : `contains <b>“${ui.escape(m[3].trim())}”</b>`) : '')
+        + fit.map((x) => [x, K.values === KEYS.customer.values || K.any ? n(token(pre + x)) : 1]).sort((a, b) => (key === 'customer' ? b[1] - a[1] : 0)).slice(0, 8).map(([x]) => val(x, K.show ? K.show(x) : hi(x, split(q)))).join('');
+      if (!q) first = false; if (!/role="option"/.test(out)) out += `<p>${key} needs ${K.say}.</p>`;
+    } else if (m) { out = `<p>Orders have no “${ui.escape(m[2])}”. You can use ${Object.keys(KEYS).join(', ')}.</p>`; first = false; } else {
+      const w = norm(v).replace(/^-/, '').trim(), minus = v.startsWith('-') ? '-' : '';
+      const plain = w && !minus ? row(v.trim(), `${ui.icon('search', 'sm')}<span class="val">Orders with <b>“${ui.escape(v.trim())}”</b></span>`, hits(toks, v).length, 'data-text') : '';
+      const names = Object.entries(KEYS).filter(([k]) => !w || k.startsWith(w)), vals = w.length > 1 ? Object.entries(KEYS).filter(([, K]) => !K.read && !K.any).flatMap(([k, K]) => K.values.filter((x) => has(split(x).join(' '), split(w).join(' '))).slice(0, 4).map((x) => [k, x])).slice(0, 5) : [];
+      const byName = names.length ? `<div class="ui-listbox__label">${toks.length || w ? 'Narrow by' : 'Type a name or number, or narrow by'}</div>` + names.map(([k, K]) => row(`${minus}${k}:`, `<span class="key">${minus}${k}:</span><span class="say">${K.say}</span>`, '', 'data-name')).join('') : '';
+      const byValue = vals.map(([k, x]) => row(`${minus}${k}:${x}`, `<span class="key">${k}</span><span class="val">${hi(x, split(w))}</span>`, n({ key: k, value: x, not: !!minus }))).join('');
+      out = naming(v) ? byName + byValue + plain : plain + byValue + byName;
+      first = !!w;
+    }
+    list.innerHTML = out; list.hidden = !out; input.setAttribute('aria-expanded', !!out); nav.set(first ? nav.all()[0] : null, false); list.scrollTop = 0;
+  }
+  const shut = () => { list.hidden = true; input.setAttribute('aria-expanded', false); nav.set(null); };
+  function choose(o) { const put = o.dataset.put; if ('name' in o.dataset) { input.value = put; fit(); suggest(); drawRows(); input.focus(); return; } commit('text' in o.dataset ? { key: 'text', value: put.replace(/^"|"$/g, '') } : token(put)); }
+  function commit(...t) { t = t.filter((x) => x.key !== 'text' || x.value).filter((x) => !toks.some((y) => raw(y) === raw(x))); toks.splice(pos, 0, ...t); pos = toks.length; input.value = ''; show = LOT; drawLine(); drawRows(); shut(); const b = t.find((x) => x.bad); ui.say(b ? b.bad : `${t.map(raw).join(' ')}: ${many(hits(toks).length, 'order')}`); }
+  function edit(i) { let n = i; if (input.value.trim()) { const p = pos; commit(token(input.value)); if (p <= i) n = i + 1; } const [t] = toks.splice(n, 1); pos = n; input.value = raw(t).replace(/"/g, ''); drawLine(); input.focus(); const c = input.value.indexOf(':') + 1; input.setSelectionRange(c, input.value.length); drawRows(); suggest(); }
+  function drop(i) { const [t] = toks.splice(i, 1); if (pos > i) pos--; show = LOT; drawLine(); drawRows(); quiet(); ui.say(`${raw(t)} removed. ${many(hits(toks).length, 'order')}`); }
+  const quiet = () => { input.focus(); shut(); }; // the results are what you want to see now
+  const move = (d) => { pos += d; drawLine(); input.focus(); };
+  const clear = () => { toks = []; pos = 0; input.value = ''; show = LOT; drawLine(); drawRows(); input.focus(); suggest(); ui.say(many(ORDERS.length, 'order')); };
+
+  input.addEventListener('input', () => {
+    const v = input.value, m = /^-?([a-z]+):(\S+) $/i.exec(v), K = m && KEYS[m[1].toLowerCase()];
+    if (m && (!K || !K.free)) return commit(token(v)); // a space ends a filter, unless its value may hold spaces
+    if (/^-?[a-z]+:"[^"]+"$/i.test(v)) return commit(token(v));
+    fit(); $('clear').hidden = !toks.length && !v; show = LOT; drawRows(); suggest();
+  });
+  input.addEventListener('paste', (e) => { const t = e.clipboardData.getData('text'); if (!/[a-z]+:\S/i.test(t)) return; e.preventDefault(); commit(...parse(t)); });
+  input.addEventListener('click', () => { if (list.hidden) suggest(); });
+  input.addEventListener('keydown', (e) => {
+    if (e.isComposing) return; const start = !input.selectionStart && !input.selectionEnd, end = input.selectionStart === input.value.length;
+    if (e.key === 'Escape') { if (!list.hidden) { e.preventDefault(); shut(); } else if (input.value) { e.preventDefault(); input.value = ''; drawLine(); drawRows(); } else input.blur(); }
+    else if (e.key === 'Backspace' && start && pos) { e.preventDefault(); if (input.value) return move(-1); edit(pos - 1); }
+    else if (e.key === 'Delete' && !input.value && pos < toks.length) { e.preventDefault(); drop(pos); }
+    else if (e.key === 'ArrowLeft' && start && !input.value && pos) { e.preventDefault(); move(-1); }
+    else if (e.key === 'ArrowRight' && end && !input.value && pos < toks.length) { e.preventDefault(); move(1); }
+    else if (e.key === 'Enter' && !nav.active && input.value.trim() && !/^-?[a-z]+:$/i.test(input.value.trim()) && !e.defaultPrevented) { e.preventDefault(); commit(token(input.value)); }
+    else if (e.key === 'Tab' && !e.shiftKey && nav.active && !list.hidden && input.value) { e.preventDefault(); choose(nav.active); }
+    else if (/^Arrow(Down|Up)$/.test(e.key) && list.hidden) { e.preventDefault(); suggest(); }
+  }, true);
+  $('field').addEventListener('focusout', (e) => { if (!$('field').contains(e.relatedTarget)) setTimeout(() => { if (!$('field').contains(document.activeElement)) shut(); }); });
+  box.addEventListener('pointerdown', (e) => { if (!e.target.closest('button, input')) { e.preventDefault(); if (pos !== toks.length && !input.value) { pos = toks.length; drawLine(); } input.focus(); suggest(); } });
+  $('clear').onclick = clear;
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-edit], [data-drop], [data-fix], [data-clear], #more, a[href="#order"]'); if (!t) return;
+    if (t.matches('a')) e.preventDefault(); else if (t.id === 'more') { show += LOT; drawRows(); $('more')?.focus({ preventScroll: true }); } else if (t.dataset.edit) edit(+t.dataset.edit); else if (t.dataset.drop) drop(+t.dataset.drop); else if (t.dataset.fix) { const i = +t.dataset.fix; toks[i] = token(toks[i].fix); drawLine(); drawRows(); quiet(); } else clear();
+  });
+
+  document.addEventListener('ui:state', (e) => {
+    const s = e.detail.state, u = new URLSearchParams(location.search).get('q');
+    toks = parse(u ?? { empty: '', invalid: 'status:unpiad colour:red over:lots', 'no-match': 'customer:Harlow status:refunded over:200', typing: 'over:200' }[s] ?? 'status:unpaid over:200 after:"1 Dec"'); pos = toks.length; input.value = s === 'typing' ? 'customer:har' : '';
+    drawLine(); drawRows(); shut(); if (s === 'typing' || s === 'empty') suggest();
+  });
+}
+</script>
+</body>
+</html>

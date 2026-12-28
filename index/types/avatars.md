@@ -75,7 +75,7 @@ A picture or initials, the name beside it, and one detail under it.
 
 - Photo: over the initials
 - No photo, or it did not load: initials on the colour of that person
-- Nobody: dashed circle, "Nobody yet", "Open since 14 December", button Assign
+- Nobody: dashed circle, "Nobody yet", "Open for 9 days", button Assign
 - Left: grey, no photo, the date. Their page says so at the top and names the person to ask
 - Away: "Away, back Monday 4 January"
 - Automation: icon in a square, "Automation, set up by Colette". Its page says that nobody reads messages there and whom to ask
@@ -193,7 +193,7 @@ The name is a bordered 44 px button across the row. The panel comes from the bot
 
 **The same job elsewhere**
 
-- phone: The list opens as a sheet from the bottom, with the search on top. See menus/with-search-inside (not in the index yet)
+- phone: The list opens as a sheet from the bottom, with the search on top. See Searchable menu (`menus/with-search-inside`): A search field on top of the menu. Type a few letters, press Enter. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/with-search-inside.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/with-search-inside.jpg)
 - watch: Offer three people at most, as answers in the notification: "Give it to Ravi".
 - voice: "Give the sign-in error to Ravi." Say the task and the name back before saving.
 - desktop: With a launcher, "Assign to" is one of the actions on the found item. See launchers/act-on-what-you-found (not in the index yet)
@@ -202,7 +202,7 @@ The name is a bordered 44 px button across the row. The panel comes from the bot
 
 - Avatar with name and detail (`avatars/person-line`): A picture or initials, the name beside it, and one detail under it. [Page](https://mj1618.github.io/handfeel/index/types/avatars.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/person-line.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/person-line.jpg)
 - Pick by who is free (`comboboxes/who-is-free`): People are listed with their load and absence, and one is suggested with the reason, so work goes to someone who can take it. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/who-is-free.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/who-is-free.jpg)
-- menus/with-search-inside (not in the index yet)
+- Searchable menu (`menus/with-search-inside`): A search field on top of the menu. Type a few letters, press Enter. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/with-search-inside.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/with-search-inside.jpg)
 - Bulk edit form (`bulk-actions/change-many-at-once`): One form for many records. Only the fields you touch are changed. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/change-many-at-once.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/change-many-at-once.jpg)
 
 ### 3. Avatar stack with list (`avatars/stack-that-opens`)
@@ -488,7 +488,7 @@ Shows who has the page open right now; press an avatar to follow them.
 
 - Order: as people came. Nobody moves up for being busy
 - Up to five faces. With six or more: four, and "+7" that opens the list
-- Each person here gets a different colour for as long as they are here
+- Each person has their own colour, the same as their initials. There are six colours, so with more people two may share one: the face at the start of the row and the name tag tell them apart
 - After 3 minutes without a sign of life a person is idle: grey picture, dashed ring, dashed frame. After 10 minutes they leave the row
 - Coming and going is read out; every move is not
 - Nobody can move into a field where you are typing
@@ -570,8 +570,8 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- record-pages (not in the index yet)
-- data-tables (not in the index yet)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
 - kanban (not in the index yet)
 - comments (not in the index yet)
 - task-lists (not in the index yet)

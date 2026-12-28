@@ -208,7 +208,7 @@ Menu opens a panel under the bar that shows one level at a time. First: Products
 - Search-centred navbar (`navbars/search-in-the-middle`): A wide search field fills the middle, with only a few links beside it. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/search-in-the-middle.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/search-in-the-middle.jpg)
 - Expandable tree sidebar (`sidebars/folding-tree`): Sections open in place to show the pages inside them, up to three levels deep. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/folding-tree.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/folding-tree.jpg)
 - product-listings/grid-with-filters (not in the index yet)
-- menus/submenus-you-can-reach (not in the index yet)
+- Nested submenus (`menus/submenus-you-can-reach`): Some rows open a second menu to the side, such as Move to or Export as. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/submenus-you-can-reach.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/submenus-you-can-reach.jpg)
 
 ### 3. Search-centred navbar (`navbars/search-in-the-middle`)
 
@@ -288,7 +288,7 @@ Two rows: logo and Menu above, the field on the full width below, always visible
 
 **The same job elsewhere**
 
-- phone: The field opens as a full screen with Cancel beside it. See search-boxes/suggests-as-you-type (not in the index yet)
+- phone: The field opens as a full screen with Cancel beside it. See Search with autosuggest (`search-boxes/suggests-as-you-type`): A panel under the field suggests searches and shows top products as you type. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/suggests-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/suggests-as-you-type.jpg)
 - desktop: For people who work here all day: the same search on a key, over any page. See Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/jump-box.jpg)
 - desktop: Goes further: finds a record and lists what can be done with it. See Launcher with Action Panel (`action-panel-launcher`): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/), [notes](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/preview.jpg)
 - tv: Search is its own page with dictation and a letter grid. Results update beside it.
@@ -297,9 +297,9 @@ Two rows: logo and Menu above, the field on the full width below, always visible
 **Also consider**
 
 - Mega menu (`navbars/wide-panel`): Click Products and a wide panel shows every product group in columns. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/wide-panel.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/wide-panel.jpg)
-- search-boxes/everything-by-kind (not in the index yet)
+- Grouped global search (`search-boxes/everything-by-kind`): One search over customers, orders, items and suppliers, grouped by kind. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/everything-by-kind.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/everything-by-kind.jpg)
 - Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/jump-box.jpg)
-- search-boxes/results-page (not in the index yet)
+- Search results page (`search-boxes/results-page`): Results get their own page, with filters, sorting and a link to share. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/results-page.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/results-page.jpg)
 
 ### 4. Two-row navbar (`navbars/two-rows`)
 
@@ -384,7 +384,7 @@ First row: logo, name and account. Second row: the area as a menu button on the 
 - Header and sidebar layout (`app-shells/sections-on-top-pages-at-side`): The top bar picks an area, the sidebar shows the pages of that area. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/app-shells/sections-on-top-pages-at-side.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/app-shells/previews/sections-on-top-pages-at-side.jpg)
 - Icon rail with second panel (`sidebars/rail-and-panel`): A narrow strip picks the area, and a second column lists its pages. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/rail-and-panel.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/rail-and-panel.jpg)
 - Title with its sections (`page-headers/title-with-tabs`): The page and its parts are one block. The name stays, and the action in the corner changes with the part you are in. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-with-tabs.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-with-tabs.jpg)
-- Sticky section bar (`wayfinding/sticky-section-bar`): The three to seven parts of a page in one row that stays at the top, marks the part in view and carries the main button. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/sticky-section-bar.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/sticky-section-bar.jpg)
+- wayfinding/sticky-section-bar (not in the index yet)
 
 ### 5. Priority-plus navbar (`navbars/keeps-the-important`)
 
@@ -547,7 +547,7 @@ Full bar, 60 px: logo, short name and Menu, which opens the links as a panel und
 
 - Simple navbar (`navbars/links-and-account`): Logo, a few links with the current one marked, and your account on the right. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/links-and-account.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/links-and-account.jpg)
 - Shrinks and stays (`page-headers/shrinks-and-stays`): While you scroll, the header becomes one slim line with the name, the progress and the main action, reachable from any row. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/shrinks-and-stays.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/shrinks-and-stays.jpg)
-- Table of contents beside the text (`wayfinding/sticky-contents`): All headings of a long page stay beside the text. The one being read is marked, and any is one press away. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/sticky-contents.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/sticky-contents.jpg)
+- wayfinding/sticky-contents (not in the index yet)
 
 ## Pitfalls
 
@@ -592,9 +592,9 @@ Not separate options. Vary these yourself.
 - Sidebars (`sidebars`): Let people move between the pages of a product and see where they are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
 - Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md)
 - switchers (not in the index yet)
-- search-boxes (not in the index yet)
+- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md)
 - Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
-- menus (not in the index yet)
+- Menus (`menus`): Let people see what they can do with something, and do it. [Page](https://mj1618.github.io/handfeel/index/types/menus.md)
 - footers (not in the index yet)
 
 ## Sources

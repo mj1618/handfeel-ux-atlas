@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search results with filters</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .searchbar { padding: 20px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .searchbar .ui-control { height: var(--h-xl); padding-right: 4px; font-size: 15px; } .searchbar .ui-control > .ui-btn { margin: 0; --_h: calc(var(--h-xl) - 10px); }
+  @media (max-width: 860px) { .searchbar { padding: 12px var(--sp-4); } .searchbar .ui-control { font-size: 16px; } }
+  .wrap { max-width: 1200px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .top h1 { flex: 1; min-width: 240px; margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; }
+  .top .ui-select { width: 190px; } .top p { flex-basis: 100%; margin: 0; order: 3; }
+  .cols { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--sp-10); margin-top: var(--sp-5); align-items: start; }
+  .facets { display: grid; gap: var(--sp-6); position: sticky; top: var(--sp-5); }
+  .facets fieldset { gap: 10px; } .facets legend { margin-bottom: 10px; font-weight: var(--fw-strong); } .facets .ui-choice > .ui-num { margin-left: auto; } .facets .ui-choice > .ui-switch + span { flex: 1; } .facets .ui-choice:has(.ui-switch) { font-weight: var(--fw-medium); }
+  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding-bottom: var(--sp-3); }
+  .hits { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); }
+  .hit { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 2px var(--sp-4); padding: 14px 8px; border-bottom: 1px solid var(--line); } .hit:hover { background: var(--wash-1); }
+  .hit h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-medium); } .hit h2 a { color: inherit; text-decoration: none; } .hit h2 a::after { content: ""; position: absolute; inset: 0; } .hit h2 a:focus-visible { outline: 0; } .hit:has(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .hit p { margin: 0; color: var(--text-muted); text-wrap: pretty; } .hit__end { text-align: right; display: grid; align-content: start; gap: 2px; font-size: var(--fs-16); line-height: 22px; } .hit__end small { font-size: var(--fs-13); }
+  .out { color: var(--bad); }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); padding-top: var(--sp-4); }
+  .try { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); margin-top: var(--sp-4); }
+  .good { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--sp-8); margin-top: var(--sp-5); max-width: 860px; align-items: start; } .good .ui-table td { height: 48px; }
+  .phone { display: none; }
+  /* Pictures of the goods: flat shapes in the colours of the theme */
+  .pic { --p: color-mix(in oklab, var(--text-muted) 40%, var(--surface)); flex: none; width: 48px; height: 48px; border-radius: var(--r-md); background: var(--bg); }
+  .pic--1 { --p: var(--c1); } .pic--2 { --p: var(--c2); } .pic--3 { --p: var(--c3); } .pic--4 { --p: var(--c4); } .pic--5 { --p: var(--c5); } .pic--6 { --p: var(--c6); } .pic--8 { --p: var(--text); }
+  .pic .m { fill: color-mix(in oklab, var(--p) 58%, var(--surface)); } .pic .s { fill: color-mix(in oklab, var(--p) 24%, var(--surface)); } .pic .d { fill: color-mix(in oklab, var(--p) 84%, var(--surface)); }
+  .pic .w { fill: var(--surface); } .pic .k { fill: color-mix(in oklab, var(--text) 76%, var(--surface)); } .pic .g { fill: color-mix(in oklab, var(--text) 32%, var(--surface)); } .pic .f { fill: var(--c4); }
+  .pic .t { fill: none; stroke: color-mix(in oklab, var(--p) 58%, var(--surface)); stroke-width: 4; stroke-linecap: round; } .pic .l { fill: none; stroke: color-mix(in oklab, var(--p) 84%, var(--surface)); stroke-width: 1.5; }
+  .hit .pic { width: 72px; height: 72px; } .good > .pic { width: 100%; height: auto; border-radius: var(--r-lg); }
+  @media (max-width: 860px) {
+    .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); } .top h1 { flex-basis: 100%; font-size: var(--fs-20); line-height: 28px; } .phone { display: inline-flex; } .top .phone, .top .ui-select { flex: 1; width: auto; order: 2; } .top p { order: 1; }
+    .cols { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-4); } .cols > .facets { display: none; } .hit { grid-template-columns: 56px minmax(0, 1fr) auto; padding-inline: 0; column-gap: var(--sp-3); } .hit .pic { width: 56px; height: 56px; } .hit h2 { font-size: 15px; } .hit p { grid-column: 2 / -1; font-size: var(--fs-13); } .hit > div:nth-child(2) { display: contents; } .hit .pic { grid-row: 1 / span 3; } .hit__end { grid-column: 3; grid-row: 1; font-size: 15px; } .hit__end small { display: none; }
+    .good { grid-template-columns: minmax(0, 1fr); } .good > .pic { width: 160px; } .foot > span { display: none; } .foot { justify-content: center; } .facets .ui-choice { min-height: 32px; align-items: center; }
+  }
+</style>
+</head>
+<body>
+<header class="searchbar">
+  <form role="search" id="form" style="max-width:720px;margin-inline:auto"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Search products" aria-label="Search products" data-ui-key="/"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button><button class="ui-btn ui-btn--primary">Search</button></div></form>
+</header>
+<main class="wrap" id="main" tabindex="-1" style="outline:0"></main>
+<dialog class="ui-dialog ui-dialog--full" id="sheet"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Filters</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="facets" id="inSheet"></div></div><div class="ui-dialog__foot"><button class="ui-btn" id="none">Clear all</button><button class="ui-btn ui-btn--primary" style="flex:1" data-ui-close id="show"></button></div></dialog>
+<script>
+{
+  /* ---- the shop: 3,400 items, made the same way every time ---- */
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const ITEMS = [];
+  const PREFIX = { Paper: 'PA', Pens: 'PE', Notebooks: 'NB', Filing: 'FI', 'Desk accessories': 'DA', 'Envelopes and labels': 'EL', 'Ink and toner': 'IN', Furniture: 'FU' };
+  const maker = (cat, pic, name) => ({ Paper: /Recycled|Copy/.test(name) ? 'Harlow Paper Mill' : 'Westgate Papers', Pens: /marker|Highlighter/.test(name) ? 'Brightline' : 'Penrose Pens', Notebooks: /Recycled|Legal/.test(name) ? 'Harlow Paper Mill' : 'Fieldnote Press', Filing: 'Archway Filing', 'Envelopes and labels': 'Westgate Papers', 'Ink and toner': 'Clearprint Supplies', Furniture: 'Standish Furniture' })[cat] ?? 'Archway Filing';
+  const count = {}, HUES = { black: 8, white: 0, grey: 7, blue: 1, red: 5, green: 6, yellow: 4, orange: 2, purple: 3, pink: 5, kraft: 2, cream: 4, oak: 4, walnut: 2, silver: 7, clear: 0, cyan: 1, magenta: 5 };
+  const add = (cat, pic, hue, name, price, about, sold = 0, stock) => {
+    const n = count[cat] = (count[cat] ?? 1000) + 1, r = rnd();
+    ITEMS.push({ i: ITEMS.length, cat, pic, hue: HUES[hue] ?? hue, name, price: Math.round(price * 20) / 20, about, code: `${PREFIX[cat]}-${n}`, maker: maker(cat, pic, name),
+      stock: stock ?? (r < .07 ? 0 : r < .16 ? Math.ceil(r * 40) : Math.round(12 + rnd() * 380)), sold: Math.round(sold * 10 + rnd() * 30) });
+  };
+  const each = (packs, rate, make) => { for (const p of packs) make(p, rate * Math.pow(p, .86)); }, colours = (s) => s.split(', ');
+  for (const [n, hue, rate, about, sold] of [
+    ['Copy paper, white', 0, 1, 'Everyday paper for printers and copiers. Does not jam.', 98], ['Recycled copy paper, white', 6, 1.1, '100% recycled, and just as white.', 80], ['Premium printer paper, white', 1, 1.7, 'Smooth and heavy, for reports and proposals.', 62],
+    ['Photo paper, gloss', 3, 5.2, 'Dries at once and keeps its colour.', 44], ['Photo paper, matt', 3, 4.9, 'No glare, for prints behind glass.', 35], ['Presentation card, white', 0, 3.4, 'Stiff card for covers and signs.', 30], ['Letterhead paper, cream', 4, 2.6, 'Lightly textured, for letters that matter.', 21],
+  ]) for (const [size, k] of [['A4', 1], ['A3', 2], ['A5', .6]]) for (const g of [80, 120]) each([100, 500, 2500], rate * k * g / 80 * .12, (p, price) => add('Paper', 'paper', hue, `${n}, ${size}, ${g} gsm, ${p} sheets`, price, about, sold - Math.abs(k - 1) * 10 - g / 10 - Math.abs(p - 500) / 200));
+  for (const c of colours('blue, green, yellow, pink, orange, purple, grey, red')) for (const [size, k] of [['A4', 1], ['A3', 2]]) each([100, 500], .19 * k, (p, price) => add('Paper', 'paper', c, `Coloured paper, ${c}, ${size}, 80 gsm, ${p} sheets`, price, 'For notices, flyers and craft.', 26 - k * 3));
+  for (const [n, pic, rate, about, sold] of [['Ballpoint pen', 'pen', .6, 'The everyday pen. Writes for two kilometres.', 97], ['Gel pen', 'pen', 1.6, 'Smooth, dark and quick to dry.', 88], ['Rollerball pen', 'pen', 2.4, 'Flows like ink, with no pressure.', 52], ['Fineliner', 'pen', 1.9, 'A fine tip for drawing and notes.', 41], ['Highlighter', 'marker', 1.3, 'Does not smudge ink or toner.', 70], ['Permanent marker', 'marker', 1.8, 'For boxes, plastic and metal.', 58], ['Whiteboard marker', 'marker', 1.9, 'Wipes off cleanly, even next week.', 66]])
+    for (const c of colours(n === 'Highlighter' ? 'yellow, pink, green, blue, orange, purple' : 'black, blue, red, green, purple, orange')) for (const t of ['fine', 'medium', 'broad']) each([5, 12, 50], rate, (p, price) => add('Pens', pic, c, `${n}, ${c}, ${t}, pack of ${p}`, price, about, sold - (HUES[c] % 7) * 3 - (t === 'medium' ? 0 : 6) - Math.abs(p - 12) / 6));
+  for (const [n, rate, about, sold] of [['Spiral notebook', 3.2, 'Lies flat. 80 gsm paper that takes a pen on both sides.', 84], ['Hardcover notebook', 8.9, 'A stitched spine and a ribbon. 100 gsm paper.', 72], ['Recycled notebook', 3.6, 'Recycled paper and a card cover.', 48], ['Legal pad', 2.4, 'Ruled paper that tears off cleanly.', 40], ['Meeting notebook', 6.5, 'Room for the date, who came and what to do next.', 33]])
+    for (const [size, k] of [['A4', 1], ['A5', .75], ['A6', .5]]) for (const r of ['ruled', 'plain', 'grid']) for (const c of colours('black, blue, red, grey')) each([1, 5, 10], rate * k, (p, price) => add('Notebooks', 'notebook', c, `${n}, ${size}, ${r}, ${c}${p > 1 ? `, pack of ${p}` : ', single'}`, price, about, sold - (1 - k) * 12 - (r === 'ruled' ? 0 : 8) - { blue: 0, black: 2, red: 4, grey: 6 }[c] - p));
+  for (const [n, pic, rate, about, sold] of [['Ring binder', 'binder', 4.2, 'Two rings. Holds 190 sheets of A4 paper.', 76], ['Lever arch file', 'binder', 5.1, 'Holds 500 sheets of A4 paper, with a label on the spine.', 82], ['Document wallet', 'folder', .9, 'Keeps A4 paper together with a press stud.', 47], ['Suspension file', 'folder', 1.2, 'Hangs in any filing cabinet. Tabs included.', 45], ['Display book', 'binder', 3.8, '20 clear pockets for A4 paper.', 29], ['Recycled folder', 'folder', .7, 'Recycled card, for A4 paper.', 38]])
+    for (const c of colours('black, blue, red, green, yellow, grey, white, orange')) each([1, 5, 10, 25], rate, (p, price) => add('Filing', pic, c, `${n}, ${c}${p > 1 ? `, pack of ${p}` : ', single'}`, price, about, sold - (HUES[c] % 8) * 2 - Math.abs(p - 5) / 4));
+  for (const [n, hue, price, about, sold, stock] of [
+    ['Stapler, desktop, black', 8, 14.5, 'Staples up to 25 sheets.', 88, 84], ['Stapler, desktop, blue', 1, 14.5, 'Staples up to 25 sheets.', 61, 41], ['Stapler, desktop, red', 5, 14.5, 'Staples up to 25 sheets.', 52, 6], ['Stapler, mini, black', 8, 6.9, 'Fits in a pencil case.', 47, 120], ['Stapler, mini, blue', 1, 6.9, 'Fits in a pencil case.', 31, 37],
+    ['Stapler, heavy duty, 100 sheets', 7, 58, 'For reports and booklets.', 34, 9], ['Stapler, heavy duty, 200 sheets', 7, 89, 'For reports and booklets.', 14, 0], ['Stapler, long arm', 8, 42, 'Reaches the middle of an A3 sheet.', 18, 18], ['Stapler, electric', 8, 76, 'Staples as soon as the paper is in.', 22, 11], ['Stapler, flat clinch, grey', 7, 24, 'Leaves the back flat, so paper stacks neatly.', 26, 64], ['Stapler and hole punch set', 8, 29.9, 'The two together, for a new desk.', 43, 22], ['Stapler, no staples needed', 6, 19.9, 'Folds up to 5 sheets together.', 16, 33],
+  ]) add('Desk accessories', 'stapler', hue, n, price, about, sold, stock);
+  for (const [n, pic, price, about, sold] of [['Hole punch, 2 hole', 'stapler', 12.5, 'Punches 20 sheets.', 55], ['Desk lamp, LED', 'lamp', 49, 'Three brightness levels and a USB socket.', 63], ['Letter tray', 'tray', 9.8, 'Stacks as high as you need.', 50], ['Pen holder', 'tray', 6.5, 'Three compartments.', 37], ['Monitor stand', 'tray', 39, 'Lifts a screen by 12 cm.', 58], ['Desk mat', 'folder', 24, 'Wipes clean. 80 by 40 cm.', 46], ['Waste paper bin', 'tray', 15.5, 'Holds 15 litres.', 28], ['Tape dispenser', 'stapler', 8.9, 'Heavy enough to use with one hand.', 32]]) for (const c of colours('black, white, grey, blue')) add('Desk accessories', pic, c, `${n}, ${c}`, price, about, sold - HUES[c]);
+  for (const [n, rate] of [['Staples, 26/6', .004], ['Paper clips, 33 mm', .02], ['Bulldog clips, 25 mm', .2], ['Drawing pins', .03], ['Rubber bands', .02], ['Sticky tape, clear', 1.2]]) each([10, 100, 1000, 5000], rate * 2.4, (p, price) => add('Desk accessories', 'box', 7, `${n}, pack of ${p}`, price + 1.5, 'Always worth a spare box.', 34 - p / 300));
+  for (const [size, k] of [['C4', 1.8], ['C5', 1.2], ['C6', .9], ['DL', 1]]) for (const c of colours('white, kraft, cream, recycled')) for (const t of ['plain', 'window', 'peel and seal']) each([25, 100, 500], .22 * k, (p, price) => add('Envelopes and labels', 'envelope', c === 'recycled' ? 6 : c, `${c === 'recycled' ? 'Recycled envelope' : `Envelope, ${c}`}, ${size}, ${t}, pack of ${p}`, price, size === 'C4' ? 'Takes A4 paper without a fold.' : size === 'C5' ? 'Takes A4 paper folded once.' : size === 'C6' ? 'Takes A4 paper folded twice.' : 'Takes A4 paper folded in three.', 54 - k * 8 - p / 60));
+  for (const n of ['Address label', 'Shipping label', 'File label', 'Round label', 'Return label', 'Fragile sticker']) for (const c of colours('white, clear, yellow, kraft')) for (const z of ['small', 'medium', 'large']) each([100, 500, 1000], .06, (p, price) => add('Envelopes and labels', 'label', c, `${n}, ${c}, ${z}, pack of ${p}`, price + 2, 'On A4 sheets, for laser and inkjet printers.', 36 - p / 100));
+  for (const [n, pic, price, about, sold] of [['Office chair, mesh back', 'chair', 189, 'Adjusts five ways. Ten year warranty.', 74], ['Office chair, high back', 'chair', 249, 'Head and lower back support for long days.', 49], ['Meeting chair', 'chair', 95, 'Stacks four high.', 40], ['Drafting stool', 'chair', 139, 'For counters and standing desks.', 19]]) for (const c of colours('black, grey, blue, green')) add('Furniture', pic, c, `${n}, ${c}`, price, about, sold - HUES[c]);
+  for (const [n, pic, price, about, sold] of [['Desk', 'desk', 219, 'A cable tray and a drawer.', 52], ['Standing desk, electric', 'desk', 549, 'From 65 to 130 cm in 12 seconds.', 68], ['Meeting table', 'desk', 399, 'Seats six.', 21], ['Bookcase, 4 shelves', 'cabinet', 159, 'Shelves move up and down.', 30], ['Filing cabinet, 3 drawers', 'cabinet', 199, 'Locks. Takes A4 suspension files.', 43]]) for (const c of colours('white, oak, walnut, black')) for (const w of n.startsWith('Filing') ? ['40 cm'] : ['100 cm', '120 cm', '160 cm']) add('Furniture', pic, c, `${n}, ${c}, ${w}`, price * (1 + parseInt(w) / 900), about, sold - HUES[c]);
+  /* Ink for many printers brings the shop to exactly 3,400 */
+  for (let i = 0; ITEMS.length < 3400; i++) { const c = ['black', 'cyan', 'magenta', 'yellow'][i % 4], t = Math.floor(i / 4) % 2, p = [1, 2, 4][Math.floor(i / 8) % 3], m = 110 + Math.floor(i / 24) * 5; add('Ink and toner', 'ink', c, `${t ? 'Toner cartridge' : 'Ink cartridge'} ${m}, ${c}${p > 1 ? `, pack of ${p}` : ', single'}`, (t ? 68 : 24) * Math.pow(p, .9), t ? 'Prints about 2,300 pages.' : 'Prints about 400 pages.', 40 - i / 24); }
+
+  /* ---- finding: every word must be there, small slips are forgiven ---- */
+  const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const split = (s) => norm(s).split(/[^a-z0-9]+/).filter(Boolean);
+  const stem = (w) => (w.length > 4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
+  const has = (hay, w) => (w.length < 3 ? (' ' + hay).includes(' ' + w) : hay.includes(stem(w)));
+  const index = (list, text) => { const vocab = new Map(); for (const r of list) { const w = split(text(r)); r.hay = w.join(' '); for (const x of new Set(w)) vocab.set(x, (vocab.get(x) ?? 0) + 1); } list.vocab = vocab; };
+  const apart = (a, b, max) => { if (Math.abs(a.length - b.length) > max) return 9; let p2, p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1); } p2 = p; p = c; } return p.at(-1); };
+  /** The words, with a slip put right when nothing in the list contains the word as typed. */
+  const mend = (list, words) => words.map((w) => {
+    if (w.length < 4 || /\d/.test(w) || [...list.vocab.keys()].some((v) => has(v, w))) return w;
+    let best = w, score = 9; const max = w.length < 8 ? 1 : 2;
+    for (const [v, n] of list.vocab) { const d = apart(w, v, max); if (d <= max && d - n / 1e5 < score) { score = d - n / 1e5; best = v; } }
+    return best;
+  });
+  const search = (list, q, { exact } = {}) => {
+    const typed = split(q), words = exact ? typed : mend(list, typed), fixed = words.some((w, i) => w !== typed[i]);
+    return { words, fixed, asked: q.trim(), used: fixed ? words.join(' ') : q.trim(), hits: words.length ? list.filter((r) => words.every((w) => has(r.hay, w))) : list };
+  };
+  /** Marks the words. One or two letters count only at the start of a word. */
+  const hi = (text, words) => {
+    const list = (words ?? []).filter(Boolean).sort((a, b) => b.length - a.length).map((w) => (w.length < 3 ? `(?<![a-z0-9])${w}` : stem(w) === w ? w : `${stem(w)}s?`)); if (!list.length) return ui.escape(text);
+    const plain = [...text].map((c) => norm(c)[0] ?? c).join(''), re = new RegExp(list.join('|'), 'gi'); let out = '', at = 0;
+    for (const m of plain.matchAll(re)) { out += ui.escape(text.slice(at, m.index)) + `<mark>${ui.escape(text.slice(m.index, m.index + m[0].length))}</mark>`; at = m.index + m[0].length; }
+    return out + ui.escape(text.slice(at));
+  };
+  const num = (n) => n.toLocaleString('en-AU'), many = (n, one, more = one + 's') => `${num(n)} ${n === 1 ? one : more}`;
+  /* ---- shoppers see products: an item in several sizes or packs is one result ---- */
+  const GOODS = [], byName = new Map();
+  for (const it of ITEMS) {
+    const name = it.name.replace(/, (pack of [\d,]+|single|[\d]+ sheets|\d+ cm)$/, ''), size = it.name.slice(name.length + 2).replace('single', 'One').replace('pack', 'Pack');
+    let g = byName.get(name); if (!g) { g = { ...it, name, sizes: [], sold: 0, stock: 0, n: GOODS.length }; byName.set(name, g); GOODS.push(g); }
+    g.sizes.push({ size, price: it.price, stock: it.stock, code: it.code }); g.sold = Math.max(g.sold, it.sold); g.stock += it.stock; g.price = Math.min(g.price, it.price);
+  }
+  index(GOODS, (r) => `${r.name} ${r.about}`);
+  /** Best match first: the words in the name, then at its start, then what sells. */
+  const best = (words) => (a, b) => score(b, words) - score(a, words) || b.sold - a.sold;
+  const score = (r, words) => { const n = norm(r.name); return (words.every((w) => has(split(n).join(' '), w)) ? 4 : 0) + (n.startsWith(words.join(' ')) ? 2 : 0) + (r.stock ? 1 : 0); };
+  const priceOf = (r) => (r.sizes.length > 1 ? `<span class="ui-muted">from</span> ${ui.money(r.price)}` : ui.money(r.price));
+  /* ---- small pictures of the goods, in the colours of the theme ---- */
+  const PIC = {
+    paper: '<path class="d" d="M23 9h28v38H23z"/><path class="m" d="M18 13h28v38H18z"/><path class="w" d="M13 17h28v38H13z"/><path class="l" d="M18 26h18M18 32h18M18 38h18M18 44h10"/>',
+    pen: '<g transform="rotate(45 32 32)"><path class="m" d="M28 8h8v36h-8z"/><path class="d" d="M28 6h8v9h-8zM28 38h8v6h-8z"/><path class="g" d="M36 9h3v15h-3z"/><path class="k" d="M28 44h8l-4 13z"/></g>',
+    marker: '<g transform="rotate(45 32 32)"><path class="m" d="M25 24h14v30H25z"/><path class="d" d="M25 8h14v17H25z"/><path class="w" d="M25 33h14v11H25z"/><path class="g" d="M39 11h3v14h-3z"/></g>',
+    notebook: '<path class="m" d="M16 9h30a4 4 0 0 1 4 4v38a4 4 0 0 1-4 4H16z"/><path class="d" d="M16 9h6v46h-6z"/><path class="w" d="M28 18h16v10H28z"/><path class="g" d="M12 14h7v3h-7zM12 23h7v3h-7zM12 32h7v3h-7zM12 41h7v3h-7zM12 50h7v2.500h-7z"/>',
+    binder: '<path class="m" d="M22 9h30v46H22z"/><path class="d" d="M12 9h11v46H12z"/><path class="w" d="M14.500 15h6v16h-6z"/><circle class="w" cx="17.500" cy="45" r="3"/><path class="s" d="M28 15h18v2H28z"/>',
+    folder: '<path class="d" d="M10 16h17l4 5h23v29H10z"/><path class="w" d="M15 19h34v20H15z"/><path class="m" d="M10 26h44v24a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z"/>',
+    stapler: '<path class="k" d="M9 47h46v5H9z"/><path class="g" d="M11 33h9v15h-9zM42 40h10v3H42z"/><path class="m" d="M10 36c0-9 4-15 12-15h30a3 3 0 0 1 3 3v8L18 41c-5 1-8-1-8-5z"/><path class="d" d="M19 33l36-6v5L18 41z"/>',
+    lamp: '<path class="t" d="M26 51V33l12-11"/><path class="k" d="M15 50h24v5H15z"/><path class="m" d="M33 13l17 11-5 9c-8 0-17-6-18-12z"/><path class="f" d="M40 30l5 3-4 5-6-4z"/>',
+    tray: '<path class="s" d="M14 15h36v9H14z"/><path class="m" d="M10 22h44v11H10z"/><path class="w" d="M16 24h32v3H16z"/><path class="m" d="M10 38h44v14H10z"/><path class="w" d="M16 40h32v3H16z"/><path class="d" d="M10 31h44v3H10zM10 49h44v3H10z"/>',
+    envelope: '<path class="m" d="M9 17h46v31H9z"/><path class="d" d="M9 48l19-17h8l19 17z"/><path class="s" d="M9 17h46L32 37z"/>',
+    label: '<path class="d" d="M20 12h32v32a4 4 0 0 1-4 4H20z"/><path class="m" d="M12 18h34v30a4 4 0 0 1-4 4H12z"/><path class="w" d="M17 23h11v7H17zM31 23h11v7H31zM17 32h11v7H17zM31 32h11v7H31zM17 41h11v6H17z"/>',
+    ink: '<path class="k" d="M18 11h28v7H18z"/><path class="g" d="M13 17h38v37H13z"/><path class="w" d="M19 24h26v24H19z"/><path class="m" d="M32 27c4 5 7 8 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12z"/>',
+    box: '<path class="m" d="M10 24l22 8v24L10 47z"/><path class="d" d="M54 24l-22 8v24l22-9z"/><path class="s" d="M10 24l22-9 22 9-22 8z"/><path class="w" d="m19 20.300 22 8.300v7l-5-1.800v-4L14.500 22z"/>',
+    chair: '<path class="m" d="M21 8h22a3 3 0 0 1 3 3v18H18V11a3 3 0 0 1 3-3z"/><path class="d" d="M15 32h34v6a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2z"/><path class="k" d="M30 40h4v9h-4zM17 49h30v3H17z"/><circle class="g" cx="19" cy="54" r="2.500"/><circle class="g" cx="32" cy="54" r="2.500"/><circle class="g" cx="45" cy="54" r="2.500"/>',
+    desk: '<path class="g" d="M11 25h4v29h-4zM49 25h4v29h-4z"/><path class="s" d="M35 25h14v13H35z"/><path class="k" d="M39 31h6v2h-6z"/><path class="m" d="M7 20h50v6H7z"/>',
+    cabinet: '<path class="d" d="M17 8h30v48H17z"/><path class="m" d="M19.500 10.500h25v13h-25zM19.500 25.500h25v13h-25zM19.500 40.500h25v13h-25z"/><path class="w" d="M28 16h8v2h-8zM28 31h8v2h-8zM28 46h8v2h-8z"/>',
+  };
+  const pic = (it, cls = '') => `<svg class="pic pic--${it.hue} ${cls}" viewBox="0 0 64 64" aria-hidden="true">${PIC[it.pic]}</svg>`;
+
+  /* ---- the page is drawn from its address, so Back, refresh and a shared link all work ---- */
+  const $ = (id) => document.getElementById(id), main = $('main'), q = $('q'), PER = 10, small = matchMedia('(max-width: 860px)');
+  const PRICE = { 'under-10': ['Under $10', 0, 10], '10-25': ['$10 to $25', 10, 25], '25-50': ['$25 to $50', 25, 50], 'over-50': ['Over $50', 50, 1e9] };
+  const GROUPS = { kind: ['Kind', (r) => r.cat, (v) => v], price: ['Price', (r) => Object.keys(PRICE).find((k) => r.price >= PRICE[k][1] && r.price < PRICE[k][2]), (v) => PRICE[v][0]], maker: ['Maker', (r) => r.maker, (v) => v] };
+  const SORT = { best: 'Best match', cheap: 'Price, lowest first', dear: 'Price, highest first', sold: 'Most bought' };
+  let S = {}, slow = false;
+  const fresh = (text) => ({ q: text, exact: false, kind: [], price: [], maker: [], stock: false, sort: 'best', page: 1, item: null });
+  function read() {
+    const u = new URL(location), g = (k) => u.searchParams.get(k); if (g('q') === null) return null;
+    return { q: g('q'), exact: g('exact') === '1', kind: g('kind')?.split('|') ?? [], price: g('price')?.split('|') ?? [], maker: g('maker')?.split('|') ?? [], stock: g('stock') === '1', sort: SORT[g('sort')] ? g('sort') : 'best', page: +g('page') || 1, item: g('item') };
+  }
+  function go(next, { replace, stay } = {}) {
+    S = { ...S, ...next }; const u = new URL(location); for (const k of ['q', 'exact', 'kind', 'price', 'maker', 'stock', 'sort', 'page', 'item']) { const v = S[k], text = Array.isArray(v) ? v.join('|') : v === true ? '1' : v; (k === 'q' ? text !== undefined : text && !(k === 'sort' && v === 'best') && !(k === 'page' && v === 1)) ? u.searchParams.set(k, text) : u.searchParams.delete(k); }
+    try { if (!replace) history.replaceState({ y: scrollY }, ''); history[replace ? 'replaceState' : 'pushState']({ y: stay ? scrollY : 0 }, '', u); } catch { /* opened from disk */ }
+    draw(); if (!stay) scrollTo({ top: 0, behavior: 'instant' });
+  }
+  addEventListener('popstate', (e) => { const from = S.item; S = read() ?? fresh('white paper'); draw(); scrollTo({ top: e.state?.y ?? 0, behavior: 'instant' }); if (from && !S.item) main.querySelector(`[data-item="${CSS.escape(from)}"]`)?.focus({ preventScroll: true }); });
+
+  const fits = (r, skip) => Object.keys(GROUPS).every((g) => g === skip || !S[g].length || S[g].includes(GROUPS[g][1](r))) && (skip === 'stock' || !S.stock || r.stock > 0);
+  const used = () => S.kind.length + S.price.length + S.maker.length + S.stock;
+  let found, hits;
+  function draw() {
+    q.value = S.q; q.dispatchEvent(new Event('input', { bubbles: true }));
+    found = search(GOODS, S.q, { exact: S.exact }); hits = found.hits.filter((r) => fits(r));
+    const by = best(found.words); hits.sort({ best: by, cheap: (a, b) => a.price - b.price, dear: (a, b) => b.price - a.price, sold: (a, b) => b.sold - a.sold }[S.sort]);
+    document.title = S.item ? S.item : `${S.q}: search results`;
+    const item = S.item && GOODS.find((r) => r.name === S.item); if (item) return product(item);
+    if (!found.hits.length) return nothing();
+    const pages = Math.max(1, Math.ceil(hits.length / PER)); S.page = Math.min(S.page, pages); const from = (S.page - 1) * PER, part = hits.slice(from, from + PER);
+    const line = found.fixed ? `<p>Nothing matches “${ui.escape(found.asked)}”, so this is for the closest spelling. <a class="ui-link" href="#exact" data-do="exact">Search for exactly what I typed</a></p>` : '';
+    main.innerHTML = `<div class="top"><h1>${slow ? 'Searching for' : many(hits.length, 'result') + ' for'} “${ui.escape(found.used)}”</h1>${line}<button class="ui-btn ui-btn--lg phone" data-do="sheet">${ui.icon('filter')}Filters${used() ? ` <span class="ui-count ui-count--accent">${used()}</span>` : ''}</button><span class="ui-select"><select id="sort" aria-label="Sort by">${Object.entries(SORT).map(([k, t]) => `<option value="${k}" ${S.sort === k ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>
+      <div class="cols"><div class="facets" id="side" role="group" aria-label="Filters"></div><section aria-label="Results">${chips()}${slow ? `<ul class="hits" aria-hidden="true">${'<li class="hit"><span class="ui-skel" style="width:72px;height:72px;border-radius:8px"></span><span style="display:grid;gap:12px;align-content:center"><span class="ui-skel" style="width:46%"></span><span class="ui-skel" style="width:78%"></span></span><span class="ui-skel" style="width:64px;margin-top:6px"></span></li>'.repeat(5)}</ul>` : hits.length ? `<ol class="hits">${part.map(row).join('')}</ol>${foot(from, part.length, pages)}` : `<div class="ui-empty">${ui.art('search')}<h3>None of the ${num(found.hits.length)} results fit these filters</h3><p>Take one away, or start again.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-do="unfilter">Clear filters</button></div></div>`}</section></div>`;
+    facets(); $('show').textContent = `Show ${many(hits.length, 'result')}`;
+  }
+  const row = (r) => `<li class="hit">${pic(r)}<div><h2><a href="#item" data-item="${ui.escape(r.name)}">${hi(r.name, found.words)}</a></h2><p>${hi(r.about, found.words)}</p><p class="ui-small">${ui.escape(r.maker)}${r.sizes.length > 1 ? `, ${r.sizes.length} pack sizes` : ''}${r.stock ? '' : '<span class="phone out">&nbsp;Out of stock</span>'}</p></div><span class="hit__end ui-num"><span>${priceOf(r)}</span>${r.stock ? '' : '<small class="out">Out of stock</small>'}</span></li>`;
+  const chips = () => (used() ? `<div class="chips">${Object.keys(GROUPS).flatMap((g) => S[g].map((v) => `<span class="ui-chip"><button type="button" data-off="${g}" data-v="${ui.escape(v)}" aria-label="Remove ${ui.escape(GROUPS[g][2](v))}" style="padding:0 8px 0 10px;border-radius:inherit">${ui.escape(GROUPS[g][2](v))}${ui.icon('x', 'sm')}</button></span>`)).join('')}${S.stock ? `<span class="ui-chip"><button type="button" data-off="stock" aria-label="Remove In stock" style="padding:0 8px 0 10px;border-radius:inherit">In stock${ui.icon('x', 'sm')}</button></span>` : ''}<button class="ui-btn ui-btn--link ui-btn--sm" data-do="unfilter">Clear all</button></div>` : '');
+  function foot(from, n, pages) {
+    if (pages < 2) return ''; const p = S.page, list = [...new Set([1, p - 1, p, p + 1, pages])].filter((x) => x > 0 && x <= pages).sort((a, b) => a - b); let last = 0;
+    return `<div class="foot"><span class="ui-muted ui-num">${from + 1} to ${from + n} of ${num(hits.length)}</span><nav class="ui-pages" aria-label="Pages"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-page="${p - 1}" ${p > 1 ? '' : 'disabled'} aria-label="Page before">${ui.icon('chevron-left')}</button><ul class="ui-pages__list">${list.map((x) => { const gap = x > last + 1 ? '<li class="ui-pages__gap">...</li>' : ''; last = x; return `${gap}<li><button class="ui-btn ui-btn--ghost" data-page="${x}" aria-label="Page ${x}" ${x === p ? 'aria-current="page"' : ''}>${x}</button></li>`; }).join('')}</ul><button class="ui-btn ui-btn--ghost ui-btn--icon" data-page="${p + 1}" ${p < pages ? '' : 'disabled'} aria-label="Next page">${ui.icon('chevron-right')}</button></nav></div>`;
+  }
+  /* A number says how many you would see with that box ticked. Boxes that would show nothing are left out. */
+  function facets() {
+    const box = small.matches ? $('inSheet') : $('side'), other = small.matches ? $('side') : $('inSheet'); if (other) other.innerHTML = '';
+    if (!box) return; const at = document.activeElement?.dataset?.f;
+    box.innerHTML = `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-f="stock" ${S.stock ? 'checked' : ''}><span>In stock only</span></label>` + Object.entries(GROUPS).map(([g, [title, of, text]]) => {
+      const n = new Map(); found.hits.filter((r) => fits(r, g)).forEach((r) => n.set(of(r), (n.get(of(r)) ?? 0) + 1)); for (const v of S[g]) if (!n.has(v)) n.set(v, 0);
+      const list = [...n].sort(g === 'price' ? (a, b) => Object.keys(PRICE).indexOf(a[0]) - Object.keys(PRICE).indexOf(b[0]) : (a, b) => b[1] - a[1]); if (new Set(found.hits.map(of)).size < 2) return '';
+      return `<fieldset class="ui-choices"><legend>${title}</legend>${list.map(([v, c]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-f="${g}:${ui.escape(v)}" ${S[g].includes(v) ? 'checked' : ''}><span>${ui.escape(text(v))}</span><span class="ui-muted ui-num">${num(c)}</span></label>`).join('')}</fieldset>`;
+    }).join('');
+    if (at) box.querySelector(`[data-f="${CSS.escape(at)}"]`)?.focus({ preventScroll: true });
+  }
+  function nothing() {
+    const rest = found.words.map((w) => [w, search(GOODS, w, { exact: true }).hits.length]).filter(([w, n]) => n && found.words.length > 1);
+    main.innerHTML = `<div class="ui-empty">${ui.art('search')}<h3>No results for “${ui.escape(S.q)}”</h3><p>${S.exact ? 'Not spelt like that.' : rest.length ? 'No product has all of these words. Some have one of them.' : 'Check the spelling, or use a plainer word: “jar” finds more than “vessel”.'}</p><div class="try">${S.exact ? `<button class="ui-btn ui-btn--primary" data-do="loose">Show the closest spelling</button>` : rest.map(([w, n]) => `<button class="ui-btn" data-q="${ui.escape(w)}">${ui.escape(w)} <span class="ui-count">${num(n)}</span></button>`).join('')}</div>
+      <div class="ui-divider--label" style="width:min(420px,100%);margin:28px 0 0">or look in</div><div class="try">${Object.keys(PREFIX).slice(0, 6).map((c) => `<button class="ui-btn ui-btn--soft" data-cat="${c}">${c}</button>`).join('')}</div></div>`;
+  }
+  function product(r) {
+    main.innerHTML = `<button class="ui-btn ui-btn--ghost" data-do="back" style="margin-left:-12px">${ui.icon('arrow-left')}Back to ${many(hits.length, 'result')} for “${ui.escape(found.used)}”</button><div class="good">${pic(r)}<div class="ui-stack"><div><h1 class="ui-title" style="font-size:24px;line-height:32px">${ui.escape(r.name)}</h1><p class="ui-muted" style="margin:4px 0 0">${ui.escape(r.about)}</p></div><table class="ui-table"><tbody>${r.sizes.slice(0, 6).map((s) => `<tr><td>${ui.escape(s.size || 'One size')}</td><td class="is-num">${ui.money(s.price)}</td><td class="is-num is-tight">${s.stock ? `<button class="ui-btn ui-btn--sm" data-buy="${ui.escape(r.name)}">Add<span class="ui-sr"> ${ui.escape(s.size)}</span></button>` : '<span class="ui-muted">Out of stock</span>'}</td></tr>`).join('')}</tbody></table></div></div>`;
+  }
+
+  $('form').onsubmit = (e) => { e.preventDefault(); const text = q.value.trim(); if (!text) return q.focus(); q.blur(); go(fresh(text)); main.focus({ preventScroll: true }); ui.say(found.hits.length ? `${many(hits.length, 'result')} for ${found.used}` : `No results for ${S.q}`); };
+  const act = { exact: () => go({ exact: true, page: 1 }), loose: () => go({ exact: false }), unfilter: () => go({ kind: [], price: [], maker: [], stock: false, page: 1 }, { stay: true }), sheet: () => ui.open($('sheet'), document.activeElement), back: () => (history.length > 1 && history.state ? history.back() : go({ item: null })) };
+  $('sheet').addEventListener('close', () => main.querySelector('[data-do="sheet"]')?.focus({ preventScroll: true }));
+  $('none').onclick = act.unfilter;
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-do], [data-item], [data-page], [data-off], [data-q], [data-cat], [data-buy], [data-go]'); if (!t || t.disabled) return; const d = t.dataset; if (t.matches('a')) e.preventDefault();
+    if (d.do) act[d.do](); else if (d.item) { go({ item: d.item }); main.focus({ preventScroll: true }); } else if (d.page) { go({ page: +d.page }); main.focus({ preventScroll: true }); } else if (d.off) { go(d.off === 'stock' ? { stock: false, page: 1 } : { [d.off]: S[d.off].filter((v) => v !== d.v), page: 1 }, { stay: true }); (main.querySelector('.chips button') ?? main).focus({ preventScroll: true }); }
+    else if (d.q) go(fresh(d.q)); else if (d.cat) go(fresh({ Paper: 'paper', Pens: 'pen', Notebooks: 'notebook', Filing: 'binder', 'Desk accessories': 'desk', Furniture: 'chair' }[d.cat])); else if (d.buy) ui.toast(`${d.buy} added to your basket`);
+  });
+  document.addEventListener('change', (e) => {
+    if (e.target.id === 'sort') { go({ sort: e.target.value, page: 1 }, { stay: true }); $('sort').focus(); return; }
+    const f = e.target.dataset.f; if (!f) return; const i = f.indexOf(':'), g = f.slice(0, i), v = f.slice(i + 1);
+    go(f === 'stock' ? { stock: e.target.checked, page: 1 } : { [g]: e.target.checked ? [...S[g], v] : S[g].filter((x) => x !== v), page: 1 }, { stay: true }); ui.say(many(hits.length, 'result'));
+  });
+  small.onchange = () => { ui.close($('sheet')); draw(); };
+  document.addEventListener('ui:state', (e) => {
+    const s = e.detail.state, start = { none: 'whiteboard crayons', misspelt: 'white papr', filtered: 'white paper' }[s] ?? 'white paper';
+    S = read() ?? { ...fresh(start), ...(s === 'filtered' ? { kind: ['Paper'], price: ['10-25'], stock: true, sort: 'cheap' } : {}) };
+    slow = s === 'slow'; go({}, { replace: true }); if (slow) setTimeout(() => { slow = false; draw(); }, 5000);
+  });
+}
+</script>
+</body>
+</html>

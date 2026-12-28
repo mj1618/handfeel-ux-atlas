@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Row action with overflow menu: menus</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* A row that is off can still be reached, and says why underneath */
+  .ui-menu__item[aria-disabled="true"], .ui-menu__item[aria-disabled="true"] > .ui-icon { color: var(--text-muted); cursor: not-allowed; }
+  .ui-menu .ui-menu__item[aria-disabled="true"]:is(:hover, :focus) { background: var(--wash-1); }
+  /* The pointer moves the focus, so only the row with the focus is lit. A finger lights nothing until it presses. */
+  .ui-menu .ui-menu__item:hover:not(:focus, [aria-expanded="true"]) { background: none; }
+  @media (pointer: coarse) { .ui-menu .ui-menu__item:focus:not(:focus-visible, :active) { background: none; } }
+  body { background: var(--surface); }
+  main { width: min(1040px, 100%); margin: 0 auto; padding: 32px 24px 88px; }
+  .note { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; color: var(--text-muted); }
+  .who { max-width: 40ch; }
+  .acts { display: flex; justify-content: flex-end; gap: 4px; } .acts .main { min-width: 140px; }
+  .short { display: none; }
+  .ui-toasts { inset: auto auto 24px 24px; } /* on the left, clear of the buttons */
+  @container ui-table (640.02px < width <= 880px) { .who { max-width: 15ch; white-space: normal; text-wrap: pretty; } .acts .main { min-width: 124px; } }
+  @container ui-table (max-width: 640px) {
+    .ui-table--reflow tbody tr { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 0; }
+    .ui-table--reflow [data-m="title"] { grid-column: 1; } .ui-table--reflow [data-m="meta"] { grid-column: 1; }
+    .ui-table--reflow [data-m="status"] { grid-column: 1; } .ui-table--reflow [data-m="end"] { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+    .who { max-width: calc(100cqw - 156px); white-space: normal; text-wrap: pretty; }
+    .acts .main { min-width: 100px; padding-inline: 8px; } .long { display: none; } .short { display: inline; }
+  }
+  @media (max-width: 640px) { main { padding: 8px 16px 88px; } } @media (max-width: 480px) { .ui-toasts { inset: auto 16px 16px; } }
+  @media (min-width: 640.02px) { #more { width: 216px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Invoices</h1>
+  <p class="note" id="note" hidden><i data-ui-icon="lock sm"></i>You can view invoices. Ask an admin to change them.</p>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--roomy ui-table--reflow">
+    <thead><tr><th>Customer</th><th>Invoice</th><th>Due</th><th class="is-num">Amount</th><th>Status</th><th><span class="ui-sr">Actions</span></th></tr></thead><tbody></tbody>
+  </table></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover></div>
+<script>
+(() => {
+  /* ---- The same invoices in every option ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const TODAY = '2026-12-28', STATUS = { draft: 'Draft', sent: 'Sent', overdue: 'Overdue', paid: 'Paid', void: 'Void' };
+  let INVOICES = [
+    { no: 'INV-2046', who: 'Harbour Bakery', total: 1240, due: '2026-12-14', status: 'overdue' },
+    { no: 'INV-2047', who: 'Bellbird Primary School', total: 3885.5, due: '2027-01-08', status: 'sent' },
+    { no: 'INV-2048', who: 'Juniper Hotels, Western Region Head Office', total: 12460, due: '2027-01-15', status: 'draft' },
+    { no: 'INV-2049', who: 'Cooper & Lane Architects', total: 640, due: '2026-12-21', status: 'paid' },
+    { no: 'INV-2050', who: 'Meridian Health Clinic', total: 2118.75, due: '2026-12-19', status: 'overdue' },
+    { no: 'INV-2051', who: 'Tilley Plumbing', total: 385, due: '2027-01-22', status: 'sent' },
+  ];
+  const get = (no) => INVOICES.find((i) => i.no === no);
+  const day = (iso) => new Date(`${iso}T12:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
+  const badge = (i) => `<span class="ui-badge${i.status === 'overdue' ? ' ui-badge--bad' : ''}">${STATUS[i.status]}</span>`;
+
+  /* ---- What the rows do. Every change can be taken back. ---- */
+  const askBox = document.body.appendChild(Object.assign(document.createElement('dialog'), { className: 'ui-dialog ui-dialog--sm ui-dialog--sheet' }));
+  /** Asks something first. Gives the answers, or null when the person thought better of it. */
+  function ask({ title, body, ok, keep = 'Cancel', danger }) {
+    askBox.innerHTML = `<form method="dialog"><button type="button" class="ui-sheet__grip"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">${ui.escape(title)}</h2></div><div class="ui-dialog__body">${body}</div>
+      <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close${danger ? ' autofocus' : ''}>${keep}</button><button class="ui-btn ui-btn--${danger ? 'danger' : 'primary'}" value="ok">${ok}</button></div></form>`;
+    return new Promise((answer) => {
+      askBox.addEventListener('close', () => answer(askBox.returnValue === 'ok' ? Object.fromEntries(new FormData($('form', askBox))) : null), { once: true });
+      ui.open(askBox);
+    });
+  }
+  function change(list, how, text) {
+    const before = INVOICES.map((i) => ({ ...i })); how(list); render();
+    $$('.ui-toast').forEach((t) => t.remove()); // an older Undo would take this change back as well
+    ui.toast(text, { action: 'Undo', onAction: () => { INVOICES = before; render(); ui.say('Undone'); home(list); } });
+  }
+  const set = (what) => (list) => list.forEach((i) => Object.assign(i, what));
+  /** kind: remind, send, paid, pdf, copy, edit, remove, void. list: the invoices it is for. */
+  async function act(kind, list) {
+    const one = list[0], many = list.length > 1, name = many ? `${list.length} invoices` : one.no;
+    if (kind === 'remind') ui.toast(many ? `${list.length} reminders emailed` : `Reminder emailed to ${one.who}`);
+    if (kind === 'pdf') ui.toast(many ? `${list.length} PDFs are downloading` : `${one.no}.pdf is downloading`);
+    if (kind === 'send') change(list, set({ status: 'sent' }), many ? `${name} sent` : `${name} sent to ${one.who}`);
+    if (kind === 'paid') change(list, set({ status: 'paid' }), `${name} marked as paid`);
+    if (kind === 'copy') change(list, () => { let n = Math.max(...INVOICES.map((i) => +i.no.slice(4))); list.forEach((i) => INVOICES.push({ ...i, no: `INV-${++n}`, status: 'draft', due: '2027-01-27' })); }, many ? `${name} copied as drafts` : `Copied to a new draft, INV-${Math.max(...INVOICES.map((i) => +i.no.slice(4))) + 1}`);
+    if (kind === 'remove') change(list, () => { INVOICES = INVOICES.filter((i) => !list.includes(i)); }, many ? `${name} deleted` : `Draft ${name} deleted`);
+    if (kind === 'edit') {
+      const a = await ask({ title: `Edit ${name}`, ok: 'Save', body: `<div class="ui-field"><label class="ui-label" for="f-due">Due date</label><span class="ui-select"><select id="f-due" name="due">${[one.due, '2027-01-04', '2027-01-11', '2027-01-27', '2027-02-26'].map((d) => `<option value="${d}">${day(d)}</option>`).join('')}</select></span></div>` });
+      if (a && a.due !== one.due) change(list, set({ due: a.due, status: one.status === 'overdue' ? 'sent' : one.status }), `${name} is now due ${day(a.due)}`);
+    }
+    if (kind === 'void') {
+      const a = await ask({ title: `Void ${name}?`, ok: many ? `Void ${list.length}` : 'Void invoice', keep: many ? 'Keep them' : 'Keep it', danger: true, body: `<p>${many ? 'These customers no longer owe' : `${ui.escape(one.who)} no longer owes`} ${ui.money(list.reduce((n, i) => n + i.total, 0))}. The ${many ? 'numbers stay' : 'number stays'} in your records.</p>` });
+      if (a) change(list, set({ status: 'void' }), `${name} voided`);
+    }
+    home(list);
+  }
+  /** The rows of the menu for one invoice, always in the same order: [kind, icon, text, why it is off]. */
+  const rowsFor = (i) => [
+    ['edit', 'edit', 'Edit…', i.status === 'paid' ? 'Paid invoices are locked' : i.status === 'void' && 'It is void'], ['copy', 'copy', 'Duplicate'], ['pdf', 'download', 'Download PDF'], 0,
+    i.status === 'draft' ? ['remove', 'trash', 'Delete draft'] : ['void', 'x-circle', 'Void…', i.status === 'paid' ? 'Refund the payment first' : i.status === 'void' && 'It is void already'],
+  ];
+  const drawRow = (r) => (r ? `<button type="button" class="ui-menu__item${/remove|void/.test(r[0]) && !r[3] ? ' ui-menu__item--danger' : ''}" role="menuitem" data-do="${r[0]}"${r[3] ? ' aria-disabled="true"' : ''}>${ui.icon(r[1])}${r[3] ? `<span class="ui-two ui-two--wrap"><span>${r[2]}</span><small>${r[3]}</small></span>` : `<span>${r[2]}</span>`}</button>` : '<div class="ui-menu__sep" role="separator"></div>');
+  /** After a redraw the pressed button may be a new one: put the focus on it. */
+  const home = (list) => setTimeout(() => { if (document.activeElement === document.body || !document.activeElement) starter(list)?.focus({ preventScroll: true, focusVisible: false }); });
+  /* One highlight, not two: the row under the pointer is also the row the keys go on from. */
+  document.addEventListener('pointermove', (e) => { const i = e.pointerType === 'mouse' && e.target.closest?.('.ui-menu[popover] .ui-menu__item'); if (i && i !== document.activeElement) i.focus({ preventScroll: true, focusVisible: false }); });
+  const viewer = () => ui.state === 'view-only', body = $('tbody');
+  const starter = (list) => $(`[data-no="${list[0].no}"] .more`) ?? $(`[data-no="${list[0].no}"] .main`) ?? $$('.more')[Math.min(at, INVOICES.length - 1)]; // a deleted row: the one that took its place
+  let at = 0;
+  let resting = null; // the row that was just finished: its button waits before it offers something new
+
+  /* The one usual thing for this row, from its status */
+  const USUAL = { draft: ['send', 'Send', 'Send'], sent: ['paid', 'Mark as paid', 'Mark paid'], overdue: ['remind', 'Send reminder', 'Remind'], paid: ['pdf', 'Download PDF', 'PDF'], void: ['copy', 'Duplicate', 'Copy'] };
+  function render() {
+    const rows = new Map([...body.children].map((tr) => [tr.dataset.no, tr]));
+    for (const i of INVOICES) if (!rows.has(i.no)) {
+      const tr = document.createElement('tr'); tr.dataset.no = i.no;
+      tr.innerHTML = `<td data-m="title"><div class="who ui-truncate" title="${ui.escape(i.who)}">${ui.escape(i.who)}</div></td><td class="ui-num ui-muted" data-f="no">${i.no}</td><td class="ui-num" data-f="due"></td><td class="is-num">${ui.money(i.total)}</td><td data-m="status" data-f="status"></td><td data-m="meta" hidden></td>
+        <td data-m="end" class="is-tight"><div class="acts"><button type="button" class="ui-btn main"><span class="long"></span><span class="short"></span></button>${viewer() ? '' : `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon more" data-ui-menu="more" data-ui-align="end" aria-label="More for ${i.no}">${ui.icon('more')}</button>`}</div></td>`;
+      body.append(tr); rows.set(i.no, tr);
+    }
+    rows.forEach((tr, no) => { if (!get(no)) tr.remove(); });
+    INVOICES.forEach((i, n) => {
+      const tr = rows.get(i.no); if (body.children[n] !== tr) body.insertBefore(tr, body.children[n]);
+      const u = viewer() ? ['pdf', 'View PDF', 'View'] : USUAL[i.status], rest = resting === i.no, b = $('.main', tr);
+      $('[data-f="due"]', tr).textContent = day(i.due); $('[data-f="status"]', tr).innerHTML = `<span class="ui-row">${badge(i)}<span class="short ui-num ui-muted">${ui.money(i.total)}</span></span>`;
+      b.dataset.act = u[0]; $('.long', b).textContent = rest ? 'Done' : u[1]; $('.short', b).textContent = rest ? 'Done' : u[2];
+      b.setAttribute('aria-label', `${rest ? 'Done' : u[1]}: ${i.no}, ${i.who}`); rest ? b.setAttribute('aria-disabled', 'true') : b.removeAttribute('aria-disabled');
+    });
+  }
+  // One menu for the whole table, filled just before the kit opens it, by a press or by an arrow key.
+  for (const type of ['click', 'keydown']) document.addEventListener(type, (e) => {
+    const tr = e.target.closest?.('.more')?.closest('tr'), m = $('#more'); if (!tr || m.matches(':popover-open')) return;
+    const i = get(tr.dataset.no); at = INVOICES.indexOf(i); m.dataset.no = i.no; m.setAttribute('aria-label', `More for ${i.no}`); m.innerHTML = rowsFor(i).filter((r) => !r || r[0] !== USUAL[i.status][0]).map(drawRow).join('');
+  }, true);
+  document.addEventListener('click', (e) => {
+    const item = e.target.closest('[data-do]'), b = e.target.closest('.main');
+    if (item && item.getAttribute('aria-disabled') !== 'true') return act(item.dataset.do, [get($('#more').dataset.no)]);
+    if (!b || b.getAttribute('aria-disabled') === 'true') return;
+    const i = get(b.closest('tr').dataset.no), kind = b.dataset.act;
+    if (kind !== 'pdf') { resting = i.no; setTimeout(() => { resting = null; render(); }, 2000); }
+    act(kind, [i]); render();
+  });
+  document.addEventListener('ui:state', () => { body.innerHTML = ''; $('#note').hidden = !viewer(); render(); setTimeout(() => {
+    if (ui.state === 'menu-open' || hf.preview) $('[data-no="INV-2047"] .more').click();
+    if (ui.state === 'disabled-rows') $('[data-no="INV-2049"] .more').click();
+    if (ui.state === 'done') $('[data-no="INV-2048"] .main').click();
+  }); });
+})();
+</script>
+</body>
+</html>

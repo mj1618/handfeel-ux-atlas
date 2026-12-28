@@ -201,7 +201,7 @@ The weather becomes two columns with its age and button below. Filter and field 
 
 - The shape of the page (`loading/shape-of-the-page`): Quick pages just appear; slow ones show their exact outline first, and nothing moves when the content lands. [Page](https://mj1618.github.io/handfeel/index/types/loading.md), [demo](https://mj1618.github.io/handfeel/web/feedback/loading/shape-of-the-page.html), [picture](https://mj1618.github.io/handfeel/web/feedback/loading/previews/shape-of-the-page.jpg)
 - sync-presence/newer-version-waiting (not in the index yet)
-- Reports its own progress (`buttons/reports-its-own-progress`): The button itself says working, then done or failed, so the answer appears where the person is looking. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/reports-its-own-progress.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/reports-its-own-progress.jpg)
+- Loading button (`buttons/reports-its-own-progress`): The button itself says working, then done or failed, so the answer appears where the person is looking. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/reports-its-own-progress.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/reports-its-own-progress.jpg)
 
 ### 3. Piece by piece (`loading/piece-by-piece`)
 
@@ -414,8 +414,8 @@ Not separate options. Vary these yourself.
 ## Used in
 
 - Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md)
-- data-tables (not in the index yet)
-- record-pages (not in the index yet)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
 - booking-screen (not in the index yet)
 - shop-orders-screen (not in the index yet)
 - accounting-screen (not in the index yet)
@@ -429,10 +429,10 @@ Not separate options. Vary these yourself.
 - Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md)
 - Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md)
 - long-jobs (not in the index yet)
-- toasts (not in the index yet)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
 - table-filters (not in the index yet)
-- data-tables (not in the index yet)
-- stat-tiles (not in the index yet)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
+- Figures and stat tiles (`stat-tiles`): See the few numbers that matter, whether they are good, and what is behind them. [Page](https://mj1618.github.io/handfeel/index/types/stat-tiles.md)
 - Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md)
 
 ## Sources

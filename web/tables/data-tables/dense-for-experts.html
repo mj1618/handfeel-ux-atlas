@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dense data grid with keyboard control: data tables</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+/* The table sits in one frame with its own head and foot. On a phone the frame runs to the edges. */
+.frame { position: relative; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-width: 0; overflow: clip; }
+.frame .ui-table > thead th { border-bottom-color: var(--line-press); }
+.frame .ui-table > tbody:last-child > tr:last-child > * { border-bottom: 0; }
+.frame__foot { display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; padding: 6px 8px 6px 12px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.frame__foot > :first-child { flex: 1; min-width: 0; }
+.ui-page { gap: var(--sp-4); }
+.phone { display: none; }
+@media (max-width: 640px) {
+  .phone { display: revert; } .desk { display: none !important; }
+  .frame { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; }
+  .frame__foot { padding-left: 16px; }
+}
+@media (max-width: 480px) { .ui-pagehead__actions { flex: none; } }
+input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box has its own cross */
+/* On a phone each row is a short list item: name and figure, second line, state */
+@container ui-table (max-width: 640px) {
+  .frame .ui-table.ui-table--reflow tbody tr { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 16px; }
+  .frame .ui-table--reflow tbody :is([data-m="title"], [data-m="meta"], [data-m="status"]) { grid-column: 1; }
+  .frame .ui-table--reflow tbody :is([data-m="end"], [data-m="meta-end"]) { grid-column: 2; }
+  .frame .ui-table--reflow tbody [data-m="status"] { margin-top: 2px; }
+}
+
+body { overflow: hidden; }
+.desk-top { height: 100dvh; padding: 8px 12px; gap: 8px; grid-template-rows: auto minmax(0, 1fr) auto; }
+.desk-top .ui-toolbar { flex-wrap: nowrap; } .desk-top h1 { font-size: var(--fs-16); line-height: 24px; margin: 0 8px 0 4px; }
+.desk-top .ui-control { width: 260px; }
+.frame { display: grid; min-height: 0; border-radius: var(--r-md); }
+.scroll { overflow: auto; overscroll-behavior: contain; scroll-padding: 32px 24px 24px 72px; }
+.cells { --_r: 24px; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: var(--fs-13); line-height: 16px; font-variant-numeric: tabular-nums; cursor: cell; user-select: none; -webkit-user-select: none; }
+.cells :is(th, td) { height: var(--_r); padding: 0 8px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); text-align: left; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--surface); }
+.cells .is-num { text-align: right; } .cells .is-long { white-space: nowrap; }
+.cells thead th { position: sticky; top: 0; z-index: 4; height: 28px; background: var(--bg); color: var(--text-muted); border-bottom-color: var(--line-press); font-weight: var(--fw-medium); cursor: pointer; }
+.cells thead th:hover { color: var(--text); } .cells thead th small { font-size: 12px; font-weight: 400; }
+.cells thead th[aria-sort]:not([aria-sort="none"]) { color: var(--text); } .cells thead .ui-icon { display: inline-block; width: 12px; height: 12px; vertical-align: -1px; stroke-width: 2.25; margin: 0 2px; }
+.cells tbody th { position: sticky; left: 0; z-index: 2; background: var(--bg); font-weight: var(--fw-strong); text-align: right; } .cells thead th:first-child { left: 0; z-index: 5; text-align: right; }
+.cells .ui-status { gap: 6px; } .cells .ui-status::before { width: 9px; height: 9px; }
+/* Where you are: the cell, and its row and column at the edges */
+.cells .is-in { background: color-mix(in oklab, var(--accent) 10%, var(--surface)); }
+.cells .is-row { background: color-mix(in oklab, var(--accent) 16%, var(--surface)) !important; color: var(--text); }
+.cells .is-at { outline: 2px solid var(--accent) !important; outline-offset: -2px; background: var(--surface); }
+.cells tbody td.is-at { position: relative; z-index: 1; } .cells .is-at.is-cut { overflow: visible; z-index: 3; text-indent: -999px; } .is-cut .full { text-indent: 0; }
+/* A value that does not fit is laid out in full over its neighbours */
+.full { position: absolute; left: 0; top: 0; min-width: 100%; height: 100%; padding: 0 10px 0 8px; display: flex; align-items: center; background: var(--surface-float); outline: 2px solid var(--accent); outline-offset: -2px; box-shadow: var(--shadow); }
+.is-num .full, .is-end .full { left: auto; right: 0; }
+.grip { position: absolute; right: 0; top: 0; bottom: 0; width: 7px; cursor: col-resize; } .grip:hover { background: var(--line-field); }
+.foot { display: flex; align-items: center; gap: 6px 20px; min-height: 28px; padding: 0 4px; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+.foot b { color: var(--text); font-weight: var(--fw-medium); } .foot #where { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; margin: 0; align-items: center; } .keys dt { display: flex; gap: 4px; justify-content: flex-end; } .keys dd { margin: 0; }
+#product dl { font-variant-numeric: tabular-nums; } #product .ui-dl--rows > div { padding: 6px 0; }
+@media (max-width: 640px) {
+  .desk-top { padding: 8px 0 0; } .desk-top .ui-toolbar, .foot { padding-inline: 16px; } .desk-top .ui-control { width: auto; flex: 1; }
+  .frame { margin: 0; } .cells { --_r: 40px; } .cells thead th { height: 40px; } .foot { min-height: 52px; }
+  .full { width: max-content; max-width: calc(100vw - 80px); height: auto; min-height: 100%; padding-block: 4px; white-space: normal; text-align: left; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page desk-top">
+  <header class="ui-toolbar">
+    <h1>Products</h1>
+    <div class="ui-control ui-control--sm"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a product" placeholder="Product, SKU or supplier" data-ui-key="/"><kbd class="ui-kbd desk">/</kbd></div>
+    <div class="ui-toolbar__end"><button class="ui-btn ui-btn--ghost desk" id="help" data-ui-dialog="keys">Keys<kbd class="ui-kbd">?</kbd></button></div>
+  </header>
+  <section class="frame" aria-label="Products"><div class="scroll" id="scroll"><table class="cells" id="grid" role="grid" aria-label="Products" aria-multiselectable="true"></table></div></section>
+  <footer class="foot"><span id="where"></span><span id="sums"></span><button class="ui-btn ui-btn--sm" id="copy" hidden>Copy</button><button class="ui-btn ui-btn--sm" id="open">Open</button></footer>
+</main>
+<dialog class="ui-dialog" id="keys"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Keys in the table</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="keys" id="key-list"></dl></div></dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="product"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="product-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="up" aria-label="Product above"><i data-ui-icon="chevron-up"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="down" aria-label="Product below"><i data-ui-icon="chevron-down"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows" id="product-facts"></dl></div></dialog>
+
+<script>
+/* The same 340 products in every option of this type: the product list of an invented online shop for the home. */
+const TODAY = ui.date.fromIso('2026-12-28');
+const day = (offset) => ui.date.addDays(TODAY, offset);
+const dayText = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const STATES = {
+  active: { text: 'Active', mark: ' ui-status--done ui-status--good' },
+  low: { text: 'Low stock', mark: ' ui-status--part ui-status--warn' },
+  out: { text: 'Out of stock', mark: ' ui-status--stopped ui-status--bad' },
+  draft: { text: 'Draft', mark: '' },
+  archived: { text: 'Archived', mark: ' ui-status--done' },
+};
+const SUPPLIERS = ['Harbour Textiles', 'Oak and Iron', 'Clayworks Studio', 'Brightside Lighting', 'Northgate Trading', 'Lindqvist and Daughters', 'Paper Lane'];
+const PRODUCTS = (() => {
+  let seed = 88340; // always the same numbers
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const between = (a, b, dp = 0) => +(a + rnd() * (b - a)).toFixed(dp);
+  const pick = (list) => list[Math.floor(rnd() * list.length)];
+  // category, suppliers, sizes, colours, then products with price and grams
+  const kinds = [
+    ['Clothing', [0, 5], ['S', 'M', 'L', 'XL'], ['white', 'navy', 'black', 'olive', 'grey', 'sand'], [['Cotton T-shirt', 29, 180], ['Linen shirt', 79, 240], ['Wool jumper', 119, 520], ['Fleece hoodie', 89, 610], ['Denim jacket', 139, 900], ['Rain jacket', 159, 480], ['Chino shorts', 59, 310], ['Pyjama set', 69, 420], ['Lounge pants', 55, 360], ['Bathrobe', 99, 1100]]],
+    ['Bedding', [0, 5], ['Single', 'Double', 'Queen', 'King'], ['white', 'grey', 'sage', 'blush', 'navy', 'natural'], [['Linen sheet set', 189, 1900], ['Quilt cover', 129, 1300], ['Cotton blanket', 89, 1500], ['Waffle bedspread', 109, 1700], ['Pillowcase pair', 39, 260], ['Mattress protector', 65, 1200]]],
+    ['Bathroom', [0, 4], ['Hand', 'Bath', 'Sheet'], ['white', 'grey', 'sage', 'navy', 'sand', 'rust'], [['Cotton towel', 25, 520], ['Bath mat', 35, 700], ['Waffle towel', 29, 380]]],
+    ['Kitchen', [2, 1, 4], null, ['white', 'black', 'speckled', 'blue', 'green', 'cream'], [['Ceramic mug', 16, 340], ['Dinner plate', 22, 620], ['Cereal bowl', 18, 410], ['Serving platter', 48, 1150], ['Cast-iron pan', 95, 2600], ['Salad bowl', 54, 980], ['Teapot', 62, 860], ['Salt and pepper set', 28, 300], ['Bread bin', 74, 1800], ['Oven dish', 45, 1400], ['Water jug', 42, 900], ['Tea towel pair', 19, 160], ['Apron', 36, 220]]],
+    ['Lighting', [3, 1], null, ['white', 'black', 'brass', 'green', 'grey', 'red'], [['Table lamp', 85, 1600], ['Desk lamp', 69, 1300], ['Floor lamp', 179, 5200], ['Pendant light', 129, 1900], ['Wall light', 95, 1100], ['Night light', 24, 210]]],
+    ['Furniture', [1, 4, 5], null, ['oak', 'walnut', 'black', 'white', 'grey', 'green'], [['Side table', 149, 6400], ['Dining chair', 189, 5800], ['Bar stool', 129, 5100], ['Bookshelf', 299, 21000], ['Coat rack', 89, 3900], ['Storage bench', 259, 16500], ['Desk', 399, 27000], ['Shoe rack', 79, 3600]]],
+    ['Decor', [2, 6, 4], null, ['white', 'black', 'natural', 'green', 'pink', 'blue'], [['Vase', 38, 780], ['Picture frame', 27, 450], ['Scented candle', 32, 380], ['Cushion cover', 34, 190], ['Wall mirror', 119, 4200], ['Plant pot', 26, 950], ['Wool rug', 249, 7400], ['Woven basket', 45, 700]]],
+    ['Stationery', [6], null, ['black', 'navy', 'red', 'green', 'grey', 'pink'], [['Notebook', 18, 260], ['Desk organiser', 39, 640], ['Weekly planner', 24, 310]]],
+  ];
+  const all = kinds.flatMap(([category, sup, sizes, colours, items]) => items.flatMap(([name, price, grams]) => { const cost = between(.34, .62, 3); return colours.map((c) => ({ name: `${name}, ${c}`, category, sup, sizes, price, costAt: cost, grams })); }));
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  const at = all.findIndex((p) => p.name === 'Rain jacket, navy'); [all[334], all[at]] = [all[at], all[334]]; all[334].name = 'Waterproof hooded rain jacket with taped seams and travel pouch, navy';
+  return all.slice(0, 340).map((k, i) => {
+    const n = i + 1, r = rnd(), late = n > 300;
+    let state = late ? (r < .56 ? 'active' : r < .7 ? 'low' : r < .8 ? 'out' : 'draft') : (r < .7 ? 'active' : r < .81 ? 'low' : r < .88 ? 'out' : r < .92 ? 'draft' : 'archived');
+    if (n === 339 || n === 338) state = 'active'; if (n === 335) state = 'active'; if (n === 337) state = 'low';
+    const names = k.sizes ?? ['One size'], per = Math.max(3, Math.round(420 / Math.sqrt(k.price) / names.length)); // cheap things are held in larger numbers
+    const stock = { active: () => names.map(() => between(per * .5, per * 2)), low: () => names.map((_, j) => (j ? between(0, 3) : between(1, 5))), out: () => names.map(() => 0), draft: () => names.map(() => (rnd() < .4 ? between(per * .5, per) : 0)), archived: () => names.map(() => 0) }[state]();
+    const p = { n, sku: 1000 + n, name: k.name, category: k.category, supplier: SUPPLIERS[pick(k.sup)], state, price: k.price, cost: +(k.price * k.costAt).toFixed(2), grams: k.grams, warehouse: pick(['Sydney', 'Sydney', 'Perth']), bay: `${pick(['A', 'B', 'C', 'D'])}${between(1, 24)}`, sizes: names.map((name, j) => ({ name, stock: stock[j] })), stock: stock.reduce((a, b) => a + b, 0), added: day(Math.round(-300 + n * .87)) };
+    p.margin = +((1 - p.cost / p.price) * 100).toFixed(1); p.worth = +(p.cost * p.stock).toFixed(2);
+    if (state === 'low' || state === 'out') Object.assign(p, { onOrder: Math.round(per * names.length / 10) * 10 + 10, due: day(between(3, 16)) });
+    if (state !== 'draft') {
+      const pace = state === 'archived' ? 0 : between(4, 900 / Math.sqrt(k.price)) * (rnd() < .15 ? 1.7 : .8);
+      p.weeks = Array.from({ length: 8 }, (_, w) => Math.round(pace / 4.3 * (1 + (w - 4) * .07) * (.7 + rnd() * .6)));
+      p.sold = p.weeks.slice(4).reduce((a, b) => a + b, 0); p.sales = p.sold * p.price; p.returns = between(.4, k.category === 'Clothing' ? 11 : 4.5, 1); p.rating = between(3.4, 4.9, 1); p.reviews = between(3, 460);
+      p.lastSold = day(state === 'archived' ? -between(40, 90) : -between(0, 3));
+    }
+    return p;
+  });
+})();
+const CATEGORIES = [...new Set(PRODUCTS.map((p) => p.category))].sort();
+const esc = ui.escape;
+const num = (n, dp = 0) => (n == null ? '' : n.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp }));
+const money = (n) => (n == null ? '' : ui.money(n));
+const none = (why = 'Not known yet') => `<span class="ui-muted" aria-hidden="true">–</span><span class="ui-sr">${why}</span>`;
+const stateMark = (p) => `<span class="ui-status${STATES[p.state].mark}">${STATES[p.state].text}</span>`;
+const products = (n) => `${num(n)} ${n === 1 ? 'product' : 'products'}`;
+const words = (p) => `${p.name} ${p.sku} ${p.category} ${p.supplier}`; // what a search looks through
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const long = (d) => (d ? `${dayText(d)} ${d.getFullYear()}` : '');
+const COLS = [
+  { k: 'sku', name: 'SKU', w: 60, num: 0, bare: 1 }, { k: 'name', name: 'Product', w: 200 }, { k: 'category', name: 'Category', w: 88 }, { k: 'supplier', name: 'Supplier', w: 160 },
+  { k: 'state', name: 'Status', w: 112, html: stateMark, text: (l) => STATES[l.state].text, rank: (l) => Object.keys(STATES).indexOf(l.state) },
+  { k: 'price', name: 'Price', unit: '$', w: 76, num: 2 }, { k: 'cost', name: 'Cost', unit: '$', w: 76, num: 2 }, { k: 'margin', name: 'Margin', unit: '%', w: 84, num: 1 },
+  { k: 'stock', name: 'In stock', w: 76, num: 0 }, { k: 'onOrder', name: 'On order', w: 80, num: 0 }, { k: 'sold', name: 'Sold', unit: '30 days', w: 98, num: 0 }, { k: 'sales', name: 'Sales', unit: '$', w: 84, num: 0 },
+  { k: 'returns', name: 'Returns', unit: '%', w: 88, num: 1 }, { k: 'rating', name: 'Rating', w: 68, num: 1 }, { k: 'reviews', name: 'Reviews', w: 76, num: 0 }, { k: 'grams', name: 'Weight', unit: 'g', w: 84, num: 0 },
+  { k: 'warehouse', name: 'Warehouse', w: 92 }, { k: 'bay', name: 'Bay', w: 56 }, { k: 'added', name: 'Added', w: 100, text: (l) => long(l.added), raw: (l) => ui.date.iso(l.added) }, { k: 'lastSold', name: 'Last sold', w: 100, text: (l) => long(l.lastSold), raw: (l) => (l.lastSold ? ui.date.iso(l.lastSold) : '') },
+];
+let rows = [], sort = ['sku', -1], query = '';
+let at = [0, 0], from = [0, 0]; // the cell you are in, and where the block started. Row -1 is the head
+const show = (c, l) => (c.text ? c.text(l) : l[c.k] == null ? '' : c.num != null ? num(l[c.k], c.num) : l[c.k]);
+const raw = (c, l) => (c.raw ? c.raw(l) : c.text ? c.text(l) : l[c.k] ?? ''); // what is copied: plain numbers and dates a spreadsheet understands
+const cell = ([r, c]) => $('grid').rows[r + 1]?.cells[c];
+
+const total = () => { $('grid').style.width = `${COLS.reduce((a, c) => a + c.w, 0)}px`; };
+function draw() {
+  const [k, dir] = sort, c = COLS.find((x) => x.k === k), get = (l) => (l[k] == null ? null : c.rank ? c.rank(l) : l[k]);
+  rows = PRODUCTS.filter((l) => ui.matches(words(l), query)).sort((a, b) => { const x = get(a), y = get(b); return x === y ? b.sku - a.sku : x === null ? 1 : y === null ? -1 : (typeof x === 'string' ? x.localeCompare(y) : x - y) * dir; });
+  $('grid').setAttribute('aria-rowcount', rows.length + 1);
+  $('grid').innerHTML = `<colgroup>${COLS.map((x) => `<col style="width:${x.w}px">`).join('')}</colgroup><thead><tr>${COLS.map((x) => `<th scope="col" tabindex="-1" aria-sort="${x.k === k ? (dir > 0 ? 'ascending' : 'descending') : 'none'}"${x.num != null ? ' class="is-num"' : ''}>${x.k === k ? ui.icon(dir > 0 ? 'arrow-up' : 'arrow-down') : ''}${x.name}${x.unit ? ` <small>${x.unit}</small>` : ''}<span class="grip" aria-hidden="true"></span></th>`).join('')}</tr></thead>
+  <tbody>${rows.map((l) => `<tr>${COLS.map((x, i) => (i ? `<td tabindex="-1"${x.num != null ? ' class="is-num"' : ''}${show(x, l) === '' ? ' aria-label="Empty"' : ''}>${x.html ? x.html(l) : ui.mark(String(show(x, l)), query)}</td>` : `<th scope="row" tabindex="-1">${ui.mark(String(l.sku), query)}</th>`)).join('')}</tr>`).join('')}</tbody>`;
+  total();
+  if (!rows.length) $('grid').tBodies[0].innerHTML = `<tr><td colspan="${COLS.length}" style="height:80px;text-align:left"><span style="position:sticky;left:12px">No product matches “${esc(query)}”. Esc clears the search.</span></td></tr>`;
+}
+const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+let marked = [];
+function go(next, { extend = false, focus = true, scroll = true } = {}) {
+  if (!rows.length) return paint();
+  at = [clamp(next[0], -1, rows.length - 1), clamp(next[1], 0, COLS.length - 1)];
+  if (!extend || at[0] < 0) from = [...at];
+  paint();
+  const el = cell(at); if (!el) return;
+  if (focus) el.focus({ preventScroll: true });
+  if (scroll) at[1] === 0 && at[0] >= 0 ? $('grid').rows[at[0] + 1].cells[1].scrollIntoView({ block: 'nearest', inline: 'nearest' }) || ($('scroll').scrollLeft = 0) : el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+const block = () => ({ r1: Math.min(at[0], from[0]), r2: Math.max(at[0], from[0]), c1: Math.min(at[1], from[1]), c2: Math.max(at[1], from[1]) });
+function paint() {
+  marked.forEach((el) => { el.classList.remove('is-in', 'is-at', 'is-row', 'is-cut', 'is-end'); el.removeAttribute('aria-selected'); if (el.tabIndex === 0) el.tabIndex = -1; }); $('grid').querySelector('.full')?.remove(); marked = [];
+  const el = cell(at), b = block(), many = b.r1 !== b.r2 || b.c1 !== b.c2, add = (x, cls) => { x.classList.add(cls); marked.push(x); };
+  $('copy').hidden = !many; $('open').hidden = !rows.length || at[0] < 0;
+  if (!rows.length || !el) { $('where').textContent = `0 of ${products(PRODUCTS.length)}`; $('sums').textContent = ''; return; }
+  if (many) for (let r = b.r1; r <= b.r2; r++) for (let c = b.c1; c <= b.c2; c++) { const x = cell([r, c]); add(x, 'is-in'); x.setAttribute('aria-selected', true); }
+  for (let c = b.c1; c <= b.c2; c++) add(cell([-1, c]), 'is-row');
+  if (b.r2 - b.r1 < 400) for (let r = Math.max(0, b.r1); r <= b.r2; r++) add(cell([r, 0]), 'is-row');
+  add(el, 'is-at'); el.tabIndex = 0;
+  if (at[0] >= 0 && el.scrollWidth > el.clientWidth + 1) { // cut off: lay it out in full, to the left when there is no room to the right
+    const right = el.getBoundingClientRect().left + el.scrollWidth + 24 > $('scroll').getBoundingClientRect().right && $('scroll').clientWidth > 600;
+    el.classList.add('is-cut'); if (right) el.classList.add('is-end');
+    el.insertAdjacentHTML('beforeend', `<span class="full" aria-hidden="true">${esc(show(COLS[at[1]], rows[at[0]]))}</span>`);
+  }
+  const col = COLS[at[1]], n = (b.r2 - b.r1 + 1) * (b.c2 - b.c1 + 1);
+  $('where').innerHTML = `<b>${at[0] < 0 ? `${col.name}, head` : `SKU ${rows[at[0]].sku}`}</b>${at[0] < 0 ? '' : `, ${col.name.toLowerCase()}`}<span class="desk">&emsp;row ${num(at[0] + 1)} of ${num(rows.length)}</span>`;
+  let text = many ? `<b>${num(n)}</b> cells` : '';
+  if (many && b.c1 === b.c2 && col.num != null && !col.bare) { const v = rows.slice(b.r1, b.r2 + 1).map((l) => l[col.k]).filter((x) => x != null), s = v.reduce((a, x) => a + x, 0); if (v.length) text = `${['stock', 'onOrder', 'sold', 'sales', 'reviews'].includes(col.k) ? `Sum <b>${num(s, col.num)}</b>&emsp;` : ''}Average <b>${num(s / v.length, Math.max(1, col.num))}</b><span class="desk">&emsp;${num(v.length)} filled</span>`; }
+  $('sums').innerHTML = text;
+}
+
+function sortBy(c) { sort = [c.k, sort[0] === c.k ? -sort[1] : c.num != null ? -1 : 1]; const l = rows[at[0]]; draw(); go([l ? rows.indexOf(l) : at[0], at[1]]); ui.say(`Sorted by ${c.name.toLowerCase()}, ${sort[1] > 0 ? 'lowest or A first' : 'highest or Z first'}`); }
+function width(i, w) { COLS[i].w = clamp(Math.round(w), 44, 460); $('grid').querySelectorAll('col')[i].style.width = `${COLS[i].w}px`; total(); paint(); }
+const pen = document.createElement('canvas').getContext('2d');
+const fit = (i) => { pen.font = getComputedStyle($('grid')).font; const c = COLS[i]; width(i, Math.max(...rows.map((l) => pen.measureText(show(c, l)).width), pen.measureText(`${c.name} ${c.unit ?? ''}`).width + 18) + (c.html ? 34 : 20)); };
+
+/* Copying */
+function table() {
+  const b = block(), whole = b.r1 <= 0 && b.r2 === rows.length - 1 && rows.length > 1, cols = COLS.slice(b.c1, b.c2 + 1), lines = rows.slice(Math.max(0, b.r1), b.r2 + 1).map((l) => cols.map((c) => raw(c, l)).join('\t'));
+  if (whole) lines.unshift(cols.map((c) => c.name + (c.unit ? ` (${c.unit})` : '')).join('\t')); // whole columns take their heads with them
+  return { text: lines.join('\n'), n: (b.r2 - b.r1 + 1) * cols.length };
+}
+let back; const copied = (n) => { $('sums').innerHTML = `<b>Copied ${num(n)} ${n === 1 ? 'cell' : 'cells'}</b>`; ui.say(`Copied ${n} ${n === 1 ? 'cell' : 'cells'}`); clearTimeout(back); back = setTimeout(paint, 1800); };
+document.addEventListener('copy', (e) => { if (!e.target.closest?.('#grid')) return; const t = table(); e.clipboardData.setData('text/plain', t.text); e.preventDefault(); copied(t.n); });
+$('copy').addEventListener('click', () => { const t = table(); navigator.clipboard?.writeText(t.text).then(() => copied(t.n), () => ui.toast('This browser did not allow copying', { kind: 'bad' })); cell(at).focus({ preventScroll: true }); });
+
+/* Keys */
+let typed = '', typing;
+const page = () => Math.max(1, Math.floor(($('scroll').clientHeight - 28) / cell([0, 0]).offsetHeight) - 1);
+$('grid').addEventListener('keydown', (e) => {
+  const mod = e.ctrlKey || e.metaKey, [r, c] = at, last = rows.length - 1, end = COLS.length - 1;
+  const to = { ArrowDown: [mod ? last : r + 1, c], ArrowUp: [mod ? 0 : r - 1, c], ArrowLeft: [r, mod ? 0 : c - 1], ArrowRight: [r, mod ? end : c + 1], Home: [mod ? 0 : r, 0], End: [mod ? last : r, end], PageDown: [r + page(), c], PageUp: [Math.max(0, r - page()), c] }[e.key];
+  if (to) { e.preventDefault(); if (e.shiftKey) to[0] = Math.max(0, to[0]); return go(to, { extend: e.shiftKey }); }
+  if (e.key === ' ' && (e.shiftKey || mod)) { e.preventDefault(); from = e.shiftKey ? [r, 0] : [0, c]; return go(e.shiftKey ? [r, end] : [last, c], { extend: true, scroll: false }); }
+  if (mod && e.key.toLowerCase() === 'a') { e.preventDefault(); from = [0, 0]; return go([last, end], { extend: true, scroll: false }); }
+  if (mod || e.altKey) return;
+  if (e.key === 'Enter') { e.preventDefault(); return r < 0 ? sortBy(COLS[c]) : openRow(); }
+  if (e.key === 'Escape') return from[0] !== r || from[1] !== c ? go(at) : query ? clearQuery() : undefined;
+  if (e.key.toLowerCase() === 's') { e.preventDefault(); return sortBy(COLS[c]); }
+  if (e.key === '[' || e.key === ']') return width(c, COLS[c].w + (e.key === ']' ? 16 : -16));
+  if (e.key === '=') return fit(c);
+  if (/^\d$/.test(e.key)) { // a SKU goes straight to that product
+    typed += e.key; clearTimeout(typing); $('sums').innerHTML = `Go to SKU <b>${typed}</b>`;
+    typing = setTimeout(() => { const i = rows.findIndex((l) => l.sku === +typed), n = typed; typed = ''; if (i >= 0) { go([i, at[1]], { scroll: false }); cell(at).scrollIntoView({ block: 'center', inline: 'nearest' }); ui.say(`SKU ${n}`); } else { $('sums').innerHTML = `<b>SKU ${n} is not in this list</b>`; ui.say(`SKU ${n} is not in this list`); } }, 800);
+  }
+});
+const clearQuery = () => { query = $('q').value = ''; const l = rows[at[0]]; draw(); go([l ? rows.indexOf(l) : 0, at[1]]); };
+addEventListener('keydown', (e) => { if (e.key === '?' && !e.target.matches('input') && !document.querySelector('dialog[open]')) { e.preventDefault(); ui.open('keys', cell(at) ?? $('help')); } });
+$('q').addEventListener('input', () => { query = $('q').value.trim(); draw(); go([0, at[1]], { focus: false }); });
+$('q').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); go([0, at[1]]); } if (e.key === 'Escape') { e.preventDefault(); clearQuery(); } });
+
+/* Pointer: press, drag a block, Shift extends; the head sorts and its edge sets the width */
+const spot = (t) => { const x = t.closest?.('#grid :is(th, td)'); return x && rows.length ? [x.parentElement.rowIndex - 1, x.cellIndex] : null; };
+let drag = false;
+$('grid').addEventListener('pointerdown', (e) => {
+  const p = spot(e.target); if (!p || e.button) return;
+  if (e.target.matches('.grip')) {
+    e.preventDefault(); const i = p[1], x0 = e.clientX, w0 = COLS[i].w, g = e.target; g.setPointerCapture(e.pointerId);
+    g.onpointermove = (m) => width(i, w0 + m.clientX - x0); g.onpointerup = () => { g.onpointermove = null; }; return;
+  }
+  if (p[0] < 0 || e.pointerType !== 'mouse') return;
+  e.preventDefault(); drag = true; go(p, { extend: e.shiftKey });
+});
+$('grid').addEventListener('pointerover', (e) => { const p = drag && spot(e.target); if (p) go([Math.max(0, p[0]), p[1]], { extend: true }); });
+addEventListener('pointerup', () => { drag = false; });
+$('grid').addEventListener('click', (e) => { const p = spot(e.target); if (!p || e.target.matches('.grip')) return; if (p[0] < 0) { at[1] = p[1]; sortBy(COLS[p[1]]); } else if (e.pointerType !== 'mouse') go(p); });
+$('grid').addEventListener('dblclick', (e) => { const p = spot(e.target); if (!p) return; if (e.target.matches('.grip')) fit(p[1]); else if (p[0] >= 0) openRow(); });
+
+/* The whole product at the side; up and down go on through the list */
+function fill() { const l = rows[at[0]]; $('product-title').textContent = l.name; $('product-facts').innerHTML = COLS.slice(2).map((c) => [c, show(c, l)]).filter(([, v]) => v !== '').map(([c, v]) => `<div><dt>${c.name}${c.unit === '30 days' ? ', 30 days' : ''}</dt><dd>${c.html ? c.html(l) : c.unit === '$' ? `$${v}` : `${esc(v)}${c.unit === '%' ? '%' : c.unit && c.unit !== '30 days' ? ` ${c.unit}` : ''}`}</dd></div>`).join(''); $('up').disabled = at[0] <= 0; $('down').disabled = at[0] >= rows.length - 1; }
+const openRow = () => { fill(); ui.open('product', cell(at)); };
+const step = (by) => { if (rows[at[0] + by]) { go([at[0] + by, at[1]], { focus: false }); $('product').uiBack = cell(at); fill(); ui.say($('product-title').textContent); } };
+$('open').addEventListener('click', openRow); $('up').onclick = () => step(-1); $('down').onclick = () => step(1);
+$('product').addEventListener('keydown', (e) => { const by = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (by) { e.preventDefault(); step(by); } });
+$('product').addEventListener('close', () => cell(at)?.focus({ preventScroll: true }));
+
+$('key-list').innerHTML = [[['↑', '↓', '←', '→'], 'Move, with Shift choose a block'], [['mod+→'], 'Go to the edge'], [['0–9'], 'Go to a product by its SKU'], [['mod+c'], 'Copy, ready for a spreadsheet'], [['S'], 'Sort by this column, again to turn it around'], [['[', ']', '='], 'Narrower, wider, as wide as its text'], [['shift+space', 'mod+space'], 'Whole row, whole column'], [['Enter'], 'Open the product'], [['/'], 'Search'], [['Esc'], 'Back to one cell, then clear the search']]
+  .map(([k, t]) => `<dt>${k.map((x) => `<kbd class="ui-kbd">${/\+/.test(x) ? ui.keyText(x.replace('→', 'right').replace('space', 'Space')) : x}</kbd>`).join('')}</dt><dd>${t}</dd>`).join('');
+addEventListener('resize', paint);
+draw();
+if (ui.state === 'focus-cell' || ui.state === 'default') at = from = [rows.findIndex((l) => l.name.length > 40), 1];
+if (ui.state === 'block') { from = [3, 10]; at = [16, 10]; }
+go(at, { extend: true, focus: false });
+if (ui.state === 'wide') { $('scroll').scrollLeft = 9999; at = from = [6, 14]; go(at, { focus: false, scroll: false }); }
+</script>
+</body>
+</html>

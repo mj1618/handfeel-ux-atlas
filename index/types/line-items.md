@@ -204,7 +204,7 @@ The same. Fields stand two by two, the row runs from edge to edge, and the tools
 
 - Line item grid (`line-items/keyboard-grid`): A table you type straight into; Enter starts the next line. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/keyboard-grid.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/keyboard-grid.jpg)
 - Repeating field group (`line-items/add-another-block`): The same small form repeats for each item; “Add another” adds the next. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/add-another-block.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/add-another-block.jpg)
-- data-tables/opens-in-the-row (not in the index yet)
+- Table with expandable rows (`data-tables/opens-in-the-row`): Click a row to unfold its details underneath, without leaving the table. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/opens-in-the-row.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/opens-in-the-row.jpg)
 
 ### 3. Repeating field group (`line-items/add-another-block`)
 
@@ -455,7 +455,7 @@ Section heads keep their name, number of lines and subtotal. Lines are two-line 
 - Line item grid (`line-items/keyboard-grid`): A table you type straight into; Enter starts the next line. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/keyboard-grid.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/keyboard-grid.jpg)
 - quotes/lines-and-margin (not in the index yet)
 - quotes/good-better-best (not in the index yet)
-- data-tables/grouped-rows (not in the index yet)
+- Table with grouped rows (`data-tables/grouped-rows`): Rows sit under group headings that show a count and totals and can be collapsed. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/grouped-rows.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/grouped-rows.jpg)
 
 ### 6. Bulk add line items (`line-items/paste-or-scan-many`)
 
@@ -587,7 +587,7 @@ Not separate options. Vary these yourself.
 - Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 - editable-grids (not in the index yet)
 - trees-reordering (not in the index yet)
-- toasts (not in the index yet)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
 - imports-exports (not in the index yet)
 
 ## Sources

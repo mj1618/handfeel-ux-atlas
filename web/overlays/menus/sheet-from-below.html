@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottom action sheet: menus</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* A row that is off can still be reached, and says why underneath */
+  .ui-menu__item[aria-disabled="true"], .ui-menu__item[aria-disabled="true"] > .ui-icon { color: var(--text-muted); cursor: not-allowed; }
+  .ui-menu .ui-menu__item[aria-disabled="true"]:is(:hover, :focus) { background: var(--wash-1); }
+  /* The pointer moves the focus, so only the row with the focus is lit. A finger lights nothing until it presses. */
+  .ui-menu .ui-menu__item:hover:not(:focus, [aria-expanded="true"]) { background: none; }
+  @media (pointer: coarse) { .ui-menu .ui-menu__item:focus:not(:focus-visible, :active) { background: none; } }
+  body { display: grid; place-items: center; min-height: 100dvh; }
+  /* A phone on wide screens; on a phone this is the page itself */
+  .phone { --h-sm: 36px; --h-md: 40px; --h-lg: 44px; position: relative; display: flex; flex-direction: column; width: 390px; height: min(760px, calc(100dvh - 32px)); overflow: hidden; border-radius: 28px; background: var(--surface); box-shadow: 0 0 0 1px var(--line-press), 0 0 0 9px var(--surface-2), 0 0 0 10px var(--line-press); }
+  .page { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+  .bar { flex: none; display: flex; align-items: center; height: 56px; padding: 0 16px; border-bottom: 1px solid var(--line); } .bar h1 { margin: 0; font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .objs { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 0 0 24px; list-style: none; }
+  .objs li { display: flex; align-items: center; gap: 12px; padding: 10px 6px 10px 16px; min-height: 68px; border-bottom: 1px solid var(--line); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+  .objs li.is-held { background: var(--wash-2); }
+  .objs .ui-two { flex: 1; } .objs .ui-two > * { white-space: normal; text-wrap: pretty; } .objs b { font-weight: var(--fw-medium); }
+  .objs .ui-btn { width: 44px; height: 44px; color: var(--text-muted); }
+
+  .shade { position: absolute; inset: 0; z-index: 2; background: rgb(10 15 17 / .44); opacity: 0; visibility: hidden; transition: opacity var(--dur-2), visibility 0s var(--dur-2); }
+  .sheet { position: absolute; inset: auto 0 0; z-index: 3; display: flex; flex-direction: column; max-height: 78%; border-radius: 18px 18px 0 0; background: var(--surface-float); transform: translateY(101%); visibility: hidden; transition: transform .26s var(--ease-out), visibility 0s .26s; padding-bottom: calc(8px + env(safe-area-inset-bottom)); outline: 0; }
+  .is-open .shade { opacity: 1; visibility: visible; transition: opacity var(--dur-2); }
+  .is-open .sheet { transform: translateY(var(--dy, 0px)); visibility: visible; transition: transform .26s var(--ease-out); }
+  .is-dragged .sheet { transition: none; }
+  .grab { flex: none; touch-action: none; cursor: grab; padding: 0 16px 12px; border-bottom: 1px solid var(--line); }
+  .grab::before { content: ""; display: block; width: 36px; height: 4px; margin: 8px auto 12px; border-radius: 2px; background: var(--line-field); }
+  .who { display: flex; align-items: center; gap: 12px; min-width: 0; } .who h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .who p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .who .ui-btn { margin: -2px -4px -2px -10px; width: 44px; height: 44px; }
+  .rows { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 6px 8px; }
+  .rows .ui-menu__item { min-height: 52px; padding: 6px 10px; gap: 14px; font-size: 16px; line-height: 22px; border-radius: 10px; }
+  .rows .ui-menu__item small { font-size: var(--fs-13); line-height: 18px; }
+  .rows .ui-menu__item:active { background: var(--wash-3); }
+  .rows p { margin: 0; padding: 12px 10px; font-size: 16px; line-height: 24px; text-wrap: pretty; }
+  .rows .ui-menu__sep { margin: 6px 8px; }
+  .foot { display: flex; gap: 8px; flex: none; padding: 8px 16px 8px; border-top: 1px solid var(--line); } .foot .ui-btn { flex: 1; --_h: 48px; font-size: 16px; }
+  .rows.is-new { animation: step .2s var(--ease-out); } @keyframes step { from { opacity: 0; translate: 24px 0; } }
+
+  .phone .ui-toast { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: 12px; width: auto; }
+  @media (max-width: 640px) { body { display: block; background: var(--surface); } .phone { width: 100%; height: 100dvh; border-radius: 0; box-shadow: none; } }
+</style>
+</head>
+<body>
+<main class="phone" id="phone">
+  <div class="page" id="page"><header class="bar"><h1>Invoices</h1></header><ul class="objs" id="objs"></ul></div>
+  <div class="shade" id="shade"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="who" tabindex="-1">
+    <div class="grab" id="grab"></div><div class="rows" id="rows"></div>
+    <div class="foot"><button type="button" class="ui-btn" id="cancel">Cancel</button><button type="button" class="ui-btn ui-btn--danger" id="yes" hidden></button></div>
+  </div>
+</main>
+<script>
+(() => {
+  /* ---- The same invoices in every option ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const TODAY = '2026-12-28', STATUS = { draft: 'Draft', sent: 'Sent', overdue: 'Overdue', paid: 'Paid', void: 'Void' };
+  let INVOICES = [
+    { no: 'INV-2046', who: 'Harbour Bakery', total: 1240, due: '2026-12-14', status: 'overdue' },
+    { no: 'INV-2047', who: 'Bellbird Primary School', total: 3885.5, due: '2027-01-08', status: 'sent' },
+    { no: 'INV-2048', who: 'Juniper Hotels, Western Region Head Office', total: 12460, due: '2027-01-15', status: 'draft' },
+    { no: 'INV-2049', who: 'Cooper & Lane Architects', total: 640, due: '2026-12-21', status: 'paid' },
+    { no: 'INV-2050', who: 'Meridian Health Clinic', total: 2118.75, due: '2026-12-19', status: 'overdue' },
+    { no: 'INV-2051', who: 'Tilley Plumbing', total: 385, due: '2027-01-22', status: 'sent' },
+  ];
+  const get = (no) => INVOICES.find((i) => i.no === no);
+  const day = (iso) => new Date(`${iso}T12:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
+  const badge = (i) => `<span class="ui-badge${i.status === 'overdue' ? ' ui-badge--bad' : ''}">${STATUS[i.status]}</span>`;
+  const phone = $('#phone'), page = $('#page'), sheet = $('#sheet'), rows = $('#rows');
+  let byKeys = false, object = null, opener = null, step = 'top', pushed = false;
+
+  function render() {
+    if (!$('#objs').children.length) $('#objs').innerHTML = INVOICES.map((o) => `<li data-id="${o.no}"><span class="ui-two"><b>${ui.escape(o.who)}</b><small></small></span><span class="st"></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-haspopup="dialog" aria-label="Actions for ${o.no}">${ui.icon('more')}</button></li>`).join('');
+    for (const li of $('#objs').children) { const o = get(li.dataset.id); $('small', li).textContent = `${o.no}, ${ui.money(o.total)}`; $('.st', li).innerHTML = badge(o); }
+  }
+
+  /* ---- What the sheet holds. A question takes the place of the rows; no second sheet comes on top. ---- */
+  const USUAL = { draft: ['send', 'send', 'Send'], sent: ['paid', 'check-circle', 'Mark as paid'], overdue: ['remind', 'mail', 'Send reminder'], paid: ['receipt', 'receipt', 'Send receipt'] };
+  function top(o) {
+    const paid = o.status === 'paid', gone = o.status === 'void';
+    const list = [USUAL[o.status], ['due', 'calendar', 'Change due date', paid ? 'Paid invoices are locked' : gone && 'It is void'], ['copy', 'copy', 'Duplicate'], ['pdf', 'download', 'Download PDF']].filter(Boolean);
+    if (o.no === 'INV-2048') list.push(['say', 'printer', 'Print', 0, 'Sent to the printer'], ['say', 'link', 'Copy link', 0, 'Link copied'], ['say', 'user-plus', 'Assign to me', 0, 'Assigned to you'], ['say', 'folder', 'Add to project', 0, 'Added to Office move'], ['say', 'star', 'Add to favourites', 0, 'Added to favourites'], ['say', 'history', 'Email me the history', 0, 'History emailed to you']);
+    return [...list, 0, ['void', 'x-circle', 'Void', paid ? 'Refund the payment first' : gone && 'It is void already']];
+  }
+  const STEPS = {
+    top: (o) => ({ list: top(o) }),
+    due: (o) => ({ title: `Due ${day(o.due)}. Change to:`, list: [['2027-01-04', 'In a week'], ['2027-01-11', 'In two weeks'], ['2027-01-27', 'In 30 days'], ['2027-02-26', 'In 60 days']].map(([d, t]) => ['setdue', 'calendar', `${t}, ${day(d)}`, 0, d]) }),
+    void: (o) => ({ title: `Void ${o.no}?`, text: `${ui.escape(o.who)} no longer owes ${ui.money(o.total)}. The number stays in your records.`, list: [], yes: ['voided', 'Void invoice'], keep: 'Keep it' }),
+  };
+  function draw(name, moved) {
+    step = name; const o = object, s = STEPS[name](o);
+    $('#grab').innerHTML = `<div class="who">${name === 'top' ? '' : `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="back" aria-label="Back to all actions">${ui.icon('arrow-left')}</button>`}<div><h2 id="who">${s.title ?? o.no}</h2><p>${ui.escape(o.who)}${s.title ? '' : `, ${ui.money(o.total)}`}</p></div></div>`;
+    rows.innerHTML = `${s.text ? `<p>${s.text}</p>` : ''}${s.yes ? '' : `<div role="menu" aria-labelledby="who">`}${s.list.map((r) => (r ? `<button type="button" class="ui-menu__item${r[0] === 'void' && !r[3] ? ' ui-menu__item--danger' : ''}" role="menuitem" data-do="${r[0]}" data-with="${ui.escape(r[4] ?? '')}"${r[3] ? ' aria-disabled="true"' : ''}>${ui.icon(r[1])}${r[3] ? `<span class="ui-two ui-two--wrap"><span>${r[2]}</span><small>${r[3]}</small></span>` : `<span>${r[2]}</span>`}</button>` : '<div class="ui-menu__sep" role="separator"></div>')).join('')}${s.yes ? '' : '</div>'}`;
+    $('#cancel').textContent = s.keep ?? 'Cancel'; $('#yes').hidden = !s.yes; if (s.yes) [$('#yes').dataset.do, $('#yes').textContent] = s.yes; rows.scrollTop = 0;
+    rows.classList.remove('is-new'); if (moved) { void rows.offsetWidth; rows.classList.add('is-new'); }
+    (name === 'void' ? $('#cancel') : byKeys ? $('.ui-menu__item', rows) : sheet).focus({ preventScroll: true, focusVisible: false });
+    // More rows than fit: end on half a row, so it is plain that there are more.
+    rows.style.maxHeight = ''; if (rows.scrollHeight > rows.clientHeight + 4) { const top = rows.getBoundingClientRect().top, mid = $$('.ui-menu__item', rows).map((b) => { const r = b.getBoundingClientRect(); return r.top - top + r.height / 2; }).filter((y) => y <= rows.clientHeight).at(-1); if (mid) rows.style.maxHeight = `${mid}px`; }
+  }
+
+  /* ---- Opening and closing ---- */
+  function open(o, by) {
+    object = o; opener = by; page.inert = true; phone.classList.add('is-open'); $('.ui-toast', phone)?.remove(); draw('top');
+    if (!pushed && by) { history.pushState({ sheet: true }, ''); pushed = true; }
+  }
+  function close(fromBack) {
+    if (!phone.classList.contains('is-open')) return;
+    phone.classList.remove('is-open', 'is-dragged'); sheet.style.removeProperty('--dy'); page.inert = false;
+    opener?.focus({ preventScroll: true, focusVisible: false });
+    if (pushed && !fromBack) history.back(); pushed = false;
+  }
+  addEventListener('keydown', () => { byKeys = true; }, true); addEventListener('pointerdown', () => { byKeys = false; }, true); // keys start on the first row, a finger lights nothing
+  addEventListener('popstate', () => close(true)); // the phone's back button or gesture
+  $('#shade').onclick = () => close(); $('#cancel').onclick = () => close(); $('#yes').onclick = () => choose($('#yes').dataset.do);
+
+  function said(text, before) {
+    $('.ui-toast', phone)?.remove(); const o = object, t = document.createElement('div'); t.className = 'ui-toast ui-toast--good'; t.setAttribute('role', 'status');
+    t.innerHTML = `${ui.icon('check-circle')}<p>${ui.escape(text)}</p>${before ? '<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm">Undo</button>' : ''}`;
+    if (before) $('button', t).onclick = () => { Object.assign(o, before); render(); t.remove(); opener?.focus({ preventScroll: true }); };
+    page.append(t); setTimeout(() => t.remove(), 6000);
+  }
+  function choose(kind, extra) {
+    const o = object, before = { ...o };
+    if (STEPS[kind]) return draw(kind, true);
+    const what = { send: [{ status: 'sent' }, `Sent to ${o.who}`], paid: [{ status: 'paid' }, `${o.no} marked as paid`], setdue: [{ due: extra, status: o.status === 'overdue' ? 'sent' : o.status }, `Now due ${day(extra ?? TODAY)}`], voided: [{ status: 'void' }, `${o.no} voided`] }[kind];
+    const say = { remind: `Reminder emailed to ${o.who}`, receipt: `Receipt emailed to ${o.who}`, copy: 'Copied to a new draft, INV-2052', pdf: `${o.no}.pdf is downloading` }[kind] ?? extra;
+    if (what) { Object.assign(o, what[0]); render(); }
+    close(); said(what ? what[1] : say, what && before);
+  }
+  let dragged = false;
+  sheet.addEventListener('click', (e) => {
+    if (dragged) return; const it = e.target.closest('.ui-menu__item');
+    if (e.target.closest('#back')) return draw('top', true);
+    if (it && it.getAttribute('aria-disabled') !== 'true') choose(it.dataset.do, it.dataset.with);
+  });
+  sheet.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); return step === 'top' ? close() : draw('top', true); }
+    const all = $$('button:not([hidden])', sheet), at = all.indexOf(document.activeElement), list = $$('.ui-menu__item', rows), i = list.indexOf(document.activeElement);
+    const to = { ArrowDown: i + 1, ArrowUp: i < 0 ? list.length - 1 : i - 1, Home: 0, End: list.length - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); list[(to + list.length) % list.length]?.focus(); }
+    if (e.key === 'Tab') { e.preventDefault(); all[(at + (e.shiftKey ? -1 : 1) + all.length) % all.length].focus(); }
+  });
+
+  /* ---- Pull it down: from anywhere, unless the rows still have something to scroll ---- */
+  sheet.addEventListener('pointerdown', (e) => {
+    dragged = false; if (e.button || (rows.contains(e.target) && rows.scrollHeight > rows.clientHeight)) return;
+    const y0 = e.clientY, t0 = e.timeStamp; let dy = 0;
+    const move = (m) => {
+      dy = m.clientY - y0; if (!dragged && Math.abs(dy) < 8) return;
+      if (!dragged) { dragged = true; phone.classList.add('is-dragged'); }
+      sheet.style.setProperty('--dy', `${dy > 0 ? dy : 0}px`);
+    };
+    const end = (m) => {
+      for (const [t, f] of [['pointermove', move], ['pointerup', end], ['pointercancel', end]]) removeEventListener(t, f);
+      phone.classList.remove('is-dragged');
+      if (dragged && m.type === 'pointerup' && (dy > sheet.offsetHeight / 3 || (dy > 30 && dy / (m.timeStamp - t0) > .5))) close(); else sheet.style.removeProperty('--dy');
+      setTimeout(() => { dragged = false; }, 50); // the click that follows a pull is not a choice
+    };
+    for (const [t, f] of [['pointermove', move], ['pointerup', end], ['pointercancel', end]]) addEventListener(t, f);
+  });
+  rows.style.touchAction = 'pan-y'; new ResizeObserver(() => { rows.style.touchAction = rows.scrollHeight > rows.clientHeight ? 'pan-y' : 'none'; }).observe(rows);
+
+  /* ---- Three dots, or a long press anywhere on the row ---- */
+  const start = (li) => open(get(li.dataset.id), $('button', li));
+  let held = false;
+  $('#objs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && !held) start(b.closest('li')); });
+  $('#objs').addEventListener('pointerdown', (e) => {
+    const li = e.target.closest('li'); held = false; if (!li || e.button || e.target.closest('button')) return;
+    li.classList.add('is-held'); const x = e.clientX, y = e.clientY;
+    const timer = setTimeout(() => { held = true; stop(); navigator.vibrate?.(10); start(li); }, 450);
+    const stop = () => { clearTimeout(timer); li.classList.remove('is-held'); for (const t of ['pointerup', 'pointercancel', 'pointermove']) removeEventListener(t, off); };
+    const off = (m) => { if (held && m.type === 'pointerup') sheet.focus({ preventScroll: true }); if (m.type !== 'pointermove' || Math.hypot(m.clientX - x, m.clientY - y) > 8) stop(); };
+    for (const t of ['pointerup', 'pointercancel', 'pointermove']) addEventListener(t, off);
+  });
+  // Letting go after a long press lands on the shade that has just come up: that is not a wish to close it.
+  $('#shade').addEventListener('click', (e) => { if (held) { held = false; e.stopImmediatePropagation(); } }, true);
+  $('#shade').addEventListener('mousedown', (e) => e.preventDefault()); // keeps the focus in the sheet
+  $('#objs').addEventListener('contextmenu', (e) => e.preventDefault());
+
+  render();
+  document.addEventListener('ui:state', () => setTimeout(() => {
+    const id = { open: 'INV-2046', many: 'INV-2048', risky: 'INV-2047', 'disabled-rows': 'INV-2049' }[ui.state] ?? (hf.preview && 'INV-2046'); if (!id) return;
+    const li = $(`[data-id="${id}"]`); opener = $('button', li); open(get(id)); opener = $('button', li); if (ui.state === 'risky') draw('void');
+  }));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table with expandable rows: data tables</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+/* The table sits in one frame with its own head and foot. On a phone the frame runs to the edges. */
+.frame { position: relative; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-width: 0; overflow: clip; }
+.frame .ui-table > thead th { border-bottom-color: var(--line-press); }
+.frame .ui-table > tbody:last-child > tr:last-child > * { border-bottom: 0; }
+.frame__foot { display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; padding: 6px 8px 6px 12px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.frame__foot > :first-child { flex: 1; min-width: 0; }
+.ui-page { gap: var(--sp-4); }
+.phone { display: none; }
+@media (max-width: 640px) {
+  .phone { display: revert; } .desk { display: none !important; }
+  .frame { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; }
+  .frame__foot { padding-left: 16px; }
+}
+@media (max-width: 480px) { .ui-pagehead__actions { flex: none; } }
+input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box has its own cross */
+/* On a phone each row is a short list item: name and figure, second line, state */
+@container ui-table (max-width: 640px) {
+  .frame .ui-table.ui-table--reflow tbody tr { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 16px; }
+  .frame .ui-table--reflow tbody :is([data-m="title"], [data-m="meta"], [data-m="status"]) { grid-column: 1; }
+  .frame .ui-table--reflow tbody :is([data-m="end"], [data-m="meta-end"]) { grid-column: 2; }
+  .frame .ui-table--reflow tbody [data-m="status"] { margin-top: 2px; }
+}
+
+.frame { overflow: visible; }
+.opens thead th { position: sticky; top: 0; z-index: 2; height: 40px; border-bottom: 0; box-shadow: inset 0 -1px var(--line-press); } .opens thead th:first-child { border-top-left-radius: var(--r-lg); } .opens thead th:last-child { border-top-right-radius: var(--r-lg); }
+.opens .row [data-m="title"] { font-weight: var(--fw-medium); }
+.opens .row { cursor: pointer; }
+.opens .row > * { transition: border-color var(--dur-1); } .opens .row.is-open > * { border-bottom-color: transparent; }
+.opens .is-tog { width: 44px; padding: 0 0 0 8px; } .opens .is-tog .ui-icon { transition: rotate var(--dur-1); } .opens [aria-expanded="true"] > .ui-icon { rotate: 90deg; }
+.opens .is-tog .ui-btn[aria-expanded="true"] { background: none; }
+.opens .in > td { height: auto; padding: 4px 24px 24px 56px; } .opens .in:hover { background: none; }
+.opens .row.is-open, .opens .in { background: var(--wash-1); } .opens .row.is-open:hover, .opens .in:hover { background: var(--wash-1); }
+@media (min-width: 641px) { .opens { table-layout: fixed; min-width: 700px; } .opens th:nth-child(2) { width: 30%; } .opens th:nth-child(4) { width: 140px; } .opens th:nth-child(6) { width: 92px; } .opens th:nth-child(7) { width: 108px; } }
+/* Always the same three parts in the same places, so two open rows can be compared */
+.detail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-10); font-size: var(--fs-13); }
+.detail h3 { margin: 0 0 6px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); } .detail p { margin: 6px 0 0; color: var(--text-muted); }
+.detail dl { display: grid; margin: 0; font-variant-numeric: tabular-nums; } .detail dl > div { display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 26px; } .detail dt { color: var(--text-muted); } .detail dd { margin: 0; }
+.detail .sizes { grid-template-columns: auto 1fr auto; column-gap: 12px; } .detail .sizes > div { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; } .sizes dd:last-child { text-align: right; }
+.bar { height: 8px; border-radius: 4px; background: var(--wash-2); overflow: hidden; } .bar::before { content: ""; display: block; height: 100%; width: calc(var(--w) * 100%); border-radius: 4px; background: var(--c1); }
+.weeks { display: flex; align-items: flex-end; gap: 6px; height: 130px; } .weeks span { flex: 1; display: grid; align-content: end; justify-items: center; gap: 2px; height: 100%; } .weeks i { width: 100%; height: calc(var(--h) * 104px + 2px); border-radius: 3px 3px 0 0; background: var(--c1); } .weeks small { font-size: 12px; line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.wait { display: grid; gap: 14px; padding: 6px 0; }
+@container ui-table (max-width: 640px) {
+  .frame .opens.ui-table.ui-table--reflow tbody tr.row { padding-right: 48px; position: relative; } .opens.ui-table--reflow .row > .is-tog { position: absolute; display: block; right: 4px; top: 6px; width: 40px; padding: 0; }
+  .frame .opens.ui-table--reflow .row [data-m="status"] { grid-column: 1 / -1; }
+  .opens.ui-table--reflow tbody tr.row.is-open { border-bottom-color: transparent; }
+  .frame .opens.ui-table.ui-table--reflow tbody tr.in:not([hidden]) { display: block; padding: 0 16px 20px; } .opens.ui-table--reflow tbody tr.in > td { display: block; padding: 0; }
+  .detail { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) { .ui-toolbar__end { margin-left: 0; } .ui-toolbar .ui-select { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Products</h1></div></header>
+  <div class="ui-toolbar">
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a product" placeholder="Product, SKU or supplier" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <span class="ui-select"><select id="state" aria-label="Status"><option value="">Any status</option></select></span>
+    <div class="ui-toolbar__end"><button class="ui-btn" id="every"></button></div>
+  </div>
+  <section class="frame" aria-label="Products">
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow opens" id="table">
+      <caption class="ui-sr">Products. Each row opens to show its sizes, figures and recent sales.</caption>
+      <thead><tr><th class="is-tog"><span class="ui-sr">Details</span></th><th scope="col">Product</th><th scope="col">Category</th><th scope="col">Status</th><th scope="col">Supplier</th><th scope="col" class="is-num">In stock</th><th scope="col" class="is-num">Price</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="frame__foot"><span id="range" role="status"></span><button class="ui-btn ui-btn--sm" id="prev">Previous</button><button class="ui-btn ui-btn--sm" id="next">Next</button></div>
+  </section>
+</main>
+
+<script>
+/* The same 340 products in every option of this type: the product list of an invented online shop for the home. */
+const TODAY = ui.date.fromIso('2026-12-28');
+const day = (offset) => ui.date.addDays(TODAY, offset);
+const dayText = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const STATES = {
+  active: { text: 'Active', mark: ' ui-status--done ui-status--good' },
+  low: { text: 'Low stock', mark: ' ui-status--part ui-status--warn' },
+  out: { text: 'Out of stock', mark: ' ui-status--stopped ui-status--bad' },
+  draft: { text: 'Draft', mark: '' },
+  archived: { text: 'Archived', mark: ' ui-status--done' },
+};
+const SUPPLIERS = ['Harbour Textiles', 'Oak and Iron', 'Clayworks Studio', 'Brightside Lighting', 'Northgate Trading', 'Lindqvist and Daughters', 'Paper Lane'];
+const PRODUCTS = (() => {
+  let seed = 88340; // always the same numbers
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const between = (a, b, dp = 0) => +(a + rnd() * (b - a)).toFixed(dp);
+  const pick = (list) => list[Math.floor(rnd() * list.length)];
+  // category, suppliers, sizes, colours, then products with price and grams
+  const kinds = [
+    ['Clothing', [0, 5], ['S', 'M', 'L', 'XL'], ['white', 'navy', 'black', 'olive', 'grey', 'sand'], [['Cotton T-shirt', 29, 180], ['Linen shirt', 79, 240], ['Wool jumper', 119, 520], ['Fleece hoodie', 89, 610], ['Denim jacket', 139, 900], ['Rain jacket', 159, 480], ['Chino shorts', 59, 310], ['Pyjama set', 69, 420], ['Lounge pants', 55, 360], ['Bathrobe', 99, 1100]]],
+    ['Bedding', [0, 5], ['Single', 'Double', 'Queen', 'King'], ['white', 'grey', 'sage', 'blush', 'navy', 'natural'], [['Linen sheet set', 189, 1900], ['Quilt cover', 129, 1300], ['Cotton blanket', 89, 1500], ['Waffle bedspread', 109, 1700], ['Pillowcase pair', 39, 260], ['Mattress protector', 65, 1200]]],
+    ['Bathroom', [0, 4], ['Hand', 'Bath', 'Sheet'], ['white', 'grey', 'sage', 'navy', 'sand', 'rust'], [['Cotton towel', 25, 520], ['Bath mat', 35, 700], ['Waffle towel', 29, 380]]],
+    ['Kitchen', [2, 1, 4], null, ['white', 'black', 'speckled', 'blue', 'green', 'cream'], [['Ceramic mug', 16, 340], ['Dinner plate', 22, 620], ['Cereal bowl', 18, 410], ['Serving platter', 48, 1150], ['Cast-iron pan', 95, 2600], ['Salad bowl', 54, 980], ['Teapot', 62, 860], ['Salt and pepper set', 28, 300], ['Bread bin', 74, 1800], ['Oven dish', 45, 1400], ['Water jug', 42, 900], ['Tea towel pair', 19, 160], ['Apron', 36, 220]]],
+    ['Lighting', [3, 1], null, ['white', 'black', 'brass', 'green', 'grey', 'red'], [['Table lamp', 85, 1600], ['Desk lamp', 69, 1300], ['Floor lamp', 179, 5200], ['Pendant light', 129, 1900], ['Wall light', 95, 1100], ['Night light', 24, 210]]],
+    ['Furniture', [1, 4, 5], null, ['oak', 'walnut', 'black', 'white', 'grey', 'green'], [['Side table', 149, 6400], ['Dining chair', 189, 5800], ['Bar stool', 129, 5100], ['Bookshelf', 299, 21000], ['Coat rack', 89, 3900], ['Storage bench', 259, 16500], ['Desk', 399, 27000], ['Shoe rack', 79, 3600]]],
+    ['Decor', [2, 6, 4], null, ['white', 'black', 'natural', 'green', 'pink', 'blue'], [['Vase', 38, 780], ['Picture frame', 27, 450], ['Scented candle', 32, 380], ['Cushion cover', 34, 190], ['Wall mirror', 119, 4200], ['Plant pot', 26, 950], ['Wool rug', 249, 7400], ['Woven basket', 45, 700]]],
+    ['Stationery', [6], null, ['black', 'navy', 'red', 'green', 'grey', 'pink'], [['Notebook', 18, 260], ['Desk organiser', 39, 640], ['Weekly planner', 24, 310]]],
+  ];
+  const all = kinds.flatMap(([category, sup, sizes, colours, items]) => items.flatMap(([name, price, grams]) => { const cost = between(.34, .62, 3); return colours.map((c) => ({ name: `${name}, ${c}`, category, sup, sizes, price, costAt: cost, grams })); }));
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  const at = all.findIndex((p) => p.name === 'Rain jacket, navy'); [all[334], all[at]] = [all[at], all[334]]; all[334].name = 'Waterproof hooded rain jacket with taped seams and travel pouch, navy';
+  return all.slice(0, 340).map((k, i) => {
+    const n = i + 1, r = rnd(), late = n > 300;
+    let state = late ? (r < .56 ? 'active' : r < .7 ? 'low' : r < .8 ? 'out' : 'draft') : (r < .7 ? 'active' : r < .81 ? 'low' : r < .88 ? 'out' : r < .92 ? 'draft' : 'archived');
+    if (n === 339 || n === 338) state = 'active'; if (n === 335) state = 'active'; if (n === 337) state = 'low';
+    const names = k.sizes ?? ['One size'], per = Math.max(3, Math.round(420 / Math.sqrt(k.price) / names.length)); // cheap things are held in larger numbers
+    const stock = { active: () => names.map(() => between(per * .5, per * 2)), low: () => names.map((_, j) => (j ? between(0, 3) : between(1, 5))), out: () => names.map(() => 0), draft: () => names.map(() => (rnd() < .4 ? between(per * .5, per) : 0)), archived: () => names.map(() => 0) }[state]();
+    const p = { n, sku: 1000 + n, name: k.name, category: k.category, supplier: SUPPLIERS[pick(k.sup)], state, price: k.price, cost: +(k.price * k.costAt).toFixed(2), grams: k.grams, warehouse: pick(['Sydney', 'Sydney', 'Perth']), bay: `${pick(['A', 'B', 'C', 'D'])}${between(1, 24)}`, sizes: names.map((name, j) => ({ name, stock: stock[j] })), stock: stock.reduce((a, b) => a + b, 0), added: day(Math.round(-300 + n * .87)) };
+    p.margin = +((1 - p.cost / p.price) * 100).toFixed(1); p.worth = +(p.cost * p.stock).toFixed(2);
+    if (state === 'low' || state === 'out') Object.assign(p, { onOrder: Math.round(per * names.length / 10) * 10 + 10, due: day(between(3, 16)) });
+    if (state !== 'draft') {
+      const pace = state === 'archived' ? 0 : between(4, 900 / Math.sqrt(k.price)) * (rnd() < .15 ? 1.7 : .8);
+      p.weeks = Array.from({ length: 8 }, (_, w) => Math.round(pace / 4.3 * (1 + (w - 4) * .07) * (.7 + rnd() * .6)));
+      p.sold = p.weeks.slice(4).reduce((a, b) => a + b, 0); p.sales = p.sold * p.price; p.returns = between(.4, k.category === 'Clothing' ? 11 : 4.5, 1); p.rating = between(3.4, 4.9, 1); p.reviews = between(3, 460);
+      p.lastSold = day(state === 'archived' ? -between(40, 90) : -between(0, 3));
+    }
+    return p;
+  });
+})();
+const CATEGORIES = [...new Set(PRODUCTS.map((p) => p.category))].sort();
+const esc = ui.escape;
+const num = (n, dp = 0) => (n == null ? '' : n.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp }));
+const money = (n) => (n == null ? '' : ui.money(n));
+const none = (why = 'Not known yet') => `<span class="ui-muted" aria-hidden="true">–</span><span class="ui-sr">${why}</span>`;
+const stateMark = (p) => `<span class="ui-status${STATES[p.state].mark}">${STATES[p.state].text}</span>`;
+const products = (n) => `${num(n)} ${n === 1 ? 'product' : 'products'}`;
+const words = (p) => `${p.name} ${p.sku} ${p.category} ${p.supplier}`; // what a search looks through
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const PER_PAGE = 20, list = [...PRODUCTS].reverse();
+const view = { q: '', state: '', page: 0 };
+const open = new Set({ 'one-open': [340], 'several-open': [340, 339, 335], 'detail-failed': [340], closed: [] }[ui.state] ?? [340]); // stays while you page and search
+const got = new Map(); // details that have been fetched: 'wait', 'ok' or 'bad'
+open.forEach((n) => got.set(n, ui.state === 'detail-failed' ? 'bad' : 'ok'));
+let part = [];
+$('state').insertAdjacentHTML('beforeend', Object.entries(STATES).map(([k, s]) => `<option value="${k}">${s.text}</option>`).join(''));
+
+/* Eight weeks of sales. The last bar is the current week and carries its number */
+function weeks(l) {
+  const top = Math.max(1, ...l.weeks);
+  return `<div class="weeks" role="img" aria-label="Sold per week: ${l.weeks.join(', ')}">${l.weeks.map((n, i) => `<span style="--h:${(n / top).toFixed(3)}"><small>${n}</small><i></i></span>`).join('')}</div>`;
+}
+function detail(l) {
+  const how = got.get(l.n);
+  if (how === 'bad') return `<div class="ui-row ui-row--wrap">${ui.icon('alert')}<span>The details did not load.</span><button class="ui-btn ui-btn--sm" type="button" data-again>Try again</button></div>`;
+  if (how !== 'ok') return `<div class="detail" aria-hidden="true">${[4, 3, 3].map((n) => `<div class="wait">${Array.from({ length: n }, (_, i) => `<span class="ui-skel" style="width:${[70, 88, 60, 80][i]}%"></span>`).join('')}</div>`).join('')}</div><span class="ui-sr">Loading</span>`;
+  const top = Math.max(1, ...l.sizes.map((x) => x.stock)), fact = (a, b) => `<div><dt>${a}</dt><dd>${b}</dd></div>`;
+  return `<div class="detail">
+    <section><h3>Stock by size</h3><dl class="sizes">${l.sizes.map((x) => `<div><dt>${x.name}</dt><dd class="bar" style="--w:${(x.stock / top).toFixed(3)}" aria-hidden="true"></dd><dd>${x.stock}</dd></div>`).join('')}</dl>${l.onOrder ? `<p>${l.onOrder} on order, due ${dayText(l.due)}</p>` : ''}</section>
+    <section><h3>Figures</h3><dl class="facts">${fact('SKU', l.sku)}${fact('Cost', money(l.cost))}${fact('Margin', `${num(l.margin, 1)}%`)}${l.rating ? fact('Returns', `${num(l.returns, 1)}%`) + fact('Rating', `${num(l.rating, 1)} (${l.reviews})`) : ''}</dl></section>
+    <section><h3>Sold per week</h3>${l.weeks ? weeks(l) : '<p>Not on sale yet. Make the product active to start selling.</p>'}</section></div>`;
+}
+function draw() {
+  const shown = list.filter((l) => (!view.state || l.state === view.state) && ui.matches(words(l), view.q));
+  const pages = Math.max(1, Math.ceil(shown.length / PER_PAGE)); view.page = Math.min(view.page, pages - 1);
+  const from = view.page * PER_PAGE; part = shown.slice(from, from + PER_PAGE);
+  $('rows').innerHTML = part.map((l) => {
+    const is = open.has(l.n);
+    return `<tr class="row${is ? ' is-open' : ''}" data-n="${l.n}"><td class="is-tog"><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" aria-expanded="${is}" aria-controls="in-${l.n}" aria-label="${esc(l.name)}, details">${ui.icon('chevron-right', 'sm')}</button></td>
+    <td data-m="title" class="ui-truncate">${ui.mark(l.name, view.q)}</td><td class="ui-truncate" data-m="meta">${ui.mark(l.category, view.q)}</td><td data-m="status">${stateMark(l)}</td><td class="ui-truncate">${ui.mark(l.supplier, view.q)}</td><td class="is-num" data-m="meta-end">${num(l.stock)}<span class="phone"> in stock</span></td><td class="is-num" data-m="end">${money(l.price)}</td></tr>
+    <tr class="in" id="in-${l.n}"${is ? '' : ' hidden'}><td colspan="7">${is ? detail(l) : ''}</td></tr>`;
+  }).join('') || '<tr><td colspan="7" data-m="title" class="ui-muted" style="height:120px;text-align:center">No product matches.</td></tr>';
+  $('range').textContent = shown.length > PER_PAGE ? `${from + 1} to ${from + part.length} of ${products(shown.length)}` : products(shown.length);
+  $('prev').disabled = view.page === 0; $('next').disabled = view.page >= pages - 1; label();
+}
+const openHere = () => part.filter((l) => open.has(l.n)).length;
+const label = () => { $('every').textContent = openHere() ? 'Collapse all' : 'Expand all'; $('every').disabled = !part.length; };
+function set(l, is) {
+  is ? open.add(l.n) : open.delete(l.n);
+  const tr = $('rows').querySelector(`[data-n="${l.n}"]`), under = $(`in-${l.n}`); if (!tr) return;
+  tr.classList.toggle('is-open', is); tr.querySelector('.ui-btn').setAttribute('aria-expanded', is); under.hidden = !is;
+  if (is) { if (!got.has(l.n)) fetchIt(l); under.firstElementChild.innerHTML = detail(l); }
+  label();
+}
+/* Details come when a row is first opened, and are kept after that */
+function fetchIt(l, ms = 450) {
+  got.set(l.n, 'wait');
+  setTimeout(() => { got.set(l.n, 'ok'); const under = $(`in-${l.n}`); if (under && open.has(l.n)) { under.firstElementChild.innerHTML = detail(l); ui.say(`${l.name} open`); } }, ms);
+}
+const all = (is) => { part.forEach((l) => open.has(l.n) !== is && set(l, is)); ui.say(is ? `${part.length} rows expanded` : 'All rows collapsed'); };
+$('rows').addEventListener('click', (e) => {
+  const inside = e.target.closest('.in');
+  if (inside) { if (e.target.closest('[data-again]')) { const l = list.find((x) => `in-${x.n}` === inside.id); got.delete(l.n); fetchIt(l, 700); inside.firstElementChild.innerHTML = detail(l); $('rows').querySelector(`[data-n="${l.n}"] .ui-btn`).focus({ preventScroll: true }); } return; }
+  const tr = e.target.closest('.row'); if (!tr || String(getSelection())) return;
+  const l = list.find((x) => x.n === +tr.dataset.n), is = !open.has(l.n);
+  if (e.altKey) all(is); else set(l, is);
+});
+$('table').addEventListener('keydown', (e) => {
+  const btn = e.target.closest('.is-tog .ui-btn'), inside = e.target.closest('.in');
+  if (e.key === 'Escape' && inside) { const n = +inside.id.slice(3); set(list.find((l) => l.n === n), false); return $('rows').querySelector(`[data-n="${n}"] .ui-btn`).focus(); }
+  if (!btn) return;
+  const rows = [...$('rows').querySelectorAll('.row')], at = rows.indexOf(btn.closest('.row')), l = part[at];
+  const to = { ArrowDown: rows[at + 1], ArrowUp: rows[at - 1], Home: rows[0], End: rows.at(-1) }[e.key];
+  if (to) { e.preventDefault(); to.querySelector('.ui-btn').focus(); }
+  else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); set(l, e.key === 'ArrowRight'); }
+  else if (e.key === '*') { e.preventDefault(); all(!openHere()); }
+});
+$('every').addEventListener('click', () => all(!openHere()));
+const filter = () => { view.q = $('q').value.trim(); view.state = $('state').value; view.page = 0; draw(); };
+$('q').addEventListener('input', filter); $('state').addEventListener('change', filter);
+const turn = (by) => { view.page += by; draw(); scrollTo(0, 0); }; $('prev').onclick = () => turn(-1); $('next').onclick = () => turn(1);
+draw();
+</script>
+</body>
+</html>

@@ -522,7 +522,7 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - notification-preferences (not in the index yet)
-- toasts (not in the index yet)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
 - banners (not in the index yet)
 - Navbars (`navbars`): See where you are and get to the main pages, search and your account. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md)
 - triage-queues (not in the index yet)

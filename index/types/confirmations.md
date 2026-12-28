@@ -197,7 +197,7 @@ The window is a sheet from the bottom with a handle, at most the height of the s
 
 **The same job elsewhere**
 
-- phone: A sheet from the bottom with the same losses and two wide buttons; use the system alert only when two lines are enough. See menus/sheet-from-below (not in the index yet)
+- phone: A sheet from the bottom with the same losses and two wide buttons; use the system alert only when two lines are enough. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/sheet-from-below.jpg)
 - tv: A full panel with the losses in large type and the remote resting on Keep; Back means keep.
 - watch: One screen: "Delete show? 41 recordings go too." with Delete below Keep. Send anything longer to the phone.
 - voice: Reads the two largest losses and asks for the act by name: "Say delete the show, or keep it.".
@@ -590,15 +590,15 @@ Not separate options. Vary these yourself.
 - Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
 - file-managers (not in the index yet)
 - team-members (not in the index yet)
-- data-tables (not in the index yet)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
 - profile-security (not in the index yet)
 
 ## Goes with
 
-- toasts (not in the index yet)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
 - Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md)
 - Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md)
-- menus (not in the index yet)
+- Menus (`menus`): Let people see what they can do with something, and do it. [Page](https://mj1618.github.io/handfeel/index/types/menus.md)
 - approvals (not in the index yet)
 - change-history (not in the index yet)
 

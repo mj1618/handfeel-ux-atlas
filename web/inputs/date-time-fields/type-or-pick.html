@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
     /* The day is only taken when it is certain. The box then shows it in full, weekday first. */
     function take(d, focus) { date = d; input.value = long(d); line(cap(away(d))); cal.set(d); say(`${long(d)}, ${away(d)}`); if (focus) input.focus(); }
     function ask([a, b]) {
-      input.removeAttribute('aria-invalid'); asking = true;
+      input.removeAttribute('aria-invalid'); asking = true; if (isOpen()) shut(); // the choice stands where the calendar was
       back.innerHTML = `<div class="which" role="group" aria-label="Which day do you mean?"><p class="back"><b>Which day do you mean?</b></p><div>${[a, b].map((d) => `<button type="button" class="ui-btn" data-take="${iso(d)}">${short(d)} <span>${away(d)}</span></button>`).join('')}</div></div>`;
     }
     /* While typing: say what it would become, and never complain about a word that is half written. */
@@ -189,13 +189,14 @@ document.addEventListener('DOMContentLoaded', () => {
     /* Tab goes round inside the calendar and back out to the box */
     pop.addEventListener('keydown', (e) => { if (e.key !== 'Tab') return; const all = $$('button:not([tabindex="-1"])', pop), i = all.indexOf(document.activeElement); if ((e.shiftKey && i === 0) || (!e.shiftKey && i === all.length - 1)) { e.preventDefault(); (e.shiftKey ? input : all[0]).focus(); } });
 
-    input.addEventListener('input', live);
+    input.addEventListener('input', () => { live(); if (isOpen()) note.textContent = $('p', back)?.textContent || hint; }); // the calendar covers the line, so it says it too
     input.addEventListener('focus', () => { if (date) input.select(); });
     input.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown') { e.preventDefault(); if (!isOpen()) btn.click(); else cal.focus(); }
       if (e.key === 'Enter') { e.preventDefault(); if (settle()) { shut(); input.select(); } else if (asking) $('.which button', root).focus(); }
     });
     input.addEventListener('blur', (e) => { const t = e.relatedTarget; if (!t || !ours(t) || t === x) settle(); });
+    back.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) e.preventDefault(); }); // leaving the box must not redraw the choice under the press
     back.addEventListener('click', (e) => { const b = e.target.closest('[data-take]'); if (b) take(from(b.dataset.take), true); });
     x?.addEventListener('click', () => { input.value = ''; date = null; cal.unset(); line(hint); say('Date cleared'); input.focus(); });
     line(hint);

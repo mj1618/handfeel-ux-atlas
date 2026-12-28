@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nested submenus: menus</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* A row that is off can still be reached, and says why underneath */
+  .ui-menu__item[aria-disabled="true"], .ui-menu__item[aria-disabled="true"] > .ui-icon { color: var(--text-muted); cursor: not-allowed; }
+  .ui-menu .ui-menu__item[aria-disabled="true"]:is(:hover, :focus) { background: var(--wash-1); }
+  /* The pointer moves the focus, so only the row with the focus is lit. A finger lights nothing until it presses. */
+  .ui-menu .ui-menu__item:hover:not(:focus, [aria-expanded="true"]) { background: none; }
+  @media (pointer: coarse) { .ui-menu .ui-menu__item:focus:not(:focus-visible, :active) { background: none; } }
+  body { background: var(--surface); }
+  main { display: flex; align-items: center; gap: 12px; width: min(452px, 100%); margin: 0 auto; padding: 40px 0; min-height: 420px; align-items: flex-start; }
+  .now { display: flex; align-items: center; gap: 8px; min-height: var(--h-md); color: var(--text-muted); }
+
+  @media (min-width: 640.02px) { #object { width: 224px; } #object .sub { width: 216px; } }
+  .sub small { font-size: var(--fs-13); color: var(--text-muted); }
+  /* While the pointer is on its way, the rows it crosses stay quiet */
+  .is-heading .ui-menu__item:not([aria-expanded="true"]):is(:hover, :focus) { background: none; }
+  .aim { position: fixed; inset: 0; width: 100vw; height: 100vh; margin: 0; pointer-events: none; overflow: visible; }
+  .aim polygon { fill: color-mix(in srgb, var(--accent) 16%, transparent); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 3; stroke-linejoin: round; } .aim circle { fill: var(--accent); }
+  .back { border-bottom: 1px solid var(--line) !important; border-radius: 0 !important; margin-bottom: 4px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) {
+    main { padding: 24px 16px; }
+    #object .sub { animation-name: slide !important; animation-duration: var(--dur-2) !important; } #object .sub::backdrop { background: none; }
+    @keyframes slide { from { translate: 40px 0; opacity: 0; } }
+  }
+</style>
+</head>
+<body>
+<main>
+  <button type="button" class="ui-btn" id="start" data-ui-menu="object">Actions<i data-ui-icon="chevron-down sm"></i></button><span class="now" id="now"></span>
+</main>
+<div class="ui-menu ui-menu--sheet" id="object" popover aria-label="Actions for INV-2046">
+  <button type="button" class="ui-menu__item" data-act="edit"><i data-ui-icon="edit"></i><span>Edit…</span></button>
+  <button type="button" class="ui-menu__item" data-act="copy"><i data-ui-icon="copy"></i><span>Duplicate</span></button>
+  <div class="ui-menu__sep" role="separator"></div>
+  <button type="button" class="ui-menu__item" data-ui-menu="s-move"><i data-ui-icon="folder"></i><span>Move to</span></button>
+  <button type="button" class="ui-menu__item" data-ui-menu="s-mark"><i data-ui-icon="tag"></i><span>Mark as</span></button>
+  <button type="button" class="ui-menu__item" data-ui-menu="s-export"><i data-ui-icon="download"></i><span>Export as</span></button>
+  <div class="ui-menu__sep" role="separator"></div>
+  <button type="button" class="ui-menu__item ui-menu__item--danger" data-act="void"><i data-ui-icon="x-circle"></i><span>Void…</span></button>
+</div>
+<div class="ui-menu ui-menu--sheet sub" id="s-move" popover aria-label="Move to"></div>
+<div class="ui-menu ui-menu--sheet sub" id="s-mark" popover aria-label="Mark as"></div>
+<div class="ui-menu ui-menu--sheet sub" id="s-export" popover aria-label="Export as"></div>
+<script>
+(() => {
+  /* ---- The same invoices in every option ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const TODAY = '2026-12-28', STATUS = { draft: 'Draft', sent: 'Sent', overdue: 'Overdue', paid: 'Paid', void: 'Void' };
+  let INVOICES = [
+    { no: 'INV-2046', who: 'Harbour Bakery', total: 1240, due: '2026-12-14', status: 'overdue' },
+    { no: 'INV-2047', who: 'Bellbird Primary School', total: 3885.5, due: '2027-01-08', status: 'sent' },
+    { no: 'INV-2048', who: 'Juniper Hotels, Western Region Head Office', total: 12460, due: '2027-01-15', status: 'draft' },
+    { no: 'INV-2049', who: 'Cooper & Lane Architects', total: 640, due: '2026-12-21', status: 'paid' },
+    { no: 'INV-2050', who: 'Meridian Health Clinic', total: 2118.75, due: '2026-12-19', status: 'overdue' },
+    { no: 'INV-2051', who: 'Tilley Plumbing', total: 385, due: '2027-01-22', status: 'sent' },
+  ];
+  const get = (no) => INVOICES.find((i) => i.no === no);
+  const day = (iso) => new Date(`${iso}T12:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
+  const badge = (i) => `<span class="ui-badge${i.status === 'overdue' ? ' ui-badge--bad' : ''}">${STATUS[i.status]}</span>`;
+
+  /* ---- What the rows do. Every change can be taken back. ---- */
+  const askBox = document.body.appendChild(Object.assign(document.createElement('dialog'), { className: 'ui-dialog ui-dialog--sm ui-dialog--sheet' }));
+  /** Asks something first. Gives the answers, or null when the person thought better of it. */
+  function ask({ title, body, ok, keep = 'Cancel', danger }) {
+    askBox.innerHTML = `<form method="dialog"><button type="button" class="ui-sheet__grip"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">${ui.escape(title)}</h2></div><div class="ui-dialog__body">${body}</div>
+      <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close${danger ? ' autofocus' : ''}>${keep}</button><button class="ui-btn ui-btn--${danger ? 'danger' : 'primary'}" value="ok">${ok}</button></div></form>`;
+    return new Promise((answer) => {
+      askBox.addEventListener('close', () => answer(askBox.returnValue === 'ok' ? Object.fromEntries(new FormData($('form', askBox))) : null), { once: true });
+      ui.open(askBox);
+    });
+  }
+  function change(list, how, text) {
+    const before = INVOICES.map((i) => ({ ...i })); how(list); render();
+    $$('.ui-toast').forEach((t) => t.remove()); // an older Undo would take this change back as well
+    ui.toast(text, { action: 'Undo', onAction: () => { INVOICES = before; render(); ui.say('Undone'); home(list); } });
+  }
+  const set = (what) => (list) => list.forEach((i) => Object.assign(i, what));
+  /** kind: remind, send, paid, pdf, copy, edit, remove, void. list: the invoices it is for. */
+  async function act(kind, list) {
+    const one = list[0], many = list.length > 1, name = many ? `${list.length} invoices` : one.no;
+    if (kind === 'remind') ui.toast(many ? `${list.length} reminders emailed` : `Reminder emailed to ${one.who}`);
+    if (kind === 'pdf') ui.toast(many ? `${list.length} PDFs are downloading` : `${one.no}.pdf is downloading`);
+    if (kind === 'send') change(list, set({ status: 'sent' }), many ? `${name} sent` : `${name} sent to ${one.who}`);
+    if (kind === 'paid') change(list, set({ status: 'paid' }), `${name} marked as paid`);
+    if (kind === 'copy') change(list, () => { let n = Math.max(...INVOICES.map((i) => +i.no.slice(4))); list.forEach((i) => INVOICES.push({ ...i, no: `INV-${++n}`, status: 'draft', due: '2027-01-27' })); }, many ? `${name} copied as drafts` : `Copied to a new draft, INV-${Math.max(...INVOICES.map((i) => +i.no.slice(4))) + 1}`);
+    if (kind === 'remove') change(list, () => { INVOICES = INVOICES.filter((i) => !list.includes(i)); }, many ? `${name} deleted` : `Draft ${name} deleted`);
+    if (kind === 'edit') {
+      const a = await ask({ title: `Edit ${name}`, ok: 'Save', body: `<div class="ui-field"><label class="ui-label" for="f-due">Due date</label><span class="ui-select"><select id="f-due" name="due">${[one.due, '2027-01-04', '2027-01-11', '2027-01-27', '2027-02-26'].map((d) => `<option value="${d}">${day(d)}</option>`).join('')}</select></span></div>` });
+      if (a && a.due !== one.due) change(list, set({ due: a.due, status: one.status === 'overdue' ? 'sent' : one.status }), `${name} is now due ${day(a.due)}`);
+    }
+    if (kind === 'void') {
+      const a = await ask({ title: `Void ${name}?`, ok: many ? `Void ${list.length}` : 'Void invoice', keep: many ? 'Keep them' : 'Keep it', danger: true, body: `<p>${many ? 'These customers no longer owe' : `${ui.escape(one.who)} no longer owes`} ${ui.money(list.reduce((n, i) => n + i.total, 0))}. The ${many ? 'numbers stay' : 'number stays'} in your records.</p>` });
+      if (a) change(list, set({ status: 'void' }), `${name} voided`);
+    }
+    home(list);
+  }
+  /** The rows of the menu for one invoice, always in the same order: [kind, icon, text, why it is off]. */
+  const rowsFor = (i) => [
+    ['edit', 'edit', 'Edit…', i.status === 'paid' ? 'Paid invoices are locked' : i.status === 'void' && 'It is void'], ['copy', 'copy', 'Duplicate'], ['pdf', 'download', 'Download PDF'], 0,
+    i.status === 'draft' ? ['remove', 'trash', 'Delete draft'] : ['void', 'x-circle', 'Void…', i.status === 'paid' ? 'Refund the payment first' : i.status === 'void' && 'It is void already'],
+  ];
+  const drawRow = (r) => (r ? `<button type="button" class="ui-menu__item${/remove|void/.test(r[0]) && !r[3] ? ' ui-menu__item--danger' : ''}" role="menuitem" data-do="${r[0]}"${r[3] ? ' aria-disabled="true"' : ''}>${ui.icon(r[1])}${r[3] ? `<span class="ui-two ui-two--wrap"><span>${r[2]}</span><small>${r[3]}</small></span>` : `<span>${r[2]}</span>`}</button>` : '<div class="ui-menu__sep" role="separator"></div>');
+  /** After a redraw the pressed button may be a new one: put the focus on it. */
+  const home = (list) => setTimeout(() => { if (document.activeElement === document.body || !document.activeElement) starter(list)?.focus({ preventScroll: true, focusVisible: false }); });
+  /* One highlight, not two: the row under the pointer is also the row the keys go on from. */
+  document.addEventListener('pointermove', (e) => { const i = e.pointerType === 'mouse' && e.target.closest?.('.ui-menu[popover] .ui-menu__item'); if (i && i !== document.activeElement) i.focus({ preventScroll: true, focusVisible: false }); });
+  let project = null; const inv = () => get('INV-2046'), starter = () => $('#start'), menu = $('#object'), subs = $$('.sub'), small = matchMedia('(max-width: 640px)');
+  const back = (t) => `<button type="button" class="ui-menu__item back" data-back${small.matches ? '' : ' hidden'} aria-label="${t}, back to all actions">${ui.icon('chevron-left')}<span>${t}</span></button>`;
+  const item = (attrs, text, end = '') => `<button type="button" class="ui-menu__item" ${attrs}>${text}${end}</button>`;
+  function render() {
+    const o = inv();
+    $('#now').innerHTML = `INV-2046 ${badge(o)}`;
+    $('#s-move').innerHTML = back('Move to') + ['Website redesign', 'Spring campaign', 'Office move', 'Annual report'].map((s) => `<button type="button" class="ui-menu__item" role="menuitemradio" aria-checked="${project === s}" data-project="${s}">${ui.icon('check')}<span>${s}</span></button>`).join('');
+    $('#s-mark').innerHTML = back('Mark as') + ['draft', 'sent', 'overdue', 'paid'].map((s) => `<button type="button" class="ui-menu__item" role="menuitemradio" aria-checked="${o.status === s}" data-status="${s}">${ui.icon('check')}<span>${STATUS[s]}</span></button>`).join('');
+    $('#s-export').innerHTML = back('Export as') + ['PDF', 'Excel', 'CSV'].map((f) => item(`data-file="${f}"`, `<span>${f}</span>`)).join('');
+  }
+  document.addEventListener('click', (e) => {
+    const it = e.target.closest('#object .ui-menu__item'); if (!it || it.dataset.uiMenu) return;
+    const d = it.dataset;
+    if (d.act) act(d.act, [inv()]);
+    else if (d.project) { project = d.project; render(); ui.toast(`Moved to ${project}`); }
+    else if (d.status) d.status !== inv().status && change([inv()], set({ status: d.status }), `Marked as ${STATUS[d.status].toLowerCase()}`);
+    else if (d.file) ui.toast(`${d.file} is downloading`);
+  });
+
+  /* ---- The pointer: which submenu is open, and whether the pointer is on its way into it ----
+     Leaving a row draws a triangle from that point to the near side of the submenu. Inside it, the rows the pointer
+     crosses do nothing. Out of it, or at rest for 250 ms, the row under the pointer counts again. */
+  const isOpen = (el) => el?.matches(':popover-open'), openSub = () => subs.find(isOpen);
+  const trigger = (sub) => $(`[data-ui-menu="${sub.id}"]`);
+  let apex = null, timer, rest;
+  function triangle(sub) {
+    const s = sub.getBoundingClientRect(), left = s.left + s.width / 2 < apex.x, x = left ? s.right : s.left;
+    return [[apex.x + (left ? 6 : -6), apex.y], [x, s.top - 6], [x, s.bottom + 6]];
+  }
+  function inside(p, [a, b, c]) {
+    const side = (m, n) => (p.x - n[0]) * (m[1] - n[1]) - (m[0] - n[0]) * (p.y - n[1]), s = [side(a, b), side(b, c), side(c, a)];
+    return s.every((v) => v >= 0) || s.every((v) => v <= 0);
+  }
+  function settle(it) { // the row under the pointer takes over
+    menu.classList.remove('is-heading'); if (!it?.isConnected || !isOpen(menu)) return;
+    const sub = it.dataset.uiMenu && $(`#${it.dataset.uiMenu}`), other = openSub();
+    if (other && other !== sub) ui.hide(other);
+    it.focus({ preventScroll: true, focusVisible: false });
+    if (sub && !isOpen(sub)) ui.show(sub, it, { side: true });
+  }
+  menu.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || small.matches) return;
+    e.stopPropagation(); clearTimeout(rest);
+    const it = e.target.closest('.ui-menu__item'), sub = openSub(), p = { x: e.clientX, y: e.clientY };
+    if (sub?.contains(e.target)) { clearTimeout(timer); menu.classList.remove('is-heading'); apex = null; if (it && it !== document.activeElement) it.focus({ preventScroll: true, focusVisible: false }); return draw(); }
+    if (sub && it === trigger(sub)) { apex = p; clearTimeout(timer); menu.classList.remove('is-heading'); if (it !== document.activeElement) it.focus({ preventScroll: true, focusVisible: false }); return draw(); }
+    if (sub && apex && inside(p, triangle(sub))) { clearTimeout(timer); timer = null; menu.classList.add('is-heading'); rest = setTimeout(settle, 250, it); return draw(p); }
+    if (it && (it !== document.activeElement || (it.dataset.uiMenu && !isOpen($(`#${it.dataset.uiMenu}`))))) { menu.classList.remove('is-heading'); if (it !== wait) { clearTimeout(timer); wait = it; timer = setTimeout(() => { wait = null; settle(it); }, sub || it.dataset.uiMenu ? 80 : 0); } }
+    draw();
+  });
+  let wait = null;
+  menu.addEventListener('pointerleave', () => { clearTimeout(timer); clearTimeout(rest); wait = null; menu.classList.remove('is-heading'); });
+  menu.addEventListener('pointerover', (e) => e.stopPropagation()); // the kit's own timing would get in the way
+  // The kit looks for a ticked row first and can find one inside a closed submenu: start on the first row instead.
+  menu.addEventListener('toggle', (e) => { if (e.target === menu && e.newState === 'open' && !menu.contains(document.activeElement)) $('.ui-menu__item', menu).focus({ focusVisible: false }); });
+  // Pressing a row that has a submenu opens it, also when pointing had already done so: a press never closes it.
+  menu.addEventListener('click', (e) => {
+    const it = e.target.closest('.ui-menu__item'), sub = it?.dataset.uiMenu && $(`#${it.dataset.uiMenu}`);
+    if (it?.hasAttribute('data-back')) { e.stopPropagation(); const s = it.closest('.sub'), t = trigger(s); ui.hide(s); t.focus({ focusVisible: false }); }
+    else if (sub) { e.stopPropagation(); clearTimeout(timer); subs.forEach((s) => s !== sub && ui.hide(s)); ui.show(sub, it, { side: true }); (e.detail && !small.matches ? it : $('.ui-menu__item:not([hidden])', sub)).focus({ focusVisible: !e.detail }); }
+  });
+  // On a phone the submenu covers the menu it came from, and its first row leads back.
+  subs.forEach((s) => s.addEventListener('toggle', (e) => { if (e.newState === 'open') s.style.minHeight = small.matches ? `${menu.offsetHeight}px` : ''; }));
+  small.addEventListener('change', () => { ui.hide(menu); render(); });
+
+  /* ?state=diagonal draws the triangle, so it can be seen at work */
+  let aim = null;
+  function draw(p) {
+    if (!aim) return; const sub = openSub(); aim.innerHTML = sub && apex ? `<polygon points="${triangle(sub).map((q) => q.join()).join(' ')}"/>${p ? `<circle cx="${p.x}" cy="${p.y}" r="4"/>` : ''}` : '';
+  }
+  render();
+  document.addEventListener('ui:state', () => setTimeout(() => {
+    if (ui.state === 'default' && !hf.preview || ui.state === 'closed') return;
+    starter().click(); if (ui.state === 'open') return;
+    const t = $('[data-ui-menu="s-mark"]'); if (small.matches) return t.click(); ui.show($('#s-mark'), t, { side: true }); t.focus({ focusVisible: false });
+    if (ui.state !== 'diagonal') return;
+    aim = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); aim.setAttribute('class', 'aim'); aim.setAttribute('aria-hidden', 'true'); menu.append(aim);
+    const r = t.getBoundingClientRect(); apex = { x: r.left + 96, y: r.top + 20 }; menu.classList.add('is-heading'); draw({ x: r.left + 160, y: r.top + 52 });
+  }));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infinite scroll with position</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1020px; margin-inline: auto; padding: var(--sp-8) var(--sp-6); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 44px; margin-bottom: var(--sp-2); }
+  .top p { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .top .ui-select { width: auto; }
+  .is-back { background: var(--wash-accent) !important; }
+  .ui-table [data-order] { padding-block: 6px; }
+  [data-order] { color: var(--text); text-decoration: none; } tr:hover [data-order] { text-decoration: underline; }
+  /* One order */
+  .order h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; } .order h2:focus { outline: none; }
+  .order__head { display: flex; align-items: center; gap: var(--sp-3); } .order__when { margin: 2px 0 var(--sp-5); color: var(--text-muted); }
+  .order .ui-table { margin-top: var(--sp-5); }
+  @media (max-width: 640px) { .stage { padding: var(--sp-4); } }
+  .box { position: relative; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+  /* Always says where you are. It is also the way to somewhere else */
+  .here { display: flex; align-items: center; gap: var(--sp-3); height: 52px; padding: 0 var(--sp-3) 0 6px; border-bottom: 1px solid var(--line-press); font-variant-numeric: tabular-nums; }
+  .here #place { padding-inline: 10px 8px; font-size: var(--fs-16); font-weight: var(--fw-strong); } .here__n { white-space: nowrap; color: var(--text-muted); } .here__end { display: flex; gap: var(--sp-2); margin-left: auto; }
+  .view { height: 480px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding-right: 84px; outline-offset: -2px; } .view::-webkit-scrollbar { display: none; }
+  .month h3 { display: flex; align-items: center; gap: var(--sp-2); height: 40px; margin: 0; padding: 0 16px; background: var(--bg); font-size: var(--fs-13); font-weight: var(--fw-strong); } .month h3 small { font-size: inherit; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .month ul { position: relative; margin: 0; padding: 0; list-style: none; } .month li { position: absolute; left: 0; right: 0; height: 48px; box-sizing: border-box; border-bottom: 1px solid var(--line); }
+  .month a { display: grid; grid-template-columns: 76px minmax(0, 1fr) 160px 110px; align-items: center; gap: var(--sp-3); height: 100%; padding: 0 16px; font-variant-numeric: tabular-nums; } .month a:hover { background: var(--wash-1); } .month a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .month a > :last-child { text-align: right; } .month .is-grey { display: flex; align-items: center; height: 100%; padding: 0 16px; }
+  .end { display: grid; justify-items: center; gap: var(--sp-3); padding: var(--sp-8) var(--sp-4); } .end p { margin: 0; }
+  /* The rail: the whole list, end to end, in the height of the box */
+  .rail { position: absolute; top: 53px; right: 0; bottom: 0; width: 84px; border-left: 1px solid var(--line); background: var(--surface); touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none; }
+  .rail__mark { position: absolute; right: 22px; translate: 0 -50%; font-size: var(--fs-13); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .rail__tick { position: absolute; right: 8px; width: 6px; border-top: 1px solid var(--line-field); } .rail__tick.is-year { width: 10px; border-color: var(--text-muted); }
+  .rail__at { position: absolute; right: 4px; translate: 0 -50%; padding: 5px 9px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 16px; font-weight: var(--fw-medium); white-space: nowrap; font-variant-numeric: tabular-nums; cursor: grab; } .rail__at:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .rail.is-held .rail__at { cursor: grabbing; }
+  .trouble { position: absolute; left: 16px; right: 100px; bottom: 16px; z-index: 2; } .trouble .ui-alert { max-width: 480px; margin-inline: auto; background: var(--surface-float); box-shadow: var(--shadow); align-items: center; }
+  .years { display: grid; gap: 2px; margin: 0 -6px; } .years .ui-btn { justify-content: space-between; padding-inline: 8px; font-weight: var(--fw-regular); } .years small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .one-page .rail { display: none; } .one-page .view { padding-right: 0; height: auto; max-height: 480px; }
+  @media (max-width: 640px) {
+    .here:has(#undo:not([hidden])) .here__n { display: none; }
+    .view { height: 560px; padding-right: 68px; } .rail { width: 68px; } .rail__mark { right: 16px; font-size: var(--fs-12); } .rail__tick { right: 4px; width: 5px; } .rail__tick.is-year { width: 8px; }
+    .rail__at { padding: 14px 7px; font-size: var(--fs-12); } .rail.is-held .rail__at { right: 76px; padding: 12px 14px; font-size: var(--fs-16); }
+    .month li { height: 60px; } .month a { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-content: center; gap: 0 var(--sp-2); padding: 0 12px; } .month a > :nth-child(1) { display: none; } .month a > :nth-child(2) { grid-area: 1 / 1; } .month a > :nth-child(3) { grid-area: 2 / 1; font-size: var(--fs-13); color: var(--text-muted); } .month a > :nth-child(4) { grid-area: 1 / 2; }
+    .month h3 { padding: 0 12px; } .trouble { left: 8px; right: 76px; }
+  }
+</style>
+</head>
+<body>
+<main class="stage" id="list">
+  <div class="top"><p id="total"></p><span class="ui-select"><select id="pay" aria-label="Payment"></select></span></div>
+  <div class="box" id="box">
+    <div class="here"><button class="ui-btn ui-btn--ghost" id="place" data-ui-popover="go" aria-label="Go to a month"><span id="when"></span><i data-ui-icon="chevron-down sm"></i></button><span class="here__n" id="nth"></span>
+      <div class="here__end"><button class="ui-btn ui-btn--sm" id="undo" hidden></button></div></div>
+    <div class="view" id="view" role="region" aria-label="Orders by month" tabindex="-1"><div id="wall"></div><div class="end" id="end"></div></div>
+    <div class="rail" id="rail"><div class="rail__at" id="knob" role="slider" tabindex="0" aria-label="Place in time" aria-orientation="vertical" aria-valuemin="1"></div></div>
+    <div class="trouble" id="trouble" hidden></div>
+  </div>
+</main>
+<main class="stage" id="one" hidden>
+  <button class="ui-btn ui-btn--ghost" id="back" style="margin:0 0 var(--sp-3) -10px"><i data-ui-icon="chevron-left sm"></i>Back to orders</button>
+  <div id="one-body"></div>
+</main>
+<form class="ui-popover" id="go" popover aria-label="Go to a month" novalidate style="width:280px">
+  <div class="ui-stack">
+    <div class="ui-field"><label class="ui-label" for="to">Month and year</label><div class="ui-row"><input class="ui-input" id="to" autocomplete="off" aria-describedby="to-e"><button class="ui-btn ui-btn--primary">Go</button></div><p class="ui-error" id="to-e" hidden></p></div>
+    <div class="years" id="years" role="group" aria-label="Years"></div>
+  </div>
+</form>
+<script>
+(() => {
+  /* ---------- 1,248 invented orders, newest first, from a fixed seed: every option of this type shows the same ones ---------- */
+  const $ = (s) => document.querySelector(s);
+  const TOTAL = 1248, LATER = 3; /* LATER: orders that come in while you look */
+  const num = (n) => n.toLocaleString('en-AU');
+  const random = (seed) => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const PEOPLE = ['Priya Raghunathan', 'Tom Whitlock', 'Bellbird Primary School', 'Margaux Oyelaran', 'Daniel Okafor', 'Ailsa McKinnon', 'Hannah Lindqvist', 'Marcus Bell', 'Northside Physiotherapy', 'Sofia Marchetti', 'James Tran', 'Whitfield, Abernathy and Partners Architects', 'Leila Haddad', 'Chris Nowak', 'Emma Doyle', 'Rafael Moreno', 'Grace Kim', 'Oliver Stone', 'Wattle Street Dental', 'Nina Petrov', 'Ben Carter', 'Aisha Rahman', 'Luca Romano', 'Zoe Harris'];
+  const GOODS = [['Desk lamp, black', 79], ['Office chair, grey', 289], ['Notebook, pack of 5', 24.5], ['Standing desk, 140 cm', 549], ['Monitor arm', 129], ['Filing cabinet, 3 drawers', 219], ['Whiteboard, 90 × 60 cm', 94.9], ['Cable tray', 18.75]];
+  const ORDERS = (() => {
+    const r = random(77), list = []; let at = new Date(+ui.date.today()); at.setHours(14, 14);
+    for (let i = 0; i < TOTAL + LATER; i++) {
+      const g0 = Math.floor(r() * GOODS.length), lines = Array.from({ length: 1 + Math.floor(r() * 3) }, (_, n) => { const g = GOODS[(g0 + n * 3) % GOODS.length]; return { name: g[0], price: g[1], count: 1 + Math.floor(r() * r() * 4) }; });
+      const k = i - LATER; /* 48 unpaid and 4 refunded, spread out */
+      const pay = k >= 0 && k % 26 === 9 ? 'Unpaid' : k === 41 || k === 300 || k === 742 || k === 1100 ? 'Refunded' : 'Paid';
+      list.push({ no: 10000 + TOTAL + LATER - i, who: PEOPLE[Math.floor(r() * PEOPLE.length)], lines, total: lines.reduce((s, l) => s + l.price * l.count, 0), pay });
+      if (k < 0) list[i].at = new Date(+at + (LATER - i) * 6 * 60000); else { list[i].at = new Date(+at); at = new Date(+at - (12 - Math.log(1 - r()) * (240 + k * 1.7)) * 60000); }
+    }
+    return list;
+  })();
+  const byNo = (no) => ORDERS.find((o) => o.no === Number(no));
+  const thisYear = ui.date.today().getFullYear();
+  const clock = (d) => `${((d.getHours() + 11) % 12) + 1}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'am' : 'pm'}`;
+  const day = (d) => ui.date.text(d, d.getFullYear() !== thisYear);
+  const stamp = (d) => `${day(d)}, ${clock(d)}`;
+  const status = (o) => (o.pay === 'Unpaid' ? '<span class="ui-badge ui-badge--warn">Unpaid</span>' : `<span class="ui-badge${o.pay === 'Refunded' ? '' : ' ui-badge--plain'}">${o.pay}</span>`);
+  const live = (pay, from = LATER) => ORDERS.slice(from).filter((o) => !pay || o.pay === pay);
+  const PAYS = '<option value="">All orders</option><option>Unpaid</option><option>Refunded</option>';
+
+  /* ---------- The address: place, filter and open order are always in it ---------- */
+  const address = {
+    get: (key) => new URLSearchParams(location.search).get(key),
+    href: (change) => { const q = new URLSearchParams(location.search); q.delete('state'); Object.entries(change).forEach(([k, v]) => (v ? q.set(k, v) : q.delete(k))); return `?${q}`; },
+    /* The entry that is left remembers the scroll place and the order, the new one starts clean */
+    push: (change, keep) => { history.replaceState({ ...history.state, ...keep }, ''); history.pushState({ inside: true }, '', address.href(change)); },
+    replace: (change) => history.replaceState(history.state, '', address.href(change))
+  };
+  history.scrollRestoration = 'manual';
+  const plainClick = (e) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button);
+  const orderHtml = (o) => `<article class="order"><div class="order__head"><h2 tabindex="-1">Order #${o.no}</h2>${status(o)}</div><p class="order__when">${stamp(o.at)}, ${ui.escape(o.who)}</p>
+    <table class="ui-table"><thead><tr><th>Item</th><th class="is-num">Quantity</th><th class="is-num">Amount</th></tr></thead><tbody>${o.lines.map((l) => `<tr><td>${l.name}</td><td class="is-num">${l.count}</td><td class="is-num">${ui.money(l.price * l.count)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="2">Total</td><td class="is-num">${ui.money(o.total)}</td></tr></tfoot></table></article>`;
+  /* Opening an order and coming back to the same place */
+  function showOrder(o) { $('#list').hidden = true; $('#one').hidden = false; $('#one-body').innerHTML = orderHtml(o); document.title = `Order #${o.no}`; scrollTo(0, 0); $('#one-body h2').focus({ preventScroll: true }); }
+  $('#back').onclick = () => { if (history.state?.inside) history.back(); else { address.replace({ order: null }); fromAddress(); } };
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[data-order]'); if (!a || !plainClick(e)) return; e.preventDefault(); const o = byNo(a.dataset.order); address.push({ order: o.no }, { y: scrollY, row: o.no }); showOrder(o); });
+  /* The order you opened has the focus and a tint, and the page is where it was */
+  function comeBack(state) {
+    const link = state?.row && document.querySelector(`a[data-order="${state.row}"]`); scrollTo(0, state?.y || 0); if (!link) return;
+    link.closest('tr, li').classList.add('is-back'); link.focus({ preventScroll: true });
+    const box = link.getBoundingClientRect(); if (box.top < 0 || box.bottom > innerHeight) link.scrollIntoView({ block: 'center' });
+  }
+
+  /* ---------- Infinite scroll with position ----------
+     The list is as tall as it will ever be from the start, because the number of orders in each month is known.
+     Orders are fetched and drawn only around the part you see. So the rail tells the truth and any month is one jump away. */
+  const HEAD = 40, CHUNK = 40, at = { pay: '' }, { MONTHS } = ui.date;
+  let found = [], months = [], rowH = 48, here = 0, wait = 380, broken = false, focusAt = 0, from = null, held = false, builtFor = null;
+  const loaded = new Set(), asked = new Set(), drawn = new Map(), view = $('#view'), wall = $('#wall'), rail = $('#rail'), knob = $('#knob');
+  const long = (o) => `${MONTHS[o.at.getMonth()]} ${o.at.getFullYear()}`, short = (o) => `${MONTHS[o.at.getMonth()].slice(0, 3)} ${o.at.getFullYear()}`, key = (o) => o.at.getFullYear() * 12 + o.at.getMonth();
+
+  function measure() { rowH = innerWidth <= 640 ? 60 : 48; let y = 0; months.forEach((g) => { g.top = y; y += HEAD + g.n * rowH; g.el.lastChild.style.height = `${g.n * rowH}px`; }); drawn.forEach((li, i) => { li.style.top = `${(i - monthOf(i).first) * rowH}px`; }); marks(); }
+  const monthOf = (i) => { let a = 0, b = months.length - 1; while (a < b) { const m = (a + b + 1) >> 1; months[m].first <= i ? a = m : b = m - 1; } return months[a]; };
+  const topOf = (i) => { const g = monthOf(i); return i === g.first ? g.top : g.top + HEAD + (i - g.first) * rowH; };
+  function indexAt(y) { let g = months[0]; for (const x of months) { if (x.top <= y) g = x; else break; } return g.first + Math.min(g.n - 1, Math.max(0, Math.floor((y - g.top - HEAD + rowH * .5) / rowH))); }
+  const reach = () => Math.max(1, view.scrollHeight - view.clientHeight);
+
+  const fill = (li, i) => { const o = found[i], ok = loaded.has(Math.floor(i / CHUNK)); if (li.dataset.ok === String(ok)) return; li.dataset.ok = ok;
+    li.innerHTML = ok ? `<a href="${address.href({ order: o.no, at: null })}" data-order="${o.no}" data-i="${i}" tabindex="${i === focusAt ? 0 : -1}"><span>#${o.no}</span><span class="ui-truncate">${ui.escape(o.who)}</span><span>${ui.date.text(o.at, false)}, ${clock(o.at)}</span><span>${ui.money(o.total)}</span></a>` : `<span class="is-grey"><span class="ui-skel" style="width:${46 + (i * 37) % 34}%"></span></span>`; };
+  let frame = 0, rest = 0;
+  function draw() {
+    frame = 0; if ($('#list').hidden) return;
+    const y = view.scrollTop, h = view.clientHeight, a = indexAt(y - h * .6), b = indexAt(y + h * 1.6), keep = document.activeElement?.dataset?.i;
+    drawn.forEach((li, i) => { if ((i < a || i > b) && String(i) !== keep) { li.remove(); drawn.delete(i); } });
+    for (let i = a; i <= b; i++) {
+      let li = drawn.get(i);
+      if (!li) { const g = monthOf(i), ul = g.el.lastChild; li = document.createElement('li'); li.setAttribute('aria-setsize', found.length); li.setAttribute('aria-posinset', i + 1); li.style.top = `${(i - g.first) * rowH}px`; drawn.set(i, li); const next = [...ul.children].find((x) => x.ariaPosInset > i + 1); ul.insertBefore(li, next || null); }
+      fill(li, i);
+    }
+    say(); clearTimeout(rest); rest = setTimeout(() => ask(a, b), 90); /* nothing is fetched for what only flies past */
+  }
+  function ask(a, b) {
+    for (let c = Math.floor(a / CHUNK); c <= Math.floor(b / CHUNK); c++) {
+      if (loaded.has(c) || asked.has(c)) continue; const list = found; asked.add(c);
+      setTimeout(() => { if (list !== found) return; asked.delete(c); if (broken) return trouble(); loaded.add(c); drawn.forEach(fill); }, wait);
+    }
+  }
+  function trouble() {
+    if (!$('#trouble').hidden) return; $('#trouble').hidden = false;
+    $('#trouble').innerHTML = '<div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p>These orders did not load. Your place is kept.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>';
+    $('#again').onclick = () => { broken = false; $('#trouble').hidden = true; draw(); $('#place').focus({ preventScroll: true, focusVisible: false }); };
+  }
+  const PAD = 20, railAt = (share) => PAD + share * (rail.clientHeight - PAD * 2);
+  function say() {
+    here = view.scrollTop >= reach() - 2 && view.scrollTop > 0 ? found.length - 1 : indexAt(view.scrollTop); const o = found[here], y = railAt(view.scrollTop / reach());
+    $('#when').textContent = long(o); $('#nth').textContent = `${num(here + 1)} of ${num(found.length)}`;
+    knob.style.top = `${y}px`; knob.textContent = short(o); knob.setAttribute('aria-valuemax', found.length); knob.setAttribute('aria-valuenow', here + 1); knob.setAttribute('aria-valuetext', `${long(o)}, order ${num(here + 1)} of ${num(found.length)}`);
+    rail.querySelectorAll('.rail__mark').forEach((m) => { m.style.visibility = Math.abs(parseFloat(m.style.top) - y) < 24 ? 'hidden' : ''; });
+    clearTimeout(say.t); say.t = setTimeout(() => { if (!$('#list').hidden) address.replace({ at: view.scrollTop > 4 ? found[here].no : null }); }, 250);
+  }
+  function marks() {
+    rail.querySelectorAll('.rail__mark, .rail__tick').forEach((x) => x.remove()); let year = null, last = -99;
+    rail.insertAdjacentHTML('afterbegin', months.map((g) => { const y = railAt(Math.min(1, g.top / reach())), y4 = found[g.first].at.getFullYear(), isNew = y4 !== year; year = y4; const label = isNew && y - last > 18; if (label) last = y; return `<span class="rail__tick${isNew ? ' is-year' : ''}" style="top:${y}px"></span>${label ? `<span class="rail__mark" style="top:${y}px" aria-hidden="true">${y4}</span>` : ''}`; }).join(''));
+  }
+
+  /* ---------- Jumping ---------- */
+  function offer() { const far = from != null && Math.abs(topOf(from) - view.scrollTop) > view.clientHeight * 2; $('#undo').hidden = !far; if (far) { $('#undo').textContent = `Back to ${short(found[from])}`; $('#undo').dataset.to = from; } }
+  const jump = (i) => { from = here; view.scrollTop = topOf(i); draw(); offer(); };
+  $('#undo').onclick = () => { const to = +$('#undo').dataset.to; from = null; view.scrollTop = topOf(to); draw(); $('#undo').hidden = true; $('#place').focus({ preventScroll: true, focusVisible: false }); ui.say(`Back at ${long(found[to])}`); };
+  const drag = (e) => { const b = rail.getBoundingClientRect(); view.scrollTop = Math.min(1, Math.max(0, (e.clientY - b.top - PAD) / (b.height - PAD * 2))) * reach(); draw(); };
+  rail.onpointerdown = (e) => { if (e.button) return; e.preventDefault(); from = here; held = true; rail.setPointerCapture(e.pointerId); rail.classList.add('is-held'); if (!e.target.closest('#knob')) drag(e); };
+  rail.onpointermove = (e) => { if (held) drag(e); };
+  rail.onpointerup = rail.onpointercancel = () => { if (!held) return; held = false; rail.classList.remove('is-held'); offer(); ui.say(long(found[here])); };
+  /* The list runs from new to old: the first order of that month, or of the next older month that has one */
+  const toMonth = (k) => { const i = found.findIndex((o) => key(o) <= k); return i < 0 ? found.length - 1 : i; };
+  knob.onkeydown = (e) => {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1, PageDown: 12, PageUp: -12 }[e.key]; if (!step && !/^(Home|End)$/.test(e.key)) return; e.preventDefault();
+    const g = months.indexOf(monthOf(here)); if (from == null) from = here;
+    const to = e.key === 'Home' ? 0 : e.key === 'End' ? months.length - 1 : Math.min(months.length - 1, Math.max(0, g + step));
+    view.scrollTop = e.key === 'End' ? reach() : months[to].top; draw(); offer(); };
+  view.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(() => { draw(); nearest(); if (from != null && !held) offer(); }); }, { passive: true });
+
+  const wrong = (text) => { $('#to-e').hidden = !text; $('#to-e').textContent = text; text ? $('#to').setAttribute('aria-invalid', 'true') : $('#to').removeAttribute('aria-invalid'); };
+  $('#go').addEventListener('toggle', (e) => { if (e.newState !== 'open') return; wrong(''); $('#to').value = ''; $('#to').placeholder = 'March 2025'; $('#to').focus();
+    const by = new Map(); found.forEach((o) => by.set(o.at.getFullYear(), (by.get(o.at.getFullYear()) || 0) + 1)); $('#years').innerHTML = [...by].map(([y, n]) => `<button class="ui-btn ui-btn--ghost" type="button" data-year="${y}"><span>${y}</span><small>${num(n)} orders</small></button>`).join(''); });
+  const leave = (k) => { ui.hide($('#go')); jump(toMonth(k)); ui.say(`${long(found[here])}, order ${num(here + 1)} of ${num(found.length)}`); };
+  $('#years').onclick = (e) => { const b = e.target.closest('[data-year]'); if (b) leave(+b.dataset.year * 12 + 11); };
+  $('#go').onsubmit = (e) => { e.preventDefault(); const text = $('#to').value.trim().toLowerCase(), y = Number(text.match(/\b20\d\d\b/)?.[0]), word = text.match(/[a-z]{3,}/)?.[0], m = word ? MONTHS.findIndex((x) => x.toLowerCase().startsWith(word)) : 11, a = found.at(-1), z = found[0];
+    if (!y || m < 0) { wrong('Type a month and a year, such as March 2025'); $('#to').select(); return; } if (y * 12 + m < key(a) || (word ? y * 12 + m > key(z) : y > z.at.getFullYear())) { wrong(`Orders go from ${long(a)} to ${long(z)}`); $('#to').select(); return; } leave(y * 12 + m); };
+
+  /* ---------- Keyboard: the rows are one Tab stop, arrows move, so what follows is never 1,248 tabs away ---------- */
+  const setStop = (i) => { const old = drawn.get(focusAt)?.querySelector('a'); if (old) old.tabIndex = -1; focusAt = i; const a = drawn.get(i)?.querySelector('a'); if (a) a.tabIndex = 0; };
+  const nearest = () => { if (!wall.contains(document.activeElement)) setStop(here === found.length - 1 ? here : Math.min(found.length - 1, here + (topOf(here) < view.scrollTop - 4 ? 1 : 0))); };
+  wall.addEventListener('focusin', (e) => { if (e.target.dataset?.i) setStop(+e.target.dataset.i); });
+  wall.onkeydown = (e) => { const i = Number(e.target.dataset?.i), to = { ArrowDown: i + 1, ArrowUp: i - 1, PageDown: i + 8, PageUp: i - 8, Home: 0, End: found.length - 1 }[e.key]; if (to == null || Number.isNaN(i)) return; e.preventDefault();
+    const k = Math.min(found.length - 1, Math.max(0, to)), y = monthOf(k).top + HEAD + (k - monthOf(k).first) * rowH; if (y - HEAD < view.scrollTop) view.scrollTop = y - HEAD; else if (y + rowH > view.scrollTop + view.clientHeight) view.scrollTop = y + rowH - view.clientHeight;
+    const c = Math.floor(k / CHUNK); if (!broken) loaded.add(c); draw(); drawn.get(k)?.querySelector('a')?.focus({ preventScroll: true }); };
+
+  function build() {
+    found = live(at.pay); loaded.clear(); asked.clear(); drawn.clear(); from = null; focusAt = 0; $('#undo').hidden = true; $('#trouble').hidden = true; months = [];
+    found.forEach((o, i) => { const g = months.at(-1); if (g?.key === key(o)) g.n++; else months.push({ key: key(o), first: i, n: 1 }); });
+    wall.innerHTML = months.map((g) => `<section class="month" aria-label="${long(found[g.first])}"><h3>${long(found[g.first])} <small>${g.n} ${g.n === 1 ? 'order' : 'orders'}</small></h3><ul></ul></section>`).join(''); months.forEach((g, i) => { g.el = wall.children[i]; });
+    $('#total').textContent = `${num(found.length)} ${at.pay ? `${at.pay.toLowerCase()} ` : ''}orders`; $('#pay').value = at.pay; $('#box').classList.toggle('one-page', found.length < 20);
+    $('#end').innerHTML = `<p>That is the last of ${num(found.length)}</p><button class="ui-btn ui-btn--sm" id="up">Back to ${short(found[0])}</button>`; $('#end').hidden = found.length < 20; $('#end').style.display = found.length < 20 ? 'none' : '';
+    $('#up').onclick = () => { jump(0); $('#place').focus({ preventScroll: true, focusVisible: false }); }; measure();
+  }
+  $('#pay').innerHTML = PAYS;
+  $('#pay').onchange = (e) => { at.pay = e.target.value; address.push({ pay: at.pay, at: null }, { y: scrollY, v: view.scrollTop }); builtFor = at.pay; build(); view.scrollTop = 0; draw(); ui.say(`${found.length} orders`); };
+  /* A new width keeps the same order at the top */
+  addEventListener('resize', () => { if ($('#list').hidden || !months.length) return; const i = here; measure(); if (i) view.scrollTop = topOf(i); draw(); });
+
+  function fromAddress(state) {
+    clearTimeout(say.t); const o = byNo(address.get('order')); if (o) return showOrder(o);
+    $('#one').hidden = true; $('#list').hidden = false; document.title = 'Orders'; at.pay = address.get('pay') || '';
+    if (builtFor !== at.pay) { builtFor = at.pay; build(); } else measure();
+    const back = state?.row ? found.findIndex((x) => x.no === state.row) : -1, start = found.indexOf(byNo(address.get('at'))), i = start < 0 ? 0 : start;
+    view.scrollTop = state?.v ?? topOf(i); if (back >= 0) loaded.add(Math.floor(back / CHUNK)); draw(); scrollTo(0, state?.y || 0);
+    if (back >= 0) { wall.querySelectorAll('.is-back').forEach((x) => x.classList.remove('is-back')); const li = drawn.get(back); li?.classList.add('is-back'); li?.querySelector('a')?.focus({ preventScroll: true }); }
+  }
+  addEventListener('popstate', (e) => fromAddress(e.state || {}));
+  /* The place inside the box is remembered as well */
+  document.addEventListener('click', (e) => { if (e.target.closest('a[data-order]') && plainClick(e)) history.replaceState({ ...history.state, v: view.scrollTop }, ''); }, true);
+
+  document.addEventListener('ui:state', (e) => {
+    const s = e.detail.state; wait = s === 'loading' ? 12000 : 380; broken = s === 'failed'; builtFor = null;
+    const march = live('').find((o) => key(o) === 2025 * 12 + 2).no, far = /march|jump|loading|failed/.test(s);
+    if (s !== 'default') history.replaceState(null, '', address.href({ order: null, pay: s === 'few' ? 'Refunded' : null, at: far ? march : null }));
+    if (!/loading|failed/.test(s)) wait = 0; /* what is on the first screen comes with the page */
+    fromAddress(history.state);
+    if (s === 'after-a-jump') jump(toMonth(2024 * 12 + 5)); if (s === 'end') { view.scrollTop = reach(); draw(); }
+    if (wait === 0) setTimeout(() => { wait = 380; }, 300);
+  });
+})();
+</script>
+</body>
+</html>

@@ -19,6 +19,8 @@
   @media (max-width: 860px) { body:has(> .bar) .ui-toasts { bottom: 80px; } }
   @media (max-width: 480px) { .top__who { display: none; } }
 
+  @media (max-width: 640px) { .ui-segment > button { height: 44px; } }
+
   .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4) var(--sp-8); }
   .head h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
   .head p { margin-top: 4px; color: var(--text-muted); max-width: 56ch; text-wrap: pretty; }
@@ -42,7 +44,7 @@
   .limits { margin-top: var(--sp-5); padding: var(--sp-3) 0; border-block: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 6px var(--sp-3); font-variant-numeric: tabular-nums; align-content: start; }
   .limits dt { color: var(--text-muted); } .limits dd { text-align: right; font-weight: var(--fw-medium); }
   .short { display: none; }
-  .adds { margin-top: var(--sp-4); } .adds summary .ui-icon { display: none; }
+  .adds { margin-top: var(--sp-4); }
   .adds summary, .adds h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
   .adds ul { margin-top: var(--sp-2); padding: 0; list-style: none; display: grid; gap: 6px; }
   .adds li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
@@ -62,11 +64,10 @@
     .plan__who { grid-column: 1; }
     .limits { display: none; } .plan .short { display: block; margin-top: var(--sp-2); }
     .plan__act { order: 9; margin-top: var(--sp-3); } .plan__act p:empty { display: none; }
-    .plan .adds { margin-top: 0; } .adds summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; } .adds summary .ui-icon { display: block; color: var(--text-muted); transition: rotate var(--dur-2); } .adds[open] summary .ui-icon { rotate: 180deg; }
+    .plan .adds { margin-top: 0; } .adds summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; } .adds summary .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2); } .adds[open] summary .ui-icon { rotate: 180deg; }
     .adds ul { margin: 0 0 var(--sp-2); }
     .under { grid-template-columns: 1fr; } .head .period { width: 100%; } .head .ui-segment { display: flex; } .head .ui-segment > button { flex: 1; }
   }
-  @media (min-width: 861px) { .adds summary { list-style: none; min-height: 24px; pointer-events: none; } .adds summary::-webkit-details-marker { display: none; } }
 </style>
 </head>
 <body>
@@ -80,7 +81,7 @@
     <div class="period"><span class="ui-segment" role="group" aria-label="Pay by" id="period"><button value="month" aria-pressed="true">Pay monthly</button><button value="year" aria-pressed="false">Pay yearly</button></span>
       <p class="save ui-small ui-muted" id="tax"></p></div>
   </header>
-  <div class="ui-alert ui-alert--good" id="offer" hidden><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">25% off for not-for-profits is taken off below</p><p>It stays for as long as you are registered. Next check: 28 December 2027.</p></div></div>
+  <div class="ui-alert ui-alert--good" id="offer" hidden><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Your 25% not-for-profit discount is included below</p><p>It stays for as long as you are registered. Next check: 28 December 2027.</p></div></div>
   <div class="plans" id="plans"></div>
   <div class="under">
     <div><span>More than 90 members or 5 workspaces?</span><button class="ui-btn ui-btn--link" id="big">Contact sales</button></div>
@@ -162,6 +163,8 @@ const list = (p, i) => ({ base: MONEY[currency][p.id], extra: MONEY[currency].ex
 const fits = (p) => US.projects <= p.projects && US.workspaces <= p.workspaces;
 const best = () => PLANS.filter(fits).reduce((a, b) => (priceOf(b, 'month', US.members) < priceOf(a, 'month', US.members) ? b : a));
 
+const wide = matchMedia('(min-width: 861px)');
+const adds = (p) => `<ul>${ADDS[p.id][1].map((x) => `<li>${ui.icon('check', 'sm')}<span>${x}</span></li>`).join('')}</ul>`;
 function sum(p, i) {
   const l = list(p, i), times = period === 'year' ? 10 : 1, more = Math.max(0, US.members - p.members);
   const full = l.base * times, mine = (l.base + more * l.extra) * times;
@@ -187,16 +190,13 @@ function draw() {
       <div class="plan__act">${here ? `<span class="is-now">${ui.icon('check', 'sm')}Current plan</span>` : `<button class="ui-btn ui-btn--lg ui-btn--block${isFit ? ' ui-btn--primary' : ''}" data-plan="${p.id}">${label}</button>`}<p>${here ? `Next payment ${amount(s.mine)} on ${day(next())}` : note}</p></div>
       <dl class="limits"><dt>Members included</dt><dd>${p.members}</dd><dt>Each extra member</dt><dd>${amount(s.extra)}</dd><dt>Active projects</dt><dd>${p.projects === Infinity ? 'Unlimited' : p.projects}</dd><dt>Workspaces</dt><dd>${p.workspaces === 1 ? 1 : `Up to ${p.workspaces}`}</dd></dl>
       <p class="short">${p.members} members, then ${amount(s.extra)} each. ${p.projects === Infinity ? 'Unlimited projects' : `${p.projects} projects`}. ${p.workspaces === 1 ? '1 workspace' : `Up to ${p.workspaces} workspaces`}.</p>
-      <details class="adds"${innerWidth > 860 ? ' open' : ''}><summary>${ADDS[p.id][0]}${ui.icon('chevron-down', 'sm')}</summary><ul>${ADDS[p.id][1].map((x) => `<li>${ui.icon('check', 'sm')}<span>${x}</span></li>`).join('')}</ul></details>
+      ${wide.matches ? `<div class="adds"><h3>${ADDS[p.id][0]}</h3>${adds(p)}</div>` : `<details class="adds"><summary>${ADDS[p.id][0]}${ui.icon('chevron-down', 'sm')}</summary>${adds(p)}</details>`}
     </section>`;
   }).join('');
-  fold();
 }
 const next = () => (period === 'year' ? addMonths(today, 12) : addMonths(today, 1));
-// On a desktop the lists are always open, so their headings are not stops for the keyboard.
-const wide = matchMedia('(min-width: 861px)');
-function fold() { $$('.adds').forEach((d) => { if (wide.matches) d.open = true; $('summary', d).tabIndex = wide.matches ? -1 : 0; }); }
-wide.addEventListener('change', () => { $$('.adds').forEach((d) => { d.open = wide.matches; }); fold(); });
+// The lists are plain on a desktop and fold on a phone.
+wide.addEventListener('change', draw);
 
 $('#period').addEventListener('ui:change', (e) => { period = e.detail.value; draw(); ui.say(`Prices ${per(period)}`); });
 $('#money').addEventListener('change', (e) => { currency = e.target.value; draw(); });

@@ -113,7 +113,7 @@ The same stack over the full width. Rows are at least 52 px high with 16 px text
 
 - phone: The same stack, full width, with rows of 52 px.
 - tablet: The same. In a two-pane layout the headings become the list and the answer fills the second pane. See List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md)
-- desktop: For more than about ten topics, a list of contents beside open text works better. See Breadcrumbs and page contents (`wayfinding`): Know where this page sits, step up a level or across to the next record, and jump to a part of a long page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md)
+- desktop: For more than about ten topics, a list of contents beside open text works better. See Breadcrumbs and page contents (`wayfinding`): Show people where they are, and let them go up a level or jump to a part of the page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md)
 - watch: No opening in place: a list of headings, and each opens its own short screen.
 - tv: Headings at the left; moving the focus onto one shows its text at the right, without pressing.
 - voice: People ask the question itself. Read the first sentence of the answer, then offer the rest.
@@ -289,7 +289,7 @@ The same 4 lines, which hold about half as many words, so more texts get a butto
 - Show details link (`accordions/details-link`): One small link in the page; press it and a short explanation opens right below. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel/web/data-display/accordions/details-link.html), [picture](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/details-link.jpg)
 - Accordion (`accordions/questions-that-open`): A stack of headings. Press one to open its text below it; several can be open. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel/web/data-display/accordions/questions-that-open.html), [picture](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/questions-that-open.jpg)
 - description-lists/few-then-all (not in the index yet)
-- pagination (not in the index yet)
+- Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md)
 
 ### 4. Accordion with value summary (`accordions/heading-with-an-answer`)
 
@@ -425,7 +425,7 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
-- Breadcrumbs and page contents (`wayfinding`): Know where this page sits, step up a level or across to the next record, and jump to a part of a long page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md)
+- Breadcrumbs and page contents (`wayfinding`): Show people where they are, and let them go up a level or jump to a part of the page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md)
 - description-lists (not in the index yet)
 - Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
 - form-layouts (not in the index yet)

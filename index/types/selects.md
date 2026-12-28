@@ -207,7 +207,7 @@ The list becomes a sheet from the bottom edge with the label as its title, a han
 
 **The same job elsewhere**
 
-- phone: A sheet from the bottom edge, one press chooses and closes. See menus/sheet-from-below (not in the index yet)
+- phone: A sheet from the bottom edge, one press chooses and closes. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/sheet-from-below.jpg)
 - tablet: The same list under the field, with 48 px rows. No sheet: the hand is already near the field.
 - tv: A panel at the right with the names. The detail of the focused one is shown large beside it, so rows stay one line.
 - kiosk: No field at all: the options fill the screen as large buttons with price and reason on them.
@@ -549,7 +549,7 @@ Not separate options. Vary these yourself.
 - form-layouts (not in the index yet)
 - Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
 - table-filters (not in the index yet)
-- record-pages (not in the index yet)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
 - product-editors (not in the index yet)
 - booking-screen (not in the index yet)
 - accounting-screen (not in the index yet)
