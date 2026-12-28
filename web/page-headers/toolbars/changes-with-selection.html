@@ -43,14 +43,14 @@
 /* This option */
   .page { max-width: 1040px; margin: 0 auto; padding: 24px; }
   .win > .tb { position: sticky; top: 0; z-index: 5; } .tb { min-height: calc(var(--h-md) + 13px); } .tb__g { flex: none; }
-  .what { display: flex; align-items: center; gap: 8px; flex: none; min-width: 104px; padding-inline: 6px 4px; font-weight: var(--fw-strong); white-space: nowrap; } .what > .ui-icon { color: var(--accent); }
+  .what { display: flex; align-items: center; gap: 8px; flex: none; min-width: 104px; padding-inline: 6px 4px; font-weight: var(--fw-strong); white-space: nowrap; } .what > .ui-icon { color: var(--accent); } #letgo { display: none; }
   .ctx { display: contents; } .tb.is-tight [data-tool] > span { display: none; } .tb.is-tight [data-tool]:not(.ui-btn--icon) { width: var(--h-md); padding: 0; } .tb.is-tight [data-tool] > .ui-icon { margin: 0; width: 20px; height: 20px; }
-  .doc { padding: 28px 32px 32px; max-width: 760px; margin: 0 auto; }
+  .doc { padding: 28px 32px 32px; max-width: 760px; margin: 0 auto; user-select: text; -webkit-user-select: text; } .page { min-height: 100dvh; user-select: none; -webkit-user-select: none; }
   .doc tr.is-on > td { background: color-mix(in oklab, var(--accent) 9%, var(--surface)); } .doc :is(p, li, h2, h3).is-on { box-shadow: -12px 0 0 var(--surface), -14px 0 0 var(--accent); }
   @media (max-width: 640px) {
-    .page { padding: 12px 12px 96px; } .doc { padding: 20px 16px; } html { scroll-padding-bottom: 120px; }
+    .page { padding: 12px 12px 112px; } .doc { padding: 20px 16px; } html { scroll-padding-bottom: 120px; }
     .win > .tb { position: fixed; inset: auto 0 var(--kb, 0px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 4px calc(4px + env(safe-area-inset-bottom)); border-radius: 0; border: 0; border-top: 1px solid var(--line); }
-    .what { padding: 6px 8px 0; font-size: var(--fs-13); min-height: 28px; } .what > .ui-icon { width: 16px; height: 16px; } #row { padding: 0; } #row .ui-btn { min-height: 48px; } #row .tb__g { gap: 0; } #row .tb__g + .tb__g { margin-left: 4px; padding-left: 5px; } #row [data-tool]:has(> span) { flex-direction: column; gap: 2px; padding: 4px 6px; font-size: 12px; line-height: 16px; } #row [data-tool]:has(> span) > .ui-icon { margin: 0; width: 20px; height: 20px; } .ui-toasts { bottom: 96px !important; }
+    .what { padding: 2px 4px 0 8px; font-size: var(--fs-13); min-height: 38px; } #letgo { display: inline-flex; margin-left: auto; } .what > .ui-icon { width: 16px; height: 16px; } #row { padding: 0; } #row .ui-btn { min-height: 48px; } #row .tb__g { gap: 0; } #row .tb__g + .tb__g { margin-left: 4px; padding-left: 5px; } #row [data-tool]:has(> span) { flex-direction: column; gap: 2px; padding: 4px 6px; font-size: 12px; line-height: 16px; } #row [data-tool]:has(> span) > .ui-icon { margin: 0; width: 20px; height: 20px; } .ui-toasts { bottom: 104px !important; }
   }
   #row { flex: 1; padding: 0; min-width: 0; }
 </style>
@@ -182,7 +182,7 @@ const T = {
   line: { icon: 'rule', label: 'Dividing line', edits: true, run: () => insert(document.createElement('hr')).scrollIntoView({ block: 'nearest' }) },
   rowBelow: { icon: 'row-below', label: 'Row below', edits: true, off: needTable, run: () => newRow('after') }, rowAbove: { icon: 'row-above', label: 'Row above', edits: true, off: needTable, run: () => newRow('before') },
   rowDelete: { icon: 'row-off', label: () => (rows().length > 1 ? `Delete ${rows().length} rows` : 'Delete row'), edits: true, danger: true, off: () => needTable() ?? (rows().length === at('tbody').rows.length ? 'A table needs at least one row.' : null), run: () => { const l = rows(), n = l.at(-1).nextElementSibling ?? l[0].previousElementSibling; l.forEach((r) => r.remove()); caret(n.cells[0], true); total(); ui.say(`${l.length} deleted`); } },
-  colRight: { icon: 'col-right', label: 'Column right', edits: true, off: needTable, run: () => { const c = at('td'), i = c.cellIndex, t = c.closest('table'); if (t.rows[0].cells.length > 5) return ui.toast('Six columns are the most that fit on the page.'); [...t.tHead.rows, ...t.tBodies[0].rows].forEach((r) => { const x = document.createElement(r.cells[0].tagName); x.innerHTML = r.parentElement.tagName === 'THEAD' ? 'Heading' : '<br>'; r.cells[i].after(x); }); if (t.tFoot) { const f = t.tFoot.rows[0].cells[0]; if (i < f.colSpan) f.colSpan++; else t.tFoot.rows[0].append(document.createElement('td')); } caret(c.nextElementSibling); } },
+  colRight: { icon: 'col-right', label: 'Column right', edits: true, off: needTable, run: () => { const c = at('td'), i = c.cellIndex, t = c.closest('table'); if (t.rows[0].cells.length > 5) return ui.toast('Six columns are the most that fit on the page.', { kind: 'info', replace: 'say' }); [...t.tHead.rows, ...t.tBodies[0].rows].forEach((r) => { const x = document.createElement(r.cells[0].tagName); x.innerHTML = r.parentElement.tagName === 'THEAD' ? 'Heading' : '<br>'; r.cells[i].after(x); }); if (t.tFoot) { const f = t.tFoot.rows[0].cells[0]; if (i < f.colSpan) f.colSpan++; else t.tFoot.rows[0].append(document.createElement('td')); } caret(c.nextElementSibling); } },
   colDelete: { icon: 'col-off', label: 'Delete column', edits: true, danger: true, off: () => { const why = needTable(), c = at('td'); return why ?? (c.closest('#items') && ['Item', 'Qty', 'Price', 'Amount'].includes(c.closest('table').rows[0].cells[c.cellIndex]?.textContent) ? 'The total needs this column.' : c.closest('tr').cells.length < 2 ? 'A table needs at least one column.' : null); }, run: () => { const c = at('td'), i = c.cellIndex, t = c.closest('table'), n = c.previousElementSibling ?? c.nextElementSibling; [...t.tHead.rows, ...t.tBodies[0].rows].forEach((r) => r.cells[i]?.remove()); if (t.tFoot) { const f = t.tFoot.rows[0].cells[0]; if (i < f.colSpan) f.colSpan--; else t.tFoot.rows[0].lastElementChild.remove(); } caret(n, true); } },
   size: { icon: (v) => v, label: (v) => ({ small: 'Small', medium: 'Medium', full: 'Full width' })[v], radio: true, edits: true, off: needPic, on: (v) => picked?.dataset.size === v, run: (v) => { picked.dataset.size = v; } },
   replace: { icon: 'refresh', label: 'Replace', edits: true, off: needPic, run: () => { picked.dataset.pic = picked.dataset.pic === 'desk' ? 'plan' : 'desk'; delete picked.dataset.alt; picked.innerHTML = ''; drawPics(); } },
@@ -196,7 +196,7 @@ function newRow(where) { const l = rows(), row = where === 'after' ? l.at(-1) : 
 const val = (x, v) => (typeof x === 'function' ? x(v) : x);
 
 function act(id, v, by) {
-  const t = T[id], why = t.off?.(v); if (why) { ui.toast(`${val(t.label, v)}: ${why.charAt(0).toLowerCase()}${why.slice(1)}`, { replace: 'say' }); return; }
+  const t = T[id], why = t.off?.(v); if (why) { ui.toast(`${val(t.label, v)}: ${why.charAt(0).toLowerCase()}${why.slice(1)}`, { kind: 'info', replace: 'say' }); return; }
   const from = document.activeElement, tool = from?.closest?.('[role="toolbar"], .ui-popover') && !doc.contains(from) && from.matches(':focus-visible') ? from : null;
   if (t.edits) step(); t.run(v, by); paint();
   if (t.asks) return; if (tool?.isConnected && tool.getClientRects().length) tool.focus({ preventScroll: true }); else if (range() || picked) doc.focus({ preventScroll: true });
@@ -244,7 +244,8 @@ let ask = (kind, by) => {
 
 /* The editor's own events */
 document.addEventListener('selectionchange', () => { const r = live(); if (!r || doc.contentEditable !== 'true') return; if (picked) { getSelection().removeAllRanges(); return; } keep = r.cloneRange(); paint(); });
-document.addEventListener('mousedown', (e) => { if (e.target.closest('[data-tool], .stylebtn, [role="toolbar"] [data-ui-menu]')) e.preventDefault(); });
+// A press on a tool, or beside one on the empty part of its row, leaves the words selected.
+document.addEventListener('mousedown', (e) => { if (e.target.closest('[data-tool], .stylebtn, .tb, .top, .rib') && !e.target.closest('input, select')) e.preventDefault(); });
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-tool]'); if (!b) return; if (b.matches('[role="menuitemcheckbox"]') && b.getAttribute('aria-disabled') !== 'true') { let m = b.closest('.ui-menu[popover]'); while (m?.parentElement.closest('.ui-menu[popover]')) m = m.parentElement.closest('.ui-menu[popover]'); if (m) ui.hide(m); } act(b.dataset.tool, b.dataset.v, b); });
 doc.addEventListener('mousedown', (e) => { const f = e.target.closest('figure'); if (f) { e.preventDefault(); pick(f); doc.focus({ preventScroll: true }); getSelection().removeAllRanges(); paint(); } else if (picked) { pick(null); paint(); } });
 doc.addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault(); });
@@ -307,7 +308,7 @@ function look() {
   const now = picked ? 'picture' : at('tbody tr') ? 'row' : range() ? 'text' : 'none', n = rows().length, one = picked ? null : now === 'text' ? blocks()[0] : null;
   if (now !== kind) {
     kind = now; const [, icon, tools] = SETS[now], held = document.activeElement?.closest?.('#bar') && document.activeElement.dataset.tool;
-    row.innerHTML = history + tools + more; $('#what').innerHTML = `${ui.icon(icon)}<span></span>`; refit = fold(row, $('#m-more'), $('#more'), { words: !matchMedia('(max-width: 640px)').matches }); if (held) ($(`[data-tool="${held}"]`, row) ?? $('#row button')).focus();
+    row.innerHTML = history + tools + more; $('#what').innerHTML = `${ui.icon(icon)}<span></span>${now === 'none' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="letgo" type="button" aria-label="Select nothing">${ui.icon('x', 'sm')}</button>`}`; refit = fold(row, $('#m-more'), $('#more'), { words: !matchMedia('(max-width: 640px)').matches }); if (held) ($(`[data-tool="${held}"]`, row) ?? $('#row button')).focus();
     ui.say(`Tools for: ${SETS[now][0]}`);
   }
   $('#what span').textContent = now === 'row' && n > 1 ? `${n} rows` : now === 'text' && one?.matches('h2, h3') ? 'Heading' : now === 'text' && one?.matches('li') ? 'List' : now === 'text' && at('table') ? 'Table text' : SETS[now][0];
@@ -315,7 +316,9 @@ function look() {
   nav.home();
 }
 let busy = false; painters.push(() => { if (busy) return; busy = true; try { look(); if (!row.dataset.painted || row.dataset.painted !== kind) { row.dataset.painted = kind; paint(); } } finally { busy = false; } });
-document.addEventListener('mousedown', (e) => { if (!e.target.closest('.win, .ui-menu, .ui-popover, .ui-toasts')) letGo(); });
+// Beside the page: nothing is selected.
+const beside = (e) => { if (!e.target.closest('.win, .ui-menu, .ui-popover, .ui-toasts')) { e.preventDefault(); letGo(); } }; document.addEventListener('mousedown', beside);
+$('#what').addEventListener('click', (e) => { if (e.target.closest('#letgo')) letGo(); });
 doc.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); letGo(); } if (e.altKey && e.key === 'F10') { e.preventDefault(); nav.all().find((x) => x.tabIndex === 0)?.focus(); } });
 if (window.visualViewport) visualViewport.addEventListener('resize', () => document.documentElement.style.setProperty('--kb', `${Math.max(0, innerHeight - visualViewport.height - visualViewport.offsetTop)}px`));
 const severalRows = () => { const [a, b] = $$('#items tbody tr'); mark(a.cells[0].firstChild, 0, b.cells[0].firstChild, 12); };

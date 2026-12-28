@@ -19,6 +19,7 @@
   .a .ui-btn--link { margin-left: -3px; height: auto; min-height: 28px; font-size: var(--fs-13); }
   .a--off h3 { font-weight: var(--fw-regular); color: var(--text-muted); text-decoration: line-through; } .a--bad > .ui-icon { color: var(--bad); }
   .note { margin: 6px 0 2px; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); white-space: pre-line; }
+  .past ul { margin: 4px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .past li { display: grid; padding: 10px 0; border-bottom: 1px solid var(--line); } .past small { font-size: var(--fs-13); color: var(--text-muted); } .past .ui-btn--link { margin-left: -3px; }
   .do { display: flex; flex-wrap: wrap; gap: 8px; }
   .ui-heading .ui-small { font-weight: var(--fw-regular); letter-spacing: 0; }
   .gate { margin: 0; font-size: var(--fs-13); color: var(--text-muted); display: flex; gap: 8px; } .gate .ui-icon { flex: none; margin-top: 2px; }
@@ -32,6 +33,7 @@
   <section id="ask-s" aria-labelledby="ask-h"><div class="ui-heading"><h2 id="ask-h">Needs your yes</h2></div><ul class="plan" id="ask"></ul></section>
   <section id="run-s" aria-labelledby="run-h"><div class="ui-heading"><h2 id="run-h"></h2></div><ul class="plan" id="run"></ul></section>
   <p class="gate" id="gate"><i data-ui-icon="eye sm"></i><span>The plan only runs on days when somebody has opened this list. You did, at 9:12 am.</span></p>
+  <section class="past" id="past-s"><button class="ui-btn ui-btn--link" id="past-b" aria-expanded="false" aria-controls="past">What came of Wednesday’s plan<i data-ui-icon="chevron-down sm"></i></button><ul id="past" hidden><li><span>Reminder to Harlow Florist about INV-2039</span><small>Sent at 5:00 pm. Paid the next day, $290.00.</small></li><li><span>Quote follow-up to Meridian Bookkeeping</span><small>Sent at 5:00 pm. No answer yet.</small></li><li><span>Review request to 2 customers</span><small>Sent at 5:00 pm. 1 left 5 stars.</small></li><li><span>Reminder to Cobalt Studio about INV-2032</span><small>You stopped it at 10:40 am.</small></li></ul></section>
   <section class="ui-empty" id="empty" hidden><i data-ui-art="calendar"></i><h2 class="ui-title">Nothing is planned today</h2><p>No reminder, confirmation or follow-up is due. Tomorrow’s plan is ready at 8:00 am.</p></section>
 </main>
 
@@ -50,9 +52,9 @@
   if (state === 'done') { A.forEach((a) => { a.is = a.ask ? 'wait' : 'done'; }); A[3].is = 'off'; A[2].is = 'bad'; }
   $('missed').hidden = state !== 'missed'; const over = state === 'done';
   const item = (a) => {
-    const say = { ask: a.why, go: a.why, off: over ? 'You stopped it at 9:14 am.' : a.off ?? 'Stopped for today. It is planned again tomorrow.', done: 'Sent at 5:00 pm.', wait: 'No answer from you, so it did not go out. We ask again tomorrow.', bad: 'Not sent: the address salma@tide-street.example does not work.' }[a.is];
+    const say = { ask: a.why, go: a.why, off: over ? 'You stopped it at 9:14 am.' : a.never ? 'Stopped for good. It is not planned again.' : a.off ?? 'Stopped for today. It is planned again tomorrow.', done: 'Sent at 5:00 pm.', wait: 'No answer from you, so it did not go out. We ask again tomorrow.', bad: 'Not sent: the address salma@tide-street.example does not work.' }[a.is];
     const act = { ask: '<div class="do"><button class="ui-btn" data-do="yes">Add to today</button><button class="ui-btn ui-btn--ghost" data-do="no">Not today</button></div>', go: `<button class="ui-btn ui-btn--sm" data-do="stop">Stop<span class="ui-sr">: ${esc(a.title)}</span></button>`, off: over ? '' : `<button class="ui-btn ui-btn--sm" data-do="back">Put back<span class="ui-sr">: ${esc(a.title)}</span></button>`, done: '', wait: '', bad: '<button class="ui-btn ui-btn--sm" data-do="fix">Change address</button>' }[a.is];
-    return `<li class="a a--${a.is}" data-id="${a.id}" tabindex="-1">${ui.icon({ off: 'pause', done: 'check', wait: 'pause', bad: 'alert' }[a.is] ?? a.icon)}<div class="a__what"><h3>${esc(a.title)}</h3><p>${esc(say)}</p>${a.is === 'go' || a.is === 'ask' ? `<button class="ui-btn ui-btn--link" data-do="read" aria-expanded="${!!a.read}">${a.read ? 'Hide the message' : 'Read the message'}</button>${a.read ? `<div class="note">${esc(a.text)}</div>` : ''}` : ''}</div>${act}</li>`;
+    return `<li class="a a--${a.is}" data-id="${a.id}" tabindex="-1">${ui.icon({ off: 'pause', done: 'check', wait: 'pause', bad: 'alert' }[a.is] ?? a.icon)}<div class="a__what"><h3>${esc(a.title)}</h3><p>${esc(say)}</p>${a.is === 'off' && !over && !a.off && !a.never ? '<button class="ui-btn ui-btn--link" data-do="never">Do not plan it again</button>' : ''}${a.is === 'go' || a.is === 'ask' ? `<button class="ui-btn ui-btn--link" data-do="read" aria-expanded="${!!a.read}">${a.read ? 'Hide the message' : 'Read the message'}</button>${a.read ? `<div class="note">${esc(a.text)}</div>` : ''}` : ''}</div>${act}</li>`;
   };
   function draw(focus) {
     const go = A.filter((a) => a.is === 'go').length, off = A.filter((a) => a.is === 'off').length, ask = A.filter((a) => a.is === 'ask'), run = A.filter((a) => a.is !== 'ask'), n = (k) => `${k} ${k === 1 ? 'action' : 'actions'}`;
@@ -60,7 +62,7 @@
     $('lead').textContent = !A.length ? 'Monday 28 December' : over ? '1 could not be sent, and you stopped 1.' : go ? 'You do not need to do anything. Stop what should not go out.' : 'You stopped the whole plan. Put back what should go out.';
     $('all').hidden = over || !A.length; $('all').textContent = go ? 'Stop all of today' : 'Put all back';
     $('ask-s').hidden = !ask.length; $('ask').innerHTML = ask.map(item).join('');
-    $('run-s').hidden = $('gate').hidden = !run.length; if (over) $('gate').hidden = true; $('run-h').textContent = over ? 'What happened' : 'Today at 5:00 pm'; $('run').innerHTML = run.map(item).join(''); $('empty').hidden = A.length > 0;
+    $('run-s').hidden = $('gate').hidden = !run.length; if (over) $('gate').hidden = true; $('run-h').textContent = over ? 'What happened' : 'Today at 5:00 pm'; $('run').innerHTML = run.map(item).join(''); $('empty').hidden = A.length > 0; $('past-s').hidden = over;
     if (focus) document.querySelector(focus)?.focus({ preventScroll: true, focusVisible: false });
   }
   document.addEventListener('click', (e) => {
@@ -69,10 +71,12 @@
     if (d === 'read') { a.read = !a.read; draw(`${at} [data-do="read"]`); }
     if (d === 'stop') { a.is = 'off'; a.read = false; draw(`${at} [data-do="back"]`); }
     if (d === 'no') { a.is = 'off'; draw(`${at} [data-do="back"]`); }
-    if (d === 'back' || d === 'yes') { a.is = 'go'; draw(`${at} [data-do="stop"]`); }
+    if (d === 'never') { a.never = true; draw(`${at} [data-do="back"]`); ui.say(`${a.title}: not planned again`); }
+    if (d === 'back' || d === 'yes') { a.is = 'go'; a.never = false; draw(`${at} [data-do="stop"]`); }
     if (d === 'fix') ui.toast('The customer’s contact details open here. They are not part of this demo.', { kind: 'info' });
   });
   $('all').onclick = (e) => { if (e.detail > 1) return; const run = A.filter((a) => a.is !== 'ask'), go = run.some((a) => a.is === 'go'); run.forEach((a) => { a.is = go ? 'off' : 'go'; a.read = false; }); draw(); $('all').focus({ focusVisible: false }); };
+  $('past-b').onclick = () => { const on = $('past').hidden; $('past').hidden = !on; $('past-b').setAttribute('aria-expanded', on); };
   draw();
 </script>
 </body>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runnable code example</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option: code, its colours, the copy button ---- */
+body { background: var(--surface); }
+.page { max-width: 1120px; margin: 0 auto; padding: var(--sp-6); }
+.cap { margin: 0 0 var(--sp-2); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+.ui-code__head { gap: 2px; padding-right: 6px; } .ui-code__head > .ui-btn { margin-left: 0; }
+.ui-code__title { flex: 1; min-width: 0; margin-right: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-code pre:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+.ui-code code { font: inherit; padding: 0; background: none; }
+.t-k { color: var(--accent); } .t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); }
+.copy { min-width: 84px; justify-content: flex-end; } .copy.is-done { color: var(--good); }
+.blocked { display: flex; gap: 8px; margin: 0; padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; background: var(--surface); } .blocked .ui-icon { flex: none; margin-top: 2px; }
+@media (max-width: 640px) { .page { padding: var(--sp-4); } .ui-code__head { min-height: 52px; } .ui-code__head > .ui-btn, .copy { min-height: 44px; } }
+
+/* ---- this option ---- */
+.run { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.side { display: flex; flex-direction: column; min-width: 0; } .side + .side { border-left: 1px solid var(--line); }
+.head { display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 8px 0 14px; border-bottom: 1px solid var(--line); background: var(--bg); font-size: var(--fs-13); } .head h2 { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
+.ed { position: relative; flex: 1; display: grid; grid-template-columns: 44px minmax(0, 1fr); min-height: 300px; background: var(--surface); }
+.nums { padding: 12px 10px 12px 0; text-align: right; color: var(--text-muted); font: 12px/20px var(--font-mono); user-select: none; } .nums span { display: block; } .nums .is-bad { color: var(--bad); font-weight: var(--fw-strong); }
+.pane { position: relative; overflow-x: auto; overflow-y: hidden; } .grow { position: relative; min-width: 100%; width: max-content; min-height: 100%; }
+.grow pre, .grow textarea { margin: 0; padding: 12px 20px 12px 0; border: 0; font: 13px/20px var(--font-mono); letter-spacing: 0; white-space: pre; tab-size: 2; } .grow pre { pointer-events: none; min-height: 100%; box-sizing: border-box; } .grow pre code { font: inherit; }
+.grow textarea { position: absolute; inset: 0; width: 100%; height: 100%; resize: none; overflow: hidden; background: none; color: transparent; caret-color: var(--text); outline: 0; } .grow textarea::selection { background: color-mix(in oklab, var(--accent) 28%, transparent); }
+.ed:focus-within { box-shadow: inset 0 0 0 2px var(--accent); } .bad-line { position: absolute; left: 0; right: 0; height: 20px; background: color-mix(in oklab, var(--bad) 13%, transparent); }
+.out { flex: 1; margin: 0; padding: 12px 14px; min-height: 120px; max-height: 520px; overflow: auto; background: var(--surface); font: 13px/20px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; } .out:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .out > div + div { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.out .oops { color: var(--bad); } .out .hint { color: var(--text-muted); font-family: var(--font-ui); }
+.old { display: flex; gap: 8px; align-items: center; margin: 0; padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; } .old[hidden] { display: none; } .old .ui-icon { flex: none; color: var(--text-muted); }
+.foot { margin: var(--sp-3) 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+#run { min-width: 76px; }
+@media (max-width: 760px) { .run { grid-template-columns: minmax(0, 1fr); } .side + .side { border-left: 0; border-top: 1px solid var(--line); } .ed { min-height: 0; grid-template-columns: 34px minmax(0, 1fr); } .head { min-height: 52px; } .out { max-height: 320px; } }
+@media (max-width: 640px) { .grow pre, .grow textarea { font-size: 16px; line-height: 24px; } .nums { line-height: 24px; padding-right: 8px; } .bad-line { height: 24px; } .keys { display: none; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 class="ui-sr">Runnable code example</h1>
+  <div class="run">
+    <section class="side" aria-labelledby="h-code">
+      <div class="head"><h2 id="h-code">Code</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" id="reset" hidden><i data-ui-icon="undo sm"></i>Reset</button><button class="ui-btn ui-btn--ghost ui-btn--sm copy" id="copy" aria-label="Copy the code as it is now"><i data-ui-icon="copy sm"></i>Copy</button><button class="ui-btn ui-btn--primary ui-btn--sm" id="run" data-ui-tip="Run the code" data-ui-tip-key="mod+enter"><i data-ui-icon="play sm"></i>Run</button></div>
+      <div class="ed"><div class="nums" id="nums" aria-hidden="true"></div><div class="pane"><div class="grow"><div class="bad-line" id="bad" hidden></div><pre aria-hidden="true"><code id="paint"></code></pre><textarea id="code" aria-labelledby="h-code" aria-describedby="keys" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div></div>
+    </section>
+    <section class="side" aria-labelledby="h-out">
+      <div class="head"><h2 id="h-out">Result</h2></div>
+      <p class="old" id="old" hidden><i data-ui-icon="info sm"></i><span>From before your change. Press Run.</span></p>
+      <div class="out" id="out" role="region" aria-labelledby="h-out" tabindex="0"></div>
+    </section>
+  </div>
+  <p class="foot" id="keys">Change anything, then press Run. It uses example customers, and no invoice is sent. <span class="keys"><span id="combo"></span> runs the code, Tab leaves the box.</span></p>
+</main>
+<script>
+/* ---- the same in every option ---- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const WORDS = {
+  js: 'import from const let await async new return if else for of while function throw try catch null true false export typeof', py: 'import from def return if else for in not raise try except None True False with as',
+  php: 'use new return if else foreach throw try catch null true false function echo require', rb: 'require def end return if unless do each nil true false raise puts', go: 'package import func return if nil true false var const range for', sh: 'export curl npm pip composer gem go', json: 'true false null' };
+/** Colours for one piece of code: keywords, strings and comments. Nothing else. */
+function paint(code, lang = 'js') {
+  const note = { js: '//[^\\n]*', php: '//[^\\n]*', go: '//[^\\n]*', json: '(?!)' }[lang] ?? '(?<=^|\\s)#[^\\n]*';
+  const re = new RegExp(`(${note})|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`[^\`\\n]*\`)|(?<![\\w$.@/-])(${WORDS[lang].split(' ').join('|')})(?![\\w/:-])`, 'gm');
+  let out = '', at = 0;
+  for (const m of code.matchAll(re)) { if (lang === 'json' && m[2] && code[m.index + m[0].length] === ':') continue; out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 'c' : m[2] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; }
+  return out + ui.escape(code.slice(at));
+}
+/** Puts text on the clipboard. Says honestly whether it worked. */
+async function toClipboard(text) {
+  if (ui.state === 'blocked') return false;
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* try the old way */ }
+  const back = document.activeElement, t = Object.assign(document.createElement('textarea'), { value: text }); t.style.cssText = 'position:fixed;top:0;left:-99px'; document.body.append(t); t.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { /* not allowed either */ } t.remove(); back?.focus({ preventScroll: true }); return ok;
+}
+/** The copy button: "Copied" for two seconds, or the code selected and the key to press. */
+async function copyWith(button, text, code, said = 'Copied') {
+  const box = code?.closest('.ui-code'); $('.blocked', box ?? undefined)?.remove();
+  if (await toClipboard(text)) { showCopied(button); ui.say(said); return true; }
+  if (code) { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  $('.ui-code__head', box).insertAdjacentHTML('afterend', `<p class="blocked" role="status">${ui.icon('info', 'sm')}<span>Your browser did not allow copying. The code is selected: press ${ui.keyText('mod+c')}.</span></p>`);
+  return false;
+}
+const rest = (button) => { clearTimeout(button.timer); if (button.was) button.innerHTML = button.was; button.classList.remove('is-done'); };
+function showCopied(button, stay) {
+  clearTimeout(button.timer); button.was ??= button.innerHTML; button.classList.add('is-done'); button.innerHTML = `${ui.icon('check', 'sm')}Copied`;
+  if (!stay) button.timer = setTimeout(() => rest(button), 2000);
+}
+/** Only what scrolls is a stop for the Tab key. */
+const watchScroll = new ResizeObserver((list) => list.forEach(({ target: p }) => { const wide = p.scrollWidth > p.clientWidth + 1 || p.scrollHeight > p.clientHeight + 1; p.toggleAttribute('tabindex', wide); if (wide) { p.tabIndex = 0; p.setAttribute('role', 'region'); } else p.removeAttribute('role'); p.dispatchEvent(new CustomEvent('fits', { detail: !wide })); }));
+
+/* ---- this option ---- */
+const EXAMPLE = `const invoice = await harrow.invoices.create({
+  customer: "cus_2841",
+  days: 30,
+  lines: [
+    { text: "Website care, January", amount: 480 },
+    { text: "Extra support, 2 hours", amount: 190 },
+  ],
+});
+
+console.log(invoice);`;
+const VARIANT = { edited: EXAMPLE.replace('amount: 480', 'amount: 520'), error: EXAMPLE.replace('cus_2841', 'cus_9999'), 'too-long': 'let status = "draft";\n\n// Nothing ever changes the status, so this never ends.\nwhile (status !== "paid") {\n  await new Promise((done) => setTimeout(done, 100));\n}' };
+/* What the code can use: a practice copy of the service, inside a worker that can be stopped at any time. It takes one line, so line numbers stay true. */
+const PRACTICE = `const __c={cus_2841:"Bellbird Primary School",cus_0417:"Okafor and Daughters"};let __n=2046;const __show=(v)=>typeof v==="string"?v:v instanceof Error?v.message:JSON.stringify(v,null,2)??String(v);console.log=(...a)=>postMessage({log:a.map(__show).join(" ")});const harrow={invoices:{create:async(o={})=>{if(!o.customer)throw new Error("customer is missing. Try \\"cus_2841\\".");if(!__c[o.customer])throw new Error("No customer "+o.customer+". This example knows cus_2841 and cus_0417.");if(!Array.isArray(o.lines)||!o.lines.length)throw new Error("lines needs at least one line.");const t=o.lines.reduce((s,l,i)=>{if(typeof l.amount!=="number")throw new Error("lines["+i+"].amount must be a number.");return s+l.amount},0),d=new Date(Date.UTC(2026,11,28+(o.days??14)));return{number:"INV-"+__n++,status:"draft",customer:__c[o.customer],due:d.toISOString().slice(0,10),subtotal:t,tax:Math.round(t*10)/100,total:Math.round(t*110)/100}}}};(async()=>{`;
+const LIMIT = 3000, box = $('#code'); let worker = null, timer, ran = EXAMPLE;
+
+function redraw() {
+  const v = box.value; $('#paint').innerHTML = `${paint(v)}\n`; const n = v.split('\n').length;
+  if ($('#nums').children.length !== n) $('#nums').innerHTML = Array.from({ length: n }, (_, i) => `<span>${i + 1}</span>`).join('');
+  $('#reset').hidden = v === EXAMPLE; $('#old').hidden = v === ran || !$('#out').textContent || !!worker;
+}
+function badLine(n) { const b = $('#bad'); $$('.is-bad', $('#nums')).forEach((x) => x.classList.remove('is-bad')); b.hidden = !n; if (!n) return; const h = parseFloat(getComputedStyle($('.nums span')).height); b.style.top = `${12 + (n - 1) * h}px`; $('#nums').children[n - 1]?.classList.add('is-bad'); }
+const print = (text, cls = '') => { const d = document.createElement('div'); d.className = cls; d.textContent = text; $('#out').append(d); };
+function finish(say) { clearTimeout(timer); worker?.terminate(); worker = null; const b = $('#run'); b.innerHTML = `${ui.icon('play', 'sm')}Run`; b.dataset.uiTip = 'Run the code'; redraw(); if (say) ui.say(say); }
+function fail(message, line) { const n = box.value.split('\n').length, l = line > 0 && line <= n ? line : 0; print(`${l ? `Line ${l}: ` : ''}${message}`, 'oops'); badLine(l); finish(`Stopped with an error. ${l ? `Line ${l}: ` : ''}${message}`); }
+function run(quiet) {
+  if (worker) { print('Stopped.', 'hint'); return finish('Stopped'); }
+  const code = box.value; ran = code; $('#out').textContent = ''; $('#old').hidden = true; badLine(0); let lines = 0;
+  const url = URL.createObjectURL(new Blob([`${PRACTICE}\n${code}\n})().then(()=>postMessage({end:1}),(e)=>{const m=/:(\\d+):\\d+\\)?$/m.exec([...String(e&&e.stack||"").split("\\n")].filter((l)=>/blob:/.test(l)&&!/:1:\\d+\\)?$/.test(l))[0]||"");postMessage({error:e&&e.message||String(e),line:m?m[1]-1:0})})`], { type: 'text/javascript' }));
+  worker = new Worker(url); const me = worker; $('#run').innerHTML = `${ui.icon('stop', 'sm')}Stop`; $('#run').dataset.uiTip = 'Stop';
+  worker.onmessage = ({ data }) => {
+    if (me !== worker) return;
+    if ('log' in data) { if (lines++ < 200) print(data.log); else if (lines === 202) print('Only the first 200 lines are shown.', 'hint'); }
+    else if (data.error) fail(data.error, data.line);
+    else { if (!lines) print('It ran, but printed nothing. Add console.log( ) to see a value.', 'hint'); finish(quiet ? '' : `Done. ${$('#out').textContent.slice(0, 160)}`); }
+  };
+  worker.onerror = (e) => { e.preventDefault(); if (me === worker) fail(e.message.replace(/^Uncaught /, ''), e.lineno - 1); };
+  timer = setTimeout(() => { print(`Stopped after ${LIMIT / 1000} seconds. Look for a loop that never ends.`, 'oops'); finish('Stopped after 3 seconds'); }, LIMIT); URL.revokeObjectURL && setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+$('#run').addEventListener('click', () => run());
+box.addEventListener('input', () => { badLine(0); redraw(); });
+box.addEventListener('keydown', (e) => {
+  if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); run(); }
+  else if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { const at = box.selectionStart, line = box.value.slice(0, at).split('\n').at(-1), pad = line.match(/^\s*/)[0] + (/[{[(]\s*$/.test(line) ? '  ' : ''); if (pad) { e.preventDefault(); document.execCommand('insertText', false, `\n${pad}`); } }
+  else if (e.key === 'Escape') $('#run').focus();
+});
+/* Follow the text cursor sideways: the box itself never scrolls, the pane around it does. */
+document.addEventListener('selectionchange', () => { if (document.activeElement !== box) return; const pane = $('.pane'), col = box.value.slice(0, box.selectionEnd).split('\n').at(-1).length, w = $('#paint').getBoundingClientRect().width / Math.max(1, ...box.value.split('\n').map((l) => l.length)), x = col * w; if (x > pane.scrollLeft + pane.clientWidth - 40) pane.scrollLeft = x - pane.clientWidth + 60; else if (x < pane.scrollLeft) pane.scrollLeft = Math.max(0, x - 40); });
+/* Reset goes through the browser's own undo, so Ctrl+Z brings the changes back. */
+$('#reset').addEventListener('click', () => { ui.write(box, EXAMPLE); redraw(); run(); box.focus({ preventScroll: true }); ui.toast(`Back to the example. ${ui.keyText('mod+z')} brings your changes back`); });
+$('#copy').addEventListener('click', async () => { if (await toClipboard(box.value)) { showCopied($('#copy')); ui.say('Copied'); } else { box.focus(); box.select(); ui.toast(`Copying was blocked. The code is selected: press ${ui.keyText('mod+c')}`); } });
+
+$('#combo').textContent = ui.keyText('mod+enter'); box.value = VARIANT[ui.state] ?? EXAMPLE; redraw();
+if (ui.state === 'edited') { box.value = EXAMPLE; run(true); const wait = setInterval(() => { if (!worker) { clearInterval(wait); box.value = VARIANT.edited; redraw(); } }, 30); }
+else run(true);
+</script>
+</body>
+</html>

@@ -21,7 +21,7 @@ Rebuild it with the product's own components.
 3. Three menus: Any kind, Any date, Any order status. Each value has its count: "Orders (113)"
 4. The list, 720 px wide, 20 per page. A row has a picture (product), initials (person or company) or an icon; the title as a link; a muted line with the kind in words, the two facts that matter for that kind and any badge; two lines of text around the matching words
 5. Matching words have a light background in title and text
-6. Numbered pages with previous and next
+6. Numbered pages with previous and next; on a phone "Page 1 of 9"
 
 ## Flow
 
@@ -36,10 +36,11 @@ Rebuild it with the product's own components.
 - Order: the exact words in the title, then words in the title, then in the text; newer first when equal.
 - In a question, small words are left out, and the page says so: "Searched for warranty standing desk."
 - If a word appears nowhere, a known word with the same first letter and one wrong letter is used (two in words of eight letters or more), and the page says so. If that finds nothing either, nothing is corrected.
+- Badges can be searched too: "reply" finds the messages marked Needs a reply.
 - A result says why it is there. When only the delivery area matches, the row adds it: "to Southbank".
 - Words, menus, order, page and opened item are all in the address.
 - Changing a menu or the order goes back to page 1. A new search clears the menus.
-- Values without results are left out of the menus, except a value that is chosen.
+- Values without results are left out of the menus, except a value that is chosen. A menu with nothing to offer is greyed out: messages have no order status.
 
 ## States
 
@@ -92,8 +93,8 @@ The search field gets its own row under the logo. The menus and the sort order b
 
 ## Tested by agents, not by people
 
-- Feel: Nothing to learn. The best matches are mixed, so a menu is the first thing you reach for.
-- Reached 10 of 10 goals, 3.6 presses on average, ease 5.2 of 7
-- Easy: The counts in the menus say what each choice will give; Back returns to the same row, marked Opened; The same page on a phone, nothing moved or hidden
-- Hard: One value per menu, so two statuses at once are not possible; No way to ask for an area without knowing its name
+- Feel: Nothing to learn, and the same at both widths. The first page mixes everything, so you reach for a menu.
+- Reached 8 of 10 goals, 3.2 presses on average, ease 5 of 7
+- Easy: The counts in the menus say what each choice will give; Next goes from one opened result to the following one; Misspelled words are put right, and the page says so
+- Hard: One value per menu, so two statuses at once are not possible; An answered message sat between the three that wait, no filter takes it out
 - Verdict: ship

@@ -22,9 +22,11 @@
   .p .end { text-align: right; font-variant-numeric: tabular-nums; }
   .track { display: block; width: 100%; height: 26px; overflow: visible; } .track line { stroke: var(--line-press); stroke-width: 1; } .track .is-gap { stroke: var(--warn); stroke-width: 2; } .track .is-v { fill: var(--text-muted); } .track .is-miss { fill: var(--surface); stroke: var(--warn); stroke-width: 1.5; } 
   .key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 8px; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; align-items: center; gap: 6px; } .key span { width: 9px; height: 9px; border-radius: 50%; background: var(--text-muted); } .key .is-miss { background: none; border: 1.5px solid var(--warn); }
-  .msg { position: sticky; top: 24px; display: grid; gap: 14px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .msg:focus { outline: 0; } .msg h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: balance; } .msg p { margin: 0; }
+  .msg { position: sticky; top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .msg:focus { outline: 0; } .msg h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: balance; } .msg p { margin: 0; }
   .msg .ui-textarea { min-height: 236px; } .do { display: flex; flex-wrap: wrap; gap: 8px; }
   .settled { display: flex; align-items: center; gap: 12px; padding: 14px 12px; background: var(--bg); } .settled div { flex: 1; min-width: 0; } .settled p { margin: 0; } .settled .ui-icon { flex: none; color: var(--text-muted); }
+  #next { height: auto; min-height: 36px; padding-block: 7px; white-space: normal; text-align: left; line-height: 20px; }
+  .past ul { margin: 4px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .past li { display: grid; padding: 10px 0; border-bottom: 1px solid var(--line); } .past small { font-size: var(--fs-13); color: var(--text-muted); } .past .ui-btn--link { margin-left: -3px; }
   .p:focus { outline: 0; } .note { margin: 0; font-size: var(--fs-13); color: var(--text-muted); }
   .back { display: grid; grid-template-columns: minmax(0, 1fr) auto; } 
   #phone .msg { border: 0; padding: 0; position: static; }
@@ -38,6 +40,7 @@
   <div class="panes" id="panes"><section aria-label="Customers who are late"><ul class="key" aria-hidden="true"><li><span></span>A booking</li><li><span class="is-miss"></span>Usual time, no booking</li></ul><ul class="list" id="list"></ul><button class="ui-btn ui-btn--block" id="more" style="margin-top:16px" hidden></button></section><aside id="side" aria-label="Message"></aside></div>
   <section class="ui-empty" id="empty" hidden><i data-ui-art="calendar"></i><h2 class="ui-title">Everybody books as usual</h2><p>We compare 222 customers with their own habit every morning. 18 others have booked fewer than 4 times, so they have no habit yet.</p></section>
   <p class="note" id="note">18 customers have booked fewer than 4 times. They have no habit yet, so they are never listed.</p>
+  <section class="past" id="past-s"><button class="ui-btn ui-btn--link" id="past-b" aria-expanded="false" aria-controls="past">What came of earlier messages<i data-ui-icon="chevron-down sm"></i></button><ul id="past" hidden><li><span>Northgate Physio</span><small>You wrote on 9 November, when they were 3 weeks late. They booked on 11 November.</small></li><li><span>Harlow Florist</span><small>You wrote on 16 November, when they were 2 weeks late. They booked on 23 November.</small></li><li><span>Ellery &amp; Sons</span><small>You wrote on 23 November, when they were 5 weeks late. No booking since.</small></li></ul></section>
 </main>
 <dialog class="ui-dialog ui-dialog--sheet" id="phone" aria-label="Message"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="phone-b"></div></dialog>
 <div class="ui-menu ui-menu--sheet" id="ok" popover aria-label="There is a reason"><div class="ui-menu__label">What is the reason?</div>
@@ -53,8 +56,7 @@
     make('birchall', 'Tom and Edith Birchall', 5, 9, 165, 'home clean', 3), make('dental', 'Tide Street Dental', 2, 6, 210, 'evening clean', 1, { office: true, person: 'Salma' }),
     make('quintana', 'Pilar Quintana', 4, 7, 165, 'home clean', 4), make('centre', 'Harbour Street Community Hall and Neighbourhood Learning Centre', 8, 13, 640, 'kitchen deep clean', 2, { office: true, person: 'Joan' }), make('whitlock', 'Jonah Whitlock', 6, 9, 165, 'home clean', 5)];
   if (state === 'many') ['Anneke de Vries', 'Samuel Adeyemi', 'Cobalt Studio', 'Ingrid Halvorsen', 'Harrow Lane Vet', 'Mara Lindqvist', 'Tobias Renner', 'Leila Farahani', 'Owen Castellane', 'Ruth Abernathy-Kowalczyk', 'Hugo Marchetti', 'Beatriz Nakamura', 'Ellery & Sons', 'Meridian Bookkeeping', 'Clara Novotny', 'Ezra Lindholm', 'Ada Fitzwilliam', 'Milo Brannagh', 'Sofia Petrakis'].forEach((n, k) => P.push(make(`x${k}`, n, 3 + k % 5, Math.ceil((3 + k % 5) * 1.5) + (k % 3), 145 + (k % 4) * 20, 'home clean', k)));
-  // Worth a year times how late, counted in their own rhythm: a missed fortnight weighs more than a missed fortnight in a yearly habit.
-  P.sort((a, b) => b.year * (b.late / b.every) - a.year * (a.late / a.every));
+  P.sort((a, b) => b.year - a.year); // the order can be checked against the amounts on the screen
   if (state === 'empty') P = [];
   const weeks = (n) => `${Math.round(n)} ${Math.round(n) === 1 ? 'week' : 'weeks'}`, first = (p) => p.person ?? p.name.split(' and ')[0].split(' ')[0];
   const text = (p) => p.text ?? `Hi ${p.id === 'birchall' ? 'Tom and Edith' : first(p)},\n\nYour last ${p.job} was on ${ago(p.last)}, and you usually book every ${weeks(p.every)}. Would you like the same team again? Wednesday 6 or Friday 8 January are free.\n\nIf something was not right last time, please tell me.\n\nNora, Larkfield Cleaning`;
@@ -66,13 +68,13 @@
   let sel = P[0]?.id, shown = 8;
   function settle(p, icon, title, sub, undo = 'Undo') { p.is = { icon, title, sub, undo }; }
   if (state === 'sent') { settle(P[0], 'send', `Message sent to ${P[0].name}`, 'At 9:12 am, by email. If they book, you see it here.', ''); sel = P[1].id; }
-  if (state === 'excused') { settle(P[0], 'calendar', `${P[0].name} now books every ${weeks(P[0].last)}`, `We expect them around ${ago(-2)}, and tell you if they do not come.`); sel = P[1].id; }
+  if (state === 'excused') { settle(P[0], 'calendar', `${P[0].name} now books every ${weeks(P[0].last)}`, `We tell you if they have not booked by ${ago(-2)}.`); sel = P[1].id; }
   const row = (p) => p.is ? `<li class="p" data-id="${p.id}" tabindex="-1"><div class="settled">${ui.icon(p.is.icon)}<div><p>${esc(p.is.title)}</p><small>${esc(p.is.sub)}</small></div>${p.is.undo ? `<button class="ui-btn ui-btn--sm" data-undo>${p.is.undo}</button>` : ''}</div></li>`
     : `<li class="p" data-id="${p.id}" tabindex="-1"><button${p.id === sel ? ' aria-current="true"' : ''}><span><b>${esc(p.name)}</b><small>Every ${weeks(p.every)}, now ${weeks(p.last)}</small></span>${track(p)}<span class="end">$${p.year.toLocaleString('en-AU')}<small>a year</small></span></button></li>`;
   function draw(focus) {
     const n = P.filter((p) => !p.is).length;
-    $('title').textContent = !P.length ? 'Late customers' : n ? `${n} regular ${n === 1 ? 'customer is' : 'customers are'} late` : 'You have answered them all'; $('lead').textContent = P.length ? 'Late against their own habit, not against an average. Most to lose first.' : 'Checked today at 6:00 am';
-    $('panes').hidden = $('note').hidden = !P.length; $('empty').hidden = P.length > 0;
+    $('title').textContent = !P.length ? 'Late customers' : n ? `${n} regular ${n === 1 ? 'customer is' : 'customers are'} late` : 'You have answered them all'; $('lead').textContent = P.length ? 'Late against their own habit, not against an average. Highest yearly spend first.' : 'Checked today at 6:00 am';
+    $('panes').hidden = $('note').hidden = $('past-s').hidden = !P.length; $('empty').hidden = P.length > 0;
     $('list').innerHTML = P.slice(0, shown).map(row).join(''); $('more').hidden = P.length <= shown; $('more').textContent = `Show ${P.length - shown} more`;
     if (focus) document.querySelector(focus)?.focus({ preventScroll: true, focusVisible: false });
   }
@@ -102,9 +104,10 @@
     if (id === 'next') { draw(); message($('side')); $('side').querySelector('.msg').tabIndex = -1; $('side').querySelector('.msg').focus({ focusVisible: false }); }
     if (id === 'more') { shown = P.length; draw(`.p:nth-child(9) button`); }
   });
+  $('past-b').onclick = () => { const on = $('past').hidden; $('past').hidden = !on; $('past-b').setAttribute('aria-expanded', on); };
   $('ok').addEventListener('click', (e) => { const x = e.target.closest('[data-ok]'); if (!x) return; ui.hide($('ok')); const p = P.find((k) => k.id === sel);
     if (x.dataset.ok === 'away') settle(p, 'clock', `${p.name}: away for a while`, `We look again on ${ago(-8)}.`);
-    if (x.dataset.ok === 'rarer') settle(p, 'calendar', `${p.name} now books every ${weeks(p.last)}`, `We expect them around ${ago(-2)}, and tell you if they do not come.`);
+    if (x.dataset.ok === 'rarer') settle(p, 'calendar', `${p.name} now books every ${weeks(p.last)}`, `We tell you if they have not booked by ${ago(-2)}.`);
     if (x.dataset.ok === 'gone') settle(p, 'x', `${p.name}: moved or left`, 'Not listed here again. Their history stays.');
     answered(p); });
   draw(); if (P.length && !narrow()) message($('side'));

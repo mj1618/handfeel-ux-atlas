@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toasts in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tot { position: fixed; inset: 0; display: grid; grid-template-rows: 28px 1fr 32px 32px; overflow: hidden; background: var(--bg); color: var(--text); font: 15px/24px var(--font-mono); }
+  .tot [hidden] { display: none !important; }
+  .tot-head { padding: 2px 16px; font-weight: 700; color: var(--accent); white-space: pre; }
+  .tot-list { overflow-y: auto; padding: 0 0 6px; outline: none; scrollbar-width: thin; } .tot-list > div { padding: 0 16px; white-space: pre; cursor: default; } .tot-list .is-on { background: var(--surface-2); box-shadow: inset 4px 0 0 var(--accent); } .tot-list:focus-visible .is-on { background: var(--accent); color: var(--on-accent); } .tot-list .tot-none { color: var(--text-muted); }
+  .tot-list i { font-style: normal; color: var(--text-muted); } .tot-list:focus-visible .is-on i { color: inherit; }
+
+  /* One line that is always there: the last answer on the left, the job that still runs on the right. */
+  .tot-line { display: flex; justify-content: space-between; gap: 24px; padding: 4px 16px; background: var(--surface-2); white-space: pre; } .tot-msg { display: flex; min-width: 0; } .tot-msg > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .tot-msg > em { flex: none; font-style: normal; } .tot-msg.is-ok::before { content: "✓ "; white-space: pre; color: var(--good); font-weight: 700; } .tot-msg.is-bad { color: var(--bad); font-weight: 700; } .tot-msg.is-bad::before { content: "! "; white-space: pre; } .tot-job { flex: none; color: var(--accent); }
+  .tot kbd { font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .tot-keys { display: flex; gap: 6px; padding: 2px 10px; } .tot-keys button { height: 28px; margin: 0; padding: 0 6px; border: 0; background: none; color: var(--text-muted); font: inherit; white-space: pre; cursor: pointer; } .tot-keys button:hover { color: var(--text); } .tot-keys b { color: var(--text); }
+</style>
+<main class="tot" id="tot">
+  <div class="tot-head" id="tot-head"></div>
+  <div class="tot-list" id="tot-list" role="listbox" tabindex="0" aria-label="Orders"></div>
+  <div class="tot-line"><span class="tot-msg" id="tot-msg"></span><span class="tot-job" id="tot-job"></span></div>
+  <div class="tot-keys" id="tot-keys"></div>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('tot-' + i), list = $('list');
+  const NAMES = ['Harbour Bakery', 'Priya Shah', 'Lindqvist and Daughters Joinery', 'Bright Dental', 'Oak Street Books', 'Marcus Lindqvist', 'Hillside Primary School', 'Laura Bennett', 'Station Cafe', 'North Quay Hotel', 'Sam Okafor', 'Green Lane Garage', 'Anna Weber', 'Parkside Physio', 'City Print', 'Kate Morgan', 'Old Mill Farm Shop', 'Tom Ellis'];
+  let rows = NAMES.map((name, i) => ({ id: 1058 - i, name, sum: 34 + (i * 137) % 410 + (i % 4) * .25, day: `${28 - Math.floor(i / 2)} Dec` })), at = 0, undos = [], log = [], view = 'orders', msg = null, err = null, job = null, back = 0, mailFailed = false, clock = 9 * 3600 + 41 * 60;
+  const pad = (s, n) => { s = String(s); return s.length > n ? s.slice(0, n - 1) + '…' : s.padEnd(n); }, esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  const time = () => { const t = Math.floor(clock); return [t / 3600, t / 60 % 60, t % 60].map((n) => String(Math.floor(n)).padStart(2, '0')).join(':'); };
+
+  function draw() {
+    const m = view === 'messages'; $('head').textContent = m ? 'Messages, newest first' : `Orders (${rows.length})`; list.setAttribute('aria-label', m ? 'Messages' : 'Orders');
+    const data = m ? log : rows; at = Math.max(0, Math.min(at, data.length - 1));
+    list.innerHTML = data.map((r, i) => `<div role="option" id="tot-r${i}" data-i="${i}" aria-selected="${i === at}"${i === at ? ' class="is-on"' : ''}>${m ? `<i>${r.t}</i>  ${r.kind === 'bad' ? '! ' : '✓ '}${esc(r.text)}` : `${r.id}  ${esc(pad(r.name, 36))}<i>${pad(r.day, 10)}</i>${('$' + r.sum.toFixed(2)).padStart(9)}`}</div>`).join('') || `<div class="tot-none">${m ? 'Nothing has happened yet.' : 'No orders left. Press u to bring the last one back.'}</div>`;
+    if (data.length) { list.setAttribute('aria-activedescendant', 'tot-r' + at); $('r' + at).scrollIntoView({ block: 'nearest' }); } else list.removeAttribute('aria-activedescendant');
+    $('keys').innerHTML = (m ? [['Esc', 'back to orders', 'Escape']] : [['a', 'archive'], ['c', 'copy number'], ['e', 'email customer'], ['x', 'export all'], ['u', 'undo'], ['m', 'messages']]).map(([k, t, key]) => `<button type="button" tabindex="-1" data-k="${key ?? k}"><b>${k}</b> ${t}</button>`).join('');
+    line();
+  }
+  function line() {
+    const s = msg ?? err, el = $('msg'); el.className = 'tot-msg' + (s ? ' is-' + s.kind : ''); el.innerHTML = s ? `<span>${esc(s.text)}</span><em>${s.keys ?? ''}</em>` : '';
+    if (job) { const w = Math.round(job.n / job.all * 16); $('job').textContent = `Exporting ${'█'.repeat(w)}${'░'.repeat(16 - w)} ${job.n} of ${job.all}`; } else $('job').textContent = '';
+  }
+  /* A good answer stays until the next one. A problem comes back after it, until it is solved or put away with Esc. */
+  function say(kind, text, keys = '') { const m = { kind, text, keys, t: time() }; log.unshift(m); log = log.slice(0, 50); clearTimeout(back); if (kind === 'bad') { err = m; msg = null; } else { msg = m; if (err) back = setTimeout(() => { msg = null; line(); }, 5000); } if (view === 'messages') draw(); else line(); hf.announce(kind === 'bad' ? 'Problem. ' + el(text + keys) : el(text + keys)); }
+  const el = (h) => h.replace(/<[^>]+>/g, '');
+
+  const DO = {
+    a() { const r = rows[at]; if (!r) return; const i = at; rows.splice(at, 1); undos.push({ text: `Order ${r.id} is back`, fn: () => { rows.splice(Math.min(i, rows.length), 0, r); at = rows.indexOf(r); } }); draw(); say('ok', `Order ${r.id} archived, ${r.name}`, '  <kbd>u</kbd> undo'); },
+    c() { const r = rows[at]; if (!r) return; navigator.clipboard?.writeText?.(String(r.id)).catch(() => {}); say('ok', `Copied ${r.id}`); },
+    e(r = rows[at]) { if (!r) return; if (!mailFailed) { mailFailed = true; const m = r; DO.r = () => { DO.r = null; err = null; DO.e(m); }; return say('bad', `Email to ${r.name} was not sent: mail server not reached`, '  <kbd>r</kbd> try again'); } say('ok', `Email sent to ${r.name}`); },
+    x() { if (job) return say('ok', `The export is still running, ${job.n} of ${job.all}`); job = { n: 0, all: rows.length * 20 }; line(); hf.announce('Export started'); job.id = setInterval(() => { if (hf.paused) return; job.n = Math.min(job.all, job.n + 4); if (job.n < job.all) return line(); clearInterval(job.id); const n = job.all; job = null; say('ok', `Exported ${n} lines to orders-december.csv`); }, 100); },
+    u() { const u = undos.pop(); if (!u) return say('ok', 'Nothing to undo'); u.fn(); draw(); say('ok', u.text, undos.length ? '  <kbd>u</kbd> undo the one before' : ''); },
+    m() { view = 'messages'; keep = at; at = 0; draw(); },
+    r: null,
+  };
+  let keep = 0;
+  function key(k) {
+    if (k === 'Escape' || (k === 'q' && view === 'messages')) { if (view === 'messages') { view = 'orders'; at = keep; return draw(); } if (msg) msg = null; else { err = null; DO.r = null; } clearTimeout(back); return line(); }
+    const n = list.children.length, d = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1, PageDown: 10, PageUp: -10, Home: -999, End: 999 }[k];
+    if (d) { at = Math.max(0, Math.min(n - 1, at + d)); draw(); return true; }
+    if (view === 'orders' || k === 'r') { if (Object.hasOwn(DO, k) && DO[k]) { DO[k](); return true; } } else if (k === 'm') return key('Escape');
+  }
+  addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey || (e.repeat && !/^(Arrow|Page|j|k)/.test(e.key))) return; if (key(e.key) || e.key === 'Escape') e.preventDefault(); });
+  list.addEventListener('click', (e) => { const r = e.target.closest('[data-i]'); if (r) { at = +r.dataset.i; draw(); } });
+  $('keys').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) { key(b.dataset.k); list.focus({ preventScroll: true }); } });
+  $('msg').addEventListener('click', (e) => { if (e.target.matches('kbd')) key(e.target.textContent); });
+  let wheel = 0; list.addEventListener('wheel', (e) => { e.preventDefault(); wheel += e.deltaY; while (Math.abs(wheel) >= 40) { const s = Math.sign(wheel); wheel -= s * 40; key(s > 0 ? 'j' : 'k'); } }, { passive: false });
+  setInterval(() => { if (!hf.paused) clock++; }, 1000);
+  draw();
+  if (hf.preview) { mailFailed = true; at = 2; draw(); DO.a(); DO.x(); clearInterval(job.id); job.n = 156; line(); let k = 0; if (!hf.reducedMotion) setInterval(() => { if (hf.paused) return; if (job) { job.n += 12; if (job.n >= job.all) job.n = 0; } [() => DO.u(), () => key('j'), () => DO.c(), () => DO.a()][k++ % 4](); }, 1800); } else list.focus({ preventScroll: true });
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

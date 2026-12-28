@@ -247,7 +247,12 @@
   function foot() { const n = pend.size - [...out].filter((id) => pend.has(id)).length; $('#revt').textContent = `Review ${plural(pend.size, 'change')}`; $('#apply span').textContent = !n ? 'Nothing ticked' : when === 'now' ? `Apply ${plural(n, 'change')}` : `Schedule ${plural(n, 'change')}`; $('#apply').disabled = !n; }
   $('#look').onclick = (e) => { if (grid.editor) grid.finish(); review(); ui.open('rev', e.currentTarget); };
   $('#revb').addEventListener('change', (e) => { if (e.target.dataset.id) { if (e.target.checked) out.delete(e.target.dataset.id); else out.add(e.target.dataset.id); e.target.closest('.ch').classList.toggle('is-off', !e.target.checked); foot(); } if (e.target.name === 'w') { when = e.target.value; $('#dy').hidden = when !== 'day'; foot(); } });
-  $('#revb').addEventListener('ui:change', (e) => { if (e.detail.value) day = e.detail.value; });
+  /* A day or time that is missing or cannot be read is never swapped for another one: its field says so, and what was pressed waits. */
+  const lacks = (box, say, focus = true, wrong = '') => { const i = box.querySelector('input'), typed = i.value.trim(); if (box.uiGap) { box.uiGap.remove(); box.uiGap = null; i.removeAttribute('aria-invalid'); } if (box.uiValue && !wrong) return false;
+    if (wrong || !typed) { const p = document.createElement('p'); box.uiGap = p; p.className = 'ui-error'; p.id = `${i.id || box.id}-gap`; p.innerHTML = `${ui.icon('alert', 'sm')}<span>${wrong || say}</span>`; box.after(p);
+      i.setAttribute('aria-describedby', [...new Set([...(i.getAttribute('aria-describedby') ?? '').split(' '), p.id])].join(' ').trim()); const gone = (e) => { if (box.uiGap !== p) return; p.remove(); box.uiGap = null; if (!e.detail?.bad) i.removeAttribute('aria-invalid'); }; i.addEventListener('input', gone, { once: true }); box.addEventListener('ui:change', gone, { once: true }); }
+    i.setAttribute('aria-invalid', true); if (focus) i.focus(); return true; };
+  $('#revb').addEventListener('ui:change', (e) => { day = e.detail.value; });
   function apply() {
     const take = items().filter((x) => !out.has(x.id)), left = pend.size - take.length; done = { take, when }; past.length = 0;
     take.forEach((x) => { pend.delete(x.id); if (when === 'now') x.r[x.k] = x.to; }); out.clear(); all(); bar();
@@ -255,7 +260,7 @@
     $('#aft2').textContent = `${when === 'now' ? 'The shop shows the new values.' : 'Until then the shop keeps the old values.'}${left ? ` ${plural(left, 'change')} left out, still waiting in the list.` : ''}`;
     $('#undo').textContent = when === 'now' ? 'Undo all' : 'Call it off'; $('#after').hidden = false; ui.say($('#aft').textContent);
   }
-  $('#apply').onclick = (e) => { const b = e.currentTarget; if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); apply(); ui.close('rev'); $('#undo').focus(); scrollTo(0, 0); }, 600); };
+  $('#apply').onclick = (e) => { const b = e.currentTarget; if (when === 'day' && lacks($('#dy'), 'Choose the day the changes go live')) return; if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); apply(); ui.close('rev'); $('#undo').focus(); scrollTo(0, 0); }, 600); };
   $('#undo').onclick = () => { done.take.forEach((x) => { x.r[x.k] = x.from; pend.set(x.id, x.to); }); done = null; $('#after').hidden = true; all(); bar(); $('#look').focus(); ui.toast('Back to how it was. The changes wait here again'); };
 
   if (ui.state !== 'untouched') { [[1, 'price', 19.5], [2, 'price', 19.5], [3, 'price', 19.5], [4, 'price', 1.95], [5, 'price', 26], [6, 'price', 26], [9, 'price', 89], [10, 'price', 52], [3, 'low', 30]].forEach(([i, k, v]) => pend.set(`${i}.${k}`, v)); theirs.set('10.price', 51); }

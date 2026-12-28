@@ -92,9 +92,9 @@ The new collection fills the first screen: picture, name, line, button, then the
 
 ## Tested by agents, not by people
 
-- Feel: Pleasant to read, and the reasons are worth more than stars. But it answers its own question first and mine second.
-- Reached 10 of 10 goals, 3 presses on average, ease 4.9 of 7
-- Easy: One press to a person with a reason, when the theme fits; The same business has another reason in each collection
-- Hard: A plain need means scrolling past all the picks; The picks show no price until the collection is opened
-- Still open: Success depends on this week's theme, so it needs the search and the list of trades on the same page
+- Feel: The one page that answered a question I could not put into words. For an ordinary need it is a category page with a long picture on top.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 5.2 of 7
+- Easy: A vague situation matched a theme, and one press gave five names with a reason each; A reason in words told me more than the stars
+- Hard: Categories start two screens down on a phone; It only wins when this week has the right theme
+- Still open: It needs the search and the list of trades on the same page, because most needs match no theme
 - Verdict: ship-with-caveats

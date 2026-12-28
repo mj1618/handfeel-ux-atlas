@@ -4,7 +4,7 @@
 Enter bank details, have the name checked, then allow clearly written terms.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Regular bills: memberships, rent, cleaning, school fees, business subscriptions.
 - Avoid when: One-off or small payments, or when you must know at once that the money came.
@@ -91,3 +91,11 @@ BSB and account number stay side by side with a number keypad. The permission st
 - [Payment method list](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/payment-method-list.md): Choose card, wallet, bank or invoice; only the chosen one opens.
 - [Bank transfer with details to copy](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/bank-transfer-first.md) in Pay an invoice online: Amount, account and reference, each with a Copy button, and a code for the bank app.
 - Alternative to [Micro-deposit verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/small-deposit-proof.md) in Connecting and verifying domains, banks and email: We send 1 cent with a code to your bank account, and you type the code here.
+
+## Tested by agents, not by people
+
+- Feel: More work than a wallet, but no other option says so exactly what one agrees to.
+- Reached 8 of 8 goals, 3 presses on average, ease 5.8 of 7
+- Easy: The bank and branch appear as soon as the BSB is complete; First payment, limit and way to stop on one short page; The name check offers the spelling of the bank with one press
+- Hard: Both numbers must be looked up; No way to pay by something else when the account does not work
+- Verdict: ship

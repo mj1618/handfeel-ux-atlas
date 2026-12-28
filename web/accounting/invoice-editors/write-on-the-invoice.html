@@ -218,7 +218,7 @@ TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
       $$('[data-f]', d).forEach((x) => (f && f.field === x.dataset.f ? x.setAttribute('aria-invalid', true) : x.removeAttribute('aria-invalid'))); };
     const load = () => { $$('[data-f]', d).forEach((x) => { x.value = l[x.dataset.f] ?? ''; }); paint(); };
     d.addEventListener('input', (e) => { const f = e.target.dataset.f; if (!f) return; if (f === 'name') l.name = e.target.value; else l[f] = e.target.value; paint(); changed(l); });
-    d.addEventListener('focusout', (e) => { const f = e.target.dataset.f; if (['qty', 'price', 'disc'].includes(f)) { tidy(l, f); e.target.value = l[f]; } });
+    d.addEventListener('focusout', (e) => { const f = e.target.dataset.f; if (['qty', 'price', 'disc'].includes(f)) { tidy(l, f); ui.write(e.target, l[f]); } });
     const ok = () => { if (blank(l) || !fault(l)) return true; l.seen = true; paint(); by('s-' + fault(l).field).focus(); return false; };
     d.addEventListener('keydown', (e) => { if (picks.key(e)) return; if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); by('s-done').click(); } });
     by('s-done').onclick = () => { if (ok()) d.close(); };
@@ -272,7 +272,7 @@ TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
   doc.addEventListener('focusin', (e) => { const t = e.target; if (t.matches('[data-f]')) { t.dataset.was = t.value; if (t.matches('input')) t.select(); } });
   doc.addEventListener('input', (e) => { const t = e.target, f = t.dataset.f, l = ln(t); if (!f) return; if (l) { l[f] = t.value; const a = amount(l); $('[data-sum]', t.closest('tr')).textContent = a === null ? '' : cash(a); money2(); } else if (f === 'note-all') inv.note = t.value; else inv[f] = f === 'no' ? t.value.trim().toUpperCase() : t.value; });
   /* leaving a part finishes it. The page is redrawn only when its shape has to change, and the focus goes where it was going. */
-  doc.addEventListener('focusout', (e) => { const t = e.target, f = t.dataset.f, l = ln(t); if (!f || t.dataset.was === undefined) return; const changed = t.value !== t.dataset.was; if (f === 'name' && !t.uiPicked && changed) typedName(l, t.value); if (['qty', 'price'].includes(f)) { tidy(l, f); t.value = l[f]; } t.uiPicked = false;
+  doc.addEventListener('focusout', (e) => { const t = e.target, f = t.dataset.f, l = ln(t); if (!f || t.dataset.was === undefined) return; const changed = t.value !== t.dataset.was; if (f === 'name' && !t.uiPicked && changed) typedName(l, t.value); if (['qty', 'price'].includes(f)) { tidy(l, f); ui.write(t, l[f]); } t.uiPicked = false;
     const to = e.relatedTarget, k = to?.closest?.('#doc') ? to.dataset.k : null, leaves = l && (!to || ln(to) !== l); if (leaves && !blank(l) && (changed || l.touched)) l.seen = true; if (l && changed) l.touched = true;
     if (changed || (leaves && l.touched)) { commit(); if (!to || k) setTimeout(() => { if (!document.activeElement.closest?.('#doc') || k) draw(k); }, to ? 0 : 160); } });
   doc.addEventListener('change', (e) => { if (e.target.dataset.f === 'tax') { ln(e.target).tax = e.target.value; e.target.dataset.was = e.target.value; money2(); commit(); } });

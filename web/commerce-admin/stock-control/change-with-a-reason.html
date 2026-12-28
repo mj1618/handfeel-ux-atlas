@@ -114,7 +114,7 @@
     by('keepw').hidden = !(kind === 'out' && why === 'Broken'); by('noteh').textContent = why === 'Something else' ? '' : 'Optional';
     by('ql').textContent = kind === 'set' ? 'How many are on the shelf' : 'How many'; by('boxes').hidden = pack() === 1 || !!bad; by('boxes').textContent = `${some(Number(val('q')), 'box', 'boxes')} of ${pack()} = ${units()}`;
     by('res').innerHTML = `<div><dt>In stock</dt><dd>${show(h, n[0])}</dd></div>${a || n[2] ? `<div><dt>Set aside</dt><dd>${show(a, n[2])}</dd></div>` : ''}<div><dt>For sale</dt><dd>${show(forSale(at()), forSale(n))}</dd></div>`;
-    const missing = -forSale(n), w = by('warn'); w.hidden = bad || (missing <= 0 && !p); w.innerHTML = missing > 0 && !bad ? `<b>${missing} too few for the ${p} promised to orders.</b> You can still save; the orders are marked for you.` : `${p} of these are promised to orders.`; w.classList.toggle('ui-muted', missing <= 0);
+    const missing = -forSale(n), w = by('warn'); w.hidden = missing <= 0 && !p; w.innerHTML = missing > 0 && !bad ? `<b>${missing} too few for the ${p} promised to orders.</b> You can still save; the orders are marked for you.` : `${p} of these are promised to orders.`; w.classList.toggle('ui-muted', missing <= 0);
     by('go').textContent = bad ? (kind === 'out' ? 'Remove' : kind === 'in' ? 'Add' : 'Set the count') : kind === 'out' ? (by('keep').checked && why === 'Broken' ? `Set ${units()} aside` : `Remove ${units()}`) : kind === 'in' ? `Add ${units()}` : `Set to ${next()[0]}`;
     if (!bad) err('');
   }
@@ -129,7 +129,8 @@
   by('kind').addEventListener('ui:change', (e) => { if (e.detail.value !== kind) { setKind(e.detail.value); by('q').focus(); } });
   by('why').addEventListener('change', (e) => { why = e.target.value; by('we').hidden = true; if (why === 'Something else') by('note').focus(); draw(); });
   by('q').addEventListener('input', draw); by('st').addEventListener('click', () => setTimeout(draw)); by('unit').addEventListener('change', draw); by('keep').addEventListener('change', draw); by('note').addEventListener('input', () => { by('ne').hidden = true; });
-  by('q').addEventListener('blur', () => { if (val('q')) err(problem()); });
+  // Not at once: the error moves the page, and a press on the button below would miss it
+  by('q').addEventListener('blur', () => setTimeout(() => { if (val('q')) err(problem()); }, 250));
   by('where').addEventListener('change', () => { place = by('where').value; clash = false; dealt = null; clashing(); history(); draw(); });
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-deal]'); if (b) { dealt = Number(b.dataset.deal); clashing(); draw(); by('go').focus(); } });
   by('f').addEventListener('submit', (e) => {

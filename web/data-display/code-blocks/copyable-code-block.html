@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code block with copy button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option: code, its colours, the copy button ---- */
+body { background: var(--surface); }
+.page { max-width: 1120px; margin: 0 auto; padding: var(--sp-6); }
+.cap { margin: 0 0 var(--sp-2); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+.ui-code__head { gap: 2px; padding-right: 6px; } .ui-code__head > .ui-btn { margin-left: 0; }
+.ui-code__title { flex: 1; min-width: 0; margin-right: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-code pre:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+.ui-code code { font: inherit; padding: 0; background: none; }
+.t-k { color: var(--accent); } .t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); }
+.copy { min-width: 84px; justify-content: flex-end; } .copy.is-done { color: var(--good); }
+.blocked { display: flex; gap: 8px; margin: 0; padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; background: var(--surface); } .blocked .ui-icon { flex: none; margin-top: 2px; }
+@media (max-width: 640px) { .page { padding: var(--sp-4); } .ui-code__head { min-height: 52px; } .ui-code__head > .ui-btn, .copy { min-height: 44px; } }
+
+/* ---- this option ---- */
+.forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8); align-items: start; } .forms > div { display: grid; gap: var(--sp-6); min-width: 0; } .forms section { min-width: 0; }
+.cmd { display: block; } .cmd::before { content: "$ "; color: var(--text-muted); } .out { color: var(--text-muted); }
+.one { display: flex; align-items: center; } .one pre { flex: 1; min-width: 0; } .one .copy { margin-right: 6px; }
+.is-wrapped pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.numbered { counter-reset: n; } .numbered .ln { display: block; } .numbered .ln::before { counter-increment: n; content: counter(n); display: inline-block; width: 3ch; margin-right: 2ch; text-align: right; color: var(--text-muted); }
+.more { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 40px; border: 0; border-top: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); cursor: pointer; } .more:hover { background: var(--wash-1); } .more:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 0 0 var(--r-lg) var(--r-lg); }
+.sentence { margin: 0; line-height: 28px; text-wrap: pretty; }
+.incode { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 7px; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--bg); color: var(--text); font: 13px/20px var(--font-mono); cursor: pointer; vertical-align: middle; } .incode:hover { background: var(--wash-2); } .incode .ui-icon { color: var(--text-muted); } .incode.is-done .ui-icon { color: var(--good); }
+@media (max-width: 860px) { .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+@media (max-width: 640px) { .more { min-height: 44px; } .sentence { line-height: 46px; } .incode { min-height: 36px; position: relative; } .incode::after { content: ""; position: absolute; inset: -5px 0; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 class="ui-sr">Code block with copy button</h1>
+  <div class="forms">
+    <div>
+      <section><h2 class="cap">Code</h2>
+        <div class="ui-code"><div class="ui-code__head"><span class="ui-code__title">send-invoice.js</span><button class="ui-btn ui-btn--ghost ui-btn--sm copy" data-of="code" aria-label="Copy send-invoice.js"><i data-ui-icon="copy sm"></i>Copy</button></div><pre aria-label="send-invoice.js"><code id="code"></code></pre></div></section>
+      <section><h2 class="cap">Long lines: scroll, or wrap</h2>
+        <div class="ui-code" id="long-box"><div class="ui-code__head"><span class="ui-code__title">Terminal</span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="wrap" aria-pressed="false">Wrap lines</button><button class="ui-btn ui-btn--ghost ui-btn--sm copy" data-of="long" aria-label="Copy the long command"><i data-ui-icon="copy sm"></i>Copy</button></div><pre aria-label="Long command"><code id="long"></code></pre></div></section>
+      <section><h2 class="cap">In a sentence: press to copy</h2>
+        <p class="sentence">Keep your key in <button class="incode" data-text="HARROW_KEY" aria-label="Copy HARROW_KEY">HARROW_KEY<i data-ui-icon="copy sm"></i></button> and send test invoices to <button class="incode" data-text="test@harrow.example" aria-label="Copy test@harrow.example">test@harrow.example<i data-ui-icon="copy sm"></i></button></p></section>
+    </div>
+    <div>
+      <section><h2 class="cap">One command</h2>
+        <div class="ui-code one"><pre aria-label="Install command"><code id="install"><span class="cmd">npm install @harrow/api</span></code></pre><button class="ui-btn ui-btn--ghost ui-btn--sm copy" data-of="install" aria-label="Copy the install command"><i data-ui-icon="copy sm"></i>Copy</button></div></section>
+      <section><h2 class="cap">Command with its answer: only the command is copied</h2>
+        <div class="ui-code"><div class="ui-code__head"><span class="ui-code__title">Terminal</span><button class="ui-btn ui-btn--ghost ui-btn--sm copy" data-of="run" aria-label="Copy the send command"><i data-ui-icon="copy sm"></i>Copy</button></div><pre aria-label="Send command and its answer"><code id="run"><span class="cmd">harrow invoices send INV-2046</span><span class="out">Sent to accounts@bellbird.example
+Total $737.00, due 27 January 2027</span></code></pre></div></section>
+      <section><h2 class="cap">Long file: the first lines, then all</h2>
+        <div class="ui-code numbered" id="file-box"><div class="ui-code__head"><span class="ui-code__title">overdue-reminders.js</span><button class="ui-btn ui-btn--ghost ui-btn--sm copy" data-of="file" aria-label="Copy all of overdue-reminders.js"><i data-ui-icon="copy sm"></i>Copy</button></div><pre aria-label="overdue-reminders.js"><code id="file"></code></pre><button class="more" id="more" aria-expanded="false"></button></div></section>
+    </div>
+  </div>
+</main>
+<script>
+/* ---- the same in every option ---- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const WORDS = {
+  js: 'import from const let await async new return if else for of while function throw try catch null true false export typeof', py: 'import from def return if else for in not raise try except None True False with as',
+  php: 'use new return if else foreach throw try catch null true false function echo require', rb: 'require def end return if unless do each nil true false raise puts', go: 'package import func return if nil true false var const range for', sh: 'export curl npm pip composer gem go', json: 'true false null' };
+/** Colours for one piece of code: keywords, strings and comments. Nothing else. */
+function paint(code, lang = 'js') {
+  const note = { js: '//[^\\n]*', php: '//[^\\n]*', go: '//[^\\n]*', json: '(?!)' }[lang] ?? '(?<=^|\\s)#[^\\n]*';
+  const re = new RegExp(`(${note})|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`[^\`\\n]*\`)|(?<![\\w$.@/-])(${WORDS[lang].split(' ').join('|')})(?![\\w/:-])`, 'gm');
+  let out = '', at = 0;
+  for (const m of code.matchAll(re)) { if (lang === 'json' && m[2] && code[m.index + m[0].length] === ':') continue; out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 'c' : m[2] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; }
+  return out + ui.escape(code.slice(at));
+}
+/** Puts text on the clipboard. Says honestly whether it worked. */
+async function toClipboard(text) {
+  if (ui.state === 'blocked') return false;
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* try the old way */ }
+  const back = document.activeElement, t = Object.assign(document.createElement('textarea'), { value: text }); t.style.cssText = 'position:fixed;top:0;left:-99px'; document.body.append(t); t.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { /* not allowed either */ } t.remove(); back?.focus({ preventScroll: true }); return ok;
+}
+/** The copy button: "Copied" for two seconds, or the code selected and the key to press. */
+async function copyWith(button, text, code, said = 'Copied') {
+  const box = code?.closest('.ui-code'); $('.blocked', box ?? undefined)?.remove();
+  if (await toClipboard(text)) { showCopied(button); ui.say(said); return true; }
+  if (code) { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  $('.ui-code__head', box).insertAdjacentHTML('afterend', `<p class="blocked" role="status">${ui.icon('info', 'sm')}<span>Your browser did not allow copying. The code is selected: press ${ui.keyText('mod+c')}.</span></p>`);
+  return false;
+}
+const rest = (button) => { clearTimeout(button.timer); if (button.was) button.innerHTML = button.was; button.classList.remove('is-done'); };
+function showCopied(button, stay) {
+  clearTimeout(button.timer); button.was ??= button.innerHTML; button.classList.add('is-done'); button.innerHTML = `${ui.icon('check', 'sm')}Copied`;
+  if (!stay) button.timer = setTimeout(() => rest(button), 2000);
+}
+/** Only what scrolls is a stop for the Tab key. */
+const watchScroll = new ResizeObserver((list) => list.forEach(({ target: p }) => { const wide = p.scrollWidth > p.clientWidth + 1 || p.scrollHeight > p.clientHeight + 1; p.toggleAttribute('tabindex', wide); if (wide) { p.tabIndex = 0; p.setAttribute('role', 'region'); } else p.removeAttribute('role'); p.dispatchEvent(new CustomEvent('fits', { detail: !wide })); }));
+
+/* ---- this option ---- */
+const CODE = `import { Harrow } from "@harrow/api";
+
+const harrow = new Harrow(process.env.HARROW_KEY);
+
+const invoice = await harrow.invoices.create({
+  customer: "cus_2841",
+  due: "2027-01-27",
+  lines: [
+    { text: "Website care, January", amount: 480 },
+    { text: "Extra support, 2 hours", amount: 190 },
+  ],
+});
+
+await harrow.invoices.send(invoice.id);
+console.log(invoice.number); // INV-2046`;
+const LONG = 'curl https://api.harrow.example/v2/invoices/inv_7Hq2/send -H "Authorization: Bearer $HARROW_KEY" -H "Idempotency-Key: 2026-12-28-inv-2046" -d to=accounts@bellbird.example -d copy_to=office@harrow.example -d message="Thank you for your business."';
+const FILE = `import { Harrow } from "@harrow/api";
+
+const harrow = new Harrow(process.env.HARROW_KEY);
+const DAY = 24 * 60 * 60 * 1000;
+
+// First reminder after 3 days, then every 7 days, four in all.
+const FIRST = 3;
+const EVERY = 7;
+const MOST = 4;
+
+function daysLate(invoice, today) {
+  return Math.floor((today - new Date(invoice.due)) / DAY);
+}
+
+function isDue(invoice, today) {
+  const late = daysLate(invoice, today);
+  if (late < FIRST) return false;
+  if (invoice.reminders.length >= MOST) return false;
+  return (late - FIRST) % EVERY === 0;
+}
+
+function wording(invoice, late) {
+  const name = invoice.customer.contact ?? invoice.customer.name;
+  if (invoice.reminders.length === 0) {
+    return \`Hello \${name}, invoice \${invoice.number} was due \${late} days ago.\`;
+  }
+  return \`Hello \${name}, invoice \${invoice.number} is still open.\`;
+}
+
+const today = new Date();
+let sent = 0;
+
+for await (const invoice of harrow.invoices.list({ status: "overdue" })) {
+  if (!isDue(invoice, today)) continue;
+  if (invoice.customer.noReminders) continue;
+
+  try {
+    await harrow.invoices.remind(invoice.id, {
+      to: invoice.customer.email,
+      message: wording(invoice, daysLate(invoice, today)),
+    });
+    sent += 1;
+  } catch (error) {
+    console.error(invoice.number, error.message);
+  }
+}
+
+console.log(\`\${sent} reminders sent\`);`;
+const FIRST_LINES = 8, TEXT = { code: CODE, long: LONG, file: FILE, install: 'npm install @harrow/api', run: 'harrow invoices send INV-2046' };
+
+$('#code').innerHTML = paint(CODE);
+$('#long').innerHTML = `<span class="cmd">${paint(LONG, 'sh')}</span>`;
+const lines = FILE.split('\n');
+$('#file').innerHTML = lines.map((l, i) => `<span class="ln"${i >= FIRST_LINES ? ' hidden' : ''}>${paint(l) || '&#8203;'}</span>`).join('');
+
+$$('.copy').forEach((b) => b.addEventListener('click', () => { if (b.dataset.of === 'file' && ui.state === 'blocked') showFile(true); copyWith(b, TEXT[b.dataset.of], document.getElementById(b.dataset.of)); }));
+$$('.incode').forEach((b) => b.addEventListener('click', async () => {
+  if (!await toClipboard(b.dataset.text)) { const r = document.createRange(); r.selectNode(b.firstChild); getSelection().removeAllRanges(); getSelection().addRange(r); ui.toast(`Copying was blocked. It is selected: press ${ui.keyText('mod+c')}`); return; }
+  clearTimeout(b.timer); const i = () => $('.ui-icon', b); b.classList.add('is-done'); i().outerHTML = ui.icon('check', 'sm'); ui.say('Copied'); b.timer = setTimeout(() => { b.classList.remove('is-done'); i().outerHTML = ui.icon('copy', 'sm'); }, 2000);
+}));
+
+/* Copying a selection by hand leaves out the lines' stand-ins for "empty". */
+document.addEventListener('copy', (e) => { const s = String(getSelection()); if (s.includes('\u200b')) { e.preventDefault(); e.clipboardData.setData('text/plain', s.replaceAll('\u200b', '')); } });
+
+function wrap(on) { $('#long-box').classList.toggle('is-wrapped', on); $('#wrap').setAttribute('aria-pressed', on); $('#wrap').textContent = on ? 'Do not wrap' : 'Wrap lines'; }
+$('#wrap').addEventListener('click', () => wrap(!$('#long-box').classList.contains('is-wrapped')));
+
+function showFile(all) {
+  $$('#file .ln').forEach((l, i) => { l.hidden = !all && i >= FIRST_LINES; }); const b = $('#more'); b.setAttribute('aria-expanded', all);
+  b.innerHTML = `${all ? `Show the first ${FIRST_LINES} lines` : `Show all ${lines.length} lines`}${ui.icon(all ? 'chevron-up' : 'chevron-down', 'sm')}`;
+}
+$('#more').addEventListener('click', () => { const open = $('#more').getAttribute('aria-expanded') === 'true'; showFile(!open); if (open && $('#file-box').getBoundingClientRect().top < 0) $('#file-box').scrollIntoView({ block: 'start' }); });
+
+showFile(ui.state === 'expanded'); wrap(ui.state === 'wrapped');
+$$('pre').forEach((p) => watchScroll.observe(p));
+if (ui.state === 'copied') showCopied($('.copy'), true);
+if (ui.state === 'blocked') copyWith($('.copy'), CODE, $('#code'));
+</script>
+</body>
+</html>

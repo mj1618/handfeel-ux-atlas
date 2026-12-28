@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code with your values filled in</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option: code, its colours, the copy button ---- */
+body { background: var(--surface); }
+.page { max-width: 1120px; margin: 0 auto; padding: var(--sp-6); }
+.cap { margin: 0 0 var(--sp-2); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+.ui-code__head { gap: 2px; padding-right: 6px; } .ui-code__head > .ui-btn { margin-left: 0; }
+.ui-code__title { flex: 1; min-width: 0; margin-right: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-code pre:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+.ui-code code { font: inherit; padding: 0; background: none; }
+.t-k { color: var(--accent); } .t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); }
+.copy { min-width: 84px; justify-content: flex-end; } .copy.is-done { color: var(--good); }
+.blocked { display: flex; gap: 8px; margin: 0; padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; background: var(--surface); } .blocked .ui-icon { flex: none; margin-top: 2px; }
+@media (max-width: 640px) { .page { padding: var(--sp-4); } .ui-code__head { min-height: 52px; } .ui-code__head > .ui-btn, .copy { min-height: 44px; } }
+
+/* ---- this option ---- */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8); align-items: start; } .steps { display: grid; gap: var(--sp-6); min-width: 0; } .steps section { min-width: 0; } h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.ui-code pre { line-height: 28px; }
+.val { padding: 5px 5px 4px; border-radius: var(--r-sm); background: var(--wash-accent); color: var(--text); text-decoration: underline dotted var(--accent) 1px; text-underline-offset: 4px; cursor: pointer; }
+.val:hover { background: color-mix(in oklab, var(--accent) 22%, var(--surface)); } .val:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+.val.is-empty { background: color-mix(in oklab, var(--warn) 16%, var(--surface)); text-decoration-color: var(--warn); } .val.is-empty:hover { background: color-mix(in oklab, var(--warn) 24%, var(--surface)); }
+.mine { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); } .mine h2 { margin: 0; } .mine p { margin: 0; } .mine__top { display: grid; gap: 2px; } .mine__more { display: none; } .mine__body { display: grid; gap: var(--sp-4); }
+.mine .ui-input { font-family: var(--font-mono); font-size: 13px; } .mine__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.miss { display: flex; gap: 8px; margin: 0; padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--surface); font-size: var(--fs-13); line-height: 20px; } .miss .ui-icon { flex: none; margin-top: 2px; color: var(--warn); }
+#edit { width: 320px; } #e-done { margin-top: var(--sp-3); } #edit .ui-input { font-family: var(--font-mono); }
+@media (max-width: 860px) {
+  .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .mine { position: static; order: -1; gap: 0; padding: var(--sp-3) var(--sp-4); } .mine__top { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .mine__top p { grid-column: 1; } .mine__more { display: inline-flex; grid-column: 2; grid-row: 1 / 3; } .mine__body { padding-top: var(--sp-4); } .mine:not(.is-open) .mine__body { display: none; }
+  .ui-code pre { line-height: 32px; } .val { padding: 5px 6px; }
+}
+@media (max-width: 640px) { #edit { width: auto; } .mine .ui-input { font-size: 16px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 class="ui-sr">Code with your values filled in</h1>
+  <div class="cols">
+    <div class="steps" id="steps"></div>
+    <section class="mine" id="mine" aria-labelledby="mine-h">
+      <div class="mine__top"><h2 id="mine-h">Your values</h2><p class="ui-small ui-muted" id="left" role="status"></p><button class="ui-btn mine__more" id="toggle" aria-expanded="false" aria-controls="mine-body">Fill in</button></div>
+      <div class="mine__body" id="mine-body">
+        <div class="ui-field"><label class="ui-label" for="f-shop">Account name</label><input class="ui-input" id="f-shop" data-f="shop" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="ui-error" hidden></p></div>
+        <div class="ui-field"><label class="ui-label" for="f-key">Test key</label><div class="ui-control"><input class="ui-input" id="f-key" data-f="key" type="password" autocomplete="off" spellcheck="false" aria-describedby="key-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="eye" aria-pressed="false" aria-label="Show key"><i data-ui-icon="eye"></i></button></div><p class="ui-help" id="key-h">Starts with test_. Settings, API keys.</p><p class="ui-error" hidden></p></div>
+        <div class="ui-field"><label class="ui-label" for="f-cus">Customer ID</label><input class="ui-input" id="f-cus" data-f="cus" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="cus-h"><p class="ui-help" id="cus-h">Such as cus_2841</p><p class="ui-error" hidden></p></div>
+        <div class="ui-field"><label class="ui-label" for="f-mail">Send it to</label><input class="ui-input" id="f-mail" data-f="mail" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="ui-error" hidden></p></div>
+        <div class="mine__foot"><p class="ui-small ui-muted">Kept in this browser tab only</p><button class="ui-btn ui-btn--ghost ui-btn--sm" id="clear">Clear all</button></div>
+      </div>
+    </section>
+  </div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="edit" popover role="dialog" aria-label="Change this value"><div class="ui-field"><label class="ui-label" for="e-in" id="e-label"></label><input class="ui-input" id="e-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="e-help"><p class="ui-help" id="e-help"></p><p class="ui-error" hidden></p></div><button class="ui-btn ui-btn--primary" id="e-done">Done</button></div>
+<script>
+/* ---- the same in every option ---- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const WORDS = {
+  js: 'import from const let await async new return if else for of while function throw try catch null true false export typeof', py: 'import from def return if else for in not raise try except None True False with as',
+  php: 'use new return if else foreach throw try catch null true false function echo require', rb: 'require def end return if unless do each nil true false raise puts', go: 'package import func return if nil true false var const range for', sh: 'export curl npm pip composer gem go', json: 'true false null' };
+/** Colours for one piece of code: keywords, strings and comments. Nothing else. */
+function paint(code, lang = 'js') {
+  const note = { js: '//[^\\n]*', php: '//[^\\n]*', go: '//[^\\n]*', json: '(?!)' }[lang] ?? '(?<=^|\\s)#[^\\n]*';
+  const re = new RegExp(`(${note})|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`[^\`\\n]*\`)|(?<![\\w$.@/-])(${WORDS[lang].split(' ').join('|')})(?![\\w/:-])`, 'gm');
+  let out = '', at = 0;
+  for (const m of code.matchAll(re)) { if (lang === 'json' && m[2] && code[m.index + m[0].length] === ':') continue; out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 'c' : m[2] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; }
+  return out + ui.escape(code.slice(at));
+}
+/** Puts text on the clipboard. Says honestly whether it worked. */
+async function toClipboard(text) {
+  if (ui.state === 'blocked') return false;
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* try the old way */ }
+  const back = document.activeElement, t = Object.assign(document.createElement('textarea'), { value: text }); t.style.cssText = 'position:fixed;top:0;left:-99px'; document.body.append(t); t.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { /* not allowed either */ } t.remove(); back?.focus({ preventScroll: true }); return ok;
+}
+/** The copy button: "Copied" for two seconds, or the code selected and the key to press. */
+async function copyWith(button, text, code, said = 'Copied') {
+  const box = code?.closest('.ui-code'); $('.blocked', box ?? undefined)?.remove();
+  if (await toClipboard(text)) { showCopied(button); ui.say(said); return true; }
+  if (code) { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  $('.ui-code__head', box).insertAdjacentHTML('afterend', `<p class="blocked" role="status">${ui.icon('info', 'sm')}<span>Your browser did not allow copying. The code is selected: press ${ui.keyText('mod+c')}.</span></p>`);
+  return false;
+}
+const rest = (button) => { clearTimeout(button.timer); if (button.was) button.innerHTML = button.was; button.classList.remove('is-done'); };
+function showCopied(button, stay) {
+  clearTimeout(button.timer); button.was ??= button.innerHTML; button.classList.add('is-done'); button.innerHTML = `${ui.icon('check', 'sm')}Copied`;
+  if (!stay) button.timer = setTimeout(() => rest(button), 2000);
+}
+/** Only what scrolls is a stop for the Tab key. */
+const watchScroll = new ResizeObserver((list) => list.forEach(({ target: p }) => { const wide = p.scrollWidth > p.clientWidth + 1 || p.scrollHeight > p.clientHeight + 1; p.toggleAttribute('tabindex', wide); if (wide) { p.tabIndex = 0; p.setAttribute('role', 'region'); } else p.removeAttribute('role'); p.dispatchEvent(new CustomEvent('fits', { detail: !wide })); }));
+
+/* ---- this option ---- */
+const FIELDS = {
+  shop: { name: 'account name', blank: 'YOUR_ACCOUNT', help: 'The first part of your address, before .harrow.example', bad: (v) => /^[a-z0-9-]+$/.test(v) ? '' : 'Use small letters, numbers and hyphens, such as harrow-street' },
+  key: { name: 'test key', blank: 'YOUR_TEST_KEY', help: 'Starts with test_. Settings, API keys.', bad: (v) => /^live_/.test(v) ? 'This is a live key: it would send real invoices. Use the key that starts with test_' : /^test_\w{6,}$/.test(v) ? '' : 'A test key starts with test_ and has no spaces' },
+  cus: { name: 'customer ID', blank: 'YOUR_CUSTOMER_ID', help: 'Such as cus_2841', bad: (v) => /^cus_\w+$/.test(v) ? '' : 'Starts with cus_, such as cus_2841' },
+  mail: { name: 'email address', blank: 'YOUR_EMAIL', help: 'Where the test invoice goes', bad: (v) => /^[^\s@"]+@[^\s@"]+\.[^\s@"]+$/.test(v) ? '' : 'Write the whole address, such as office@harrow.example' },
+};
+/* {{key}} marks a place for a value. The same mark in several examples is one value. */
+const STEPS = [
+  { id: 's1', title: '1. Keep your key in the terminal', code: 'export HARROW_KEY="{{key}}"' },
+  { id: 's2', title: '2. Create a test invoice', code: `curl https://{{shop}}.harrow.example/v2/invoices \\
+  -H "Authorization: Bearer $HARROW_KEY" \\
+  -d customer={{cus}} \\
+  -d "text=Website care, January" \\
+  -d amount=480.00` },
+  { id: 's3', title: '3. Send it to yourself', code: `curl https://{{shop}}.harrow.example/v2/invoices/last/send \\
+  -H "Authorization: Bearer $HARROW_KEY" \\
+  -d to={{mail}}` },
+];
+const START = { default: { shop: 'harrow-street', mail: 'office@harrow.example' }, filled: { shop: 'harrow-street', mail: 'office@harrow.example', key: 'test_4fQ9x2LmT7', cus: 'cus_2841' }, 'live-key': { shop: 'harrow-street', mail: 'office@harrow.example', cus: 'cus_2841' } };
+const NAME = 'harrow-docs-values', keep = () => { try { sessionStorage.setItem(NAME, JSON.stringify(typed)); } catch { /* it lasts for this page */ } };
+let saved = null; try { saved = ui.state === 'default' ? JSON.parse(sessionStorage.getItem(NAME)) : null; } catch { /* nothing kept */ }
+const typed = { shop: '', key: '', cus: '', mail: '', ...(saved ?? START[ui.state] ?? START.default) };
+let showKey = false, now = null;
+
+const clean = (v) => v.trim().replace(/^["'`]+|["'`]+$/g, ''), good = (f) => { const v = clean(typed[f]); return v && !FIELDS[f].bad(v) ? v : ''; };
+const missing = (s) => [...new Set([...s.code.matchAll(/{{(\w+)}}/g)].map((m) => m[1]))].filter((f) => !good(f));
+const list = (fs) => fs.map((f) => FIELDS[f].name).join(', ').replace(/, ([^,]*)$/, ' and $1');
+const real = (code) => code.replace(/{{(\w+)}}/g, (_, f) => good(f) || FIELDS[f].blank);
+const seen = (f) => { const v = good(f); return !v ? FIELDS[f].blank : f === 'key' && !showKey ? `test_••••${v.slice(-3)}` : v; };
+
+/* The code is drawn once. After that only the words inside the marks change. */
+$('#steps').innerHTML = STEPS.map((s) => `<section aria-labelledby="${s.id}-h"><h2 id="${s.id}-h">${s.title}</h2><div class="ui-code" data-step="${s.id}"><div class="ui-code__head"><span class="ui-code__title">Terminal</span><button class="ui-btn ui-btn--ghost ui-btn--sm copy" aria-label="Copy step ${s.title}">${ui.icon('copy', 'sm')}Copy</button></div><p class="miss" role="status" hidden></p><pre aria-label="${s.title}"><code>${paint(s.code, 'sh').replace(/{{(\w+)}}/g, (_, f) => `<span class="val" role="button" tabindex="0" data-v="${f}"></span>`)}</code></pre></div></section>`).join('');
+
+function fill() {
+  $$('.val').forEach((el) => { const f = el.dataset.v, t = seen(f); if (el.textContent !== t) el.textContent = t; el.classList.toggle('is-empty', !good(f)); el.setAttribute('aria-label', good(f) ? `${FIELDS[f].name}: ${t}. Change` : `Fill in the ${FIELDS[f].name}`); });
+  const left = Object.keys(FIELDS).filter((f) => !good(f)).length; const say = left ? `${left} of 4 still to fill in` : 'All 4 are in the examples'; if ($('#left').textContent !== say) $('#left').textContent = say;
+  $('#clear').hidden = !Object.values(typed).some(Boolean); if (!$('#mine').classList.contains('is-open')) $('#toggle').textContent = left ? 'Fill in' : 'Change';
+  $$('.miss').forEach((p) => { if (!p.hidden) tellMissing(p.closest('.ui-code')); });
+}
+function set(f, v, from) { typed[f] = v; for (const i of [document.getElementById(`f-${f}`), now === f ? $('#e-in') : null]) if (i && i !== from && i.value !== v) i.value = v; fill(); keep(); }
+/** An error waits until the person leaves the field, except for a live key: that one is said at once. */
+function judge(f, input) {
+  const v = clean(input.value), bad = v ? FIELDS[f].bad(v) : '', field = input.closest('.ui-field'), e = $('.ui-error', field), h = $('.ui-help', field);
+  input.toggleAttribute('aria-invalid', !!bad); if (bad) input.setAttribute('aria-invalid', 'true'); e.hidden = !bad; if (h) h.hidden = !!bad; e.innerHTML = bad ? `${ui.icon('alert', 'sm')}<span>${bad}</span>` : ''; return !bad;
+}
+function wire(input, name) {
+  input.addEventListener('input', () => { const f = name(); set(f, input.value, input); if (input.getAttribute('aria-invalid') || /^\W*live_/.test(input.value)) judge(f, input); });
+  input.addEventListener('change', () => { const f = name(), v = clean(input.value); if (v !== input.value) { ui.write(input, v); set(f, v, input); } judge(f, input); const other = document.getElementById(`f-${f}`); if (other !== input) judge(f, other); });
+}
+$$('[data-f]').forEach((i) => { i.value = typed[i.dataset.f]; wire(i, () => i.dataset.f); });
+wire($('#e-in'), () => now);
+
+/* Press a value in the code to change it there. */
+function edit(el) {
+  now = el.dataset.v; const f = FIELDS[now], i = $('#e-in'); $('#e-label').textContent = f.name[0].toUpperCase() + f.name.slice(1); $('#e-help').textContent = f.help; i.value = typed[now]; judge(now, i);
+  ui.show($('#edit'), el, { align: 'start', from: el }); i.focus(); i.select(); el.setAttribute('aria-expanded', 'true');
+  $('#edit').addEventListener('toggle', function shut(e) { if (e.newState !== 'closed') return; $('#edit').removeEventListener('toggle', shut); el.removeAttribute('aria-expanded'); if (document.activeElement === document.body || $('#edit').contains(document.activeElement)) el.focus(); });
+}
+$('#steps').addEventListener('click', (e) => { const v = e.target.closest('.val'); if (v && getSelection().isCollapsed) edit(v); });
+$('#steps').addEventListener('keydown', (e) => { if (e.target.matches('.val') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); edit(e.target); } });
+const done = () => { if (judge(now, $('#e-in'))) ui.hide($('#edit')); };
+$('#e-done').addEventListener('click', done); $('#e-in').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#e-in').dispatchEvent(new Event('change')); done(); } });
+
+/* Copy takes the real values. What is still missing is said, not hidden. */
+function tellMissing(box) { const s = STEPS.find((x) => x.id === box.dataset.step), m = missing(s), p = $('.miss', box); p.hidden = !m.length; const t = `Still to fill in before you run it: ${list(m)}.`; if (m.length && p.textContent !== t) p.innerHTML = `${ui.icon('alert', 'sm')}<span>${t}</span>`; return m; }
+$('#steps').addEventListener('click', async (e) => { const b = e.target.closest('.copy'); if (!b) return; const box = b.closest('.ui-code'), s = STEPS.find((x) => x.id === box.dataset.step); await copyWith(b, real(s.code), $('code', box), missing(s).length ? 'Copied' : 'Copied with your values'); tellMissing(box); });
+/* A selection copied by hand gets the real values too, also where the key is shown with dots. */
+document.addEventListener('copy', (e) => { const s = getSelection(); if (s.isCollapsed || !$('#steps').contains(s.anchorNode)) return; const part = s.getRangeAt(0).cloneContents(); if (!part.querySelector?.('.val')) return; part.querySelectorAll('.val').forEach((v) => { v.textContent = good(v.dataset.v) || FIELDS[v.dataset.v].blank; }); e.preventDefault(); e.clipboardData.setData('text/plain', part.textContent); });
+
+$('#eye').addEventListener('click', () => { showKey = !showKey; $('#f-key').type = showKey ? 'text' : 'password'; $('#eye').setAttribute('aria-pressed', showKey); $('#eye').innerHTML = ui.icon(showKey ? 'eye-off' : 'eye'); fill(); });
+$('#toggle').addEventListener('click', () => { const open = $('#mine').classList.toggle('is-open'); $('#toggle').setAttribute('aria-expanded', open); if (open) { $('#toggle').textContent = 'Close'; const i = $$('[data-f]').find((x) => !good(x.dataset.f)); i?.focus(); } else fill(); });
+$('#clear').addEventListener('click', () => { const before = { ...typed }; const put = (o) => { Object.assign(typed, o); $$('[data-f]').forEach((i) => { i.value = typed[i.dataset.f]; judge(i.dataset.f, i); }); fill(); keep(); }; put({ shop: '', key: '', cus: '', mail: '' }); $('#f-shop').focus({ preventScroll: true }); ui.toast('Values cleared', { action: 'Undo', onAction: () => put(before) }); });
+
+fill(); $$('pre').forEach((p) => watchScroll.observe(p));
+if (ui.state === 'copied-with-gaps') { showCopied($('[data-step=s2] .copy'), true); tellMissing($('[data-step=s2]')); }
+if (ui.state === 'live-key') { $('#mine').classList.add('is-open'); $('#toggle').textContent = 'Close'; $('#toggle').setAttribute('aria-expanded', 'true'); $('#f-key').value = typed.key = 'live_9aK2mPz81Q'; judge('key', $('#f-key')); fill(); }
+if (ui.state === 'editing') queueMicrotask(() => requestAnimationFrame(() => edit($('.val[data-v=cus]'))));
+</script>
+</body>
+</html>

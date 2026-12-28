@@ -3,16 +3,16 @@
 
 Let someone pay by card or another way, without typing errors or doubt.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: credit card form, card input, card number field, payment form, payment method picker, payment element, saved cards, wallet buttons, express checkout buttons, direct debit form, bank details form, iban field, sort code, pay by bank.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+7 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: credit card form, card input, card number field, payment form, payment method picker, payment element, saved cards, wallet buttons, express checkout buttons, direct debit form, bank details form, iban field, sort code, pay by bank, cvv field, checkout payment fields.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If you take cards and need one form: **Card details form** (`stacked-card-form`). Every field has its label, so people can copy, check and correct.
 - If you offer two to six ways to pay: **Payment method list** (`payment-method-list`). All ways are in view and only the chosen one takes room.
-- If most people come back and pay again: **Saved cards with new card option** (`saved-card-picker`). One press instead of sixteen digits.
-- If many people are on a phone or have a wallet: **Wallet buttons above a card form** (`wallet-buttons-first`). Approving with a finger or face replaces the form.
+- If most people come back and pay again: **Saved cards with new card option** (`saved-card-picker`). One press instead of a whole form, and a refused card is replaced with two.
+- If many people are on a phone or have a wallet: **Wallet buttons above a card form** (`wallet-buttons-first`). Two presses and nothing to type, and still a way out when a card is refused.
 - If you bill regularly and card fees or expired cards hurt: **Bank account and direct debit** (`bank-account-mandate`). Bank accounts do not expire, and the permission is written out.
 - If the card goes in a narrow panel or popover: **Single-line card field** (`single-line-card-field`). Three fields take the height of one.
 - If your customers' banks support approval in the app: **Approve in bank app** (`approve-in-bank-app`). People type one thing they know by heart and approve at their own bank.
@@ -26,44 +26,44 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Saved cards with new card option | Nothing, sometimes the code | High: four last digits and date | High | Very good | In seconds | Medium |
 | Wallet buttons above a card form | Nothing | Medium: amount in the wallet | High if they use one | Best | In seconds | Medium: availability per device |
 | Bank account and direct debit | Name, bank and account number | High: checked with the bank | Medium: numbers must be looked up | Good | After about 2 working days | High: legal text, notices |
-| Single-line card field | Number, expiry, code | Medium: number may be folded | Medium: fields move on alone | Good, number folds away | In seconds | High: focus rules |
-| Approve in bank app | Mobile number or email | High: approved in the bank app | Medium: still new to many | Very good: app on same device | About a minute after approval | High: waiting, expiry, decline |
+| Single-line card field | Number, expiry, code | Medium: caught early, but folded | Medium: fields move on alone | Good, number folds away | In seconds | High: focus rules |
+| Approve in bank app | Mobile number or email | Medium: wrong number goes elsewhere | Medium: still new to many | Very good: app on same device | About a minute after approval | High: waiting, expiry, decline |
 
 ## Options
 
 ### 1. Card details form (`stacked-card-form`)
 
-Number, expiry, security code and name, each in its own labelled field. Best for: Almost every product that takes cards: checkouts, subscriptions, adding a card in settings. Avoid when: Most people have a saved card or a wallet, or the panel is too low for three rows.
+Number, expiry, security code and name, each in its own labelled field. Best for: Almost every product that takes cards: checkouts, subscriptions, adding a card in settings. Avoid when: Most people have a saved card or a wallet, or the panel is too low for three rows. In the test: Slow but calm. Nothing moves by itself, and every mistake is named beside its field.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/stacked-card-form.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/stacked-card-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/stacked-card-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/stacked-card-form.html)
 
 ### 2. Payment method list (`payment-method-list`)
 
-Choose card, wallet, bank or invoice; only the chosen one opens. Best for: Two to six ways to pay, where different customers prefer different ones. Avoid when: You only take cards, or nearly everybody uses one way: show that one and a link to the rest.
+Choose card, wallet, bank or invoice; only the chosen one opens. Best for: Two to six ways to pay, where different customers prefer different ones. Avoid when: You only take cards, or nearly everybody uses one way: show that one and a link to the rest. In the test: Everything on offer is visible, and a dead end with one way is one press from the next.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/payment-method-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/payment-method-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/payment-method-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/payment-method-list.html)
 
 ### 3. Saved cards with new card option (`saved-card-picker`)
 
-Pick a card you used before, renew its date, or add a new one. Best for: Customers who sign in and pay again: shops, bookings, subscriptions, travel. Avoid when: People pay as guests, or share one sign-in with others.
+Pick a card you used before, renew its date, or add a new one. Best for: Customers who sign in and pay again: shops, bookings, subscriptions, travel. Avoid when: People pay as guests, or share one sign-in with others. In the test: One press and done. The best way out of a refusal, because another card is already there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/saved-card-picker.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/saved-card-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/saved-card-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/saved-card-picker.html)
 
 ### 4. Wallet buttons above a card form (`wallet-buttons-first`)
 
-Press a wallet button and approve, or fill in the card form below it. Best for: Phones, first-time buyers and one-off payments, where typing a card loses people. Avoid when: You offer many ways to pay: a list is calmer. Or business buyers who pay with a company card.
+Press a wallet button and approve, or fill in the card form below it. Best for: Phones, first-time buyers and one-off payments, where typing a card loses people. Avoid when: You offer many ways to pay: a list is calmer. Or business buyers who pay with a company card. In the test: Fast and reassuring: the wallet repeats who, how much and what today costs before the yes.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/wallet-buttons-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/wallet-buttons-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/wallet-buttons-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/wallet-buttons-first.html)
 
 ### 5. Bank account and direct debit (`bank-account-mandate`)
 
-Enter bank details, have the name checked, then allow clearly written terms. Best for: Regular bills: memberships, rent, cleaning, school fees, business subscriptions. Avoid when: One-off or small payments, or when you must know at once that the money came.
+Enter bank details, have the name checked, then allow clearly written terms. Best for: Regular bills: memberships, rent, cleaning, school fees, business subscriptions. Avoid when: One-off or small payments, or when you must know at once that the money came. In the test: More work than a wallet, but no other option says so exactly what one agrees to.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/bank-account-mandate.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/bank-account-mandate.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/bank-account-mandate-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/bank-account-mandate.html)
 
 ### 6. Single-line card field (`single-line-card-field`)
 
-Number, expiry and code in one box that moves on by itself. Best for: Small panels, popovers and inline "update card" rows, for people who know such fields. Avoid when: Customers are new or older, or there is room for separate labelled fields.
+Number, expiry and code in one box that moves on by itself. Best for: Small panels, popovers and inline "update card" rows, for people who know such fields. Avoid when: Customers are new or older, or there is room for separate labelled fields. In the test: The quickest way to type a card, as long as every digit is right.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/single-line-card-field.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/single-line-card-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/single-line-card-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/single-line-card-field.html)
 
 ### 7. Approve in bank app (`approve-in-bank-app`)
 
-Enter your mobile number, then approve the payment in your own bank app. Best for: Countries where banks support it (PayTo, pay by bank and similar), larger sums, and people who do not trust card forms. Avoid when: Many customers have a bank that does not take part, or their phone is not at hand.
+Enter your mobile number, then approve the payment in your own bank app. Best for: Countries where banks support it (PayTo, pay by bank and similar), larger sums, and people who do not trust card forms. Avoid when: Many customers have a bank that does not take part, or their phone is not at hand. In the test: Very little to type, but it leaves the page and trusts that the mobile number is right.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/approve-in-bank-app.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/approve-in-bank-app.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/approve-in-bank-app-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/approve-in-bank-app.html)
 
 ## Pitfalls
@@ -81,6 +81,36 @@ Enter your mobile number, then approve the payment in your own bank app. Best fo
 - A wallet button on a device without a wallet. Ask the device first, and leave the button out.
 - "Paid" right after a bank payment was sent. It is on its way. Say when it will be known, and tell people by email.
 - A second press that charges twice. Lock the button and let the server accept each payment once.
+- An error line that appears while somebody presses the button. The button moves and the press is lost. Show the error after the press.
+- Opening a wallet or bank request with the focus on Approve. A second Enter then pays unread. Put the focus on the heading or the list of cards.
+
+## Test results
+
+agent-driven browser session, same goals on every option. A tap, a key such as Tab, and typing one value are one press each. Goal 1 is counted from the moment the slip was made, goal 2 from the moment the bank had said no. The refused cards were filled in with the test links of the demo. The numbers are from the final version, so the way was already known., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for one card form in almost any product: **Card details form**. The most presses (nine), but a slip was named at its field and put right with two, and nothing had to be typed twice.
+- Best for customers who come back: **Saved cards with new card option**. One press to finish, and two after a refused card. No other option was as short in both.
+- Best for first-time buyers, above all on a phone: **Wallet buttons above a card form**. Two presses with nothing to type, and two after a refused card.
+- Best for several ways to pay: **Payment method list**. After a refusal another way was one press away, and the fees and waiting times were already in view.
+- Best for knowing exactly what one agrees to: **Bank account and direct debit**. The only one that showed the date of the first payment, a limit and how to stop before the yes. It took eight presses.
+- Best for a card in a narrow panel, for people who know such fields: **Single-line card field**. Five presses instead of nine. A slip cost more here than in the card form: three presses instead of two.
+- Best for paying from the bank without a card or account number: **Approve in bank app**. One value to type and four or five presses, against three values and eight presses for direct debit. A slip in the mobile number is not caught.
+
+Goals:
+1. Get it sorted so the cleaners receive their money every time
+2. I fumbled one figure while copying: notice it and put it right
+3. Hard: my money gets knocked back. Finish anyway, without starting over
+4. Be certain how much leaves, and when, before I agree
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Card details form | 4/4 | 3.5 | 4/4 | 5.5 | 4/4 | 3.5 | 4/4 | 5.5 | 0 |
+| Payment method list | 4/4 | 2 | 4/4 | 6 | 4/4 | 2 | 4/4 | 6 | 0 |
+| Saved cards with new card option | 4/4 | 1.3 | 4/4 | 6.5 | 4/4 | 1.3 | 4/4 | 6.5 | 0 |
+| Wallet buttons above a card form | 4/4 | 1.5 | 4/4 | 6.5 | 4/4 | 1.5 | 4/4 | 6.5 | 0 |
+| Bank account and direct debit | 4/4 | 3 | 4/4 | 5.8 | 4/4 | 3 | 4/4 | 5.8 | 0 |
+| Single-line card field | 4/4 | 2.8 | 4/4 | 5.5 | 4/4 | 2.8 | 4/4 | 5.5 | 2 |
+| Approve in bank app | 4/4 | 2.3 | 4/4 | 5.3 | 4/4 | 2.8 | 4/4 | 5.3 | 2 |
 
 ## Often used with it
 

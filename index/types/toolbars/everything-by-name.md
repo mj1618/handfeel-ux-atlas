@@ -4,7 +4,7 @@
 A row of words such as File, Edit and View, each opening a menu of commands.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toolbars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Large tools with thirty or more commands: editors, spreadsheets, report builders, accounting on a desktop.
 - Avoid when: The product has a handful of commands, or the words would be pages. Use buttons or a navbar.
@@ -37,9 +37,10 @@ Rebuild it with the product's own components. Not tested yet.
 - Three dots after a name mean that something is asked first.
 - Submenus open after 0.14 seconds of rest, or at once with Right.
 - A choice closes the menu, also when it is a tick.
-- The search matches the name, the path and other words people use: photo finds Picture. At most nine results. With nothing typed it shows six common commands.
+- The search matches the start of words in the name, the path and other words people use: photo finds Picture, and row does not find Narrow. Names that begin with the letters come first. At most nine results. With nothing typed it shows six common commands.
 - Commands that are off are found too, with their reason, but cannot be chosen.
 - The menu bar is the complete list. No command exists only in a toolbar.
+- Find a command remembers what was selected before it opened. The command works on that, and Escape gives it back.
 
 ## States
 
@@ -62,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One button, Menu, opens a sheet with the seven names. Each opens its list in the same sheet, with a back arrow. Ticks can be set one after the other. Find a command becomes an icon.
+One button, Menu, opens a sheet with the seven names. Each opens its list in the same sheet, with a back arrow. Ticks can be set one after the other, and the sheet stays open. Any other command closes it, also Link, which then asks for the address. Find a command becomes an icon.
 
 ## Accessibility
 
@@ -92,3 +93,12 @@ One button, Menu, opens a sheet with the seven names. Each opens its list in the
 - [Nested submenus](https://mj1618.github.io/handfeel-ui-library/index/types/menus/submenus-you-can-reach.md) in Menus: Some rows open a second menu to the side, such as Move to or Export as.
 - [Overflow toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/folds-into-more.md): When the row gets narrow, the least used tools move into a More menu.
 - Alternative to [Key tips on the controls](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/keys-shown-in-place.md) in Tooltips and popovers: Hold Alt and every button shows its letter. Press the letter to use the button.
+
+## Tested by agents, not by people
+
+- Feel: Never the fastest, but all five jobs are where their names say. Good for the commands people use once a month.
+- Reached 10 of 10 goals, 3 presses on average, ease 5.7 of 7
+- Easy: All five goals reached at both widths; Every command has a name, so there are no icons to guess; A command that is off says what to do first; Find a command takes everyday words, such as photo
+- Hard: Always at least two presses, three or four on a phone; The page shows no tools until a menu is open
+- Still open: On a phone the common tools are three presses away. Put a small toolbar beside it
+- Verdict: ship

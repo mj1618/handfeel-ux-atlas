@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay run table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all pay run options ---- */
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 72px; }
+  .wrap--mid { max-width: 1120px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .lead { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .top__end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-4) var(--sp-4) 104px; } .h1 { font-size: 22px; line-height: 29px; } }
+
+  /* ---- this option ---- */
+  html, body { height: 100%; } .wrap { display: flex; flex-direction: column; height: 100%; min-height: 560px; padding-bottom: 0; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin: var(--sp-5) 0 var(--sp-3); } .bar .ui-control { width: 220px; }
+  .line { flex: 1 1 260px; min-width: 0; margin: 0; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-align: right; } .line b { color: var(--text); font-weight: var(--fw-medium); } .line.is-warn { color: var(--warn); }
+  .grid { flex: 1; min-height: 0; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-lg) var(--r-lg) 0 0; border-bottom: 0; } .grid:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  table { width: 100%; min-width: 1010px; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+  th, td { height: 38px; padding: 0 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; background: var(--surface); font-size: var(--fs-14); }
+  thead th { position: sticky; z-index: 3; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } thead tr:first-child th { top: 0; height: 30px; border-bottom: 0; font-size: var(--fs-12); text-align: left; } thead tr:last-child th { top: 30px; height: 32px; border-bottom-color: var(--line-press); }
+  .c0 { position: sticky; left: 0; z-index: 2; text-align: left; } thead .c0, tfoot .c0 { z-index: 4; }
+  tbody th { font-weight: var(--fw-regular); padding-left: 4px; } .who { display: flex; align-items: center; gap: 4px; min-width: 200px; max-width: 250px; } .who .ui-two { min-width: 0; padding: 5px 0; } .who small.bad { color: var(--bad); } .who .ui-btn { flex: none; } .who .ui-icon { transition: transform var(--dur-1); } .who [aria-expanded="true"] .ui-icon { transform: rotate(90deg); }
+  .in { border-left: 1px solid var(--line); cursor: cell; } tbody .in { position: relative; } .out1 { border-left: 1px solid var(--line-press); } .in[data-no] { color: var(--text-muted); cursor: default; } tbody td.out { color: var(--text-muted); } tbody td.out.net { color: var(--text); font-weight: var(--fw-strong); } tbody td.out.bad { color: var(--bad); }
+  tbody tr:hover > * { background: color-mix(in oklab, var(--text) 3%, var(--surface)); }
+  .in:focus { outline: 2px solid var(--accent); outline-offset: -2px; } .in.is-new { font-weight: var(--fw-strong); background: var(--wash-accent); } .in.is-odd { color: var(--warn); font-weight: var(--fw-strong); }
+  .in input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0 10px; border: 0; outline: 2px solid var(--accent); outline-offset: -2px; background: var(--surface); color: var(--text); font: inherit; text-align: right; } .in input[aria-invalid] { outline-color: var(--bad); }
+  tfoot th, tfoot td { position: sticky; bottom: 0; z-index: 3; height: 44px; border-top: 1px solid var(--line-press); border-bottom: 0; font-weight: var(--fw-strong); } tfoot .c0 { padding-left: 16px; }
+  .open > td { height: auto; padding: 0; text-align: left; white-space: normal; background: var(--surface-2) !important; } .work { position: sticky; left: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--sp-5) var(--sp-8); max-width: min(1040px, calc(100vw - 80px)); padding: var(--sp-4) var(--sp-5) var(--sp-5) 40px; } .work h3 { margin: 0 0 4px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); }
+  .calc { margin: 0; font-size: var(--fs-13); line-height: 22px; font-variant-numeric: tabular-nums; } .calc div { display: flex; justify-content: space-between; gap: var(--sp-3); } .calc dt { color: var(--text-muted); } .calc dd { margin: 0; white-space: nowrap; } .calc .sum { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); } .calc .sum dt { color: var(--text); }
+  .fix { grid-column: 1 / -1; padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line-press); } .fix p { margin: 0; line-height: 21px; } .fix > p:first-child { font-weight: var(--fw-strong); } .fix .ui-btn { margin-top: var(--sp-3); }
+  .bank { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-3); margin-top: var(--sp-3); } .bank .ui-field { flex: 0 1 150px; min-width: 0; } .fix .bank .ui-btn { margin: 0; } .bank .ui-error { flex-basis: 100%; }
+  .none { padding: var(--sp-10) var(--sp-4); text-align: center; color: var(--text-muted); }
+  .cards { display: none; list-style: none; margin: 0; padding: 0; } .card { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: center; width: 100%; min-height: 60px; padding: 9px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .card b { font-weight: var(--fw-medium); } .card > span:last-child { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); } .card small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .card small.bad { color: var(--bad); } .card small.warn { color: var(--warn); }
+  .foot { display: none; }
+  .edit { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); } .edit .fix { display: block; } .edit .calc { grid-column: 1 / -1; padding-top: var(--sp-3); border-top: 1px solid var(--line); font-size: var(--fs-14); line-height: 26px; }
+  .live { margin: 0 0 var(--sp-1); } #sure .ui-dl { margin: 0; } #sure p { margin: 0 0 var(--sp-4); } #sure ul { margin: 0; padding: 0; list-style: none; } #sure li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 10px 0; border-top: 1px solid var(--line); } #sure li p { margin: 0; }
+  @media (max-width: 860px) {
+    html, body { height: auto; } .wrap { display: block; height: auto; padding-bottom: 96px; } .grid, .line { display: none; } .cards { display: block; } .bar { gap: var(--sp-3); } .bar .ui-control { width: 100%; } .bar .ui-segment { display: flex; width: 100%; } .bar .ui-segment > * { flex: 1; padding-inline: 6px; }
+    .top__end { display: none; } .foot { position: fixed; inset: auto 0 0; z-index: 5; display: flex; align-items: center; gap: var(--sp-3); padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .foot p { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .foot p b { display: block; font-size: var(--fs-16); line-height: 22px; color: var(--text); font-variant-numeric: tabular-nums; } html { --bar-bottom: 72px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><div class="ui-row ui-row--wrap"><h1 class="h1" id="h" tabindex="-1">Pay run, 14 to 27 December</h1><span class="ui-badge" id="badge">Draft</span></div><p class="lead" id="lead"></p></div>
+    <div class="top__end"><button class="ui-btn" type="button" id="undo" data-ui-tip="Undo the last change" data-ui-tip-key="mod+z" disabled><i data-ui-icon="undo"></i>Undo</button><button class="ui-btn ui-btn--primary" type="button" id="go">Check and approve</button></div></header>
+  <div class="bar"><div class="ui-control ui-control--sm"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a person" placeholder="Find a person"></div>
+    <span class="ui-segment" role="group" aria-label="Show" id="show"><button aria-pressed="true" data-value="all">All 38</button><button aria-pressed="false" data-value="hourly">By the hour</button><button aria-pressed="false" data-value="fix" id="fixes"></button></span>
+    <p class="line" id="line" role="status"></p></div>
+  <div class="grid" id="scroll"><table role="grid" aria-label="Pay for 14 to 27 December" id="grid"><thead>
+    <tr><th class="c0"></th><th colspan="5" class="in" style="cursor:default">You type</th><th colspan="5" class="out1">Worked out</th></tr>
+    <tr id="heads"></tr></thead><tbody id="rows"></tbody><tfoot><tr id="sums"></tr></tfoot></table><p class="none" id="none" hidden></p></div>
+  <ul class="cards" id="cards"></ul>
+  <div class="foot" data-ui-foot><p><span id="f-t"></span><b id="f-n"></b></p><button class="ui-btn ui-btn--primary" type="button" id="go2">Check and approve</button></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="one" aria-labelledby="one-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="one-b"></div><div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" id="prev" aria-label="Person before"><i data-ui-icon="chevron-left"></i>Back</button><button class="ui-btn" type="button" id="next">Next person<i data-ui-icon="chevron-right"></i></button></div></dialog>
+<dialog class="ui-dialog" id="sure" aria-labelledby="sure-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="sure-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not yet</button><button class="ui-btn ui-btn--primary" type="button" id="yes"></button></div></dialog>
+<script>
+/* ---- the same company, people and pay in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+const cash = (n) => ui.money(r2(n)), num = (n) => ui.money(r2(n), ''), plus = (n) => (r2(n) > 0 ? '+' : '') + num(n);
+/* id, name, team, h = by the hour or s = salary, rate (an hour, or for two weeks), usual hours, colour, taken off after tax */
+const PEOPLE = `silas|Silas Achterberg|Warehouse|h|31.40|76|2|Union fee 14.50
+priya|Priya Raghunathan|Office|s|4000|76|5|
+grace|Grace Nakamura|Customer service|s|2700|76|6|
+tomasz|Tomasz Wieczorek|Delivery|s|2800|76|4|
+daniel|Daniel Kowalczyk|Sales|s|3200|76|3|Extra super 100
+rosa|Rosa Delgado|Customer service|s|2600|76|1|Extra super 60
+ben|Ben Fairley|Sales|s|2400|76|2|
+imogen|Imogen Kessler|Office|s|3750|76|1|Extra super 150
+malik|Malik Osei|Warehouse|s|3480|76|2|
+hana|Hana Suzuki|Warehouse|h|29.80|60.8|1|
+luca|Luca Ferrante|Warehouse|h|29.80|76|3|Union fee 14.50
+aisha|Aisha Bello|Warehouse|h|30.60|76|3|
+jordan|Jordan Ellery|Warehouse|h|28.90|45.6|6|
+mei|Mei-Lin Hartono|Warehouse|h|29.80|38|4|
+oscar|Oscar Lindqvist|Warehouse|h|33.20|76|5|Union fee 14.50
+nadia|Nadia Rahimi|Warehouse|h|29.80|76|1|
+peter|Peter Vanderlinden|Delivery|h|32.10|76|4|
+sofia|Sofia Papadopoulos-Whitmore|Delivery|h|32.10|76|5|Extra super 40
+kofi|Kofi Mensah|Delivery|h|31.40|76|6|
+liam|Liam O’Connell|Delivery|h|31.40|60.8|2|
+yusuf|Yusuf Demir|Delivery|h|32.10|76|3|Union fee 14.50
+chloe|Chloe Marchetti|Sales|s|3400|76|1|
+arjun|Arjun Mehta|Sales|s|3150|76|2|
+freya|Freya Lindholm|Sales|s|2950|76|5|
+marcus|Marcus Adeyemi|Sales|s|4650|76|4|Extra super 200
+tessa|Tessa Brightman|Sales|s|2880|76|6|
+hugo|Hugo Pereira|Customer service|s|2540|76|3|
+ines|Inês Carvalho|Customer service|s|2540|76|2|
+ruth|Ruth Oyelaran|Customer service|s|2980|76|1|Extra super 50
+callum|Callum Whitfield|Customer service|s|1524|45.6|4|
+zara|Zara Haddad|Customer service|s|2480|76|5|
+bella|Isabella Nguyen|Office|s|3260|76|6|
+greg|Gregory Stamatopoulos|Office|s|5350|76|3|Extra super 300
+anya|Anya Volkova|Office|s|2870|76|2|
+ed|Edward Farquharson|Office|s|3920|76|4|
+leila|Leila Mansouri|Office|s|1860|45.6|1|
+will|William Tran|Office|s|3040|76|5|
+nora|Nora Fitzgibbon|Office|s|2760|76|6|`.split('\n').map((l) => { const [id, name, team, kind, rate, hours, av, off] = l.split('|'), m = off.match(/^(.+) ([\d.]+)$/); return { id, name, team, kind, rate: +rate, hours: +hours, av, off: m ? [[m[1], +m[2]]] : [] }; });
+/* what goes into a pay: hours, overtime hours, bonus, days of unpaid leave, expenses paid back, days employed out of 10 */
+const usual = (p) => ({ hours: p.hours, ot: 0, bonus: 0, unpaid: 0, exp: 0, days: 10, rate: p.rate, off: p.off });
+const NOW = { silas: { ot: 6 }, grace: { days: 5 }, tomasz: { unpaid: 3 }, daniel: { bonus: 1240 }, rosa: { exp: 24 }, ben: { days: 5, off: [['Salary advance', 1380]] } };
+const LAST = { silas: { ot: 2 }, priya: { rate: 3800 }, rosa: { bonus: 400 }, grace: null };
+const now = (p) => ({ ...usual(p), ...NOW[p.id] }), last = (p) => LAST[p.id] === null ? null : ({ ...usual(p), ...LAST[p.id] });
+/* tax for two weeks: a 26th of simplified yearly steps, plus 2% Medicare levy, in whole dollars */
+const STEPS = [[700, 0], [1730.77, .15], [5192.31, .3], [7307.69, .37], [Infinity, .45]];
+const slices = (g) => { let from = 0; const out = []; for (const [to, rate] of STEPS) { if (g <= from) break; out.push({ from, to: Math.min(to, g), rate, tax: r2((Math.min(to, g) - from) * rate) }); from = to; } return out; };
+const taxOf = (g) => g <= 0 ? 0 : Math.round(slices(g).reduce((t, s) => t + s.tax, 0) + g * .02);
+const pay = (p, x) => {
+  const day = p.kind === 'h' ? 7.6 * x.rate : x.rate / 10, base = p.kind === 'h' ? r2(x.hours * x.rate) : r2(x.rate * x.days / 10);
+  const ot = r2(x.ot * x.rate * 1.5), unpaid = r2(Math.min(base, x.unpaid * day)), gross = r2(base - unpaid + ot + x.bonus), tax = taxOf(gross), off = r2(x.off.reduce((t, o) => t + o[1], 0));
+  return { base, ot, unpaid, bonus: x.bonus, exp: x.exp, gross, tax, off, net: r2(gross - tax - off + x.exp), sup: r2((gross - ot) * .12) };
+};
+const person = (id) => PEOPLE.find((p) => p.id === id), first = (p) => p.name.split(' ')[0];
+const initials = (n) => n.split(/[ -]/).filter(Boolean).map((w) => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join('');
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.av}" aria-hidden="true">${initials(p.name)}</span>`;
+const hrs = (n) => `${Math.round(n * 100) / 100} h`, many = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`;
+const sum = (list, f) => r2(list.reduce((t, x) => t + f(x), 0));
+
+/* ---- this option ---- */
+/* two things that stop a pay run, and how to put them right on the spot */
+const FIX = { grace: 'missing', ben: '' }; // grace: missing, given or later. ben: '' or the advance that is taken now
+const stops = (p, x) => { const n = pay(p, x).net; return p.id === 'grace' && FIX.grace === 'missing' ? { kind: 'bank', title: 'Grace has no bank details', text: `She started on 21 December. Her ${cash(n)} has nowhere to go.` } : n < 0 ? { kind: 'below', title: `${first(p)} would get less than nothing`, text: `The whole salary advance of ${cash(x.off[0][1])} comes off a pay of ${cash(n + x.off[0][1])}.` } : null; };
+const bankForm = (key) => `<form class="bank" data-bank novalidate><div class="ui-field"><label class="ui-label" for="bsb-${key}">BSB</label><input class="ui-input" id="bsb-${key}" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="000-000"></div><div class="ui-field"><label class="ui-label" for="acc-${key}">Account number</label><input class="ui-input" id="acc-${key}" inputmode="numeric" maxlength="10" autocomplete="off"></div><button class="ui-btn ui-btn--lg">Save details</button><button class="ui-btn ui-btn--link" type="button" data-later>Pay Grace later instead</button><p class="ui-error" id="err-${key}" hidden><i data-ui-icon="alert sm"></i><span></span></p></form>`;
+const bankCheck = (form) => { const [a, b] = form.querySelectorAll('input'), bsb = a.value.replace(/\D/g, ''), acc = b.value.replace(/\D/g, ''), e = form.querySelector('.ui-error'), wrong = bsb.length !== 6 ? [a, 'A BSB has 6 digits.'] : acc.length < 6 ? [b, 'An account number has 6 to 10 digits.'] : null;
+  [a, b].forEach((i) => { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); }); e.hidden = !wrong; if (wrong) { e.querySelector('span').textContent = wrong[1]; wrong[0].setAttribute('aria-invalid', 'true'); wrong[0].setAttribute('aria-describedby', e.id); wrong[0].focus(); } return !wrong; };
+const lessAdvance = (p, x) => { const owed = x.off[0][1], can = r2(owed + pay(p, x).net); return { can, left: r2(owed - can), off: [['Salary advance, part', can]] }; };
+const IN = [['hours', 'Hours', 'h'], ['ot', 'Overtime', 'h'], ['bonus', 'Bonus', '$'], ['unpaid', 'Unpaid days', 'd'], ['exp', 'Expenses', '$']];
+const OUT = [['gross', 'Gross'], ['tax', 'Tax'], ['off', 'Deductions'], ['net', 'Net pay'], ['diff', 'Since last pay']];
+const NAMES = { hours: 'hours', ot: 'overtime', bonus: 'bonus', unpaid: 'unpaid leave', exp: 'expenses' };
+const X = {}, FIRST = {}, kept = new Set(), opened = new Set(), past = [];
+PEOPLE.forEach((p) => { X[p.id] = now(p); FIRST[p.id] = now(p); });
+let approved = false, show = 'all', at = ['silas', 1], editing = null, onPhone = null;
+const allowed = (p, k) => p.kind === 'h' || (k !== 'hours' && k !== 'ot');
+const why = (p, k) => k === 'ot' ? `${first(p)} is on a salary, which includes overtime. Use Bonus to pay extra.` : `${first(p)} is on a salary, the same for every two weeks. Take days off under Unpaid days.`;
+const diff = (p) => { const l = last(p); return l ? r2(pay(p, X[p.id]).net - pay(p, l).net) : null; };
+/* a figure that is possible, but probably a slip of the finger */
+const odd = (p, k) => { const v = X[p.id][k], l = last(p); if (kept.has(p.id + k)) return ''; return k === 'ot' && v > 20 ? `${v} h of overtime in two weeks. Last pay had ${l ? l.ot : 0} h.` : k === 'hours' && v > p.hours + 20 ? `${v} h, and the usual is ${p.hours} h.` : k === 'bonus' && v > 5000 ? `A bonus of ${cash(v)} is more than ${first(p)} was ever paid.` : ''; };
+const oddOf = (p) => IN.map(([k]) => odd(p, k)).find(Boolean) || '';
+const needs = (p) => !!stops(p, X[p.id]) || !!oddOf(p);
+const fmt = (k, v) => !v ? '' : k === 'bonus' || k === 'exp' ? num(v) : String(v);
+const goesOut = () => sum(PEOPLE.filter((p) => !(p.id === 'grace' && FIX.grace === 'later')), (p) => Math.max(0, pay(p, X[p.id]).net));
+const small = (p) => { const s = stops(p, X[p.id]), o = oddOf(p); return s ? [s.kind === 'bank' ? 'No bank details' : 'Below zero', 'bad'] : p.id === 'grace' && FIX.grace === 'later' ? ['Paid later, no bank details', ''] : o ? ['Unusual figure', 'warn'] : [p.kind === 'h' ? `$${p.rate.toFixed(2)} an hour` : p.id === 'ben' ? 'Left on 18 December' : p.id === 'grace' ? 'Started on 21 December' : p.id === 'priya' ? 'Pay rise from 14 December' : 'Salary', '']; };
+
+$('heads').innerHTML = `<th class="c0" style="padding-left:16px">Person</th>` + IN.map(([k, t]) => `<th class="in" style="cursor:default" scope="col">${t}</th>`).join('') + OUT.map(([k, t], i) => `<th class="${i ? '' : 'out1'}" scope="col">${t}</th>`).join('');
+$('rows').innerHTML = PEOPLE.map((p) => `<tr data-id="${p.id}"><th class="c0" scope="row"><span class="who"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-open aria-expanded="false" aria-label="How ${esc(p.name)}’s pay is worked out"><i data-ui-icon="chevron-right sm"></i></button><span class="ui-two"><span title="${esc(p.name)}">${esc(p.name)}</span><small></small></span></span></th>` +
+  IN.map(([k], i) => `<td class="in" role="gridcell" tabindex="-1" data-k="${k}" data-c="${i}"${allowed(p, k) ? '' : ' data-no aria-disabled="true"'}></td>`).join('') + OUT.map(([k], i) => `<td class="out ${i ? '' : 'out1'} ${k === 'net' ? 'net' : ''}" data-o="${k}"></td>`).join('') + '</tr>').join('');
+const row = (id) => $('rows').querySelector(`tr[data-id="${id}"]`), cell = (id, c) => row(id).querySelector(`[data-c="${c}"]`);
+const paint = (p) => {
+  const tr = row(p.id), x = X[p.id], w = pay(p, x), [t, tone] = small(p), s = tr.querySelector('small'); s.textContent = t; s.className = tone;
+  IN.forEach(([k, name], c) => { const td = cell(p.id, c); if (editing?.td === td) return; td.textContent = allowed(p, k) ? fmt(k, x[k]) : '–'; td.classList.toggle('is-new', x[k] !== FIRST[p.id][k]); td.classList.toggle('is-odd', !!odd(p, k)); td.setAttribute('aria-label', `${p.name}, ${name}: ${allowed(p, k) ? fmt(k, x[k]) || 0 : 'not for a salary'}`); });
+  OUT.forEach(([k]) => { const td = tr.querySelector(`[data-o="${k}"]`), v = k === 'diff' ? diff(p) : w[k]; td.textContent = k === 'diff' ? (v === null ? 'New' : v ? plus(v) : '') : k === 'off' && !v ? '' : num(v); td.classList.toggle('bad', k === 'net' && v < 0); });
+  if (opened.has(p.id)) drawWork(p);
+};
+const totals = () => {
+  const list = PEOPLE, net = goesOut(), n = list.filter(needs).length;
+  $('sums').innerHTML = `<th class="c0" scope="row">38 people</th>` + IN.map(([k]) => `<td class="in" style="cursor:default">${k === 'unpaid' ? sum(list, (p) => X[p.id][k]) || '' : fmt(k, sum(list, (p) => allowed(p, k) ? X[p.id][k] : 0))}</td>`).join('') + OUT.map(([k], i) => `<td class="${i ? '' : 'out1'}">${k === 'diff' ? plus(net - sum(list, (p) => last(p) ? pay(p, last(p)).net : 0)) : k === 'net' ? num(net) : num(sum(list, (p) => pay(p, X[p.id])[k]))}</td>`).join('');
+  $('fixes').textContent = `To fix ${n}`; $('f-t').textContent = approved ? 'Leaves on Wed 30 December' : '38 people, net'; $('f-n').textContent = cash(net);
+  $('undo').disabled = !past.length || approved;
+};
+const cards = () => { $('cards').innerHTML = seen().map((p) => { const w = pay(p, X[p.id]), d = diff(p), [t, tone] = small(p); return `<li><button class="card" type="button" data-id="${p.id}">${face(p)}<span><b>${esc(p.name)}</b><small class="${tone}">${tone || !d ? t : d ? plus(d) + ' since last pay' : t}</small></span><span class="${w.net < 0 ? 'bad' : ''}">${num(w.net)}</span></button></li>`; }).join('') || `<li class="none">${esc($('none').textContent)}</li>`; };
+const seen = () => PEOPLE.filter((p) => ui.matches(p.name + ' ' + p.team, $('find').value) && (show === 'all' || (show === 'hourly' ? p.kind === 'h' : needs(p))));
+const filter = () => {
+  const ids = new Set(seen().map((p) => p.id)), q = $('find').value.trim();
+  PEOPLE.forEach((p) => { row(p.id).hidden = !ids.has(p.id); const w = $('rows').querySelector(`[data-work="${p.id}"]`); if (w) w.hidden = !ids.has(p.id); });
+  $('none').hidden = ids.size > 0; $('none').textContent = ids.size ? '' : q ? `Nobody called “${q}”${show === 'all' ? '' : ' in this list'}` : 'Nothing left to fix'; cards();
+};
+const all = () => { PEOPLE.forEach(paint); totals(); filter(); };
+
+/* the line above the table explains the field you are in */
+const say = (p, k, warn) => {
+  const el = $('line'), x = X[p.id], l = last(p), v = x[k]; el.classList.toggle('is-warn', !!warn); if (warn) { el.innerHTML = warn; return; }
+  if (!allowed(p, k)) { el.textContent = why(p, k); return; }
+  const o = odd(p, k); if (o) { el.classList.add('is-warn'); el.innerHTML = `${esc(o)} <button class="ui-link" type="button" data-keep="${p.id + k}">It is right</button>`; return; }
+  const was = l ? `last pay ${k === 'bonus' || k === 'exp' ? cash(l[k]) : k === 'unpaid' ? many(l[k], 'day') : hrs(l[k])}` : 'first pay';
+  el.innerHTML = `<b>${esc(p.name)}, ${NAMES[k]}:</b> ` + (k === 'ot' ? `${v} h × ${cash(x.rate * 1.5)} = ${cash(v * x.rate * 1.5)}, ${was}` : k === 'hours' ? `${v} h × ${cash(x.rate)} = ${cash(v * x.rate)}, ${was}` : k === 'unpaid' ? `${many(v, 'day')} = ${v ? '−' : ''}${cash(pay(p, x).unpaid)}, ${was}` : `${cash(v)}, ${k === 'exp' ? 'no tax on it, ' : ''}${was}`);
+};
+const go = (id, c, focus = true) => { cell(...at).tabIndex = -1; at = [id, c]; const td = cell(id, c); td.tabIndex = 0; if (focus) { td.focus({ preventScroll: true }); const s = $('scroll'), r = td.closest('tr').offsetTop, x = td.offsetLeft, pin = row(id).firstChild.offsetWidth; if (r - 66 < s.scrollTop) s.scrollTop = r - 66; else if (r + td.offsetHeight + 48 > s.scrollTop + s.clientHeight) s.scrollTop = r + td.offsetHeight + 48 - s.clientHeight; if (x - pin < s.scrollLeft) s.scrollLeft = x - pin; else if (x + td.offsetWidth > s.scrollLeft + s.clientWidth) s.scrollLeft = x + td.offsetWidth - s.clientWidth; } say(person(id), IN[c][0]); };
+const move = (dr, dc) => { const ids = seen().map((p) => p.id), i = ids.indexOf(at[0]); go(ids[Math.max(0, Math.min(ids.length - 1, i + dr))], Math.max(0, Math.min(4, at[1] + dc))); };
+
+/* reads 1.5, 1:30, 6+4 and $1,240; null when it is not a number */
+const read = (k, t) => { t = t.replace(/[$,\s]|h$|hrs?$|days?$/gi, ''); if (t === '' || t === '-' || t === '–') return 0; if (/^\d+:[0-5]\d$/.test(t) && (k === 'hours' || k === 'ot')) { const [h, m] = t.split(':'); return r2(+h + m / 60); } if (!/^\d*\.?\d+(\+\d*\.?\d+)*\.?$/.test(t)) return null; return r2(t.split('+').reduce((a, b) => a + +b, 0)); };
+const top_ = (k) => k === 'unpaid' ? 10 : k === 'hours' || k === 'ot' ? 200 : 100000;
+const wrong = (k, v) => v === null ? (k === 'bonus' || k === 'exp' ? 'Type an amount, such as 250' : k === 'unpaid' ? 'Type days, such as 1.5' : 'Type hours, such as 7.5 or 7:30') : v > top_(k) ? (k === 'unpaid' ? 'There are 10 working days in two weeks' : k === 'hours' || k === 'ot' ? 'More hours than two weeks have for work' : 'More than $100,000 needs its own pay run') : '';
+const remember = (list) => { past.push(list); if (past.length > 50) past.shift(); };
+const set = (p, k, v) => { if (X[p.id][k] === v) return; remember([[p.id, k, X[p.id][k]]]); X[p.id][k] = v; kept.delete(p.id + k); paint(p); totals(); cards(); };
+const edit = (start) => {
+  const [id, c] = at, p = person(id), k = IN[c][0], td = cell(id, c); if (approved) { say(p, k, 'This pay run is approved. Take back the approval to change a figure.'); return; } if (!allowed(p, k)) { say(p, k); ui.say(why(p, k)); return; } if (editing) return;
+  const i = document.createElement('input'); i.inputMode = 'decimal'; i.setAttribute('aria-label', td.getAttribute('aria-label')); i.value = start ?? (X[id][k] || ''); td.textContent = ''; td.append(i); editing = { td, i, p, k }; i.focus(); if (start === undefined) i.select();
+  i.addEventListener('input', () => { i.removeAttribute('aria-invalid'); const v = read(k, i.value); if (v !== null) { const x = { ...X[id], [k]: v }; $('line').classList.remove('is-warn'); $('line').innerHTML = `<b>${esc(p.name)}</b> gets ${cash(pay(p, x).net)} net, ${plus(pay(p, x).net - pay(p, X[id]).net)}`; } });
+  i.addEventListener('blur', () => editing && stop(true, true));
+};
+const stop = (save, leaving) => { const { i, p, k } = editing, v = read(k, i.value), bad = save && wrong(k, v); if (bad && !leaving) { i.setAttribute('aria-invalid', 'true'); say(p, k, bad); return false; } editing = null; i.remove(); if (save && !bad) set(p, k, v); paint(p); if (bad) { ui.toast(`${first(p)}: “${i.value}” was not saved. ${bad}.`, { kind: 'warn' }); } return true; };
+$('grid').addEventListener('mousedown', (e) => { const td = e.target.closest('td.in[data-c]'); if (!td || e.target.closest('input')) return; if (editing && !stop(true)) { e.preventDefault(); return; } e.preventDefault(); go(td.parentNode.dataset.id, +td.dataset.c); });
+$('grid').addEventListener('dblclick', (e) => { if (e.target.closest('td.in[data-c]') && !editing) edit(); });
+$('grid').addEventListener('focusin', (e) => { const td = e.target; if (td.matches?.('td.in[data-c]')) say(person(td.parentNode.dataset.id), td.dataset.k); });
+$('grid').addEventListener('keydown', (e) => {
+  if (editing) { if (e.key === 'Enter') { e.preventDefault(); if (stop(true)) move(e.shiftKey ? -1 : 1, 0); } else if (e.key === 'Tab') { e.preventDefault(); if (stop(true)) move(0, e.shiftKey ? -1 : 1); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); stop(false); go(...at); } return; }
+  if (!e.target.matches('td.in[data-c]')) return;
+  const keys = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1], PageUp: [-10, 0], PageDown: [10, 0], Home: [e.metaKey || e.ctrlKey ? -99 : 0, -9], End: [e.metaKey || e.ctrlKey ? 99 : 0, 9] };
+  if (keys[e.key]) { e.preventDefault(); move(...keys[e.key]); } else if (e.key === 'Enter' || e.key === 'F2') { e.preventDefault(); edit(); } else if (e.key === ' ') { e.preventDefault(); toggle(at[0]); }
+  else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); const p = person(at[0]), k = IN[at[1]][0]; if (!approved && allowed(p, k) && k !== 'hours') { set(p, k, 0); say(p, k); } } else if (/^[\d.]$/.test(e.key) && !e.metaKey && !e.ctrlKey) { e.preventDefault(); edit(e.key); }
+});
+/* a column copied from a spreadsheet lands on the rows below the field */
+$('grid').addEventListener('paste', (e) => {
+  if (editing || approved || !e.target.matches('td.in')) return; e.preventDefault(); const ids = seen().map((p) => p.id), r0 = ids.indexOf(at[0]), done = []; let skipped = 0;
+  e.clipboardData.getData('text').replace(/\r?\n$/, '').split(/\r?\n/).forEach((l, r) => l.split('\t').forEach((t, c) => { const p = person(ids[r0 + r]), k = IN[at[1] + c]?.[0], v = k && read(k, t); if (!p || !k || !allowed(p, k) || wrong(k, v)) { skipped++; return; } if (X[p.id][k] !== v) { done.push([p.id, k, X[p.id][k]]); X[p.id][k] = v; } }));
+  if (done.length) remember(done); all(); say(person(at[0]), IN[at[1]][0]); ui.toast(`${many(done.length, 'figure')} pasted${skipped ? `, ${skipped} left out because they do not fit here` : ''}`, done.length ? { action: 'Undo', onAction: undo } : { kind: 'warn' });
+});
+const undo = () => { const s = past.pop(); if (!s) return; s.forEach(([id, k, v]) => { X[id][k] = v; }); all(); if (IN.some(([k]) => k === s[0][1]) && !row(s[0][0]).hidden && innerWidth > 860) go(s[0][0], IN.findIndex(([k]) => k === s[0][1])); ui.say(`Undone: ${person(s[0][0]).name}`); };
+$('undo').onclick = undo; document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && !e.target.matches('input') && !approved && past.length) { e.preventDefault(); undo(); } });
+$('line').onclick = (e) => { const b = e.target.closest('[data-keep]'); if (!b) return; kept.add(b.dataset.keep); all(); go(...at); };
+
+/* the working behind a row */
+const lines = (p, x) => { const w = pay(p, x), day = p.kind === 'h' ? 7.6 * x.rate : x.rate / 10; return `<div><dt>${p.kind === 'h' ? `${hrs(x.hours)} × ${cash(x.rate)}` : x.days < 10 ? `Salary, ${x.days} of 10 days` : 'Salary for two weeks'}</dt><dd>${num(w.base)}</dd></div>` + (w.ot ? `<div><dt>Overtime, ${hrs(x.ot)} × ${cash(x.rate * 1.5)}</dt><dd>${num(w.ot)}</dd></div>` : '') + (w.unpaid ? `<div><dt>Unpaid leave, ${x.unpaid} × ${cash(day)}</dt><dd>${num(-w.unpaid)}</dd></div>` : '') + (w.bonus ? `<div><dt>${p.id === 'daniel' ? 'Commission' : 'Bonus'}</dt><dd>${num(w.bonus)}</dd></div>` : '') + `<div class="sum"><dt>Gross</dt><dd>${num(w.gross)}</dd></div>`; };
+const taxLines = (g) => { const w = slices(g); return w.map((s) => `<div><dt>${s.rate ? `${Math.round(s.rate * 100)}% of ${s.from ? 'the next ' : ''}${cash(s.to - s.from)}` : `Nothing on the first ${cash(s.to)}`}</dt><dd>${num(s.tax)}</dd></div>`).join('') + `<div><dt>Medicare levy, 2%</dt><dd>${num(g * .02)}</dd></div><div class="sum"><dt>Tax, to the dollar</dt><dd>${num(taxOf(g))}</dd></div>`; };
+const netLines = (p, x) => { const w = pay(p, x); return `<div><dt>Gross</dt><dd>${num(w.gross)}</dd></div><div><dt>Tax</dt><dd>${num(-w.tax)}</dd></div>` + x.off.map(([t, n]) => `<div><dt>${esc(t)}</dt><dd>${num(-n)}</dd></div>`).join('') + (w.exp ? `<div><dt>Expenses paid back</dt><dd>${num(w.exp)}</dd></div>` : '') + `<div class="sum"><dt>Net pay</dt><dd class="${w.net < 0 ? 'bad' : ''}">${num(w.net)}</dd></div>`; };
+const fixBox = (p, key) => { const s = stops(p, X[p.id]), o = oddOf(p); if (!s && o) return `<div class="fix"><p>Is this right?</p><p>${esc(o)}</p><button class="ui-btn" type="button" data-right>It is right</button></div>`; if (!s) return ''; if (s.kind === 'bank') return `<div class="fix"><p>${s.title}</p><p>${s.text}</p>${bankForm(key)}</div>`; const a = lessAdvance(p, X[p.id]); return `<div class="fix"><p>${s.title}</p><p>${s.text}</p><button class="ui-btn" type="button" data-less>Take ${cash(a.can)} now, leave ${cash(a.left)} owed</button></div>`; };
+const drawWork = (p) => { const w = $('rows').querySelector(`[data-work="${p.id}"] .work`); if (w.contains(document.activeElement) && w.querySelector('.bank')) return; const x = X[p.id]; w.innerHTML = fixBox(p, 'row') + `<section><h3>Earned</h3><dl class="calc">${lines(p, x)}</dl></section><section><h3>Tax</h3><dl class="calc">${taxLines(pay(p, x).gross)}</dl></section><section><h3>Paid out</h3><dl class="calc">${netLines(p, x)}</dl></section>`; };
+const toggle = (id, on = !opened.has(id)) => { const b = row(id).querySelector('[data-open]'); b.setAttribute('aria-expanded', on); let w = $('rows').querySelector(`[data-work="${id}"]`); if (!on) { opened.delete(id); w?.remove(); return; } opened.add(id); if (!w) { w = document.createElement('tr'); w.className = 'open'; w.dataset.work = id; w.innerHTML = '<td colspan="11"><div class="work"></div></td>'; row(id).after(w); } drawWork(person(id)); };
+const mend = (e, p) => {
+  if (e.type === 'submit') { e.preventDefault(); if (!bankCheck(e.target)) return; FIX.grace = 'given'; ui.toast('Bank details saved for Grace', { kind: 'good' }); }
+  else if (e.target.closest('[data-later]')) { FIX.grace = 'later'; ui.toast(`Grace is left out of this payment. Her ${cash(pay(p, X.grace).net)} waits for her bank details.`, { action: 'Undo', onAction: () => { FIX.grace = 'missing'; all(); } }); }
+  else if (e.target.closest('[data-less]')) { const a = lessAdvance(p, X[p.id]); remember([[p.id, 'off', X[p.id].off]]); X[p.id].off = a.off; ui.toast(`${cash(a.left)} stays owed by ${first(p)}`, { action: 'Undo', onAction: undo }); }
+  else if (e.target.closest('[data-right]')) IN.forEach(([k]) => odd(p, k) && kept.add(p.id + k)); else return;
+  document.activeElement?.blur(); all(); if (onPhone) drawOne(); else row(p.id).querySelector('[data-open]').focus({ preventScroll: true });
+};
+$('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) toggle(b.closest('tr').dataset.id); else { const w = e.target.closest('[data-work]'); if (w) mend(e, person(w.dataset.work)); } });
+$('rows').addEventListener('submit', (e) => mend(e, person('grace')));
+
+/* phone: one person at a time */
+const drawOne = () => { const p = person(onPhone); $('one-t').textContent = p.name; $('one-b').innerHTML = `<div class="edit">${fixBox(p, 'one')}${IN.filter(([k]) => allowed(p, k)).map(([k, t, u]) => `<div class="ui-field"><label class="ui-label" for="e-${k}">${t}</label><div class="ui-control">${u === '$' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input ui-input--num" id="e-${k}" data-k="${k}" inputmode="decimal" autocomplete="off" value="${fmt(k, X[p.id][k])}" placeholder="0" ${approved ? 'readonly' : ''}></div><p class="ui-error" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>`).join('')}<dl class="calc" id="one-c"></dl></div>`; $('one-c').innerHTML = lines(p, X[p.id]) + netLines(p, X[p.id]).replace(/^<div>.*?<\/div>/, ''); const ids = seen().map((q) => q.id), i = ids.indexOf(p.id); $('prev').disabled = i <= 0; $('next').disabled = i < 0 || i >= ids.length - 1; };
+const openOne = (id) => { onPhone = id; drawOne(); ui.open('one'); };
+$('cards').onclick = (e) => { const b = e.target.closest('[data-id]'); if (b) openOne(b.dataset.id); };
+$('one-b').addEventListener('input', (e) => { const k = e.target.dataset.k; if (!k) return; const v = read(k, e.target.value), p = person(onPhone); if (v !== null && !wrong(k, v)) { e.target.removeAttribute('aria-invalid'); e.target.closest('.ui-field').querySelector('.ui-error').hidden = true; const x = { ...X[p.id], [k]: v }; $('one-c').innerHTML = lines(p, x) + netLines(p, x).replace(/^<div>.*?<\/div>/, ''); } });
+$('one-b').addEventListener('change', (e) => { const k = e.target.dataset.k; if (!k) return; const v = read(k, e.target.value), bad = wrong(k, v), er = e.target.closest('.ui-field').querySelector('.ui-error'); er.hidden = !bad; er.querySelector('span').textContent = bad; e.target.toggleAttribute('aria-invalid', !!bad); if (bad) e.target.setAttribute('aria-invalid', 'true'); else set(person(onPhone), k, v); });
+$('one-b').addEventListener('click', (e) => mend(e, person(onPhone))); $('one-b').addEventListener('submit', (e) => mend(e, person('grace')));
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1); const step = (d) => { const ids = seen().map((p) => p.id); openNext(ids[ids.indexOf(onPhone) + d]); }, openNext = (id) => { if (id) { onPhone = id; drawOne(); } };
+$('one').addEventListener('close', () => { onPhone = null; });
+
+$('find').oninput = filter; $('show').addEventListener('ui:change', (e) => { show = e.detail.value; filter(); });
+/* approve */
+const check = () => {
+  if (approved) { ui.open('sure'); return; } const list = PEOPLE.filter(needs), net = goesOut(), n = PEOPLE.filter((p) => pay(p, X[p.id]).net > 0 && !(p.id === 'grace' && FIX.grace === 'later')).length;
+  $('sure-t').textContent = list.length ? `${many(list.length, 'thing')} to fix first` : 'Approve this pay run?'; $('yes').hidden = !!list.length; $('yes').textContent = `Approve ${cash(net)}`;
+  $('sure-b').innerHTML = list.length ? `<ul>${list.map((p) => { const s = stops(p, X[p.id]); return `<li><p><b class="ui-strong">${esc(s ? s.title : p.name)}</b><br><span class="ui-small ui-muted">${esc(s ? s.text : oddOf(p))}</span></p><button class="ui-btn" type="button" data-show="${p.id}">Fix it</button></li>`; }).join('')}</ul>` : `<dl class="ui-dl"><dt>Net pay for ${n} people</dt><dd class="ui-num"><b>${cash(net)}</b></dd><dt>From</dt><dd>Wages account, 3381</dd><dt>Leaves the account</dt><dd>Wed 30 December</dd><dt>In their accounts</dt><dd>Thu 31 December</dd></dl>`;
+  ui.open('sure');
+};
+$('go').onclick = $('go2').onclick = () => approved ? reopen() : check();
+$('sure-b').onclick = (e) => { const b = e.target.closest('[data-show]'); if (!b) return; ui.close('sure'); $('find').value = ''; if (innerWidth <= 860) { openOne(b.dataset.show); return; } show = 'all'; $('show').querySelector('[data-value="all"]').click(); toggle(b.dataset.show, true); const s = $('scroll'), r = row(b.dataset.show); s.scrollTop = r.offsetTop - 66; setTimeout(() => (($('rows').querySelector(`[data-work="${b.dataset.show}"] :is(input, button)`)) || r.querySelector('[data-open]')).focus({ preventScroll: true }), 30); };
+const state = () => { $('badge').textContent = approved ? 'Approved' : 'Draft'; $('badge').className = 'ui-badge' + (approved ? ' ui-badge--good' : ''); $('lead').innerHTML = approved ? 'Approved by you at 2:14 pm. You can take it back until <b>tomorrow, Tue 29 December, 4 pm</b>.' : 'Approve by <b>tomorrow, Tue 29 December, 4 pm</b>, to pay everybody on Thursday 31 December.'; [$('go'), $('go2')].forEach((b) => { b.textContent = approved ? 'Take back approval' : 'Check and approve'; b.classList.toggle('ui-btn--primary', !approved); }); totals(); };
+$('yes').onclick = () => { ui.toast.clear(); approved = true; ui.close('sure'); state(); $('h').focus(); ui.toast(`Approved. ${cash(goesOut())} leaves on Wednesday 30 December.`, { kind: 'good' }); };
+const reopen = () => { approved = false; state(); ui.toast('This pay run is a draft again. Nothing will be paid until you approve it.'); };
+
+document.addEventListener('ui:state', () => {
+  const s = ui.state; if (s === 'approved') { FIX.grace = 'given'; X.ben.off = lessAdvance(person('ben'), X.ben).off; approved = true; } if (s === 'unusual-figure') X.silas.ot = 60;
+  all(); state(); go(...at, false);
+  if (s === 'row-open') { toggle('ben', true); toggle('silas', true); } queueMicrotask(() => { if (innerWidth <= 860) { if (s === 'typing' || s === 'row-open') { openOne(s === 'typing' ? 'silas' : 'ben'); if (s === 'typing') { const i = $('e-ot'); i.value = '10'; i.dispatchEvent(new Event('input', { bubbles: true })); i.focus(); } } } else if (s === 'typing') { go('silas', 1); edit('10'); editing.i.dispatchEvent(new Event('input')); } });
+}, { once: true });
+</script>
+</body>
+</html>

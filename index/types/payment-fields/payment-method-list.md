@@ -4,7 +4,7 @@
 Choose card, wallet, bank or invoice; only the chosen one opens.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Two to six ways to pay, where different customers prefer different ones.
 - Avoid when: You only take cards, or nearly everybody uses one way: show that one and a link to the rest.
@@ -37,6 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Fee and waiting time are in the row, not in a tooltip
 - One way is always chosen
 - With more than six ways, show four and "More ways to pay"
+- An error at the field that was left waits until the press on another row or the button is over, so the row does not move away
 
 ## States
 
@@ -64,6 +65,7 @@ The same list at full width. Fields lose their indent, and the button is full wi
 - The open fields are a group with the name of the way
 - The focus stays on the row when another way opens
 - Button text changes with the choice, so it always says what will happen
+- The wallet opens with the focus on its heading, never on Approve: pressing Enter twice must not pay
 
 ## Wording
 
@@ -86,3 +88,11 @@ The same list at full width. Fields lose their indent, and the button is full wi
 - Alternative to [Card details form](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/stacked-card-form.md): Number, expiry, security code and name, each in its own labelled field.
 - Alternative to [Bank account and direct debit](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/bank-account-mandate.md): Enter bank details, have the name checked, then allow clearly written terms.
 - Alternative to [Card controls page](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/card-controls-page.md) in Banking: accounts, payments and cards: One card with a Freeze button, and switches for online, abroad, tapping and cash.
+
+## Tested by agents, not by people
+
+- Feel: Everything on offer is visible, and a dead end with one way is one press from the next.
+- Reached 8 of 8 goals, 2 presses on average, ease 6 of 7
+- Easy: Fee and waiting time of each way can be read without opening it; The button always says what it will do; What was typed stays when changing to another way and back
+- Hard: The list jumps when the open card form closes above the row that was pressed; On a phone the refusal pushes the main button off the screen
+- Verdict: ship

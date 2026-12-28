@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code tabs by language</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option: code, its colours, the copy button ---- */
+body { background: var(--surface); }
+.page { max-width: 1120px; margin: 0 auto; padding: var(--sp-6); }
+.cap { margin: 0 0 var(--sp-2); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+.ui-code__head { gap: 2px; padding-right: 6px; } .ui-code__head > .ui-btn { margin-left: 0; }
+.ui-code__title { flex: 1; min-width: 0; margin-right: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-code pre:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+.ui-code code { font: inherit; padding: 0; background: none; }
+.t-k { color: var(--accent); } .t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); }
+.copy { min-width: 84px; justify-content: flex-end; } .copy.is-done { color: var(--good); }
+.blocked { display: flex; gap: 8px; margin: 0; padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; background: var(--surface); } .blocked .ui-icon { flex: none; margin-top: 2px; }
+@media (max-width: 640px) { .page { padding: var(--sp-4); } .ui-code__head { min-height: 52px; } .ui-code__head > .ui-btn, .copy { min-height: 44px; } }
+
+/* ---- this option ---- */
+.page { max-width: 840px; } .steps { display: grid; gap: var(--sp-6); } .steps section { min-width: 0; } h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.ui-code__head { padding-left: 14px; } .ui-code__head .ui-tabs { flex: 1; min-width: 0; margin-bottom: -1px; background: none; } .ui-code__head .ui-tab { min-width: 26px; justify-content: center; font-size: var(--fs-13); }
+.pick { display: none; flex: 1; min-width: 0; }
+.why { display: flex; gap: 8px; margin: 0; padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--surface); font-size: var(--fs-13); line-height: 20px; } .why[hidden] { display: none; } .why .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+.cmd::before { content: "$ "; color: var(--text-muted); } .plain { margin: 0; padding: 12px 14px; font-size: var(--fs-13); line-height: 20px; }
+@media (max-width: 640px) { .ui-code__head { min-height: 52px; padding-left: 6px; } .ui-code__head .ui-tabs { display: none; } .pick { display: block; } .pick .ui-select { width: 100%; max-width: 200px; } .pick select { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 class="ui-sr">Code tabs by language</h1>
+  <div class="steps" id="steps"></div>
+</main>
+<script>
+/* ---- the same in every option ---- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const WORDS = {
+  js: 'import from const let await async new return if else for of while function throw try catch null true false export typeof', py: 'import from def return if else for in not raise try except None True False with as',
+  php: 'use new return if else foreach throw try catch null true false function echo require', rb: 'require def end return if unless do each nil true false raise puts', go: 'package import func return if nil true false var const range for', sh: 'export curl npm pip composer gem go', json: 'true false null' };
+/** Colours for one piece of code: keywords, strings and comments. Nothing else. */
+function paint(code, lang = 'js') {
+  const note = { js: '//[^\\n]*', php: '//[^\\n]*', go: '//[^\\n]*', json: '(?!)' }[lang] ?? '(?<=^|\\s)#[^\\n]*';
+  const re = new RegExp(`(${note})|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`[^\`\\n]*\`)|(?<![\\w$.@/-])(${WORDS[lang].split(' ').join('|')})(?![\\w/:-])`, 'gm');
+  let out = '', at = 0;
+  for (const m of code.matchAll(re)) { if (lang === 'json' && m[2] && code[m.index + m[0].length] === ':') continue; out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 'c' : m[2] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; }
+  return out + ui.escape(code.slice(at));
+}
+/** Puts text on the clipboard. Says honestly whether it worked. */
+async function toClipboard(text) {
+  if (ui.state === 'blocked') return false;
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* try the old way */ }
+  const back = document.activeElement, t = Object.assign(document.createElement('textarea'), { value: text }); t.style.cssText = 'position:fixed;top:0;left:-99px'; document.body.append(t); t.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { /* not allowed either */ } t.remove(); back?.focus({ preventScroll: true }); return ok;
+}
+/** The copy button: "Copied" for two seconds, or the code selected and the key to press. */
+async function copyWith(button, text, code, said = 'Copied') {
+  const box = code?.closest('.ui-code'); $('.blocked', box ?? undefined)?.remove();
+  if (await toClipboard(text)) { showCopied(button); ui.say(said); return true; }
+  if (code) { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  $('.ui-code__head', box).insertAdjacentHTML('afterend', `<p class="blocked" role="status">${ui.icon('info', 'sm')}<span>Your browser did not allow copying. The code is selected: press ${ui.keyText('mod+c')}.</span></p>`);
+  return false;
+}
+const rest = (button) => { clearTimeout(button.timer); if (button.was) button.innerHTML = button.was; button.classList.remove('is-done'); };
+function showCopied(button, stay) {
+  clearTimeout(button.timer); button.was ??= button.innerHTML; button.classList.add('is-done'); button.innerHTML = `${ui.icon('check', 'sm')}Copied`;
+  if (!stay) button.timer = setTimeout(() => rest(button), 2000);
+}
+/** Only what scrolls is a stop for the Tab key. */
+const watchScroll = new ResizeObserver((list) => list.forEach(({ target: p }) => { const wide = p.scrollWidth > p.clientWidth + 1 || p.scrollHeight > p.clientHeight + 1; p.toggleAttribute('tabindex', wide); if (wide) { p.tabIndex = 0; p.setAttribute('role', 'region'); } else p.removeAttribute('role'); p.dispatchEvent(new CustomEvent('fits', { detail: !wide })); }));
+
+/* ---- this option ---- */
+const LANGS = { curl: 'cURL', js: 'JavaScript', python: 'Python', php: 'PHP', ruby: 'Ruby', go: 'Go' }, PAINT = { curl: 'sh', js: 'js', python: 'py', php: 'php', ruby: 'rb', go: 'go' };
+const STEPS = [
+  { id: 'install', title: 'Install', sh: true, code: { curl: null, js: 'npm install @harrow/api', python: 'pip install harrow', php: 'composer require harrow/api', ruby: 'gem install harrow', go: 'go get harrow.example/go' }, none: { curl: 'Nothing to install. cURL comes with macOS, Windows and most Linux systems.' } },
+  { id: 'create', title: 'Create an invoice', code: {
+    curl: `curl https://api.harrow.example/v2/invoices \\
+  -H "Authorization: Bearer $HARROW_KEY" \\
+  -d customer=cus_2841 \\
+  -d due=2027-01-27 \\
+  -d "lines[0][text]=Website care, January" \\
+  -d "lines[0][amount]=480.00"`,
+    js: `import { Harrow } from "@harrow/api";
+
+const harrow = new Harrow(process.env.HARROW_KEY);
+
+const invoice = await harrow.invoices.create({
+  customer: "cus_2841",
+  due: "2027-01-27",
+  lines: [{ text: "Website care, January", amount: 480 }],
+});`,
+    python: `import os
+from harrow import Harrow
+
+harrow = Harrow(os.environ["HARROW_KEY"])
+
+invoice = harrow.invoices.create(
+    customer="cus_2841",
+    due="2027-01-27",
+    lines=[{"text": "Website care, January", "amount": 480}],
+)`,
+    php: `$harrow = new Harrow\\Client(getenv("HARROW_KEY"));
+
+$invoice = $harrow->invoices->create([
+  "customer" => "cus_2841",
+  "due" => "2027-01-27",
+  "lines" => [["text" => "Website care, January", "amount" => 480]],
+]);`,
+    ruby: `require "harrow"
+
+harrow = Harrow::Client.new(ENV["HARROW_KEY"])
+
+invoice = harrow.invoices.create(
+  customer: "cus_2841",
+  due: "2027-01-27",
+  lines: [{ text: "Website care, January", amount: 480 }]
+)`,
+    go: `client := harrow.New(os.Getenv("HARROW_KEY"))
+
+invoice, err := client.Invoices.Create(&harrow.Invoice{
+	Customer: "cus_2841",
+	Due:      "2027-01-27",
+	Lines:    []harrow.Line{{Text: "Website care, January", Amount: 480}},
+})
+if err != nil {
+	return err
+}` } },
+  { id: 'verify', title: 'Check that a message came from Harrow', code: {
+    js: `const event = harrow.messages.verify(
+  request.body,
+  request.headers["harrow-signature"],
+  process.env.HARROW_SECRET,
+);`,
+    python: `event = harrow.messages.verify(
+    request.body,
+    request.headers["Harrow-Signature"],
+    os.environ["HARROW_SECRET"],
+)`,
+    php: `$event = $harrow->messages->verify(
+  file_get_contents("php://input"),
+  $_SERVER["HTTP_HARROW_SIGNATURE"],
+  getenv("HARROW_SECRET")
+);`,
+    go: `event, err := client.Messages.Verify(
+	body,
+	r.Header.Get("Harrow-Signature"),
+	os.Getenv("HARROW_SECRET"),
+)` }, why: { curl: 'No cURL here: this check runs on your own server.', ruby: 'This step has no Ruby example yet.' } },
+];
+const KEY = 'harrow-docs-language', FIRST = 'js';
+const kept = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+const fromAddress = new URLSearchParams(location.search).get('lang'), forced = { python: 'python', missing: 'ruby' }[ui.state];
+let lang = [forced, fromAddress, ui.state === 'default' ? kept() : null].find((x) => LANGS[x]) ?? FIRST, told = false;
+
+const has = (s) => Object.keys(LANGS).filter((x) => x in s.code), shown = (s) => lang in s.code ? lang : FIRST;
+$('#steps').innerHTML = STEPS.map((s) => `<section aria-labelledby="${s.id}-h"><h2 id="${s.id}-h">${s.title}</h2><div class="ui-code" data-step="${s.id}">
+  <div class="ui-code__head"><div class="ui-tabs" role="tablist" aria-label="Language: ${s.title}">${has(s).map((x) => `<button class="ui-tab" role="tab" id="${s.id}-${x}" data-value="${x}" aria-controls="${s.id}-p" aria-selected="${x === shown(s)}">${LANGS[x]}</button>`).join('')}</div>
+  <div class="pick"><span class="ui-select ui-select--sm"><select aria-label="Language: ${s.title}">${has(s).map((x) => `<option value="${x}">${LANGS[x]}</option>`).join('')}</select></span></div>
+  <button class="ui-btn ui-btn--ghost ui-btn--sm copy" aria-label="Copy: ${s.title}">${ui.icon('copy', 'sm')}Copy</button></div>
+  <p class="why" hidden></p><div id="${s.id}-p" role="tabpanel"><pre><code></code></pre><p class="plain" hidden></p></div></div></section>`).join('');
+
+/** Fills every block with one language. A block that lacks it shows JavaScript and says so. */
+function draw() {
+  for (const s of STEPS) {
+    const box = $(`[data-step="${s.id}"]`), x = shown(s), code = s.code[x], why = $('.why', box), none = $('.plain', box), pre = $('pre', box);
+    $$('.ui-tab', box).forEach((t) => { const on = t.dataset.value === x; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+    $('select', box).value = x; $('[role=tabpanel]', box).setAttribute('aria-labelledby', `${s.id}-${x}`); pre.setAttribute('aria-label', `${s.title}, ${LANGS[x]}`);
+    why.hidden = x === lang; if (x !== lang) why.innerHTML = `${ui.icon('info', 'sm')}<span>${s.why[lang]} Showing ${LANGS[x]}.</span>`;
+    pre.hidden = code === null; none.hidden = code !== null; $('.copy', box).hidden = code === null;
+    if (code === null) none.textContent = s.none[x]; else $('code', box).innerHTML = s.sh ? `<span class="cmd">${ui.escape(code)}</span>` : paint(code, PAINT[x]);
+    $('.blocked', box)?.remove(); rest($('.copy', box));
+  }
+}
+/** One choice for the whole site. What was pressed stays where it is on the screen. */
+function choose(to, box) {
+  if (to === lang) return;
+  const before = box.getBoundingClientRect().top; lang = to; draw(); scrollBy(0, box.getBoundingClientRect().top - before);
+  try { localStorage.setItem(KEY, to); } catch { /* private window: it lasts for this page */ }
+  const u = new URL(location.href); u.searchParams.set('lang', to); history.replaceState(null, '', u);
+  if (!told) { told = true; ui.toast('All examples now show the language you choose'); } else ui.say(`All examples show ${LANGS[to]}`);
+}
+$('#steps').addEventListener('ui:change', (e) => { const v = e.detail?.value; if (LANGS[v] && e.target.closest('.ui-tabs')) choose(v, e.target.closest('.ui-code')); });
+$('#steps').addEventListener('click', (e) => { const t = e.target.closest('.ui-tab'); if (t) choose(t.dataset.value, t.closest('.ui-code')); });
+$('#steps').addEventListener('change', (e) => { if (e.target.matches('select')) choose(e.target.value, e.target.closest('.ui-code')); });
+$('#steps').addEventListener('click', (e) => { const b = e.target.closest('.copy'); if (!b) return; const box = b.closest('.ui-code'), s = STEPS.find((x) => x.id === box.dataset.step); copyWith(b, s.code[shown(s)], $('code', box), `Copied, ${LANGS[shown(s)]}`); });
+addEventListener('storage', (e) => { if (e.key === KEY && LANGS[e.newValue]) { lang = e.newValue; draw(); } });
+draw(); $$('pre').forEach((p) => watchScroll.observe(p));
+</script>
+</body>
+</html>

@@ -22,7 +22,7 @@ Rebuild it with the product's own components.
 4. In the panel below that: the short link to type, "harrow.example/KTM-WDX", the status "Waiting for your phone", and "Works once, for 10 minutes." A cross closes it
 5. Once connected the panel shrinks to one line: tick, "Phone connected", "2 photos arrived, 1 on the way", and Done
 6. The normal file list: preview, name, size with "from your phone", and a cross. Photos from both sides stand in one list
-7. On the phone, one page: "Photos for Oak desk", one line that says where they go, "Take photo", "Choose from gallery", what was sent, and Done at the bottom
+7. On the phone, one page: "Photos for Oak desk", one line that says where they go, "Take photo", "Choose from gallery", what was sent with a cross on each, and Done, which stays at the bottom of the screen
 
 ## Flow
 
@@ -37,27 +37,29 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - The code holds an address with a random part of six letters, without vowels. Capitals and the dash do not matter. Limit wrong tries on the server
-- It works for one phone only. As soon as one has opened it, a second gets "This code has ended"
+- It works for one phone only. As soon as one has opened it, a second gets "This code has ended". The first phone may lock, lose its connection or reload the page and still come back to it
 - Upload only: the page shows the name of the record and what this phone sent, nothing else of the account
-- Unused, it ends after 10 minutes. Connected, it ends 10 minutes after the last photo. Closing the panel, Done, or a finished save end it too
+- Unused, it ends after 10 minutes. Connected, it ends 10 minutes after the last photo. Closing the panel, Done, or a finished save end it too. Photos on their way at that moment still arrive, and the phone says "Keep this page open"
 - An ended code never renews itself. It fades, and "New code" makes another. So a screen left alone has no working code
 - Kinds and sizes are checked on the phone, before sending. The reason stands on the phone, and nothing refused reaches the form
 - Convert HEIC photos quietly instead of refusing them
 - Done while photos are still going: no new ones, but those on the way finish. The phone says "Keep this page open"
-- Connection lost: arrived photos stay, the others keep their row with "Waiting for your phone", and go on when it is back. Done leaves them out and says how many
+- Connection lost: arrived photos stay, the others keep their row with "Waiting for your phone", and go on when it is back. Done then says "Stop waiting": it leaves them out, and both sides say how many did not arrive
 - Save waits for photos on the way, then saves and ends the link. If the phone is lost, it says so and offers Cancel on the row
-- The limit counts both sides. When it is reached the phone says to remove a photo on the computer
-- Remove is on the computer, with Undo for 6 seconds. The gallery on the phone marks what was sent
+- The limit counts both sides. When it is reached the phone says to remove a photo first
+- Remove is on both sides, with Undo for 6 seconds. The phone can only take back what it sent itself, and only while the link is open. The gallery on the phone marks what was sent
 - The same button fits beside a dropzone or on a row of a document checklist. Then name the page after that row
 - Files dropped on the form join the same list
+- A photo taken inside a web page may not be saved in the phone’s gallery. So never say that a photo that did not arrive is safe on the phone
+- The second half of a double press does nothing when the button under the finger has changed, for example from the shutter to Retake
 
 ## States
 
 - Closed: both buttons, no panel
 - Waiting: code, short link, status
 - Connected: one line with what arrived and what is on the way
-- Phone lost: warning in that line, "Open the page on it again."
-- Ended: faded code, "This link has ended", "New code"
+- Phone lost: warning in that line, "Open the page on it again.", and "Stop waiting" while photos are missing
+- Ended: faded code, "This link has ended", "New code". The phone lists what is on the computer
 - Refused: a red line on the phone only
 - Full: both buttons off; on the phone, what to do
 
@@ -107,9 +109,9 @@ Nobody can scan the phone they hold. If the form itself is open on a phone, "Tak
 
 ## Tested by agents, not by people
 
-- Feel: The photo you just took turns up in the form beside what you were typing. Clear on both screens.
-- Reached 10 of 12 goals, 5.3 presses on average, ease 5.7 of 7
-- Easy: Getting a photo from the phone into a form on the computer; Knowing what arrived: both screens say it; The short link works without a camera, with small letters and no dash
-- Hard: Swapping a photo: remove and add; Two screens to look at
+- Feel: The photo you just took turns up in the form beside what you were typing. Both screens say what arrived, and a wrong one goes away on either.
+- Reached 10 of 12 goals, 5.3 presses on average, ease 5.8 of 7
+- Easy: Getting a photo from the phone into a form on the computer; Knowing what arrived: both screens say it; The short link works without a camera, with small letters and no dash; A cut connection: five photos waited and went on by themselves, and typing was not disturbed
+- Hard: Swapping a photo: remove and add, 4 presses where the upload button takes 2; Two screens to look at; A big pile: the limit is 10, and leaving the form ends the link
 - Still open: The scan and the phone are acted out in the demo. The link between two real devices has to be built and tried in your product.
 - Verdict: ship

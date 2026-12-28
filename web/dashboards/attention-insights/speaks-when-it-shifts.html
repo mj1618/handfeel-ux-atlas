@@ -29,7 +29,7 @@
   .fig > * { min-width: 0; } .fig b { font-weight: var(--fw-medium); text-align: right; } .fig small { font-size: var(--fs-13); color: var(--text-muted); } .figs { margin: 0; padding: 0; list-style: none; }
   .figs__head { display: grid; min-height: 32px; font-size: var(--fs-13); color: var(--text-muted); border-bottom-color: var(--line-press); } .figs__head span:nth-child(2) { text-align: right; }
   .range { position: relative; height: 16px; background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; } .range::before { content: ""; position: absolute; inset: 5px 20%; border-radius: 3px; background: color-mix(in oklab, var(--text-muted) 34%, var(--surface)); } .range::after { content: ""; position: absolute; left: calc(var(--x) * 1%); top: 3px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 2px var(--surface); } .range.is-out::after { background: var(--accent); }
-  .fig .is-out { color: var(--text); }
+  .fig .is-out { color: var(--text); } .fig__note { display: block; font-size: var(--fs-13); color: var(--text-muted); }
   .calm { display: flex; gap: 12px; align-items: start; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); } .calm p { margin: 0; } .calm .ui-icon { flex: none; margin-top: 1px; color: var(--text-muted); } .calm .ui-btn { margin-left: auto; }
   @media (max-width: 760px) { .shift { padding: 16px; } .shift__grid { grid-template-columns: minmax(0, 1fr); gap: 20px; } .fig { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; } .fig .range { grid-column: 1 / -1; margin-top: 4px; order: 5; } .fig small { grid-column: 1 / -1; } .figs__head { display: none; } .calm { flex-wrap: wrap; } .calm > div { flex: 1; } .do .ui-btn { flex: 1 0 auto; } }
 </style>
@@ -39,7 +39,7 @@
   <header class="head"><div><h1 class="ui-title" id="title" tabindex="-1"></h1><p class="ui-muted" id="lead"></p></div>
     <button class="ui-btn" data-ui-menu="after" data-ui-align="end"><span id="after-l"></span><i data-ui-icon="chevron-down sm"></i></button></header>
   <div id="cards"></div>
-  <section aria-labelledby="rest-h" id="rest"><div class="ui-heading"><h2 id="rest-h"></h2></div><ul class="figs" id="figs"></ul><button class="ui-btn ui-btn--link" id="all" style="margin-top:8px"></button></section>
+  <section aria-labelledby="rest-h" id="rest"><div class="ui-heading"><h2 id="rest-h"></h2></div><ul class="figs" id="figs"></ul><button class="ui-btn ui-btn--link" id="all" style="margin:8px 0 0 -3px"></button></section>
 </main>
 <div class="ui-menu ui-menu--sheet" id="after" popover aria-label="When to tell me">
   <div class="ui-menu__label">Tell me when a figure stays unusual for</div>
@@ -67,7 +67,7 @@
       title: 'Twice as many cleans are cancelled', since: 'Since the week of 14 December, 2 weeks in a row. It was 12 last week, and usually 2 to 7.',
       whyTitle: 'What we looked at', parts: [['Homes', 58, '7 of 12'], ['Offices', 42, '5 of 12']],
       why: '<b style="font-weight:600">We found no clear cause.</b> It is spread over all teams, days and suburbs. Two weeks before Christmas may be reason enough: we have no earlier December to compare with.', chips: ['Christmas', 'Weather'] },
-    { id: 'orders', name: 'New bookings', unit: '', usual: [31, 46], v: [38] }, { id: 'income', name: 'Income', unit: '$', usual: [15200, 18900], v: [17340] }, { id: 'late', name: 'Invoices paid late', unit: '%', usual: [8, 15], v: [11] }, { id: 'stars', name: 'Average review', unit: ' of 5', usual: [4.6, 4.9], v: [4.8] },
+    { id: 'orders', name: 'New bookings', unit: '', usual: [31, 46], v: [38], note: 'Higher since 5 October: online booking' }, { id: 'income', name: 'Income', unit: '$', usual: [15200, 18900], v: [17340] }, { id: 'late', name: 'Invoices paid late', unit: '%', usual: [8, 15], v: [11] }, { id: 'stars', name: 'Average review', unit: ' of 5', usual: [4.6, 4.9], v: [4.8] },
     { id: 'quotes', name: 'Quotes accepted', unit: '%', usual: [41, 56], v: [47] }, { id: 'again', name: 'Cleans done again', unit: '', usual: [0, 4], v: [3] }, { id: 'supplies', name: 'Supplies per clean', unit: '$', usual: [5.1, 6.4], v: [5.6] }, { id: 'sick', name: 'Sick days', unit: '', usual: [0, 5], v: [2] },
     { id: 'answer', name: 'Time to answer an enquiry', unit: ' min', usual: [25, 55], v: [34] }, { id: 'leave', name: 'Customers who left', unit: '', usual: [0, 3], v: [1] }];
   const val = (f, n) => (f.unit === '$' ? `$${n.toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0 })}` : `${n.toLocaleString('en-AU')}${f.unit}`);
@@ -93,16 +93,16 @@
   const learning = state === 'learning';
   function draw() {
     const told = learning ? [] : F.filter((f) => out(f) >= after && !f.settled && !f.off), n = told.length, near = learning ? 0 : F.filter((f) => !told.includes(f) && !f.off && !f.settled && out(f)).length;
-    $('title').textContent = learning ? 'Learning what is usual' : n ? `${n} of 12 figures ${n === 1 ? 'has' : 'have'} shifted` : near ? 'Nothing has shifted for long' : 'Everything is as usual';
+    $('title').textContent = learning ? 'Learning what is usual' : n ? `${n} of ${F.filter((f) => f.off !== 'for good').length} figures ${n === 1 ? 'has' : 'have'} shifted` : near ? 'No lasting change' : 'Everything is as usual';
     $('lead').textContent = learning ? 'Week 5 of 8. Until then we show the figures, but do not call anything unusual.' : !n && near ? `${near} ${near === 1 ? 'figure is' : 'figures are'} unusual, for less than ${after} weeks. Next check on Monday 4 January.` : 'Checked today at 6:00 am. Next check on Monday 4 January.';
     $('after-l').textContent = `Tell me after ${after} weeks`; document.querySelectorAll('[data-w]').forEach((b) => b.setAttribute('aria-checked', +b.dataset.w === after));
     document.querySelector('.head .ui-btn').hidden = learning;
-    const rest = F.filter((f) => !told.includes(f)), some = n || F.some((f) => f.settled || f.off);
+    const rest = F.filter((f) => !told.includes(f) && f.off !== 'for good'), some = n || F.some((f) => f.settled || f.off);
     $('cards').innerHTML = F.filter((f) => told.includes(f) || f.settled || f.off).map((f) => (told.includes(f) ? card(f, f === told[0]) : calm(f))).join('');
     $('rest-h').textContent = n ? 'The other figures' : learning ? 'Figures so far' : 'What we watch';
     const list = some && !open ? rest.slice(0, 4) : rest;
     $('figs').innerHTML = `<li class="fig figs__head" aria-hidden="true"><span>Figure</span><span>Last week</span><span>Usually</span><span></span></li>` + list.map((f) => { const k = out(f), [a, b] = f.usual, x = Math.max(3, Math.min(97, 20 + ((last(f) - a) / (b - a)) * 60));
-      return `<li class="fig"><span>${f.name}</span><b class="ui-num">${val(f, last(f))}</b><small class="${k && !learning ? 'is-out' : ''}">${learning ? 'Not known yet' : k ? `Unusual for ${k} ${k === 1 ? 'week' : 'weeks'}` : both(f)}</small>${learning ? '<span></span>' : `<span class="range${k ? ' is-out' : ''}" style="--x:${x}"></span>`}</li>`; }).join('');
+      return `<li class="fig"><span>${f.name}${f.note ? `<span class="fig__note">${esc(f.settled ? `${f.stays ? 'New normal' : 'Passing'}, noted today: ${f.note}` : f.note)}</span>` : ''}</span><b class="ui-num">${val(f, last(f))}</b><small class="${k && !learning ? 'is-out' : ''}">${learning ? 'Not known yet' : k ? `Unusual for ${k} ${k === 1 ? 'week' : 'weeks'}` : both(f)}</small>${learning ? '<span></span>' : `<span class="range${k ? ' is-out' : ''}" style="--x:${x}"></span>`}</li>`; }).join('');
     $('all').hidden = !some; $('all').textContent = open ? 'Show fewer' : `Show all ${rest.length}`; $('all').setAttribute('aria-expanded', open);
   }
   document.addEventListener('click', (e) => {
@@ -114,16 +114,16 @@
       box.querySelector('#r').focus({ focusVisible: false });
     }
     if (d === 'hide') { $('quiet').dataset.for = f.id; ui.show($('quiet'), b); $('quiet').querySelector('button').focus({ focusVisible: false }); }
-    if (d === 'undo') { if (f.was) f.usual = f.was; f.settled = f.off = false; draw(); document.querySelector(`[data-id="${f.id}"]`)?.focus({ focusVisible: false }); }
+    if (d === 'undo') { if (f.was) f.usual = f.was; if (f.settled) f.note = ''; f.settled = f.off = false; draw(); document.querySelector(`[data-id="${f.id}"]`)?.focus({ focusVisible: false }); }
   });
   document.addEventListener('click', (e) => { const c = e.target.closest('[data-chip]'); if (c) { const r = $('r'); r.value = c.textContent; r.focus({ focusVisible: false }); } });
   document.addEventListener('submit', (e) => { e.preventDefault(); const f = F.find((x) => x.id === e.target.closest('[data-id]').dataset.id), text = $('r').value.trim();
     if (!text) { $('r-e').hidden = false; $('r').setAttribute('aria-invalid', true); return $('r').focus(); }
     const stays = e.target.s.value === 'stay'; explain(f, text, stays); if (f.id === 'cancel' && stays) f.usual = [9, 14]; draw(); document.querySelector(`.calm[data-id="${f.id}"]`).focus({ focusVisible: false }); ui.say('Saved'); });
-  $('quiet').addEventListener('click', (e) => { const x = e.target.closest('[data-hide]'); if (!x) return; ui.hide($('quiet')); const f = F.find((k) => k.id === $('quiet').dataset.for); f.off = x.dataset.hide; draw(); document.querySelector(`.calm[data-id="${f.id}"]`).focus({ focusVisible: false }); });
+  $('quiet').addEventListener('click', (e) => { const x = e.target.closest('[data-hide]'); if (!x) return; ui.hide($('quiet')); const f = F.find((k) => k.id === $('quiet').dataset.for); f.off = x.dataset.hide; draw(); ui.say(f.off === 'for good' ? 'No longer watched' : `Silent for ${f.off}`); document.querySelector(`.calm[data-id="${f.id}"]`).focus({ focusVisible: false }); });
   $('after').addEventListener('click', (e) => { const x = e.target.closest('[data-w]'); if (!x) return; after = +x.dataset.w; ui.hide($('after')); draw(); ui.say($('title').textContent); });
   $('all').onclick = () => { open = !open; draw(); $('all').focus({ focusVisible: false }); };
-  $('rows').innerHTML = [['Pilar Quintana', '21 Dec', 74], ['Jonah Whitlock', '16 Dec', 71], ['Ingrid Halvorsen', '9 Dec', 69], ['Samuel Adeyemi', '22 Dec', 66], ['Anneke de Vries', '14 Dec', 63], ['Mara Lindqvist', '8 Dec', 61], ['Tobias Renner', '23 Dec', 58], ['Leila Farahani', '17 Dec', 57], ['Owen Castellane', '10 Dec', 55], ['Ruth Abernathy-Kowalczyk', '15 Dec', 52], ['Hugo Marchetti', '18 Dec', 49], ['Beatriz Nakamura', '11 Dec', 48]].map(([n, d, m]) => `<tr><td><span class="ui-two"><span>${n}</span><small>${d}</small></span></td><td class="is-num">${m} min</td></tr>`).join('');
+  $('rows').innerHTML = [['Pilar Quintana', '21 Dec', 92], ['Jonah Whitlock', '16 Dec', 88], ['Ingrid Halvorsen', '9 Dec', 85], ['Samuel Adeyemi', '22 Dec', 81], ['Anneke de Vries', '14 Dec', 78], ['Mara Lindqvist', '8 Dec', 74], ['Tobias Renner', '23 Dec', 71], ['Leila Farahani', '17 Dec', 68], ['Owen Castellane', '10 Dec', 66], ['Ruth Abernathy-Kowalczyk', '15 Dec', 63], ['Hugo Marchetti', '18 Dec', 60], ['Beatriz Nakamura', '11 Dec', 58]].map(([n, d, m]) => `<tr><td><span class="ui-two"><span>${n}</span><small>${d}</small></span></td><td class="is-num">${m} min</td></tr>`).join('');
   draw();
   // The chart is drawn for the width it has, so its text stays 12 px on a phone.
   let was = innerWidth <= 760; addEventListener('resize', () => { const is = innerWidth <= 760; if (is === was) return; was = is; document.querySelectorAll('.shift').forEach((c) => { c.querySelector('.plot').outerHTML = plot(F.find((f) => f.id === c.dataset.id)); }); });

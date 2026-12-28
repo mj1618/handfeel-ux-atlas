@@ -4,12 +4,12 @@
 The row shows only the tools for the thing you selected: text, table or picture.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toolbars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Editors for pages, documents, emails, forms and designs, where each kind of thing has its own few tools.
 - Avoid when: All things share the same tools, or people need to see what is possible before they select something.
 - Gains: Few tools, and all of them fit the thing; Room for words beside the icons; Says what is selected, so mistakes show early
-- Costs: Tools stay hidden until something is selected; The row looks different each time; A wrong selection shows the wrong tools
+- Costs: Tools stay hidden until something is selected, and Print and Download are hidden while something is; The row looks different each time; A wrong selection shows the wrong tools
 - Seen in: Canva
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/changes-with-selection.html (add `?state=nothing`, `?state=text`, `?state=picture`, `?state=several-rows`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/changes-with-selection.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/changes-with-selection-phone.jpg)
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Tools that do not fit fold into More, as in the overflow toolbar. Row below, Delete row, Replace and Remove fold last.
 - After Remove, the cursor goes to the next block. Undo brings the picture back, still selected.
 - Amounts and the total follow when a quantity, price or row changes.
+- A press on the empty part of the row does nothing: the words stay selected.
 
 ## States
 
@@ -65,7 +66,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The bar is fixed at the bottom, above the keyboard. The name of the selection is a small line on top, and each tool has its word under the icon. Three to five tools fit, the rest are in More.
+The bar is fixed at the bottom, above the keyboard. The name of the selection is a small line on top, with a cross that selects nothing: a finger finds little free space beside the page. Each tool has its word under the icon. Three to five tools fit, the rest are in More.
 
 ## Accessibility
 
@@ -92,3 +93,12 @@ The bar is fixed at the bottom, above the keyboard. The name of the selection is
 - [Overflow toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/folds-into-more.md): When the row gets narrow, the least used tools move into a More menu.
 - [Ribbon (tabbed toolbar)](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/ribbon.md): Tabs such as Home and Insert, each showing large named tools in labelled groups.
 - Alternative to [Tool palette](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/tool-palette.md): Pick a tool from a strip at the side, then press or drag on the page to use it.
+
+## Tested by agents, not by people
+
+- Feel: The right few tools are there, with words. It gets confusing only when you want a tool for the whole page.
+- Reached 10 of 10 goals, 1.5 presses on average, ease 6.2 of 7
+- Easy: One press for the hard goal, at both widths; The row says what is selected, so a wrong selection shows at once; Undo stays in the same place
+- Hard: Tools for the whole page vanish while something is selected; Pressing beside the page to select nothing has to be known
+- Still open: Print and Download cannot be seen while something is selected
+- Verdict: ship-with-caveats

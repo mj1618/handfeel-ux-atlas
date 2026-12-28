@@ -4,7 +4,7 @@
 See when each product runs out and send a ready-made order to each supplier.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stock-control.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Goods that are sold and bought again and again, from a handful of suppliers.
 - Avoid when: You sell single pieces, fashion for one season, or have only a few weeks of sales.
@@ -85,3 +85,12 @@ Each product is a card: name, the bar at full width, the amount with minus and p
 - [Stock by location](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/counts-by-place.md): Every product shows what can be sold; open it to see where it is and what is promised.
 - [Receive purchase order](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/what-arrived.md): The order is the checklist: press All here, and type only what is missing or damaged.
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
+
+## Tested by agents, not by people
+
+- Feel: The work is already done, and each number can be opened to see where it comes from.
+- Reached 2 of 12 goals, 1.2 presses on average, ease 2.3 of 7
+- Easy: The striped days without stock need no explaining; Why 60? shows the sum in six lines; Orders are ready per supplier, in full boxes
+- Hard: Four marks in the bar have to be learned from the key; Two orders can be sent quickly without looking at the amounts
+- Still open: View order only shows a message
+- Verdict: ship

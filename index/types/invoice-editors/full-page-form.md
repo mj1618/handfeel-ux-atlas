@@ -68,7 +68,7 @@ Facts stack, two per row where they are short. The table becomes a list with one
 ## Accessibility
 
 - The lines are a table with column headers, and every field names its column and line: "Quantity, line 3"
-- The fault list takes the focus and is an alert. Its links go to the fields
+- The fault list takes the focus and is an alert. Its links go to the fields. When only a date is wrong, that field takes the focus
 - Faults are tied to their field with aria-describedby
 - Saving is announced politely, totals are not read out on every key
 - After sending, the focus goes to the name of the invoice at the top

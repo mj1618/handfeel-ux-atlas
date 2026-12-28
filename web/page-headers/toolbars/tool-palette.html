@@ -188,7 +188,7 @@ new ResizeObserver(() => { if (!$('.is-typing')) draw(); }).observe(paper); docu
 const words = (t) => { const l = letters(), all2 = l.map(([n]) => n.data).join(''), i = all2.indexOf(t); return { kind: 'highlight', from: i, to: i + t.length }; };
 function sample() {
   const rect = (t) => { const r = span(words(t)).getBoundingClientRect(), b = base(); return { l: r.left - b.left, r: r.right - b.left, t: r.top - b.top, b: r.bottom - b.top }; }, f = fig.getBoundingClientRect(), b = base(), narrow = paper.clientWidth < 560, desk = [f.left - b.left + f.width * 0.8, f.top - b.top + f.height * 0.36];
-  const note = narrow ? [paper.clientWidth - 168, f.bottom - b.top + 8] : [desk[0] + 130, desk[1] + 24]; seq = 3;
+  const note = narrow ? [paper.clientWidth - 160, f.bottom - b.top - 18] : [desk[0] + 130, desk[1] + 24]; seq = 3;
   return [{ id: 1, ...words('Monday 18 January 2027') }, { id: 2, kind: 'note', text: 'Can the desk be 10 cm lower on this side?', pts: [fix(...note)] }, { id: 3, kind: 'arrow', pts: narrow ? [fix(note[0] + 40, note[1] - 4), fix(desk[0] - 8, desk[1] + 34)] : [fix(note[0] - 8, note[1] + 16), fix(desk[0] + 6, desk[1] + 4)] }];
 }
 let wait; const go = () => { clearTimeout(wait); wait = setTimeout(() => { const s = ui.state; marks = s === 'nothing-yet' ? [] : sample(); past = []; future = []; chosen = null; tool = 'select'; kept = false; if (s === 'tool-chosen') use('arrow'); else if (s === 'mark-selected') { chosen = 2; draw(); } else if (s === 'tool-stays-on') use('highlight', true); else draw(); }, 30); };

@@ -4,7 +4,7 @@
 Every change of one product in a list, with who, why and the count after it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stock-control.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Answering "where did it go?" for one product, and undoing a wrong entry properly.
 - Avoid when: You want to settle a whole stocktake: the difference finder goes through them for you.
@@ -82,3 +82,11 @@ The chart stays, lower. Entries are cards: what happened and the change on top, 
 - [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and put it back if needed.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
 - Alternative to [Stock by location](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/counts-by-place.md): Every product shows what can be sold; open it to see where it is and what is promised.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a bank statement, and the chart takes you to the odd jump.
+- Reached 2 of 12 goals, 0.7 presses on average, ease 3.1 of 7
+- Easy: The figures above the list are filters; The count after each change is always there; A correction is a new entry, so nothing disappears, and a move is corrected at both places
+- Hard: You have to spot the cause yourself; Entries of the same day sit on top of each other in the chart
+- Verdict: ship

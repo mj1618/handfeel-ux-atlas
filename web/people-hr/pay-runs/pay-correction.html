@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay correction</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all pay run options ---- */
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 72px; }
+  .wrap--mid { max-width: 1120px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .lead { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .top__end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-4) var(--sp-4) 104px; } .h1 { font-size: 22px; line-height: 29px; } }
+
+  /* ---- this option ---- */
+  .wrap--mid { max-width: 1040px; }
+  .note { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--sp-3); margin-top: var(--sp-5); padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); line-height: 21px; } .note p { margin: 0; text-wrap: pretty; } .note small { font-size: var(--fs-13); color: var(--text-muted); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 0 var(--sp-10); margin-top: var(--sp-6); align-items: start; }
+  .fixes { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .fixes th, .fixes td { height: 48px; padding: 4px 0 4px var(--sp-4); border-bottom: 1px solid var(--line); text-align: right; font-weight: var(--fw-regular); } .fixes tr > :first-child { padding-left: 0; text-align: left; } .fixes thead th { height: 32px; font-size: var(--fs-13); color: var(--text-muted); border-bottom-color: var(--line-press); } .fixes small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .fixes .ui-control { width: 132px; margin-left: auto; } .fixes .ui-control__affix { color: var(--text-muted); } .fixes .w { color: var(--text-muted); } .fixes .is-off { color: var(--text-muted); } .fixes .d { white-space: nowrap; width: 92px; } .fixes tr.is-new .d { font-weight: var(--fw-strong); } .fixes .net > * { border-top: 1px solid var(--line-press); border-bottom: 0; font-weight: var(--fw-strong); height: 52px; }
+  .fixes .ui-error { justify-content: flex-end; margin: 4px 0; white-space: normal; }
+  .side { display: grid; gap: var(--sp-5); } .big { margin: 2px 0 0; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .side .ui-choices { margin: 0; } .side .ui-btn--primary { width: 100%; height: auto; min-height: var(--h-lg); padding-block: 8px; white-space: normal; }
+  .lab { margin: 0 0 6px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .msg { padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); font-size: var(--fs-13); line-height: 20px; } .msg p { margin: 0; text-wrap: pretty; } .msg p + p { margin-top: 6px; }
+  .idle { padding: var(--sp-6) 0; color: var(--text-muted); line-height: 21px; } .idle p { margin: 0; text-wrap: pretty; }
+  .after { max-width: 640px; } .after .ui-dl { margin: var(--sp-5) 0; } .act { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .plan { list-style: none; margin: var(--sp-2) 0 0; padding: 0; font-size: var(--fs-13); line-height: 24px; font-variant-numeric: tabular-nums; color: var(--text-muted); } .plan li { display: flex; justify-content: space-between; }
+  @media (max-width: 860px) {
+    .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .wrap { padding-bottom: var(--sp-10); }
+    .fixes, .fixes tbody { display: block; } .fixes thead { display: none; } .fixes tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .fixes th, .fixes td { height: auto !important; padding: 0; border: 0 !important; } .fixes tr > :first-child { grid-column: 1; } .fixes .w { grid-column: 1; grid-row: 2; text-align: left; font-size: var(--fs-13); } .fixes .w::before { content: "Paid "; } .fixes .s { grid-column: 2; grid-row: 1; } .fixes .d { grid-column: 2; grid-row: 2; width: auto; } .fixes .d:empty, .fixes .is-same .d { display: none; } .fixes .net { border-bottom: 0; } .fixes .is-calc:not(.is-new) { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap wrap--mid">
+  <div id="before">
+    <h1 class="h1" id="h" tabindex="-1">Correct a pay</h1><p class="lead">Silas Achterberg, paid on 17 December for 30 November to 13 December. <b>The payslip he has stays as it is.</b></p>
+    <div class="note" id="note"></div>
+    <div class="ui-alert" id="prior" style="margin-top:20px" hidden><i data-ui-icon="history"></i><div class="ui-alert__body"><p class="ui-alert__title">Corrected once before</p><p>On 21 December by Malik: 2 h of overtime added, $64.20 paid with this pay run. The first column already has it.</p></div></div>
+    <div class="two"><table class="fixes"><thead><tr><th scope="col">Pay of 17 December</th><th scope="col">Was paid</th><th scope="col">Should be</th><th scope="col">Difference</th></tr></thead><tbody id="rows"></tbody></table>
+      <aside class="side" aria-label="Result"><div class="idle" id="idle"><p>Change what was wrong in “Should be”. Here you see what Silas is owed, after tax.</p></div><div id="res" class="side" hidden><div role="status"><h2 class="h2" id="res-t"></h2><p class="big" id="res-n"></p><p class="quiet" id="res-s"></p></div><fieldset class="ui-choices" id="how"></fieldset><div class="ui-field"><label class="ui-label" for="why">Reason, shown on the payslip</label><input class="ui-input" id="why" maxlength="80"></div><div><h3 class="lab">Silas gets this message</h3><div class="msg" id="msg"></div></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go"></button></div></aside></div>
+  </div>
+  <section class="after" id="after" hidden></section>
+</main>
+<script>
+/* ---- the same company, people and pay in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+const cash = (n) => ui.money(r2(n)), num = (n) => ui.money(r2(n), ''), plus = (n) => (r2(n) > 0 ? '+' : '') + num(n);
+/* id, name, team, h = by the hour or s = salary, rate (an hour, or for two weeks), usual hours, colour, taken off after tax */
+const PEOPLE = `silas|Silas Achterberg|Warehouse|h|31.40|76|2|Union fee 14.50
+priya|Priya Raghunathan|Office|s|4000|76|5|
+grace|Grace Nakamura|Customer service|s|2700|76|6|
+tomasz|Tomasz Wieczorek|Delivery|s|2800|76|4|
+daniel|Daniel Kowalczyk|Sales|s|3200|76|3|Extra super 100
+rosa|Rosa Delgado|Customer service|s|2600|76|1|Extra super 60
+ben|Ben Fairley|Sales|s|2400|76|2|
+imogen|Imogen Kessler|Office|s|3750|76|1|Extra super 150
+malik|Malik Osei|Warehouse|s|3480|76|2|
+hana|Hana Suzuki|Warehouse|h|29.80|60.8|1|
+luca|Luca Ferrante|Warehouse|h|29.80|76|3|Union fee 14.50
+aisha|Aisha Bello|Warehouse|h|30.60|76|3|
+jordan|Jordan Ellery|Warehouse|h|28.90|45.6|6|
+mei|Mei-Lin Hartono|Warehouse|h|29.80|38|4|
+oscar|Oscar Lindqvist|Warehouse|h|33.20|76|5|Union fee 14.50
+nadia|Nadia Rahimi|Warehouse|h|29.80|76|1|
+peter|Peter Vanderlinden|Delivery|h|32.10|76|4|
+sofia|Sofia Papadopoulos-Whitmore|Delivery|h|32.10|76|5|Extra super 40
+kofi|Kofi Mensah|Delivery|h|31.40|76|6|
+liam|Liam O’Connell|Delivery|h|31.40|60.8|2|
+yusuf|Yusuf Demir|Delivery|h|32.10|76|3|Union fee 14.50
+chloe|Chloe Marchetti|Sales|s|3400|76|1|
+arjun|Arjun Mehta|Sales|s|3150|76|2|
+freya|Freya Lindholm|Sales|s|2950|76|5|
+marcus|Marcus Adeyemi|Sales|s|4650|76|4|Extra super 200
+tessa|Tessa Brightman|Sales|s|2880|76|6|
+hugo|Hugo Pereira|Customer service|s|2540|76|3|
+ines|Inês Carvalho|Customer service|s|2540|76|2|
+ruth|Ruth Oyelaran|Customer service|s|2980|76|1|Extra super 50
+callum|Callum Whitfield|Customer service|s|1524|45.6|4|
+zara|Zara Haddad|Customer service|s|2480|76|5|
+bella|Isabella Nguyen|Office|s|3260|76|6|
+greg|Gregory Stamatopoulos|Office|s|5350|76|3|Extra super 300
+anya|Anya Volkova|Office|s|2870|76|2|
+ed|Edward Farquharson|Office|s|3920|76|4|
+leila|Leila Mansouri|Office|s|1860|45.6|1|
+will|William Tran|Office|s|3040|76|5|
+nora|Nora Fitzgibbon|Office|s|2760|76|6|`.split('\n').map((l) => { const [id, name, team, kind, rate, hours, av, off] = l.split('|'), m = off.match(/^(.+) ([\d.]+)$/); return { id, name, team, kind, rate: +rate, hours: +hours, av, off: m ? [[m[1], +m[2]]] : [] }; });
+/* what goes into a pay: hours, overtime hours, bonus, days of unpaid leave, expenses paid back, days employed out of 10 */
+const usual = (p) => ({ hours: p.hours, ot: 0, bonus: 0, unpaid: 0, exp: 0, days: 10, rate: p.rate, off: p.off });
+const NOW = { silas: { ot: 6 }, grace: { days: 5 }, tomasz: { unpaid: 3 }, daniel: { bonus: 1240 }, rosa: { exp: 24 }, ben: { days: 5, off: [['Salary advance', 1380]] } };
+const LAST = { silas: { ot: 2 }, priya: { rate: 3800 }, rosa: { bonus: 400 }, grace: null };
+const now = (p) => ({ ...usual(p), ...NOW[p.id] }), last = (p) => LAST[p.id] === null ? null : ({ ...usual(p), ...LAST[p.id] });
+/* tax for two weeks: a 26th of simplified yearly steps, plus 2% Medicare levy, in whole dollars */
+const STEPS = [[700, 0], [1730.77, .15], [5192.31, .3], [7307.69, .37], [Infinity, .45]];
+const slices = (g) => { let from = 0; const out = []; for (const [to, rate] of STEPS) { if (g <= from) break; out.push({ from, to: Math.min(to, g), rate, tax: r2((Math.min(to, g) - from) * rate) }); from = to; } return out; };
+const taxOf = (g) => g <= 0 ? 0 : Math.round(slices(g).reduce((t, s) => t + s.tax, 0) + g * .02);
+const pay = (p, x) => {
+  const day = p.kind === 'h' ? 7.6 * x.rate : x.rate / 10, base = p.kind === 'h' ? r2(x.hours * x.rate) : r2(x.rate * x.days / 10);
+  const ot = r2(x.ot * x.rate * 1.5), unpaid = r2(Math.min(base, x.unpaid * day)), gross = r2(base - unpaid + ot + x.bonus), tax = taxOf(gross), off = r2(x.off.reduce((t, o) => t + o[1], 0));
+  return { base, ot, unpaid, bonus: x.bonus, exp: x.exp, gross, tax, off, net: r2(gross - tax - off + x.exp), sup: r2((gross - ot) * .12) };
+};
+const person = (id) => PEOPLE.find((p) => p.id === id), first = (p) => p.name.split(' ')[0];
+const initials = (n) => n.split(/[ -]/).filter(Boolean).map((w) => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join('');
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.av}" aria-hidden="true">${initials(p.name)}</span>`;
+const hrs = (n) => `${Math.round(n * 100) / 100} h`, many = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`;
+const sum = (list, f) => r2(list.reduce((t, x) => t + f(x), 0));
+
+/* ---- this option ---- */
+const p = person('silas'), rate = p.rate; let paid = last(p), should = { ...paid }, how = 'next', prior = false;
+const ROWS = [['hours', 'Hours', `${cash(rate)} an hour`, 'h'], ['ot', 'Overtime', `${cash(rate * 1.5)} an hour`, 'h'], ['bonus', 'Bonus', '', '$'], ['exp', 'Expenses paid back', 'No tax on it', '$']];
+const show = (k, v) => k === '$' ? num(v) : `${v} h`, first_ = first(p);
+$('rows').innerHTML = ROWS.map(([k, t, s, u]) => `<tr data-k="${k}"><th scope="row"><label for="s-${k}">${t}</label>${s ? `<small>${s}</small>` : ''}</th><td class="w"></td><td class="s"><div class="ui-control">${u === '$' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input ui-input--num" id="s-${k}" inputmode="decimal" autocomplete="off" aria-describedby="e-${k}">${u === 'h' ? '<span class="ui-control__affix">h</span>' : ''}</div><p class="ui-error" id="e-${k}" hidden><i data-ui-icon="alert sm"></i><span></span></p></td><td class="d"></td></tr>`).join('') + [['gross', 'Gross'], ['tax', 'Tax'], ['off', 'Union fee'], ['net', 'Net pay']].map(([k, t]) => `<tr data-o="${k}" class="${k === 'net' ? 'net' : 'is-calc'}"><th scope="row">${t}</th><td class="w"></td><td class="s"></td><td class="d"></td></tr>`).join('');
+const read = (t) => { t = t.replace(/[$,\s]|h$/gi, ''); return t === '' ? 0 : /^\d+:[0-5]\d$/.test(t) ? r2(+t.split(':')[0] + t.split(':')[1] / 60) : /^\d*\.?\d+\.?$/.test(t) ? r2(+t) : null; };
+const diff = () => r2(pay(p, should).net - pay(p, paid).net), PAYS = ['31 December', '14 January', '28 January', '11 February'];
+const parts = (n, k) => { const each = Math.floor(n / k * 100) / 100; return [...Array(k)].map((_, i) => i ? each : r2(n - each * (k - 1))); };
+let side = 0; // 1 = owed to Silas, -1 = paid too much, 0 = nothing changed
+const words = () => { const a = ROWS.filter(([k]) => should[k] !== paid[k]); return a.map(([k, t, , u]) => { const d = r2(should[k] - paid[k]); return `${u === '$' ? cash(Math.abs(d)) : hrs(Math.abs(d))} ${{ hours: 'of normal time', ot: 'of overtime', bonus: 'bonus', exp: 'expenses' }[k]} ${d > 0 ? 'missing' : 'too much'}`; }).join(', '); };
+const draw = () => {
+  const a = pay(p, paid), b = pay(p, should), d = diff();
+  ROWS.forEach(([k, , , u]) => { const tr = $('rows').querySelector(`[data-k="${k}"]`), x = r2(should[k] - paid[k]); tr.querySelector('.w').textContent = show(u, paid[k]); tr.querySelector('.d').textContent = x ? (u === '$' ? plus(x) : `${x > 0 ? '+' : '−'}${hrs(Math.abs(x))}`) : ''; tr.className = x ? 'is-new' : 'is-same'; });
+  ['gross', 'tax', 'off', 'net'].forEach((k) => { const tr = $('rows').querySelector(`[data-o="${k}"]`), m = k === 'tax' || k === 'off' ? -1 : 1, x = r2((b[k] - a[k]) * m); tr.querySelector('.w').textContent = num(a[k] * m); tr.querySelector('.s').textContent = num(b[k] * m); tr.querySelector('.d').textContent = x ? plus(x) : ''; tr.classList.toggle('is-new', !!x); });
+  const s = Math.sign(d); $('idle').hidden = !!s; $('res').hidden = !s; if (!s) { side = 0; return; }
+  if (s !== side) { side = s; how = 'next'; $('how').innerHTML = (s > 0 ? [['next', 'With his next pay', 'Thu 31 December, as its own line'], ['now', 'On its own', 'In his account tomorrow, with a payslip of its own']] : [['next', 'From his next pay', 'All of it on Thu 31 December'], ['parts', 'In 4 parts', 'One from each pay until 11 February'], ['drop', 'Let him keep it', 'Nothing is taken back']]).reduce((h, [v, t, u], i) => h + `<label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="${v}" ${i ? '' : 'checked'}><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${u}</span></span></label>`, `<legend>${s > 0 ? 'When to pay it' : 'How to get it back'}</legend>`); }
+  $('res-t').textContent = s > 0 ? 'You owe Silas' : 'Silas got too much'; $('res-n').textContent = cash(Math.abs(d)); $('res-s').textContent = `After ${cash(Math.abs(b.tax - a.tax))} ${s > 0 ? 'more' : 'less'} tax${b.sup !== a.sup ? `. Super changes by ${plus(b.sup - a.sup)}` : ''}.`;
+  text();
+};
+const text = () => {
+  const d = Math.abs(diff()), why = $('why').value.trim() || words(), s = side, when = how === 'now' ? 'tomorrow' : 'with your pay on Thursday 31 December';
+  $('why').placeholder = words().replace(/^./, (c) => c.toUpperCase());
+  $('msg').innerHTML = s > 0 ? `<p>Hi Silas, your pay of 17 December was too low. You get <b>${cash(d)}</b> more ${when}.</p><p>Reason: ${esc(why)}.</p>` : how === 'drop' ? `<p>Hi Silas, your pay of 17 December was ${cash(d)} too high. That is our mistake, and you can keep it.</p><p>Reason: ${esc(why)}.</p>` : `<p>Hi Silas, your pay of 17 December was <b>${cash(d)}</b> too high. We would like to take it back ${how === 'parts' ? 'in 4 parts' : 'from your pay on Thursday 31 December'}. Is that all right?</p>${how === 'parts' ? `<ul class="plan">${parts(d, 4).map((n, i) => `<li><span>${PAYS[i]}</span><span>${cash(n)}</span></li>`).join('')}</ul>` : ''}<p>Reason: ${esc(why)}.</p>`;
+  $('go').textContent = s > 0 ? (how === 'now' ? `Pay ${cash(d)} now` : `Add ${cash(d)} to his next pay`) : how === 'drop' ? 'Let him keep it' : 'Ask Silas to agree';
+};
+$('rows').addEventListener('input', (e) => { const k = e.target.id.slice(2), v = read(e.target.value); if (v !== null && v < (k === 'hours' || k === 'ot' ? 200 : 100000)) { should[k] = v; e.target.removeAttribute('aria-invalid'); $('e-' + k).hidden = true; draw(); } });
+$('rows').addEventListener('change', (e) => { const k = e.target.id.slice(2), v = read(e.target.value), big = v >= (k === 'hours' || k === 'ot' ? 200 : 100000), bad = v === null || big, er = $('e-' + k); er.hidden = !bad; er.querySelector('span').textContent = big ? 'That is too much for two weeks' : k === 'hours' || k === 'ot' ? 'Hours, such as 7.5' : 'An amount, such as 24'; if (bad) e.target.setAttribute('aria-invalid', 'true'); else ui.write(e.target, k === 'hours' || k === 'ot' ? String(v) : num(v)); $('go').disabled = !!$('rows').querySelector('[aria-invalid]'); });
+$('how').addEventListener('change', (e) => { how = e.target.value; text(); }); $('why').addEventListener('input', text);
+const finish = (focus) => {
+  const d = Math.abs(diff()), s = side, wait = s < 0 && how !== 'drop', r = $('why').value.trim() || words();
+  $('before').hidden = true; $('after').hidden = false; $('after').innerHTML = `<h1 class="h1" id="a-t" tabindex="-1">${wait ? 'Waiting for Silas to agree' : s < 0 ? `Silas keeps the ${cash(d)}` : how === 'now' ? `${cash(d)} is on its way to Silas` : `${cash(d)} is added to his next pay`}</h1><p class="lead">${wait ? `Nothing is taken from his pay until he says yes. If he has not answered by tomorrow, 4 pm, his pay of 31 December goes out in full.` : 'He got the message. The payslip of 17 December now shows a link to this correction.'}</p>
+  <dl class="ui-dl"><dt>Pay</dt><dd>17 December</dd><dt>Reason</dt><dd>${esc(r)}</dd><dt>Net pay was</dt><dd class="ui-num">${cash(pay(p, paid).net)}</dd><dt>Should have been</dt><dd class="ui-num">${cash(pay(p, should).net)}</dd><dt>${s > 0 ? 'Paid' : wait ? 'Taken back' : 'Kept'}</dt><dd class="ui-num">${s > 0 ? (how === 'now' ? 'Tomorrow, Tue 29 December' : 'Thu 31 December') : !wait ? cash(d) : how === 'parts' ? '4 parts, until 11 February' : 'Thu 31 December'}</dd></dl><div class="act"><button class="ui-btn" type="button" id="back">Take it back</button><a class="ui-btn" href="#payslips">See his payslips</a></div>`;
+  $('back').onclick = () => { $('after').hidden = true; $('before').hidden = false; $('h').focus({ preventScroll: true }); ui.toast('Taken back. The correction is a draft again.'); }; if (focus !== false) { scrollTo(0, 0); $('a-t').focus({ preventScroll: true }); }
+};
+$('go').onclick = () => finish();
+document.addEventListener('ui:state', () => {
+  const s = ui.state, over = s === 'paid-too-much' || s === 'waiting-for-yes', empty = s === 'nothing-changed'; if (over) { paid = { ...paid, ot: 12 }; should = { ...paid, ot: 2 }; } else if (!empty) should.ot = 8; if (s === 'corrected-before') { paid = { ...paid, ot: 4 }; should = { ...paid, ot: 8 }; $('prior').hidden = false; }
+  $('note').hidden = empty || s === 'corrected-before'; $('note').innerHTML = over ? `${face(person('malik'))}<div><p>“Silas has 12 h of overtime on 17 December. It should be 2, I typed a 1 too many.”</p><small>Malik Osei, warehouse lead, today at 9:40 am</small></div>` : `${face(p)}<div><p>“My 6 hours on Saturday 5 December are missing.” <span class="ui-muted">His timesheet has them, approved by Malik after the pay run was closed.</span></p><small>Silas Achterberg, today at 9:12 am</small></div>`;
+  ROWS.forEach(([k, , , u]) => { $('s-' + k).value = u === '$' ? num(should[k]) : should[k]; }); draw(); if (over) { document.querySelector('[name="how"][value="parts"]').checked = true; how = 'parts'; text(); } if (s === 'added-to-next-pay' || s === 'waiting-for-yes') finish(false);
+}, { once: true });
+</script>
+</body>
+</html>

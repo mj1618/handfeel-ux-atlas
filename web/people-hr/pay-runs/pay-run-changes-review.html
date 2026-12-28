@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay run changes review</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all pay run options ---- */
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 72px; }
+  .wrap--mid { max-width: 1120px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .lead { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .top__end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-4) var(--sp-4) 104px; } .h1 { font-size: 22px; line-height: 29px; } }
+
+  /* ---- this option ---- */
+  .wrap { padding-bottom: 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: 0 var(--sp-10); margin-top: var(--sp-6); align-items: start; } .part:not([hidden]) ~ .part { margin-top: var(--sp-8); }
+  .l { list-style: none; margin: var(--sp-2) 0 0; padding: 0; border-bottom: 1px solid var(--line); } .l > li { border-top: 1px solid var(--line); }
+  .fix { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px var(--sp-3); align-items: center; padding: 12px 0; } .fix > .ui-icon { align-self: start; margin-top: 1px; color: var(--bad); } .fix.is-warn > .ui-icon { color: var(--warn); } .fix.is-ok > .ui-icon { color: var(--good); } .fix p { margin: 0; line-height: 21px; text-wrap: pretty; } .fix small { display: block; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .fix > .ui-row { justify-content: flex-end; flex-wrap: wrap; }
+  .bank { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-3); padding: var(--sp-2) 0 var(--sp-2); } .bank .ui-field { flex: 0 1 150px; min-width: 0; } .bank .ui-error { flex-basis: 100%; }
+  .cols, .row { display: grid; grid-template-columns: 28px minmax(0, 1fr) 84px 84px 88px 20px; gap: 0 var(--sp-3); align-items: center; } .cols { margin-top: var(--sp-2); padding: 0 var(--sp-2); font-size: var(--fs-13); line-height: 24px; color: var(--text-muted); } .cols > :not(:first-child) { text-align: right; } .cols > :first-child { grid-column: 1 / 3; } .cols + .l { margin-top: 2px; }
+  .row { width: 100%; min-height: 56px; padding: 8px var(--sp-2); border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; font-variant-numeric: tabular-nums; } .row:hover { background: var(--wash-1); } .row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .row b { font-weight: var(--fw-medium); } .row small { display: block; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .row .n { text-align: right; } .row .was { color: var(--text-muted); } .row .d { font-weight: var(--fw-strong); } .row > .ui-icon { color: var(--text-muted); transition: transform var(--dur-1); } .row[aria-expanded="true"] > .ui-icon { transform: rotate(90deg); } .row .to { display: none; }
+  .more { padding: 4px var(--sp-2) var(--sp-5) 48px; } .more table { width: 100%; border-collapse: collapse; font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .more th, .more td { padding: 5px 0 5px var(--sp-3); text-align: right; font-weight: var(--fw-regular); border-top: 1px solid var(--line); } .more tr:first-child > * { border-top: 0; color: var(--text-muted); } .more th:first-child { text-align: left; padding-left: 0; } .more tr:last-child > * { border-top-color: var(--line-press); font-weight: var(--fw-strong); } .more .is-same { color: var(--text-muted); }
+  .src { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-3); margin-top: var(--sp-3); } .src p { flex: 1 1 200px; } .src .ui-field { flex: 0 0 auto; width: 170px; }
+  .same { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; } .same .ui-btn { margin-left: auto; } .plain { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0 var(--sp-8); margin: var(--sp-3) 0 0; padding: 0; list-style: none; font-size: var(--fs-13); line-height: 30px; font-variant-numeric: tabular-nums; } .plain li { display: flex; justify-content: space-between; gap: var(--sp-3); border-top: 1px solid var(--line); } .plain span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .side { position: sticky; top: var(--sp-6); } .big { margin: 2px 0 0; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .side .ui-dl { margin: var(--sp-4) 0 0; padding-top: var(--sp-3); border-top: 1px solid var(--line); }
+  .foot { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-top: var(--sp-8); padding: var(--sp-3) 0; border-top: 1px solid var(--line); background: var(--surface); } .foot p { margin: 0; flex: 1 1 200px; } html { --bar-bottom: 64px; }
+  .after { max-width: 640px; padding-bottom: var(--sp-12); } .after .ui-timeline { margin: var(--sp-6) 0; } .after .ui-alert { margin-top: var(--sp-5); } .act { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  #late-b .act { margin-top: var(--sp-3); }
+  @media (max-width: 860px) {
+    .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .side { position: static; order: -1; } .side .ui-dl { display: none; }
+    .foot { margin: var(--sp-6) calc(-1 * var(--sp-4)) 0; padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); } .foot p { flex: 1 1 120px; font-size: var(--fs-13); line-height: 18px; } .foot .ui-btn { flex: 1 1 auto; }
+    .fix { grid-template-columns: 20px minmax(0, 1fr); } .fix > .ui-row { grid-column: 2; justify-content: flex-start; } .bank .ui-field { flex: 1 1 120px; }
+    .cols { display: none; } .row { grid-template-columns: 28px minmax(0, 1fr) auto 16px; padding: 10px 0; } .row .was, .row .is { display: none; } .row .to { display: block; } .more { padding-left: 0; padding-right: 0; } .same .ui-btn { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap wrap--mid">
+  <div id="before">
+    <h1 class="h1" id="h">Check pay, 14 to 27 December</h1><p class="lead" id="lead">Approve by <b>tomorrow, Tue 29 December, 4 pm</b>, to pay everybody on Thursday 31 December.</p>
+    <div class="two"><div>
+      <section class="part" id="p-fix"><h2 class="h2" id="fix-t" tabindex="-1"></h2><ul class="l" id="fix"></ul></section>
+      <section class="part" id="p-diff"><h2 class="h2" id="diff-t" tabindex="-1"></h2><div class="cols" aria-hidden="true"><span>Net pay</span><span>17 Dec</span><span>31 Dec</span><span>Difference</span><span></span></div><ul class="l" id="diff"></ul></section>
+      <section class="part"><div class="same"><div><h2 class="h2" id="same-t"></h2><p class="quiet" id="same-s"></p></div><button class="ui-btn" type="button" id="same-b" aria-expanded="false" aria-controls="same">Show them</button></div><ul class="plain" id="same" hidden></ul></section>
+    </div>
+    <aside class="side" aria-label="Total"><h2 class="h2">Net pay</h2><p class="big" id="net"></p><p class="quiet" id="net-s"></p><dl class="ui-dl" id="cost"></dl></aside></div>
+    <div class="foot" data-ui-foot><p class="quiet" id="sum"></p><button class="ui-btn ui-btn--primary" type="button" id="go"></button></div>
+  </div>
+  <section class="after" id="after" hidden></section>
+</main>
+<dialog class="ui-dialog" id="sure" aria-labelledby="sure-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="ui-dl" id="sure-b"></dl></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not yet</button><button class="ui-btn ui-btn--primary" type="button" id="yes"></button></div></dialog>
+<script>
+/* ---- the same company, people and pay in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+const cash = (n) => ui.money(r2(n)), num = (n) => ui.money(r2(n), ''), plus = (n) => (r2(n) > 0 ? '+' : '') + num(n);
+/* id, name, team, h = by the hour or s = salary, rate (an hour, or for two weeks), usual hours, colour, taken off after tax */
+const PEOPLE = `silas|Silas Achterberg|Warehouse|h|31.40|76|2|Union fee 14.50
+priya|Priya Raghunathan|Office|s|4000|76|5|
+grace|Grace Nakamura|Customer service|s|2700|76|6|
+tomasz|Tomasz Wieczorek|Delivery|s|2800|76|4|
+daniel|Daniel Kowalczyk|Sales|s|3200|76|3|Extra super 100
+rosa|Rosa Delgado|Customer service|s|2600|76|1|Extra super 60
+ben|Ben Fairley|Sales|s|2400|76|2|
+imogen|Imogen Kessler|Office|s|3750|76|1|Extra super 150
+malik|Malik Osei|Warehouse|s|3480|76|2|
+hana|Hana Suzuki|Warehouse|h|29.80|60.8|1|
+luca|Luca Ferrante|Warehouse|h|29.80|76|3|Union fee 14.50
+aisha|Aisha Bello|Warehouse|h|30.60|76|3|
+jordan|Jordan Ellery|Warehouse|h|28.90|45.6|6|
+mei|Mei-Lin Hartono|Warehouse|h|29.80|38|4|
+oscar|Oscar Lindqvist|Warehouse|h|33.20|76|5|Union fee 14.50
+nadia|Nadia Rahimi|Warehouse|h|29.80|76|1|
+peter|Peter Vanderlinden|Delivery|h|32.10|76|4|
+sofia|Sofia Papadopoulos-Whitmore|Delivery|h|32.10|76|5|Extra super 40
+kofi|Kofi Mensah|Delivery|h|31.40|76|6|
+liam|Liam O’Connell|Delivery|h|31.40|60.8|2|
+yusuf|Yusuf Demir|Delivery|h|32.10|76|3|Union fee 14.50
+chloe|Chloe Marchetti|Sales|s|3400|76|1|
+arjun|Arjun Mehta|Sales|s|3150|76|2|
+freya|Freya Lindholm|Sales|s|2950|76|5|
+marcus|Marcus Adeyemi|Sales|s|4650|76|4|Extra super 200
+tessa|Tessa Brightman|Sales|s|2880|76|6|
+hugo|Hugo Pereira|Customer service|s|2540|76|3|
+ines|Inês Carvalho|Customer service|s|2540|76|2|
+ruth|Ruth Oyelaran|Customer service|s|2980|76|1|Extra super 50
+callum|Callum Whitfield|Customer service|s|1524|45.6|4|
+zara|Zara Haddad|Customer service|s|2480|76|5|
+bella|Isabella Nguyen|Office|s|3260|76|6|
+greg|Gregory Stamatopoulos|Office|s|5350|76|3|Extra super 300
+anya|Anya Volkova|Office|s|2870|76|2|
+ed|Edward Farquharson|Office|s|3920|76|4|
+leila|Leila Mansouri|Office|s|1860|45.6|1|
+will|William Tran|Office|s|3040|76|5|
+nora|Nora Fitzgibbon|Office|s|2760|76|6|`.split('\n').map((l) => { const [id, name, team, kind, rate, hours, av, off] = l.split('|'), m = off.match(/^(.+) ([\d.]+)$/); return { id, name, team, kind, rate: +rate, hours: +hours, av, off: m ? [[m[1], +m[2]]] : [] }; });
+/* what goes into a pay: hours, overtime hours, bonus, days of unpaid leave, expenses paid back, days employed out of 10 */
+const usual = (p) => ({ hours: p.hours, ot: 0, bonus: 0, unpaid: 0, exp: 0, days: 10, rate: p.rate, off: p.off });
+const NOW = { silas: { ot: 6 }, grace: { days: 5 }, tomasz: { unpaid: 3 }, daniel: { bonus: 1240 }, rosa: { exp: 24 }, ben: { days: 5, off: [['Salary advance', 1380]] } };
+const LAST = { silas: { ot: 2 }, priya: { rate: 3800 }, rosa: { bonus: 400 }, grace: null };
+const now = (p) => ({ ...usual(p), ...NOW[p.id] }), last = (p) => LAST[p.id] === null ? null : ({ ...usual(p), ...LAST[p.id] });
+/* tax for two weeks: a 26th of simplified yearly steps, plus 2% Medicare levy, in whole dollars */
+const STEPS = [[700, 0], [1730.77, .15], [5192.31, .3], [7307.69, .37], [Infinity, .45]];
+const slices = (g) => { let from = 0; const out = []; for (const [to, rate] of STEPS) { if (g <= from) break; out.push({ from, to: Math.min(to, g), rate, tax: r2((Math.min(to, g) - from) * rate) }); from = to; } return out; };
+const taxOf = (g) => g <= 0 ? 0 : Math.round(slices(g).reduce((t, s) => t + s.tax, 0) + g * .02);
+const pay = (p, x) => {
+  const day = p.kind === 'h' ? 7.6 * x.rate : x.rate / 10, base = p.kind === 'h' ? r2(x.hours * x.rate) : r2(x.rate * x.days / 10);
+  const ot = r2(x.ot * x.rate * 1.5), unpaid = r2(Math.min(base, x.unpaid * day)), gross = r2(base - unpaid + ot + x.bonus), tax = taxOf(gross), off = r2(x.off.reduce((t, o) => t + o[1], 0));
+  return { base, ot, unpaid, bonus: x.bonus, exp: x.exp, gross, tax, off, net: r2(gross - tax - off + x.exp), sup: r2((gross - ot) * .12) };
+};
+const person = (id) => PEOPLE.find((p) => p.id === id), first = (p) => p.name.split(' ')[0];
+const initials = (n) => n.split(/[ -]/).filter(Boolean).map((w) => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join('');
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.av}" aria-hidden="true">${initials(p.name)}</span>`;
+const hrs = (n) => `${Math.round(n * 100) / 100} h`, many = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`;
+const sum = (list, f) => r2(list.reduce((t, x) => t + f(x), 0));
+
+/* ---- this option ---- */
+/* two things that stop a pay run, and how to put them right on the spot */
+const FIX = { grace: 'missing', ben: '' }; // grace: missing, given or later. ben: '' or the advance that is taken now
+const stops = (p, x) => { const n = pay(p, x).net; return p.id === 'grace' && FIX.grace === 'missing' ? { kind: 'bank', title: 'Grace has no bank details', text: `She started on 21 December. Her ${cash(n)} has nowhere to go.` } : n < 0 ? { kind: 'below', title: `${first(p)} would get less than nothing`, text: `The whole salary advance of ${cash(x.off[0][1])} comes off a pay of ${cash(n + x.off[0][1])}.` } : null; };
+const bankForm = (key) => `<form class="bank" data-bank novalidate><div class="ui-field"><label class="ui-label" for="bsb-${key}">BSB</label><input class="ui-input" id="bsb-${key}" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="000-000"></div><div class="ui-field"><label class="ui-label" for="acc-${key}">Account number</label><input class="ui-input" id="acc-${key}" inputmode="numeric" maxlength="10" autocomplete="off"></div><button class="ui-btn ui-btn--lg">Save details</button><button class="ui-btn ui-btn--link" type="button" data-later>Pay Grace later instead</button><p class="ui-error" id="err-${key}" hidden><i data-ui-icon="alert sm"></i><span></span></p></form>`;
+const bankCheck = (form) => { const [a, b] = form.querySelectorAll('input'), bsb = a.value.replace(/\D/g, ''), acc = b.value.replace(/\D/g, ''), e = form.querySelector('.ui-error'), wrong = bsb.length !== 6 ? [a, 'A BSB has 6 digits.'] : acc.length < 6 ? [b, 'An account number has 6 to 10 digits.'] : null;
+  [a, b].forEach((i) => { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); }); e.hidden = !wrong; if (wrong) { e.querySelector('span').textContent = wrong[1]; wrong[0].setAttribute('aria-invalid', 'true'); wrong[0].setAttribute('aria-describedby', e.id); wrong[0].focus(); } return !wrong; };
+const lessAdvance = (p, x) => { const owed = x.off[0][1], can = r2(owed + pay(p, x).net); return { can, left: r2(owed - can), off: [['Salary advance, part', can]] }; };
+const X = Object.fromEntries(PEOPLE.map((p) => [p.id, now(p)])), opened = new Set(['']);
+let pending = 'open', firstRun = false; // pending: 4 h of overtime for Silas that Malik has not approved: open, in or next
+const WHY = {
+  silas: { say: (x) => x.ot === 2 ? 'Overtime as last time' : `${x.ot} h overtime, 2 h last time`, src: 'From the timesheets Malik approved.', key: 'ot', label: 'Overtime, hours' },
+  priya: { say: () => 'Pay rise from 14 December, $98,800 to $104,000 a year', src: 'Changed by Imogen on 10 December.' },
+  grace: { say: () => 'New. Started on 21 December, 5 of 10 days', src: 'First pay. Her contract says $2,700.00 for two weeks.' },
+  tomasz: { say: (x) => `${many(x.unpaid, 'day')} of unpaid leave`, src: 'From his leave request, 21 to 23 December.', key: 'unpaid', label: 'Unpaid leave, days' },
+  daniel: { say: (x) => `Commission ${cash(x.bonus)}`, src: 'From the sales sheet of 24 December.', key: 'bonus', label: 'Commission' },
+  rosa: { say: () => 'Stocktake bonus of $400.00 was paid once, last time', src: 'Also paid back: $24.00 for parking.', key: 'exp', label: 'Expenses' },
+  ben: { say: () => 'Left on 18 December, 5 of 10 days. Advance taken off', src: 'His last pay. The $1,380.00 advance is from October.' } };
+const w = (p) => pay(p, X[p.id]), l = (p) => last(p) && pay(p, last(p)), held = (p) => p.id === 'grace' && FIX.grace === 'later';
+const out = () => sum(PEOPLE.filter((p) => !held(p)), (p) => Math.max(0, w(p).net)), before = sum(PEOPLE, (p) => l(p) ? l(p).net : 0);
+const changed = () => firstRun ? [] : PEOPLE.filter((p) => !l(p) || l(p).net !== w(p).net).sort((a, b) => Math.abs(gap(b)) - Math.abs(gap(a))), gap = (p) => r2(w(p).net - (l(p) ? l(p).net : 0));
+const paidTo = () => PEOPLE.filter((p) => !held(p) && w(p).net > 0).length, blocked = () => PEOPLE.filter((p) => stops(p, X[p.id]));
+
+const draw = (keep) => {
+  const stop = blocked(), wait = pending === 'open', n = stop.length;
+  $('p-fix').hidden = !n && !wait && !fixedNow.length; $('fix-t').textContent = n ? `${many(n, 'thing')} to fix before you can approve` : wait ? '1 thing to decide' : 'Nothing left to fix';
+  if (keep !== 'fix') $('fix').innerHTML = [...stop.map((p) => { const s = stops(p, X[p.id]), a = s.kind === 'below' && lessAdvance(p, X[p.id]); return `<li class="fix" data-id="${p.id}">${ui.icon('x-circle')}<p>${esc(s.title)}<small>${esc(s.text)}</small></p><span class="ui-row">${a ? `<button class="ui-btn" type="button" data-less>Take ${cash(a.can)}, leave ${cash(a.left)} owed</button>` : '<button class="ui-btn" type="button" data-add aria-expanded="false">Add bank details</button>'}</span></li>`; }),
+    ...(wait ? [`<li class="fix is-warn">${ui.icon('alert')}<p>4 h of overtime for Silas are not in this pay<small>He clocked them on Saturday 19 December. Malik has not approved them.</small></p><span class="ui-row"><button class="ui-btn" type="button" data-next>Pay next time</button><button class="ui-btn" type="button" data-in>Approve and add</button></span></li>`] : []),
+    ...fixedNow.map((t) => `<li class="fix is-ok">${ui.icon('check-circle')}<p>${esc(t)}</p></li>`)].join('');
+  const c = changed(), same = PEOPLE.filter((p) => !c.includes(p)); $('p-diff').hidden = firstRun;
+  $('diff-t').textContent = `${many(c.length, 'person', 'people')} ${c.length === 1 ? 'gets' : 'get'} a different amount`;
+  if (keep !== 'diff') $('diff').innerHTML = c.map((p) => `<li data-id="${p.id}"><button class="row" type="button" aria-expanded="${opened.has(p.id)}" aria-controls="m-${p.id}">${face(p)}<span><b>${esc(p.name)}</b><small>${esc(WHY[p.id].say(X[p.id]))}</small></span><span class="n was"><span class="ui-sr">Last time </span>${l(p) ? num(l(p).net) : '–'}</span><span class="n is ${w(p).net < 0 ? 'bad' : ''}"><span class="ui-sr">Now </span>${num(w(p).net)}</span><span class="n"><span class="ui-sr">Difference </span><span class="d">${plus(gap(p))}</span><small class="to">to ${num(w(p).net)}</small></span>${ui.icon('chevron-right', 'sm')}</button><div class="more" id="m-${p.id}" ${opened.has(p.id) ? '' : 'hidden'}>${opened.has(p.id) ? more(p) : ''}</div></li>`).join('');
+  $('same-t').textContent = firstRun ? `${same.length} people, all for the first time` : `${same.length} people get the same as last time`; $('same-s').textContent = firstRun ? 'There is no earlier pay to compare with, so look at each amount once.' : `${cash(sum(same, (p) => w(p).net))} in all`;
+  $('same').innerHTML = same.map((p) => `<li><span>${esc(p.name)}</span><span>${num(w(p).net)}</span></li>`).join('');
+  const d = r2(out() - before); $('net').textContent = cash(out()); $('net-s').textContent = firstRun ? `To ${paidTo()} people. This is your first pay run.` : `To ${paidTo()} people. ${cash(Math.abs(d))} ${d < 0 ? 'less' : 'more'} than on 17 December.`;
+  const tax = sum(PEOPLE, (p) => held(p) ? 0 : w(p).tax), sup = sum(PEOPLE, (p) => held(p) ? 0 : w(p).sup), off = sum(PEOPLE, (p) => held(p) ? 0 : w(p).off);
+  $('cost').innerHTML = [['Tax to the tax office', tax], ['Super on top', sup], ['Deductions', off]].map(([t, v]) => `<dt>${t}</dt><dd class="ui-num">${num(v)}</dd>`).join('') + `<dt>Leaves the account</dt><dd>Wed 30 Dec</dd>`;
+  $('go').textContent = n ? `Fix ${many(n, 'thing')} first` : `Approve ${cash(out())}`; $('go').classList.toggle('ui-btn--primary', !n); $('sum').textContent = n ? 'Nobody is paid until you approve.' : 'You can take it back until tomorrow, 4 pm.';
+};
+const fixedNow = [];
+const more = (p) => { const a = l(p), b = w(p), f = WHY[p.id], x = X[p.id], q = [['Pay for hours or days', a ? a.base : null, b.base], ['Overtime', a?.ot, b.ot], ['Unpaid leave', a ? -a.unpaid : null, -b.unpaid], [p.id === 'daniel' ? 'Commission' : 'Bonus', a?.bonus, b.bonus], ['Tax', a ? -a.tax : null, -b.tax], ['Taken off', a ? -a.off : null, -b.off], ['Expenses paid back', a?.exp, b.exp]].filter(([, u, v]) => u || v);
+  return `<table><tr><th></th><th scope="col">17 Dec</th><th scope="col">31 Dec</th><th scope="col">Difference</th></tr>${[...q, ['Net pay', a?.net, b.net]].map(([t, u, v]) => `<tr class="${(u || 0) === v ? 'is-same' : ''}"><th scope="row">${t}</th><td>${u === null || u === undefined ? '–' : num(u || 0)}</td><td>${num(v || 0)}</td><td>${(u || 0) === v ? '' : plus(v - (u || 0))}</td></tr>`).join('')}</table>
+  <form class="src" data-src novalidate><p class="quiet">${esc(f.src)}</p>${f.key ? `<div class="ui-field"><label class="ui-label" for="v-${p.id}">${f.label}</label><input class="ui-input ui-input--num" id="v-${p.id}" inputmode="decimal" autocomplete="off" value="${x[f.key]}"></div><button class="ui-btn ui-btn--lg">Change</button>` : ''}</form>`; };
+
+$('diff').addEventListener('click', (e) => { const b = e.target.closest('.row'); if (!b) return; const id = b.parentNode.dataset.id, on = !opened.has(id), m = $('m-' + id); on ? opened.add(id) : opened.delete(id); b.setAttribute('aria-expanded', on); m.innerHTML = on ? more(person(id)) : ''; m.hidden = !on; });
+$('diff').addEventListener('submit', (e) => { e.preventDefault(); const id = e.target.closest('li').dataset.id, p = person(id), k = WHY[id].key, i = e.target.querySelector('input'), v = i.value.replace(/[$,\s]/g, ''), was = X[id][k];
+  if (v === '' || !(+v >= 0) || (k === 'unpaid' && +v > 10) || +v > 50000) { i.setAttribute('aria-invalid', 'true'); i.focus(); ui.toast(k === 'unpaid' ? 'Type days from 0 to 10.' : 'Type a number from 0 up.', { kind: 'warn' }); return; } if (+v === was) return;
+  X[id][k] = r2(+v); draw(); const b = $('diff').querySelector(`[data-id="${id}"] .row`); (b || $('diff-t')).focus?.({ preventScroll: true });
+  ui.toast(`${p.name} gets ${cash(w(p).net)}${b ? '' : ', the same as last time'}`, { action: 'Undo', onAction: () => { X[id][k] = was; draw(); } }); });
+const done = (text, undo) => { fixedNow.push(text); draw(); $('fix-t').focus({ preventScroll: true }); ui.toast(text, { kind: 'good', action: 'Undo', onAction: () => { undo(); fixedNow.splice(fixedNow.indexOf(text), 1); draw(); } }); };
+$('fix').addEventListener('click', (e) => {
+  const li = e.target.closest('li'), q = (s) => e.target.closest(s);
+  if (q('[data-add]')) { const b = q('[data-add]'), f = li.querySelector('.bank'); if (f) f.remove(); else { li.insertAdjacentHTML('beforeend', bankForm('fix')); li.querySelector('.bank input').focus(); } b.setAttribute('aria-expanded', !f); }
+  else if (q('[data-later]')) { FIX.grace = 'later'; done(`Grace is paid separately once her bank details are here`, () => { FIX.grace = 'missing'; }); }
+  else if (q('[data-less]')) { const p = person('ben'), a = lessAdvance(p, X.ben), was = X.ben.off; X.ben.off = a.off; done(`Ben gets $0.00 and still owes ${cash(a.left)}`, () => { X.ben.off = was; }); }
+  else if (q('[data-in]')) { pending = 'in'; X.silas.ot = r2(X.silas.ot + 4); done('4 h of overtime added for Silas', () => { pending = 'open'; X.silas.ot = r2(X.silas.ot - 4); }); }
+  else if (q('[data-next]')) { pending = 'next'; done('4 h of overtime for Silas go into the pay of 14 January', () => { pending = 'open'; }); }
+});
+$('fix').addEventListener('submit', (e) => { e.preventDefault(); if (bankCheck(e.target)) { FIX.grace = 'given'; done('Bank details saved for Grace', () => { FIX.grace = 'missing'; }); } });
+$('same-b').onclick = () => { const on = $('same').hidden; $('same').hidden = !on; $('same-b').textContent = on ? 'Hide them' : 'Show them'; $('same-b').setAttribute('aria-expanded', on); };
+
+$('go').onclick = () => { if (blocked().length) { const b = $('fix').querySelector('.ui-btn'); $('fix-t').scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); return; }
+  $('sure-t').textContent = `Pay ${paidTo()} people?`; $('sure-b').innerHTML = [['Net pay', `<b>${cash(out())}</b>`], ['From', 'Wages account, 3381'], ['Leaves the account', 'Wed 30 December'], ['In their accounts', 'Thu 31 December']].map(([a, b]) => `<dt>${a}</dt><dd class="ui-num">${b}</dd>`).join(''); $('yes').textContent = `Approve ${cash(out())}`; ui.open('sure'); };
+$('yes').onclick = () => { ui.close('sure'); ui.toast.clear(); approved(); };
+/* after approving: what happens when, and until when it can be taken back */
+const page = (html, title) => { $('before').hidden = true; $('after').hidden = false; $('after').innerHTML = html; if (title !== false) { scrollTo(0, 0); $('a-t').focus({ preventScroll: true }); } };
+const line_ = (at, list) => `<ol class="ui-timeline">${list.map(([t, d], i) => `<li class="${i < at ? 'is-done' : i === at ? 'is-now' : 'is-next'}">${i === at ? `<b>${t}</b>` : `<span>${t}</span>`}<time>${d}</time></li>`).join('')}</ol>`;
+const PLAN = () => [['Approved by you', 'Today, 2:14 pm'], ['Can be taken back', 'Until tomorrow, Tue 29 December, 4 pm'], [`${cash(out())} leaves the wages account`, 'Wed 30 December'], [`${paidTo()} people are paid and get their payslip`, 'Thu 31 December, 7 am']];
+const approved = (late, focus) => page(`<h1 class="h1" id="a-t" tabindex="-1">Approved. ${cash(out())} goes to ${paidTo()} people</h1><p class="lead">For 14 to 27 December.</p>${late ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body" id="late-b"><p class="ui-alert__title">Silas has 4 h more overtime since you approved</p><p>Malik approved it at 3:05 pm. Silas would get ${cash(pay(person('silas'), { ...X.silas, ot: X.silas.ot + 4 }).net - w(person('silas')).net)} more. The amount you approved has not changed.</p><div class="act"><button class="ui-btn" type="button" data-again>Add it and approve again</button><button class="ui-btn" type="button" data-after>Pay it on 14 January</button></div></div></div>` : ''}${line_(1, PLAN())}<div class="act"><button class="ui-btn" type="button" data-back>Take back approval</button><button class="ui-btn" type="button" data-file>${ui.icon('download')}Download summary</button></div>`, focus);
+const sent = (focus) => page(`<h1 class="h1" id="a-t" tabindex="-1">The bank is paying ${paidTo()} people ${cash(out())}</h1><p class="lead">For 14 to 27 December. It cannot be taken back any more. If one person’s pay is wrong, correct it on its own.</p>${line_(2, [['Approved by you', 'Mon 28 December, 2:14 pm'], ['Sent to the bank', 'Tue 29 December, 4 pm'], [`${cash(out())} leaves the wages account`, 'Wed 30 December'], [`${paidTo()} people are paid and get their payslip`, 'Thu 31 December, 7 am']])}<div class="act"><a class="ui-btn" href="#correct">Correct one person’s pay</a><button class="ui-btn" type="button" data-file>${ui.icon('download')}Download summary</button></div>`, focus);
+$('after').onclick = (e) => { const q = (s) => e.target.closest(s); if (q('[data-back]')) { $('after').hidden = true; $('before').hidden = false; draw(); $('go').focus(); ui.toast('Approval taken back. Nobody is paid until you approve again.'); } else if (q('[data-again]')) { X.silas.ot += 4; approved(false); ui.toast(`Approved again, now ${cash(out())}`, { kind: 'good' }); } else if (q('[data-after]')) { approved(false); ui.toast('The 4 h go into the pay of 14 January.'); } else if (q('[data-file]')) ui.toast('pay-run-27-december.pdf saved', { kind: 'good' }); };
+
+document.addEventListener('ui:state', () => {
+  const s = ui.state, ready = ['ready-to-approve', 'approved', 'late-change', 'sent-to-bank', 'first-pay-run'].includes(s);
+  if (ready) { FIX.grace = 'given'; X.ben.off = lessAdvance(person('ben'), X.ben).off; pending = 'next'; } if (s === 'row-open') { opened.add('silas'); } if (s === 'first-pay-run') { firstRun = true; $('same').hidden = false; $('same-b').textContent = 'Hide them'; $('same-b').setAttribute('aria-expanded', 'true'); }
+  draw(); if (s === 'approved' || s === 'late-change') approved(s === 'late-change', false); if (s === 'sent-to-bank') sent(false);
+}, { once: true });
+</script>
+</body>
+</html>

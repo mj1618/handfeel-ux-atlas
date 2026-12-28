@@ -100,5 +100,5 @@ The three facts become three rows. The picture turns into a strip of 132 px abov
 - Reached 10 of 14 goals, 0.6 presses on average, ease 4.6 of 7
 - Easy: Paid, arrival and class in three short lines; No, thanks is one press and can be taken back; A refused card for the extra leaves the order alone
 - Hard: The receipt and the goods stand below the offer; A wrong house number: only the phone or an email helps
-- Still open: Best at none of the seven goals alone: it earns its place only when the extra really fits
+- Still open: Best at none of the seven goals tried on it: it earns its place only when the extra really fits
 - Verdict: ship-with-caveats

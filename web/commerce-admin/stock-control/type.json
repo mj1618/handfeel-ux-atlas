@@ -36,12 +36,12 @@
     {
       "if": "You need one stock screen, with one place or several",
       "use": "counts-by-place",
-      "because": "It shows what can be sold, and why that is less than what is on the shelf. Build this first."
+      "because": "It shows what can be sold and where, and why that is less than what is on the shelf. Build this first."
     },
     {
       "if": "Somebody has to correct one count: broken, lost, found",
       "use": "change-with-a-reason",
-      "because": "Ten seconds, and the reason and the name are kept. Every stock tool needs this."
+      "because": "A few presses, and the reason and the name are kept. Every stock tool needs this."
     },
     {
       "if": "Goods arrive from suppliers against an order",
@@ -301,7 +301,7 @@
         "costs": [
           "Four figures per place have to be explained",
           "More than about five places need a place filter instead of columns",
-          "Only as true as the counts behind it"
+          "Changing a count here keeps no reason, and does not say what to order"
         ]
       },
       "seenIn": [
@@ -338,6 +338,7 @@
         ],
         "states": [
           "Nothing found: what was searched, and Show all products",
+          "Not under this figure, but there are matches elsewhere: how many, and Search all products",
           "Below zero: a red note says which shop sold more than its count, with Enter the count",
           "Sold out and None here in words, not only 0",
           "Nothing low: \"Every count is fine right now\""
@@ -411,7 +412,7 @@
           "The same form works as page, drawer or sheet"
         ],
         "costs": [
-          "One product at a time",
+          "One product at one place at a time",
           "A lazy reason such as Something else is still possible",
           "Reasons need an owner who keeps the list short"
         ]
@@ -547,14 +548,14 @@
         "flow": [
           "Open the order when the boxes arrive",
           "Count a line. If it is right press All 40 here, if not type the number. Enter goes to the next line",
-          "Some damaged opens a second small field",
+          "Add damaged opens a second small field",
           "When the rest is right, press The other 3 lines are all here",
           "Put into stock. The dialog asks what happens to missing and extra goods, and shows a ready message",
           "The good ones are for sale at once, the damaged ones are set aside, the rest stays open under Receive the rest"
         ],
         "behaviour": [
           "Fields start empty. Nothing counts as received because it was ordered",
-          "Damaged is part of what arrived, never more than it",
+          "Damaged is part of what arrived, never more than it. Too high a number says how many came, and Put into stock leads back to it",
           "A scan of a product adds 1, a scan of the box adds the whole box, and the line is marked for a moment",
           "A product that is not on the order can be added. It counts as extra until somebody decides to keep it or send it back",
           "Lines without a number stay on the order. They are named in the end dialog",
@@ -638,6 +639,7 @@
         "costs": [
           "Needs barcodes, and a scanner or camera",
           "Not knowing the expected number means some things are counted twice",
+          "Far too long for one product: unscanned products and differences all need an answer",
           "Has to work without a signal, which is real work to build"
         ]
       },
@@ -655,15 +657,15 @@
           "List of what was counted in this aisle, newest first, without the expected number",
           "Finish aisle 2",
           "Check, part one: products that belong here and were not scanned",
-          "Check, part two: only products that differ, with expected, counted, difference and its value, each with Count again and Accept",
+          "Check, part two: only products that differ, with expected, counted, difference and its value, each with Count again and Accept, and one button for the rest",
           "Update stock"
         ],
         "flow": [
           "Take an aisle, so nobody else counts it",
           "Scan every item, or scan one and type how many, or press Full box",
-          "Finish the aisle. Products that were not scanned are named: found some, or there are none",
+          "Finish the aisle. Products that were not scanned are named: found some, or there are none. Then See what differs",
           "The differences appear, the largest value first. Count again starts that product from the first item",
-          "When every difference is accepted or counted twice, press Update stock and take the next aisle"
+          "When every difference is accepted or counted twice, press Update stock and take the next aisle. Accept the other 5 stands at the end of the list, after the rows it speaks for"
         ],
         "behaviour": [
           "A number of up to 4 digits typed after a scan is a count. Anything longer is a code",
@@ -672,8 +674,8 @@
           "An unknown code can be noted with a few words. Somebody sorts it out later, and the count goes on",
           "Sales during the count are taken off what is expected, and the row says so",
           "A difference of exactly one box is pointed out",
-          "If the second count equals the first or the expected number, it is settled. If not, it asks again",
-          "Nothing is set to zero without somebody saying there are none",
+          "If the second count equals the first or the expected number, it is settled. If not, it asks again. Keep the first count leaves a second count that was started by accident",
+          "Nothing is set to zero without somebody saying there are none. Answered rows stay in place with Change, so a double press never answers for the next product",
           "Each scan is kept on the device at once and sent when there is a signal. Pause loses nothing, and any device can carry on"
         ],
         "states": [
@@ -681,7 +683,7 @@
           "Unknown code or wrong aisle: a large red card that stays until it is answered",
           "No signal: a bar says how many scans are kept on the device",
           "Everything matches: no list, only Update stock",
-          "Finished: how many were counted and corrected, and which aisle is free"
+          "Finished: how many were counted and corrected, and which aisle is free, with the list of corrections"
         ],
         "keyboard": [
           "The scanner types the code and presses Enter",
@@ -998,12 +1000,12 @@
           "It opens after a stocktake, with the differences that remain after counting again",
           "Read the cause, compare the sum, press the repair. The card shrinks to one line with Undo",
           "Not this shows the next idea, or that nothing else fits",
-          "If a cause explains only a part, the rest stays open",
+          "If a cause explains only a part, the card says what was put right, the rest stays open, and Undo the first part takes it back",
           "Without a cause: count again, or write it off with a reason",
           "When all are settled, Update stock"
         ],
         "behaviour": [
-          "Looks at the time since the last correct count, for: packed but not sent, entered twice, arrived but not received, moved but not entered, and two variants out by the same number the other way",
+          "Looks at the time since the last correct count, for: packed but not sent, entered twice, arrived but not received, moved but entered with another number, and two variants out by the same number the other way",
           "Exact fits come first, then the newest. At most three ideas per difference",
           "Never applied by itself, and there is no Accept all",
           "The repair changes the real record: the order, the delivery, the move. The count then agrees by itself",
@@ -1014,7 +1016,7 @@
         ],
         "states": [
           "Likely cause: sentence, sum, proof",
-          "Fits partly: \"2 still missing\" beside the sum",
+          "Fits partly: \"4 still missing\" beside the sum",
           "Nothing fits: count again or write off",
           "Settled: one line with what was done, and Undo",
           "Finished: how many were put right at their cause, and what was written off"

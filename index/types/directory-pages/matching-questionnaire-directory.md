@@ -97,9 +97,9 @@ One column of answers with at least 52 px each. The panel with answers goes belo
 
 ## Tested by agents, not by people
 
-- Feel: The least work of all. Four easy answers, then three people with reasons and one honest drawback each.
-- Reached 10 of 10 goals, 3.4 presses on average, ease 5.8 of 7
-- Easy: Fewest presses for a need without a name, and the same on a phone; Every card says why, and what is not ideal; When nobody fits it says which single change helps
-- Hard: Somebody who does not know the cause has to guess at the first question; You see three, and have to trust how they were chosen
-- Still open: A problem that fits two trades, such as a stain on the ceiling, asks for one of them
+- Feel: Four easy answers and three people to ring, with the price and one honest drawback on every card.
+- Reached 8 of 10 goals, 3.4 presses on average, ease 5.4 of 7
+- Easy: A number to ring after four presses, without opening a page, the same on a phone; Drawbacks and prices on the cards made the choice between three quick
+- Hard: It only knows the questions it asks: an old house was not among them; No answer can say how far or how much, so limits are checked by eye on the cards
+- Still open: A problem that fits two trades still has to be put under one of them
 - Verdict: ship

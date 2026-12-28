@@ -104,9 +104,9 @@ A bar with "Filters 4" and the order stays on top while scrolling. Filters open 
 
 ## Tested by agents, not by people
 
-- Feel: Dry at first, 1,800 of everything. After three choices it was the only layout where I was sure I had not missed a better one.
-- Reached 10 of 10 goals, 5.6 presses on average, ease 5.5 of 7
-- Easy: Limits combine, and each count says what a press will leave; Facts line up in columns; Each filter comes off with one press, and Back keeps them all
-- Hard: You have to know the trade before the filters are any use; On a phone it needs the most presses, and columns become blocks
-- Still open: The loading rows described in the behaviour are not in the demo; A trade with nobody in it is not in the trade filter
+- Feel: Dry, and the only page that let me stop looking: four entries were left, and I knew there was no fifth.
+- Reached 10 of 10 goals, 5.8 presses on average, ease 5.2 of 7
+- Easy: Five choices took 1,800 entries down to 4 that met every limit; Counts beside each choice show the result before the press; Words from the search and the filters now work together
+- Hard: A need without a trade or a limit gets no help; On a phone the sheet adds two presses or more to most tasks
+- Still open: The loading rows described in the behaviour are not in the demo
 - Verdict: ship

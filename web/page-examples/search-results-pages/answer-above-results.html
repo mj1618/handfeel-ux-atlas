@@ -351,7 +351,7 @@ const ask = () => { if (!R.p.asks || !R.all.length) return null; return KNOWN.fi
 let reading = false, hidden = false, thanks = '', timer;
 const OPT = {
   /* A question in other words than the documents use still gets its answer: its sources are then the results */
-  near(r) { const k = r.p.asks && KNOWN.find((x) => x.q.test(norm(S.q))); return k ? { ...r, near: !r.list.length, list: k.from.map((x) => src(x[0])).filter((it) => !r.list.includes(it)).concat(r.list) } : r; },
+  near(r) { const k = r.p.asks && KNOWN.find((x) => x.q.test(norm(S.q))); if (!k) return r; const from = k.from.map((x) => src(x[0])); return { ...r, near: !r.list.length, list: from.concat(r.list.filter((it) => !from.includes(it))) }; },
   start: { q: 'how long is the warranty on a standing desk' },
   states: { 'not-sure': { q: 'how long does a standing desk take to deliver' }, 'no-answer': { q: 'can I use a standing desk outdoors' }, reading: {}, 'not-a-question': { q: 'standing desk' } },
   asked() { clearTimeout(timer); thanks = ''; reading = !!(R && ask()) && !hidden; if (S.i) reading = false; if (!reading) return; draw(); if (ui.state === 'reading' && !touched) return; timer = setTimeout(() => { reading = false; draw(); const a = $('.answer'); if (a) ui.say((a.dataset.say || '').replace(/ \[\d\]/g, '')); }, touched ? 1500 : 0); },

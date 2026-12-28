@@ -178,7 +178,7 @@ const T = {
   line: { icon: 'rule', label: 'Dividing line', edits: true, run: () => insert(document.createElement('hr')).scrollIntoView({ block: 'nearest' }) },
   rowBelow: { icon: 'row-below', label: 'Row below', edits: true, off: needTable, run: () => newRow('after') }, rowAbove: { icon: 'row-above', label: 'Row above', edits: true, off: needTable, run: () => newRow('before') },
   rowDelete: { icon: 'row-off', label: () => (rows().length > 1 ? `Delete ${rows().length} rows` : 'Delete row'), edits: true, danger: true, off: () => needTable() ?? (rows().length === at('tbody').rows.length ? 'A table needs at least one row.' : null), run: () => { const l = rows(), n = l.at(-1).nextElementSibling ?? l[0].previousElementSibling; l.forEach((r) => r.remove()); caret(n.cells[0], true); total(); ui.say(`${l.length} deleted`); } },
-  colRight: { icon: 'col-right', label: 'Column right', edits: true, off: needTable, run: () => { const c = at('td'), i = c.cellIndex, t = c.closest('table'); if (t.rows[0].cells.length > 5) return ui.toast('Six columns are the most that fit on the page.'); [...t.tHead.rows, ...t.tBodies[0].rows].forEach((r) => { const x = document.createElement(r.cells[0].tagName); x.innerHTML = r.parentElement.tagName === 'THEAD' ? 'Heading' : '<br>'; r.cells[i].after(x); }); if (t.tFoot) { const f = t.tFoot.rows[0].cells[0]; if (i < f.colSpan) f.colSpan++; else t.tFoot.rows[0].append(document.createElement('td')); } caret(c.nextElementSibling); } },
+  colRight: { icon: 'col-right', label: 'Column right', edits: true, off: needTable, run: () => { const c = at('td'), i = c.cellIndex, t = c.closest('table'); if (t.rows[0].cells.length > 5) return ui.toast('Six columns are the most that fit on the page.', { kind: 'info', replace: 'say' }); [...t.tHead.rows, ...t.tBodies[0].rows].forEach((r) => { const x = document.createElement(r.cells[0].tagName); x.innerHTML = r.parentElement.tagName === 'THEAD' ? 'Heading' : '<br>'; r.cells[i].after(x); }); if (t.tFoot) { const f = t.tFoot.rows[0].cells[0]; if (i < f.colSpan) f.colSpan++; else t.tFoot.rows[0].append(document.createElement('td')); } caret(c.nextElementSibling); } },
   colDelete: { icon: 'col-off', label: 'Delete column', edits: true, danger: true, off: () => { const why = needTable(), c = at('td'); return why ?? (c.closest('#items') && ['Item', 'Qty', 'Price', 'Amount'].includes(c.closest('table').rows[0].cells[c.cellIndex]?.textContent) ? 'The total needs this column.' : c.closest('tr').cells.length < 2 ? 'A table needs at least one column.' : null); }, run: () => { const c = at('td'), i = c.cellIndex, t = c.closest('table'), n = c.previousElementSibling ?? c.nextElementSibling; [...t.tHead.rows, ...t.tBodies[0].rows].forEach((r) => r.cells[i]?.remove()); if (t.tFoot) { const f = t.tFoot.rows[0].cells[0]; if (i < f.colSpan) f.colSpan--; else t.tFoot.rows[0].lastElementChild.remove(); } caret(n, true); } },
   size: { icon: (v) => v, label: (v) => ({ small: 'Small', medium: 'Medium', full: 'Full width' })[v], radio: true, edits: true, off: needPic, on: (v) => picked?.dataset.size === v, run: (v) => { picked.dataset.size = v; } },
   replace: { icon: 'refresh', label: 'Replace', edits: true, off: needPic, run: () => { picked.dataset.pic = picked.dataset.pic === 'desk' ? 'plan' : 'desk'; delete picked.dataset.alt; picked.innerHTML = ''; drawPics(); } },
@@ -192,7 +192,7 @@ function newRow(where) { const l = rows(), row = where === 'after' ? l.at(-1) : 
 const val = (x, v) => (typeof x === 'function' ? x(v) : x);
 
 function act(id, v, by) {
-  const t = T[id], why = t.off?.(v); if (why) { ui.toast(`${val(t.label, v)}: ${why.charAt(0).toLowerCase()}${why.slice(1)}`, { replace: 'say' }); return; }
+  const t = T[id], why = t.off?.(v); if (why) { ui.toast(`${val(t.label, v)}: ${why.charAt(0).toLowerCase()}${why.slice(1)}`, { kind: 'info', replace: 'say' }); return; }
   const from = document.activeElement, tool = from?.closest?.('[role="toolbar"], .ui-popover') && !doc.contains(from) && from.matches(':focus-visible') ? from : null;
   if (t.edits) step(); t.run(v, by); paint();
   if (t.asks) return; if (tool?.isConnected && tool.getClientRects().length) tool.focus({ preventScroll: true }); else if (range() || picked) doc.focus({ preventScroll: true });
@@ -240,7 +240,8 @@ let ask = (kind, by) => {
 
 /* The editor's own events */
 document.addEventListener('selectionchange', () => { const r = live(); if (!r || doc.contentEditable !== 'true') return; if (picked) { getSelection().removeAllRanges(); return; } keep = r.cloneRange(); paint(); });
-document.addEventListener('mousedown', (e) => { if (e.target.closest('[data-tool], .stylebtn, [role="toolbar"] [data-ui-menu]')) e.preventDefault(); });
+// A press on a tool, or beside one on the empty part of its row, leaves the words selected.
+document.addEventListener('mousedown', (e) => { if (e.target.closest('[data-tool], .stylebtn, .tb, .top, .rib') && !e.target.closest('input, select')) e.preventDefault(); });
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-tool]'); if (!b) return; if (b.matches('[role="menuitemcheckbox"]') && b.getAttribute('aria-disabled') !== 'true') { let m = b.closest('.ui-menu[popover]'); while (m?.parentElement.closest('.ui-menu[popover]')) m = m.parentElement.closest('.ui-menu[popover]'); if (m) ui.hide(m); } act(b.dataset.tool, b.dataset.v, b); });
 doc.addEventListener('mousedown', (e) => { const f = e.target.closest('figure'); if (f) { e.preventDefault(); pick(f); doc.focus({ preventScroll: true }); getSelection().removeAllRanges(); paint(); } else if (picked) { pick(null); paint(); } });
 doc.addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault(); });
@@ -292,16 +293,17 @@ const bar = $('#bar'), g = (name, ...b) => `<div class="tb__g" role="group" aria
 bar.innerHTML = g('History', button('undo'), button('redo')) + g('Text', button('bold'), button('italic'), button('underline')) + g('Lists', button('bullets'), button('numbers')) + g('Insert', button('link'));
 rove(bar); rove($('#rec')); rove($('#list'));
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-do]'); if (!b) return; const done = () => ui.toast(b.dataset.do, { kind: 'good', replace: 'say', ...('undo' in b.dataset ? { kind: undefined, action: 'Undo', onAction: () => ui.toast('Quote Q-2046 is back', { replace: 'say' }) } : {}) });
+  const b = e.target.closest('[data-do]'); if (!b) return; const done = () => ui.toast(b.dataset.do, { kind: 'good', replace: 'say', ...('undo' in b.dataset ? { kind: undefined, action: 'Undo', onAction: () => { gone = false; list(); ui.toast('Quote Q-2046 is back', { replace: 'say' }); } } : {}) });
+  if ('undo' in b.dataset) { if (gone) return ui.toast('Quote Q-2046 is already deleted', { kind: 'info', replace: 'say' }); gone = true; list(); }
   if ('slow' in b.dataset) { b.setAttribute('aria-busy', true); setTimeout(() => { b.removeAttribute('aria-busy'); done(); }, 900); } else done();
 });
 /* The list under the third toolbar */
 const QUOTES = [['Q-2050', 'Bellbird Primary School', 'Sent', 4290, 28], ['Q-2049', 'Okafor and Daughters Accounting', 'Draft', 13777.61, 23], ['Q-2047', 'Riverbend Physiotherapy', 'Accepted', 2184.5, 18], ['Q-2046', 'Northgate Dental Clinic', 'Sent', 5610, 14]];
-const SORTS = { 'Newest first': (a, b) => b[4] - a[4], 'Highest amount': (a, b) => b[3] - a[3], 'Customer, A to Z': (a, b) => a[1].localeCompare(b[1]) }; let status = 'Any status', order = 'Newest first';
+const SORTS = { 'Newest first': (a, b) => b[4] - a[4], 'Highest amount': (a, b) => b[3] - a[3], 'Customer, A to Z': (a, b) => a[1].localeCompare(b[1]) }; let status = 'Any status', order = 'Newest first', gone = false;
 const choice = (l, now) => l.map((x) => `<button class="ui-menu__item" type="button" role="menuitemradio" aria-checked="${x === now}"><i data-ui-icon="check"></i><span>${x}</span></button>`).join('');
 $('#m-status').innerHTML = choice(['Any status', 'Draft', 'Sent', 'Accepted'], status); $('#m-sort').innerHTML = choice(Object.keys(SORTS), order);
 function list() {
-  const q = $('#q').value.trim(), l = QUOTES.filter((x) => (status === 'Any status' || x[2] === status) && ui.matches(`${x[0]} ${x[1]}`, q)).sort(SORTS[order]);
+  const q = $('#q').value.trim(), l = QUOTES.filter((x) => !(gone && x[0] === 'Q-2046') && (status === 'Any status' || x[2] === status) && ui.matches(`${x[0]} ${x[1]}`, q)).sort(SORTS[order]);
   $('#quotes tbody').innerHTML = l.map((x) => `<tr><td data-m="meta"><span class="ui-num">${x[0]}</span></td><td data-m="title">${ui.mark(x[1], q)}</td><td data-m="meta-end">${x[2]}</td><td class="is-num" data-m="end">${ui.money(x[3])}</td></tr>`).join(''); $('#quotes').hidden = !l.length; $('#none').hidden = !!l.length; $('#none p').textContent = `No ${status === 'Any status' ? '' : `${status.toLowerCase()} `}quotes${q ? ` match “${q}”` : ''}.`;
 }
 $('#q').addEventListener('input', () => { list(); ui.say(`${$$('#quotes tr').length} quotes`); });
@@ -311,7 +313,7 @@ $('#none button').addEventListener('click', () => { $('#q').value = ''; status =
 const look = (icon, name, attrs = '', words = name) => `<div><button class="ui-btn ui-btn--ghost ui-btn--icon ${/ring|hover/.test(attrs) ? attrs : ''}" type="button" ${/ring|hover/.test(attrs) ? '' : attrs}${/data-ui-tip/.test(attrs) ? '' : ` aria-label="${name}"`}>${ic(icon)}</button><span>${words}</span></div>`;
 $('#looks').innerHTML = look('bold', 'Rest') + look('bold', 'Pointer on it', 'is-hover') + look('bold', 'Focus', 'is-ring') + look('bold', 'On', 'data-look aria-pressed="true"') + look('bold', 'On for some of the words', 'data-look aria-pressed="mixed"', 'Partly on') + look('bold', 'Off', 'aria-disabled="true" data-ui-tip="Bold: headings are always bold."', 'Off, says why') + look('download', 'Working', 'aria-busy="true"');
 const paint0 = list; paint0();
-const say = (n, q) => () => { status = n; $('#q').value = q; $('#list [data-ui-label]').textContent = n; $$('#m-status button').forEach((x) => x.setAttribute('aria-checked', x.textContent.trim() === n)); list(); };
+const say = (n, q) => () => { gone = false; status = n; $('#q').value = q; $('#list [data-ui-label]').textContent = n; $$('#m-status button').forEach((x) => x.setAttribute('aria-checked', x.textContent.trim() === n)); list(); };
 const first = () => { say('Any status', '')(); find('14 December'); };
 states({ default: first, 'nothing-selected': () => { say('Any status', '')(); letGo(); }, 'partly-bold': () => { say('Any status', '')(); const p = $('p', doc), b = $('b', p); mark(p.firstChild, p.firstChild.length - 7, b.firstChild, 11); }, 'no-results': () => { first(); say('Draft', 'dental')(); } });
 </script>

@@ -4,12 +4,12 @@
 Enter your mobile number, then approve the payment in your own bank app.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Countries where banks support it (PayTo, pay by bank and similar), larger sums, and people who do not trust card forms.
 - Avoid when: Many customers have a bank that does not take part, or their phone is not at hand.
 - Gains: No card or account number to type or leak; The bank checks the person, so few disputes; The terms can be seen and stopped in the bank app
-- Costs: People leave your page and may not come back; Needs a screen for waiting, declined and expired; Not every bank or account takes part
+- Costs: People leave your page and may not come back; Needs a screen for waiting, declined and expired; Not every bank or account takes part; A wrong but real mobile number is not caught: the request goes to somebody else
 - Seen in: PayTo through Stripe, Pay by Bank through Stripe
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/approve-in-bank-app.html (add `?state=waiting`, `?state=declined`, `?state=expired`, `?state=not-linked`, `?state=approved`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/approve-in-bank-app.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/approve-in-bank-app-phone.jpg)
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The request stays open for days when nothing is due now, and for minutes when somebody waits at a checkout. Say which
 - The card form opens in the same place and leads back
 - Where the system starts with the bank, the field becomes a list of banks with search
+- The waiting screen repeats the number it was sent to, with Change number beside it. That is the only check on a wrong number
 
 ## States
 
@@ -66,6 +67,7 @@ The bank app is on the same device, so the waiting screen starts with "Open my b
 - The spinner is decoration; the heading says what to do
 - No countdown that is read out. The end is given as a day or a time
 - Declined and not linked are read out at once
+- Open my bank app moves the focus to the heading of the request, never to Approve
 
 ## Wording
 
@@ -87,3 +89,12 @@ The bank app is on the same device, so the waiting screen starts with "Open my b
 - [Bank transfer with details to copy](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/bank-transfer-first.md) in Pay an invoice online: Amount, account and reference, each with a Copy button, and a code for the bank app.
 - [Payment pending page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/payment-pending-page.md) in Order confirmation and thank-you pages: Says it is not paid yet, how to pay or what we wait for, and until when.
 - Alternative to [Micro-deposit verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/small-deposit-proof.md) in Connecting and verifying domains, banks and email: We send 1 cent with a code to your bank account, and you type the code here.
+
+## Tested by agents, not by people
+
+- Feel: Very little to type, but it leaves the page and trusts that the mobile number is right.
+- Reached 8 of 8 goals, 2.5 presses on average, ease 5.3 of 7
+- Easy: One thing to type, known by heart; Declined, run out and not linked each lead back to a filled field and a card
+- Hard: A slip in the number is not caught; It takes two places, the page and the bank app
+- Still open: A real bank app, its delay and coming back from it could not be tried
+- Verdict: ship-with-caveats

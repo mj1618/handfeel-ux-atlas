@@ -19,7 +19,9 @@
     "bank details form",
     "iban field",
     "sort code",
-    "pay by bank"
+    "pay by bank",
+    "cvv field",
+    "checkout payment fields"
   ],
   "tags": [
     "payment",
@@ -44,12 +46,12 @@
     {
       "if": "Most people come back and pay again",
       "use": "saved-card-picker",
-      "because": "One press instead of sixteen digits."
+      "because": "One press instead of a whole form, and a refused card is replaced with two."
     },
     {
       "if": "Many people are on a phone or have a wallet",
       "use": "wallet-buttons-first",
-      "because": "Approving with a finger or face replaces the form."
+      "because": "Two presses and nothing to type, and still a way out when a card is refused."
     },
     {
       "if": "You bill regularly and card fees or expired cards hurt",
@@ -119,7 +121,7 @@
       ],
       "single-line-card-field": [
         "Number, expiry, code",
-        "Medium: number may be folded",
+        "Medium: caught early, but folded",
         "Medium: fields move on alone",
         "Good, number folds away",
         "In seconds",
@@ -127,7 +129,7 @@
       ],
       "approve-in-bank-app": [
         "Mobile number or email",
-        "High: approved in the bank app",
+        "Medium: wrong number goes elsewhere",
         "Medium: still new to many",
         "Very good: app on same device",
         "About a minute after approval",
@@ -159,7 +161,9 @@
     "A saved card removed here that still pays for something else. Say what it pays, or let people remove it in settings.",
     "A wallet button on a device without a wallet. Ask the device first, and leave the button out.",
     "\"Paid\" right after a bank payment was sent. It is on its way. Say when it will be known, and tell people by email.",
-    "A second press that charges twice. Lock the button and let the server accept each payment once."
+    "A second press that charges twice. Lock the button and let the server accept each payment once.",
+    "An error line that appears while somebody presses the button. The button moves and the press is lost. Show the error after the press.",
+    "Opening a wallet or bank request with the focus on Approve. A second Enter then pays unread. Put the focus on the heading or the list of cards."
   ],
   "usedIn": [
     "checkouts",
@@ -328,6 +332,7 @@
           "Expiry date, half width, with MM / YY as the example",
           "Security code, half width, with a small picture that marks where the code is, and \"3 digits on the back\" below",
           "Name on card, full width",
+          "Amount and when it is charged, in one line above the button",
           "Button that says what it does: Add card, or Pay $128.00"
         ],
         "flow": [
@@ -343,7 +348,7 @@
           "Never cut extra digits off without a word. Say how many are too many",
           "Kind of card is shown at the right of the number after 8 digits (15-digit cards after 2). In a real product use the official card marks",
           "Expiry: 8, 8/, 08/2028 and 0828 all work. A single digit from 2 to 9 gets a zero in front",
-          "Each field is checked when the person leaves it, and an error goes away as soon as the value is right",
+          "Each field is checked when the person leaves it, but not in the middle of a press: the error waits until the press is over, so the button does not move away. It goes as soon as the value is right",
           "The number is tested for typing errors with its check digit before anything is sent",
           "The cursor never jumps to the next field by itself",
           "On the button: all fields are checked and the first wrong one gets the focus",
@@ -413,7 +418,7 @@
         "bank-check",
         "added"
       ],
-      "height": 480,
+      "height": 540,
       "width": "container",
       "apps": [
         "any"
@@ -462,7 +467,8 @@
           "Leave out a way that cannot work here (no wallet on this device, wrong currency). Do not show it in grey",
           "Fee and waiting time are in the row, not in a tooltip",
           "One way is always chosen",
-          "With more than six ways, show four and \"More ways to pay\""
+          "With more than six ways, show four and \"More ways to pay\"",
+          "An error at the field that was left waits until the press on another row or the button is over, so the row does not move away"
         ],
         "states": [
           "Card chosen: card form open",
@@ -483,7 +489,8 @@
           "Radio group named by the heading. The facts of a row are its description",
           "The open fields are a group with the name of the way",
           "The focus stays on the row when another way opens",
-          "Button text changes with the choice, so it always says what will happen"
+          "Button text changes with the choice, so it always says what will happen",
+          "The wallet opens with the focus on its heading, never on Approve: pressing Enter twice must not pay"
         ],
         "copy": [
           "Row: \"Bank account. Direct debit. Takes 2 working days. No fee.\"",
@@ -574,12 +581,14 @@
           "Removing happens at once, with Undo for 10 seconds. If it was chosen, the next card that works is chosen",
           "With no saved cards the list is left out and the card form stands alone",
           "Text in the new card form is kept while another card is chosen",
-          "Store only what your payment provider gives you back: kind, last four digits, expiry"
+          "Store only what your payment provider gives you back: kind, last four digits, expiry",
+          "The new date is checked when the person leaves the field",
+          "Choosing another card closes the date fields, and the button names the chosen card again"
         ],
         "states": [
           "Some cards: the last used one is chosen",
           "Code needed: field under the chosen card",
-          "New date: two fields under the expired card, and the main button becomes \"Save date and use this card\"",
+          "New date: two fields under the expired card, and the main button becomes \"Save date and use card ending 4444\"",
           "New card: full card form in the last row",
           "Many: three cards and a row that shows the rest",
           "None: heading becomes \"Add a card\", without radio buttons",
@@ -689,7 +698,8 @@
           "Keep the room for the buttons while asking, so the form does not jump. Give up after 2 seconds",
           "At most two buttons in view, most used first. The rest go under \"More\"",
           "Pressing a wallet button never needs the form to be filled in",
-          "Things you must know before paying (delivery, terms) come above the wallet buttons"
+          "Things you must know before paying (delivery, terms) come above the wallet buttons",
+          "A card that was picked in the wallet and then cancelled is forgotten: the wallet opens with the card that the button names"
         ],
         "states": [
           "Wallet ready: button with the card it will use",
@@ -710,7 +720,8 @@
           "The button says the wallet and the card: Pay with wallet, credit ending 4242",
           "The divider is read as text",
           "After cancelling, the focus is back on the wallet button",
-          "After approving, the focus goes to the heading of the result"
+          "After approving, the focus goes to the heading of the result",
+          "The wallet opens with the focus on the chosen card, never on Approve"
         ],
         "copy": [
           "Divider: \"or enter a card\", so it is clear that both lead to the same place",
@@ -889,6 +900,7 @@
           "A wrong number is caught before the next part"
         ],
         "costs": [
+          "After a wrong digit, an expiry typed without looking has to be typed again",
           "No visible labels once it is filled in",
           "Focus that moves by itself surprises some people",
           "With little room the full number is hidden after typing"
@@ -905,7 +917,8 @@
           "One box: card icon, number, expiry (MM / YY), code",
           "Under 370 px the box shows either the number, or its last four digits as a small button with expiry and code beside it",
           "One line below that says what the current part wants",
-          "Error in the place of that line"
+          "Error in the place of that line",
+          "In the demo: amount and when it is charged, in one line above the button"
         ],
         "flow": [
           "Type the number. When it is complete and correct, the cursor goes to the expiry",
@@ -917,9 +930,9 @@
         "behaviour": [
           "Spaces appear while typing: 4-4-4-4, or 4-6-5 for 15 digits (numbers from 34 or 37). Typed or pasted spaces and hyphens are fine",
           "Moves on only when the part is complete, correct, and the cursor is at the end. Correcting in the middle never moves it",
-          "A complete but wrong number stays, turns red and says why",
+          "A complete but wrong number stays, turns red, says why and is read out. Digits typed after it are not taken, so the expiry never ends up in the number",
           "If a later part is already correct, it is skipped",
-          "Numbers without a fixed length (some have up to 19 digits) wait for Tab",
+          "A number without a fixed length (some have up to 19 digits) waits for Tab. Its expiry still moves on to the code",
           "The code never sends the form by itself",
           "With enough room nothing is ever hidden",
           "It measures its own box, not the window"
@@ -974,7 +987,7 @@
         "wrong-code",
         "added"
       ],
-      "height": 420,
+      "height": 480,
       "width": "container",
       "apps": [
         "any"
@@ -996,7 +1009,8 @@
         "costs": [
           "People leave your page and may not come back",
           "Needs a screen for waiting, declined and expired",
-          "Not every bank or account takes part"
+          "Not every bank or account takes part",
+          "A wrong but real mobile number is not caught: the request goes to somebody else"
         ]
       },
       "seenIn": [
@@ -1028,7 +1042,8 @@
           "Sending again cancels the earlier request",
           "The request stays open for days when nothing is due now, and for minutes when somebody waits at a checkout. Say which",
           "The card form opens in the same place and leads back",
-          "Where the system starts with the bank, the field becomes a list of banks with search"
+          "Where the system starts with the bank, the field becomes a list of banks with search",
+          "The waiting screen repeats the number it was sent to, with Change number beside it. That is the only check on a wrong number"
         ],
         "states": [
           "Empty: field and the three steps",
@@ -1047,7 +1062,8 @@
           "The focus goes to the heading of the waiting screen, and to the result when it arrives",
           "The spinner is decoration; the heading says what to do",
           "No countdown that is read out. The end is given as a day or a time",
-          "Declined and not linked are read out at once"
+          "Declined and not linked are read out at once",
+          "Open my bank app moves the focus to the heading of the request, never to Approve"
         ],
         "copy": [
           "Waiting: \"Approve it in your bank app\", not \"Processing\"",

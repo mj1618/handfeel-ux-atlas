@@ -4,7 +4,7 @@
 One row of grouped tools above the content. All of them are always in sight.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toolbars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Four to nine tools for a text field, a record or a list.
 - Avoid when: The tools do not fit the narrowest place where the row is shown. Then let the last ones fold into More.
@@ -36,9 +36,10 @@ Rebuild it with the product's own components. Not tested yet.
 - If some of the words are bold, Bold makes all of them bold. If all are bold, it makes none bold.
 - Undo takes back one tool, or one stretch of typing that ends with a pause of 0.9 seconds. 100 steps are kept.
 - A tool that works longer than a moment shows a spinner in place of its icon and ignores a second press.
-- Delete does it at once and offers Undo in a message.
+- Delete does it at once, the record leaves the list below, and a message offers Undo.
 - Search and filters change the list while you type or choose. There is no Apply button.
 - An address typed without https:// gets it.
+- A press on the empty part of the row does nothing: the words stay selected.
 
 ## States
 
@@ -96,3 +97,11 @@ Text tools share the full width in equal parts, 40 px high. Record actions put t
 - [Title with primary action](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-and-action.md) in Page headers: The page title on the left, one main button on the right, the rest in a menu.
 - Alternative to [Floating selection toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/appears-at-the-selection.md): Select words or a picture and a small bar of tools appears right above.
 - Alternative to [Tool palette](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/tool-palette.md): Pick a tool from a strip at the side, then press or drag on the page to use it.
+
+## Tested by agents, not by people
+
+- Feel: Everything is in sight, so there is nothing to work out. Each tool is one press, on a phone too.
+- Reached 8 of 10 goals, 1 presses on average, ease 5.6 of 7
+- Easy: Every tool it has took one press at both widths; Actions with a word beside the icon needed no guessing; On a phone the row fills the width and nothing is hidden
+- Hard: It offers only what fits in the row; The link icon has no word, and on a phone no hover to explain it
+- Verdict: ship

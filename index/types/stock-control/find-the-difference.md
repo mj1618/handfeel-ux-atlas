@@ -4,7 +4,7 @@
 For each count that differs it names the likely cause, and one press repairs it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stock-control.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Stock apps ask for a reason, so people press Lost and the real mistake stays: an order never marked as sent, a delivery entered twice. This searches recent changes for one that fits the difference, and repairs it there. The closest things found are variance reviews and advice to check sales, moves and receiving by hand. It can fail when a number fits by chance or nobody reads, so it shows its proof, never repairs by itself, and always offers Not this.
 
@@ -30,13 +30,13 @@ A new idea of this library, not seen in a product yet. Stock apps ask for a reas
 1. It opens after a stocktake, with the differences that remain after counting again
 2. Read the cause, compare the sum, press the repair. The card shrinks to one line with Undo
 3. Not this shows the next idea, or that nothing else fits
-4. If a cause explains only a part, the rest stays open
+4. If a cause explains only a part, the card says what was put right, the rest stays open, and Undo the first part takes it back
 5. Without a cause: count again, or write it off with a reason
 6. When all are settled, Update stock
 
 ## Behaviour
 
-- Looks at the time since the last correct count, for: packed but not sent, entered twice, arrived but not received, moved but not entered, and two variants out by the same number the other way
+- Looks at the time since the last correct count, for: packed but not sent, entered twice, arrived but not received, moved but entered with another number, and two variants out by the same number the other way
 - Exact fits come first, then the newest. At most three ideas per difference
 - Never applied by itself, and there is no Accept all
 - The repair changes the real record: the order, the delivery, the move. The count then agrees by itself
@@ -48,7 +48,7 @@ A new idea of this library, not seen in a product yet. Stock apps ask for a reas
 ## States
 
 - Likely cause: sentence, sum, proof
-- Fits partly: "2 still missing" beside the sum
+- Fits partly: "4 still missing" beside the sum
 - Nothing fits: count again or write off
 - Settled: one line with what was done, and Undo
 - Finished: how many were put right at their cause, and what was written off
@@ -87,3 +87,12 @@ One card after the other, the sum in one row, date above each entry. Settled car
 - [Barcode stocktake](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/count-with-a-scanner.md): Scan item after item along the shelf; only at the end you see which counts differ.
 - [Suggested matches side by side](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
 - Alternative to [Cash drawer closing](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/cash-drawer-closing.md) in Point of sale and till screens: Count notes and coins, then see if the drawer is short or over, and what goes to the bank.
+
+## Tested by agents, not by people
+
+- Feel: A detective who shows the evidence and then waits for your yes.
+- Reached 2 of 12 goals, 1.2 presses on average, ease 2.7 of 7
+- Easy: The cause stands in one sentence, with a sum that fits; The repair goes to the order or the delivery itself; Every answer can be undone until the end
+- Hard: More reading per product than Accept; A sum that fits by chance looks as sure as one that is right
+- Still open: The causes in the demo are prepared. How often real records give a fitting cause is not known
+- Verdict: ship-with-caveats

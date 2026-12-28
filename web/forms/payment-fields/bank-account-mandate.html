@@ -22,7 +22,7 @@
   .stack { display: grid; gap: 18px; } .stack > .ui-btn { justify-self: start; }
   .done { display: grid; gap: 14px; justify-items: start; } .done h2 { display: flex; align-items: center; gap: 8px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .done h2 .ui-icon { flex: none; color: var(--good); } .done .ui-dl { width: 100%; } .done p { color: var(--text-muted); text-wrap: pretty; }
   .try { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: var(--fs-13); color: var(--text-muted); } .try button { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .try button:hover { color: var(--text); }
-  @media (max-width: 640px) { dialog[data-ui-strict] .ui-dialog__head { padding-top: 24px; } .try > span { flex-basis: 100%; } .try button { min-height: 44px; min-width: 44px; text-align: left; } .stack > .ui-btn { width: 100%; } }
+  @media (max-width: 640px) { dialog[data-ui-strict] .ui-dialog__head { padding-top: 24px; } .try > span { flex-basis: 100%; } .try button { min-height: 44px; min-width: 44px; padding: 0 4px; margin: 0 -4px; } .stack > .ui-btn { width: 100%; } .pair .ui-btn { width: 100%; } }
   .fields { margin-top: 20px; gap: 18px 12px; } .fields .ui-input { font-variant-numeric: tabular-nums; } .fields + * { margin-top: 20px; }
   .found { display: flex; gap: 6px; align-items: center; } .found .ui-icon { color: var(--good); flex: none; }
   .ui-alert .pair { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .result:not(:empty) { margin-top: 20px; }
@@ -115,6 +115,9 @@
     });
   }
   const whereIsTheCode = (front) => `<svg class="where" viewBox="0 0 30 20" aria-hidden="true"><rect class="line" x="1" y="1" width="28" height="18" rx="3"/>${front ? '<path class="line" d="M5 14h9"/><rect class="spot" x="18" y="5" width="8" height="5" rx="1"/>' : '<path class="band" d="M1 4.500h28v3.500H1z"/><rect class="spot" x="18" y="11" width="8" height="5" rx="1"/>'}</svg>`;
+  /* An error that appears while somebody presses a button would push the button away and lose the press: wait until the press is over */
+  let pressed = false; addEventListener('mousedown', () => { pressed = true; }, true); for (const t of ['mouseup', 'dragend']) addEventListener(t, () => { pressed = false; }, true);
+  const afterPress = (fn) => (pressed ? addEventListener('mouseup', () => setTimeout(() => fn(true)), { once: true, capture: true }) : fn(false));
   let forms = 0;
   function cardFields(host, start = {}) {
     const n = ++forms, id = (k) => `card${n}-${k}`, $ = (k) => document.getElementById(id(k));
@@ -134,7 +137,7 @@
     const wrong = (k) => problems[k](el[k].value, kind());
     groupWhileTyping(el.num, groupCard); groupWhileTyping(el.exp, groupExpiry); groupWhileTyping(el.code, (v) => digits(v));
     host.addEventListener('input', (e) => { const k = e.target.dataset.k; if (!k) return; if (k === 'num') follow(); if (el[k].hasAttribute('aria-invalid') && !wrong(k)) say(k, ''); });
-    host.addEventListener('focusout', (e) => { const k = e.target.dataset.k; if (!k || !e.target.value.trim()) return; if (k === 'num') el.num.value = groupCard(el.num.value); if (k === 'exp') el.exp.value = groupExpiry(el.exp.value); if (k === 'num' || !el[k].dataset.bank) say(k, wrong(k)); if (k === 'num' && el.code.value) say('code', wrong('code')); });
+    host.addEventListener('focusout', (e) => afterPress(() => { const k = e.target.dataset.k; if (!k || !e.target.value.trim()) return; if (k === 'num') el.num.value = groupCard(el.num.value); if (k === 'exp') el.exp.value = groupExpiry(el.exp.value); if (k === 'num' || !el[k].dataset.bank) say(k, wrong(k)); if (k === 'num' && el.code.value) say('code', wrong('code')); }));
     host.addEventListener('input', (e) => { delete e.target.dataset.bank; });
     follow();
     return {
@@ -191,7 +194,7 @@
   const bank = () => { const ok = !rules.bsb($('bsb').value); if (ok !== !!$('bsb-h').querySelector('.found')) $('bsb-h').innerHTML = ok ? `<span class="found">${ui.icon('check', 'sm')}<span>${BANK}</span></span>` : '6 digits'; };
   for (const id in rules) {
     $(id).addEventListener('input', () => { result.innerHTML = ''; if ($(id).hasAttribute('aria-invalid') && !rules[id]($(id).value)) say(id, ''); bank(); });
-    $(id).addEventListener('blur', () => { if ($(id).value.trim()) say(id, rules[id]($(id).value)); bank(); });
+    $(id).addEventListener('blur', () => afterPress(() => { if ($(id).value.trim()) say(id, rules[id]($(id).value)); bank(); }));
   }
   function compare() {
     const a = plain($('holder').value), b = plain(HOLDER); if (a.join(' ') === b.join(' ')) return 'match';

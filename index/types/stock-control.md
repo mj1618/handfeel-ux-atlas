@@ -3,14 +3,14 @@
 
 Know what is in stock and where, keep the counts right, and order in time.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: inventory management, inventory, stock levels, stock adjustment, stocktake, stock take, cycle count, purchase order, goods receipt, receiving, reorder point, replenishment, warehouse, stock ledger, stock movements, stock transfer.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If you need one stock screen, with one place or several: **Stock by location** (`counts-by-place`). It shows what can be sold, and why that is less than what is on the shelf. Build this first.
-- If somebody has to correct one count: broken, lost, found: **Stock adjustment with reason** (`change-with-a-reason`). Ten seconds, and the reason and the name are kept. Every stock tool needs this.
+- If you need one stock screen, with one place or several: **Stock by location** (`counts-by-place`). It shows what can be sold and where, and why that is less than what is on the shelf. Build this first.
+- If somebody has to correct one count: broken, lost, found: **Stock adjustment with reason** (`change-with-a-reason`). A few presses, and the reason and the name are kept. Every stock tool needs this.
 - If goods arrive from suppliers against an order: **Receive purchase order** (`what-arrived`). The order is the checklist, so only what is missing, damaged or extra needs typing.
 - If a whole shelf, aisle or shop has to be counted: **Barcode stocktake** (`count-with-a-scanner`). Hands stay on the goods, and what the system expects does not sway the count.
 - If regular goods run out, or are ordered by gut feeling: **Reorder suggestions** (`order-before-it-runs-out`). It turns sales and delivery times into an order per supplier that is ready to send.
@@ -33,37 +33,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Stock by location (`counts-by-place`)
 
-Every product shows what can be sold; open it to see where it is and what is promised. Best for: Any shop or warehouse with stock, and above all with two or more places. Avoid when: You sell single pieces or services: a sold-out switch on the product is enough.
+Every product shows what can be sold; open it to see where it is and what is promised. Best for: Any shop or warehouse with stock, and above all with two or more places. Avoid when: You sell single pieces or services: a sold-out switch on the product is enough. In the test: The answer is on screen before you have finished typing, with the sum that explains it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/counts-by-place.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/counts-by-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/counts-by-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/counts-by-place.html)
 
 ### 2. Stock adjustment with reason (`change-with-a-reason`)
 
-Remove, add or set the count, say why, and see the new number before you save. Best for: Everyday corrections of one product: broken, lost, found, returned, counted. Avoid when: You count whole shelves or receive a delivery: that would be this form fifty times.
+Remove, add or set the count, say why, and see the new number before you save. Best for: Everyday corrections of one product: broken, lost, found, returned, counted. Avoid when: You count whole shelves or receive a delivery: that would be this form fifty times. In the test: Quick and calm. What happens to the count is always in view before anything is saved.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/change-with-a-reason.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/change-with-a-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/change-with-a-reason-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/change-with-a-reason.html)
 
 ### 3. Receive purchase order (`what-arrived`)
 
-The order is the checklist: press All here, and type only what is missing or damaged. Best for: Deliveries from suppliers with an order, from 3 to about 60 lines. Avoid when: Nobody records purchase orders: use a stock adjustment, or scan what came.
+The order is the checklist: press All here, and type only what is missing or damaged. Best for: Deliveries from suppliers with an order, from 3 to about 60 lines. Avoid when: Nobody records purchase orders: use a stock adjustment, or scan what came. In the test: Like ticking off the paper that came with the boxes, and the awkward letter is already written.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/what-arrived.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/what-arrived.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/what-arrived-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/what-arrived.html)
 
 ### 4. Barcode stocktake (`count-with-a-scanner`)
 
-Scan item after item along the shelf; only at the end you see which counts differ. Best for: Counting a shelf, an aisle or a whole shop on foot, alone or with several people. Avoid when: There are ten products, or none with a barcode: a list with number fields is quicker.
+Scan item after item along the shelf; only at the end you see which counts differ. Best for: Counting a shelf, an aisle or a whole shop on foot, alone or with several people. Avoid when: There are ten products, or none with a barcode: a list with number fields is quicker. In the test: Steady work for a shelf. The big number and the ready field keep up with your hands.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/count-with-a-scanner.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/count-with-a-scanner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/count-with-a-scanner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/count-with-a-scanner.html)
 
 ### 5. Reorder suggestions (`order-before-it-runs-out`)
 
-See when each product runs out and send a ready-made order to each supplier. Best for: Goods that are sold and bought again and again, from a handful of suppliers. Avoid when: You sell single pieces, fashion for one season, or have only a few weeks of sales.
+See when each product runs out and send a ready-made order to each supplier. Best for: Goods that are sold and bought again and again, from a handful of suppliers. Avoid when: You sell single pieces, fashion for one season, or have only a few weeks of sales. In the test: The work is already done, and each number can be opened to see where it comes from.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/order-before-it-runs-out.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/order-before-it-runs-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/order-before-it-runs-out-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/order-before-it-runs-out.html)
 
 ### 6. Stock history with running balance (`stock-history`)
 
-Every change of one product in a list, with who, why and the count after it. Best for: Answering "where did it go?" for one product, and undoing a wrong entry properly. Avoid when: You want to settle a whole stocktake: the difference finder goes through them for you.
+Every change of one product in a list, with who, why and the count after it. Best for: Answering "where did it go?" for one product, and undoing a wrong entry properly. Avoid when: You want to settle a whole stocktake: the difference finder goes through them for you. In the test: Reads like a bank statement, and the chart takes you to the odd jump.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/stock-history.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/stock-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/stock-history-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/stock-history.html)
 
 ### 7. Stock difference finder (`find-the-difference`)
 
-New idea, not seen in a product yet. For each count that differs it names the likely cause, and one press repairs it. Best for: After a stocktake, when orders, deliveries and moves are all recorded in the same system. Avoid when: Sales or deliveries are kept elsewhere: then there is nothing to compare with.
+New idea, not seen in a product yet. For each count that differs it names the likely cause, and one press repairs it. Best for: After a stocktake, when orders, deliveries and moves are all recorded in the same system. Avoid when: Sales or deliveries are kept elsewhere: then there is nothing to compare with. In the test: A detective who shows the evidence and then waits for your yes.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/find-the-difference.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/find-the-difference.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/find-the-difference-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/find-the-difference.html)
 
 ## Pitfalls
@@ -78,6 +78,36 @@ New idea, not seen in a product yet. For each count that differs it names the li
 - Boxes typed as single items. Show the sum: 2 boxes of 6 = 12.
 - A reorder number without its reasons. People do not trust it, and go back to guessing.
 - Changing or deleting old entries. Add a correcting entry and link the two.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One stock screen for daily questions: **Stock by location**. The only one that answered what there is and where, for all places, with one word typed.
+- Best for Correcting one product: **Stock adjustment with reason**. Three presses with a reason, against eight in the stocktake. The stock list takes three too, but keeps no reason.
+- Best for A delivery against an order: **Receive purchase order**. The only one that takes a delivery in, keeps the rest open and writes to the supplier.
+- Best for Counting a shelf or an aisle: **Barcode stocktake**. The only one made for many products in a row, and it hides the expected number.
+- Best for Ordering in time: **Reorder suggestions**. The only one that turned low stock into orders: three suppliers in seven presses.
+- Best for Finding out who moved what and when: **Stock history with running balance**. The only one that answered it: one press on Moved.
+- Best for Settling a stocktake with many differences: **Stock difference finder**. The only one that names the cause. Four of five differences were repaired where they began.
+
+Goals:
+1. Someone rings for a wooden garden swing: have we got any to give them, and which branch holds them?
+2. Two have walked out the door unpaid. Make the number honest.
+3. A truck has just dropped off goods and it is not all there. Get what came onto the books.
+4. What do I need to buy this week so nothing is empty? Get it going.
+5. The shelf and the computer disagree. Find out why, and put it straight.
+6. Somebody took a few of these elsewhere at the start of the month. Who, and how many?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Stock by location | 2/6 | 1 | 2/6 | 3.3 | 2/6 | 1 | 2/6 | 3.3 | 0 |
+| Stock adjustment with reason | 1/6 | 1.2 | 1/6 | 3 | 1/6 | 1.2 | 1/6 | 3 | 0 |
+| Receive purchase order | 1/6 | 0.7 | 1/6 | 2.2 | 1/6 | 0.7 | 1/6 | 2 | 0 |
+| Barcode stocktake | 1/6 | 2.7 | 1/6 | 1.8 | 1/6 | 2.7 | 1/6 | 1.8 | 0 |
+| Reorder suggestions | 1/6 | 1.2 | 1/6 | 2.3 | 1/6 | 1.2 | 1/6 | 2.3 | 0 |
+| Stock history with running balance | 1/6 | 0.7 | 1/6 | 3.2 | 1/6 | 0.7 | 1/6 | 3 | 0 |
+| Stock difference finder | 1/6 | 1.2 | 1/6 | 2.7 | 1/6 | 1.2 | 1/6 | 2.7 | 0 |
 
 ## Often used with it
 

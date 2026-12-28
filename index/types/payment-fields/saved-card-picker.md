@@ -4,7 +4,7 @@
 Pick a card you used before, renew its date, or add a new one.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Customers who sign in and pay again: shops, bookings, subscriptions, travel.
 - Avoid when: People pay as guests, or share one sign-in with others.
@@ -38,12 +38,14 @@ Rebuild it with the product's own components. Not tested yet.
 - With no saved cards the list is left out and the card form stands alone
 - Text in the new card form is kept while another card is chosen
 - Store only what your payment provider gives you back: kind, last four digits, expiry
+- The new date is checked when the person leaves the field
+- Choosing another card closes the date fields, and the button names the chosen card again
 
 ## States
 
 - Some cards: the last used one is chosen
 - Code needed: field under the chosen card
-- New date: two fields under the expired card, and the main button becomes "Save date and use this card"
+- New date: two fields under the expired card, and the main button becomes "Save date and use card ending 4444"
 - New card: full card form in the last row
 - Many: three cards and a row that shows the rest
 - None: heading becomes "Add a card", without radio buttons
@@ -89,3 +91,11 @@ The same list at full width, rows at least 60 px high. The menu keeps its 44 px 
 - [Saved address picker](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/saved-first.md) in Address and place fields: Your saved addresses are a list. Pick one, edit it in place, or add another.
 - Alternative to [Payment method list](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/payment-method-list.md): Choose card, wallet, bank or invoice; only the chosen one opens.
 - Alternative to [Wallet buttons above a card form](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/wallet-buttons-first.md): Press a wallet button and approve, or fill in the card form below it.
+
+## Tested by agents, not by people
+
+- Feel: One press and done. The best way out of a refusal, because another card is already there.
+- Reached 8 of 8 goals, 1.3 presses on average, ease 6.5 of 7
+- Easy: The button names the card it will use; An expired card was repaired with a date and a code; Removing a card can be undone
+- Hard: The date fields bring a second save button; With many cards an expired one is hidden until all are shown
+- Verdict: ship

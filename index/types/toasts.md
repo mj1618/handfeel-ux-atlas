@@ -103,7 +103,7 @@ Goals:
 
 ## On other devices
 
-[TV](https://mj1618.github.io/handfeel-ui-library/components/tv/toasts-on-tv/component.json), [Kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/toasts-on-kiosk/component.json)
+[Car](https://mj1618.github.io/handfeel-ui-library/components/car/toasts-on-car/component.json), [TV](https://mj1618.github.io/handfeel-ui-library/components/tv/toasts-on-tv/component.json), [Kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/toasts-on-kiosk/component.json), [Terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/toasts-on-terminal/component.json)
 
 ## Often used with it
 

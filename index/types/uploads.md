@@ -43,7 +43,7 @@ Drop files on one area or press it; each file gets its own row below. Best for: 
 
 ### 3. Upload from phone by QR code (`upload-from-phone-by-qr-code`)
 
-Scan a code with your phone, take a photo there, and it appears in the form on your computer. Best for: Forms filled in on a computer that need photos from a phone: receipts, ID, product photos, damage. Avoid when: The files are already on the computer, or most people fill in the form on their phone anyway. In the test: The photo you just took turns up in the form beside what you were typing. Clear on both screens.
+Scan a code with your phone, take a photo there, and it appears in the form on your computer. Best for: Forms filled in on a computer that need photos from a phone: receipts, ID, product photos, damage. Avoid when: The files are already on the computer, or most people fill in the form on their phone anyway. In the test: The photo you just took turns up in the form beside what you were typing. Both screens say what arrived, and a wrong one goes away on either.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/upload-from-phone-by-qr-code.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/upload-from-phone-by-qr-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/upload-from-phone-by-qr-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/upload-from-phone-by-qr-code.html)
 
 ### 4. Document checklist (`document-checklist`)
@@ -91,7 +91,7 @@ agent-driven browser session, same goals on every option, 2026-12-28. Tests were
 
 - Best for One known file in a form: **File upload button**. 2 presses to add and 2 to swap, the same at 1280 and 390 px. No other option was as short for both without a drag.
 - Best for A handful of files for one record: **Dropzone with file list**. Six files went in at once; the bad one stayed in the list with its reason until Save and was then counted as left out.
-- Best for The photo is on the phone, the form on the computer: **Upload from phone by QR code**. 5 presses from the open form to the photo in it. The upload button and the dropzone had no way to do it at 1280 px.
+- Best for The photo is on the phone, the form on the computer: **Upload from phone by QR code**. 5 presses from the open form to the photo in it, and a wrong photo swapped in 4 without leaving the phone. The upload button and the dropzone had no way to do it at 1280 px.
 - Best for Papers that somebody checks: **Document checklist**. The only one that says what is still missing. The paper that came back was put right in 2 presses. Six papers took 12.
 - Best for A fixed set of photos: **Image slots with crop**. Missing pictures show as named places. Five photos filled them in one go; replace takes 3 presses and has Undo.
 - Best for A folder or file list, mostly used with a mouse: **Full-page drop target**. One drag with no aiming, for one file or six. At 390 px only the button is left, 3 presses for one file.
@@ -109,7 +109,7 @@ Goals:
 |---|---|---|---|---|---|---|---|---|---|
 | File upload button | 3/6 | 3.7 | 6/6 | 4.5 | 3/5 | 4.2 | 5/5 | 5.2 | 0 |
 | Dropzone with file list | 4/6 | 4 | 6/6 | 5 | 4/5 | 5.4 | 5/5 | 5.4 | 0 |
-| Upload from phone by QR code | 5/6 | 5.7 | 6/6 | 5.7 | 5/6 | 5 | 6/6 | 5.7 | 0 |
+| Upload from phone by QR code | 5/6 | 5.7 | 6/6 | 5.8 | 5/6 | 5 | 6/6 | 5.8 | 0 |
 | Document checklist | 4/5 | 6 | 5/5 | 5.4 | 4/5 | 6 | 5/5 | 5.4 | 0 |
 | Image slots with crop | 4/5 | 4.6 | 5/5 | 5.4 | 4/5 | 5 | 5/5 | 5.4 | 0 |
 | Full-page drop target | 4/5 | 4.2 | 5/5 | 5.8 | 4/5 | 4.6 | 5/5 | 5.6 | 0 |

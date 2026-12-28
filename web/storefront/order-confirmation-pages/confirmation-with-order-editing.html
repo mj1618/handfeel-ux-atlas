@@ -49,7 +49,7 @@
   .row.is-out h3, .row.is-out .row__amt { color: var(--text-muted); text-decoration: line-through; }
   .tile { width: 56px; height: 56px; display: grid; place-items: center; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); }
   .edit { grid-column: 2 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
-  .edit .ui-stepper { width: 132px; } .edit__qty { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-2) var(--sp-4); }
+  .edit .ui-stepper { width: 132px; } .edit__qty { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .edit__qty > .ui-btn { height: auto; min-height: var(--h-lg); align-self: stretch; }
   .edit__diff { padding-top: var(--sp-4); border-top: 1px solid var(--line); } .edit__diff b { display: block; font-weight: var(--fw-medium); } .edit__diff p { overflow-wrap: anywhere; }
   .edit .ui-segment { justify-self: start; max-width: 100%; }
   .more { padding: 0; margin: 0; list-style: none; } .more li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .more li:first-child { padding-top: 0; } .more small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
@@ -207,6 +207,7 @@
     const say = (t) => { if (save.textContent !== t) save.textContent = t; };
     const zero = $('[data-zero]', f); if (zero) { const one = lastOne(id); byId('q-' + id).min = one ? 1 : 0; $('[data-last]', f).hidden = !one; zero.hidden = one || d.qty === 0; }
     if (d.qty !== undefined && wrongQty(id, d)) { put('Not possible like this', 'Nothing is changed yet.'); return say('Save change'); }
+    if (id === 'addr' && !(d.name && d.street && d.town)) { put('Something is missing', 'Name, street and town are needed. Nothing is changed yet.'); return say('Save change'); }
     if (id === 'addr' && !/^\d{4}$/.test(d.code)) { put('A new address', 'Type the whole postcode to see when it arrives.'); return say('Save change'); }
     const list = differs(id, partOf(id), d), c = costs(withPart(id, d));
     put(list.length ? list.map((x) => x[0]).join('. ') : 'No change yet', list.length ? c.text : 'What it costs or saves shows here before you save.');
@@ -223,6 +224,7 @@
     if (!list.length) { open.delete(id); row(id); return focusRow(id); }
     b.setAttribute('aria-busy', 'true');
     setTimeout(() => {
+      if (cancelled) return;
       b.removeAttribute('aria-busy');
       if (refuse && c.pay) { refuse = false; return refused(id, c.pay); }
       put(id, d, `${d.qty === 0 ? 'Taken out' : 'Changed'} at ${clock()}${d.qty === 0 ? '' : ', was ' + list.map((x) => x[1]).filter(Boolean).join(', ')}. ${c.done} New receipt sent.`, true); focusRow(id);
@@ -246,10 +248,11 @@
     byId('add-b').hidden = !on || !known; if (!on) { byId('add').innerHTML = ''; byId('add-b').setAttribute('aria-expanded', 'false'); } else if (byId('add').firstChild) shelf();
     const t = total(now), back = charged() - t;
     byId('sum').innerHTML = known ? `<dl class="ui-totals sum"><dt>Items</dt><dd>${money(goods(now))}</dd>${parcel(now) ? `<dt>${WAYS[now.ship][0].split(' at ')[0]}</dt><dd>${money(post(now))}</dd>` : ''}<div class="ui-totals__sum"><dt>${cancelled ? 'Was' : back ? 'New total' : 'Paid'}</dt><dd>${money(t)}</dd></div></dl><p class="fine" style="margin-top:4px">Includes GST of ${money(t / 11)}</p>${cancelled ? '' : `${charges.length > 1 ? `<p class="fine">On your card as ${charges.map((n) => money(n)).join(' and ')}</p>` : ''}${back ? `<p class="fine">You paid ${money(charged())}, so ${money(back)} goes back to ${order.card}, there by ${BACK}</p>` : ''}`}` : '';
-    if (!byId('stop-f')) end();
+    if (byId('stop-f')) byId('stop-f').innerHTML = stopText(); else end();
     byId('foot').innerHTML = `<p>The link in your email opens this page. ${cancelled ? 'It shows when the money is sent.' : packed ? 'Changes to the class are made here too.' : 'Changes are made here until we pack.'}</p>${contact}`;
   }
   function end() { byId('end').className = 'end'; byId('end').innerHTML = known ? `<button class="ui-btn" type="button" data-slip>Print or save receipt</button>${cancelled || packed ? '' : '<button class="ui-btn ui-btn--danger-quiet" type="button" id="stop">Cancel order</button>'}` : ''; }
+  const stopText = () => `<div><h2 id="stop-t" tabindex="-1">Cancel the whole order?</h2><p class="ui-muted">${money(charged())} goes back to ${order.card}, there by ${BACK}. ${parcel(now) ? 'Nothing is sent' : ''}${parcel(now) && line('class').qty ? ', and ' : ''}${line('class').qty ? `your ${count(line('class'))} in the class ${line('class').qty === 1 ? 'goes' : 'go'} to somebody else` : ''}.</p></div><div class="acts"><button class="ui-btn" type="button" id="stay">Keep my order</button><button class="ui-btn ui-btn--danger">Cancel order, get ${money(charged())} back</button></div>`;   // drawn again after every change, so the refund in it is never an old one
   function note() {
     const n = byId('note'); n.hidden = known && !cancelled && mode !== 'too-late';
     n.innerHTML = !known ? `<form class="box" id="who" novalidate><div><h2>Change something in this order</h2><p class="ui-muted">First tell us the postcode it goes to, so that nobody else can send it somewhere new.</p></div><div class="ui-field"><label class="ui-label" for="code">Postcode</label><div class="tell"><input class="ui-input" id="code" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="code-e"><button class="ui-btn ui-btn--primary">Show the order</button></div>${err('code-e')}</div></form>`
@@ -259,7 +262,7 @@
   }
   function shelf() {
     const left = ['spoons', 'towels', 'wheel'].filter((k) => !line(k)?.qty), one = (k) => ({ k, qty: 1 });
-    byId('add').innerHTML = `<div class="box" style="margin-top:16px" role="group" aria-labelledby="add-t"><h3 id="add-t" tabindex="-1">Goes in the same parcel</h3>${left.length ? `<ul class="more">${left.map((k) => { const c = costs(withPart(k, one(k))), i = ITEMS[k], extra = c.d - i.each; return `<li>${pic(i.pic)}<div><b style="font-weight:var(--fw-medium)">${i.name}</b><small>${i.note()}</small><small>${money(i.each)}${extra ? ` and ${money(extra)} delivery` : ', no extra delivery cost'}</small></div><button class="ui-btn" type="button" data-add="${k}" aria-label="${c.pay ? 'Add for ' + money(c.pay) : 'Add'}, ${i.name}">${c.pay ? 'Add for ' + money(c.pay) : 'Add'}</button></li>`; }).join('')}</ul>` : '<p class="ui-muted">All three are in the order.</p>'}<div class="acts"><a class="ui-btn" href="#shop" data-away="the shop, where Add puts things into order 4471">See the whole shop</a><button class="ui-btn ui-btn--ghost" type="button" id="add-x">Close</button></div><p class="fine">${left.some((k) => costs(withPart(k, one(k))).pay) ? `Adding charges ${order.card} at once.` : 'Your refund covers any of these. Nothing is charged.'}</p></div>`;
+    byId('add').innerHTML = `<div class="box" style="margin-top:16px" role="group" aria-labelledby="add-t"><h3 id="add-t" tabindex="-1">Goes in the same parcel</h3>${left.length ? `<ul class="more">${left.map((k) => { const c = costs(withPart(k, one(k))), i = ITEMS[k], extra = c.d - i.each; return `<li>${pic(i.pic)}<div><b style="font-weight:var(--fw-medium)">${i.name}</b><small>${i.note()}</small><small>${money(i.each)}${extra ? ` and ${money(extra)} delivery` : ', no extra delivery cost'}</small>${c.pay && c.pay < c.d ? `<small>Your refund covers ${money(c.d - c.pay)} of it</small>` : ''}</div><button class="ui-btn" type="button" data-add="${k}" aria-label="${c.pay ? 'Add for ' + money(c.pay) : 'Add'}, ${i.name}">${c.pay ? 'Add for ' + money(c.pay) : 'Add'}</button></li>`; }).join('')}</ul>` : '<p class="ui-muted">All three are in the order.</p>'}<div class="acts"><a class="ui-btn" href="#shop" data-away="the shop, where Add puts things into order 4471">See the whole shop</a><button class="ui-btn ui-btn--ghost" type="button" id="add-x">Close</button></div><p class="fine">${left.some((k) => costs(withPart(k, one(k))).pay) ? `Adding charges ${order.card} at once.` : 'Your refund covers any of these. Nothing is charged.'}</p></div>`;
   }
   const printReceipt = () => { const l = now.lines.filter((x) => x.qty); byId('slip').innerHTML = `<div class="slip__top"><b>Northgate Kitchen</b><div><h2>Receipt ${order.no}</h2><small>Tax invoice${Object.keys(said).length ? ', corrected' : ''}</small></div></div>
       <dl class="facts"><div><dt>Placed</dt><dd>Mon 28 December 2026, 2:14 pm</dd></div><div><dt>Paid with</dt><dd>${order.card}</dd></div><div><dt>Email</dt><dd>${esc(order.mail)}</dd></div></dl>
@@ -275,6 +278,7 @@
 
   const change = (e) => { const f = e.target.closest?.('[data-form]'); if (f) refresh(f.dataset.form); };
   for (const t of ['input', 'change', 'ui:change']) document.addEventListener(t, change);
+  let undone = -1e3;
   const leave = (id) => { open.delete(id); row(id); focusRow(id); };
   document.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || e.defaultPrevented || $('dialog[open]')) return; const f = e.target.closest('[data-form]'); if (f && $('[data-save]', f).getAttribute('aria-busy') !== 'true') leave(f.dataset.form); else if (e.target.closest('#add')) closeAdd(); else if (e.target.closest('#stop-f')) { end(); byId('stop').focus(); } });
   const closeAdd = () => { byId('add').innerHTML = ''; byId('add-b').setAttribute('aria-expanded', 'false'); byId('add-b').focus(); };
@@ -282,14 +286,15 @@
     if (e.target.id === 'stop-f') { cancelled = true; open.clear(); byId('end').innerHTML = ''; draw(); keep(); toTop(); }
     if (e.target.id === 'who') { const q = byId('code'), v = q.value.trim(), real = /^\d{4}$/.test(v); if (real && v !== now.addr.code) tries -= 1; if (fail(q, !real ? 'A postcode has 4 digits' : v === now.addr.code ? '' : tries > 0 ? `That is not the postcode of this order. ${tries} ${tries === 1 ? 'try' : 'tries'} left` : 'Too many tries. Wait an hour, or call us on (03) 5550 0142')) { if (tries < 1) { q.readOnly = true; $('#who .ui-btn').disabled = true; } return q.focus(); } known = true; draw(); toTop(); ui.say('The whole order is shown and can be changed'); } });
   document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const { edit, stop, undo, zero, add } = b.dataset;
+    if (edit && performance.now() - undone < 500) return;   // on a phone Change moves under the finger after Undo
     if (edit) { open.add(edit); row(edit); (edit === 'addr' ? byId('a-street') : $('input:checked, input, [aria-pressed="true"]', formOf(edit))).focus({ preventScroll: true }); $('.edit', byId('r-' + edit)).scrollIntoView({ block: 'nearest' }); }
     if (stop && $('[data-save]', formOf(stop)).getAttribute('aria-busy') !== 'true') leave(stop);
     if (zero) { const q = byId('q-' + zero); q.value = 0; refresh(zero); q.focus(); }
-    if (undo) { const p = said[undo].prev, c = costs(withPart(undo, p)); if (!p) { put(undo, null, '', false); delete said[undo]; keep(); byId('add-b').focus(); ui.toast(`Out of the order again. ${c.text}`); } else { put(undo, p, `Put back at ${clock()}. ${c.d > 0 && !c.pay ? 'Nothing is charged.' : c.done}`, false); focusRow(undo); } }
+    if (undo) { undone = performance.now(); const p = said[undo].prev, c = costs(withPart(undo, p)); if (!p) { put(undo, null, '', false); delete said[undo]; keep(); byId('add-b').focus(); ui.toast(`Out of the order again. ${c.text}`); } else { put(undo, p, `Put back at ${clock()}. ${c.d > 0 && !c.pay ? 'Nothing is charged.' : c.done}`, false); focusRow(undo); } }
     if (add && b.getAttribute('aria-busy') !== 'true') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { const c = costs(withPart(add, { k: add, qty: 1 })); byId('add').innerHTML = ''; byId('add-b').setAttribute('aria-expanded', 'false'); const had = line(add); put(add, { k: add, qty: 1 }, `Added at ${clock()}. ${c.done} New receipt sent.`, true); if (!had) { said[add].prev = null; keep(); row(add); } focusRow(add); }, 600); }
     if (b.id === 'add-b') { if (byId('add').firstChild) closeAdd(); else { shelf(); b.setAttribute('aria-expanded', 'true'); byId('add-t').focus({ preventScroll: true }); $('#add .box').scrollIntoView({ block: 'nearest' }); } }
     if (b.id === 'add-x') closeAdd();
-    if (b.id === 'stop') { byId('end').className = ''; byId('end').innerHTML = `<form class="box" id="stop-f" aria-labelledby="stop-t"><div><h2 id="stop-t" tabindex="-1">Cancel the whole order?</h2><p class="ui-muted">${money(charged())} goes back to ${order.card}, there by ${BACK}. ${parcel(now) ? 'Nothing is sent' : ''}${parcel(now) && line('class').qty ? ', and ' : ''}${line('class').qty ? `your ${count(line('class'))} in the class ${line('class').qty === 1 ? 'goes' : 'go'} to somebody else` : ''}.</p></div><div class="acts"><button class="ui-btn" type="button" id="stay">Keep my order</button><button class="ui-btn ui-btn--danger">Cancel order, get ${money(charged())} back</button></div></form>`; byId('stop-t').focus({ preventScroll: true }); byId('stop-f').scrollIntoView({ block: 'nearest' }); }
+    if (b.id === 'stop') { byId('end').className = ''; byId('end').innerHTML = `<form class="box" id="stop-f" aria-labelledby="stop-t">${stopText()}</form>`; byId('stop-t').focus({ preventScroll: true }); byId('stop-f').scrollIntoView({ block: 'nearest' }); }
     if (b.id === 'stay') { end(); byId('stop').focus(); }
     if (b.id === 'again') { cancelled = false; draw(); end(); keep(); toTop(); ui.say('Order 4471 is placed again. Nothing was charged.'); }
     if (b.id === 'swap') { swap = true; note(); byId('title').focus(); ui.say('We keep a 400 ml set for you'); }

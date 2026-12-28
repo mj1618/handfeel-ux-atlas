@@ -4,12 +4,12 @@
 Number, expiry and code in one box that moves on by itself.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Small panels, popovers and inline "update card" rows, for people who know such fields.
 - Avoid when: Customers are new or older, or there is room for separate labelled fields.
 - Gains: Needs the height of one field; Fast: no Tab between the parts; A wrong number is caught before the next part
-- Costs: No visible labels once it is filled in; Focus that moves by itself surprises some people; With little room the full number is hidden after typing
+- Costs: After a wrong digit, an expiry typed without looking has to be typed again; No visible labels once it is filled in; Focus that moves by itself surprises some people; With little room the full number is hidden after typing
 - Seen in: Square, Stripe
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/single-line-card-field.html (add `?state=refused`, `?state=wrong-code`, `?state=added`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/single-line-card-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/single-line-card-field-phone.jpg)
@@ -21,6 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Under 370 px the box shows either the number, or its last four digits as a small button with expiry and code beside it
 4. One line below that says what the current part wants
 5. Error in the place of that line
+6. In the demo: amount and when it is charged, in one line above the button
 
 ## Flow
 
@@ -34,9 +35,9 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Spaces appear while typing: 4-4-4-4, or 4-6-5 for 15 digits (numbers from 34 or 37). Typed or pasted spaces and hyphens are fine
 - Moves on only when the part is complete, correct, and the cursor is at the end. Correcting in the middle never moves it
-- A complete but wrong number stays, turns red and says why
+- A complete but wrong number stays, turns red, says why and is read out. Digits typed after it are not taken, so the expiry never ends up in the number
 - If a later part is already correct, it is skipped
-- Numbers without a fixed length (some have up to 19 digits) wait for Tab
+- A number without a fixed length (some have up to 19 digits) waits for Tab. Its expiry still moves on to the code
 - The code never sends the form by itself
 - With enough room nothing is ever hidden
 - It measures its own box, not the window
@@ -84,3 +85,12 @@ Always the folding form, because the box is narrow. The number keypad stays up f
 
 - [Card details form](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/stacked-card-form.md): Number, expiry, security code and name, each in its own labelled field.
 - [Failed payment recovery](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
+
+## Tested by agents, not by people
+
+- Feel: The quickest way to type a card, as long as every digit is right.
+- Reached 8 of 8 goals, 2.8 presses on average, ease 5.5 of 7
+- Easy: About half the presses of the card form; A wrong number stops at once and says why; Backspace and Shift+Tab walk back through the parts
+- Hard: Typing on after a wrong digit does nothing until the number is right; On a phone only the last four digits stay in sight
+- Still open: Focus that moves by itself was not tried with a screen reader
+- Verdict: ship-with-caveats

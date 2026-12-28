@@ -104,8 +104,8 @@ The five stages turn into a short upright list with the dates at the right edge,
 ## Tested by agents, not by people
 
 - Feel: One question, one answer, each time I look. It also lets me fix where the parcel goes.
-- Reached 12 of 14 goals, 0.7 presses on average, ease 5.7 of 7
+- Reached 12 of 18 goals, 0.9 presses on average, ease 4.9 of 7
 - Easy: The newest arrival day is the heading; House number changed in two presses, and the change is listed with its time; Late comes with a new day, a promise and the money back
-- Hard: On a phone the address stands below the stages, the events and the sums; Things that do not travel have no place in the stages
+- Hard: On a phone the address stands below the stages, the events and the sums; Things that do not travel have no place in the stages; A wrong size or a change of mind about the order: only the phone or an email
 - Still open: Only as good as the feed from packing and courier
 - Verdict: ship

@@ -4,7 +4,7 @@
 Press a wallet button and approve, or fill in the card form below it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Phones, first-time buyers and one-off payments, where typing a card loses people.
 - Avoid when: You offer many ways to pay: a list is calmer. Or business buyers who pay with a company card.
@@ -37,6 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - At most two buttons in view, most used first. The rest go under "More"
 - Pressing a wallet button never needs the form to be filled in
 - Things you must know before paying (delivery, terms) come above the wallet buttons
+- A card that was picked in the wallet and then cancelled is forgotten: the wallet opens with the card that the button names
 
 ## States
 
@@ -64,6 +65,7 @@ The best case: the wallet sheet comes up from the bottom. Buttons are full width
 - The divider is read as text
 - After cancelling, the focus is back on the wallet button
 - After approving, the focus goes to the heading of the result
+- The wallet opens with the focus on the chosen card, never on Approve
 
 ## Wording
 
@@ -84,3 +86,11 @@ The best case: the wallet sheet comes up from the bottom. Buttons are full width
 - [Express wallet checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/express-wallet-checkout.md) in Checkouts: A wallet button on top fills in address and card, so there is no form.
 - [Saved cards with new card option](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/saved-card-picker.md): Pick a card you used before, renew its date, or add a new one.
 - Alternative to [Approve in bank app](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/approve-in-bank-app.md): Enter your mobile number, then approve the payment in your own bank app.
+
+## Tested by agents, not by people
+
+- Feel: Fast and reassuring: the wallet repeats who, how much and what today costs before the yes.
+- Reached 8 of 8 goals, 1.5 presses on average, ease 6.5 of 7
+- Easy: Two presses, no typing; The way out of a refused card is right above the form; Cancelling the wallet loses nothing
+- Hard: Two ways to finish on one screen: the plain Add card button looks less important; Without a wallet it is only a card form
+- Verdict: ship

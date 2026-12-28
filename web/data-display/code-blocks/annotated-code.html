@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotated code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option: code, its colours, the copy button ---- */
+body { background: var(--surface); }
+.page { max-width: 1120px; margin: 0 auto; padding: var(--sp-6); }
+.cap { margin: 0 0 var(--sp-2); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+.ui-code__head { gap: 2px; padding-right: 6px; } .ui-code__head > .ui-btn { margin-left: 0; }
+.ui-code__title { flex: 1; min-width: 0; margin-right: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-code pre:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+.ui-code code { font: inherit; padding: 0; background: none; }
+.t-k { color: var(--accent); } .t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); }
+.copy { min-width: 84px; justify-content: flex-end; } .copy.is-done { color: var(--good); }
+.blocked { display: flex; gap: 8px; margin: 0; padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; background: var(--surface); } .blocked .ui-icon { flex: none; margin-top: 2px; }
+@media (max-width: 640px) { .page { padding: var(--sp-4); } .ui-code__head { min-height: 52px; } .ui-code__head > .ui-btn, .copy { min-height: 44px; } }
+
+/* ---- this option ---- */
+.ui-code { background: var(--surface); } .ui-code__head { background: var(--bg); } .ui-code__head .ui-segment { margin-right: 4px; }
+.parts { margin: 0; padding: 0; list-style: none; } .part { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+.part pre { padding: 10px 14px; background: var(--bg); } .part + .part { border-top: 1px solid var(--line); }
+.ln { display: block; } .ln::before { content: attr(data-n); display: inline-block; width: 2ch; margin-right: 2ch; text-align: right; color: var(--text-muted); }
+.note { display: flex; gap: 12px; padding: 10px 16px; border-left: 1px solid var(--line); } .note p { margin: 0; line-height: 20px; text-wrap: pretty; } .note b { font-weight: var(--fw-strong); }
+.num { flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin-top: -1px; border-radius: 50%; background: var(--surface-2); color: var(--text); font-size: var(--fs-12); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.part:hover > *, .part:target > *, .part.is-now > * { background: var(--wash-accent); } .part:is(:hover, .is-now) .num { background: var(--primary); color: var(--on-primary); }
+.intro { margin: 0 0 var(--sp-4); font-size: var(--fs-16); line-height: 26px; max-width: 68ch; text-wrap: pretty; }
+.is-plain .note { display: none; } .is-plain .part { grid-template-columns: minmax(0, 1fr); } .is-plain .part + .part { border-top: 0; } .is-plain .part pre { padding-block: 0; } .is-plain .parts { padding-block: 12px; background: var(--bg); } .is-plain .part:hover > * { background: var(--bg); }
+@media (max-width: 760px) {
+  .part { grid-template-columns: minmax(0, 1fr); } .note { grid-row: 1; padding: 14px 14px 12px; border-left: 0; } .part pre { border-top: 1px dashed var(--line); white-space: pre-wrap; overflow-wrap: anywhere; } .ln { padding-left: 4ch; text-indent: -4ch; } .is-plain .part pre { border-top: 0; }
+  .ui-code__head { flex-wrap: wrap; padding-block: 6px; } .ui-code__title { flex-basis: 100%; min-height: 28px; line-height: 28px; } .ui-code__head .ui-segment { margin-right: auto; margin-left: -8px; } .intro a { display: inline-block; padding-block: 4px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 class="ui-sr">Annotated code</h1>
+  <p class="intro">This file turns a paid order into an invoice and sends it. If you only change one thing, change the days to pay in <a class="ui-link" href="#note-4">note 4</a>.</p>
+  <div class="ui-code" id="box">
+    <div class="ui-code__head"><span class="ui-code__title">send-invoice.js</span>
+      <span class="ui-segment" role="group" aria-label="View" id="view"><button aria-pressed="true" data-value="notes">With notes</button><button aria-pressed="false" data-value="plain">Code only</button></span>
+      <button class="ui-btn ui-btn--ghost ui-btn--sm copy" id="copy" aria-label="Copy the code without the notes"><i data-ui-icon="copy sm"></i>Copy</button>
+      <button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-menu="ways" data-ui-align="end" aria-label="Other ways to copy"><i data-ui-icon="chevron-down sm"></i></button></div>
+    <ol class="parts" id="parts"></ol>
+  </div>
+</main>
+<div class="ui-menu" id="ways" popover><button class="ui-menu__item" id="only"><i data-ui-icon="copy"></i><span>Copy code</span></button><button class="ui-menu__item" id="with"><i data-ui-icon="chat"></i><span>Copy code with notes as comments</span></button></div>
+<script>
+/* ---- the same in every option ---- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const WORDS = {
+  js: 'import from const let await async new return if else for of while function throw try catch null true false export typeof', py: 'import from def return if else for in not raise try except None True False with as',
+  php: 'use new return if else foreach throw try catch null true false function echo require', rb: 'require def end return if unless do each nil true false raise puts', go: 'package import func return if nil true false var const range for', sh: 'export curl npm pip composer gem go', json: 'true false null' };
+/** Colours for one piece of code: keywords, strings and comments. Nothing else. */
+function paint(code, lang = 'js') {
+  const note = { js: '//[^\\n]*', php: '//[^\\n]*', go: '//[^\\n]*', json: '(?!)' }[lang] ?? '(?<=^|\\s)#[^\\n]*';
+  const re = new RegExp(`(${note})|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`[^\`\\n]*\`)|(?<![\\w$.@/-])(${WORDS[lang].split(' ').join('|')})(?![\\w/:-])`, 'gm');
+  let out = '', at = 0;
+  for (const m of code.matchAll(re)) { if (lang === 'json' && m[2] && code[m.index + m[0].length] === ':') continue; out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 'c' : m[2] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; }
+  return out + ui.escape(code.slice(at));
+}
+/** Puts text on the clipboard. Says honestly whether it worked. */
+async function toClipboard(text) {
+  if (ui.state === 'blocked') return false;
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* try the old way */ }
+  const back = document.activeElement, t = Object.assign(document.createElement('textarea'), { value: text }); t.style.cssText = 'position:fixed;top:0;left:-99px'; document.body.append(t); t.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { /* not allowed either */ } t.remove(); back?.focus({ preventScroll: true }); return ok;
+}
+/** The copy button: "Copied" for two seconds, or the code selected and the key to press. */
+async function copyWith(button, text, code, said = 'Copied') {
+  const box = code?.closest('.ui-code'); $('.blocked', box ?? undefined)?.remove();
+  if (await toClipboard(text)) { showCopied(button); ui.say(said); return true; }
+  if (code) { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  $('.ui-code__head', box).insertAdjacentHTML('afterend', `<p class="blocked" role="status">${ui.icon('info', 'sm')}<span>Your browser did not allow copying. The code is selected: press ${ui.keyText('mod+c')}.</span></p>`);
+  return false;
+}
+const rest = (button) => { clearTimeout(button.timer); if (button.was) button.innerHTML = button.was; button.classList.remove('is-done'); };
+function showCopied(button, stay) {
+  clearTimeout(button.timer); button.was ??= button.innerHTML; button.classList.add('is-done'); button.innerHTML = `${ui.icon('check', 'sm')}Copied`;
+  if (!stay) button.timer = setTimeout(() => rest(button), 2000);
+}
+/** Only what scrolls is a stop for the Tab key. */
+const watchScroll = new ResizeObserver((list) => list.forEach(({ target: p }) => { const wide = p.scrollWidth > p.clientWidth + 1 || p.scrollHeight > p.clientHeight + 1; p.toggleAttribute('tabindex', wide); if (wide) { p.tabIndex = 0; p.setAttribute('role', 'region'); } else p.removeAttribute('role'); p.dispatchEvent(new CustomEvent('fits', { detail: !wide })); }));
+
+/* ---- this option ---- */
+const PARTS = [
+  { code: `import { Harrow } from "@harrow/api";\n\nconst harrow = new Harrow(process.env.HARROW_KEY);`, title: 'Connect.', note: 'The key comes from the environment. Never write it in this file, because the file ends up in your repository.' },
+  { code: `export async function sendInvoice(order) {\n  const customer = await harrow.customers.findOrCreate({\n    email: order.email,\n    name: order.name,\n  });`, title: 'Find the customer.', note: 'Customers are matched by email. A new address makes a new customer, so the same person can appear twice.' },
+  { code: `  const lines = order.items.map((item) => ({\n    text: item.name,\n    amount: item.price * item.quantity,\n  }));`, title: 'One line per product.', note: 'Amounts are before tax. Harrow adds the tax of the customer\'s country.' },
+  { code: `  const invoice = await harrow.invoices.create({\n    customer: customer.id,\n    reference: order.number,\n    dueInDays: 14,\n    lines,\n  });`, title: 'Create it as a draft.', note: 'Nobody has received anything yet. Change 14 to give more or fewer days to pay. The reference stops a second invoice for the same order.' },
+  { code: `  await harrow.invoices.send(invoice.id);\n  return invoice.number;\n}`, title: 'Send it.', note: 'This emails the customer. It cannot be undone, only credited.' },
+];
+const code = PARTS.map((p) => p.code).join('\n\n'); let n = 0;
+$('#parts').innerHTML = PARTS.map((p, i) => {
+  const lines = p.code + (i < PARTS.length - 1 ? '\n' : ''), from = n + 1, body = paint(lines, 'js').split('\n').map((l) => `<span class="ln" data-n="${++n}">${l || '&#8203;'}</span>`).join(''), to = from + p.code.split('\n').length - 1;
+  return `<li class="part" id="note-${i + 1}" tabindex="-1"><pre aria-label="Lines ${from} to ${to}"><code>${body}</code></pre><div class="note"><span class="num">${i + 1}</span><p><span class="ui-sr">Lines ${from} to ${to}: </span><b>${p.title}</b> ${ui.escape(p.note)}</p></div></li>`;
+}).join('');
+
+function view(v) { $('#box').classList.toggle('is-plain', v === 'plain'); $$('#view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); if (v === 'plain') mark(null); }
+$('#view').addEventListener('ui:change', (e) => view(e.detail.value));
+function mark(id) { $$('.part').forEach((p) => p.classList.toggle('is-now', p.id === id)); }
+/* A link in the text leads to its note, also when the notes are hidden. */
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#note-"]'); if (!a) return; e.preventDefault(); view('notes'); const id = a.hash.slice(1), p = document.getElementById(id); mark(id); p.style.outline = 'none'; p.focus({ preventScroll: true }); const r = p.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) p.scrollIntoView({ block: 'center' }); });
+
+const wrapNote = (text, pad) => { const out = []; let line = ''; for (const w of text.split(' ')) { if (`${line} ${w}`.length > 76 - pad.length) { out.push(line); line = w; } else line = line ? `${line} ${w}` : w; } return [...out, line].map((l) => `${pad}// ${l}`).join('\n'); };
+const commented = PARTS.map((p) => `${wrapNote(`${p.title} ${p.note}`, p.code.match(/^ */)[0])}\n${p.code}`).join('\n\n');
+const doCopy = (text, said) => copyWith($('#copy'), text, $('#parts'), said);
+$('#copy').addEventListener('click', () => doCopy(code, 'Copied without the notes')); $('#only').addEventListener('click', () => doCopy(code, 'Copied without the notes')); $('#with').addEventListener('click', () => doCopy(commented, 'Copied with the notes as comments'));
+/* Selecting by hand across several parts takes the code only. */
+document.addEventListener('copy', (e) => { const s = getSelection(); if (s.isCollapsed || !$('#parts').contains(s.anchorNode)) return; const l = $$('.ln').filter((x) => s.containsNode(x, true)); if (l.length < 2) return; e.preventDefault(); e.clipboardData.setData('text/plain', l.map((x) => x.textContent.replace('\u200b', '')).join('\n')); });
+
+$$('pre').forEach((p) => watchScroll.observe(p));
+if (ui.state === 'code-only') view('plain'); if (ui.state === 'note-marked') { mark('note-4'); const r = $('#note-4').getBoundingClientRect(); if (r.bottom > innerHeight) $('#note-4').scrollIntoView({ block: 'center' }); } if (ui.state === 'copied') showCopied($('#copy'), true);
+</script>
+</body>
+</html>

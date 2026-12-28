@@ -4,7 +4,7 @@
 When the row gets narrow, the least used tools move into a More menu.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toolbars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Ten to thirty tools in a place whose width changes: split panes, side panels, zoom, long translations.
 - Avoid when: There are fewer than about eight tools. Choose tools that always fit.
@@ -39,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A tool that is on keeps its tick in the menu, and More turns to the accent colour, so nothing is on in secret.
 - A drop-down such as Text style becomes its rows in the menu, not a menu inside the menu.
 - If the menu is open while the width changes, it closes.
+- A press on the empty part of the row does nothing: the words stay selected.
 
 ## States
 
@@ -90,3 +91,12 @@ The row holds four or five tools of 40 px and More. The menu comes up from the b
 - [Ribbon (tabbed toolbar)](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/ribbon.md): Tabs such as Home and Insert, each showing large named tools in labelled groups.
 - Alternative to [Contextual toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/changes-with-selection.md): The row shows only the tools for the thing you selected: text, table or picture.
 - Alternative to [Menu bar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/everything-by-name.md): A row of words such as File, Edit and View, each opening a menu of commands.
+
+## Tested by agents, not by people
+
+- Feel: A plain row that keeps its shape at any width. The daily tools stay out, the rest is a named list.
+- Reached 8 of 10 goals, 1.4 presses on average, ease 5.2 of 7
+- Easy: The common tools are still one press at 390 px; Names in the More menu are easier to read than icons; The order in the menu is the order of the row
+- Hard: On a phone 17 tools sit in More, and the last ones are below the edge of the sheet; It has no tools for a row of a table
+- Still open: On a phone, nothing says that the More sheet goes on below its edge, apart from a row that is cut
+- Verdict: ship

@@ -52,7 +52,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The tabs scroll sideways and the open one is moved into view. Products are in two columns. The table becomes rows: order and total on top, items, date and status below. The filter and sort order share a row.
+The tabs scroll sideways and the open one is moved into view. Products are in two columns. The table becomes rows: order and total on top, items, date and status below. The rows line up with the edge of the page. The filter and sort order share a row; without a filter the heading and the sort order do.
 
 ## Accessibility
 
@@ -77,8 +77,8 @@ The tabs scroll sideways and the open one is moved into view. Products are in tw
 
 ## Tested by agents, not by people
 
-- Feel: Quick when you know what kind of thing you want, and each kind looks the way it should.
-- Reached 10 of 10 goals, 2.8 presses on average, ease 6 of 7
-- Easy: One press picks a kind; Orders in a table are easy to compare; The line with strong matches points to other tabs
-- Hard: You have to know that the warranty is a document; On a phone the last two tabs are cut off at first
+- Feel: Quick when you know the kind, and each kind looks the way it should.
+- Reached 8 of 10 goals, 2.6 presses on average, ease 5.4 of 7
+- Easy: Status, date and total of orders stand in columns; One press to a kind, also on a phone; An empty tab says which tabs do have results
+- Hard: You have to know that a warranty is a document; On a phone the last tabs are cut off until you swipe
 - Verdict: ship

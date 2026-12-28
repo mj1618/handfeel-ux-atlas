@@ -92,3 +92,4 @@ Box first, then the line with three points going down the page, then the cards b
 - [Approve with conditions](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approve-with-conditions.md): Say “Yes, if”: tick what must be true, and the order goes out by itself once it is.
 - [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/wait-then-gone.md) in Confirmations and undo: It is erased on a set date, and anyone can stop it until then.
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
+- Alternative to [Pay preview before payday](https://mj1618.github.io/handfeel-ui-library/index/types/pay-runs/pay-preview-before-payday.md) in Pay runs and payslips: Staff see their draft pay two days early and say what is missing while it can be fixed.

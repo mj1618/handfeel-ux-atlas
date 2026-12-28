@@ -3,16 +3,16 @@
 
 Reach the tools for what is on screen, with the most used closest.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: toolbar, command bar, action bar, menu bar, menubar, ribbon, floating toolbar, bubble menu, formatting bar, contextual toolbar, tool palette, toolbox, overflow menu, responsive toolbar, selection toolbar, tabbed toolbar, icon bar, app menu.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If there are about four to nine tools and they always fit: **Basic toolbar** (`basic-toolbar`). Everything is in sight and one press away. Nothing else on this page is simpler.
-- If there are ten or more tools, or the width changes with panels, zoom or screen: **Overflow toolbar** (`folds-into-more`). The row never breaks. The rarely used tools move into More and come back in the same order.
-- If people work on different kinds of things: text, tables, pictures: **Contextual toolbar** (`changes-with-selection`). Each thing gets its own few tools, in a place that never moves.
-- If most of the time is reading or writing, and formatting is occasional: **Floating selection toolbar** (`appears-at-the-selection`). The page stays clean and the tools come to the words. Keep the shortcuts for the keyboard.
+- If there are ten or more tools, or the width changes with panels, zoom or screen: **Overflow toolbar** (`folds-into-more`). The row never breaks. The rarely used tools move into More, two presses away, and come back in the same order.
+- If people work on different kinds of things: text, tables, pictures: **Contextual toolbar** (`changes-with-selection`). Each thing gets its own few tools, in a place that never moves. Adding a table row took one press here.
+- If most of the time is reading or writing, and formatting is occasional: **Floating selection toolbar** (`appears-at-the-selection`). The page stays clean and the tools come to the words. Undo, print and other tools for the whole page need another place.
 - If the tool has more than about thirty commands, used by people who know desktop software: **Menu bar** (`everything-by-name`). Every command has a name, a place and its shortcut. Put a small toolbar beside it for the daily ones.
 - If there are thirty or more commands and people look for them by picture and group: **Ribbon (tabbed toolbar)** (`ribbon`). It shows large, named tools by task, but takes about 140 px of height.
 - If people place marks or shapes on a page, plan or picture: **Tool palette** (`tool-palette`). They choose what the pointer does first, then point at the place.
@@ -23,8 +23,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Basic toolbar | 4 to 9 | 1 | Yes, all in sight | One row | One row, or two |
 | Overflow toolbar | 10 to 30 | 1, or 2 in More | Common ones yes, rest listed | One row | Four or five, then More |
-| Contextual toolbar | 5 to 12 for each thing | 2, select first | After selecting something | One row | Bar above the keyboard |
-| Floating selection toolbar | 5 to 8 | 2, select first | No, until words are selected | None at rest | Bar above the keyboard |
+| Contextual toolbar | 5 to 12 for each thing | 1, if the thing is selected | After selecting something | One row | Bar above the keyboard |
+| Floating selection toolbar | 5 to 8 | 1, right at the words | No, until words are selected | None at rest | Bar above the keyboard |
 | Menu bar | 30 to 200 | 2 or 3 | Yes, by name or search | One slim row | Menu button and sheet |
 | Tool palette | 5 to 12 | 2, tool then page | Yes, but icons only | Narrow column at the side | Row at the bottom |
 | Ribbon (tabbed toolbar) | 30 to 100 | 1, or 2 on another tab | Yes, large with words | About 140 px high | Strip that scrolls sideways |
@@ -33,37 +33,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Basic toolbar (`basic-toolbar`)
 
-One row of grouped tools above the content. All of them are always in sight. Best for: Four to nine tools for a text field, a record or a list. Avoid when: The tools do not fit the narrowest place where the row is shown. Then let the last ones fold into More.
+One row of grouped tools above the content. All of them are always in sight. Best for: Four to nine tools for a text field, a record or a list. Avoid when: The tools do not fit the narrowest place where the row is shown. Then let the last ones fold into More. In the test: Everything is in sight, so there is nothing to work out. Each tool is one press, on a phone too.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/basic-toolbar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/basic-toolbar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/basic-toolbar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/basic-toolbar.html)
 
 ### 2. Overflow toolbar (`folds-into-more`)
 
-When the row gets narrow, the least used tools move into a More menu. Best for: Ten to thirty tools in a place whose width changes: split panes, side panels, zoom, long translations. Avoid when: There are fewer than about eight tools. Choose tools that always fit.
+When the row gets narrow, the least used tools move into a More menu. Best for: Ten to thirty tools in a place whose width changes: split panes, side panels, zoom, long translations. Avoid when: There are fewer than about eight tools. Choose tools that always fit. In the test: A plain row that keeps its shape at any width. The daily tools stay out, the rest is a named list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/folds-into-more.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/folds-into-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/folds-into-more-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/folds-into-more.html)
 
 ### 3. Contextual toolbar (`changes-with-selection`)
 
-The row shows only the tools for the thing you selected: text, table or picture. Best for: Editors for pages, documents, emails, forms and designs, where each kind of thing has its own few tools. Avoid when: All things share the same tools, or people need to see what is possible before they select something.
+The row shows only the tools for the thing you selected: text, table or picture. Best for: Editors for pages, documents, emails, forms and designs, where each kind of thing has its own few tools. Avoid when: All things share the same tools, or people need to see what is possible before they select something. In the test: The right few tools are there, with words. It gets confusing only when you want a tool for the whole page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/changes-with-selection.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/changes-with-selection.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/changes-with-selection-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/changes-with-selection.html)
 
 ### 4. Floating selection toolbar (`appears-at-the-selection`)
 
-Select words or a picture and a small bar of tools appears right above. Best for: Reading and writing pages where formatting, links and comments come now and then. Avoid when: People format all the time, or the tools can do things without a selection. Show a fixed row then.
+Select words or a picture and a small bar of tools appears right above. Best for: Reading and writing pages where formatting, links and comments come now and then. Avoid when: People format all the time, or the tools can do things without a selection. Show a fixed row then. In the test: The shortest way from words to tool, and a clean page. It does little that is not about the selected words.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/appears-at-the-selection.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/appears-at-the-selection.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/appears-at-the-selection-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/appears-at-the-selection.html)
 
 ### 5. Menu bar (`everything-by-name`)
 
-A row of words such as File, Edit and View, each opening a menu of commands. Best for: Large tools with thirty or more commands: editors, spreadsheets, report builders, accounting on a desktop. Avoid when: The product has a handful of commands, or the words would be pages. Use buttons or a navbar.
+A row of words such as File, Edit and View, each opening a menu of commands. Best for: Large tools with thirty or more commands: editors, spreadsheets, report builders, accounting on a desktop. Avoid when: The product has a handful of commands, or the words would be pages. Use buttons or a navbar. In the test: Never the fastest, but all five jobs are where their names say. Good for the commands people use once a month.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/everything-by-name.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/everything-by-name.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/everything-by-name-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/everything-by-name.html)
 
 ### 6. Tool palette (`tool-palette`)
 
-Pick a tool from a strip at the side, then press or drag on the page to use it. Best for: Marking up PDFs, plans and photos, whiteboards, floor plans, page and image design. Avoid when: The tools change something that is already selected. A toolbar needs one step less.
+Pick a tool from a strip at the side, then press or drag on the page to use it. Best for: Marking up PDFs, plans and photos, whiteboards, floor plans, page and image design. Avoid when: The tools change something that is already selected. A toolbar needs one step less. In the test: Feels like a pen in the hand: choose it, use it, and it goes back. It is for marking up, not for changing text.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/tool-palette.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/tool-palette.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/tool-palette-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/tool-palette.html)
 
 ### 7. Ribbon (tabbed toolbar) (`ribbon`)
 
-Tabs such as Home and Insert, each showing large named tools in labelled groups. Best for: Document, report and planning tools with thirty to a hundred commands, used on large screens. Avoid when: The page needs its height, most work is on phones, or there are fewer than about twenty tools.
+Tabs such as Home and Insert, each showing large named tools in labelled groups. Best for: Document, report and planning tools with thirty to a hundred commands, used on large screens. Avoid when: The page needs its height, most work is on phones, or there are fewer than about twenty tools. In the test: On a computer almost everything is in sight and named. On a phone it is a long strip you have to swipe.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/ribbon.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/ribbon.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/ribbon-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/ribbon.html)
 
 ## Pitfalls
@@ -82,6 +82,35 @@ Tabs such as Home and Insert, each showing large named tools in labelled groups.
 - Undo is missing, so people do not dare to try a tool.
 - A menu bar used for the pages of a website. That is a navbar, with links.
 - On a phone the bar at the bottom ends up behind the keyboard.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Most products: a text field, a record or a list with up to nine tools: **Basic toolbar**. Every tool it has took one press at 1280 and 390 px, with no wrong turn. Two presses for a link.
+- Best for More tools than fit, or a width that changes: **Overflow toolbar**. The common tools were still one press at 390 px. A folded one took two, plus one swipe on a phone.
+- Best for Pages with tables, pictures and text: **Contextual toolbar**. The only one that added a table row in one press. Print took two, or three on a phone, because the row was showing table tools.
+- Best for Writing and commenting, with formatting now and then: **Floating selection toolbar**. One press at the words themselves. It did not offer print or table rows, so keep those somewhere else.
+- Best for Thirty commands or more, with little room: **Menu bar**. All five goals reached at both widths in one slim row, at two or three presses, and three or four on a phone.
+- Best for Thirty commands or more on large screens: **Ribbon (tabbed toolbar)**. All five goals reached, and three of them in one press at 1280 px. On a phone Print was two swipes away.
+- Best for Marking up a page, plan or picture: **Tool palette**. A highlight took the tool and one drag, and undo one press. The other three goals are not what it is for.
+
+Goals:
+1. Make the time the room has to be cleared by stand out from the words around it
+2. That was a mistake: put it back as it was
+3. Let the reader go from the day of the visit to a web page
+4. Get the whole thing onto paper
+5. Hard: make space for one more thing to buy, right under the chairs
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Basic toolbar | 4/5 | 1 | 4/5 | 5.6 | 4/5 | 1 | 4/5 | 5.6 | 0 |
+| Overflow toolbar | 4/5 | 1.4 | 4/5 | 5.4 | 4/5 | 1.4 | 4/5 | 5 | 2 |
+| Contextual toolbar | 5/5 | 1.4 | 4/5 | 6.2 | 5/5 | 1.6 | 4/5 | 6.2 | 0 |
+| Floating selection toolbar | 3/5 | 0.8 | 3/5 | 4 | 3/5 | 0.8 | 3/5 | 4.6 | 0 |
+| Menu bar | 5/5 | 2.4 | 5/5 | 6.2 | 5/5 | 3.6 | 5/5 | 5.2 | 0 |
+| Tool palette | 2/5 | 0.6 | 2/5 | 3.2 | 2/5 | 0.6 | 2/5 | 3.2 | 0 |
+| Ribbon (tabbed toolbar) | 5/5 | 1.6 | 5/5 | 6.8 | 5/5 | 2.2 | 5/5 | 5.2 | 0 |
 
 ## Often used with it
 

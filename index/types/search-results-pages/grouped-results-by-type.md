@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: One search over a whole business, a library or a site, by people who do not know where the answer is
 - Avoid when: There are only one or two kinds, or people often need the tenth result
 - Gains: Every kind is seen without a choice first; Each group can look right for its kind; Whole empty kinds take no room
-- Costs: The page is long: two screens at a desk for five kinds, more on a phone; Nobody can say which result is the best of all; See all gives a list without filters: three orders to pack have to be spotted among 113
+- Costs: The page is long: two screens at a desk for five kinds, more on a phone; Nobody can say which result is the best of all; After See all there is one filter at most: status for orders, nothing for messages
 - Seen in: Franklin University library, Shopify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/grouped-results-by-type.html (add `?state=one-group`, `?state=one-kind-open`, `?state=no-match`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/grouped-results-by-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/grouped-results-by-type-phone.jpg)
@@ -24,8 +24,8 @@ Rebuild it with the product's own components.
 ## Flow
 
 1. Read down the names at the left to the kind you want, then across.
-2. Press See all: the same page with only this kind, as a list with sort order and pages, and "All kinds" to go back.
-3. Press a result: it opens. Back returns to the same place.
+2. Press See all: the same page with only this kind, as a list with sort order and pages, for orders also a status menu, and "All kinds" to go back.
+3. Press a result: it opens with "4 of 33"; previous and next stay within its kind. Back returns to the same place.
 
 ## Behaviour
 
@@ -38,7 +38,7 @@ Rebuild it with the product's own components.
 
 - Default: five groups
 - Only one kind has results: a plain list, "Nothing else was found, so there are no groups."
-- One kind opened: 113 orders, sort order, pages
+- One kind opened: 113 orders, status menu, sort order, pages
 - Nothing found: words that failed, and searches that work
 - Failed: Try again
 
@@ -76,8 +76,8 @@ The name, count and See all go above each group. Product pictures become a strip
 
 ## Tested by agents, not by people
 
-- Feel: Everything has its corner. Good for a first look, thin when you need all of one kind.
-- Reached 10 of 10 goals, 2 presses on average, ease 5.2 of 7
-- Easy: The top few of each kind without any choice; Fewest presses for the two goals that a top result answers
-- Hard: No filter after See all, so "all of them and nothing else" stays a guess; Long on a phone: orders come after about two screens
+- Feel: Good for a first look: something of everything on one page. Slower when you need all of one kind.
+- Reached 8 of 10 goals, 2 presses on average, ease 4.8 of 7
+- Easy: Two goals were answered from the first page; Next stays within the kind you opened; Orders can be narrowed by status after See all
+- Hard: No filter for the other kinds, not even by date; Long on a phone: orders come after about two screens
 - Verdict: ship

@@ -45,6 +45,7 @@ Rebuild it with the product's own components.
 - The difference is worked out by the server from the whole new order: items, delivery, discount and tax. If the last parcel item goes, its delivery price goes too
 - Money: the card is charged only for what goes above the sum it already paid. What is owed back is one refund, sent when packing starts, so a change and its Undo cancel out
 - Undo stays in the row until the deadline. When it would cost something by then, it says so: "Undo and pay $24.00"
+- After Undo the row gets shorter and Change moves up. Ignore presses on it for half a second, so a double tap does not open the form
 - Options that are sold out and days that are full are shown but cannot be chosen. Choosing 4 places on a day with 3 says "Only 3 places on Sat 9 January" and saves nothing
 - A new postcode can move the arrival day. The form says "Arrives Fri 8 to Tue 12 January instead of Wed 6 to Fri 8 January" before it is saved
 - Pick up instead of delivery takes the address row away and gives the delivery price back
@@ -52,12 +53,14 @@ Rebuild it with the product's own components.
 - The last thing in the order cannot be taken out. The row points to Cancel order
 - Quantities go from 0 to 6. Saving without a change only closes the row
 - Each saved change sends a corrected receipt with the same order number. After a new address, also write to the old email address
+- The question before cancelling follows the order: a change saved while it is open changes the sum in it
 - Cancelling waits half an hour before stock and money go back. Until then one button brings the order back without a new charge
 - Opened from the mail on another device, the page asks for the postcode before it shows the address and prices or allows a change. Five tries, then an hour of pause
 - The page has its own lasting address. A reload shows the order with its changes and never places it again
 - What opens (a row, the extras, the question before cancelling) scrolls into view as a whole, not only its heading
 - Help in the header goes to the contact line at the end of the page. The phone number and the email there are links
 - The address form opens with the focus on the street, the part that is usually wrong
+- With a refund waiting, an extra shows its price, what the refund covers, and only the rest on the button: "$24.00", "Your refund covers $6.00 of it", "Add for $18.00"
 
 ## States
 
@@ -116,8 +119,8 @@ Change stands under the text of its row, 44 px high, and the amount stays at the
 ## Tested by agents, not by people
 
 - Feel: I am not afraid of having clicked wrong. The first lines say until when I can still fix it.
-- Reached 12 of 14 goals, 0.7 presses on average, ease 5.1 of 7
-- Easy: The wrong house number: the first Change button, one field, saved, with Undo in the row; Price of a change is on the button before it is pressed; Cancelling by mistake can be taken back for half an hour
+- Reached 16 of 18 goals, 1.1 presses on average, ease 5.5 of 7
+- Easy: The wrong house number: the first Change button, one field, saved, with Undo in the row; The bigger mugs in three presses, with the price on the button before it is pressed; Cancelling everything in two presses, and it can be taken back for half an hour
 - Hard: Reading the whole order between six Change buttons; Receipt on a phone: 1,240 px down; No parcel news after packing
 - Still open: Promises a time to change: the warehouse really has to hold the order
 - Verdict: ship

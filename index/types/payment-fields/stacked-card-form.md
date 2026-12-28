@@ -4,7 +4,7 @@
 Number, expiry, security code and name, each in its own labelled field.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Almost every product that takes cards: checkouts, subscriptions, adding a card in settings.
 - Avoid when: Most people have a saved card or a wallet, or the panel is too low for three rows.
@@ -20,7 +20,8 @@ Rebuild it with the product's own components. Not tested yet.
 2. Expiry date, half width, with MM / YY as the example
 3. Security code, half width, with a small picture that marks where the code is, and "3 digits on the back" below
 4. Name on card, full width
-5. Button that says what it does: Add card, or Pay $128.00
+5. Amount and when it is charged, in one line above the button
+6. Button that says what it does: Add card, or Pay $128.00
 
 ## Flow
 
@@ -37,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Never cut extra digits off without a word. Say how many are too many
 - Kind of card is shown at the right of the number after 8 digits (15-digit cards after 2). In a real product use the official card marks
 - Expiry: 8, 8/, 08/2028 and 0828 all work. A single digit from 2 to 9 gets a zero in front
-- Each field is checked when the person leaves it, and an error goes away as soon as the value is right
+- Each field is checked when the person leaves it, but not in the middle of a press: the error waits until the press is over, so the button does not move away. It goes as soon as the value is right
 - The number is tested for typing errors with its check digit before anything is sent
 - The cursor never jumps to the next field by itself
 - On the button: all fields are checked and the first wrong one gets the focus
@@ -93,3 +94,12 @@ Same order, with expiry and code still side by side. Number keypad for the three
 - [Payment method list](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/payment-method-list.md): Choose card, wallet, bank or invoice; only the chosen one opens.
 - [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
 - Alternative to [Saved cards with new card option](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/saved-card-picker.md): Pick a card you used before, renew its date, or add a new one.
+
+## Tested by agents, not by people
+
+- Feel: Slow but calm. Nothing moves by itself, and every mistake is named beside its field.
+- Reached 8 of 8 goals, 3.5 presses on average, ease 5.5 of 7
+- Easy: The swapped digits were pointed out before anything was sent; After the refusal everything typed was still there; Spaces, hyphens, 8/2028 and a very long name were all accepted
+- Hard: Nine presses to add a card, the most of all; The only way on after a refusal is another card
+- Still open: The refusal message stays above the form while another number is being typed
+- Verdict: ship

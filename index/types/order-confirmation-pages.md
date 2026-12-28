@@ -26,7 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Confirmation that becomes order tracking | Five stages and the latest news | Fair: receipt button below the news | Fair: change address, get texts | Best while the parcel travels | A feed from the courier | Stages become an upright list |
 | Confirmation with ticket or download | Codes to show at the door | Entry first, receipt at the end | Good: where, when, what to bring | Best on the day, little before | Day, place and ticket holders | Best: big code first |
 | Payment pending page | What still has to be paid | None until the money arrives | Good: one thing, one deadline | Good: always the present state | A check that notices the money | Copy buttons for the bank app |
-| Confirmation with order editing | The order, each part with Change | Good: receipt button under the total | Little: until when you can change | Changes and refund, no parcel news | The deadline, stock and prices | Long: one row per thing |
+| Confirmation with order editing | The order, each part with Change | Fair: receipt button under the total | Little: until when you can change | Changes and refund, no parcel news | The deadline, stock and prices | Long: one row per thing |
 | Thank-you page with add-on offer | One extra to add or decline | Fair: receipt button after the offer | One question, no other steps | Keeps your answer, little news | Stock, deadline and saved card | Facts and offer come first |
 
 ## Options
@@ -92,10 +92,10 @@ agent-driven browser session, same goals on every option, 2026-12-28. Tests were
 - Best for Proof for work, tax or a partner: **Receipt confirmation page**. The only page where the receipt is the first button: one press, ease 7 at both widths. On a phone it stood 990 to 1,940 px down on the other paid pages.
 - Best for Several days, or something asked of the customer: **What happens next page**. The only heading that says whether anything is expected: ease 7 on that goal, 3 to 6 on the others.
 - Best for A parcel that people look up again: **Confirmation that becomes order tracking**. On a later visit the heading had the newest day, also when late or left next door: ease 7. The receipt and payment pages had no news at all.
-- Best for A mistake in the order: wrong house number, size or quantity: **Confirmation with order editing**. House number changed in two presses, ease 7 at both widths, with Undo in the row. Tracking can do it too, but further down on a phone. The other five only give a phone number and an email.
+- Best for A mistake in the order: wrong size, quantity or house number, or a change of mind: **Confirmation with order editing**. Bigger mugs in three presses, the whole order cancelled in two, a new house number in two: ease 6 to 7 at both widths. The receipt and tracking pages could not do the first two at all. Tracking changes the address too, further down on a phone.
 - Best for Showing something at the door: **Confirmation with ticket or download**. The only page that gets two people in: the first code is on the first screen of a phone on the day. All others had nothing to show.
 - Best for Bank transfer or a slow card check: **Payment pending page**. The only one that says "not paid yet", with the sum, the deadline and "do not pay again". Follow it with one of the other pages.
-- Best for One extra that fits, or an account for a guest: **Thank-you page with add-on offer**. Paid, arrival and class stayed as quick to read as anywhere, and a double press on Add charged once. It was best at none of the seven goals, and the receipt is a scroll away.
+- Best for One extra that fits, or an account for a guest: **Thank-you page with add-on offer**. Paid, arrival and class stayed as quick to read as anywhere, and a double press on Add charged once. It was best at none of the seven goals tried on it, and the receipt is a scroll away.
 
 Goals:
 1. Did it go through, or must I try once more?
@@ -105,15 +105,17 @@ Goals:
 5. Hard: they have the wrong house number. Put it right before the parcel leaves.
 6. I look again some days later. Where are my things now?
 7. I stand at the entrance with a friend. Get us both in.
+8. I picked the smaller cups by mistake. Swap them for the bigger ones, and tell me what that costs.
+9. Hard: I regret all of it. Stop everything and give me my money back.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Receipt confirmation page | 4/7 | 0.6 | 4/7 | 4.3 | 4/7 | 0.7 | 4/7 | 4.1 | 0 |
+| Receipt confirmation page | 4/9 | 0.7 | 4/9 | 3.8 | 4/9 | 1 | 4/9 | 3.7 | 0 |
 | What happens next page | 5/7 | 0.6 | 5/7 | 5.1 | 5/7 | 0.7 | 5/7 | 4.7 | 0 |
-| Confirmation that becomes order tracking | 6/7 | 0.7 | 6/7 | 6 | 6/7 | 0.7 | 6/7 | 5.4 | 0 |
+| Confirmation that becomes order tracking | 6/9 | 0.8 | 6/9 | 5.1 | 6/9 | 1 | 6/9 | 4.7 | 0 |
 | Confirmation with ticket or download | 6/7 | 0.6 | 6/7 | 5.3 | 6/7 | 0.7 | 6/7 | 4.4 | 0 |
 | Payment pending page | 4/7 | 0.7 | 4/7 | 4.1 | 4/7 | 0.9 | 4/7 | 4 | 0 |
-| Confirmation with order editing | 6/7 | 0.7 | 6/7 | 5.3 | 6/7 | 0.7 | 6/7 | 5 | 0 |
+| Confirmation with order editing | 8/9 | 1.1 | 8/9 | 5.7 | 8/9 | 1.1 | 8/9 | 5.3 | 0 |
 | Thank-you page with add-on offer | 5/7 | 0.6 | 5/7 | 4.7 | 5/7 | 0.7 | 5/7 | 4.4 | 0 |
 
 ## Often used with it

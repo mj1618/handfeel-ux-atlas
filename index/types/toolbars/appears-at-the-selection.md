@@ -4,12 +4,12 @@
 Select words or a picture and a small bar of tools appears right above.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toolbars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Reading and writing pages where formatting, links and comments come now and then.
 - Avoid when: People format all the time, or the tools can do things without a selection. Show a fixed row then.
 - Gains: The page is clean until it is needed; The tools are where the eyes and the pointer already are; No row to make room for
-- Costs: Nobody sees the tools before selecting something; Covers the line above; Needs a second way for keyboard and touch
+- Costs: Nobody sees the tools before selecting something; Covers the line above; Needs a second way for keyboard and touch, and for undo, print and all that needs no selection
 - Seen in: Notion, Tiptap, as the bubble menu
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/appears-at-the-selection.html (add `?state=nothing-selected`, `?state=near-edge`, `?state=picture`, `?state=link`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/appears-at-the-selection.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/appears-at-the-selection-phone.jpg)
@@ -39,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - While the link or comment is typed, the selected words stay tinted.
 - A comment underlines its words. Press them to read it, with a button Resolve.
 - Every tool in the bar also has a shortcut.
+- Its shadow falls upwards. A deep shadow below would grey the very words it is about.
 
 ## States
 
@@ -62,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The bar is fixed at the bottom, above the keyboard, because the phone puts its own Copy menu over the words. It is there only while something is selected.
+The bar is fixed at the bottom, above the keyboard, because the phone puts its own Copy menu over the words. It is there only while something is selected. Undo is the first tool in it, because a phone has no key for it.
 
 ## Accessibility
 
@@ -88,3 +89,12 @@ The bar is fixed at the bottom, above the keyboard, because the phone puts its o
 - [Contextual toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/changes-with-selection.md): The row shows only the tools for the thing you selected: text, table or picture.
 - [Right-click context menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/right-click-where-you-are.md) in Menus: Right-click a row, or several selected rows, and the menu opens at the pointer.
 - [Basic toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/basic-toolbar.md): One row of grouped tools above the content. All of them are always in sight.
+
+## Tested by agents, not by people
+
+- Feel: The shortest way from words to tool, and a clean page. It does little that is not about the selected words.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 4.3 of 7
+- Easy: The tools are right where the pointer let go; A link is typed in the bar, with the words still in view; Nothing appears until words are selected
+- Hard: Before selecting, nothing shows that there are tools; Undo needs the keyboard on a computer; No tools for a table or the whole page
+- Still open: It needs a second place for undo, print and other tools for the whole page
+- Verdict: ship-with-caveats

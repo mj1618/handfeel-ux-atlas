@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Messages, documents, tickets and candidates, where the title does not tell enough
 - Avoid when: Most use is on phones, or a result is a whole screen of its own
 - Gains: No going in and out: Down shows the next result; The words are found inside the text, with next and previous; The list never loses its place
-- Costs: The list is narrow, so fewer facts per row; On a phone it falls back to a plain list and gains nothing; Each kind needs a preview, and some files have none
+- Costs: The list is narrow, so fewer facts per row and room for two short menus; On a phone it falls back to a plain list and gains nothing; Each kind needs a preview, and some files have none
 - Seen in: iManage Insight+, Canon document management
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/results-with-preview-pane.html (add `?state=order`, `?state=no-preview`, `?state=no-match`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/results-with-preview-pane.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/results-with-preview-pane-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Header with the search field. Below it two panes that scroll apart from each other and fill the window
-2. Left, a third of the width: count, a menu for the kind with counts, the sort order, then compact rows. The open row is tinted
+2. Left, a third of the width: count, a menu for the kind with counts, for orders one for the status beside it, the sort order, then compact rows. The open row is tinted
 3. Under the last row "20 of 178" and Show 20 more
 4. Right: a bar with "Match 1 of 2", previous and next match, and Open full page. Then the item: title, facts, the full message, order, document or product, with the words marked and the current one in a strong colour
 
@@ -48,6 +48,7 @@ Rebuild it with the product's own components.
 ## Keyboard
 
 - Up and Down in the list: previous and next result, open at once
+- Home and End in the list: first and last loaded result
 - Tab: from the list to next match and Open full page
 - Enter on a row: opens it beside the list
 - / : search field
@@ -65,7 +66,7 @@ Only the list. A row opens the full page with Back to results, "2 of 178", and p
 ## Wording
 
 - "Match 1 of 2"
-- "No match in the text" when only the title fits
+- "Matches by title or details" when the text itself does not hold the words
 
 ## The same job elsewhere
 
@@ -83,8 +84,8 @@ Only the list. A row opens the full page with Back to results, "2 of 178", and p
 
 ## Tested by agents, not by people
 
-- Feel: Reading one after the other is calm: the list stays, the text changes.
-- Reached 10 of 10 goals, 3.1 presses on average, ease 5 of 7
-- Easy: Down opens the next result; The word searched for is marked and counted in the text
-- Hard: The narrow list has room for one filter only; On a phone the special part is gone
+- Feel: Reading one after the other is calm: the list stays, only the text changes.
+- Reached 8 of 10 goals, 3.3 presses on average, ease 5.1 of 7
+- Easy: The newest message is open before you press anything; Up, Down, Home and End move through the list; The word searched for is marked and counted in the text
+- Hard: The narrow list has room for short menus only; On a phone the special part is gone
 - Verdict: ship

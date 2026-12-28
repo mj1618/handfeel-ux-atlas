@@ -24,46 +24,46 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Simple results list | Best match, whatever its kind | Three menus, one value each | Open one, then Next four times | Mixed, kind named per row | The same list | Small |
 | Results with filter sidebar | Best match, beside the filters | Many ticks, counts beside them | Open one, then Next four times | Mixed, or tick one kind | Filters in a sheet | Large |
 | Tabs by result type | Best kind only | One press picks a kind | Open one, then Next four times | Apart, one at a time | Tabs scroll sideways | Medium |
-| Grouped results by type | Top 3 or 4 per kind | See all of one kind, no filters | Open one, then Next four times | Side by side, on one page | Long page, groups stacked | Medium |
-| Results with preview pane | A list and one open result | One menu for the kind | One press each, list stays | Mixed, kind named per row | Plain list, full pages | Large |
+| Grouped results by type | Top 3 or 4 per kind | See all, then status for orders | Open one, then Next four times | Side by side, on one page | Long page, groups stacked | Medium |
+| Results with preview pane | A list and one open result | A menu for kind, then status | One press each, list stays | Mixed, kind named per row | Plain list, full pages | Large |
 | AI answer above results | An answer with its sources | Ask a narrower question | Open one, then Next four times | Mixed, kind named per row | Answer fills the first screen | Large, plus checking answers |
-| Results on a map | Where the results are | Move or zoom the map | Open one, then Next four times | No address: kept off the map | Map or list, one button | Large, needs a map service |
+| Results on a map | Where the results are | Press a pin, move or zoom | Open one, then Next four times | No address: kept off the map | Map or list, one button | Large, needs a map service |
 
 ## Options
 
 ### 1. Simple results list (`simple-results-list`)
 
-One list, best match first, with three small menus to narrow it. Best for: Most products: a site, an app or a shop where the right result is usually among the first ten. Avoid when: People regularly combine several filters, or need to see counts before they choose. In the test: Nothing to learn. The best matches are mixed, so a menu is the first thing you reach for.
+One list, best match first, with three small menus to narrow it. Best for: Most products: a site, an app or a shop where the right result is usually among the first ten. Avoid when: People regularly combine several filters, or need to see counts before they choose. In the test: Nothing to learn, and the same at both widths. The first page mixes everything, so you reach for a menu.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/simple-results-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/simple-results-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/simple-results-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/simple-results-list.html)
 
 ### 2. Results with filter sidebar (`results-with-filter-sidebar`)
 
-Filters with counts stay open beside the list; tick several to narrow it. Best for: Large collections with clear facts, such as shops, orders, documents, jobs and libraries. Avoid when: Searches return fewer than about 30 results, or the facts are missing for many of them. In the test: You see what is there before you choose. One tick and the pile is small.
+Filters with counts stay open beside the list; tick several to narrow it. Best for: Large collections with clear facts, such as shops, orders, documents, jobs and libraries. Avoid when: Searches return fewer than about 30 results, or the facts are missing for many of them. In the test: You see what there is before you choose. One tick and the pile is small.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/results-with-filter-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/results-with-filter-sidebar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/results-with-filter-sidebar.html)
 
 ### 3. Tabs by result type (`tabs-by-result-type`)
 
-One tab per kind of result, each with its own layout and its own count. Best for: Admin tools and team apps where people search for an order, a customer or a message and know which. Avoid when: People do not know what kind of thing holds the answer, or one kind has nearly all results. In the test: Quick when you know what kind of thing you want, and each kind looks the way it should.
+One tab per kind of result, each with its own layout and its own count. Best for: Admin tools and team apps where people search for an order, a customer or a message and know which. Avoid when: People do not know what kind of thing holds the answer, or one kind has nearly all results. In the test: Quick when you know the kind, and each kind looks the way it should.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/tabs-by-result-type.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/tabs-by-result-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/tabs-by-result-type-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/tabs-by-result-type.html)
 
 ### 4. Grouped results by type (`grouped-results-by-type`)
 
-The best three or four of every kind on one page, each group with See all. Best for: One search over a whole business, a library or a site, by people who do not know where the answer is. Avoid when: There are only one or two kinds, or people often need the tenth result. In the test: Everything has its corner. Good for a first look, thin when you need all of one kind.
+The best three or four of every kind on one page, each group with See all. Best for: One search over a whole business, a library or a site, by people who do not know where the answer is. Avoid when: There are only one or two kinds, or people often need the tenth result. In the test: Good for a first look: something of everything on one page. Slower when you need all of one kind.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/grouped-results-by-type.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/grouped-results-by-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/grouped-results-by-type-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/grouped-results-by-type.html)
 
 ### 5. Results with preview pane (`results-with-preview-pane`)
 
-The list stays at the left; the chosen result is open beside it. Best for: Messages, documents, tickets and candidates, where the title does not tell enough. Avoid when: Most use is on phones, or a result is a whole screen of its own. In the test: Reading one after the other is calm: the list stays, the text changes.
+The list stays at the left; the chosen result is open beside it. Best for: Messages, documents, tickets and candidates, where the title does not tell enough. Avoid when: Most use is on phones, or a result is a whole screen of its own. In the test: Reading one after the other is calm: the list stays, only the text changes.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-preview-pane.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/results-with-preview-pane.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/results-with-preview-pane-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/results-with-preview-pane.html)
 
 ### 6. AI answer above results (`answer-above-results`)
 
-Ask a question: a short written answer with its sources stands above the list. Best for: Help centres, handbooks and policies, where people ask full questions and the text holds the answer. Avoid when: A wrong answer does harm and nobody checks it, or people mostly look for one known record. In the test: Impressive for one kind of question. For everything else it is a plain list without filters.
+Ask a question: a short written answer with its sources stands above the list. Best for: Help centres, handbooks and policies, where people ask full questions and the text holds the answer. Avoid when: A wrong answer does harm and nobody checks it, or people mostly look for one known record. In the test: Excellent for one kind of question. For everything else a plain list without filters, under a box.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/answer-above-results.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/answer-above-results.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/answer-above-results-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/answer-above-results.html)
 
 ### 7. Results on a map (`results-on-a-map`)
 
-List at the left, pins at the right; move the map and the list follows. Best for: Deliveries, homes, shops, venues and field visits, where near or far decides. Avoid when: Place is only one fact among many, or half of the results have no address. In the test: You point at a place and get its results. For anything without a place it is in the way.
+List at the left, pins at the right; move the map and the list follows. Best for: Deliveries, homes, shops, venues and field visits, where near or far decides. Avoid when: Place is only one fact among many, or half of the results have no address. In the test: You point at a place and see who is there. For anything without an address it is in the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-on-a-map.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/results-on-a-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/results-on-a-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/results-on-a-map.html)
 
 ## Pitfalls
@@ -80,35 +80,36 @@ List at the left, pins at the right; move the map and the list follows. Best for
 - Filters and page left out of the address, so a results page cannot be shared or reloaded.
 - Sorting by date by default. Best match comes first unless people come for the newest.
 - Showing 'nothing found' when the search itself failed.
+- Keeping the zoomed-in map for a new search. The results are then outside the picture.
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for One result page for a product, built once and used everywhere: **Simple results list**. All goals but the place were done in 2 to 7 presses without a wrong turn, the same at both widths. The least to build.
-- Best for Getting from hundreds of results to exactly the right few: **Results with filter sidebar**. One tick left exactly the three orders to pack, and no goal had a wrong turn. On a phone each filter took two presses more.
-- Best for People who know what kind of thing they want: **Tabs by result type**. One press to a kind at both widths, and the only layout where orders are a table with their own status filter.
-- Best for People who do not know where the answer is: **Grouped results by type**. The note took one press and the warranty none. Weak for complete lists: no filter after See all.
-- Best for Reading several results one after the other: **Results with preview pane**. Three notes were read with the list in view all the time, ease 7. No advantage on a phone.
-- Best for Questions that a document answers: **AI answer above results**. The only one that answered a question in own words, with its source. Three of the other goals needed a second search or scored low.
-- Best for Finding who or what is in a part of town: **Results on a map**. One press at a desk, without knowing the name of the area. The others needed the right word. Worst for messages and documents.
+- Best for One result page for a product, built once and used everywhere: **Simple results list**. Four of five goals in 2 to 6 presses without a wrong turn, the same at both widths. The least to build.
+- Best for Getting from hundreds of results to exactly the right few: **Results with filter sidebar**. One tick left exactly the three orders to pack out of 178. On a phone the same filter took two presses more.
+- Best for People who know what kind of thing they want: **Tabs by result type**. One press to a kind at both widths, and the largest open order was seen in a table with its totals, in 2 presses.
+- Best for People who do not know where the answer is: **Grouped results by type**. The largest open order took one press and the warranty none, without choosing a kind first. Complete lists take See all.
+- Best for Reading several results one after the other: **Results with preview pane**. Three messages in 4 presses with the list in view all the time, ease 7. On a phone it took 6, as in the simple list.
+- Best for Questions that a document answers: **AI answer above results**. The only one that answered a question in own words, with its source and an exception. Questions about orders and people got no answer.
+- Best for Finding who or what is close to somewhere: **Results on a map**. The only one that reached the goal about nearness, in 2 presses at a desk and 3 on a phone. Weakest for messages and documents.
 
 Goals:
-1. Somebody wants to buy a batch more next month. Read their whole note.
-2. Show me the sales we still have to box up, all of them and nothing else.
-3. If a motor dies on a table bought last week, how long do we fix it for free?
-4. Read the last three notes people sent us, start to finish.
-5. Hard: the van is at the far bottom end of town by the water on Friday. Who do we deal with there?
+1. Several people wrote in and still wait to hear from us. Read what the last three wrote, to the end.
+2. What has been bought but has not left our building? Open the one worth most.
+3. Something bought last month stops working. How long do we fix the motor for free?
+4. The council gave something back. Which purchase was it?
+5. Hard: you visit the teacher with the stuck table. Who else do we sell to close by?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Simple results list | 5/5 | 3.6 | 4/5 | 5.2 | 5/5 | 3.6 | 4/5 | 5.2 | 2 |
-| Results with filter sidebar | 5/5 | 2.4 | 5/5 | 6.4 | 5/5 | 4.4 | 5/5 | 5.4 | 0 |
-| Tabs by result type | 5/5 | 2.8 | 5/5 | 6 | 5/5 | 2.8 | 5/5 | 6 | 0 |
-| Grouped results by type | 5/5 | 2 | 5/5 | 5.2 | 5/5 | 2 | 5/5 | 5.2 | 0 |
-| Results with preview pane | 5/5 | 3 | 5/5 | 5.2 | 5/5 | 3.2 | 5/5 | 4.8 | 0 |
-| AI answer above results | 5/5 | 4.4 | 2/5 | 4 | 5/5 | 4.4 | 2/5 | 4 | 6 |
-| Results on a map | 5/5 | 2.4 | 5/5 | 4.6 | 5/5 | 2.8 | 5/5 | 4.4 | 0 |
+| Simple results list | 4/5 | 3.2 | 4/5 | 5 | 4/5 | 3.2 | 4/5 | 5 | 2 |
+| Results with filter sidebar | 4/5 | 2.2 | 4/5 | 5.8 | 4/5 | 4.2 | 4/5 | 5 | 2 |
+| Tabs by result type | 4/5 | 2.6 | 4/5 | 5.4 | 4/5 | 2.6 | 4/5 | 5.4 | 2 |
+| Grouped results by type | 4/5 | 2 | 4/5 | 4.8 | 4/5 | 2 | 4/5 | 4.8 | 2 |
+| Results with preview pane | 4/5 | 3 | 4/5 | 5.4 | 4/5 | 3.6 | 4/5 | 4.8 | 2 |
+| AI answer above results | 4/5 | 5.2 | 2/5 | 3.6 | 4/5 | 5.2 | 2/5 | 3.6 | 6 |
+| Results on a map | 5/5 | 4.2 | 5/5 | 4.8 | 5/5 | 4.4 | 5/5 | 4.8 | 0 |
 
 ## Often used with it
 

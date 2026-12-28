@@ -251,7 +251,7 @@ TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
       $$('[data-f]', d).forEach((x) => (f && f.field === x.dataset.f ? x.setAttribute('aria-invalid', true) : x.removeAttribute('aria-invalid'))); };
     const load = () => { $$('[data-f]', d).forEach((x) => { x.value = l[x.dataset.f] ?? ''; }); paint(); };
     d.addEventListener('input', (e) => { const f = e.target.dataset.f; if (!f) return; if (f === 'name') l.name = e.target.value; else l[f] = e.target.value; paint(); changed(l); });
-    d.addEventListener('focusout', (e) => { const f = e.target.dataset.f; if (['qty', 'price', 'disc'].includes(f)) { tidy(l, f); e.target.value = l[f]; } });
+    d.addEventListener('focusout', (e) => { const f = e.target.dataset.f; if (['qty', 'price', 'disc'].includes(f)) { tidy(l, f); ui.write(e.target, l[f]); } });
     const ok = () => { if (blank(l) || !fault(l)) return true; l.seen = true; paint(); by('s-' + fault(l).field).focus(); return false; };
     d.addEventListener('keydown', (e) => { if (picks.key(e)) return; if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); by('s-done').click(); } });
     by('s-done').onclick = () => { if (ok()) d.close(); };
@@ -299,23 +299,29 @@ TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
   const go = (l, f) => { const c = l && cell(l, f); if (c) { c.focus(); c.select?.(); } };
   function touched(l) { mend(l); if (spare()) { const i = inv.lines.length - 1; grid.insertAdjacentHTML('beforeend', html(inv.lines[i], i)); hint(); } sum(); saved(); }
   function head() {
-    const c = customer(inv.cust); by('custbox').uiSet(inv.cust || null); by('datebox').uiSet(inv.date); by('due').dataset.min = inv.date; by('duebox').uiSet(inv.due); by('no').value = inv.no; by('ref').value = inv.ref; by('note').value = inv.note; around(c);
+    const c = customer(inv.cust); by('custbox').uiSet(inv.cust || null); by('datebox').uiSet(inv.date); by('due').dataset.min = inv.date; by('duebox').uiSet(inv.due); by('no').value = inv.no; by('ref').value = inv.ref; by('note').value = inv.note; noDay('date'); noDay('due'); around(c);
   }
+  /* A day or time that is missing or cannot be read is never swapped for another one: its field says so, and what was pressed waits. */
+  const lacks = (box, say, focus = true, wrong = '') => { const i = box.querySelector('input'), typed = i.value.trim(); if (box.uiGap) { box.uiGap.remove(); box.uiGap = null; i.removeAttribute('aria-invalid'); } if (box.uiValue && !wrong) return false;
+    if (wrong || !typed) { const p = document.createElement('p'); box.uiGap = p; p.className = 'ui-error'; p.id = `${i.id || box.id}-gap`; p.innerHTML = `${ui.icon('alert', 'sm')}<span>${wrong || say}</span>`; box.after(p);
+      i.setAttribute('aria-describedby', [...new Set([...(i.getAttribute('aria-describedby') ?? '').split(' '), p.id])].join(' ').trim()); const gone = (e) => { if (box.uiGap !== p) return; p.remove(); box.uiGap = null; if (!e.detail?.bad) i.removeAttribute('aria-invalid'); }; i.addEventListener('input', gone, { once: true }); box.addEventListener('ui:change', gone, { once: true }); }
+    i.setAttribute('aria-invalid', true); if (focus) i.focus(); return true; };
+  const noDay = (id, focus = false) => { const b = by(`${id}box`); return id === 'date' ? lacks(b, 'Choose the invoice date', focus) : lacks(b, 'Choose the due date', focus, b.uiValue && b.uiValue < inv.date ? 'This is before the invoice date' : ''); };
   function around(c) {
     by('cust-h').innerHTML = !c ? '' : `${esc(c.mail || 'No email address yet')}${c.owes ? `, owes ${money(c.owes)}` : ''}`;
-    by('due-h').textContent = !inv.due ? '' : `${plural(between(inv.date, inv.due), 'day')} to pay`;
+    by('due-h').textContent = !inv.due || by('datebox').uiValue !== inv.date || by('duebox').uiValue !== inv.due || inv.due < inv.date ? '' : `${plural(between(inv.date, inv.due), 'day')} to pay`;
     by('cur-t').textContent = inv.cur; $$('[data-cur]').forEach((b) => b.setAttribute('aria-checked', b.dataset.cur === inv.cur)); by('rate').textContent = inv.cur === 'AUD' ? '' : `1 NZD = ${RATE.toFixed(2)} AUD, rate of ${day(inv.date)}`;
     by('basis-t').textContent = basis === 'ex' ? 'Prices before GST' : 'Prices with GST'; $$('[data-basis]').forEach((b) => b.setAttribute('aria-checked', b.dataset.basis === basis));
   }
   function setCur(cur) { if (cur === inv.cur) return; const k = cur === 'NZD' ? 1 / RATE : RATE, was = structuredClone(inv); inv.lines.forEach((l) => { if (!isNaN(num(l.price)) && l.price !== '') l.price = cash(Math.round(num(l.price) * k * 100)); l.tax = cur === 'NZD' ? 'free' : product(l.code)?.tax ?? 'gst'; }); inv.paid.forEach((p) => { p.cents = Math.round(p.cents * k); }); inv.cur = cur; around(customer(inv.cust)); draw();
     ui.toast(cur === 'NZD' ? 'Prices changed to NZD. Sales outside Australia have no GST.' : 'Prices changed to AUD', { action: 'Undo', onAction() { inv = was; head(); draw(); } }); }
   by('custbox').addEventListener('ui:change', ({ detail }) => { const ch = detail.chosen[0]; if (ch?.created) { CUSTOMERS.push({ id: ch.value, name: ch.label, who: 'Accounts payable', mail: '', addr: [], days: 14, owes: 0 }); customers(); }
-    inv.cust = detail.value || ''; const c = customer(inv.cust); if (c && !dueByHand) { inv.due = plus(inv.date, c.days); by('duebox').uiSet(inv.due); } if (c) setCur(c.cur ?? 'AUD'); around(c); by('cust').removeAttribute('aria-invalid'); saved(); again(); });
+    inv.cust = detail.value || ''; const c = customer(inv.cust); if (c && !dueByHand) { inv.due = plus(inv.date, c.days); by('duebox').uiSet(inv.due); noDay('due'); } if (c) setCur(c.cur ?? 'AUD'); around(c); by('cust').removeAttribute('aria-invalid'); saved(); again(); });
   /* the list of things to fix gets shorter as they are fixed */
   const again = () => setTimeout(() => { if (!by('fix').hidden) check(); }, 0);
-  by('datebox').addEventListener('ui:change', ({ detail }) => { if (!detail.value) return by('datebox').uiSet(inv.date); const n = between(inv.date, inv.due); inv.date = detail.value; by('due').dataset.min = inv.date; if (!dueByHand) { inv.due = plus(inv.date, n); by('duebox').uiSet(inv.due); } around(customer(inv.cust)); sum(); saved(); again(); });
-  by('duebox').addEventListener('ui:change', ({ detail }) => { if (!detail.value || detail.value < inv.date) { by('duebox').uiSet(inv.due); ui.toast('The due date cannot be before the invoice date', { kind: 'warn' }); return; } inv.due = detail.value; dueByHand = true; around(customer(inv.cust)); sum(); saved(); again(); });
-  function checkNo() { const n = by('no').value.trim().toUpperCase(); inv.no = n; by('no').value = n; const t = !n ? 'Every invoice needs a number.' : USED[n] ? `Already used for ${USED[n]}.` : ''; by('no-e').hidden = !t; $('span', by('no-e')).innerHTML = t && `${esc(t)} <button class="ui-link nw" type="button" id="usenext">Use INV-2046</button>`; t ? by('no').setAttribute('aria-invalid', true) : by('no').removeAttribute('aria-invalid'); return t; }
+  by('datebox').addEventListener('ui:change', ({ detail }) => { if (noDay('date')) { around(customer(inv.cust)); return again(); } const n = between(inv.date, inv.due); inv.date = detail.value; by('due').dataset.min = inv.date; if (!dueByHand) { inv.due = plus(inv.date, n); by('duebox').uiSet(inv.due); } noDay('due'); around(customer(inv.cust)); sum(); saved(); again(); });
+  by('duebox').addEventListener('ui:change', ({ detail }) => { if (noDay('due')) { around(customer(inv.cust)); return again(); } inv.due = detail.value; dueByHand = true; around(customer(inv.cust)); sum(); saved(); again(); });
+  function checkNo() { const n = by('no').value.trim().toUpperCase(); inv.no = n; ui.write(by('no'), n); const t = !n ? 'Every invoice needs a number.' : USED[n] ? `Already used for ${USED[n]}.` : ''; by('no-e').hidden = !t; $('span', by('no-e')).innerHTML = t && `${esc(t)} <button class="ui-link nw" type="button" id="usenext">Use INV-2046</button>`; t ? by('no').setAttribute('aria-invalid', true) : by('no').removeAttribute('aria-invalid'); return t; }
   by('no-e').addEventListener('click', (e) => { if (e.target.id === 'usenext') { by('no').value = 'INV-2046'; checkNo(); if (!by('fix').hidden) check(); by('no').focus(); saved(); } });
   by('no').addEventListener('change', () => { checkNo(); if (!by('fix').hidden) check(); saved(); }); for (const f of ['ref', 'note']) by(f).addEventListener('input', () => { inv[f] = by(f).value; saved(); });
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-basis]'), c = e.target.closest('[data-cur]');
@@ -326,7 +332,7 @@ TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
   picks.attach((el, x, text) => { if (el.closest('#sheet')) return sheet.picked(x, text); const l = ln(el); if (x) { take(l, x); if (inv.cur !== 'AUD') Object.assign(l, { price: cash(Math.round(x.price * 100 / RATE)), tax: 'free' }); else if (basis === 'inc' && x.tax === 'gst') l.price = cash(Math.round(x.price * 110)); } else { l.name = text; l.code = ''; l.qty ||= '1'; } el.value = l.name; touched(l); go(l, x ? 'qty' : 'price'); });
   grid.addEventListener('focusin', (e) => { if (e.target.matches('input.ui-cell')) e.target.select(); });
   grid.addEventListener('input', (e) => { const l = ln(e.target), f = e.target.dataset.f; if (!f) return; l[f] = e.target.value; touched(l); });
-  grid.addEventListener('focusout', (e) => { const l = ln(e.target), f = e.target.dataset.f; if (!l || !f) return; if (f === 'name' && !e.target.uiPicked) { typedName(l, e.target.value); e.target.value = l.name; } else if (['qty', 'price', 'disc'].includes(f)) { tidy(l, f); e.target.value = l[f]; } if (f === 'name') e.target.uiPicked = false;
+  grid.addEventListener('focusout', (e) => { const l = ln(e.target), f = e.target.dataset.f; if (!l || !f) return; if (f === 'name' && !e.target.uiPicked) { typedName(l, e.target.value); ui.write(e.target, l.name); } else if (['qty', 'price', 'disc'].includes(f)) { tidy(l, f); ui.write(e.target, l[f]); } if (f === 'name') e.target.uiPicked = false;
     /* checked when the person leaves the line, a moment later, so nothing moves under a press */
     setTimeout(() => { const n = document.activeElement; if (!by('fix').hidden && grid.contains(n) && !fault(l)) check(); if (at(l) < 0 || (grid.contains(n) && ln(n) === l)) return; if (!blank(l)) l.seen = true; mend(l); sum(); if (!by('fix').hidden) check(); }, 180); });
   grid.addEventListener('keydown', (e) => {
@@ -341,9 +347,10 @@ TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
   small.addEventListener('change', draw);
 
   /* ---- finish: every fault is listed at the top and marked where it is ---- */
+  let faults = [];
   function check() {
-    const out = []; if (!inv.cust) { out.push(['cust', 'Choose a customer']); by('cust').setAttribute('aria-invalid', true); } if (checkNo()) out.push(['no', inv.no ? `Number ${inv.no} is already used` : 'Add an invoice number']);
-    for (const [id, t] of [['date', 'Invoice date'], ['due', 'Due date']]) if (by(id).getAttribute('aria-invalid') === 'true') out.push([id, `${t}: write it like ${day(TODAY, true)}`]);
+    const out = faults = []; if (!inv.cust) { out.push(['cust', 'Choose a customer']); by('cust').setAttribute('aria-invalid', true); } if (checkNo()) out.push(['no', inv.no ? `Number ${inv.no} is already used` : 'Add an invoice number']);
+    for (const [id, t] of [['date', 'Invoice date'], ['due', 'Due date']]) if (noDay(id)) out.push([id, `${t}: ${by(`${id}box`).uiValue ? 'it is before the invoice date' : by(id).value.trim() ? `write it like ${day(TODAY, true)}` : 'choose a day'}`]);
     const real = inv.lines.filter((l) => !blank(l)); if (!real.length) out.push(['line', 'Add at least one line']);
     real.forEach((l) => { l.seen = true; const f = fault(l); if (f) out.push([l.id, `Line ${at(l) + 1}${l.name ? `, ${l.name}` : ''}: ${f.say}`]); mend(l); }); if (small.matches) drawRows();
     by('fix').hidden = !out.length; if (out.length) $('.ui-alert__body', by('fix')).innerHTML = `<p class="ui-alert__title">${plural(out.length, 'thing')} to fix before this can be sent</p><ul>${out.map(([w, t]) => `<li><a href="#" data-to="${w}">${esc(t)}</a></li>`).join('')}</ul>`;
@@ -351,10 +358,12 @@ TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
   }
   by('fix').addEventListener('click', (e) => { const w = e.target.closest('[data-to]')?.dataset.to; if (!w) return; if (['cust', 'no', 'date', 'due'].includes(w)) { by(w).focus(); by(w).select(); return; } const l = inv.lines.find((x) => x.id === +w) ?? inv.lines.at(-1); if (small.matches) l ? sheet.open(l, `Line ${at(l) + 1}`) : by('add').click(); else go(l, fault(l)?.field ?? 'name'); });
   const openSend = sender({ inv: () => inv, sent(how) { if (another) { another = false; inv = blankInvoice(); inv.no = 'INV-2047'; dueByHand = false; head(); draw(); by('cust').focus(); return; } show('sent', how); land(); }, undone() { show('edit'); } });
-  const start = () => { if (check()) openSend(); else { by('fix').focus(); by('fix').scrollIntoView({ block: 'center' }); } };
+  /* when only a day is wrong the field itself takes the focus */
+  const toDay = () => { const only = faults.length && faults.every(([w]) => w === 'date' || w === 'due'); if (only) by(faults[0][0]).focus(); return only; };
+  const start = () => { const on = document.activeElement; if (on?.closest('[data-ui-date]') && on.matches('input')) { on.blur(); on.focus(); } if (check()) openSend(); else if (!toDay()) { by('fix').focus(); by('fix').scrollIntoView({ block: 'center' }); } };
   $$('[data-send]').forEach((b) => { b.onclick = () => { another = false; start(); }; }); document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter') && !by('edit').hidden && !$('dialog[open]')) { e.preventDefault(); another = false; start(); } });
-  by('ways').addEventListener('click', (e) => { const w = e.target.closest('[data-way]')?.dataset.way; if (w === 'draft') ui.toast('Kept as a draft in Invoices'); if (w === 'approve' && check()) show('sent', 'approve'); if (w === 'another') { another = true; start(); } });
-  by('see').onclick = () => { $('.ui-paper', by('preview')).innerHTML = `<div class="doc">${paper(inv)}</div>`; ui.open('preview'); };
+  by('ways').addEventListener('click', (e) => { const w = e.target.closest('[data-way]')?.dataset.way; if (w === 'draft') ui.toast('Kept as a draft in Invoices'); if (w === 'approve') { if (check()) show('sent', 'approve'); else toDay(); } if (w === 'another') { another = true; start(); } });
+  by('see').onclick = () => { if (noDay('date', true) || noDay('due', true)) return; $('.ui-paper', by('preview')).innerHTML = `<div class="doc">${paper(inv)}</div>`; ui.open('preview'); };
 
   /* ---- after sending: the page is locked and says how to correct it ---- */
   let how = 'mail';
@@ -380,7 +389,7 @@ TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
   }
   by('credit').onclick = () => { by('cn-t').textContent = `Credit note for ${inv.no}`; creditRows(); ui.open('cn'); by('cn-why').value = ''; $('input', by('cn-rows')).focus(); };
   by('cn-rows').addEventListener('focusin', (e) => e.target.select?.());
-  by('cn-rows').addEventListener('input', creditType); by('cn-rows').addEventListener('focusout', (e) => { const n = num(e.target.value || '0'); if (e.target.dataset.c === 'c' && !isNaN(n)) e.target.value = cash(Math.round(n * 100)); });
+  by('cn-rows').addEventListener('input', creditType); by('cn-rows').addEventListener('focusout', (e) => { const n = num(e.target.value || '0'); if (e.target.dataset.c === 'c' && !isNaN(n)) ui.write(e.target, cash(Math.round(n * 100))); });
   by('cn-all').onclick = () => { $$('tr', by('cn-rows')).forEach((r) => { const l = cnLine(r), [q, c] = $$('input', r); q.value = +(num(l.qty) - back(l)).toFixed(4); c.value = cash(rest(l)); }); creditSum(); };
   by('cn-go').onclick = () => { ui.close('cn'); const n = { no: `CN-${String(118 + notes.length).padStart(4, '0')}`, cents: by('cn').sum, back: Object.fromEntries($$('tr', by('cn-rows')).map((r) => { const [q, c] = $$('input', r); return [r.dataset.id, { q: num(q.value || '0'), c: Math.round(num(c.value || '0') * 100) }]; })) }; notes.push(n); credited += n.cents; sentPage(); ui.toast(`${n.no} for ${cash(n.cents)} sent`, { action: 'Undo', onAction() { notes = notes.filter((x) => x !== n); credited -= n.cents; show('sent'); } }); };
   by('pay').addEventListener('ui:open', () => { by('pay-a').value = cash(sums(inv).due - credited); by('pay-e').hidden = true; });

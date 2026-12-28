@@ -185,7 +185,7 @@
   by('lines').addEventListener('focusout', (e) => {
     const l = lineOf(e.target), f = e.target.dataset.f; if (!l || !f || f === 'name') return;
     const n = num(l[f]); if (f === 'amt' && !isNaN(n)) l.amt = fixed(cents(l.amt)); if (f === 'pct' && l.side === 'pct' && !isNaN(n)) l.pct = String(n);
-    e.target.value = l[f]; const edited = was !== l[f]; l.seen = true;
+    ui.write(e.target, l[f]); const edited = was !== l[f]; l.seen = true;
     setTimeout(() => { if (!lines.includes(l) || !row(l)) return; paint(); spare(); if (edited) tellLeft(); }, 180); // a moment later, so nothing moves under a press
   });
   /* Rows copied from a spreadsheet: the first words are the purpose, the last number is the amount. A heading row is skipped. */
@@ -198,7 +198,7 @@
     spare(); const n = left() > 0 && lines.find(empty), x = n || add.at(-1); go(x, n && !n.name ? 'name' : 'amt'); tellLeft();
   });
   by('total').addEventListener('input', (e) => { total = e.target.value; changed(); });
-  by('total').addEventListener('focusout', () => { if (!isNaN(num(total))) total = fixed(sum()); by('total').value = total; if (total.trim() && !okTotal()) by('total').setAttribute('aria-invalid', true); lines.forEach(follow); paint(); });
+  by('total').addEventListener('focusout', () => { if (!isNaN(num(total))) total = fixed(sum()); ui.write(by('total'), total); if (total.trim() && !okTotal()) by('total').setAttribute('aria-invalid', true); lines.forEach(follow); paint(); });
   document.addEventListener('keydown', (e) => {
     const t = e.target, l = lineOf(t), f = t.dataset?.f, i = lines.indexOf(l); if (e.isComposing || !t.matches('input') || posted) return;
     if (e.key === 'Tab' && !e.shiftKey && f === 'amt' && empty(l)) accept(l);

@@ -106,7 +106,7 @@ The sheet keeps its order in one column at 16 px from the edge. Quantity and pri
 ## Tested by agents, not by people
 
 - Feel: Calm and complete. It proves what I paid, and leaves everything that comes next to me.
-- Reached 8 of 14 goals, 0.6 presses on average, ease 4.2 of 7
+- Reached 8 of 18 goals, 0.8 presses on average, ease 3.7 of 7
 - Easy: Proof in one press at both widths, and a copy straight to the bookkeeper; The printed sheet is the same as the one on screen; When a part fails, the heading, the struck line and the refund agree
-- Hard: Finding the arrival days: they stand at the foot of the sheet; A wrong house number: only the phone or an email helps; A later visit brings no news
+- Hard: Finding the arrival days: they stand at the foot of the sheet; A wrong house number, a wrong size or a change of mind: only the phone or an email helps; A later visit brings no news
 - Verdict: ship

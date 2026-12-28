@@ -99,9 +99,9 @@ Groups stack, one category per row. Icons, counts and jobs stay. On the category
 
 ## Tested by agents, not by people
 
-- Feel: Like the front page of a good phone book. I always knew where I was, and the next page did the comparing.
-- Reached 10 of 10 goals, 3.6 presses on average, ease 5.9 of 7
-- Easy: The first press was right for every goal; The empty category is on the map, says so, and leads to the nearest help; Changing the job or the order keeps the page still
-- Hard: Cheap, near and well reviewed cannot be combined, only one order at a time; On a phone the last group and the two-trades list are far down
-- Still open: Best reviewed can put somebody 16 km away or booked until March near the top
+- Feel: I knew where to press before I had read anything. Every need with a clear trade took the same few steps, on both widths.
+- Reached 10 of 10 goals, 4.6 presses on average, ease 5.1 of 7
+- Easy: The first press was right for every need that belongs to one trade; Trade, job and order together made a list short enough to read; The same number of presses on a phone
+- Hard: Several limits at once have to be checked row by row; A vague need has no category: I had to guess a trade first
+- Still open: The first row can be a paid place that does not fit the chosen order. It is marked
 - Verdict: ship

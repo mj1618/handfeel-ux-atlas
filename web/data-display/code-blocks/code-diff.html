@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code diff</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option: code, its colours, the copy button ---- */
+body { background: var(--surface); }
+.page { max-width: 1120px; margin: 0 auto; padding: var(--sp-6); }
+.cap { margin: 0 0 var(--sp-2); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+.ui-code__head { gap: 2px; padding-right: 6px; } .ui-code__head > .ui-btn { margin-left: 0; }
+.ui-code__title { flex: 1; min-width: 0; margin-right: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-code pre:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+.ui-code code { font: inherit; padding: 0; background: none; }
+.t-k { color: var(--accent); } .t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); }
+.copy { min-width: 84px; justify-content: flex-end; } .copy.is-done { color: var(--good); }
+.blocked { display: flex; gap: 8px; margin: 0; padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; background: var(--surface); } .blocked .ui-icon { flex: none; margin-top: 2px; }
+@media (max-width: 640px) { .page { padding: var(--sp-4); } .ui-code__head { min-height: 52px; } .ui-code__head > .ui-btn, .copy { min-height: 44px; } }
+
+/* ---- this option ---- */
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin-bottom: var(--sp-4); } .bar p { margin: 0; flex: 1 1 200px; } .step { display: flex; align-items: center; gap: 2px; } .step output { min-width: 58px; text-align: center; font-size: var(--fs-13); }
+.files { display: grid; gap: var(--sp-4); } .ui-code { background: var(--surface); } .ui-code__head { background: var(--bg); padding-left: 6px; } .is-shut .ui-code__head { border-bottom: 0; }
+.fold { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; min-height: 40px; padding: 0 8px 0 4px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); } .fold .ui-icon { flex: none; color: var(--text-muted); transition: transform var(--dur-1); } .is-shut .fold .ui-icon { transform: rotate(-90deg); } .fold b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 13px/20px var(--font-mono); } .fold span { flex: none; }
+.n-add { color: var(--good); } .n-del { color: var(--bad); }
+.diff { width: 100%; border-collapse: collapse; table-layout: fixed; font: 13px/22px var(--font-mono); } .diff col.no { width: 44px; } .diff td { padding: 0; vertical-align: top; }
+.diff .no { padding: 0 8px 0 0; text-align: right; color: var(--text-muted); font-size: 12px; user-select: none; } .diff .no::before { content: attr(data-n); }
+.diff .tx { position: relative; padding: 0 12px 0 24px; white-space: pre-wrap; overflow-wrap: anywhere; } .diff .tx::before { content: attr(data-s); position: absolute; left: 8px; color: var(--text); }
+.del { background: color-mix(in oklab, var(--bad) 9%, var(--surface)); } .add { background: color-mix(in oklab, var(--good) 11%, var(--surface)); } .gap { background: var(--bg); } .diff .is-del, .diff .is-add { display: inline; margin: 0; padding: 1px 0; border-radius: 3px; color: inherit; text-decoration: none; } .del .is-del { background: color-mix(in oklab, var(--bad) 26%, var(--surface)); } .add .is-add { background: color-mix(in oklab, var(--good) 28%, var(--surface)); }
+.split .tx + .no, .split .gap + .no { border-left: 1px solid var(--line); } .pick-old [data-side="new"], .pick-new [data-side="old"] { user-select: none; }
+tr.is-now > td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.open { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 0 12px; border: 0; background: var(--bg); color: var(--text-muted); font: var(--fw-medium) var(--fs-13)/20px var(--font-ui); cursor: pointer; border-block: 1px solid var(--line); } .open:hover { background: var(--wash-2); color: var(--text); } .open:focus-visible, .fold:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } tr:last-child .open { border-bottom: 0; }
+.quiet { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin: 0; padding: 10px 14px; font-size: var(--fs-13); line-height: 20px; }
+@media (max-width: 760px) { .way { display: none; } .bar { gap: var(--sp-2) var(--sp-3); } .bar p { flex-basis: 100%; } .step { margin-left: auto; } .diff col.no { width: 36px; } .diff .tx { padding-left: 20px; } .diff .tx::before { left: 6px; } .open { min-height: 44px; } .fold { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 class="ui-sr">Code diff</h1>
+  <div class="bar"><p id="sum" role="status"></p>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="spaces"><span>Hide space changes</span></label>
+    <div class="step" role="group" aria-label="Changes"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="prev" data-ui-tip="Change before" data-ui-key="p"><i data-ui-icon="chevron-up sm"></i></button><output id="where" class="ui-num"></output><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="next" data-ui-tip="Next change" data-ui-key="n"><i data-ui-icon="chevron-down sm"></i></button></div>
+    <span class="ui-segment way" role="group" aria-label="Layout" id="way"><button aria-pressed="true" data-value="one">Unified</button><button aria-pressed="false" data-value="two">Split</button></span></div>
+  <div class="files" id="files"></div>
+</main>
+<script>
+/* ---- the same in every option ---- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const WORDS = {
+  js: 'import from const let await async new return if else for of while function throw try catch null true false export typeof', py: 'import from def return if else for in not raise try except None True False with as',
+  php: 'use new return if else foreach throw try catch null true false function echo require', rb: 'require def end return if unless do each nil true false raise puts', go: 'package import func return if nil true false var const range for', sh: 'export curl npm pip composer gem go', json: 'true false null' };
+/** Colours for one piece of code: keywords, strings and comments. Nothing else. */
+function paint(code, lang = 'js') {
+  const note = { js: '//[^\\n]*', php: '//[^\\n]*', go: '//[^\\n]*', json: '(?!)' }[lang] ?? '(?<=^|\\s)#[^\\n]*';
+  const re = new RegExp(`(${note})|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`[^\`\\n]*\`)|(?<![\\w$.@/-])(${WORDS[lang].split(' ').join('|')})(?![\\w/:-])`, 'gm');
+  let out = '', at = 0;
+  for (const m of code.matchAll(re)) { if (lang === 'json' && m[2] && code[m.index + m[0].length] === ':') continue; out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 'c' : m[2] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; }
+  return out + ui.escape(code.slice(at));
+}
+/** Puts text on the clipboard. Says honestly whether it worked. */
+async function toClipboard(text) {
+  if (ui.state === 'blocked') return false;
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* try the old way */ }
+  const back = document.activeElement, t = Object.assign(document.createElement('textarea'), { value: text }); t.style.cssText = 'position:fixed;top:0;left:-99px'; document.body.append(t); t.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { /* not allowed either */ } t.remove(); back?.focus({ preventScroll: true }); return ok;
+}
+/** The copy button: "Copied" for two seconds, or the code selected and the key to press. */
+async function copyWith(button, text, code, said = 'Copied') {
+  const box = code?.closest('.ui-code'); $('.blocked', box ?? undefined)?.remove();
+  if (await toClipboard(text)) { showCopied(button); ui.say(said); return true; }
+  if (code) { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  $('.ui-code__head', box).insertAdjacentHTML('afterend', `<p class="blocked" role="status">${ui.icon('info', 'sm')}<span>Your browser did not allow copying. The code is selected: press ${ui.keyText('mod+c')}.</span></p>`);
+  return false;
+}
+const rest = (button) => { clearTimeout(button.timer); if (button.was) button.innerHTML = button.was; button.classList.remove('is-done'); };
+function showCopied(button, stay) {
+  clearTimeout(button.timer); button.was ??= button.innerHTML; button.classList.add('is-done'); button.innerHTML = `${ui.icon('check', 'sm')}Copied`;
+  if (!stay) button.timer = setTimeout(() => rest(button), 2000);
+}
+/** Only what scrolls is a stop for the Tab key. */
+const watchScroll = new ResizeObserver((list) => list.forEach(({ target: p }) => { const wide = p.scrollWidth > p.clientWidth + 1 || p.scrollHeight > p.clientHeight + 1; p.toggleAttribute('tabindex', wide); if (wide) { p.tabIndex = 0; p.setAttribute('role', 'region'); } else p.removeAttribute('role'); p.dispatchEvent(new CustomEvent('fits', { detail: !wide })); }));
+
+/* ---- this option ---- */
+const OLD = `import { Harrow } from "@harrow/api";
+
+const harrow = new Harrow(process.env.HARROW_KEY);
+
+export async function sendInvoice(order) {
+  const customer = await harrow.customers.find(order.email);
+
+  const lines = order.items.map((item) => ({
+    text: item.name,
+    amount: item.price * item.quantity,
+  }));
+
+  if (order.shipping > 0) {
+    lines.push({ text: "Delivery", amount: order.shipping });
+  }
+
+  if (order.discount > 0) {
+    lines.push({ text: "Discount", amount: -order.discount });
+  }
+
+  const invoice = await harrow.invoices.create({
+    customer: customer.id,
+    reference: order.number,
+    due: inDays(14),
+    lines,
+  });
+
+  await harrow.invoices.send(invoice.id);
+  return invoice.number;
+}
+
+function inDays(days) {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return date.toISOString().slice(0, 10);
+}`;
+const NEW = OLD.replace('from "@harrow/api";', 'from "@harrow/api";\nimport { retry } from "./retry.js";').replace('inDays(14)', 'inDays(customer.terms ?? 14)')
+  .replace('  await harrow.invoices.send(invoice.id);\n', '  await retry(() => harrow.invoices.send(invoice.id));\n').replace('    text: item.name,\n    amount: item.price * item.quantity,', '      text: item.name,\n      amount: item.price * item.quantity,');
+const RETRY = `// Tries again after 1, 2 and 4 seconds.
+export async function retry(run, times = 3) {
+  for (let n = 0; ; n += 1) {
+    try {
+      return await run();
+    } catch (error) {
+      if (n === times) throw error;
+      await new Promise((done) => setTimeout(done, 1000 * 2 ** n));
+    }
+  }
+}`;
+const JSONOLD = `{
+  "name": "order-invoices",
+  "type": "module",
+  "dependencies": {
+    "@harrow/api": "2.3.1"
+  }
+}`;
+const FILES = [{ name: 'send-invoice.js', a: OLD, b: NEW }, { name: 'retry.js', a: null, b: RETRY }, { name: 'package.json', a: JSONOLD, b: JSONOLD.replaceAll(/^( +)/gm, '$1$1') }];
+const AROUND = 3, NARROW = matchMedia('(max-width: 760px)');
+let way = 'one', hideSpaces = false, at = -1; try { way = localStorage.getItem('diff-layout') ?? 'one'; } catch { /* starts unified */ }
+if (ui.state !== 'default') way = ui.state === 'split' ? 'two' : 'one'; if (ui.state === 'spaces-hidden') hideSpaces = true;
+
+/** The longest common run of two lists: gives [index in a, index in b] pairs. */
+function common(a, b, same) {
+  const t = Array.from({ length: a.length + 1 }, () => new Uint16Array(b.length + 1)), out = [];
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) t[i][j] = same(a[i], b[j]) ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+  for (let i = 0, j = 0; i < a.length && j < b.length;) if (same(a[i], b[j])) out.push([i++, j++]); else if (t[i + 1][j] >= t[i][j + 1]) i++; else j++;
+  return out;
+}
+const squash = (s) => s.replace(/\s+/g, ' ').trim();
+/** Blocks of { same: [[i, j]...] } and { del: [i...], add: [j...] }. */
+function blocks(a, b) {
+  const pairs = common(a, b, hideSpaces ? (x, y) => squash(x) === squash(y) : (x, y) => x === y), out = []; let i = 0, j = 0;
+  for (const [x, y] of [...pairs, [a.length, b.length]]) {
+    if (x > i || y > j) out.push({ del: Array.from({ length: x - i }, (_, n) => i + n), add: Array.from({ length: y - j }, (_, n) => j + n) });
+    if (x < a.length || y < b.length) { if (out.at(-1)?.same) out.at(-1).same.push([x, y]); else out.push({ same: [[x, y]] }); } i = x + 1; j = y + 1;
+  }
+  return out;
+}
+/** Marks the words that differ, when the two lines are alike enough to compare. */
+function words(x, y) {
+  const cut = (s) => s.match(/\s+|\w+|[^\w\s]/g) ?? [], a = cut(x), b = cut(y), pairs = common(a, b, (p, q) => p === q), kept = pairs.reduce((n, [i]) => n + a[i].trim().length, 0);
+  if (kept < Math.max(squash(x).length, squash(y).length) * .4) return [ui.escape(x), ui.escape(y)];
+  const mark = (list, keep, cls) => { let html = '', run = ''; const flush = () => { if (run) html += `<${cls === 'is-del' ? 'del' : 'ins'} class="${cls}">${ui.escape(run)}</${cls === 'is-del' ? 'del' : 'ins'}>`; run = ''; }; list.forEach((w, i) => { if (keep.has(i)) { flush(); html += ui.escape(w); } else run += w; }); flush(); return html; };
+  return [mark(a, new Set(pairs.map((p) => p[0])), 'is-del'), mark(b, new Set(pairs.map((p) => p[1])), 'is-add')];
+}
+const cell = (side, n, sign, html, cls = '') => `<td class="no ${cls}" data-n="${n ?? ''}"></td><td class="tx ${cls}" data-side="${side}" data-s="${sign}">${sign === '+' ? '<span class="ui-sr">Added: </span>' : sign === '−' ? '<span class="ui-sr">Removed: </span>' : ''}${html || '<br>'}</td>`;
+
+function draw() {
+  const slim = NARROW.matches; let add = 0, del = 0, only = 0;
+  $('#files').innerHTML = FILES.map((f, n) => {
+    const two = way === 'two' && !slim && f.a !== null; // a new file has no left side to show
+    const a = f.a?.split('\n') ?? [], b = f.b.split('\n'), list = blocks(a, b), changed = list.filter((x) => !x.same), plus = changed.reduce((t, x) => t + x.add.length, 0), minus = changed.reduce((t, x) => t + x.del.length, 0); add += plus; del += minus;
+    const head = `<div class="ui-code__head"><button class="fold" aria-expanded="${!f.shut}" aria-controls="f${n}">${ui.icon('chevron-down', 'sm')}<b>${f.name}</b>${f.a === null ? '<span class="ui-badge">New file</span>' : ''}${plus ? `<span class="n-add ui-small ui-num">+${plus}<span class="ui-sr"> added</span></span>` : ''}${minus ? `<span class="n-del ui-small ui-num">−${minus}<span class="ui-sr"> removed</span></span>` : ''}</button><button class="ui-btn ui-btn--ghost ui-btn--sm copy" data-n="${n}" data-ui-tip="Copy the new version" aria-label="Copy the new version of ${f.name}">${ui.icon('copy', 'sm')}Copy file</button></div>`;
+    if (!changed.length) { only++; return `<div class="ui-code${f.shut ? ' is-shut' : ''}">${head}<div id="f${n}"${f.shut ? ' hidden' : ''}><p class="quiet">Only spaces changed. <button class="ui-link" data-show>Show space changes</button></p></div></div>`; }
+    let rows = '', first; const row = (html) => { rows += `<tr${first ? ' data-change' : ''}>${html}</tr>`; first = false; };
+    const plain = (i, j) => row(two ? cell('old', i + 1, '', ui.escape(a[i])) + cell('new', j + 1, '', ui.escape(b[j])) : `${slim ? '' : `<td class="no" data-n="${i + 1}"></td>`}${cell('new', j + 1, '', ui.escape(b[j]))}`);
+    list.forEach((x, k) => {
+      if (x.same) {
+        const top = k ? AROUND : 0, end = k < list.length - 1 ? AROUND : 0, hidden = x.same.length - top - end;
+        if (hidden < 4 || f.open?.has(x.same[0][0])) return x.same.forEach(([i, j]) => plain(i, j));
+        x.same.slice(0, top).forEach(([i, j]) => plain(i, j)); rows += `<tr><td colspan="${two ? 4 : slim ? 2 : 3}"><button class="open" data-n="${n}" data-from="${x.same[0][0]}">${ui.icon('up-down', 'sm')}Show ${hidden} unchanged lines</button></td></tr>`; if (end) x.same.slice(-end).forEach(([i, j]) => plain(i, j)); return;
+      }
+      first = true; const pair = x.del.map((i, p) => x.add[p] === undefined ? null : words(a[i], b[x.add[p]])), left = (p) => pair[p]?.[0] ?? ui.escape(a[x.del[p]]), right = (p) => pair[p]?.[1] ?? ui.escape(b[x.add[p]]);
+      if (two) for (let p = 0; p < Math.max(x.del.length, x.add.length); p++) row((p < x.del.length ? cell('old', x.del[p] + 1, '−', left(p), 'del') : '<td class="no gap"></td><td class="gap"></td>') + (p < x.add.length ? cell('new', x.add[p] + 1, '+', right(p), 'add') : '<td class="no gap"></td><td class="gap"></td>'));
+      else { x.del.forEach((i, p) => row(slim ? cell('old', i + 1, '−', left(p), 'del') : cell('old', i + 1, '−', left(p), 'del').replace('</td><td', '</td><td class="no del"></td><td'))); x.add.forEach((j, p) => row(`${slim ? '' : '<td class="no add"></td>'}${cell('new', j + 1, '+', right(p), 'add')}`)); }
+    });
+    return `<div class="ui-code${f.shut ? ' is-shut' : ''}">${head}<div id="f${n}"${f.shut ? ' hidden' : ''}><table class="diff${two ? ' split' : ''}" aria-label="Changes in ${f.name}"><colgroup>${two ? '<col class="no"><col><col class="no"><col>' : `<col class="no">${slim ? '' : '<col class="no">'}<col>`}</colgroup><tbody>${rows}</tbody></table></div></div>`;
+  }).join('');
+  $('#sum').innerHTML = `<b class="ui-strong">${FILES.length - only} files changed</b> <span class="n-add ui-num">+${add}<span class="ui-sr"> lines added</span></span> <span class="n-del ui-num">−${del}<span class="ui-sr"> lines removed</span></span>`;
+  $$('#way button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === way)); $('#spaces').checked = hideSpaces;
+  const all = $$('[data-change]'); at = Math.min(at, all.length - 1); $('#where').textContent = at < 0 ? `${all.length} changes` : `${at + 1} of ${all.length}`; all[at]?.classList.add('is-now');
+}
+function go(by) {
+  FILES.forEach((f) => { f.shut = false; }); const from = at; draw(); const all = $$('[data-change]'); at = from < 0 ? (by > 0 ? 0 : all.length - 1) : (from + by + all.length) % all.length; $$('.is-now').forEach((r) => r.classList.remove('is-now')); all[at].classList.add('is-now');
+  $('#where').textContent = `${at + 1} of ${all.length}`; const y = all[at].getBoundingClientRect(); if (y.top < 60 || y.bottom > innerHeight - 120) all[at].scrollIntoView({ block: 'center' }); ui.say(`Change ${at + 1} of ${all.length}, ${$('b', all[at].closest('.ui-code')).textContent}`);
+}
+$('#next').addEventListener('click', () => go(1)); $('#prev').addEventListener('click', () => go(-1));
+$('#way').addEventListener('ui:change', (e) => { way = e.detail.value; try { localStorage.setItem('diff-layout', way); } catch { /* lasts for this page */ } draw(); });
+$('#spaces').addEventListener('change', (e) => { hideSpaces = e.target.checked; at = -1; draw(); });
+NARROW.addEventListener('change', draw);
+$('#files').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.matches('.copy')) copyWith(b, FILES[b.dataset.n].b, $('table', b.closest('.ui-code')) ?? b.closest('.ui-code'), 'Copied the new version');
+  else if (b.matches('.fold')) { const box = b.closest('.ui-code'), f = FILES[$$('.ui-code').indexOf(box)]; f.shut = !f.shut; box.classList.toggle('is-shut', f.shut); b.setAttribute('aria-expanded', !f.shut); document.getElementById(b.getAttribute('aria-controls')).hidden = f.shut; }
+  else if (b.matches('.open')) { const f = FILES[b.dataset.n], n = +b.dataset.n, row = b.closest('tr'), i = [...row.parentNode.rows].indexOf(row); (f.open ??= new Set()).add(+b.dataset.from); draw(); const line = $(`#f${n} tbody`).rows[i]; line.tabIndex = -1; line.style.outline = 'none'; line.focus({ preventScroll: true }); }
+  else if (b.matches('[data-show]')) { hideSpaces = false; draw(); $('#spaces').focus({ preventScroll: true }); }
+});
+/* Selecting by hand takes code only, and in the split view only from the side where it began. */
+$('#files').addEventListener('pointerdown', (e) => { const t = e.target.closest('table'), side = e.target.closest('[data-side]')?.dataset.side; if (t) { t.classList.toggle('pick-old', side === 'old' && t.matches('.split')); t.classList.toggle('pick-new', side === 'new' && t.matches('.split')); } });
+document.addEventListener('copy', (e) => { const s = getSelection(); if (s.isCollapsed) return; const t = (s.anchorNode.closest ? s.anchorNode : s.anchorNode.parentElement).closest('table.diff'); if (!t) return; const only = t.classList.contains('pick-old') ? 'old' : t.classList.contains('pick-new') ? 'new' : null, rows = $$('.tx', t).filter((c) => s.containsNode(c, true) && (!only || c.dataset.side === only)); if (rows.length < 2) return; e.preventDefault(); e.clipboardData.setData('text/plain', rows.map((c) => [...c.childNodes].filter((x) => !x.matches?.('.ui-sr')).map((x) => x.textContent).join('')).join('\n')); });
+
+if (ui.state === 'expanded') FILES[0].open = new Set(Array.from({ length: 50 }, (_, i) => i));
+draw(); if (ui.state === 'on-a-change') { at = 1; go(1); }
+</script>
+</body>
+</html>

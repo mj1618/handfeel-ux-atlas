@@ -26,14 +26,14 @@ Rebuild it with the product's own components.
 
 1. Search: the map shows all results and the list the best 20.
 2. Drag or zoom: the list and the count follow when the map stops: "16 in this area".
-3. Press a numbered pin: the map zooms in until it splits. If they cannot be split, a card lists them: "5 results here". Press a single pin: a small card opens over it and its row is tinted and brought into view.
+3. Press a numbered pin: the map zooms in on it, but never closer than the streets around it. If it is still one pin, a second press lists what it holds: "11 results here". Press a single pin: a small card opens over it and its row is tinted and brought into view.
 4. Point at a row: its pin is lit. Press the row: the item opens; Back returns to the same area.
 5. Take the tick off and move: the list stays, and the button "Search this area" appears instead.
 
 ## Behaviour
 
 - The shown area is in the address, so it can be shared and Back restores it.
-- A new search starts with the whole city again.
+- A new search starts with the whole city again, or with the area that holds its results, and closes any open card.
 - List and pins hold the same results. The list must be usable without the map.
 - Place names give way to pins and to the tick box, and are left out where they do not fit.
 - Zooming with the wheel works over the map only.
@@ -55,7 +55,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-One at a time: the list first, with a floating Map button; the map fills the screen under the header, with a floating List button. A pin opens a card at the bottom. The area always decides the list, without a tick.
+One at a time: the list first, with a floating Map button; the map fills the screen under the header, with a floating List button that has the count: "List (11)". A pin opens a card at the bottom. The area always decides the list, without a tick.
 
 ## Accessibility
 
@@ -83,9 +83,9 @@ One at a time: the list first, with a floating Map button; the map fills the scr
 
 ## Tested by agents, not by people
 
-- Feel: You point at a place and get its results. For anything without a place it is in the way.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 4.5 of 7
-- Easy: An area can be picked without knowing its name; List and pins always agree; Arrow keys, plus and minus work on the map
-- Hard: A third of the results are not on the map; At a desk the list has only two fifths of the width
-- Still open: The list of results without an address is shown beside an empty map.
+- Feel: You point at a place and see who is there. For anything without an address it is in the way.
+- Reached 10 of 10 goals, 4.3 presses on average, ease 4.8 of 7
+- Easy: The only layout that shows who is close to whom; List and pins always hold the same results; The List button on a phone says how many are in the area
+- Hard: Messages and documents are never on the map: one press more each time; No filter for status or kind
+- Still open: The results without an address are listed beside an empty map.
 - Verdict: ship-with-caveats

@@ -4,7 +4,7 @@
 Tabs such as Home and Insert, each showing large named tools in labelled groups.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toolbars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Document, report and planning tools with thirty to a hundred commands, used on large screens.
 - Avoid when: The page needs its height, most work is on phones, or there are fewer than about twenty tools.
@@ -37,8 +37,9 @@ Rebuild it with the product's own components. Not tested yet.
 - Too narrow: whole groups turn into one button with the name of the group, the least important first. A press opens the group in a small panel.
 - A folded group closes after a tool that does something, and stays for tools that are switched on and off.
 - The open tab stays until another is chosen. It never changes by itself, except for a picture.
-- Remember on this device whether the tools are hidden.
+- In a product, remember on this device whether the tools are hidden. The demo starts with them shown.
 - No tab has more than about six groups.
+- A press on the empty part of the row does nothing: the words stay selected.
 
 ## States
 
@@ -59,7 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One line at the bottom, above the keyboard. At the left a button with the name of the tab opens the list of tabs. Beside it the tools of that tab stand in one row that scrolls sideways and fades at the end.
+One line at the bottom, above the keyboard. At the left a button with the name of the tab opens the list of tabs. Beside it the tools of that tab stand in one row that scrolls sideways and fades at the end. If the tools are hidden, choosing a tab brings them back.
 
 ## Accessibility
 
@@ -85,3 +86,12 @@ One line at the bottom, above the keyboard. At the left a button with the name o
 - [Overflow toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/folds-into-more.md): When the row gets narrow, the least used tools move into a More menu.
 - [Contextual toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/changes-with-selection.md): The row shows only the tools for the thing you selected: text, table or picture.
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/document-editor.md) in Text and block editors: A sheet of paper under one bar with every tool, and a list of contents at the left.
+
+## Tested by agents, not by people
+
+- Feel: On a computer almost everything is in sight and named. On a phone it is a long strip you have to swipe.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 6 of 7
+- Easy: All five goals reached at both widths; Large tools with words under them; Three of the five goals took one press at 1280 px
+- Hard: Takes about 140 px above the page; On a phone most tools are off to the side; The Table tab appears but does not open, so it has to be noticed
+- Still open: On a phone the last tools of the Home tab are two swipes away
+- Verdict: ship-with-caveats

@@ -243,7 +243,7 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
     ui.toast(`${l.name || 'Line'} removed`, { action: 'Undo', onAction() { lines.splice(i, 0, l); if (was) open.add(l); draw(); $('.row', el(l)).focus(); } }); }
   picks.attach((x, it, text) => { const l = ln(x); if (it) take(l, it); else { l.name = text; l.code = l.unit = ''; l.qty ||= '1'; } ['name', 'qty', 'price', 'tax'].forEach((f) => { by(f + l.id).value = l[f]; }); mend(l); drawTotals(lines); bar.dirty(); focus(l, 'qty'); });
   host.addEventListener('input', (e) => { const l = ln(e.target), f = e.target.dataset.f; if (!f) return; l[f] = e.target.value; mend(l); drawTotals(lines); bar.dirty(); });
-  host.addEventListener('focusout', (e) => { const l = ln(e.target), f = e.target.dataset.f; if (!l || !f) return; if (f === 'name') { if (!e.target.uiPicked) typedName(l, e.target.value); e.target.uiPicked = false; ['qty', 'price', 'tax'].forEach((x) => { by(x + l.id).value = l[x]; }); mend(l); drawTotals(lines); } else if (['qty', 'price', 'disc'].includes(f)) { tidy(l, f); e.target.value = l[f]; } });
+  host.addEventListener('focusout', (e) => { const l = ln(e.target), f = e.target.dataset.f; if (!l || !f) return; if (f === 'name') { if (!e.target.uiPicked) typedName(l, e.target.value); e.target.uiPicked = false; ['qty', 'price', 'tax'].forEach((x) => { by(x + l.id).value = l[x]; }); mend(l); drawTotals(lines); } else if (['qty', 'price', 'disc'].includes(f)) { tidy(l, f); ui.write(e.target, l[f]); } });
   host.addEventListener('click', (e) => {
     const l = ln(e.target); if (!l) return; if (e.target.closest('.row')) return open.has(l) ? done(l) : show(l);
     const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return;

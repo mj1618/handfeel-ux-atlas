@@ -87,6 +87,7 @@ Label above value. Copy is a 44 px icon button at the right edge, Show stands le
 - [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md): Connect other systems, see that they work, and repair them when they do not.
 - [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md): Prove it is really you, with something besides a password.
 - Alternative to [Bank transfer with details to copy](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/bank-transfer-first.md) in Pay an invoice online: Amount, account and reference, each with a Copy button, and a code for the bank app.
+- Alternative to [Code block with copy button](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks/copyable-code-block.md) in Code blocks and snippets: A box with code and a Copy button that takes the code only, not the $ or line numbers.
 
 ## Tested by agents, not by people
 

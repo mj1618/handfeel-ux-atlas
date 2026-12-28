@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explained payslip</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all pay run options ---- */
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 72px; }
+  .wrap--mid { max-width: 1120px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .lead { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .top__end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-4) var(--sp-4) 104px; } .h1 { font-size: 22px; line-height: 29px; } }
+
+  /* ---- this option ---- */
+  .slip { max-width: 720px; margin: 0 auto; }
+  .pick { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-6); } .pick .ui-segment { margin-left: auto; } .pick .ui-select { width: 190px; }
+  .to { margin: 0; color: var(--text-muted); } .sum { margin: 2px 0 0; font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; } .sum:focus { outline: 0; }
+  .part { margin-top: var(--sp-8); }
+  .part__h { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .part__h .h2 { flex: 1 1 260px; } .part__h label { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); }
+  .why { list-style: none; margin: var(--sp-2) 0 0; padding: 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; } .why li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4); padding: 11px 0; border-top: 1px solid var(--line); line-height: 21px; } .why small { display: block; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .why li > span:last-child { font-weight: var(--fw-strong); white-space: nowrap; }
+  .way { margin-top: var(--sp-2); border-bottom: 1px solid var(--line); } .way details { border-top: 1px solid var(--line); } .way summary { display: grid; grid-template-columns: 176px minmax(0, 1fr) 84px 16px; gap: var(--sp-3); align-items: center; min-height: 48px; padding: 4px 0; cursor: pointer; list-style: none; font-variant-numeric: tabular-nums; } .way summary::-webkit-details-marker { display: none; } .way summary:hover { background: var(--wash-1); } .way summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); } .way summary > span:nth-child(3) { text-align: right; white-space: nowrap; } .way summary .ui-icon { color: var(--text-muted); transition: transform var(--dur-1); } .way [open] summary .ui-icon { transform: rotate(180deg); } .way .last summary { font-weight: var(--fw-strong); min-height: 56px; } .way .last { border-top-color: var(--line-press); }
+  .track { position: relative; height: 18px; } .track i { position: absolute; top: 0; bottom: 0; min-width: 3px; border-radius: 3px; background: color-mix(in oklab, var(--text) 26%, var(--surface)); } .track i.is-off { background: repeating-linear-gradient(135deg, var(--text-muted) 0 2px, transparent 2px 5px); outline: 1px solid var(--text-muted); outline-offset: -1px; } .track i.is-net { background: var(--accent); }
+  .about { padding: 0 28px var(--sp-4) 0; line-height: 21px; } .about p { margin: 0; max-width: 60ch; text-wrap: pretty; } .calc { max-width: 420px; margin: var(--sp-2) 0 0; font-size: var(--fs-13); line-height: 23px; font-variant-numeric: tabular-nums; } .calc div { display: flex; justify-content: space-between; gap: var(--sp-3); } .calc dt { color: var(--text-muted); } .calc dd { margin: 0; } .calc .tot { border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); } .calc .tot dt { color: var(--text); }
+  .top-up { margin: var(--sp-4) 0 0; line-height: 21px; text-wrap: pretty; } .asked { margin-top: var(--sp-5); } .end { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-8); }
+  .paper { padding: var(--sp-8); } .paper .heads { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-4) var(--sp-8); } .paper p { margin: 0; line-height: 21px; } .paper table { width: 100%; margin-top: var(--sp-5); border-collapse: collapse; font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; } .paper th { font-weight: var(--fw-regular); text-align: left; } .paper td { text-align: right; white-space: nowrap; } .paper th, .paper td { padding: 5px 0 5px var(--sp-3); } .paper tr > :first-child { padding-left: 0; } .paper thead th { font-weight: var(--fw-strong); border-bottom: 1px solid currentColor; } .paper thead th:not(:first-child) { text-align: right; } .paper .net > * { border-top: 1px solid currentColor; font-weight: var(--fw-strong); font-size: var(--fs-14); }
+  @media (max-width: 640px) {
+    .wrap { padding-bottom: var(--sp-10); } .pick { margin-bottom: var(--sp-5); } .pick .ui-select { width: auto; flex: 1; } .pick .ui-segment { display: flex; width: 100%; } .pick .ui-segment > * { flex: 1; }
+    .way summary { grid-template-columns: minmax(0, 1fr) auto 16px; gap: 0 var(--sp-3); padding: 10px 0; } .way summary .track { grid-row: 2; grid-column: 1 / -1; height: 10px; margin-top: 6px; } .about { padding-right: 0; } .end .ui-btn { flex: 1 1 100%; } .part__h label { width: 100%; } .part__h .ui-select { flex: 1; }
+    .paper { padding: var(--sp-4); margin-inline: -8px; } .paper table { font-size: var(--fs-12); } .paper th, .paper td { padding-left: 6px; } .paper .hide { display: none; }
+  }
+  @media print { .pick, .end, .asked { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="slip">
+  <div class="pick"><label class="h2" for="which">Payslip</label><button class="ui-btn ui-btn--icon" type="button" id="older" aria-label="Payslip before"><i data-ui-icon="chevron-left"></i></button><span class="ui-select"><select id="which"></select></span><button class="ui-btn ui-btn--icon" type="button" id="newer" aria-label="Next payslip"><i data-ui-icon="chevron-right"></i></button>
+    <span class="ui-segment" role="group" aria-label="View" id="view"><button aria-pressed="true" data-value="why">Explained</button><button aria-pressed="false" data-value="full">Full payslip</button></span></div>
+  <div id="why">
+    <p class="to" id="to"></p><h1 class="sum" id="sum" tabindex="-1"></h1><p class="lead" id="when"></p>
+    <div class="ui-alert ui-alert--info asked" id="asked" hidden><i data-ui-icon="chat"></i><div class="ui-alert__body"><p class="ui-alert__title" id="asked-t"></p><p id="asked-b"></p></div></div>
+    <section class="part" id="p-diff"><div class="part__h"><h2 class="h2" id="diff-t" role="status"></h2><label id="with-l">Compare with<span class="ui-select ui-select--sm"><select id="with"></select></span></label></div><ul class="why" id="diff"></ul></section>
+    <section class="part"><h2 class="h2">From your pay to your account</h2><div class="way" id="way"></div><p class="top-up" id="sup"></p></section>
+  </div>
+  <article class="ui-paper paper" id="full" hidden></article>
+  <div class="end"><button class="ui-btn" type="button" data-ui-dialog="ask" id="ask-b"><i data-ui-icon="chat"></i>Something looks wrong</button><button class="ui-btn" type="button" id="save"><i data-ui-icon="download"></i>Download PDF</button><button class="ui-btn" type="button" id="print" hidden><i data-ui-icon="printer"></i>Print</button></div>
+</div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="ask-t"><button class="ui-sheet__grip" type="button"></button><form id="ask-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t">What looks wrong?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><fieldset class="ui-choices" id="ask-l"><legend class="ui-sr">Line of the payslip</legend></fieldset><div class="ui-field"><label class="ui-label" for="ask-m">What did you expect?</label><textarea class="ui-textarea" id="ask-m" rows="3" aria-describedby="ask-e"></textarea><p class="ui-error" id="ask-e" hidden><i data-ui-icon="alert sm"></i><span>Write a few words, so Imogen knows what to look for.</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send to payroll</button></div></form></dialog>
+<script>
+/* ---- the same company, people and pay in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+const cash = (n) => ui.money(r2(n)), num = (n) => ui.money(r2(n), ''), plus = (n) => (r2(n) > 0 ? '+' : '') + num(n);
+/* id, name, team, h = by the hour or s = salary, rate (an hour, or for two weeks), usual hours, colour, taken off after tax */
+const PEOPLE = `silas|Silas Achterberg|Warehouse|h|31.40|76|2|Union fee 14.50
+priya|Priya Raghunathan|Office|s|4000|76|5|
+grace|Grace Nakamura|Customer service|s|2700|76|6|
+tomasz|Tomasz Wieczorek|Delivery|s|2800|76|4|
+daniel|Daniel Kowalczyk|Sales|s|3200|76|3|Extra super 100
+rosa|Rosa Delgado|Customer service|s|2600|76|1|Extra super 60
+ben|Ben Fairley|Sales|s|2400|76|2|
+imogen|Imogen Kessler|Office|s|3750|76|1|Extra super 150
+malik|Malik Osei|Warehouse|s|3480|76|2|
+hana|Hana Suzuki|Warehouse|h|29.80|60.8|1|
+luca|Luca Ferrante|Warehouse|h|29.80|76|3|Union fee 14.50
+aisha|Aisha Bello|Warehouse|h|30.60|76|3|
+jordan|Jordan Ellery|Warehouse|h|28.90|45.6|6|
+mei|Mei-Lin Hartono|Warehouse|h|29.80|38|4|
+oscar|Oscar Lindqvist|Warehouse|h|33.20|76|5|Union fee 14.50
+nadia|Nadia Rahimi|Warehouse|h|29.80|76|1|
+peter|Peter Vanderlinden|Delivery|h|32.10|76|4|
+sofia|Sofia Papadopoulos-Whitmore|Delivery|h|32.10|76|5|Extra super 40
+kofi|Kofi Mensah|Delivery|h|31.40|76|6|
+liam|Liam O’Connell|Delivery|h|31.40|60.8|2|
+yusuf|Yusuf Demir|Delivery|h|32.10|76|3|Union fee 14.50
+chloe|Chloe Marchetti|Sales|s|3400|76|1|
+arjun|Arjun Mehta|Sales|s|3150|76|2|
+freya|Freya Lindholm|Sales|s|2950|76|5|
+marcus|Marcus Adeyemi|Sales|s|4650|76|4|Extra super 200
+tessa|Tessa Brightman|Sales|s|2880|76|6|
+hugo|Hugo Pereira|Customer service|s|2540|76|3|
+ines|Inês Carvalho|Customer service|s|2540|76|2|
+ruth|Ruth Oyelaran|Customer service|s|2980|76|1|Extra super 50
+callum|Callum Whitfield|Customer service|s|1524|45.6|4|
+zara|Zara Haddad|Customer service|s|2480|76|5|
+bella|Isabella Nguyen|Office|s|3260|76|6|
+greg|Gregory Stamatopoulos|Office|s|5350|76|3|Extra super 300
+anya|Anya Volkova|Office|s|2870|76|2|
+ed|Edward Farquharson|Office|s|3920|76|4|
+leila|Leila Mansouri|Office|s|1860|45.6|1|
+will|William Tran|Office|s|3040|76|5|
+nora|Nora Fitzgibbon|Office|s|2760|76|6|`.split('\n').map((l) => { const [id, name, team, kind, rate, hours, av, off] = l.split('|'), m = off.match(/^(.+) ([\d.]+)$/); return { id, name, team, kind, rate: +rate, hours: +hours, av, off: m ? [[m[1], +m[2]]] : [] }; });
+/* what goes into a pay: hours, overtime hours, bonus, days of unpaid leave, expenses paid back, days employed out of 10 */
+const usual = (p) => ({ hours: p.hours, ot: 0, bonus: 0, unpaid: 0, exp: 0, days: 10, rate: p.rate, off: p.off });
+const NOW = { silas: { ot: 6 }, grace: { days: 5 }, tomasz: { unpaid: 3 }, daniel: { bonus: 1240 }, rosa: { exp: 24 }, ben: { days: 5, off: [['Salary advance', 1380]] } };
+const LAST = { silas: { ot: 2 }, priya: { rate: 3800 }, rosa: { bonus: 400 }, grace: null };
+const now = (p) => ({ ...usual(p), ...NOW[p.id] }), last = (p) => LAST[p.id] === null ? null : ({ ...usual(p), ...LAST[p.id] });
+/* tax for two weeks: a 26th of simplified yearly steps, plus 2% Medicare levy, in whole dollars */
+const STEPS = [[700, 0], [1730.77, .15], [5192.31, .3], [7307.69, .37], [Infinity, .45]];
+const slices = (g) => { let from = 0; const out = []; for (const [to, rate] of STEPS) { if (g <= from) break; out.push({ from, to: Math.min(to, g), rate, tax: r2((Math.min(to, g) - from) * rate) }); from = to; } return out; };
+const taxOf = (g) => g <= 0 ? 0 : Math.round(slices(g).reduce((t, s) => t + s.tax, 0) + g * .02);
+const pay = (p, x) => {
+  const day = p.kind === 'h' ? 7.6 * x.rate : x.rate / 10, base = p.kind === 'h' ? r2(x.hours * x.rate) : r2(x.rate * x.days / 10);
+  const ot = r2(x.ot * x.rate * 1.5), unpaid = r2(Math.min(base, x.unpaid * day)), gross = r2(base - unpaid + ot + x.bonus), tax = taxOf(gross), off = r2(x.off.reduce((t, o) => t + o[1], 0));
+  return { base, ot, unpaid, bonus: x.bonus, exp: x.exp, gross, tax, off, net: r2(gross - tax - off + x.exp), sup: r2((gross - ot) * .12) };
+};
+const person = (id) => PEOPLE.find((p) => p.id === id), first = (p) => p.name.split(' ')[0];
+const initials = (n) => n.split(/[ -]/).filter(Boolean).map((w) => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join('');
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.av}" aria-hidden="true">${initials(p.name)}</span>`;
+const hrs = (n) => `${Math.round(n * 100) / 100} h`, many = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`;
+const sum = (list, f) => r2(list.reduce((t, x) => t + f(x), 0));
+
+/* ---- this option ---- */
+const D = ui.date, day = (d, y) => `${d.getDate()} ${D.MONTHS[d.getMonth()]}${y ? ' ' + d.getFullYear() : ''}`;
+let me = person('rosa'), SLIPS = [], at = 0, withI = 1, view = 'why';
+/* 14 payslips since July, newest first, and the one of a year ago */
+const slipsOf = (p) => p.id === 'grace' ? [{ on: D.fromIso('2026-12-31'), x: now(p) }] : [...Array(14)].map((_, i) => ({ on: D.addDays(D.fromIso('2026-12-31'), -14 * i), x: i === 0 ? now(p) : i === 1 ? last(p) : usual(p) })).concat({ on: D.fromIso('2026-01-01'), x: { ...usual(p), rate: 2500 } });
+const w = (i) => pay(me, SLIPS[i].x), period = (s) => `${day(D.addDays(s.on, -17))} to ${day(D.addDays(s.on, -4))}`;
+const BANK = { rosa: '4471', grace: '9026' };
+
+const reasons = (a, b, x, y, on) => { // from y (before) to x (now), in words
+  const out = [], add = (t, s, n) => r2(n) && out.push([t, s, r2(n)]);
+  if (x.rate !== y.rate) add('Your salary went up', `From ${cash(y.rate)} to ${cash(x.rate)} for two weeks`, a.base - b.base);
+  if (b.bonus > a.bonus) add('No stocktake bonus this time', `You got it once, on ${day(on)}`, a.bonus - b.bonus); if (a.bonus > b.bonus) add('Stocktake bonus', 'Paid once', a.bonus - b.bonus);
+  add(a.tax < b.tax ? 'You pay less tax' : 'You pay more tax', a.tax < b.tax ? 'Because you earned less' : 'Because you earned more', b.tax - a.tax);
+  add(a.exp > b.exp ? 'Parking paid back' : 'No parking to pay back', a.exp > b.exp ? 'Your claim of 18 December' : `Last time you got ${cash(b.exp)}`, a.exp - b.exp); return out; };
+const slot = (from, to, all, k = '') => `<span class="track" aria-hidden="true"><i class="${k}" style="left:${from / all * 100}%;width:${(to - from) / all * 100}%"></i></span>`;
+const taxTable = (g) => `<dl class="calc">${slices(g).map((s) => `<div><dt>${s.rate ? `${Math.round(s.rate * 100)}% of the next ${cash(s.to - s.from)}` : `Nothing on the first ${cash(s.to)}`}</dt><dd>${num(s.tax)}</dd></div>`).join('')}<div><dt>Medicare levy, 2% of ${cash(g)}</dt><dd>${num(g * .02)}</dd></div><div class="tot"><dt>Tax, rounded to the dollar</dt><dd>${num(taxOf(g))}</dd></div></dl>`;
+const steps = () => {
+  const x = SLIPS[at].x, a = w(at), all = Math.max(a.gross, a.net), out = []; let level = 0;
+  const up = (k, t, n, about, cls) => { out.push([k, t, n, slot(level, level + n, all, cls), about]); level += n; }, down = (k, t, n, about) => { out.push([k, t, -n, slot(level - n, level, all, 'is-off'), about]); level -= n; };
+  up('salary', x.days < 10 ? 'Salary, 5 of 10 days' : 'Salary, two weeks', a.base, x.days < 10 ? `<p>You started on 21 December, so this pay covers 5 of the 10 working days. A full pay is ${cash(x.rate)} before tax, about ${cash(pay(me, usual(me)).net)} in your account.</p>` : `<p>${cash(r2(x.rate * 26))} a year, paid 26 times. For ${period(SLIPS[at])}, 76 hours, the public holiday on 25 December included.</p>`.replace(at ? /, the public holiday on 25 December included/ : /$^/, ''));
+  if (a.bonus) up('bonus', 'Stocktake bonus', a.bonus, '<p>For the stocktake on 5 December. Paid once.</p>');
+  down('tax', 'Tax', a.tax, `<p>Your employer sends this to the tax office for you. You pay more only on the part above each step, never on all of it.</p>${taxTable(a.gross)}`);
+  x.off.forEach(([t, n]) => down('extra', t, n, `<p>You asked for ${cash(n)} from each pay to go to your super fund. You can change or stop it for the next pay.</p>`));
+  if (a.exp) up('parking', 'Parking paid back', a.exp, '<p>Your claim of 18 December, approved by Ruth. It is your own money coming back, so there is no tax on it.</p>');
+  return { out, last: slot(0, a.net, all, 'is-net') };
+};
+const draw = () => {
+  const s = SLIPS[at], a = w(at), { out, last: l } = steps(), c = SLIPS[withI], first_ = !c || withI <= at;
+  $('which').value = at; $('older').disabled = at >= Math.min(13, SLIPS.length - 1); $('newer').disabled = at === 0;
+  $('to').textContent = 'You are paid'; $('sum').textContent = cash(a.net); $('when').textContent = `On ${D.DAYS[s.on.getDay()]} ${day(s.on)}, into your account ending ${BANK[me.id]}. For ${period(s)}.`;
+  if (first_) { $('diff-t').textContent = me.id === 'grace' ? 'Your first pay is for 5 of 10 days' : 'Your first payslip here'; $('with-l').hidden = true; $('diff').innerHTML = me.id === 'grace' ? `<li><span>You started on Monday 21 December<small>From 14 January you get a full pay, about ${cash(pay(me, usual(me)).net)}</small></span><span></span></li>` : ''; }
+  else { const b = w(withI), d = r2(a.net - b.net), why = reasons(a, b, s.x, c.x, c.on); $('with-l').hidden = false; $('diff-t').textContent = d ? `${cash(Math.abs(d))} ${d < 0 ? 'less' : 'more'} than on ${day(c.on, withI > 13)}` : `The same as on ${day(c.on, withI > 13)}`; $('diff').innerHTML = why.map(([t, u, n]) => `<li><span>${t}<small>${u}</small></span><span>${plus(n)}</span></li>`).join(''); }
+  $('diff').hidden = !$('diff').innerHTML; const open = [...$('way').querySelectorAll('details[open]')].map((x) => x.dataset.k);
+  $('way').innerHTML = out.map(([k, t, n, bar, about]) => `<details data-k="${k}" ${open.includes(k) ? 'open' : ''}><summary><span>${esc(t)}</span>${bar}<span>${num(n)}</span>${ui.icon('chevron-down', 'sm')}</summary><div class="about">${about}</div></details>`).join('') + `<details class="last" data-k="net" ${open.includes('net') ? 'open' : ''}><summary><span>In your account</span>${l}<span>${num(a.net)}</span>${ui.icon('chevron-down', 'sm')}</summary><div class="about"><p>Shown on your bank statement as “Brightwell Office Supplies pay”. It can take until the evening to arrive.</p></div></details>`;
+  $('sup').innerHTML = `<b class="ui-strong">On top of this,</b> Brightwell pays <b class="ui-strong ui-num">${cash(a.sup)}</b> into your super fund. That is 12% of what you earn, and it does not come out of your pay.`;
+  $('ask-l').innerHTML = '<legend class="ui-sr">Line of the payslip</legend>' + [...out.map((o) => o[1]), 'Something is missing'].map((t, i, all) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="line" value="${esc(t)}" ${i === all.length - 1 ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('');
+  full();
+};
+/* the payslip on paper, with everything the law asks for and the figures of the year */
+const full = () => {
+  const s = SLIPS[at], x = s.x, a = w(at), year = SLIPS.slice(at, 14).map((_, i) => w(at + i)), y = (f) => num(sum(year, f)), rows = (list) => list.map(([t, h, r, n, u]) => `<tr><th scope="row">${esc(t)}</th><td class="hide">${h}</td><td class="hide">${r}</td><td>${n}</td><td>${u}</td></tr>`).join('');
+  $('full').innerHTML = `<div class="heads"><div><h1 class="ui-title">Payslip</h1><p>${esc(me.name)}, ${me.team}</p><p>Employee ${me.id === 'grace' ? '1052' : '1017'}</p></div><div><p><b>Brightwell Office Supplies Pty Ltd</b></p><p>ABN 00 000 000 000</p><p>Period ${period(s)}</p><p>Paid ${day(s.on, 1)}</p></div></div>
+  <table><thead><tr><th scope="col">Earnings</th><th scope="col" class="hide">Hours</th><th scope="col" class="hide">Rate</th><th scope="col">This pay</th><th scope="col">Since 1 July</th></tr></thead><tbody>${rows([['Salary', num(7.6 * x.days), num(x.rate / 76), num(a.base), y((q) => q.base)], ...(sum(year, (q) => q.bonus) ? [['Stocktake bonus', '', '', num(a.bonus), y((q) => q.bonus)]] : []), ['Gross', '', '', num(a.gross), y((q) => q.gross)]])}</tbody>
+  <thead><tr><th scope="col" style="padding-top:20px">Taken off</th><th class="hide"></th><th class="hide"></th><th></th><th></th></tr></thead><tbody>${rows([['Tax withheld', '', '', num(-a.tax), y((q) => -q.tax)], ...x.off.map(([t, n]) => [`${t}, after tax`, '', '', num(-n), y((q) => -q.off)])])}</tbody>
+  ${sum(year, (q) => q.exp) ? `<thead><tr><th scope="col" style="padding-top:20px">Not taxed</th><th class="hide"></th><th class="hide"></th><th></th><th></th></tr></thead><tbody>${rows([['Expenses paid back', '', '', num(a.exp), y((q) => q.exp)]])}</tbody>` : ''}
+  <tbody>${`<tr class="net"><th scope="row">Net pay</th><td class="hide"></td><td class="hide"></td><td>${num(a.net)}</td><td>${y((q) => q.net)}</td></tr>`}</tbody></table>
+  <table><thead><tr><th scope="col">Paid by Brightwell on top</th><th scope="col">This pay</th><th scope="col">Since 1 July</th></tr></thead><tbody><tr><th scope="row">Super, 12%</th><td>${num(a.sup)}</td><td>${y((q) => q.sup)}</td></tr></tbody></table>
+  <p class="ui-small" style="margin-top:20px">Paid into account ending ${BANK[me.id]}. Annual leave left: ${me.id === 'grace' ? '0.4' : '9.5'} days.</p>`;
+};
+const setView = (v) => { view = v; $('why').hidden = v !== 'why'; $('full').hidden = v !== 'full'; $('print').hidden = v !== 'full'; $('view').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+const pickSlip = (i) => { at = i; withI = Math.min(i + 1, 13); fill(); draw(); };
+const fill = () => { $('which').innerHTML = SLIPS.slice(0, 14).map((s, i) => `<option value="${i}">${day(s.on, 1)}</option>`).join(''); $('with').innerHTML = SLIPS.map((s, i) => i > at ? `<option value="${i}" ${i === withI ? 'selected' : ''}>${i > 13 ? 'A year ago' : day(s.on)}</option>` : '').join(''); };
+$('which').onchange = (e) => pickSlip(+e.target.value); $('older').onclick = () => pickSlip(at + 1); $('newer').onclick = () => pickSlip(at - 1); $('with').onchange = (e) => { withI = +e.target.value; draw(); }; $('view').addEventListener('ui:change', (e) => setView(e.detail.value));
+$('save').onclick = () => ui.toast(`payslip-${D.iso(SLIPS[at].on)}.pdf saved`, { kind: 'good' }); $('print').onclick = () => print();
+const asked = (line, text) => { $('asked').hidden = false; $('asked-t').textContent = `You asked about: ${line}`; $('asked-b').textContent = `“${text}” Sent to Imogen in payroll today at 2:14 pm. You get a message when she answers.`; $('ask-b').lastChild.textContent = 'Ask something else'; };
+$('ask-f').onsubmit = (e) => { e.preventDefault(); const t = $('ask-m').value.trim(); $('ask-e').hidden = !!t; if (!t) { $('ask-m').setAttribute('aria-invalid', 'true'); $('ask-m').focus(); return; } $('ask-m').removeAttribute('aria-invalid'); asked($('ask-f').elements.line.value, t); $('ask-m').value = ''; ui.close('ask'); setView('why'); $('asked').scrollIntoView({ block: 'nearest' }); ui.say('Sent to payroll'); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state; if (s === 'first-payslip') me = person('grace'); SLIPS = slipsOf(me); pickSlip(s === 'nothing-changed' ? 2 : 0); if (s === 'full-payslip') setView('full');
+  if (s === 'tax-opened') $('way').querySelector('[data-k="tax"]').open = true; if (s === 'question-sent') asked('Something is missing', 'I also claimed $18.40 for postage on 21 December.');
+}, { once: true });
+</script>
+</body>
+</html>

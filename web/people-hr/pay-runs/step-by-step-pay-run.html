@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step-by-step pay run</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all pay run options ---- */
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 72px; }
+  .wrap--mid { max-width: 1120px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .lead { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .top__end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-4) var(--sp-4) 104px; } .h1 { font-size: 22px; line-height: 29px; } }
+
+  /* ---- this option ---- */
+  .head { display: flex; align-items: center; gap: var(--sp-4); max-width: 1120px; margin: 0 auto; padding: var(--sp-3) var(--sp-8); } .head b { font-weight: var(--fw-strong); } .head .ui-steps { flex: 0 1 460px; margin: 0 auto; } .head .ui-steps li { flex: 1; } .headwrap { border-bottom: 1px solid var(--line); }
+  .wrap--mid { max-width: 1120px; padding-top: var(--sp-8); padding-bottom: 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 0 var(--sp-12); align-items: start; min-height: calc(100vh - 190px); min-height: calc(100dvh - 190px); align-content: start; }
+  .l { list-style: none; margin: var(--sp-5) 0 0; padding: 0; border-bottom: 1px solid var(--line); } .l > li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; padding: 12px 0; border-top: 1px solid var(--line); } .l b { font-weight: var(--fw-medium); } .l small { display: block; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .l small.bad { color: var(--bad); } .l .amt { font-variant-numeric: tabular-nums; white-space: nowrap; display: flex; align-items: center; gap: var(--sp-2); }
+  .bank { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-3); padding-top: var(--sp-3); } .bank .ui-field { flex: 0 1 150px; min-width: 0; } .bank .ui-error { flex-basis: 100%; }
+  .rest { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-top: var(--sp-4); } .names { margin: var(--sp-2) 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 21px; }
+  .hours { width: 100%; margin-top: var(--sp-5); border-collapse: collapse; font-variant-numeric: tabular-nums; } .hours th, .hours td { padding: 5px 0 5px var(--sp-3); border-bottom: 1px solid var(--line); text-align: right; font-weight: var(--fw-regular); } .hours tr > :first-child { padding-left: 0; text-align: left; } .hours thead th { font-size: var(--fs-13); line-height: 24px; color: var(--text-muted); border-bottom-color: var(--line-press); } .hours .ui-input { width: 84px; margin-left: auto; } .hours small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .hours small.warn { color: var(--warn); } .hours td:nth-child(2) { color: var(--text-muted); } .hours tr.is-new td:last-child { font-weight: var(--fw-strong); }
+  .add { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 120px auto; gap: var(--sp-3); align-items: end; margin-top: var(--sp-6); }
+  .add .ui-error { grid-column: 1 / -1; }
+  .side { position: sticky; top: var(--sp-6); padding-left: var(--sp-6); border-left: 1px solid var(--line); } .big { margin: 2px 0 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; font-variant-numeric: tabular-nums; } .side .ui-dl { margin: var(--sp-4) 0 0; padding-top: var(--sp-3); border-top: 1px solid var(--line); }
+  .huge { margin: var(--sp-5) 0 0; font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; } .check { margin: var(--sp-3) 0 0; max-width: 480px; } .sub { margin-top: var(--sp-8) !important; }
+  .foot { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: var(--sp-3); margin-top: var(--sp-6); padding: var(--sp-3) 0; border-top: 1px solid var(--line); background: var(--surface); } .foot p { margin: 0 0 0 auto; } html { --bar-bottom: 64px; }
+  .fin { max-width: 600px; padding-bottom: var(--sp-12); } .fin .ui-timeline { margin: var(--sp-6) 0; } .act { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (max-width: 860px) {
+    .head { flex-wrap: wrap; padding: var(--sp-2) var(--sp-4) var(--sp-3); gap: var(--sp-2) var(--sp-3); } .head .ui-steps { order: 3; width: 100%; margin: 0; } .head .ui-btn { margin-left: auto; } .wrap--mid { padding-top: var(--sp-5); }
+    .two { grid-template-columns: minmax(0, 1fr); min-height: calc(100vh - 230px); min-height: calc(100dvh - 230px); } .side { display: none; } .foot { margin-inline: calc(-1 * var(--sp-4)); padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); } .foot p { display: none; } .foot .ui-btn--primary { flex: 1; }
+    .add { grid-template-columns: 1fr 1fr; } .add > :first-child, .add > .ui-btn { grid-column: 1 / -1; } .l > .is-wide { grid-template-columns: 28px minmax(0, 1fr); } .is-wide .amt { grid-column: 2; margin-top: 6px; } .l .two-l { flex-direction: column; align-items: flex-end; gap: 0; } .bank .ui-field { flex: 1 1 110px; } .hours td:nth-child(2), .hours th:nth-child(2) { display: none; } .hours .ui-input { width: 68px; } .hours th, .hours td { padding-left: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="headwrap"><header class="head"><b>Pay for 14 to 27 December</b><ol class="ui-steps" id="steps" aria-label="Steps"></ol><button class="ui-btn ui-btn--ghost" type="button" id="exit">Finish later</button></header></div>
+<main class="wrap wrap--mid"><div id="flow"><div class="two"><section aria-labelledby="q"><h1 class="h1" id="q" tabindex="-1"></h1><p class="lead" id="q-s"></p><div id="body"></div></section>
+  <aside class="side" aria-label="So far"><p class="quiet">Net pay so far</p><p class="big" id="so"></p><p class="quiet" id="so-s"></p><dl class="ui-dl"><dt>Approve by</dt><dd>Tue 29 Dec, 4 pm</dd><dt>Paid on</dt><dd>Thu 31 Dec</dd></dl></aside></div>
+  <div class="foot" id="foot" data-ui-foot><button class="ui-btn ui-btn--lg" type="button" id="back">Back</button><p class="quiet" id="saved">Every step is saved.</p><button class="ui-btn ui-btn--lg ui-btn--primary" type="button" id="next"></button></div></div>
+  <section class="fin" id="fin" hidden></section></main>
+<script>
+/* ---- the same company, people and pay in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+const cash = (n) => ui.money(r2(n)), num = (n) => ui.money(r2(n), ''), plus = (n) => (r2(n) > 0 ? '+' : '') + num(n);
+/* id, name, team, h = by the hour or s = salary, rate (an hour, or for two weeks), usual hours, colour, taken off after tax */
+const PEOPLE = `silas|Silas Achterberg|Warehouse|h|31.40|76|2|Union fee 14.50
+priya|Priya Raghunathan|Office|s|4000|76|5|
+grace|Grace Nakamura|Customer service|s|2700|76|6|
+tomasz|Tomasz Wieczorek|Delivery|s|2800|76|4|
+daniel|Daniel Kowalczyk|Sales|s|3200|76|3|Extra super 100
+rosa|Rosa Delgado|Customer service|s|2600|76|1|Extra super 60
+ben|Ben Fairley|Sales|s|2400|76|2|
+imogen|Imogen Kessler|Office|s|3750|76|1|Extra super 150
+malik|Malik Osei|Warehouse|s|3480|76|2|
+hana|Hana Suzuki|Warehouse|h|29.80|60.8|1|
+luca|Luca Ferrante|Warehouse|h|29.80|76|3|Union fee 14.50
+aisha|Aisha Bello|Warehouse|h|30.60|76|3|
+jordan|Jordan Ellery|Warehouse|h|28.90|45.6|6|
+mei|Mei-Lin Hartono|Warehouse|h|29.80|38|4|
+oscar|Oscar Lindqvist|Warehouse|h|33.20|76|5|Union fee 14.50
+nadia|Nadia Rahimi|Warehouse|h|29.80|76|1|
+peter|Peter Vanderlinden|Delivery|h|32.10|76|4|
+sofia|Sofia Papadopoulos-Whitmore|Delivery|h|32.10|76|5|Extra super 40
+kofi|Kofi Mensah|Delivery|h|31.40|76|6|
+liam|Liam O’Connell|Delivery|h|31.40|60.8|2|
+yusuf|Yusuf Demir|Delivery|h|32.10|76|3|Union fee 14.50
+chloe|Chloe Marchetti|Sales|s|3400|76|1|
+arjun|Arjun Mehta|Sales|s|3150|76|2|
+freya|Freya Lindholm|Sales|s|2950|76|5|
+marcus|Marcus Adeyemi|Sales|s|4650|76|4|Extra super 200
+tessa|Tessa Brightman|Sales|s|2880|76|6|
+hugo|Hugo Pereira|Customer service|s|2540|76|3|
+ines|Inês Carvalho|Customer service|s|2540|76|2|
+ruth|Ruth Oyelaran|Customer service|s|2980|76|1|Extra super 50
+callum|Callum Whitfield|Customer service|s|1524|45.6|4|
+zara|Zara Haddad|Customer service|s|2480|76|5|
+bella|Isabella Nguyen|Office|s|3260|76|6|
+greg|Gregory Stamatopoulos|Office|s|5350|76|3|Extra super 300
+anya|Anya Volkova|Office|s|2870|76|2|
+ed|Edward Farquharson|Office|s|3920|76|4|
+leila|Leila Mansouri|Office|s|1860|45.6|1|
+will|William Tran|Office|s|3040|76|5|
+nora|Nora Fitzgibbon|Office|s|2760|76|6|`.split('\n').map((l) => { const [id, name, team, kind, rate, hours, av, off] = l.split('|'), m = off.match(/^(.+) ([\d.]+)$/); return { id, name, team, kind, rate: +rate, hours: +hours, av, off: m ? [[m[1], +m[2]]] : [] }; });
+/* what goes into a pay: hours, overtime hours, bonus, days of unpaid leave, expenses paid back, days employed out of 10 */
+const usual = (p) => ({ hours: p.hours, ot: 0, bonus: 0, unpaid: 0, exp: 0, days: 10, rate: p.rate, off: p.off });
+const NOW = { silas: { ot: 6 }, grace: { days: 5 }, tomasz: { unpaid: 3 }, daniel: { bonus: 1240 }, rosa: { exp: 24 }, ben: { days: 5, off: [['Salary advance', 1380]] } };
+const LAST = { silas: { ot: 2 }, priya: { rate: 3800 }, rosa: { bonus: 400 }, grace: null };
+const now = (p) => ({ ...usual(p), ...NOW[p.id] }), last = (p) => LAST[p.id] === null ? null : ({ ...usual(p), ...LAST[p.id] });
+/* tax for two weeks: a 26th of simplified yearly steps, plus 2% Medicare levy, in whole dollars */
+const STEPS = [[700, 0], [1730.77, .15], [5192.31, .3], [7307.69, .37], [Infinity, .45]];
+const slices = (g) => { let from = 0; const out = []; for (const [to, rate] of STEPS) { if (g <= from) break; out.push({ from, to: Math.min(to, g), rate, tax: r2((Math.min(to, g) - from) * rate) }); from = to; } return out; };
+const taxOf = (g) => g <= 0 ? 0 : Math.round(slices(g).reduce((t, s) => t + s.tax, 0) + g * .02);
+const pay = (p, x) => {
+  const day = p.kind === 'h' ? 7.6 * x.rate : x.rate / 10, base = p.kind === 'h' ? r2(x.hours * x.rate) : r2(x.rate * x.days / 10);
+  const ot = r2(x.ot * x.rate * 1.5), unpaid = r2(Math.min(base, x.unpaid * day)), gross = r2(base - unpaid + ot + x.bonus), tax = taxOf(gross), off = r2(x.off.reduce((t, o) => t + o[1], 0));
+  return { base, ot, unpaid, bonus: x.bonus, exp: x.exp, gross, tax, off, net: r2(gross - tax - off + x.exp), sup: r2((gross - ot) * .12) };
+};
+const person = (id) => PEOPLE.find((p) => p.id === id), first = (p) => p.name.split(' ')[0];
+const initials = (n) => n.split(/[ -]/).filter(Boolean).map((w) => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join('');
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.av}" aria-hidden="true">${initials(p.name)}</span>`;
+const hrs = (n) => `${Math.round(n * 100) / 100} h`, many = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`;
+const sum = (list, f) => r2(list.reduce((t, x) => t + f(x), 0));
+
+/* ---- this option ---- */
+/* two things that stop a pay run, and how to put them right on the spot */
+const FIX = { grace: 'missing', ben: '' }; // grace: missing, given or later. ben: '' or the advance that is taken now
+const stops = (p, x) => { const n = pay(p, x).net; return p.id === 'grace' && FIX.grace === 'missing' ? { kind: 'bank', title: 'Grace has no bank details', text: `She started on 21 December. Her ${cash(n)} has nowhere to go.` } : n < 0 ? { kind: 'below', title: `${first(p)} would get less than nothing`, text: `The whole salary advance of ${cash(x.off[0][1])} comes off a pay of ${cash(n + x.off[0][1])}.` } : null; };
+const bankForm = (key) => `<form class="bank" data-bank novalidate><div class="ui-field"><label class="ui-label" for="bsb-${key}">BSB</label><input class="ui-input" id="bsb-${key}" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="000-000"></div><div class="ui-field"><label class="ui-label" for="acc-${key}">Account number</label><input class="ui-input" id="acc-${key}" inputmode="numeric" maxlength="10" autocomplete="off"></div><button class="ui-btn ui-btn--lg">Save details</button><button class="ui-btn ui-btn--link" type="button" data-later>Pay Grace later instead</button><p class="ui-error" id="err-${key}" hidden><i data-ui-icon="alert sm"></i><span></span></p></form>`;
+const bankCheck = (form) => { const [a, b] = form.querySelectorAll('input'), bsb = a.value.replace(/\D/g, ''), acc = b.value.replace(/\D/g, ''), e = form.querySelector('.ui-error'), wrong = bsb.length !== 6 ? [a, 'A BSB has 6 digits.'] : acc.length < 6 ? [b, 'An account number has 6 to 10 digits.'] : null;
+  [a, b].forEach((i) => { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); }); e.hidden = !wrong; if (wrong) { e.querySelector('span').textContent = wrong[1]; wrong[0].setAttribute('aria-invalid', 'true'); wrong[0].setAttribute('aria-describedby', e.id); wrong[0].focus(); } return !wrong; };
+const lessAdvance = (p, x) => { const owed = x.off[0][1], can = r2(owed + pay(p, x).net); return { can, left: r2(owed - can), off: [['Salary advance, part', can]] }; };
+const X = Object.fromEntries(PEOPLE.map((p) => [p.id, now(p)])), skipped = new Set(), STEP = ['People', 'Hours', 'Extras', 'Check']; let at = 0, pending = true, namesOpen = false, sentIt = false, early = 0;
+const w = (p) => pay(p, X[p.id]), on = () => PEOPLE.filter((p) => !skipped.has(p.id) && !(p.id === 'grace' && FIX.grace === 'later')), total = () => sum(on(), (p) => Math.max(0, w(p).net)), paidTo = () => on().filter((p) => w(p).net > 0).length;
+const KIND = { bonus: ['Bonus', '$'], commission: ['Commission', '$'], exp: ['Expenses paid back', '$'], unpaid: ['Unpaid leave', 'days'] };
+let extras = [{ id: 'daniel', k: 'commission', v: 1240, src: 'From the sales sheet' }, { id: 'rosa', k: 'exp', v: 24, src: 'Parking, approved by Ruth' }, { id: 'tomasz', k: 'unpaid', v: 3, src: 'From his leave request, 21 to 23 December' }];
+const apply = () => PEOPLE.forEach((p) => { const mine = extras.filter((e) => e.id === p.id), s = (...k) => sum(mine.filter((e) => k.includes(e.k)), (e) => e.v); X[p.id] = { ...X[p.id], bonus: s('bonus', 'commission'), exp: s('exp'), unpaid: s('unpaid') }; });
+const side = () => { $('so').textContent = cash(total()); $('so-s').textContent = `${paidTo()} people. Last pay was ${cash(sum(PEOPLE, (p) => last(p) ? pay(p, last(p)).net : 0))}.`; };
+const steps = () => { $('steps').innerHTML = STEP.map((t, i) => `<li class="${sentIt || i < at ? 'is-done' : ''}" ${!sentIt && i === at ? 'aria-current="step"' : ''}>${i < at && !sentIt ? `<a href="#${t}" data-step="${i}">${t}</a>` : t}</li>`).join(''); };
+
+const people = () => {
+  const g = person('grace'), b = person('ben'), others = PEOPLE.filter((p) => p !== g && p !== b), s = stops(g, X.grace);
+  $('q').textContent = 'Who gets paid?'; $('q-s').textContent = 'One person is new and one has left. Everybody else is the same as last time.';
+  $('body').innerHTML = `<ul class="l"><li>${face(g)}<span><b>${g.name}</b><small>New. Started on Monday 21 December, so 5 of 10 days</small>${FIX.grace === 'missing' ? '<small class="bad">No bank details yet</small>' : FIX.grace === 'later' ? '<small>Paid later, when her bank details are here</small>' : ''}</span><span class="amt">${FIX.grace === 'later' ? '<button class="ui-btn" type="button" data-undo-later>Pay now</button>' : cash(w(g).net)}</span>${s ? bankForm('st') : ''}</li>
+    <li>${face(b)}<span><b>${b.name}</b><small>Left on Friday 18 December, so 5 of 10 days. His last pay, before his salary advance</small></span><span class="amt">${cash(w({ ...b }).net < 0 ? r2(w(b).gross - w(b).tax) : w(b).net)}</span></li>${[...skipped].map((id) => `<li>${face(person(id))}<span><b>${esc(person(id).name)}</b><small>Left out of this pay</small></span><span class="amt"><button class="ui-btn" type="button" data-in="${id}">Put back</button></span></li>`).join('')}</ul>
+    <div class="rest"><span>${36 - skipped.size} others as usual</span><button class="ui-btn ui-btn--sm" type="button" id="who-b" aria-expanded="${namesOpen}">${namesOpen ? 'Hide' : 'Show'} them</button><button class="ui-btn ui-btn--sm" type="button" data-ui-menu="leave">Leave somebody out</button></div>${namesOpen ? `<p class="names">${others.filter((p) => !skipped.has(p.id)).map((p) => esc(p.name)).join(', ')}</p>` : ''}
+    <div class="ui-menu" id="leave" popover aria-label="Leave somebody out"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Find a person" aria-label="Find a person"></label><div role="menu" aria-label="People" style="max-height:260px;overflow:auto">${others.filter((p) => !skipped.has(p.id)).map((p) => `<button class="ui-menu__item" data-out="${p.id}"><span>${esc(p.name)}</span></button>`).join('')}</div><p class="ui-menu__none" hidden>Nobody by that name</p></div>`;
+};
+const hours = () => {
+  $('q').textContent = 'Did anybody work different hours?'; $('q-s').textContent = `These ${PEOPLE.filter((p) => p.kind === 'h' && !skipped.has(p.id)).length} people are paid by the hour. The figures come from their timesheets. Change what is wrong.`;
+  $('body').innerHTML = `<table class="hours"><thead><tr><th scope="col">Person</th><th scope="col">Usual</th><th scope="col">Hours</th><th scope="col">Overtime</th><th scope="col">Gross</th></tr></thead><tbody>${PEOPLE.filter((p) => p.kind === 'h' && !skipped.has(p.id)).map((p) => `<tr data-id="${p.id}"><th scope="row">${esc(p.name)}<small class="${p.id === 'silas' && pending ? 'warn' : ''}">${p.id === 'silas' && pending ? '4 h of Sat 19 December are not approved. <button class="ui-link" type="button" data-add4>Add them</button>' : `${cash(p.rate)} an hour`}</small></th><td>${hrs(p.hours)}</td>${['hours', 'ot'].map((k) => `<td><input class="ui-input ui-input--num" data-k="${k}" inputmode="decimal" autocomplete="off" value="${X[p.id][k]}" aria-label="${esc(p.name)}, ${k === 'ot' ? 'overtime' : 'hours'}"></td>`).join('')}<td class="g"></td></tr>`).join('')}</tbody></table>`;
+  $('body').querySelectorAll('.hours tbody tr').forEach(gross);
+};
+const gross = (tr) => { const p = person(tr.dataset.id), x = X[p.id]; tr.querySelector('.g').textContent = num(w(p).gross); tr.classList.toggle('is-new', x.hours !== p.hours || x.ot > 0); };
+const extra = () => {
+  const b = person('ben'), s = stops(b, X.ben), adv = X.ben.off[0];
+  $('q').textContent = 'Anything extra this time?'; $('q-s').textContent = 'Bonuses, commission, expenses and unpaid leave. They count for this pay only.';
+  $('body').innerHTML = `<ul class="l">${extras.map((e, i) => `<li>${face(person(e.id))}<span><b>${esc(person(e.id).name)}</b><small>${KIND[e.k][0]}. ${esc(e.src)}</small></span><span class="amt">${e.k === 'unpaid' ? many(e.v, 'day') : cash(e.v)}<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-del="${i}" aria-label="Remove ${KIND[e.k][0].toLowerCase()} for ${esc(person(e.id).name)}"><i data-ui-icon="x sm"></i></button></span></li>`).join('')}
+    <li class="${s ? 'is-wide' : ''}">${face(b)}<span><b>${b.name}</b><small>${esc(adv[0])} from October, taken off</small>${s ? `<small class="bad">More than he earned. He would get ${cash(w(b).net)}</small>` : `<small>He gets $0.00 and still owes ${cash(r2(1380 - adv[1]))}</small>`}</span><span class="amt">${s ? `<button class="ui-btn" type="button" data-less>Take only ${cash(lessAdvance(b, X.ben).can)}</button>` : cash(-adv[1])}</span></li></ul>
+    <form class="add" id="add" novalidate><div class="ui-field"><label class="ui-label" for="a-who">Person</label><span class="ui-select"><select id="a-who"><option value="">Choose</option>${[...on()].sort((a, b) => a.name.localeCompare(b.name)).map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="a-k">What</label><span class="ui-select"><select id="a-k">${Object.entries(KIND).map(([k, [t]]) => `<option value="${k}">${t}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="a-v" id="a-l">Amount</label><input class="ui-input ui-input--num" id="a-v" inputmode="decimal" autocomplete="off"></div><button class="ui-btn ui-btn--lg">Add</button><p class="ui-error" id="a-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></form>`;
+};
+const check = () => {
+  const d = on().map((p) => ({ p, d: r2(w(p).net - (last(p) ? pay(p, last(p)).net : 0)) })).filter((x) => x.d).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)), was = sum(PEOPLE, (p) => last(p) ? pay(p, last(p)).net : 0), diff = r2(total() - was);
+  $('q').textContent = 'Is this right?'; $('q-s').textContent = 'Nobody is paid until you press the button below.';
+  $('body').innerHTML = `<p class="huge">${cash(total())}</p><p class="lead">To ${paidTo()} people, ${cash(Math.abs(diff))} ${diff < 0 ? 'less' : 'more'} than last time.</p><dl class="ui-dl check"><dt>Leaves</dt><dd>Wages account 3381, Wed 30 December</dd><dt>Arrives</dt><dd>Thu 31 December</dd><dt>Tax, paid to the tax office</dt><dd class="ui-num">${cash(sum(on(), (p) => w(p).tax))}</dd><dt>Super, on top</dt><dd class="ui-num">${cash(sum(on(), (p) => w(p).sup))}</dd></dl>
+    <h2 class="h2 sub">${many(d.length, 'person', 'people')} not the same as last time</h2><ul class="l" style="margin-top:8px">${d.map(({ p, d: n }) => `<li>${face(p)}<span><b>${esc(p.name)}</b><small>${last(p) ? `${cash(pay(p, last(p)).net)} last time` : 'First pay'}</small></span><span class="amt two-l">${num(w(p).net)}<span class="ui-muted">(${plus(n)})</span></span></li>`).join('')}</ul>`;
+};
+const draw = (focus) => { apply(); steps(); side(); [people, hours, extra, check][at](); $('back').hidden = !at; $('next').textContent = at === 3 ? `Pay ${paidTo()} people` : `Next: ${STEP[at + 1].toLowerCase()}`; document.title = `${STEP[at]}, step-by-step pay run`; if (focus) { scrollTo(0, 0); $('q').focus({ preventScroll: true }); } };
+const go = (i) => { early = Date.now(); at = i; ui.toast.clear(); draw(true); };
+$('back').onclick = () => go(at - 1); $('steps').onclick = (e) => { const a = e.target.closest('[data-step]'); if (a) { e.preventDefault(); go(+a.dataset.step); } };
+$('next').onclick = () => {
+  if (Date.now() - early < 500) return;
+  if (at === 0 && FIX.grace === 'missing') { const f = $('body').querySelector('.bank'); if (bankCheck(f)) { FIX.grace = 'given'; go(1); } return; }
+  if (at === 1 && $('body').querySelector('[aria-invalid]')) { $('body').querySelector('[aria-invalid]').focus(); return; }
+  if (at === 2 && stops(person('ben'), X.ben)) { $('body').querySelector('[data-less]').focus(); ui.toast('Ben would get less than nothing. Take a smaller part of his advance.', { kind: 'warn' }); return; }
+  if (at < 3) go(at + 1); else done();
+};
+$('body').addEventListener('click', (e) => {
+  const q = (s) => e.target.closest(s), t = (s) => q(s)?.dataset;
+  if (q('#who-b')) { namesOpen = !namesOpen; draw(); $('who-b').focus(); } else if (q('[data-later]')) { FIX.grace = 'later'; draw(); $('body').querySelector('[data-undo-later]').focus(); } else if (q('[data-undo-later]')) { FIX.grace = 'missing'; draw(); $('bsb-st').focus(); }
+  else if (q('[data-out]')) { const id = t('[data-out]').out; ui.hide($('leave')); skipped.add(id); draw(); $('body').querySelector(`[data-in="${id}"]`).focus(); } else if (q('[data-in]')) { skipped.delete(t('[data-in]').in); draw(); $('who-b').focus(); }
+  else if (q('[data-add4]')) { pending = false; const i = $('body').querySelector('[data-id="silas"] [data-k="ot"]'); X.silas.ot += 4; draw(); $('body').querySelector('[data-id="silas"] [data-k="ot"]').focus(); ui.toast('4 h added for Silas', { action: 'Undo', onAction: () => { pending = true; X.silas.ot -= 4; draw(); } }); }
+  else if (q('[data-del]')) { const i = +t('[data-del]').del, [x] = extras.splice(i, 1); draw(); $('a-who').focus({ preventScroll: true }); ui.toast(`${KIND[x.k][0]} for ${first(person(x.id))} removed`, { action: 'Undo', onAction: () => { extras.splice(i, 0, x); draw(); } }); }
+  else if (q('[data-less]')) { const was = X.ben.off; X.ben.off = lessAdvance(person('ben'), X.ben).off; draw(); $('next').focus({ preventScroll: true }); ui.toast('Ben still owes $279.00', { action: 'Undo', onAction: () => { X.ben.off = was; draw(); } }); }
+});
+$('body').addEventListener('input', (e) => { const k = e.target.dataset.k; if (!k) return; const t = e.target.value.trim(), v = /^\d+:[0-5]\d$/.test(t) ? r2(+t.split(':')[0] + t.split(':')[1] / 60) : t === '' ? 0 : +t, ok = v >= 0 && v < 200; if (ok) { e.target.removeAttribute('aria-invalid'); const tr = e.target.closest('tr'); X[tr.dataset.id][k] = v; gross(tr); side(); } else e.target.setAttribute('aria-invalid', 'true'); });
+$('body').addEventListener('change', (e) => { if (e.target.id === 'a-k') $('a-l').textContent = e.target.value === 'unpaid' ? 'Days' : 'Amount'; if (e.target.dataset.k && e.target.hasAttribute('aria-invalid')) ui.toast('Type hours, such as 7.5 or 7:30.', { kind: 'warn' }); });
+$('body').addEventListener('submit', (e) => { e.preventDefault(); if (e.target.matches('.bank')) { if (bankCheck(e.target)) { FIX.grace = 'given'; draw(); $('next').focus({ preventScroll: true }); ui.toast('Bank details saved for Grace', { kind: 'good' }); } return; }
+  const id = $('a-who').value, k = $('a-k').value, v = +$('a-v').value.replace(/[$,\s]/g, ''), bad = !id ? [$('a-who'), 'Choose a person.'] : !(v > 0) || v > (k === 'unpaid' ? 10 : 100000) ? [$('a-v'), k === 'unpaid' ? 'Type days, up to 10.' : 'Type an amount, such as 250.'] : null; [$('a-who'), $('a-v')].forEach((i) => i.removeAttribute('aria-invalid')); $('a-e').hidden = !bad; if (bad) { $('a-e').querySelector('span').textContent = bad[1]; bad[0].setAttribute('aria-invalid', 'true'); bad[0].focus(); return; }
+  extras.push({ id, k, v, src: 'Added by you' }); draw(); $('a-who').focus({ preventScroll: true }); ui.say(`Added for ${person(id).name}`); });
+$('exit').onclick = () => fin(`<h1 class="h1" id="f-t" tabindex="-1">Saved at “${STEP[at]}”</h1><p class="lead">Nobody has been paid. Finish by tomorrow, Tue 29 December, 4 pm. We remind you at 9 am.</p><div class="act" style="margin-top:20px"><button class="ui-btn ui-btn--primary" type="button" data-on>Go on with ${STEP[at].toLowerCase()}</button></div>`);
+const fin = (html, focus = true) => { $('flow').hidden = true; $('exit').hidden = true; $('fin').hidden = false; $('fin').innerHTML = html; steps(); if (focus) { scrollTo(0, 0); $('f-t').focus({ preventScroll: true }); } };
+const done = (focus) => { sentIt = true; ui.toast.clear(); const line = (c, t, d) => `<li class="${c}">${c === 'is-now' ? `<b>${t}</b>` : `<span>${t}</span>`}<time>${d}</time></li>`; fin(`<h1 class="h1" id="f-t" tabindex="-1">Done. ${paidTo()} people get ${cash(total())}</h1><p class="lead">You have nothing left to do for this pay.</p><ol class="ui-timeline">${line('is-done', 'You approved it', 'Today, 2:14 pm')}${line('is-now', 'You can still stop it', 'Until tomorrow, Tue 29 December, 4 pm')}${line('is-next', 'The money leaves wages account 3381', 'Wed 30 December')}${line('is-next', 'Everybody is paid and gets a payslip', 'Thu 31 December, 7 am')}</ol><div class="act"><button class="ui-btn" type="button" data-stop>Stop this pay</button><button class="ui-btn" type="button" data-file>${ui.icon('download')}Download summary</button></div>`, focus); };
+$('fin').onclick = (e) => { const q = (s) => e.target.closest(s); if (q('[data-file]')) ui.toast('pay-summary-31-december.pdf saved', { kind: 'good' }); else if (q('[data-on]') || q('[data-stop]')) { sentIt = false; $('fin').hidden = true; $('flow').hidden = false; $('exit').hidden = false; draw(true); if (q('[data-stop]')) ui.toast('Stopped. Nobody is paid until you approve again.'); } };
+document.addEventListener('ui:state', () => { const s = ui.state, i = { hours: 1, extras: 2, check: 3, done: 3 }[s] || 0; if (i) FIX.grace = 'given'; if (i === 3) { X.ben.off = lessAdvance(person('ben'), X.ben).off; pending = false; X.silas.ot = 10; } at = i; draw(); if (s === 'done') done(false); if (s === 'finish-later') { FIX.grace = 'given'; at = 1; draw(); $('exit').click(); } }, { once: true });
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay preview before payday</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all pay run options ---- */
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 72px; }
+  .wrap--mid { max-width: 1120px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .lead { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .top__end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-4) var(--sp-4) 104px; } .h1 { font-size: 22px; line-height: 29px; } }
+
+  /* ---- this option ---- */
+  .own { max-width: 640px; margin: 0 auto; }
+  .top { align-items: baseline; } .sum { margin: 2px 0 0; font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+  .due { margin: 0 0 var(--sp-5); }
+  .part { margin-top: var(--sp-8); } .find { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 var(--sp-3); margin-top: var(--sp-3); padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); line-height: 21px; } .find > .ui-icon { color: var(--warn); margin-top: 1px; } .find.is-ok > .ui-icon { color: var(--good); } .find p { margin: 0; text-wrap: pretty; } .find p:first-child { font-weight: var(--fw-strong); } .act { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+  .l { list-style: none; margin: var(--sp-2) 0 0; padding: 0; border-bottom: 1px solid var(--line); } .l > li { border-top: 1px solid var(--line); padding: 10px 0; } .ln { display: grid; grid-template-columns: minmax(0, 1fr) auto 92px; gap: 0 var(--sp-4); align-items: center; min-height: 40px; } .ln small { display: block; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .ln .n { font-variant-numeric: tabular-nums; white-space: nowrap; } .ln .ui-btn { justify-self: end; } .ln small .ui-link { min-height: 24px; } .l .net { font-weight: var(--fw-strong); border-top-color: var(--line-press); } .l .q { color: var(--warn); }
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: var(--sp-2) 0 2px; padding: 0; list-style: none; font-size: var(--fs-12); line-height: 16px; text-align: center; font-variant-numeric: tabular-nums; color: var(--text-muted); } .days li { padding: 5px 0; border-radius: var(--r-sm); background: var(--surface-2); } .days b { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); color: var(--text); } .days .off { background: none; } .days .wait { outline: 1px dashed var(--warn); outline-offset: -1px; } .days .wait b { color: var(--warn); }
+  .tell { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: var(--sp-3); margin-top: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); } .tell > .act, .tell > p { grid-column: 1 / -1; margin: 0; }
+  .foot { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-top: var(--sp-8); padding: var(--sp-3) 0; border-top: 1px solid var(--line); background: var(--surface); } .foot p { flex: 1 1 240px; margin: 0; } .wrap { padding-bottom: 0; } html { --bar-bottom: 64px; }
+  .crew { width: 100%; margin-top: var(--sp-2); border-collapse: collapse; } .crew td { padding: 10px 0 10px var(--sp-3); border-top: 1px solid var(--line); vertical-align: top; } .crew td:first-child { padding-left: 0; } .crew td:last-child { text-align: right; white-space: nowrap; } .crew small { display: block; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .crew b { font-weight: var(--fw-medium); } #pay { padding-bottom: var(--sp-12); }
+  @media (max-width: 640px) { .foot { margin-inline: calc(-1 * var(--sp-4)); padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); } .foot .ui-btn { flex: 1 1 100%; } .foot p { flex-basis: 100%; } .ln { grid-template-columns: minmax(0, 1fr) auto; } .ln .ui-btn { grid-column: 1 / -1; justify-self: start; margin-left: -8px; } .tell { grid-template-columns: minmax(0, 1fr); } .crew td:last-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="own" id="own">
+  <h1 class="h1" id="h" tabindex="-1">Check your pay before payday</h1><p class="lead due" id="due"></p>
+  <p class="lead">You will get</p><p class="sum" id="sum" role="status"></p><p class="lead" id="sub"></p>
+  <section id="finds" class="part" aria-label="To sort out"></section>
+  <section class="part"><h2 class="h2">What it is made of</h2><ul class="l" id="lines"></ul></section>
+  <div class="foot" id="foot" data-ui-foot><p class="quiet" id="foot-t"></p><button class="ui-btn ui-btn--lg ui-btn--primary" type="button" id="yes">This is right</button></div>
+</div><div class="own" id="pay" hidden></div></main>
+<script>
+/* ---- the same company, people and pay in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+const cash = (n) => ui.money(r2(n)), num = (n) => ui.money(r2(n), ''), plus = (n) => (r2(n) > 0 ? '+' : '') + num(n);
+/* id, name, team, h = by the hour or s = salary, rate (an hour, or for two weeks), usual hours, colour, taken off after tax */
+const PEOPLE = `silas|Silas Achterberg|Warehouse|h|31.40|76|2|Union fee 14.50
+priya|Priya Raghunathan|Office|s|4000|76|5|
+grace|Grace Nakamura|Customer service|s|2700|76|6|
+tomasz|Tomasz Wieczorek|Delivery|s|2800|76|4|
+daniel|Daniel Kowalczyk|Sales|s|3200|76|3|Extra super 100
+rosa|Rosa Delgado|Customer service|s|2600|76|1|Extra super 60
+ben|Ben Fairley|Sales|s|2400|76|2|
+imogen|Imogen Kessler|Office|s|3750|76|1|Extra super 150
+malik|Malik Osei|Warehouse|s|3480|76|2|
+hana|Hana Suzuki|Warehouse|h|29.80|60.8|1|
+luca|Luca Ferrante|Warehouse|h|29.80|76|3|Union fee 14.50
+aisha|Aisha Bello|Warehouse|h|30.60|76|3|
+jordan|Jordan Ellery|Warehouse|h|28.90|45.6|6|
+mei|Mei-Lin Hartono|Warehouse|h|29.80|38|4|
+oscar|Oscar Lindqvist|Warehouse|h|33.20|76|5|Union fee 14.50
+nadia|Nadia Rahimi|Warehouse|h|29.80|76|1|
+peter|Peter Vanderlinden|Delivery|h|32.10|76|4|
+sofia|Sofia Papadopoulos-Whitmore|Delivery|h|32.10|76|5|Extra super 40
+kofi|Kofi Mensah|Delivery|h|31.40|76|6|
+liam|Liam O’Connell|Delivery|h|31.40|60.8|2|
+yusuf|Yusuf Demir|Delivery|h|32.10|76|3|Union fee 14.50
+chloe|Chloe Marchetti|Sales|s|3400|76|1|
+arjun|Arjun Mehta|Sales|s|3150|76|2|
+freya|Freya Lindholm|Sales|s|2950|76|5|
+marcus|Marcus Adeyemi|Sales|s|4650|76|4|Extra super 200
+tessa|Tessa Brightman|Sales|s|2880|76|6|
+hugo|Hugo Pereira|Customer service|s|2540|76|3|
+ines|Inês Carvalho|Customer service|s|2540|76|2|
+ruth|Ruth Oyelaran|Customer service|s|2980|76|1|Extra super 50
+callum|Callum Whitfield|Customer service|s|1524|45.6|4|
+zara|Zara Haddad|Customer service|s|2480|76|5|
+bella|Isabella Nguyen|Office|s|3260|76|6|
+greg|Gregory Stamatopoulos|Office|s|5350|76|3|Extra super 300
+anya|Anya Volkova|Office|s|2870|76|2|
+ed|Edward Farquharson|Office|s|3920|76|4|
+leila|Leila Mansouri|Office|s|1860|45.6|1|
+will|William Tran|Office|s|3040|76|5|
+nora|Nora Fitzgibbon|Office|s|2760|76|6|`.split('\n').map((l) => { const [id, name, team, kind, rate, hours, av, off] = l.split('|'), m = off.match(/^(.+) ([\d.]+)$/); return { id, name, team, kind, rate: +rate, hours: +hours, av, off: m ? [[m[1], +m[2]]] : [] }; });
+/* what goes into a pay: hours, overtime hours, bonus, days of unpaid leave, expenses paid back, days employed out of 10 */
+const usual = (p) => ({ hours: p.hours, ot: 0, bonus: 0, unpaid: 0, exp: 0, days: 10, rate: p.rate, off: p.off });
+const NOW = { silas: { ot: 6 }, grace: { days: 5 }, tomasz: { unpaid: 3 }, daniel: { bonus: 1240 }, rosa: { exp: 24 }, ben: { days: 5, off: [['Salary advance', 1380]] } };
+const LAST = { silas: { ot: 2 }, priya: { rate: 3800 }, rosa: { bonus: 400 }, grace: null };
+const now = (p) => ({ ...usual(p), ...NOW[p.id] }), last = (p) => LAST[p.id] === null ? null : ({ ...usual(p), ...LAST[p.id] });
+/* tax for two weeks: a 26th of simplified yearly steps, plus 2% Medicare levy, in whole dollars */
+const STEPS = [[700, 0], [1730.77, .15], [5192.31, .3], [7307.69, .37], [Infinity, .45]];
+const slices = (g) => { let from = 0; const out = []; for (const [to, rate] of STEPS) { if (g <= from) break; out.push({ from, to: Math.min(to, g), rate, tax: r2((Math.min(to, g) - from) * rate) }); from = to; } return out; };
+const taxOf = (g) => g <= 0 ? 0 : Math.round(slices(g).reduce((t, s) => t + s.tax, 0) + g * .02);
+const pay = (p, x) => {
+  const day = p.kind === 'h' ? 7.6 * x.rate : x.rate / 10, base = p.kind === 'h' ? r2(x.hours * x.rate) : r2(x.rate * x.days / 10);
+  const ot = r2(x.ot * x.rate * 1.5), unpaid = r2(Math.min(base, x.unpaid * day)), gross = r2(base - unpaid + ot + x.bonus), tax = taxOf(gross), off = r2(x.off.reduce((t, o) => t + o[1], 0));
+  return { base, ot, unpaid, bonus: x.bonus, exp: x.exp, gross, tax, off, net: r2(gross - tax - off + x.exp), sup: r2((gross - ot) * .12) };
+};
+const person = (id) => PEOPLE.find((p) => p.id === id), first = (p) => p.name.split(' ')[0];
+const initials = (n) => n.split(/[ -]/).filter(Boolean).map((w) => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join('');
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.av}" aria-hidden="true">${initials(p.name)}</span>`;
+const hrs = (n) => `${Math.round(n * 100) / 100} h`, many = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`;
+const sum = (list, f) => r2(list.reduce((t, x) => t + f(x), 0));
+
+/* ---- this option ---- */
+const p = person('silas'); let x = now(p), sat = 'open', ok = false, late = false, openLine = null, daysOpen = false; const told = {};
+const LINES = () => { const w = pay(p, x); return [['hours', 'Normal hours', `${hrs(x.hours)} × ${cash(x.rate)}`, w.base, 'h'], ['ot', 'Overtime', `${hrs(x.ot)} × ${cash(x.rate * 1.5)}`, w.ot, 'h'], ['exp', 'Expenses paid back', x.exp ? '' : 'None handed in', w.exp, '$'], ['tax', 'Tax', 'Worked out from what you earn', -w.tax, ''], ['off', 'Union fee', 'Taken off each pay', -w.off, '']]; };
+/* day of December, normal hours, overtime, waits for a yes, public holiday */
+const DAYS = () => [[14, 7.6], [15, 7.6], [16, 7.6, 3], [17, 7.6], [18, 7.6], [19, 0, sat === 'in' ? 4 : 0, sat !== 'in' && sat !== 'no'], [20, 0], [21, 7.6], [22, 7.6, 3], [23, 7.6], [24, 7.6], [25, 7.6, 0, 0, 1], [26, 0], [27, 0]];
+const strip = () => `<ul class="days" aria-label="Hours by day">${DAYS().map(([d, h, o, wait, hol]) => { const n = ui.date.DAYS[new Date(2026, 11, d).getDay()].slice(0, 3); return `<li class="${wait ? 'wait' : h || o ? '' : 'off'}">${n} ${d}<b>${wait ? '4 ?' : h || o ? Math.round((h + (o || 0)) * 10) / 10 : '–'}</b>${hol ? '<span class="ui-sr">public holiday, paid</span>' : ''}</li>`; }).join('')}</ul><p class="quiet">Friday 25 December is a public holiday and counts as worked.${sat === 'open' || sat === 'asked' ? ' The 4 h of Saturday 19 December wait for Malik.' : ''}</p>`;
+const net = () => pay(p, x).net, plus4 = () => r2(pay(p, { ...x, ot: x.ot + 4 }).net - net());
+const CHECKS = () => late ? 'It goes into your pay of 14 January.' : 'Imogen in payroll checks it before anybody is paid.';
+const form = (k, t, u) => `<form class="tell" data-k="${k}" novalidate>${u ? `<div class="ui-field"><label class="ui-label" for="t-v">Should be</label><div class="ui-control">${u === '$' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input ui-input--num" id="t-v" inputmode="decimal" autocomplete="off">${u === 'h' ? '<span class="ui-control__affix">h</span>' : ''}</div></div>` : ''}<div class="ui-field" ${u ? '' : 'style="grid-column:1/-1"'}><label class="ui-label" for="t-m">What is wrong?</label><input class="ui-input" id="t-m" maxlength="140" autocomplete="off" placeholder="${{ hours: 'I worked on Wednesday 23 too', ot: 'I stayed until 8 pm on Tuesday 22', exp: 'Work boots, $89.00, handed in on 21 December', tax: 'I have a new tax form', off: 'I left the union in November' }[k]}"></div><p class="quiet" id="t-e" role="status">${CHECKS()}</p><div class="act"><button class="ui-btn">Tell payroll</button><button class="ui-btn ui-btn--ghost" type="button" data-cancel>Cancel</button></div></form>`;
+const draw = () => {
+  const n = net(), q = Object.keys(told).length;
+  $('due').innerHTML = late ? 'The pay run is closed. Something wrong? Tell payroll, and it goes into your pay of 14 January.' : ok ? 'You have checked this pay.' : 'Nobody has been paid yet. Check your pay until <b>tomorrow, Tue 29 December, noon</b>.';
+  $('sum').textContent = cash(n); $('sub').textContent = `On Thursday 31 December, for 14 to 27 December.${sat === 'asked' || sat === 'open' ? ` ${cash(plus4())} more if your Saturday is approved.` : ''}`;
+  $('finds').innerHTML = changedNote || (sat === 'open' ? `<h2 class="h2">1 thing is missing</h2><div class="find">${ui.icon('alert')}<div><p>4 h on Saturday 19 December</p><p>You clocked in from 8 am to noon, but Malik has not approved it. Without his yes it is not paid this time.</p><div class="act"><button class="ui-btn" type="button" data-sat="asked">Ask Malik to approve</button><button class="ui-btn ui-btn--ghost" type="button" data-sat="no">I did not work then</button></div></div></div>` : sat === 'asked' ? `<div class="find is-ok">${ui.icon('check-circle')}<div><p>Malik has your question about Saturday 19 December</p><p>If he says yes by tomorrow, 2 pm, the 4 h are in this pay. If not, they come with the next one.</p></div></div>` : '');
+  $('finds').hidden = !$('finds').innerHTML;
+  $('lines').innerHTML = LINES().map(([k, t, s, v, u]) => `<li data-k="${k}"><div class="ln"><span>${t}<small>${s}${k === 'hours' ? ` <button class="ui-link" type="button" data-days aria-expanded="${daysOpen}">${daysOpen ? 'Hide days' : 'Show days'}</button>` : ''}</small>${told[k] ? `<small class="q">${esc(told[k])}</small>` : ''}</span><span class="n">${num(v)}</span>${told[k] ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-unsay>Take back</button>' : openLine === k ? '<span></span>' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-tell aria-label="${t} is not right">Not right?</button>`}</div>${k === 'hours' && daysOpen ? strip() : ''}${openLine === k ? form(k, t, u) : ''}</li>`).join('') + `<li class="net"><div class="ln"><span>Into your account ending 2208</span><span class="n">${num(n)}</span><span></span></div></li>`;
+  $('foot-t').textContent = late ? '' : ok ? 'We tell you if anything changes before Thursday.' : q ? `Payroll has your ${many(q, 'question')}. You can still change your mind.` : 'If you do nothing, you are paid as shown.'; $('foot').hidden = late;
+  $('yes').textContent = ok ? 'Checked' : q ? 'The rest is right' : 'This is right'; $('yes').classList.toggle('ui-btn--primary', !ok); $('yes').classList.toggle('ui-btn--done', ok); $('yes').setAttribute('aria-disabled', ok);
+};
+let changedNote = '';
+$('yes').onclick = () => { if (ok) return; ok = true; changedNote = ''; draw(); $('h').focus({ preventScroll: true }); ui.toast('Thanks, Silas. Payroll sees that you checked your pay.', { kind: 'good', replace: true, action: 'Undo', onAction: () => { ok = false; draw(); } }); };
+$('finds').onclick = (e) => { const b = e.target.closest('[data-sat]'); if (!b) return; sat = b.dataset.sat; draw(); $('h').focus({ preventScroll: true }); ui.toast(sat === 'asked' ? 'Malik was asked to approve 4 h' : 'The 4 h are deleted from your timesheet', { kind: 'good', action: 'Undo', onAction: () => { sat = 'open'; draw(); } }); };
+$('lines').addEventListener('click', (e) => { const li = e.target.closest('li[data-k]'), k = li?.dataset.k, q = (s) => e.target.closest(s); if (!k) return;
+  if (q('[data-days]')) { daysOpen = !daysOpen; draw(); $('lines').querySelector('[data-days]').focus(); } else if (q('[data-tell]')) { openLine = k; draw(); ($('t-v') || $('t-m')).focus(); } else if (q('[data-cancel]')) { openLine = null; draw(); $('lines').querySelector(`[data-k="${k}"] [data-tell]`).focus(); } else if (q('[data-unsay]')) { delete told[k]; draw(); $('lines').querySelector(`[data-k="${k}"] [data-tell]`).focus(); } });
+$('lines').addEventListener('input', (e) => { if (e.target.id !== 't-v') return; const k = e.target.closest('form').dataset.k, v = +e.target.value.replace(/[$,\s]/g, ''); if (!(v >= 0) || v > 5000 || e.target.value === '') return; const d = r2(pay(p, { ...x, [k]: v }).net - net()); $('t-e').textContent = d ? `About ${cash(Math.abs(d))} ${d > 0 ? 'more' : 'less'} in your account. ${CHECKS()}` : 'That is what the pay already has.'; });
+$('lines').addEventListener('submit', (e) => { e.preventDefault(); const k = e.target.dataset.k, i = $('t-v'), m = $('t-m').value.trim(), v = i ? i.value.trim() : '', bad = i && v && !(+v.replace(/[$,]/g, '') >= 0) ? [i, 'Type a number, such as 10.'] : !v && !m ? [i || $('t-m'), 'Type what it should be, or a few words.'] : null;
+  if (bad) { bad[0].setAttribute('aria-invalid', 'true'); $('t-e').textContent = bad[1]; $('t-e').className = 'bad quiet'; bad[0].focus(); return; } told[k] = `You said: ${v ? (k === 'exp' ? cash(+v.replace(/[$,]/g, '')) : hrs(+v)) : ''}${v && m ? ', ' : ''}${m ? `“${m}”` : ''}. Payroll is looking at it`; openLine = null; ok = false; draw(); $('lines').querySelector(`[data-k="${k}"] [data-unsay]`).focus(); ui.toast('Sent to Imogen in payroll', { kind: 'good', replace: true }); });
+const payroll = () => { $('own').hidden = true; $('pay').hidden = false; const row = (id, t, s, end) => `<tr><td style="width:28px">${face(person(id))}</td><td><b>${esc(person(id).name)}</b><small>${t}</small></td><td>${end}</td></tr>`;
+  $('pay').innerHTML = `<h1 class="h1">Who has checked their pay</h1><p class="lead">31 of 38. Staff can answer until <b>tomorrow, Tue 29 December, noon</b>. Pay goes out either way.</p>
+  <section class="part"><h2 class="h2">2 questions</h2><table class="crew">${row('silas', 'Overtime should be 10 h: “4 h on Saturday are missing”. The clock agrees, $127.40 more', '', '<button class="ui-btn" type="button" data-fix>Change to 10 h</button>')}${row('chloe', 'Expenses: “My train ticket, $42.00, is missing”. The claim waits for Marcus', '', '<button class="ui-btn" type="button" data-rem>Remind Marcus</button>')}</table></section>
+  <section class="part"><div class="ui-spread"><h2 class="h2">5 have not looked</h2><button class="ui-btn" type="button" data-all>Remind all 5</button></div><table class="crew">${['grace', 'peter', 'hugo', 'zara', 'leila'].map((id, i) => row(id, i ? 'Told on Sunday at 6 pm' : 'New. Has not signed in yet', '', '')).join('')}</table></section>`;
+  $('pay').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.classList.contains('ui-btn--done')) return; b.innerHTML = ui.icon('check') + (b.matches('[data-fix]') ? 'Changed' : 'Reminded'); b.classList.add('ui-btn--done'); b.setAttribute('aria-disabled', 'true'); ui.toast(b.matches('[data-fix]') ? 'Silas now gets $2,292.90 and is asked to look again' : 'Reminder sent', { kind: 'good' }); }; };
+document.addEventListener('ui:state', () => { const s = ui.state;
+  if (s === 'days-open') daysOpen = true; if (s === 'telling-payroll') { openLine = 'ot'; sat = 'asked'; } if (s === 'checked') { ok = true; sat = 'asked'; }
+  if (s === 'changed-after-checking') { const was = net(); sat = 'in'; x.ot = 10; changedNote = `<div class="find">${ui.icon('alert')}<div><p>Your pay changed after you checked it</p><p>Malik approved your Saturday: 4 h of overtime more. That is ${cash(net() - was)} more in your account.</p></div></div>`; }
+  if (s === 'pay-run-closed') { late = true; sat = 'no'; } draw(); if (s === 'telling-payroll') { $('t-v').value = '10'; $('t-v').dispatchEvent(new Event('input', { bubbles: true })); } if (s === 'what-payroll-sees') payroll();
+}, { once: true });
+</script>
+</body>
+</html>

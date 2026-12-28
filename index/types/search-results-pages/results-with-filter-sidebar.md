@@ -55,7 +55,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The sidebar goes. A Filters button with the number in use, and the sort order, stand above the count. The button opens a sheet from the bottom with the same groups in 44 px rows; the wide button at its foot always says the total, "Show 105 results". Clear all is at its top.
+The sidebar goes. A Filters button with the number in use, and the sort order, stand above the count. The button opens a sheet from the bottom with the same groups in 44 px rows; the wide button at its foot always says the total, "Show 105 results". Its title and Clear all stay at the top while the groups scroll.
 
 ## Accessibility
 
@@ -85,8 +85,8 @@ The sidebar goes. A Filters button with the number in use, and the sort order, s
 
 ## Tested by agents, not by people
 
-- Feel: You see what is there before you choose. One tick and the pile is small.
-- Reached 10 of 10 goals, 3.4 presses on average, ease 5.9 of 7
-- Easy: Counts beside every value, updated at once; Two statuses or two dates at the same time; Chips take single filters off again
-- Hard: On a phone every filter costs two presses more; Useful groups are below the fold of the sidebar
+- Feel: You see what there is before you choose. One tick and the pile is small.
+- Reached 8 of 10 goals, 3.2 presses on average, ease 5.4 of 7
+- Easy: One tick was filter enough for four of the five goals; The button in the phone sheet says how many results will be left; Impossible filters show 0 instead of a dead end
+- Hard: On a phone every filter costs two presses more; Customer and Area start below the fold of the sidebar
 - Verdict: ship

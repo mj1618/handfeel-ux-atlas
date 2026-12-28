@@ -22,7 +22,7 @@
   .stack { display: grid; gap: 18px; } .stack > .ui-btn { justify-self: start; }
   .done { display: grid; gap: 14px; justify-items: start; } .done h2 { display: flex; align-items: center; gap: 8px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .done h2 .ui-icon { flex: none; color: var(--good); } .done .ui-dl { width: 100%; } .done p { color: var(--text-muted); text-wrap: pretty; }
   .try { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: var(--fs-13); color: var(--text-muted); } .try button { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .try button:hover { color: var(--text); }
-  @media (max-width: 640px) { dialog[data-ui-strict] .ui-dialog__head { padding-top: 24px; } .try > span { flex-basis: 100%; } .try button { min-height: 44px; min-width: 44px; text-align: left; } .stack > .ui-btn { width: 100%; } }
+  @media (max-width: 640px) { dialog[data-ui-strict] .ui-dialog__head { padding-top: 24px; } .try > span { flex-basis: 100%; } .try button { min-height: 44px; min-width: 44px; padding: 0 4px; margin: 0 -4px; } .stack > .ui-btn { width: 100%; } }
   .ways { margin-top: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
   .way + .way { border-top: 1px solid var(--line-press); }
   .way > label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 13px 16px; cursor: pointer; border-radius: var(--r-lg); } .way > label:hover { background: var(--wash-1); }
@@ -45,9 +45,9 @@
   <div id="after"></div>
 </main>
 <dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="wallet" aria-labelledby="w-t"><button class="ui-sheet__grip" type="button"></button>
-  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="w-t">Wallet</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="w-t" tabindex="-1" autofocus>Wallet</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
   <div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows"><div><dt>Card</dt><dd>Credit ending 4242</dd></div><div><dt>To</dt><dd>Bright Rooms Cleaning</dd></div><div><dt>Amount</dt><dd>$128.00 after each visit</dd></div></dl></div>
-  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" autofocus>Approve</button></div></dialog>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Approve</button></div></dialog>
 <!-- handfeel:component:end -->
 <script>
   /* ---- Card rules. The first digits give the kind, the grouping, the length and the code. ---- */
@@ -107,6 +107,9 @@
     });
   }
   const whereIsTheCode = (front) => `<svg class="where" viewBox="0 0 30 20" aria-hidden="true"><rect class="line" x="1" y="1" width="28" height="18" rx="3"/>${front ? '<path class="line" d="M5 14h9"/><rect class="spot" x="18" y="5" width="8" height="5" rx="1"/>' : '<path class="band" d="M1 4.500h28v3.500H1z"/><rect class="spot" x="18" y="11" width="8" height="5" rx="1"/>'}</svg>`;
+  /* An error that appears while somebody presses a button would push the button away and lose the press: wait until the press is over */
+  let pressed = false; addEventListener('mousedown', () => { pressed = true; }, true); for (const t of ['mouseup', 'dragend']) addEventListener(t, () => { pressed = false; }, true);
+  const afterPress = (fn) => (pressed ? addEventListener('mouseup', () => setTimeout(() => fn(true)), { once: true, capture: true }) : fn(false));
   let forms = 0;
   function cardFields(host, start = {}) {
     const n = ++forms, id = (k) => `card${n}-${k}`, $ = (k) => document.getElementById(id(k));
@@ -126,7 +129,7 @@
     const wrong = (k) => problems[k](el[k].value, kind());
     groupWhileTyping(el.num, groupCard); groupWhileTyping(el.exp, groupExpiry); groupWhileTyping(el.code, (v) => digits(v));
     host.addEventListener('input', (e) => { const k = e.target.dataset.k; if (!k) return; if (k === 'num') follow(); if (el[k].hasAttribute('aria-invalid') && !wrong(k)) say(k, ''); });
-    host.addEventListener('focusout', (e) => { const k = e.target.dataset.k; if (!k || !e.target.value.trim()) return; if (k === 'num') el.num.value = groupCard(el.num.value); if (k === 'exp') el.exp.value = groupExpiry(el.exp.value); if (k === 'num' || !el[k].dataset.bank) say(k, wrong(k)); if (k === 'num' && el.code.value) say('code', wrong('code')); });
+    host.addEventListener('focusout', (e) => afterPress(() => { const k = e.target.dataset.k; if (!k || !e.target.value.trim()) return; if (k === 'num') el.num.value = groupCard(el.num.value); if (k === 'exp') el.exp.value = groupExpiry(el.exp.value); if (k === 'num' || !el[k].dataset.bank) say(k, wrong(k)); if (k === 'num' && el.code.value) say('code', wrong('code')); }));
     host.addEventListener('input', (e) => { delete e.target.dataset.bank; });
     follow();
     return {
@@ -198,7 +201,7 @@
   };
   const check = (...ids) => ids.map((id) => err(id, rules[id]($(id).value))).find(Boolean);
   groupWhileTyping($('bsb'), (v) => digits(v).slice(0, 6).replace(/^(\d{3})(\d)/, '$1-$2')); groupWhileTyping($('acc'), (v) => digits(v));
-  for (const id in rules) { $(id).addEventListener('blur', () => $(id).value.trim() && err(id, rules[id]($(id).value))); $(id).addEventListener('input', () => $(id).hasAttribute('aria-invalid') && !rules[id]($(id).value) && err(id, '')); }
+  for (const id in rules) { $(id).addEventListener('blur', () => afterPress(() => $(id).value.trim() && err(id, rules[id]($(id).value)))); $(id).addEventListener('input', () => $(id).hasAttribute('aria-invalid') && !rules[id]($(id).value) && err(id, '')); }
 
   function finish(title, rows, text) {
     $('form').hidden = true; $('after').innerHTML = doneView(title, rows, text, '<button class="ui-btn" type="button" id="change">Change how you pay</button>'); $('after').querySelector('h2').focus();

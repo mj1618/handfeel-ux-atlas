@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Help centres, handbooks and policies, where people ask full questions and the text holds the answer
 - Avoid when: A wrong answer does harm and nobody checks it, or people mostly look for one known record
 - Gains: Many questions end here, with nothing opened; Shows when two documents disagree; The normal results are there from the first moment
-- Costs: It can be wrong and still sound right; Questions about records (which orders are not packed yet) get no answer, and there is no filter to fall back on; Pushes the first result down by about 270 px; Costs money for each question, and somebody has to check answers
+- Costs: It can be wrong and still sound right; Questions about records (which orders are waiting) get no answer, and there is no filter to fall back on; Pushes the first result down by about 270 px; Costs money for each question, and somebody has to check answers
 - Seen in: Google Search
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/answer-above-results.html (add `?state=not-sure`, `?state=no-answer`, `?state=reading`, `?state=not-a-question`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/answer-above-results.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/answer-above-results-phone.jpg)
@@ -33,9 +33,10 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Only questions get an answer. "standing desk" gives plain results without a box.
+- People ask in their own words. "How long do we repair the motor for free" gets the warranty answer, and its sources lead the results, even if no result holds all the words.
 - Every claim has a source. The quote is copied word for word from it; without a source there is no claim.
 - If sources disagree, both are given, with dates, and none is chosen: "Two documents say different things."
-- If nothing answers it, the box says so and offers questions that do have an answer. It never guesses.
+- If nothing answers it, the box says so, points to the results that mention the subject, and offers questions that do have an answer. It never guesses.
 - The answer uses only what this person may open.
 - For questions, documents rank higher than orders and products.
 
@@ -61,7 +62,7 @@ The sources go under the answer. The box fills the first screen, so its text is 
 ## Accessibility
 
 - The box is a labelled region before the results, with a heading
-- The main sentence is announced once when it is ready; the rest is not read out by itself
+- The main sentence is announced once when it is ready, without the source numbers; the rest is not read out by itself
 - Each number is a link named "Source 1: Warranty terms 2026"
 - Right and wrong are buttons with names, not only thumbs
 
@@ -87,9 +88,9 @@ The sources go under the answer. The box fills the first screen, so its text is 
 
 ## Tested by agents, not by people
 
-- Feel: Impressive for one kind of question. For everything else it is a plain list without filters.
-- Reached 10 of 10 goals, 4.4 presses on average, ease 4 of 7
-- Easy: The answer names its two documents and quotes them; It says plainly when it has no answer
-- Hard: Three of five goals needed a second search or the right words; On a phone the first result is a full screen down
-- Still open: The demo knows only a few questions; everything else gets "Nothing here answers this directly."
+- Feel: Excellent for one kind of question. For everything else a plain list without filters, under a box.
+- Reached 8 of 10 goals, 5.2 presses on average, ease 3.6 of 7
+- Easy: The answer names its documents and quotes them; It says plainly when it has no answer, or when two documents disagree
+- Hard: Two of five goals needed a second search in other words, one was not reached; On a phone the first result is a full screen down
+- Still open: The demo knows only a few questions. Everything else gets "Nothing here answers this directly."
 - Verdict: ship-with-caveats

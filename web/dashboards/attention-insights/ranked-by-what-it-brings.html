@@ -26,13 +26,14 @@
   .ready ul { margin: 0; padding: 0; list-style: none; } .ready li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; padding: 4px 0; } .ready li .ui-icon { margin-top: 2px; color: var(--text-muted); }
   .sum { margin: 0; } .sum > div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 4px 0; } .sum dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; } .sum .is-sum { border-top: 1px solid var(--line-press); margin-top: 4px; padding-top: 8px; font-weight: var(--fw-strong); }
   .sum .ui-stepper { width: 132px; background: var(--surface); }
+  .ready .ui-btn--link { margin: 4px 0 0 23px; } .mail { margin: 4px 0 6px 26px; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); white-space: pre-line; } .mail + p { margin-left: 26px; }
   .do { display: flex; flex-wrap: wrap; gap: 8px; }
   .line { display: flex; gap: 12px; align-items: center; padding: 16px 0; } .line > div { flex: 1; min-width: 0; } .line .ui-icon { flex: none; color: var(--text-muted); }
   .res { display: grid; grid-template-columns: minmax(0, 1fr) 190px auto; gap: 0 24px; align-items: center; padding: 16px 0; }
   .vs { display: grid; grid-template-columns: auto auto; gap: 0 12px; font-size: var(--fs-13); margin: 0; } .vs dt { color: var(--text-muted); } .vs dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; } .vs .is-real { font-weight: var(--fw-strong); color: var(--text); font-size: var(--fs-14); }
   .res .ui-badge { margin-left: 8px; }
   .note { margin: 0; font-size: var(--fs-13); color: var(--text-muted); }
-  @media (max-width: 720px) { .idea__row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; } .gain { grid-column: 1; } .time { grid-column: 2; grid-row: 1; align-self: start; line-height: 28px; } .idea__what, .idea__row > .ui-btn { grid-column: 1 / -1; } .ready { padding: 16px; } .ready__cols { grid-template-columns: minmax(0, 1fr); } .res { grid-template-columns: minmax(0, 1fr); gap: 12px; } .res .ui-btn, .do > .ui-btn--primary { flex: 1 0 auto; } .bar .ui-btn { width: 100%; } }
+  @media (max-width: 720px) { .idea__row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; } .gain { grid-column: 1 / -1; grid-row: 1; } .time { grid-column: 2; grid-row: 1; align-self: start; line-height: 28px; } .idea__what, .idea__row > .ui-btn { grid-column: 1 / -1; } .ready { padding: 16px; } .ready__cols { grid-template-columns: minmax(0, 1fr); } .res { grid-template-columns: minmax(0, 1fr); gap: 12px; } .res .ui-btn, .do > .ui-btn--primary { flex: 1 0 auto; } .bar .ui-btn { width: 100%; } }
 </style>
 </head>
 <body>
@@ -51,7 +52,10 @@
   // ask: the one guess in the sum, which people can change. rows and gain are worked out from it.
   const ideas = [
     { id: 'plan', title: 'Offer a fortnightly plan to 9 regular customers', short: 'Fortnightly plan offered to 9 customers', why: 'They each booked 5 or more single cleans since August.', mins: 5, ask: ['Customers who say yes', 3, 9], gain: (n) => n * 1400, rows: (n) => [['Extra cleans a year for each', '10'], ['Price on the plan', '$145'], ['Less supplies, $5 a clean', '−$50']],
-      does: ['9 emails, each with the customer’s own dates. You can read them first.', 'Whoever says yes gets the same team and day every 2 weeks.', 'The price list stays as it is.'], go: 'Send 9 offers', first: '25 January' },
+      does: ['9 emails, each with the customer’s own dates.', 'Whoever says yes gets the same team and day every 2 weeks.', 'The price list stays as it is.'], go: 'Send 9 offers', first: '25 January', sends: '9 offers', read: 'Read the email',
+      text: 'Hi Amara,\nYou have booked a clean about every 2 weeks since October. Would you like a fixed plan? The same team and day, $145 a clean instead of $165. You can stop at any time.\nNora, Larkfield Cleaning', rest: 'The other 8 say the same, with their own name and dates.' },
+    { id: 'weekend', no: true, title: 'Charge $20 more at weekends', short: 'Weekend cleans cost $20 more', why: '62 weekend cleans last year, and you had to refuse 40 more.', mins: 1, ask: ['Weekend cleans in a year', 62, 100], gain: (n) => n * 20, rows: () => [['More for each', '$20']],
+      does: ['The price list and the booking page change on 4 January.', 'Cleans that are already booked keep the old price.'], go: 'Charge $20 more', first: '1 February' },
     { id: 'card', title: 'Ask for a card when people book', short: 'Card asked for at booking', why: '31 no-shows last year, and none of them paid.', mins: 2, ask: ['No-shows avoided, of 31', 20, 31], gain: (n) => n * 94, rows: () => [['Average price of a missed clean', '$94']],
       does: ['The booking page asks for a card. Nothing is charged.', 'The $94 is only charged when nobody is home.', 'Regular customers are not asked.'], go: 'Ask for a card', first: '25 January' },
     { id: 'oven', title: 'Raise oven cleaning from $89 to $95', short: 'Oven cleaning costs $95', why: 'Three companies near you charge $95 to $110. You last changed it in 2023.', mins: 1, ask: ['Oven cleans in a year', 175, 260], gain: (n) => n * 6, rows: () => [['More for each', '$6']],
@@ -63,29 +67,30 @@
   ideas.forEach((i) => { i.n = i.ask[1]; });
   const placed = [
     { id: 'late', short: 'Charge $15 for changes on the same day', since: 'Since 1 October', want: 240, got: 285, say: 'Works', good: true }, { id: 'morning', short: 'Shorter morning slots', since: 'Since 2 November', want: 310, got: 40, say: 'Brings little', why: 'Teams still arrive at the old times.' }];
-  let down = [{ short: 'Charge more at weekends', reason: 'It does not suit us', when: '7 December' }], tab = 'new', sort = 'gain', open = '';
-  if (state === 'nothing-new') { ideas.length = 0; }
+  let down = [{ short: 'Charge $20 more at weekends', reason: 'It does not suit us', when: '7 December', from: ideas.find((i) => i.id === 'weekend') }], tab = 'new', sort = 'gain', open = '';
+  if (state === 'nothing-new') { ideas.splice(0, ideas.length, ...ideas.filter((i) => i.no)); }
   if (state === 'prepared') open = 'plan';
   if (state === 'results') tab = 'on';
-  if (state === 'accepted') accept(ideas[2]);
-  function accept(i) { i.done = true; placed.unshift({ id: i.id, short: i.short, since: 'Since today', want: i.gain(i.n), first: i.first, from: i }); }
+  if (state === 'accepted') accept(ideas.find((i) => i.id === 'oven'));
+  function accept(i) { i.done = true; placed.unshift({ id: i.id, short: i.short, since: 'Since today', want: i.gain(i.n), first: i.first, from: i, sent: !!i.sends }); }
   const left = () => ideas.filter((i) => !i.no);
   const sum = (i) => `<div class="is-sum"><dt>In a year, about</dt><dd id="total">${money(i.gain(i.n))}</dd></div>`;
   const order = () => [...left()].sort((a, b) => (sort === 'gain' ? b.gain(b.n) - a.gain(a.n) : a.mins - b.mins || b.gain(b.n) - a.gain(a.n)));
   let shownOrder = order();
-  const row = (i, max) => i.done ? `<li class="idea" data-id="${i.id}" tabindex="-1"><div class="line">${ui.icon('check')}<div><h2>${esc(i.short)}</h2><p class="ui-muted ui-small">Done at 9:12 am. The first result comes on ${i.first}, under In place.</p></div><button class="ui-btn ui-btn--sm" data-do="undo">Undo</button></div></li>`
+  const row = (i, max) => i.going ? `<li class="idea" data-id="${i.id}" tabindex="-1"><div class="line">${ui.icon('send')}<div><h2>${i.sends} go out in 10 seconds</h2><p class="ui-muted ui-small">By email, from your address.</p></div><button class="ui-btn ui-btn--sm" data-do="halt">Stop it</button></div></li>` : i.done ? `<li class="idea" data-id="${i.id}" tabindex="-1"><div class="line">${ui.icon('check')}<div><h2>${esc(i.short)}</h2><p class="ui-muted ui-small">${i.sends ? 'Sent' : 'Done'} at 9:12 am. The first result comes on ${i.first}, under In place.</p></div>${i.sends ? '' : '<button class="ui-btn ui-btn--sm" data-do="undo">Undo</button>'}</div></li>`
     : `<li class="idea" data-id="${i.id}" tabindex="-1"><div class="idea__row"><div class="gain"><b>${money(i.gain(i.n))}</b><small>a year, about</small><i style="--v:${i.gain(i.n) / max * 100}"></i></div><div class="idea__what"><h2>${esc(i.title)}</h2><p>${esc(i.why)}</p></div><span class="time">${i.mins} min</span><button class="ui-btn" data-do="open" aria-expanded="${open === i.id}" aria-controls="r-${i.id}">${open === i.id ? 'Close' : 'Review'}<span class="ui-sr"> ${esc(i.title)}</span></button></div>
-      ${open === i.id ? `<div class="ready" id="r-${i.id}"><div class="ready__cols"><div><h3>What happens when you accept</h3><ul>${i.does.map((d) => `<li>${ui.icon('check', 'sm')}<span>${esc(d)}</span></li>`).join('')}</ul></div>
+      ${open === i.id ? `<div class="ready" id="r-${i.id}"><div class="ready__cols"><div><h3>What happens when you accept</h3><ul>${i.does.map((d) => `<li>${ui.icon('check', 'sm')}<span>${esc(d)}</span></li>`).join('')}</ul>${i.text ? `<button class="ui-btn ui-btn--link" data-do="read" aria-expanded="${!!i.shown}">${i.shown ? 'Hide the email' : i.read}</button>${i.shown ? `<div class="mail">${esc(i.text)}</div><p class="ui-small ui-muted">${i.rest}</p>` : ''}` : ''}</div>
         <div><h3>How we got the figure</h3><dl class="sum"><div><dt><label for="n">${i.ask[0]}</label></dt><dd><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="n" type="number" min="0" max="${i.ask[2]}" value="${i.n}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more">${ui.icon('plus', 'sm')}</button></div></dd></div>${i.rows(i.n).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}${sum(i)}</dl></div></div>
         <div class="do"><button class="ui-btn ui-btn--primary" data-do="accept">${i.go}</button><button class="ui-btn" data-do="no" aria-haspopup="menu">Not for us${ui.icon('chevron-down', 'sm')}</button></div></div>` : ''}</li>`;
-  const result = (p) => `<li class="idea" data-id="${p.id}" tabindex="-1"><div class="res"><div class="idea__what"><h2>${esc(p.short)}${p.say ? `<span class="ui-badge${p.good ? ' ui-badge--good' : ' ui-badge--warn'}">${p.say}</span>` : ''}</h2><p class="ui-muted ui-small">${p.kept ? 'You kept it. We stop measuring.' : `${p.since}.${p.why ? ` ${p.why}` : ''}`}</p></div><dl class="vs"><dt>${p.got == null ? 'Expected in a year' : 'Expected by now'}</dt><dd>${money(p.want)}</dd><dt class="is-real">${p.got == null ? 'First result' : 'Really'}</dt><dd class="is-real">${p.got == null ? p.first : money(p.got)}</dd></dl>
-    <div class="do">${p.got == null ? '<button class="ui-btn" data-do="back">Put it back</button>' : p.kept ? '<button class="ui-btn" data-do="unkeep">Undo</button>' : `<button class="ui-btn" data-do="keep">Keep it</button><button class="ui-btn${p.good ? ' ui-btn--ghost' : ''}" data-do="back">Put it back</button>`}</div></div></li>`;
+  const result = (p) => `<li class="idea" data-id="${p.id}" tabindex="-1"><div class="res"><div class="idea__what"><h2>${esc(p.short)}${p.say ? `<span class="ui-badge${p.good ? ' ui-badge--good' : ' ui-badge--warn'}">${p.say}</span>` : ''}</h2><p class="ui-muted ui-small">${p.kept ? 'You kept it. We stop measuring.' : `${p.since}.${p.why ? ` ${p.why}` : ''}`}</p></div><dl class="vs"><dt>${p.got == null ? 'Expected a year' : 'Expected by now'}</dt><dd>${money(p.want)}</dd><dt class="is-real">${p.got == null ? 'First result' : 'Actual'}</dt><dd class="is-real">${p.got == null ? p.first : money(p.got)}</dd></dl>
+    <div class="do">${p.sent ? '<span class="ui-small ui-muted">Already sent</span>' : p.got == null ? '<button class="ui-btn" data-do="back">Put it back</button>' : p.kept ? '<button class="ui-btn" data-do="unkeep">Undo</button>' : `<button class="ui-btn" data-do="keep">Keep it</button><button class="ui-btn${p.good ? ' ui-btn--ghost' : ''}" data-do="back">Put it back</button>`}</div></div></li>`;
+  const counts = () => { $('n-new').textContent = left().filter((i) => !i.done && !i.going).length; $('n-on').textContent = placed.length; $('n-no').textContent = down.length; };
   function draw(focus) {
-    $('n-new').textContent = left().filter((i) => !i.done).length; $('n-on').textContent = placed.length; $('n-no').textContent = down.length; $('sort-b').hidden = tab !== 'new' || !left().length;
+    counts(); $('sort-b').hidden = tab !== 'new' || !left().length;
     const list = shownOrder.filter((i) => !i.no), max = Math.max(1, ...list.map((i) => i.gain(i.n)));
     $('panel').innerHTML = tab === 'new' ? (list.length ? `<ol class="ideas">${list.map((i) => row(i, max)).join('')}</ol><p class="note" style="margin-top:16px">These are estimates. Doing one can change another, so do not add them up.</p>` : `<div class="ui-empty"><i data-ui-art="done"></i><h3>No new ideas this month</h3><p>We only suggest what should bring $200 a year or more. The next look is on Monday 4 January.</p><div class="ui-empty__actions"><button class="ui-btn" id="to-on">See how the last ones did</button></div></div>`)
-      : tab === 'on' ? `<ul class="ideas">${placed.map(result).join('')}</ul>`
-        : `<ul class="ideas">${down.map((d, k) => `<li class="idea"><div class="line"><div><h2>${esc(d.short)}</h2><p class="ui-muted ui-small">${esc(d.reason)}, ${d.when}. ${d.back ?? 'We do not suggest it again'}.</p></div>${d.from ? `<button class="ui-btn ui-btn--sm" data-again="${k}">Consider again</button>` : ''}</div></li>`).join('')}</ul>`;
+      : tab === 'on' ? !placed.length ? '<p class="note">Nothing is in place yet.</p>' : `<ul class="ideas">${placed.map(result).join('')}</ul>`
+        : !down.length ? '<p class="note">Nothing is turned down.</p>' : `<ul class="ideas">${down.map((d, k) => `<li class="idea"><div class="line"><div><h2>${esc(d.short)}</h2><p class="ui-muted ui-small">${esc(d.reason)}, ${d.when}. ${d.back ?? 'We do not suggest it again'}.</p></div>${d.from ? `<button class="ui-btn ui-btn--sm" data-again="${k}">Consider again</button>` : ''}</div></li>`).join('')}</ul>`;
     if (focus) document.querySelector(focus)?.focus({ preventScroll: true, focusVisible: false });
   }
   document.querySelector('[role=tablist]').addEventListener('ui:change', (e) => { if (e.detail.value !== tab) { tab = e.detail.value; draw(); } });
@@ -96,7 +101,12 @@
     const a = e.target.closest('[data-again]'); if (a) { const d = down.splice(+a.dataset.again, 1)[0]; d.from.no = false; shownOrder = order(); draw(); document.querySelector('[data-value="no"]').focus({ focusVisible: false }); ui.toast.clear(); return ui.toast(`“${d.from.title}” is back under To consider`); }
     const b = e.target.closest('[data-do]'); if (!b) return; const id = b.closest('[data-id]').dataset.id, i = ideas.find((x) => x.id === id), p = placed.find((x) => x.id === id), d = b.dataset.do, at = `[data-id="${id}"]`;
     if (d === 'open') { open = open === id ? '' : id; if (!open) shownOrder = order(); draw(`${at} [data-do="open"]`); }
-    if (d === 'accept') { open = ''; accept(i); draw(`${at} [data-do="undo"]`); ui.say(`${i.short}. Done.`); }
+    if (d === 'accept' && i.sends) {
+      open = ''; i.going = true; draw(`${at} [data-do="halt"]`); ui.say(`${i.sends} go out in 10 seconds`);
+      i.timer = setTimeout(() => { i.going = false; accept(i); counts(); ui.say(`${i.sends} sent`); if (tab === 'on') return draw(); const li = document.querySelector(at); if (!li) return; const had = li.contains(document.activeElement); li.outerHTML = row(i, 1); if (had) document.querySelector(at).focus({ focusVisible: false }); }, 10000);
+    } else if (d === 'accept') { open = ''; accept(i); draw(`${at} [data-do="undo"]`); ui.say(`${i.short}. Done.`); }
+    if (d === 'halt') { clearTimeout(i.timer); i.going = false; open = id; draw(`${at} [data-do="accept"]`); }
+    if (d === 'read') { i.shown = !i.shown; draw(`${at} [data-do="read"]`); }
     if (d === 'undo') { i.done = false; placed.splice(placed.indexOf(p), 1); draw(`${at} [data-do="open"]`); }
     if (d === 'no') { current = i; ui.show($('why'), b); $('why').querySelector('button').focus({ focusVisible: false }); }
     if (d === 'keep' || d === 'unkeep') { p.kept = d === 'keep'; draw(`${at} button`); }

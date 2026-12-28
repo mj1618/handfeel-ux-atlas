@@ -92,9 +92,9 @@ Trade above the tabs. Initials go, place and vote button stay at the left and ri
 
 ## Tested by agents, not by people
 
-- Feel: Number one is a comfortable answer, and it was a good one. As soon as I had a condition of my own the order was in the way.
-- Reached 10 of 10 goals, 4.8 presses on average, ease 5 of 7
-- Easy: A popular entry in three presses, or one if any trade will do; The rules for counting are next to the list; A vote can be taken back
-- Hard: One order only, and it is not about price or distance; New and rare entries are out of sight
-- Still open: Anybody can vote in the demo. The behaviour asks for a finished job, and that refusal is not shown; The first days of a new month, when all counts start again, are described and not shown
+- Feel: It answered who most people choose better than any other page. My other goals came out well because number one happened to fit.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 5.4 of 7
+- Easy: The most recommended in a trade after one choice; Place, movement and rules are written in words
+- Hard: No price in the list, and no other order; Number one fitted my limits by luck: nothing on the page could check that nobody was better
+- Still open: Anybody can vote in the demo. The refusal for people without a finished job is described, not shown; The first days of a new month are described and not shown
 - Verdict: ship-with-caveats

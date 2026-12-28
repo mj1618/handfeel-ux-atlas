@@ -24,6 +24,8 @@
   .test { display: grid; gap: 10px; } .test__bar { display: flex; height: 10px; gap: 2px; } .test__bar span { flex: var(--v); border-radius: 2px; background: var(--c1); } .test__bar span + span { background: var(--warn); }
   .odd { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .odd li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .odd small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
   .do { display: flex; flex-wrap: wrap; gap: 8px; } .fix .ui-choices { margin: 0; }
+  .past ul { margin: 4px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .past li { display: grid; padding: 10px 0; border-bottom: 1px solid var(--line); } .past small { font-size: var(--fs-13); color: var(--text-muted); } .past .ui-btn--link { margin-left: -3px; }
+  .is-kept .load i { background: var(--text-faint, var(--line-press)); }
   .on { display: flex; align-items: center; gap: 12px; }
   @media (max-width: 640px) { .pile__row { grid-template-columns: minmax(0, 1fr); } .load { grid-row: 2; grid-template-columns: minmax(0, 1fr) auto; } .fix { padding: 16px; } .do > .ui-btn { flex: 1 0 auto; } .odd li { grid-template-columns: minmax(0, 1fr); gap: 8px; } .odd .ui-btn { justify-self: start; } }
 </style>
@@ -32,6 +34,7 @@
 <main class="ui-page">
   <header class="head"><h1 class="ui-title" id="title"></h1><p class="ui-muted" id="lead"></p></header>
   <ol class="piles" id="piles"></ol>
+  <section class="past" id="past-s"><button class="ui-btn ui-btn--link" id="past-b" aria-expanded="false" aria-controls="past">What the rules you turned on have done<i data-ui-icon="chevron-down sm"></i></button><ul id="past" hidden><li><span>Confirming bookings by text</span><small>On since 2 November. 61 sent last week, and you corrected 1. Saved 1 h 10 min.</small></li><li><span>Asking for a review after the first clean</span><small>On since 7 December. 14 sent last week, and you corrected none. Saved 25 min.</small></li></ul></section>
   <section class="ui-empty" id="empty" hidden><i data-ui-art="calendar"></i><h2 class="ui-title">Little is done by hand</h2><p>Repeated steps took under an hour last week. We say something when one kind of work takes more than 30 minutes a week, 3 weeks in a row.</p></section>
 </main>
 
@@ -50,7 +53,7 @@
   let open = '';
   W.forEach((w) => { w.fixed = []; w.alone = false; });
   if (state === 'remedy') open = 'chase'; if (state === 'agreed') { W[0].on = true; W[0].fixed = [0]; } if (state === 'nothing') W.length = 0;
-  const row = (w, max) => `<li class="pile" data-id="${w.id}" tabindex="-1"><div class="pile__row"><div><h2>${esc(w.name)}</h2><p class="ui-muted">${w.on ? `On since today. ${w.alone ? 'It works alone, and lists what it did.' : `${w.first}.`}` : esc(w.none ?? w.how)}</p></div>
+  const row = (w, max) => `<li class="pile" data-id="${w.id}" tabindex="-1"><div class="pile__row"><div><h2>${esc(w.name)}</h2><p class="ui-muted">${w.on ? `On since today. ${w.alone ? 'It works alone, and lists what it did.' : `${w.first}.`}` : esc(w.none ?? w.how)}${w.kept ? ' You keep doing this by hand.' : ''}</p></div>
       ${w.none ? '' : w.on ? `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked data-do="off" aria-label="${esc(w.name)}: automatic"><span>On</span></label>` : `<button class="ui-btn" data-do="open" aria-expanded="${open === w.id}" aria-controls="f-${w.id}">${open === w.id ? 'Close' : 'See suggestion'}<span class="ui-sr"> for ${esc(w.name)}</span></button>`}
       <div class="load${w.on ? ' is-on' : ''}"><i style="--v:${w.mins / max * 100}"></i><b>${w.on ? `Saves ${hm(w.mins - w.keep)}` : hm(w.mins)}</b></div></div>${open === w.id && !w.on ? fix(w) : ''}</li>`;
   function fix(w) {
@@ -64,7 +67,7 @@
       <div class="do"><button class="ui-btn ui-btn--primary" data-do="on">Turn on, saves ${hm(w.mins - w.keep)} a week</button><button class="ui-btn" data-do="hide">Keep doing it by hand</button></div></div>`;
   }
   function draw(focus) {
-    const list = W.filter((w) => !w.hidden), max = Math.max(1, ...list.map((w) => w.mins)), now = list.reduce((s, w) => s + (w.on ? w.keep : w.mins), 0), saved = list.reduce((s, w) => s + (w.on ? w.mins - w.keep : 0), 0);
+    const list = W, max = Math.max(1, ...list.map((w) => w.mins)), now = list.reduce((s, w) => s + (w.on ? w.keep : w.mins), 0), saved = list.reduce((s, w) => s + (w.on ? w.mins - w.keep : 0), 0);
     $('title').textContent = W.length ? `${hm(now)} a week still done by hand` : 'Work done by hand'; $('lead').textContent = W.length ? (saved ? `${hm(saved)} less than last week. Biggest first.` : 'Repeated steps your team did last week, biggest first.') : 'Counted from the steps your team repeated last week';
     $('piles').innerHTML = list.map((w) => row(w, max)).join(''); $('piles').hidden = !list.length; $('empty').hidden = W.length > 0;
     if (focus) document.querySelector(focus)?.focus({ preventScroll: true, focusVisible: false });
@@ -74,11 +77,12 @@
     if (b.dataset.fix) { w.fixed.push(+b.dataset.fix); draw(`${at} [data-fix], ${at} [name="how"]`); ui.say('Added to the rule, and tried again'); }
     if (b.dataset.unfix) { w.fixed = w.fixed.filter((k) => k !== +b.dataset.unfix); draw(`${at} [data-fix="${b.dataset.unfix}"]`); ui.say('Removed from the rule, and tried again'); }
     if (d === 'open') { open = open === w.id ? '' : w.id; draw(`${at} [data-do="open"]`); }
-    if (d === 'on') { w.on = true; open = ''; draw(at); ui.say(`${w.name}: turned on`); }
+    if (d === 'on') { w.on = true; w.kept = false; open = ''; draw(at); ui.say(`${w.name}: turned on`); }
     if (d === 'off') { w.on = false; draw(`${at} [data-do="open"]`); ui.toast(`Off again: ${w.name}`); }
-    if (d === 'hide') { w.hidden = true; open = ''; draw('.pile'); ui.toast(`Not suggested again: ${w.name}`, { action: 'Undo', onAction() { w.hidden = false; draw(); } }); }
+    if (d === 'hide') { w.kept = true; open = ''; draw(`${at} [data-do="open"]`); ui.toast(`Kept by hand: ${w.name}`, { action: 'Undo', onAction() { w.kept = false; draw(); } }); } // the hours stay in the total: the work is still done by hand
   });
   $('piles').addEventListener('change', (e) => { if (e.target.name === 'how') W.find((w) => w.id === open).alone = e.target.value === 'alone'; });
+  $('past-b').onclick = () => { const on = $('past').hidden; $('past').hidden = !on; $('past-b').setAttribute('aria-expanded', on); };
   draw();
 </script>
 </body>

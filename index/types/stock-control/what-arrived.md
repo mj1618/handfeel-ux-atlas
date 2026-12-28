@@ -4,7 +4,7 @@
 The order is the checklist: press All here, and type only what is missing or damaged.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stock-control.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Deliveries from suppliers with an order, from 3 to about 60 lines.
 - Avoid when: Nobody records purchase orders: use a stock adjustment, or scan what came.
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Open the order when the boxes arrive
 2. Count a line. If it is right press All 40 here, if not type the number. Enter goes to the next line
-3. Some damaged opens a second small field
+3. Add damaged opens a second small field
 4. When the rest is right, press The other 3 lines are all here
 5. Put into stock. The dialog asks what happens to missing and extra goods, and shows a ready message
 6. The good ones are for sale at once, the damaged ones are set aside, the rest stays open under Receive the rest
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Fields start empty. Nothing counts as received because it was ordered
-- Damaged is part of what arrived, never more than it
+- Damaged is part of what arrived, never more than it. Too high a number says how many came, and Put into stock leads back to it
 - A scan of a product adds 1, a scan of the box adds the whole box, and the line is marked for a moment
 - A product that is not on the order can be added. It counts as extra until somebody decides to keep it or send it back
 - Lines without a number stay on the order. They are named in the end dialog
@@ -86,3 +86,11 @@ Each line is a card: product and ordered amount, then button and field, then dam
 - [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
 - Alternative to [Reorder suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/order-before-it-runs-out.md): See when each product runs out and send a ready-made order to each supplier.
 - Alternative to [Return inspection](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/return-inspection.md) in Returns and refunds: Compare each item with what was announced; its condition sets refund and shelf.
+
+## Tested by agents, not by people
+
+- Feel: Like ticking off the paper that came with the boxes, and the awkward letter is already written.
+- Reached 2 of 12 goals, 0.7 presses on average, ease 2.1 of 7
+- Easy: One press confirms every line you did not touch; Missing, damaged and not ordered each get their own question at the end; The rest of the order stays open with Receive the rest
+- Hard: The other 5 lines are all here is easily pressed without counting; Goods that are both damaged and not ordered need a second look in the end dialog
+- Verdict: ship

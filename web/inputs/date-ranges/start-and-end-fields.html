@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const line = (html, bad) => { note.className = `pair__say${bad ? ' is-bad' : ''}`; note.innerHTML = bad ? `${icon('alert', 'sm')}<span>${html}</span>` : html; };
     const sum = (extra = '') => line(a && b ? `<b>${many(len(a, b), 'day')}</b>, ${say1(a)} to ${say1(b)}${extra}` : a && endless ? `From ${say1(a)} until you end it` : disabled ? '' : 'Type 12 jan, or 2 weeks as the end');
-    const write = () => { for (const [k, d] of [['a', a], ['b', b]]) { input[k].value = d ? span(d, d) : ''; input[k].removeAttribute('aria-invalid'); } input.b.disabled = btn.b.disabled = endless || disabled; input.b.placeholder = endless ? 'None' : ''; if (never) never.checked = endless; };
+    const write = () => { for (const [k, d] of [['a', a], ['b', b]]) { ui.write(input[k], d ? span(d, d) : ''); input[k].removeAttribute('aria-invalid'); } input.b.disabled = btn.b.disabled = endless || disabled; input.b.placeholder = endless ? 'None' : ''; if (never) never.checked = endless; };
     const cal = rangeCal($('.ui-cal', pop), {
       min: MIN, max: MAX,
       onPick(d, r) {
@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const wrong = (text) => { input[k].setAttribute('aria-invalid', true); line(text, true); return false; };
       if (!t) { if (k === 'a') a = null; else b = null; input[k].removeAttribute('aria-invalid'); sum(); cal.set(a, b, false); return false; }
       const d = read(k); if (!d) return wrong(`Write the ${k === 'a' ? 'start' : 'end'} date like 12 Jan 2027.`);
-      if (k === 'b' && a && d < a) { input.b.value = span(d, d); return wrong(`The end date is before the start, ${say1(a)}.`); }
+      if (k === 'b' && a && d < a) { ui.write(input.b, span(d, d)); return wrong(`The end date is before the start, ${say1(a)}.`); }
       if (d < MIN) return wrong(`${span(d, d)} has passed. Choose a later day.`); if (d > MAX) return wrong(`Choose a day up to ${span(MAX, MAX)}.`);
       if (k === 'a') start(d); else { b = d; if (a) dayCount = len(a, b); write(); sum(); } cal.set(a, b); mark(); return true;
     }

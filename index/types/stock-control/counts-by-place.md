@@ -4,12 +4,12 @@
 Every product shows what can be sold; open it to see where it is and what is promised.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stock-control.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Any shop or warehouse with stock, and above all with two or more places.
 - Avoid when: You sell single pieces or services: a sold-out switch on the product is enough.
 - Gains: One honest number for "can I sell it?"; Shows at once which place can help another; Low, sold out and below zero come first
-- Costs: Four figures per place have to be explained; More than about five places need a place filter instead of columns; Only as true as the counts behind it
+- Costs: Four figures per place have to be explained; More than about five places need a place filter instead of columns; Changing a count here keeps no reason, and does not say what to order
 - Seen in: Shopify, Square for Retail
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/counts-by-place.html (add `?state=one-place`, `?state=low`, `?state=below-zero`, `?state=move`, `?state=nothing-found`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/counts-by-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/counts-by-place-phone.jpg)
@@ -46,6 +46,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## States
 
 - Nothing found: what was searched, and Show all products
+- Not under this figure, but there are matches elsewhere: how many, and Search all products
 - Below zero: a red note says which shop sold more than its count, with Enter the count
 - Sold out and None here in words, not only 0
 - Nothing low: "Every count is fine right now"
@@ -87,3 +88,12 @@ Each product is a card: name, For sale on the right, the places in one line belo
 - Alternative to [Stock adjustment with reason](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/change-with-a-reason.md): Remove, add or set the count, say why, and see the new number before you save.
 - Alternative to [Reorder suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/order-before-it-runs-out.md): See when each product runs out and send a ready-made order to each supplier.
 - Alternative to [Cash drawer closing](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/cash-drawer-closing.md) in Point of sale and till screens: Count notes and coins, then see if the drawer is short or over, and what goes to the bank.
+
+## Tested by agents, not by people
+
+- Feel: The answer is on screen before you have finished typing, with the sum that explains it.
+- Reached 4 of 12 goals, 1 presses on average, ease 3.3 of 7
+- Easy: One word finds the product and opens it; In stock, promised and for sale stand in one line that adds up; What needs care is on top, and an empty shop is offered goods from the warehouse
+- Hard: Low shows what is short but leads nowhere; A new count keeps no reason; Five words for stock have to be learned
+- Still open: See its history only shows a message: the history is the option stock-history
+- Verdict: ship

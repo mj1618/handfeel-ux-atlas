@@ -42,15 +42,16 @@
   @media (max-width: 640px) { .doc .n { padding-inline: 4px; } .doc :is(th, td):first-child { padding-left: 0; } .doc :is(th, td):last-child { padding-right: 0; } }
 /* This option */
   .page { position: relative; max-width: 760px; margin: 24px auto; padding: 56px 48px 64px; } .doc { font-size: 16px; line-height: 26px; }
-  .bar { position: absolute; z-index: 6; left: 0; top: 0; width: max-content; max-width: calc(100% - 16px); border-radius: var(--r-lg); background: var(--surface-float, var(--surface)); box-shadow: 0 0 0 1px var(--line-press), var(--shadow); padding: 4px; }
-  .bar.is-in { animation: rise var(--dur-1) var(--ease-out); } @keyframes rise { from { opacity: 0; translate: 0 4px; } }
+  .bar { position: absolute; z-index: 6; left: 0; top: 0; width: max-content; max-width: calc(100% - 16px); border-radius: var(--r-lg); background: var(--surface-float, var(--surface)); /* the shadow goes up: below it are the words */ box-shadow: 0 0 0 1px var(--line-press), 0 -2px 8px -2px color-mix(in srgb, var(--scrim) 45%, transparent); padding: 4px; }
+  .page, .bar { transition: none !important; } .bar.is-in { animation: rise var(--dur-1) var(--ease-out); } @keyframes rise { from { opacity: 0; translate: 0 4px; } }
   .bar form { display: flex; align-items: center; gap: 4px; min-width: 0; } .bar form .ui-input { width: 280px; min-width: 0; flex: 1; }
   .note { max-width: 300px; } .note p { margin: 0 0 12px; overflow-wrap: anywhere; }
   @media (max-width: 640px) {
     .page { margin: 0; padding: 20px 16px 96px; border: 0; border-radius: 0; } html { scroll-padding-bottom: 80px; }
     .bar { position: fixed; inset: auto 0 var(--kb, 0px) !important; width: auto; max-width: none; border-radius: 0; box-shadow: 0 -1px 0 var(--line); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); justify-content: space-between; }
-    .bar .tb__g { gap: 0; flex: 1; justify-content: space-around; } .bar .tb__g + .tb__g { margin-left: 2px; padding-left: 2px; flex: none; } .bar form { flex: 1; } .bar .stylebtn > [data-style-now] { min-width: 0; } .ui-toasts { bottom: 68px !important; } .bar .stylebtn { padding-inline: 6px !important; gap: 2px; }
+    .bar .tb__g { gap: 0; flex: 1; justify-content: space-around; } .bar .tb__g + .tb__g { margin-left: 2px; padding-left: 2px; flex: none; } .bar form { flex: 1; } .bar .stylebtn > [data-style-now] { min-width: 0; } .bar .tb__g[aria-label="History"] { flex: none; } .ui-toasts { bottom: 68px !important; } .bar .stylebtn { padding-inline: 6px !important; gap: 2px; }
   }
+  @media (max-width: 385px) { .bar .tb__g [data-tool] { min-width: 0; width: 36px; padding-inline: 0; } }
 </style>
 </head>
 <body>
@@ -179,7 +180,7 @@ const T = {
   line: { icon: 'rule', label: 'Dividing line', edits: true, run: () => insert(document.createElement('hr')).scrollIntoView({ block: 'nearest' }) },
   rowBelow: { icon: 'row-below', label: 'Row below', edits: true, off: needTable, run: () => newRow('after') }, rowAbove: { icon: 'row-above', label: 'Row above', edits: true, off: needTable, run: () => newRow('before') },
   rowDelete: { icon: 'row-off', label: () => (rows().length > 1 ? `Delete ${rows().length} rows` : 'Delete row'), edits: true, danger: true, off: () => needTable() ?? (rows().length === at('tbody').rows.length ? 'A table needs at least one row.' : null), run: () => { const l = rows(), n = l.at(-1).nextElementSibling ?? l[0].previousElementSibling; l.forEach((r) => r.remove()); caret(n.cells[0], true); total(); ui.say(`${l.length} deleted`); } },
-  colRight: { icon: 'col-right', label: 'Column right', edits: true, off: needTable, run: () => { const c = at('td'), i = c.cellIndex, t = c.closest('table'); if (t.rows[0].cells.length > 5) return ui.toast('Six columns are the most that fit on the page.'); [...t.tHead.rows, ...t.tBodies[0].rows].forEach((r) => { const x = document.createElement(r.cells[0].tagName); x.innerHTML = r.parentElement.tagName === 'THEAD' ? 'Heading' : '<br>'; r.cells[i].after(x); }); if (t.tFoot) { const f = t.tFoot.rows[0].cells[0]; if (i < f.colSpan) f.colSpan++; else t.tFoot.rows[0].append(document.createElement('td')); } caret(c.nextElementSibling); } },
+  colRight: { icon: 'col-right', label: 'Column right', edits: true, off: needTable, run: () => { const c = at('td'), i = c.cellIndex, t = c.closest('table'); if (t.rows[0].cells.length > 5) return ui.toast('Six columns are the most that fit on the page.', { kind: 'info', replace: 'say' }); [...t.tHead.rows, ...t.tBodies[0].rows].forEach((r) => { const x = document.createElement(r.cells[0].tagName); x.innerHTML = r.parentElement.tagName === 'THEAD' ? 'Heading' : '<br>'; r.cells[i].after(x); }); if (t.tFoot) { const f = t.tFoot.rows[0].cells[0]; if (i < f.colSpan) f.colSpan++; else t.tFoot.rows[0].append(document.createElement('td')); } caret(c.nextElementSibling); } },
   colDelete: { icon: 'col-off', label: 'Delete column', edits: true, danger: true, off: () => { const why = needTable(), c = at('td'); return why ?? (c.closest('#items') && ['Item', 'Qty', 'Price', 'Amount'].includes(c.closest('table').rows[0].cells[c.cellIndex]?.textContent) ? 'The total needs this column.' : c.closest('tr').cells.length < 2 ? 'A table needs at least one column.' : null); }, run: () => { const c = at('td'), i = c.cellIndex, t = c.closest('table'), n = c.previousElementSibling ?? c.nextElementSibling; [...t.tHead.rows, ...t.tBodies[0].rows].forEach((r) => r.cells[i]?.remove()); if (t.tFoot) { const f = t.tFoot.rows[0].cells[0]; if (i < f.colSpan) f.colSpan--; else t.tFoot.rows[0].lastElementChild.remove(); } caret(n, true); } },
   size: { icon: (v) => v, label: (v) => ({ small: 'Small', medium: 'Medium', full: 'Full width' })[v], radio: true, edits: true, off: needPic, on: (v) => picked?.dataset.size === v, run: (v) => { picked.dataset.size = v; } },
   replace: { icon: 'refresh', label: 'Replace', edits: true, off: needPic, run: () => { picked.dataset.pic = picked.dataset.pic === 'desk' ? 'plan' : 'desk'; delete picked.dataset.alt; picked.innerHTML = ''; drawPics(); } },
@@ -193,7 +194,7 @@ function newRow(where) { const l = rows(), row = where === 'after' ? l.at(-1) : 
 const val = (x, v) => (typeof x === 'function' ? x(v) : x);
 
 function act(id, v, by) {
-  const t = T[id], why = t.off?.(v); if (why) { ui.toast(`${val(t.label, v)}: ${why.charAt(0).toLowerCase()}${why.slice(1)}`, { replace: 'say' }); return; }
+  const t = T[id], why = t.off?.(v); if (why) { ui.toast(`${val(t.label, v)}: ${why.charAt(0).toLowerCase()}${why.slice(1)}`, { kind: 'info', replace: 'say' }); return; }
   const from = document.activeElement, tool = from?.closest?.('[role="toolbar"], .ui-popover') && !doc.contains(from) && from.matches(':focus-visible') ? from : null;
   if (t.edits) step(); t.run(v, by); paint();
   if (t.asks) return; if (tool?.isConnected && tool.getClientRects().length) tool.focus({ preventScroll: true }); else if (range() || picked) doc.focus({ preventScroll: true });
@@ -241,7 +242,8 @@ let ask = (kind, by) => {
 
 /* The editor's own events */
 document.addEventListener('selectionchange', () => { const r = live(); if (!r || doc.contentEditable !== 'true') return; if (picked) { getSelection().removeAllRanges(); return; } keep = r.cloneRange(); paint(); });
-document.addEventListener('mousedown', (e) => { if (e.target.closest('[data-tool], .stylebtn, [role="toolbar"] [data-ui-menu]')) e.preventDefault(); });
+// A press on a tool, or beside one on the empty part of its row, leaves the words selected.
+document.addEventListener('mousedown', (e) => { if (e.target.closest('[data-tool], .stylebtn, .tb, .top, .rib') && !e.target.closest('input, select')) e.preventDefault(); });
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-tool]'); if (!b) return; if (b.matches('[role="menuitemcheckbox"]') && b.getAttribute('aria-disabled') !== 'true') { let m = b.closest('.ui-menu[popover]'); while (m?.parentElement.closest('.ui-menu[popover]')) m = m.parentElement.closest('.ui-menu[popover]'); if (m) ui.hide(m); } act(b.dataset.tool, b.dataset.v, b); });
 doc.addEventListener('mousedown', (e) => { const f = e.target.closest('figure'); if (f) { e.preventDefault(); pick(f); doc.focus({ preventScroll: true }); getSelection().removeAllRanges(); paint(); } else if (picked) { pick(null); paint(); } });
 doc.addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault(); });
@@ -304,14 +306,14 @@ function put() {
 }
 function look() {
   if (form) return put(); const now = down || quiet ? null : wanted();
-  if (now !== kind) { kind = now; if (now) { bar.innerHTML = SETS[now](); bar.classList.remove('is-in'); void bar.offsetWidth; bar.classList.add('is-in'); $$('[data-tool]', bar).forEach(paintTool); bar.hidden = false; nav.home(); } else bar.hidden = true; }
+  if (now !== kind) { kind = now; if (now) { bar.innerHTML = (phone.matches ? g('History', button('undo')) : '') + SETS[now](); /* a phone has no key for Undo */ bar.classList.remove('is-in'); void bar.offsetWidth; bar.classList.add('is-in'); $$('[data-tool]', bar).forEach(paintTool); bar.hidden = false; nav.home(); } else bar.hidden = true; }
   put();
 }
 painters.push(look);
 // The bar waits until the mouse is let go, so it is never in the way of the selection.
 doc.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') down = true; quiet = false; form = null; kind = kind && 'old'; look(); });
 document.addEventListener('pointerup', () => { if (down) { down = false; setTimeout(paint); } }); document.addEventListener('pointercancel', () => { down = false; paint(); });
-doc.addEventListener('beforeinput', () => { form = null; kind = kind && 'old'; }); addEventListener('resize', put); phone.addEventListener('change', () => { bar.style.left = bar.style.top = ''; put(); });
+doc.addEventListener('beforeinput', () => { form = null; kind = kind && 'old'; }); addEventListener('resize', put); phone.addEventListener('change', () => { bar.style.left = bar.style.top = ''; if (!form) kind = kind && 'old'; look(); });
 doc.addEventListener('keydown', (e) => {
   if (e.altKey && e.key === 'F10' && !bar.hidden) { e.preventDefault(); nav.all().find((x) => x.tabIndex === 0)?.focus(); } else if (e.key === 'Escape' && !bar.hidden) { e.preventDefault(); quiet = true; look(); } else if (/^(Arrow|Home|End|Page)/.test(e.key)) quiet = false;
 });

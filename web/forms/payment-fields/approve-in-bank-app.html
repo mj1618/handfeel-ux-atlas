@@ -22,7 +22,7 @@
   .stack { display: grid; gap: 18px; } .stack > .ui-btn { justify-self: start; }
   .done { display: grid; gap: 14px; justify-items: start; } .done h2 { display: flex; align-items: center; gap: 8px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .done h2 .ui-icon { flex: none; color: var(--good); } .done .ui-dl { width: 100%; } .done p { color: var(--text-muted); text-wrap: pretty; }
   .try { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: var(--fs-13); color: var(--text-muted); } .try button { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .try button:hover { color: var(--text); }
-  @media (max-width: 640px) { dialog[data-ui-strict] .ui-dialog__head { padding-top: 24px; } .try > span { flex-basis: 100%; } .try button { min-height: 44px; min-width: 44px; text-align: left; } .stack > .ui-btn { width: 100%; } }
+  @media (max-width: 640px) { dialog[data-ui-strict] .ui-dialog__head { padding-top: 24px; } .try > span { flex-basis: 100%; } .try button { min-height: 44px; min-width: 44px; padding: 0 4px; margin: 0 -4px; } .stack > .ui-btn { width: 100%; } }
   main { max-width: 860px; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 56px; align-items: start; }
   .f { margin-top: 20px; } .foot { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; } .open { display: none; }
   .how { margin: 24px 0 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 10px; color: var(--text-muted); } .how li { counter-increment: n; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; } .how li::before { content: counter(n); display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--line-press); border-radius: 50%; font-size: var(--fs-12); font-variant-numeric: tabular-nums; }
@@ -112,6 +112,9 @@
     });
   }
   const whereIsTheCode = (front) => `<svg class="where" viewBox="0 0 30 20" aria-hidden="true"><rect class="line" x="1" y="1" width="28" height="18" rx="3"/>${front ? '<path class="line" d="M5 14h9"/><rect class="spot" x="18" y="5" width="8" height="5" rx="1"/>' : '<path class="band" d="M1 4.500h28v3.500H1z"/><rect class="spot" x="18" y="11" width="8" height="5" rx="1"/>'}</svg>`;
+  /* An error that appears while somebody presses a button would push the button away and lose the press: wait until the press is over */
+  let pressed = false; addEventListener('mousedown', () => { pressed = true; }, true); for (const t of ['mouseup', 'dragend']) addEventListener(t, () => { pressed = false; }, true);
+  const afterPress = (fn) => (pressed ? addEventListener('mouseup', () => setTimeout(() => fn(true)), { once: true, capture: true }) : fn(false));
   let forms = 0;
   function cardFields(host, start = {}) {
     const n = ++forms, id = (k) => `card${n}-${k}`, $ = (k) => document.getElementById(id(k));
@@ -131,7 +134,7 @@
     const wrong = (k) => problems[k](el[k].value, kind());
     groupWhileTyping(el.num, groupCard); groupWhileTyping(el.exp, groupExpiry); groupWhileTyping(el.code, (v) => digits(v));
     host.addEventListener('input', (e) => { const k = e.target.dataset.k; if (!k) return; if (k === 'num') follow(); if (el[k].hasAttribute('aria-invalid') && !wrong(k)) say(k, ''); });
-    host.addEventListener('focusout', (e) => { const k = e.target.dataset.k; if (!k || !e.target.value.trim()) return; if (k === 'num') el.num.value = groupCard(el.num.value); if (k === 'exp') el.exp.value = groupExpiry(el.exp.value); if (k === 'num' || !el[k].dataset.bank) say(k, wrong(k)); if (k === 'num' && el.code.value) say('code', wrong('code')); });
+    host.addEventListener('focusout', (e) => afterPress(() => { const k = e.target.dataset.k; if (!k || !e.target.value.trim()) return; if (k === 'num') el.num.value = groupCard(el.num.value); if (k === 'exp') el.exp.value = groupExpiry(el.exp.value); if (k === 'num' || !el[k].dataset.bank) say(k, wrong(k)); if (k === 'num' && el.code.value) say('code', wrong('code')); }));
     host.addEventListener('input', (e) => { delete e.target.dataset.bank; });
     follow();
     return {
@@ -195,9 +198,9 @@
       <p class="ui-muted">You can close this page. We email you when it is approved.</p><div class="foot"><button class="ui-btn ui-btn--primary open" type="button" data-open>Open my bank app</button><button class="ui-btn" type="button" data-again>Send again</button><button class="ui-btn ui-btn--ghost" type="button" data-edit>Change number</button><button class="ui-btn ui-btn--ghost" type="button" data-card-instead>Use a card instead</button></div>`;
     show('waiting'); $('waiting').querySelector('h1').focus(); request();
   }
-  function request() { phone(`<h2>Allow Bright Rooms Cleaning to collect?</h2><dl><div><dt>Amount</dt><dd>$128.00 after each visit</dd></div><div><dt>Never more than</dt><dd>$180.00 at a time</dd></div><div><dt>From</dt><dd>Everyday account ending 456</dd></div><div><dt>Ends</dt><dd>When you stop it</dd></div></dl><div class="two"><button class="ui-btn ui-btn--primary" type="button" data-yes>Approve</button><button class="ui-btn" type="button" data-no>Decline</button></div>`); }
+  function request() { phone(`<h2 tabindex="-1">Allow Bright Rooms Cleaning to collect?</h2><dl><div><dt>Amount</dt><dd>$128.00 after each visit</dd></div><div><dt>Never more than</dt><dd>$180.00 at a time</dd></div><div><dt>From</dt><dd>Everyday account ending 456</dd></div><div><dt>Ends</dt><dd>When you stop it</dd></div></dl><div class="two"><button class="ui-btn ui-btn--primary" type="button" data-yes>Approve</button><button class="ui-btn" type="button" data-no>Decline</button></div>`); }
   $('ask').addEventListener('submit', (e) => { e.preventDefault(); send(); });
-  to.addEventListener('blur', () => { if (to.value.trim()) { to.value = tidy(to.value); say(wrong(to.value)); } }); to.addEventListener('input', () => { if (to.hasAttribute('aria-invalid') && !wrong(tidy(to.value))) say(''); });
+  to.addEventListener('blur', () => afterPress((late) => { if (to.value.trim() && !(late && to.hasAttribute('aria-invalid'))) { to.value = tidy(to.value); say(wrong(to.value)); } })); to.addEventListener('input', () => { if (to.hasAttribute('aria-invalid') && !wrong(tidy(to.value))) say(''); });
   $('scr').addEventListener('click', (e) => {
     if (e.target.closest('[data-yes]')) { idle('Approved.<br>Bright Rooms Cleaning can collect $128.00 after each visit.'); show(''); finish('Approved by your bank', [['Account', 'Harbour Bank, ending 456'], ['First payment', '$128.00 on Tuesday 5 January']], 'Nothing has been collected yet. You can stop it here or in your bank app.'); }
     if (e.target.closest('[data-no]')) { idle('Declined.<br>Nothing was set up.'); back('The request was declined in your bank app'); }
@@ -207,7 +210,7 @@
   const card = cardFields(document.querySelector('[data-card]'));
   $('site').addEventListener('click', (e) => {
     const t = e.target.closest('[data-t]'); if (t) { to.value = t.dataset.t; say(''); $('send').focus(); }
-    if (e.target.closest('[data-open]')) { document.querySelector('figure').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('scr').querySelector('[data-yes]')?.focus({ preventScroll: true }); }
+    if (e.target.closest('[data-open]')) { document.querySelector('figure').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('scr').querySelector('h2')?.focus({ preventScroll: true }); }
     if (e.target.closest('[data-again]')) { request(); ui.toast('Sent again. The earlier request no longer works.'); }
     if (e.target.closest('[data-edit]')) { idle(); show('ask'); to.focus(); to.select(); }
     if (e.target.closest('[data-card-instead]')) { idle(); show('card'); card.el.num.focus(); }

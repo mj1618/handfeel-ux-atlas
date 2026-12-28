@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON viewer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option: code, its colours, the copy button ---- */
+body { background: var(--surface); }
+.page { max-width: 1120px; margin: 0 auto; padding: var(--sp-6); }
+.cap { margin: 0 0 var(--sp-2); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+.ui-code__head { gap: 2px; padding-right: 6px; } .ui-code__head > .ui-btn { margin-left: 0; }
+.ui-code__title { flex: 1; min-width: 0; margin-right: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-code pre:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+.ui-code code { font: inherit; padding: 0; background: none; }
+.t-k { color: var(--accent); } .t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); }
+.copy { min-width: 84px; justify-content: flex-end; } .copy.is-done { color: var(--good); }
+.blocked { display: flex; gap: 8px; margin: 0; padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; background: var(--surface); } .blocked .ui-icon { flex: none; margin-top: 2px; }
+@media (max-width: 640px) { .page { padding: var(--sp-4); } .ui-code__head { min-height: 52px; } .ui-code__head > .ui-btn, .copy { min-height: 44px; } }
+
+/* ---- this option ---- */
+.page { max-width: 960px; }
+.ui-code { background: var(--surface); } .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: 8px 8px 8px 14px; border-bottom: 1px solid var(--line); background: var(--bg); } .top__name { flex: 1 1 140px; min-width: 0; margin: 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.find { flex: 0 1 300px; min-width: 0; } .find .ui-input { min-width: 0; } .hits { flex: none; font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
+.tree { margin: 0; padding: 8px 0; list-style: none; max-height: 480px; overflow: auto; overscroll-behavior: contain; font: 13px/20px var(--font-mono); } .tree:focus-visible { outline: 0; }
+.row { display: flex; align-items: flex-start; gap: 0 10px; min-height: 28px; padding: 4px 14px 4px calc(8px + var(--d) * 20px); cursor: pointer; } .row:hover { background: var(--wash-1); } .row[aria-selected="true"] { background: var(--wash-accent); } .row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .row:focus:not(:focus-visible) { outline: 0; }
+.row .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); transition: transform var(--dur-1); } .row[aria-expanded="true"] .ui-icon { transform: rotate(90deg); } .row > i { flex: none; width: 16px; } .row > :first-child { margin-right: -4px; }
+.row span { min-width: 0; overflow-wrap: anywhere; } .key { flex: none; max-width: 45%; font-weight: var(--fw-medium); } .key.is-n { font-weight: var(--fw-regular); color: var(--text-muted); } .sum { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); } .row .t-k { flex: none; } .say { color: var(--text-muted); font-family: var(--font-ui); }
+.row.is-hit { box-shadow: inset 3px 0 0 var(--accent); }
+.more { justify-content: flex-start; font-family: var(--font-ui); font-weight: var(--fw-medium); }
+.path { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); min-height: 48px; padding: 6px 8px 6px 14px; border-top: 1px solid var(--line); background: var(--bg); } .path code { flex: 1 1 160px; min-width: 0; padding: 0; background: none; font: 13px/20px var(--font-mono); overflow-wrap: anywhere; } .path p { margin: 0; flex: 1; font-size: var(--fs-13); color: var(--text-muted); }
+.text { max-height: 480px; overflow: auto !important; } .text .ln { display: block; margin: 0 -14px; padding: 0 14px; width: max-content; min-width: calc(100% + 28px); } .text .ln::before { content: attr(data-n); display: inline-block; width: 3ch; margin-right: 2ch; text-align: right; color: var(--text-muted); } .text .is-bad { background: color-mix(in oklab, var(--bad) 13%, transparent); }
+.none { margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; } .broken { border-radius: 0; border-width: 0 0 1px; }
+@media (max-width: 640px) { .top { padding: 8px; } .top > .ui-btn, .path .ui-btn { min-height: 44px; } .top__name { padding-left: 6px; } .find { flex: 1 1 100%; order: 5; } .row { min-height: 44px; padding-block: 12px; padding-left: calc(6px + var(--d) * 14px); } .tree, .text { max-height: 60vh; } .path { padding: 8px; } .path code, .path p { flex-basis: 100%; padding-left: 6px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 class="ui-sr">JSON viewer</h1>
+  <div class="ui-code">
+    <div class="top"><h2 class="top__name ui-code__head-name">Invoice INV-2046</h2>
+      <div class="ui-control ui-control--sm find" id="finder"><i data-ui-icon="search sm"></i><input class="ui-input" id="q" type="search" placeholder="Find a name or value" aria-label="Find a name or value" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hits ui-num" id="hits" role="status"></span></div>
+      <span class="ui-segment" role="group" aria-label="View" id="view"><button aria-pressed="true" data-value="tree">Tree</button><button aria-pressed="false" data-value="text">Text</button></span>
+      <button class="ui-btn ui-btn--ghost ui-btn--sm" id="all">Open all</button><button class="ui-btn ui-btn--ghost ui-btn--sm copy" id="copy" aria-label="Copy all of it"><i data-ui-icon="copy sm"></i>Copy</button></div>
+    <div class="ui-alert ui-alert--bad broken" id="broken" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">This is not valid JSON</p><p id="why"></p></div></div>
+    <p class="none" id="none" hidden></p>
+    <div class="tree" id="tree" role="tree" aria-label="Invoice INV-2046"></div>
+    <pre class="text" id="text" aria-label="Invoice INV-2046 as text" hidden><code></code></pre>
+    <div class="path" id="path"><p>Press a value to see its path and copy it</p></div>
+  </div>
+</main>
+<script>
+/* ---- the same in every option ---- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const WORDS = {
+  js: 'import from const let await async new return if else for of while function throw try catch null true false export typeof', py: 'import from def return if else for in not raise try except None True False with as',
+  php: 'use new return if else foreach throw try catch null true false function echo require', rb: 'require def end return if unless do each nil true false raise puts', go: 'package import func return if nil true false var const range for', sh: 'export curl npm pip composer gem go', json: 'true false null' };
+/** Colours for one piece of code: keywords, strings and comments. Nothing else. */
+function paint(code, lang = 'js') {
+  const note = { js: '//[^\\n]*', php: '//[^\\n]*', go: '//[^\\n]*', json: '(?!)' }[lang] ?? '(?<=^|\\s)#[^\\n]*';
+  const re = new RegExp(`(${note})|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`[^\`\\n]*\`)|(?<![\\w$.@/-])(${WORDS[lang].split(' ').join('|')})(?![\\w/:-])`, 'gm');
+  let out = '', at = 0;
+  for (const m of code.matchAll(re)) { if (lang === 'json' && m[2] && code[m.index + m[0].length] === ':') continue; out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 'c' : m[2] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; }
+  return out + ui.escape(code.slice(at));
+}
+/** Puts text on the clipboard. Says honestly whether it worked. */
+async function toClipboard(text) {
+  if (ui.state === 'blocked') return false;
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* try the old way */ }
+  const back = document.activeElement, t = Object.assign(document.createElement('textarea'), { value: text }); t.style.cssText = 'position:fixed;top:0;left:-99px'; document.body.append(t); t.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { /* not allowed either */ } t.remove(); back?.focus({ preventScroll: true }); return ok;
+}
+/** The copy button: "Copied" for two seconds, or the code selected and the key to press. */
+async function copyWith(button, text, code, said = 'Copied') {
+  const box = code?.closest('.ui-code'); $('.blocked', box ?? undefined)?.remove();
+  if (await toClipboard(text)) { showCopied(button); ui.say(said); return true; }
+  if (code) { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  $('.ui-code__head', box).insertAdjacentHTML('afterend', `<p class="blocked" role="status">${ui.icon('info', 'sm')}<span>Your browser did not allow copying. The code is selected: press ${ui.keyText('mod+c')}.</span></p>`);
+  return false;
+}
+const rest = (button) => { clearTimeout(button.timer); if (button.was) button.innerHTML = button.was; button.classList.remove('is-done'); };
+function showCopied(button, stay) {
+  clearTimeout(button.timer); button.was ??= button.innerHTML; button.classList.add('is-done'); button.innerHTML = `${ui.icon('check', 'sm')}Copied`;
+  if (!stay) button.timer = setTimeout(() => rest(button), 2000);
+}
+/** Only what scrolls is a stop for the Tab key. */
+const watchScroll = new ResizeObserver((list) => list.forEach(({ target: p }) => { const wide = p.scrollWidth > p.clientWidth + 1 || p.scrollHeight > p.clientHeight + 1; p.toggleAttribute('tabindex', wide); if (wide) { p.tabIndex = 0; p.setAttribute('role', 'region'); } else p.removeAttribute('role'); p.dispatchEvent(new CustomEvent('fits', { detail: !wide })); }));
+
+/* ---- this option ---- */
+const at = (d, h = 0, m = 0) => Date.UTC(2026, 11, d, h, m) / 1000;
+const WORK = ['Website care, January', 'Extra support, 2 hours', 'Domain name, 1 year', 'Email accounts, 12', 'Photo editing, 6 pictures', 'Newsletter, January'], PRICE = [480, 190, 24, 96, 150, 220];
+const DATA = { id: 'inv_7Hq2', number: 'INV-2046', status: 'sent', created: at(28, 0, 14), due: '2027-01-27', paid: false,
+  customer: { id: 'cus_2841', name: 'Bellbird Primary School', email: 'accounts@bellbird.example', address: { street: '40 Wharf Street', city: 'Brunswick', postcode: '3056', country: 'AU' }, 'tax number': null },
+  lines: WORK.map((text, i) => ({ text, quantity: i === 3 ? 12 : 1, amount: PRICE[i] })), totals: { subtotal: 1160, tax: 116, total: 1276, currency: 'AUD' },
+  message: 'Thank you for your business. Please use the invoice number as the reference when you pay, so that we can match your payment. If anything on this invoice does not look right, answer this email within seven days and we will correct it before the due date.',
+  attachments: [], events: Array.from({ length: 64 }, (_, i) => ({ type: ['email.sent', 'email.delivered', 'email.opened', 'page.viewed'][i < 3 ? i : 3], at: at(28, 0, 15) + i * 540 })), meta: {} };
+const SOURCE = ui.state === 'broken' ? JSON.stringify(DATA, null, 2).replace('"status": "sent",', '"status": "sent"') : JSON.stringify(DATA, null, 2);
+const FIRST = 20, LONG = 90, isBox = (v) => v !== null && typeof v === 'object';
+
+/** Every value with its parent, once. Rows are drawn from it only for what is open. */
+let ID = 0; const nodes = [];
+function build(key, value, up) { const n = { id: ID++, key, value, up, depth: up ? up.depth + 1 : 0, open: false, limit: FIRST }; nodes.push(n); n.path = !up ? '' : Array.isArray(up.value) ? `${up.path}[${key}]` : /^[A-Za-z_$][\w$]*$/.test(key) ? `${up.path}${up.path ? '.' : ''}${key}` : `${up.path}["${key}"]`; n.kids = isBox(value) ? Object.entries(value).map(([k, v]) => build(k, v, n)) : []; return n; }
+const short = (v) => isBox(v) ? (Array.isArray(v) ? '[...]' : '{...}') : JSON.stringify(v);
+const count = (n) => Array.isArray(n.value) ? `${n.kids.length} ${n.kids.length === 1 ? 'item' : 'items'}` : `${n.kids.length} ${n.kids.length === 1 ? 'field' : 'fields'}`;
+const when = (n) => typeof n.value === 'number' && n.value > 1e9 && n.value < 4e9 ? new Date(n.value * 1000).toLocaleString('en-AU', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' UTC' : '';
+let root = null, now = null, hits = [], hit = -1, query = '';
+
+function valueHtml(n) {
+  if (isBox(n.value)) return !n.kids.length ? `<span class="sum">${Array.isArray(n.value) ? '[ ] empty list' : '{ } empty'}</span>` : `<span class="sum">${count(n)}${n.open || Array.isArray(n.value) ? '' : `&ensp;${ui.escape(n.kids.slice(0, 4).map((k) => `${k.key}: ${short(k.value)}`).join(', '))}`}</span>`;
+  const s = JSON.stringify(n.value), cut = s.length > LONG && !n.full && now !== n, text = cut ? `${s.slice(0, LONG)}...` : s, kind = typeof n.value === 'string' ? 't-s' : n.value === null ? 't-c' : 't-k';
+  return `<span class="${kind}">${ui.mark(text, query)}</span>${when(n) ? `<span class="say">${when(n)}</span>` : ''}`;
+}
+const label = (n) => `${n.key}: ${isBox(n.value) ? count(n) : n.value === null ? 'null' : String(n.value).slice(0, 200)}`;
+function rowHtml(n) {
+  const box = n.kids.length > 0, inList = Array.isArray(n.up.value);
+  return `<div class="row${n === hits[hit] ? ' is-hit' : ''}" role="treeitem" data-id="${n.id}" style="--d:${n.depth - 1}" aria-level="${n.depth}" aria-label="${ui.escape(label(n))}" aria-selected="${n === now}" tabindex="${n === (now ?? root.kids[0]) ? 0 : -1}"${box ? ` aria-expanded="${n.open}"` : ''}>${box ? ui.icon('chevron-right', 'sm') : '<i></i>'}<span class="key${inList ? ' is-n' : ''}">${inList ? `[${n.key}]` : ui.mark(n.key, query)}</span>${valueHtml(n)}</div>`;
+}
+const walk = (n) => n.kids.slice(0, n.limit).map((k) => rowHtml(k) + (k.open ? walk(k) : '')).join('') + (n.kids.length > n.limit ? `<div class="row more" role="treeitem" data-more="${n.id}" style="--d:${n.depth}" aria-level="${n.depth + 1}" aria-selected="false" tabindex="-1"><i></i><span>Show ${n.kids.length - n.limit} more</span></div>` : '');
+function draw(focus) {
+  const t = $('#tree'), y = t.scrollTop; t.innerHTML = walk(root); t.scrollTop = y; if (focus) $('[tabindex="0"]', t)?.focus({ preventScroll: true });
+  $('#all').textContent = nodes.some((n) => n !== root && n.kids.length && !n.open) ? 'Open all' : 'Close all';
+}
+const rowOf = (n) => $(`[data-id="${n.id}"]`);
+function keepInView(el) { const t = $('#tree'), a = el.getBoundingClientRect(), b = t.getBoundingClientRect(); if (a.top < b.top) t.scrollTop -= b.top - a.top + 8; else if (a.bottom > b.bottom) t.scrollTop += a.bottom - b.bottom + 8; }
+function select(n, focus = true) { now = n; draw(focus); keepInView(rowOf(n)); showPath(); }
+function showPath() { $('#path').innerHTML = now ? `<code id="path-text">${ui.escape(now.path)}</code><button class="ui-btn ui-btn--sm copy-one" data-what="path">${ui.icon('copy', 'sm')}Copy path</button><button class="ui-btn ui-btn--sm copy-one" data-what="value">${ui.icon('copy', 'sm')}Copy value</button>` : '<p>Press a value to see its path and copy it</p>'; }
+const textOf = (n) => typeof n.value === 'string' ? n.value : JSON.stringify(n.value, null, 2);
+async function copyOne(what, b) { if (await toClipboard(what === 'path' ? now.path : textOf(now))) { if (b) showCopied(b); ui.say(what === 'path' ? 'Path copied' : 'Value copied'); if (!b) ui.toast('Value copied', { ms: 2000, replace: 'copy' }); } else ui.toast('Your browser did not allow copying. Open Text and copy it there.', { kind: 'bad' }); }
+
+$('#path').addEventListener('click', (e) => { const b = e.target.closest('.copy-one'); if (b) copyOne(b.dataset.what, b); });
+$('#tree').addEventListener('click', (e) => {
+  if (!getSelection().isCollapsed) return; // they are selecting text by hand
+  const r = e.target.closest('.row'); if (!r) return; if (r.dataset.more) return more(nodes[r.dataset.more]);
+  const n = nodes[r.dataset.id]; if (n.kids.length) n.open = !n.open; select(n);
+});
+function more(n) { const from = n.limit; n.limit = n.kids.length; select(n.kids[from]); }
+$('#tree').addEventListener('keydown', (e) => {
+  const rows = $$('.row'), i = rows.indexOf(document.activeElement); if (i < 0) return; const r = rows[i], n = r.dataset.more ? null : nodes[r.dataset.id];
+  const to = (x) => { if (!x) return; if (x.dataset.more) { rows.forEach((y) => { y.tabIndex = -1; }); x.tabIndex = 0; x.focus({ preventScroll: true }); keepInView(x); } else select(nodes[x.dataset.id]); };
+  if (ui.isKey(e, 'mod+c') && getSelection().isCollapsed && now) { e.preventDefault(); return copyOne('value'); }
+  const done = { ArrowDown: () => to(rows[i + 1]), ArrowUp: () => to(rows[i - 1]), Home: () => to(rows[0]), End: () => to(rows.at(-1)),
+    ArrowRight: () => { if (!n?.kids.length) return; if (!n.open) { n.open = true; select(n); } else to(rows[i + 1]); },
+    ArrowLeft: () => { if (n?.open) { n.open = false; select(n); } else { const up = n ? n.up : nodes[r.dataset.more]; if (up !== root) select(up); } },
+    Enter: () => { if (!n) return more(nodes[r.dataset.more]); if (n.kids.length) n.open = !n.open; select(n); } };
+  done[' '] = done.Enter; if (done[e.key] && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); done[e.key](); }
+});
+
+/* Find: opens what hides a hit, never hides the rest. */
+function find(text) {
+  query = text.trim(); const q = query.toLowerCase(); hits = q ? nodes.filter((n) => n !== root && (n.key.toLowerCase().includes(q) && !Array.isArray(n.up.value) || !isBox(n.value) && String(n.value).toLowerCase().includes(q))) : []; hit = hits.length ? 0 : -1;
+  $('#none').hidden = !q || hits.length > 0; $('#none').textContent = `No name or value contains "${query}".`; goHit(0);
+}
+function goHit(by) {
+  if (hits.length) { hit = (hit + by + hits.length) % hits.length; const n = hits[hit]; n.full = true; for (let u = n.up; u; u = u.up) { u.open = true; const i = u.kids.findIndex((k) => k === n || nodes.length && inside(k, n)); if (i >= u.limit) u.limit = u.kids.length; } now = n; }
+  $('#hits').textContent = query ? (hits.length ? `${hit + 1} of ${hits.length}` : '0') : ''; draw(); showPath(); if (hits.length) keepInView(rowOf(hits[hit]));
+}
+const inside = (k, n) => { for (let u = n.up; u; u = u.up) if (u === k) return true; return false; };
+$('#q').addEventListener('input', () => { if (mode === 'text') setView('tree'); find($('#q').value); });
+$('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); goHit(e.shiftKey ? -1 : 1); } else if (e.key === 'Escape' && $('#q').value) { e.preventDefault(); $('#q').value = ''; find(''); } else if (e.key === 'ArrowDown') { e.preventDefault(); $('[tabindex="0"]', $('#tree'))?.focus({ preventScroll: true }); } });
+
+$('#all').addEventListener('click', () => { const open = $('#all').textContent === 'Open all'; nodes.forEach((n) => { if (n !== root) n.open = open && n.kids.length > 0; }); if (!open && now) while (now.up !== root) now = now.up; draw(); showPath(); ui.say(open ? 'All open' : 'All closed'); });
+let mode = 'tree';
+function setView(v) { mode = v; $$('#view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); $('#tree').hidden = $('#path').hidden = v === 'text'; $('#text').hidden = v !== 'text'; $('#all').hidden = v === 'text'; }
+$('#view').addEventListener('ui:change', (e) => setView(e.detail.value));
+$('#copy').addEventListener('click', async () => { if (await toClipboard(SOURCE)) { showCopied($('#copy')); ui.say('Copied'); return; } setView('text'); const r = document.createRange(); r.selectNodeContents($('#text code')); getSelection().removeAllRanges(); getSelection().addRange(r); ui.toast(`Copying was blocked. The text is selected: press ${ui.keyText('mod+c')}`); });
+
+/** Where the text stops being JSON: [position, what was expected]. */
+function firstFault(s) {
+  let i = 0; const skip = () => { while (/\s/.test(s[i] ?? '')) i++; }, stop = (why, p = i) => { throw [p, why]; };
+  const string = () => { const m = /"(?:[^"\\\n]|\\.)*"/y; m.lastIndex = i; if (!m.test(s)) stop('A text needs a double quote at both ends'); i = m.lastIndex; };
+  const value = () => { skip(); if (s[i] === '{' || s[i] === '[') { const obj = s[i] === '{', end = obj ? '}' : ']'; i++; skip(); if (s[i] === end) { i++; return; } for (;;) { skip(); if (obj) { if (s[i] !== '"') stop('A name in double quotes is expected here'); string(); skip(); if (s[i] !== ':') stop('A colon is missing after the name'); i++; } value(); const last = i; skip(); if (s[i] === ',') { i++; continue; } if (s[i] === end) { i++; return; } stop('A comma is missing at the end of this line', last); } }
+    if (s[i] === '"') return string(); const m = /-?\d+(\.\d+)?([eE][+-]?\d+)?|true|false|null/y; m.lastIndex = i; if (!m.test(s)) stop('A value is missing here'); i = m.lastIndex; };
+  try { value(); return null; } catch (f) { if (Array.isArray(f)) return f; throw f; }
+}
+let parsed, fault = null; try { parsed = JSON.parse(SOURCE); } catch { fault = firstFault(SOURCE) ?? [0, 'It could not be read']; }
+const badLine = fault && SOURCE.slice(0, fault[0]).split('\n').length;
+$('#text code').innerHTML = SOURCE.split('\n').map((l, i) => `<span class="ln${i + 1 === badLine ? ' is-bad' : ''}" data-n="${i + 1}">${paint(l, 'json')}\n</span>`).join('');
+if (fault) { $('#broken').hidden = false; $('#why').textContent = `Line ${badLine}: ${fault[1][0].toLowerCase()}${fault[1].slice(1)}. The text is shown as it came.`; setView('text'); $('#view').hidden = $('#finder').hidden = true; }
+else {
+  root = build('', parsed, null); root.open = true; const by = (p) => nodes.find((n) => n.path === p); by('customer').open = by('totals').open = true; draw();
+  if (ui.state === 'value-chosen') { by('lines').open = by('lines[0]').open = true; select(by('lines[0].amount'), false); }
+  if (ui.state === 'searching') { $('#q').value = 'email'; find('email'); } if (ui.state === 'nothing-found') { $('#q').value = 'discount'; find('discount'); } if (ui.state === 'text') setView('text');
+}
+watchScroll.observe($('#text'));
+</script>
+</body>
+</html>

@@ -51,9 +51,9 @@
   </div>
 </main>
 <div class="ui-menu ui-menu--sheet" id="no" popover aria-label="Not now">
-  <button class="ui-menu__item" data-no="Not suggested again until 28 March 2027"><i data-ui-icon="clock"></i><span>Ask again in 3 months</span></button>
-  <button class="ui-menu__item" data-no="Not suggested again for this customer"><i data-ui-icon="x"></i><span>Never for this customer</span></button>
-  <button class="ui-menu__item" data-no="Marked as wrong. We check the rule behind it"><i data-ui-icon="flag"></i><span>This is wrong</span></button>
+  <button class="ui-menu__item" data-no="Not suggested again until 28 March 2027" data-icon="clock" data-log="not now"><i data-ui-icon="clock"></i><span>Ask again in 3 months</span></button>
+  <button class="ui-menu__item" data-no="A fortnightly plan is not suggested again for Amara" data-icon="x" data-log="never for this customer"><i data-ui-icon="x"></i><span>Never for this customer</span></button>
+  <button class="ui-menu__item" data-no="The fortnightly plan idea is marked as wrong. We check the rule behind it." data-icon="flag" data-log="marked as wrong"><i data-ui-icon="flag"></i><span>This is wrong</span></button>
 </div>
 
 <script>
@@ -62,12 +62,12 @@
   const D = [
     { name: 'Amara Okafor', face: 1, since: 'Customer since August 2025, home in Brunswick', mail: 'amara@okafor.example', phone: '0491 570 157', pays: 'By card, on the day',
       jobs: [['21 Dec 2026', 'Standard clean', 'Team 2', 165, 1], ['7 Dec 2026', 'Standard clean', 'Team 2', 165, 1], ['24 Nov 2026', 'Standard clean', 'Team 4', 165, 1], ['9 Nov 2026', 'Standard clean', 'Team 2', 165, 1], ['26 Oct 2026', 'Standard clean', 'Team 2', 165, 1], ['3 Sep 2026', 'Oven clean', 'Team 1', 89], ['14 Aug 2025', 'Move-in clean', 'Team 3', 420]],
-      tip: { title: 'Offer Amara a fortnightly plan', why: 'She has booked 5 single cleans in a row, about every 2 weeks. The plan costs $145 a clean instead of $165.', proof: ['Show the 5 cleans', 'Hide the marks'], go: 'Write the offer' },
+      tip: { title: 'Offer Amara a fortnightly plan', why: 'She has booked 5 single cleans in a row, about every 2 weeks. The plan costs $145 a clean instead of $165.', proof: ['Show the 5 cleans', 'Clear the highlight'], go: 'Write the offer' },
       draft: 'Hi Amara,\n\nYou have been booking a clean about every two weeks. If you like, we can make it a fortnightly plan: the same team, the same day, and $145 instead of $165. You can stop at any time.\n\nShall I start it from Monday 4 January?\n\nNora, Larkfield Cleaning', log: [['Paid $165.00', '21 December, by card'], ['Left 5 stars', '8 December, “Spotless as always”']] },
     { name: 'Wexford Street Early Learning Centre and Community Kitchen', face: 4, since: 'Customer since March 2023, 2 buildings', mail: 'office@wexford-street.example', phone: '0491 570 158', pays: 'Invoice, 14 days', bounce: true,
       jobs: [['23 Dec 2026', 'Kitchen deep clean', 'Team 5', 640], ['18 Dec 2026', 'Evening clean, both buildings', 'Team 1', 310], ['11 Dec 2026', 'Evening clean, both buildings', 'Team 1', 310], ['4 Dec 2026', 'Evening clean, both buildings', 'Team 1', 310]], log: [['Invoice INV-2063 could not be delivered', '23 December, by email'], ['Paid $930.00', '14 December, bank transfer']] },
     { name: 'Margaret Sorensen', face: 5, since: 'Customer since May 2021, home in Coburg', mail: 'm.sorensen@mailbox.example', phone: '0491 570 159', pays: 'Weekly plan, by card',
-      jobs: [['22 Dec 2026', 'Weekly clean', 'Team 3', 139], ['15 Dec 2026', 'Weekly clean', 'Team 3', 139], ['8 Dec 2026', 'Weekly clean', 'Team 3', 139], ['1 Dec 2026', 'Weekly clean', 'Team 3', 139]], log: [['Paid $139.00', '22 December, by card'], ['Asked for Team 3 only', '2 November, by phone']] }];
+      jobs: [['22 Dec 2026', 'Weekly clean', 'Team 3', 139], ['15 Dec 2026', 'Weekly clean', 'Team 3', 139], ['8 Dec 2026', 'Weekly clean', 'Team 3', 139], ['1 Dec 2026', 'Weekly clean', 'Team 3', 139]], log: [['Paid $139.00', '22 December, by card'], ['Said yes to the weekly plan', '12 October, offer sent on 9 October'], ['Asked for Team 3 only', '2 September, by phone']] }];
   let at = { 'on-a-field': 1, none: 2 }[state] ?? 0, marks = state === 'evidence';
   if (state === 'draft') D[0].step = 'draft';
   if (state === 'sent') { D[0].step = 'over'; D[0].line = ['check', 'Offer sent to Amara at 9:12 am', '']; D[0].log.unshift(['Offer for a fortnightly plan sent', 'Today, 9:12 am, by Nora']); }
@@ -98,21 +98,22 @@
     $('jobs-n').textContent = `Last ${c.jobs.length}`; $('prev').disabled = at === 0; $('next').disabled = at === D.length - 1;
     tip(); jobs(); facts(); log();
   }
-  const over = (icon, line, undo, entry) => { const c = D[at]; Object.assign(c, { step: 'over', line: [icon, line, undo], entry }); c.log.unshift(entry); marks = false; tip(undo ? 'undo' : ''); jobs(); log(); ui.say(line); };
+  const over = (icon, line, undo, entry) => { const c = D[at]; Object.assign(c, { step: 'over', line: [icon, line, undo], entry }); if (entry) c.log.unshift(entry); marks = false; tip(undo ? 'undo' : ''); jobs(); log(); ui.say(line); };
   document.addEventListener('click', (e) => {
     const id = e.target.closest('button, a')?.id, c = D[at];
     if (id === 'prev' || id === 'next') { at += id === 'next' ? 1 : -1; marks = false; draw(); $('name').focus({ focusVisible: false }); ui.say(c.name); }
-    if (id === 'proof') { marks = !marks; tip('proof'); jobs(); if (marks && innerWidth < 861) document.querySelector('#jobs .is-selected').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    if (id === 'proof') { marks = !marks; $('proof').textContent = c.tip.proof[+marks]; $('proof').setAttribute('aria-pressed', marks); jobs(); if (marks && innerWidth < 861) document.querySelector('#jobs .is-selected').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
     if (id === 'go') { c.step = 'draft'; tip('msg'); }
     if (id === 'cancel') { c.text = $('msg').value; c.step = ''; tip('go'); }
-    if (id === 'send') { c.text = $('msg').value; over('send', `Offer to ${c.name.split(' ')[0]} goes out in 10 seconds`, 'Stop it', [`Offer for a fortnightly plan sent`, 'Today, 9:12 am, by Nora']); c.timer = setTimeout(() => { c.line = ['check', 'Offer sent to Amara at 9:12 am', '']; if (D[at] !== c) return; const had = $('tip').contains(document.activeElement); tip(); if (had) $('tip').firstElementChild.focus({ focusVisible: false }); ui.say(c.line[1]); }, 10000); }
+    if (id === 'send') { c.text = $('msg').value; over('send', `Offer to ${c.name.split(' ')[0]} goes out in 10 seconds`, 'Stop it'); c.timer = setTimeout(() => { c.line = ['check', 'Offer sent to Amara at 9:12 am', '']; c.log.unshift(['Offer for a fortnightly plan sent', 'Today, 9:12 am, by Nora']); if (D[at] !== c) return; log(); const had = $('tip').contains(document.activeElement); tip(); if (had) $('tip').firstElementChild.focus({ focusVisible: false }); ui.say(c.line[1]); }, 10000); }
     if (id === 'undo') { clearTimeout(c.timer); c.log = c.log.filter((x) => x !== c.entry); if (c.line[2] === 'Undo') c.step = ''; else c.step = 'draft'; tip(c.step ? 'send' : 'go'); jobs(); log(); }
     if (id === 'use') { c.old = c.mail; c.mail = 'accounts@wexford-street.example'; c.bounce = false; c.fixed = 'Changed. INV-2063 goes out again.'; facts(); $('unfix').focus({ focusVisible: false }); ui.say(c.fixed); }
     if (id === 'keep') { c.old = c.mail; c.bounce = false; c.fixed = 'We will not suggest that address again.'; facts(); $('unfix').focus({ focusVisible: false }); ui.say(c.fixed); }
     if (id === 'unfix') { c.mail = c.old; c.bounce = true; c.fixed = ''; facts(); $('use').focus({ focusVisible: false }); }
     if (id === 'new' || id === 'up') { e.preventDefault(); ui.toast('This opens another page. It is not part of this demo.', { kind: 'info' }); }
   });
-  $('no').addEventListener('click', (e) => { const x = e.target.closest('[data-no]'); if (x) { ui.hide($('no')); over('clock', x.dataset.no, 'Undo', ['Fortnightly plan: not now', 'Today, 9:12 am, by Nora']); } });
+  document.addEventListener('input', (e) => { if (e.target.id === 'msg') D[at].text = e.target.value; }); // kept, whatever is pressed next
+  $('no').addEventListener('click', (e) => { const x = e.target.closest('[data-no]'); if (x) { ui.hide($('no')); over(x.dataset.icon, x.dataset.no, 'Undo', [`Fortnightly plan: ${x.dataset.log}`, 'Today, 9:12 am, by Nora']); } });
   draw();
 </script>
 </body>

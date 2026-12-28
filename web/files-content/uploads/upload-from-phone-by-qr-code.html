@@ -44,8 +44,8 @@
   /* The phone: a stand-in beside the form, so that both halves can be tried */
   .side { display: grid; gap: var(--sp-3); } .side__cap { margin: 0; text-align: center; font-size: var(--fs-13); color: var(--text-muted); }
   .handset { position: relative; display: grid; height: 580px; padding: 34px 0 0; overflow: hidden; border: 8px solid var(--strong); border-radius: 36px; background: var(--surface); } .handset::before { content: ""; position: absolute; top: 12px; left: 50%; width: 64px; height: 6px; border-radius: 3px; background: var(--wash-3); translate: -50% 0; }
-  .page { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; min-height: 0; padding: var(--sp-4) var(--sp-4) var(--sp-5); overflow-y: auto; overscroll-behavior: contain; } .page h2 { margin: 0; font-size: var(--fs-20); line-height: 26px; text-wrap: balance; outline: 0; } .page h2 + p.ui-small { margin: var(--sp-1) 0 0; } .page p:not(h2 + .ui-small) { margin: 0; text-wrap: pretty; } .page .ui-btn { min-height: 44px; } .page > .is-last { margin-top: auto; } .page .ui-field { gap: 6px; } .page__acts { display: grid; gap: var(--sp-2); }
-  .sent { display: grid; margin: 0; padding: 0; list-style: none; } .sent li { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: var(--sp-3); min-height: 52px; } .sent small { display: block; font-size: var(--fs-13); } .sent .ui-icon { display: inline-block; } .sent .ui-progress { margin: 4px 0; }
+  .page { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; min-height: 0; padding: var(--sp-4) var(--sp-4) var(--sp-5); overflow-y: auto; overscroll-behavior: contain; } .page h2 { margin: 0; font-size: var(--fs-20); line-height: 26px; text-wrap: balance; outline: 0; } .page h2 + p.ui-small { margin: var(--sp-1) 0 0; } .page p:not(h2 + .ui-small) { margin: 0; text-wrap: pretty; } .page .ui-btn { min-height: 44px; } .page > .is-last { margin-top: auto; } .page > .ui-btn.is-last { position: sticky; bottom: 0; flex: none; box-shadow: 0 14px 0 8px var(--surface); } .page .ui-field { gap: 6px; } .page__acts { display: grid; gap: var(--sp-2); }
+  .sent { display: grid; margin: 0; padding: 0; list-style: none; } .sent li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); min-height: 52px; } .sent small { display: block; font-size: var(--fs-13); } .sent .ui-icon { display: inline-block; } .sent .ui-progress { margin: 4px 0; }
   .finder { position: relative; display: grid; place-items: center; min-height: 200px; overflow: hidden; border-radius: var(--r-lg); background: var(--wash-2); color: var(--text-muted); } .finder .ui-paper { width: 112px; margin: 0; padding: 8px; box-shadow: none; border-radius: var(--r-sm); rotate: -4deg; } .finder .ui-paper svg { display: block; } .finder .pic { width: 100%; height: 100%; position: absolute; inset: 0; } .page.is-camera .finder { flex: 1; }
   .shutter { justify-self: center; width: 64px; height: 64px; padding: 0; border: 3px solid var(--surface); border-radius: 50%; outline: 2px solid var(--line-field); background: var(--primary); cursor: pointer; } .shutter:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } .shots { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; } .shots .ui-btn { justify-self: start; }
   .roll { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); } .roll button { position: relative; aspect-ratio: 4 / 3; padding: 0; overflow: hidden; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface-2); cursor: pointer; } .roll .pic { width: 100%; height: 100%; } .roll [aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: -1px; } .roll [aria-disabled="true"] { cursor: default; }
@@ -57,7 +57,7 @@
   @media (max-width: 639px) {
     body { padding: 0 0 var(--sp-6); background: var(--surface); } .views { display: flex; justify-content: center; padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); background: var(--bg); } .views .ui-segment { max-width: 100%; }
     .form { padding: var(--sp-5) var(--sp-4) 0; border: 0; border-radius: 0; } .foot { position: sticky; bottom: 0; padding-block: var(--sp-3); background: var(--surface); } .side__cap { display: none; } .side { width: 100%; }
-    .handset { height: auto; min-height: min(620px, calc(100dvh - 130px)); padding: 0; border: 0; border-radius: 0; overflow: visible; } .handset::before { display: none; } .page { overflow: visible; }
+    .handset { height: auto; min-height: min(620px, calc(100dvh - 130px)); padding: 0; border: 0; border-radius: 0; overflow: visible; } .handset::before { display: none; } .page { overflow: visible; } .page > .ui-btn.is-last { bottom: var(--sp-3); }
     body[data-view="form"] :is(.side, .try), body[data-view="page"] .form { display: none; } .ways .ui-btn { flex: 1 1 140px; }
   }
 </style>
@@ -197,12 +197,13 @@ const wind = () => { clearTimeout(timer); timer = setTimeout(runOut, MINUTES * 6
 function openLink(quiet) { link = 'waiting'; phone = { at: 'start' }; wind(); draw(); if (!quiet) ui.say(`Scan the code with your phone, or type ${ADDRESS}${code()} there. It works once, for ${MINUTES} minutes.`); }
 function newCode() { turn++; openLink(); }
 function connect() { link = 'connected'; phone = { at: 'page' }; wind(); draw(); ui.say('Phone connected. Photos you take there show up here.'); }
-function runOut() { if (link === 'closed') return; clearTimeout(timer); if (link === 'lost') dropStuck(); const was = link; link = 'expired'; if (was !== 'waiting') phone = { at: 'ended' }; draw(); ui.say('The link to your phone has ended.'); }
-function dropStuck() { const gone = busy(mine()); gone.forEach((f) => { files.splice(files.indexOf(f), 1); drop(f); }); if (gone.length) ui.toast(`${plural(gone.length, 'photo')} did not arrive. ${gone.length === 1 ? 'It is' : 'They are'} still on your phone.`, { kind: 'warn', ms: 10000 }); }
+function runOut() { if (link === 'closed') return; clearTimeout(timer); const missed = link === 'lost' ? dropStuck() : 0, was = link; link = 'expired'; if (was !== 'waiting') phone = { at: 'ended', missed }; draw(); ui.say('The link to your phone has ended.'); }
+/** Leaves out what never came. It does not say that the photo is safe on the phone: a picture taken inside a web page may not be in the gallery. */
+function dropStuck() { const gone = busy(mine()); gone.forEach((f) => { files.splice(files.indexOf(f), 1); drop(f); }); if (gone.length) ui.toast(`${plural(gone.length, 'photo')} did not arrive. Use a new code to send ${gone.length === 1 ? 'it' : 'them'} again.`, { kind: 'warn', ms: 10000 }); return gone.length; }
 /** Done on either side. What was already chosen still arrives. */
-function finish(focus) { clearTimeout(timer); if (link === 'lost') { dropStuck(); phone = { at: 'ended' }; } else if (live()) phone = { at: 'done' }; else phone = { at: 'start' }; link = 'closed'; spent = turn; turn++; draw(); if (focus) $('[data-key="phone"]')?.focus(); }
+function finish(focus) { clearTimeout(timer); if (link === 'lost') phone = { at: 'ended', missed: dropStuck() }; else if (live()) phone = { at: 'done' }; else phone = { at: 'start' }; link = 'closed'; spent = turn; turn++; draw(); if (focus) $('[data-key="phone"]')?.focus(); }
 let spent = -1;
-const lastTrip = () => files.filter((f) => f.from === 'phone' && f.trip === spent);
+const lastTrip = () => files.filter((f) => f.from === 'phone' && f.trip === (link === 'expired' ? turn : spent));
 function lose() { if (link === 'connected') { link = 'lost'; ui.say('Your phone is not reachable.'); } else if (link === 'lost') { link = 'connected'; wind(); ui.say('Phone connected again.'); } draw(); }
 
 /* ----- files, from either side ----- */
@@ -227,7 +228,7 @@ function linkHtml() {
     <div><p class="ui-small ui-muted">Or type this on your phone</p><span class="typed">${ADDRESS}${code()}</span></div><p class="link__state ui-small">${ui.icon('mobile', 'sm')}Waiting for your phone</p><p class="ui-small ui-muted">Works once, for ${MINUTES} minutes.</p></div>${B('close', ui.icon('x', 'sm'), { cls: 'ui-btn--ghost ui-btn--icon', attr: 'aria-label="Close the code"' })}</div>`;
   if (link === 'expired') return `<div class="link"><div class="ui-paper qr is-off">${qr(false)}<div class="qr__over">Code ended</div></div><div class="link__text"><h3>This link has ended</h3><p class="ui-small ui-muted">It stops after ${MINUTES} minutes, so nobody else can use it. Photos that arrived are safe.</p><div>${B('new', 'New code')}</div></div>${B('close', ui.icon('x', 'sm'), { cls: 'ui-btn--ghost ui-btn--icon', attr: 'aria-label="Close"' })}</div>`;
   const on = busy(mine()).length, here = mine().length - on, some = [here ? `${plural(here, 'photo')} arrived` : '', on && link !== 'lost' ? `${on} on the way` : ''].filter(Boolean).join(', ');
-  return link === 'lost' ? `<div class="link is-on is-lost">${ui.icon('alert')}<span class="ui-two ui-two--wrap"><span class="ui-strong">Phone not connected</span><small class="ui-muted">Open the page on it again. ${on ? `${plural(on, 'photo')} still there.` : 'What arrived is safe.'}</small></span>${B('done', 'Done')}</div>`
+  return link === 'lost' ? `<div class="link is-on is-lost">${ui.icon('alert')}<span class="ui-two ui-two--wrap"><span class="ui-strong">Phone not connected</span><small class="ui-muted">Open the page on it again. ${on ? `${plural(on, 'photo')} still there.` : 'What arrived is safe.'}</small></span>${B('done', on ? 'Stop waiting' : 'Done')}</div>`
     : `<div class="link is-on">${ui.icon('check-circle')}<span class="ui-two ui-two--wrap"><span class="ui-strong">Phone connected</span><small class="ui-muted">${some || 'Take photos on it. They show up below.'}</small></span>${B('done', 'Done')}</div>`;
 }
 const partText = (f) => stuck(f) ? 'Waiting for your phone' : f.state === 'waiting' ? `Waiting, ${size(f.bytes)}` : `${f.bytes < MB ? Math.round(f.bytes * f.part / KB) : (f.bytes * f.part / MB).toFixed(1)} of ${size(f.bytes)}`;
@@ -255,7 +256,8 @@ const finder = (scene) => `<div class="finder">${pic({ scene }, null, 'The desk,
 const camera = (n) => `<h2 class="ui-sr" tabindex="-1" data-key="h">Camera</h2>${finder(VIEWS[n % VIEWS.length])}<div class="shots">${B('back', 'Cancel', { cls: 'ui-btn--ghost' })}<button class="shutter" type="button" data-act="shoot" data-key="shoot" aria-label="Take the photo"></button></div>`;
 const taken = (n) => `<h2 class="ui-sr" tabindex="-1" data-key="h">Use this photo?</h2>${finder(VIEWS[n % VIEWS.length])}<div class="page__acts">${B('use', 'Use photo', { cls: 'ui-btn--primary' })}${B('retake', 'Retake')}</div>`;
 const shot = () => { const scene = VIEWS[shots % VIEWS.length]; return { ...make(`IMG_${4128 + shots++}.jpg`, (2.9 + shots * .3) * MB, { scene }) }; };
-const sentRow = (f) => `<li>${kind(f)}<div>${f.state === 'done' ? `<small class="is-good">${ui.icon('check', 'sm')}On your computer</small>` : `<progress class="ui-progress" max="1" value="${f.part}" data-bar="${f.id}" aria-label="Sending ${esc(f.name)}"></progress><small class="ui-muted ui-num" data-part="${f.id}">${stuck(f) ? 'Waiting for a connection' : partText(f)}</small>`}</div></li>`;
+/* While the link is open the phone can take back what it sent itself, so nobody has to walk to the computer. */
+const sentRow = (f, own) => `<li>${kind(f)}<div>${f.state === 'done' ? `<small class="is-good">${ui.icon('check', 'sm')}On your computer</small>` : `<progress class="ui-progress" max="1" value="${f.part}" data-bar="${f.id}" aria-label="Sending ${esc(f.name)}"></progress><small class="ui-muted ui-num" data-part="${f.id}">${stuck(f) ? 'Waiting for a connection' : partText(f)}</small>`}</div>${own === true ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-act="remove" data-f="${f.id}" data-key="p${f.id}" aria-label="${f.state === 'done' ? 'Remove' : 'Cancel'} ${esc(f.name)}">${ui.icon('x', 'sm')}</button>` : ''}</li>`;
 const PAGES = {
   start: () => link === 'waiting' ? `<div class="finder"><div class="ui-paper">${qr(false)}</div></div><h2 tabindex="-1" data-key="h">Point the camera at the code</h2><div class="page__acts is-last">${B('scan', 'Scan the code')}${B('type', 'Type the link instead', { cls: 'ui-btn--ghost' })}</div>`
     : link === 'expired' ? `<h2 tabindex="-1" data-key="h">This code has ended</h2><p class="ui-muted">Press New code on your computer and scan that one.</p>` : `<div class="finder">${CAMERA}</div><h2 tabindex="-1" data-key="h">Nothing to scan yet</h2><p class="ui-muted">Press Use your phone in the form. The code appears there.</p>`,
@@ -263,12 +265,15 @@ const PAGES = {
   page: () => { const mineNow = mine(), full = left() < 1; return `<div><h2 tabindex="-1" data-key="h">Photos for Oak desk</h2><p class="ui-small ui-muted">They go into the form on your computer. This page cannot see anything else there.</p></div>
     ${link === 'lost' ? `<div class="ui-alert ui-alert--warn" role="status">${ui.icon('alert')}<div class="ui-alert__body"><p>No connection. Sending goes on by itself when it is back.</p></div></div>` : ''}
     <div class="page__acts">${B('camera2', 'Take photo', { cls: 'ui-btn--primary', icon: 'camera', attr: full ? 'aria-disabled="true"' : '' })}${B('gallery', 'Choose from gallery', { icon: 'image', attr: full ? 'aria-disabled="true"' : '' })}</div>
-    ${full ? `<p class="ui-small ui-muted">All ${MOST} places are used. Remove a photo on your computer to add another.</p>` : ''}${phone.error ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${esc(phone.error)}</span></p>` : ''}
-    ${mineNow.length ? `<ul class="sent" aria-label="Sent from this phone">${mineNow.map(sentRow).join('')}</ul>${B('phone-done', 'Done', { cls: 'is-last' })}` : ''}`; },
+    ${full ? `<p class="ui-small ui-muted">All ${MOST} places are used. Remove a photo ${mineNow.length ? '' : 'on your computer '}to add another.</p>` : ''}${phone.error ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${esc(phone.error)}</span></p>` : ''}
+    ${mineNow.length ? `<ul class="sent" aria-label="Sent from this phone">${mineNow.map((f) => sentRow(f, true)).join('')}</ul>${B('phone-done', 'Done', { cls: 'is-last' })}` : ''}`; },
   camera: () => camera(shots), taken: () => taken(shots),
   gallery: () => { const n = phone.picks.size; return `<h2 tabindex="-1" data-key="h">Choose photos</h2><div class="roll">${ROLL.map((f, i) => { const was = mine().some((x) => x.roll === i); return `<button type="button" data-act="pick" data-i="${i}" data-key="r${i}" ${was ? 'aria-disabled="true"' : `aria-pressed="${phone.picks.has(i)}"`} aria-label="${f.video ? 'Video' : 'Photo'} ${f.name}${was ? ', sent already' : ''}">${pic(f)}<span class="roll__mark">${was ? 'Sent' : f.video ? `${ui.icon('play', 'sm')}0:12` : phone.picks.has(i) ? ui.icon('check', 'sm') : ''}</span></button>`; }).join('')}</div><div class="page__acts is-last">${B('send', n ? `Send ${plural(n, [...phone.picks].some((i) => ROLL[i].video) ? 'item' : 'photo')}` : 'Send', { cls: 'ui-btn--primary', attr: n ? '' : 'disabled' })}${B('back', 'Cancel', { cls: 'ui-btn--ghost' })}</div>`; },
-  done: () => { const all = lastTrip(), on = busy(all).length, n = all.length - on; return on ? `<h2 tabindex="-1" data-key="h">Sending ${plural(on, 'photo')}</h2><p class="ui-muted">Keep this page open until they are on your computer.</p><ul class="sent">${all.map(sentRow).join('')}</ul>` : `<h2 tabindex="-1" data-key="h">${n ? `${plural(n, 'photo')} on your computer` : 'No photos were added'}</h2><p class="ui-muted">You can close this page. The code no longer works.</p>${n ? `<ul class="sent">${all.map(sentRow).join('')}</ul>` : ''}`; },
-  ended: () => `<h2 tabindex="-1" data-key="h">This page has ended</h2><p class="ui-muted">Photos marked as on your computer are safe there. To add more, press Use your phone in the form and scan the new code.</p>`,
+  done: () => { const all = lastTrip(), on = busy(all).length, n = all.length - on; return on ? `<h2 tabindex="-1" data-key="h">Sending ${plural(on, 'photo')}</h2><p class="ui-muted">Keep this page open until they are on your computer.</p><ul class="sent">${all.map((f) => sentRow(f)).join('')}</ul>` : `<h2 tabindex="-1" data-key="h">${n ? `${plural(n, 'photo')} on your computer` : 'No photos were added'}</h2><p class="ui-muted">You can close this page. The code no longer works.</p>${n ? `<ul class="sent">${all.map((f) => sentRow(f)).join('')}</ul>` : ''}`; },
+  /* Time ran out, or the computer stopped waiting: what is on the way still arrives, so the page says so and shows what got there. */
+  ended: () => { const all = lastTrip(), on = busy(all).length, n = all.length - on, no = phone.missed ?? 0, list = all.length ? `<ul class="sent" aria-label="Sent from this phone">${all.map((f) => sentRow(f)).join('')}</ul>` : '';
+    return on ? `<h2 tabindex="-1" data-key="h">Sending ${plural(on, 'photo')}</h2><p class="ui-muted">The code has ended. Keep this page open until they are on your computer.</p>${list}`
+      : `<h2 tabindex="-1" data-key="h">This page has ended</h2><p class="ui-muted">${no ? `${plural(no, 'photo')} did not arrive. ` : ''}To add ${n || no ? 'more' : 'photos'}, press Use your phone in the form and scan the new code.</p>${list}`; },
 };
 let wasAt = '';
 function drawPhone() {
@@ -292,7 +297,8 @@ const ACTS = {
   phone() { error = ''; if (left() < 1 && link === 'closed') return ui.say('All places are used. Remove a photo first.'); link === 'closed' ? openLink() : finish(); },
   close() { finish(true); }, done() { finish(true); }, new() { newCode(); $('[data-key="phone"]')?.focus(); },
   remove(b) { if (performance.now() - gone < 350) return; gone = performance.now(); // the second half of a double press would take the next file
-    const f = files.find((o) => o.id === +b.dataset.f), at = files.indexOf(f), was = f.state; drop(f); files.splice(at, 1); saved = false; error = ''; draw(); const next = files[at] ?? files[at - 1]; $(next ? `[data-key="x${next.id}"]` : '[data-key="choose"]')?.focus();
+    const f = files.find((o) => o.id === +b.dataset.f), at = files.indexOf(f), was = f.state; drop(f); files.splice(at, 1); saved = false; error = ''; const own = b.closest('#phone'), rest = own ? mine() : files, near = own ? files.slice(at).find((x) => rest.includes(x)) ?? rest.at(-1) : files[at] ?? files[at - 1]; draw();
+    $(near ? `[data-key="${own ? 'p' : 'x'}${near.id}"]` : own ? '#phone h2' : '[data-key="choose"]')?.focus();
     if (was === 'done') ui.toast(`${f.name} removed`, { action: 'Undo', onAction() { if (left() < 1) return; files.splice(Math.min(at, files.length), 0, f); draw(); } }); else ui.say(`${f.name} left out.`); },
   camera(b) { if (left() < 1) return ui.say('All places are used. Remove a photo first.'); ui.open('cam', b); camAt('camera'); },
   scan() { connect(); }, type() { phone = { at: 'type' }; drawPhone(); $('#typed').focus(); }, open() { openTyped(); },
@@ -304,7 +310,13 @@ const ACTS = {
   send() { send([...phone.picks].map((i) => roll(i))); }, 'phone-done'() { finish(); },
   late() { runOut(); }, lose() { lose(); },
 };
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b) ACTS[b.dataset.act](b); });
+/* The second half of a double press must not hit the button that has just taken the place of the first, nor close what the first one opened. */
+let last = { at: -1e9 };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'); if (!b) return; const now = performance.now(), key = b.dataset.key;
+  if (e.detail && now - last.at < 350 && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 24 && (key !== last.key || key === 'phone')) return;
+  last = { at: now, x: e.clientX, y: e.clientY, key }; ACTS[b.dataset.act](b);
+});
 $('#phone').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'typed') openTyped(); });
 $('#link').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !live()) finish(true); });
 $('#words').addEventListener('input', () => { if (saved) { saved = false; draw(); } });

@@ -22,7 +22,7 @@
   .stack { display: grid; gap: 18px; } .stack > .ui-btn { justify-self: start; }
   .done { display: grid; gap: 14px; justify-items: start; } .done h2 { display: flex; align-items: center; gap: 8px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .done h2 .ui-icon { flex: none; color: var(--good); } .done .ui-dl { width: 100%; } .done p { color: var(--text-muted); text-wrap: pretty; }
   .try { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: var(--fs-13); color: var(--text-muted); } .try button { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .try button:hover { color: var(--text); }
-  @media (max-width: 640px) { dialog[data-ui-strict] .ui-dialog__head { padding-top: 24px; } .try > span { flex-basis: 100%; } .try button { min-height: 44px; min-width: 44px; text-align: left; } .stack > .ui-btn { width: 100%; } }
+  @media (max-width: 640px) { dialog[data-ui-strict] .ui-dialog__head { padding-top: 24px; } .try > span { flex-basis: 100%; } .try button { min-height: 44px; min-width: 44px; padding: 0 4px; margin: 0 -4px; } .stack > .ui-btn { width: 100%; } }
   .cards { margin-top: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
   .row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; } #list > .row + .row, .more, .new { border-top: 1px solid var(--line); } #list:empty + .more + .new, #list:empty + .new { border-top: 0; }
   .row > label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; align-items: center; padding: 13px 8px 13px 16px; cursor: pointer; } .row > label:has(:disabled) { cursor: default; color: var(--text-muted); }
@@ -110,6 +110,9 @@
     });
   }
   const whereIsTheCode = (front) => `<svg class="where" viewBox="0 0 30 20" aria-hidden="true"><rect class="line" x="1" y="1" width="28" height="18" rx="3"/>${front ? '<path class="line" d="M5 14h9"/><rect class="spot" x="18" y="5" width="8" height="5" rx="1"/>' : '<path class="band" d="M1 4.500h28v3.500H1z"/><rect class="spot" x="18" y="11" width="8" height="5" rx="1"/>'}</svg>`;
+  /* An error that appears while somebody presses a button would push the button away and lose the press: wait until the press is over */
+  let pressed = false; addEventListener('mousedown', () => { pressed = true; }, true); for (const t of ['mouseup', 'dragend']) addEventListener(t, () => { pressed = false; }, true);
+  const afterPress = (fn) => (pressed ? addEventListener('mouseup', () => setTimeout(() => fn(true)), { once: true, capture: true }) : fn(false));
   let forms = 0;
   function cardFields(host, start = {}) {
     const n = ++forms, id = (k) => `card${n}-${k}`, $ = (k) => document.getElementById(id(k));
@@ -129,7 +132,7 @@
     const wrong = (k) => problems[k](el[k].value, kind());
     groupWhileTyping(el.num, groupCard); groupWhileTyping(el.exp, groupExpiry); groupWhileTyping(el.code, (v) => digits(v));
     host.addEventListener('input', (e) => { const k = e.target.dataset.k; if (!k) return; if (k === 'num') follow(); if (el[k].hasAttribute('aria-invalid') && !wrong(k)) say(k, ''); });
-    host.addEventListener('focusout', (e) => { const k = e.target.dataset.k; if (!k || !e.target.value.trim()) return; if (k === 'num') el.num.value = groupCard(el.num.value); if (k === 'exp') el.exp.value = groupExpiry(el.exp.value); if (k === 'num' || !el[k].dataset.bank) say(k, wrong(k)); if (k === 'num' && el.code.value) say('code', wrong('code')); });
+    host.addEventListener('focusout', (e) => afterPress(() => { const k = e.target.dataset.k; if (!k || !e.target.value.trim()) return; if (k === 'num') el.num.value = groupCard(el.num.value); if (k === 'exp') el.exp.value = groupExpiry(el.exp.value); if (k === 'num' || !el[k].dataset.bank) say(k, wrong(k)); if (k === 'num' && el.code.value) say('code', wrong('code')); }));
     host.addEventListener('input', (e) => { delete e.target.dataset.bank; });
     follow();
     return {
@@ -198,13 +201,14 @@
     $('more').hidden = seen.length === cards.length; $('more').firstElementChild.textContent = `Show ${cards.length - seen.length} more cards`;
     const n = document.querySelector('[value=new]'); n.checked = picked === 'new'; $('new').hidden = picked !== 'new'; $('wrap').className = cards.length ? '' : 'only'; $('wrap').firstElementChild.setAttribute('role', cards.length ? 'radiogroup' : 'group');
     $('q').textContent = cards.length ? 'Which card pays for your cleaning?' : 'Add a card for your cleaning';
-    go.textContent = editing ? 'Save date and use this card' : picked === 'new' ? 'Add card and use it' : `Use ${cards.find((c) => c.id === picked).name.replace(/^\w+/, (w) => `${w.toLowerCase()} card`).split(',')[0]}`;
+    go.textContent = editing ? `Save date and use card ending ${cards.find((c) => c.id === editing).name.match(/\d{4}/)[0]}` : picked === 'new' ? 'Add card and use it' : `Use ${cards.find((c) => c.id === picked).name.replace(/^\w+/, (w) => `${w.toLowerCase()} card`).split(',')[0]}`;
     for (const [id, g] of [['d-exp', groupExpiry], ['d-code', digits], ['ask', digits]]) if ($(id)) groupWhileTyping($(id), g);
   }
   const say = (id, text) => { const p = $(`${id}-e`); p.hidden = !text; p.lastElementChild.textContent = text; text ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid'); return text ? $(id) : null; };
   const radio = (id) => document.querySelector(`[name=card][value=${id}]`);
-  document.querySelector('form').addEventListener('change', (e) => { if (e.target.name !== 'card') return; picked = e.target.value; note.innerHTML = ''; draw(); radio(picked).focus(); });
+  document.querySelector('form').addEventListener('change', (e) => { if (e.target.name !== 'card') return; picked = e.target.value; editing = ''; note.innerHTML = ''; draw(); radio(picked).focus(); });
   $('list').addEventListener('input', (e) => { if (e.target.id === 'ask') codes[picked] = e.target.value; if (e.target.hasAttribute('aria-invalid')) say(e.target.id, ''); });
+  $('list').addEventListener('focusout', (e) => afterPress(() => { if (e.target.id === 'd-exp' && e.target.isConnected && e.target.value.trim()) say('d-exp', problems.exp(groupExpiry(e.target.value))); }));
   function newDate(id) { editing = id; draw(); $('d-exp').focus(); }
   $('list').addEventListener('click', (e) => {
     const id = e.target.closest('.row')?.dataset.id; if (!id) return;

@@ -94,8 +94,9 @@ One column. The letters become a strip that scrolls sideways, stays on top and m
 
 ## Tested by agents, not by people
 
-- Feel: With a name it could not be quicker. With a need it is pulling cards out of a drawer until one fits.
-- Reached 10 of 10 goals, 4.8 presses on average, ease 4 of 7
-- Easy: Half a name is enough, and former names are listed; The letters stay on top and follow the page; Back returns to the same name
-- Hard: Nothing to choose by: no price, day or stars in the list; Opening one, going back and opening the next is the only way to compare
+- Feel: With a name it is instant. With a need I opened five strangers one after the other and gave up on the harder ones.
+- Reached 4 of 10 goals, 5.7 presses on average, ease 2.4 of 7
+- Easy: The name was found by reading, or by typing half of it; Letters without a name cannot be pressed, and Back returns to the same name
+- Hard: No price, day, distance or stars in the list, so every fact costs a visit; Three of the five goals could not be done
+- Still open: It should not be the only way in when people come with a need
 - Verdict: ship

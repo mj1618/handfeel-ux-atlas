@@ -33,6 +33,7 @@
   .whys button:hover { background: var(--wash-1); } .whys small { font-size: var(--fs-13); color: var(--text-muted); }
   .fail { width: 100%; display: flex; gap: 8px; margin: 0; color: var(--bad); font-size: var(--fs-13); } .fail .ui-icon { flex: none; }
   .foot { display: flex; justify-content: center; }
+  .past ul { margin: 4px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .past li { display: grid; padding: 10px 0; border-bottom: 1px solid var(--line); } .past small { font-size: var(--fs-13); color: var(--text-muted); } .past .ui-btn--link { margin-left: -3px; }
   .empty { border: 1px solid var(--line); border-radius: var(--r-lg); }
   @media (max-width: 640px) { .card { padding: 16px; } .card__do > .ui-btn { flex: 1 0 auto; } .card__do .is-end { margin-left: 0; } .foot .ui-btn { width: 100%; } }
 </style>
@@ -42,7 +43,8 @@
   <header class="head"><h1 class="ui-title">Next steps</h1><p class="ui-muted" id="lead" aria-live="polite"></p></header>
   <ol class="cards" id="cards"></ol>
   <div class="foot" id="foot" hidden><button class="ui-btn" id="more"></button></div>
-  <section class="ui-empty empty" id="empty" hidden><i data-ui-art="done"></i><h2 class="ui-title">Nothing needs you right now</h2><p>We looked at 240 customers, 38 open quotes and 61 invoices at 9:00 am. The next look is at 1:00 pm.</p><div class="ui-empty__actions"><button class="ui-btn" id="finished">See what was finished today</button></div></section>
+  <section class="ui-empty empty" id="empty" hidden><i data-ui-art="done"></i><h2 class="ui-title">Nothing needs you right now</h2><p>We looked at 240 customers, 38 open quotes and 61 invoices at 9:00 am. The next look is at 1:00 pm.</p><div class="ui-empty__actions"><button class="ui-btn" id="finished">See what came of earlier ones</button></div></section>
+  <section class="past" id="past-s"><button class="ui-btn ui-btn--link" id="past-b" aria-expanded="false" aria-controls="past">What came of earlier steps<i data-ui-icon="chevron-down sm"></i></button><ul id="past" hidden><li><span>Quote follow-up to Harlow Florist</span><small>You sent it on Tuesday 22 December. They said yes the next day, $380.</small></li><li><span>Call to Meridian Bookkeeping</span><small>You spoke to them on Monday 21 December. They kept their plan.</small></li><li><span>Reminder to Cobalt Studio about INV-2032</span><small>You sent it on Friday 18 December. Not paid yet, $265.</small></li></ul></section>
 </main>
 <div class="ui-menu ui-menu--sheet" id="later" popover aria-label="Bring it back">
   <div class="ui-menu__label">Bring it back</div>
@@ -99,7 +101,7 @@
     const top = items.find((i) => i.is !== 'settled');
     $('cards').innerHTML = items.slice(0, shown).map((i) => `<li class="card${i.is === 'settled' ? ' card--settled' : ''}" data-id="${i.id}" tabindex="-1">${body(i, i === top)}</li>`).join('');
     const left = items.length - shown; $('foot').hidden = left <= 0; $('more').textContent = `Show ${Math.min(STEP, left)} more of ${left}`;
-    $('empty').hidden = items.length > 0; $('cards').hidden = !items.length; lead();
+    $('empty').hidden = items.length > 0; $('cards').hidden = !items.length; $('past-b').hidden = !items.length; lead();
   }
   /* Only the card that changed is drawn again. Its height is held while the pointer is on it, and for a second at least, so no other button slides under the pointer. */
   function redraw(i, focus) {
@@ -122,7 +124,7 @@
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.card button'); if (!b) return;
     const i = items.find((x) => x.id === b.closest('.card').dataset.id), d = b.dataset.do; current = i;
-    if (b.dataset.no) { ({ done: () => settle(i, 'check', 'Closed as already done', i.title), never: () => settle(i, 'x', `We will not suggest this for ${i.who} again`, i.title), wrong: () => settle(i, 'flag', 'Marked as wrong', 'We check the rule behind it before it suggests anything else.') })[b.dataset.no](); return redraw(i, '[data-do="back"]'); }
+    if (b.dataset.no) { ({ done: () => settle(i, 'check', 'Closed as already done', i.title), never: () => settle(i, 'x', `We will not suggest this for ${i.who} again`, i.title), wrong: () => settle(i, 'flag', 'Marked as wrong', `${i.title}. We check the rule behind it.`) })[b.dataset.no](); return redraw(i, '[data-do="back"]'); }
     if (d === 'go') {
       if (i.kind === 'call') { i.is = 'reached'; redraw(i, '.is-main'); }
       if (i.kind === 'send') send(i);
@@ -141,7 +143,8 @@
   $('later').addEventListener('click', (e) => { const x = e.target.closest('[data-later]'); if (!x) return; ui.hide($('later')); settle(current, 'clock', `Back ${x.dataset.later}`, current.title); redraw(current, '[data-do="back"]'); });
   $('who').addEventListener('click', (e) => { const x = e.target.closest('[data-who]'); if (!x) return; ui.hide($('who')); settle(current, 'check', `${x.dataset.who} has the clean on Thursday at 5 pm`, 'It is on the schedule, with a message to them.'); redraw(current, '[data-do="back"]'); });
   $('more').onclick = () => { const from = shown; shown += STEP; draw(); document.querySelector(`[data-id="${items[from].id}"]`)?.focus({ focusVisible: false }); };
-  $('finished').onclick = () => ui.toast('The list of finished steps opens here. It is not part of this demo.', { kind: 'info' });
+  $('past-b').onclick = () => { const on = $('past').hidden; $('past').hidden = !on; $('past-b').setAttribute('aria-expanded', on); };
+  $('finished').onclick = () => { $('past-b').hidden = false; if ($('past').hidden) $('past-b').click(); $('past-b').focus({ focusVisible: false }); };
 
   if (state === 'answered') {
     settle(items[0], 'user', 'Dev already called Hollis & Grant', 'At 8:55 am. The missed clean is now tomorrow at 6 pm.', '');

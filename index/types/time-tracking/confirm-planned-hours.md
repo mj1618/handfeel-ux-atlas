@@ -89,3 +89,4 @@ Rows become two lines, with the hours at the right and Change under them. Total 
 - [Timesheet exceptions review](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/only-the-odd-ones.md): For the approver: one press for all weeks that match the plan, a closer look at the rest.
 - [Shift rosters](https://mj1618.github.io/handfeel-ui-library/index/types/rosters.md): Plan who works when, fill the gaps, and tell people their shifts.
 - Alternative to [Weekly date check-in](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/weekly-date-check.md) in Gantt charts, roadmaps and goals: Every Monday each person says yes or later to their next dates. The plan stays true without a meeting.
+- Alternative to [Pay preview before payday](https://mj1618.github.io/handfeel-ui-library/index/types/pay-runs/pay-preview-before-payday.md) in Pay runs and payslips: Staff see their draft pay two days early and say what is missing while it can be fixed.

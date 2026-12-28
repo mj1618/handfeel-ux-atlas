@@ -4,7 +4,7 @@
 Pick a tool from a strip at the side, then press or drag on the page to use it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toolbars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Marking up PDFs, plans and photos, whiteboards, floor plans, page and image design.
 - Avoid when: The tools change something that is already selected. A toolbar needs one step less.
@@ -89,3 +89,12 @@ The strip is a row at the bottom with seven tools. Above it stand the hint at th
 - [Contextual toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/changes-with-selection.md): The row shows only the tools for the thing you selected: text, table or picture.
 - [Basic toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/basic-toolbar.md): One row of grouped tools above the content. All of them are always in sight.
 - [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
+
+## Tested by agents, not by people
+
+- Feel: Feels like a pen in the hand: choose it, use it, and it goes back. It is for marking up, not for changing text.
+- Reached 4 of 10 goals, 0.6 presses on average, ease 3.2 of 7
+- Easy: The hint says what to do with the chosen tool; The tool lets go after one mark, so the next drag does not draw; Marks can be placed with the keyboard alone
+- Hard: Tool first, then page: the other way round from the toolbars; Icons without words; It cannot change the text itself
+- Still open: The hint covers a line of the page near the bottom while a tool is on
+- Verdict: ship

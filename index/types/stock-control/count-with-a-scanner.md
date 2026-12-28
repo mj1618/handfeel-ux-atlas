@@ -4,12 +4,12 @@
 Scan item after item along the shelf; only at the end you see which counts differ.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stock-control.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Counting a shelf, an aisle or a whole shop on foot, alone or with several people.
 - Avoid when: There are ten products, or none with a barcode: a list with number fields is quicker.
 - Gains: Hands and eyes stay on the goods; Not seeing the expected number keeps the count honest; Several people can count, each in their own aisle
-- Costs: Needs barcodes, and a scanner or camera; Not knowing the expected number means some things are counted twice; Has to work without a signal, which is real work to build
+- Costs: Needs barcodes, and a scanner or camera; Not knowing the expected number means some things are counted twice; Far too long for one product: unscanned products and differences all need an answer; Has to work without a signal, which is real work to build
 - Seen in: Square for Retail, Lightspeed Restaurant
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/count-with-a-scanner.html (add `?state=ready`, `?state=unknown-code`, `?state=not-scanned`, `?state=differs`, `?state=offline`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/count-with-a-scanner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/count-with-a-scanner-phone.jpg)
@@ -23,16 +23,16 @@ Rebuild it with the product's own components. Not tested yet.
 5. List of what was counted in this aisle, newest first, without the expected number
 6. Finish aisle 2
 7. Check, part one: products that belong here and were not scanned
-8. Check, part two: only products that differ, with expected, counted, difference and its value, each with Count again and Accept
+8. Check, part two: only products that differ, with expected, counted, difference and its value, each with Count again and Accept, and one button for the rest
 9. Update stock
 
 ## Flow
 
 1. Take an aisle, so nobody else counts it
 2. Scan every item, or scan one and type how many, or press Full box
-3. Finish the aisle. Products that were not scanned are named: found some, or there are none
+3. Finish the aisle. Products that were not scanned are named: found some, or there are none. Then See what differs
 4. The differences appear, the largest value first. Count again starts that product from the first item
-5. When every difference is accepted or counted twice, press Update stock and take the next aisle
+5. When every difference is accepted or counted twice, press Update stock and take the next aisle. Accept the other 5 stands at the end of the list, after the rows it speaks for
 
 ## Behaviour
 
@@ -42,8 +42,8 @@ Rebuild it with the product's own components. Not tested yet.
 - An unknown code can be noted with a few words. Somebody sorts it out later, and the count goes on
 - Sales during the count are taken off what is expected, and the row says so
 - A difference of exactly one box is pointed out
-- If the second count equals the first or the expected number, it is settled. If not, it asks again
-- Nothing is set to zero without somebody saying there are none
+- If the second count equals the first or the expected number, it is settled. If not, it asks again. Keep the first count leaves a second count that was started by accident
+- Nothing is set to zero without somebody saying there are none. Answered rows stay in place with Change, so a double press never answers for the next product
 - Each scan is kept on the device at once and sent when there is a signal. Pause loses nothing, and any device can carry on
 
 ## States
@@ -52,7 +52,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Unknown code or wrong aisle: a large red card that stays until it is answered
 - No signal: a bar says how many scans are kept on the device
 - Everything matches: no list, only Update stock
-- Finished: how many were counted and corrected, and which aisle is free
+- Finished: how many were counted and corrected, and which aisle is free, with the list of corrections
 
 ## Keyboard
 
@@ -93,3 +93,12 @@ Made for it. Scan field and large card on top, the list below, Finish at the bot
 - Alternative to [Receive purchase order](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/what-arrived.md): The order is the checklist: press All here, and type only what is missing or damaged.
 - Alternative to [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
 - Alternative to [Barcode-first till](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/barcode-first-till.md) in Point of sale and till screens: Scan items one after another; the newest shows large on top and the list fills the screen.
+
+## Tested by agents, not by people
+
+- Feel: Steady work for a shelf. The big number and the ready field keep up with your hands.
+- Reached 2 of 12 goals, 2.7 presses on average, ease 1.8 of 7
+- Easy: Scan, or scan once and type how many; The list of differences is short, sorted by value, and points out a missing full box; Nothing becomes zero until you say so
+- Hard: Much too long for a single product; The cause of a difference is left open
+- Still open: No real scanner or camera: codes are pressed or typed. Sound and speed with a device are not tested; Pause and the other aisles only show a message
+- Verdict: ship-with-caveats
