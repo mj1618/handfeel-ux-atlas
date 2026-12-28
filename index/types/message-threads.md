@@ -86,6 +86,10 @@ New idea, not seen in a product yet. Questions to you stay on top of the chat un
 - Reading out the whole conversation to a screen reader when it opens. Announce only what arrives after that.
 - Marking everything as read on opening. Do it when the end was in view for about a second.
 
+## On other devices
+
+[Watch](https://mj1618.github.io/handfeel-ui-library/components/watch/message-threads-on-watch/component.json), [Phone](https://mj1618.github.io/handfeel-ui-library/components/phone/message-threads-on-phone/component.json), [Tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/message-threads-on-tablet/component.json), [TV](https://mj1618.github.io/handfeel-ui-library/components/tv/message-threads-on-tv/component.json), [Kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/message-threads-on-kiosk/component.json)
+
 ## Often used with it
 
 [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Help desk pages](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md), [Forum and community home pages](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages.md)

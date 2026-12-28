@@ -1,0 +1,135 @@
+{
+  "id": "status-trackers-on-terminal",
+  "name": "Deploy progress in a terminal",
+  "origin": "sourced",
+  "equivalentOf": "status-trackers",
+  "summary": "Steps with their time and usual time, how long is left, and what stays live. Leave it running and come back.",
+  "description": "One block shows every step: done with its time, running with a real count, to come with its usual time. Below it stands what people ask: how long is left, and which version visitors see until then. The block stays in the scrollback as a true record. Closing it, also with Ctrl+C, does not stop the deploy, and the screen says so. When a step fails, its last lines, what is still live and the next command stand right under it.",
+  "level": "pattern",
+  "tier": "everyday",
+  "usefulness": 56,
+  "category": "feedback-status",
+  "domains": [
+    "developer"
+  ],
+  "styles": [
+    "retro-terminal",
+    "minimal"
+  ],
+  "interactions": [
+    "keyboard",
+    "type",
+    "tap",
+    "glance"
+  ],
+  "aka": [
+    "deploy status",
+    "pipeline progress",
+    "CI watch",
+    "rollout status",
+    "build progress",
+    "job runner output"
+  ],
+  "tags": [
+    "steps",
+    "ETA",
+    "log",
+    "detach",
+    "exit state"
+  ],
+  "sources": [
+    {
+      "title": "gh run watch",
+      "url": "https://cli.github.com/manual/gh_run_watch",
+      "product": "GitHub CLI",
+      "publisher": "GitHub",
+      "howUsed": "Follows a run until it is finished and shows its steps, or only the relevant and failed ones. Can end with an error code when the run fails.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "kubectl rollout status",
+      "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/",
+      "product": "Kubernetes",
+      "publisher": "The Kubernetes Authors",
+      "howUsed": "Watches the newest rollout until it is done. Watching can be left out to get the state once.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Command Line Interface Guidelines",
+      "url": "https://clig.dev/",
+      "product": "",
+      "publisher": "clig.dev",
+      "howUsed": "Show progress for anything long, hide the log unless something fails, no animation when the output is not a terminal, react to Ctrl+C at once, and suggest the next command.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "Adds the usual time of each step, the time left, and which version is live meanwhile.",
+  "whenToUse": [
+    "Something with known steps runs for more than about ten seconds: deploys, builds, migrations, imports",
+    "The work goes on elsewhere, so the window may be closed"
+  ],
+  "whenNotToUse": [
+    "It takes under two seconds: print the result",
+    "The output goes to a file or another program: print one plain line for each step, without redrawing",
+    "Dozens of parallel jobs: a full-screen list with a filter"
+  ],
+  "a11y": "Each step has a mark and a word, never only a colour. A new step and the end are announced, not every tick. The spinner stands still with reduced motion. All keys are also buttons. Cancelling asks first, and the answer is another key. Gap: a screen reader in a real terminal reads redrawn lines again; offer a plain output with one line for each step.",
+  "controls": [
+    {
+      "input": "l",
+      "does": "Show or hide the log of the running step"
+    },
+    {
+      "input": "q, Escape or Ctrl+C",
+      "does": "Leave it running and go back to the prompt"
+    },
+    {
+      "input": "c, then y or n",
+      "does": "Cancel, after a question"
+    },
+    {
+      "input": "ship",
+      "does": "What is live, what is running, and the last deploys"
+    },
+    {
+      "input": "ship watch",
+      "does": "Come back to a running deploy"
+    },
+    {
+      "input": "ship up",
+      "does": "A new deploy. The second one fails at Check"
+    },
+    {
+      "input": "ship set PAYMENT_KEY, then ship again",
+      "does": "Repair it and try the same version again"
+    },
+    {
+      "input": "ship log, ship back, ship cancel, ship help",
+      "does": "The reason of the failure, the version before, cancel, all commands"
+    },
+    {
+      "input": "Tab in the empty line",
+      "does": "Takes the command shown in grey"
+    }
+  ],
+  "simulates": "A small part of a shell with one command, ship. One second here is four seconds of a deploy.",
+  "portingNotes": "Go: Bubble Tea with its spinner, inline and not full screen, so the block stays in the scrollback. Rust: indicatif MultiProgress. Node: listr2 or log-update. Test isatty and print plain lines otherwise. Exit code 0 when it is live, 1 when it failed, and a different one when the watching was interrupted.",
+  "tasks": [
+    "Find out how long it still takes and what visitors see meanwhile",
+    "Leave it running, then come back",
+    "Start another deploy, find out why it failed and repair it",
+    "Cancel a running deploy"
+  ],
+  "related": [
+    "dashboards-on-terminal",
+    "log-histogram-time-hop",
+    "confirmations-on-terminal"
+  ],
+  "formFactors": [
+    "terminal"
+  ],
+  "created": "2026-12-28"
+}

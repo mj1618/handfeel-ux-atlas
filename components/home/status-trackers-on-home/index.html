@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is coming, on a smart display</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; background: var(--bg); color: var(--text); font: 20px/1.3 var(--font-ui); }
+  .sth { position: fixed; inset: 0; user-select: none; -webkit-user-select: none; } .sth button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+  .sth h1, .sth p { margin: 0; } .sth [hidden] { display: none !important; }
+  .sth-top { position: absolute; left: 32px; right: 32px; top: 26px; }
+  .sth-top h1 { font-size: 58px; line-height: 1.04; letter-spacing: -.035em; font-weight: 720; white-space: nowrap; } .sth-top p { margin-top: 8px; font-size: 23px; font-weight: 500; } .sth-top .late { color: var(--warn); font-weight: 650; }
+  .sth-act { position: absolute; left: 32px; top: 153px; display: flex; align-items: center; gap: 18px; min-height: 64px; font-size: 20px; font-weight: 600; } .sth .sth-act button { min-height: 64px; padding: 0 28px; border-radius: 32px; background: var(--accent); color: var(--on-accent); font-weight: 650; font-size: 21px; } .sth .sth-act button.quiet { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--border); }
+  .sth-line { position: absolute; left: 32px; right: 32px; top: 244px; height: 158px; }
+  .sth-axis { position: absolute; left: 0; right: 0; top: 23px; height: 4px; border-radius: 2px; background: color-mix(in oklab, var(--text) 22%, var(--bg)); } .sth-axis::after { content: ""; position: absolute; left: 498px; top: -5px; width: 12px; height: 14px; background: var(--bg); border-left: 3px solid color-mix(in oklab, var(--text) 40%, var(--bg)); border-right: 3px solid color-mix(in oklab, var(--text) 40%, var(--bg)); transform: skewX(-14deg); }
+  .sth-axis span { position: absolute; top: -33px; transform: translateX(-50%); font-size: 16px; color: var(--text-muted); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; } .sth-axis span:first-child { transform: none; color: var(--text); }
+  .sth .sth-it { position: absolute; top: 10px; width: 172px; height: 148px; text-align: left; transition: left var(--dur-3) var(--ease-out); }
+  .sth-it::before { content: ""; position: absolute; left: 20px; top: 1px; width: 28px; height: 28px; border-radius: 15px; background: var(--surface); border: 6px solid var(--text-muted); } .sth-it.late::before { border-color: var(--warn); } .sth-it.done::before { border-color: var(--good); background: var(--good); }
+  .sth-card { position: absolute; left: 0; right: 0; top: 43px; height: 104px; padding: 15px 16px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--border); display: flex; flex-direction: column; justify-content: center; } .sth-card b { font-size: 21px; line-height: 1.15; font-weight: 680; } .sth-card span { margin-top: 5px; font-size: 18px; color: var(--text-muted); font-weight: 600; white-space: nowrap; } .late .sth-card span { color: var(--warn); }
+  .sth-it[aria-pressed=true]::before { border-color: var(--accent); background: var(--accent); } .sth-it[aria-pressed=true] .sth-card { box-shadow: inset 0 0 0 4px var(--accent); } .sth-it:focus-visible { outline: 0; } .sth-it:focus-visible .sth-card { outline: 4px solid var(--text); outline-offset: 3px; }
+  .sth-say { position: absolute; left: 24px; right: 24px; bottom: 13px; height: 56px; display: flex; align-items: center; gap: 14px; font-size: 19px; } .sth .sth-say button { flex: none; width: 56px; height: 56px; border-radius: 28px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--border); display: grid; place-items: center; } .sth .sth-say button.on { background: var(--accent); color: var(--on-accent); } .sth-say p { flex: 1; color: var(--text-muted); font-weight: 500; } .sth-say p.told { color: var(--text); font-weight: 600; } .sth-say time { font-size: 23px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .sth-here { position: absolute; inset: 0; z-index: 3; background: var(--accent); color: var(--on-accent); padding: 88px 48px 0; } .sth-here h1 { font-size: 76px; line-height: 1; letter-spacing: -.035em; } .sth-here p { margin-top: 16px; font-size: 27px; font-weight: 500; } .sth .sth-here button { position: absolute; left: 48px; bottom: 48px; min-height: 80px; padding: 0 52px; border-radius: 40px; background: var(--on-accent); color: var(--accent); font-weight: 700; font-size: 27px; } .sth .sth-here button:focus-visible { outline: 4px solid var(--on-accent); outline-offset: 5px; } .sth-here small { position: absolute; left: 262px; bottom: 73px; font-size: 21px; font-weight: 500; }
+  @media (prefers-reduced-motion: reduce) { .sth * { transition: none !important; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="sth" id="sth">
+  <div class="sth-top"><h1 id="big"></h1><p id="sub"></p></div>
+  <div class="sth-act" id="act"></div>
+  <div class="sth-line" id="line" role="group" aria-label="What is coming, soonest first"></div>
+  <div class="sth-say"><button type="button" id="mic" aria-label="Speak"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button><p id="told"></p><time id="clock"></time></div>
+  <section class="sth-here" id="here" role="alertdialog" aria-labelledby="hh" aria-describedby="hp" hidden><h1 id="hh"></h1><p id="hp"></p><button type="button" id="got">Got it</button><small>or say “got it”</small></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), T0 = 14 * 60 + 46, FOOD = T0 + 12, WASH = T0 + 39;
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')}`, mins = (m) => m === 1 ? '1 minute' : `${m} minutes`;
+  /* The demo's clock: a minute passes in four seconds. */
+  let now = T0, sel = 'food', items = ['food', 'wash', 'boots'], door = 'front', tell = false, boots = null, here = null, gone = null, undo = null, guard = 0, toldT, hearing = false;
+  const D = {
+    food: () => { const l = FOOD - now, s = l > 8 ? 2 : l > 4 ? 1 : 0; return here === 'food' || l <= 0 ? { name: 'Groceries', cls: 'done', big: 'Groceries are here', sub: `At the ${door} door since ${clock(FOOD)}`, card: 'Here', x: 0 } : { name: 'Groceries', big: `Groceries in ${l} min`, sub: `${s ? `${s} ${s > 1 ? 'stops' : 'stop'} before you` : 'You are next'}. Sam leaves them at the ${door} door.`, card: `In ${l} min`, x: l, act: door === 'front' ? ['Leave them at the back door', 'back'] : ['Undo', 'front', 'Sam knows: the back door.'] }; },
+    wash: () => { const l = WASH - now; return l <= 0 ? { name: 'Washing', cls: 'done', big: 'Washing is done', sub: 'Since ' + clock(WASH), card: 'Done', x: 0 } : { name: 'Washing', big: `Washing done at ${clock(WASH)}`, sub: `In ${l} minutes. It is ${l > 12 ? 'rinsing' : 'spinning'} now.`, card: `Done ${clock(WASH)}`, x: l, act: tell ? ['Undo', 'hush', 'I will say when it is done.'] : ['Tell me when it is done', 'tell'] }; },
+    boots: () => boots ? { name: 'Boots', big: 'Boots on Thursday', sub: 'Between 9 am and 1 pm. The shop knows it suits you.', card: 'Thursday', act: ['Undo', 'unfine', 'You said yes.'] } : { name: 'Boots', cls: 'late', big: 'Boots on Thursday', sub: '<span class="late">Late: it was Wednesday.</span> Between 9 am and 1 pm.', card: 'Late, Thursday', act: ['Thursday is fine', 'fine'] } };
+  const px = (l) => 10 + Math.max(0, Math.min(45, l)) / 45 * 430;
+  function places() { /* A card sits at its time, but never on top of the one before it. */ let min = -20; return items.map((k) => { if (k === 'boots') return 564; let x = px(D[k]().x) - 34; x = Math.max(x, min); x = Math.max(0, Math.min(x, 312)); min = x + 184; return x; }); }
+  function draw(focus) {
+    const f = focus || (document.activeElement?.dataset?.k ? 'k:' + document.activeElement.dataset.k : $('act').contains(document.activeElement) ? 'act' : null);
+    $('clock').textContent = clock(now) + ' pm';
+    if (!items.includes(sel)) sel = items[0];
+    const d = sel && D[sel]();
+    $('big').textContent = d ? d.big : 'Nothing on its way'; $('sub').innerHTML = d ? d.sub : 'New orders show up here by themselves.';
+    $('act').innerHTML = gone ? `<button type="button" class="quiet" data-a="back">Undo</button><span>${D[gone.k]().name} taken off the list.</span>` : !d ? '' : d.cls === 'done' ? '<button type="button" data-a="got">Got it</button>' : d.act ? `<button type="button" data-a="${d.act[1]}" class="${d.act[0] === 'Undo' ? 'quiet' : ''}">${d.act[0]}</button>${d.act[2] ? `<span>${d.act[2]}</span>` : ''}` : '';
+    const at = places(), half = 15 - now % 15; let ticks = '';
+    for (let m = half; m <= 45; m += 15) if (m > 5) ticks += `<span style="left:${px(m)}px">${clock(now + m)}</span>`;
+    $('line').innerHTML = items.length ? `<div class="sth-axis" aria-hidden="true"><span style="left:0">Now</span>${ticks}<span style="left:598px">Thursday</span></div>` + items.map((k, i) => { const x = D[k](); return `<button type="button" class="sth-it ${x.cls || ''}" data-k="${k}" aria-pressed="${k === sel}" style="left:${at[i]}px"><span class="sth-card"><b>${x.name}</b><span>${x.card}</span></span></button>`; }).join('') : '';
+    if (f && !hf.preview && $('here').hidden) ((f === 'act' ? $('act').querySelector('button') : $('line').querySelector(`[data-k="${f.slice(2)}"]`)) || $('line').querySelector('[aria-pressed=true]') || $('mic')).focus({ preventScroll: true });
+  }
+  const HINT = () => !items.length ? 'Ask “what is coming?”' : sel === 'food' ? 'Ask “when is the washing done?”' : 'Ask “where are the groceries?”';
+  function say(t) { hearing = false; $('mic').classList.remove('on'); $('told').textContent = t; $('told').className = 'told'; hf.announce(t); clearTimeout(toldT); toldT = setTimeout(rest, 9000); }
+  function rest() { hearing = false; $('mic').classList.remove('on'); $('told').textContent = HINT(); $('told').className = ''; }
+  function pick(k, quiet) { if (!items.includes(k)) return; sel = k; gone = null; draw('k:' + k); if (!quiet) { hf.announce($('big').textContent + '. ' + $('sub').textContent); rest(); } }
+  function act(a) {
+    guard = performance.now();
+    const done = { back: () => { door = 'back'; undo = 'front'; return 'Sam leaves them at the back door.'; }, front: () => { door = 'front'; undo = null; return 'Undone. They go to the front door.'; }, tell: () => { tell = true; undo = 'hush'; return 'I will say when the washing is done.'; }, hush: () => { tell = false; undo = null; return 'Undone. I will stay quiet.'; }, fine: () => { boots = 1; undo = 'unfine'; return 'Good. The shop knows that Thursday suits you.'; }, unfine: () => { boots = null; undo = null; return 'Undone. The shop still waits for your answer.'; },
+      got: () => { const k = here || sel; if (!k || D[k]().cls !== 'done') return 'Nothing has arrived yet.'; gone = { k, i: items.indexOf(k) }; items = items.filter((x) => x !== k); here = null; $('here').hidden = true; undo = 'restore'; return `${D[k]().name} taken off the list.`; }, restore: () => { items.splice(gone.i, 0, gone.k); sel = gone.k; gone = null; undo = null; return `${D[sel]().name} are back on the list.`.replace('Washing are', 'Washing is'); } }[a === 'back' && gone ? 'restore' : a];
+    const t = done(); draw('act'); say(t);
+  }
+  function arrive(k) { here = k; guard = performance.now(); $('hh').textContent = k === 'food' ? 'Groceries are here' : 'Washing is done'; $('hp').textContent = k === 'food' ? `At the ${door} door. 3 bags, some of it is frozen.` : `Since ${clock(WASH)}. Please take it out.`; $('here').hidden = false; hf.announce($('hh').textContent + '. ' + $('hp').textContent); if (!hf.preview) $('got').focus({ preventScroll: true }); }
+  $('sth').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || performance.now() - guard < 500) return;
+    if (b === $('got')) return act('got'); if (b === $('mic')) { if (hearing) return rest(); clearTimeout(toldT); hearing = true; b.classList.add('on'); $('told').textContent = 'Listening…'; $('told').className = 'told'; toldT = setTimeout(rest, 8000); return; }
+    if (b.dataset.k) return pick(b.dataset.k); if (b.dataset.a) act(b.dataset.a);
+  });
+  const turn = (d) => { if (!items.length || !$('here').hidden) return; const i = Math.max(0, Math.min(items.length - 1, items.indexOf(sel) + d)); if (items[i] !== sel) pick(items[i]); };
+  let sum = 0, last = 0;
+  addEventListener('wheel', (e) => { e.preventDefault(); if (e.timeStamp - last > 400) sum = 0; last = e.timeStamp; sum += e.deltaY; if (Math.abs(sum) >= 40) { turn(Math.sign(sum)); sum = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); turn(d); } if (e.key === 'Escape') { if (!$('here').hidden) return act('got'); rest(); } if (!$('here').hidden && e.key === 'Tab') { e.preventDefault(); $('got').focus(); } });
+
+  /* Voice: a whole sentence has to match. Talk in the kitchen that only shares a word with a command does nothing. */
+  const WHO = '(groceries|shopping|food|washing|laundry|boots|parcel|package)', key = (w) => /groc|shop|food/.test(w) ? 'food' : /wash|laun/.test(w) ? 'wash' : 'boots';
+  hf.on('voice', (raw) => {
+    const w = raw.toLowerCase().replace(/’/g, "'").replace(/[.,?!]/g, '').replace(/\s+/g, ' ').trim().replace(/^(hey |ok |okay |please )+/, '').replace(/ (please|now|today)$/, ''); let m;
+    const answer = (k) => { if (!items.includes(k)) return say(k === 'food' ? 'No groceries are on their way.' : k === 'wash' ? 'The washing machine is not running.' : 'No parcel is on its way.'); pick(k, true); const d = D[k](); say((k === 'food' && d.cls !== 'done' ? `They are ${mins(FOOD - now)} away.` : k === 'wash' && d.cls !== 'done' ? `At ${clock(WASH)}, in ${mins(WASH - now)}.` : k === 'boots' ? (boots ? 'On Thursday, between 9 and 1.' : 'On Thursday, not Wednesday. Is Thursday fine?') : d.big + '.')); };
+    if (!$('here').hidden) return /^(got it|thanks|thank you|okay|ok|stop)$/.test(w) || w === '' ? act('got') : /^undo( that| it)?$/.test(w) ? say('Nothing to undo.') : ($('hp').textContent = 'Say “got it” when you have seen this.', hf.announce('Say got it when you have seen this.'));
+    if ((m = new RegExp(`^(?:where(?:'s| is| are)|when(?:'s| is| are| will| do| does)|how long (?:for|until|till|is|are)|how far (?:is|are)|is|are) (?:the |my |our )?${WHO}(?: (?:be )?(?:done|here|coming|come|arrive|arriving|ready|finished|get here|late|now))?$`).exec(w))) return answer(key(m[1]));
+    if ((m = new RegExp(`^(?:the |my |show |show me the )?${WHO}$`).exec(w))) return answer(key(m[1]));
+    if (/^(what is|what's|is anything|is there anything|anything) (coming|on its way|next|arriving)$/.test(w)) return say(!items.length ? 'Nothing is on its way.' : items.map((k) => k === 'food' ? (FOOD > now ? `Groceries in ${mins(FOOD - now)}` : 'Groceries are here') : k === 'wash' ? (WASH > now ? `washing at ${clock(WASH)}` : 'washing is done') : boots ? 'boots on Thursday' : 'boots late, on Thursday').join(', ').replace(/^./, (c) => c.toUpperCase()) + '.');
+    if (/^(is|what is|what's) (anything |something )?late$/.test(w)) return items.includes('boots') && !boots ? answer('boots') : say('Nothing is late.');
+    if (/^(tell sam to )?leave (it|them|the groceries|the shopping) (at|by) the back door$/.test(w)) { if (!items.includes('food') || FOOD <= now) return say('They are already here.'); if (door === 'back') return say('Sam already knows: the back door.'); sel = 'food'; gone = null; return act('back'); }
+    if (/^(tell me|say|let me know) when (it|the washing|the laundry|the washing machine) is (done|ready|finished)$/.test(w)) { if (w.includes(' it ') && sel !== 'wash') return say('When what is done? Say “tell me when the washing is done”.'); if (!items.includes('wash') || WASH <= now) return say('The washing is not running.'); if (tell) return say('I will. You asked already.'); sel = 'wash'; gone = null; return act('tell'); }
+    if (/^(yes )?thursday is (fine|ok|okay|good|all right)$/.test(w) || (/^yes$/.test(w) && sel === 'boots' && !boots)) { if (!items.includes('boots')) return say('No parcel is on its way.'); if (boots) return say('The shop knows already.'); sel = 'boots'; gone = null; return act('fine'); }
+    if (/^got it$/.test(w)) return act('got'); if (/^undo( that| it)?$/.test(w)) return undo ? (undo !== 'restore' && (sel = { front: 'food', hush: 'wash', unfine: 'boots' }[undo]), act(undo)) : say('Nothing to undo.');
+    if (/^(stop|never mind|nevermind|cancel)$/.test(w)) return rest();
+    if (hearing) say('Sorry, I did not get that. Ask “what is coming?”');
+  });
+
+  setInterval(() => {
+    if (hf.paused) return; now++; if (hf.preview && now > T0 + 9) now = T0;
+    if (now === FOOD && items.includes('food')) { draw(); return arrive('food'); }
+    if (now === WASH && items.includes('wash')) { draw(); if (tell) return arrive('wash'); }
+    draw(); if (!$('told').className) rest();
+  }, 4000);
+  draw(); rest();
+  if (hf.preview && !hf.reducedMotion) { let i = 0; setInterval(() => { if (!hf.paused) turn([1, 1, -1, -1][i++ % 4]); }, 3600); }
+})();
+</script>
+</body>
+</html>

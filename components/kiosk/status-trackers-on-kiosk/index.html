@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is my order ready, at a pick-up counter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; background: var(--bg); color: var(--text); font: 24px/1.3 var(--font-ui); }
+  .stk { position: fixed; inset: 0; user-select: none; -webkit-user-select: none; } .stk button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+  .stk h1, .stk h2, .stk p, .stk ul { margin: 0; padding: 0; } .stk [hidden] { display: none !important; } .stk button:focus-visible { outline: 5px solid var(--accent); outline-offset: 4px; }
+  .stk-v { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .stk-ready { flex: none; height: 474px; padding: 38px 40px 0; background: var(--good); color: var(--bg); } .stk-ready h1 { font-size: 46px; letter-spacing: -.025em; line-height: 1.1; } .stk-ready ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; margin-top: 26px; }
+  .stk-ready li { display: flex; align-items: baseline; gap: 12px; margin-left: -14px; padding: 6px 14px 8px; border-radius: 16px; font-size: 24px; font-weight: 600; white-space: nowrap; } .stk-ready li b { font-size: 66px; line-height: 1.08; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .stk-ready li.new { background: var(--bg); color: var(--good); }
+  .stk-wait { flex: 1; min-height: 0; padding: 28px 40px 0; } .stk-wait h2 { font-size: 32px; letter-spacing: -.015em; } .stk-wait ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 34px; margin-top: 12px; } .stk-wait li { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0; color: var(--text-muted); font-size: 23px; font-weight: 600; } .stk-wait li b { font-size: 39px; color: var(--text); font-variant-numeric: tabular-nums; } .stk-wait li.late span { color: var(--warn); } .stk-wait li.mine b { color: var(--accent); text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+  .stk-foot { flex: none; padding: 0 40px 40px; } .stk-foot p { margin-bottom: 14px; text-align: center; color: var(--text-muted); font-size: 22px; font-weight: 500; }
+  .stk-btn { display: block; width: 100%; min-height: 104px; border-radius: 26px; font-size: 33px !important; font-weight: 700 !important; background: var(--surface) !important; box-shadow: inset 0 0 0 2px var(--border); } .stk-btn.go { background: var(--accent) !important; color: var(--on-accent) !important; box-shadow: none; } .stk-btn[aria-disabled=true] { background: var(--surface-2) !important; color: var(--text-muted) !important; } .stk-btn + .stk-btn { margin-top: 16px; }
+  .stk-head { padding: 64px 40px 0; } .stk-head h1 { font-size: 54px; line-height: 1.08; letter-spacing: -.03em; } .stk-head p { margin-top: 10px; font-size: 26px; color: var(--text-muted); font-weight: 500; }
+  .stk-no { display: flex; justify-content: center; gap: 16px; margin: 44px 0 0; } .stk-no i { width: 108px; height: 132px; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); display: grid; place-items: center; font-style: normal; font-size: 80px; font-weight: 720; } .stk-no i.at { box-shadow: inset 0 0 0 5px var(--accent); }
+  .stk-err { min-height: 64px; padding: 16px 40px 0 !important; text-align: center; color: var(--bad); font-weight: 650; font-size: 25px; }
+  .stk-pad { margin-top: auto; padding: 0 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; } .stk-pad button { height: 100px; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); font-size: 46px; font-weight: 650; } .stk-pad button:active { background: var(--surface-2); } .stk-pad .w { font-size: 27px; }
+  .stk-two { display: grid; grid-template-columns: 200px 1fr; gap: 16px; padding: 16px 40px 40px; } .stk-two .stk-btn + .stk-btn { margin: 0; }
+  .stk-ans { flex: 1; padding: 64px 40px 0; } .stk-ans.ok { background: var(--good); color: var(--bg); flex: none; min-height: 560px; } .stk-ans > p:first-child { font-size: 30px; font-weight: 650; } .stk-ans h1 { margin-top: 18px; font-size: 96px; line-height: .98; letter-spacing: -.045em; } .stk-ans .why { margin-top: 26px; font-size: 32px; line-height: 1.25; font-weight: 550; } .stk-ans .late { color: var(--warn); }
+  .stk-ans ol { list-style: none; margin: 58px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .stk-ans li { padding-top: 22px; position: relative; font-size: 25px; font-weight: 600; color: var(--text-muted); } .stk-ans li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; border-radius: 6px; background: color-mix(in oklab, var(--text) 16%, var(--bg)); } .stk-ans li.did, .stk-ans li.now { color: var(--text); } .stk-ans li.did::before { background: var(--accent); } .stk-ans li.now::before { background: linear-gradient(90deg, var(--accent) 50%, color-mix(in oklab, var(--text) 16%, var(--bg)) 50%); } .stk-ans li small { display: block; font-size: 21px; font-weight: 500; color: var(--text-muted); }
+  .stk-foot .left { margin: 18px 0 0; min-height: 29px; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stk" id="stk"></main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const root = document.getElementById('stk'), clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')}`;
+  /* The demo's clock: a minute passes in six seconds. Only numbers are on the board: strangers read it. */
+  let now = 14 * 60 + 46;
+  const O = {}, add = (n, o) => { O[n] = { n, ...o }; };
+  [[1036, 2], [1037, 1], [1039, 2], [1040, 3]].forEach(([n, c], i) => add(n, { state: 'ready', c, since: now - 40 + i * 9 }));
+  [[1042, 3, 1], [1043, 6, 2], [1046, 9, 3], [1047, 12, 1], [1049, 16, 2]].forEach(([n, m, c]) => add(n, { state: 'pack', due: now + m, c }));
+  add(1045, { state: 'pack', late: true, due: now + 44, was: now + 14, c: 1 }); add(1030, { state: 'gone', at: '1:12 pm' }); add(1050, { state: 'pack', due: now + 19, c: 3, flaky: true });
+  let view = 'board', typed = '', err = '', cur = null, said = '', guard = 0, idle = 0, mine = null, fresh = null, freshAt = 0;
+  const list = (f) => Object.values(O).filter(f), btn = (d, t, go, x = '') => `<button type="button" class="stk-btn ${go ? 'go' : ''}" data-d="${d}" ${x}>${t}</button>`;
+  function board() {
+    const ready = list((o) => o.state === 'ready').sort((a, b) => b.since - a.since).slice(0, 6), wait = list((o) => o.state === 'pack').sort((a, b) => a.due - b.due);
+    return `<section class="stk-v"><div class="stk-ready"><h1>Ready to collect</h1><ul>${ready.map((o) => `<li class="${o.n === fresh ? 'new' : ''}"><b>${o.n}</b>Counter ${o.c}</li>`).join('')}</ul></div>
+      <div class="stk-wait"><h2>Still packing</h2><ul>${wait.map((o) => `<li class="${o.late ? 'late' : ''} ${o.n === mine ? 'mine' : ''}"><b>${o.n}</b><span>${o.late ? 'Late, ' + clock(o.due) : Math.max(1, o.due - now) + ' min'}</span></li>`).join('')}</ul></div>
+      <div class="stk-foot"><p>Or hold the code in your message under the reader</p>${btn('find', 'Find my order', 1)}</div></section>`;
+  }
+  const pad = () => `<section class="stk-v"><div class="stk-head"><h1>Enter your order number</h1><p>Four figures, in the message from the shop</p></div><div class="stk-no" role="img" aria-label="Order number ${typed ? typed.split('').join(' ') : 'empty'}">${[0, 1, 2, 3].map((i) => `<i class="${i === typed.length ? 'at' : ''}">${typed[i] || ''}</i>`).join('')}</div><p class="stk-err" role="alert">${err}</p>
+      <div class="stk-pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => `<button type="button" data-n="${k}">${k}</button>`).join('')}<button type="button" class="w" data-d="clear">Clear</button><button type="button" data-n="0">0</button><button type="button" data-d="del" aria-label="Delete the last figure"><svg width="46" height="34" viewBox="0 0 46 34" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h29v28H14L3 17zM22 11l12 12M34 11 22 23"/></svg></button></div>
+      <div class="stk-two">${btn('home', 'Back')}${btn('look', 'Show my order', 1, typed.length < 4 ? 'aria-disabled="true"' : '')}</div></section>`;
+  function answer() {
+    const o = O[cur], m = Math.max(1, o.due - now), foot = (b) => `<div class="stk-foot" style="margin-top:auto">${b}<p class="left" id="left"></p></div>`, top = `<p>Order ${o.n}</p>`;
+    if (o.state === 'gone') return `<section class="stk-v"><div class="stk-ans">${top}<h1 style="font-size:78px">Already collected</h1><p class="why">Today at ${o.at}. Was that not you? Please ask at counter 1.</p></div>${foot(btn('home', 'Done', 1))}</section>`;
+    if (o.state === 'ready') return `<section class="stk-v"><div class="stk-ans ok">${top}<h1>${o.called ? 'They are bringing it' : 'Ready. <br>Go to counter ' + o.c}</h1><p class="why">${o.called ? `To counter ${o.c}, in about 2 minutes.` : `It has been waiting since ${clock(o.since)} pm. Have your message ready.`}</p></div>${foot((o.called ? '' : btn('call', 'Ask them to bring it out')) + btn('home', 'Done', 1))}</section>`;
+    const steps = `<ol aria-label="Steps"><li class="did">Ordered<small>${o.late ? '1:20 pm' : '2:05 pm'}</small></li><li class="now" aria-current="step">Packing<small>Now</small></li><li>Ready<small>About ${clock(o.due)} pm</small></li></ol>`;
+    return `<section class="stk-v"><div class="stk-ans">${top}<h1 ${o.late ? 'style="font-size:88px"' : ''}>${o.late ? `Ready at ${clock(o.due)}` : `Ready in ${m} min`}</h1>${o.late ? `<p class="why"><b class="late">Later than ${clock(o.was)}, sorry.</b> One item is still on its way here.</p>` : `<p class="why">At about ${clock(o.due)} pm, counter ${o.c}.</p>`}${steps}</div>
+      ${foot(o.text ? `<p style="color:var(--text);font-size:26px;font-weight:600">We will text the number ending in 412.</p>${btn('untext', 'Undo')}${btn('home', 'Done', 1)}` : `${btn('text', 'Text me when it is ready', 1)}${btn('stay', 'I will wait here')}`)}</section>`;
+  }
+  function draw(focus) {
+    const a = document.activeElement, key = focus || (a?.dataset?.d ? `[data-d="${a.dataset.d}"]` : a?.dataset?.n ? `[data-n="${a.dataset.n}"]` : null), html = { board, pad, answer, load: () => `<section class="stk-v"><div class="stk-ans"><p>Order ${typed}</p><h1 style="font-size:64px">Looking it up…</h1></div></section>` }[view]();
+    if (html === draw.last) return; draw.last = html; root.innerHTML = html; if (key && !hf.preview) (root.querySelector(key) || root.querySelector('.stk-btn.go'))?.focus({ preventScroll: true });
+  }
+  function go(v, focus) { view = v; guard = performance.now(); idle = 0; draw.last = ''; draw(focus || '.stk-btn.go'); }
+  const home = () => { typed = err = ''; cur = null; go('board'); };
+  function look() {
+    if (typed.length < 4) { err = 'Please enter all four figures.'; return draw(); }
+    const n = +typed; go('load');
+    setTimeout(() => {
+      if (view !== 'load') return; const o = O[n]; err = '';
+      if (o?.flaky) { o.flaky = false; err = 'We could not look it up. Please try again.'; return go('pad', '[data-d=look]'); }
+      if (!o) { err = `There is no order ${typed}. Please check the number.`; typed = ''; return go('pad', '[data-n="1"]'); }
+      cur = n; go('answer'); hf.announce(root.querySelector('h1').textContent + '. ' + root.querySelector('.why').textContent);
+    }, 500);
+  }
+  const digit = (k) => { err = ''; if (typed.length < 4) typed += k; draw(); if (typed.length === 4) hf.announce(typed.split('').join(' ')); };
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; idle = 0; if (b.dataset.n) return digit(b.dataset.n); /* figures may come fast, even the same one twice */
+    if (performance.now() - guard < 500) return; const d = b.dataset.d, o = O[cur];
+    if (d === 'find') { typed = err = ''; return go('pad', '[data-n="1"]'); } if (d === 'home') return home(); if (d === 'look') return look();
+    if (d === 'del') { typed = typed.slice(0, -1); err = ''; return draw(); } if (d === 'clear') { typed = err = ''; return draw(); }
+    if (d === 'call') { o.called = true; go('answer'); return hf.announce(`They are bringing it to counter ${o.c}`); }
+    if (d === 'text') { o.text = true; go('answer', '[data-d=untext]'); return hf.announce('We will text the number ending in 412'); } if (d === 'untext') { o.text = false; go('answer'); return hf.announce('No text will be sent'); }
+    if (d === 'stay') { mine = cur; hf.announce('Your number is underlined on the board'); home(); }
+  });
+  addEventListener('pointerdown', () => { idle = 0; });
+  /* A code reader types the number and presses Enter, so it works on every screen. */
+  let scan = '', scanAt = 0;
+  addEventListener('keydown', (e) => {
+    idle = 0; if (e.key === 'Escape') return view === 'board' ? 0 : home(); if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^\d$/.test(e.key)) { if (view === 'board' || view === 'answer') { if (e.timeStamp - scanAt > 1500) scan = ''; scan = (scan + e.key).slice(-4); scanAt = e.timeStamp; } else if (view === 'pad') digit(e.key); }
+    if (e.key === 'Backspace' && view === 'pad') { typed = typed.slice(0, -1); draw(); }
+    if (e.key === 'Enter') { if (scan.length === 4 && e.timeStamp - scanAt < 1500) { e.preventDefault(); typed = scan; scan = ''; return look(); } if (view === 'pad' && (typed.length === 4 && !document.activeElement?.dataset?.d)) { e.preventDefault(); look(); } }
+    const v = { ArrowRight: 1, ArrowDown: view === 'pad' ? 3 : 1, ArrowLeft: -1, ArrowUp: view === 'pad' ? -3 : -1 }[e.key]; if (v) { e.preventDefault(); const l = [...root.querySelectorAll('button')], i = l.indexOf(document.activeElement); l[Math.max(0, Math.min(l.length - 1, i + v))]?.focus(); }
+  });
+  setInterval(() => { /* Somebody walked away: start over, and say so first. */
+    if (hf.paused || view === 'board') return; idle++; const left = 40 - idle, p = document.getElementById('left'); if (p) p.textContent = left <= 10 ? `This closes in ${left} s. Touch to stay.` : ''; if (left <= 0) home();
+  }, 1000);
+  setInterval(() => {
+    if (hf.paused) return; now++; const o = list((x) => x.state === 'pack' && x.due <= now)[0]; if (hf.preview && now > 14 * 60 + 54) return;
+    if (o) { o.state = 'ready'; o.since = now; fresh = o.n; freshAt = now; if (mine === o.n) mine = null; const old = list((x) => x.state === 'ready').sort((a, b) => a.since - b.since); if (old.length > 6) old[0].state = 'gone', old[0].at = clock(now) + ' pm'; if (view === 'board') hf.announce(`Order ${o.n} is ready, counter ${o.c}`); if (view === 'answer' && cur === o.n) { go('answer'); hf.announce(`Your order is ready. Counter ${o.c}`); } }
+    else if (now - freshAt > 3) fresh = null; if (view !== 'pad') draw();
+  }, 6000);
+  if (hf.preview) { fresh = 1040; freshAt = now; }
+  draw();
+})();
+</script>
+</body>
+</html>

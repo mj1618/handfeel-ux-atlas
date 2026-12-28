@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order tracking on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { background: var(--bg); color: var(--text); font: 15px/1.2 var(--font-ui); overflow: hidden; }
+  .stw { position: fixed; inset: 0; overflow: hidden; }
+  .stw button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+  .stw button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .stw-v { position: absolute; inset: 0; } .stw-v[hidden] { display: none; }
+  .stw-top { position: absolute; left: 14px; right: 14px; top: 9px; display: flex; justify-content: space-between; gap: 8px; font-weight: 650; font-size: 15px; }
+  .stw-top time { font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .stw .stw-dial { position: absolute; left: 24px; top: 32px; width: 160px; height: 160px; border-radius: 80px; }
+  .stw-dial svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stw-dial path { fill: none; stroke-width: 11; stroke-linecap: round; stroke: color-mix(in oklab, var(--text) 16%, var(--bg)); }
+  .stw-dial .on { stroke: var(--accent); } .is-late .stw-dial .on { stroke: var(--warn); } .is-done .stw-dial .on { stroke: var(--good); } .is-old .stw-dial .on { stroke: var(--text-muted); }
+  .stw-in { position: absolute; inset: 20px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .stw-big { font-size: 46px; line-height: .95; font-weight: 720; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .stw-big.mid { font-size: 33px; } .stw-big em { font-style: normal; font-size: 18px; letter-spacing: 0; margin-left: 2px; }
+  .stw-sub { margin-top: 5px; font-size: 13.5px; line-height: 1.15; font-weight: 600; color: var(--text-muted); max-width: 108px; }
+  .is-late .stw-sub { color: var(--warn); } .is-done .stw-sub { color: var(--text); }
+  .stw-act { position: absolute; left: 10px; right: 10px; bottom: 7px; display: flex; gap: 6px; }
+  .stw-act button { flex: 1; min-width: 0; height: 40px; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-weight: 650; font-size: 14.5px; white-space: nowrap; }
+  .stw-act .go { background: var(--accent); color: var(--on-accent); box-shadow: none; } .stw-act .go:focus-visible { outline-color: var(--on-accent); outline-offset: -5px; }
+  .stw-dots { position: absolute; right: 5px; top: 112px; transform: translateY(-50%); display: grid; gap: 4px; }
+  .stw-dots i { width: 6px; height: 6px; border-radius: 3px; background: color-mix(in oklab, var(--text) 30%, var(--bg)); } .stw-dots i.on { height: 16px; background: var(--text); }
+  .stw-list { overflow-y: auto; padding: 0 8px 22px; scrollbar-width: none; overscroll-behavior: contain; } .stw-list::-webkit-scrollbar { display: none; }
+  .stw .stw-back { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 4px; width: 100%; min-height: 42px; padding: 2px 4px; background: var(--bg); font-weight: 650; text-align: left; }
+  .stw ol { list-style: none; margin: 0; padding: 2px 6px 8px; }
+  .stw li { position: relative; padding: 0 0 13px 26px; font-weight: 600; } .stw li small { display: block; margin-top: 1px; font-size: 13.5px; font-weight: 500; color: var(--text-muted); }
+  .stw li::before { content: ""; position: absolute; left: 1px; top: 1px; width: 15px; height: 15px; border-radius: 8px; border: 2.5px solid var(--text-muted); background: var(--bg); z-index: 1; }
+  .stw li:not(:last-child)::after { content: ""; position: absolute; left: 7px; top: 14px; bottom: -3px; width: 3px; background: color-mix(in oklab, var(--text) 16%, var(--bg)); }
+  .stw li.did::before { background: var(--accent); border-color: var(--accent); } .stw li.did::after { background: var(--accent) !important; }
+  .stw li.now::before { border-color: var(--accent); box-shadow: inset 0 0 0 2.5px var(--bg), inset 0 0 0 8px var(--accent); }
+  .stw li.now.late::before { border-color: var(--warn); box-shadow: inset 0 0 0 2.5px var(--bg), inset 0 0 0 8px var(--warn); }
+  .stw .stw-opt { display: block; width: 100%; min-height: 50px; margin-bottom: 5px; padding: 7px 13px; border-radius: 15px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); text-align: left; font-weight: 650; }
+  .stw-opt small { display: block; margin-top: 1px; font-size: 13.5px; font-weight: 500; color: var(--text-muted); }
+  .stw-ask { margin: 0; padding: 0 6px 9px; font-size: 14px; color: var(--text-muted); }
+  .stw .stw-tap { position: absolute; left: 6px; right: 6px; top: 6px; min-height: 54px; padding: 8px 14px; border-radius: 18px; background: var(--text); color: var(--bg); text-align: left; font-weight: 650; z-index: 3; } .stw-tap small { display: block; font-size: 13.5px; font-weight: 500; } .stw-tap[hidden] { display: none; }
+  .stw-none { position: absolute; inset: 60px 18px 56px; display: grid; place-content: center; text-align: center; font-size: 21px; font-weight: 700; line-height: 1.15; } .stw-none small { display: block; margin-top: 6px; font-size: 14px; font-weight: 500; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stw" id="stw">
+  <section class="stw-v" id="one" aria-label="What you are waiting for"></section>
+  <section class="stw-v stw-list" id="list" hidden></section>
+  <button type="button" class="stw-tap" id="tap" hidden></button>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')}`;
+  /* The demo's clock: one minute passes in four seconds. In a product the times come from the shop. */
+  let now = 14 * 60 + 46; const DUE = now + 12;
+  const food = { id: 'food', name: 'Groceries', steps: [['Ordered', '9:12 am'], ['Packed', '1:30 pm'], ['On the way', '2:20 pm'], ['At the door', '']] };
+  const bike = { id: 'bike', name: 'Bike repair', steps: [['Dropped off', 'Mon 21 Dec'], ['Looked at', 'Tue 22 Dec'], ['Repaired', 'Today, 1:05 pm'], ['Ready to collect', 'Today, 1:10 pm']] };
+  const boots = { id: 'boots', name: 'Boots', steps: [['Ordered', 'Tue 22 Dec'], ['Packed', 'Wed 23 Dec'], ['On the way', 'Late: held up at the depot'], ['Delivered', '']], pick: null };
+  let items = [food, bike, boots], at = 0, view = 'one', gone = null, drawn = 0, here = false, lost = false, from = 'steps';
+
+  /* Everything a screen says comes from here, so the dial, the steps and the voice of a screen reader never disagree. */
+  function look(it) {
+    if (it === food) {
+      const left = DUE - now, stops = left > 8 ? 2 : left > 4 ? 1 : 0;
+      if (here) return { cls: 'is-done', on: 4, big: 'Here', mid: 1, sub: 'At the door since ' + clock(DUE), acts: [['got', 'Got it', 1]] };
+      if (lost) return { cls: 'is-old', on: 3, big: 'Near ' + clock(DUE), mid: 1, small: 1, sub: 'No news since ' + clock(DUE - 7), acts: [['steps', 'Steps']] };
+      return { cls: '', on: 3, big: `${left}<em>min</em>`, sub: stops ? `${stops} ${stops > 1 ? 'stops' : 'stop'} away` : 'You are next', acts: [['steps', 'Steps']] };
+    }
+    if (it === bike) return { cls: 'is-done', on: 4, big: 'Ready', mid: 1, sub: 'Collect by 6 pm', acts: [['got', 'Got it', 1], ['steps', 'Steps']] };
+    const p = it.pick;
+    if (!p) return { cls: 'is-late', on: 3, big: 'Thu 31', mid: 1, sub: 'Late, was Wed 30', acts: [['ok', 'Fine', 1], ['other', 'Change']] };
+    return { cls: '', on: 3, big: p.big, mid: 1, sub: p.sub, acts: [['undo', 'Undo'], ['steps', 'Steps']] };
+  }
+  const arc = (i, n, part = 1) => { const gap = 15, a0 = (i / n) * 360 - 90 + gap / 2 , a1 = a0 + (360 / n - gap) * part, p = (a) => `${(80 + 72 * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(80 + 72 * Math.sin(a * Math.PI / 180)).toFixed(1)}`; return `M${p(a0)}A72 72 0 0 1 ${p(a1)}`; };
+
+  function one(focus) {
+    const keep = focus || (document.activeElement?.closest('#one') && document.activeElement.dataset.do), root = $('one'); let html;
+    if (!items.length) html = `<div class="stw-top"><span></span><time>${clock(now)}</time></div><div class="stw-none">Nothing on its way<small>New orders show up here.</small></div>${gone ? '<div class="stw-act"><button type="button" data-do="back">Undo</button></div>' : ''}`;
+    else {
+      at = Math.min(at, items.length - 1); const it = items[at], l = look(it);
+      root.className = 'stw-v ' + l.cls;
+      html = `<div class="stw-top"><span>${it.name}</span><time>${clock(now)}</time></div>
+        <button type="button" class="stw-dial" data-do="dial" aria-label="${it.name}: ${l.big.replace('<em>', ' ').replace('</em>', '')}. ${l.sub}. Step ${l.on} of 4, ${it.steps[l.on - 1][0]}. Open the steps"><svg viewBox="0 0 160 160" aria-hidden="true">${[0, 1, 2, 3].map((i) => { const cur = i === l.on - 1 && l.on < 4; return `<path class="${i < l.on && !cur ? 'on' : ''}" d="${arc(i, 4)}"/>${cur ? `<path class="on" d="${arc(i, 4, it === food ? .35 + .6 * (1 - (DUE - now) / 12) : .5)}"/>` : ''}`; }).join('')}</svg>
+        <span class="stw-in"><span class="stw-big ${l.mid ? 'mid' : ''}" ${l.small ? 'style="font-size:25px"' : ''}>${l.big}</span><span class="stw-sub">${l.sub}</span></span></button>
+        ${items.length > 1 ? `<div class="stw-dots" aria-hidden="true">${items.map((_, i) => `<i class="${i === at ? 'on' : ''}"></i>`).join('')}</div>` : ''}
+        <div class="stw-act">${gone ? `<button type="button" data-do="back">Undo ${gone.it.name}</button>` : l.acts.map(([d, t, go]) => `<button type="button" data-do="${d}" class="${go ? 'go' : ''}">${t}</button>`).join('')}</div>`;
+    }
+    root.innerHTML = html;
+    if (keep && !hf.preview) (root.querySelector(`.stw-act [data-do="${keep}"]`) || root.querySelector(`[data-do="${keep}"]`) || root.querySelector('button'))?.focus({ preventScroll: true });
+  }
+  function open(kind) {
+    const it = items[at], l = look(it), late = l.cls === 'is-late'; view = kind; drawn = performance.now(); $('one').hidden = true; $('list').hidden = false; $('list').setAttribute('aria-label', kind === 'steps' ? 'Steps' : 'Other choices');
+    const top = `<button type="button" class="stw-back" data-do="close"><svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M10 3 4 9l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${it.name}</button>`;
+    if (kind === 'steps') {
+      const last = it === food ? (here ? clock(DUE) + ' pm' : `Expected ${clock(DUE)} pm`) : it === boots ? (it.pick ? it.pick.exp : 'Expected Thu 31 Dec') : it.steps[3][1], end = l.on === 4;
+      $('list').innerHTML = top + `<ol>${it.steps.map(([n, w], i) => { const did = i < l.on - 1 || end, cur = !did && i === l.on - 1; return `<li class="${did ? 'did' : cur ? 'now' : ''} ${cur && late ? 'late' : ''}" ${cur ? 'aria-current="step"' : ''}>${n}<small>${i === 3 ? last : i === 2 && it === food && lost ? 'No news since ' + clock(DUE - 7) : w}</small></li>`; }).join('')}</ol><button type="button" class="stw-opt" data-do="phone">Open on phone</button>`;
+    } else $('list').innerHTML = top + `<p class="stw-ask">Not Thursday? Choose:</p>
+      <button type="button" class="stw-opt" data-pick="sat">Saturday<small>2 January, 9 am to 1 pm</small></button>
+      <button type="button" class="stw-opt" data-pick="shop">Collect it<small>Rose Street, Thu from 2 pm</small></button>
+      <button type="button" class="stw-opt" data-do="phone">Cancel the order<small>On your phone</small></button>`;
+    $('list').scrollTop = 0; if (!hf.reducedMotion) $('list').animate([{ transform: 'translateX(36px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 180, easing: 'ease-out' });
+    if (!hf.preview) $('list').querySelector('button').focus({ preventScroll: true });
+  }
+  function close(focus) { view = 'one'; $('list').hidden = true; $('one').hidden = false; drawn = performance.now(); one(focus || from); }
+  function go(n) { if (view !== 'one' || !items.length) return; const to = Math.max(0, Math.min(items.length - 1, at + n)); if (to === at) return; at = to; gone = null; if (items[at] === food) $('tap').hidden = true; drawn = performance.now(); one(); if (!hf.reducedMotion) $('one').animate([{ transform: `translateY(${n * 40}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 180, easing: 'ease-out' }); const l = look(items[at]); hf.announce(`${items[at].name}. ${l.big.replace(/<[^>]+>/g, ' ')}. ${l.sub}`); }
+  const PICK = { ok: { big: 'Thu 31', sub: '9 am to 1 pm', exp: 'Expected Thu 31 Dec', say: 'Thursday it is' }, sat: { big: 'Sat 2 Jan', sub: '9 am to 1 pm', exp: 'Expected Sat 2 Jan', say: 'Changed to Saturday 2 January' }, shop: { big: 'Collect', sub: 'Rose Street, Thu from 2 pm', exp: 'Collect Thu 31 Dec, from 2 pm', say: 'Collect it on Thursday from 2 pm' } };
+  const phone = (b) => { b.innerHTML = 'Sent to your phone<small>It is on its screen now.</small>'; hf.announce('Sent to your phone'); };
+  document.querySelector('.stw').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (performance.now() - drawn < 450) return; /* the second press of a double tap must not answer the next screen */
+    if (b.id === 'tap') { b.hidden = true; if (view !== 'one') { view = 'one'; $('list').hidden = true; $('one').hidden = false; } at = items.indexOf(food); drawn = performance.now(); return one('got'); }
+    const d = b.dataset.do, it = items[at];
+    if (b.dataset.pick) { boots.pick = PICK[b.dataset.pick]; hf.announce(boots.pick.say); return close('undo'); }
+    if (d === 'dial') { from = 'dial'; return open('steps'); } if (d === 'steps' || d === 'other') { from = d; return open(d); } if (d === 'close') return close(); if (d === 'phone') return phone(b);
+    drawn = performance.now();
+    if (d === 'ok') { boots.pick = PICK.ok; hf.announce(PICK.ok.say); one('undo'); }
+    if (d === 'undo') { boots.pick = null; hf.announce('Not answered yet'); one('ok'); }
+    if (d === 'got') { gone = { it, i: at }; items = items.filter((x) => x !== it); hf.announce(it.name + ' removed'); one('back'); }
+    if (d === 'back' && gone) { items.splice(gone.i, 0, gone.it); at = gone.i; gone = null; one('steps'); }
+  });
+  let turned = 0, sum = 0;
+  addEventListener('wheel', (e) => { e.preventDefault(); if (view !== 'one') { $('list').scrollTop += e.deltaY; return; } if (e.timeStamp - turned > 400) sum = 0; sum += e.deltaY; if (Math.abs(sum) >= 40 && e.timeStamp - turned > 140) { go(Math.sign(sum)); sum = 0; } turned = e.timeStamp; }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && view !== 'one') return close(); const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault();
+    if (view === 'one') return go(d); const all = [...$('list').querySelectorAll('button')], i = all.indexOf(document.activeElement); $('list').scrollTop += d * 44; if ((d > 0 && $('list').scrollTop + $('list').clientHeight >= $('list').scrollHeight - 60) || all.length > 2 || d < 0) all[Math.max(0, Math.min(all.length - 1, i + d))].focus();
+  });
+  let y0 = null; $('one').style.touchAction = 'none';
+  $('one').addEventListener('pointerdown', (e) => { y0 = e.clientY; }); addEventListener('pointercancel', () => { y0 = null; });
+  addEventListener('pointerup', (e) => { if (y0 === null) return; const d = y0 - e.clientY; y0 = null; if (Math.abs(d) > 32) { go(Math.sign(d)); drawn = performance.now(); } });
+
+  /* A tap on the wrist only for the two moments that need you: you are next, and it is here. */
+  function buzz(title, line) { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([30, 60, 30]); hf.announce(`${title}. ${line}`); if (view === 'one' && items[at] === food) return; $('tap').innerHTML = `${title}<small>${line}</small>`; $('tap').hidden = false; drawn = performance.now(); clearTimeout(buzz.t); buzz.t = setTimeout(() => { $('tap').hidden = true; }, 8000); }
+  function minute() {
+    now++; const left = DUE - now; lost = left <= 7 && left > 5 && !hf.preview;
+    if (left <= 0) { if (!here) { here = true; now = DUE; if (items.includes(food)) buzz('Groceries are here', 'At the door'); } }
+    else if (left === 4 && items.includes(food)) buzz('You are next', 'Groceries in 4 min');
+    if (view === 'one') { if (items[at] === food || !items.length) one(); else { const t = $('one').querySelector('time'); if (t) t.textContent = clock(now); } }
+  }
+  setInterval(() => { if (hf.paused) return; if (hf.preview && DUE - now <= 5) now = DUE - 13; minute(); }, 4000);
+  one();
+  if (hf.preview) { drawn = -1e4; if (!hf.reducedMotion) { let k = 0; setInterval(() => { if (!hf.paused) go([1, 1, -1, -1][k++ % 4]); }, 3200); } }
+})();
+</script>
+</body>
+</html>

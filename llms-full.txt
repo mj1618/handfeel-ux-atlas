@@ -1,6 +1,6 @@
 # handfeel-ui-library
 
-> The real alternatives for each page, layout and component of a web application, already researched and compared, so that you do not start from scratch. 211 types, 1337 options. 274 components for other devices and special jobs have a list of their own.
+> The real alternatives for each page, layout and component of a web application, already researched and compared, so that you do not start from scratch. 211 types, 1337 options. 285 components for other devices and special jobs have a list of their own.
 
 Find the type for the job below and open its page. It is short: decision lines, a comparison, a paragraph and a picture for each option, pitfalls, and test results once a type has been tested. Choose there, then open the page of that one option: it has the full behaviour, to build in your own stack. The choice is yours.
 
@@ -5365,7 +5365,20 @@ Accessibility: A real text field with a name, a search landmark, results as butt
 
 Native: SwiftUI: searchable with searchScopes and searchSuggestions; on iOS 26 a toolbar search item sits at the bottom by itself. Compose: a SearchBar in the bottom bar with imePadding, and the keyboard hidden when the list scrolls. Search a local index first, the server second. A barcode button in the field is worth adding when items carry one.
 
-Not user-tested yet.
+Tested: 3.8/5, ship-with-caveats. Two taps and I could read out what both Harlows owe; the answer was usually in the list before I opened anything.
+Easy:
+- One search covers customers, items and orders, and what is owed or out of stock stands in the result itself
+- “staplr” gives “Showing stapler. Nothing has “staplr”.” and the right results
+- Escape or Back goes one step at a time and returns to the same result with the words kept
+Hard:
+- With the keyboard up only about five results fit, and the best one is at the top of the screen, farthest from the field and the thumb
+- “harlow unpaid” finds two customers; what they owe together is not added up
+- After the 2025 search fails, focus jumps to the words: a second Enter opens the first customer instead of trying again
+Open issues:
+- No blind first-use test was run, so whether a newcomer gets it at first sight is not known.
+- By keyboard, focus goes to the field after Search orders from 2025 too. Trying again takes Down through the results and Tab.
+- A marked “Unpaid” loses its red colour, so it stands out less exactly when somebody searched for it.
+- The keyboard is drawn by the demo. How the bar follows a real phone keyboard, and the reach of the first result, were not tested.
 
 ---
 
@@ -5581,6 +5594,68 @@ Avoid it when:
 Accessibility: Everything a swipe does is also in the circle and in the screen that opens with a tap on the title. The sheets keep the focus and return it. Results are announced, with Undo as a button. The mark in the text is repeated in words on the date chip. The drawn keyboard is hidden from screen readers. Gap: ticked rows leave after six seconds.
 
 Native: SwiftUI: .sheet with a TextField and a toolbar above the keyboard, swipeActions(edge:allowsFullSwipe:) and NSDataDetector or your own parser for dates. Compose: ModalBottomSheet with imePadding and SwipeToDismissBox. Keep a local queue for work without a signal.
+
+Not user-tested yet.
+
+---
+
+## Chat on a phone (message-threads-on-phone)
+
+Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times.
+
+Bubbles for a thumb, without buttons beside every message. Swiping a message quotes it in the field and brings up the keyboard. Holding or tapping one lifts it out of the chat, with five reactions above and its actions below. The chat opens at the first new message, older ones load without moving what you read, and an unsent message stays with a button that tries again.
+
+- Path: components/phone/message-threads-on-phone
+- Usefulness: 74 of 100
+- Tier: everyday. Level: pattern
+- Form factors: phone. Category: communication. Domains: social, productivity. Styles: native-ios, minimal. Input: tap, long-press, swipe, drag, scroll, type, keyboard.
+- Origin: sourced
+- Source: Send and reply to messages on iPhone (https://support.apple.com/guide/iphone/send-and-reply-to-messages-iph82fb73ba3/ios). Swipe right on a bubble, or hold it and choose Reply, to answer that message with a quote. Swiping left shows the time of every message.
+- Source: React with Tapbacks in Messages on iPhone (https://support.apple.com/guide/iphone/react-with-tapbacks-iph018d3c336/ios). Double-tap or hold a message to react. Choosing the same reaction again removes it, and each person has one per message.
+
+Use it when:
+- A native or installed app where a few people write to each other: customer service, teams, marketplaces, teachers and parents
+- People answer with one hand and often come back after hours
+
+Avoid it when:
+- Long emails with several people in copy: fold them instead
+- A busy room with dozens of people: rows on one edge read faster
+- A web page where a sideways swipe already goes back
+
+Accessibility: Every message is a button that says who, when and what. Up and Down move between messages, Enter opens the menu, which keeps the focus and gives it back. Everything a swipe does is also in the menu, and times are spoken with each message. New messages are announced and never move what is being read. Gap: with Dynamic Type the drawn keyboard does not grow.
+
+Native: SwiftUI: ScrollView with defaultScrollAnchor(.bottom), contextMenu with a preview for the lift, a DragGesture for the reply, and scrollPosition(id:) so that older messages load without a jump. Compose: LazyColumn with reverseLayout, anchoredDraggable per row, and WindowInsets.ime for the field. Give a light tap when the swipe reaches the point where letting go answers.
+
+Not user-tested yet.
+
+---
+
+## Order tracking on a phone (status-trackers-on-phone)
+
+The arrival time stays on the lock screen; one tap opens the map, the steps and where to leave it.
+
+In the last hour the order lives on the lock screen as one card: when, how many stops, and one button. The card changes in place and never piles up. A delay replaces the time and keeps the old one beside it. A tap opens the order with a small map, the steps down the page, and a sheet of choices within reach of the thumb. An order that is days away gets no live card, only a notification when its day changes.
+
+- Path: components/phone/status-trackers-on-phone
+- Usefulness: 74 of 100
+- Tier: everyday. Level: pattern
+- Form factors: phone. Category: feedback-status. Domains: retail, logistics. Styles: native-ios, material. Input: tap, swipe, drag, scroll, keyboard, glance.
+- Origin: sourced
+- Source: Live Activities (https://developer.apple.com/design/human-interface-guidelines/live-activities.md). A live card on the lock screen for something with a clear end: the most useful facts at a glance, preferably one button, an alert only for essential changes, and a summary for a short time after the end.
+- Source: Create a progress-centric notification (https://developer.android.com/develop/ui/views/notifications/progress-centric). A notification for deliveries, rides and navigation with a progress bar made of segments and points, a moving vehicle icon, the arrival time, the driver's name and a useful action.
+
+Use it when:
+- Something arrives within hours and people look again and again: food, groceries, a parcel on its last day, a ride, a technician
+- One quick choice helps the person who delivers, such as where to leave it
+
+Avoid it when:
+- It takes days: send one notification when something changes, and keep the steps in the app
+- Several things of one order travel apart: show each with its own date
+- Contents are private: the lock screen can be read by others
+
+Accessibility: The card is one button that reads the time, the stops and the delay. Big changes are announced, small ones are not. Opening the order moves focus to its heading, and closing returns it. The sheet is a modal dialog with arrow keys and Escape; it can be dragged down, and has a Close button. Pulling down has a Check now button beside it. Gap: the map is described in one sentence, not stop by stop.
+
+Native: iOS: ActivityKit with a Lock Screen and Dynamic Island view, updates by push, a LiveActivityIntent for the button, and a deep link to the order. Set staleDate, so that an old time looks old. End it with the photo and dismiss it after about 30 minutes. Android: Notification.ProgressStyle with a tracker icon, points for the stops and one action. The page: a scroll view with refresh, and a sheet with detents.
 
 Not user-tested yet.
 
@@ -5835,7 +5910,21 @@ Accessibility: Keys are buttons of 68 px (54 px on short phones). The amount is 
 
 Native: SwiftUI: a grid of buttons with sensoryFeedback for keys and a different one for refusals, and contentTransition(.numericText) on the amount. Compose: a grid with HapticFeedbackType.KeyboardTap. Keep the typed text and work in whole cents. Use the decimal sign of the person's region on the point key.
 
-Not user-tested yet.
+Tested: 3.8/5, ship-with-caveats. The line under the amount kept answering what is left, so I knew the result before I pressed Record.
+Easy:
+- The button repeats the amount, Record $600.00, so there is nothing to check twice.
+- Typing 1300 says $59.50 more than they owe, and one tap on Use $1,240.50 corrects it.
+- After Undo the amount is still there and marked, and the next figure replaces it.
+- A third cent figure, a second point and an eighth figure are refused with a reason.
+- With no connection the amount stays, and the button turns into Try again.
+Hard:
+- Once Add another is pressed, Undo for the earlier payment is gone and nothing on the screen lists it.
+- Nothing shows that holding Delete clears the amount; I knew it only from the description.
+Open issues:
+- No blind first-use result yet, so this everyday component cannot be marked ship.
+- Only the last payment can be taken back, and only until Add another is pressed.
+- Holding Delete to clear has no visible hint.
+- Thumb reach and key haptics cannot be judged in a browser.
 
 ---
 
@@ -6084,7 +6173,20 @@ Accessibility: Real focus moves with the remote and is strongly marked. Text is 
 
 Native: tvOS: searchable or UISearchController with searchSuggestions. Compose for TV: a LazyVerticalGrid of keys with focusRestorer, next to a results grid; request focus back on the last key. Debounce the search by about 150 ms. Let the phone act as a keyboard where the platform offers it.
 
-Not user-tested yet.
+Tested: 3.7/5, ship-with-caveats. One letter and the film was already beside my thumb: OK, Right, OK. Whole names cost a walk down past the numbers.
+Easy:
+- The Lighthouse Keeper takes three presses, because one letter already puts it first and Right goes straight to it
+- Films found by an actor say “With Theo Brandt”, so it is clear why they are there
+- Back returns to the same film, then to the letters, then out, and Search brings the letters back
+Hard:
+- The suggested whole words sit below the numbers and Space: from L it is six presses down to “Light”, more than typing another letter often costs
+- Up from the films never leads to the microphone: it takes Left, then Up through the letters
+- After the whole name “Lena Osei”, Back stops at the letter I first, so leaving search takes one press more than expected
+Open issues:
+- No blind first-use test was run, so whether a newcomer gets it at first sight is not known.
+- The measuring script reports focus by Tab only and calls the microphone unreachable. With the arrows it was reached and used.
+- Speech is simulated: the demo hears set phrases. Real recognition, its errors and a noisy room were not tested.
+- Reading distance and the feel of a real remote could not be tested in a browser.
 
 ---
 
@@ -6092,7 +6194,7 @@ Not user-tested yet.
 
 Tap a line, type what arrived on the pad beside it, and Next takes you to the next one.
 
-The list and the keys stand side by side, so no keyboard covers the lines and the tablet can stay on the counter. The chosen line has its number large on the pad. Each count says in words what it means: 2 short, 3 extra, none came. One key says that everything ordered has arrived and moves on. A blank count is not a zero, and Finish says how many are still blank.
+The list and the keys stand side by side, so no keyboard covers the lines and the tablet can stay on the counter. The chosen line has its number large on the pad. Each count says in words what it means: 2 short, 3 extra, none came. One key says that everything ordered has arrived and moves on; saving the delivery is always its own press. A blank count is not a zero, and Finish says how many are still blank.
 
 - Path: components/tablet/number-fields-on-tablet
 - Usefulness: 60 of 100
@@ -6110,11 +6212,26 @@ Avoid it when:
 - One or two numbers in a form
 - Every item has a barcode and is scanned one by one
 
-Accessibility: Rows are 62 px and keys 54 px or higher. Each row is a button that says the item, what was ordered, what arrived and the difference; the chosen one is marked as current. Counts are announced half a second after typing. Short and extra are words, not only a colour. A connected keyboard does everything. Known gap: the pad is always at the right, so a left-handed person reaches across the list.
+Accessibility: Rows are 62 px and keys 54 px or higher. Each row is a button that says the item, what was ordered, what arrived and the difference; the chosen one is marked as current. Counts are announced half a second after typing. Short and extra are words, not only a colour, and move below the name in portrait. A connected keyboard does everything. Known gap: the pad is always at the right, so a left-handed person reaches across the list.
 
 Native: iPad: a two-column layout with your own key grid, and inputView or a hardware number pad for people who prefer it. Android: a list-detail pane scaffold. Save each count as it is typed. Offer the pad at the left as well. On a narrow window put the pad in a sheet under the list.
 
-Not user-tested yet.
+Tested: 3.7/5, ship-with-caveats. Figures, Next, figures, Next: I could count down the list without touching it, but a wrong 600 went through with it.
+Easy:
+- Next goes to the next line without a count, also after going back to correct an earlier one.
+- The first figure replaces the old count, so 22 becomes 24 without deleting.
+- An empty count and 0 look different: blank, or None came.
+- A double tap on Next or All arrived does not touch the following line.
+Hard:
+- 600 of 60 is questioned, but Next still accepts it. After that the row only says 540 extra, like any other difference.
+- The first figure wipes the old count at once. Escape does not bring it back, so a slip on a finished line has to be remembered.
+- A second point and a sixth figure are ignored without a word.
+Open issues:
+- No blind first-use result yet, so this everyday component cannot be marked ship.
+- Contrast: the amber words on the chosen line (540 extra) are 4.47:1 in the paper theme, under the 4.5 the spec asks for. The first screen measures 5.02.
+- A count of ten times the order can be passed with Next and is not raised again before the delivery is saved.
+- An overwritten count cannot be restored.
+- The number pad is always on the right, which does not suit a left hand.
 
 ---
 
@@ -6443,7 +6560,7 @@ Open issues:
 
 Results narrow in the left column while the order you opened stays on the right, with the matching lines marked.
 
-The field stands above the list in the left column. Typing narrows the list and never closes the order at the right, even when that order is not among the results. In the open order the lines that match are marked, so you see why it was found. Two large arrows walk through the results one by one. With a pen you write in the field, and a zigzag takes the last word away.
+The field stands above the list in the left column. Typing narrows the list and never closes the order at the right, even when that order is not among the results. In the open order the lines that match are marked, so you see why it was found. Two large arrows walk through the results one by one. With a pen you write in the field, and a zigzag takes the last word away. Held upright, the left column gets narrower and the price of one item goes, so the totals stay in view.
 
 - Path: components/tablet/search-boxes-on-tablet
 - Usefulness: 57 of 100
@@ -6465,7 +6582,22 @@ Accessibility: A real text field in a search landmark. The open order is marked 
 
 Native: SwiftUI: NavigationSplitView with searchable in the sidebar placement; Scribble comes with the text field. Compose: ListDetailPaneScaffold with a docked search bar. Do not focus the field on opening, or the keyboard covers half of the screen.
 
-Not user-tested yet.
+Tested: 3.7/5, ship-with-caveats. I could leaf through ten stapler orders with one arrow while the marked line showed me where to look each time.
+Easy:
+- The line that matches is marked inside the open order, so there is no second search by eye
+- The open order stays when the words change, and the header says “Still open. Not one of the results.”
+- Clearing the words puts the open order back in view in the full list
+Hard:
+- If the open order is already the second result, the first Down opens the third and skips the top one. Enter opens the top one
+- After 2025 is added it only says “2025 is included.”: not how many orders came from it, or that none did
+- The zigzag that removes a word is not hinted at anywhere on the screen
+Open issues:
+- No blind first-use test was run, so whether a newcomer gets it at first sight is not known.
+- In a split window 560 px wide the totals are cut off at the right edge. At 700 and 768 px everything fits.
+- keyboardOnly is false because the pen task needs a pointer. The other three tasks were finished with keys alone.
+- After Search 2025 too, focus goes to the whole list, and trying again takes two Tabs.
+- The demo shows no on-screen keyboard. On a real tablet it covers part of the results.
+- The demo puts in fixed words for handwriting. Real recognition, pen pressure and palm contact were not tested.
 
 ---
 
@@ -6620,6 +6752,38 @@ Open issues:
 - No blind first-use test has been run, so how newcomers cope is unknown.
 - The line says that the code works for 15 minutes, but in the demo it runs out after 20 seconds.
 - The browser and the second device are only simulated, so a refusal there or a lost connection cannot be seen.
+
+---
+
+## Deploy progress in a terminal (status-trackers-on-terminal)
+
+Steps with their time and usual time, how long is left, and what stays live. Leave it running and come back.
+
+One block shows every step: done with its time, running with a real count, to come with its usual time. Below it stands what people ask: how long is left, and which version visitors see until then. The block stays in the scrollback as a true record. Closing it, also with Ctrl+C, does not stop the deploy, and the screen says so. When a step fails, its last lines, what is still live and the next command stand right under it.
+
+- Path: components/terminal/status-trackers-on-terminal
+- Usefulness: 56 of 100
+- Tier: everyday. Level: pattern
+- Form factors: terminal. Category: feedback-status. Domains: developer. Styles: retro-terminal, minimal. Input: keyboard, type, tap, glance.
+- Origin: sourced
+- Source: gh run watch (https://cli.github.com/manual/gh_run_watch). Follows a run until it is finished and shows its steps, or only the relevant and failed ones. Can end with an error code when the run fails.
+- Source: kubectl rollout status (https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/). Watches the newest rollout until it is done. Watching can be left out to get the state once.
+- Source: Command Line Interface Guidelines (https://clig.dev/). Show progress for anything long, hide the log unless something fails, no animation when the output is not a terminal, react to Ctrl+C at once, and suggest the next command.
+
+Use it when:
+- Something with known steps runs for more than about ten seconds: deploys, builds, migrations, imports
+- The work goes on elsewhere, so the window may be closed
+
+Avoid it when:
+- It takes under two seconds: print the result
+- The output goes to a file or another program: print one plain line for each step, without redrawing
+- Dozens of parallel jobs: a full-screen list with a filter
+
+Accessibility: Each step has a mark and a word, never only a colour. A new step and the end are announced, not every tick. The spinner stands still with reduced motion. All keys are also buttons. Cancelling asks first, and the answer is another key. Gap: a screen reader in a real terminal reads redrawn lines again; offer a plain output with one line for each step.
+
+Native: Go: Bubble Tea with its spinner, inline and not full screen, so the block stays in the scrollback. Rust: indicatif MultiProgress. Node: listr2 or log-update. Test isatty and print plain lines otherwise. Exit code 0 when it is live, 1 when it failed, and a different one when the watching was interrupted.
+
+Not user-tested yet.
 
 ---
 
@@ -6839,11 +7003,25 @@ Avoid it when:
 - The amount is already known, such as a bill
 - Every amount is different: open the keys at once
 
-Accessibility: All targets are 84 px or higher and text is 24 px or larger. The question, the amount, problems and the result are announced, and problems are written in words. Arrow keys, Enter, Escape and a number pad work. After 45 seconds it asks Still there? and waits 15 more. Known gaps: no lower layout for somebody seated, no other languages and no sound.
+Accessibility: All targets are 83 px or higher and text is 24 px or larger. The question, the amount, problems and the result are announced, and problems are written in words. Arrow keys, Enter, Escape and a number pad work, and a held Enter counts as one press. After 45 seconds it asks Still there? and waits 15 more; after payment the screen clears in 12. Known gaps: no lower layout for somebody seated, no other languages and no sound.
 
 Native: Web kiosk or Android in lock task mode. Take the limits and the balance from the card system at the moment of payment, not from the screen. Point the arrow or the light at the place of the real reader. Keep the pay screen until the bank has answered.
 
-Not user-tested yet.
+Tested: 3.3/5, ship-with-caveats. Two touches and I was done, but a second touch on Finish told me nothing was charged just after I had paid.
+Easy:
+- Every ready amount shows the balance it leads to, so $20 needs no sums.
+- Too much is explained in one line with the way out beside it: Use $146.
+- Back from the payment screen keeps the typed amount.
+- Still there? counts down and keeps the typed amount when you carry on.
+Hard:
+- Finish and Cancel share one place. A double tap on Finish after paying $20 showed Cancelled. Nothing was charged. for five seconds, although the money was taken.
+- With the arrow keys, focus stays on Cancel at the bottom after Finish, so the next person starts there.
+Open issues:
+- No blind first-use result yet, so this everyday component cannot be marked ship.
+- Major: a second touch on Finish lands on Cancel and says Cancelled. Nothing was charged. straight after a successful payment. Finish needs the double-tap guard the other buttons have.
+- In the demo the bank refuses $100 or more, so taking the most from the first screen ends in a refusal.
+- No lower layout for somebody seated.
+- Glare, reach and a real card reader cannot be judged in a browser.
 
 ---
 
@@ -6851,7 +7029,7 @@ Not user-tested yet.
 
 Type a word or pick a shelf, touch the product, and see the aisle, the shelf and the way there.
 
-A stranger with a basket wants to know where something is. A large keyboard is always there, so nothing has to be opened first, and shelves by name help those who do not want to type. Products appear from the first letter, with price and aisle. The answer is two large numbers and a map from here. If it is sold out, it says so and shows the way to the nearest thing to it. The screen clears itself for the next person.
+A stranger with a basket wants to know where something is. A large keyboard is always there, so nothing has to be opened first, and shelves by name help those who do not want to type. Products appear from the first letter, with price and aisle. The answer is two large numbers and a map from here. If it is sold out, one line says so, and the name, the numbers and the map are those of the nearest thing to it. The screen clears itself for the next person.
 
 - Path: components/kiosk/search-boxes-on-kiosk
 - Usefulness: 54 of 100
@@ -6872,7 +7050,19 @@ Accessibility: Keys are 60 by 76 px, everything else is larger, and text is 22 p
 
 Native: Draw your own keyboard: the one of the system can open other things on a kiosk. Keep a list of the words people use for a thing, and log searches that found nothing without anything personal. Mount the screen so that the top of the keyboard is under 1.2 m from the floor.
 
-Not user-tested yet.
+Tested: 3.8/5, ship-with-caveats. Three letters, one touch, and a big “Aisle 7, Shelf 2” I could remember while walking off.
+Easy:
+- Aisle and shelf are the largest thing on the page, with the way drawn from where you stand
+- A sold-out product leads straight to the nearest thing in stock, with its own aisle and price
+- “light” finds the desk lamps and “stapller” the staplers, so the exact name is not needed
+Hard:
+- “Pick a shelf” offers kinds of product, while “Shelf 2” on the next page is a place in the aisle: one word for two things
+- A shelf page has no keyboard. To type instead, you first have to find the small Back at the top right
+- The result list gives only the aisle; the shelf number needs one more touch
+Open issues:
+- No blind first-use test was run, so whether a newcomer gets it at first sight is not known.
+- The search field and Clear or Back are at the very top. Reach from a wheelchair or for a child depends on how the screen is mounted, and was not tested.
+- Glare, gloves and wet fingers could not be tested in a browser.
 
 ---
 
@@ -7029,6 +7219,66 @@ Avoid it when:
 Accessibility: Pages are named sections, and only the current one can be reached. The page name is announced on a turn. Rows and buttons work with Tab and Enter, and a focused row scrolls into view. Targets are 40 px or more. Gap: the dots have no text for screen readers.
 
 Native: SwiftUI: TabView with tabViewStyle(.verticalPage) and a NavigationStack in each page. Wear Compose: VerticalPager or a ScalingLazyColumn per screen with rotary input. Return to the first page after some minutes away.
+
+Not user-tested yet.
+
+---
+
+## Chat on a watch (message-threads-on-watch)
+
+Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up.
+
+One conversation in a narrow column. It starts at the line “3 new”, not at the end, so nothing is missed. Right after the last message come the answers: Speak first, then phrases that fit the question. Every message waits four seconds with Undo under it, because a small screen is pressed by mistake. Tapping a message gives five reactions.
+
+- Path: components/watch/message-threads-on-watch
+- Usefulness: 52 of 100
+- Tier: everyday. Level: pattern
+- Form factors: watch. Category: communication. Domains: social, productivity. Styles: native-ios, minimal. Input: crown, tap, scroll, voice, keyboard, drag.
+- Origin: sourced
+- Source: Read and respond to messages on Apple Watch (https://support.apple.com/guide/watch/read-messages-apdcf848d29e/watchos). The crown scrolls a message, suggested replies follow at its end, a reaction is two taps away, and a longer answer is dictated.
+
+Use it when:
+- Messages between people who know each other, where a short answer is enough
+- Hands are busy: deliveries, wards, shops, kitchens
+
+Avoid it when:
+- Many unrelated messages to work through: use an inbox with one card each
+- Files, long texts and anything that has to be looked up
+- Answers that cannot be taken back
+
+Accessibility: Messages are buttons that say who, when and what. New messages, sending, failure and Undo are announced. Targets are 38 px or higher. Gap: four seconds for Undo are short for somebody who uses a screen reader; make it longer when one is running.
+
+Native: SwiftUI on watchOS: ScrollViewReader that scrolls to the first unread id, TextFieldLink for dictation, and suggested replies from the notification category or an on-device model. Wear Compose: TransformingLazyColumn with rotaryScrollable and RemoteInput with choices. Send from the watch itself when the phone is away, and queue the message when neither is online.
+
+Not user-tested yet.
+
+---
+
+## Order tracking on a watch (status-trackers-on-watch)
+
+One order fills the screen: minutes left in a ring of steps. Turn the crown for the next, answer a delay with a tap.
+
+Each thing you wait for has the whole screen. The ring has one part for each step, and the middle says the one fact that matters: 12 min, Ready, or Thu 31. The crown goes from one order to the next. A tap shows the steps with their times. An order that is late asks one question with two short answers. The watch taps your wrist only when you are next and when it has arrived. With no news it says since when.
+
+- Path: components/watch/status-trackers-on-watch
+- Usefulness: 52 of 100
+- Tier: everyday. Level: pattern
+- Form factors: watch. Category: feedback-status. Domains: retail, logistics. Styles: native-ios, minimal. Input: crown, tap, swipe, scroll, keyboard, glance.
+- Origin: sourced
+- Source: Live Activities (https://developer.apple.com/design/human-interface-guidelines/live-activities.md). On a watch the live card sits at the top of the Smart Stack. Show the most useful fact, such as the arrival time of a delivery, only significant updates, and open the full screen on a tap.
+- Source: See timely widgets in the Smart Stack on Apple Watch (https://support.apple.com/guide/watch/apdecf142fb9/watchos). Turning the crown on the watch face brings up what is useful now, one card after the other, with live progress among them.
+
+Use it when:
+- People wait for a few things and only want to know when: a delivery, a ride, a repair, a table
+- A change needs a yes, or one of two or three other choices
+
+Avoid it when:
+- More than about five things at once: show the next three and leave the rest on the phone
+- Maps, chats with the driver, refunds: hand over to the phone
+
+Accessibility: The ring is one button that says the order, the fact, the step and its number. Turning the crown announces each order. The steps are a list with the current one marked. Late and done are words, not only colours. Buttons are 40 px high. After a screen changes, presses are ignored for almost half a second. Gap: the wrist tap is felt only where the browser can vibrate.
+
+Native: watchOS: the live activity of the phone app with the small activity family for the Smart Stack, and a TabView with the vertical page style in the watch app; Gauge or trimmed arcs for the ring. Wear OS: an ongoing activity, a VerticalPager with segmented CircularProgressIndicator. Send only changes from the phone, with the time of the last one.
 
 Not user-tested yet.
 
@@ -7593,6 +7843,39 @@ Open issues:
 
 ---
 
+## Order status at a pick-up counter (status-trackers-on-kiosk)
+
+Ready numbers in large type for everybody. Enter or scan yours to see how long, and get a text instead of waiting.
+
+The screen is a board first: what is ready, at which counter, and how long the rest will take. Only numbers are shown, because strangers read it. Somebody who wants to know more enters four figures or holds the code from the message under the reader. The answer is one sentence: ready at counter 2, or ready in 6 minutes. Then they are texted, or wait with their number underlined on the board. It closes by itself when they walk away.
+
+- Path: components/kiosk/status-trackers-on-kiosk
+- Usefulness: 50 of 100
+- Tier: everyday. Level: pattern
+- Form factors: kiosk. Category: feedback-status. Domains: retail, food. Styles: swiss, minimal. Input: glance, tap, type, keyboard.
+- Origin: sourced
+- Source: Order Ready Board overview and configuration (https://support.toasttab.com/en/article/Order-Ready-Board-Overview-Configuration). A guest screen with two lists, in progress and ready. Orders in progress can show the minutes left, and ready ones leave after a time. Too many orders go over several pages.
+- Source: Order ready board (help article 8724) (https://squareup.com/help/us/en/article/8724). Orders move to Ready when the staff finish them, shown by name or order number.
+- Source: Send order ready texts (https://squareup.com/help/us/en/article/8069-send-order-ready-texts). A text when the order is complete, so people do not have to stand at the counter.
+- Source: Enable customer check-in notifications (https://learn.microsoft.com/en-us/dynamics365/commerce/enable-customer-check-in). A customer says that they are there, gets a confirmation, and the staff get a task to bring the order out.
+
+Use it when:
+- People come to collect something and ask “is it ready?”: food, parcels, prescriptions, repairs, printed things
+- Everybody has a number in a message or on a ticket
+
+Avoid it when:
+- Collecting needs proof of who you are: only say “please go to counter 1”
+- Fewer than about ten orders an hour: a person at the counter is quicker
+- Nobody updates the state when it is done: a wrong Ready is worse than no screen
+
+Accessibility: Text is 21 px or more and ready numbers are 66 px. Keys are 100 px high and in the lower half, within reach from a wheelchair. New ready numbers are announced on the board. The whole look-up works with a keyboard, which is also how a code reader works. It closes after 40 seconds without a touch and counts down the last ten. Gap: no spoken output for people who cannot see the board; a real one needs a headphone socket or a person.
+
+Native: A web page in kiosk mode on Android, ChromeOS or Windows. Take the state from the kitchen or packing screen, so nobody updates two places. Mount it so that the keys are between 80 and 120 cm from the floor. Keep phone numbers off the screen except for the last figures.
+
+Not user-tested yet.
+
+---
+
 ## Alarm time on a smart display (date-time-fields-on-home)
 
 Say when to wake up and read it back in huge figures; plus, minus or the dial correct it by five minutes.
@@ -7810,6 +8093,37 @@ Avoid it when:
 Accessibility: Real focus moves with the ring, buttons have names, the filter in use has aria-pressed, and the item is announced when it changes from the right side. Text is 24 px or more, and the focus is a filled block, not only a colour. Known gaps: a screen reader hears the row but not the text beside it; there is no voice search.
 
 Native: Android TV: a Row with a LazyColumn and a detail pane, focusRestorer on the list, and a debounce on the focused item. tvOS: NavigationSplitView or a UISplitViewController, with the preview driven by focus and not by selection.
+
+Not user-tested yet.
+
+---
+
+## What is coming, on a smart display (status-trackers-on-home)
+
+Everything the house waits for on one line of time. Read the next from across the room, or ask about any.
+
+A line runs from now to later, and each thing sits where it will be done: groceries in 12 minutes, the washing at 3:25, boots on Thursday. The largest words answer for the chosen one, with one button. Ask out loud and it answers in one sentence and shows the same. When something arrives, the whole screen says so until somebody says “got it”.
+
+- Path: components/home/status-trackers-on-home
+- Usefulness: 48 of 100
+- Tier: everyday. Level: layout
+- Form factors: home. Category: feedback-status. Domains: smart-home, retail. Styles: minimal, swiss. Input: glance, voice, tap, rotate, keyboard.
+- Origin: sourced
+- Source: How to track Amazon orders with Alexa (https://digitaltrends.com/home/how-to-track-amazon-orders-with-alexa/). People ask where their things are and hear the state of each recent order and when it comes. An announcement can say that a parcel is at the door.
+- Source: How to receive an Alexa alert when your Amazon package is out for delivery (https://www.howtogeek.com/319014/how-to-receive-an-alexa-alert-when-your-amazon-package-is-out-for-delivery/). The speaker gives a sign when a parcel is out for delivery, and says what it is only when somebody asks.
+
+Use it when:
+- A shared screen in a kitchen or hall, for things that several people wait for
+- Two to four things with an end: deliveries, washing, the oven, the charging car
+
+Avoid it when:
+- Presents and private orders: show “A parcel for Mia” and keep the contents on the phone
+- More than about four at once: show the next three
+- Anything that costs money or cancels an order: send it to the phone
+
+Accessibility: All words can be read from about two metres, and every answer is spoken, shown and announced. Each thing on the line is a button with its name and time. Late is a word as well as a colour. The arrival screen is an alert dialog with one button. A sentence has to match completely before anything changes. Gaps: the voice here is text from the gallery, not a microphone. The line of time itself is hidden from screen readers.
+
+Native: Alexa: an APL document with a Sequence and proactive events for deliveries. Google Home and Matter: read the operational state and the countdown time of appliances. Android tablet on a wall: Compose with a custom layout that places cards by time. Say arrivals aloud only between the hours that the household chose.
 
 Not user-tested yet.
 
@@ -8985,7 +9299,21 @@ Accessibility: The items are a list box and the number is a spin button that say
 
 Native: Repeat a held direction after 400 ms and speed up after a second. Use the same steps for buying, selling and splitting. Draw the button pictures of the pad that is connected, and let the console's own confirm button apply. Work out the limit again when somebody else can change the stock.
 
-Not user-tested yet.
+Tested: 3.8/5, ship-with-caveats. One press for one, Up for ten, Y for all: large numbers never took long, and the price moved with every press.
+Easy:
+- The prompt states the whole deal before the press: Buy 5 for 125.
+- As many as I can: 57 gives the number before Y is pressed, and Your bag holds 60 says why it stops.
+- Give back 57 batteries names what X will undo, even with another item chosen.
+- Items that cannot be bought show the reason where the number would be.
+Hard:
+- Ten more counts from 1, so Up gives 11 and 21. Ten exactly takes Up and then Left.
+- Your bag holds 60 stands under 57. You have to add the 3 you already own, shown only in the list, to see why.
+- Only the last purchase can be given back. A second one replaces it without a word.
+Open issues:
+- No blind first-use result yet, so this everyday component cannot be marked ship.
+- Only the last purchase can be given back.
+- The buttons cannot be remapped in the demo.
+- Reading distance on a television and the feel of a real controller cannot be judged in a browser.
 
 ---
 
@@ -9120,20 +9448,20 @@ Accessibility: Every act works without holding: a tap on X opens an alertdialog 
 
 Native: Use the engine's hold interaction (Unity Input System Hold, Enhanced Input Hold trigger in Unreal) with a progress event for the fill. Add rumble that grows with it, and a setting that turns every hold into a tap with a question.
 
-Tested: 3.7/5, ship-with-caveats. Holding X felt deliberate: red poured over the save and letting go stopped it. A quick tap asked instead, so I never had to hold.
+Tested: 3.8/5, ship-with-caveats. Red ran across the save while I held X and drained when I let go. Y gave back even a save I had replaced, so I stopped worrying.
 Easy:
-- The colour starts at once and the words “Keep holding to delete” follow, so it is clear that letting go still helps.
-- The save question puts “You lose 12:40” beside “You save 14:05”, so the loss is one glance.
-- Y brought back two deleted slots one after the other, and B says “Leave, slot 2 stays deleted” before it is pressed.
+- The colour starts at once and “Keep holding to delete” follows, so it is clear that letting go still helps.
+- You lose 12:40 stands beside You save 14:05, with Keep the old save already marked.
+- Y goes back step by step. After replacing slot 1 and then deleting it, two presses brought back the first save.
+- A double tap on a used slot 3 or 4 leaves the question open with Keep the old save marked.
 Hard:
-- The answers are stacked, so Right did nothing and A then chose Keep it. It was safe, but I had to start again. Let Left and Right move too.
-- The bar at the bottom says only “Hold to delete”. That a tap opens a question has to be found by accident.
-- A deleted slot says it can come back “until you leave this screen”, but A saves over it without asking and ends that. The message comes only afterwards.
+- The bar says only Hold to delete. That a tap on X asks a question has to be found. “Tap or hold” would tell.
+- With touch, a tap on a used slot opens Replace at once. To delete slot 3 I had to open that question, keep the save and then use X.
+- B pressed twice 0.6 seconds apart in a question closed it and then left, which gave up a deleted save. Faster double presses were safe.
 Open issues:
-- Major with touch: a double tap in the middle of a used slot 4 opened the question and pressed Replace it unread. Replacing has no undo. A double press of A was safe.
 - No blind test result was supplied for this everyday component, so it cannot be a plain ship yet.
-- An old message can contradict the slot: “Slot 2 is back” was still showing while slot 2 already read “Slot 2 deleted”.
-- Small text is 17px, which may be hard to read on a television across the room. Not tested at that distance.
+- A finger that slides far off Hold to delete during the hold does not stop it: the slot was deleted. Only lifting the finger keeps the save.
+- Reading the small text on a television across the room was not tested.
 - How a 1.5 second hold feels on a real controller, and vibration, were not tested.
 
 ---
@@ -9163,6 +9491,37 @@ Avoid it when:
 Accessibility: Voice, touch and the dial all reach everything. Text is 18 px or more and the answer 28 px. What was heard is shown, and the answer with its three results is announced. Targets are 52 px or more. Gap: the demo announces through a screen reader, it does not speak.
 
 Native: Alexa: an APL list with ordinals and a listId, so that people can pick by number, and session attributes for the wishes. Speak the sentence and the first name only, never all three with details. Forget the search after a few minutes of silence.
+
+Not user-tested yet.
+
+---
+
+## Chat on a tablet (message-threads-on-tablet)
+
+Open a photo from the chat, draw on it with the pen or a finger, and send it back while the chat stays beside it.
+
+Chats at the left, the talk at the right. A photo opens large in place of the list, so the question stays readable next to it. The pen marks from the first touch, without choosing a tool, and after that a palm leaves no marks. The drawing hangs above the text field and goes out with your words. The photo in the chat is never changed, and a drawing you close is still there when you come back.
+
+- Path: components/tablet/message-threads-on-tablet
+- Usefulness: 41 of 100
+- Tier: specialist. Level: pattern
+- Form factors: tablet. Category: communication. Domains: productivity, logistics. Styles: native-ios, minimal. Input: stylus, drag, tap, type, keyboard.
+- Origin: sourced
+- Source: Apple Pencil and Scribble (https://developer.apple.com/design/human-interface-guidelines/apple-pencil-and-scribble). The pencil should mark at the moment it touches, controls should accept both pencil and finger, and ink on a photo should not change with dark mode.
+- Source: Take and edit photos or videos in Messages on iPad (https://support.apple.com/en-my/guide/ipad/ipad99acb4d0/ipados). A photo in the message field can be opened, marked up with drawings, labels or shapes, and sent with a comment.
+
+Use it when:
+- The answer is a place in a picture: where to park, which part is broken, what to correct
+- Repairs, building, deliveries, insurance claims, homework and design reviews
+
+Avoid it when:
+- Text only: the ordinary two panes are enough
+- Evidence that has to stay untouched and signed
+- Several people drawing at the same time: use a shared board
+
+Accessibility: Without drawing: “Add a circle” puts one in the middle, arrow keys move it, plus and minus change its size, Delete removes it. Each photo has a description and says how many marks are on it. Ink has a contrasting edge, so it does not depend on colour alone. Gap: free strokes have no keyboard form, and the system keyboard is not drawn.
+
+Native: iPadOS: PKCanvasView over the image with drawingPolicy .default, overrideUserInterfaceStyle light so that ink keeps its colour, and NavigationSplitView for the panes. Android: Jetpack Ink with low-latency front buffer rendering, ListDetailPaneScaffold, and palm rejection by tool type. Send strokes as data with a flattened picture for older clients.
 
 Not user-tested yet.
 
@@ -9704,6 +10063,37 @@ Not user-tested yet.
 
 ---
 
+## Talk to a person at a kiosk (message-threads-on-kiosk)
+
+A help button in the same place on every screen calls somebody who sees your problem. Speak or write, and stay unseen if you like.
+
+Check-in fails, and a person is one button away. First you choose to speak or to write, and you are told that nobody sees or hears you yet. In the call what the person says is also written large. They can put a card on your screen, such as the booking they found, but only you can press Yes. Your camera is off until you turn it on, and nothing stays on the machine afterwards.
+
+- Path: components/kiosk/message-threads-on-kiosk
+- Usefulness: 38 of 100
+- Tier: specialist. Level: pattern
+- Form factors: kiosk. Category: communication. Domains: travel, finance, retail. Styles: minimal, material. Input: tap, type, keyboard, voice.
+- Origin: sourced
+- Source: Make live, remote transactions (https://www.dupaco.com/learn/blog/make-live-remote-transactions). A touch on the machine brings a teller on the screen. Both see and hear each other, the teller checks who you are and works the machine for you.
+- Source: Video Check-In for Hotels and Customer Service (https://www.friendlyway.com/video-check-in-hotels-customer-service/). The guest starts alone and asks for help when needed. A trained person joins by video, helps with the form and gives out the key. Waiting times should be shown when possible.
+
+Use it when:
+- A machine does a job that sometimes needs a person: hotels, banks, clinics, ticket halls, car parks
+- No staff on site, or not at night
+
+Avoid it when:
+- Staff stand next to the machine: call them over
+- Nobody can answer within a few minutes: offer to call back instead
+- Sensitive talks where others stand close, unless there is a handset
+
+Accessibility: Everything that is said is also written, and writing replaces the voice. Buttons are 60 px or larger, and the ones used in the call are at the bottom, in reach from a wheelchair. States are in words: “Microphone is on”. Connecting and every sentence are announced. The question “Are you still there?” comes after two minutes and never during a call. Gap: no sign language and no choice of language.
+
+Native: Any WebRTC or SIP video SDK in kiosk mode. Send the number of the failed booking with the call so that nobody has to repeat it, let staff push only a fixed set of cards, show live captions, use echo cancelling with a directional microphone or a handset, and wipe the session when it ends.
+
+Not user-tested yet.
+
+---
+
 ## Programme dial on an appliance (selects-on-home)
 
 Turn the dial and each programme says how long it takes and when it is done, or say its name.
@@ -9867,20 +10257,19 @@ Accessibility: The stage is a live region, so results and questions are read out
 
 Native: Assistants: answer with the result and keep the last act in the session for undo. Use an explicit confirmation step in the dialog only for the few acts that need it. Keep the deleted list on the server for a day.
 
-Tested: 3.7/5, ship-with-caveats. Undo feels safe because the words I said and what went stay in view, but asking to delete only milk emptied the whole list.
+Tested: 3.8/5, ship-with-caveats. I could talk loosely: milk went, the rest of the list stayed, and half-understood sentences changed nothing. One word brought things back.
 Easy:
-- The heard sentence, the result and the crossed out items are on one screen, so a mishearing is seen at once.
-- No, do not delete them, silence and unknown words all kept the alarms.
-- Undo went back act by act: first the alarm, then the list.
+- “Delete milk from the shopping list” takes off only milk and says that 8 things are left.
+- “Delete the 6:30 and the 7:15 alarm” deletes both, says that 21:00 is still on, and one undo brings both back.
+- Talk during a result (“play jazz”) left the result and its Undo in place.
+- Do not delete them, no, silence and unknown words all kept the alarms.
 Hard:
-- Delete milk from the shopping list clears all nine things. A sentence that names one item must take off that item, or change nothing and say so.
-- Only times in digits are understood: the alarm at seven fifteen gets Which alarm? with three choices.
-- After I did not get that, no reason is given. The examples at the bottom are the only help.
+- After “delete all alarms except 6:30” it asks Which one? with three times. Answering 6:30 deletes exactly the alarm to keep. Ask “Delete which one?”.
+- “Turn off the 7:15 alarm” deletes it. Somebody who wants it off for one day has to notice the word deleted and undo.
+- “Remove coffee” works without naming the list, but “clear milk” is not understood. It changes nothing.
 Open issues:
-- Major: delete milk from the shopping list clears the whole list. Undo brings it back, but far more goes than was asked.
-- Delete all alarms after 7:15 deletes the 7:15 alarm itself. Delete the 6:30 and the 7:15 alarm deletes only the first. The answer shows what went, and undo works.
-- Pressing the microphone shows a ring but no word that it listens. Known from round 1 and still open.
-- No blind first-use result exists yet, and an everyday component needs one before the verdict can be ship.
+- No blind first-use result was supplied, and an everyday component needs one before the verdict can be ship.
+- Pressing the microphone shows a ring but no word that it listens. Known from both rounds and still open.
 - Real speech recognition, spoken answers and reading from across a room were not tested; sentences arrived as text.
 
 ---
@@ -10294,6 +10683,37 @@ Not user-tested yet.
 
 ---
 
+## Cycle progress on a machine panel (status-trackers-on-panel)
+
+When it is ready, the door, and the curve with its plan. Turn the encoder to read any minute before you trust the load.
+
+The largest words say when the load can be used, and the door sign says whether you can get to it. Below, the phases lie over the temperature: solid is measured, dashed is planned. The encoder moves a line along the curve and reads out any minute. If a phase takes longer, the time changes and the old one stays beside it with the reason. Stopping says first what it does to the load: not sterile before the hold is over, sterile but wet after it.
+
+- Path: components/panel/status-trackers-on-panel
+- Usefulness: 36 of 100
+- Tier: specialist. Level: layout
+- Form factors: panel. Category: feedback-status. Domains: health, industrial, science. Styles: industrial, dense-pro. Input: glance, rotate, drag, tap, keyboard.
+- Origin: sourced
+- Source: Operation and maintenance manual, EZ9Plus and EZ11Plus (https://tuttnauer.com/sites/default/files/2023-01/MAN205-0443001EN_Rev_V.pdf). The screen names each stage of a cycle, with chamber temperature and pressure. A cycle that stops before the sterilisation stage is complete is shown as failed in another colour; after it the load counts as sterile. The door stays locked until the message is cleared.
+- Source: Control system, 5075HSG D-Line (https://tuttnauer.com/medical-autoclaves/medical-clinics-or/medium-autoclaves/hsg-d-line/5075hsg-d-line/control-system). The time left is updated during filling, sterilisation and drying, on a display that can be read from a distance.
+
+Use it when:
+- A machine goes through fixed phases that take minutes or hours: sterilisers, ovens, dryers, washers, analysers, fermenters
+- Somebody has to decide whether the result can be used
+
+Avoid it when:
+- Continuous production without an end: show rates and alarms
+- Cycles of a few seconds: count pieces
+- As the record itself: print or store the measured values as well
+
+Accessibility: The curve is a slider that says time, phase and temperature, and whether it was measured or planned. New phases, delays and the end are announced. Locked, stopped and not sterile are written out and have a shape. Buttons are 64 px high for gloves. The question before stopping starts on Keep running and ignores presses for half a second. Gap: no sound at the end of the cycle.
+
+Native: Qt Quick or a web HMI beside the controller: the phases and the lock always come from the controller, never from the screen's own clock. Compute the finish from the remaining plan plus the delay so far. In HMI packages use a trend with a cursor and bands for the phases. Keep the emergency stop as a real button.
+
+Not user-tested yet.
+
+---
+
 ## Pull-Down Action Picker (pull-action-picker)
 
 Pull a page past its top, slide a little left or right, and let go to open a new tab, reload or close the tab.
@@ -10559,20 +10979,20 @@ Accessibility: The question is an alertdialog, focus starts on Keep visit, and t
 
 Native: CarPlay: CPAlertTemplate or CPActionSheetTemplate with a cancel and a destructive CPAlertAction, and SiriKit or App Intents confirmation for the spoken path. Android for Cars: Alert with a duration and an AlertCallback for the timeout. Speak the question.
 
-Tested: 3.5/5, ship-with-caveats. I said the time, read one line and answered; saying nothing was safe. But tapping the 4:15 button twice cancelled it before I had read the question.
+Tested: 3.7/5, ship. Two short sentences did it, and saying nothing left the visit alone. My hurried second tap no longer answered a question I had not read.
 Easy:
-- Two short sentences cancel a visit, and one word brings it back. The message adds that no text was sent.
-- “Don’t cancel it”, “no don’t” and “never mind” all kept the visit, although the first one contains “cancel it”.
-- Naming another visit during the question switches to that visit instead of cancelling the wrong one.
-- A bar runs down in Keep visit and in Undo, so I could see what would happen by itself and when.
+- “Cancel my 2:30”, one question, “cancel it”. The row then shows the visit crossed out, with Undo in the same place.
+- A double tap on Cancel visit in the 4:15 row only opens the question, and Enter after it keeps the visit.
+- Sentences it knew only in part, such as cancel the 4:15 tomorrow or cancel visits after 2, changed nothing.
+- The bar inside Undo shows how long the text can still be stopped.
 Hard:
-- The red Cancel visit opens over the place of the 4:15 button. A double tap there cancels the visit unread. Ignore answers for the first half second, or move the red button.
-- Row buttons and the red answer have the same words, Cancel visit, so only the size and colour tell asking from doing.
-- Turning the knob starts the 10 seconds again. The only sign is the bar jumping back to full.
+- A press within 0.7 seconds of the question opening is ignored without any sign. Two knob presses half a second apart left the question open. Show that it was too early.
+- During a question “cancel my 4:15” switches to that visit, but “cancel the 1:00 instead” is not understood. Allow for the extra word.
+- Row buttons and the red answer both say Cancel visit, so only size and colour tell asking from doing. “Yes, cancel” would be clearer.
 Open issues:
-- Major: a double tap or double click on Cancel visit in the 4:15 row also presses the red Cancel visit in the question, even with about half a second between the taps. Undo is there for 10 seconds. The 1:00 and 2:30 rows are not affected.
 - The demo does not speak the question or the result, so a driver has to look. A real version needs speech.
-- Glare, reach and road noise were not tested.
+- Asking to cancel all visits works only by voice. The other three tasks also work with the knob or keys.
+- Glare, reach, road noise and real speech recognition were not tested; sentences arrived as text.
 
 ---
 
@@ -10622,6 +11042,38 @@ Open issues:
 - Left from To do does nothing and says nothing, while Right from Review explains itself
 - No blind first-use test was made
 - Not testable here: real speech recognition in a room full of people, reading distance, glare, and the feel of a remote
+
+---
+
+## Video call on a TV (message-threads-on-tv)
+
+Whoever talks fills the TV and your phone is the camera. Any press brings five buttons, and Back never ends the call.
+
+A call that can be joined from the sofa with one button. You see your own picture before anybody else does. In the call the person who talks is large and the others are small at the side. The buttons come with the first press of the remote, which does nothing else, and go away after seven seconds. If your microphone is off, a red label says that they cannot hear you, also when the buttons are gone.
+
+- Path: components/tv/message-threads-on-tv
+- Usefulness: 34 of 100
+- Tier: specialist. Level: pattern
+- Form factors: tv. Category: communication. Domains: social, health. Styles: minimal, native-ios. Input: dpad, voice, keyboard, hover, tap.
+- Origin: sourced
+- Source: Start or join a FaceTime call from your Apple TV 4K (https://support.apple.com/guide/tv/start-or-join-a-facetime-call-atvb3cced7cd/tvos). Mute, camera, captions and End are chosen on the screen with the remote, and one button of the remote brings them back.
+- Source: Use your iPhone or iPad as a camera with Apple TV 4K (https://support.apple.com/guide/tv/use-your-iphone-or-ipad-as-a-camera-atvb45658929/tvos). The phone stands beside the TV and gives it a camera and a microphone, after a preview of the picture.
+- Source: Remotes (https://developer.apple.com/design/human-interface-guidelines/remotes). Back returns to the screen above, and an accidental touch during live video should not do anything.
+
+Use it when:
+- Several people in one room talk with somebody far away: families, a doctor’s visit at home, a small meeting room
+- The TV can use a phone or its own camera
+
+Avoid it when:
+- Private talks in a shared room
+- Calls where people have to type, share files or look things up
+- Many people at once: a TV call with 20 pictures helps nobody
+
+Accessibility: Exactly one thing has the ring, and that is what OK presses. All text is 24 px or larger. Captions are one press away, white on black. The state of the microphone is written out, not only coloured. Joining, leaving and every switch are announced. Gap: the buttons go away after seven seconds; with a screen reader they should stay.
+
+Native: tvOS: Continuity Camera with AVContinuityDevicePickerViewController, AVCaptureDevice system-preferred camera, onExitCommand for Back, and defaultFocus on Mute. Android TV: a USB or built-in camera with Telecom, Compose for TV focus groups, and BackHandler. Keep the screen awake and lower other sound during the call.
+
+Not user-tested yet.
 
 ---
 

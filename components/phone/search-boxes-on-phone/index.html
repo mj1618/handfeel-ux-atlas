@@ -20,8 +20,8 @@
   .sbp-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 9px 0 !important; border-bottom: 1px solid var(--border) !important; }
   .sbp-row > span { flex: 1; min-width: 0; } .sbp-row b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 600; overflow-wrap: anywhere; } .sbp-row small { display: block; margin-top: 2px; font-size: 14px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sbp-row em { flex: none; text-align: right; font-style: normal; font-variant-numeric: tabular-nums; font-weight: 600; } .sbp-row em small { font-weight: 600; } .is-due { color: var(--bad) !important; }
-  .sbp-row svg { flex: none; color: var(--text-muted); }
-  .sbp mark { background: color-mix(in oklab, var(--accent) 20%, transparent); color: inherit; border-radius: 3px; }
+  .sbp .sbp-row:focus-visible { outline-offset: 3px; border-radius: 6px; } .sbp-row svg { flex: none; color: var(--text-muted); }
+  .sbp mark { background: color-mix(in oklab, var(--accent) 20%, transparent); color: var(--text); border-radius: 3px; }
   .sbp-bar { flex: none; display: flex; gap: 8px; align-items: center; padding: 8px 12px 10px; background: var(--surface); border-top: 1px solid var(--border); }
   .sbp-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 0 0 14px !important; border-radius: 24px; background: var(--surface-2) !important; color: var(--text-muted) !important; }
   .sbp-field:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
@@ -107,11 +107,11 @@
   function rowHtml(r, w = []) {
     const i = shown.push(r) - 1;
     const why = r.o && w.length ? r.o.lines.find((l) => w.some((x) => split(l.p.name).some((v) => v.startsWith(stem(x))) && !split(r.o.c.name).some((v) => v.startsWith(stem(x))))) : null;
-    return `<button type="button" class="sbp-row" data-i="${i}"><span><b>${mark(r.title, w)}</b><small>${mark(why ? `${r.o.c.name.split(' ')[0]}, ${why.n} × ${why.p.name}` : r.sub, w)}</small></span>${r.end ? `<em>${r.end}${r.tag ? `<small class="${r.bad ? 'is-due' : ''}">${mark(r.tag, w)}</small>` : ''}</em>` : ''}</button>`;
+    return `<button type="button" class="sbp-row" data-i="${i}"><span><b>${mark(why ? `${r.title}, ${r.o.c.name}` : r.title, w)}</b><small class="${r.p && !r.p.stock ? 'is-due' : ''}">${mark(why ? `${why.n} × ${why.p.name}` : r.sub, w)}</small></span>${r.end ? `<em>${r.end}${r.tag ? `<small class="${r.bad ? 'is-due' : ''}">${mark(r.tag, w)}</small>` : ''}</em>` : ''}</button>`;
   }
   function draw(keep) {
     const q = $('q').value.trim(), top = $('res').scrollTop; shown = []; found = look(q);
-    const by = (k) => (k === 'All' ? found.hits : found.hits.filter((r) => r.kind === k)), w = found.words;
+    const by = (k) => (k === 'All' ? found.hits : found.hits.filter((r) => r.kind === k)), w = found.words, last25 = found.hits.filter((r) => r.o?.date.endsWith('2025')).length;
     $('x').hidden = !$('q').value; $('scope').hidden = !q; $('kb').hidden = !kb;
     $('scope').innerHTML = KINDS.map((k) => `<button type="button" aria-pressed="${k === scope}" data-k="${k}">${k}${k === 'All' ? '' : ` ${by(k).length}`}</button>`).join('');
     let h = '';
@@ -121,7 +121,7 @@
       if (!by(scope).length) h += `<p class="sbp-note"><b>Nothing for “${esc(q)}”${scope === 'All' ? '' : ` in ${scope.toLowerCase()}`}.</b><br>${found.hits.length ? `${many(found.hits.length, 'result')} elsewhere.` : 'Try one word, or part of a name.'}</p>${found.hits.length ? '<button type="button" class="sbp-wide" data-k="All">Show all kinds</button>' : ''}`;
       else if (scope !== 'All') h += `<h2>${scope}</h2>${by(scope).map((r) => rowHtml(r, w)).join('')}`;
       else for (const k of KINDS.slice(1)) { const l = by(k); if (l.length) h += `<h2>${k}${l.length > 3 ? `<button type="button" data-k="${k}">All ${l.length}</button>` : ''}</h2>${l.slice(0, 3).map((r) => rowHtml(r, w)).join('')}`; }
-      if (scope === 'All' || scope === 'Orders') h += { '': '<button type="button" class="sbp-wide" id="older">Search orders from 2025 too</button>', wait: '<p class="sbp-note" role="status">Looking in 2025…</p>', fail: '<p class="sbp-note" role="alert"><b>2025 could not be searched: no connection.</b> The results above are complete for 2026.</p><button type="button" class="sbp-wide" id="older">Try 2025 again</button>', done: '<p class="sbp-note">2025 is included.</p>' }[older];
+      if (scope === 'All' || scope === 'Orders') h += { '': '<button type="button" class="sbp-wide" id="older">Search orders from 2025 too</button>', wait: '<p class="sbp-note" role="status">Looking in 2025…</p>', fail: '<p class="sbp-note" role="alert"><b>2025 could not be searched: no connection.</b> The results above are complete for 2026.</p><button type="button" class="sbp-wide" id="older">Try 2025 again</button>', done: `<p class="sbp-note">${last25 ? `${many(last25, 'order')} from 2025 included.` : 'Nothing from 2025 fits.'}</p>` }[older];
     }
     $('res').innerHTML = h; $('res').classList.toggle('is-low', !q || !by(scope).length); $('res').scrollTop = keep ? top : 0;
   }
@@ -133,7 +133,7 @@
   let t; function say() { clearTimeout(t); t = setTimeout(() => { const q = $('q').value.trim(); if (q) hf.announce(`${many(found.hits.length, 'result')} for ${found.fixed || q}`); }, 600); }
   function openOne(r, back) {
     from = back; const q = $('q').value.trim();
-    if (back === 'search' && q) recent = [q, ...recent.filter((x) => x !== q)].slice(0, 5);
+    if (back === 'search' && q) { const k = found.fixed || q; recent = [k, ...recent.filter((x) => x !== k)].slice(0, 5); }
     $('backTo').textContent = back === 'home' ? 'Orders' : `Results for “${q}”`;
     const line = (a, b, bad) => `<div><dt>${esc(a)}</dt><dd class="${bad ? 'is-due' : ''}">${esc(b)}</dd></div>`;
     $('oneBody').innerHTML = `<h1 tabindex="-1">${esc(r.title)}</h1><dl>${r.c ? line('Address', r.c.street) + line('Phone', r.c.phone) + (due(r.c).map((o) => line(`Order ${o.no}, unpaid`, money(o.total), true)).join('') || line('To pay', 'Nothing')) : r.p ? line('Price', money(r.p.price)) + line('In stock', r.p.stock || 'None', !r.p.stock) : line('Customer', r.o.c.name) + line('Date', r.o.date) + r.o.lines.map((l) => line(`${l.n} × ${l.p.name}`, money(l.n * l.p.price))).join('') + line(r.o.paid ? 'Paid' : 'Unpaid', money(r.o.total), !r.o.paid)}</dl>`;
@@ -148,7 +148,7 @@
   $('x').onclick = () => { kb = true; set(''); focus($('q')); };
   $('q').addEventListener('input', () => { if (!$('q').value) scope = 'All'; draw(); say(); });
   const raise = () => { if (!kb) { kb = true; $('kb').hidden = false; } };
-  $('q').addEventListener('pointerdown', raise); $('q').addEventListener('beforeinput', raise);
+  $('q').addEventListener('click', raise); /* not on pointerdown: the field moves up, and the press would end on a key */ $('q').addEventListener('beforeinput', raise);
   $('scope').onclick = (e) => { const b = e.target.closest('button'); if (b) { scope = b.dataset.k; draw(); document.querySelector('#scope [aria-pressed=true]').focus({ preventScroll: true }); } };
   $('res').onclick = (e) => {
     const b = e.target.closest('button'); if (!b || busy()) return;
@@ -157,8 +157,8 @@
     if (b.dataset.k) { scope = b.dataset.k; draw(); return focus(document.querySelector('#scope [aria-pressed=true]')); }
     if (b.id === 'forget') { const was = recent; recent = []; draw(); $('res').insertAdjacentHTML('beforeend', '<button type="button" class="sbp-wide">Cleared. Undo</button>'); const u = $('res').lastChild; u.onclick = (ev) => { ev.stopPropagation(); recent = was; draw(); focus($('q')); }; focus(u); return; }
     if (b.id === 'older') {
-      const again = older === 'fail'; older = 'wait'; draw(true); focus($('q'));
-      setTimeout(() => { older = again ? 'done' : 'fail'; if (again) { ALL.push(...OLD.map(asOrder)); look = finder(ALL, (r) => r.text); } if (!$('search').hidden) { draw(true); if (again) say(); } }, 1100);
+      const again = older === 'fail'; older = 'wait'; draw(true); focus($('q')); const end = () => { $('res').scrollTop = $('res').scrollHeight; }; end(); // the answer comes at the end of the list
+      setTimeout(() => { older = again ? 'done' : 'fail'; if (again) { ALL.push(...OLD.map(asOrder)); look = finder(ALL, (r) => r.text); } if (!$('search').hidden) { draw(true); end(); if (again) say(); } }, 1100);
     }
   };
   // Reading the results puts the keyboard away, as phones do. A press on the field brings it back.

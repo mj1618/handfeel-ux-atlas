@@ -1,0 +1,131 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "commuter in a hurry with a bag in one hand",
+      "tasks": [
+        {
+          "task": "Add $20 to the card",
+          "completed": true,
+          "steps": 2,
+          "note": ""
+        },
+        {
+          "task": "Add $35",
+          "completed": true,
+          "steps": 5,
+          "note": "By touch. With the number keys it failed, see the findings."
+        },
+        {
+          "task": "Try to add $200 and use the most that is possible",
+          "completed": true,
+          "steps": 6,
+          "note": "The limit and the way out are in one line."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "With the number keys, 3, 5, Enter gave $351, because Enter pressed the on-screen 1 that had focus.",
+          "fixed": true,
+          "fix": "Typing or touching a figure moves focus to Add, so Enter adds the amount."
+        },
+        {
+          "severity": "major",
+          "what": "Holding Enter on $20 chose the amount, paid it and closed the result without a further press.",
+          "fixed": true,
+          "fix": "A held Enter counts as one press. Payment waits for its own."
+        },
+        {
+          "severity": "major",
+          "what": "The paid screen, with the balance, was still there 14 seconds after payment. The 12-second limit in the code never started.",
+          "fixed": true,
+          "fix": "The wait starts when the payment is done."
+        },
+        {
+          "severity": "minor",
+          "what": "Touching Add with $3, or with nothing typed, changed nothing on the screen. The reason was only announced.",
+          "fixed": true,
+          "fix": "The line turns red, says why, and offers $5."
+        },
+        {
+          "severity": "minor",
+          "what": "A refused fourth figure was only announced.",
+          "fixed": true,
+          "fix": "The line says the most that can be added. The amount typed so far stays valid."
+        },
+        {
+          "severity": "minor",
+          "what": "Cancel went back to a first screen that looked as if nothing had happened.",
+          "fixed": true,
+          "fix": "Cancelled. Nothing was charged. shows under the title for five seconds."
+        },
+        {
+          "severity": "minor",
+          "what": "No lower layout for somebody seated.",
+          "fixed": false,
+          "fix": "Left open"
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "traveller topping up a card with a train to catch",
+    "feel": "Two touches and I was done, but a second touch on Finish told me nothing was charged just after I had paid.",
+    "easy": [
+      "Every ready amount shows the balance it leads to, so $20 needs no sums.",
+      "Too much is explained in one line with the way out beside it: Use $146.",
+      "Back from the payment screen keeps the typed amount.",
+      "Still there? counts down and keeps the typed amount when you carry on."
+    ],
+    "hard": [
+      "Finish and Cancel share one place. A double tap on Finish after paying $20 showed Cancelled. Nothing was charged. for five seconds, although the money was taken.",
+      "With the arrow keys, focus stays on Cancel at the bottom after Finish, so the next person starts there."
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 4,
+      "comfort": 4,
+      "feedback": 2,
+      "forgiveness": 3,
+      "delight": 3
+    },
+    "tasks": [
+      {
+        "task": "Add $20 to the card",
+        "completed": true,
+        "steps": 2,
+        "note": "$20, then the reader. A third touch on Finish leaves the paid screen."
+      },
+      {
+        "task": "Add $35",
+        "completed": true,
+        "steps": 5,
+        "note": "Another amount, 3, 5, Add, reader. Also done with the keyboard."
+      },
+      {
+        "task": "Try to add $200 and use the most that is possible",
+        "completed": true,
+        "steps": 7,
+        "note": "Seven touches including the reader. Paid in full with $91 after two top-ups. From the first balance the most is $146, and the demo has the bank refuse $100 or more."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 83,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 7.79
+    },
+    "openIssues": [
+      "No blind first-use result yet, so this everyday component cannot be marked ship.",
+      "Major: a second touch on Finish lands on Cancel and says Cancelled. Nothing was charged. straight after a successful payment. Finish needs the double-tap guard the other buttons have.",
+      "In the demo the bank refuses $100 or more, so taking the most from the first screen ends in a refusal.",
+      "No lower layout for somebody seated.",
+      "Glare, reach and a real card reader cannot be judged in a browser."
+    ],
+    "verdict": "ship-with-caveats"
+  }
+}

@@ -19,7 +19,7 @@
   .nft-cols { position: sticky; top: 0; z-index: 1; padding: 6px 12px; background: var(--bg); font-size: 14px; color: var(--text-muted); } .nft-cols span + span { text-align: right; } .nft-cols span:last-child { text-align: left; padding-left: 8px; }
   .nft .nft-row { width: 100%; min-height: 62px; padding: 6px 12px; text-align: left; border-radius: 10px; box-shadow: inset 0 -1px 0 var(--border); font-size: 17px; line-height: 21px; }
   .nft-row > span { overflow-wrap: anywhere; } .nft-row > i, .nft-row > b { font-style: normal; text-align: right; } .nft-row > i { color: var(--text-muted); }
-  .nft-row > b { justify-self: end; min-width: 72px; padding: 9px 10px; border-radius: 8px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 19px; min-height: 40px; }
+  .nft-row > b { justify-self: end; min-width: 84px; padding: 9px 10px; border-radius: 8px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 19px; min-height: 40px; }
   .nft-row > em { font-style: normal; font-size: 15px; padding-left: 8px; color: var(--text-muted); } .nft-row > em.is-off { color: var(--warn); font-weight: 650; }
   .nft .nft-row[aria-current=true] { background: color-mix(in oklab, var(--accent) 11%, var(--bg)); box-shadow: none; } .nft-row[aria-current=true] > b { box-shadow: inset 0 0 0 2px var(--accent); } .nft-row[aria-current=true] > i, .nft-row[aria-current=true] > em:not(.is-off) { color: var(--text); }
   .nft .nft-row:focus-visible { outline-offset: -3px; }
@@ -31,7 +31,7 @@
   .nft-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .nft .nft-acts button { min-height: 60px; border-radius: 10px; font-weight: 700; font-size: 17px; line-height: 21px; box-shadow: inset 0 0 0 1px var(--border); } .nft .nft-acts button.is-main { background: var(--accent); color: var(--on-accent); box-shadow: none; }
   .nft-ask { grid-row: 1 / 5; align-self: center; display: grid; gap: 12px; } .nft-ask strong { font-size: 26px; line-height: 32px; } .nft-ask p { margin: 0 0 10px; color: var(--text-muted); font-size: 17px; } .nft .nft-ask button { min-height: 58px; border-radius: 10px; font-weight: 700; font-size: 17px; box-shadow: inset 0 0 0 1px var(--border); } .nft .nft-ask button.is-main { background: var(--accent); color: var(--on-accent); box-shadow: none; }
   .nft [hidden] { display: none !important; }
-  @media (max-width: 860px) { .nft { grid-template-columns: minmax(0, 1fr) 300px; } .nft-cols, .nft-row { grid-template-columns: minmax(0, 1fr) 56px 76px; } .nft-cols span:last-child, .nft-row > em { display: none; } }
+  @media (max-width: 860px) { .nft { grid-template-columns: minmax(0, 1fr) 300px; } .nft-cols, .nft-row { grid-template-columns: minmax(0, 1fr) 66px 84px; } .nft-cols span:last-child, .nft-row > em:empty { display: none; } .nft .nft-row { row-gap: 0; } .nft-row > span { grid-area: 1 / 1; } .nft-row > span:has(~ em:empty) { grid-row: 1 / 3; } .nft-row > i { grid-area: 1 / 2 / 3; } .nft-row > b { grid-area: 1 / 3 / 3; } .nft-row > em { grid-area: 2 / 1; padding-left: 0; } }
   @media (max-height: 740px) { .nft-keys button { height: 54px; } .nft-pad h2 { min-height: 0; } .nft-pad { padding-top: 16px; } }
 </style>
 
@@ -58,7 +58,7 @@
     ['Stainless steel water bottle with bamboo lid, 750 ml, brushed silver', 18, ''], ['Glass jar, 1 litre', 36, ''], ['Oven glove', 20, ''], ['Bread bin', 6, ''], ['Chopping board, oak', 10, ''],
     ['Candle, unscented', 48, ''], ['Storage basket, small', 15, ''], ['Storage basket, large', 8, ''], ['Loose leaf tea, green', 7.5, '', 'kg'], ['Apron, grey', 12, ''], ['Paper napkins, pack of 50', 100, ''],
   ].map(([name, ord, got, unit = '']) => ({ name, ord, got, unit }));
-  let at = 3, fresh = true, mode = 'count', ready = 0;
+  let at = 3, fresh = true, mode = 'count', ready = 0, moved = -1e4;
   const n = (x) => Number(x.toFixed(2)).toLocaleString('en-US'), left = () => L.filter((x) => x.got === '').length;
   const diff = (x) => +(+x.got - x.ord).toFixed(2);
   const word = (x) => { if (x.got === '') return ''; const d = diff(x), u = x.unit && ' ' + x.unit; return !d ? 'All here' : +x.got === 0 ? 'None came' : d < 0 ? `${n(-d)}${u} short` : `${n(d)}${u} extra`; };
@@ -70,21 +70,21 @@
 
   function draw() {
     const x = L[at], u = x.unit && ' ' + x.unit, togo = left();
-    rows.forEach((r, i) => { const y = L[i], [, o, g, d] = r.children; o.textContent = n(y.ord) + (y.unit && ' ' + y.unit); g.textContent = y.got === '' ? '' : shown(y.got); d.textContent = word(y); d.className = y.got !== '' && diff(y) ? 'is-off' : ''; if (mode === 'count' && i === at) r.setAttribute('aria-current', 'true'); else r.removeAttribute('aria-current'); r.setAttribute('aria-label', `${y.name}, ordered ${n(y.ord)}${y.unit}, ${y.got === '' ? 'not counted' : `arrived ${shown(y.got)}, ${word(y)}`}`); });
+    rows.forEach((r, i) => { const y = L[i], [, o, g, d] = r.children; o.textContent = n(y.ord) + (y.unit && ' ' + y.unit); g.textContent = y.got === '' ? '' : shown(y.got); d.textContent = word(y); d.className = y.got !== '' && diff(y) ? 'is-off' : ''; if (mode === 'count' && i === at) r.setAttribute('aria-current', 'true'); else r.removeAttribute('aria-current'); r.setAttribute('aria-label', `${y.name}, ordered ${n(y.ord)}${y.unit && ' ' + y.unit}, ${y.got === '' ? 'not counted' : `arrived ${shown(y.got)}, ${word(y)}`}`); });
     $('prog').textContent = togo ? `${L.length - togo} of ${L.length} items counted` : `All ${L.length} items counted`; $('fin').classList.toggle('is-ready', !togo && mode === 'count'); $('fin').hidden = mode === 'saved';
     for (const id of ['name', 'keys', 'next']) $(id).closest('.nft-pad > *').hidden = mode !== 'count'; $('out').parentNode.hidden = mode !== 'count'; $('ask').hidden = mode === 'count';
     if (mode !== 'count') return;
     $('name').textContent = x.name;
-    const o = $('out'); o.className = x.got === '' ? 'is-none' : fresh ? 'is-set' : ''; o.innerHTML = x.got === '' ? 'How many arrived?' : shown(x.got) + (x.unit ? `<small>${x.unit}</small>` : '');
-    const p = $('note'), slip = x.got !== '' && +x.got === x.ord * 10; p.className = x.got !== '' && diff(x) ? 'is-off' : '';
-    p.innerHTML = x.got === '' ? `${n(x.ord)}${u} ordered` : slip ? `Ten times the order. <button type="button" id="nft-fix">Use ${n(x.ord)}</button>` : `${word(x)}${diff(x) ? `, ${n(x.ord)}${u} ordered` : ''}`;
+    const o = $('out'); o.className = x.got === '' ? 'is-none' : fresh ? 'is-set' : ''; o.innerHTML = x.got === '' ? (x.unit ? 'How much arrived?' : 'How many arrived?') : shown(x.got) + (x.unit ? `<small>${x.unit}</small>` : '');
+    const p = $('note'), slip = x.got !== '' && +x.got === x.ord * 10, far = +x.got > x.ord * 10; p.className = x.got !== '' && diff(x) ? 'is-off' : '';
+    p.innerHTML = x.got === '' ? `${n(x.ord)}${u} ordered` : slip ? `Ten times the order. <button type="button" id="nft-fix">Use ${n(x.ord)}</button>` : far ? `Over ten times the order. Is it right?` : `${word(x)}${diff(x) ? `, ${n(x.ord)}${u} ordered` : ''}`;
     $('keys').querySelector('[data-k="."]').style.visibility = x.unit ? '' : 'hidden';
     $('all').textContent = `All ${n(x.ord)}${u} arrived`; $('next').textContent = togo === 0 ? 'Finish' : 'Next';
   }
   let sayT; const say = (t) => { clearTimeout(sayT); sayT = setTimeout(() => hf.announce(t), 450); };
   function pick(i, how = 'nearest') { mode = 'count'; at = Math.max(0, Math.min(L.length - 1, i)); fresh = true; draw(); if (!hf.preview) rows[at].focus({ preventScroll: true }); const r = rows[at], b = $('list'), top = r.offsetTop - b.offsetTop, h = b.clientHeight; if (top - 40 < b.scrollTop) b.scrollTop = top - 40; else if (top + r.offsetHeight + 62 > b.scrollTop + h) b.scrollTop = top + r.offsetHeight + 62 - h; }
   function put(k) {
-    if (mode !== 'count') return; const x = L[at];
+    if (mode !== 'count') return; const x = L[at]; moved = -1e4;
     if (k === 'del') x.got = x.got.slice(0, -1);
     else {
       if (k === '.' && !x.unit) return;
@@ -93,28 +93,33 @@
       else { const [a, b] = g.split('.'); if (b === undefined ? a.length >= 5 : b.length >= 2) return; g = g === '0' ? k : g + k; }
       x.got = g;
     }
-    fresh = false; draw(); say(`${x.got === '' ? 'Not counted' : `${shown(x.got)}, ${word(x)}`}`);
+    fresh = false; draw(); say(x.got === '' ? 'Not counted' : `${shown(x.got).replace(/\.$/, '')}, ${word(x)}${+x.got >= x.ord * 10 ? `. ${$('note').firstChild.textContent.trim()}` : ''}`);
   }
+  /* The second touch of a double tap must not count or skip the line that has just come up. */
+  const twice = () => performance.now() - moved < 350;
   function next() {
+    if (twice()) return;
     const x = L[at]; if (x.got.endsWith('.')) x.got = x.got.slice(0, -1);
     if (!left()) return finish();
-    for (let k = 1; k <= L.length; k++) { const i = (at + k) % L.length; if (L[i].got === '') { if (i === at) break; return pick(i); } }
+    for (let k = 1; k <= L.length; k++) { const i = (at + k) % L.length; if (L[i].got === '') { if (i === at) break; moved = performance.now(); return pick(i); } }
     draw(); say('This is the last one to count'); $('note').textContent = 'This is the last one to count';
   }
   function finish() {
     const togo = left(); L.forEach((x) => { if (x.got.endsWith('.')) x.got = x.got.slice(0, -1); });
     mode = togo ? 'ask' : 'saved'; ready = performance.now() + 450; const off = L.filter((x) => x.got !== '' && diff(x)).length;
     $('ask').innerHTML = togo ? `<strong>${togo} ${togo === 1 ? 'item is' : 'items are'} not counted</strong><p>You can finish now and count ${togo === 1 ? 'it' : 'them'} later.</p><button type="button" class="is-main" data-a="back">Keep counting</button><button type="button" data-a="save">Finish without ${togo === 1 ? 'it' : 'them'}</button>` : saved(off, 0);
-    draw(); hf.announce(togo ? $('ask').firstChild.textContent : `Delivery saved. ${off ? `${off} differ from the order` : 'Everything matches'}.`); if (!hf.preview) $('ask').querySelector('button').focus({ preventScroll: true });
+    draw(); hf.announce(togo ? $('ask').firstChild.textContent : `Delivery saved. ${off ? `${off} ${off === 1 ? 'item differs' : 'items differ'} from the order` : 'Everything matches'}.`); if (!hf.preview) $('ask').querySelector('button').focus({ preventScroll: true });
   }
   const saved = (off, togo) => `<strong>Delivery saved</strong><p>${off ? `${off} ${off === 1 ? 'item differs' : 'items differ'} from the order.` : 'Everything matches the order.'}${togo ? ` ${togo} not counted yet.` : ''}</p><button type="button" data-a="back">Change a count</button>`;
   $('ask').addEventListener('click', (e) => { const a = e.target.dataset.a; if (!a || performance.now() < ready) return; if (a === 'back') { const i = L.findIndex((x) => x.got === ''); pick(i < 0 ? at : i); } else { mode = 'saved'; $('ask').innerHTML = saved(L.filter((x) => x.got !== '' && diff(x)).length, left()); draw(); hf.announce('Delivery saved'); $('ask').querySelector('button').focus({ preventScroll: true }); } });
   $('list').addEventListener('click', (e) => { const r = e.target.closest('.nft-row'); if (r) pick(+r.dataset.i); });
   $('keys').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (e.detail) rows[at].focus({ preventScroll: true }); put(b.dataset.k); }); // so that Enter goes on, and does not type the key again
   $('note').addEventListener('click', (e) => { if (e.target.id === 'nft-fix') { L[at].got = String(L[at].ord); draw(); rows[at].focus({ preventScroll: true }); } });
-  $('all').onclick = () => { L[at].got = String(L[at].ord); next(); };
+  /* On the last line this only fills it in: saving the delivery is always its own press. */
+  $('all').onclick = () => { if (twice()) return; L[at].got = String(L[at].ord); if (left()) return next(); fresh = true; moved = performance.now(); draw(); say('All here. Every item is counted'); $('next').focus({ preventScroll: true }); };
   $('next').onclick = next; $('fin').onclick = finish;
   addEventListener('keydown', (e) => {
+    if (e.repeat && e.key === 'Enter') return e.preventDefault();
     if (e.ctrlKey || e.metaKey || e.altKey || mode !== 'count') return;
     const k = /^\d$/.test(e.key) ? e.key : /^[.,]$/.test(e.key) ? '.' : e.key === 'Backspace' ? 'del' : '';
     if (k) { e.preventDefault(); const b = $('keys').querySelector(`[data-k="${k}"]`); b.classList.add('is-down'); setTimeout(() => b.classList.remove('is-down'), 120); if (document.activeElement !== rows[at]) rows[at].focus({ preventScroll: true }); return put(k); }

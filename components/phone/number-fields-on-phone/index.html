@@ -112,8 +112,8 @@
   $('pad').addEventListener('pointerdown', (e) => { keys = false; held = false; if (e.target.closest('[data-k=del]')) hold = setTimeout(() => { held = true; put('clear'); }, 550); });
   for (const t of ['pointerup', 'pointercancel', 'pointerleave']) $('pad').addEventListener(t, () => clearTimeout(hold));
   $('pad').addEventListener('contextmenu', (e) => e.preventDefault());
-  $('pad').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && !(held && b.dataset.k === 'del')) put(b.dataset.k); held = false; });
-  $('quick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = [...$('quick').children].indexOf(b), f = document.activeElement === b; use(+b.dataset.v); if (f) $('quick').children[i].focus(); });
+  $('pad').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && !(held && b.dataset.k === 'del')) put(b.dataset.k); held = false; if (b && e.detail) $('amt').focus({ preventScroll: true }); }); // so that Enter records, and does not type the key again
+  $('quick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = [...$('quick').children].indexOf(b), f = document.activeElement === b; use(+b.dataset.v); if (e.detail) $('amt').focus({ preventScroll: true }); else if (f) $('quick').children[i].focus(); });
   $('sum').addEventListener('click', (e) => { if (e.target.id === 'nfp-fix') { use(due); $('amt').focus({ preventScroll: true }); } });
   $('go').onclick = record;
   $('end').addEventListener('click', (e) => {
@@ -123,9 +123,10 @@
     if (!done) $('amt').focus({ preventScroll: true });
   });
   addEventListener('keydown', (e) => {
+    if (e.repeat && e.key === 'Enter') return e.preventDefault(); // a held Enter must not go on to press Undo
     if (e.ctrlKey || e.metaKey || e.altKey || done) return;
     const k = /^\d$/.test(e.key) ? e.key : /^[.,]$/.test(e.key) ? '.' : e.key === 'Backspace' ? 'del' : e.key === 'Escape' ? 'clear' : '';
-    if (k) { e.preventDefault(); keys = true; const b = $('pad').querySelector(`[data-k="${k}"]`); if (b) { b.classList.add('is-down'); setTimeout(() => b.classList.remove('is-down'), 120); } return put(k); }
+    if (k) { e.preventDefault(); keys = true; if (document.activeElement !== $('amt')) $('amt').focus({ preventScroll: true }); const b = $('pad').querySelector(`[data-k="${k}"]`); if (b) { b.classList.add('is-down'); setTimeout(() => b.classList.remove('is-down'), 120); } return put(k); }
     if (e.key === 'Tab') keys = false;
     if (e.key === 'Enter' && (keys || !document.activeElement.closest('button'))) { e.preventDefault(); record(); }
   });

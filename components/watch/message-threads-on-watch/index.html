@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .ctw { position: relative; width: 100%; height: 100%; min-height: 248px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 16px; line-height: 20px; user-select: none; -webkit-user-select: none; }
+  .ctw [hidden] { display: none !important; }
+  .ctw button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: pan-y; }
+  .ctw svg { display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .ctw :focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .ctw-top { position: absolute; z-index: 2; inset: 0 0 auto; height: 40px; padding: 0 16px 0 6px; display: flex; align-items: center; justify-content: space-between; background: var(--bg); font-size: 14px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .ctw .ctw-back { min-width: 44px; max-width: 146px; height: 40px; padding: 0 8px 0 4px; display: flex; align-items: center; gap: 2px; color: var(--accent); font-weight: 650; font-size: 15px; } .ctw-back span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ctw-top b { padding-left: 12px; color: var(--text); font-size: 16px; }
+  .ctw-flow { position: absolute; inset: 40px 0 0; overflow: hidden auto; padding: 2px 10px 18px; scrollbar-width: none; overflow-anchor: none; } .ctw-flow::-webkit-scrollbar { display: none; }
+  .ctw-new { margin: 6px 4px; display: flex; align-items: center; gap: 8px; color: var(--accent); font-size: 13px; font-weight: 650; line-height: 18px; } .ctw-new::before, .ctw-new::after { content: ""; flex: 1; height: 1.5px; background: currentColor; }
+  .ctw-day { text-align: center; font-size: 12px; line-height: 18px; color: var(--text-muted); margin: 4px 0; }
+  .ctw-who { margin: 4px 0 1px 12px; font-size: 12px; line-height: 15px; font-weight: 600; color: var(--text-muted); }
+  .ctw-m { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 4px; } .ctw-m.me { align-items: flex-end; }
+  .ctw .ctw-b { max-width: 172px; min-height: 38px; padding: 9px 12px; border-radius: 18px 18px 18px 6px; background: var(--surface-2); text-align: left; overflow-wrap: anywhere; } .me .ctw-b { background: var(--accent); color: var(--on-accent); border-radius: 18px 18px 6px 18px; }
+  .ctw .ctw-b.pic { padding: 3px; } .pic svg { width: 150px; height: 100px; border-radius: 15px; }
+  .ctw .ctw-b.doc { max-width: 188px; padding: 9px 10px; font-size: 13px; line-height: 17px; } .ctw-file { display: flex; gap: 6px; align-items: center; } .ctw-file > span { white-space: nowrap; } .ctw-file small { display: block; font-size: 12px; line-height: 15px; }
+  .ctw-re { margin: -7px 8px 1px; z-index: 1; padding: 3px 6px; border-radius: 12px; background: var(--surface); box-shadow: 0 0 0 1px var(--border); }
+  .ctw-st { margin: 2px 4px 2px; font-size: 12px; line-height: 16px; color: var(--text-muted); }
+  .ctw .ctw-pill { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 16px; border-radius: 22px; font-weight: 650; background: var(--surface-2); } .ctw .ctw-pill.bad { color: var(--bad); } .ctw-pill > * { position: relative; }
+  .ctw-pill.t::before { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--accent) 22%, transparent); transform-origin: left; animation: ctw-drain 4s linear both; } @keyframes ctw-drain { to { transform: scaleX(0); } }
+  .ctw-dots { display: flex; gap: 4px; padding: 14px 13px; border-radius: 18px; background: var(--surface-2); } .ctw-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); animation: ctw-dot 1.1s infinite; } .ctw-dots i:nth-child(2) { animation-delay: .15s; } .ctw-dots i:nth-child(3) { animation-delay: .3s; } @keyframes ctw-dot { 30% { transform: translateY(-4px); } 60%, 100% { transform: none; } }
+  /* the answers belong to the last message, so they come right after it */
+  .ctw-ans { display: grid; gap: 5px; margin-top: 12px; } .ctw-ans h2 { margin: 0 4px 1px; font-size: 13px; line-height: 17px; color: var(--text-muted); font-weight: 600; } .ctw .ctw-ans button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 7px 14px; border-radius: 22px; text-align: left; box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); font-weight: 600; line-height: 19px; } .ctw .ctw-ans .say { background: var(--accent); color: var(--on-accent); justify-content: center; }
+  .ctw .ctw-down { position: absolute; z-index: 2; left: 50%; translate: -50% 0; bottom: 8px; height: 38px; padding: 0 14px; display: flex; align-items: center; gap: 6px; border-radius: 19px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 650; white-space: nowrap; box-shadow: 0 0 0 3px var(--bg); }
+  .ctw-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; } .ctw .ctw-list button { width: 100%; min-height: 58px; padding: 8px 12px 8px 14px; border-radius: 18px; background: var(--surface-2); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; align-items: center; text-align: left; } .ctw-list b, .ctw-list small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ctw-list small { font-size: 14px; line-height: 18px; color: var(--text-muted); } .ctw-list i { font-style: normal; min-width: 24px; line-height: 24px; padding: 0 7px; border-radius: 12px; text-align: center; font-size: 14px; font-weight: 700; background: var(--accent); color: var(--on-accent); }
+  .ctw-page { position: absolute; inset: 40px 0 0; padding: 0 12px 12px; display: flex; flex-direction: column; gap: 6px; } .ctw-page > .ctw-pill { flex: none; } .ctw .ctw-go { background: var(--accent); color: var(--on-accent); }
+  .ctw-mid { flex: 1; min-height: 0; display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; } .ctw-mid p { margin: 0; } .ctw-mid h2 { margin: 0; font-size: 18px; line-height: 22px; }
+  .ctw-said { flex: 1; min-height: 0; overflow: auto; scrollbar-width: none; display: flex; } .ctw-said p { margin: auto; text-align: center; font-size: 17px; line-height: 22px; overflow-wrap: anywhere; }
+  .ctw .ctw-mic { width: 82px; height: 82px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); animation: ctw-beat 1.5s ease-in-out infinite; } @keyframes ctw-beat { 50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 24%, transparent); } }
+  .ctw-short { flex: none; margin: 0 4px; font-size: 14px; line-height: 18px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--text-muted); }
+  .ctw-six { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .ctw .ctw-six button { border-radius: 20px; background: var(--surface-2); display: grid; place-items: center; place-content: center; font-size: 12px; line-height: 15px; font-weight: 600; } .ctw .ctw-six [aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
+  .ctw-spin { width: 34px; height: 34px; border-radius: 50%; border: 4px solid var(--surface-2); border-top-color: var(--accent); animation: ctw-spin .9s linear infinite; } @keyframes ctw-spin { to { rotate: 1turn; } }
+  @media (prefers-reduced-motion: reduce) { .ctw *, .ctw *::before { animation: none !important; } .ctw-pill.t::before { opacity: 0; } }
+</style>
+<main class="ctw" id="ctw"></main>
+<script>
+(() => {
+  const app = document.getElementById('ctw'), $ = (s) => app.querySelector(s), esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const I = (d, w = 20) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const MIC = '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>', BACK = '<path d="m14.500 6-6 6 6 6"/>', DOWN = '<path d="M12 5v14M6 13l6 6 6-6"/>', FILE = '<path d="M6 3h8l5 5v13H6zM14 3v5h5"/>', REPLY = '<path d="M10 6 4 12l6 6M4.500 12H14a6 6 0 0 1 6 6v1"/>';
+  const R = { up: ['Thumbs up', '<path d="M8 11v9H4.500v-9zM8 11l3.500-7a2.300 2.300 0 0 1 2.300 2.800L13 10h5a2 2 0 0 1 2 2.400l-1.200 6A2 2 0 0 1 16.800 20H8"/>'], heart: ['Heart', '<path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20z"/>'], done: ['Done', '<path d="m4.500 12.500 5 5 10-11"/>'], laugh: ['Laugh', '<circle cx="12" cy="12" r="8.500"/><path d="M8 13.500h8a4 4 0 0 1-8 0zM8.500 9.500h.1M15.500 9.500h.1"/>'], ask: ['Question', '<path d="M8.500 9a3.500 3.500 0 1 1 5 3.200c-1 .5-1.500 1.100-1.500 2.300M12 18.500v.1"/>'] };
+  const PIC = '<svg viewBox="0 0 236 158" preserveAspectRatio="xMidYMid slice" style="stroke:none"><rect width="236" height="158" fill="#b9a78f"/><path d="M0 112h236v46H0z" fill="#8f7d68"/><path d="M34 14h74v16H34zM132 8h78v18h-78z" fill="#2f5d73"/><g stroke="#30363a" stroke-width="8"><path d="M42 30 30 130M100 30l10 100M140 26l-6 108M202 26l10 108"/></g><g stroke="#f4efe6" stroke-width="3"><path d="m31 90 7 14M30 98l5 11M206 84l6 13M204 96l8 12M137 92l-3 16"/></g></svg>';
+  let uid = 0; const M = (who, h, t, more) => ({ id: ++uid, who, h, t, ...more });
+  const chats = [
+    { id: 'malik', name: 'Malik', un: 3, say: ['Yes, the small one.', 'No, wait. I will call you.', 'OK'], msgs: [M('malik', '4:06 pm', '', { d: 'Thursday', pic: 1 }), M('malik', '4:06 pm', '8 of them have scratched legs. I put those aside.'), M('me', '4:10 pm', 'Can we replace the 8 before the 6th?'), M('malik', '9:12 am', 'Yes. New ones arrive on Tuesday 5 January.', { d: 'Today' }), M('me', '9:20 am', 'Perfect, thank you.', { re: 'up' }), M('malik', '2:32 pm', 'The school called here. The hall floor is not dry until Friday, so delivery moves to Monday 11 January, 7:30 am.', { nw: 3 }), M('malik', '2:32 pm', '', { file: 'gate-measurements.pdf' }), M('malik', '2:32 pm', 'Their gate is 2.6 m high. Shall I plan the small truck?')] },
+    { id: 'group', name: 'Order 4182, Bellbird Primary School', un: 0, say: ['Thank you both.', 'OK'], msgs: [M('tom', '9:15 am', 'I can take them in the small truck, in two trips.', { d: 'Today' }), M('me', '9:20 am', 'Perfect. Who comes along to unload?'), M('dele', '9:26 am', 'Rosa and I.')] },
+    { id: 'yuki', name: 'Yuki', un: 0, say: ['Thank you.', 'OK'], broken: true, msgs: [M('yuki', '4:48 pm', 'The invoice for 4182 is ready. I send it after the delivery.', { d: 'Wednesday' })] },
+    { id: 'rosa', name: 'Rosa', un: 0, say: ['Hello Rosa!', 'Can you call me?'], msgs: [] },
+  ];
+  const NAME = { me: 'You', malik: 'Malik', tom: 'Tom', dele: 'Dele Ogunbanjo-Whitfield', yuki: 'Yuki', rosa: 'Rosa' };
+  let c = null, view = 'list', heard = '', calm = 0, sent = 0, fresh = 0, pick = null, wait;
+  const what = (m) => m.t || (m.pic ? 'Photo' : m.file), flow = () => $('.ctw-flow'), left = () => { const f = flow(); return f ? f.scrollHeight - f.scrollTop - f.clientHeight : 0; }, near = () => { const l = [...app.querySelectorAll('.ctw-m')].at(-1), f = flow(); return !l || l.offsetTop + l.offsetHeight - f.scrollTop < f.clientHeight + 30; };
+  const top = (t, back = true) => `<div class="ctw-top">${back ? `<button class="ctw-back" data-do="back" aria-label="Back, ${esc(t)}">${I(BACK, 22)}<span>${esc(t)}</span></button>` : `<b>${t}</b>`}<span>2:44</span></div>`;
+  function put(v, html) { view = v; clearTimeout(wait); app.innerHTML = html; calm = performance.now() + 450; } // whatever appears under a finger waits before it can be pressed
+
+  function list() { c = null; put('list', top('Chats', false) + `<div class="ctw-flow"><ul class="ctw-list">${chats.map((k) => `<li><button data-chat="${k.id}"><span style="min-width:0"><b>${esc(k.name)}</b><small>${k.msgs.length ? (k.msgs.at(-1).who === 'me' ? 'You: ' : '') + esc(what(k.msgs.at(-1))) : 'No messages yet'}</small></span>${k.un ? `<i aria-label="${k.un} new">${k.un}</i>` : ''}</button></li>`).join('')}</ul></div>`); }
+  function open(id) {
+    c = chats.find((k) => k.id === id); fresh = 0;
+    if ('broken' in c) { const k = c; put('load', top(c.name) + '<div class="ctw-page"><div class="ctw-mid" role="status"><span class="ctw-spin"></span><p>Asking your phone</p></div></div>'); wait = setTimeout(() => { if (k.broken) { k.broken = false; put('bad', top(k.name) + '<div class="ctw-page"><div class="ctw-mid" role="alert"><h2>Phone out of reach</h2><p>Messages come when it is near.</p></div><button class="ctw-pill ctw-go" data-do="reload">Try again</button></div>'); } else { delete k.broken; open(id); } }, 1000); return; }
+    chat(); const f = flow(), n = $('.ctw-new'); if (n) f.scrollTop = n.offsetTop - 6; else seek(); c.un = 0; more();
+  }
+  /* the end of the talk: the last message in view, its answers just under it */
+  function seek(soft) { const f = flow(), l = [...app.querySelectorAll('.ctw-m')].at(-1); if (l) f.scrollTo({ top: Math.max(0, Math.min(l.offsetTop - 34, l.offsetTop + l.offsetHeight + 62 - f.clientHeight + Math.max(0, l.offsetHeight - 60))), behavior: soft && !hf.reducedMotion ? 'smooth' : 'instant' }); }
+  function chat(stay) {
+    const y = flow()?.scrollTop, all = c.msgs, group = c.id === 'group', mine = all.filter((m) => m.who === 'me').at(-1), held = document.activeElement?.dataset?.b;
+    const html = top(c.name) + `<div class="ctw-flow"><div role="list" aria-label="Messages">${all.map((m, i) => { const me = m.who === 'me';
+      return (m.d ? `<div class="ctw-day">${m.d}</div>` : '') + (m.nw ? `<div class="ctw-new">${m.nw} new</div>` : '') + `<div class="ctw-m ${me ? 'me' : ''}" role="listitem">${group && !me ? `<div class="ctw-who">${NAME[m.who]}</div>` : ''}<button class="ctw-b ${m.pic ? 'pic' : m.file ? 'doc' : ''}" data-b="${m.id}" aria-label="${esc(`${NAME[m.who]}, ${m.h}: ${what(m)}`)}">${m.pic ? PIC : m.file ? `<span class="ctw-file">${I(FILE)}<span>${m.file}<small>Open on your phone</small></span></span>` : esc(m.t)}</button>${m.re ? `<span class="ctw-re" role="img" aria-label="${R[m.re][0]}">${I(R[m.re][1], 15)}</span>` : ''}${m.st === 'undo' ? `<button class="ctw-pill t" style="margin-top:4px" data-undo="${m.id}"><span>Undo</span></button>` : m.st === 'bad' ? `<button class="ctw-pill bad" style="margin-top:4px" data-again="${m.id}">Not sent. Try again</button>` : m === mine ? `<span class="ctw-st">${m.st === 'ok' ? 'Delivered' : m.st === 'go' ? 'Sending' : 'Read'}</span>` : ''}</div>`; }).join('')}${c.typing ? `<div class="ctw-m"><span class="ctw-dots" role="img" aria-label="${c.typing} is writing"><i></i><i></i><i></i></span></div>` : ''}</div>
+      ${all.length ? '' : `<div class="ctw-mid" style="padding:8px 0 4px"><h2>No messages yet</h2></div>`}<div class="ctw-ans"><h2>Answer</h2><button class="say" data-do="speak">${I(MIC)}Speak</button>${c.say.map((s) => `<button data-say="${esc(s)}">${esc(s)}</button>`).join('')}</div></div><button class="ctw-down" data-do="down" hidden></button>`;
+    const had = calm; put('chat', html); if (stay) { calm = had; flow().scrollTop = y; if (held) $(`[data-b="${held}"]`)?.focus({ preventScroll: true }); }
+    flow().addEventListener('scroll', more, { passive: true }); more();
+  }
+  function more() { const d = $('.ctw-down'); if (!d) return; if (near()) fresh = 0; const n = [...app.querySelectorAll('.ctw-m')].filter((m) => m.offsetTop + m.offsetHeight > flow().scrollTop + flow().clientHeight + 6).length; d.hidden = near() || n === 0; d.innerHTML = (fresh ? `${fresh} new` : `${n} more`) + I(DOWN, 16); }
+  /* ---- sending: four seconds to take it back, because a small screen gets pressed by mistake ---- */
+  function send(t) { const m = M('me', '2:44 pm', t, { st: 'undo' }), k = c; if (!k.msgs.length) m.d = 'Today'; k.msgs.forEach((x) => delete x.nw); k.msgs.push(m); chat(); seek(); hf.announce('Sending in 4 seconds. Undo is below the message.'); m.go = setTimeout(() => go(m, k), 4000); }
+  const live = (k) => c === k && view === 'chat';
+  function go(m, k) {
+    m.st = 'go'; if (live(k)) chat(true); const fail = ++sent === 2;
+    setTimeout(() => { m.st = fail ? 'bad' : 'ok'; if (live(k)) chat(true); hf.announce(fail ? 'Not sent. Try again is below the message.' : 'Delivered'); if (fail || k.busy) return; k.busy = true;
+      setTimeout(() => { k.typing = k.id === 'group' ? 'Tom' : k.name; if (live(k)) { const at = near(); chat(true); if (at) seek(true); } }, 800);
+      setTimeout(() => { const w = k.id === 'group' ? 'tom' : k.id, t = ['Good, then I plan it like that.', 'I send you a photo when everything is on the truck.', 'All right.'][k.n = Math.min(2, (k.n ?? -1) + 1)]; k.busy = false; k.typing = ''; k.say = ['Thank you!', 'OK', 'I will call you.']; k.msgs.forEach((x) => { if (x.st === 'ok') delete x.st; }); k.msgs.push(M(w, '2:45 pm', t)); hf.announce(`${NAME[w]}: ${t}`); if (live(k)) { const at = near(); if (!at) fresh++; chat(true); if (at) seek(true); } else { k.un++; if (view === 'list') list(); } }, 2800); }, 700);
+  }
+  function react(id) { pick = c.msgs.find((m) => m.id === id); if (pick.st === 'undo') return; put('react', top('Back') + `<div class="ctw-page"><p class="ctw-short">${esc(what(pick))}</p><div class="ctw-six" role="group" aria-label="React">${Object.entries(R).map(([k, [n, d]]) => `<button data-r="${k}" aria-label="${n}" aria-pressed="${pick.re === k && pick.mine}">${I(d, 28)}</button>`).join('')}<button data-do="speak" aria-label="Reply">${I(REPLY, 24)}Reply</button></div></div>`); }
+  const speak = () => put('speak', top(c.name) + `<div class="ctw-page"><div class="ctw-mid"><button class="ctw-mic" data-do="heard" aria-label="Listening. Tap when you are finished">${I(MIC, 34)}</button><p style="margin-top:8px">Listening. Tap to finish.</p></div></div>`);
+  function check(t) { heard = t.charAt(0).toUpperCase() + t.slice(1); put('check', top('Again') + `<div class="ctw-page"><div class="ctw-said" tabindex="0" aria-label="What you said"><p>${esc(heard)}</p></div><button class="ctw-pill ctw-go" data-do="ok">Send to ${esc(c.id === 'group' ? 'the group' : c.name)}</button></div>`); hf.announce(`You said: ${heard}`); }
+  const act = {
+    speak, down: () => seek(true), heard: () => check(c.id === 'malik' ? 'Yes, take the small truck and drive twice.' : 'Thank you, talk to you tomorrow.'), ok: () => send(heard), reload: () => open(c.id),
+    back: () => { if (view === 'check') speak(); else if (view === 'speak' || view === 'react') { const id = pick?.id; chat(); const b = id && $(`[data-b="${id}"]`); if (b) flow().scrollTop = b.offsetTop - 50; else seek(); pick = null; } else if (view !== 'list') { list(); } },
+  };
+  app.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || performance.now() < calm || moved) return; const d = b.dataset, key = document.activeElement === b && b.matches(':focus-visible');
+    if (d.chat) open(d.chat); else if (d.say) send(d.say); else if (d.b) react(+d.b); else if (d.do) act[d.do]();
+    else if (d.undo) { const m = c.msgs.find((x) => x.id === +d.undo); clearTimeout(m.go); c.msgs.splice(c.msgs.indexOf(m), 1); chat(); seek(); hf.announce('Not sent'); }
+    else if (d.again) { const m = c.msgs.find((x) => x.id === +d.again); go(m, c); }
+    else if (d.r) { const on = !(pick.mine && pick.re === d.r); pick.re = on ? d.r : null; pick.mine = on; hf.announce(on ? `${R[d.r][0]} sent` : 'Reaction removed'); act.back(); }
+    if (key && !app.contains(document.activeElement)) (d.b || d.r || d.do === 'back' ? $('button') : app.querySelector('.ctw-flow button, .ctw-page button'))?.focus({ focusVisible: true });
+  });
+  /* the crown scrolls; a finger does the same */
+  function crown(dy) { const s = flow() || $('.ctw-said'); if (s) s.scrollTop += dy; }
+  addEventListener('wheel', (e) => { e.preventDefault(); crown(e.deltaY); }, { passive: false });
+  let g = null, moved = false;
+  app.addEventListener('pointerdown', (e) => { moved = false; if (e.pointerType === 'mouse' && flow()) g = { y: e.clientY, s: flow().scrollTop }; });
+  addEventListener('pointermove', (e) => { if (!g || !flow()) return; const dy = e.clientY - g.y; if (Math.abs(dy) > 6) moved = true; if (moved) flow().scrollTop = g.s - dy; });
+  addEventListener('pointerup', () => { if (g && moved) setTimeout(() => { moved = false; }, 60); g = null; }); addEventListener('pointercancel', () => { g = null; moved = false; });
+  addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); crown(e.key === 'ArrowDown' ? 40 : -40); } else if (e.key === 'Escape') act.back(); });
+  hf.on('voice', (t) => { if (c && ['chat', 'speak', 'check', 'react'].includes(view)) check(t); });
+
+  open('malik'); calm = 0;
+  if (hf.preview) {
+    seek(); let i = 0, loop; const f = () => c.msgs[7], steps = [() => { react(f().id); }, () => { f().re = 'up'; act.back(); seek(); }, () => { flow().scrollTo({ top: 1e5, behavior: 'smooth' }); }, () => { f().re = null; seek(true); }];
+    const run = () => { clearInterval(loop); loop = setInterval(() => steps[i++ % 4](), 2300); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -43,7 +43,7 @@
 (() => {
   const $ = (id) => document.getElementById('nfk-' + id), body = $('body');
   const START = 3.4, HOLDS = 150, LEAST = 5, READY = [10, 20, 50, 100];
-  let has = START, step = 'pick', from = 'pick', amount = 0, typed = '', ready = 0, timer;
+  let has = START, step = 'pick', from = 'pick', amount = 0, typed = '', ready = 0, timer, nag = null, told = 0;
   const money = (n) => '$' + n.toFixed(2), most = () => Math.floor(HOLDS - has);
   const say = (t) => hf.announce(t);
   const DEL = '<svg width="58" height="46" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h15a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9l-7-8zM13 8l6 6M19 8l-6 6"/></svg>';
@@ -56,7 +56,7 @@
   function draw() {
     body.className = 'nfk-body is-' + (['pay', 'busy', 'no', 'done'].includes(step) ? 'pay' : step) + (step === 'done' ? ' is-done' : '');
     $('back').hidden = ['pick', 'busy', 'no', 'done'].includes(step); $('stop').hidden = step === 'busy'; $('stop').textContent = step === 'done' ? 'Finish' : 'Cancel';
-    $('p').textContent = `On your travel card now: ${money(has)}`;
+    clearTimeout(told); $('p').textContent = `On your travel card now: ${money(has)}`;
     if (step === 'pick') {
       $('h').textContent = 'How much to add?';
       const fit = READY.filter((n) => n <= most());
@@ -81,36 +81,38 @@
     }
   }
   function fill() {
-    const bad = problem(), n = +typed, ok = typed && !bad && n >= LEAST;
-    $('amt').innerHTML = typed ? '$' + typed : '<i>$</i>'; $('amt').classList.toggle('is-bad', !!bad); $('amt').setAttribute('aria-valuetext', typed ? `${typed} dollars` : 'Empty');
-    const r = $('rule'); r.classList.toggle('is-bad', !!bad); r.innerHTML = bad ? `<span>${bad[0]}</span><button type="button" data-k="fix">Use $${bad[1]}</button>` : ok ? `You will have ${money(has + n)}` : `From $${LEAST} to $${most()}, whole dollars`;
+    const bad = nag || problem(), n = +typed, ok = typed && !problem() && n >= LEAST; // a refused fourth figure leaves a good amount good
+    $('amt').innerHTML = typed ? '$' + typed : '<i>$</i>'; $('amt').classList.toggle('is-bad', !!bad && !ok); $('amt').setAttribute('aria-valuetext', typed ? `${typed} dollars` : 'Empty');
+    const r = $('rule'); r.classList.toggle('is-bad', !!bad); r.innerHTML = bad ? `<span>${bad[0]}</span>${bad[1] ? `<button type="button" data-k="fix">Use $${bad[1]}</button>` : ''}` : ok ? `You will have ${money(has + n)}` : `From $${LEAST} to $${most()}, whole dollars`;
     $('go').textContent = ok ? `Add $${n}` : 'Add'; $('go').setAttribute('aria-disabled', !ok);
   }
   let sayT; function key(k) {
-    if (k === 'fix') typed = String(problem()[1]); else if (k === 'clear') typed = ''; else if (k === 'del') typed = typed.slice(0, -1);
-    else if (typed.length < 3) typed = typed === '0' ? k : typed + k; else return say('Three figures at most');
-    fill(); clearTimeout(sayT); sayT = setTimeout(() => say(typed ? `${typed} dollars. ${$('rule').firstChild.textContent}` : 'Empty'), 500);
+    const fix = (nag || problem())?.[1]; nag = null;
+    if (k === 'fix') typed = String(fix); else if (k === 'clear') typed = ''; else if (k === 'del') typed = typed.slice(0, -1);
+    else if (typed.length < 3) typed = typed === '0' ? k : typed + k; else { if (!problem()) nag = [`You can add $${most()} at most.`]; fill(); return say($('rule').firstChild.textContent); }
+    fill(); clearTimeout(sayT); sayT = setTimeout(() => say(typed ? `${typed} dollar${typed === '1' ? '' : 's'}. ${$('rule').firstChild.textContent}` : 'Empty'), 500);
   }
-  function choose(n, by) { amount = n; from = by; go('pay'); say(`Pay ${n} dollars. Hold your bank card to the reader.`); }
+  function choose(n, by) { nag = null; amount = n; from = by; go('pay'); say(`Pay ${n} dollars. Hold your bank card to the reader.`); }
   function pay() {
     go('busy', false); say('Asking your bank');
-    timer = setTimeout(() => { if (amount >= 100) { go('no'); return say('Your bank said no. Nothing was charged.'); } has = +(has + amount).toFixed(2); go('done', false); if (!hf.preview) $('stop').focus({ preventScroll: true }); say(`${amount} dollars added. Your card now has ${money(has)}.`); }, 1300);
+    timer = setTimeout(() => { if (amount >= 100) { go('no'); return say('Your bank said no. Nothing was charged.'); } has = +(has + amount).toFixed(2); go('done', false); if (!hf.preview) $('stop').focus({ preventScroll: true }); say(`${amount} dollars added. Your card now has ${money(has)}.`); watch(); }, 1300);
   }
   function over() { typed = ''; amount = 0; go('pick', false); }
   body.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b || performance.now() < ready && !b.dataset.k) return;
-    if (b.dataset.n === 'other') { typed = ''; return go('type'); }
+    if (b.dataset.n === 'other') { typed = ''; nag = null; return go('type'); }
     if (b.dataset.n) return choose(+b.dataset.n, 'pick');
-    if (b.dataset.k) { key(b.dataset.k); if (b.dataset.k === 'fix') $('go').focus({ preventScroll: true }); return; }
-    if (b.id === 'nfk-go') return b.getAttribute('aria-disabled') === 'true' ? say($('rule').textContent) : choose(+typed, 'type');
+    if (b.dataset.k) { key(b.dataset.k); if (b.dataset.k === 'fix' || e.detail) $('go').focus({ preventScroll: true }); return; } // so that Enter goes on, and does not type the key again
+    if (b.id === 'nfk-go') { if (b.getAttribute('aria-disabled') !== 'true') return choose(+typed, 'type'); if (!problem()) nag = [typed ? `The least you can add is $${LEAST}.` : 'Touch the numbers first.', typed ? LEAST : 0]; fill(); return say($('rule').firstChild.textContent); }
     if (b.classList.contains('nfk-reader')) return pay();
     if (b.dataset.a === 'again') return go('pay'); if (b.dataset.a === 'less') return go(from);
   });
   $('back').onclick = () => go(step === 'pay' ? from : 'pick');
-  $('stop').onclick = () => { const paid = step === 'done'; over(); say(paid ? 'Finished' : 'Cancelled. Nothing was charged.'); };
+  $('stop').onclick = () => { const paid = step === 'done'; over(); if (paid) return say('Finished'); const t = 'Cancelled. Nothing was charged.'; $('p').textContent = t; say(t); told = setTimeout(() => { $('p').textContent = `On your travel card now: ${money(has)}`; }, 5000); };
   addEventListener('keydown', (e) => {
+    if (e.repeat && e.key === 'Enter') return e.preventDefault(); // a held key must not choose an amount and then pay it
     if (e.ctrlKey || e.metaKey || e.altKey || !$('idle').hidden) return;
-    if (step === 'type' && (/^\d$/.test(e.key) || e.key === 'Backspace')) { e.preventDefault(); return key(e.key === 'Backspace' ? 'del' : e.key); }
+    if (step === 'type' && (/^\d$/.test(e.key) || e.key === 'Backspace')) { e.preventDefault(); key(e.key === 'Backspace' ? 'del' : e.key); return $('go').focus({ preventScroll: true }); }
     if (e.key === 'Escape' && step !== 'busy') return $('back').hidden ? $('stop').click() : $('back').click();
     const all = [...document.querySelectorAll('.nfk-body button:not(:disabled), .nfk footer button:not([hidden])')], a = document.activeElement, i = all.indexOf(a);
     if (!/^Arrow/.test(e.key) || !all.length) return; e.preventDefault(); if (i < 0) return all[0].focus();

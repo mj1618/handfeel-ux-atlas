@@ -23,8 +23,8 @@
   .sbt-row { display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; width: 100%; min-height: 76px; padding: 12px 20px !important; border-bottom: 1px solid var(--border) !important; align-content: center; }
   .sbt-row b { font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sbt-row em { font-style: normal; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
   .sbt-row small { font-size: 14.5px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sbt-row em + small + small { text-align: right; font-weight: 600; } .is-due { color: var(--bad) !important; }
-  .sbt-row[aria-current=true] { background: color-mix(in oklab, var(--accent) 13%, var(--surface)); box-shadow: inset 5px 0 0 var(--accent); }
-  .sbt mark { background: color-mix(in oklab, var(--accent) 22%, transparent); color: inherit; border-radius: 3px; }
+  .sbt-row[aria-current=true] { background: color-mix(in oklab, var(--accent) 9%, var(--surface)); box-shadow: inset 5px 0 0 var(--accent); }
+  .sbt mark { background: color-mix(in oklab, var(--accent) 22%, transparent); color: var(--text); border-radius: 3px; }
   .sbt-wide { display: block; width: calc(100% - 32px); min-height: 50px; margin: 14px 16px; border-radius: 12px; background: var(--surface-2) !important; text-align: center !important; font-weight: 600 !important; color: var(--accent) !important; } .sbt-note { margin: 16px 20px 0; color: var(--text-muted); } .sbt-note b { color: var(--text); }
   .sbt-main { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
   .sbt-step { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 76px; padding: 12px 32px; border-bottom: 1px solid var(--border); color: var(--text-muted); } .sbt-step b { color: var(--text); font-weight: 650; }
@@ -34,6 +34,8 @@
   .sbt-doc table { width: 100%; border-collapse: collapse; font-size: 17px; } .sbt-doc th { padding: 8px 12px; text-align: left; font-size: 14px; font-weight: 600; color: var(--text-muted); border-bottom: 1px solid var(--border); } .sbt-doc td { padding: 17px 12px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; } .sbt-doc :is(td, th):not(:first-child) { text-align: right; white-space: nowrap; }
   .sbt-doc tr.is-hit td { background: color-mix(in oklab, var(--accent) 9%, transparent); } .sbt-doc tr.is-hit td:first-child { box-shadow: inset 5px 0 0 var(--accent); padding-left: 18px; font-weight: 650; }
   .sbt-doc tfoot td { font-weight: 700; font-size: 20px; border: 0; }
+  /* Held upright: the price of one goes first, so the totals stay on the screen. */
+  @media (max-width: 900px) { .sbt { grid-template-columns: 320px minmax(0, 1fr); } .sbt-step { padding: 12px 20px; } .sbt-doc { padding: 22px 20px 40px; } .sbt-doc h2 { font-size: 27px; } .sbt-doc :is(td, th):nth-child(2) { display: none; } .sbt-doc :is(td, th) { padding-left: 8px; padding-right: 8px; } }
 </style>
 </head>
 <body>
@@ -96,7 +98,7 @@
     const q = $('q').value.trim(), top = $('list').scrollTop; found = look(q); hits = q ? found.hits : all; const w = found.words;
     $('x').hidden = !$('q').value;
     $('count').innerHTML = !q ? `${many(all.length)}, newest first` : found.fixed ? `<b>${many(hits.length)}</b> with <b>${esc(found.fixed)}</b>. None with “${esc(q)}”.` : `<b>${many(hits.length)}</b> with “${esc(q)}”`;
-    $('list').innerHTML = (hits.length ? '' : `<p class="sbt-note"><b>Nothing in 2026.</b><br>Try one word, such as a name or an item.${open ? ` Order ${open.no} stays open.` : ''}</p>`) + hits.map((o) => {
+    $('list').innerHTML = (hits.length ? '' : `<p class="sbt-note"><b>Nothing in ${older === 'done' ? '2025 or 2026' : '2026'}.</b><br>Try one word, such as a name or an item.${open ? ` Order ${open.no} stays open.` : ''}</p>`) + hits.map((o) => {
       const l = w.length && o.lines.find((x) => lineHit(x, w));
       return `<button type="button" class="sbt-row" data-no="${o.no}" aria-current="${o === open}"><b>${mark(o.c.name, w)}</b><em>${money(o.total)}</em><small>${l ? mark(`${l.n} × ${l.p.name}`, w) : `Order ${mark(String(o.no), w)}, ${mark(o.date, w)}`}</small><small class="${o.paid ? '' : 'is-due'}">${mark(o.paid ? 'Paid' : 'Unpaid', w)}</small></button>`;
     }).join('') + (!q ? '' : { '': '<button type="button" class="sbt-wide" id="older">Search 2025 too</button>', wait: '<p class="sbt-note" role="status">Looking in 2025…</p>', fail: '<p class="sbt-note" role="alert"><b>2025 could not be searched: no connection.</b> The orders from 2026 are all here.</p><button type="button" class="sbt-wide" id="older">Try 2025 again</button>', done: '<p class="sbt-note" style="padding-bottom:16px">2025 is included.</p>' }[older]);
@@ -123,7 +125,7 @@
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.no) return pick(hits.find((o) => o.no === +b.dataset.no));
     const again = older === 'fail'; older = 'wait'; list(true); $('list').focus({ preventScroll: true });
-    setTimeout(() => { older = again ? 'done' : 'fail'; if (again) { all.push(...OLD); look = finder(all, text); } list(true); if (again) hf.announce($('count').textContent); }, 1100);
+    setTimeout(() => { older = again ? 'done' : 'fail'; if (again) { all.push(...OLD); look = finder(all, text); } list(true); if (!again) $('older')?.scrollIntoView({ block: 'nearest' }); if (again) hf.announce($('count').textContent); }, 1100);
   };
   addEventListener('keydown', (e) => {
     const typing = e.target === $('q');

@@ -19,7 +19,7 @@
   .spx-d .ch { color: var(--text-muted); } .spx-d .ch.on { color: var(--accent-2); font-weight: 700; } .spx-d .cut { text-decoration: line-through; }
   .spx-ed { display: inline-flex; } .spx-ed input { width: 24ch; border: 0; border-bottom: 2px solid var(--accent); outline: 0; background: var(--surface-2); color: var(--text); font: inherit; } .spx-bad { color: var(--bad); } .spx-ok { color: var(--good); }
   .spx-o { padding: 0 1ch; cursor: pointer; } .spx-o[aria-checked=true] { background: var(--accent); color: var(--on-accent); }
-  .spx-k { display: flex; gap: 2ch; white-space: pre; } .spx-k span b { color: var(--accent); cursor: pointer; } .spx-o:focus { outline: none; }
+  .spx-k { display: flex; gap: 2ch; white-space: pre; } .spx-k span { cursor: pointer; } .spx-k span b { color: var(--accent); } .spx-o:focus { outline: none; }
 </style>
 </head>
 <body>
@@ -62,8 +62,9 @@
     document.querySelector('.spx-r[aria-selected=true]')?.scrollIntoView({ block: 'nearest' });
     detail(); keys();
   }
+  // keep: the same field is drawn again, so its selection stays. An untouched value stays selected and typing replaces it.
   function detail(keep) {
-    const s = edit ? edit.s : shown[cur]; if (!s) { $('d').innerHTML = ''; return; }
+    const was = keep && $('e'), at = was && [was.selectionStart, was.selectionEnd, was.selectionDirection], s = edit ? edit.s : shown[cur]; if (!s) { $('d').innerHTML = ''; return; }
     const f = from(s), rows = ['def', 'you', 'here', 'lock'].filter((k) => s.s[k] !== undefined);
     let h = `<b>${s.t}</b>\n`;
     if (edit) {
@@ -72,14 +73,14 @@
       h += err ? `\n<span class="spx-bad">${err}</span>` : `\n<span class="spx-m">$ relay config set ${s.key} ${esc(edit.v)}${scope === 'you' ? ' --everywhere' : ''}</span>`;
     } else h += rows.map((k) => `<span class="ch ${k === f ? 'on' : ''}">${k === f ? '●' : '○'} ${LABEL[k].padEnd(22)}<span class="${k === f ? '' : 'cut'}">${esc(s.s[k])}</span>${' '.repeat(Math.max(2, 14 - String(s.s[k]).length))}${FILE[k]}</span>`).join('\n');
     $('d').innerHTML = h; if (!edit || hf.preview) return;
-    const e = $('e'); (e || $('d').querySelector('[aria-checked=true]') || $('list')).focus({ preventScroll: true }); if (e) { if (keep) e.setSelectionRange(99, 99); else e.select(); }
+    const e = $('e'); (e || $('d').querySelector('[aria-checked=true]') || $('list')).focus({ preventScroll: true }); if (e) { if (at) e.setSelectionRange(...at); else e.select(); }
   }
-  // Only keys that work right now. In the filter, d, u and / are letters.
+  // Only keys that work right now. In the filter, d, u and / are letters. A click on the words is the last key of the hint: down, right.
   function keys() {
     const s = edit ? edit.s : shown[cur], inQ = !edit && document.activeElement === $('q'), UD = [['↑', 'ArrowUp'], ['↓', 'ArrowDown']], LR = [['←', 'ArrowLeft'], ['→', 'ArrowRight']], one = (k) => [[k, k]], ESC = [['Esc', 'Escape']];
     const k = edit ? [[one('Enter'), 'save'], [ESC, 'cancel'], ...(Array.isArray(s.o) ? [[LR, 'or type to choose']] : [])]
       : [...(s ? [[UD, 'move']] : []), ...(inQ ? [] : [[one('/'), 'filter']]), ...(s && !s.s.lock ? [[one('Enter'), 'change']] : []), ...(inQ || $('q').value ? [[ESC, 'clear filter']] : []), ...(!inQ && s && ['here', 'you'].includes(from(s)) ? [[one('d'), `back to ${esc(below(s))}`]] : []), ...(!inQ && undo.length ? [[one('u'), 'undo']] : [])];
-    $('keys').innerHTML = k.map(([a, b]) => `<span>${a.map(([t, key]) => `<b data-k="${key}">${t}</b>`).join('')} ${b}</span>`).join('');
+    $('keys').innerHTML = k.map(([a, b]) => `<span data-k="${a.at(-1)[1]}">${a.map(([t, key]) => `<b data-k="${key}">${t}</b>`).join('')} ${b}</span>`).join('');
   }
   function say(t, bad) { $('msg').className = bad ? 'spx-bad' : 'spx-ok'; $('msg').textContent = t; hf.announce(t); clearTimeout(mt); mt = setTimeout(() => { $('msg').textContent = ''; }, 6000); }
   const put = (s, k, v) => { undo.push([s, { ...s.s }]); if (v === undefined) delete s.s[k]; else s.s[k] = v; };
@@ -99,7 +100,7 @@
   $('q').onblur = () => setTimeout(keys);
   $('q').oninput = () => { filter(); draw(); };
   $('list').onclick = (e) => { const r = e.target.closest('.spx-r'); if (!r) return; const i = +r.id.slice(1), same = i === cur && !edit; if (busy()) return; cur = i; back(); if (same) start(); };
-  $('keys').onclick = (e) => { const k = e.target.dataset.k; if (k) dispatchEvent(new KeyboardEvent('keydown', { key: k, cancelable: true })); };
+  $('keys').onclick = (e) => { const k = e.target.closest('[data-k]')?.dataset.k; if (k) dispatchEvent(new KeyboardEvent('keydown', { key: k, cancelable: true })); };
   addEventListener('mousedown', (e) => { if (e.target.closest('#keys') || (edit && e.target !== $('e'))) e.preventDefault(); }); // the focus stays in the open value
   $('d').onclick = (e) => { const o = e.target.dataset.o; if (o) { edit.v = o; save(); } };
   $('d').oninput = (e) => { edit.v = e.target.value; const l = $('d').lastElementChild; l.className = 'spx-m'; l.textContent = `$ relay config set ${edit.s.key} ${edit.v}${scope === 'you' ? ' --everywhere' : ''}`; };

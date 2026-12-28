@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order tracking on a phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; background: var(--bg); color: var(--text); font: 16px/1.35 var(--font-ui); }
+  .stp { position: fixed; inset: 0; overflow: hidden; }
+  .stp button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; text-align: inherit; }
+  .stp h1, .stp h2, .stp p, .stp ol { margin: 0; padding: 0; } .stp [hidden] { display: none !important; }
+  .stp-lock { position: absolute; inset: 0; padding: 74px 12px 0; background: linear-gradient(168deg, color-mix(in oklab, var(--c1) 26%, var(--bg)), color-mix(in oklab, var(--c3) 14%, var(--bg)) 60%, var(--bg)); }
+  .stp-clock { text-align: center; } .stp-clock p { font-size: 19px; font-weight: 600; } .stp-clock b { display: block; font-size: 88px; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .stp-stack { position: absolute; left: 12px; right: 12px; bottom: 58px; display: grid; gap: 9px; }
+  .stp-live, .stp-note { background: var(--surface); border-radius: 24px; box-shadow: 0 6px 24px -10px rgb(0 0 0 / .3); overflow: hidden; }
+  .stp .stp-open { display: block; width: 100%; padding: 15px 18px 14px; border-radius: 24px; } .stp-open:focus-visible, .stp-note:focus-visible { outline-offset: -4px; }
+  .stp-who { display: flex; justify-content: space-between; font-size: 14.5px; font-weight: 600; color: var(--text-muted); }
+  .stp-when { display: block; margin-top: 3px; font-size: 32px; line-height: 1.12; font-weight: 720; letter-spacing: -.025em; } .stp-line { display: block; margin-top: 3px; font-size: 16.5px; font-weight: 600; }
+  .stp-line.late, .stp-was.late { color: var(--warn); }
+  .stp-way { position: relative; display: flex; gap: 5px; margin: 23px 36px 9px 0; } .stp-way i { flex: 1; height: 7px; border-radius: 4px; background: color-mix(in oklab, var(--text) 15%, var(--surface)); } .stp-way i.on { background: var(--accent); }
+  .stp-way .van { position: absolute; top: 50%; width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 16px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; box-shadow: 0 0 0 3px var(--surface); transition: left var(--dur-3) var(--ease-out); } .stp-way .home { position: absolute; right: -36px; top: 50%; margin-top: -13px; }
+  .stp-way.old i.on, .stp-way.old .van { background: var(--text-muted); } .stp-way.old .van { color: var(--surface); }
+  .stp-quick { display: flex; align-items: center; gap: 10px; min-height: 48px; margin: 0 12px 12px; } .stp-quick p { flex: 1; padding-left: 6px; font-size: 15px; font-weight: 600; }
+  .stp-quick button { min-height: 48px; border-radius: 24px; padding: 0 20px; background: var(--surface-2); font-weight: 650; text-align: center; } .stp-quick button.wide { flex: 1; }
+  .stp .stp-note { display: block; background: var(--surface); width: 100%; padding: 13px 18px; border-radius: 22px; } .stp-note b { display: block; } .stp-note span { color: var(--text-muted); font-size: 15px; }
+  .stp-photo { display: block; width: 100%; height: 120px; margin-top: 11px; border-radius: 14px; }
+  .stp-app { position: absolute; inset: 0; background: var(--bg); display: flex; flex-direction: column; transition: transform .32s var(--ease-out), visibility 0s; } .stp-app.off { transform: translateY(100%); visibility: hidden; transition: transform .28s var(--ease-out), visibility 0s .28s; }
+  .stp-bar { display: flex; align-items: center; justify-content: space-between; padding: 50px 8px 4px 20px; font-weight: 650; } .stp-bar button { min-width: 44px; height: 44px; padding: 0 12px; color: var(--accent); font-weight: 650; }
+  .stp-page { flex: 1; min-height: 0; overflow-y: auto; padding: 0 20px 40px; overscroll-behavior: contain; scrollbar-width: none; touch-action: pan-y; } .stp-page::-webkit-scrollbar { display: none; }
+  .stp-pull { height: 0; overflow: hidden; display: grid; place-items: center; color: var(--text-muted); font-size: 14.5px; font-weight: 600; }
+  .stp-page h1 { font-size: 33px; line-height: 1.1; letter-spacing: -.025em; outline: 0; } .stp-lead { margin-top: 5px !important; font-size: 17px; font-weight: 600; } .stp-was { margin-top: 2px !important; font-size: 15.5px; font-weight: 600; }
+  .stp-map { position: relative; height: 188px; margin: 14px -20px 0; background: var(--surface-2); overflow: hidden; } .stp-map svg { width: 100%; height: 100%; display: block; }
+  .stp-fresh { display: flex; align-items: center; justify-content: space-between; margin: 4px -20px 0; padding: 0 8px 0 20px; min-height: 46px; font-size: 14.5px; color: var(--text-muted); } .stp-fresh.bad { color: var(--bad); font-weight: 600; } .stp-fresh button { min-height: 44px; padding: 0 12px; color: var(--accent); font-weight: 650; }
+  .stp-box { margin-top: 4px; padding: 14px 16px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); display: flex; align-items: center; gap: 12px; } .stp-box p { flex: 1; } .stp-box small { display: block; font-size: 14px; color: var(--text-muted); } .stp-box b { font-weight: 650; }
+  .stp-btn { min-height: 48px; border-radius: 24px !important; padding: 0 20px !important; background: var(--surface-2) !important; font-weight: 650 !important; text-align: center !important; } .stp-btn.go { background: var(--accent) !important; color: var(--on-accent) !important; }
+  .stp-two { display: grid; gap: 9px; margin-top: 16px; }
+  .stp-steps { list-style: none; margin-top: 22px !important; } .stp-steps li { position: relative; display: flex; justify-content: space-between; gap: 12px; padding: 0 0 19px 32px; font-weight: 600; } .stp-steps span { color: var(--text-muted); font-weight: 500; font-size: 15px; white-space: nowrap; }
+  .stp-steps li::before { content: ""; position: absolute; left: 0; top: 1px; width: 19px; height: 19px; border-radius: 10px; border: 2.5px solid var(--text-muted); background: var(--bg); z-index: 1; } .stp-steps li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: 18px; bottom: -2px; width: 3px; background: color-mix(in oklab, var(--text) 15%, var(--bg)); }
+  .stp-steps .did::before { background: var(--accent); border-color: var(--accent); } .stp-steps .did::after { background: var(--accent) !important; } .stp-steps .now::before { border-color: var(--accent); box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 10px var(--accent); }
+  .stp-steps svg { position: absolute; left: 4px; top: 5px; z-index: 2; color: var(--on-accent); }
+  .stp-shade { position: absolute; inset: 0; background: rgb(0 0 0 / .45); z-index: 4; } .stp-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; padding: 8px 16px 34px; border-radius: 26px 26px 0 0; background: var(--surface); touch-action: none; }
+  .stp-grip { width: 38px; height: 5px; margin: 0 auto 12px; border-radius: 3px; background: color-mix(in oklab, var(--text) 28%, var(--surface)); } .stp-sheet h2 { font-size: 21px; margin: 0 4px 8px; letter-spacing: -.01em; }
+  .stp .stp-pick { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 8px 4px; border-top: 1px solid var(--border); font-weight: 600; } .stp-pick small { display: block; font-size: 14.5px; font-weight: 500; color: var(--text-muted); } .stp-pick[aria-checked=true] { color: var(--accent); } .stp-pick.red { color: var(--bad); }
+  .stp-toast { position: absolute; left: 16px; right: 16px; bottom: 34px; z-index: 3; display: flex; align-items: center; justify-content: space-between; min-height: 54px; padding: 0 6px 0 18px; border-radius: 27px; background: var(--text); color: var(--bg); font-weight: 600; font-size: 15.5px; line-height: 1.2; } .stp-toast button { min-height: 44px; padding: 0 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; } .stp-toast button:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+  @media (prefers-reduced-motion: reduce) { .stp * { transition: none !important; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stp" id="stp">
+  <section class="stp-lock" id="lock" aria-label="Lock screen">
+    <div class="stp-clock"><p>Monday 28 December</p><b id="clock"></b></div>
+    <div class="stp-stack"><article class="stp-live" id="live"></article><button type="button" class="stp-note" id="note"></button></div>
+  </section>
+  <section class="stp-app off" id="app" aria-label="Order">
+    <div class="stp-bar"><span id="title"></span><button type="button" id="shut">Close</button></div>
+    <div class="stp-page" id="page"><div class="stp-pull" id="pull">Pull to check</div><div id="body"></div></div>
+  </section>
+  <div class="stp-toast" id="toast" hidden><span id="tmsg"></span><button type="button" id="tundo">Undo</button></div>
+  <div class="stp-shade" id="shade" hidden></div>
+  <section class="stp-sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh" hidden></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('stp');
+  /* News from the van, in order. The demo gets the next one every ten seconds; a product gets it by push. */
+  const NEWS = [
+    { t: '2:46', when: '3:00 to 3:10 pm', line: 'Sam is 3 stops away', p: 0 },
+    { t: '2:52', when: '3:00 to 3:10 pm', line: 'Sam is 2 stops away', p: 1 },
+    { t: '2:58', when: '3:15 to 3:25 pm', line: 'Sam is 2 stops away', late: 'Traffic. It was 3:00 to 3:10 pm', p: 1 },
+    { t: '3:07', when: '3:15 to 3:25 pm', line: 'Sam is 1 stop away', late: 'It was 3:00 to 3:10 pm', p: 2 },
+    { t: '3:16', when: 'In 5 minutes', line: 'You are next', p: 3 },
+    { t: '3:21', when: 'Delivered 3:21 pm', line: '', p: 4 }];
+  const WHERE = [['front', 'At the front door'], ['back', 'At the back door'], ['next', 'With the neighbour, number 14'], ['hand', 'Hand it to me']];
+  const BOOTS = { fine: ['Thursday 31 December', 'Between 9 am and 1 pm'], sat: ['Saturday 2 January', 'Between 9 am and 1 pm'], shop: ['Collect on Thursday', 'Rose Street shop, from 2 pm'], stop: ['Cancelled', '$89.00 goes back to your card in 3 to 5 days'] };
+  let n = 0, where = 'front', boots = null, page = null, checks = 0, fresh = null, undo = null, acted = false, guard = 0, back = null, toastT;
+  const van = '<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5h10v9h-10zM11.5 8h4l3 3v3h-7z"/><circle cx="5" cy="14.5" r="1.8" fill="currentColor"/><circle cx="15" cy="14.5" r="1.8" fill="currentColor"/></svg>';
+  const house = '<svg class="home" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4zM10 20v-6h4v6"/></svg>';
+  const tick = '<svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m2 6.5 2.7 2.7L10 3.5"/></svg>';
+  const photo = (h) => `<svg class="stp-photo" style="height:${h}px" viewBox="0 0 340 170" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Photo: three bags beside your door"><rect width="340" height="170" fill="color-mix(in oklab, var(--c4) 24%, var(--surface-2))"/><path d="M0 138h340v32H0z" fill="color-mix(in oklab, var(--text) 26%, var(--surface-2))"/><path d="M42 12h78v126H42z" fill="var(--c1)"/><path d="M53 24h56v40H53z" fill="color-mix(in oklab, var(--c1) 35%, var(--surface))"/><circle cx="110" cy="84" r="4" fill="var(--surface)"/><g fill="color-mix(in oklab, var(--c2) 45%, var(--surface))" stroke="color-mix(in oklab, var(--c2) 80%, var(--text))" stroke-width="2"><path d="M146 88h46v58h-46zM198 94h42v52h-42zM246 84h48v62h-48z"/><path d="M158 88c0-16 22-16 22 0M208 94c0-16 22-16 22 0M258 84c0-16 24-16 24 0" fill="none"/></g></svg>`;
+  const place = () => WHERE.find((w) => w[0] === where)[1], put = () => where === 'hand' ? 'Given to you' : 'Left ' + place()[0].toLowerCase() + place().slice(1);
+
+  function lock() {
+    const s = NEWS[n], done = n === 5, f = document.activeElement?.closest('#live') && document.activeElement.dataset.k;
+    $('clock').textContent = s.t;
+    $('live').innerHTML = `<button type="button" class="stp-open" data-k="open"><span class="stp-who"><span>Your groceries</span></span><span class="stp-when">${s.when}</span>
+      <span class="stp-line ${s.late ? 'late' : ''}">${done ? put() : s.late || s.line}</span>
+      ${done ? photo(120) : `<span class="stp-way" style="display:flex" aria-hidden="true">${[0, 1, 2, 3].map((i) => `<i class="${i < s.p ? 'on' : ''}"></i>`).join('')}<span class="van" style="left:${s.p * 25 + (s.p ? 0 : 4)}%">${van}</span>${house}</span>`}</button>
+      ${done ? '' : `<div class="stp-quick">${acted ? `<p>Sam leaves it at the back door</p><button type="button" data-k="unq">Undo</button>` : where === 'front' ? '<button type="button" class="wide" data-k="quick">Leave it at the back door</button>' : `<p>${where === 'hand' ? 'Sam hands it to you' : 'Sam leaves it ' + place()[0].toLowerCase() + place().slice(1)}</p>`}</div>`}`;
+    const b = boots && BOOTS[boots]; $('note').innerHTML = b ? `<b>Boots: ${boots === 'stop' ? 'cancelled' : b[0]}</b><span>${b[1]}</span>` : '<b>Boots: now Thursday, not Wednesday</b><span>Held up at the depot. Is Thursday all right?</span>';
+    if (f) ($('live').querySelector(`[data-k="${f}"]`) || $('live').querySelector('[data-k=unq],[data-k=quick]') || $('live').querySelector('button'))?.focus({ preventScroll: true });
+  }
+  const steps = (l) => `<ol class="stp-steps" aria-label="Steps">${l.map(([a, w, k]) => `<li class="${k}" ${k === 'now' ? 'aria-current="step"' : ''}>${k === 'did' ? tick : ''}${a}<span>${w}</span></li>`).join('')}</ol>`;
+  const AT = [[70, 150], [118, 108], [196, 108], [196, 56], [300, 56]];
+  const map = (p) => `<div class="stp-map"><svg viewBox="0 0 390 188" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map: the van, the stops left and your home"><g stroke="var(--surface)" fill="none"><path d="M-10 108H400M-10 56H400" stroke-width="15"/><path d="M118-10V200M196-10V200M300-10V200" stroke-width="13"/><path d="M-10 160 118 150H400M30-10V200M356-10V200" stroke-width="7"/></g><path d="M212 122h74v18h-74z" fill="color-mix(in oklab, var(--good) 28%, var(--surface-2))"/><path d="M70 153 118 150 118 108 196 108 196 56 300 56" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linejoin="round" opacity=".35"/><path d="M${AT.slice(p).map((a, i) => (p === 0 && i === 0 ? '70 153 L118 150' : a.join(' '))).join(' L')}" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linejoin="round"/>${AT.slice(1, 4).map(([x, y], i) => i + 1 > p ? `<circle cx="${x}" cy="${y}" r="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>` : '').join('')}<g transform="translate(300 56)"><circle r="16" fill="var(--text)"/><path d="M-7 0 0-7 7 0V7H-7z" fill="var(--bg)"/><text x="21" y="5" font-size="14" font-weight="700" fill="var(--text)">You</text></g><g transform="translate(${AT[p].join(' ')})" color="var(--on-accent)"><circle r="18" fill="var(--accent)" stroke="var(--surface)" stroke-width="3"/><g transform="translate(-9.5 -9.5)">${van}</g></g></svg></div>`;
+
+  function draw() {
+    if (!page) return; const s = NEWS[n], f = $('body').contains(document.activeElement) && document.activeElement.dataset.k; let h;
+    if (page === 'food') {
+      $('title').textContent = 'Groceries';
+      if (n === 5) h = `<h1 tabindex="-1">Delivered at 3:21 pm</h1><p class="stp-lead">${put()}. 3 bags.</p>${photo(190)}<div class="stp-two"><button type="button" class="stp-btn" data-k="miss">Something is missing</button></div>`;
+      else h = `<h1 tabindex="-1">${s.when}</h1><p class="stp-lead">${s.line}</p>${s.late ? `<p class="stp-was late">${s.late}</p>` : ''}${map(s.p)}
+        <div class="stp-fresh ${fresh === 'bad' ? 'bad' : ''}"><span>${fresh === 'wait' ? 'Checking…' : fresh === 'bad' ? `No connection. This is from ${s.t} pm` : fresh === 'same' ? `Nothing new since ${s.t} pm` : `From ${s.t} pm`}</span><button type="button" data-k="check">${fresh === 'bad' ? 'Try again' : 'Check now'}</button></div>
+        <div class="stp-box"><p><small>Where to leave it</small><b>${place()}</b></p><button type="button" class="stp-btn" data-k="where">Change</button></div>`;
+      h += steps([['Packed', '1:30 pm', 'did'], ['On the way', '2:20 pm', n > 3 ? 'did' : 'now'], ['You are next', n > 3 ? '3:16 pm' : '', n === 5 ? 'did' : n === 4 ? 'now' : ''], ['Delivered', n === 5 ? '3:21 pm' : 'Expected ' + (n < 2 ? '3:10' : n < 4 ? '3:25' : '3:21') + ' pm', n === 5 ? 'did' : '']]);
+    } else {
+      const b = boots && BOOTS[boots]; $('title').textContent = 'Winter boots';
+      h = b ? `<h1 tabindex="-1">${b[0]}</h1><p class="stp-lead">${b[1]}</p>${boots === 'stop' ? '' : `<div class="stp-two"><button type="button" class="stp-btn" data-k="other">Change it again</button></div>`}`
+        : '<h1 tabindex="-1">Now Thursday 31 December</h1><p class="stp-lead">Between 9 am and 1 pm</p><p class="stp-was late">It was Wednesday 30. Held up at the depot.</p><div class="stp-two"><button type="button" class="stp-btn go" data-k="fine">Thursday is fine</button><button type="button" class="stp-btn" data-k="other">Something else</button></div>';
+      h += steps([['Ordered', 'Tue 22 Dec', 'did'], ['Packed', 'Wed 23 Dec', 'did']].concat(boots === 'stop' ? [['Cancelled by you', 'Today', 'now']] : [['At the depot', 'Sat 26 Dec', 'now'], boots === 'shop' ? ['Ready to collect', 'Expected Thu 31 Dec', ''] : ['Delivered', 'Expected ' + (boots === 'sat' ? 'Sat 2 Jan' : 'Thu 31 Dec'), '']]));
+    }
+    $('body').innerHTML = h; if (f) ($('body').querySelector(`[data-k="${f}"]`) || $('body').querySelector('h1')).focus({ preventScroll: true });
+  }
+  const all = () => { lock(); draw(); };
+  function show(p, from) { page = p; back = from; fresh = null; guard = performance.now(); draw(); $('page').scrollTop = 0; $('app').classList.remove('off'); $('lock').inert = true; if (!hf.preview) $('body').querySelector('h1').focus({ preventScroll: true }); }
+  function hide() { if (!page) return; const to = page === 'boots' ? $('note') : $('live').querySelector('button'); page = null; guard = performance.now(); $('toast').hidden = true; $('app').classList.add('off'); $('lock').inert = false; lock(); (to.isConnected ? to : $('live').querySelector('button')).focus({ preventScroll: true }); }
+  function toast(t, fn) { $('tmsg').textContent = t; undo = fn; $('tundo').hidden = !fn; $('toast').hidden = false; hf.announce(t); clearTimeout(toastT); toastT = setTimeout(() => { if ($('toast').contains(document.activeElement)) $('body').querySelector('h1')?.focus({ preventScroll: true }); $('toast').hidden = true; }, 8000); }
+  let sheetBack = null;
+  function sheet(kind) {
+    sheetBack = kind; $('toast').hidden = true; guard = performance.now();
+    $('sheet').innerHTML = '<div class="stp-grip" aria-hidden="true"></div>' + (kind === 'where' ? `<h2 id="sh">Where should Sam leave it?</h2><div role="radiogroup" aria-labelledby="sh">${WHERE.map(([k, t]) => `<button type="button" class="stp-pick" role="radio" aria-checked="${k === where}" data-w="${k}">${t}${k === where ? '<svg width="18" height="18" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 6.5 2.7 2.7L10 3.5"/></svg>' : ''}</button>`).join('')}</div>`
+      : `<h2 id="sh">What suits you?</h2><button type="button" class="stp-pick" data-b="sat"><span>Saturday 2 January<small>Between 9 am and 1 pm</small></span></button><button type="button" class="stp-pick" data-b="shop"><span>Collect on Thursday<small>Rose Street shop, from 2 pm</small></span></button>${boots ? '<button type="button" class="stp-pick" data-b="fine"><span>Thursday 31 December<small>Between 9 am and 1 pm</small></span></button>' : ''}<button type="button" class="stp-pick red" data-b="stop"><span>Cancel the order<small>$89.00 goes back to your card</small></span></button>`) + '<button type="button" class="stp-btn" style="width:100%;margin-top:10px" data-k="no">Close</button>';
+    $('shade').hidden = $('sheet').hidden = false; $('app').inert = true; $('sheet').style.transform = '';
+    if (!hf.reducedMotion) $('sheet').animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    ($('sheet').querySelector('[aria-checked=true]') || $('sheet').querySelector('.stp-pick')).focus({ preventScroll: true });
+  }
+  function unsheet() { if ($('sheet').hidden) return; $('shade').hidden = $('sheet').hidden = true; $('app').inert = false; guard = performance.now(); draw(); ($('body').querySelector(`[data-k="${sheetBack}"]`) || $('body').querySelector('h1'))?.focus({ preventScroll: true }); }
+  const setBoots = (k) => { const was = boots; boots = k; all(); toast(k === 'stop' ? 'Order cancelled' : k === 'fine' ? 'Thanks, Thursday it is' : k === 'shop' ? 'You collect it on Thursday' : 'Changed to ' + BOOTS[k][0], () => { boots = was; all(); }); };
+  function check() {
+    if (fresh === 'wait') return; fresh = 'wait'; draw(); const k = ++checks, at = n;
+    setTimeout(() => { if (n !== at) { fresh = null; return; } fresh = k === 2 ? 'bad' : 'same'; draw(); hf.announce(fresh === 'bad' ? 'No connection. This is from ' + NEWS[n].t : 'Nothing new since ' + NEWS[n].t); }, 700);
+  }
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (e.target === $('shade') && performance.now() - guard > 450) return unsheet(); if (!b || performance.now() - guard < 450) return; const k = b.dataset.k;
+    if (k === 'open') return show('food'); if (b === $('note')) return show('boots'); if (b === $('shut')) return hide();
+    if (k === 'quick') { where = 'back'; acted = true; guard = performance.now(); lock(); return hf.announce('Sam leaves it at the back door'); }
+    if (k === 'unq') { where = 'front'; acted = false; guard = performance.now(); lock(); return hf.announce('Back to the front door'); }
+    if (k === 'check') return check(); if (k === 'where' || k === 'other') return sheet(k); if (k === 'no') return unsheet();
+    if (k === 'fine') return setBoots('fine'); if (k === 'miss') return toast('Thanks. The shop writes to you today.');
+    if (b.dataset.w) { const was = where, w = b.dataset.w; where = w; acted = false; unsheet(); all(); if (w !== was) toast(w === 'hand' ? 'Sam rings the bell' : 'Sam knows', () => { where = was; all(); }); return; }
+    if (b.dataset.b) { unsheet(); return setBoots(b.dataset.b); }
+    if (b === $('tundo')) { undo?.(); $('toast').hidden = true; guard = performance.now(); hf.announce('Undone'); ($('body').querySelector('[data-k=where],[data-k=fine],[data-k=other]') || $('body').querySelector('h1')).focus({ preventScroll: true }); }
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') return $('sheet').hidden ? hide() : unsheet();
+    if ($('sheet').hidden) return; const l = [...$('sheet').querySelectorAll('button')], i = l.indexOf(document.activeElement);
+    const d = e.key === 'ArrowDown' || (e.key === 'Tab' && !e.shiftKey) ? 1 : e.key === 'ArrowUp' || e.key === 'Tab' ? -1 : 0; if (d) { e.preventDefault(); l[(i + d + l.length) % l.length].focus(); }
+  });
+  /* Drag the choices down to close them. A touch the system takes away puts them back. */
+  let s0 = null; $('sheet').addEventListener('pointerdown', (e) => { s0 = e.clientY; }); addEventListener('pointermove', (e) => { if (s0 !== null) $('sheet').style.transform = `translateY(${Math.max(0, e.clientY - s0)}px)`; });
+  addEventListener('pointerup', (e) => { if (s0 === null) return; const d = e.clientY - s0; s0 = null; $('sheet').style.transform = ''; if (d > 80) unsheet(); else if (d > 8) guard = performance.now(); }); addEventListener('pointercancel', () => { s0 = null; $('sheet').style.transform = ''; p0 = null; $('pull').style.height = 0; });
+  /* Pull the page down to check. */
+  let p0 = null, p = 0; const pg = $('page');
+  const start = (y) => { p0 = pg.scrollTop <= 0 && page === 'food' && n < 5 ? y : null; p = 0; }, move = (y, e) => { if (p0 === null) return; p = Math.max(0, (y - p0) * .5); if (p > 4 && e.cancelable) e.preventDefault(); $('pull').style.height = Math.min(p, 64) + 'px'; $('pull').textContent = p > 44 ? 'Let go to check' : 'Pull to check'; }, end = () => { if (p0 === null) return; p0 = null; $('pull').style.height = 0; if (p > 8) guard = performance.now(); if (p > 44) check(); };
+  pg.addEventListener('touchstart', (e) => start(e.touches[0].clientY), { passive: true }); pg.addEventListener('touchmove', (e) => move(e.touches[0].clientY, e), { passive: false }); pg.addEventListener('touchend', end);
+  pg.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') start(e.clientY); }); addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') move(e.clientY, e); }); addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse') end(); });
+
+  setInterval(() => { if (hf.paused || !$('sheet').hidden) return; if (n === 5) { if (hf.preview) { n = 0; all(); } return; } if (fresh === 'wait') return; const old = NEWS[n]; n++; fresh = null; if (n === 5 && page === 'food') $('toast').hidden = true; all(); const s = NEWS[n]; if (n > 3 || s.when !== old.when) hf.announce(`Groceries. ${s.when}. ${n === 5 ? put() : s.late || s.line}`); }, hf.preview ? 3500 : 10000);
+  if (hf.preview) n = 1;
+  lock();
+})();
+</script>
+</body>
+</html>
