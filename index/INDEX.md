@@ -21,19 +21,19 @@ Search instead of scanning: `node scripts/find.mjs "volume knob" --form car`.
 
 | Form factor | Element | Component | Pattern | Layout | Level not set | All |
 |---|---|---|---|---|---|---|
-| Watch |  | 1 |  |  | 8 | 9 |
-| Phone |  |  | 1 |  | 27 | 28 |
+| Watch |  | 2 |  |  | 7 | 9 |
+| Phone |  | 1 | 4 |  | 23 | 28 |
 | Foldable |  |  |  |  | 2 | 2 |
 | Tablet |  |  | 1 |  | 10 | 11 |
-| Desktop |  |  |  |  | 26 | 26 |
-| Car |  |  |  |  | 7 | 7 |
+| Desktop |  | 1 | 2 |  | 23 | 26 |
+| Car |  | 2 | 1 |  | 4 | 7 |
 | TV |  |  |  |  | 3 | 3 |
-| Console |  |  |  |  | 4 | 4 |
+| Console |  |  | 1 |  | 3 | 4 |
 | Spatial |  |  |  |  | 5 | 5 |
 | Kiosk |  |  |  |  | 4 | 4 |
 | Home |  |  |  |  | 1 | 1 |
 | E-ink |  |  | 1 |  | 1 | 2 |
-| Terminal |  |  |  |  | 6 | 6 |
+| Terminal |  |  | 1 |  | 5 | 6 |
 | Panel |  |  |  |  | 2 | 2 |
 
 ## Watch
@@ -44,6 +44,7 @@ Wrist wearables: seconds-long glances, one finger, a rotating crown.
 
 | Component | What it does | Category | Input | Origin | Score | Feel |
 |---|---|---|---|---|---|---|
+| [Crown Value Scrubber](../components/watch/crown-value-scrubber/) `crown-value-scrubber` | Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. | input | crown, drag, tap, long-press, keyboard | sourced | 3.8 | Slow notches never missed, so 24.5 took one careful turn. A hard spin always lands on a round number, but which one is a guess. |
 | [Heard-There Flick](../components/watch/heard-there-flick/) `heard-there-flick` | Flick from the middle of the watch toward a birdsong to log where it was, then turn the crown to say what it was. | gesture | drag, crown, tap, keyboard, glance | original |  |  |
 
 ### Watch: Level not set
@@ -51,7 +52,6 @@ Wrist wearables: seconds-long glances, one finger, a rotating crown.
 | Component | What it does | Category | Input | Origin | Score | Feel |
 |---|---|---|---|---|---|---|
 | [Bezel Twist to Answer](../components/watch/bezel-twist-call-answer/) `bezel-twist-call-answer` | Twist the edge clockwise to answer a call or anticlockwise to reject it, without aiming at a button. | communication | rotate, crown, drag, tap, keyboard | sourced |  |  |
-| [Crown Value Scrubber](../components/watch/crown-value-scrubber/) `crown-value-scrubber` | Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. | input | crown, drag, tap, long-press, keyboard | sourced | 3.8 | Slow notches never missed, so 24.5 took one careful turn. A hard spin always lands on a round number, but which one is a guess. |
 | [Dive Safety Stop Gate](../components/watch/dive-safety-stop-gate/) `dive-safety-stop-gate` | Steer your ascent with the crown, hold inside the stop zone and let the countdown run to clear it. | feedback-status | crown, tap, drag, keyboard, glance | sourced |  |  |
 | [Edge-Hugging List Action](../components/watch/edge-hugging-list-action/) `edge-hugging-list-action` | Scroll a round list and the main action swells up from the bottom curve when you reach the end. | selection | scroll, crown, drag, swipe, tap, keyboard | sourced |  |  |
 | [Drag the Flag Yardage](../components/watch/green-flag-yardage-drag/) `green-flag-yardage-drag` | Drag the flag to where the hole is cut today and watch the distance to it update as you move. | maps-location | drag, tap, crown, keyboard | sourced |  |  |
@@ -63,17 +63,25 @@ Wrist wearables: seconds-long glances, one finger, a rotating crown.
 
 Handsets held in one hand, driven mostly by a thumb.
 
+### Phone: Component
+
+| Component | What it does | Category | Input | Origin | Score | Feel |
+|---|---|---|---|---|---|---|
+| [Pull-Down Action Picker](../components/phone/pull-action-picker/) `pull-action-picker` | Pull a page past its top, slide a little left or right, and let go to open a new tab, reload or close the tab. | gesture | drag, swipe, tap, keyboard | sourced | 3.7 | One pull and a small slide did it all; the highlight stretching to the next icon told me what release would do. Near the screen edge the slide runs out of room. |
+
 ### Phone: Pattern
 
 | Component | What it does | Category | Input | Origin | Score | Feel |
 |---|---|---|---|---|---|---|
+| [Ask-or-Guess Line](../components/phone/ask-or-guess-line/) `ask-or-guess-line` | Slide a line through an assistant's doubts: above it, it must ask you; below it, it may guess. | ai-agent | drag, tap, keyboard | original | 4 | Dragging the line felt like setting a tolerance: items flipped as it passed. Then I tapped the lit Ask on diets and it became Guess. |
 | [Pinch to Fold Summary](../components/phone/pinch-to-fold-summary/) `pinch-to-fold-summary` | Pinch an article and it folds up like paper into a short summary; spread to unfold it again. | ai-agent | pinch, drag, tap, scroll, keyboard | sourced |  |  |
+| [Predictive Back Peek](../components/phone/predictive-back-peek/) `predictive-back-peek` | Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. | navigation | swipe, drag, tap, keyboard | sourced | 4 | The page came loose like a card and I could see the list waiting behind it, so Back stopped being a guess. A short, half-hearted flick just springs back. |
+| [Two-Stage Swipe Triage](../components/phone/two-stage-swipe-triage/) `two-stage-swipe-triage` | Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. | gesture | swipe, drag, tap, keyboard | sourced | 3.7 | Colour and word flip under the finger, so I knew what release would do. Delete needs over half the screen, so I had to start near the left edge. |
 
 ### Phone: Level not set
 
 | Component | What it does | Category | Input | Origin | Score | Feel |
 |---|---|---|---|---|---|---|
-| [Ask-or-Guess Line](../components/phone/ask-or-guess-line/) `ask-or-guess-line` | Slide a line through an assistant's doubts: above it, it must ask you; below it, it may guess. | ai-agent | drag, tap, keyboard | original | 4 | Dragging the line felt like setting a tolerance: items flipped as it passed. Then I tapped the lit Ask on diets and it became Guess. |
 | [Breakpoint Widget Resizer](../components/phone/breakpoint-widget-resizer/) `breakpoint-widget-resizer` | Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. | data-display | long-press, drag, tap, keyboard | sourced |  |  |
 | [Cover Overspending Sheet](../components/phone/cover-overspending-sheet/) `cover-overspending-sheet` | Fix a budget pocket that went negative by sliding money out of others until the hole is sewn shut. | input | tap, drag, type, keyboard | sourced |  |  |
 | [Crosshair Forecast Map](../components/phone/crosshair-forecast-map/) `crosshair-forecast-map` | Slide a weather map under a fixed crosshair and the reading and forecast strip follow the spot beneath. | maps-location | drag, swipe, tap, keyboard, scroll | sourced |  |  |
@@ -91,13 +99,10 @@ Handsets held in one hand, driven mostly by a thumb.
 | [Muscle Recovery Map](../components/phone/muscle-recovery-map/) `muscle-recovery-map` | Tap muscles on a body you can spin to see what is tired, then drag time forward and watch it recover. | data-viz | tap, swipe, drag, keyboard | sourced |  |  |
 | [Pattern Unlock Grid](../components/phone/pattern-unlock-grid/) `pattern-unlock-grid` | Draw one line through nine dots to open a photo vault, or set a new pattern while the dots you can reach light up. | onboarding-auth | drag, tap, keyboard | sourced |  |  |
 | [Peek and Drag Lock Screen](../components/phone/peek-hold-notifications/) `peek-hold-notifications` | Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. | gesture | long-press, drag, tap, glance, keyboard | sourced |  |  |
-| [Predictive Back Peek](../components/phone/predictive-back-peek/) `predictive-back-peek` | Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. | navigation | swipe, drag, tap, keyboard | sourced | 4 | The page came loose like a card and I could see the list waiting behind it, so Back stopped being a guess. A short, half-hearted flick just springs back. |
-| [Pull-Down Action Picker](../components/phone/pull-action-picker/) `pull-action-picker` | Pull a page past its top, slide a little left or right, and let go to open a new tab, reload or close the tab. | gesture | drag, swipe, tap, keyboard | sourced | 3.7 | One pull and a small slide did it all; the highlight stretching to the next icon told me what release would do. Near the screen edge the slide runs out of room. |
 | [Rear Dot-Matrix Toys](../components/phone/rear-dot-matrix-toys/) `rear-dot-matrix-toys` | Tap one button to cycle tiny toys on a round LED matrix; hold it to spin the bottle, shake a fortune or run a timer. | feedback-status | tap, long-press, drag, tilt, glance, keyboard | sourced |  |  |
 | [Single-Line Card Field](../components/phone/single-line-card-field/) `single-line-card-field` | Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. | commerce | type, tap, keyboard | sourced |  |  |
 | [Hold-and-Slide Thumb Button](../components/phone/thumb-hold-tab-dock/) `thumb-hold-tab-dock` | Hold one button at the bottom of the screen, slide out to a recent tab or page action, and let go to jump there. | navigation | long-press, drag, tap, type, keyboard | sourced |  |  |
 | [Two-Finger Range Compare](../components/phone/two-finger-range-compare/) `two-finger-range-compare` | Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. | data-viz | long-press, drag, keyboard, tap | sourced |  |  |
-| [Two-Stage Swipe Triage](../components/phone/two-stage-swipe-triage/) `two-stage-swipe-triage` | Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. | gesture | swipe, drag, tap, keyboard | sourced | 3.7 | Colour and word flip under the finger, so I knew what release would do. Delete needs over half the screen, so I had to start near the left edge. |
 | [Voice Barge-In Live](../components/phone/voice-barge-in-live/) `voice-barge-in-live` | Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. | ai-agent | voice, tap, long-press, keyboard | sourced |  |  |
 | [Wallet Card Stack](../components/phone/wallet-card-stack/) `wallet-card-stack` | Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. | commerce | tap, long-press, drag, swipe, scroll, keyboard | sourced |  |  |
 
@@ -141,6 +146,19 @@ iPad-class slabs: two hands, a stylus, room for panes.
 
 Pointer and keyboard apps, native or in a browser.
 
+### Desktop: Component
+
+| Component | What it does | Category | Input | Origin | Score | Feel |
+|---|---|---|---|---|---|---|
+| [Wordless Control Panel](../components/desktop/wordless-control-panel/) `wordless-control-panel` | Set a whole computer from one small panel with no labels, then draw your own desktop pattern pixel by pixel. | controls | tap, double-tap, drag, hover, keyboard | sourced | 3.7 | You learn it by poking. The panel answers each poke with a blink, a repeat or a new desktop, and undo makes poking safe. |
+
+### Desktop: Pattern
+
+| Component | What it does | Category | Input | Origin | Score | Feel |
+|---|---|---|---|---|---|---|
+| [Ripening Question Tray](../components/desktop/ripening-question-tray/) `ripening-question-tray` | See which of an agent's guesses has the most work resting on it, and answer that one before it gets expensive to change. | ai-agent | tap, hover, keyboard, glance | original | 4 | The rising minutes nagged me to settle tone first. Undo put finished pages back at once, so changing the units never felt like a gamble. |
+| [Spot-Check Until Sure](../components/desktop/spot-check-until-sure/) `spot-check-until-sure` | Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. | ai-agent | keyboard, tap, drag | original | 4.3 | Each right answer nudged the jaw down a little and one mistake threw it back up, so I read every card more carefully than I meant to. |
+
 ### Desktop: Level not set
 
 | Component | What it does | Category | Input | Origin | Score | Feel |
@@ -161,30 +179,37 @@ Pointer and keyboard apps, native or in a browser.
 | [Price Ladder Order Entry](../components/desktop/price-ladder-order-entry/) `price-ladder-order-entry` | Click a price level to place an order, drag it to reprice it, and watch the market climb a ladder that stays still. | controls | tap, drag, scroll, keyboard, hover | sourced |  |  |
 | [Proximity Audio Floor](../components/desktop/proximity-audio-floor/) `proximity-audio-floor` | Walk a small avatar around a shared floor; people's video and voice fade in as you approach and out as you leave. | collaboration | keyboard, tap, drag, hover | sourced |  |  |
 | [Reading Level Slider](../components/desktop/reading-level-slider/) `reading-level-slider` | Drag a vertical slider to rewrite a whole document from kindergarten to graduate school, then step back. | ai-agent | hover, tap, drag, keyboard | sourced |  |  |
-| [Ripening Question Tray](../components/desktop/ripening-question-tray/) `ripening-question-tray` | See which of an agent's guesses has the most work resting on it, and answer that one before it gets expensive to change. | ai-agent | tap, hover, keyboard, glance | original | 4 | The rising minutes nagged me to settle tone first. Undo put finished pages back at once, so changing the units never felt like a gamble. |
 | [Ripple Storyline Timeline](../components/desktop/ripple-storyline-timeline/) `ripple-storyline-timeline` | Reorder film clips and the rest slide aside and close ranks, with titles and sound still hooked to their shot. | creation-editing | drag, hover, keyboard, tap, scroll | sourced |  |  |
 | [Risk and Reward Position Box](../components/desktop/risk-reward-position-box/) `risk-reward-position-box` | Drag target, entry and stop on a candlestick chart and see position size, payoff ratio and end balance update. | data-viz | drag, keyboard, tap, hover | sourced |  |  |
 | [Scrolling Tile Strip](../components/desktop/scrolling-tile-strip/) `scrolling-tile-strip` | Tile windows in columns on an endless sideways strip, so opening one more never shrinks the ones you are using. | navigation | keyboard, drag, scroll, tap | sourced |  |  |
-| [Spot-Check Until Sure](../components/desktop/spot-check-until-sure/) `spot-check-until-sure` | Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. | ai-agent | keyboard, tap, drag | original | 4.3 | Each right answer nudged the jaw down a little and one mistake threw it back up, so I read every card more carefully than I meant to. |
 | [Table Lens Data Grid](../components/desktop/table-lens-grid/) `table-lens-grid` | See 240 rows at once as thin bars, and push a lens over them to read the real values in place. | data-display | hover, drag, scroll, keyboard, tap, type | sourced |  |  |
 | [Tonal Range Colour Wheels](../components/desktop/tonal-range-colour-wheels/) `tonal-range-colour-wheels` | Push shadows, midtones and highlights toward any hue on three trackballs while a live scope proves what you did. | creation-editing | drag, double-tap, keyboard, type, scroll, hover | sourced |  |  |
 | [Transit Reach and Meet-up Map](../components/desktop/transit-reach-meetup-map/) `transit-reach-meetup-map` | Drag a pin and a minutes slider to light up everywhere transit can take you, then overlap two people. | maps-location | drag, tap, keyboard, hover | sourced |  |  |
 | [WIP-Limit Kanban with Split Columns](../components/desktop/wip-limit-kanban/) `wip-limit-kanban` | Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. | collaboration | drag, keyboard, tap, hover, long-press | sourced |  |  |
-| [Wordless Control Panel](../components/desktop/wordless-control-panel/) `wordless-control-panel` | Set a whole computer from one small panel with no labels, then draw your own desktop pattern pixel by pixel. | controls | tap, double-tap, drag, hover, keyboard | sourced | 3.7 | You learn it by poking. The panel answers each poke with a blink, a repeat or a new desktop, and undo makes poking safe. |
 
 ## Car
 
 Centre stacks and clusters: glanceable in under two seconds, usable at arm's length.
 
-### Car: Level not set
+### Car: Component
 
 | Component | What it does | Category | Input | Origin | Score | Feel |
 |---|---|---|---|---|---|---|
 | [Airflow Drag Field](../components/car/airflow-drag-field/) `airflow-drag-field` | Aim cabin air by dragging glowing air waves out of a dash-wide vent; pull off-centre and the stream splits in two. | controls | drag, tap, long-press, keyboard, crown | sourced | 3.8 | The air bends with my finger and splits by itself, so I aimed by looking at the seat, not at a setting. Every aim sends half the air to the middle. |
+| [Driving-State List](../components/car/driving-state-list/) `driving-state-list` | Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. | selection | tap, scroll, keyboard, crown, voice | sourced | 3.8 | Shifting to Drive shrank the notes around my row and the row stayed put, so I never had to search again. The five-step meter took me a while to understand. |
+
+### Car: Pattern
+
+| Component | What it does | Category | Input | Origin | Score | Feel |
+|---|---|---|---|---|---|---|
+| [Finger-Count Touch Anywhere](../components/car/finger-count-touch-anywhere/) `finger-count-touch-anywhere` | Put two to five fingers anywhere on a blank screen and slide: the number of fingers picks the setting. | gesture | drag, tap, keyboard, crown | sourced | 3.3 | Any spot works and the scale opens under my fingers, but a slightly narrow spread gave me temperature when I meant seat heat. |
+
+### Car: Level not set
+
+| Component | What it does | Category | Input | Origin | Score | Feel |
+|---|---|---|---|---|---|---|
 | [AR Road Ribbon HUD](../components/car/ar-road-ribbon/) `ar-road-ribbon` | Follow arrows that lie on the road, stand up and fan into your turn, and tuck behind the van in front. | maps-location | glance, keyboard, drag, crown, tap | sourced |  |  |
 | [Charge Stop Balancer](../components/car/charge-stop-balancer/) `charge-stop-balancer` | Trade fewer long charging stops for quicker short ones, and watch the EV route, battery trace and arrival time replan. | maps-location | tap, drag, keyboard, crown, voice | sourced |  |  |
-| [Driving-State List](../components/car/driving-state-list/) `driving-state-list` | Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. | selection | tap, scroll, keyboard, crown, voice | sourced | 3.8 | Shifting to Drive shrank the notes around my row and the row stayed put, so I never had to search again. The five-step meter took me a while to understand. |
-| [Finger-Count Touch Anywhere](../components/car/finger-count-touch-anywhere/) `finger-count-touch-anywhere` | Put two to five fingers anywhere on a blank screen and slide: the number of fingers picks the setting. | gesture | drag, tap, keyboard, crown | sourced | 3.3 | Any spot works and the scale opens under my fingers, but a slightly narrow spread gave me temperature when I meant seat heat. |
 | [Hands-Free Driving Light Bar](../components/car/hands-free-light-bar/) `hands-free-light-bar` | Hand over the steering, look away at a phone, and see a glowing wheel bar go from calm green to a red demand. | feedback-status | drag, tap, long-press, keyboard, glance | sourced |  |  |
 | [Night Panel Cluster](../components/car/night-panel-cluster/) `night-panel-cluster` | Press one button and the dashboard goes dark except for speed. Other gauges wake only when they need you. | data-display | tap, long-press, drag, crown, keyboard, glance | sourced |  |  |
 
@@ -204,13 +229,18 @@ Ten feet away with a remote: focus is the cursor.
 
 Handheld and living-room games: sticks, face buttons and shoulders.
 
+### Console: Pattern
+
+| Component | What it does | Category | Input | Origin | Score | Feel |
+|---|---|---|---|---|---|---|
+| [Flow Pipe Tile Swap](../components/console/flow-pipe-tile-swap/) `flow-pipe-tile-swap` | Swap pipe tiles to stay one step ahead of a rising fluid, steer round the alarms, and pay to skip if it goes wrong. | selection | gamepad, dpad, tap, drag, long-press, keyboard | sourced | 3.8 | Each good swap buys seconds on the gauge, so building ahead calms you down. The first look at a new board is the only real rush. |
+
 ### Console: Level not set
 
 | Component | What it does | Category | Input | Origin | Score | Feel |
 |---|---|---|---|---|---|---|
 | [Attache Grid Inventory](../components/console/attache-grid-inventory/) `attache-grid-inventory` | Pack a case where every item takes real squares: lift, rotate, drop, swap, stack, and make room for one more find. | selection | gamepad, dpad, drag, keyboard, tap | sourced |  |  |
 | [Daisywheel Text Entry](../components/console/daisywheel-text-entry/) `daisywheel-text-entry` | Type with a gamepad: push the stick at one of eight petals, then press the face button that matches the letter. | input | gamepad, dpad, keyboard, drag, tap | sourced |  |  |
-| [Flow Pipe Tile Swap](../components/console/flow-pipe-tile-swap/) `flow-pipe-tile-swap` | Swap pipe tiles to stay one step ahead of a rising fluid, steer round the alarms, and pay to skip if it goes wrong. | selection | gamepad, dpad, tap, drag, long-press, keyboard | sourced | 3.8 | Each good swap buys seconds on the gauge, so building ahead calms you down. The first look at a new board is the only real rush. |
 | [Slow-Time Radial Wheel](../components/console/slow-time-radial-wheel/) `slow-time-radial-wheel` | Hold a shoulder button to slow the world, flick to one of eight slots, cycle inside it, and release to equip. | selection | gamepad, dpad, keyboard, drag, hover, tap, long-press, scroll | sourced |  |  |
 
 ## Spatial
@@ -270,12 +300,17 @@ E-readers, labels and paper-like notes: slow refresh, no glow, no motion.
 
 Text interfaces and CLIs: a character grid under a keyboard.
 
+### Terminal: Pattern
+
+| Component | What it does | Category | Input | Origin | Score | Feel |
+|---|---|---|---|---|---|---|
+| [Likeness Password Terminal](../components/terminal/likeness-password-terminal/) `likeness-password-terminal` | Find the password hidden in a wall of symbols: each wrong word tells you how many letters sit in the right place. | input | keyboard, hover, tap, long-press, dpad | sourced | 3.7 | Crossing words out feels like pencil work: the shared letters light up, you count, press M, and the list shrinks to one word you are sure of. |
+
 ### Terminal: Level not set
 
 | Component | What it does | Category | Input | Origin | Score | Feel |
 |---|---|---|---|---|---|---|
 | [Fuzzy Finder with Live Preview](../components/terminal/fuzzy-finder-preview/) `fuzzy-finder-preview` | Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. | selection | type, keyboard, tap, double-tap, drag, scroll | sourced |  |  |
-| [Likeness Password Terminal](../components/terminal/likeness-password-terminal/) `likeness-password-terminal` | Find the password hidden in a wall of symbols: each wrong word tells you how many letters sit in the right place. | input | keyboard, hover, tap, long-press, dpad | sourced | 3.7 | Crossing words out feels like pencil work: the shared letters light up, you count, press M, and the list shrinks to one word you are sure of. |
 | [Line-by-Line Staging Diff](../components/terminal/line-staging-diff/) `line-staging-diff` | Walk a diff with the keyboard and move whole hunks, or just chosen lines, into the next commit. | creation-editing | keyboard, tap, drag, scroll, type | sourced |  |  |
 | [Log Histogram Time Hop](../components/terminal/log-histogram-time-hop/) `log-histogram-time-hop` | Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. | navigation | keyboard, scroll, tap, type, drag | sourced |  |  |
 | [Plan Approval Prompt](../components/terminal/plan-approval-prompt/) `plan-approval-prompt` | Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. | ai-agent | keyboard, type, tap | sourced |  |  |
