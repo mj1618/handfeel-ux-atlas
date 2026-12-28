@@ -158,7 +158,7 @@ const MONEY = {
   NZD: { sign: 'NZ$', tax: 'include GST', starter: 26, pro: 52, business: 84, extra: [4.5, 4.5, 1.6] },
   GBP: { sign: '£', tax: 'include VAT', starter: 13, pro: 26, business: 42, extra: [2.2, 2.2, 0.8] },
 };
-let period = 'month', currency = 'AUD', current = '', off = 0;
+let period = 'month', currency = 'AUD', current = '', paidBy = 'month', off = 0;
 const amount = (n) => ui.money(n, MONEY[currency].sign);
 const list = (p, i) => ({ base: MONEY[currency][p.id], extra: MONEY[currency].extra[i] });
 const fits = (p) => US.projects <= p.projects && US.workspaces <= p.workspaces;
@@ -181,17 +181,18 @@ function draw() {
   $('#plans').innerHTML = PLANS.map((p, i) => {
     const s = sum(p, i), here = p.id === current, isFit = !current && p === fit;
     const note = !fits(p) ? `You have ${US.projects} projects. ${p.name} allows ${p.projects}.` : isFit ? `Lowest price that fits your team` : '';
-    const label = here ? '' : current ? `${i > now ? 'Upgrade' : 'Downgrade'} to ${p.name}` : `Choose ${p.name}`;
+    const turn = here && period !== paidBy; // the same plan, paid the other way
+    const label = turn ? `Switch to ${period === 'year' ? 'yearly' : 'monthly'}` : here ? '' : current ? `${i > now ? 'Upgrade' : 'Downgrade'} to ${p.name}` : `Choose ${p.name}`;
     const lines = period === 'year' ? `${amount(s.price / 12)} a month, paid once a year` : `${amount(s.price * 12)} over a year`;
     return `<section class="plan${isFit || here ? ' is-fit' : ''}" aria-labelledby="n-${p.id}">
       <h2 id="n-${p.id}">${p.name}${isFit ? '<span class="ui-badge ui-badge--accent">Fits you</span>' : ''}</h2>
       <p class="plan__who">${p.who}</p>
       <div class="plan__price">${off ? `<s><span class="ui-sr">Usual price </span>${amount(s.full)}</s>` : ''}<b>${amount(s.price)}</b> <span>${per(period)}</span>
         <small>${s.more ? `${amount(s.mine)} for your ${US.members} members` : lines}</small></div>
-      <div class="plan__act">${here ? `<span class="is-now">${ui.icon('check', 'sm')}Current plan</span>` : `<button class="ui-btn ui-btn--lg ui-btn--block${isFit ? ' ui-btn--primary' : ''}" data-plan="${p.id}">${label}</button>`}<p>${here ? `Next payment ${amount(s.mine)} on ${day(next())}` : note}</p></div>
+      <div class="plan__act">${here && !turn ? `<span class="is-now">${ui.icon('check', 'sm')}Current plan</span>` : `<button class="ui-btn ui-btn--lg ui-btn--block${isFit ? ' ui-btn--primary' : ''}" data-plan="${p.id}">${label}</button>`}<p>${turn ? `Current plan, paid ${paidBy === 'year' ? 'yearly' : 'monthly'}` : here ? `Next payment ${amount(s.mine)} on ${day(next())}` : note}</p></div>
       <dl class="limits"><dt>Members included</dt><dd>${p.members}</dd><dt>Each extra member</dt><dd>${amount(s.extra)}</dd><dt>Active projects</dt><dd>${p.projects === Infinity ? 'Unlimited' : p.projects}</dd><dt>Workspaces</dt><dd>${p.workspaces === 1 ? 1 : `Up to ${p.workspaces}`}</dd></dl>
       <p class="short">${p.members} members, then ${amount(s.extra)} each. ${p.projects === Infinity ? 'Unlimited projects' : `${p.projects} projects`}. ${p.workspaces === 1 ? '1\u00a0workspace' : `Up to ${p.workspaces}\u00a0workspaces`}.</p>
-      ${wide.matches ? `<div class="adds"><h3>${ADDS[p.id][0]}</h3>${adds(p)}</div>` : `<details class="adds"><summary>${ADDS[p.id][0]}${ui.icon('chevron-down', 'sm')}</summary>${adds(p)}</details>`}
+      ${wide.matches ? `<div class="adds"><h3>${ADDS[p.id][0]}</h3>${adds(p)}</div>` : `<details class="adds"><summary>${ADDS[p.id][0]}${i ? ` ${ADDS[p.id][1].length} more` : ""}${ui.icon('chevron-down', 'sm')}</summary>${adds(p)}</details>`}
     </section>`;
   }).join('');
 }
@@ -205,16 +206,16 @@ $('#plans').addEventListener('click', (e) => {
   const b = e.target.closest('[data-plan]'); if (!b) return;
   const p = plan(b.dataset.plan), i = PLANS.indexOf(p), s = sum(p, i), was = current;
   if (was) {
-    const q = new URLSearchParams({ from: was, to: p.id, by: period }), theme = new URLSearchParams(location.search).get('theme');
+    const q = new URLSearchParams({ from: was, by: paidBy, to: p.id, want: period }), theme = new URLSearchParams(location.search).get('theme');
     if (theme) q.set('theme', theme);
     location.href = `change-with-the-sum.html?${q}`; return;
   }
   const lines = [[`${p.name}, ${period === 'year' ? '12 months' : 'one month'}`, amount(s.price)]];
   if (s.more) lines.push([`${s.more} extra members`, amount(s.mine - s.price)]);
-  confirmPay({ title: `Start ${p.name}`, lines, total: s.mine, show: amount, tax: currency === 'GBP' ? s.mine / 6 : currency === 'NZD' ? s.mine * 3 / 23 : s.mine / 11, taxName: currency === 'GBP' ? 'VAT' : 'GST',
+  confirmPay({ title: `Start the ${p.name} plan`, lines, total: s.mine, show: amount, tax: currency === 'GBP' ? s.mine / 6 : currency === 'NZD' ? s.mine * 3 / 23 : s.mine / 11, taxName: currency === 'GBP' ? 'VAT' : 'GST',
     warn: fits(p) ? '' : `${p.name} allows ${p.projects} active projects and you have ${US.projects}. After paying you choose which ones stay active.`,
     after: `${amount(s.mine)} on ${day(next())} and every ${period} after`,
-    done() { current = p.id; draw(); ui.toast(`You are on ${p.name}. The receipt is in your email.`, { kind: 'good' }); $('#title').tabIndex = -1; $('#title').focus(); } }, b);
+    done() { current = p.id; paidBy = period; draw(); ui.toast(`You are on ${p.name}. The receipt is in your email.`, { kind: 'good' }); $('#title').tabIndex = -1; $('#title').focus(); } }, b);
 });
 $('#big').addEventListener('click', (e) => ui.open('ask', e.currentTarget));
 $('#ask-form').addEventListener('submit', (e) => {
@@ -225,7 +226,7 @@ $('#ask-form').addEventListener('submit', (e) => {
 });
 document.addEventListener('ui:state', () => {
   const s = ui.state;
-  period = s === 'yearly' ? 'year' : 'month'; current = s === 'current' ? 'pro' : ''; off = s === 'discount' ? 0.25 : 0;
+  period = s === 'yearly' ? 'year' : 'month'; current = s === 'current' ? 'pro' : ''; paidBy = 'month'; off = s === 'discount' ? 0.25 : 0;
   $$('#period button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === period)));
   draw();
 });

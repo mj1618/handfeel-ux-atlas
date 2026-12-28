@@ -4,7 +4,7 @@
 Visitors pick their group first, and each group gets its own page and button.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Two to four groups with truly different goals: employers and job seekers, landlords and tenants, clinics and patients
 - Avoid when: One group makes up most of the visits, or people cannot tell which group they are
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. First screen: a headline that is true for all, one sentence with what it is that ends in the question "Which one are you?"
 3. Three equal choices in a row. Each: "I manage a team" as title, what they can do here, two facts they want to know first (price, what is needed), and where it leads: "For managers"
 4. "Something else?" with phone and email for everybody else
-5. The page of a group: headline, sentence, its own main action on the first screen, three points, a picture made for them, three questions of that group
+5. The page of a group: headline, sentence, its own main action on the first screen, three or four points (for employees the first one is "Free for employees"), a picture made for them, three questions of that group
 6. Actions: managers "Start free for 30 days"; employees their mobile number and "Text me the link"; payroll "Download a sample file"
 
 ## Flow
@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The choice is kept on the device, not in an account, and changes with every use of the switch. The name in the header always leads back to the question
 - Nothing is hidden from the others: employees can read the prices for managers
 - Employees: the answer is the same whether the number is known or not: "If 0491 570 006 is registered, a link is on its way."
-- Payroll: the sample file downloads at once, without an address. The size and type stand beside the button
+- Payroll: the sample file downloads at once, without an address, and once even after a double press. The size and type stand beside the button
 
 ## States
 
@@ -60,7 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The choices are three rows with title, one sentence and the link; the two facts are left out so that all three fit on the first screen and a half. After the choice the switch is a row of three tabs under the header and stays there. The number field opens the number keys.
+The choices are three rows with title, one sentence and the link; the two facts are left out so that all three fit on the first screen. The page of each group must repeat them. After the choice the switch is a row of three tabs under the header and stays there. The number field opens the number keys.
 
 ## Accessibility
 
@@ -86,3 +86,11 @@ The choices are three rows with title, one sentence and the link; the two facts 
 
 - [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md): Scroll through one page: promise, how it works, features, proof, price, questions.
 - [Contact by topic](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
+
+## Tested by agents, not by people
+
+- Feel: The fastest way to an answer for somebody who is not the buyer, one step slower for the buyer.
+- Reached 10 of 10 goals, 1.7 presses on average, ease 5.2 of 7
+- Easy: The employee saw what they can do and that it is free after one press; Wrong group is repaired with one press in the header; Each group gets its own action, down to a sample file for payroll
+- Hard: The price for more than 25 people is two presses away, inside a question; Managers need four presses to finish, one more than on the other trial pages; Before the choice there is nothing to look at
+- Verdict: ship

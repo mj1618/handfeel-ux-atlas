@@ -98,7 +98,7 @@
     .moments { gap: 0; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; } .moments button { display: block; min-height: 48px; padding: 6px 4px; border: 0; border-radius: 0; text-align: center; font-size: var(--fs-13); line-height: 18px; } .moments button + button { border-left: 1px solid var(--line-press); } .moments i { display: none; } .tale { min-height: 40px; }
     .shot__zoom { opacity: 1; } .stage .shot__zoom, .shot__zoom { position: static; margin: 10px auto 0; background: none; color: var(--text); border: 1px solid var(--line-press); height: 36px; width: max-content; display: flex; }
     .part { grid-template-columns: 1fr; gap: var(--sp-6); padding: var(--sp-10) 0; } .part--flip > div { order: 0; } .end { padding: var(--sp-10) 0; } .end .wrap { grid-template-columns: 1fr; gap: var(--sp-8); } .end .ui-btn { width: 100%; }
-    .big { width: 100vw; } .big__pic { min-height: 0; overflow-x: auto; justify-content: start; } .big__pic > .pic.is-wide { width: 900px; max-width: none; } .big__pic > .pic.is-mid { width: calc(100vw - 32px); } .big__pic .panel { display: none; } .big__pic .week .s { position: sticky; left: 0; z-index: 1; background: var(--surface); } .big__pic:has(.is-mid) { justify-content: stretch; } .big__pic:has(.handset) { justify-content: center; }
+    .big { width: 100vw; } .big__pic { min-height: 0; overflow-x: auto; justify-content: start; } .big__pic > .pic.is-wide { width: 900px; max-width: none; } .big__pic > .pic.is-mid { width: calc(100vw - 32px); } .big__pic .panel { display: none; } .big__pic .is-wide .app__bar > b { position: sticky; left: 12px; } .big__pic .is-wide .app__bar > .w-only { position: sticky; left: 116px; } .big__pic .week .s { position: sticky; left: 0; z-index: 1; background: var(--surface); } .big__pic:has(.is-mid) { justify-content: stretch; } .big__pic:has(.handset) { justify-content: center; }
   }
 </style>
 </head>
@@ -148,16 +148,17 @@
   /* The next page: the form behind every main button. Back brings you to the same place on the landing page. */
   const byId = (i) => document.getElementById(i);
   const VIEWS = { start: ['Start your free 30 days', 'No card needed. Setting up takes about 10 minutes.', 'Create account'], 'sign-in': ['Sign in', 'We send a link to your email. There is no password to remember.', 'Send me a link'] };
-  let lastY = 0, viewNow = '';
-  function route() {
+  let lastY = 0, lastHash = '', viewNow = '';
+  let place = 0; addEventListener('scroll', () => { if (!viewNow && !VIEWS[location.hash.slice(1)]) place = scrollY; }, { passive: true });
+  function route(e) {
     const h = location.hash.slice(1), v = VIEWS[h];
     if (byId('site-menu')?.matches(':popover-open')) byId('site-menu').hidePopover();
     if (v) {
-      if (!viewNow) lastY = scrollY; viewNow = h;
+      if (!viewNow) { lastY = place; lastHash = e?.oldURL ? new URL(e.oldURL).hash.slice(1) : ''; } viewNow = h;
       byId('main').hidden = true; byId('view').hidden = false; document.body.classList.add('is-view');
       byId('view-title').textContent = v[0]; byId('view-lead').textContent = v[1]; if (byId('view-go')) { byId('view-go').textContent = v[2]; byId('view-home').hidden = h !== 'start'; }
       byId('view-ask').hidden = false; byId('view-done').hidden = true; scrollTo({ top: 0, behavior: 'instant' }); byId('view-title').focus();
-    } else if (viewNow) { viewNow = ''; byId('main').hidden = false; byId('view').hidden = true; document.body.classList.remove('is-view'); if (h && h !== 'top' && byId(h)) byId(h).scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: lastY, behavior: 'instant' }); }
+    } else if (viewNow) { viewNow = ''; byId('main').hidden = false; byId('view').hidden = true; document.body.classList.remove('is-view'); if (h && h !== 'top' && h !== lastHash && byId(h)) byId(h).scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: lastY, behavior: 'instant' }); }
   }
   addEventListener('hashchange', route);
   byId('view').querySelector('.begin__back').addEventListener('click', (e) => { if (history.length > 1 && viewNow && location.hash) { e.preventDefault(); history.back(); setTimeout(() => { if (viewNow) location.hash = '#top'; }, 250); } });
@@ -192,7 +193,7 @@
     at = (i + SHOTS.length) % SHOTS.length; const [t, cls, alt] = SHOTS[at], src = document.querySelector('[data-shot="' + at + '"] .shot__in');
     byId('big-t').textContent = t; byId('big-n').textContent = (at + 1) + ' of ' + SHOTS.length;
     const box = document.createElement('div'); box.className = 'pic ' + cls; box.innerHTML = src.innerHTML; box.setAttribute('role', 'img'); box.setAttribute('aria-label', alt()); if (cls === 'is-wide') box.querySelector('.app').classList.add('app--whole');
-    byId('big-pic').replaceChildren(box); byId('big-pic').scrollLeft = 0; if (cls === 'is-wide' && innerWidth < 860) byId('big-pic').scrollLeft = 290;
+    byId('big-pic').replaceChildren(box); byId('big-pic').scrollLeft = 0; if (cls === 'is-wide' && innerWidth < 860) byId('big-pic').scrollLeft = 342;
   }
   document.addEventListener('click', (e) => { if (e.detail > 1) return; const s = e.target.closest('[data-shot]');
     /* The picture looks real, so people press Ask beside Ines. That shows what comes next, as button 2 does. */

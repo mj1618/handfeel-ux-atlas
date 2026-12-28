@@ -17,6 +17,7 @@
   .brand svg { width: 28px; height: 28px; color: var(--primary); }
   @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } }
   @media (max-width: 860px) { body:has(> .bar) .ui-toasts { bottom: 80px; } }
+  @media (max-width: 860px) { html { scroll-padding-bottom: 88px; } } /* what gets the focus is not left under the bar */
   @media (max-width: 480px) { .top__who { display: none; } }
 
   @media (max-width: 640px) { .ui-segment > button { height: 44px; } }
@@ -36,7 +37,7 @@
   .band { position: relative; margin: 4px 9px 0; }
   .band__parts { display: flex; gap: 2px; height: 44px; }
   .band__part { position: relative; flex: 0 0 auto; min-width: 0; padding: 0; border: 0; border-top: 3px solid var(--wash-3); background: none; color: var(--text-muted); text-align: left; cursor: pointer; font-size: var(--fs-13); line-height: 18px; overflow: hidden; }
-  .band__part > * { display: block; padding: 6px 4px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .band__part small { padding-top: 0; font-size: var(--fs-12); line-height: 16px; font-variant-numeric: tabular-nums; }
+  .band__part > * { display: block; padding: 6px 4px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .band__part span { min-height: 24px; } .band__part small { min-height: 16px; padding-top: 0; font-size: var(--fs-12); line-height: 16px; font-variant-numeric: tabular-nums; }
   .band__part.is-on { border-top-color: var(--primary); color: var(--text); font-weight: var(--fw-medium); } .band__part:hover { color: var(--text); }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); padding-top: var(--sp-6); border-top: 1px solid var(--line); }
   .pair .ui-help { margin-top: 0; }
@@ -69,12 +70,12 @@
   <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
 </header>
 <main class="ui-page ui-page--wide">
-  <header class="ui-spread head"><div><h1>Estimate your price</h1><p class="lead">Starts with what you have now. Change the numbers to see the price.</p></div>
+  <header class="ui-spread head"><div><h1 id="title" tabindex="-1" style="outline:0">Estimate your price</h1><p class="lead">Starts with what you have now. Change the numbers to see the price. A year costs ten months.</p></div>
     <span class="ui-segment" role="group" aria-label="Pay by" id="period"><button value="month" aria-pressed="true">Pay monthly</button><button value="year" aria-pressed="false">Pay yearly</button></span></header>
   <div class="calc">
     <div class="ask">
       <div class="size">
-        <div class="size__top"><label for="members">Team members</label><input class="ui-input" id="members" inputmode="numeric" autocomplete="off" aria-describedby="members-h"></div>
+        <div class="size__top"><label for="members">Team members</label><input class="ui-input" id="members" inputmode="numeric" autocomplete="off" maxlength="4" aria-describedby="members-h"></div>
         <input class="ui-range" type="range" id="slide" min="1" max="100" aria-label="Team members, slider">
         <div class="band"><div class="band__parts" id="band" role="group" aria-label="The cheapest plan for each team size"></div></div>
         <p class="ui-help" id="members-h">People with a login. Guests are free.</p>
@@ -155,21 +156,21 @@ function bands() {
 }
 const why = (p, z) => (z.workspaces > p.workspaces ? `Allows 1 workspace. You have ${z.workspaces}.` : `Allows ${p.projects} projects. You have ${z.projects}.`);
 
-let asked = false, mine = '';
+let asked = false, mine = '', mineBy = 'month', mineFor = 0, typing = false; // typing: the number is being typed, so it is not written over
 const askBtn = (c = '') => `<button class="ui-btn ui-btn--primary ui-btn--lg ${c}" data-do="ask"${asked ? ' disabled' : ''}><span>${asked ? 'Sent' : 'Contact sales'}</span></button>`;
 const chooseBtn = (p, c = '') => `<button class="ui-btn ui-btn--primary ui-btn--lg ${c}" data-do="choose"${mine === p.id ? ' disabled' : ''}>${mine === p.id ? 'Current plan' : `Choose ${p.name}`}</button>`;
 function draw() {
   const p = best(size), total = p && priceOf(p, period, size.members), all = bands(), at = all.find((b) => size.members <= b.to) || all.at(-1);
-  if (document.activeElement !== $('#members')) $('#members').value = size.members;
+  if (!typing) $('#members').value = size.members;
   $('#slide').value = Math.min(100, size.members); $('#slide').style.setProperty('--v', `${(Math.min(100, size.members) - 1) / 99 * 100}%`);
   $('#slide').setAttribute('aria-valuetext', p ? `${count(size.members, 'member', 'members')}: ${p.name}, ${money(total)} ${per(period)}` : `${size.members} members: contact sales`);
   $('#projects').value = size.projects; $('#workspaces').value = size.workspaces;
   // Rebuilding would drop the focus of a pressed part, so it is put back.
   const held = document.activeElement?.closest?.('.band__part')?.dataset.from;
-  const least = innerWidth < 640 ? .18 : .06;
+  const least = innerWidth < 640 ? .18 : .06, name1 = innerWidth < 640 ? .14 : .06; // a narrow part keeps its name and drops its numbers
   $('#band').innerHTML = all.map((b) => {
     const left = b.from === 1 ? 0 : (b.from - 1.5) / 99, right = b.to === 100 ? 1 : (b.to - .5) / 99, name = b.p ? b.p.name : 'Contact sales', range = b.p ? `${b.from} to ${b.to}` : b.from > 1 ? `Over ${b.from - 1}` : 'Any number of';
-    return `<button type="button" class="band__part${b === at ? ' is-on' : ''}" data-from="${b.from}" aria-pressed="${b === at}" aria-label="${name}, ${range} members" style="width:calc(${(right - left) * 100}% - 2px)"><span>${right - left > least ? (b.p ? name : 'Sales') : ''}</span><small>${right - left > least ? (range === 'Any number of' ? 'Any size' : range) : ''}</small></button>`;
+    return `<button type="button" class="band__part${b === at ? ' is-on' : ''}" data-from="${b.from}" aria-pressed="${b === at}" aria-label="${name}, ${range} members" style="width:calc(${(right - left) * 100}% - 2px)"><span>${right - left > name1 ? (b.p ? name : 'Sales') : ''}</span><small>${right - left > least ? (range === 'Any number of' ? 'Any size' : range) : ''}</small></button>`;
   }).join('');
   if (held) $(`.band__part[data-from="${held}"]`)?.focus();
 
@@ -202,7 +203,7 @@ function draw() {
 let saying;
 function change(part) { size = { ...size, ...part }; draw(); clearTimeout(saying); saying = setTimeout(() => { const p = best(size); ui.say(p ? `${p.name}, ${money(priceOf(p, period, size.members))} ${per(period)}` : 'Above our largest plan'); }, 600); }
 $('#slide').addEventListener('input', (e) => change({ members: +e.target.value }));
-$('#members').addEventListener('input', (e) => { const n = parseInt(e.target.value.replace(/\D/g, ''), 10); if (n) change({ members: Math.min(n, 5000) }); });
+$('#members').addEventListener('input', (e) => { const n = parseInt(e.target.value.replace(/\D/g, ''), 10); if (n) { typing = true; change({ members: Math.min(n, 5000) }); typing = false; } });
 $('#members').addEventListener('blur', (e) => { e.target.value = size.members; });
 $('#members').addEventListener('focus', (e) => e.target.select());
 for (const k of ['projects', 'workspaces']) $(`#${k}`).addEventListener('focus', (e) => e.target.select());
@@ -218,11 +219,14 @@ document.addEventListener('click', (e) => {
     setTimeout(() => { asked = true; draw(); ui.toast('Sent. You get a price by email within one working day.', { kind: 'good' }); }, 600);
     return;
   }
-  const p = best(size), total = priceOf(p, period, size.members), base = p.month * (period === 'year' ? 10 : 1);
+  const p = best(size), total = priceOf(p, period, size.members);
+  // Somebody who pays already is not sold a second plan: the change page works out what is still owed.
+  if (mine) { const q = new URLSearchParams({ from: mine, by: mineBy, to: p.id, want: period, members: size.members, had: mineFor }), theme = new URLSearchParams(location.search).get('theme'); if (theme) q.set('theme', theme); location.href = `change-with-the-sum.html?${q}`; return; }
+  const base = p.month * (period === 'year' ? 10 : 1);
   const lines = [[`${p.name}, ${period === 'year' ? '12 months' : 'one month'}`, money(base)]];
   if (total > base) lines.push([count(size.members - p.members, 'extra member', 'extra members'), money(total - base)]);
-  confirmPay({ title: `Start ${p.name}`, lines, total, after: `${money(total)} on ${day(addMonths(today, period === 'year' ? 12 : 1))} and every ${period} after, for ${count(size.members, 'member', 'members')}`,
-    done() { ui.toast(`You are on ${p.name}. The receipt is in your email.`, { kind: 'good' }); mine = p.id; draw(); } }, b);
+  confirmPay({ title: `Start the ${p.name} plan`, lines, total, after: `${money(total)} on ${day(addMonths(today, period === 'year' ? 12 : 1))} and every ${period} after, for ${count(size.members, 'member', 'members')}`,
+    done() { ui.toast(`You are on ${p.name}. The receipt is in your email.`, { kind: 'good' }); mine = p.id; mineBy = period; mineFor = size.members; draw(); $('#title').focus({ preventScroll: true }); } }, b);
 });
 document.addEventListener('ui:state', () => {
   size = { ...US, ...{ small: { members: 8, projects: 2 }, 'cheapest-changes': { members: 32 }, 'too-big': { members: 140, projects: 34, workspaces: 6 } }[ui.state] };

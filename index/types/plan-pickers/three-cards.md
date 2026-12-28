@@ -3,7 +3,7 @@
 
 Two to four plans side by side, each with price, limits and a button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to four plans with a flat or nearly flat price: a public pricing page, the end of a trial, an upgrade page.
@@ -37,10 +37,11 @@ Rebuild it with the product's own components.
 - "Fits you" is the cheapest plan whose limits hold what the person has now. With no known use, mark a plan only if you can say for whom
 - A plan that is too small can still be chosen. A line under its button says what does not fit, and the dialog repeats it
 - The small line under the price: for a year, the sum over 12 months; on yearly, the price for each month; when extras apply, the total for this customer instead
-- A year costs ten months here. The large figure on yearly is the sum that is really taken, not a twelfth of it
+- A year costs ten months here, and a line under the switch says so before it is pressed. The large figure on yearly is the sum that is really taken, not a twelfth of it
 - A discount shows the usual price crossed out before the new one, and a notice above says why it is given and until when it is checked
 - Each currency has its own price list with whole prices and its own tax name. Prices are not converted at the rate of the day
 - The pay button cannot be pressed twice. It keeps its width and shows a spinner
+- For a customer, the period switch only shows prices. Their own plan then says "Current plan, paid monthly" and offers "Switch to yearly", which opens the change page
 
 ## States
 
@@ -59,7 +60,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The columns become one stacked frame in the same order. Name and price share the first line, limits become one sentence, features fold behind their heading, and the button closes each block. The last step comes up from the bottom. A feature that only one plan has is then out of sight until its list is opened.
+The columns become one stacked frame in the same order. Name and price share the first line, limits become one sentence, features fold behind a heading that counts them ("Everything in Starter, and 4 more"), and the button closes each block. The last step comes up from the bottom. A feature that only one plan has is then out of sight until its list is opened.
 
 ## Accessibility
 
@@ -91,11 +92,13 @@ The columns become one stacked frame in the same order. Name and price share the
 - [Plan change with proration](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/change-with-the-sum.md): Pick another plan and see what you pay today, what you pay next and what you lose.
 - [Trial timeline](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/trial-as-a-line.md): See the dates of the free days, the reminder and the first charge on one line.
 - [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+- [Share checkout with the payer](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/share-checkout-with-payer.md): Pick the plan, then send a link so the person with the company card can pay.
 
 ## Tested by agents, not by people
 
 - Feel: Quick and calm. One plan is marked with a reason, and the whole choice is one look.
-- Reached 10 of 10 goals, 0.9 presses on average, ease 5.4 of 7
-- Easy: The marked plan says why it fits, and the one that is too small says why not; Yearly changes the prices and nothing moves
-- Hard: What a larger team would pay is left to you; On a phone the features are folded, so finding one means opening lists
+- Reached 8 of 10 goals, 0.7 presses on average, ease 4.2 of 7
+- Easy: The marked plan says why it fits, and the one that is too small says why not; Yearly changes the prices and nothing moves; A plan that is paid monthly can be turned to yearly from its own card
+- Hard: What a larger team would pay is left to you; On a phone the features are folded, so comparing means opening lists
+- Still open: After paying in another currency, the change page still shows Australian dollars
 - Verdict: ship

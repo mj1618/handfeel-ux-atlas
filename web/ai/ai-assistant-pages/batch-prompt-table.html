@@ -236,7 +236,7 @@
         unreport() { t.reported = ''; draw(); $(`[data-i="${i}"] [data-do=report]`, o.box)?.focus({ preventScroll: true }); },
         allow() { SOURCES[t.missing].on = true; o.allow?.(t.missing); drawReads(); lastTurn = t; prepare(t); run(t); },
         'stop-auto'() { t.stopped = !t.stopped; draw(); ui.toast(t.stopped ? 'It will not run by itself any more' : 'It runs again next Monday at 7:00'); },
-        queue() { const ta = $('textarea', o.ask); if (!ta.value.trim()) { ta.focus(); return ui.toast('Write your question first, then press it again'); } me.queued = ta.value.trim(); ta.value = ''; me.size(); drawAsk(); },
+        queue() { const ta = $('textarea', o.ask); if (!ta.value.trim()) { ta.focus(); return ui.toast('Write your question first, then press it again'); } me.queued = ta.value.trim(); ta.value = ''; me.size(); drawAsk(); $('[data-do="unqueue"]', o.ask)?.focus({ preventScroll: true }); },
         unqueue() { const ta = $('textarea', o.ask); ta.value = me.queued; me.queued = ''; drawAsk(); me.size(); ta.focus(); },
       })[b.dataset.do]?.(); if (['again', 'on', 'allow'].includes(b.dataset.do)) toStop(); o.on?.(`do-${b.dataset.do}`, t);
     };
@@ -410,7 +410,7 @@ Storage jar, 1 litre|Glass|Cooking|JAR STOR GLS 1L|yes|16`.split('\n').map((l) =
     cols = (state === 'empty' ? ['title'] : ['title', 'cat', 'mat']).map((k) => ({ id: k, name: NAMES[k], kind: k, ask: askFor(k) }));
     const upto = { title: 120, cat: 120, mat: 120, ...(state === 'running' || state === 'limit' ? { cat: 43, mat: 0 } : {}), ...(state === 'empty' ? { title: 0 } : {}) };
     for (const c of cols) for (let r = 0; r < upto[c.id]; r++) { const a = answer(r, c); cells[key(r, c.id)] = state === 'checked' && a.st !== 'ok' ? { st: a.fix ? 'mine' : 'done', text: a.fix?.[1] ?? ROWS[r][c.kind] } : a; }
-    if (state === 'running' || state === 'limit') { const todo = ROWS.map((r) => r.i); todo.slice(43).forEach((r) => { cell(r, 'cat').st = 'wait'; }); run = { c: 'cat', all: 120, done: 43, todo, halt: limit ? 'limit' : '', now: 43 }; if (!limit) step(); }
+    if (state === 'running' || state === 'limit') { const todo = ROWS.map((r) => r.i); todo.slice(43).forEach((r) => { cell(r, 'cat').st = 'wait'; }); run = { c: 'cat', all: 120, done: 43, todo, halt: limit ? 'limit' : '', now: 43 }; langNow = 'cat'; if (!limit) step(); }
     if (state === 'empty') pane = { kind: 'ask', c: 'title' };
     drawFigs(); drawGrid(); drawRun();
     if (!['empty', 'running', 'limit', 'checked'].includes(state) && matchMedia('(min-width: 1000px)').matches) openCell(0, 'title'); else drawPane();

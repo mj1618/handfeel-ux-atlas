@@ -73,7 +73,7 @@
     <div class="try__out" id="out"><div class="result"><div aria-live="polite"><h2 id="say"></h2><p id="why"></p></div><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="reset" hidden><i data-ui-icon="undo"></i>Start over</button></div>
       <table class="wk" id="wk"></table>
       <div class="keep"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="keep">Save schedule</button><button class="ui-btn ui-btn--lg" type="button" id="copy"><i data-ui-icon="copy"></i><span>Copy as text</span></button><span class="fine" id="tip">Select a name to change who works.</span></div></div></div></section>
-  <section class="wrap rest" id="more" aria-labelledby="more-h"><h2 id="more-h">What you get with an account</h2><div><h3>Fill sick shifts</h3><p>Text only the people who are free and rested. The first yes gets the shift.</p></div><div><h3>Checks and skills</h3><p>Hours, rest and first aid are checked before you publish.</p></div><div><h3>Everyone up to date</h3><p>Employees see their shifts and get a text message when one changes.</p></div></section>
+  <section class="wrap rest" id="more" aria-labelledby="more-h"><h2 id="more-h">What you get with an account</h2><div><h3>Fill sick shifts</h3><p>Text only the people who are free and rested. The first yes gets the shift.</p></div><div><h3>Checks and skills</h3><p>Hours, rest and first aid are checked before you publish.</p></div><div><h3>Everyone up to date</h3><p>Employees see their shifts and get a text message when one changes. It is free for them.</p></div></section>
   <section class="last" id="price" aria-label="Customer and pricing"><div class="wrap"><figure><blockquote>“Scheduling used to take me five hours a week. Now it takes 40 minutes.”</blockquote><figcaption><span class="ui-person"><span class="ui-avatar ui-avatar--4">MD</span><span class="ui-two ui-two--wrap"><span>Marguerite Dunstan</span><small>Manager, Bellbird Café, 18 employees</small></span></span></figcaption></figure><div><a class="ui-btn ui-btn--xl" href="#start">Start free for 30 days</a><p class="fine">No card needed. Then $49 a month for up to 25 employees, $79 for 26 to 60.</p></div></div></section>
 </main>
 <main class="begin" id="view" hidden tabindex="-1"><a class="begin__back" href="#top"><i data-ui-icon="arrow-left sm"></i>Back</a>
@@ -98,16 +98,17 @@
   /* The next page: the form behind every main button. Back brings you to the same place on the landing page. */
   const byId = (i) => document.getElementById(i);
   const VIEWS = { start: ['Start your free 30 days', 'No card needed. Setting up takes about 10 minutes.', 'Create account'], 'sign-in': ['Sign in', 'We send a link to your email. There is no password to remember.', 'Send me a link'] };
-  let lastY = 0, viewNow = '';
-  function route() {
+  let lastY = 0, lastHash = '', viewNow = '';
+  let place = 0; addEventListener('scroll', () => { if (!viewNow && !VIEWS[location.hash.slice(1)]) place = scrollY; }, { passive: true });
+  function route(e) {
     const h = location.hash.slice(1), v = VIEWS[h];
     if (byId('site-menu')?.matches(':popover-open')) byId('site-menu').hidePopover();
     if (v) {
-      if (!viewNow) lastY = scrollY; viewNow = h;
+      if (!viewNow) { lastY = place; lastHash = e?.oldURL ? new URL(e.oldURL).hash.slice(1) : ''; } viewNow = h;
       byId('main').hidden = true; byId('view').hidden = false; document.body.classList.add('is-view');
       byId('view-title').textContent = v[0]; byId('view-lead').textContent = v[1]; if (byId('view-go')) { byId('view-go').textContent = v[2]; byId('view-home').hidden = h !== 'start'; }
       byId('view-ask').hidden = false; byId('view-done').hidden = true; scrollTo({ top: 0, behavior: 'instant' }); byId('view-title').focus();
-    } else if (viewNow) { viewNow = ''; byId('main').hidden = false; byId('view').hidden = true; document.body.classList.remove('is-view'); if (h && h !== 'top' && byId(h)) byId(h).scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: lastY, behavior: 'instant' }); }
+    } else if (viewNow) { viewNow = ''; byId('main').hidden = false; byId('view').hidden = true; document.body.classList.remove('is-view'); if (h && h !== 'top' && h !== lastHash && byId(h)) byId(h).scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: lastY, behavior: 'instant' }); }
   }
   addEventListener('hashchange', route);
   byId('view').querySelector('.begin__back').addEventListener('click', (e) => { if (history.length > 1 && viewNow && location.hash) { e.preventDefault(); history.back(); setTimeout(() => { if (viewNow) location.hash = '#top'; }, 250); } });

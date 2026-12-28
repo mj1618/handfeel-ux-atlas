@@ -38,10 +38,11 @@
   function ls() { const k = Object.keys(things); if (!k.length) print('<span class="d">Nothing here. "shop reset" puts the examples back.</span>'); k.forEach((n) => print(`${n.padEnd(18)}<span class="d">${things[n].kind.padEnd(10)}${things[n].info}</span>`)); }
 
   function del(args) {
-    const flags = args.filter((a) => a.startsWith('-')), name = args.find((a) => !a.startsWith('-')), t = things[name];
+    const flags = args.filter((a) => a.startsWith('-')), names = args.filter((a) => !a.startsWith('-')), name = names[0], t = Object.hasOwn(things, name ?? '') ? things[name] : null;
     const bad = flags.find((f) => !/^(--dry-run|-n|--yes|-y|--confirm(=.*)?)$/.test(f));
     if (bad) return fail(`Unknown option ${bad}. Nothing was deleted.`);
     if (!name) return fail('Delete what? Try: shop delete exports-2023');
+    if (names.length > 1) return fail(`One at a time: ${names.join(', ')}. Nothing was deleted.`);
     if (!t) return fail(`There is no "${name}" here. Nothing was deleted.`);
     const dry = flags.some((f) => f === '--dry-run' || f === '-n'), yes = flags.some((f) => f === '--yes' || f === '-y'), conf = flags.find((f) => f.startsWith('--confirm='))?.slice(10);
     if (t.kind === 'file') {
@@ -62,7 +63,7 @@
     question(`Type <span class="b">${name}</span> to delete it: `, check);
   }
   function run(name) {
-    const folder = things[name].kind === 'folder', all = things[name].n, total = folder ? all : 100, d = print(); let n = 0, busy = false;
+    const folder = things[name].kind === 'folder', all = things[name].n, total = folder ? all : 100, d = print(); let n = 0; d.setAttribute('aria-live', 'off'); // the bar would be read out at every step
     $('line').classList.add('is-busy');
     const bar = () => { const w = Math.round(n / total * 24); d.innerHTML = `${'█'.repeat(w)}<span class="d">${'░'.repeat(24 - w)}</span> ${folder ? `${n} of ${all} files` : n + '%'}  <span class="d">Ctrl+C stops</span>`; };
     bar();
@@ -72,11 +73,13 @@
       n = Math.min(total, n + (folder ? 9 : 4)); bar();
       if (n < total) return;
       clearInterval(id); job = null;
-      if (folder && all > 1) { const left = `Deleted ${all - 1} ${all === 2 ? 'file' : 'files'}.`; d.innerHTML = `<span class="g">${left}</span>`; print('<span class="r">1 file was not deleted:</span> march.csv is open in another program.'); things[name].n = 1; things[name].info = '1 file, 5 MB'; hf.announce(left + ' 1 was not deleted.'); end(1); }
+      if (folder && all > 1) { const left = `Deleted ${all - 1} ${all === 2 ? 'file' : 'files'}.`; d.innerHTML = `<span class="g">${left}</span>`; print('<span class="r">1 file was not deleted:</span> march.csv is open in another program.'); things[name].n = 1; things[name].info = '1 file, 5 MB'; hf.announce(left); end(1); }
       else { delete things[name]; d.innerHTML = `<span class="g">Deleted ${name}.</span>`; hf.announce(`Deleted ${name}.`); end(0); }
     }, 90);
   }
-  const fail = (t) => { print(`<span class="r">${esc(t)}</span>`); hf.announce(t); end(1); }, note = (t, c = 0) => { print(esc(t)); hf.announce(t); end(c); };
+  /* The log is a live region, so what is printed is read out by itself. */
+  const fail = (t) => { print(`<span class="r">${esc(t)}</span>`); end(1); }, note = (t, c = 0) => { print(esc(t)); end(c); };
+  const drop = () => { print(ask.html + esc(input.value) + '^C'); input.value = ''; note('Nothing was deleted.', 130); };
   function question(html, fn) { ask = { html, fn }; input.value = ''; prompt(html); input.setAttribute('aria-describedby', 'cor-ps'); hf.announce(ps.textContent); }
   function end(c) { code = c; ask = null; prompt(); }
 
@@ -95,7 +98,7 @@
     if (c !== 'shop') return fail(`${c}: command not found. Try shop help`);
     if (sub === 'ls') { ls(); return end(0); }
     if (sub === 'delete' || sub === 'rm') return del(rest);
-    if (sub === 'reset') { things = all(); return note('Examples are back.'); }
+    if (sub === 'reset') { things = all(); trash = null; return note('Examples are back.'); }
     if (sub === 'undo') { if (!trash) return note('Nothing to undo.', 1); const [n, t] = trash; things[n] = t; trash = null; return note(`${n} is back.`); }
     fail(`shop has no command "${sub}". Try shop help`);
   }
@@ -108,11 +111,13 @@
   addEventListener('keydown', (e) => {
     if ((e.ctrlKey && e.key.toLowerCase() === 'c' && !String(getSelection())) || e.key === 'Escape') {
       if (job) { e.preventDefault(); return job.stop(); }
-      if (ask) { e.preventDefault(); print(ask.html + esc(input.value) + '^C'); input.value = ''; return note('Nothing was deleted.', 130); }
+      if (ask) { e.preventDefault(); return drop(); }
       if (e.key !== 'Escape') print(SHELL + esc(input.value) + '^C'); input.value = '';
     }
   });
-  out.addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b && !ask && !job) { input.focus(); enter(b.dataset.c); } });
+  /* Another command during a question answers it with no. The field keeps the focus: a space typed on a focused command would run it. */
+  out.addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (!b) return; input.focus({ preventScroll: true }); if (job) return; if (ask) drop(); enter(b.dataset.c); });
+  out.addEventListener('mousedown', (e) => { if (e.target.closest('[data-c]')) e.preventDefault(); });
   root.addEventListener('click', (e) => { if (!e.target.closest('button') && !String(getSelection())) input.focus({ preventScroll: true }); });
 
   help(); print(); prompt();

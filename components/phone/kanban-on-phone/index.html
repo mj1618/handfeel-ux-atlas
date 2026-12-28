@@ -12,6 +12,7 @@
   .kbp { position: relative; height: 100%; overflow: hidden; display: flex; flex-direction: column; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .kbp [hidden] { display: none !important; }
   .kbp button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .kbp.ptr button:focus-visible { outline: none; } /* after a finger, a ring on the next card reads as selected */
   .kbp-top { padding: 52px 20px 8px; }
   .kbp-top h1 { margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.01em; }
   .kbp-tabs { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 12px; border-bottom: 1px solid var(--border); }
@@ -123,10 +124,12 @@
     clearTimeout(timer); timer = setTimeout(hush, 6000); if (!hf.preview) hf.announce(text);
   }
   function hush() { if (document.activeElement === $('toast').lastElementChild) { timer = setTimeout(hush, 3000); return; } $('toast').hidden = true; $('add').hidden = false; undo = null; }
+  /* what a card says has to stay true in the column it is in */
+  function relabel(k, c, to) { if (to === 3) { k.prev = [k.note, k.bad]; k.note = 'done just now'; k.bad = 0; } else if (c === 3) { [k.note, k.bad] = k.prev || ['opened again', 0]; } }
   function move(n, to) {
     const [c, i] = find(n), k = board[c][i]; if (c === to) return;
-    const was = { ...k };
-    board[c].splice(i, 1); board[to].unshift(k); k.bad = 0; if (was.bad) k.note = 'moving again'; if (to === 3) k.note = 'done just now';
+    const was = { prev: k.prev, ...k };
+    board[c].splice(i, 1); board[to].unshift(k); relabel(k, c, to);
     draw(); /* the view stays in the column you were working in */
     const l = app.querySelectorAll(`#kbp-c${at} .kbp-card`); if (!hf.preview) (l[Math.min(i, l.length - 1)] || $('tabs').children[at]).focus({ preventScroll: true });
     const over = LIMIT[to] && board[to].length > LIMIT[to];
@@ -135,8 +138,9 @@
   $('toast').lastElementChild.addEventListener('click', () => { const u = undo; $('toast').lastElementChild.blur(); clearTimeout(timer); hush(); u && u(); });
 
   /* ---- tap: the sheet ---- */
-  let from;
-  function open(html, name) { from = document.activeElement; $('sheet').innerHTML = html; $('sheet').setAttribute('aria-label', name); $('sheet').hidden = $('veil').hidden = false; ['tabs', 'pager', 'add', 'toast'].forEach((x) => { $(x).inert = true; }); }
+  let from, opened = 0;
+  const second = (e) => e.detail && performance.now() - opened < 450; // the other half of a double tap must not press what just slid in
+  function open(html, name) { opened = performance.now(); from = document.activeElement; $('sheet').innerHTML = html; $('sheet').setAttribute('aria-label', name); $('sheet').hidden = $('veil').hidden = false; ['tabs', 'pager', 'add', 'toast'].forEach((x) => { $(x).inert = true; }); }
   function shut() { const key = from?.dataset?.id; $('sheet').hidden = $('veil').hidden = true; ['tabs', 'pager', 'add', 'toast'].forEach((x) => { $(x).inert = false; }); mark(); if (!hf.preview) (key ? app.querySelector(`[data-id="${key}"]`) || $('tabs').children[at] : $('add')).focus?.({ preventScroll: true }); }
   const X = '<button class="kbp-x" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>';
   function details(n) {
@@ -144,18 +148,21 @@
     const order = [next, ...[0, 1, 2, 3].filter((x) => x !== c && x !== next)].filter((x) => x < 4);
     open(`<h2>${esc(k.t)}</h2>${X}<p class="${k.bad ? 'bad' : ''}">${esc([k.who, k.note].filter(Boolean).join(', '))}</p><h3>In ${COLS[c]}. Move to</h3>` +
       order.map((x) => `<button class="kbp-to ${x === next ? 'main' : ''}" data-to="${x}">${COLS[x]}<small>${LIMIT[x] ? (board[x].length >= LIMIT[x] ? `Full, ${board[x].length} of ${LIMIT[x]}` : `${board[x].length} of ${LIMIT[x]}`) : board[x].length}</small></button>`).join(''), k.t);
-    $('sheet').onclick = (e) => { const b = e.target.closest('[data-to]'); if (b) { shut(); move(n, +b.dataset.to); } else if (e.target.closest('[data-x]')) shut(); };
+    $('sheet').onclick = (e) => { if (second(e)) return; const b = e.target.closest('[data-to]'); if (b) { shut(); move(n, +b.dataset.to); } else if (e.target.closest('[data-x]')) shut(); };
     if (!hf.preview) $('sheet').querySelector(next < 4 ? '.main' : '.kbp-x').focus({ preventScroll: true });
   }
   function adder() {
-    open(`<h2>New card in ${COLS[at]}</h2>${X}<form><input aria-label="What needs doing?" placeholder="What needs doing?" maxlength="120" enterkeyhint="done"><button class="kbp-to main" style="justify-content:center">Add card</button></form>`, 'New card');
+    open(`<h2>New card in ${COLS[at]}</h2>${X}<form><input aria-label="What needs doing?" placeholder="What needs doing?" maxlength="120" enterkeyhint="done" aria-describedby="kbp-err"><p class="bad" id="kbp-err" role="alert" hidden>Write what needs doing first.</p><button class="kbp-to main" style="justify-content:center">Add card</button></form>`, 'New card');
     const f = $('sheet').querySelector('form'), inp = f.firstElementChild;
-    f.onsubmit = (e) => { e.preventDefault(); const t = inp.value.trim(); if (!t) { inp.focus(); return; } const k = C(t, '', 'Nobody yet'); board[at].unshift(k); shut(); draw(k); app.querySelector(`[data-id="${k.id}"]`).focus({ preventScroll: true }); toast(`Added to ${COLS[at]}`, () => { const [a, b] = find(k.id); board[a].splice(b, 1); draw(); }); };
+    f.onsubmit = (e) => { e.preventDefault(); const t = inp.value.trim(); if (!t) { $('err').hidden = false; inp.setAttribute('aria-invalid', 'true'); inp.focus(); return; } const k = C(t, '', 'Nobody yet'); board[at].unshift(k); shut(); draw(k); app.querySelector(`[data-id="${k.id}"]`).focus({ preventScroll: true }); toast(LIMIT[at] && board[at].length > LIMIT[at] ? `Added. ${COLS[at]} is now over its limit` : `Added to ${COLS[at]}`, () => { const [a, b] = find(k.id); board[a].splice(b, 1); draw(); }); };
     $('sheet').onclick = (e) => { if (e.target.closest('[data-x]')) shut(); };
+    inp.oninput = () => { $('err').hidden = true; inp.removeAttribute('aria-invalid'); };
     if (!hf.preview) inp.focus({ preventScroll: true });
   }
   $('add').addEventListener('click', adder);
-  $('veil').addEventListener('click', shut);
+  $('veil').addEventListener('click', (e) => { if (!second(e)) shut(); });
+  addEventListener('pointerdown', () => app.classList.add('ptr'), true);
+  addEventListener('keydown', (e) => { if (e.key === 'Tab' || e.target.tagName !== 'INPUT') app.classList.remove('ptr'); }, true);
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { if (drag) drop(true); else if (!$('sheet').hidden) shut(); return; }
     if (!$('sheet').hidden && e.key === 'Tab') { const b = [...$('sheet').querySelectorAll('button, input')], i = b.indexOf(document.activeElement); if ((e.shiftKey && i <= 0) || (!e.shiftKey && i === b.length - 1)) { e.preventDefault(); b[e.shiftKey ? b.length - 1 : 0].focus(); } return; }
@@ -167,7 +174,7 @@
   /* ---- hold: lift the card, and the columns come to the thumb ---- */
   let hold = null, drag = null, ate = false;
   $('pager').addEventListener('pointerdown', (e) => {
-    const el = e.target.closest('.kbp-card'); ate = false; if (!el || e.button || drag) return;
+    const el = e.target.closest('.kbp-card'); if (hold) { calm(); return; } if (drag) return; ate = false; if (!el || e.button) return;
     hold = { el, x: e.clientX, y: e.clientY, id: e.pointerId, t: setTimeout(() => lift(), 380) };
     setTimeout(() => { if (hold && hold.el === el) el.classList.add('press'); }, 110);
   });
@@ -193,7 +200,7 @@
     drag.g.classList.toggle('over', to !== null);
   }
   function drop(cancel) {
-    const { n, el, g, to } = drag; drag = null; g.remove(); el.classList.remove('gone'); $('tray').classList.remove('on'); $('add').hidden = false;
+    const { n, el, g, to } = drag; drag = null; g.remove(); el.classList.remove('gone'); $('tray').classList.remove('on'); $('toast').hidden = !undo; $('add').hidden = !!undo; /* putting it back does not cost you the last Undo */
     if (!cancel && to !== null) move(n, to);
   }
   addEventListener('pointermove', (e) => {

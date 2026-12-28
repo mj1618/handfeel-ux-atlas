@@ -17,6 +17,7 @@
   .brand svg { width: 28px; height: 28px; color: var(--primary); }
   @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } }
   @media (max-width: 860px) { body:has(> .bar) .ui-toasts { bottom: 80px; } }
+  @media (max-width: 860px) { html { scroll-padding-bottom: 88px; } } /* what gets the focus is not left under the bar */
   @media (max-width: 480px) { .top__who { display: none; } }
 
   @media (max-width: 640px) { .ui-segment > button { height: 44px; } }
@@ -59,7 +60,7 @@
   <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
 </header>
 <main class="ui-page">
-  <header class="head"><div><h1 id="title"></h1><p class="lead" id="lead"></p></div>
+  <header class="head"><div><h1 id="title" tabindex="-1" style="outline:0"></h1><p class="lead" id="lead"></p></div>
     <div class="period" id="when"><span class="ui-segment" role="group" aria-label="Pay by" id="period"><button value="month" aria-pressed="true">Pay monthly</button><button value="year" aria-pressed="false">Pay yearly</button></span><p class="ui-small ui-muted">A year costs ten months. Prices include GST.</p></div></header>
   <div class="cols">
     <div class="parts">
@@ -134,9 +135,10 @@ const EXTRAS = [
   { id: 'forms', name: 'Request forms', text: 'Let others send you work through a form.', price: 4 },
   { id: 'sso', name: 'Single sign-on', text: 'Your team signs in with your company account.', price: 12 },
 ];
-let size, on, had = null, also = '', bought = false, period = 'month', over = '';
+let size, on, had = null, also = '', bought = false, period = 'month', over = '', used = true, paid = 0; // paid: the price until the next payment, whatever is saved for after it
 const cost = (n) => money(n * (period === 'year' ? 10 : 1));
-const extra = (id) => EXTRAS.find((x) => x.id === id), next = ui.date.fromIso('2027-01-09');
+const extra = (id) => EXTRAS.find((x) => x.id === id), RENEWS = ui.date.fromIso('2027-01-09');
+let next = RENEWS;
 const total = (z, set) => BASE + SIZES.reduce((n, s) => n + Math.max(0, z[s.id] - s.has) * s.price, 0) + EXTRAS.reduce((n, x) => n + (set.has(x.id) ? x.price : 0), 0);
 const changed = () => had && (SIZES.some((s) => had.size[s.id] !== size[s.id]) || EXTRAS.some((x) => had.on.has(x.id) !== on.has(x.id)));
 
@@ -150,16 +152,16 @@ function draw() {
   for (const s of SIZES) { const n = Math.max(0, size[s.id] - s.has); $(`#c-${s.id}`).innerHTML = n ? `${cost(n * s.price)}<small>${per(period)}</small>` : '<small>Included</small>'; const p = $(`#p-${s.id}`), big = over === s.id; p.textContent = big ? `${s.max} is the most here. Contact sales for more.` : `${s.has} included, then ${cost(s.price)} each`; p.classList.toggle('is-over', big); }
   for (const x of EXTRAS) { $(`#c-${x.id}`).innerHTML = `${cost(x.price)}<small>${per(period)}</small>`; $(`#x-${x.id}`).checked = on.has(x.id); const a = $(`#a-${x.id}`); a.hidden = also !== x.id; a.innerHTML = also === x.id ? `${ui.icon('info', 'sm')}<span>Added too, because invoices are made from logged hours.</span>` : ''; }
   $('#title').textContent = had ? 'Change your plan' : 'Build your plan';
-  $('#lead').textContent = had ? 'Add-ons work at once and are free until 9 January. What you remove works until then.' : `Your trial has ended. Set for your 12 members and 6 projects.`;
-  const sum = total(size, on), was = had && total(had.size, had.on), diff = changed();
+  $('#lead').textContent = had ? `Add-ons work at once and are free until ${day(next)}. What you remove works until then.` : used ? `Your trial has ended. This is what you used: ${US.members} members, ${US.projects} projects and 2 add-ons.` : 'Your trial has ended. Start with the base and add what you need.';
+  const sum = total(size, on), was = had && paid, diff = changed();
   const line = (name, amount, tag, off) => `<dt>${off ? `<s>${name}</s>` : name}${tag ? `<span class="ui-badge ui-badge--outline">${tag}</span>` : ''}</dt><dd>${off ? money(0) : cost(amount)}</dd>`;
   const rows = [line('Worklist', BASE)];
   for (const s of SIZES) { const n = Math.max(0, size[s.id] - s.has), h = had ? Math.max(0, had.size[s.id] - s.has) : n; if (n || h) rows.push(line(count(n || h, `extra ${s.one}`, `extra ${s.many}`), n * s.price, n === h ? '' : n > h ? 'Added' : n ? 'Fewer' : '', !n)); }
   for (const x of EXTRAS) if (on.has(x.id) || had?.on.has(x.id)) rows.push(line(x.name, x.price, had && on.has(x.id) && !had.on.has(x.id) ? 'Added' : '', !on.has(x.id)));
-  const label = (short) => bought ? 'Current plan' : had ? (diff ? 'Save the change' : 'Nothing changed') : short ? 'Start' : `Start for ${cost(sum)} ${per(period)}`;
-  const button = (c = '', short) => `<button class="ui-btn ui-btn--primary ui-btn--lg ${c}" data-go${(had && !diff) || bought ? ' disabled' : ''}><span>${label(short)}</span></button>`;
-  $('#bill').innerHTML = `<h2>${had ? `From ${day(next)}` : 'Your total'}</h2><dl class="ui-totals">${rows.join('')}<div class="ui-totals__sum"><dt>${period === 'year' ? 'A year' : 'A month'}</dt><dd>${cost(sum)}</dd></div><dt class="quiet">Includes GST</dt><dd>${cost(sum / 11)}</dd>${had ? '' : period === 'year' ? `<dt class="quiet">For each month</dt><dd>${money(sum * 10 / 12)}</dd>` : `<dt class="quiet">Over 12 months</dt><dd>${money(sum * 12)}</dd>`}${had ? `<dt class="quiet">You pay now</dt><dd>${money(was)}</dd>` : ''}</dl><div class="act">${button('ui-btn--block')}</div><p class="ui-small ui-muted">Change or cancel at any time. ${period === 'year' ? 'Paid once a year' : 'Billed monthly'}.</p>`;
-  $('#bar').innerHTML = `<p><small>${had ? (diff ? `${money(was)} until ${day(addDays(next, -1))}` : 'You pay now') : rows.length > 1 ? `Worklist and ${count(rows.length - 1, 'extra')}` : 'Worklist only'}</small><b>${cost(sum)}</b> ${per(period)}</p>${button('', true)}`;
+  const label = (short) => bought && !diff ? 'Current plan' : had ? (diff ? 'Save the change' : 'Nothing changed') : short ? 'Start' : `Start for ${cost(sum)} ${per(period)}`;
+  const button = (c = '', short) => `<button class="ui-btn ui-btn--primary ui-btn--lg ${c}" data-go${had && !diff ? ' disabled' : ''}><span>${label(short)}</span></button>`;
+  $('#bill').innerHTML = `<h2>${had ? `From ${day(next)}` : 'Your total'}</h2><dl class="ui-totals">${rows.join('')}<div class="ui-totals__sum"><dt>${period === 'year' ? 'A year' : 'A month'}</dt><dd>${cost(sum)}</dd></div><dt class="quiet">Includes GST</dt><dd>${cost(sum / 11)}</dd>${had ? '' : period === 'year' ? `<dt class="quiet">For each month</dt><dd>${money(sum * 10 / 12)}</dd>` : `<dt class="quiet">Over 12 months</dt><dd>${money(sum * 12)}</dd>`}${had ? `<dt class="quiet">Your price now</dt><dd>${cost(was)}</dd>` : ''}</dl><div class="act">${button('ui-btn--block')}</div><p class="ui-small ui-muted">Change or cancel at any time. ${period === 'year' ? 'Paid once a year' : 'Billed monthly'}.</p>`;
+  $('#bar').innerHTML = `<p><small>${had ? (sum !== was ? `${cost(was)} until ${day(addDays(next, -1))}` : 'Your price now') : rows.length > 1 ? `Worklist and ${count(rows.length - 1, 'extra')}` : 'Worklist only'}</small><b>${cost(sum)}</b> ${per(period)}</p>${button('', true)}`;
 }
 $('#sizes').addEventListener('input', (e) => { const s = SIZES.find((x) => `z-${x.id}` === e.target.id), n = Math.round(+e.target.value); if (!s || !(n > 0)) return; over = n > s.max ? s.id : over === s.id ? '' : over; size[s.id] = Math.min(s.max, n); bought = false; draw(); });
 $('#sizes').addEventListener('focusin', (e) => { if (e.target.matches('input')) e.target.select(); });
@@ -183,19 +185,19 @@ document.addEventListener('click', (e) => {
     if (b.getAttribute('aria-busy') === 'true') return;
     b.setAttribute('aria-busy', 'true');
     const old = had, back = { size: { ...size }, on: new Set(on) };
-    setTimeout(() => { had = back; draw(); ui.toast(`Saved. ${money(total(size, on))} a month from ${day(next)}.`, { kind: 'good', action: 'Undo', onAction() { had = old; size = { ...old.size }; on = new Set(old.on); build(); draw(); } }); }, 600);
+    setTimeout(() => { had = back; draw(); $('#title').focus({ preventScroll: true }); ui.toast(`Saved. ${cost(total(size, on))} ${per(period)} from ${day(next)}.`, { kind: 'good', action: 'Undo', onAction() { had = old; size = { ...old.size }; on = new Set(old.on); build(); draw(); } }); }, 600);
     return;
   }
   const sum = total(size, on);
-  confirmPay({ title: 'Start Worklist', lines: billLines(), total: sum * (period === 'year' ? 10 : 1), after: `${cost(sum)} on ${day(addMonths(today, period === 'year' ? 12 : 1))} and every ${period} after`, done() { bought = true; draw(); ui.toast('Worklist is on. The receipt is in your email.', { kind: 'good' }); } }, b);
+  confirmPay({ title: 'Start Worklist', lines: billLines(), total: sum * (period === 'year' ? 10 : 1), after: `${cost(sum)} on ${day(addMonths(today, period === 'year' ? 12 : 1))} and every ${period} after`, done() { bought = true; had = { size: { ...size }, on: new Set(on) }; paid = total(size, on); next = addMonths(today, period === 'year' ? 12 : 1); also = ''; draw(); $('#title').focus({ preventScroll: true }); ui.toast('Worklist is on. The receipt is in your email.', { kind: 'good' }); } }, b);
 });
 document.addEventListener('ui:state', () => {
-  const s = ui.state; also = ''; over = ''; period = 'month';
+  const s = ui.state; also = ''; over = ''; period = 'month'; bought = false; next = RENEWS; used = s !== 'nothing-added';
   size = { members: US.members, projects: US.projects, workspaces: US.workspaces }; on = new Set(['time', 'automations']);
   if (s === 'nothing-added') { size.projects = 3; on = new Set(); }
   if (s === 'needs-another') { on = new Set(['automations', 'invoices', 'time']); also = 'time'; }
   had = null;
-  if (s === 'change') { had = { size: { ...size }, on: new Set(on) }; on = new Set(['time', 'invoices', 'automations']); size.projects = 5; }
+  if (s === 'change') { had = { size: { ...size }, on: new Set(on) }; paid = total(size, on); on = new Set(['time', 'invoices', 'automations']); size.projects = 5; }
   build(); draw();
 });
 </script>

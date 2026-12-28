@@ -3,7 +3,7 @@
 
 Pick another plan and see what you pay today, what you pay next and what you lose.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Existing customers in billing settings: moving up, moving down, switching to yearly, cancelling.
@@ -31,7 +31,7 @@ Rebuild it with the product's own components.
 3. Moving up: the button says "Pay $11.61 and change". It starts at once and the panel becomes the receipt
 4. Moving down: today is $0.00, the button says "Change on 9 January". If there are too many projects, the ones to keep are chosen first
 5. Cancelling: today $0.00, then nothing more, data can be exported for 90 days. One press, no reasons asked
-6. After moving down or cancelling, "Keep Pro instead" takes it back until the date arrives
+6. After moving down or cancelling, "Keep Pro instead" takes it back until the date arrives. Choosing another row does not: the planned row keeps its "From 9 January" mark
 
 ## Behaviour
 
@@ -42,6 +42,9 @@ Rebuild it with the product's own components.
 - The prices in the list are for what this customer has. Starter is $24.00 plus two extra members, so the list says $32.00
 - Projects that are not chosen are archived on the change date, not deleted, and come back after an upgrade. Choosing too many stops the change. Choosing too few warns once and passes on a second press at least 0.8 seconds later, so a double tap cannot archive everything
 - The amount on the button is the amount that is charged. If the price changed meanwhile, recalculate and ask again
+- While a change is planned, another plan says "This replaces the change to Starter on 9 January", the current plan offers "Keep Pro instead", and going back to the planned row shows its confirmation again
+- A customer sent here from a pricing page arrives with the plan they pressed, the period they pressed and the team size they typed
+- The unused days are counted from what was really paid, not from today's price for a team that has grown since. The amount today is never below zero
 
 ## States
 
@@ -92,11 +95,12 @@ One column: list, projects, panel. A bar at the bottom always shows the amount t
 - [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
 - [Base plan plus add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/base-plus-add-ons.md): Tick the features you want and watch the total add up.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- [Share checkout with the payer](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/share-checkout-with-payer.md): Pick the plan, then send a link so the person with the company card can pay.
 
 ## Tested by agents, not by people
 
 - Feel: Trustworthy. Two dates with two amounts answer the money question before the button does.
-- Reached 10 of 10 goals, 0.6 presses on average, ease 5.5 of 7
-- Easy: The amount today is broken into two lines that add up; Going down names what stops, with the customer's own numbers; A planned change or cancellation can be taken back
-- Hard: The archive step is long on a phone; Prices only for the team as it is now
+- Reached 6 of 10 goals, 0.8 presses on average, ease 4.5 of 7
+- Easy: The amount today is two lines that add up; Going down names what stops and says what is kept; A planned change stays marked, and can be taken back or replaced
+- Hard: On a phone the list of projects stands between the plan and what is lost; Prices only for the team as it is now
 - Verdict: ship

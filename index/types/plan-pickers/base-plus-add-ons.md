@@ -3,7 +3,7 @@
 
 Tick the features you want and watch the total add up.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with modules that only some customers need, such as payroll, payments or a second location.
@@ -25,19 +25,20 @@ Rebuild it with the product's own components.
 
 ## Flow
 
-1. Opens with a sensible set ticked for this customer, never with everything
+1. Opens with what this customer used in the trial, and says so. For a stranger nothing is ticked. Never tick a paid extra without a reason on the page
 2. Pay yearly changes every price in place
 3. Ticking an add-on adds its line to the bill at once
 4. Ticking an add-on that needs another ticks both and says so under the other one
 5. Unticking an add-on that others need unticks those too, with Undo
 6. The button names the total and opens the last step, which repeats every line of the bill
 7. For a customer the same page opens with what they have. Changes are marked in the bill, and the button is off until something differs
+8. After paying, the same page becomes the change page: "Current plan" until something differs, then "Save the change"
 
 ## Behaviour
 
 - The lines in the bill have the same order as the rows, so nothing jumps
 - A number shows "Included" up to its limit and a price above it
-- For a customer: what is added works at once and is charged from the next payment. What is taken off works until then
+- For a customer: what is added works at once and is charged from the next payment. What is taken off works until then. "Your price now" stays the paid price until that day, also after saving
 - Marks in the bill: "Added", "Fewer", and a crossed-out name at 0.00 for an add-on taken off
 - Saving a change can be undone from the message
 - Keep it to about ten add-ons. Above that, group them
@@ -90,7 +91,7 @@ One column with the bill at the end. A bar at the bottom shows the number of ext
 ## Tested by agents, not by people
 
 - Feel: Like a shopping list with an honest receipt. More to decide, but nothing is hidden.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 5.8 of 7
+- Reached 8 of 10 goals, 1.2 presses on average, ease 4.5 of 7
 - Easy: Every cost has its own line and the total follows at once; An add-on that needs another adds it and says so
 - Hard: Many small decisions; The button under the bill moves when a line is added on a wide screen
 - Still open: On a wide screen the button moves down as the bill grows

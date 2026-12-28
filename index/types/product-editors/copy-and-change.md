@@ -51,7 +51,7 @@ A new idea of this library, not seen in a product yet. Shop systems copy nearly 
 - Just copied: three to fill in
 - Old words left: marked sentences
 - Ready: counter says Ready
-- On sale: status changes, with Undo
+- On sale: status changes, with Undo. From then on there is only Save, and it is off until something changes
 - Choose the product to copy: search with a list
 
 ## Keyboard

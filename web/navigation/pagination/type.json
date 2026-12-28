@@ -49,7 +49,7 @@
     {
       "if": "Thousands of rows or photos are in time order, and people know roughly when",
       "use": "infinite-scroll",
-      "because": "The rail takes them to a month in one movement."
+      "because": "One press on the rail takes them to a month."
     },
     {
       "if": "You are unsure",
@@ -100,7 +100,7 @@
         "Medium: the list travels along"
       ],
       "infinite-scroll": [
-        "Drag, or type a month",
+        "Press the rail, or type a month",
         "Month always shown",
         "Position, total and rail",
         "All in one list",
@@ -118,15 +118,17 @@
     "Load the next batch by itself once or twice, and show the button after that",
     "The number of items per batch, always a multiple of the columns",
     "Position in words, as a bar, or both",
-    "A row of small pictures between the previous and next record"
+    "A row of small pictures between the previous and next record",
+    "Letters A to Z on the rail instead of months, for names"
   ],
   "pitfalls": [
     "Back from a detail page lands at the top of the list. This is the most common complaint about load more and infinite scroll.",
     "A filter or a new order keeps the old page number and shows an empty page. Always go to the start.",
-    "The Next button moves when page 9 becomes page 10, so the second press hits something else.",
+    "The Next button moves when page 9 becomes page 10, or when the last page is short, so the second press hits something else.",
     "\"3 new orders\" slides in above the rows and pushes everything down, just as somebody presses Next. Give it a place that is always free.",
     "A pager with a single page. Leave it out and show only the total.",
     "Infinite scroll above a footer: nobody can reach the footer.",
+    "Tab from a row in an endless list runs to a button at its very end, and the list jumps there. Leave that button out of the Tab order until it is in view.",
     "Select all, when only this page is selected and nobody says so.",
     "A total that is a guess. Write \"More than 10,000\" when you stopped counting.",
     "A failed load that empties the list, or that looks like the end of it.",
@@ -241,7 +243,7 @@
           "Rows on two pages cannot be compared",
           "Needs an exact total, which is slow on very large data",
           "New rows at the front push others to the next page",
-          "Finding a date means guessing pages: three to four jumps to one month in 1,248 orders"
+          "Finding a date means guessing pages: two guesses and two presses on Next, 8 presses in all, to one month in 1,248 orders"
         ]
       },
       "seenIn": [
@@ -270,10 +272,11 @@
         "behaviour": [
           "All places have the same width, set by the longest number, so nothing moves from page 9 to 10 or from 99 to 100.",
           "Previous on the first page and Next on the last stay in place, grey and without effect.",
+          "A short last page keeps the height of a full one when you turn to it, so the pager stays under the pointer. Opened directly, it is only as high as its rows.",
           "Changing the rows on a page keeps the first row in view: with 5 on a page row 21 is on page 5, with 25 it is on page 1.",
           "The address holds page, rows on a page and filter. Defaults are left out. Every page change is a step for the Back button of the browser.",
           "One page only: no pager, just the total.",
-          "While a page loads the old rows stay. After 1 second they turn into grey rows of the same number, so the pager does not jump. A page seen before is shown at once.",
+          "While a page loads the old rows stay. After 1 second they turn into grey rows of the same number and height, so the pager does not jump. With no old rows, on a first visit, the grey rows are there at once. A page seen before is shown at once.",
           "If several pages are pressed quickly, only the last one is shown.",
           "A page number typed outside the range is refused: \"Pages go from 1 to 250\".",
           "A press anywhere on a row opens the order, not only on the name."
@@ -282,7 +285,7 @@
           "First, middle and last page; the last can be short",
           "Up to seven pages: no gap",
           "One page: no pager",
-          "Slow: old rows, after 1 second grey rows",
+          "Slow: old rows, after 1 second grey rows; on a first visit grey rows at once",
           "Failed: \"Page 121 did not load. Try again, or go to another page.\" in place of the rows; the pager stays where it was and keeps working",
           "A page that is gone: the last page, with \"There is no page 260 any more. This is the last one, page 250.\""
         ],
@@ -518,7 +521,7 @@
           "Newest, middle, oldest; the oldest adds \"That is the oldest order.\" under the buttons, so they do not move",
           "New orders: the button \"Show 3 new orders\"",
           "Known total: \"48 unpaid orders\"",
-          "Slow: the old rows stay for 1 second, then grey rows",
+          "Slow: the old rows stay for 1 second, then grey rows; on a first visit grey rows at once",
           "Failed: \"These orders did not load. Your place in the list is kept.\" with Try again; the buttons stay where they were"
         ],
         "keyboard": [
@@ -526,7 +529,7 @@
           "Enter: goes there and keeps the focus on the button, so Enter again goes on",
           "In the date box: 24/12, 24 dec, thu, dec 2025 and 2025 all work, Enter goes"
         ],
-        "phone": "The span sits above two buttons that share the width, 48 px high. Newest is left out; the filter or Newer leads back. The button for new rows is shortened to \"3 new orders\" and sits at the right of the total. Rows have two lines.",
+        "phone": "The span sits above two buttons that share the width, 48 px high. Newest becomes a square button with a double arrow in front of Newer, so Older never moves; on the newest page it is left out. The button for new rows is shortened to \"3 new orders\" and sits at the right of the total. Rows have two lines.",
         "a11y": [
           "A navigation landmark named \"Newer and older orders\"",
           "The span is read out after every step",
@@ -542,7 +545,7 @@
         {
           "formFactor": "phone",
           "ref": "",
-          "how": "The same two buttons, each half the width, with the dates above them."
+          "how": "The same two buttons, each half the width, with the dates above them and a small double arrow back to the newest."
         },
         {
           "formFactor": "desktop",
@@ -625,7 +628,7 @@
           "Load the next record ahead, so the step is instant.",
           "A step replaces the address instead of adding to it. One Back goes to the list, not through every record seen.",
           "The bar buttons keep the scroll place, to compare the same part of two records. The blocks at the bottom go to the top.",
-          "At the first record Previous has no effect, at the last Next. The next block is then replaced by \"That is the last of 48\" and Back to the list.",
+          "At the first record Previous has no effect, at the last Next. The next block is then replaced by \"That is the last of 48\" and Back to the list. On a phone the buttons say \"This is the first\" and \"This is the last\".",
           "A record that was deleted meanwhile keeps its place and says so. The positions of the others do not change.",
           "Opened from a link, without a list: no position, no steps, and the way back says \"All orders\".",
           "With unsaved changes, save or ask before the step.",
@@ -644,9 +647,9 @@
           "The keys do nothing while the focus is in a field",
           "Tab: bar first, then the record, then the two blocks"
         ],
-        "phone": "Previous and Next move to a bar at the bottom edge, half the width each, 48 px high. The way back and \"14 of 48\" stay at the top. The two blocks stack.",
+        "phone": "Previous and Next move to a bar at the bottom edge, half the width each, 56 px high, and carry the name of the neighbour in a second line. The two blocks under the record go, so there is one set of buttons. The way back and \"14 of 48\" stay at the top. At the end \"That is the last of 48\" and Back to the list stand under the record.",
         "a11y": [
-          "The bar buttons and the blocks are two navigation landmarks with different names",
+          "On a wide screen the bar buttons and the blocks are two navigation landmarks with different names; on a phone there is only the bar",
           "After a step the record and position are read out: \"Order 10875, Margaux Oyelaran, 15 of 48\". The focus stays on the button, or on the title when a key was used",
           "From a block the focus goes to the title of the new record",
           "The position is in the document title"
@@ -660,7 +663,7 @@
         {
           "formFactor": "phone",
           "ref": "",
-          "how": "Two buttons at the bottom edge. Swiping sideways can be added, but it fights with the back swipe of the browser."
+          "how": "Two buttons at the bottom edge with the names of the neighbours. Swiping sideways can be added, but it fights with the back swipe of the browser."
         },
         {
           "formFactor": "phone",
@@ -712,7 +715,7 @@
       "tradeoffs": {
         "gains": [
           "Nothing to press while browsing",
-          "Any month in one movement",
+          "Any month with one press or drag on the rail",
           "The rail tells the truth about the length",
           "A jump can be undone"
         ],
@@ -735,7 +738,7 @@
         ],
         "flow": [
           "Scroll: rows appear, and the month, the count and the handle follow.",
-          "Drag the handle, or press anywhere on the rail: the list follows. Let go and the rows load.",
+          "Press the rail: the list goes to the start of the nearest month, so a press on \"2023\" shows December 2023. A press at the very bottom goes to the last row. Or drag the handle: the list follows and stops anywhere. Let go and the rows load.",
           "Or press the month in the bar: type \"march 2025\", or press a year.",
           "After a jump of more than two screens, \"Back to Dec 2026\" returns to where you were.",
           "Open an order and go back: the same place, with the row tinted and in focus."
@@ -760,7 +763,7 @@
           "Few: no rail"
         ],
         "keyboard": [
-          "The rows are one Tab stop. Tab lands on one that is in view",
+          "The rows are one Tab stop, on a row that is in view. The next Tab goes to the handle. The button after the last row is a Tab stop only when it is in view",
           "Up and down: from row to row, across months. Page Up and Page Down: 8 rows. Home and End: first and last. Enter opens",
           "The handle is a slider: up and down one month, Page Up and Page Down twelve, Home and End to the ends",
           "In the month panel: \"march 2025\" or \"2025\", Enter goes"

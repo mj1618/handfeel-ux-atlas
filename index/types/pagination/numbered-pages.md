@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Tables, work lists and search results
 - Avoid when: People browse for pleasure, or rows are added so fast that page 3 is never the same twice
 - Gains: Any page is two steps away: press the gap, type the number; A page is a finished piece of work of known size; Next stays under the pointer, one press per page; Every page has an address to share
-- Costs: Rows on two pages cannot be compared; Needs an exact total, which is slow on very large data; New rows at the front push others to the next page; Finding a date means guessing pages: three to four jumps to one month in 1,248 orders
+- Costs: Rows on two pages cannot be compared; Needs an exact total, which is slow on very large data; New rows at the front push others to the next page; Finding a date means guessing pages: two guesses and two presses on Next, 8 presses in all, to one month in 1,248 orders
 - Seen in: IBM Carbon, GOV.UK, Tremor Blocks
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/numbered-pages.html (add `?state=middle`, `?state=last`, `?state=one-page`, `?state=slow`, `?state=failed`, `?state=page-gone`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/numbered-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/numbered-pages-phone.jpg)
@@ -37,10 +37,11 @@ Rebuild it with the product's own components.
 
 - All places have the same width, set by the longest number, so nothing moves from page 9 to 10 or from 99 to 100.
 - Previous on the first page and Next on the last stay in place, grey and without effect.
+- A short last page keeps the height of a full one when you turn to it, so the pager stays under the pointer. Opened directly, it is only as high as its rows.
 - Changing the rows on a page keeps the first row in view: with 5 on a page row 21 is on page 5, with 25 it is on page 1.
 - The address holds page, rows on a page and filter. Defaults are left out. Every page change is a step for the Back button of the browser.
 - One page only: no pager, just the total.
-- While a page loads the old rows stay. After 1 second they turn into grey rows of the same number, so the pager does not jump. A page seen before is shown at once.
+- While a page loads the old rows stay. After 1 second they turn into grey rows of the same number and height, so the pager does not jump. With no old rows, on a first visit, the grey rows are there at once. A page seen before is shown at once.
 - If several pages are pressed quickly, only the last one is shown.
 - A page number typed outside the range is refused: "Pages go from 1 to 250".
 - A press anywhere on a row opens the order, not only on the name.
@@ -50,7 +51,7 @@ Rebuild it with the product's own components.
 - First, middle and last page; the last can be short
 - Up to seven pages: no gap
 - One page: no pager
-- Slow: old rows, after 1 second grey rows
+- Slow: old rows, after 1 second grey rows; on a first visit grey rows at once
 - Failed: "Page 121 did not load. Try again, or go to another page." in place of the rows; the pager stays where it was and keeps working
 - A page that is gone: the last page, with "There is no page 260 any more. This is the last one, page 250."
 
@@ -93,8 +94,8 @@ The bar becomes two 52 px arrow buttons at the edges with "Page 121 of 250" and 
 
 ## Tested by agents, not by people
 
-- Feel: Solid and familiar. Next stays under the pointer and the last page is one press away. A date is a guessing game.
-- Reached 10 of 10 goals, 4.5 presses on average, ease 5.8 of 7
-- Easy: The oldest order took one press on a desktop: the last number; After an order was read, Back showed the same page with that row tinted. A reload kept the page too; A number that does not exist is refused with the allowed range, and the list stays
-- Hard: March 2025 took three or four guesses at a page number, three presses each; On a phone there is no button for the last page: open the panel and type 250; Two quick presses on Next go two pages on
+- Feel: Familiar and steady. Both ends are one press away, and any place can be found again. A date has to be guessed.
+- Reached 10 of 10 goals, 3.8 presses on average, ease 5.9 of 7
+- Easy: The last number in the row went straight to the first order ever, one press on a desktop; Back, the browser's Back and a reload all kept the page. The row just read was tinted; Typing page 999 was refused with "Pages go from 1 to 250", and the list stayed
+- Hard: March 2025 took two guesses, 140 and 178, and two more presses on Next; That the gap "…" can be pressed is not obvious until the pointer is on it
 - Verdict: ship

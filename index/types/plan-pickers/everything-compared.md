@@ -3,7 +3,7 @@
 
 Every feature on its own row, with plan names and buttons that stay on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Buyers with a checklist, larger companies, and products with more than about ten features that differ.
@@ -16,7 +16,7 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. Title and one line that says what the customer has, the currency and that tax is included
+1. Title and one line that says what the customer has, the currency, that tax is included and what a year costs
 2. A row of tools: pay monthly or yearly, a switch "Show only differences", and how many lines it hides
 3. Head row that stays: plan name, "Fits you" on one, price with period, button
 4. Groups with a heading that folds: Limits, Planning, Work, Security, Support. The most asked group first. Limits has a line "Price for your 12 members", because the head shows the list price
@@ -39,6 +39,7 @@ Rebuild it with the product's own components.
 - Folding and the switch work together: the count next to a folded heading is the lines that would show
 - The marked plan has a light tint down its column and the only filled button
 - Yearly multiplies all prices in the table, also those inside lines
+- Once a plan is paid, the button of another plan opens the change page with the sum. It never starts a second plan
 
 ## States
 
@@ -66,6 +67,7 @@ Two plans at a time. The head becomes two pickers with price and button. Picking
 - Heading buttons have aria-expanded
 - The number of hidden lines is a status region
 - Information buttons are named after their feature: "What is timeline view?"
+- After paying, focus goes to the page title, not to the button of another plan
 
 ## Wording
 
@@ -87,8 +89,8 @@ Two plans at a time. The head becomes two pickers with price and button. Picking
 
 ## Tested by agents, not by people
 
-- Feel: Thorough and orderly. Good for checking one feature, slow for deciding.
-- Reached 10 of 10 goals, 1.2 presses on average, ease 5.2 of 7
-- Easy: A feature has one place, and plan names with buttons stay on top; A line gives the price for this team, not only the list price
+- Feel: Thorough and orderly. The place to check what is missing, slow for deciding.
+- Reached 8 of 10 goals, 0.9 presses on average, ease 4.2 of 7
+- Easy: Everything the lowest plan lacks is one press away; Plan names and buttons stay on top
 - Hard: Long: a feature near the end needs a scroll; On a phone the third plan is out of sight
 - Verdict: ship

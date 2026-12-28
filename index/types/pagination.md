@@ -13,7 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people browse, often on a phone, and the page has a footer: **Load more button** (`load-more`). Everything seen stays in one list, and the footer stays in reach.
 - If new rows arrive all day, or counting them all is slow: **Previous and next only** (`next-and-previous`). It needs no total, and new rows never shift the ones being read.
 - If people open one result after another and read each: **Previous and next record** (`previous-and-next-record`). It saves the trip back to the list. Use it together with one of the others.
-- If thousands of rows or photos are in time order, and people know roughly when: **Infinite scroll with position** (`infinite-scroll`). The rail takes them to a month in one movement.
+- If thousands of rows or photos are in time order, and people know roughly when: **Infinite scroll with position** (`infinite-scroll`). One press on the rail takes them to a month.
 - If you are unsure: **Numbered pages** (`numbered-pages`). It works for 30 rows and for 30,000, and is the easiest to get right.
 
 ## Compare
@@ -24,43 +24,44 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Load more button | Slow, many presses | Back rebuilds the list | 12 of 48, with a bar | All loaded rows together | Nothing moves | Medium: Back must work |
 | Previous and next only | Type a day or a month | The address holds a row | Dates only, or a limit | Within one page | Nothing moves, a button offers them | Small, and fast on large data |
 | Previous and next record | No, needs a list beside it | The list marks the last one | 14 of 48 | No, one at a time | The list stays as opened | Medium: the list travels along |
-| Infinite scroll with position | Drag, or type a month | Month always shown | Position, total and rail | All in one list | Nothing moves | Large |
+| Infinite scroll with position | Press the rail, or type a month | Month always shown | Position, total and rail | All in one list | Nothing moves | Large |
 
 ## Options
 
 ### 1. Numbered pages (`numbered-pages`)
 
-The list is cut into pages, and you press a number or Next. Best for: Tables, work lists and search results. Avoid when: People browse for pleasure, or rows are added so fast that page 3 is never the same twice. In the test: Solid and familiar. Next stays under the pointer and the last page is one press away. A date is a guessing game.
+The list is cut into pages, and you press a number or Next. Best for: Tables, work lists and search results. Avoid when: People browse for pleasure, or rows are added so fast that page 3 is never the same twice. In the test: Familiar and steady. Both ends are one press away, and any place can be found again. A date has to be guessed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/numbered-pages.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/numbered-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/numbered-pages-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/numbered-pages.html)
 
 ### 2. Load more button (`load-more`)
 
-A button at the end adds the next rows under the ones you have. Best for: Product listings, galleries, activity and news, above all on phones. Avoid when: People need something in the middle of thousands, or must know which rows are done. In the test: One large button and nothing to think about, as long as what you want is near the top.
+A button at the end adds the next rows under the ones you have. Best for: Product listings, galleries, activity and news, above all on phones. Avoid when: People need something in the middle of thousands, or must know which rows are done. In the test: Nothing to work out: one large button, and the list grows in place. Far down it is hopeless.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/load-more.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/load-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/load-more-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/load-more.html)
 
 ### 3. Previous and next only (`next-and-previous`)
 
-Two buttons, Newer and Older, with the dates you are looking at between them. Best for: Transactions, activity, logs, mail and any very large list in time order. Avoid when: People need an exact total, or jump about in a list that is not in time order. In the test: Calm. Two buttons with the dates between them, and the day box does what page numbers cannot.
+Two buttons, Newer and Older, with the dates you are looking at between them. Best for: Transactions, activity, logs, mail and any very large list in time order. Avoid when: People need an exact total, or jump about in a list that is not in time order. In the test: Quiet and quick. The dates between the buttons say where you are, and the day box takes you anywhere.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/next-and-previous.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/next-and-previous.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/next-and-previous-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/next-and-previous.html)
 
 ### 4. Previous and next record (`previous-and-next-record`)
 
-From an open record, go straight to the next one, with "14 of 48" beside it. Best for: Reading results one after another: orders, applicants, tickets, articles, photos. Avoid when: People open one record and are done, or need to see several at once. In the test: By far the quickest way to read one after another. It goes nowhere else, so it needs a real list beside it.
+From an open record, go straight to the next one, with "14 of 48" beside it. Best for: Reading results one after another: orders, applicants, tickets, articles, photos. Avoid when: People open one record and are done, or need to see several at once. In the test: The fastest way through a stack of records. It cannot travel, so it needs one of the lists beside it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/previous-and-next-record.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/previous-and-next-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/previous-and-next-record-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previous-and-next-record.html)
 
 ### 5. Infinite scroll with position (`infinite-scroll`)
 
-Scrolling loads more by itself, and a rail shows the month you are at and lets you jump. Best for: Photos, files, messages and history in time order, in the thousands. Avoid when: Lists to be worked through or compared, pages with a footer, and results sorted by relevance. In the test: Fast in every direction. The month in the bar and the handle on the rail always say where you are.
+Scrolling loads more by itself, and a rail shows the month you are at and lets you jump. Best for: Photos, files, messages and history in time order, in the thousands. Avoid when: Lists to be worked through or compared, pages with a footer, and results sorted by relevance. In the test: You always know the month, and any month is one press on the rail. The best of the five for going far.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/infinite-scroll.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/infinite-scroll.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/infinite-scroll-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/infinite-scroll.html)
 
 ## Pitfalls
 
 - Back from a detail page lands at the top of the list. This is the most common complaint about load more and infinite scroll.
 - A filter or a new order keeps the old page number and shows an empty page. Always go to the start.
-- The Next button moves when page 9 becomes page 10, so the second press hits something else.
+- The Next button moves when page 9 becomes page 10, or when the last page is short, so the second press hits something else.
 - "3 new orders" slides in above the rows and pushes everything down, just as somebody presses Next. Give it a place that is always free.
 - A pager with a single page. Leave it out and show only the total.
 - Infinite scroll above a footer: nobody can reach the footer.
+- Tab from a row in an endless list runs to a button at its very end, and the list jumps there. Leave that button out of the Tab order until it is in view.
 - Select all, when only this page is selected and nobody says so.
 - A total that is a guess. Write "More than 10,000" when you stopped counting.
 - A failed load that empties the list, or that looks like the end of it.
@@ -70,26 +71,26 @@ Scrolling loads more by itself, and a rail shows the month you are at and lets y
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Tables and search results in daily work: **Numbered pages**. First, last and next were 1 press each on a desktop, and the page survived Back and a reload. Only dates were slow: 9 to 12 presses
-- Best for Short browsing lists, above all on phones and above a footer: **Load more button**. 1 press for more and the exact place after Back, but it could not reach March 2025 or the first order
-- Best for Orders, payments and logs that keep arriving: **Previous and next only**. A month typed in the day box took 3 presses, and new orders moved nothing
-- Best for Reading or handling records one after another: **Previous and next record**. Three orders in full took 2 presses, against 5 in all the others. Add it to one of the lists: alone it reached neither far goal
-- Best for Long histories where people know roughly when: **Infinite scroll with position**. The first order took 1 press and March 2025 took 3, the fewest of all five. It is also the most work to build
+- Best for Tables and search results in daily work: **Numbered pages**. 1 press to go on, 1 to the far end on a desktop, and the page survived Back and a reload. Only a date was slow: 8 presses
+- Best for Short browsing lists, above all on phones and above a footer: **Load more button**. 1 press for more and the exact place after Back. It failed both far goals, so not for long lists
+- Best for Orders, payments and logs that keep arriving: **Previous and next only**. A month typed in the day box took 3 presses against 8 with page numbers, and the address holds a row, not a number
+- Best for Reading or handling records one after another: **Previous and next record**. Three orders in full took 2 presses, against 5 in the other four. Add it to one of them: alone it failed both far goals
+- Best for Long histories where people know roughly when: **Infinite scroll with position**. March 2025 and the first order took 1 press each, the fewest of all five. It is also the most work to build
 
 Goals:
-1. Show me the sales that come after the ones on my screen
-2. Hard: get me to a sale from about March 2025
-3. Show me the very first sale we ever made
-4. Look at one sale from a little further down, then put me back exactly where I was
-5. Read three sales in full, one straight after another
+1. Carry on from here: let me see the ones that come after these
+2. Have a close look at one of them, then get me back to the spot I was at
+3. Hard: what did we sell in March last year?
+4. Take me to the very first thing we ever sold
+5. Read three of them properly, one straight after another
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Numbered pages | 5/5 | 4.6 | 5/5 | 6 | 5/5 | 4.4 | 5/5 | 5.6 | 1 |
-| Load more button | 3/5 | 6.8 | 3/5 | 4.2 | 3/5 | 6.8 | 3/5 | 4.2 | 0 |
-| Previous and next only | 5/5 | 3.2 | 4/5 | 6.2 | 5/5 | 3.2 | 4/5 | 6.2 | 0 |
-| Previous and next record | 3/5 | 2.4 | 3/5 | 4.6 | 3/5 | 2.4 | 3/5 | 4.6 | 4 |
-| Infinite scroll with position | 5/5 | 2.6 | 5/5 | 6.6 | 5/5 | 2.6 | 5/5 | 6.4 | 0 |
+| Numbered pages | 5/5 | 3.6 | 5/5 | 6 | 5/5 | 4 | 5/5 | 5.8 | 2 |
+| Load more button | 3/5 | 9.8 | 3/5 | 4.2 | 3/5 | 9.8 | 3/5 | 4.2 | 0 |
+| Previous and next only | 5/5 | 3 | 4/5 | 6.2 | 5/5 | 3 | 4/5 | 6.2 | 0 |
+| Previous and next record | 3/5 | 2.2 | 3/5 | 4.6 | 3/5 | 2.2 | 3/5 | 4.6 | 4 |
+| Infinite scroll with position | 5/5 | 2.2 | 5/5 | 6.6 | 5/5 | 2.2 | 5/5 | 6.4 | 0 |
 
 ## Often used with it
 

@@ -31,7 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- The preview never saves anything. A line says it is not public yet
+- The preview never saves anything. The header says "Not in the shop yet"
 - Focus on a field outlines its part in the preview. Pressing a part goes to its field
 - The middle point decides which part stays when a picture is cropped. The bright part of the picture is what a phone shows
 - Names longer than two lines in the list, search titles over 60 characters and texts over 155 get a note, not an error
@@ -54,18 +54,18 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Two tabs, Edit and Preview, with the same page behind both. The preview opens at the part that belongs to the field you were in.
+Two tabs, Edit and Preview, with the same page behind both. Save stays at the bottom of both.
 
 ## Accessibility
 
 - The preview is a named region, so it can be skipped
-- Buttons in the preview do not act, and say which field they open
+- Pressing a part of the preview is a shortcut. The fields do the same without it
 - Notes about cut text are written, not only shown
 
 ## Wording
 
-- "Not public yet"
-- "Cut off in the list after 48 characters"
+- "Not in the shop yet"
+- "38% of the picture is outside this frame."
 - "Show the shop as it is now"
 
 ## The same job elsewhere

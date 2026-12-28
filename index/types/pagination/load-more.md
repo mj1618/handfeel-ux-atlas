@@ -86,8 +86,8 @@ The button is 48 px high and as wide as the screen. Rows have two lines. Everyth
 
 ## Tested by agents, not by people
 
-- Feel: One large button and nothing to think about, as long as what you want is near the top.
-- Reached 6 of 10 goals, 6.8 presses on average, ease 4.2 of 7
-- Easy: New rows start where the button was, tinted, and the page does not move; Back and reload brought the same number of rows and the same place; A double press loads one batch, not two
-- Hard: Given up on March 2025 and on the first order in one attempt: ten loads in all 1,248 orders had only reached mid December 2026; Each load on a phone needs a scroll of about one screen before the next press
+- Feel: Nothing to work out: one large button, and the list grows in place. Far down it is hopeless.
+- Reached 6 of 10 goals, 9.8 presses on average, ease 4.2 of 7
+- Easy: The new rows began where the button was, tinted, and the page did not move; A double press added one batch, not two; Back and a reload brought the same number of rows
+- Hard: Given up on both far goals, in one attempt, after 20 presses, at the end of November 2026. A script needed 149 loads to reach March 2025; The first order would take 207 loads
 - Verdict: ship

@@ -4,12 +4,12 @@
 A large product picture fills the first screen, and each section shows another part.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Software with a screen that explains itself: planners, editors, dashboards, inboxes
 - Avoid when: Services, things that are not built yet, or a screen that is mostly empty forms
 - Gains: No guessing: visitors judge the thing, not the adjectives; Little text to write, and little to translate; Three moments explain a process that one picture cannot
-- Costs: Pictures get old with every release, somebody has to redo them; A wide screen cannot be read on a phone, so you need a second picture; Weak at "why should I trust you" and at terms; A picture this real makes people press its buttons
+- Costs: Pictures get old with every release, somebody has to redo them; A wide screen cannot be read on a phone, so you need a second picture; Weak at "why should I trust you" and at terms; A picture this real makes people press its buttons, so the main one has to answer
 - Seen in: Linear (product screen under the headline, one piece per part), Navattic (screens of the product between short lines)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/product-screenshot-landing-page.html (add `?state=picture-open`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/product-screenshot-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/product-screenshot-landing-page-phone.jpg)
@@ -30,9 +30,10 @@ Rebuild it with the product's own components. Not tested yet.
 1. The visitor sees the week with one box marked "Open shift" and, beside it, who can take it
 2. Press 2: in the same picture the box becomes "Asked Ines", and the side shows the text message and who is next
 3. Press 3: Ines stands on the shift, "1 open shift" becomes "Publish", and the side says who was told
-4. Press any picture: it opens at its real size with a title, "1 of 4", Previous and Next. The week opens in the moment that was chosen
-5. Escape, the cross or a press outside closes it, and the focus is back on the picture
-6. The main button opens a page with two fields (business name, work email) and one button. After it: "Check your email", the address that was used, and "Use another address". Back returns to the same place on the landing page.
+4. Press "Ask" beside Ines in the picture: the same as button 2, because people do press it
+5. Press any other place in a picture: it opens over the page with a title, "1 of 4", Previous and Next. The week opens in the moment that was chosen
+6. Escape, the cross or a press outside closes it, and the focus is back on the picture
+7. The main button opens a page with two fields (business name, work email) and one button. After it: "Check your email", the address that was used, and "Use another address". Back returns to the same place on the landing page, also after a header link was used.
 
 ## Behaviour
 
@@ -50,8 +51,8 @@ Rebuild it with the product's own components. Not tested yet.
 - First moment: one open shift
 - Second: asked, waiting for an answer
 - Third: filled
-- Picture open at real size (?state=picture-open)
-- Picture not loaded: a quiet box of the same size with the sentence that describes it
+- Picture open (?state=picture-open). The close-ups get larger; on a 1280 px screen the week gains little, on a phone it gains the whole week
+- Picture not loaded (not in the demo): a quiet box of the same size with the sentence that describes it
 - Next page: empty, wrong, sending, sent
 
 ## Keyboard
@@ -91,3 +92,12 @@ The text is left-aligned and the button takes the full width. The three moments 
 
 - [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md): Scroll through one page: promise, how it works, features, proof, price, questions.
 - [Interactive demo landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/interactive-demo-landing-page.md): The first screen is a working tool you can use without an account.
+
+## Tested by agents, not by people
+
+- Feel: One look told me what it does, and pressing Ask in the picture showed the next moment.
+- Reached 10 of 10 goals, 1.3 presses on average, ease 5.5 of 7
+- Easy: The whole week is visible at 1280 by 800, with the open shift marked; Three moments explain the process without a film; The part for employees has its own header link
+- Hard: The only customer voice is at the very end and no header link names it; The price for more than 25 people is in small print under the large $49; Pressing the main picture on a 1280 px screen opens it hardly larger
+- Still open: Larger view of the main picture gains almost nothing at 1280 px
+- Verdict: ship

@@ -21,7 +21,7 @@
   .coe li b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-family: Georgia, "Iowan Old Style", serif; font-size: 23px; line-height: 28px; font-weight: 700; } .coe li small { font-size: 18px; }
   .coe-more { min-width: 104px; height: 52px; border: 2px solid var(--text) !important; font-size: 18px; font-weight: 600; }
   .coe li.is-gone { background: repeating-linear-gradient(135deg, transparent 0 10px, color-mix(in srgb, var(--text) 10%, transparent) 10px 11px); padding-left: 14px; } .coe li.is-gone p { margin: 0; } .coe li.is-gone small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .coe-turn { display: grid; grid-template-columns: 110px 1fr 110px; align-items: center; text-align: center; font-size: 18px; } .coe-turn button { height: 52px; font-weight: 600; border: 2px solid var(--text) !important; } .coe-turn button[aria-disabled=true] { border-color: transparent !important; color: transparent; }
+  .coe-turn { display: grid; grid-template-columns: 110px 1fr 110px; align-items: center; text-align: center; font-size: 18px; } .coe-turn button { height: 52px; font-weight: 600; border: 2px solid var(--text) !important; } .coe-turn button:disabled { visibility: hidden; }
 
   .coe-ask { height: 100%; display: flex; flex-direction: column; padding: 34px 36px 36px; }
   .coe-ask h2 { margin: 26px 0 10px; font-family: Georgia, "Iowan Old Style", serif; font-size: 36px; line-height: 44px; } .coe-ask > p { margin: 0 0 26px; font-size: 22px; line-height: 31px; }
@@ -35,7 +35,10 @@
 (() => {
   const root = document.getElementById('coe'), PER = 6;
   let docs = [['Annual report 2026', '84 pages'], ['Supplier contract, Harbour Bakery', '12 pages'], ['Meeting notes, December', '6 pages'], ['Guide to the new payroll system for managers and team leads in all offices', '40 pages'], ['Price list 2027', '3 pages'], ['Fire safety plan', '18 pages'], ['Interview questions', '2 pages'], ['Office lease', '26 pages'], ['Brand guidelines', '52 pages']].map(([name, size], id) => ({ id, name, size, s: 'here' }));
-  let page = 0, now = null;
+  let page = 0, now = null, changed = -1e9;
+  /* The panel answers late, so people press twice. The second press must not land on what appeared there. */
+  const swap = () => { changed = performance.now(); };
+  root.addEventListener('click', (e) => { if (e.detail && performance.now() - changed < 600) { e.preventDefault(); e.stopPropagation(); } }, true);
   const pages = () => Math.max(1, Math.ceil(docs.length / PER));
   const focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true, focusVisible: focus.keys }); };
   addEventListener('keydown', () => { focus.keys = true; }, true); addEventListener('pointerdown', () => { focus.keys = false; }, true);
@@ -43,48 +46,50 @@
   function flash() { if (hf.reducedMotion || hf.preview) return; const f = document.createElement('div'); f.className = 'coe-flash'; root.append(f); setTimeout(() => f.remove(), 90); }
 
   function list(to) {
-    now = null; page = Math.min(page, pages() - 1);
+    if (to) swap(); now = null; page = Math.min(page, pages() - 1);
     root.innerHTML = `<div class="coe-page"><h1>My documents</h1><ul></ul><div class="coe-turn"><button type="button">Back</button><span>Page ${page + 1} of ${pages()}</span><button type="button">Next</button></div></div>`;
-    const ul = root.querySelector('ul');
+    const ul = root.querySelector('ul'); let at = null;
     if (!docs.length) ul.innerHTML = '<li style="border:0"><span>No documents on this device. Send one from your computer or phone.</span></li>';
     docs.slice(page * PER, page * PER + PER).forEach((d) => {
       const li = document.createElement('li');
       if (d.s === 'here') { li.innerHTML = `<div><b></b><small>${d.size}</small></div><button type="button" class="coe-more">Remove</button>`; li.querySelector('b').textContent = d.name; }
-      else { li.className = 'is-gone'; li.innerHTML = `<p>${d.s === 'off' ? 'Removed from this device' : 'Deleted for good'}<small></small></p>${d.s === 'off' ? '<button type="button" class="coe-more">Put back</button>' : ''}`; li.querySelector('small').textContent = d.name; }
+      else { li.className = 'is-gone'; li.innerHTML = `<p>${d.s === 'off' ? 'Removed from this device' : 'Deleted for good'}<small></small>${d.s === 'off' ? '<small>You can put it back until you leave this page</small>' : ''}</p>${d.s === 'off' ? '<button type="button" class="coe-more">Put back</button>' : ''}`; li.querySelector('small').textContent = d.name; }
       const b = li.querySelector('button');
       if (b) { b.setAttribute('aria-label', b.textContent + ' ' + d.name); b.onclick = d.s === 'here' ? () => choose(d) : () => { d.s = 'here'; list(d); hf.announce(d.name + ' is back'); }; }
-      ul.append(li); if (d === to) focus(b ?? root.querySelector('.coe-turn button:not([aria-disabled=true])'));
+      ul.append(li); if (d === to) at = b;
     });
-    const [prev, next] = root.querySelectorAll('.coe-turn button');
-    prev.setAttribute('aria-disabled', page === 0); next.setAttribute('aria-disabled', page >= pages() - 1);
+    const [prev, next] = root.querySelectorAll('.coe-turn button'), last = page >= pages() - 1, tidy = last && docs.some((d) => d.s !== 'here');
+    prev.disabled = page === 0; next.disabled = last && !tidy; if (tidy) next.textContent = 'Done';
+    if (to) focus(at ?? root.querySelector('.coe-turn button:enabled') ?? root.querySelector('button:enabled'));
     prev.onclick = () => turn(-1); next.onclick = () => turn(1);
   }
   /* Turning the page is what closes the offer to put something back. A clock would mean redrawing by itself. */
   function turn(d) {
-    const to = page + d; if (to < 0 || to >= pages()) return;
-    docs = docs.filter((x) => x.s === 'here'); page = to;
-    list(); flash(); focus(root.querySelector('.coe-more')); hf.announce(`Page ${page + 1} of ${pages()}`);
+    const to = page + d; const left = docs.filter((x) => x.s === 'here'); if (to < 0 || (to >= pages() && left.length === docs.length)) return;
+    docs = left; page = to; // past the last page it only clears the finished rows
+    list(); flash(); focus(root.querySelector('.coe-more')); hf.announce(docs.length ? `Page ${page + 1} of ${pages()}` : 'No documents on this device');
   }
   function choose(d) {
-    now = d;
+    now = d; swap();
     root.innerHTML = '<div class="coe-ask" role="dialog" aria-modal="true" aria-labelledby="coe-h"><h2 id="coe-h"></h2><p>What should happen to it?</p><button type="button" class="coe-pick">Remove from this device<small>It stays in your account. You can download it again.</small></button><button type="button" class="coe-pick">Delete for good<small>Gone from your account and all your devices.</small></button><div class="coe-end"><button type="button">Close</button></div></div>';
     root.querySelector('h2').textContent = d.name; const [off, gone, no] = root.querySelectorAll('button');
-    off.onclick = () => { d.s = 'off'; list(d); hf.announce('Removed from this device. Put back is available until you turn the page.'); }; gone.onclick = () => sure(d); no.onclick = () => list(d);
+    off.onclick = () => { d.s = 'off'; list(d); hf.announce('Removed from this device. You can put it back until you leave this page.'); }; gone.onclick = () => sure(d); no.onclick = () => list(d);
     flash(); focus(off);
   }
   function sure(d) {
-    now = d;
+    now = d; swap();
     root.innerHTML = '<div class="coe-ask" role="alertdialog" aria-modal="true" aria-labelledby="coe-h" aria-describedby="coe-p"><h2 id="coe-h">Delete for good?</h2><p id="coe-p"></p><div class="coe-end"><button type="button" class="is-full">Keep it</button><button type="button">Delete for good</button></div></div>';
     root.querySelector('p').textContent = `“${d.name}” goes from your account, your phone and your computer, with your notes in it. It cannot be brought back.`;
     const [keep, go] = root.querySelectorAll('button'); keep.onclick = () => list(d); go.onclick = () => { d.s = 'dead'; list(d); hf.announce(d.name + ' deleted for good'); };
     flash(); focus(keep);
   }
   addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.repeat) return e.preventDefault(); // a held key presses once
     if (e.key === 'Escape' && now) return list(now);
     if (!now && (e.key === 'ArrowRight' || e.key === 'PageDown')) { e.preventDefault(); return turn(1); }
     if (!now && (e.key === 'ArrowLeft' || e.key === 'PageUp')) { e.preventDefault(); return turn(-1); }
     const s = { ArrowDown: 1, ArrowUp: -1, ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!s) return;
-    e.preventDefault(); const all = [...root.querySelectorAll('button:not([aria-disabled=true])')], i = all.indexOf(document.activeElement); all[Math.max(0, Math.min(all.length - 1, i < 0 ? 0 : i + s))].focus({ preventScroll: true, focusVisible: true });
+    e.preventDefault(); const all = [...root.querySelectorAll('button:enabled')], i = all.indexOf(document.activeElement); all[Math.max(0, Math.min(all.length - 1, i < 0 ? 0 : i + s))].focus({ preventScroll: true, focusVisible: true });
   });
   list();
   if (hf.preview) { docs[1].s = 'off'; docs[2].s = 'here'; list(); }

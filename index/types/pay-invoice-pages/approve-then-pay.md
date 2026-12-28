@@ -89,5 +89,6 @@ Invoice first, then the panel. A bar at the bottom shows the amount and "Pass it
 ## Also consider
 
 - [Invoice with payment panel](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md): The whole invoice on the left, the amount and the ways to pay on the right.
+- [Share checkout with the payer](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/share-checkout-with-payer.md) in Pricing and plan pickers: Pick the plan, then send a link so the person with the company card can pay.
 - [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
 - [Purchase order checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.

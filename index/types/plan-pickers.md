@@ -4,7 +4,7 @@
 Let someone compare plans, see the full price and choose or change one.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 79 of 100, which is how likely a normal product needs this. Also called: pricing table, pricing page, plan comparison, upgrade, subscription tiers, paywall, change plan, pricing calculator, choose a plan, feature matrix, proration, add-ons, free trial timeline.
+7 options, most useful first. Usefulness 79 of 100, which is how likely a normal product needs this. Also called: pricing table, pricing page, plan comparison, upgrade, subscription tiers, paywall, change plan, pricing calculator, choose a plan, feature matrix, proration, add-ons, free trial timeline, shared checkout, payment link, someone else pays.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -13,8 +13,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If A paying customer wants to upgrade, downgrade or cancel: **Plan change with proration** (`change-with-the-sum`). They know the plans. They need the amount today and what they lose.
 - If buyers check a list of needs before they decide: **Feature comparison table** (`everything-compared`). Only a full table answers "does it do this?". Link to it from the cards.
 - If the price depends on team size or use: **Pricing calculator** (`say-how-much-you-use`). Type a size and it names the cheapest plan and the full price.
-- If customers need very different features: **Base plan plus add-ons** (`base-plus-add-ons`). Nobody pays for things they never open.
 - If you ask for a card before a free trial: **Trial timeline** (`trial-as-a-line`). Clear dates remove the fear of a forgotten charge.
+- If customers need very different features: **Base plan plus add-ons** (`base-plus-add-ons`). Each one pays for what they tick, and the total adds up as they go.
+- If the person who chooses often has no company card: **Share checkout with the payer** (`share-checkout-with-payer`). The payer gets a page with the plan, the price and who asks. Add it to the last step of any other option.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Pricing calculator | What will my team pay? | Type it: plan and price change | Yes | No | Good: price stays visible | Medium: price rules |
 | Base plan plus add-ons | What do my features cost? | Type it: the total changes | Yes | About ten add-ons | Fair: long, total stays visible | Medium: linked add-ons |
 | Trial timeline | When do I pay? | Not shown | Yes, with its date | No, one plan | Good: upright line | Low |
+| Share checkout with the payer | How does someone else pay this? | Not shown | Yes, to asker and payer | No, plan and limits | Good: one column for both | High: payer page, links, invoices |
 
 ## Options
 
@@ -41,7 +43,7 @@ Pick another plan and see what you pay today, what you pay next and what you los
 
 ### 3. Feature comparison table (`everything-compared`)
 
-Every feature on its own row, with plan names and buttons that stay on top. Best for: Buyers with a checklist, larger companies, and products with more than about ten features that differ. Avoid when: There are fewer than ten lines, or it would be the first thing a newcomer sees. In the test: Thorough and orderly. Good for checking one feature, slow for deciding.
+Every feature on its own row, with plan names and buttons that stay on top. Best for: Buyers with a checklist, larger companies, and products with more than about ten features that differ. Avoid when: There are fewer than ten lines, or it would be the first thing a newcomer sees. In the test: Thorough and orderly. The place to check what is missing, slow for deciding.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/everything-compared.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/everything-compared.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/everything-compared-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/everything-compared.html)
 
 ### 4. Pricing calculator (`say-how-much-you-use`)
@@ -59,6 +61,11 @@ Tick the features you want and watch the total add up. Best for: Products with m
 See the dates of the free days, the reminder and the first charge on one line. Best for: Free trials that ask for a card at the start, and introductory prices that go up later. Avoid when: The trial needs no card. Then there is nothing to fear and a plain sign-up is shorter. In the test: Reassuring. The date of the first charge is plain before a card number is asked for.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/trial-as-a-line.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/trial-as-a-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/trial-as-a-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/trial-as-a-line.html)
 
+### 7. Share checkout with the payer (`share-checkout-with-payer`)
+
+Pick the plan, then send a link so the person with the company card can pay. Best for: Tools that a team chooses and finance or a manager pays for: work software, agencies, schools, larger companies. Avoid when: People buy for themselves with their own card, or the company buys through quotes and signed orders. In the test: Considerate to both sides. Asking for money feels normal, and the wait has a status.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/share-checkout-with-payer.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/share-checkout-with-payer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/share-checkout-with-payer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/share-checkout-with-payer.html)
+
 ## Pitfalls
 
 - A yearly plan shown only as a price for each month. People find out the real sum on their statement
@@ -72,33 +79,38 @@ See the dates of the free days, the reminder and the first charge on one line. B
 - Switching to yearly also moves the cards, so the button is no longer under the pointer
 - A number box that quietly cuts what was typed to its maximum, and then prices that
 - A warning whose "press again" button is under the finger. The second press of a double tap says yes to it
+- A checkout that only the holder of the card can finish. People send screenshots to finance, or borrow the card
+- A pricing page that sells a second plan at full price to somebody who already pays. Send them to the change page, which counts what is paid
+- Looking at another plan hides a change that is already planned, so people think it was taken back
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
 - Best for Choosing between two to four plans for the first time: **Pricing cards**. The right plan was marked with a reason and taken in 2 presses at both widths, ease 7 and 6.
-- Best for A paying customer who wants to move up, move down or leave: **Plan change with proration**. The only one that shows the amount today, the next payment and the way out together: 1 press, ease 7.
-- Best for A price that depends on how many people or how much they use: **Pricing calculator**. The 40-people goal took 1 press at ease 7. On cards and in the table the sum was left to the reader, ease 2 to 3.
-- Best for Buyers who must have one particular feature: **Feature comparison table**. Every feature has a line, so the work login was found without a press at 1280. The calculator and the trial line could not answer it.
-- Best for Customers who need very different features: **Base plan plus add-ons**. The work login could be added alone, with its own price, in 1 press. On plans it means moving to the largest one.
-- Best for Asking for a card before a free trial: **Trial timeline**. When, how much and how to stop were readable with 0 presses, ease 7. Three other goals failed, so choose the plan first.
+- Best for A paying customer who wants to move up, move down or leave: **Plan change with proration**. What would be lost was named in 1 press with the customer's own numbers, and leaving was a row in the same list. Ease 7 for both at 1280.
+- Best for A price that depends on how many people or how much they use: **Pricing calculator**. The bill for forty took 1 press at ease 7. On cards and in the table the sum was left to the reader, ease 2 to 3.
+- Best for Buyers who must have particular features: **Feature comparison table**. One switch left only what the lowest plan lacks, ease 7. The calculator, the trial line and the shared checkout could not answer it.
+- Best for Customers who need very different features: **Base plan plus add-ons**. Each feature has its own price and can be left out. It cost 4 presses where cards took 2, so use it only when needs really differ.
+- Best for Asking for a card before a free trial: **Trial timeline**. When, how much and how to stop were readable with 0 presses, ease 7. The other four goals failed, so choose the plan first.
+- Best for The one who chooses the plan does not hold the company card: **Share checkout with the payer**. The only one of seven where the card holder could pay without a login: 1 press when the address is known, 3 when it is typed, ease 7 and 6. The goals about a larger team and about what the lowest plan lacks failed here, so put it behind another option.
 
 Goals:
-1. Find what suits the twelve of us and our six jobs for the least money, and take it.
-2. Find what we would pay if we settle twelve months in one go.
-3. We will soon be 40 people. What would we be on then, and what would it cost? (hard case)
-4. Our staff must get in with the login they use at work. What has that, and at what cost?
-5. Find out when money next leaves our bank, how much, and how we get out of it.
+1. There are twelve of us with six jobs on the go. Take the smallest thing that covers us.
+2. Find out when money next leaves our bank, how much, and how we get out of it.
+3. We are hiring and will be forty by winter. What is the bill then? (hard case)
+4. If we took the lowest one, what would we have to do without?
+5. My boss holds the card and has no login. Get this settled without borrowing it.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Pricing cards | 5/5 | 0.8 | 5/5 | 5.6 | 5/5 | 1 | 5/5 | 5.2 | 0 |
-| Plan change with proration | 5/5 | 0.6 | 5/5 | 5.6 | 5/5 | 0.6 | 5/5 | 5.4 | 0 |
-| Feature comparison table | 5/5 | 0.8 | 5/5 | 5.4 | 5/5 | 1.6 | 5/5 | 5 | 0 |
-| Pricing calculator | 4/5 | 1 | 4/5 | 5.4 | 4/5 | 1 | 4/5 | 5.4 | 0 |
-| Base plan plus add-ons | 5/5 | 1.6 | 5/5 | 5.8 | 5/5 | 1.6 | 5/5 | 5.8 | 0 |
-| Trial timeline | 2/5 | 0 | 2/5 | 3.6 | 2/5 | 0 | 2/5 | 3.6 | 0 |
+| Pricing cards | 4/5 | 0.6 | 4/5 | 4.4 | 4/5 | 0.8 | 4/5 | 4 | 0 |
+| Plan change with proration | 3/5 | 0.8 | 3/5 | 4.6 | 3/5 | 0.8 | 3/5 | 4.4 | 2 |
+| Feature comparison table | 4/5 | 0.8 | 4/5 | 4.4 | 4/5 | 1 | 4/5 | 4 | 0 |
+| Pricing calculator | 3/5 | 0.8 | 3/5 | 4.4 | 3/5 | 0.8 | 3/5 | 4.4 | 0 |
+| Base plan plus add-ons | 4/5 | 1.2 | 4/5 | 4.6 | 4/5 | 1.2 | 4/5 | 4.4 | 0 |
+| Trial timeline | 1/5 | 0 | 1/5 | 2.4 | 1/5 | 0 | 1/5 | 2.4 | 0 |
+| Share checkout with the payer | 3/5 | 1 | 3/5 | 4.4 | 3/5 | 1 | 3/5 | 4.2 | 0 |
 
 ## Often used with it
 

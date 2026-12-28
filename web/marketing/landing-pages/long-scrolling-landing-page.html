@@ -155,16 +155,17 @@
   /* The next page: the form behind every main button. Back brings you to the same place on the landing page. */
   const byId = (i) => document.getElementById(i);
   const VIEWS = { start: ['Start your free 30 days', 'No card needed. Setting up takes about 10 minutes.', 'Create account'], 'sign-in': ['Sign in', 'We send a link to your email. There is no password to remember.', 'Send me a link'] };
-  let lastY = 0, viewNow = '';
-  function route() {
+  let lastY = 0, lastHash = '', viewNow = '';
+  let place = 0; addEventListener('scroll', () => { if (!viewNow && !VIEWS[location.hash.slice(1)]) place = scrollY; }, { passive: true });
+  function route(e) {
     const h = location.hash.slice(1), v = VIEWS[h];
     if (byId('site-menu')?.matches(':popover-open')) byId('site-menu').hidePopover();
     if (v) {
-      if (!viewNow) lastY = scrollY; viewNow = h;
+      if (!viewNow) { lastY = place; lastHash = e?.oldURL ? new URL(e.oldURL).hash.slice(1) : ''; } viewNow = h;
       byId('main').hidden = true; byId('view').hidden = false; document.body.classList.add('is-view');
       byId('view-title').textContent = v[0]; byId('view-lead').textContent = v[1]; if (byId('view-go')) { byId('view-go').textContent = v[2]; byId('view-home').hidden = h !== 'start'; }
       byId('view-ask').hidden = false; byId('view-done').hidden = true; scrollTo({ top: 0, behavior: 'instant' }); byId('view-title').focus();
-    } else if (viewNow) { viewNow = ''; byId('main').hidden = false; byId('view').hidden = true; document.body.classList.remove('is-view'); if (h && h !== 'top' && byId(h)) byId(h).scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: lastY, behavior: 'instant' }); }
+    } else if (viewNow) { viewNow = ''; byId('main').hidden = false; byId('view').hidden = true; document.body.classList.remove('is-view'); if (h && h !== 'top' && h !== lastHash && byId(h)) byId(h).scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: lastY, behavior: 'instant' }); }
   }
   addEventListener('hashchange', route);
   byId('view').querySelector('.begin__back').addEventListener('click', (e) => { if (history.length > 1 && viewNow && location.hash) { e.preventDefault(); history.back(); setTimeout(() => { if (viewNow) location.hash = '#top'; }, 250); } });
@@ -193,7 +194,7 @@
   /* From an advert: the page repeats the promise that was pressed, and the way in is that one step. The address says which: ?state=from-advert stands for ?from=sick-shift */
   if (ui.state === 'from-advert') {
     byId('h1').textContent = 'Fill a sick shift with one click';
-    byId('lead').textContent = 'Rushlight texts only the people who are free and rested. The first yes gets the shift, and everyone sees the change.';
+    byId('lead').textContent = 'Rushlight is staff scheduling for shops, cafés and clinics. It texts only the people who are free and rested. The first yes gets the shift.';
     document.querySelector('.hero__acts .ui-btn--ghost').href = '#why'; document.querySelector('.hero__acts .ui-btn--ghost').textContent = 'See why it helps';
     byId('hero-pic').querySelector('.app').dataset.at = 'ask'; byId('hero-pic').querySelector('.pic').setAttribute('aria-label', 'Thursday evening has one open shift. Ines has been asked by text message. If she does not reply by 4 pm, Wilhelmina is asked.');
   }

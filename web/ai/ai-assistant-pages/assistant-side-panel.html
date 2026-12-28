@@ -235,7 +235,7 @@
         unreport() { t.reported = ''; draw(); $(`[data-i="${i}"] [data-do=report]`, o.box)?.focus({ preventScroll: true }); },
         allow() { SOURCES[t.missing].on = true; o.allow?.(t.missing); drawReads(); lastTurn = t; prepare(t); run(t); },
         'stop-auto'() { t.stopped = !t.stopped; draw(); ui.toast(t.stopped ? 'It will not run by itself any more' : 'It runs again next Monday at 7:00'); },
-        queue() { const ta = $('textarea', o.ask); if (!ta.value.trim()) { ta.focus(); return ui.toast('Write your question first, then press it again'); } me.queued = ta.value.trim(); ta.value = ''; me.size(); drawAsk(); },
+        queue() { const ta = $('textarea', o.ask); if (!ta.value.trim()) { ta.focus(); return ui.toast('Write your question first, then press it again'); } me.queued = ta.value.trim(); ta.value = ''; me.size(); drawAsk(); $('[data-do="unqueue"]', o.ask)?.focus({ preventScroll: true }); },
         unqueue() { const ta = $('textarea', o.ask); ta.value = me.queued; me.queued = ''; drawAsk(); me.size(); ta.focus(); },
       })[b.dataset.do]?.(); if (['again', 'on', 'allow'].includes(b.dataset.do)) toStop(); o.on?.(`do-${b.dataset.do}`, t);
     };
@@ -275,7 +275,7 @@
   const SAY = { date: 'Move the delivery to 22 January', put: 'Approve the return of the kettle' };
   Object.assign(ASKS, SAY);
   const planReturn = (o) => { const i = o.items.findIndex((x) => x.st === 'ask'), x = o.items[i]; return { title: `Approve the return of the ${x.name.split(',')[0].toLowerCase()}`, at: `it-${i}`, rows: [['State', 'Return asked for', 'Return approved'], ['To pay back', 'nothing', `${ui.money(x.price * x.n)}, once it is here`]], old: { st: 'ask' }, now: { st: 'yes' }, item: i }; };
-  const YET = 'This is what I would change. Nothing is changed yet, and the customer is not told.';
+  const YET = 'This is what I would change. Nothing changes until you press the button, and the customer is not told.';
   const talk = Talk({
     box: $('#talk'), ask: $('#ask'), scroller: $('#scroll'), pad: 32, top: 16, placeholder: 'Ask about this page', short: { mail: 'Write a reply' },
     needs: (k) => ['summary', 'mail'].includes(k) && here?.id !== '2291' ? null : ANSWERS[k].needs,

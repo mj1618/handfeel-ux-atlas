@@ -22,7 +22,7 @@ For somebody building a whole page. Most useful first. Each id has a page: https
 - Dashboards (dashboards): app-shells, empty-states, page-headers, loading, stat-tiles, popovers-tooltips, segmented-controls, error-pages, date-ranges, trend-charts, setup-checklists, triage-queues, bar-share-charts
 - Multi-step forms (multi-step-forms): text-fields, form-layouts, form-validation, choice-lists, saving-changes, setup-checklists
 - App home pages (app-home-pages): sidebars, app-shells, empty-states, stacked-lists, loading, dashboards, launchers, switchers, notification-centres, banners, card-grids, setup-checklists, task-lists, first-run, prompt-boxes, bills-expenses, pipelines, social-feeds, changelog-pages, template-gallery-pages
-- Landing pages (landing-pages): navbars, sign-up, plan-pickers, footers, faq-pages, policy-pages, contact-pages, comparisons, about-pages, blog-index-pages, event-pages, local-business-pages, changelog-pages, case-study-pages, job-board-pages, portfolio-pages, event-discovery-pages
+- Landing pages (landing-pages): navbars, sign-up, plan-pickers, footers, faq-pages, feature-sections, policy-pages, contact-pages, comparisons, about-pages, blog-index-pages, event-pages, local-business-pages, changelog-pages, case-study-pages, job-board-pages, portfolio-pages, event-discovery-pages
 - Password reset and session timeout (account-recovery): sign-in, dialogs, sign-up, saving-changes, switchers, extra-checks, profile-security
 - Search results pages (search-results-pages): empty-states, search-boxes, table-filters, loading, launchers, pagination, saved-views, product-listings, ai-answers, seller-shop-pages
 - Bulk actions (bulk-actions): data-tables, checkboxes-switches, table-filters, inline-messages, confirmations, pagination, toasts, editable-grids, long-jobs
@@ -46,7 +46,7 @@ For somebody building a whole page. Most useful first. Each id has a page: https
 - Saved views and columns (saved-views): data-tables, tabs, table-filters, pagination, small-screen-tables, multi-selects, bulk-actions
 - Checkouts (checkouts): buttons, sign-in, form-validation, inline-messages, choice-lists, description-lists, multi-step-forms, address-fields, account-recovery, accordions, baskets, customer-account-pages, policy-pages, order-confirmation-pages
 - Product lists and shop filters (product-listings): navbars, search-boxes, table-filters, number-fields, pagination, card-grids, product-pages, baskets, comparisons
-- Product pages (product-pages): number-fields, choice-lists, wayfinding, accordions, checkouts, product-listings, baskets, ratings, comparisons, shop-home-pages, chat-widgets, saved-items-pages, seller-shop-pages
+- Product pages (product-pages): number-fields, choice-lists, wayfinding, accordions, checkouts, product-listings, feature-sections, baskets, ratings, comparisons, shop-home-pages, chat-widgets, saved-items-pages, seller-shop-pages
 - FAQ pages (faq-pages): search-boxes, wayfinding, accordions, footers, help-centres, contact-pages
 - Message composers (message-composers): text-fields, mail-inbox, uploads, text-editors, prompt-boxes, ai-assistant-pages, discussion-pages
 - Text and block editors (text-editors): text-fields, saving-changes, launchers, uploads
@@ -67,7 +67,7 @@ For somebody building a whole page. Most useful first. Each id has a page: https
 - Order history pages (order-history-pages): data-tables, empty-states, search-boxes, table-filters, pagination, drawers, status-trackers, baskets, customer-account-pages, order-confirmation-pages, ratings, chat-widgets, seller-shop-pages
 - Shop home pages (shop-home-pages): navbars, search-boxes, banners, footers, product-listings, product-pages, baskets, policy-pages, order-history-pages
 - Project home pages (project-home-pages): form-layouts, status-labels, empty-states, tabs, page-headers, stat-tiles, task-lists, kanban, first-run, share-dialogs, template-gallery-pages
-- About pages (about-pages): contact-pages, blog-index-pages, case-study-pages, job-board-pages
+- About pages (about-pages): feature-sections, contact-pages, blog-index-pages, case-study-pages, job-board-pages
 - Blog and news front pages (blog-index-pages): tabs, search-boxes, table-filters, pagination, card-grids, footers, article-pages, case-study-pages
 - Bills, receipts and expense claims (bills-expenses): data-tables, form-validation, inline-messages, number-fields, bulk-actions, line-items, uploads, status-trackers, rule-builders, bank-reconciliation
 - Chat widgets and live chat (chat-widgets): toasts, faq-pages, message-composers, help-centres, contact-pages, ai-answers, ratings, order-history-pages

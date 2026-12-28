@@ -8,7 +8,7 @@ Rebuild it with the product's own components.
 
 - Best for: Photos, files, messages and history in time order, in the thousands
 - Avoid when: Lists to be worked through or compared, pages with a footer, and results sorted by relevance
-- Gains: Nothing to press while browsing; Any month in one movement; The rail tells the truth about the length; A jump can be undone
+- Gains: Nothing to press while browsing; Any month with one press or drag on the rail; The rail tells the truth about the length; A jump can be undone
 - Costs: The most work: fixed heights, fetching around the window, focus; Needs an order people can think in, such as time or the alphabet; Whatever comes after the list is hard to reach; Find in page in the browser only sees what is drawn
 - Seen in: Google Photos
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/infinite-scroll.html (add `?state=march-2025`, `?state=after-a-jump`, `?state=loading`, `?state=failed`, `?state=end`, `?state=few`)
@@ -24,7 +24,7 @@ Rebuild it with the product's own components.
 ## Flow
 
 1. Scroll: rows appear, and the month, the count and the handle follow.
-2. Drag the handle, or press anywhere on the rail: the list follows. Let go and the rows load.
+2. Press the rail: the list goes to the start of the nearest month, so a press on "2023" shows December 2023. A press at the very bottom goes to the last row. Or drag the handle: the list follows and stops anywhere. Let go and the rows load.
 3. Or press the month in the bar: type "march 2025", or press a year.
 4. After a jump of more than two screens, "Back to Dec 2026" returns to where you were.
 5. Open an order and go back: the same place, with the row tinted and in focus.
@@ -52,7 +52,7 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
-- The rows are one Tab stop. Tab lands on one that is in view
+- The rows are one Tab stop, on a row that is in view. The next Tab goes to the handle. The button after the last row is a Tab stop only when it is in view
 - Up and down: from row to row, across months. Page Up and Page Down: 8 rows. Home and End: first and last. Enter opens
 - The handle is a slider: up and down one month, Page Up and Page Down twelve, Home and End to the ends
 - In the month panel: "march 2025" or "2025", Enter goes
@@ -90,8 +90,8 @@ The rail stays, 68 px wide, with a 44 px handle. While it is held, the month is 
 
 ## Tested by agents, not by people
 
-- Feel: Fast in every direction. The month in the bar and the handle on the rail always say where you are.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 6.5 of 7
-- Easy: March 2025: press the month, type it, Enter; The first order: one press at the foot of the rail, or one drag on a phone; After a jump, a button named after the old place leads back
-- Hard: Rows say 30 Mar without a year; the year is only in the month heading and the bar; On a phone the rail takes 68 px from the rows, so long names are cut sooner
+- Feel: You always know the month, and any month is one press on the rail. The best of the five for going far.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6.5 of 7
+- Easy: One press on the rail, a little above "2024", landed on March 2025. Typing the month took 3; One press at the foot of the rail showed the first order; "Back to Dec 2026" undid the jump
+- Hard: The ticks of quiet years are about 5 px apart, so the exact month is partly luck. Typing it is sure; On a phone the rail takes 68 px from the rows
 - Verdict: ship

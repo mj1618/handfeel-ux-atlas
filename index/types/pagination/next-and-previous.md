@@ -47,7 +47,7 @@ Rebuild it with the product's own components.
 - Newest, middle, oldest; the oldest adds "That is the oldest order." under the buttons, so they do not move
 - New orders: the button "Show 3 new orders"
 - Known total: "48 unpaid orders"
-- Slow: the old rows stay for 1 second, then grey rows
+- Slow: the old rows stay for 1 second, then grey rows; on a first visit grey rows at once
 - Failed: "These orders did not load. Your place in the list is kept." with Try again; the buttons stay where they were
 
 ## Keyboard
@@ -58,7 +58,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The span sits above two buttons that share the width, 48 px high. Newest is left out; the filter or Newer leads back. The button for new rows is shortened to "3 new orders" and sits at the right of the total. Rows have two lines.
+The span sits above two buttons that share the width, 48 px high. Newest becomes a square button with a double arrow in front of Newer, so Older never moves; on the newest page it is left out. The button for new rows is shortened to "3 new orders" and sits at the right of the total. Rows have two lines.
 
 ## Accessibility
 
@@ -74,7 +74,7 @@ The span sits above two buttons that share the width, 48 px high. Newest is left
 
 ## The same job elsewhere
 
-- phone: The same two buttons, each half the width, with the dates above them.
+- phone: The same two buttons, each half the width, with the dates above them and a small double arrow back to the newest.
 - desktop: For logs: a histogram of the same span, and keys that hop from one error to the next. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/)
 - terminal: Page through the lines by key, and use the histogram to find the busy moment. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/)
 - voice: "The last three were ... Older ones?" Time is the only position worth saying.
@@ -87,8 +87,8 @@ The span sits above two buttons that share the width, 48 px high. Newest is left
 
 ## Tested by agents, not by people
 
-- Feel: Calm. Two buttons with the dates between them, and the day box does what page numbers cannot.
-- Reached 10 of 10 goals, 3.2 presses on average, ease 6.2 of 7
-- Easy: "march 2025" in the day box led there at once, against three or four guesses with page numbers; New orders wait behind a button beside the total, and no row or button moves; The address holds a row, so a reload showed the same orders
-- Hard: Nothing says how to reach the first order. Typing a very early date works, but has to be thought of; There is no sign of how far it still goes
+- Feel: Quiet and quick. The dates between the buttons say where you are, and the day box takes you anywhere.
+- Reached 10 of 10 goals, 3 presses on average, ease 6.2 of 7
+- Easy: "mar 2025" in the day box showed the last days of March at once; "2020" went to the first order and said when it was; Nonsense in the box got an example of how to write it
+- Hard: Nothing on the screen leads to the first order. Typing an early year has to be thought of; It never says how much is left
 - Verdict: ship

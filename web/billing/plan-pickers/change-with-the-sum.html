@@ -17,6 +17,7 @@
   .brand svg { width: 28px; height: 28px; color: var(--primary); }
   @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } }
   @media (max-width: 860px) { body:has(> .bar) .ui-toasts { bottom: 80px; } }
+  @media (max-width: 860px) { html { scroll-padding-bottom: 88px; } } /* what gets the focus is not left under the bar */
   @media (max-width: 480px) { .top__who { display: none; } }
 
   @media (max-width: 640px) { .ui-segment > button { height: 44px; } }
@@ -44,11 +45,12 @@
   .what li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; } .what li .ui-icon { margin-top: 2px; color: var(--text-muted); } .what li small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .what h3:not(:first-child) { margin-top: var(--sp-4); }
   .sum .go { display: grid; gap: var(--sp-3); } .card { display: flex; align-items: center; gap: 8px; min-height: 24px; } .card > span { flex: 1; } .card .ui-icon { color: var(--text-muted); }
   .done { display: grid; gap: var(--sp-2); } .done h2 { display: flex; gap: 8px; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .done h2 .ui-icon { margin-top: 4px; color: var(--good); }
+  .year { margin-top: var(--sp-2); }
   .bar { display: none; }
   @media (max-width: 860px) {
     .ui-crumbs { margin: -12px 0 0; } .ui-crumbs a { padding: 12px 0; }
     .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .sum { position: static; } .sum section { padding: var(--sp-4); }
-    .pick__top .ui-segment { width: 100%; display: flex; } .pick__top .ui-segment > button { flex: 1; } .sum .go .main { display: none; }
+    .pick__top .ui-segment { width: 100%; display: flex; } .pick__top .ui-segment > button { flex: 1; } .sum .go .main { display: none; } .sum .go:not(:has(> :not(.main))) { display: none; }
     .bar:not([hidden]) { position: sticky; bottom: 0; z-index: 4; display: flex; align-items: center; gap: var(--sp-3); padding: 10px var(--sp-4); border-top: 1px solid var(--line-press); background: var(--surface); }
     .bar p { flex: 1; min-width: 0; line-height: 20px; font-variant-numeric: tabular-nums; } .bar small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
     .who .ui-choice { min-height: 52px; }
@@ -66,7 +68,7 @@
   <div class="cols">
     <div class="pick">
       <div><div class="pick__top"><h2 id="list-t">Plans for 12 members</h2><span class="ui-segment" role="group" aria-label="Pay by" id="period"><button value="month" aria-pressed="true">Pay monthly</button><button value="year" aria-pressed="false">Pay yearly</button></span></div>
-        <div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="list-t" id="list"></div></div>
+        <div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="list-t" id="list"></div><p class="ui-small ui-muted year">A year costs ten months.</p></div>
       <section class="who" id="who" hidden aria-labelledby="who-t"></section>
     </div>
     <aside class="sum" id="sum" tabindex="-1" aria-label="What this change costs"></aside>
@@ -103,15 +105,16 @@ const STEPS = {
 };
 const PERIOD = { start: ui.date.fromIso('2026-12-09'), end: ui.date.fromIso('2027-01-09') }; // end: the day of the next payment
 const days = (a, b) => Math.round((b - a) / 864e5), rank = (id) => PLANS.findIndex((p) => p.id === id), round = (n) => Math.round(n * 100) / 100;
-let now, pick, by, keep, card, result, error, missing, warned = 0;
+let now, pick, by, keep, card, result, error, missing, warned = 0, planned = null; // planned: a change that waits for the end of the paid days. It stands until it is taken back or replaced
 
 const cost = (id, period = by) => priceOf(plan(id), period, US.members);
+const paid = () => priceOf(plan(now.id), now.by, now.members); // what was really paid, for the team as it was then
 function quote() {
   if (pick === 'cancel') return { kind: 'cancel' };
   if (pick === now.id && by === now.by) return { kind: 'same' };
-  const left = days(today, now.end), all = days(now.start, now.end), unused = round(cost(now.id, now.by) * left / all);
+  const left = days(today, now.end), all = days(now.start, now.end), unused = round(paid() * left / all);
   // Anything that costs less, or a shorter period, waits for the end of what is paid. Anything that costs more starts now.
-  const later = rank(pick) < rank(now.id) || (now.by === 'year' && by === 'month');
+  const later = rank(pick) < rank(now.id) || (now.by === 'year' && by === 'month') || (by === now.by && cost(pick) < paid());
   if (later) return { kind: 'later', today: 0, next: cost(pick), on: now.end };
   if (by !== now.by) return { kind: 'now', fresh: true, unused, full: cost(pick), today: round(cost(pick) - unused), next: cost(pick), on: addMonths(today, 12), left };
   const part = round(cost(pick) * left / all);
@@ -127,11 +130,15 @@ function lists(q) {
   if (!get.length && !lose.length) return '';
   return `<section class="what">${get.length ? `<h3>You get</h3><ul>${get.map((x) => `<li>${ui.icon('plus', 'sm')}<span>${x}</span></li>`).join('')}</ul>` : ''}${lose.length ? `<h3>You lose on ${day(q.on)}</h3><ul>${lose.map(([x, why]) => `<li>${ui.icon('minus', 'sm')}<span>${x}${why ? `<small>${why}</small>` : ''}</span></li>`).join('')}</ul>` : ''}</section>`;
 }
+const waits = (id) => (planned?.pick === id ? `<span class="ui-badge ui-badge--outline">From ${day(now.end)}</span>` : '');
+const plannedText = () => (planned.pick === 'cancel' ? 'the cancellation you asked for' : `the change to ${plan(planned.pick).name} on ${day(now.end)}`);
+// Coming back to a planned change shows that it still stands.
+const shown = () => (planned && planned.pick === pick && (pick === 'cancel' || planned.by === by) ? planned.result : null);
 function draw() {
   $$('#period button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === by)));
   const held = document.activeElement?.name === 'plan', q = quote(), end = addDays(now.end, -1);
-  $('#list').innerHTML = [...PLANS.map((p) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="plan" value="${p.id}"${pick === p.id ? ' checked' : ''}><span class="plan"><b>${p.name}${p.id === now.id ? '<span class="ui-badge">Current plan</span>' : result?.later && pick === p.id ? `<span class="ui-badge ui-badge--outline">From ${result.nextTitle}</span>` : ''}</b><span class="ui-small ui-muted">${p.projects === Infinity ? 'Unlimited projects' : `${p.projects} projects`}, ${p.workspaces === 1 ? '1 workspace' : `up to ${p.workspaces} workspaces`}</span><span class="cost">${money(cost(p.id))}<small>${per(by)}</small></span></span></label>`),
-    `<label class="ui-choice"><input class="ui-radio" type="radio" name="plan" value="cancel"${pick === 'cancel' ? ' checked' : ''}><span class="plan"><b>Cancel the plan</b><span class="ui-small ui-muted">Use it until ${day(end)}, then pay nothing</span></span></label>`].join('');
+  $('#list').innerHTML = [...PLANS.map((p) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="plan" value="${p.id}"${pick === p.id ? ' checked' : ''}><span class="plan"><b>${p.name}${p.id === now.id ? '<span class="ui-badge">Current plan</span>' : ''}${waits(p.id)}</b><span class="ui-small ui-muted">${p.projects === Infinity ? 'Unlimited projects' : `${p.projects} projects`}, ${p.workspaces === 1 ? '1 workspace' : `up to ${p.workspaces} workspaces`}</span><span class="cost">${money(cost(p.id))}<small>${per(by)}</small></span></span></label>`),
+    `<label class="ui-choice"><input class="ui-radio" type="radio" name="plan" value="cancel"${pick === 'cancel' ? ' checked' : ''}><span class="plan"><b>Cancel the plan${waits('cancel')}</b><span class="ui-small ui-muted">Use it until ${day(end)}, then pay nothing</span></span></label>`].join('');
   if (held) $('#list :checked').focus();
   drawWho(q); drawSum(q, end);
 }
@@ -150,7 +157,7 @@ function drawSum(q, end) {
   bar.hidden = true;
   if (result) { el.innerHTML = `<section class="done"><h2>${ui.icon('check-circle')}<span>${result.title}</span></h2><p>${result.text}</p></section>
     <section class="when"><h2>${result.nextTitle}</h2><strong>${result.next}</strong>${result.note ? `<p>${result.note}</p>` : ''}</section><section class="go">${result.back ? `<button class="ui-btn ui-btn--block" data-do="undo">Keep ${nameNow} instead</button>` : ''}<a class="ui-link" href="#billing">Back to billing</a></section>`; return; }
-  if (q.kind === 'same') { el.innerHTML = `<section class="when"><h2>${day(now.end)}</h2><strong>${money(cost(now.id, now.by))}</strong><p>Your next payment for ${nameNow}. Choose another plan to see what it would cost.</p></section>`; return; }
+  if (q.kind === 'same') { el.innerHTML = `<section class="when"><h2>${day(now.end)}</h2><strong>${money(cost(now.id, now.by))}</strong><p>${planned ? `This would be your next payment. Now it is replaced by ${plannedText()}.` : `Your next payment for ${nameNow}. Choose another plan to see what it would cost.`}</p></section>${planned ? `<section class="go"><button class="ui-btn ui-btn--block" data-do="undo">Keep ${nameNow} instead</button></section>` : ''}`; return; }
   const dangerous = q.kind === 'cancel';
   const label = q.kind === 'now' ? `Pay ${money(q.today)} and change` : dangerous ? `Cancel on ${day(end)}` : `Change on ${day(q.on)}`;
   const first = q.kind === 'now' ? `<section class="when"><h2>Today</h2><strong>${money(q.today)}</strong><dl><dt>${name}, ${q.fresh ? '12 months' : `${count(q.left, 'day')} to ${day(end)}`}</dt><dd>${money(q.full)}</dd><dt>Unused days of ${nameNow}, already paid</dt><dd>${money(-q.unused)}</dd></dl></section>`
@@ -161,6 +168,7 @@ function drawSum(q, end) {
   el.innerHTML = first + second + (dangerous ? '' : lists(q)) + `<section class="go">
     ${error ? `<div class="ui-alert ui-alert--bad" role="alert">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${error} was declined</p><p>Nothing was charged and you are still on ${nameNow}. Ask your bank, or use another card.</p></div></div>` : ''}
     ${q.kind === 'now' ? `<div class="card">${ui.icon('card')}<span>${card}</span><button class="ui-btn ui-btn--sm" data-ui-menu="cards" data-ui-align="end">Use another card</button></div>` : ''}
+    ${planned ? `<p class="ui-small ui-muted">This replaces ${plannedText()}.</p>` : ''}
     ${button('ui-btn--block main')}</section>`;
   bar.hidden = false; bar.innerHTML = `<p><small>${dangerous ? 'Nothing more to pay' : `Then ${money(q.next)} ${per(by)}`}</small>Today <b>${money(q.today || 0)}</b></p>${button('')}`;
   $('span', $('button', bar)).textContent = q.kind === 'now' ? 'Pay and change' : dangerous ? 'Cancel the plan' : `Change on ${day(q.on)}`;
@@ -179,27 +187,29 @@ function go(b) {
     const end = addDays(now.end, -1), was = plan(now.id).name, name = pick === 'cancel' ? '' : plan(pick).name;
     if (q.kind === 'cancel') result = { title: `Your plan ends on ${day(end)}`, text: `Everything works until then. We sent this to imogen@harrowfinch.example.`, nextTitle: 'Next payment', next: 'None', note: `Your data can be exported until ${day(addDays(now.end, 90))}.`, back: true };
     else if (q.kind === 'later') result = { title: `${name} starts on ${day(q.on)}`, text: `You keep ${was} until ${day(end)}.${tooMany() ? ` ${US.projects - keep.size} projects are archived then.` : ''}`, nextTitle: day(q.on), next: money(q.next), back: true, later: true };
-    else { result = { title: `You are on ${name}`, text: `${money(q.today)} was paid with ${card}. The receipt is in your email.`, nextTitle: day(q.on), next: money(q.next), note: `The next payment, then every ${by === 'year' ? 'year' : 'month'}.` }; now = { id: pick, by, start: q.fresh ? today : now.start, end: q.on }; }
+    else { result = { title: `You are on ${name}`, text: `${money(q.today)} was paid with ${card}. The receipt is in your email.`, nextTitle: day(q.on), next: money(q.next), note: `The next payment, then every ${by === 'year' ? 'year' : 'month'}.` }; now = { id: pick, by, members: US.members, start: q.fresh ? today : now.start, end: q.on }; }
+    planned = q.kind === 'now' ? null : { pick, by, result };
     error = ''; draw(); const s = $('#sum'); s.focus({ preventScroll: true }); if (innerWidth <= 860) s.scrollIntoView({ block: 'start' }); ui.say(result.title);
   }, 700);
 }
 let declines = false;
-$('#list').addEventListener('change', (e) => { pick = e.target.value; result = null; error = ''; missing = false; draw(); const q = quote(); ui.say(q.kind === 'same' ? 'Current plan' : `Today ${money(q.today || 0)}`); });
-$('#period').addEventListener('ui:change', (e) => { by = e.detail.value; result = null; error = ''; draw(); });
+$('#list').addEventListener('change', (e) => { pick = e.target.value; result = shown(); error = ''; missing = false; draw(); const q = quote(); ui.say(result ? result.title : q.kind === 'same' ? 'Current plan' : `Today ${money(q.today || 0)}`); });
+$('#period').addEventListener('ui:change', (e) => { by = e.detail.value; result = shown(); error = ''; draw(); });
 $('#who').addEventListener('change', (e) => { const i = +e.target.dataset.projects; e.target.checked ? keep.add(i) : keep.delete(i); if (keep.size === plan(pick).projects) missing = false; else if (keep.size > plan(pick).projects) missing = true; drawWho(quote()); });
 $('#cards').addEventListener('click', (e) => { const b = e.target.closest('[data-card]'); if (!b) return; card = b.dataset.card; $$('#cards [data-card]').forEach((x) => x.setAttribute('aria-checked', String(x === b))); error = ''; draw(); });
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-do]');
   if (e.target.closest('a[href="#billing"]')) e.preventDefault();
   if (!b) return;
-  if (b.dataset.do === 'undo') { result = null; pick = now.id; by = now.by; missing = false; draw(); ui.toast(`Nothing changes. You stay on ${plan(now.id).name}.`); $('#list :checked').focus(); } else go(b);
+  if (b.dataset.do === 'undo') { result = planned = null; pick = now.id; by = now.by; missing = false; draw(); ui.toast(`Nothing changes. You stay on ${plan(now.id).name}.`); $('#list :checked').focus(); } else go(b);
 });
 document.addEventListener('ui:state', () => {
   const s = ui.state, q = new URLSearchParams(location.search);
   now = { id: plan(q.get('from')) ? q.get('from') : 'pro', by: q.get('from') && q.get('by') === 'year' ? 'year' : 'month', ...PERIOD };
-  if (now.by === 'year') now.end = addMonths(PERIOD.start, 12);
+  if (plan(q.get('from'))) { now.start = today; now.end = addMonths(today, now.by === 'year' ? 12 : 1); } // comes from a plan page, right after paying
+  planned = null; US.members = plan(q.get('from')) && +q.get('members') || 12; now.members = plan(q.get('from')) && +q.get('had') || US.members; $('#list-t').textContent = `Plans for ${US.members} members`;
   pick = plan(q.get('to')) ? q.get('to') : { 'over-limit': 'starter', down: 'starter', cancel: 'cancel', 'no-change': now.id }[s] || 'business';
-  by = now.by; if (s === 'yearly') by = 'year';
+  by = ['year', 'month'].includes(q.get('want')) ? q.get('want') : now.by; if (s === 'yearly') by = 'year';
   keep = new Set(s === 'down' ? [0, 1, 2] : []); card = 'Visa ending 4471'; result = null; missing = false; declines = s === 'declined'; error = declines ? card : '';
   draw();
   if (s === 'done') { const q2 = quote(); result = { title: 'You are on Business', text: `${money(q2.today)} was paid with ${card}. The receipt is in your email.`, nextTitle: day(q2.on), next: money(q2.next), note: 'The next payment, then every month.' }; now = { ...now, id: 'business' }; draw(); }

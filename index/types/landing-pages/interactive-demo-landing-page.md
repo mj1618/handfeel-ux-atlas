@@ -4,7 +4,7 @@
 The first screen is a working tool you can use without an account.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Tools that give a useful result from very little input: planners, calculators, editors, converters, charts
 - Avoid when: The value needs the visitor’s real data, a team or days of use, or the piece would be a toy
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Header: name, two links, Sign in, "Start free for 30 days" as a plain button
 2. Headline that says what you can do: "Make a staff schedule now". Two sentences: how, no account needed, and what the product is
-3. The tool in one frame. Left, the input: four name fields with "e.g. Asha", a button for days off beside each, below each name its number of shifts; "Add a person"; people on each shift, 1 or 2; midday shift yes or no
+3. The tool in one frame. Left, the input: four name fields with "e.g. Asha", a button for days off beside each, below each a line kept free for the number of shifts, so nothing moves while typing; "Add a person"; people on each shift, 1 or 2; midday shift yes or no
 4. Right, the result: a verdict in words, one line why, the week as a table with a name in every shift, and at the foot "Save schedule" (the one filled button), "Copy as text" and a hint
 5. Below: three things that the whole product does on top
 6. Last: one quote, "Start free for 30 days" and the price
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Untouched: the table shows an example schedule with four people, in outline, and says so. Save and Copy are off
 2. With the first letter the example gives way to the visitor’s own week. With one name most shifts say "Open", and the verdict says how many people are missing
-3. With each further name the week is planned anew. Four names cover it: "All shifts are filled. Everyone works 3 to 4 shifts."
+3. A pasted list fills one field for each name, with Undo. With each further name the week is planned anew. Four names cover it: "All shifts are filled. Everyone works 3 to 4 shifts."
 4. Days off: seven boxes; each tick plans again at once
 5. Press a name in the table: a list of everybody, with the reason beside those who cannot. The choice gets a pin and holds; the rest is planned around it. The message says how many other shifts moved, with Undo
 6. "Save schedule" asks for an email over the page, says what will be saved, and "Not now" changes nothing
@@ -40,7 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Rules, in this order: nobody twice a day, five shifts at most, no morning after an evening, days off; then as even as possible, weekends counted apart; then the same shift as the day before
 - The same input always gives the same week, so changing one thing does not shuffle everything
 - When it cannot work, say so with the number: "4 of 14 shifts are open. With one more person every shift is filled."
-- Up to 12 people, names up to 60 characters. The table shows the first name, or the whole name if two share it
+- Up to 12 people, names up to 60 characters. A longer pasted list is cut there and the message says so. The table shows the first name, or the whole name if two share it
 - Everything runs in the browser. No request before "Save and send link"
 - Copying is free. Only keeping it on your server needs an address
 - "Start over" clears all, with Undo. Closing the page loses the week; do not ask to confirm
@@ -59,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Enter in a name: next field; in the last field: one more person
+- Enter or a comma in a name: next field; in the last field: one more person
 - Tab: name, its days off, next name
 - Enter on a name in the table: list; Up, Down, Enter: choose; Escape: leave it
 - Escape: close days off or the email question
@@ -96,3 +96,11 @@ Names on top, the week below with days as rows and morning, midday, evening as c
 - [Product screenshot landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/product-screenshot-landing-page.md): A large product picture fills the first screen, and each section shows another part.
 - [Try first, sign up later](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/after-the-first-use.md) in Sign-up and joining: Use the product without an account. Enter an email to save your work.
 - [Describe it to start](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/describe-it-to-start.md) in Template gallery pages: Say what you need in a sentence, get three drafts, with close templates under them.
+
+## Tested by agents, not by people
+
+- Feel: Four names in, a full week out: the page proved itself before it asked for anything.
+- Reached 10 of 10 goals, 1 presses on average, ease 5.1 of 7
+- Easy: The result came while typing, with a sentence that says what is still missing; Pasting a list or typing commas fills one field for each name; The email question came with something worth keeping
+- Hard: On a phone the week is below the inputs; the line at the bottom leads there; Price for more than 25 people is in small print at the end; Little reason to trust: one quote, no figures
+- Verdict: ship

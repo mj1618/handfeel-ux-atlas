@@ -4,7 +4,7 @@
 Scroll through one page: promise, how it works, features, proof, price, questions.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A product or service that visitors have not heard of and compare with doing nothing
 - Avoid when: Most visitors already know you and come to sign in, or the product explains itself at a glance
@@ -32,7 +32,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. The visitor reads the headline and the sentence and either presses the button or scrolls
 2. A press on a header link moves to that part. The part being read is marked in the header
-3. The main button opens a page with two fields (business name, work email) and one button. After it: "Check your email", the address that was used, and "Use another address". Back returns to the same place on the landing page.
+3. The main button opens a page with two fields (business name, work email) and one button. After it: "Check your email", the address that was used, and "Use another address". Back returns to the same place on the landing page, also after a header link was used.
 4. Coming from an advert: the headline and the sentence repeat the promise of the advert, the picture shows that very step, and the rest of the page is the same
 5. A customer who is signed in sees "Open my schedule" in place of every main button
 
@@ -94,3 +94,12 @@ One column. The header keeps the name, Sign in and a menu with the four links. H
 - [Service start page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/service-start-page.md): Plain text says what it does, time, cost and what you need, then one Start button.
 - [Founder letter page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/founder-letter-page.md) in About pages: A signed letter in one column says why the company exists; plain facts follow.
 - [Us versus them page](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/us-versus-them-page.md) in Comparisons: Your product against one named rival, also where the rival is better.
+
+## Tested by agents, not by people
+
+- Feel: Every question had a place and a header link that led straight to it.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.3 of 7
+- Easy: Each header link landed on the answer: price table, figures of a real customer, questions; Price for thirty people stood in a table, not in small print; The main button stays in reach: header on a computer, bar at the bottom on a phone
+- Hard: On a phone it is about six screens, and the links are behind the menu button; For an employee the answer is one line inside a question written for managers; The Ask buttons in the picture look real and do nothing
+- Still open: The Ask buttons in the small product picture do not answer a press
+- Verdict: ship

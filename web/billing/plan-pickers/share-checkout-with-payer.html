@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose a plan, someone else pays</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); }
+  .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  /* Only in this demo: change between the two people. */
+  .sides:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-2) var(--sp-4); background: var(--surface-2); border-bottom: 1px solid var(--line); }
+
+  .ui-page { max-width: 1120px; margin-inline: auto; width: 100%; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; } h1:focus { outline: 0; }
+  .lead { margin-top: 4px; color: var(--text-muted); max-width: 64ch; text-wrap: pretty; overflow-wrap: anywhere; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .view:not([hidden]) { display: grid; gap: var(--sp-6); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 432px; gap: var(--sp-10); align-items: start; }
+  .cols > * { min-width: 0; } .left { display: grid; gap: var(--sp-6); }
+  .head2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-3); }
+  .plan { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-4); } .plan b { font-weight: var(--fw-medium); } .plan b .ui-badge { margin-left: 6px; }
+  .plan .cost { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-variant-numeric: tabular-nums; } .plan .cost small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+
+  .panel { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5) var(--sp-6); display: grid; gap: var(--sp-5); }
+  .panel > * { min-width: 0; } .part:not([hidden]) { display: grid; gap: var(--sp-5); }
+  .go { display: grid; gap: var(--sp-2); } .go p { text-wrap: pretty; } .go .ui-btn { height: auto; min-height: var(--h-lg); white-space: normal; }
+
+  /* The email as it will arrive */
+  .mail { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; }
+  .mail > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-5); background: var(--surface-2); font-weight: var(--fw-medium); cursor: pointer; list-style: none; } .mail > summary::-webkit-details-marker { display: none; }
+  .mail > summary .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2); } .mail[open] > summary .ui-icon { rotate: 180deg; }
+  .mail > div { display: grid; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5) var(--sp-5); overflow-wrap: anywhere; }
+  .said { padding-left: var(--sp-4); border-left: 2px solid var(--line-press); white-space: pre-line; overflow-wrap: anywhere; }
+
+  .facts { font-variant-numeric: tabular-nums; }
+  .facts > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .facts > div:last-child { border-bottom: 1px solid var(--line); }
+  .facts dt { color: var(--text-muted); } .facts dd { overflow-wrap: anywhere; text-wrap: pretty; } .facts dd small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .facts dd > b { font-weight: var(--fw-strong); }
+  #no-e { color: var(--bad); }
+  .linkrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-2); }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .one { max-width: 640px; } #track .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-12); }
+  #track .cols.is-done { grid-template-columns: minmax(0, 640px); gap: var(--sp-6); } #track .ui-comment__body { overflow-wrap: anywhere; }
+  @media (max-width: 860px) {
+    .top { padding: 0 var(--sp-4); }
+    .cols, #track .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+    .panel { padding: var(--sp-4); }
+    .head2 .ui-segment { width: 100%; display: flex; } .head2 .ui-segment > button { flex: 1; }
+    #ask .cols > .left { display: contents; } #ask .mail { order: 3; }
+  }
+  @media (max-width: 640px) { .ui-segment > button { height: 44px; } .acts .ui-btn { flex: 1 1 auto; } .mail > summary { min-height: 44px; } }
+  @media (max-width: 480px) { .top__who { display: none; } #sides-l { position: absolute; clip-path: inset(50%); } }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span>
+  <span class="ui-row" id="me"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
+</header>
+<div class="sides" id="sides" hidden><span class="ui-small ui-muted" id="sides-l">See both screens</span><span class="ui-segment" role="group" aria-labelledby="sides-l" id="side"><button type="button" value="asker" aria-pressed="true">Imogen, who asks</button><button type="button" value="payer" aria-pressed="false" id="side-p">Dana, who pays</button></span></div>
+
+<main class="ui-page">
+  <!-- 1. Imogen picks the plan and says who pays -->
+  <section class="view" id="ask" aria-labelledby="ask-t">
+    <header><h1 id="ask-t" tabindex="-1">Choose a plan</h1><p class="lead" id="ask-l"></p></header>
+    <div class="cols">
+      <div class="left">
+        <div><div class="head2"><h2 id="list-t">Plans for 12 members</h2><span class="ui-segment" role="group" aria-label="Pay by" id="period"><button type="button" value="month" aria-pressed="true">Pay monthly</button><button type="button" value="year" aria-pressed="false">Pay yearly</button></span></div>
+          <div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="list-t" id="list"></div><p class="ui-small ui-muted" style="margin-top: var(--sp-2)">A year costs ten months.</p>
+          <div class="ui-alert ui-alert--warn" id="small" style="margin-top: var(--sp-3)" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p></p></div></div></div>
+        <details class="mail" id="mail" open><summary><span id="mail-t">The email Dana gets</span><i data-ui-icon="chevron-down sm"></i></summary><div>
+          <p class="ui-small ui-muted">From Worklist, billing@worklist.example</p>
+          <p><b class="ui-strong">Imogen Kaur asks you to pay for Worklist</b></p>
+          <p class="said" id="mail-note"></p>
+          <p id="mail-what"></p>
+          <p class="ui-strong" id="mail-link"></p>
+          <p class="ui-small ui-muted" id="mail-safe"></p></div></details>
+      </div>
+      <form class="panel" id="who" novalidate aria-labelledby="who-t">
+        <h2 id="who-t">Who pays?</h2>
+        <div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="who-t">
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="payer" value="me"><span class="ui-choice__text"><span>I pay</span><span class="ui-small ui-muted">By card, now</span></span></label>
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="payer" value="other" checked><span class="ui-choice__text"><span>Someone else pays</span><span class="ui-small ui-muted">We send them a page to pay on</span></span></label></div>
+        <div class="part" id="p-other">
+          <div class="ui-field"><label class="ui-label" for="to">Their email</label><input class="ui-input" id="to" type="email" autocomplete="off" placeholder="name@company.example" aria-describedby="to-e"><p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span>Enter an address like name@company.example</span></p></div>
+          <div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="3" maxlength="400"></textarea></div>
+          <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="send"><span></span></button><button class="ui-btn ui-btn--lg ui-btn--block" type="button" id="copy"><i data-ui-icon="link"></i>Copy a link instead</button><button class="ui-btn ui-btn--lg ui-btn--block" type="button" id="keep" hidden>Leave it as it is</button>
+            <p class="ui-small ui-muted" id="fine"></p></div>
+        </div>
+        <div class="part" id="p-me" hidden></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 2. Imogen follows the request -->
+  <section class="view" id="track" hidden aria-labelledby="track-t">
+    <header><h1 id="track-t" tabindex="-1"></h1><p class="lead" id="track-l"></p></header>
+    <div class="cols"><div class="left" id="track-a"></div><dl class="facts" id="track-f"></dl></div>
+  </section>
+
+  <!-- 3. The payer's page: no account, nothing else from the workspace -->
+  <section class="view" id="pay" hidden aria-labelledby="pay-t">
+    <header><h1 id="pay-t" tabindex="-1">Imogen Kaur asks you to pay for Worklist</h1><p class="lead">Worklist is a project planner. Imogen (imogen@harrowfinch.example) chose a plan for Harrow and Finch. You do not need an account.</p></header>
+    <div class="cols">
+      <div class="left"><p class="said" id="pay-note"></p><dl class="facts" id="pay-f"></dl></div>
+      <form class="panel" id="payform" novalidate aria-label="Payment">
+        <div class="ui-alert ui-alert--bad" id="refused" role="alert" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Your bank refused this card</p><p>Nothing was charged. Try another card, or ask for an invoice.</p></div></div>
+        <div class="ui-field"><span class="ui-label" id="how-l">Pay by</span><span class="ui-segment" role="group" aria-labelledby="how-l" id="how" style="justify-self:start"><button type="button" value="card" aria-pressed="true">Card</button><button type="button" value="invoice" aria-pressed="false">Invoice</button></span></div>
+        <div class="part" id="p-card"></div>
+        <p id="p-inv" hidden></p>
+        <div class="ui-field"><label class="ui-label" for="co">Company on the invoice</label><input class="ui-input" id="co" autocomplete="organization" value="Harrow and Finch" aria-describedby="co-e"><p class="ui-error" id="co-e" hidden><i data-ui-icon="alert sm"></i><span>Enter the company name</span></p></div>
+        <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="abn">ABN <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="abn" inputmode="numeric"></div>
+          <div class="ui-field is-half"><label class="ui-label" for="po">PO number <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="po"></div></div>
+        <div class="ui-field"><label class="ui-label" for="rc">Send receipts to</label><input class="ui-input" id="rc" type="email" autocomplete="email" aria-describedby="rc-e"><p class="ui-error" id="rc-e" hidden><i data-ui-icon="alert sm"></i><span>Enter an address like name@company.example</span></p></div>
+        <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="paygo"><span></span></button><button class="ui-btn ui-btn--lg ui-btn--block" type="button" data-ui-dialog="no">Not now</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 4. What the payer sees afterwards, or when the link has ended -->
+  <section class="view one" id="end" hidden aria-labelledby="end-t"><header><h1 id="end-t" tabindex="-1"></h1><p class="lead" id="end-l"></p></header><dl class="facts" id="end-f"></dl><div class="acts" id="end-a"></div></section>
+</main>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="no" aria-labelledby="no-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+  <form id="noform" novalidate>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="no-t">Why not now?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body ui-stack">
+      <div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="no-t" aria-describedby="no-e" id="reasons">
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="Ask me again later"><span>Ask me again later</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="It costs too much"><span>It costs too much</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="Someone else should pay this"><span>Someone else should pay this</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="stranger"><span class="ui-choice__text"><span>I do not know Imogen Kaur</span><span class="ui-small ui-muted">We close the link and check it</span></span></label></div>
+      <p class="ui-error" id="no-e" hidden><i data-ui-icon="alert sm"></i><span>Choose a reason, so Imogen knows what to do</span></p>
+      <div class="ui-field" id="no-more"><label class="ui-label" for="reply">Message to Imogen <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="reply" rows="2"></textarea></div></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Back</button><button class="ui-btn ui-btn--primary" id="no-go"><span>Send answer</span></button></div>
+  </form></dialog>
+
+<script>
+// The same business and the same price list in every option of this type.
+const PLANS = [
+  { id: 'starter', name: 'Starter', who: 'One small team, a few projects', month: 24, members: 10, extra: 4, projects: 3, workspaces: 1 },
+  { id: 'pro', name: 'Pro', who: 'A team with several projects', month: 48, members: 24, extra: 4, projects: 8, workspaces: 1 },
+  { id: 'business', name: 'Business', who: 'Several teams in one account', month: 78, members: 60, extra: 1.5, projects: Infinity, workspaces: 5 },
+];
+const US = { name: 'Harrow and Finch', members: 12, projects: 6, workspaces: 1 };
+const today = ui.date.today(), { addDays, addMonths } = ui.date;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const plan = (id) => PLANS.find((p) => p.id === id), esc = ui.escape;
+// The year is said only when it could be mistaken: more than half a year away.
+const day = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}${Math.abs(d - today) > 180 * 864e5 ? ` ${d.getFullYear()}` : ''}`;
+const money = (n) => ui.money(n);
+// A year costs ten months. Members above the number included are charged one by one.
+const priceOf = (p, period, members = 0) => (p.month + Math.max(0, members - p.members) * p.extra) * (period === 'year' ? 10 : 1);
+
+const GRACE = addDays(today, 14), ENDS = addDays(today, 30); // the team works on while somebody decides; the link lasts longer than a payment run
+const KNOWN = { 'dana@harrowfinch.example': 'Dana' }; // a name only when we know it, never guessed from an address
+const DRAFT = 'Our trial has ended. We plan 6 projects here with 12 people and want to keep going.';
+const MAIL = /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/;
+let pick, by, req, side, editing = false; // req: the request that was sent, or null
+let code = 'HF-7Q2K';
+const codeFor = (to) => (!req || (live() && to === req.to) ? code : code === 'HF-7Q2K' ? 'HF-3M9T' : 'HF-7Q2K');
+const cost = (r = { pick, by }) => priceOf(plan(r.pick), r.by, US.members), every = (r) => (r.by === 'year' ? 'every year' : 'every month');
+const next = (r) => (r.by === 'year' ? addMonths(today, 12) : addMonths(today, 1));
+const nameOf = (to) => KNOWN[to.toLowerCase()] || to;
+const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+const btn = (act, text, cls = '') => `<button class="ui-btn ${cls}" type="button" data-do="${act}">${text}</button>`;
+
+/* Card fields, used by both people. Written once, never redrawn. */
+const err = (id, text) => `<p class="ui-error" id="${id}-e" hidden>${ui.icon('alert', 'sm')}<span>${text}</span></p>`;
+const cardFields = (k) => `<div class="ui-field"><label class="ui-label" for="${k}num">Card number</label><div class="ui-control">${ui.icon('card')}<input class="ui-input" id="${k}num" inputmode="numeric" autocomplete="cc-number" aria-describedby="${k}num-e"></div>${err(`${k}num`, 'A card number has 15 or 16 digits')}</div>
+  <div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="${k}exp">Expires</label><input class="ui-input" id="${k}exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" aria-describedby="${k}exp-e">${err(`${k}exp`, 'Use a month and year from now on')}</div>
+  <div class="ui-field is-half is-keep"><label class="ui-label" for="${k}cvc">Security code</label><input class="ui-input" id="${k}cvc" inputmode="numeric" autocomplete="cc-csc" maxlength="4" aria-describedby="${k}cvc-e">${err(`${k}cvc`, '3 digits on the back, or 4 on the front')}</div></div>`;
+$('#p-card').innerHTML = cardFields('d-');
+$('#p-me').innerHTML = `${cardFields('i-')}<div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="mego"><span></span></button><p class="ui-small ui-muted" id="me-fine"></p></div>`;
+const digits = (el) => el.value.replace(/\D/g, ''), address = (el) => (el.value.match(/<([^>]+)>/)?.[1] || el.value).trim();
+const CHECKS = { to: (el) => MAIL.test(address(el)), rc: (el) => MAIL.test(address(el)), co: (el) => !!el.value.trim() };
+for (const k of ['d-', 'i-']) Object.assign(CHECKS, {
+  [`${k}num`]: (el) => digits(el).length >= 15,
+  [`${k}exp`]: (el) => { const d = digits(el), m = +d.slice(0, 2), y = 2000 + +d.slice(2, 4); return d.length === 4 && m > 0 && m < 13 && new Date(y, m, 1) > today; },
+  [`${k}cvc`]: (el) => digits(el).length >= 3 });
+const mark = (id, ok) => { $(`#${id}`).setAttribute('aria-invalid', String(!ok)); $(`#${id}-e`).hidden = ok; return ok; };
+const check = (id) => mark(id, CHECKS[id]($(`#${id}`)));
+const checkAll = (ids) => { const bad = ids.filter((id) => !check(id)); if (bad.length) $(`#${bad[0]}`).focus(); return !bad.length; };
+for (const id of Object.keys(CHECKS)) {
+  $(`#${id}`).addEventListener('blur', (e) => { if (e.target.value) check(id); });
+  $(`#${id}`).addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') check(id); });
+}
+for (const k of ['d-', 'i-']) {
+  $(`#${k}num`).addEventListener('input', (e) => { const d = digits(e.target).slice(0, 16); if (e.target.selectionStart === e.target.value.length) e.target.value = d.replace(/(.{4})(?=.)/g, '$1 '); $('#refused').hidden = true; });
+  $(`#${k}exp`).addEventListener('input', (e) => { if (e.inputType?.startsWith('delete')) return; let d = digits(e.target).slice(0, 4); if (/^[2-9]/.test(d)) d = `0${d}`.slice(0, 4); e.target.value = d.length >= 2 ? `${d.slice(0, 2)} / ${d.slice(2)}` : d; });
+}
+function busy(b, done) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); done(); }, 700); }
+
+/* 1. Plan and payer */
+$('#list').innerHTML = PLANS.map((p) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="plan" value="${p.id}"><span class="plan"><b>${p.name}${p.id === 'pro' ? '<span class="ui-badge ui-badge--accent">Fits you</span>' : ''}</b><span class="ui-small ui-muted">${p.projects === Infinity ? 'Unlimited projects' : `${p.projects} projects${p.projects < US.projects ? `, you have ${US.projects}` : ''}`}, ${p.workspaces === 1 ? '1 workspace' : `up to ${p.workspaces} workspaces`}</span><span class="cost"><span data-cost="${p.id}"></span><small></small></span></span></label>`).join('');
+const clearToasts = () => $$('.ui-toast [data-ui-dismiss]').forEach((x) => x.click());
+const live = () => req && ['waiting', 'opened', 'declined'].includes(req.status);
+function drawAsk() {
+  const p = plan(pick), sum = money(cost()), to = address($('#to')), ok = MAIL.test(to), who = ok ? nameOf(to) : '', known = ok && who !== to, change = live();
+  $$('#period button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === by)));
+  $$('#list input').forEach((i) => { i.checked = i.value === pick; });
+  PLANS.forEach((x) => { const c = $(`[data-cost="${x.id}"]`); c.textContent = money(cost({ pick: x.id, by })); c.nextElementSibling.textContent = by === 'year' ? 'a year' : 'a month'; });
+  $('#ask-t').textContent = change ? 'Change the request' : 'Choose a plan';
+  $('#ask-l').textContent = change ? `Nothing has been paid yet. The page your payer sees changes when you ${req.to ? 'send' : 'save'}.` : `Your trial has ended. You have ${US.members} members and ${US.projects} projects. Prices include GST.`;
+  const me = $('#who [value=me]').checked, small = p.projects < US.projects;
+  $('#small').hidden = !small; if (small) $('#small p').textContent = `${p.name} allows ${p.projects} active projects and you have ${US.projects}. Once it is paid, you choose which ones stay active.`;
+  $('#p-me').hidden = !me; $('#p-other').hidden = me; $('#mail').hidden = me;
+  $('#send span').textContent = change && to === req.to ? to ? `Send the change${known ? ` to ${who}` : ''}` : 'Save the change' : known ? `Ask ${who} to pay ${sum}` : `Ask them to pay ${sum}`;
+  $('#copy').hidden = !!change; $('#keep').hidden = !change;
+  $('#fine').textContent = `${known ? who : 'They'} can pay without an account and ${known ? 'sees' : 'see'} nothing else in your workspace. The link works once, until ${day(ENDS)}.`;
+  $('#mego span').textContent = `Pay ${sum}`;
+  $('#me-fine').textContent = `Then ${sum} ${every({ by })}, next on ${day(next({ by }))}. Cancel any time in Settings, Billing.${change ? ' The request you sent stops when you pay.' : ''}`;
+  const note = $('#note').value.trim();
+  $('#mail-t').textContent = known ? `The email ${who} gets` : 'The email they get';
+  $('#mail-note').textContent = note; $('#mail-note').hidden = !note;
+  $('#mail-what').textContent = `${p.name} plan for ${US.name}, ${US.members} people: ${sum} now, then ${sum} ${every({ by })}.`;
+  $('#mail-link').textContent = `worklist.example/pay/${codeFor(to)}`;
+  $('#mail-safe').innerHTML = 'Not sure this is real? Ask Imogen, or go to worklist.example/pay yourself and type <span style="white-space:nowrap">' + codeFor(to) + '</span>.';
+}
+$('#list').addEventListener('change', (e) => { pick = e.target.value; drawAsk(); });
+$('#period').addEventListener('ui:change', (e) => { by = e.detail.value; drawAsk(); });
+$('#who').addEventListener('change', drawAsk); $('#who').addEventListener('input', drawAsk);
+function request(to) {
+  clearToasts(); // an old Undo must not bring back an old request
+  const again = live() && to === req.to; code = codeFor(to);
+  req = { pick, by, to, note: $('#note').value.trim(), status: 'waiting', reminded: !!again && req.reminded };
+  side = 'asker'; editing = false; draw(); if (again || !to) ui.toast(!again ? 'Link copied' : to ? 'Change sent' : 'Saved. The link stays the same.');
+}
+$('#who').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if ($('#who [value=me]').checked) { if (checkAll(['i-num', 'i-exp', 'i-cvc'])) busy($('#mego'), () => { req = { ...req, to: req?.to || '', asked: !!req, pick, by, note: '', status: 'mine', card: digits($('#i-num')).slice(-4) }; side = 'asker'; editing = false; draw(); }); return; }
+  const linkOnly = live() && !req.to && !$('#to').value.trim(); // it was a copied link, and still is
+  if (linkOnly || checkAll(['to'])) busy($('#send'), () => request(address($('#to'))));
+});
+$('#keep').addEventListener('click', () => { editing = false; draw(); });
+$('#copy').addEventListener('click', () => { mark('to', true); request(''); navigator.clipboard?.writeText(`https://worklist.example/pay/${code}`).catch(() => {}); });
+
+/* 2. Following it */
+const step = (cls, a, b) => `<li class="${cls}"><span>${a}</span><time>${b}</time></li>`;
+function drawTrack() {
+  const r = req, p = plan(r.pick), sum = money(cost(r)), who = r.to ? esc(nameOf(r.to)) : 'the person with the link', Who = r.to ? who : 'Someone', s = r.status;
+  const T = {
+    waiting: [r.to ? `Waiting for ${who} to pay` : 'Waiting for the link to be paid', r.to ? `We emailed ${esc(r.to)} today. We tell you as soon as something happens.` : 'Send the link to the person who pays. We tell you as soon as something happens.'],
+    invoice: [`${Who} asked for an invoice`, `${sum}, due ${day(GRACE)}. ${p.name} starts when the money arrives.`],
+    declined: [`${Who} said not now`, 'Nothing was charged. The link still works if the answer changes.'],
+    stranger: [`${Who} did not recognise you`, 'We closed the link. Talk to them first, then send a new request.'],
+    expired: ['The link has ended', r.wants ? `${Who} asked for a new one.` : `Nobody paid by ${day(ENDS)}. Nothing was charged.`],
+    paid: [`You are on ${p.name}`, `${Who} paid ${sum} today. Everyone in ${US.name} can work as before.`],
+    mine: [`You are on ${p.name}`, `You paid ${sum} today. The receipt is in your email.`],
+  };
+  T.opened = T.waiting;
+  $('#track-t').textContent = ''; $('#track-t').insertAdjacentHTML('beforeend', T[s][0]); $('#track-l').innerHTML = T[s][1];
+  const wait = ['waiting', 'opened', 'invoice'].includes(s);
+  const line = wait ? `<ol class="ui-timeline">${step('is-done', r.to ? `You asked ${who}` : 'You made a link', 'Today')}${r.reminded ? step('is-done', 'Reminder sent', 'Today') : ''}
+    ${s === 'waiting' ? step('is-now', '<b>Page not opened yet</b>', 'Now') : step('is-done', `${Who} opened the page`, 'Today')}
+    ${s === 'invoice' ? step('is-done', 'Invoice sent', 'Today') + step('is-now', `<b>Waiting for ${sum}</b>`, `Due ${day(GRACE)}`) : s === 'opened' ? step('is-now', '<b>Not paid yet</b>', 'Now') : ''}
+    ${step('is-next', `${p.name} starts`, 'As soon as it is paid')}</ol>` : '';
+  const said = s === 'declined' ? `<div class="ui-comment"><span class="ui-avatar ui-avatar--5">${r.to ? esc(nameOf(r.to)[0].toUpperCase()) : '?'}</span><div class="ui-comment__head"><b>${Who}</b><time>Today</time></div><p class="ui-comment__body">${esc(r.why)}${r.reply ? `. ${esc(r.reply)}` : ''}</p></div>` : '';
+  const acts = {
+    waiting: (r.to ? `<button class="ui-btn" type="button" data-do="remind"${r.reminded ? ' disabled' : ''}>${r.reminded ? 'Reminded today' : `Remind ${KNOWN[r.to.toLowerCase()] || 'them'}`}</button>` : '') + btn('change', 'Change') + btn('withdraw', 'Withdraw'),
+    invoice: btn('withdraw', 'Withdraw'),
+    declined: btn('change', 'Change and ask again', 'ui-btn--primary') + btn('other', 'Ask someone else'),
+    stranger: btn('other', 'Send a new request', 'ui-btn--primary'),
+    expired: btn('renew', 'Send a new link', 'ui-btn--primary') + btn('change', 'Change the request'),
+    paid: '<a class="ui-btn ui-btn--primary" href="#projects">Open your projects</a>',
+  };
+  acts.opened = acts.waiting; acts.mine = acts.paid;
+  $('#track-a').innerHTML = `${line}${said}<div class="acts">${acts[s]}</div>`;
+  const over = s === 'paid' || s === 'mine'; $('#track .cols').classList.toggle('is-done', over);
+  $('#track-f').innerHTML = row('Plan', `<b>${p.name}</b>, for ${US.members} people`) + (over
+    ? row('Next payment', `<b>${money(cost(r))}</b> on ${day(next(r))}`) + (s === 'paid' ? row('Paid by', `${r.to ? esc(r.to) : esc(r.rc || 'The person with your link')}<small>Gets the receipts. Takes no seat and sees nothing in your workspace.</small>`) + row('If a payment fails', 'We write to both of you') : row('Paid with', `Your card ending ${r.card}`)) + row('To cancel', 'Any time in Settings, Billing')
+    : row('To pay', `<b>${sum}</b>, then ${sum} ${every(r)}`)
+      + (wait && r.note ? row('Your note', `<span style="white-space:pre-line">${esc(r.note)}</span>`) : '')
+      + (s === 'waiting' || s === 'opened' ? row('Link', `<span class="linkrow"><span>worklist.example/pay/${code}</span><button class="ui-btn ui-btn--sm" type="button" data-ui-copy="https://worklist.example/pay/${code}">Copy</button></span><small>Works once, until ${day(ENDS)}</small>`) : '')
+      + row('Until then', s === 'expired' ? 'Your team can read everything, but not change it' : `Your team can work as before until ${day(GRACE)}. After that, reading only.`));
+}
+$('#track').addEventListener('click', (e) => {
+  const what = e.target.closest('[data-do]')?.dataset.do;
+  if (e.target.closest('a[href="#projects"]')) { e.preventDefault(); ui.toast('This opens your projects'); return; }
+  if (!what) return;
+  if (what === 'remind') { req.reminded = true; drawTrack(); $('#track [data-do=change]').focus(); ui.toast(`Reminder sent to ${nameOf(req.to)}`); }
+  if (what === 'withdraw') {
+    const before = req; req = { ...req, status: 'withdrawn' }; toForm(before); draw();
+    ui.toast('Withdrawn. The link no longer works.', { action: 'Undo', onAction() { req = before; side = 'asker'; editing = false; draw(); } });
+  }
+  if (what === 'renew') { code = codeFor(req.to); req = { ...req, status: 'waiting', wants: false, reminded: false }; draw(); ui.toast(`New link sent${req.to ? ` to ${nameOf(req.to)}` : ''}`); }
+  if (what === 'change' || what === 'other') {
+    toForm(req); if (what === 'other') $('#to').value = '';
+    editing = true; draw(what === 'other' ? '#to' : undefined);
+  }
+});
+function toForm(r) { pick = r.pick; by = r.by; $('#to').value = r.to; $('#note').value = r.note; $('#who [value=other]').checked = true; }
+
+/* 3. The payer */
+let how = 'card';
+function drawPay() {
+  const r = req, p = plan(r.pick), sum = money(cost(r));
+  $('#pay-note').textContent = r.note; $('#pay-note').hidden = !r.note;
+  $('#pay-f').innerHTML = row('Plan', `<b>${p.name}</b>, ${r.by === 'year' ? 'paid yearly' : 'paid monthly'}<small>For ${US.members} people. ${p.projects === Infinity ? 'Unlimited' : p.projects} projects, ${p.members} members included.${p.projects < US.projects ? ` The team has ${US.projects} projects and will choose ${p.projects}.` : ''}</small>`)
+    + row('Today', `<b>${sum}</b><small>Includes ${money(cost(r) / 11)} GST</small>`) + row('After that', `${sum} ${every(r)}, next on ${day(next(r))}`)
+    + row('To stop', 'Every receipt has a link that stops the payments. No sign-in needed.') + row('Needed by', `${day(GRACE)}<small>After that the team can only read its projects.</small>`);
+  $$('#how button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === how)));
+  $('#p-card').hidden = how !== 'card'; $('#p-inv').hidden = how === 'card';
+  $('#p-inv').textContent = `We email an invoice for ${sum}, due ${day(GRACE)}. ${p.name} starts when the money arrives.`;
+  $('#paygo span').textContent = how === 'card' ? `Pay ${sum}` : 'Email me the invoice';
+}
+$('#how').addEventListener('ui:change', (e) => { how = e.detail.value; $('#refused').hidden = true; drawPay(); });
+$('#payform').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!checkAll([...(how === 'card' ? ['d-num', 'd-exp', 'd-cvc'] : []), 'co', 'rc'])) return;
+  busy($('#paygo'), () => {
+    if (how === 'card' && digits($('#d-num')).endsWith('0002')) { $('#refused').hidden = false; $('#d-num').focus({ preventScroll: true }); $('#refused').scrollIntoView({ block: 'center' }); return; }
+    req = { ...req, status: how === 'card' ? 'paid' : 'invoice', rc: address($('#rc')), card: digits($('#d-num')).slice(-4), po: $('#po').value.trim(), co: $('#co').value.trim() }; draw();
+  });
+});
+$('#noform').addEventListener('change', () => { $('#no-e').hidden = true; const x = $('#noform :checked')?.value === 'stranger'; $('#no-more').hidden = x; $('#no-go span').textContent = x ? 'Close the link' : 'Send answer'; });
+$('#noform').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const why = $('#noform :checked')?.value; if (!why) { $('#no-e').hidden = false; $('#reasons input').focus(); ui.say($('#no-e').textContent); return; }
+  ui.close('no'); req = { ...req, status: why === 'stranger' ? 'stranger' : 'declined', why, reply: $('#reply').value.trim() }; draw();
+});
+function drawEnd() {
+  const r = req, p = plan(r.pick), sum = money(cost(r));
+  const [t, l, f = '', a = ''] = {
+    paid: [`Paid ${sum}. Thank you`, `${p.name} has started for ${US.name}, and Imogen has been told.`,
+      row('Receipt', `Sent to ${esc(r.rc || r.to)}<small>For ${esc(r.co || US.name)}${r.po ? `, PO number ${esc(r.po)}` : ''}</small>`) + row('Next payment', `<b>${sum}</b> on ${day(next(r))}, card ending ${r.card}`) + row('To stop or change the card', 'Use the link in any receipt. No sign-in needed.')],
+    invoice: ['Your invoice is on its way', `We sent it to ${esc(r.rc || r.to)}, and Imogen knows. ${p.name} starts when the money arrives.`, row('To pay', `<b>${sum}</b>, due ${day(GRACE)}`) + row('For', esc(r.co || US.name) + (r.po ? `<small>PO number ${esc(r.po)}</small>` : '')), btn('back', 'Pay by card instead')],
+    declined: ['Imogen has your answer', 'Nothing was charged. You can close this page.', '', btn('back', 'Pay after all')],
+    stranger: ['The link is closed', 'Nothing was charged. We are checking who sent it. You can close this page.'],
+    expired: ['This link has ended', r.wants ? 'Imogen has been told. A new link comes by email.' : 'Links work for 30 days. Nothing was charged.', '', r.wants ? '' : btn('wants', 'Ask Imogen for a new link', 'ui-btn--primary')],
+    withdrawn: ['You do not need to pay', 'Imogen took this request back. Nothing was charged.'],
+    mine: ['Already paid', 'Imogen paid this herself. There is nothing left to do.'],
+  }[r.status];
+  $('#end-t').textContent = t; $('#end-l').innerHTML = l; $('#end-f').innerHTML = f; $('#end-f').hidden = !f; $('#end-a').innerHTML = a; $('#end-a').hidden = !a;
+}
+$('#end-a').addEventListener('click', (e) => { const w = e.target.closest('[data-do]')?.dataset.do; if (w === 'back') { req.status = 'opened'; how = 'card'; draw(); } if (w === 'wants') { req.wants = true; draw(); } });
+
+/* Which page is on the screen */
+function draw(focus) {
+  if (side === 'payer' && req.status === 'waiting') req.status = 'opened';
+  const view = side === 'payer' ? (req.status === 'opened' ? 'pay' : 'end') : !req || editing || req.status === 'withdrawn' ? 'ask' : 'track';
+  for (const v of ['ask', 'track', 'pay', 'end']) $(`#${v}`).hidden = v !== view;
+  $('#me').hidden = side === 'payer';
+  $('#sides').hidden = !req || (req.status === 'mine' && !req.asked);
+  $$('#side button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === side)));
+  $('#side-p').textContent = req?.to && nameOf(req.to) !== req.to ? `${nameOf(req.to)}, who pays` : 'The payer';
+  if (view === 'pay' && !$('#rc').value) $('#rc').value = req.to;
+  ({ ask: drawAsk, track: drawTrack, pay: drawPay, end: drawEnd })[view]();
+  if (focus === false) return;
+  scrollTo(0, 0); $(focus || `#${view}-t`).focus({ preventScroll: true }); if (focus) $(focus).scrollIntoView({ block: 'center' });
+}
+$('#side').addEventListener('ui:change', (e) => { clearToasts(); side = e.detail.value; editing = false; draw(false); scrollTo(0, 0); });
+
+document.addEventListener('ui:state', () => {
+  const s = ui.state;
+  pick = 'pro'; by = 'month'; req = null; code = 'HF-7Q2K'; side = 'asker'; editing = false; how = 'card';
+  $('#to').value = 'dana@harrowfinch.example'; $('#note').value = DRAFT; $('#who [value=other]').checked = true; $('#rc').value = ''; $('#refused').hidden = true;
+  $('#mail').open = innerWidth > 860;
+  const sent = { pick, by, to: $('#to').value, note: DRAFT, status: 'waiting' };
+  if (s === 'pay-myself') $('#who [value=me]').checked = true;
+  else if (s === 'waiting') req = sent;
+  else if (s === 'payer-page' || s === 'card-refused') { req = sent; side = 'payer'; if (s === 'card-refused') { $('#d-num').value = '4000 0000 0000 0002'; $('#d-exp').value = '08 / 28'; $('#d-cvc').value = '118'; $('#refused').hidden = false; } }
+  else if (s === 'by-invoice') req = { ...sent, status: 'invoice', rc: sent.to, co: US.name };
+  else if (s === 'not-now') req = { ...sent, status: 'declined', why: 'Ask me again later', reply: 'The new budget opens on 4 January.' };
+  else if (s === 'link-ended') { req = { ...sent, status: 'expired' }; side = 'payer'; }
+  else if (s === 'paid') req = { ...sent, status: 'paid', rc: sent.to, card: '8820', co: US.name };
+  draw(false);
+});
+</script>
+</body>
+</html>

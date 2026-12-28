@@ -33,7 +33,7 @@ Rebuild it with the product's own components.
 - Load the next record ahead, so the step is instant.
 - A step replaces the address instead of adding to it. One Back goes to the list, not through every record seen.
 - The bar buttons keep the scroll place, to compare the same part of two records. The blocks at the bottom go to the top.
-- At the first record Previous has no effect, at the last Next. The next block is then replaced by "That is the last of 48" and Back to the list.
+- At the first record Previous has no effect, at the last Next. The next block is then replaced by "That is the last of 48" and Back to the list. On a phone the buttons say "This is the first" and "This is the last".
 - A record that was deleted meanwhile keeps its place and says so. The positions of the others do not change.
 - Opened from a link, without a list: no position, no steps, and the way back says "All orders".
 - With unsaved changes, save or ask before the step.
@@ -56,11 +56,11 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Previous and Next move to a bar at the bottom edge, half the width each, 48 px high. The way back and "14 of 48" stay at the top. The two blocks stack.
+Previous and Next move to a bar at the bottom edge, half the width each, 56 px high, and carry the name of the neighbour in a second line. The two blocks under the record go, so there is one set of buttons. The way back and "14 of 48" stay at the top. At the end "That is the last of 48" and Back to the list stand under the record.
 
 ## Accessibility
 
-- The bar buttons and the blocks are two navigation landmarks with different names
+- On a wide screen the bar buttons and the blocks are two navigation landmarks with different names; on a phone there is only the bar
 - After a step the record and position are read out: "Order 10875, Margaux Oyelaran, 15 of 48". The focus stays on the button, or on the title when a key was used
 - From a block the focus goes to the title of the new record
 - The position is in the document title
@@ -72,7 +72,7 @@ Previous and Next move to a bar at the bottom edge, half the width each, 48 px h
 
 ## The same job elsewhere
 
-- phone: Two buttons at the bottom edge. Swiping sideways can be added, but it fights with the back swipe of the browser.
+- phone: Two buttons at the bottom edge with the names of the neighbours. Swiping sideways can be added, but it fights with the back swipe of the browser.
 - phone: When every record needs a yes or a no, a swipe answers and brings the next one in a single move. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
 - tv: Left and right on the remote walk along the row, and the screen shows the title you are on. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
 - tablet: For long pages read in order: a tap brings the top of the next one while the end of this one is still there. See [Half-Page Score Turn](https://mj1618.github.io/handfeel-ui-library/components/tablet/half-page-score-turn/component.json): Tap once to bring in the top of the next page while you finish the bottom of this one, then again to complete it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/half-page-score-turn/)
@@ -86,8 +86,8 @@ Previous and Next move to a bar at the bottom edge, half the width each, 48 px h
 
 ## Tested by agents, not by people
 
-- Feel: By far the quickest way to read one after another. It goes nowhere else, so it needs a real list beside it.
-- Reached 6 of 10 goals, 2.4 presses on average, ease 4.6 of 7
-- Easy: Three orders in full took 2 presses, against 5 in every list; "15 of 48" and the name of the next customer are there before you go; The list came back scrolled to the last order read, tinted
-- Hard: No way to a date or to the first order: the list in the demo ends after the newest 100; On a phone the two named blocks and the bottom bar offer the same step twice
+- Feel: The fastest way through a stack of records. It cannot travel, so it needs one of the lists beside it.
+- Reached 6 of 10 goals, 2.2 presses on average, ease 4.6 of 7
+- Easy: Three orders in full took 2 presses, against 5 in every list; The name of the next customer is there before you press, on a phone inside the button itself; The way back showed the list with the order read last in view and tinted
+- Hard: March 2025 and the first order were out of reach: the list behind it stops after the newest 100
 - Verdict: ship

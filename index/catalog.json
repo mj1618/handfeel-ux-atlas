@@ -2961,7 +2961,7 @@
     "Asking for every file in a long list: people learn to hold y",
     "A script without a person: fail with a message and name the option"
    ],
-   "a11y": "Plain text in reading order in a log region. The prompt is a labelled field, so a screen reader hears the question. Red and green always come with words. Everything works by keyboard. Known gaps: progress is announced only at the end, and the example commands can be clicked but look like links rather than buttons.",
+   "a11y": "Plain text in reading order in a log region. The prompt is a labelled field, so a screen reader hears the question, and the focus stays in it when a command is clicked. Red and green always come with words. Everything works by keyboard. Known gaps: progress is announced only at the end, and the example commands can be clicked but look like links rather than buttons.",
    "controls": [
     {
      "input": "shop delete draft-1042.pdf",
@@ -2993,7 +2993,7 @@
     },
     {
      "input": "Click a coloured command",
-     "does": "Runs it"
+     "does": "Runs it. During a question it answers no first"
     }
    ],
    "simulates": "A small made-up shell. Nothing touches real files.",
@@ -3017,8 +3017,46 @@
    "demo": "components/terminal/confirmations-on-terminal/index.html",
    "preview": "components/terminal/confirmations-on-terminal/preview.jpg",
    "meta": "components/terminal/confirmations-on-terminal/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/terminal/confirmations-on-terminal/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship-with-caveats",
+    "feel": "The effort matched the danger: one line for a file, a y for a folder, and the full name for the live database.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 5,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "Every ending says exactly what is left: 1 file was not deleted, with its name and reason, or 72 files are deleted, 142 are still there. That is why feedback is a 5.",
+     "Enter, maybe and Ctrl+C all mean no, and each says that nothing was deleted.",
+     "The dry run shows the same facts as the real question."
+    ],
+    "hard": [
+     "Tab at an empty prompt moves the focus to the example commands, and typing goes on there: the first space runs the example that has the focus. Send typing back to the prompt.",
+     "The wrong name ends the command, so the whole line has to be brought back with Up for a second try.",
+     "Stopping the database deletion halfway leaves it damaged. The text says so afterwards, but not before."
+    ],
+    "openIssues": [
+     "No blind first-use result exists yet, and an everyday component needs one before the verdict can be ship.",
+     "With the focus on an example command, typing a line runs that example at the first space. The examples that delete a folder or the database still ask, and the file can be brought back.",
+     "That Ctrl+C damages the database halfway is not said before the work starts."
+    ],
+    "measured": {
+     "minTargetPx": 23,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.19
+    },
+    "tester": "support engineer cleaning up test data over a remote shell",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 5,
+    "fixed": 5
+   }
   },
   {
    "id": "linked-brush-histograms",
@@ -3836,11 +3874,11 @@
     },
     {
      "input": "Card",
-     "does": "Adds a card to this column. Enter saves"
+     "does": "Adds a card to this column. Enter saves. Saving it empty says what is missing"
     },
     {
      "input": "Undo",
-     "does": "For 6 seconds after a move or a new card"
+     "does": "For 6 seconds after a move or a new card, also after you lift a card and put it back"
     },
     {
      "input": "Move all cards out of Review",
@@ -3872,8 +3910,48 @@
    "demo": "components/phone/kanban-on-phone/index.html",
    "preview": "components/phone/kanban-on-phone/preview.jpg",
    "meta": "components/phone/kanban-on-phone/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/phone/kanban-on-phone/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship",
+    "feel": "The columns come up to the thumb, so a drag is one short pull down instead of a trip to the edge of the screen.",
+    "scores": {
+     "learnability": 3,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 4
+    },
+    "easy": [
+     "The chosen column turns blue under the card and stays readable, so I knew where it would land before letting go.",
+     "Letting go anywhere else, or being interrupted in the middle of a drag, put the card back without a trace.",
+     "A tap on the card does the same move with big buttons, and says Full, 4 of 4 before you press."
+    ],
+    "hard": [
+     "Nothing on the board says that a card can be held and dragged. I only knew from the description; a tap is the way most would find.",
+     "The Doing tab shows 4 and not that 4 is the limit. You learn it when you lift or open a card, or once you are over.",
+     "A card cannot be moved up or down within its column: dropping it on the list puts it back.",
+     "After Undo with the keyboard the focus is gone, and the next Tab went nowhere visible."
+    ],
+    "openIssues": [
+     "Focus is lost after Undo when working with the keyboard.",
+     "Hold and drag has no visible hint.",
+     "No reordering within a column.",
+     "Reach of the thumb, and the add sheet above a real on-screen keyboard, cannot be judged in a browser."
+    ],
+    "measured": {
+     "minTargetPx": 48,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.02
+    },
+    "tester": "project lead on a train, holding on with one hand",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 7,
+    "fixed": 7
+   }
   },
   {
    "id": "predictive-back-peek",
@@ -4319,7 +4397,7 @@
    "origin": "sourced",
    "equivalentOf": "confirmations",
    "summary": "Cancel, or walk away: the kiosk asks once, counts down and clears the order for the next customer.",
-   "description": "Taking an item off is not questioned: its row offers Put back. Cancelling the order fills the screen with one question, and the large button keeps the order. When nobody touches the screen, Are you still there? counts down from 15, any touch keeps the order, and at zero the kiosk returns to its start screen, so a stranger never finds somebody else's order.",
+   "description": "Taking an item off is not questioned: its row offers Put back. Cancelling the order fills the screen with one question, and the large button that keeps the order lies where Cancel and Pay were, so a hurried second press keeps it. When nobody touches the screen, Are you still there? counts down from 15, any touch keeps the order, and at zero the kiosk returns to its start screen, so a stranger never finds somebody else's order.",
    "level": "pattern",
    "tier": "everyday",
    "usefulness": 50,
@@ -4380,7 +4458,7 @@
     "Money is already in the machine: give a credit or a receipt before clearing",
     "Personal devices, where an order should simply be kept"
    ],
-   "a11y": "Both questions are alertdialogs and focus starts on keeping the order. Buttons are 72px or larger and the answers stand in the lower half, in reach from a wheelchair. The countdown is announced at the start and at 5 seconds. Any touch or key counts as presence. Known gaps: the 15 seconds are fixed although some people need longer, and there is no spoken guide for customers who cannot see the screen.",
+   "a11y": "Both questions are alertdialogs and focus starts on keeping the order. Buttons are 72px or larger and the answers stand in the lower half, in reach from a wheelchair. The countdown is announced at the start and at 5 seconds. Any touch or key counts as presence, and presses in the first half second of a new screen are ignored, except that during the countdown they keep the order. Known gaps: the 15 seconds are fixed although some people need longer, and there is no spoken guide for customers who cannot see the screen.",
    "controls": [
     {
      "input": "Minus on the last piece",
@@ -4432,8 +4510,46 @@
    "demo": "components/kiosk/confirmations-on-kiosk/index.html",
    "preview": "components/kiosk/confirmations-on-kiosk/preview.jpg",
    "meta": "components/kiosk/confirmations-on-kiosk/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/kiosk/confirmations-on-kiosk/review.json",
+   "review": {
+    "score": 4,
+    "verdict": "ship-with-caveats",
+    "feel": "I pressed too fast on purpose and never lost the order: every hurried second press was ignored or kept it.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 5,
+     "delight": 3
+    },
+    "easy": [
+     "Put back sits in the row of the item that went, so there is nothing to look for.",
+     "Keep my order is the biggest button and lies where Cancel and Pay were. Double presses on Cancel, Keep, the red Cancel and Pay all did nothing extra, which is why forgiveness is a 5.",
+     "The countdown number fills the screen, and a touch beside the buttons keeps the order too."
+    ],
+    "hard": [
+     "The order number after paying is one line under Order here and changes to Touch to start after 5 seconds. Give it a screen of its own until the customer leaves.",
+     "A removed item is a line of small grey text without its picture, so with several gone it takes reading to find the right Put back."
+    ],
+    "openIssues": [
+     "No blind first-use result exists yet, and an everyday component needs one before the verdict can be ship.",
+     "The order number is small and disappears after 5 seconds. Known from round 1 and still open.",
+     "25 seconds and then 15 more may be short for people who read or move slowly. Tune it on the real device; it was not tested with people.",
+     "Reach of the buttons, glare and a real touch panel cannot be judged in a browser."
+    ],
+    "measured": {
+     "minTargetPx": 72,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.19
+    },
+    "tester": "commuter ordering lunch with one hand, bag in the other",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 5,
+    "fixed": 4
+   }
   },
   {
    "id": "date-time-fields-on-home",
@@ -9664,7 +9780,7 @@
    "controls": [
     {
      "input": "Hold and drag a card",
-     "does": "Lifts it. A mouse lifts at once. A line shows where it will land"
+     "does": "Lifts it. A mouse lifts at once. A line shows where it will land. Put back where it was, nothing changes"
     },
     {
      "input": "Tap other cards while holding",
@@ -9672,7 +9788,7 @@
     },
     {
      "input": "Select, then tap cards",
-     "does": "Move here buttons appear on the other columns. Dragging one of the cards takes all of them"
+     "does": "Move here buttons appear on the other columns, with the column name on them when the tablet is upright. Dragging one of the cards takes all of them"
     },
     {
      "input": "Tap a card",
@@ -9711,8 +9827,49 @@
    "demo": "components/tablet/kanban-on-tablet/index.html",
    "preview": "components/tablet/kanban-on-tablet/preview.jpg",
    "meta": "components/tablet/kanban-on-tablet/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/tablet/kanban-on-tablet/review.json",
+   "review": {
+    "score": 4,
+    "verdict": "ship",
+    "feel": "Holding one card and tapping others onto it feels like picking up paper: the number on the pile grew with every tap.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 5,
+     "delight": 4
+    },
+    "easy": [
+     "The hint about another finger appears just when a card is lifted, so the two-handed way does not have to be known before.",
+     "A second tap took a card out of the pile again, and cards from three different columns went along in one drag.",
+     "Undo stays on screen and took back a pile of three in one press, then the move before it.",
+     "Forgiveness is rare here: dropped off the board, interrupted or put back, a card changes nothing, and Undo has no time limit."
+    ],
+    "hard": [
+     "The message after dropping three cards says \"3 cards in Doing. That is over the limit of 4\". Doing holds 6 by then, so the sentence contradicts itself.",
+     "Cards dropped by hand land where the line is, but Move here puts them at the top of the column. The same move ends in two places.",
+     "A long column does not scroll while a card is carried, so a place below the edge needs a second drag."
+    ],
+    "openIssues": [
+     "The message counts the cards moved but reads as the number in the column.",
+     "After Move here with the keyboard the focus is lost.",
+     "A second Undo in a row shows the same message and is not announced again.",
+     "A long column does not scroll during a drag.",
+     "Holding with one hand while tapping with the other needs a table or a stand. That cannot be judged in a browser."
+    ],
+    "measured": {
+     "minTargetPx": 44,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 4.76
+    },
+    "tester": "team lead planning the week, tablet flat on the table, both hands free",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 8,
+    "fixed": 7
+   }
   },
   {
    "id": "heatmap-outlier-explainer",
@@ -10215,7 +10372,7 @@
    "origin": "sourced",
    "equivalentOf": "confirmations",
    "summary": "Say it, see what was heard and what changed, and say undo; only deleting all alarms asks first.",
-   "description": "A smart display does what it heard at once, and shows it large enough to read across the kitchen: your words, the result, and the things that went, crossed out. Saying undo or touching the button takes it back. Deleting all alarms asks first, because the mistake shows only the next morning and one of them belongs to somebody else. No answer keeps them.",
+   "description": "A smart display does what it heard at once, and shows it large enough to read across the kitchen: your words, the result, and the things that went, crossed out. Saying undo or touching the button takes it back. Deleting all alarms asks first, because the mistake shows only the next morning and one of them belongs to somebody else. Only a plain yes or delete all does it: no answer, or any sentence with a no in it, keeps them.",
    "level": "pattern",
    "tier": "everyday",
    "usefulness": 37,
@@ -10271,19 +10428,19 @@
     "Unlocking doors, buying things or deleting accounts: ask for a code or the phone",
     "Lights and volume: the result is plain to see and needs no words"
    ],
-   "a11y": "The stage is a live region, so results and questions are read out. All commands are also buttons, and the dial and arrow keys move between them. Known gaps: the demo does not speak, the time to answer is 14 seconds without a way to extend it, and focus can be lost when a result closes by itself.",
+   "a11y": "The stage is a live region, so results and questions are read out. All commands are also buttons, and the dial and arrow keys move between them. After a press the focus goes to the safe answer, or back to the microphone. Known gaps: the demo does not speak, and the time to answer is 14 seconds without a way to extend it.",
    "controls": [
     {
      "input": "Voice: clear the shopping list",
-     "does": "Clears it at once. Undo stays for 15 seconds, and bring back the shopping list works later"
+     "does": "Clears it at once. Undo stays for 15 seconds, and bring back the list works later"
     },
     {
      "input": "Voice: undo",
-     "does": "Takes back the last act"
+     "does": "Takes back the last act. Say it again for the one before"
     },
     {
      "input": "Voice: delete the 7:15 alarm",
-     "does": "Deletes it and says which alarms are still on"
+     "does": "Deletes it and says which alarms are still on. A time that is not set is named, and the real ones are offered"
     },
     {
      "input": "Voice: turn off the alarm",
@@ -10291,7 +10448,11 @@
     },
     {
      "input": "Voice: delete all alarms, then keep or delete",
-     "does": "Asks first. No answer in 14 seconds keeps them"
+     "does": "Asks first. No answer in 14 seconds keeps them. Words it does not know bring the question back"
+    },
+    {
+     "input": "Voice: do not delete, don't clear",
+     "does": "Changes nothing and says so"
     },
     {
      "input": "Any other sentence",
@@ -10327,8 +10488,48 @@
    "demo": "components/home/confirmations-on-home/index.html",
    "preview": "components/home/confirmations-on-home/preview.jpg",
    "meta": "components/home/confirmations-on-home/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/home/confirmations-on-home/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship-with-caveats",
+    "feel": "Undo feels safe because the words I said and what went stay in view, but asking to delete only milk emptied the whole list.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 3
+    },
+    "easy": [
+     "The heard sentence, the result and the crossed out items are on one screen, so a mishearing is seen at once.",
+     "No, do not delete them, silence and unknown words all kept the alarms.",
+     "Undo went back act by act: first the alarm, then the list."
+    ],
+    "hard": [
+     "Delete milk from the shopping list clears all nine things. A sentence that names one item must take off that item, or change nothing and say so.",
+     "Only times in digits are understood: the alarm at seven fifteen gets Which alarm? with three choices.",
+     "After I did not get that, no reason is given. The examples at the bottom are the only help."
+    ],
+    "openIssues": [
+     "Major: delete milk from the shopping list clears the whole list. Undo brings it back, but far more goes than was asked.",
+     "Delete all alarms after 7:15 deletes the 7:15 alarm itself. Delete the 6:30 and the 7:15 alarm deletes only the first. The answer shows what went, and undo works.",
+     "Pressing the microphone shows a ring but no word that it listens. Known from round 1 and still open.",
+     "No blind first-use result exists yet, and an everyday component needs one before the verdict can be ship.",
+     "Real speech recognition, spoken answers and reading from across a room were not tested; sentences arrived as text."
+    ],
+    "measured": {
+     "minTargetPx": 56,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 7.39
+    },
+    "tester": "parent cooking with wet hands, talking to the kitchen display",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 13,
+    "fixed": 12
+   }
   },
   {
    "id": "crosshair-forecast-map",
@@ -17598,7 +17799,7 @@
     },
     {
      "input": "To Review (the next column)",
-     "does": "Moves the card on. Undo appears on the other side for 6 seconds, away from a second tap"
+     "does": "Moves the card on. Undo appears on the other side for 6 seconds, away from a second tap, and is still there if you turn the crown and come back"
     },
     {
      "input": "Stuck",
@@ -17606,11 +17807,11 @@
     },
     {
      "input": "Tap the title",
-     "does": "Reads the whole card. Card 3 has a long name"
+     "does": "Reads the whole card, with a button that moves it back one column. Card 3 has a long name"
     },
     {
      "input": "Move the last card to Done",
-     "does": "Shows Finished"
+     "does": "Shows Finished. Tap the title to move it back"
     }
    ],
    "simulates": "Crown rotation is a wheel event, 40 px for each card. Haptics are left out.",
@@ -17631,8 +17832,46 @@
    "demo": "components/watch/kanban-on-watch/index.html",
    "preview": "components/watch/kanban-on-watch/preview.jpg",
    "meta": "components/watch/kanban-on-watch/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/watch/kanban-on-watch/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship",
+    "feel": "One turn, one card, one press: Undo comes up on the other side, so a second tap never pushed a card two columns on.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "The big button names the column the card goes to, so there was nothing to work out before pressing.",
+     "Undo stayed with its card when I turned to the next card and back, and a double tap moved the card only one column.",
+     "Marking a card stuck took two taps, and the card then showed the reason and the due date together."
+    ],
+    "hard": [
+     "Nothing on the last card says that the whole board is one page further. 4 of 4 reads like the end.",
+     "After a move the big button is replaced by a tick for 6 seconds, so sending a card on twice means waiting or going away and back.",
+     "Moving a card into Doing when it is already over its limit says only In Doing. The warning is on the board page."
+    ],
+    "openIssues": [
+     "The board page after the last card is not announced anywhere on the cards.",
+     "No warning on the card itself when a move puts Doing over its limit.",
+     "Crown feel, haptics and reading in sunlight cannot be judged in a browser."
+    ],
+    "measured": {
+     "minTargetPx": 46,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.19
+    },
+    "tester": "warehouse planner checking her cards while walking, one wrist free",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 6,
+    "fixed": 5
+   }
   },
   {
    "id": "draw-your-guess-chart",
@@ -17930,7 +18169,7 @@
    "origin": "sourced",
    "equivalentOf": "confirmations",
    "summary": "Remove a document from the reader and put it back until you turn the page; only deleting for good asks.",
-   "description": "Two very different acts are separated in words: removing a file from this device, which can be downloaded again, and deleting it everywhere. The first happens at once and its row says so with Put back, which stays until you turn the page. A timed message would make a slow paper screen redraw by itself. Deleting for good gets a page of its own, with Keep it as the solid button.",
+   "description": "Two very different acts are separated in words: removing a file from this device, which can be downloaded again, and deleting it everywhere. The first happens at once and its row says so with Put back, and says that the offer ends when you leave the page. A timed message would make a slow paper screen redraw by itself. Deleting for good gets a page of its own, with Keep it as the solid button.",
    "level": "pattern",
    "tier": "everyday",
    "usefulness": 25,
@@ -17983,7 +18222,7 @@
     "Phones and tablets: a short message with undo is quicker",
     "Shelf labels and signs that nobody touches"
    ],
-   "a11y": "Nothing depends on time. Both choices are dialogs with a heading, focus starts on the safe answer, and changes are announced. All marks are full contrast, with patterns and borders instead of greys. The refresh flash is left out with reduced motion. Known gap: names longer than two lines are cut in the list and shown in full only in the dialog.",
+   "a11y": "No answer depends on time. A second press within 0.6 seconds of a new screen is ignored, because a slow panel makes people press twice. Both choices are dialogs with a heading, focus starts on the safe answer, and changes are announced. All marks are full contrast, with patterns and borders instead of greys. The refresh flash is left out with reduced motion. Known gap: names longer than two lines are cut in the list and shown in full only in the dialog.",
    "controls": [
     {
      "input": "Remove",
@@ -17991,7 +18230,7 @@
     },
     {
      "input": "Remove from this device",
-     "does": "At once. Put back stays in the row until you turn the page"
+     "does": "At once. Put back stays in the row until you leave the page"
     },
     {
      "input": "Delete for good",
@@ -18010,8 +18249,8 @@
      "does": "Back to the list, nothing changed"
     },
     {
-     "input": "Remove everything on both pages, then turn",
-     "does": "Says that no documents are left"
+     "input": "Done, on the last page",
+     "does": "Clears the finished rows there. When nothing is left, the page says so"
     }
    ],
    "simulates": "Page keys are the left and right arrows. A dark flash of 90 ms stands in for a full refresh.",
@@ -18035,8 +18274,47 @@
    "demo": "components/eink/confirmations-on-eink/index.html",
    "preview": "components/eink/confirmations-on-eink/preview.jpg",
    "meta": "components/eink/confirmations-on-eink/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/eink/confirmations-on-eink/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship-with-caveats",
+    "feel": "Calm and plain: the two ways to remove are spelled out before anything goes, though the pages shift under you afterwards.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 3,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "Remove from this device and Delete for good each say what happens to the copy in the account.",
+     "The changed row keeps its place, offers Put back and says when that offer ends.",
+     "Keep it is the only solid button on the last question, and has the focus."
+    ],
+    "hard": [
+     "After two documents went from page 1, Next showed only Brand guidelines. Interview questions and Office lease had moved up to page 1 unseen. Keep the page breaks until the list is left, or start the next page after the last document seen.",
+     "After Delete for good the focus lands on Next, so a second Enter turns the page and ends every open Put back.",
+     "Even the harmless removal takes a second page and a choice."
+    ],
+    "openIssues": [
+     "No blind first-use result exists yet, and an everyday component needs one before the verdict can be ship.",
+     "Turning the page after a removal skips as many documents as were removed, because they move up to the page just left.",
+     "A second Enter after Delete for good turns the page and ends every open Put back.",
+     "Ghosting, refresh time and the look of the fine hatching on real e-ink cannot be judged in a browser."
+    ],
+    "measured": {
+     "minTargetPx": 52,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 7.64
+    },
+    "tester": "consultant making room on a paper tablet between meetings",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 5,
+    "fixed": 5
+   }
   },
   {
    "id": "stacked-lists-on-eink",
@@ -20056,11 +20334,11 @@
    "controls": [
     {
      "input": "Arrow on a card",
-     "does": "Sends it over the crease to the other column"
+     "does": "Sends it over the crease to the other column. A double tap sends only one card"
     },
     {
      "input": "Tap a card",
-     "does": "Opens it on the other half, with every column as a button"
+     "does": "Opens it on the other half, with steps to tick and every column as a button"
     },
     {
      "input": "Buttons at the lower corners, swipe",
@@ -20104,8 +20382,49 @@
    "demo": "components/foldable/kanban-on-foldable/index.html",
    "preview": "components/foldable/kanban-on-foldable/preview.jpg",
    "meta": "components/foldable/kanban-on-foldable/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/foldable/kanban-on-foldable/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship",
+    "feel": "The arrow sits next to the crease and points at where the card goes, so a move is one tap and you watch it cross over.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 3,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "One tap on an arrow moved a card, and a double tap still moved only one.",
+     "An open card takes the other half while its own column stays in view, with every column as a button.",
+     "Back is always at the lower left and forward at the lower right, and a swipe works on the empty part too."
+    ],
+    "hard": [
+     "Turning moves on by one column, not two: getting to Review and Done took two presses, by way of Doing and Review.",
+     "After a drag over the crease the card jumped back to its old place and flew across a second time, then landed on top and not where it was dropped.",
+     "With a card open, Shift+Tab from Close went to the Review button hidden behind the open card."
+    ],
+    "openIssues": [
+     "A dragged card replays its journey from the start after it is dropped, and always lands on top.",
+     "Keyboard focus can go behind an open card.",
+     "The focus outline of the first card in a column is cut off at the top and at the side.",
+     "The message after a move names the column but not the card.",
+     "The description says the buttons turn to the next pair of columns. They move on by one.",
+     "A real crease, and the reach of both thumbs, cannot be judged in a browser."
+    ],
+    "measured": {
+     "minTargetPx": 52,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 4.76
+    },
+    "tester": "shop owner on a sofa, phone open like a book",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 7,
+    "fixed": 6
+   }
   },
   {
    "id": "canvas-tool-wheel",
@@ -20263,7 +20582,7 @@
    "name": "Inbox on a game console",
    "origin": "sourced",
    "summary": "Messages over the paused game: one button opens four ready answers on the D-pad, one hold records your voice.",
-   "description": "The inbox lies over the paused game, and the shoulder buttons change between messages, invites and notices. Most replies need no keyboard. X opens four answers that fit this message, one on each direction of the D-pad, and pressing the direction sends it. Holding Y records a voice message. B undoes the last send first and closes after that.",
+   "description": "The inbox lies over the paused game, and the shoulder buttons change between messages, invites and notices. Most replies need no keyboard. X opens four answers that fit this message, one on each direction of the D-pad, and pressing the direction sends it. Holding Y records a voice message. The message stays in view above the answers. An accepted invite says what happened where it was, until you move on. B undoes the last step first and closes after that.",
    "level": "pattern",
    "tier": "specialist",
    "usefulness": 22,
@@ -20342,7 +20661,7 @@
     },
     {
      "input": "A (Enter)",
-     "does": "Opens a message or accepts an invite"
+     "does": "Opens a message or accepts an invite. The invite stays, marked as answered, until you move"
     },
     {
      "input": "X (x)",
@@ -20354,7 +20673,7 @@
     },
     {
      "input": "B (Escape)",
-     "does": "Undoes the last send, or goes back"
+     "does": "Undoes the last send or answer, cancels, or goes back to the game. In the game it brings the messages back"
     },
     {
      "input": "LB, RB (q, e)",
@@ -20374,8 +20693,47 @@
    "demo": "components/console/mail-inbox-on-console/index.html",
    "preview": "components/console/mail-inbox-on-console/preview.jpg",
    "meta": "components/console/mail-inbox-on-console/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/console/mail-inbox-on-console/review.json",
+   "review": {
+    "score": 4.2,
+    "verdict": "ship",
+    "feel": "Two presses and the answer is out: the four replies sit where the D-pad points, with the question still above them.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 5,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 4
+    },
+    "easy": [
+     "X, then a direction, answers the first message in two presses. The conversation stays readable above the choices.",
+     "The labels at the bottom always say what each button does now. B reads Undo sent, Undo, Cancel or Back to the game.",
+     "Releasing Y too soon says so on the screen, and B while recording sends nothing.",
+     "Three quick presses of A on a notice acted once, and one B undid it."
+    ],
+    "hard": [
+     "X means Quick answer on Messages, but declines at once on Invites and dismisses on Notices. Pressed from habit on an invite, it declined it. B undid that.",
+     "Undo lasts only until the next move. After one press down, B went back to meaning Back to the game and the sent answer stayed sent.",
+     "Show older messages is under the sixth conversation and out of sight, so the list looks finished."
+    ],
+    "openIssues": [
+     "minor: X opens answers on one tab and declines or dismisses at once on the other two.",
+     "minor: The way to older messages is out of sight until the list is scrolled, with no hint that the list goes on.",
+     "A browser cannot show how far away this can be read on a television, or how holding Y feels on a real controller."
+    ],
+    "measured": {
+     "minTargetPx": 40,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 4.76
+    },
+    "tester": "player in a paused race who wants to answer a friend and get back",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 6,
+    "fixed": 5
+   }
   },
   {
    "id": "voice-attention-ring",
@@ -22582,7 +22940,7 @@
     "Reading for its own sake, such as newsletters: a tablet is better",
     "Work mail with confidential content: keep it off shared screens"
    ],
-   "a11y": "Each spoken command is also a button of at least 48 px, and each button can be spoken. The question is set in large type to be read from about three metres. Known gap for voice recognition: people who do not speak need another key, such as a code or a phone nearby, which this demo does not show.",
+   "a11y": "Each spoken command is also a button of at least 48 px, and each button can be spoken. Words that are not understood are shown on screen with the choices. The question is set in large type to be read from about three metres. Known gap for voice recognition: people who do not speak need another key, such as a code or a phone nearby, which this demo does not show.",
    "simulates": "Voices are buttons or the voice event of the kit. Nothing is recorded or recognised. The dial is a wheel event.",
    "portingNotes": "On the big home platforms, build it as a skill or action with account linking and require voice identification for each personal answer. Check again on the server, not only on the device. On your own hardware, a presence sensor should bring back the clock as soon as the person leaves.",
    "tasks": [
@@ -22593,11 +22951,11 @@
    "related": [],
    "controls": [
     {
-     "input": "Say \"It is Nell\" (button)",
+     "input": "Tap Nell, then say \"It is Nell\". A tap on the microphone stands for speaking",
      "does": "Recognises the voice and opens her messages"
     },
     {
-     "input": "Say \"It is Sam\"",
+     "input": "The same for Sam",
      "does": "Shows what happens when the voice does not match"
     },
     {
@@ -22606,11 +22964,11 @@
     },
     {
      "input": "Reply, Later, Done, Next (tap or say)",
-     "does": "Acts on this message"
+     "does": "Acts on this message. Later offers a time before the deadline, and Back. After the last one, Start again goes back to those that still wait"
     },
     {
-     "input": "Send, Say it again, Cancel",
-     "does": "After the reply is read back"
+     "input": "Send, Again, Cancel",
+     "does": "After the reply is read back, with the question it answers"
     },
     {
      "input": "Undo",
@@ -22638,8 +22996,47 @@
    "demo": "components/home/mail-inbox-on-home/index.html",
    "preview": "components/home/mail-inbox-on-home/preview.jpg",
    "meta": "components/home/mail-inbox-on-home/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/home/mail-inbox-on-home/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship",
+    "feel": "It asks one plain question at a time and reads my answer back with the question under it, so I never lost track of what I was answering.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 4
+    },
+    "easy": [
+     "The clock shows only two names and how many messages need an answer. No sender and no subject.",
+     "One sentence, one deadline and four large words. Every choice could be tapped or spoken.",
+     "The answer is shown with its question before it goes, and Undo after sending returns to that step.",
+     "A word it does not know appears on the screen together with the words that work."
+    ],
+    "hard": [
+     "Undo is gone after about seven seconds, when the display moves on by itself. Saying undo after that was refused, although Marcus had just been marked as done.",
+     "In the whole message only Reply and Back work. Saying later there was refused, so it takes Back first.",
+     "The line that says what was heard can cover the end of the sender's name."
+    ],
+    "openIssues": [
+     "minor: The last action cannot be undone once the display has moved on to the next message.",
+     "minor: Someone who does not speak cannot open the messages here. The demo names the phone as the other way only after a voice did not match.",
+     "Voice recognition is simulated: spoken words arrive as text. Telling voices apart and hearing in a noisy kitchen were not tested."
+    ],
+    "measured": {
+     "minTargetPx": 84,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.02
+    },
+    "tester": "parent cooking with wet hands, a few steps from the display",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 9,
+    "fixed": 8
+   }
   },
   {
    "id": "sign-in-on-spatial",
@@ -24689,7 +25086,7 @@
     },
     {
      "input": "Connect, Send",
-     "does": "Shows what goes out, then connects. The first try finds no Wi-Fi, the second sends and brings one new message"
+     "does": "Send shows what goes out and which reply is not finished, then connects. With nothing to send, Connect starts at once. The first try finds no Wi-Fi, the second sends and brings one new message"
     },
     {
      "input": "Escape",
@@ -24701,8 +25098,48 @@
    "demo": "components/eink/mail-inbox-on-eink/index.html",
    "preview": "components/eink/mail-inbox-on-eink/preview.jpg",
    "meta": "components/eink/mail-inbox-on-eink/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/eink/mail-inbox-on-eink/review.json",
+   "review": {
+    "score": 4,
+    "verdict": "ship",
+    "feel": "Ticking and writing on the letter feels like paperwork, and the page before sending told me exactly what would leave and what would stay.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 4
+    },
+    "easy": [
+     "A tick strikes the message through and the same tick takes it back. Nothing leaves until Send.",
+     "The ruled area takes ink straight away, with no reply button first. Undo removes one stroke.",
+     "Before connecting, a page lists each reply and the archive, and names the reply that is not finished.",
+     "After the missing Wi-Fi it said that the changes are kept. The second try sent them and put the new message at the top."
+    ],
+    "hard": [
+     "A swipe does not turn the page, in the list or in a letter. Only the small arrows at the bottom or the keys do.",
+     "With two messages ticked and one reply unfinished, the button said Send 1. The reason is only given on the next page.",
+     "The long letter counts as three pages, but the third is only the empty reply area."
+    ],
+    "openIssues": [
+     "minor: Page turns by swipe are missing, which people may expect on a touch reader.",
+     "minor: When a message with a reply is also ticked, the words Reply ready or Reply started are struck through and harder to read.",
+     "Keyboard: only the handwriting needs a pointer. A typed reply, the ticks, sending and connecting were all done with keys.",
+     "Pen delay, ghosting and the real refresh speed of e-paper cannot be judged in a browser."
+    ],
+    "measured": {
+     "minTargetPx": 48,
+     "keyboardOnly": false,
+     "consoleErrors": 0,
+     "minContrast": 5.19
+    },
+    "tester": "reader on a train with an e-paper tablet and a pen",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 5,
+    "fixed": 3
+   }
   },
   {
    "id": "stat-tiles-on-eink",
@@ -26798,7 +27235,7 @@
    "name": "Inbox in a headset",
    "origin": "sourced",
    "summary": "Pull a message out of the list and leave it beside you. Read two together and dictate the reply in front.",
-   "description": "The room is the desk. The list is a window on the left and the open message a larger one ahead, with its actions on a bar below it. Dragging a message out of the list opens it as a window of its own, so a quote, an invoice and the question about both can be read side by side. The reply floats a little closer and takes dictation. Every window is moved by the bar under it.",
+   "description": "The room is the desk. The list is a window on the left and the open message a larger one ahead, with its actions on a bar below it. Dragging a message out of the list opens it as a window of its own, so a quote, an invoice and the question about both can be read side by side. The reply floats a little closer, under the text it answers, and takes dictation. Every window is moved by the bar under it and stays within reach.",
    "level": "pattern",
    "tier": "specialist",
    "usefulness": 12,
@@ -26866,7 +27303,7 @@
      "verified": true
     }
    ],
-   "differsFromSource": "Several messages stand open at once around the main one, up to three. The dictated reply is a window of its own in front of the message.",
+   "differsFromSource": "Several messages stand open at once around the main one, up to two. The dictated reply is a window of its own in front of the message.",
    "whenToUse": [
     "People already work in the headset and mail is part of it",
     "Answering needs two or three messages in view together",
@@ -26893,7 +27330,7 @@
     },
     {
      "input": "Drag a message out of the list, Shift+Enter",
-     "does": "Opens it as a window of its own, up to three"
+     "does": "Opens it as a window of its own, up to two beside the main one. A third takes the place of the oldest"
     },
     {
      "input": "Keep open",
@@ -26901,11 +27338,11 @@
     },
     {
      "input": "Bar under a window: drag, or arrow keys",
-     "does": "Moves the window"
+     "does": "Moves the window. It cannot leave the view"
     },
     {
      "input": "Reply, then speak or type",
-     "does": "Opens the reply in front, with a draft to send"
+     "does": "Opens the reply under the message. Pressing Listening stands in for speech and fills in a sample answer"
     },
     {
      "input": "Archive, Tomorrow",
@@ -26913,7 +27350,7 @@
     },
     {
      "input": "Voice: reply, archive, send, or a name",
-     "does": "The same actions, spoken"
+     "does": "The same actions, spoken. Anything else says what was heard"
     },
     {
      "input": "Escape",
@@ -26921,7 +27358,7 @@
     },
     {
      "input": "Refresh button",
-     "does": "Check for new shows loading, then a failure with Try again, then one new message, and after that nothing new"
+     "does": "Says it is checking, then a failure with Try again, then one new message, and after that nothing new. The list stays readable"
     }
    ],
    "created": "2026-12-28",
@@ -26933,8 +27370,49 @@
    "demo": "components/spatial/mail-inbox-on-spatial/index.html",
    "preview": "components/spatial/mail-inbox-on-spatial/preview.jpg",
    "meta": "components/spatial/mail-inbox-on-spatial/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/spatial/mail-inbox-on-spatial/review.json",
+   "review": {
+    "score": 3,
+    "verdict": "ship-with-caveats",
+    "feel": "Reading the price beside the question works well, but naming the side message and saying archive put the wrong one away.",
+    "scores": {
+     "learnability": 3,
+     "efficiency": 3,
+     "comfort": 3,
+     "feedback": 3,
+     "forgiveness": 2,
+     "delight": 4
+    },
+    "easy": [
+     "A message dragged out of the list stays where it is dropped, readable next to the main one.",
+     "Reply opens under the message and listens at once, so the question can be read while answering.",
+     "A window thrown far past the edge stopped at the edge, with its bar and close button in reach.",
+     "A double press on Archive put away one message, and Undo brought it back in the same place."
+    ],
+    "hard": [
+     "Saying Dimitri, whose message was open at the side, changed nothing visible. Saying archive then archived Priya, the message in the middle. Reply also always goes to the middle one.",
+     "The spoken word undo is not understood, and any phrase that is not understood replaces the line with the Undo button. After that the archived message could not be brought back.",
+     "With two windows at the side, the last line of the first message fades out behind its buttons and has to be scrolled to.",
+     "With only a keyboard it took 39 presses of Tab to reach the bar of the side window, because every message in the list comes first."
+    ],
+    "openIssues": [
+     "major: A spoken archive or reply always acts on the middle message, even right after the name of a message at the side was spoken. The wrong message was archived this way in two sessions.",
+     "major: Undo cannot be spoken, and an unrecognised phrase removes the Undo button of the last action.",
+     "minor: Two windows dropped near each other cover each other until one is moved.",
+     "Hover and click stand in for look and pinch. Depth, arm fatigue and speech recognition were not tested."
+    ],
+    "measured": {
+     "minTargetPx": 60,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 4.98
+    },
+    "tester": "joiner at a desk in a headset, checking a price while answering a customer",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 10,
+    "fixed": 9
+   }
   },
   {
    "id": "hold-step-parameter-lock",

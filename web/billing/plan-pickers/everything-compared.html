@@ -16,13 +16,14 @@
   .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); }
   .brand svg { width: 28px; height: 28px; color: var(--primary); }
   @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } }
+  html { scroll-padding-top: 168px; } /* the head stays on top, so what gets the focus stops below it */
   @media (max-width: 860px) { body:has(> .bar) .ui-toasts { bottom: 80px; } }
   @media (max-width: 480px) { .top__who { display: none; } }
 
   @media (max-width: 640px) { .ui-segment > button { height: 44px; } }
 
   h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
-  .lead { margin-top: 4px; color: var(--text-muted); }
+  .lead { margin-top: 4px; text-wrap: balance; color: var(--text-muted); }
   .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-6); }
   .tools .ui-choice { align-items: center; } .tools .ui-switch { margin: 0; order: -1; }
   .tools .ui-muted { margin-left: auto; }
@@ -70,7 +71,7 @@
   <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
 </header>
 <main class="ui-page ui-page--wide">
-  <header><h1>Compare plans</h1><p class="lead">You have 12 members and 6 projects. Prices are in Australian dollars and include GST.</p></header>
+  <header><h1 id="title" tabindex="-1" style="outline:0">Compare plans</h1><p class="lead">You have 12 members and 6 projects. Prices are in Australian dollars and include GST. A year costs ten months.</p></header>
   <div class="tools">
     <span class="ui-segment period" role="group" aria-label="Pay by" id="period"><button value="month" aria-pressed="true">Pay monthly</button><button value="year" aria-pressed="false">Pay yearly</button></span>
     <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="diff"><span>Show only differences</span></label>
@@ -137,7 +138,7 @@ const GROUPS = [
   ['Security', [['Two-step sign-in', y, y, y], ['Private projects', n, y, y], ['Single sign-on', n, n, y, 'Your team signs in with your company account, through SAML.'], ['Audit log', n, n, 'Kept for 1 year']]],
   ['Support', [['Email support', 'Within 2 working days', 'Within 1 working day', 'Within 4 hours'], ['Phone support', n, n, '7 am to 6 pm'], ['Import from other tools', 'Do it yourself', 'We do it for you', 'We do it for you'], ['Cancel at any time', y, y, y, 'You keep the plan until the end of what you paid for, and can export your data for 90 days after.']]],
 ];
-let period = 'month', diff = false, folded = new Set(), pair = ['starter', 'pro'], mine = '';
+let period = 'month', diff = false, folded = new Set(), pair = ['starter', 'pro'], mine = '', mineBy = 'month';
 const fit = 'pro', times = () => (period === 'year' ? 10 : 1);
 const cell = (v) => (v === true ? `<span class="yes">${ui.icon('check')}<span class="ui-sr">Included</span></span>` : v === false ? '<span class="no">Not included</span>' : Array.isArray(v) ? `${money(v[0] * times())}` : v);
 const same = (row) => String(row[1]) === String(row[2]) && String(row[2]) === String(row[3]);
@@ -184,12 +185,13 @@ $('#cmp').addEventListener('click', (e) => {
     const t = GROUPS[+f.id.slice(5)][0]; folded.has(t) ? folded.delete(t) : folded.add(t); draw();
   } else if (m) { $('#more p').textContent = m.dataset.more; ui.show($('#more'), m); }
   else if (b) {
+    if (mine) { const q = new URLSearchParams({ from: mine, by: mineBy, to: b.dataset.plan, want: period }), theme = new URLSearchParams(location.search).get('theme'); if (theme) q.set('theme', theme); location.href = `change-with-the-sum.html?${q}`; return; }
     const p = plan(b.dataset.plan), total = priceOf(p, period, US.members), more = Math.max(0, US.members - p.members);
     const lines = [[`${p.name}, ${period === 'year' ? '12 months' : 'one month'}`, money(p.month * times())]];
     if (more) lines.push([`${more} extra members`, money(total - p.month * times())]);
-    confirmPay({ title: `Start ${p.name}`, lines, total, after: `${money(total)} on ${day(addMonths(today, period === 'year' ? 12 : 1))} and every ${period} after`,
+    confirmPay({ title: `Start the ${p.name} plan`, lines, total, after: `${money(total)} on ${day(addMonths(today, period === 'year' ? 12 : 1))} and every ${period} after`,
       warn: US.projects > p.projects ? `${p.name} allows ${p.projects} active projects and you have ${US.projects}. After paying you choose which ones stay active.` : '',
-      done() { mine = p.id; draw(); ui.toast(`You are on ${p.name}. The receipt is in your email.`, { kind: 'good' }); } }, b);
+      done() { mine = p.id; mineBy = period; draw(); $('#title').focus({ preventScroll: true }); ui.toast(`You are on ${p.name}. The receipt is in your email.`, { kind: 'good' }); } }, b);
   }
 });
 $('#big').addEventListener('click', (e) => { const p = e.currentTarget.parentElement; p.tabIndex = -1; p.style.outline = 0; p.focus(); p.innerHTML = `${ui.icon('check')}<span>Sent. You get a price by email within one working day.</span>`; ui.say('Sent. You get a price by email within one working day.'); });

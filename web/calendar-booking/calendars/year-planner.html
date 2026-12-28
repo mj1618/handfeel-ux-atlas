@@ -293,12 +293,14 @@ $('#ed form').addEventListener('submit', (x) => {
   $('#f-title-e').hidden = !!d.title; $('#f-title').toggleAttribute('aria-invalid', !d.title); if (!d.title) $('#f-title').setAttribute('aria-invalid', 'true');
   const bad = !d.from ? 'Choose a day' : all ? (d.to < d.from ? 'The last day is before the first day' : '') : d.start === null || d.end === null ? 'Write the times like 9:30 am' : d.end <= d.start ? `It ends before it starts. Choose a time after ${hm(d.start)}` : '';
   $('#f-when-e').hidden = !bad; $('#f-when-e span').textContent = bad; if (!d.title) return $('#f-title').focus(); if (bad) return $(all ? '#f-to' : '#f-b').focus();
-  const was = editing; ui.close('ed'); shown.add(d.cal); drawCals();
+  const was = editing; savedAt = performance.now(); ui.close('ed'); shown.add(d.cal); drawCals();
   if (was.id) change(`Saved. ${d.title}, ${when(d)}`, () => { Object.assign(byId(was.id), d); }); else change(`Added ${d.title}, ${when(d)}`, () => { E.push({ ...d, id: nextId++ }); });
   after?.(d); requestAnimationFrame(() => { const n = $(`[data-ev="${was.id ?? nextId - 1}"]:not([aria-hidden] *)`) ?? $(`[data-day="${d.from}"]`), r = n?.getBoundingClientRect(); n?.focus({ focusVisible: false, preventScroll: true }); if (n?.matches('.e, .entry, .it, .b') && (r.top < 140 || r.bottom > innerHeight - 180)) n.scrollIntoView({ block: 'center' }); }); // where it landed is in view, clear of the message
 });
 $('#ed').addEventListener('close', () => { onEditClose?.(); onEditClose = null; });
-let after = null;
+let after = null, savedAt = -1e4;
+/* the second press of a double press on Save must not reach the calendar behind the form */
+['pointerdown', 'click'].forEach((k) => addEventListener(k, (x) => { if (performance.now() - savedAt < 400 && x.isTrusted) { x.stopPropagation(); x.preventDefault(); } }, true));
 /* a new event is offered in the first free hour of its day, so it never starts on top of another */
 const freeHour = (day) => { const first = day === T ? Math.ceil(NOW / 30) * 30 : 540; for (let m = first; m <= 1020; m += 30) if (!E.some((e) => e.start !== null && e.from === day && e.start < m + 60 && e.end > m)) return m; return first; };
 const blank = (from = T, start = freeHour(from), end = start === null ? null : start + 60) => ({ title: '', cal: 'meet', from, to: from, start, end });

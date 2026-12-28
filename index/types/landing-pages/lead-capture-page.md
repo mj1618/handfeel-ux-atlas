@@ -4,7 +4,7 @@
 One offer and one email field, with no menu and nothing else to click.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Adverts, guides, waiting lists, webinars and events, where an address is the goal
 - Avoid when: People come to look around, or arrive from search with a question about the product
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Three points about what is inside, each one line
 4. One quote from somebody of the same kind, with name, role and size
 5. Right, a card: at the top the real first page of the thing, cut off by the edge; below it "Where should we send it?", one field, the button across the whole width, and under it what will be sent and how often
-6. Footer: phone and privacy, nothing else. Privacy opens over the page
+6. Footer: who is behind the offer in one line ("Staff scheduling for shops, cafés and clinics"), phone and privacy, nothing else. Privacy opens over the page
 
 ## Flow
 
@@ -40,6 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The thing goes out at once. The promise under the button is kept to the letter: one mail, then one a month, a link to stop in each
 - No box ticked beforehand. Where the law asks for consent to further mail, one empty box with a plain sentence under the field
 - The headline repeats the words of the advert. One page for each advert
+- Text and card start at the same height, so the text does not move when the card gets longer or shorter
 
 ## States
 
@@ -48,7 +49,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Sending: button busy
 - Sent (?state=sent)
 - Full (?state=full): "This webinar is full. Next one: 28 January", 23 of 40 places left, "Save my place"
-- Not sent, no connection: the address stays, "That did not go out. Try again."
+- Not sent, no connection (not in the demo): the address stays, "That did not go out. Try again."
 
 ## Keyboard
 
@@ -87,3 +88,11 @@ Headline, sentence, card with the field, then the three points and the quote. Th
 - [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md): Scroll through one page: promise, how it works, features, proof, price, questions.
 - [Interactive demo landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/interactive-demo-landing-page.md): The first screen is a working tool you can use without an account.
 - [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
+
+## Tested by agents, not by people
+
+- Feel: Done in two presses, and nothing on the page to get lost in.
+- Reached 6 of 10 goals, 0.4 presses on average, ease 3.1 of 7
+- Easy: Field and button are on the first screen on a computer and on a phone; A slip such as .con is repaired with one press; Open it now means no waiting for the email
+- Hard: Price, and anything for employees, cannot be found on the page; What the company sells is only one line in the footer; You end up with a checklist, not with the product
+- Verdict: ship

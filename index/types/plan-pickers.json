@@ -3,7 +3,7 @@
  "name": "Pricing and plan pickers",
  "section": "billing",
  "job": "Let someone compare plans, see the full price and choose or change one.",
- "summary": "Pricing cards, comparison table, calculator, plan change with proration, add-ons and trial timeline.",
+ "summary": "Pricing cards, comparison table, calculator, plan change with proration, add-ons, trial timeline, shared checkout.",
  "usefulness": 79,
  "aka": [
   "pricing table",
@@ -18,7 +18,10 @@
   "feature matrix",
   "proration",
   "add-ons",
-  "free trial timeline"
+  "free trial timeline",
+  "shared checkout",
+  "payment link",
+  "someone else pays"
  ],
  "tags": [
   "subscription",
@@ -49,14 +52,19 @@
    "because": "Type a size and it names the cheapest plan and the full price."
   },
   {
-   "if": "Customers need very different features",
-   "use": "base-plus-add-ons",
-   "because": "Nobody pays for things they never open."
-  },
-  {
    "if": "You ask for a card before a free trial",
    "use": "trial-as-a-line",
    "because": "Clear dates remove the fear of a forgotten charge."
+  },
+  {
+   "if": "Customers need very different features",
+   "use": "base-plus-add-ons",
+   "because": "Each one pays for what they tick, and the total adds up as they go."
+  },
+  {
+   "if": "The person who chooses often has no company card",
+   "use": "share-checkout-with-payer",
+   "because": "The payer gets a page with the plan, the price and who asks. Add it to the last step of any other option."
   }
  ],
  "compare": {
@@ -116,6 +124,14 @@
     "No, one plan",
     "Good: upright line",
     "Low"
+   ],
+   "share-checkout-with-payer": [
+    "How does someone else pay this?",
+    "Not shown",
+    "Yes, to asker and payer",
+    "No, plan and limits",
+    "Good: one column for both",
+    "High: payer page, links, invoices"
    ]
   }
  },
@@ -141,7 +157,10 @@
   "A plan marked as recommended for everybody, whatever they use",
   "Switching to yearly also moves the cards, so the button is no longer under the pointer",
   "A number box that quietly cuts what was typed to its maximum, and then prices that",
-  "A warning whose \"press again\" button is under the finger. The second press of a double tap says yes to it"
+  "A warning whose \"press again\" button is under the finger. The second press of a double tap says yes to it",
+  "A checkout that only the holder of the card can finish. People send screenshots to finance, or borrow the card",
+  "A pricing page that sells a second plan at full price to somebody who already pays. Send them to the change page, which counts what is paid",
+  "Looking at another plan hides a change that is already planned, so people think it was taken back"
  ],
  "usedIn": [
   "billing-pages",
@@ -229,6 +248,30 @@
    "howUsed": "Opened in the survey. Shows add-ons with a price each and a control to activate them.",
    "accessed": "2026-12-28",
    "verified": true
+  },
+  {
+   "title": "Shared Checkout",
+   "url": "https://docs.surferseo.com/en/articles/11737263-shared-checkout",
+   "publisher": "Surfer",
+   "howUsed": "A link from the checkout page lets a manager or finance pay a first subscription without an account. They see the plan and who it is for. The link lasts 24 hours, and the payer can join afterwards to manage billing.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Share payment with finance",
+   "url": "https://recruiter.daily.dev/help/share-payment-with-finance",
+   "publisher": "daily.dev Recruiter",
+   "howUsed": "Choose the plan, copy a payment link, finance pays without an account and gets the receipt, the asker is told. The payer sees plan, price, role and company, and nothing else.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Share payment link",
+   "url": "https://stape.io/helpdesk/documentation/share-payment-link",
+   "publisher": "Stape",
+   "howUsed": "A link in billing for the person who holds the card. It lasts up to 5 days, ends once used, and can be made again or revoked. No account needed.",
+   "accessed": "2026-12-28",
+   "verified": true
   }
  ],
  "variants": [
@@ -277,10 +320,11 @@
      "\"Fits you\" is the cheapest plan whose limits hold what the person has now. With no known use, mark a plan only if you can say for whom",
      "A plan that is too small can still be chosen. A line under its button says what does not fit, and the dialog repeats it",
      "The small line under the price: for a year, the sum over 12 months; on yearly, the price for each month; when extras apply, the total for this customer instead",
-     "A year costs ten months here. The large figure on yearly is the sum that is really taken, not a twelfth of it",
+     "A year costs ten months here, and a line under the switch says so before it is pressed. The large figure on yearly is the sum that is really taken, not a twelfth of it",
      "A discount shows the usual price crossed out before the new one, and a notice above says why it is given and until when it is checked",
      "Each currency has its own price list with whole prices and its own tax name. Prices are not converted at the rate of the day",
-     "The pay button cannot be pressed twice. It keeps its width and shows a spinner"
+     "The pay button cannot be pressed twice. It keeps its width and shows a spinner",
+     "For a customer, the period switch only shows prices. Their own plan then says \"Current plan, paid monthly\" and offers \"Switch to yearly\", which opens the change page"
     ],
     "states": [
      "Choosing: one plan marked as fitting, one filled button",
@@ -295,7 +339,7 @@
      "Enter or Space: presses the button",
      "Escape: closes the last step without paying, focus returns to the plan button"
     ],
-    "phone": "The columns become one stacked frame in the same order. Name and price share the first line, limits become one sentence, features fold behind their heading, and the button closes each block. The last step comes up from the bottom. A feature that only one plan has is then out of sight until its list is opened.",
+    "phone": "The columns become one stacked frame in the same order. Name and price share the first line, limits become one sentence, features fold behind a heading that counts them (\"Everything in Starter, and 4 more\"), and the button closes each block. The last step comes up from the bottom. A feature that only one plan has is then out of sight until its list is opened.",
     "a11y": [
      "Each plan is a section named by its heading",
      "Monthly and yearly are buttons with aria-pressed in a named group, and the change is announced",
@@ -338,7 +382,8 @@
     "plan-pickers/base-plus-add-ons",
     "plan-pickers/change-with-the-sum",
     "plan-pickers/trial-as-a-line",
-    "comparisons/all-facts-side-by-side"
+    "comparisons/all-facts-side-by-side",
+    "plan-pickers/share-checkout-with-payer"
    ],
    "states": [
     "monthly",
@@ -400,7 +445,7 @@
      "Moving up: the button says \"Pay $11.61 and change\". It starts at once and the panel becomes the receipt",
      "Moving down: today is $0.00, the button says \"Change on 9 January\". If there are too many projects, the ones to keep are chosen first",
      "Cancelling: today $0.00, then nothing more, data can be exported for 90 days. One press, no reasons asked",
-     "After moving down or cancelling, \"Keep Pro instead\" takes it back until the date arrives"
+     "After moving down or cancelling, \"Keep Pro instead\" takes it back until the date arrives. Choosing another row does not: the planned row keeps its \"From 9 January\" mark"
     ],
     "behaviour": [
      "Costs more, same period: starts now. Today = days left at the new price minus days left at the old price, counted from today to the day before the next payment, both rounded to the cent. The payment date stays",
@@ -409,7 +454,10 @@
      "Example: Pro $48.00 to Business $78.00 with 12 of 31 days left is 30.19 minus 18.58, so 11.61 today and 78.00 on 9 January",
      "The prices in the list are for what this customer has. Starter is $24.00 plus two extra members, so the list says $32.00",
      "Projects that are not chosen are archived on the change date, not deleted, and come back after an upgrade. Choosing too many stops the change. Choosing too few warns once and passes on a second press at least 0.8 seconds later, so a double tap cannot archive everything",
-     "The amount on the button is the amount that is charged. If the price changed meanwhile, recalculate and ask again"
+     "The amount on the button is the amount that is charged. If the price changed meanwhile, recalculate and ask again",
+     "While a change is planned, another plan says \"This replaces the change to Starter on 9 January\", the current plan offers \"Keep Pro instead\", and going back to the planned row shows its confirmation again",
+     "A customer sent here from a pricing page arrives with the plan they pressed, the period they pressed and the team size they typed",
+     "The unused days are counted from what was really paid, not from today's price for a team that has grown since. The amount today is never below zero"
     ],
     "states": [
      "Nothing changed: the next payment, no button",
@@ -464,7 +512,8 @@
     "plan-pickers/three-cards",
     "plan-pickers/base-plus-add-ons",
     "confirmations/say-what-it-does",
-    "usage-limits/locked-but-visible"
+    "usage-limits/locked-but-visible",
+    "plan-pickers/share-checkout-with-payer"
    ],
    "states": [
     "up",
@@ -486,7 +535,7 @@
    "preview": "web/billing/plan-pickers/previews/change-with-the-sum.jpg",
    "previewSize": [
     1200,
-    713
+    709
    ],
    "previewPhone": "web/billing/plan-pickers/previews/change-with-the-sum-phone.jpg"
   },
@@ -515,7 +564,7 @@
    ],
    "spec": {
     "anatomy": [
-     "Title and one line that says what the customer has, the currency and that tax is included",
+     "Title and one line that says what the customer has, the currency, that tax is included and what a year costs",
      "A row of tools: pay monthly or yearly, a switch \"Show only differences\", and how many lines it hides",
      "Head row that stays: plan name, \"Fits you\" on one, price with period, button",
      "Groups with a heading that folds: Limits, Planning, Work, Security, Support. The most asked group first. Limits has a line \"Price for your 12 members\", because the head shows the list price",
@@ -535,7 +584,8 @@
      "A group with no line left is not shown",
      "Folding and the switch work together: the count next to a folded heading is the lines that would show",
      "The marked plan has a light tint down its column and the only filled button",
-     "Yearly multiplies all prices in the table, also those inside lines"
+     "Yearly multiplies all prices in the table, also those inside lines",
+     "Once a plan is paid, the button of another plan opens the change page with the sum. It never starts a second plan"
     ],
     "states": [
      "Everything: all groups open",
@@ -556,7 +606,8 @@
      "A tick has the text \"Included\"",
      "Heading buttons have aria-expanded",
      "The number of hidden lines is a status region",
-     "Information buttons are named after their feature: \"What is timeline view?\""
+     "Information buttons are named after their feature: \"What is timeline view?\"",
+     "After paying, focus goes to the page title, not to the button of another plan"
     ],
     "copy": [
      "Lines name what it does for the person: \"Workload by person\", not \"Resource module\"",
@@ -620,7 +671,7 @@
     ],
     "costs": [
      "Useless when the unit is something people cannot count, such as requests or credits",
-     "Does not say which plan has a feature. Somebody who must have one has to look elsewhere",
+     "Does not say which plan has a feature, or what the cheapest one leaves out. Link to a comparison table",
      "The rules must match the bill exactly, also at the edges"
     ]
    },
@@ -629,7 +680,7 @@
    ],
    "spec": {
     "anatomy": [
-     "Title, monthly or yearly",
+     "Title, one line that says what a year costs, monthly or yearly",
      "The main number as a large field and a slider under it",
      "Under the slider a band in parts: which plan is cheapest at each size, with its range. It lines up with the slider",
      "The other limits as fields with plus and minus: active projects, workspaces",
@@ -648,10 +699,11 @@
      "Price = base price + units above the included number × price of one more. Pro: $48.00 with 24 members, then $4.00 each",
      "The band is worked out again when another number changes. With 6 projects Starter leaves it, because it allows 3",
      "The slider goes a little past the largest plan so that \"Contact sales\" can be seen. Typing can go much higher",
-     "Empty or not a number: keep the last good price. On leaving the field the last good number comes back",
+     "Empty or not a number: keep the last good price. On leaving the field the last good number comes back. The number and the slider always show the same size, also when the slider is moved while the field still has the focus",
      "The price is read out 0.6 seconds after the last change, not at every step",
      "If prices span from 10 to 100,000, use steps that grow, not an even slider",
-     "Pressing into a number selects it, so typing replaces it"
+     "Pressing into a number selects it, so typing replaces it",
+     "Once a plan is paid, another answer opens the change page with this size. It never starts a second plan"
     ],
     "states": [
      "Typical: 12 members, $48.00",
@@ -665,7 +717,7 @@
      "Up and Down in the plus and minus fields: one step",
      "Tab: number, slider, parts of the band, other numbers, button"
     ],
-    "phone": "Numbers first, then the answer, then the other plans. A bar at the bottom keeps plan, price and button in view while dragging. Narrow parts of the band lose their label.",
+    "phone": "Numbers first, then the answer, then the other plans. A bar at the bottom keeps plan, price and button in view while dragging. Narrow parts of the band drop their numbers first, then their name.",
     "a11y": [
      "The slider says its value in words: \"32 members: Business, $78.00 a month\"",
      "The parts of the band are buttons named with plan and range",
@@ -756,18 +808,19 @@
      "Right: the bill. A line for each limit and add-on, the total, the tax in it, the sum over 12 months (or for each month when paid yearly), the button"
     ],
     "flow": [
-     "Opens with a sensible set ticked for this customer, never with everything",
+     "Opens with what this customer used in the trial, and says so. For a stranger nothing is ticked. Never tick a paid extra without a reason on the page",
      "Pay yearly changes every price in place",
      "Ticking an add-on adds its line to the bill at once",
      "Ticking an add-on that needs another ticks both and says so under the other one",
      "Unticking an add-on that others need unticks those too, with Undo",
      "The button names the total and opens the last step, which repeats every line of the bill",
-     "For a customer the same page opens with what they have. Changes are marked in the bill, and the button is off until something differs"
+     "For a customer the same page opens with what they have. Changes are marked in the bill, and the button is off until something differs",
+     "After paying, the same page becomes the change page: \"Current plan\" until something differs, then \"Save the change\""
     ],
     "behaviour": [
      "The lines in the bill have the same order as the rows, so nothing jumps",
      "A number shows \"Included\" up to its limit and a price above it",
-     "For a customer: what is added works at once and is charged from the next payment. What is taken off works until then",
+     "For a customer: what is added works at once and is charged from the next payment. What is taken off works until then. \"Your price now\" stays the paid price until that day, also after saving",
      "Marks in the bill: \"Added\", \"Fewer\", and a crossed-out name at 0.00 for an add-on taken off",
      "Saving a change can be undone from the message",
      "Keep it to about ten add-ons. Above that, group them",
@@ -958,6 +1011,161 @@
     735
    ],
    "previewPhone": "web/billing/plan-pickers/previews/trial-as-a-line-phone.jpg"
+  },
+  {
+   "id": "share-checkout-with-payer",
+   "name": "Share checkout with the payer",
+   "usefulness": 49,
+   "origin": "sourced",
+   "idea": "Pick the plan, then send a link so the person with the company card can pay.",
+   "bestFor": "Tools that a team chooses and finance or a manager pays for: work software, agencies, schools, larger companies.",
+   "avoidWhen": "People buy for themselves with their own card, or the company buys through quotes and signed orders.",
+   "tradeoffs": {
+    "gains": [
+     "The one who chose the plan can finish without the card, and no card number is passed around",
+     "The payer gets the reason, the price and the way out on one page, without an account or a seat",
+     "The asker can see whether the page was opened, and gets an answer also when it is no"
+    ],
+    "costs": [
+     "A payment request by email looks like fraud, so asker, address and code must be plain",
+     "The plan waits for somebody else, for days sometimes. Decide what works meanwhile",
+     "A second set of pages to build: payer, invoice, refusal, ended link",
+     "It does not help to choose: no features, and no price for a larger team. Put it behind cards or a table"
+    ]
+   },
+   "seenIn": [
+    "Surfer: Share this checkout",
+    "daily.dev Recruiter: payment link for finance",
+    "Stape: payment link in billing"
+   ],
+   "spec": {
+    "anatomy": [
+     "Asker, left: monthly or yearly, then the plans as radio rows with limits and the price for this team, and under them what a year costs",
+     "Asker, right: a panel \"Who pays?\" with two equal choices, \"I pay\" and \"Someone else pays\"",
+     "Under \"Someone else pays\": their email, a note with a draft already in it, the button \"Ask Dana to pay $48.00\", and \"Copy a link instead\"",
+     "Under the buttons: no account needed, nothing else in the workspace is shown, the link works once and until which day",
+     "Under the plans: the email exactly as it will arrive, following every change of plan, period and note",
+     "Waiting page, left: what has happened as a list with dates, then Remind, Change and Withdraw. Right: plan, amount, note, link with Copy, and what the team can do until it is paid",
+     "Payer page, left: who asks, with name and email, for which company, the note, then plan, today, after that, how to stop, needed by",
+     "Payer page, right: card or invoice, card fields, company on the invoice, tax number, PO number, where receipts go, \"Pay $48.00\", \"Not now\""
+    ],
+    "flow": [
+     "Pick a plan. Choose \"Someone else pays\", enter the email, change the note if needed, send. The form becomes the waiting page",
+     "Or copy a link and send it in your own message. The waiting page then speaks of the person with the link and has no Remind",
+     "The payer opens the link and sees the request without signing in. The asker sees \"Dana opened the page\"",
+     "Pay by card: the plan starts at once. The payer gets a page with receipt, next payment and how to stop it. The asker gets \"You are on Pro\"",
+     "Invoice: it is emailed, due on a named day. Both pages say that the plan starts when the money arrives",
+     "Not now: choose a reason, add a message if you like. The asker reads it and can change the plan and ask again, or ask someone else",
+     "Change opens the first page with everything filled in. Sending updates the same link and emails the payer. A copied link is changed without an address: the button says \"Save the change\". \"Leave it as it is\" goes back",
+     "Withdraw closes the link at once, with Undo in the message. The payer then reads \"You do not need to pay\""
+    ],
+    "behaviour": [
+     "Opens with \"I pay\". If somebody else was asked or paid before, it opens with \"Someone else pays\" and their address. Switching between the two keeps what was typed",
+     "The amount on the asker's button, in the email, on the payer page and on the pay button is the same number. If the plan changes while the payer page is open, show the new amount and ask again before charging",
+     "The first payment date counts from the day it is paid, not from the day it was asked",
+     "The link lasts 30 days, because finance pays in runs. It ends when it is paid, withdrawn, or the payer does not know the asker",
+     "While a request is open the team can work for 14 more days, then only read. The payer sees that day as \"Needed by\"",
+     "One open request for each workspace. Another email makes a new link and closes the old one. The same email keeps the link",
+     "Remind once a day at most. The button then says \"Reminded today\", also after a change",
+     "Use a name only when it is known from the workspace. Otherwise show the address, never a name guessed from it",
+     "The email comes from the product's own address, names the asker, and has a code that can be typed at the product's known address, for people who do not press links",
+     "The payer page shows nothing else from the account: no projects, no members, no other bills. An ended link shows only that it ended",
+     "The payer takes no seat. Every receipt has a link to stop the payments or change the card without signing in",
+     "The asker never sees the card number. If a later payment fails, both are told",
+     "If the asker pays after all, the request closes and the payer reads \"Already paid\"",
+     "\"I do not know this person\" closes the link and reports it. The asker is told to talk to them first",
+     "A pasted \"Name <address>\" is accepted, and only the address is used",
+     "A plan that is too small can be asked for, but both people read it first: \"Starter allows 3 active projects and you have 6\", and on the payer page \"The team has 6 projects and will choose 3\"",
+     "A new link after an ended one has a new code. The old one never works again",
+     "Asking again removes the Undo of the withdrawal, so there is never a second open request"
+    ],
+    "states": [
+     "Someone else pays: email, note, the email as it will arrive",
+     "I pay: card fields in the same panel, no email shown. Under the button the next payment with its date, and where to cancel",
+     "Waiting: page not opened yet, or opened and not paid. Remind, Change, Withdraw",
+     "Payer page: the request and the payment form",
+     "Card refused: a notice above the form says nothing was charged and offers the invoice",
+     "By invoice: sent, amount, due day. The plan has not started",
+     "Not now: the reason and message, \"Change and ask again\", \"Ask someone else\"",
+     "Link ended: only that it ended, with \"Ask Imogen for a new link\"",
+     "Paid: plan, next payment, who pays and gets the receipts, where to cancel",
+     "No permission: somebody who may not change the plan sees who can, without the form"
+    ],
+    "keyboard": [
+     "Up and Down: move through the plans, and through the two payers",
+     "Tab: period, plans, who pays, email, note, send, copy",
+     "Enter in the email or a card field: sends the form. In the note it makes a new line",
+     "Escape: closes \"Why not now?\" without sending an answer"
+    ],
+    "phone": "One column: plans, who pays, form, buttons, and the email last, folded to its heading. The payer page has the request first and the form below it, with full-width buttons at the end. \"Why not now?\" comes up from the bottom. Expect the payer to open the page on a phone.",
+    "a11y": [
+     "Plans and payers are two radio groups, each named by its heading",
+     "After sending, paying or answering, focus goes to the title of the new page, which says what is true now",
+     "The history is an ordered list with a date in each item",
+     "Errors are tied to their fields, focus goes to the first one, and the refused card is an alert",
+     "The email is plain text, so nothing in it can be pressed by mistake"
+    ],
+    "copy": [
+     "Button: \"Ask Dana to pay $48.00\", not \"Share\"",
+     "Email subject and payer title: \"Imogen Kaur asks you to pay for Worklist\"",
+     "\"Page not opened yet\", not \"Dana has not seen it\". You only know about the page",
+     "\"Not now\" for the payer, not \"Decline\". It leaves the door open",
+     "\"Not sure this is real? Ask Imogen, or go to worklist.example/pay yourself and type HF-7Q2K.\"",
+     "Say on every ending whether money was taken: \"Nothing was charged\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same pages in one column. \"Copy a link\" becomes the phone's share sheet, so it can go into any chat."
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "The request itself: who asks, the note, plan, amount now and later, one link, and the code to type instead."
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Only the notice to the asker: \"Dana paid. You are on Pro\", or her answer. Nobody pays a request there."
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Show a code to scan. Whoever holds the card pays on their own phone, and the screen goes on by itself."
+    }
+   ],
+   "alternatives": [
+    "plan-pickers/three-cards",
+    "plan-pickers/change-with-the-sum",
+    "checkouts/on-account",
+    "share-dialogs/link-with-limits",
+    "billing-pages/cards-on-file"
+   ],
+   "states": [
+    "someone-else-pays",
+    "pay-myself",
+    "waiting",
+    "payer-page",
+    "card-refused",
+    "by-invoice",
+    "not-now",
+    "link-ended",
+    "paid"
+   ],
+   "height": 800,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "path": "web/billing/plan-pickers/share-checkout-with-payer.html",
+   "preview": "web/billing/plan-pickers/previews/share-checkout-with-payer.jpg",
+   "previewSize": [
+    1200,
+    766
+   ],
+   "previewPhone": "web/billing/plan-pickers/previews/share-checkout-with-payer-phone.jpg"
   }
  ],
  "created": "2026-12-28",
@@ -967,50 +1175,53 @@
  "review": {
   "method": "agent-driven browser session, same goals on every option",
   "date": "2026-12-28",
-  "tester": "Testing agent, not the builder. It used every option before reading the code. A press is a click, a tap or Enter; typing and scrolling are not counted. The numbers are for the final version.",
+  "tester": "A second testing agent, neither the builder nor the first tester. It used every option before reading the code. A press is a click, a tap or Enter; typing and scrolling are not counted. The numbers are for the final version. A third testing agent used the shared checkout again, fixed it, and checked its two nearest neighbours.",
   "goals": [
-   "Find what suits the twelve of us and our six jobs for the least money, and take it.",
-   "Find what we would pay if we settle twelve months in one go.",
-   "We will soon be 40 people. What would we be on then, and what would it cost? (hard case)",
-   "Our staff must get in with the login they use at work. What has that, and at what cost?",
-   "Find out when money next leaves our bank, how much, and how we get out of it."
+   "There are twelve of us with six jobs on the go. Take the smallest thing that covers us.",
+   "Find out when money next leaves our bank, how much, and how we get out of it.",
+   "We are hiring and will be forty by winter. What is the bill then? (hard case)",
+   "If we took the lowest one, what would we have to do without?",
+   "My boss holds the card and has no login. Get this settled without borrowing it."
   ],
   "options": {
    "three-cards": {
     "feel": "Quick and calm. One plan is marked with a reason, and the whole choice is one look.",
     "easy": [
      "The marked plan says why it fits, and the one that is too small says why not",
-     "Yearly changes the prices and nothing moves"
+     "Yearly changes the prices and nothing moves",
+     "A plan that is paid monthly can be turned to yearly from its own card"
     ],
     "hard": [
      "What a larger team would pay is left to you",
-     "On a phone the features are folded, so finding one means opening lists"
+     "On a phone the features are folded, so comparing means opening lists"
     ],
     "verdict": "ship",
-    "openIssues": [],
+    "openIssues": [
+     "After paying in another currency, the change page still shows Australian dollars"
+    ],
     "tested": {
      "goals": 10,
-     "reached": 10,
-     "presses": 0.9,
+     "reached": 8,
+     "presses": 0.7,
      "wrongTurns": 0,
-     "firstPressRight": 10,
-     "ease": 5.4,
+     "firstPressRight": 8,
+     "ease": 4.2,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 5,
-       "presses": 1,
+       "reached": 4,
+       "presses": 0.8,
        "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 5.2
+       "firstPressRight": 4,
+       "ease": 4
       },
       "1280": {
        "goals": 5,
-       "reached": 5,
-       "presses": 0.8,
+       "reached": 4,
+       "presses": 0.6,
        "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 5.6
+       "firstPressRight": 4,
+       "ease": 4.4
       }
      }
     }
@@ -1018,48 +1229,48 @@
    "change-with-the-sum": {
     "feel": "Trustworthy. Two dates with two amounts answer the money question before the button does.",
     "easy": [
-     "The amount today is broken into two lines that add up",
-     "Going down names what stops, with the customer's own numbers",
-     "A planned change or cancellation can be taken back"
+     "The amount today is two lines that add up",
+     "Going down names what stops and says what is kept",
+     "A planned change stays marked, and can be taken back or replaced"
     ],
     "hard": [
-     "The archive step is long on a phone",
+     "On a phone the list of projects stands between the plan and what is lost",
      "Prices only for the team as it is now"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
      "goals": 10,
-     "reached": 10,
-     "presses": 0.6,
-     "wrongTurns": 0,
-     "firstPressRight": 10,
-     "ease": 5.5,
+     "reached": 6,
+     "presses": 0.8,
+     "wrongTurns": 2,
+     "firstPressRight": 6,
+     "ease": 4.5,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 5,
-       "presses": 0.6,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 5.4
+       "reached": 3,
+       "presses": 0.8,
+       "wrongTurns": 1,
+       "firstPressRight": 3,
+       "ease": 4.4
       },
       "1280": {
        "goals": 5,
-       "reached": 5,
-       "presses": 0.6,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 5.6
+       "reached": 3,
+       "presses": 0.8,
+       "wrongTurns": 1,
+       "firstPressRight": 3,
+       "ease": 4.6
       }
      }
     }
    },
    "everything-compared": {
-    "feel": "Thorough and orderly. Good for checking one feature, slow for deciding.",
+    "feel": "Thorough and orderly. The place to check what is missing, slow for deciding.",
     "easy": [
-     "A feature has one place, and plan names with buttons stay on top",
-     "A line gives the price for this team, not only the list price"
+     "Everything the lowest plan lacks is one press away",
+     "Plan names and buttons stay on top"
     ],
     "hard": [
      "Long: a feature near the end needs a scroll",
@@ -1069,27 +1280,27 @@
     "openIssues": [],
     "tested": {
      "goals": 10,
-     "reached": 10,
-     "presses": 1.2,
+     "reached": 8,
+     "presses": 0.9,
      "wrongTurns": 0,
-     "firstPressRight": 10,
-     "ease": 5.2,
+     "firstPressRight": 8,
+     "ease": 4.2,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 5,
-       "presses": 1.6,
+       "reached": 4,
+       "presses": 1,
        "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 5
+       "firstPressRight": 4,
+       "ease": 4
       },
       "1280": {
        "goals": 5,
-       "reached": 5,
+       "reached": 4,
        "presses": 0.8,
        "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 5.4
+       "firstPressRight": 4,
+       "ease": 4.4
       }
      }
     }
@@ -1101,7 +1312,7 @@
      "It says at which size the next plan is cheaper"
     ],
     "hard": [
-     "A feature that is a must cannot be looked up"
+     "Features cannot be looked up"
     ],
     "verdict": "ship-with-caveats",
     "openIssues": [
@@ -1109,27 +1320,27 @@
     ],
     "tested": {
      "goals": 10,
-     "reached": 8,
-     "presses": 1,
+     "reached": 6,
+     "presses": 0.8,
      "wrongTurns": 0,
-     "firstPressRight": 8,
-     "ease": 5.4,
+     "firstPressRight": 6,
+     "ease": 4.4,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 4,
-       "presses": 1,
+       "reached": 3,
+       "presses": 0.8,
        "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 5.4
+       "firstPressRight": 3,
+       "ease": 4.4
       },
       "1280": {
        "goals": 5,
-       "reached": 4,
-       "presses": 1,
+       "reached": 3,
+       "presses": 0.8,
        "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 5.4
+       "firstPressRight": 3,
+       "ease": 4.4
       }
      }
     }
@@ -1150,27 +1361,27 @@
     ],
     "tested": {
      "goals": 10,
-     "reached": 10,
-     "presses": 1.6,
+     "reached": 8,
+     "presses": 1.2,
      "wrongTurns": 0,
-     "firstPressRight": 10,
-     "ease": 5.8,
+     "firstPressRight": 8,
+     "ease": 4.5,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 5,
-       "presses": 1.6,
+       "reached": 4,
+       "presses": 1.2,
        "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 5.8
+       "firstPressRight": 4,
+       "ease": 4.4
       },
       "1280": {
        "goals": 5,
-       "reached": 5,
-       "presses": 1.6,
+       "reached": 4,
+       "presses": 1.2,
        "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 5.8
+       "firstPressRight": 4,
+       "ease": 4.6
       }
      }
     }
@@ -1179,6 +1390,7 @@
     "feel": "Reassuring. The date of the first charge is plain before a card number is asked for.",
     "easy": [
      "Three dates tell the whole deal",
+     "The reminder email can be read before signing up",
      "Cancelling is one press and can be taken back"
     ],
     "hard": [
@@ -1190,27 +1402,71 @@
     ],
     "tested": {
      "goals": 10,
-     "reached": 4,
+     "reached": 2,
      "presses": 0,
      "wrongTurns": 0,
-     "firstPressRight": 4,
-     "ease": 3.6,
+     "firstPressRight": 2,
+     "ease": 2.4,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 2,
+       "reached": 1,
        "presses": 0,
        "wrongTurns": 0,
-       "firstPressRight": 2,
-       "ease": 3.6
+       "firstPressRight": 1,
+       "ease": 2.4
       },
       "1280": {
        "goals": 5,
-       "reached": 2,
+       "reached": 1,
        "presses": 0,
        "wrongTurns": 0,
-       "firstPressRight": 2,
-       "ease": 3.6
+       "firstPressRight": 1,
+       "ease": 2.4
+      }
+     }
+    }
+   },
+   "share-checkout-with-payer": {
+    "feel": "Considerate to both sides. Asking for money feels normal, and the wait has a status.",
+    "easy": [
+     "The email is there to read before it goes",
+     "The payer can pay, ask for an invoice or say no with a reason",
+     "Reminding, changing and withdrawing are one press each"
+    ],
+    "hard": [
+     "It does not help to choose",
+     "The payer form is long on a phone, about three screens",
+     "On a phone the email is folded below the button, so it is easy to send it unread"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "Holds up only as the last step behind another option, not as the page where people compare",
+     "The view for somebody without permission to change the plan is described, not built"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 6,
+     "presses": 1,
+     "wrongTurns": 0,
+     "firstPressRight": 6,
+     "ease": 4.3,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 4.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 4.4
       }
      }
     }
@@ -1225,27 +1481,32 @@
    {
     "for": "A paying customer who wants to move up, move down or leave",
     "option": "change-with-the-sum",
-    "why": "The only one that shows the amount today, the next payment and the way out together: 1 press, ease 7."
+    "why": "What would be lost was named in 1 press with the customer's own numbers, and leaving was a row in the same list. Ease 7 for both at 1280."
    },
    {
     "for": "A price that depends on how many people or how much they use",
     "option": "say-how-much-you-use",
-    "why": "The 40-people goal took 1 press at ease 7. On cards and in the table the sum was left to the reader, ease 2 to 3."
+    "why": "The bill for forty took 1 press at ease 7. On cards and in the table the sum was left to the reader, ease 2 to 3."
    },
    {
-    "for": "Buyers who must have one particular feature",
+    "for": "Buyers who must have particular features",
     "option": "everything-compared",
-    "why": "Every feature has a line, so the work login was found without a press at 1280. The calculator and the trial line could not answer it."
+    "why": "One switch left only what the lowest plan lacks, ease 7. The calculator, the trial line and the shared checkout could not answer it."
    },
    {
     "for": "Customers who need very different features",
     "option": "base-plus-add-ons",
-    "why": "The work login could be added alone, with its own price, in 1 press. On plans it means moving to the largest one."
+    "why": "Each feature has its own price and can be left out. It cost 4 presses where cards took 2, so use it only when needs really differ."
    },
    {
     "for": "Asking for a card before a free trial",
     "option": "trial-as-a-line",
-    "why": "When, how much and how to stop were readable with 0 presses, ease 7. Three other goals failed, so choose the plan first."
+    "why": "When, how much and how to stop were readable with 0 presses, ease 7. The other four goals failed, so choose the plan first."
+   },
+   {
+    "for": "The one who chooses the plan does not hold the company card",
+    "option": "share-checkout-with-payer",
+    "why": "The only one of seven where the card holder could pay without a login: 1 press when the address is known, 3 when it is typed, ease 7 and 6. The goals about a larger team and about what the lowest plan lacks failed here, so put it behind another option."
    }
   ],
   "fixed": [
@@ -1326,6 +1587,120 @@
     "severity": "minor",
     "what": "On a phone the limits broke between \"1\" and \"workspace\", and a frame appeared round the title after paying.",
     "fix": "The number stays with its word, and the frame is gone."
+   },
+   {
+    "option": "say-how-much-you-use",
+    "severity": "major",
+    "what": "On a phone, moving the slider while the number still had the focus left the old number standing: 40 on screen, the price for 5.",
+    "fix": "Only typing leaves the number alone. The slider and the band always write it."
+   },
+   {
+    "option": "change-with-the-sum",
+    "severity": "major",
+    "what": "After planning a downgrade, looking at another plan removed every sign of it, and the current plan said its next payment stands.",
+    "fix": "The planned row keeps its mark, other plans say what they replace, and the current plan offers to keep it."
+   },
+   {
+    "option": "three-cards",
+    "severity": "major",
+    "what": "A customer paying monthly who pressed yearly read \"Next payment $480.00 on 28 December 2027\" on the current plan, and an upgrade counted a paid year.",
+    "fix": "The period that is paid is remembered. The card says \"Current plan, paid monthly\" and offers \"Switch to yearly\"."
+   },
+   {
+    "option": "everything-compared",
+    "severity": "major",
+    "what": "After paying, the button of another plan sold a second one at full price.",
+    "fix": "It opens the change page with the sum. Same in the calculator, which also passes the team size on."
+   },
+   {
+    "option": "base-plus-add-ons",
+    "severity": "major",
+    "what": "After paying, any change offered to start and pay the whole amount again.",
+    "fix": "The page becomes the change page, with the date of the next payment and the price until then."
+   },
+   {
+    "option": "base-plus-add-ons",
+    "severity": "major",
+    "what": "Two paid add-ons were ticked with no reason given.",
+    "fix": "The first line says it is what the team used in the trial. With nothing used, nothing is ticked and the line says so."
+   },
+   {
+    "option": "change-with-the-sum",
+    "severity": "minor",
+    "what": "What a year costs was not said in the calculator, the table, the change page and the shared checkout, and an empty strip closed the sum on a phone.",
+    "fix": "The line \"A year costs ten months.\" is on each of them, and the strip is gone."
+   },
+   {
+    "option": "everything-compared",
+    "severity": "minor",
+    "what": "After paying, the focus stood on the button of another plan. In the calculator and with add-ons it was lost.",
+    "fix": "It goes to the page title."
+   },
+   {
+    "option": "say-how-much-you-use",
+    "severity": "minor",
+    "what": "On a phone the marked part of the band had no name for a small team, and six digits did not fit the field.",
+    "fix": "A narrow part keeps its name, and the field takes four digits."
+   },
+   {
+    "option": "three-cards",
+    "severity": "minor",
+    "what": "On a phone the folded lists were called \"Everything in Starter, and\".",
+    "fix": "They say \"Everything in Starter, and 4 more\"."
+   },
+   {
+    "option": "base-plus-add-ons",
+    "severity": "minor",
+    "what": "On a phone a row that got the focus could stop under the bar at the bottom.",
+    "fix": "Scrolling leaves room for the bar, also in the calculator and on the change page. The table leaves room for its head."
+   },
+   {
+    "option": "share-checkout-with-payer",
+    "severity": "major",
+    "what": "A request made with \"Copy a link\" could not be changed: the form asked for an address that was never needed.",
+    "fix": "It is saved without one, and the button says \"Save the change\"."
+   },
+   {
+    "option": "share-checkout-with-payer",
+    "severity": "major",
+    "what": "A plan too small for the team could be sent to the payer with no word about the projects that stop.",
+    "fix": "A warning under the plans, and a line on the payer page."
+   },
+   {
+    "option": "share-checkout-with-payer",
+    "severity": "major",
+    "what": "A link sent again after the old one ended had the same code, although it is said to work once.",
+    "fix": "It gets a new code."
+   },
+   {
+    "option": "share-checkout-with-payer",
+    "severity": "minor",
+    "what": "Nothing told the asker where to cancel, before or after paying.",
+    "fix": "\"Settings, Billing\" under the button and on the page after paying."
+   },
+   {
+    "option": "share-checkout-with-payer",
+    "severity": "minor",
+    "what": "The payer page said \"up to 24 members\", as if a 25th were not possible.",
+    "fix": "\"24 members included\"."
+   },
+   {
+    "option": "share-checkout-with-payer",
+    "severity": "minor",
+    "what": "Undo of a withdrawal stayed after asking again and could bring back the old request, and a change allowed a second reminder on the same day.",
+    "fix": "Asking again removes the Undo, and the reminder stays used."
+   },
+   {
+    "option": "share-checkout-with-payer",
+    "severity": "minor",
+    "what": "\"Order number\" was unclear for finance, a long word in the answer ran off the screen, and the page after paying was split in two half-empty columns.",
+    "fix": "\"PO number\", the word wraps, and the page is one column."
+   },
+   {
+    "option": "change-with-the-sum",
+    "severity": "major",
+    "what": "Coming from the calculator with a larger team, the unused days were counted for the new size and not for what was paid. The button said \"Pay −$34.00 and change\".",
+    "fix": "The size that was paid for comes along, and the credit is counted from the amount that was really paid."
    }
   ]
  }

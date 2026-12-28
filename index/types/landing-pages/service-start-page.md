@@ -4,12 +4,12 @@
 Plain text says what it does, time, cost and what you need, then one Start button.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Applications, registrations, set-ups, public services and claims that people do once
 - Avoid when: Visitors are not sure yet whether they want it, or do it every week and need no introduction
-- Gains: Fewer people give up half-way because a document is missing; Fewer calls about time, cost and who may do it; Fast, cheap, easy to translate and to read aloud; A good place to resume, and to say that it is closed
-- Costs: Persuades nobody; One more page before the first question; Goes unread if it is longer than a screen and a half
+- Gains: People learn what to have ready before the first question, not in the middle; Fewer calls about time, cost and who may do it; Fast, cheap, easy to translate and to read aloud; A good place to resume, and to say that it is closed
+- Costs: Persuades nobody, and does not say what the product is or who is happy with it; One more page before the first question; Goes unread if it is longer than a screen and a half
 - Seen in: GOV.UK (start pages of services), NHS services (start page pattern)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/service-start-page.html (add `?state=closed`, `?state=resume`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/service-start-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/service-start-page-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Heading: the task as a verb: "Set up your staff schedule"
 3. Two short paragraphs: what it is for and for whom; what you have at the end, and that nobody is told before you publish
 4. Facts, at the right on a computer: time, cost, who can do it, save and return
-5. "What you need": a list of up to five things, only what people do not know by heart
+5. "What you need": a list of up to five things, only what people do not know by heart, and only what the steps really ask for
 6. One line for those who do not have everything
 7. The button "Start now" with an arrow, and under it "Already started? Continue your set-up"
 8. "Other ways to set up": by email, by phone, with how long that takes
@@ -41,7 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Saved at the end of every step and kept for 14 days. The link by email opens the step where the person stopped
 - The browser’s Back goes one step back and keeps the answers
 - Give the time from real use, rounded up, and say the number of steps
-- Cost is said before the start, also when it is nothing
+- Cost is said before the start, for every size that may use the service, also when it is nothing
 - Closed: the date and hour it opens and why stand on top, the button is gone (not grey), and the person can leave an address for a reminder. The rest of the page stays, so people can prepare
 - Who may use it is one line. If it is complicated, ask it as the first question instead
 - A wrong or missing answer keeps you on the step, with one line under the field
@@ -54,7 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Each step: empty, wrong, filled in
 - Stopped: address asked, then "Link sent"
 - Finished
-- Kept time is over: "Your answers from 23 December were deleted on 6 January", and Start now
+- Kept time is over (not in the demo): "Your answers from 23 December were deleted on 6 January", and Start now
 
 ## Keyboard
 
@@ -79,7 +79,7 @@ One column. The four facts stand two by two above "What you need". The button ta
 
 - Heading: a verb and a thing. Not "Welcome to our portal"
 - "About 10 minutes, 5 steps"
-- "What you need", then things and not forms: "names and mobile numbers of your employees"
+- "What you need", then things and not forms: "the names of your employees, to type or paste"
 - Button: "Start now". When the action is something else, name it: "Sign in", "Renew"
 - Closed: "Closed until Monday 4 January, 7 am"
 
@@ -97,3 +97,11 @@ One column. The four facts stand two by two above "What you need". The button ta
 - [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
 - [Application with approval](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
 - [Maintenance page with return time](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
+
+## Tested by agents, not by people
+
+- Feel: Calm and complete: price, time and what to have ready are read before the first press.
+- Reached 6 of 10 goals, 1.6 presses on average, ease 4 of 7
+- Easy: Price for every size stands on the first screen, no press needed; Each step asks one thing and Back keeps the answers; Closed and half-finished are said at the top
+- Hard: It never says why anyone should want it, and names no customer; Most presses of all, because the set-up itself is part of it; An employee only learns that it is not for them
+- Verdict: ship
