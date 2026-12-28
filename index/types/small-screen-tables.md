@@ -307,7 +307,7 @@ This is the phone form, with 12 px at the edges and between cards. From about 56
 
 - Two-line mobile rows (`small-screen-tables/two-line-rows`): Each row becomes a two-line list item. Press it to see every field. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/two-line-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/two-line-rows.jpg)
 - Priority columns with expandable rows (`small-screen-tables/priority-columns`): The table keeps the columns that fit. Press a row to unfold the others. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/priority-columns.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/priority-columns.jpg)
-- description-lists (not in the index yet)
+- Details and inline editing (`description-lists`): Show the details of one record, and let people correct them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md)
 
 ### 4. Priority columns with expandable rows (`small-screen-tables/priority-columns`)
 

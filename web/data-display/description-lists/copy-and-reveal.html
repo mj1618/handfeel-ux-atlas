@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy and reveal fields</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The same card around every option */
+body { background: var(--surface); }
+  .frame { max-width: 880px; margin-inline: auto; width: 100%; padding-top: 32px; gap: 16px; }
+  .none { color: var(--text-muted); }
+  .frame > .ui-card > .ui-card__head h1, .title { margin: 0; flex: 1; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .frame > .ui-card > .ui-card__head { min-height: 56px; padding-inline: 20px 12px; }
+  @media (max-width: 640px) { .frame { padding: 16px; } .frame > .ui-card > .ui-card__head { padding-left: 16px; } }
+
+/* This option */
+  .secs { display: grid; gap: 16px; }
+  .rows { margin: 0; padding: 4px 16px; }
+  .row { display: grid; grid-template-columns: 168px minmax(0, 1fr) auto; align-items: start; gap: 0 20px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .row dt { padding: 6px 0; line-height: 20px; color: var(--text-muted); } .row dd { margin: 0; } .row dd.v { padding: 6px 0; min-width: 0; line-height: 20px; }
+  /* One press on a value selects all of it, for people who copy by hand */
+  .val { user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; } .val.is-code { font-family: var(--font-mono); font-size: 15px; letter-spacing: .06em; }
+  .row:last-child { border-bottom: 0; }
+  .dots { font-size: 20px; line-height: 16px; letter-spacing: .08em; color: var(--text-muted); }
+  .note { display: block; margin-top: 2px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .note.is-bad { color: var(--bad); } .note .ui-num { display: inline-block; min-width: 2ch; text-align: right; }
+  .acts { display: flex; justify-content: flex-end; gap: 6px; min-height: 32px; align-items: center; } .acts .ui-btn { min-width: 68px; } .acts .copy { min-width: 88px; } .copyall { min-width: 132px; }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 0; align-items: center; } .row dt { padding: 0; font-size: var(--fs-13); } .row dd.v { padding: 2px 0 0; grid-row: 2; font-size: var(--fs-16); line-height: 22px; }
+    .acts { grid-column: 2; grid-row: 1 / 3; } .acts .ui-btn { --_h: 44px; } .acts .copy { min-width: 44px; width: 44px; padding: 0; } .acts .copy > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page frame">
+  <div class="secs" id="secs"></div>
+</main>
+<script>
+/* ---- One customer. The same details in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, date: D } = ui;
+const PEOPLE = [['Maya Chen', 'Sales, 24 customers'], ['Daniel Ortiz', 'Sales, 31 customers'], ['Sam Whitfield', 'On leave until 11 January'], ['Alexandra Papadopoulos-Winterbourne', 'Key accounts, 8 customers']];
+const PLANS = [['Starter', '$4.00 a seat each month, up to 10 seats'], ['Team', '$7.20 a seat each month, up to 50 seats'], ['Business', '$12.80 a seat each month, no seat limit']];
+const STATES = [['New South Wales', 'Postcodes start with 2'], ['Victoria', 'Postcodes start with 3'], ['Queensland', 'Postcodes start with 4'], ['South Australia', 'Postcodes start with 5'], ['Western Australia', 'Postcodes start with 6'], ['Tasmania', 'Postcodes start with 7']];
+const TERMS = [['On receipt', ''], ['14 days', ''], ['30 days', ''], ['60 days', '']], USED = 22; // people with a login
+const FACTS = [
+  ['contact', 'Contact', 'Contact name', 'Hannah Brooks', 'text', { must: 'Write a name.' }], ['email', 'Contact', 'Email', 'hannah@northgatedental.example', 'email'], ['phone', 'Contact', 'Phone', '(02) 5550 0142'], ['mobile', 'Contact', 'Mobile', ''],
+  ['owner', 'Contact', 'Account owner', 'Maya Chen', 'pick', { opts: PEOPLE, must: 'Choose who looks after this customer.' }], ['website', 'Contact', 'Website', 'northgatedental.example'], ['industry', 'Contact', 'Industry', 'Health care'], ['staff', 'Contact', 'Employees', '48', 'num', { unit: 'people' }], ['language', 'Contact', 'Language', 'English'],
+  ['zone', 'Contact', 'Time zone', 'Sydney, UTC+11'], ['source', 'Contact', 'Lead source', 'Referral'], ['since', 'Contact', 'Customer since', '2021-03-08', 'date'],
+  ['notes', 'Contact', 'Notes', 'Prefers email. Hannah is away on Fridays, so call reception and ask for Ravi. Deliveries go to the back entrance before 11 am, and somebody has to sign for them.', 'long'],
+  ['plan', 'Billing', 'Plan', 'Team', 'pick', { opts: PLANS, must: 'Choose a plan.' }], ['seats', 'Billing', 'Seats', '25', 'num', { unit: 'seats' }], ['renews', 'Billing', 'Renews', '2027-01-17', 'date'], ['terms', 'Billing', 'Payment terms', '30 days', 'pick', { opts: TERMS }],
+  ['pays', 'Billing', 'Payment method', 'Bank transfer'], ['billto', 'Billing', 'Invoice email', 'accounts@northgatedental.example', 'email'], ['last', 'Billing', 'Last invoice', 'INV-2046, $180.00'], ['owes', 'Billing', 'Balance', '$180.00'], ['tax', 'Billing', 'Tax number', '51 000 417 829'],
+  ['currency', 'Billing', 'Currency', 'Australian dollar'], ['credit', 'Billing', 'Credit limit', '$5,000.00'], ['discount', 'Billing', 'Discount', '10%'], ['po', 'Billing', 'Purchase order', ''],
+  ['street', 'Address', 'Street', '18 Market Street, level 2'], ['suburb', 'Address', 'Suburb', 'Newcastle'], ['state', 'Address', 'State', 'New South Wales', 'pick', { opts: STATES, must: 'Choose a state.' }], ['postcode', 'Address', 'Postcode', '2300'], ['country', 'Address', 'Country', 'Australia'], ['shipto', 'Address', 'Deliver to', 'Back entrance, Dock Lane'], ['shipby', 'Address', 'Delivery method', 'Standard, 3 to 5 days'],
+  ['number', 'Account', 'Customer number', 'C-10482'], ['status', 'Account', 'Status', 'Active'], ['signed', 'Account', 'Contract signed', '2024-01-17', 'date'], ['ends', 'Account', 'Contract ends', '2028-01-17', 'date'], ['support', 'Account', 'Support level', 'Priority, reply in 4 hours'], ['seen', 'Account', 'Last login', '2026-12-28', 'date'], ['made', 'Account', 'Created by', 'Maya Chen'], ['parent', 'Account', 'Parent company', ''],
+].map(([id, group, label, value, type = 'text', more]) => ({ id, group, label, value, type, ...more }));
+const fact = (id) => FACTS.find((f) => f.id === id), GROUPS = ['Contact', 'Billing', 'Address', 'Account'];
+/** The value as people read it: dates in words, numbers with their unit */
+const read = (f, v = f.value) => (!v ? '' : f.type === 'date' ? D.text(D.fromIso(v)) : f.type === 'num' ? `${Number(v).toLocaleString('en-AU')} ${f.unit}` : v);
+/** An email address may break after the @, not in the middle of a word */
+const soft = (html) => html.replace('@', '@<wbr>');
+const daysTo = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5);
+/** A date that comes up within 30 days says so */
+const soon = (f) => { if (!f.value || !['renews', 'ends'].includes(f.id)) return ''; const n = daysTo(f.value); return n > 30 ? '' : ` <span class="ui-badge ui-badge--${n < 0 ? 'bad' : 'warn'}">${n < 0 ? 'Ended' : `In ${n} days`}</span>`; };
+
+/* ---- This option ---- */
+/* Values people paste somewhere else: a bank, an invoice, a settings file */
+const SECS = [
+  { id: 'bank', name: 'Bank details', all: 'Copy all 4', rows: [['Account name', 'Northgate Dental Pty Ltd'], ['BSB', '000-417', { plain: '000417', said: 'without the dash' }], ['Account number', '0041 7700 22', { plain: '0041770022', said: 'without spaces' }], ['Reference', 'INV-2046']] },
+  { id: 'keys', name: 'API keys', rows: [['Public key', 'demo_public_7f3kq0c2m9'], ['Secret key', 'demo_secret_x81vp4tz6w5n', { secret: true, last: 'Last viewed by Daniel Ortiz, 2 December' }], ['Webhook secret', '', { secret: true, locked: true }]] },
+].map((s) => ({ ...s, rows: s.rows.map(([label, value, o], i) => ({ key: `${s.id}${i}`, label, value, plain: o?.plain ?? value, ...o })) }));
+const ROWS = SECS.flatMap((s) => s.rows), HOLD = 30; let blocked = ui.state === 'blocked', reach = ui.state !== 'not-shown';
+const DOTS = '••••••••••••'; // always twelve, whatever the length, so the dots give nothing away
+
+$('#secs').innerHTML = SECS.map((s) => `<section class="ui-card" aria-labelledby="h-${s.id}"><div class="ui-card__head"><h2 class="title" id="h-${s.id}">${s.name}</h2>${s.all ? `<button type="button" class="ui-btn ui-btn--sm copyall" data-all="${s.id}">${icon('copy', 'sm')}<span>${s.all}</span></button>` : ''}</div>
+  <dl class="rows">${s.rows.map((r) => `<div class="row" data-row="${r.key}"><dt>${r.label}</dt><dd class="v"></dd><dd class="acts"></dd></div>`).join('')}</dl></section>`).join('');
+const at = (r) => $(`[data-row="${r.key}"]`);
+function draw(r, note = '', bad) {
+  const hidden = r.secret && !r.left, said = note || (r.locked ? (r.asked ? 'Request sent to the admins.' : 'Only admins can view this.') : r.secret ? (r.left ? `Hides in <span class="ui-num">${r.left}</span> seconds` : r.last) : '');
+  $('.v', at(r)).innerHTML = `${hidden ? `<span class="dots" aria-hidden="true">${DOTS}</span><span class="ui-sr">Hidden</span>` : `<span class="val${r.secret ? ' is-code' : ''}">${esc(r.value)}</span>`}${said ? `<span class="note${bad ? ' is-bad' : ''}">${said}</span>` : ''}`;
+}
+function buttons(r) {
+  $('.acts', at(r)).innerHTML = r.locked ? (r.asked ? '' : `<button type="button" class="ui-btn ui-btn--sm" data-act="ask" aria-label="Request access to the ${r.label.toLowerCase()}">Request access</button>`)
+    : `${r.secret ? `<button type="button" class="ui-btn ui-btn--sm" data-act="show" aria-label="Show ${r.label.toLowerCase()}"><span>Show</span></button>` : ''}<button type="button" class="ui-btn ui-btn--sm copy" data-act="copy" aria-label="Copy ${r.label.toLowerCase()}">${icon('copy', 'sm')}<span>Copy</span></button>`;
+}
+ROWS.forEach((r) => { draw(r); buttons(r); });
+
+async function toClipboard(text) {
+  if (blocked) return false;
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* older browsers and pages opened from disk */ }
+  const back = document.activeElement, t = Object.assign(document.createElement('textarea'), { value: text }); t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(t); t.select(); const ok = document.execCommand('copy'); t.remove(); back?.focus(); return ok;
+}
+/* "Copied" stands in the button that was pressed, for two seconds, at the same width */
+function copied(b, words) { clearTimeout(b.timer); b.usual ??= b.innerHTML; b.innerHTML = `${icon('check', 'sm')}<span>Copied</span>`; ui.say(words); b.timer = setTimeout(() => { b.innerHTML = b.usual; }, 2000); }
+async function copy(r, b) {
+  if (await toClipboard(r.plain)) { if (r.said) draw(r, `Copied ${r.said}`); copied(b, `${r.label} copied${r.said ? ` ${r.said}` : r.secret && !r.left ? ', still hidden' : ''}`); return; }
+  if (r.secret && !r.left) { draw(r, 'Your browser blocked copying. Press Show, then select it.', true); }
+  else { draw(r, `Your browser blocked copying. The value is selected, press ${ui.keyText('mod+c')}.`, true); getSelection().selectAllChildren($('.val', at(r))); }
+  ui.say($('.note', at(r)).textContent);
+}
+async function show(r, b) {
+  if (r.left) { hide(r); return; } b.setAttribute('aria-busy', true); await new Promise((yes) => setTimeout(yes, 350)); b.removeAttribute('aria-busy');
+  if (!reach) { reach = true; draw(r, 'Could not load the key. Press Show to try again.', true); ui.say('Could not load the key'); return; }
+  r.left = HOLD; draw(r); $('span', b).textContent = 'Hide'; b.setAttribute('aria-label', `Hide ${r.label.toLowerCase()}`); ui.say(`${r.label}: ${r.value}. Hides in ${HOLD} seconds.`);
+  r.clock = setInterval(() => { r.left -= 1; if (r.left <= 0) hide(r); else { const n = $('.note .ui-num', at(r)); if (n) n.textContent = r.left; } }, 1000);
+}
+function hide(r) { clearInterval(r.clock); r.left = 0; r.last = 'Last viewed by you, just now'; draw(r); const b = $('[data-act=show]', at(r)); $('span', b).textContent = 'Show'; b.setAttribute('aria-label', `Show ${r.label.toLowerCase()}`); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) ROWS.filter((r) => r.left).forEach(hide); }); // a key does not stay open in a tab people left
+
+$('#secs').addEventListener('click', async (e) => {
+  const all = e.target.closest('[data-all]'), b = e.target.closest('[data-act]');
+  if (all) { const s = SECS.find((x) => x.id === all.dataset.all); if (await toClipboard(s.rows.map((r) => `${r.label}: ${r.plain}`).join('\n'))) copied(all, `${s.rows.length} lines copied, each with its name`); else { ui.toast('Your browser blocked copying. Copy the values one by one.', { kind: 'bad' }); } return; }
+  if (!b) return; const r = ROWS.find((x) => x.key === b.closest('.row').dataset.row);
+  if (b.dataset.act === 'copy') copy(r, b); if (b.dataset.act === 'show') show(r, b); if (b.dataset.act === 'ask') { r.asked = true; draw(r); buttons(r); const v = $('.v', at(r)); v.tabIndex = -1; v.focus({ focusVisible: false }); ui.say('Request sent to the admins'); }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') ROWS.filter((r) => r.left).forEach(hide); });
+
+/* Demo states */
+addEventListener('load', () => {
+  const press = (key, act) => $(`[data-row="${key}"] [data-act="${act}"]`).click();
+  if (ui.state === 'shown' || ui.state === 'not-shown') press('keys1', 'show'); if (ui.state === 'copied' || ui.state === 'blocked') press('bank2', 'copy');
+});
+</script>
+</body>
+</html>

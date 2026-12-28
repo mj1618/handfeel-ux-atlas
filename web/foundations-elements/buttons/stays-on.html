@@ -3,68 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stays on until you press again, Fernlight Ceramics</title>
+<title>Toggle button (Follow, Following)</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .wrap { max-width: 600px; margin: 0 auto; padding: var(--sp-8) var(--sp-4) var(--sp-10); }
-  .ui-list__row { min-height: 72px; } .ui-list__row .ui-two > span { text-wrap: balance; } .ui-list__row small { text-wrap: pretty; } .ui-list__row small { white-space: normal !important; }
-  .top p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); } .top { padding: var(--sp-3) var(--sp-4); }
-  /* The three labels share one cell, so nothing moves when the word changes */
-  .watch > span { display: grid; justify-items: center; align-items: center; } .watch > span > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 6px; visibility: hidden; }
-  .watch .ui-icon { width: 16px; height: 16px; stroke-width: 1.8; margin-left: -2px; }
-  .watch:not([data-on]) .is-off, .watch[data-on]:not([data-back]) .is-on { visibility: visible; }
-  .watch[data-on] { --_bg: color-mix(in oklab, var(--accent) 10%, var(--surface)); --_line: color-mix(in oklab, var(--accent) 30%, var(--surface)); --_fg: var(--accent); }
-  .watch[data-back] .is-stop { visibility: visible; } .watch[data-back] { --_bg: var(--surface); --_fg: var(--text); --_line: var(--line-press); }
-  .is-bad { color: var(--bad) !important; }
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cell > h2 { margin: 0 0 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .tell { margin: 0; min-width: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; } .tell.is-bad { color: var(--bad); }
+  main { max-width: 928px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 28px; }
+  .cell .tell { margin-top: 10px; min-height: 36px; }
+  /* The labels share one cell, so nothing moves when the word changes */
+  .says { display: grid; justify-items: center; align-items: center; } .says > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 7px; visibility: hidden; }
+  .says .ui-icon { width: 18px; height: 18px; stroke-width: 1.7; margin-left: -3px; }
+  .flip:not([data-on]) .is-off, .flip[data-on]:not([data-back]) .is-on, .flip[data-back] .is-stop { visibility: visible; }
+  .flip[data-on] { --_bg: color-mix(in oklab, var(--accent) 11%, var(--surface)); --_line: color-mix(in oklab, var(--accent) 35%, var(--surface)); --_fg: var(--accent); }
+  .flip[data-back] { --_bg: var(--surface); --_fg: var(--text); --_line: var(--line-press); }
+  .flip[data-on] .fills { fill: currentColor; }
+  .n { font-variant-numeric: tabular-nums; margin-left: 4px; padding-left: 10px; border-left: 1px solid color-mix(in oklab, currentColor 30%, transparent); }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 32px; gap: 20px; } .cell > h2 { margin-bottom: 10px; } }
 </style>
 </head>
 <body>
-<main class="wrap">
 <!-- handfeel:component:start -->
-<section class="ui-card" aria-labelledby="t">
-  <div class="top" style="border-bottom:1px solid var(--line)"><h1 class="ui-card__title" id="t">Firings this week</h1><p>Watch one to get a text when the kiln is cool enough to open.</p></div>
-  <ul class="ui-list" id="list"></ul>
-</section>
-<!-- handfeel:component:end -->
+<main>
+<section class="cell"><h2>Off</h2><div data-flip="follow"></div></section>
+<section class="cell"><h2>On</h2><div data-flip="follow" data-start></div></section>
+<section class="cell"><h2>On, with the pointer over it</h2><div data-flip="follow" data-start data-hold></div></section>
+<section class="cell"><h2>Could not save</h2><div data-flip="follow" data-fails></div></section>
+<section class="cell"><h2>With a count</h2><div data-flip="star"></div></section>
+<section class="cell"><h2>Save for later</h2><div data-flip="save" data-start></div></section>
+<section class="cell"><h2>Icon only</h2><div data-flip="bell"></div></section>
+<section class="cell"><h2>Small, in a row</h2><div data-flip="fav" data-start></div></section>
 </main>
+<!-- handfeel:component:end -->
 <script>
 (() => {
-  const $ = (s, r = document) => r.querySelector(s);
-  const F = [
-    { name: 'Bisque firing, Tuesday 29\u00a0December', opens: 'Opens Wednesday about 9:00 am', n: 2 },
-    { name: 'Glaze firing, Thursday 31\u00a0December', opens: 'Opens Friday about 11:00 am', n: 5 },
-    { name: 'Raku firing, Friday 1\u00a0January', opens: 'Opens the same day', n: 0 },
-    { name: 'Lustre firing, Saturday 2\u00a0January', opens: 'Opens Sunday about 8:00 am', n: 1, fails: true }];
-  $('#list').innerHTML = F.map((f, i) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${f.name}</span><small id="s${i}"></small></span><button class="ui-btn ui-btn--sm watch" data-i="${i}" aria-describedby="s${i}"><span><span class="is-off">${ui.icon('bell')}Watch</span><span class="is-on">${ui.icon('check')}Watching</span><span class="is-stop">Stop</span></span></button></li>`).join('');
-  const people = (n) => (n === 1 ? '1\u00a0other is watching' : `${n}\u00a0others are watching`);
-  function draw(i, bad) {
-    const f = F[i], b = $(`[data-i="${i}"]`), s = $(`#s${i}`);
-    b.toggleAttribute('data-on', !!f.on); b.setAttribute('aria-label', f.on ? `Watching ${f.name}. Press to stop` : `Watch ${f.name}`);
-    s.classList.toggle('is-bad', !!bad);
-    s.textContent = bad || (f.on ? `${f.opens}. We will text you${f.n ? ` and ${f.n}\u00a0other${f.n > 1 ? 's' : ''}` : ''}` : `${f.opens}${f.n ? `. ${people(f.n)}` : ''}`);
-  }
-  /* It answers at once and saves once the presses stop, so on-off-on sends one message, or none. */
-  function save(i) {
-    const f = F[i]; clearTimeout(f.t);
-    f.t = setTimeout(() => { if (f.on === f.saved) return; setTimeout(() => { if (f.fails && f.on) { f.fails = false; f.on = false; draw(i, 'Could not save that, so you are not watching it. Try once more.'); ui.say(`Could not save. You are not watching ${f.name}`); } else f.saved = f.on; }, 900); }, 600);
-  }
-  $('#list').addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); }); // a held key counts once
-  $('#list').addEventListener('click', (e) => {
-    const b = e.target.closest('.watch'); if (!b) return; const i = +b.dataset.i;
-    if (performance.now() - (F[i].at ?? -1e3) < 400) return; F[i].at = performance.now(); // a double-click is one press, not on and off
-    F[i].on = !F[i].on; delete b.dataset.back; draw(i); save(i); ui.say(F[i].on ? 'Watching. We will text you' : 'Stopped watching');
-  });
-  /* "Stop" shows when the pointer comes back, not straight after the press that turned it on. */
-  $('#list').addEventListener('pointerover', (e) => { const b = e.target.closest('.watch'); if (b && e.pointerType === 'mouse' && b.hasAttribute('data-on') && !b.contains(e.relatedTarget)) b.dataset.back = ''; });
-  $('#list').addEventListener('pointerout', (e) => { const b = e.target.closest('.watch'); if (b && !b.contains(e.relatedTarget)) delete b.dataset.back; });
-  document.addEventListener('ui:state', ({ detail: { state } }) => {
-    F.forEach((f, i) => { f.saved = f.on = state === 'on' ? i < 2 : false; draw(i); });
-    if (state === 'default') { F[1].on = F[1].saved = true; draw(1); }
-    if (state === 'failed') draw(3, 'Could not save that, so you are not watching it. Try once more.');
+  const KINDS = {
+    follow: { icon: ['plus', 'check'], words: ['Follow', 'Following', 'Unfollow'], size: 'ui-btn--xl', on: 'You get an email when this project changes.', off: 'No emails about this project.' },
+    star: { icon: ['star', 'star'], words: ['Star', 'Starred'], size: 'ui-btn--lg', n: 128, fill: true, off: '', on: '' },
+    save: { icon: ['bookmark', 'bookmark'], words: ['Save', 'Saved', 'Remove'], size: 'ui-btn--lg', fill: true, off: 'Not in your saved items.', on: 'In your saved items.' },
+    bell: { icon: ['bell', 'bell'], name: 'Notify me about INV-2046', size: 'ui-btn--lg ui-btn--icon', fill: true, off: 'Notifications are off.', on: 'We tell you when it is paid.' },
+    fav: { icon: ['heart', 'heart'], words: ['Add', 'Added', 'Remove'], size: 'ui-btn--sm', fill: true, off: 'Not in your favourites.', on: 'In your favourites.' } };
+  document.querySelectorAll('[data-flip]').forEach((box) => {
+    const k = KINDS[box.dataset.flip], pic = (i) => `<svg class="ui-icon${k.fill ? ' fills' : ''}" aria-hidden="true"><use href="#i-${k.icon[i]}"/></svg>`;
+    let on = 'start' in box.dataset, saved = on, at = -1e3, timer, fails = 'fails' in box.dataset, hold = 'hold' in box.dataset;
+    box.innerHTML = `<button class="ui-btn ${k.size} flip"${k.name ? ` data-ui-tip="${k.name}"` : ''}>${k.words ? `<span class="says"><span class="is-off">${pic(0)}${k.words[0]}</span><span class="is-on">${pic(1)}${k.words[1]}</span>${k.words[2] ? `<span class="is-stop">${k.words[2]}</span>` : ''}</span>` : pic(0)}${k.n ? '<span class="n"></span>' : ''}</button><p class="tell"></p>`;
+    const b = box.firstChild, t = box.lastChild;
+    const draw = (bad) => {
+      b.toggleAttribute('data-on', on); if (hold) b.dataset.back = ''; else delete b.dataset.back;
+      if (k.name) { b.setAttribute('aria-label', k.name); b.setAttribute('aria-pressed', on); } // the name stays, so the state is separate
+      if (k.n) b.querySelector('.n').textContent = k.n + (on ? 1 : 0);
+      t.textContent = bad || (on ? k.on : k.off); t.classList.toggle('is-bad', !!bad);
+    };
+    const BAD = 'Not saved, so you are not following. Try again.';
+    draw(fails ? BAD : ''); if (fails) fails = 1;
+    b.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); }); // a held key counts once
+    b.onclick = () => {
+      if (performance.now() - at < 400) return; at = performance.now(); // a double-click is one press, not on and off
+      on = !on; hold = false; draw(); ui.say(on ? (k.words?.[1] ?? 'On') : (k.words ? 'Not ' + k.words[1].toLowerCase() : 'Off'));
+      /* It answers at once and saves when the presses stop, so on and off again sends nothing. */
+      clearTimeout(timer); timer = setTimeout(() => { if (on === saved) return; setTimeout(() => { if (fails && on) { fails = false; on = false; draw(BAD); ui.say(BAD); } else saved = on; }, 700); }, 600);
+    };
+    /* The word for taking it back shows when the pointer returns, not straight after the press. */
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && on && k.words?.[2]) b.dataset.back = ''; });
+    b.addEventListener('pointerleave', () => { hold = false; delete b.dataset.back; });
+    document.addEventListener('ui:state', ({ detail: { state } }) => { if (state === 'default') return; hold = false; if (state === 'all-on') { on = saved = true; draw(); } if (state === 'all-off') { on = saved = false; draw(); } });
   });
 })();
 </script>

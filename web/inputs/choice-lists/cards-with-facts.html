@@ -91,12 +91,13 @@
   const line = (o) => `${o.querySelector('.name').textContent}, ${o.querySelector('.price').textContent}`;
   const sync = () => { const o = chosen(); $('#picked').textContent = o ? line(o) : ''; };
 
-  $('.grid').addEventListener('change', () => { $('#error').hidden = true; sync(); });
+  /* An error that is solved keeps its room, or the list would jump under a second press */
+  $('.grid').addEventListener('change', () => { $('#error').style.visibility = 'hidden'; sync(); });
   $('#form').addEventListener('submit', (e) => {
     e.preventDefault();
     const o = chosen();
     if (o) { $('#picked').textContent = `Saved: ${line(o)}`; return; }
-    $('#error').hidden = false; hf.announce('Select a delivery method');
+    $('#error').hidden = false; $('#error').style.visibility = ''; hf.announce('Select a delivery method');
     $('[name="how"]').focus({ preventScroll: true }); $('legend').scrollIntoView({ block: 'nearest' });
   });
 

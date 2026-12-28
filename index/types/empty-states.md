@@ -507,7 +507,7 @@ One column, with the times on the right of each step.
 
 **Also consider**
 
-- Slow, and honest about it (`loading/slow-and-honest`): After a few seconds words replace the bare spinner: what it is doing, how long that usually takes, and a way out. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/slow-and-honest.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/slow-and-honest.jpg)
+- Long-wait loading message (`loading/slow-and-honest`): After 5 seconds it says how long it usually takes, with Cancel and Notify me. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/slow-and-honest.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/slow-and-honest.jpg)
 - integrations/health-of-connections (not in the index yet)
 - Sample data state (`empty-states/example-filled-in`): Fills the page with marked sample data until the first real data arrives. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/example-filled-in.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/example-filled-in.jpg)
 
@@ -547,7 +547,7 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
+- Loading states (`loading`): Show that content is on its way, and what to do when it is slow or fails. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
 - Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md)
 - table-filters (not in the index yet)
 - Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)

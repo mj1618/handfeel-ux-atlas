@@ -3,94 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Usual action with an arrow for others, Fernlight Ceramics</title>
+<title>Split button</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .wrap { max-width: 520px; margin: 0 auto; padding: var(--sp-8) var(--sp-4) var(--sp-10); }
-  @media (min-width: 641px) { [data-preview] .wrap { padding-bottom: 260px; } } /* room for the open list in the picture */
-  .count { white-space: nowrap; }
-  .who { padding: var(--sp-5) var(--sp-4); display: grid; gap: var(--sp-5); }
-  .who h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .who p { margin: 0; color: var(--text-muted); }
-  .who .ui-dl { gap: 8px var(--sp-6); }
-  .foot, #ways { user-select: none; }
-  .foot { min-height: 64px; justify-content: space-between; gap: var(--sp-3) var(--sp-4); }
-  .tell { margin: 0; flex: 1 1 0; min-width: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; }
-  .tell b { display: flex; align-items: center; gap: 6px; color: var(--text); font-weight: var(--fw-medium); } .tell b .ui-icon { color: var(--good); }
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cell > h2 { margin: 0 0 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .tell { margin: 0; min-width: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; } .tell.is-bad { color: var(--bad); }
+  main { max-width: 928px; min-height: 380px; display: grid; grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: auto 1fr; gap: 32px 28px; }
+  .cell.is-main { grid-row: span 2; }
+  .cell .tell { margin-top: 12px; }
+  .tell b { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-weight: var(--fw-medium); vertical-align: top; } .tell b .ui-icon { color: var(--good); }
   .tell button { border: 0; background: none; padding: 3px 0; margin: -3px 0; cursor: pointer; font-size: inherit; text-align: left; }
-  .split { flex: none; } .split .ui-btn--icon { width: 36px; }
-  .split[hidden] { display: none; }
-  #ways { width: 340px; max-width: calc(100vw - 16px); } #ways .ui-menu__item { align-items: flex-start; padding-block: 7px; } #ways .ui-menu__item > .ui-icon { margin-top: 2px; } #ways small { white-space: normal; }
+  .split > .ui-btn--icon { width: 36px; } .split > .ui-btn--xl.ui-btn--icon { width: 44px; } .split > .ui-btn--sm.ui-btn--icon { width: 28px; }
+  .ways { width: 300px; max-width: calc(100vw - 16px); } .ways .ui-menu__item { align-items: flex-start; padding-block: 7px; } .ways .ui-menu__item > .ui-icon { margin-top: 1px; } .ways small { white-space: normal; }
+  .split, .ways { user-select: none; } [data-preview] .ways { box-shadow: none; border: 1px solid var(--line-press); }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr 1fr; grid-template-rows: none; min-height: 0; align-content: start; } .cell.is-main { grid-column: 1 / -1; grid-row: auto; } }
   @media (max-width: 640px) {
-    .foot { flex-direction: column; align-items: stretch; } .tell { flex: none; } .tell:empty { display: none; }
-    .split { display: flex; } .split > :first-child { flex: 1; } .split .ui-btn--icon { width: 48px; }
-    #ways { width: 100vw; max-width: none; }
+    main { padding: 16px 16px 32px; gap: 24px 16px; grid-template-columns: minmax(0, 1fr); } .cell > h2 { margin-bottom: 10px; }
+    .is-main .split { display: flex; } .is-main .split > :first-child { flex: 1; } .is-main .split > .ui-btn--icon { width: 56px; }
+    .ways { width: 100vw; max-width: none; }
   }
 </style>
 </head>
 <body>
-<main class="wrap">
 <!-- handfeel:component:start -->
-<section class="ui-card" aria-labelledby="t">
-  <div class="ui-card__head"><h1 class="ui-card__title" id="t">Slots to confirm</h1>
-    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Previous slot"><i data-ui-icon="chevron-left"></i></button><span class="ui-small ui-num count" id="count"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next slot"><i data-ui-icon="chevron-right"></i></button></div>
-  <div class="who">
-    <div class="ui-person"><span class="ui-avatar ui-avatar--lg" id="mark" aria-hidden="true"></span><div><h2 id="name"></h2><p id="what"></p></div></div>
-    <dl class="ui-dl ui-dl--start"><dt>Firing</dt><dd>Glaze, Thursday 31 December</dd><dt>Where</dt><dd id="where"></dd><dt>Email</dt><dd id="mail" class="ui-truncate"></dd></dl>
-  </div>
-  <div class="ui-card__foot foot"><p class="tell" id="tell" role="status"></p>
-    <span class="ui-btn-group split" id="split"><button class="ui-btn ui-btn--primary ui-btn--lg" id="face"></button><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--icon" data-ui-menu="ways" data-ui-align="end" aria-label="Other ways to confirm" id="arrow"><i data-ui-icon="chevron-down sm"></i></button></span></div>
-</section>
-<div class="ui-menu ui-menu--sheet" id="ways" popover aria-label="Ways to confirm"></div>
-<!-- handfeel:component:end -->
+<main>
+<section class="cell is-main" id="send" data-kind="ui-btn--xl ui-btn--primary"><h2>Primary</h2></section>
+<section class="cell" id="get" data-kind="ui-btn--lg"><h2>Secondary</h2></section>
+<section class="cell" id="ok" data-kind="ui-btn--sm"><h2>Small</h2></section>
+<section class="cell" id="last" data-kind="ui-btn--lg ui-btn--primary"><h2>Last choice kept on the button</h2></section>
+<section class="cell" id="off" data-kind="ui-btn--lg"><h2>Disabled</h2></section>
 </main>
+<!-- handfeel:component:end -->
 <script>
 (() => {
-  const $ = (s) => document.querySelector(s);
-  const WAYS = [
-    { id: 'email', label: 'Confirm and email', info: (p) => `${p} gets the day and what to bring`, said: (p) => `${p} gets the email at 5:00 pm.` },
-    { id: 'quiet', label: 'Confirm quietly', info: (p) => `No email. You tell ${p} yourself`, said: () => 'Nobody was emailed.' },
-    { id: 'print', label: 'Confirm and print card', info: () => 'Emails, and prints the card for the shelf', said: (p) => `${p} gets the email at 5:00 pm. The card is printing.` }];
-  const SLOTS = [['Odalys Fenwick', '6 mugs, 2 bowls', 'Kiln 2, half a shelf', 1], ['Tobias Marchetti-Okonkwo', '14 dinner plates', 'Kiln 2, 2 shelves', 4], ['Priya Lindqvist', '3 tall vases', 'Kiln 2, 1 shelf', 5], ['Bartholomew Achterberg-Delacroix', '1 large platter', 'Kiln 2, 1 shelf', 3], ['Wren Castellanos', '22 glaze tests', 'Kiln 2, half a shelf', 2], ['Juniper Row School', '28 pinch pots', 'Kiln 2, 2 shelves', 6]];
-  let ran = -1e3; // when the last confirm ran: a double Enter must not skip past the result
-  let at = 0, usual = 'email', keep = true, changed = false; const done = {};
-  const way = (id) => WAYS.find((w) => w.id === id), first = () => SLOTS[at][0] === 'Juniper Row School' ? 'The school' : SLOTS[at][0].split(' ')[0];
-
-  function draw() {
-    const [name, what, where, n] = SLOTS[at], d = done[at];
-    $('#count').textContent = `${at + 1} of ${SLOTS.length}`; $('#prev').disabled = !at; $('#next').disabled = at === SLOTS.length - 1;
-    $('#mark').className = `ui-avatar ui-avatar--lg ui-avatar--${n}`; $('#mark').textContent = name.split(' ').map((w) => w[0]).join('').slice(0, 2);
-    $('#name').textContent = name; $('#what').textContent = what; $('#where').textContent = where; $('#mail').textContent = `${name.split(' ')[0].toLowerCase()}@post.example`;
-    $('#face').textContent = way(usual).label; $('#split').hidden = !!d;
-    $('#tell').innerHTML = d ? `<b>${ui.icon('check-circle', 'sm')}Confirmed</b>${way(d).said(first())} <button class="ui-link" id="undo">Undo</button>`
-      : changed && usual !== 'email' ? `Your last choice is kept. <button class="ui-link" id="back">Go back to emailing</button>` : '';
-    $('#ways').innerHTML = `${WAYS.map((w) => `<button class="ui-menu__item" role="menuitem" data-way="${w.id}"><svg class="ui-icon" aria-hidden="true"${w.id === usual ? '' : ' style="visibility:hidden"'}><use href="#i-check"/></svg><span class="ui-two"><span>${w.label}${w.id === usual ? '<span class="ui-sr">, the usual one</span>' : ''}</span><small>${w.info(first())}</small></span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" role="menuitemcheckbox" aria-checked="${keep}" id="keep">${ui.icon('check')}<span>Keep my last choice on the button</span></button>`;
+  const SEND = [
+    ['Send invoice', 'Emails it to Harbour Bakery now', 'Sent at 2:41 pm.'],
+    ['Send and copy me', 'The same email comes to you too', 'Sent at 2:41 pm, with a copy to you.'],
+    ['Send tomorrow', 'Goes out on Tuesday at 9:00 am', 'Goes out on Tuesday at 9:00 am.', true],
+    ['Mark as sent', 'No email. You sent it yourself', 'Marked as sent. No email went out.', true]];
+  const SETS = {
+    send: { other: 'Other ways to send', help: 'Press the button to send. Press the arrow for other ways.', ways: SEND, once: true, keep: true },
+    get: { other: 'Other file types', ways: [['Download PDF', 'For reading and printing', 'Downloading INV-2046.pdf'], ['Download CSV', 'For a spreadsheet', 'Downloading INV-2046.csv'], ['Download XML', 'For accounting software', 'Downloading INV-2046.xml']] },
+    ok: { other: 'Other ways to approve', once: true, ways: [['Approve', 'You can pay it later', 'Approved.', true], ['Approve and pay', 'Pays $420.00 from Business account', 'Approved. $420.00 is on its way.'], ['Approve with a note', 'Opens a note for the team', 'Approved. Write your note.', true]] },
+    last: { other: 'Other ways to send', ways: SEND, once: true, keep: true, now: 2 },
+    off: { other: 'Other file types', off: true, help: 'Both parts are off together.', ways: [['Export orders', '', ''], ['Export all', '', '']] } };
+  const all = {};
+  for (const [id, s] of Object.entries(SETS)) {
+    const cell = document.getElementById(id), kind = cell.dataset.kind, off = s.off ? ' disabled' : '';
+    cell.insertAdjacentHTML('beforeend', `<span class="ui-btn-group split" role="group" aria-label="${s.ways[0][0]}"><button class="ui-btn ${kind}" data-face${off}></button><button class="ui-btn ${kind} ui-btn--icon" data-ui-menu="m-${id}" data-ui-align="${id === 'send' ? 'start' : 'end'}" aria-label="${s.other}"${off}>${ui.icon('chevron-down', 'sm')}</button></span><p class="tell" role="status" tabindex="-1"></p>`);
+    document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet ways" id="m-${id}" popover aria-label="${s.other}"></div>`);
+    const split = cell.querySelector('.split'), face = cell.querySelector('[data-face]'), tell = cell.querySelector('.tell'), menu = document.getElementById('m-' + id);
+    let now = s.now ?? 0, ran = -1, at = -1e3;
+    const draw = () => {
+      face.textContent = s.ways[now][0]; split.hidden = s.once && ran >= 0; split.style.display = split.hidden ? 'none' : '';
+      const r = s.ways[ran];
+      tell.innerHTML = r ? `<b>${ui.icon('check-circle', 'sm')}${r[2]}</b>${r[3] ? ' <button class="ui-link" data-undo>Undo</button>' : ''}` : now && s.keep ? `<button class="ui-link" data-back>Back to “${s.ways[0][0]}”</button>` : s.help ?? '';
+      menu.innerHTML = s.ways.map((w, i) => `<button class="ui-menu__item" role="menuitem" data-i="${i}"><svg class="ui-icon ui-icon--sm" aria-hidden="true"${i === now ? '' : ' style="visibility:hidden"'}><use href="#i-check"/></svg><span class="ui-two"><span>${w[0]}${i === now ? '<span class="ui-sr">, on the button</span>' : ''}</span><small>${w[1]}</small></span></button>`).join('');
+    };
+    const run = (i) => {
+      if (performance.now() - at < 500) return; at = performance.now(); // a double-click counts once
+      ran = i; if (s.keep) now = i; draw(); if (s.once) tell.focus({ focusVisible: false });
+    };
+    face.onclick = () => run(now);
+    menu.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) setTimeout(() => run(+b.dataset.i)); });
+    tell.addEventListener('click', (e) => {
+      if (e.target.closest('[data-undo]')) { ran = -1; draw(); face.focus({ focusVisible: false }); ui.say('Undone'); }
+      if (e.target.closest('[data-back]')) { now = 0; draw(); face.focus({ focusVisible: false }); ui.say('The button says ' + s.ways[0][0]); }
+    });
+    draw(); all[id] = { run, menu, arrow: split.lastElementChild };
   }
-  function confirm(id, quietly) {
-    if (done[at]) return; done[at] = id;
-    if (keep && id !== usual) { usual = id; changed = true; }
-    draw(); if (quietly) return; ran = performance.now();
-    $('#next').disabled ? $('#undo').focus({ focusVisible: false }) : $('#next').focus({ focusVisible: false });
-  }
-  $('#face').onclick = () => confirm(usual);
-  document.addEventListener('click', (e) => {
-    const w = e.target.closest('[data-way]'); if (w) return setTimeout(() => confirm(w.dataset.way));
-    if (e.target.closest('#keep')) { keep = $('#keep').getAttribute('aria-checked') === 'true';
-      if (!keep && usual !== 'email') { usual = 'email'; changed = false; draw(); $('#keep').focus({ focusVisible: false }); ui.say('The button emails again'); } return; }
-    if (e.target.closest('#undo')) { delete done[at]; draw(); $('#face').focus({ focusVisible: false }); ui.say('Not confirmed yet'); }
-    if (e.target.closest('#back')) { usual = 'email'; changed = false; draw(); $('#face').focus({ focusVisible: false }); ui.say('The button emails again'); }
-  });
-  const go = (by) => { if (performance.now() - ran < 500) return; at += by; draw(); ui.say(`Slot ${at + 1} of ${SLOTS.length}, ${SLOTS[at][0]}`); const b = by > 0 ? $('#next') : $('#prev'); if (b.disabled) (by > 0 ? $('#prev') : $('#next')).focus(); };
   document.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter' && e.target.matches('button')) e.preventDefault(); }); // a held key counts once
-  $('#prev').onclick = () => go(-1); $('#next').onclick = () => go(1);
   document.addEventListener('ui:state', ({ detail: { state } }) => {
-    draw();
-    if (hf.preview && state === 'default' && innerWidth > 640) setTimeout(() => ui.show($('#ways'), $('#arrow'), { align: 'end' }), 60); // no focus: this runs inside the gallery
-    if (state === 'open') setTimeout(() => $('#arrow').click(), 60);
-    if (state === 'remembered') { confirm('quiet', true); at = 1; draw(); }
+    if (hf.preview && state === 'default') setTimeout(() => { if (innerWidth > 640) ui.show(all.send.menu, all.send.arrow.parentElement, { align: 'start' }); }, 60); // no focus: this runs inside the gallery
+    if (state === 'open') setTimeout(() => all.send.arrow.click(), 60);
+    if (state === 'sent') { all.send.run(0); document.activeElement.blur(); }
   });
 })();
 </script>

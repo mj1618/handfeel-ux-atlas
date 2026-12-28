@@ -3,106 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A button that says why it is not ready, Fernlight Ceramics</title>
+<title>Disabled button with reason</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .wrap { max-width: 520px; margin: 0 auto; padding: var(--sp-8) var(--sp-4) var(--sp-10); }
-  .form { padding: var(--sp-5) var(--sp-4); display: grid; gap: var(--sp-6); }
-  .form h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .form header p { margin: 2px 0 0; color: var(--text-muted); }
-  .shelf { flex: 1; display: flex; justify-content: space-between; gap: var(--sp-3); } #shelves { gap: 0; } .shelf small { font-size: var(--fs-13); color: var(--text-muted); }
-  .temp { max-width: 180px; }
-  .foot { display: block; }
-  .bar { user-select: none; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
-  .tell { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
-  .tell.is-ok { color: var(--text); display: flex; gap: 6px; align-items: center; } .tell.is-ok .ui-icon { color: var(--good); }
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cell > h2 { margin: 0 0 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .tell { margin: 0; min-width: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; } .tell.is-bad { color: var(--bad); }
+  main { max-width: 928px; display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 32px 28px; align-items: start; }
+  .is-main { grid-row: span 2; display: grid; gap: 16px; } .is-main > h2 { margin-bottom: 0; }
+  .amount { max-width: 180px; }
   /* Not ready, but not dead: it can be reached, pressed and read */
-  #go[aria-disabled="true"] { cursor: pointer; border-color: var(--line-press); } #go[aria-disabled="true"]:hover { background: color-mix(in oklab, var(--surface-2) 94%, var(--text)); }
-  #go { min-width: 132px; }
-  /* Finished must not look like not ready */
-  #go.is-done, #go.is-done:hover { cursor: default; border-color: transparent; background: color-mix(in oklab, var(--good) 11%, var(--surface)); color: var(--good); }
-  .why { margin-top: var(--sp-3); padding-top: var(--sp-2); border-top: 1px solid var(--line); }
-  .why h2 { margin: 0; padding: var(--sp-1) 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); }
+  .ui-btn[aria-disabled="true"] { cursor: pointer; border-color: var(--line-press); } .ui-btn[aria-disabled="true"]:hover { background: color-mix(in oklab, var(--surface-2) 94%, var(--text)); }
+  .ui-btn.is-done, .ui-btn.is-done:hover { cursor: default; border-color: transparent; background: color-mix(in oklab, var(--good) 12%, var(--surface)); color: var(--good); }
+  .go { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 4px; } #go { min-width: 128px; }
+  .why h3 { margin: 0 0 2px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); }
   .why ul { margin: 0; padding: 0; list-style: none; }
-  .why li { display: flex; align-items: center; gap: 10px; min-height: 36px; } .why li > .ui-icon { color: var(--text-muted); }
-  .why li.is-met { color: var(--text-muted); } .why li.is-met > .ui-icon { color: var(--good); }
-  .why li > span { flex: 1; } .why a { flex: 1; padding: 8px 0; }
-  .form legend { margin-bottom: 6px; } .needed { margin-left: 4px; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); } .needed.is-bad { color: var(--bad); }
-  @media (max-width: 640px) { .bar { flex-direction: column; align-items: stretch; } .tell { justify-content: center; text-align: center; } .why li { min-height: 44px; } }
+  .why li { display: flex; align-items: center; gap: 8px; min-height: 30px; } .why li > .ui-icon { color: var(--text-muted); } .why li.is-met { color: var(--text-muted); } .why li.is-met > .ui-icon { color: var(--good); }
+  .cell > .tell { margin-top: 10px; } .tell button { border: 0; background: none; padding: 3px 0; margin: -3px 0; cursor: pointer; font-size: inherit; }
+  .cell.is-asked > .tell { color: var(--text); }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr 1fr; } .is-main { grid-column: 1 / -1; grid-row: auto; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 32px; gap: 24px 20px; grid-template-columns: minmax(0, 1fr); } .cell:not(.is-main) > h2 { margin-bottom: 10px; } .go { display: grid; } .go .tell { order: -1; } .why li { min-height: 44px; } .why a { flex: 1; padding: 10px 0; } .tell button { padding: 13px 0; margin: -13px 0; } }
 </style>
 </head>
 <body>
-<main class="wrap">
 <!-- handfeel:component:start -->
-<form class="ui-card" id="form" novalidate aria-labelledby="t">
-  <div class="form">
-    <header><h1 id="t">Confirm Tobias Marchetti-Okonkwo</h1><p>14 dinner plates, glaze firing on Thursday 31&nbsp;December</p></header>
-    <fieldset class="ui-choices" id="shelves"><legend>Shelf in Kiln 2 <span class="needed" id="shelfNeeded" hidden>Needed to confirm</span></legend><div class="ui-choices ui-choices--list">
-      <label class="ui-choice"><input class="ui-radio" type="radio" name="shelf" value="top"><span class="shelf">Top <small>2 free</small></span></label>
-      <label class="ui-choice"><input class="ui-radio" type="radio" name="shelf" value="middle" disabled><span class="shelf">Middle <small>Full</small></span></label>
-      <label class="ui-choice"><input class="ui-radio" type="radio" name="shelf" value="bottom"><span class="shelf">Bottom <small>3 free</small></span></label>
-    </div></fieldset>
-    <div class="ui-field"><label class="ui-label" for="temp" style="justify-content:flex-start">Glaze temperature <span class="needed" id="tempNeeded" hidden>Needed to confirm</span></label>
-      <div class="ui-control temp"><input class="ui-input ui-input--num" id="temp" maxlength="6" inputmode="numeric" autocomplete="off" aria-describedby="tempHelp"><span class="ui-control__affix">°C</span></div><p class="ui-help" id="tempHelp">Printed on the glaze jar. Kiln 2 goes up to 1,280.</p></div>
-  </div>
-  <div class="ui-card__foot foot">
-    <div class="bar"><p class="tell" id="tell" role="status"></p><button class="ui-btn ui-btn--lg" id="go" type="submit" aria-describedby="tell">Confirm slot</button></div>
-    <div class="why" id="why" hidden><h2 id="whyTitle"></h2><ul id="items" aria-labelledby="whyTitle"></ul></div>
-  </div>
+<main>
+<form class="cell is-main" id="form" novalidate aria-label="Send an invoice"><h2>Something is missing</h2>
+  <div class="ui-field"><label class="ui-label" for="mail">Customer email</label><input class="ui-input" id="mail" type="email" autocomplete="off" maxlength="80"></div>
+  <div class="ui-field"><label class="ui-label" for="sum">Amount</label><div class="ui-control amount"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="sum" inputmode="decimal" autocomplete="off" maxlength="10"></div></div>
+  <div class="go"><button class="ui-btn ui-btn--xl" id="go" aria-describedby="left">Send invoice</button><p class="tell" id="left" role="status"></p></div>
+  <div class="why" id="why" hidden><h3>Before you can send</h3><ul id="items"></ul></div>
 </form>
-<!-- handfeel:component:end -->
+<section class="cell"><h2>Wait a moment</h2><button class="ui-btn ui-btn--lg" id="code" aria-disabled="true" aria-describedby="codeT">Send code again</button><p class="tell" id="codeT"></p></section>
+<section class="cell"><h2>Not allowed</h2><button class="ui-btn ui-btn--lg" id="pay" aria-disabled="true" aria-describedby="payT">Approve bill</button><p class="tell" id="payT" role="status">Over $5,000 needs a manager. <button class="ui-link" id="ask" type="button">Ask Priya</button></p></section>
+<section class="cell"><h2>Limit reached</h2><button class="ui-btn ui-btn--lg" id="seat" aria-disabled="true" aria-describedby="seatT">Invite teammate</button><p class="tell" id="seatT" role="status">All 5 seats are in use. <button class="ui-link" id="add" type="button">Add a seat</button></p></section>
+<section class="cell"><h2>Nothing to do yet</h2><button class="ui-btn ui-btn--lg" id="keep" aria-disabled="true" aria-describedby="keepT">Save changes</button><p class="tell" id="keepT" role="status">Nothing has changed.</p></section>
 </main>
+<!-- handfeel:component:end -->
 <script>
 (() => {
   const $ = (s) => document.querySelector(s);
-  let open = false, cooling = false, told = false, confirmed = false, last = '';
-  const temp = () => { const t = $('#temp').value.replace(/[,\s]/g, ''); return /^\d+$/.test(t) ? +t : NaN; };
+  let open = false, sent = false, last = '';
+  const mail = () => $('#mail').value.trim(), sum = () => Number($('#sum').value.replace(/[$,\s]/g, ''));
   const NEEDS = [
-    { to: '#shelves input', met: () => !!document.querySelector('[name=shelf]:checked'), ask: () => 'Choose a shelf', got: () => `${document.querySelector('[name=shelf]:checked').closest('label').textContent.trim().split(' ')[0]} shelf` },
-    { to: '#temp', met: () => temp() >= 600 && temp() <= 1280, ask: () => (!$('#temp').value.trim() ? 'Add a glaze temperature' : temp() > 1280 ? 'Lower the temperature to 1,280 or less' : 'Check the temperature, it is usually above 600'), got: () => `${temp().toLocaleString('en-AU')} °C` },
-    { met: () => !cooling, ask: () => 'Kiln 2 is still cooling. It opens about 3:20 pm', got: () => 'Kiln 2 is ready', only: () => cooling }];
+    { id: 'mail', met: () => /^\S+@\S+\.\S+$/.test(mail()), ask: () => (!mail() ? 'Add the customer’s email' : mail().includes('@') ? 'Finish the email, such as .com' : 'Check the email, it has no @'), got: () => mail() },
+    { id: 'sum', met: () => sum() > 0, ask: () => (!$('#sum').value.trim() ? 'Add an amount' : 'Enter an amount above $0'), got: () => ui.money(sum()) }];
   function draw() {
-    const list = NEEDS.filter((n) => !n.only || n.only()), missing = list.filter((n) => !n.met()), go = $('#go'), tell = $('#tell');
-    const ready = !missing.length;
-    go.classList.toggle('ui-btn--primary', ready && !confirmed); ready && !confirmed ? go.removeAttribute('aria-disabled') : go.setAttribute('aria-disabled', 'true');
-    go.classList.toggle('is-done', confirmed); go.innerHTML = confirmed ? `${ui.icon('check', 'sm')}Confirmed` : 'Confirm slot';
-    const text = confirmed ? 'Tobias was emailed at 2:41 pm.' : ready ? 'Ready to confirm' : missing.length === 1 ? (missing[0].to ? '1 thing left' : 'Waiting for the kiln') : `${missing.length} things left`;
-    if (text !== last) { last = text; tell.className = `tell${ready ? ' is-ok' : ''}`; tell.innerHTML = (ready ? ui.icon('check-circle', 'sm') : '') + text; }
-    $('#why').hidden = !open || confirmed; go.toggleAttribute('data-asked', open);
-    if (!open) return;
-    $('#whyTitle').textContent = ready ? 'Everything is there' : 'Before you can confirm';
-    const had = document.activeElement?.closest?.('#items a')?.dataset.i;
-    $('#items').innerHTML = list.map((n, i) => (n.met() ? `<li class="is-met">${ui.icon('check', 'sm')}<span><span class="ui-sr">Done: </span>${n.got()}</span></li>`
-      : n.to ? `<li>${ui.icon('circle', 'sm')}<a class="ui-link" href="${n.to.split(' ')[0]}" data-i="${i}">${n.ask()}</a></li>`
-        : `<li>${ui.icon('clock', 'sm')}<span>${n.ask()}</span>${told ? '<span class="ui-small ui-muted" style="flex:none">We will tell you</span>' : '<button class="ui-btn ui-btn--sm" type="button" id="tellMe">Tell me</button>'}</li>`)).join('');
-    if (had) $(`#items a[data-i="${had}"]`)?.focus();
-    $('#shelfNeeded').hidden = NEEDS[0].met(); const empty = !$('#temp').value.trim(), wrong = !empty && !NEEDS[1].met();
-    $('#tempNeeded').hidden = NEEDS[1].met(); $('#tempNeeded').textContent = empty ? 'Needed to confirm' : temp() > 1280 ? 'Too hot for Kiln 2' : 'Check this'; $('#tempNeeded').classList.toggle('is-bad', wrong);
-    $('#temp').toggleAttribute('aria-invalid', wrong); if (wrong) $('#temp').setAttribute('aria-invalid', 'true');
+    const missing = NEEDS.filter((n) => !n.met()), ready = !missing.length, go = $('#go');
+    go.classList.toggle('ui-btn--primary', ready && !sent); go.classList.toggle('is-done', sent);
+    if (ready && !sent) go.removeAttribute('aria-disabled'); else go.setAttribute('aria-disabled', 'true');
+    go.innerHTML = sent ? `${ui.icon('check')}Sent` : 'Send invoice';
+    const text = sent ? 'Sent at 2:41 pm.' : ready ? 'Ready to send' : `${missing.length} thing${missing.length > 1 ? 's' : ''} missing`;
+    if (text !== last) $('#left').textContent = last = text;
+    $('#why').hidden = !open || ready;
+    $('#items').innerHTML = NEEDS.map((n) => (n.met() ? `<li class="is-met">${ui.icon('check', 'sm')}<span class="ui-truncate"><span class="ui-sr">Done: </span>${ui.escape(n.got())}</span></li>` : `<li>${ui.icon('circle', 'sm')}<a class="ui-link" href="#${n.id}">${n.ask()}</a></li>`)).join('');
   }
-  $('#form').addEventListener('submit', (e) => {
-    e.preventDefault(); if (confirmed) return;
-    const missing = NEEDS.filter((n) => (!n.only || n.only()) && !n.met());
-    if (!missing.length) { confirmed = true; document.querySelectorAll('#form input').forEach((i) => { i.disabled = true; }); draw(); return; }
-    open = true; draw(); $('#why').scrollIntoView({ block: 'nearest' });
-    ui.say(`Not yet. ${missing.map((n) => n.ask()).join('. ')}.`);
-  });
-  $('#items').addEventListener('click', (e) => {
-    if (e.target.id === 'tellMe') { told = true; draw(); $('#go').focus({ focusVisible: false }); return ui.say('We will tell you when Kiln 2 is ready'); }
-    const a = e.target.closest('a'); if (!a) return; e.preventDefault();
-    const to = $(NEEDS[a.dataset.i].to); to.focus({ focusVisible: true }); to.closest('#shelves, .ui-field').scrollIntoView({ block: 'nearest' }); if (to.id === 'temp') to.select();
-  });
   $('#form').addEventListener('input', draw);
-  $('#temp').addEventListener('change', () => { if (temp()) $('#temp').value = temp().toLocaleString('en-AU'); draw(); });
+  $('#form').addEventListener('submit', (e) => {
+    e.preventDefault(); if (sent) return;
+    const missing = NEEDS.filter((n) => !n.met());
+    if (!missing.length) { sent = true; $('#mail').readOnly = $('#sum').readOnly = true; draw(); return ui.say('Invoice sent'); }
+    open = true; draw(); $('#why').scrollIntoView({ block: 'nearest' }); ui.say(`Not yet. ${missing.map((n) => n.ask()).join('. ')}.`);
+  });
+  $('#items').addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); const f = $(a.getAttribute('href')); f.focus(); f.select(); f.closest('.ui-field').scrollIntoView({ block: 'nearest' }); });
+  /* The four others: the reason is always there. A press makes it stand out and reads it aloud. */
+  const off = (id) => $('#' + id).getAttribute('aria-disabled') === 'true';
+  const tell = (id, text) => { $('#' + id + 'T').textContent = text; };
+  for (const id of ['code', 'pay', 'seat', 'keep']) $('#' + id).addEventListener('click', () => { if (!off(id)) return; $('#' + id).parentElement.classList.add('is-asked'); ui.say($('#' + id + 'T').textContent); });
+  let left = 24, clock;
+  const tick = () => { if (left > 0) { tell('code', `You can send another in 0:${String(left).padStart(2, '0')}`); return left--; } clearInterval(clock); $('#code').removeAttribute('aria-disabled'); tell('code', 'You can send another one now.'); ui.say('You can send another code now'); };
+  const count = () => { left = 24; $('#code').setAttribute('aria-disabled', 'true'); clearInterval(clock); tick(); if (!hf.preview) clock = setInterval(tick, 1000); };
+  $('#code').addEventListener('click', () => { if (!off('code')) { count(); ui.say('Code sent'); } });
+  $('#ask').onclick = () => { tell('pay', 'Priya has been asked. You will get an email.'); $('#pay').focus({ focusVisible: false }); };
+  $('#add').onclick = () => { tell('seat', '1 seat free. $12 more a month.'); $('#seat').removeAttribute('aria-disabled'); $('#seat').focus({ focusVisible: false }); };
+  $('#seat').addEventListener('click', () => { if ($('#seatT').textContent.startsWith('1 seat')) { ui.toast('Invitation form opened'); } });
   document.addEventListener('ui:state', ({ detail: { state } }) => {
-    if (hf.preview && state === 'default') { $('[value=bottom]').checked = true; open = true; }
+    if (hf.preview && state === 'default') { $('#sum').value = '420.00'; open = true; }
     if (state === 'explained') open = true;
-    if (state === 'ready' || state === 'waiting') { $('[value=bottom]').checked = true; $('#temp').value = '1,240'; }
-    if (state === 'waiting') cooling = open = true;
-    draw();
+    if (state === 'ready') { $('#mail').value = 'accounts@harbourbakery.example'; $('#sum').value = '420.00'; }
+    draw(); count();
   });
 })();
 </script>

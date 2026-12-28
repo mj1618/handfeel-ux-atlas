@@ -167,7 +167,7 @@
   $('#hue').addEventListener('input', (e) => { hsv.h = +e.target.value; setHsv(); });
   const clean = () => { const t = $('#code').value.replace(/[^0-9a-z]/gi, ''), six = t.length === 3 ? [...t].map((x) => x + x).join('') : t; return /^[0-9a-f]{6}$/i.test(six) ? six.toUpperCase() : null; };
   $('#code').addEventListener('input', () => { const c = clean(); if (c && $('#code').value.replace('#', '').length !== 3) { codeError(false); setOwn(c, 'code'); } });
-  $('#code').addEventListener('change', () => { const c = clean(); codeError(!c); if (c) { setOwn(c, 'code'); $('#code').value = c; } });
+  $('#code').addEventListener('change', () => { const c = clean(); codeError(!c); if (c) { if (c !== own.code) setOwn(c, 'code'); $('#code').value = c; } });
   /* Enter takes the code. It does not send the form. */
   $('#code').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#code').dispatchEvent(new Event('change')); } });
   $('#read').addEventListener('click', (e) => {
@@ -175,10 +175,13 @@
     if ('fix' in b.dataset) { fixed = own.ink; own.ink = own.ink === WHITE ? DARK : WHITE; } else { own.ink = fixed; fixed = null; }
     show(); readable(); $('#read button')?.focus();
   });
+  /* Leaving the code field can show a message, which moves the button. So a press on the button does not leave the field: it checks the code itself. */
+  $('#save').addEventListener('mousedown', (e) => e.preventDefault());
   $('#form').addEventListener('submit', (e) => {
     e.preventDefault();
+    if (colour === own.name) $('#code').dispatchEvent(new Event('change'));
     if (colour === own.name && !$('#code-error').hidden) { $('#code').focus(); return; }
-    $('#saved').textContent = `Saved: ${colour === own.name ? '#' + own.code : colour}`;
+    $('#saved').textContent = `Saved: ${colour === own.name ? '#' + own.code : colour}`; $('#saved').scrollIntoView({ block: 'nearest' });
   });
 
   const s = ui.state;

@@ -288,7 +288,7 @@ The same 4 lines, which hold about half as many words, so more texts get a butto
 
 - Show details link (`accordions/details-link`): One small link in the page; press it and a short explanation opens right below. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/details-link.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/details-link.jpg)
 - Accordion (`accordions/questions-that-open`): A stack of headings. Press one to open its text below it; several can be open. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/questions-that-open.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/questions-that-open.jpg)
-- description-lists/few-then-all (not in the index yet)
+- Key details with show all (`description-lists/few-then-all`): Five key details first, a button to show all 41, and a search box. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/few-then-all.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/few-then-all.jpg)
 - Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md)
 
 ### 4. Accordion with value summary (`accordions/heading-with-an-answer`)
@@ -383,7 +383,7 @@ Name on top, value below it in the quieter colour, mark and arrow at the right. 
 
 - Accordion (`accordions/questions-that-open`): A stack of headings. Press one to open its text below it; several can be open. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/questions-that-open.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/questions-that-open.jpg)
 - Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
-- description-lists/edit-the-group (not in the index yet)
+- Section edit mode (`description-lists/edit-the-group`): Edit turns one section into a form, with Save and Cancel for that section. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/edit-the-group.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/edit-the-group.jpg)
 - Accordion form (`multi-step-forms/folds-as-you-go`): All steps on one page; a finished one folds to a summary and the next one opens. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/folds-as-you-go.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/folds-as-you-go.jpg)
 - Tabs that become an accordion (`tabs/becomes-a-list-on-phone`): Tabs on a wide screen, an accordion of the same sections on a narrow one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
 
@@ -426,7 +426,7 @@ Not separate options. Vary these yourself.
 
 - Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md)
 - Breadcrumbs and page contents (`wayfinding`): Show people where they are, and let them go up a level or jump to a part of the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md)
-- description-lists (not in the index yet)
+- Details and inline editing (`description-lists`): Show the details of one record, and let people correct them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md)
 - Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - form-layouts (not in the index yet)
 - Alerts and inline messages (`inline-messages`): Tell someone what happened or what needs attention, inside the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)

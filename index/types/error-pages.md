@@ -379,14 +379,14 @@ Blocks stand one under the other in the usual order. A failed block may shrink t
 
 **The same job elsewhere**
 
-- phone: The same card with the same message; pulling the page down tries every failed part at once. See Piece by piece (`loading/piece-by-piece`): The important part comes first and each part stands on its own, so one failure does not take the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/piece-by-piece.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/piece-by-piece.jpg)
+- phone: The same card with the same message; pulling the page down tries every failed part at once. See Progressive loading (`loading/piece-by-piece`): Each part of the page appears as soon as it is ready, without waiting for the rest. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/piece-by-piece.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/piece-by-piece.jpg)
 - watch: The last value stays with its time, "$14.20, yesterday". No message, no button.
 - panel: The value is crossed out or shown as dashes with "No signal since 14:32", never as the last number without a time.
 
 **Also consider**
 
 - 500 page with retry and saved work (`error-pages/broken-try-again`): It admits the fault, shows that the work is kept, and goes on trying by itself, so the person can stay or leave. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/broken-try-again.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/broken-try-again.jpg)
-- Piece by piece (`loading/piece-by-piece`): The important part comes first and each part stands on its own, so one failure does not take the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/piece-by-piece.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/piece-by-piece.jpg)
+- Progressive loading (`loading/piece-by-piece`): Each part of the page appears as soon as it is ready, without waiting for the rest. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/piece-by-piece.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/piece-by-piece.jpg)
 - Alert box (`inline-messages/note-in-the-section`): A box above the content with an icon, a title, one line of text and an action. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/note-in-the-section.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/note-in-the-section.jpg)
 
 ### 5. Maintenance page with live status (`error-pages/down-for-work`)
@@ -516,7 +516,7 @@ Not separate options. Vary these yourself.
 
 - Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
 - Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
-- Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
+- Loading states (`loading`): Show that content is on its way, and what to do when it is slow or fails. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
 - Alerts and inline messages (`inline-messages`): Tell someone what happened or what needs attention, inside the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 - banners (not in the index yet)
 - share-dialogs (not in the index yet)

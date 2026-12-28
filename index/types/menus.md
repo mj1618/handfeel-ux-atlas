@@ -118,7 +118,7 @@ The same menu under the button with rows of 40 px. From four rows up, use the bo
 
 **Also consider**
 
-- Split button (`buttons/split-with-default`): One press does the usual thing. The arrow beside it holds the less usual versions of the same act. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/split-with-default.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/split-with-default.jpg)
+- Split button (`buttons/split-with-default`): Press the button for the usual action, or the arrow for other versions of it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/split-with-default.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/split-with-default.jpg)
 - Row action with overflow menu (`menus/actions-on-the-row`): Each row shows its main action as a button, with the rest behind three dots. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/actions-on-the-row.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/actions-on-the-row.jpg)
 - Command palette with action panel (`launchers/action-panel`): Find a record, then press Cmd+K again to see everything you can do to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/action-panel.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/action-panel.jpg)
 
@@ -666,7 +666,7 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
+- Buttons (`buttons`): Let someone press to do something, and see that it worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
 - Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 - Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
 - Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md)

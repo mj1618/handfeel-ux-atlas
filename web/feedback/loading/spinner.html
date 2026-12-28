@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spinner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 24px 24px; }
+  /* The panel. Its body always has room for six rows, so nothing below it ever moves. */
+  .panel .ui-card__head { min-height: 56px; padding-left: 16px; padding-right: 12px; } .panel .ui-card__title { font-size: var(--fs-16); line-height: 24px; } .panel .ui-card__title:focus { outline: 0; }
+  .panel__body { position: relative; display: grid; align-content: start; min-height: 308px; }
+  .orders { table-layout: fixed; } .orders th:nth-child(1) { width: 92px; } .orders th:nth-child(3) { width: 24%; } .orders th:nth-child(4) { width: 116px; }
+  .orders :is(td, th):first-child { padding-left: 16px; } .orders :is(td, th):last-child { padding-right: 16px; } .orders td { height: 45px; } .orders th { height: 38px; }
+  .orders tbody tr:last-child > * { border-bottom: 0; } .orders td.ui-truncate { max-width: 0; }
+  .miss { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 308px; padding: 24px 16px; text-align: center; } .miss p { margin: 0; } .miss .ui-icon { color: var(--bad); margin-bottom: 4px; } .miss .ui-btn { margin-top: 12px; }
+  /* Sets how long the pretend server takes. Not part of the design. */
+  .demo { display: flex; align-items: center; justify-content: center; gap: 8px 12px; margin-top: 20px; color: var(--text-muted); font-size: var(--fs-13); } [data-preview] .demo { display: none; }
+  .kinds { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
+  .cap { margin: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); line-height: 18px; }
+  .small { display: grid; gap: 24px; }
+  .wait { display: grid; justify-items: center; align-content: center; gap: 12px; min-height: 308px; } .wait p { margin: 0; color: var(--text-muted); }
+  .s16 { width: 16px; height: 16px; } .s32 { width: 32px; height: 32px; border-width: 3px; } .ui-spinner { flex: none; }
+  .line { display: flex; align-items: center; gap: 8px; min-height: 24px; } .line .ui-icon { color: var(--good); } .small .is-bad { color: var(--bad); }
+  .note { color: var(--text-muted); font-size: var(--fs-13); } .field .ui-help { min-height: 18px; margin: 0; } .field .slot { display: grid; place-items: center; width: 16px; flex: none; }
+  .sizes { display: flex; align-items: end; gap: 24px; } .sizes > span { display: grid; justify-items: center; align-content: end; gap: 6px; color: var(--text-muted); font-size: var(--fs-12); }
+  @media (max-width: 640px) {
+    main { padding: 16px 12px 24px; }
+    .panel .ui-card__head { flex-wrap: wrap; padding: 8px 12px 12px 16px; gap: 8px; } .panel .ui-card__head .ui-segment { order: 3; flex: 1 0 100%; margin-left: -4px; width: 100%; } .panel .ui-segment > button { flex: 1; height: 40px; }
+    .panel__body, .miss { min-height: 390px; }
+    .orders.ui-table--reflow tbody tr, .orders.ui-table--reflow tbody tr:not(:has([data-m="check"])) { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 8px; padding: 11px 16px 11px 8px; height: 65px; } .orders.ui-table--reflow tbody tr:last-child { border-bottom: 0; }
+    .orders.ui-table--reflow tbody :is(td, th) { height: auto; padding: 0; max-width: none; } .orders [data-m="title"] { font-weight: var(--fw-medium); }
+    .demo { flex-direction: column; } .demo .ui-segment { width: 100%; } .demo .ui-segment > button { flex: 1; height: 40px; }
+    .kinds { grid-template-columns: minmax(0, 1fr); gap: 24px; } .wait { min-height: 390px; } .small { padding: 0 4px; }
+  }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<div class="kinds">
+<div><p class="cap">In a panel</p>
+<section class="ui-card panel" aria-labelledby="t-orders" id="orders">
+  <div class="ui-card__head"><h2 class="ui-card__title" id="t-orders" tabindex="-1">Orders</h2>
+    <span class="ui-segment" role="group" aria-label="Show"><button type="button" aria-pressed="true" value="All">All</button><button type="button" aria-pressed="false" value="Unpaid">Unpaid</button><button type="button" aria-pressed="false" value="Paid">Paid</button></span>
+    <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-refresh aria-label="Refresh orders" title="Refresh"><i data-ui-icon="refresh"></i></button></div>
+  <div class="panel__body"></div>
+</section>
+</div>
+<div class="small">
+  <div><p class="cap">In a button</p><div class="line"><button type="button" class="ui-btn ui-btn--primary" id="save"><span>Save changes</span></button><span class="note" id="saved"></span></div></div>
+  <div><p class="cap">In a field</p><div class="ui-field field"><label class="ui-label" for="find">Customer</label><div class="ui-control"><input class="ui-input" id="find" type="text" autocomplete="off" value="harbour" aria-describedby="found"><span class="slot" id="slot"></span></div><p class="ui-help" id="found"></p></div></div>
+  <div><p class="cap">Beside text</p><div class="line" id="pay"></div></div>
+  <div><p class="cap">At the end of a list</p><button type="button" class="ui-btn" id="more"><span>Show more</span></button><p class="note" id="count" style="margin:6px 0 0"></p></div>
+  <div><p class="cap">Sizes</p><div class="sizes"><span><i class="ui-spinner s16"></i>16 px</span><span><i class="ui-spinner"></i>20 px</span><span><i class="ui-spinner s32"></i>32 px</span></div></div>
+</div>
+</div>
+<!-- handfeel:component:end -->
+<div class="demo"><span id="demo-l">Demo: play it again with a wait of</span><span class="ui-segment" role="group" aria-labelledby="demo-l" id="demo"><button type="button" aria-pressed="false" value="200">0.2 s</button><button type="button" aria-pressed="false" value="2000">2 s</button><button type="button" aria-pressed="true" value="10000">10 s</button><button type="button" aria-pressed="false" value="fail">Fails</button></span></div>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+
+/* ---- The orders. A refresh finds one more, and that one bill was paid. ---- */
+const ORDERS = [
+  ['#1046', 'Harbour Bakery', 'Unpaid', 420], ['#1045', 'Lakeside Property Management and Maintenance Services', 'Paid', 1280], ['#1044', 'Imogen Clarke', 'Paid', 64.5],
+  ['#1043', 'Northside Dental', 'Paid', 312], ['#1042', 'Malik Osei', 'Refunded', 89], ['#1041', 'Greenway Cycles', 'Unpaid', 756.2]];
+const NEWER = [['#1047', 'Priya Shah', 'Unpaid', 138], ...ORDERS.slice(0, 5).map((o, i) => (i ? o : [o[0], o[1], 'Paid', o[3]]))];
+const rowsOf = (q) => (q.fresh ? NEWER : ORDERS).filter((o) => q.show === 'All' || o[2] === q.show);
+const named = (q) => (q.show === 'All' ? 'orders' : `${q.show.toLowerCase()} orders`), big = (s) => s[0].toUpperCase() + s.slice(1);
+const mark = { Paid: 'ui-status--done', Unpaid: 'ui-status--warn', Refunded: 'ui-status--stopped' };
+const table = (body, attrs = '') => `<div class="ui-tablewrap" ${attrs}><table class="ui-table ui-table--reflow orders"><caption class="ui-sr">Orders</caption><thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Status</th><th scope="col" class="is-num">Total</th></tr></thead><tbody>${body}</tbody></table></div>`;
+const orders = (q) => table(rowsOf(q).map(([no, who, st, sum]) => `<tr><td class="ui-num" data-m="meta">${no}</td><td class="ui-truncate" data-m="title" title="${who}">${who}</td><td data-m="meta-end"><span class="ui-status ${mark[st]}">${st}</span></td><td class="is-num" data-m="end">${ui.money(sum)}</td></tr>`).join(''));
+const miss = (what) => `<div class="miss">${ui.icon('alert')}<p class="ui-strong">${what} did not load</p><p class="ui-muted">The server did not answer.</p><button type="button" class="ui-btn" data-retry>Try again</button></div>`;
+
+/* ---- A pretend server ----
+   Nothing shows for 300 ms, so quick answers have no flicker. What did show stays for at least 500 ms. The last question wins. */
+const QUIET = 300, STAY = 500;
+let speed = '10000';
+const failing = () => speed === 'fail', takes = () => (failing() ? 2000 : +speed);
+function loader(view) {
+  let timers = [];
+  const after = (ms, fn) => { if (!hf.preview) timers.push(setTimeout(fn, Math.max(0, ms))); };
+  const stop = () => { timers.forEach(clearTimeout); timers = []; view.box?.setAttribute('aria-busy', 'false'); };
+  /** ran: how much of the wait is already over, for a demo that opens in the middle of one */
+  function ask(q, { ms = takes(), fails = failing(), ran = 0 } = {}) {
+    stop(); view.box?.setAttribute('aria-busy', 'true');
+    if (ms > QUIET && ms < QUIET + STAY) ms = QUIET + STAY;
+    if (ran >= QUIET) view.wait(q, ran); else if (ms > QUIET) after(QUIET - ran, () => view.wait(q, QUIET));
+    (view.later ?? []).forEach(([at, fn]) => { if (at < ms) ran >= at ? fn(q, ran) : after(at - ran, () => fn(q, at)); });
+    after(ms - ran, () => { stop(); fails ? view.failed(q) : view.done(q); });
+  }
+  return { ask, stop };
+}
+const setSpeed = (v) => { speed = v; $$('#demo button').forEach((b) => b.setAttribute('aria-pressed', b.value === v)); };
+const card = $('#orders'), box = $('.panel__body', card), title = $('#t-orders');
+const press = (show) => $$('.ui-segment button', card).forEach((b) => b.setAttribute('aria-pressed', b.value === show));
+$('#demo').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { setSpeed(b.value); replay(); } });
+
+let shown = null, asked = { show: 'All', fresh: false };
+const get = loader({ box, 
+  wait(q, ran) { box.innerHTML = `<div class="wait"><span class="ui-spinner s32" aria-hidden="true"></span><p>Loading ${named(q)}</p></div>`; hf.announce(`Loading ${named(q)}`); },
+  done(q) { shown = q; box.innerHTML = orders(q); hf.announce(`${rowsOf(q).length} ${named(q)} loaded`);  },
+  failed(q) { shown = null; box.innerHTML = miss(big(named(q))); hf.announce(`${big(named(q))} did not load`); } });
+const load = (q, o) => { asked = q; get.ask(q, o); };
+$('.ui-segment', card).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.value !== asked.show) load({ ...asked, show: b.value }); });
+$('[data-refresh]').addEventListener('click', () => { if (box.getAttribute('aria-busy') !== 'true') load({ ...asked, fresh: true }); });
+/* In this demo a second try works. The button goes away, so focus moves to the heading. */
+box.addEventListener('click', (e) => { if (e.target.closest('[data-retry]')) { if (failing()) setSpeed('2000'); title.focus({ preventScroll: true }); load(asked);  } });
+
+/* ---- The small forms. Each has its own question, and pressing or typing asks again. ---- */
+const say = (el, text, bad) => { el.textContent = text; el.classList.toggle('is-bad', !!bad); };
+const busy = (b, on) => (on ? b.setAttribute('aria-busy', 'true') : b.removeAttribute('aria-busy'));
+const save = loader({ wait() { busy($('#save'), true); }, done() { busy($('#save'), false); say($('#saved'), 'Saved'); }, failed() { busy($('#save'), false); say($('#saved'), 'Not saved. Try again.', true); } });
+$('#save').addEventListener('click', (e) => { if (e.currentTarget.dataset.on) return; ask(save, e.currentTarget); say($('#saved'), ''); });
+const PEOPLE = [...ORDERS, ...NEWER.slice(0, 1)].map((o) => o[1]);
+const find = loader({ wait() { $('#slot').innerHTML = '<span class="ui-spinner s16" role="img" aria-label="Searching"></span>'; },
+  done() { $('#slot').innerHTML = ''; const v = $('#find').value.trim(), n = PEOPLE.filter((p) => ui.matches(p, v)).length; say($('#found'), !v ? '' : n ? `${n} customer${n > 1 ? 's' : ''} found` : 'No customer with that name'); },
+  failed() { $('#slot').innerHTML = ''; say($('#found'), 'Search did not work. Type again.', true); } });
+let typing; $('#find').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => { say($('#found'), ''); find.ask(); }, 250); });
+const pay = loader({ wait() { $('#pay').innerHTML = '<span class="ui-spinner s16" aria-hidden="true"></span><span>Checking payment</span>'; },
+  done() { $('#pay').innerHTML = `${ui.icon('check')}<span>Payment received</span>`; }, failed() { $('#pay').innerHTML = '<span class="is-bad">Payment could not be checked</span>'; } });
+let n = 12; const count = () => { $('#count').textContent = `${n} of 48 customers`; $('#more').hidden = n >= 48; };
+const more = loader({ wait() { busy($('#more'), true); }, done() { busy($('#more'), false); n = Math.min(48, n + 12); count(); hf.announce(`${n} of 48 customers`); }, failed() { busy($('#more'), false); $('#count').textContent = 'No more loaded. Try again.'; } });
+$('#more').addEventListener('click', (e) => { if (!e.currentTarget.dataset.on) ask(more, e.currentTarget); });
+/* A second press while the first is on its way does nothing. */
+function ask(what, b, o) { b.dataset.on = 1; what.ask(null, o); clearTimeout(b.free); b.free = setTimeout(() => delete b.dataset.on, Math.max(takes(), QUIET)); }
+function all(o) { say($('#saved'), ''); say($('#found'), ''); $('#pay').innerHTML = '<span>Payment</span>'; n = 12; count(); ask(save, $('#save'), o); find.ask(null, o); pay.ask(null, o); ask(more, $('#more'), o); }
+
+function replay(o) { press('All'); shown = null; box.innerHTML = ''; load({ show: 'All', fresh: false }, o); all(o); }
+count();
+if (ui.state === 'loaded') { setSpeed('200'); box.innerHTML = orders(shown = asked); $('#pay').innerHTML = `${ui.icon('check')}<span>Payment received</span>`; say($('#found'), '1 customer found'); say($('#saved'), 'Saved'); }
+else if (ui.state === 'failed') { setSpeed('fail'); box.innerHTML = miss('Orders'); $('#pay').innerHTML = '<span class="is-bad">Payment could not be checked</span>'; say($('#found'), 'Search did not work. Type again.', true); say($('#saved'), 'Not saved. Try again.', true); }
+else replay({ ran: QUIET });
+</script>
+</body>
+</html>

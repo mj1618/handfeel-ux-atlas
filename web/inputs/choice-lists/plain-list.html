@@ -82,15 +82,16 @@
 <script>
   const $ = (s) => document.querySelector(s);
   const live = $('#live'), what = $('#what'), other = $('#other');
-  const showError = (on) => { $('#live-error').hidden = !on; live.classList.toggle('is-bad', on); };
+  const showError = (on) => { $('#live-error').hidden = !on; $('#live-error').style.visibility = ''; live.classList.toggle('is-bad', on); };
+  /* An error that is solved keeps its room, or the list would jump under a second press */
+  const solved = () => { $('#live-error').style.visibility = 'hidden'; live.classList.remove('is-bad'); };
   const whatError = (on) => { $('#what-error').hidden = !on; what.setAttribute('aria-invalid', on); };
 
-  live.addEventListener('change', () => { showError(false); $('#saved').textContent = ''; });
+  live.addEventListener('change', () => { solved(); $('#saved').textContent = ''; });
   $('#form').addEventListener('submit', (e) => {
     e.preventDefault();
     const c = live.querySelector(':checked');
-    showError(!c);
-    if (!c) { hf.announce('Select a delivery method'); live.querySelector('input').focus(); }
+    if (!c) { showError(true); hf.announce('Select a delivery method'); live.querySelector('input').focus(); }
     else $('#saved').textContent = `Saved: ${c.value}`;
   });
 
@@ -101,7 +102,7 @@
   what.addEventListener('blur', () => setTimeout(() => other.checked && !what.value.trim() && !document.activeElement.closest('#leave') && whatError(true)));
 
   /* The example in the third cell clears like a real one */
-  $('[name=err]').closest('fieldset').addEventListener('change', (e) => { e.currentTarget.classList.remove('is-bad'); $('#err-error').hidden = true; });
+  $('[name=err]').closest('fieldset').addEventListener('change', (e) => { e.currentTarget.classList.remove('is-bad'); $('#err-error').style.visibility = 'hidden'; });
 
   if (ui.state === 'chosen') live.querySelector('[value="Express delivery"]').checked = true;
   if (ui.state === 'error') showError(true);

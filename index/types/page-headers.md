@@ -572,7 +572,7 @@ Not separate options. Vary these yourself.
 - toolbars (not in the index yet)
 - table-filters (not in the index yet)
 - saved-views (not in the index yet)
-- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
+- Buttons (`buttons`): Let someone press to do something, and see that it worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
 
 ## Sources
 

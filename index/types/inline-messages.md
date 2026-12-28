@@ -177,7 +177,7 @@ The result appears next to the button you pressed, with Undo or a fix.
 
 **On a phone**
 
-The message moves below its button, 8 px under it, and what is below moves down. Undo stays on the same line, a fix button goes under the text. Buttons are full width.
+The message moves below its button, 8 px under it, and what is below moves down. Undo stays on the same line when it fits, a fix button goes under the text, lined up with it. Buttons are full width.
 
 **Accessibility**
 
@@ -427,7 +427,7 @@ Not separate options. Vary these yourself.
 - Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 - long-jobs (not in the index yet)
 - Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md)
-- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
+- Buttons (`buttons`): Let someone press to do something, and see that it worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
 
 ## Sources
 

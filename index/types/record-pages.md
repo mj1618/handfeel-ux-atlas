@@ -122,7 +122,7 @@ One column in this order: name and state, next step, four details, then the acti
 - Single-page record with section navigation (`record-pages/sections-on-one-page`): Everything on one long page, with a list of sections beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/sections-on-one-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/sections-on-one-page.jpg)
 - customer-profiles/who-and-what-now (not in the index yet)
 - customer-profiles/panel-beside-the-work (not in the index yet)
-- description-lists/press-a-value (not in the index yet)
+- Click-to-edit values (`description-lists/press-a-value`): Click a value to edit it in place. It saves by itself, with Undo in the row. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/press-a-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/press-a-value.jpg)
 - timelines/newest-first-with-notes (not in the index yet)
 
 ### 2. Tabbed record page (`record-pages/tabbed-record`)
@@ -688,7 +688,7 @@ Not separate options. Vary these yourself.
 - Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md)
 - List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md)
 - timelines (not in the index yet)
-- description-lists (not in the index yet)
+- Details and inline editing (`description-lists`): Show the details of one record, and let people correct them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md)
 - Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md)
 - Status labels and badges (`status-labels`): Tell at a glance what state something is in and whether it needs you. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md)
 - comments (not in the index yet)

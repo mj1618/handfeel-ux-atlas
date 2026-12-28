@@ -18,7 +18,7 @@
   section { margin-top: var(--sp-8); }
   section > h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
   .held { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
-  .held > li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--sp-2) var(--sp-6); align-content: center; padding: var(--sp-4); }
+  .held > li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--sp-2) var(--sp-6); align-content: start; padding: var(--sp-4); }
   .held > li + li { border-top: 1px solid var(--line); }
   .who { line-height: 20px; } .who b { display: block; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .who span { color: var(--text-muted); font-size: var(--fs-13); }
   .ask h3 { margin: 0; display: flex; gap: var(--sp-2); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
@@ -26,8 +26,8 @@
   .ask p { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; } .ask p b { color: var(--text); font-weight: var(--fw-medium); }
   .ask .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-3); }
   .ask .ui-input { width: 260px; height: var(--h-md); }
-  .ask .ui-error { flex-basis: 100%; }
-  .said { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-md); }
+  .ask .ui-error { flex-basis: 100%; margin: 0; color: var(--bad); } .ask .ui-error .ui-icon { color: inherit; }
+  .said { display: flex; align-items: center; gap: var(--sp-2); min-height: 32px; margin-block: -6px; }
   .said .ui-icon { color: var(--text-muted); } .said.is-good .ui-icon { color: var(--good); }
   .said .ui-btn { margin-left: var(--sp-2); } .said:focus { outline: 0; }
   .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); } .tools h2 { flex: 1; margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); white-space: nowrap; } .tools .ui-control { width: 240px; }
@@ -36,7 +36,7 @@
   @media (max-width: 640px) {
     .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); } section { margin-top: var(--sp-6); }
     .held > li { grid-template-columns: minmax(0, 1fr); } .who { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); } .who b { min-width: 0; }
-    .ask .acts .ui-btn { flex: 1 1 auto; } .ask .ui-input { width: 100%; height: var(--h-lg); } .tools .ui-control { width: 100%; } .ui-pagehead__actions, .ui-pagehead__actions .ui-btn { width: 100%; }
+    .ask .acts .ui-btn { flex: 1 1 auto; order: 2; } .ask .ui-error { order: 1; } .said { margin-block: 0; } .ask .ui-input { width: 100%; height: var(--h-lg); } .tools .ui-control { width: 100%; } .ui-pagehead__actions, .ui-pagehead__actions .ui-btn { width: 100%; }
     .said .ui-btn { margin-left: auto; } .ui-table--reflow tbody tr { padding-inline: 0 !important; column-gap: 0 !important; }
   }
 </style>
@@ -71,8 +71,9 @@ function head() {
   el('lead').textContent = phase === 'ready' ? 'Any that look wrong are held for you. The rest still go.'
     : phase === 'running' ? `${s} of 200 sent${h ? `, ${h} held for you` : ''}`
     : phase === 'stopped' ? `Stopped. ${s} sent, ${wait} not sent yet${h ? `, ${h} held for you` : ''}.`
-    : h ? `${s} sent today at ${clock}. ${h} held, because something looks wrong.` : going ? `${s} sent, ${going} on the way.` : `All 200 dealt with. ${s} sent${out ? `, ${out} left out` : ''}.`;
-  el('actions').innerHTML = phase === 'ready' ? '<button type="button" class="ui-btn ui-btn--primary" id="go">Send 200 invoices</button>' : phase === 'running' ? '<button type="button" class="ui-btn" id="stop">Stop sending</button>' : phase === 'stopped' ? `<button type="button" class="ui-btn ui-btn--primary" id="go">Send the other ${wait}</button>` : '';
+    : h ? `${s} sent today${going ? `, ${going} on the way` : ''}. ${h} held, because something looks wrong.` : going ? `${s} sent, ${going} on the way.` : `All 200 dealt with. ${s} sent${out ? `, ${out} left out` : ''}.`;
+  const acts = phase === 'ready' ? '<button type="button" class="ui-btn ui-btn--primary" id="go">Send 200 invoices</button>' : phase === 'running' ? '<button type="button" class="ui-btn" id="stop">Stop sending</button>' : phase === 'stopped' ? `<button type="button" class="ui-btn ui-btn--primary" id="go">Send the other ${wait}</button>` : '';
+  if (el('actions').src !== acts) el('actions').innerHTML = el('actions').src = acts; // drawing Stop again at every step would swallow the press on it and drop the focus
   el('held-title').textContent = h ? `${h} held for you` : 'Nothing is held any more'; el('held-part').hidden = !asked().length;
 }
 function item(r) {
@@ -91,12 +92,14 @@ function item(r) {
 function heldList() { el('held').replaceChildren(...asked().map(item)); }
 /* One answer changes one row. The row keeps its height, so the next question does not slide under the pointer. */
 function redraw(r, focus) { const old = $(`#held > [data-id="${r.id}"]`), li = item(r); if (!old) return heldList(); if (r.state !== 'held') li.style.minHeight = `${old.offsetHeight}px`; old.replaceWith(li); if (focus) ($('.said', li) ?? $('button, input', li)).focus({ preventScroll: true }); }
-function decide(r, how, rent) { r.state = 'decided'; r.how = how; r.now = rent; redraw(r, true); head(); ui.say(`${r.name}: goes out in a few seconds. ${held().length || 'None'} still held`); clearTimeout(r.timer); r.timer = setTimeout(() => { r.state = 'sent'; r.at = '10:44'; const f = $(`#held > [data-id="${r.id}"]`)?.contains(document.activeElement); redraw(r, f); head(); rows(); }, 6000); }
+function decide(r, how, rent) { r.state = 'decided'; r.how = how; r.now = rent; redraw(r, true); head(); ui.say(`${r.name}: goes out in a few seconds. ${held().length || 'None'} still held`); clearTimeout(r.timer); r.timer = setTimeout(() => { r.state = 'sent'; r.at = '10:44'; const f = $(`#held > [data-id="${r.id}"]`)?.contains(document.activeElement); redraw(r, f); head(); rows(); settle(); }, 6000); }
+/* Kept heights are only for the time when there is still a button to press below. */
+function settle() { if (phase === 'over' && !all.some((x) => x.state === 'held' || x.state === 'decided')) for (const li of el('held').children) li.style.minHeight = ''; }
 el('held').addEventListener('click', (e) => {
   const li = e.target.closest('[data-id]'), r = li && all[li.dataset.id]; if (!r) return;
   const w = e.target.closest('[data-way]');
   if (w) { const [, how, rent] = r.doubt.ways[w.dataset.way]; decide(r, how, rent); }
-  if (e.target.closest('[data-out]')) { r.state = 'out'; redraw(r, true); head(); ui.say(`${r.name} left out`); }
+  if (e.target.closest('[data-out]')) { r.state = 'out'; redraw(r, true); head(); ui.say(`${r.name} left out`); setTimeout(settle, 6000); }
   if (e.target.closest('[data-back]')) { clearTimeout(r.timer); r.state = 'held'; delete r.now; redraw(r, true); head(); ui.say(`${r.name} is held again`); }
   if (e.target.closest('[data-mail]')) mail(r);
 });

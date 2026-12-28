@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grouped description list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The same card around every option */
+body { background: var(--surface); }
+  .frame { max-width: 880px; margin-inline: auto; width: 100%; padding-top: 32px; gap: 16px; }
+  .none { color: var(--text-muted); }
+  .frame > .ui-card > .ui-card__head h1, .title { margin: 0; flex: 1; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .frame > .ui-card > .ui-card__head { min-height: 56px; padding-inline: 20px 12px; }
+  @media (max-width: 640px) { .frame { padding: 16px; } .frame > .ui-card > .ui-card__head { padding-left: 16px; } }
+
+/* This option */
+  .group { display: grid; gap: 12px; padding: 16px 20px 20px; } .group + .group { border-top: 1px solid var(--line); }
+  .group h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .pairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px; margin: 0; }
+  .pairs > div { min-width: 0; margin: -4px -8px; padding: 4px 8px; border-radius: var(--r-md); } .pairs > .is-long { grid-column: 1 / -1; }
+  .pairs dt { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .pairs dd { margin: 2px 0 0; line-height: 20px; overflow-wrap: anywhere; } .pairs .is-long dd { max-width: 72ch; text-wrap: pretty; }
+  .pairs dd .ui-badge { margin-left: 2px; vertical-align: 1px; } .pairs dd .ui-btn, .missing .ui-btn { height: 24px; margin: -2px 0 -2px 6px; vertical-align: top; }
+  .is-new { background: var(--wash-accent); }
+  .missing { margin: 0; line-height: 20px; color: var(--text-muted); }
+  .foot { margin: 0; padding: 12px 20px; border-top: 1px solid var(--line); }
+  /* The other usual forms and states, each with its caption */
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; } .forms[hidden] { display: none; } .forms h3 { margin: 0 0 6px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .forms .ui-card { padding: 6px 16px; } .forms .ui-dl--rows > div { padding: 8px 0; } @media (min-width: 481px) { .forms .ui-dl--rows > div { grid-template-columns: 112px minmax(0, 1fr); } } .forms .ui-skel { margin: 4px 0; }
+  #form { display: grid; gap: 28px; } #form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } #form legend { padding: 0 0 12px; font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .none + .ui-btn::before, .missing .ui-btn::before { inset: -8px -6px; }
+  @media (max-width: 640px) { .group { padding: 16px; } .foot { padding-inline: 16px; } .pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; } .pairs dd { font-size: 15px; } .pairs > .is-wide { grid-column: 1 / -1; } .forms { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page frame">
+  <section class="ui-card" aria-labelledby="t">
+    <div class="ui-card__head"><h1 id="t">Customer details</h1><span id="act"><button class="ui-btn ui-btn--sm" id="edit">Edit</button></span></div>
+    <div id="groups"></div>
+    <p class="ui-small ui-muted foot" id="foot"></p>
+  </section>
+  <div class="forms" id="forms" data-ui-when="default" aria-label="Other forms" role="group">
+    <section><h3>Label beside value</h3><div class="ui-card"><dl class="ui-dl ui-dl--rows"><div><dt>Order</dt><dd>#4182</dd></div><div><dt>Placed</dt><dd>28 Dec 2026</dd></div><div><dt>Total</dt><dd class="ui-num">$412.50</dd></div></dl></div></section>
+    <section><h3>Empty values</h3><div class="ui-card"><dl class="ui-dl ui-dl--rows"><div><dt>Mobile</dt><dd><span class="none">Not set</span></dd></div><div><dt>Tax number</dt><dd><span class="none">Not set</span></dd></div><div><dt>Phone</dt><dd class="ui-num">(02) 5550 0142</dd></div></dl></div></section>
+    <section><h3>Long values wrap</h3><div class="ui-card"><dl class="ui-dl ui-dl--rows"><div><dt>Company</dt><dd>Papadopoulos-Winterbourne and Daughters Dental Laboratories Pty Ltd</dd></div><div><dt>Email</dt><dd>accounts.payable.australia@<wbr>papadopoulos-winterbourne.example</dd></div></dl></div></section>
+    <section><h3>Loading</h3><div class="ui-card"><dl class="ui-dl ui-dl--rows" aria-busy="true"><div><dt>Order</dt><dd><span class="ui-skel" style="width:32%"></span></dd></div><div><dt>Placed</dt><dd><span class="ui-skel" style="width:48%"></span></dd></div><div><dt>Total</dt><dd><span class="ui-skel" style="width:40%"></span></dd></div></dl></div></section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="drawer" data-ui-strict>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Edit customer</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><form id="form" novalidate></form></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" form="form">Save changes</button></div>
+</dialog>
+<script>
+/* ---- One customer. The same details in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, date: D } = ui;
+const PEOPLE = [['Maya Chen', 'Sales, 24 customers'], ['Daniel Ortiz', 'Sales, 31 customers'], ['Sam Whitfield', 'On leave until 11 January'], ['Alexandra Papadopoulos-Winterbourne', 'Key accounts, 8 customers']];
+const PLANS = [['Starter', '$4.00 a seat each month, up to 10 seats'], ['Team', '$7.20 a seat each month, up to 50 seats'], ['Business', '$12.80 a seat each month, no seat limit']];
+const STATES = [['New South Wales', 'Postcodes start with 2'], ['Victoria', 'Postcodes start with 3'], ['Queensland', 'Postcodes start with 4'], ['South Australia', 'Postcodes start with 5'], ['Western Australia', 'Postcodes start with 6'], ['Tasmania', 'Postcodes start with 7']];
+const TERMS = [['On receipt', ''], ['14 days', ''], ['30 days', ''], ['60 days', '']], USED = 22; // people with a login
+const FACTS = [
+  ['contact', 'Contact', 'Contact name', 'Hannah Brooks', 'text', { must: 'Write a name.' }], ['email', 'Contact', 'Email', 'hannah@northgatedental.example', 'email'], ['phone', 'Contact', 'Phone', '(02) 5550 0142'], ['mobile', 'Contact', 'Mobile', ''],
+  ['owner', 'Contact', 'Account owner', 'Maya Chen', 'pick', { opts: PEOPLE, must: 'Choose who looks after this customer.' }], ['website', 'Contact', 'Website', 'northgatedental.example'], ['industry', 'Contact', 'Industry', 'Health care'], ['staff', 'Contact', 'Employees', '48', 'num', { unit: 'people' }], ['language', 'Contact', 'Language', 'English'],
+  ['zone', 'Contact', 'Time zone', 'Sydney, UTC+11'], ['source', 'Contact', 'Lead source', 'Referral'], ['since', 'Contact', 'Customer since', '2021-03-08', 'date'],
+  ['notes', 'Contact', 'Notes', 'Prefers email. Hannah is away on Fridays, so call reception and ask for Ravi. Deliveries go to the back entrance before 11 am, and somebody has to sign for them.', 'long'],
+  ['plan', 'Billing', 'Plan', 'Team', 'pick', { opts: PLANS, must: 'Choose a plan.' }], ['seats', 'Billing', 'Seats', '25', 'num', { unit: 'seats' }], ['renews', 'Billing', 'Renews', '2027-01-17', 'date'], ['terms', 'Billing', 'Payment terms', '30 days', 'pick', { opts: TERMS }],
+  ['pays', 'Billing', 'Payment method', 'Bank transfer'], ['billto', 'Billing', 'Invoice email', 'accounts@northgatedental.example', 'email'], ['last', 'Billing', 'Last invoice', 'INV-2046, $180.00'], ['owes', 'Billing', 'Balance', '$180.00'], ['tax', 'Billing', 'Tax number', '51 000 417 829'],
+  ['currency', 'Billing', 'Currency', 'Australian dollar'], ['credit', 'Billing', 'Credit limit', '$5,000.00'], ['discount', 'Billing', 'Discount', '10%'], ['po', 'Billing', 'Purchase order', ''],
+  ['street', 'Address', 'Street', '18 Market Street, level 2'], ['suburb', 'Address', 'Suburb', 'Newcastle'], ['state', 'Address', 'State', 'New South Wales', 'pick', { opts: STATES, must: 'Choose a state.' }], ['postcode', 'Address', 'Postcode', '2300'], ['country', 'Address', 'Country', 'Australia'], ['shipto', 'Address', 'Deliver to', 'Back entrance, Dock Lane'], ['shipby', 'Address', 'Delivery method', 'Standard, 3 to 5 days'],
+  ['number', 'Account', 'Customer number', 'C-10482'], ['status', 'Account', 'Status', 'Active'], ['signed', 'Account', 'Contract signed', '2024-01-17', 'date'], ['ends', 'Account', 'Contract ends', '2028-01-17', 'date'], ['support', 'Account', 'Support level', 'Priority, reply in 4 hours'], ['seen', 'Account', 'Last login', '2026-12-28', 'date'], ['made', 'Account', 'Created by', 'Maya Chen'], ['parent', 'Account', 'Parent company', ''],
+].map(([id, group, label, value, type = 'text', more]) => ({ id, group, label, value, type, ...more }));
+const fact = (id) => FACTS.find((f) => f.id === id), GROUPS = ['Contact', 'Billing', 'Address', 'Account'];
+/** The value as people read it: dates in words, numbers with their unit */
+const read = (f, v = f.value) => (!v ? '' : f.type === 'date' ? D.text(D.fromIso(v)) : f.type === 'num' ? `${Number(v).toLocaleString('en-AU')} ${f.unit}` : v);
+/** An email address may break after the @, not in the middle of a word */
+const soft = (html) => html.replace('@', '@<wbr>');
+const daysTo = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5);
+/** A date that comes up within 30 days says so */
+const soon = (f) => { if (!f.value || !['renews', 'ends'].includes(f.id)) return ''; const n = daysTo(f.value); return n > 30 ? '' : ` <span class="ui-badge ui-badge--${n < 0 ? 'bad' : 'warn'}">${n < 0 ? 'Ended' : `In ${n} days`}</span>`; };
+
+/* ---- This option ---- */
+/* The control that suits each kind of fact, what is in it, and what is wrong with it */
+const control = (f, id, v = f.value, more = '') => f.type === 'pick'
+  ? `<div class="ui-combo" data-ui-combo><div class="ui-control"><input class="ui-input" id="${id}" ${more}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show the list"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="${f.label}">${f.opts.map(([o, note]) => `<div class="ui-option" role="option" data-value="${o}"${o === v ? ' aria-selected="true"' : ''}>${note ? `<span class="ui-two"><span>${o}</span><small>${note}</small></span>` : `<span class="ui-option__text">${o}</span>`}</div>`).join('')}</div></div>`
+  : f.type === 'date' ? `<div class="ui-control" data-ui-date><input class="ui-input" id="${id}" data-value="${v}" autocomplete="off" ${more}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div>`
+  : f.type === 'num' ? `<div class="ui-control"><input class="ui-input" id="${id}" inputmode="decimal" value="${v}" autocomplete="off" ${more}><span class="ui-control__affix">${f.unit}</span></div>`
+  : f.type === 'long' ? `<textarea class="ui-textarea" id="${id}" ${more}>${esc(v)}</textarea>` : `<input class="ui-input" id="${id}" value="${esc(v)}" autocomplete="off" ${more}>`;
+const typed = (f, el) => { const t = el.value.trim(); return f.type === 'date' ? (t ? D.iso(D.parse(t)) || t : '') : f.type === 'pick' ? f.opts.find(([o]) => o.toLowerCase() === t.toLowerCase())?.[0] ?? t : f.type === 'num' ? t.replace(/[,\s]|[a-z]+$/gi, '') : t; };
+function problem(f, v) {
+  if (!v) return f.must ?? '';
+  if (f.type === 'date' && !D.fromIso(v)) return 'Write a date like 17 Jan 2028.';
+  if (f.type === 'num' && !/^\d+(\.\d+)?$/.test(v)) return `Write a number of ${f.unit}, such as ${read(f).split(' ')[0]}.`;
+  if (f.id === 'seats' && +v < USED) return `At least ${USED}. That many people have a login.`;
+  if (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(v)) return 'Write an address like name@company.com.';
+  if (f.type === 'pick' && !f.opts.some(([o]) => o === v)) return `Choose a ${f.label.toLowerCase()} from the list.`;
+  return '';
+}
+/* What people look up most stands first in every group */
+const SHOWN = { Contact: ['contact', 'email', 'phone', 'owner', 'website', 'since', 'notes'], Billing: ['plan', 'seats', 'renews', 'terms', 'billto', 'po'], Address: ['street', 'suburb', 'state', 'postcode', 'country', 'shipto'] };
+const FIELDS = Object.values(SHOWN).flat().map(fact), canEdit = ui.state !== 'view-only'; let changed = [], failed = ui.state === 'part-failed' ? 'Billing' : '';
+if (ui.state === 'long') Object.entries({ contact: 'Alexandra Papadopoulos-Winterbourne', email: 'accounts.payable.australia@papadopoulos-winterbourne.example', website: 'www.papadopoulos-winterbourne-and-daughters.example/australia', owner: 'Alexandra Papadopoulos-Winterbourne', street: 'Unit 4, Building C, Papadopoulos Business Park, 1180 Old Pacific Highway', shipto: 'Reception on level 2, or the loading dock behind Building C after 3 pm', po: 'PO-2026-NORTHGATE-DENTAL-000318-REVISED', notes: `${fact('notes').value} Invoices need the purchase order number in the subject line or their system sends them back. The practice closes for two weeks from Christmas Eve, and orders placed then go out in the second week of January.` }).forEach(([k, v]) => { fact(k).value = v; });
+if (ui.state === 'empty-values') FACTS.forEach((f) => { if (!['contact', 'email', 'phone', 'country', 'owner'].includes(f.id)) f.value = ''; });
+
+const add = (f, words = 'Add') => (canEdit ? `<button type="button" class="ui-btn ui-btn--link" data-add="${f.id}" aria-label="Add ${f.label.toLowerCase()}">${words}</button>` : '');
+const pair = (f) => `<div class="${f.type === 'long' ? 'is-long' : f.type === 'email' || f.id === 'website' ? 'is-wide' : ''}${changed.includes(f.id) ? ' is-new' : ''}"><dt>${f.label}</dt><dd>${f.value ? `<span${f.type === 'text' || f.type === 'long' || f.type === 'pick' ? '' : ' class="ui-num"'}>${soft(esc(read(f)))}</span>${soon(f)}` : `<span class="none">Not set</span>${add(f)}`}</dd></div>`;
+function draw() {
+  $('#groups').innerHTML = ui.state === 'loading' ? Object.entries(SHOWN).map(([g, ids]) => `<section class="group"><h2>${g}</h2><div class="pairs">${ids.slice(0, 3).map((id, i) => `<div><span class="ui-skel" style="width:${[52, 40, 60][i % 3]}%"></span><br><span class="ui-skel" style="width:${[84, 70, 58, 76][i % 4]}%"></span></div>`).join('')}</div></section>`).join('')
+    : Object.entries(SHOWN).map(([g, ids]) => {
+      const all = ids.map(fact), given = all.filter((f) => f.value), blank = all.filter((f) => !f.value), gather = blank.length > all.length / 2; // mostly empty: say it once, not nine times
+      const body = g === failed ? `<div class="ui-alert ui-alert--bad"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p>Billing did not load.</p></div><button class="ui-btn ui-btn--sm" data-retry>Try again</button></div>`
+        : `${gather && !given.length ? '' : `<dl class="pairs">${(gather ? given : all).map(pair).join('')}</dl>`}${gather ? `<p class="missing">Not set: ${blank.map((f) => f.label.toLowerCase()).join(', ')}. ${add(blank[0], given.length ? 'Add them' : `Add ${g.toLowerCase()} details`)}</p>` : ''}`;
+      return `<section class="group" aria-labelledby="g-${g}"><h2 id="g-${g}">${g}</h2>${body}</section>`;
+    }).join('');
+  $('#groups').setAttribute('aria-busy', ui.state === 'loading'); $('#act').hidden = !canEdit || ui.state === 'loading';
+  $('#foot').textContent = ui.state === 'loading' ? '' : changed.length ? 'Updated just now by you' : canEdit ? 'Updated 14 December by Daniel Ortiz' : 'You can view this customer. Ask an admin to change something.';
+}
+draw();
+
+/* Changing happens in one form beside the page, with the same groups in the same order */
+function edit(id) {
+  $('#form').innerHTML = Object.entries(SHOWN).map(([g, ids]) => `<fieldset><legend>${g}</legend><div class="ui-fields">${ids.map(fact).map((f) => `<div class="ui-field${f.type === 'num' || f.type === 'date' ? ' is-half is-keep' : ''}"><label class="ui-label" for="in-${f.id}">${f.label}</label>${control(f, `in-${f.id}`)}</div>`).join('')}</div></fieldset>`).join('');
+  ui.open('drawer', id ? $(`[data-add="${id}"]`) : $('#edit')); const at = $(`#in-${id ?? 'contact'}`); at.focus(); at.select?.(); at.scrollIntoView({ block: 'center' });
+}
+$('#edit').onclick = () => edit();
+$('#groups').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (b) edit(b.dataset.add); if (e.target.closest('[data-retry]')) { failed = ''; draw(); $('#g-Billing').tabIndex = -1; $('#g-Billing').focus({ focusVisible: false }); ui.say('Billing loaded'); } });
+$('#form').addEventListener('submit', (e) => {
+  e.preventDefault(); const now = FIELDS.map((f) => [f, typed(f, $(`#in-${f.id}`))]); let first;
+  $$('.ui-error', e.target).forEach((x) => x.remove());
+  for (const [f, v] of now) { const el = $(`#in-${f.id}`), wrong = v === f.value ? '' : problem(f, v); if (!wrong) { el.removeAttribute('aria-invalid'); continue; } first ??= el; el.setAttribute('aria-invalid', true); el.setAttribute('aria-describedby', `e-${f.id}`); el.closest('.ui-field').insertAdjacentHTML('beforeend', `<p class="ui-error" id="e-${f.id}">${icon('alert', 'sm')}<span>${wrong}</span></p>`); }
+  if (first) { first.focus(); return; }
+  const diff = now.filter(([f, v]) => v !== f.value), before = diff.map(([f]) => [f, f.value]); sent = true; ui.close('drawer'); if (!diff.length) return;
+  diff.forEach(([f, v]) => { f.value = v; }); changed = diff.map(([f]) => f.id); draw(); $('#edit').focus({ focusVisible: false }); $('.is-new')?.scrollIntoView({ block: 'nearest' });
+  ui.toast(diff.length === 1 ? `${diff[0][0].label} changed` : `${diff.length} details changed`, { action: 'Undo', onAction() { before.forEach(([f, v]) => { f.value = v; }); changed = []; draw(); } });
+});
+/* Closing without saving is not asked about: the words are kept, and one press brings them back */
+let sent = false;
+$('#drawer').addEventListener('close', () => { const touched = !sent && FIELDS.some((f) => typed(f, $(`#in-${f.id}`)) !== f.value); sent = false; if (touched) ui.toast('Your changes were not saved', { kind: 'info', action: 'Keep editing', onAction() { const f = FIELDS.find((x) => typed(x, $(`#in-${x.id}`)) !== x.value); ui.open('drawer', $('#edit')); $(`#in-${f?.id ?? 'contact'}`).focus(); } }); });
+if (ui.state === 'editing') addEventListener('load', () => edit());
+</script>
+</body>
+</html>

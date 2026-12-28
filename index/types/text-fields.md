@@ -578,7 +578,7 @@ Not separate options. Vary these yourself.
 - Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md)
 - Search and pick fields (`comboboxes`): Find one record or person in a long list by typing a little, and pick it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md)
 - saving-changes (not in the index yet)
-- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
+- Buttons (`buttons`): Let someone press to do something, and see that it worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
 
 ## Sources
 

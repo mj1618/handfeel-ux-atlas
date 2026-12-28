@@ -20,10 +20,12 @@
   .prods tr.is-new > * { background: var(--wash-accent); }
   @media (min-width: 641px) { .prods tr:is(:hover, .is-new) > :first-child { box-shadow: -12px 0 var(--wash-1); } .prods tr:is(:hover, .is-new) > :last-child { box-shadow: 12px 0 var(--wash-1); }
     .prods tr.is-new > :first-child { box-shadow: -12px 0 var(--wash-accent); } .prods tr.is-new > :last-child { box-shadow: 12px 0 var(--wash-accent); } }
+  .sold tr.is-new > *, .answers tr.is-new > * { background: var(--wash-accent); }
   .more { display: flex; align-items: center; justify-content: center; gap: var(--sp-3); margin: var(--sp-5) 0 0; }
   .brand { display: flex; align-items: center; gap: 10px; min-height: 40px; margin-bottom: var(--sp-3); padding: 0 6px; font-weight: var(--fw-strong); }
   @media (max-width: 640px) {
     .on-phone { display: inline; }
+    #list tr.is-new { background: var(--wash-accent); } #list tr.is-new > * { background: none; }
     .ui-pagehead__title { flex: 1 1 auto; } .ui-pagehead__actions { flex: 0 0 auto; }
     .ui-page { gap: var(--sp-4); } .ui-table--reflow tr.is-wait { height: 84px; align-content: start; row-gap: 0; } .ui-table--reflow tr.is-wait > * { height: 20px !important; }
     #list { margin-inline: calc(var(--sp-4) * -1); } 
@@ -100,6 +102,8 @@ addEventListener('DOMContentLoaded', () => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   $('#drawer .ui-dialog__body').append($('.ui-sidebar nav').cloneNode(true));
   document.addEventListener('click', (e) => {
+    // After Undo the message is gone: the focus goes back to the header, not to nowhere.
+    if (e.target.closest('.ui-toast')) setTimeout(() => { if (document.activeElement === document.body) ($('#figs [aria-current]') ?? $('.ui-pagehead .ui-btn--primary:not([hidden])'))?.focus({ preventScroll: true, focusVisible: false }); });
     const a = e.target.closest('.ui-nav__item'); if (!a) return;
     e.preventDefault(); if (a.closest('dialog')) ui.close('drawer');
     if (!a.hasAttribute('aria-current')) ui.toast('Only the Products page is part of this demo', { kind: 'info' });
@@ -232,7 +236,7 @@ Wine glass, set of 6|Kitchen|48.95|43|
   }
   const skeleton = () => { $('#list').innerHTML = `<div class="ui-tablewrap" aria-busy="true"><table class="ui-table ui-table--reflow prods">${HEAD}<tbody>${Array.from({ length: 9 }, (_, i) => `<tr class="is-wait"><td data-m="title"><span class="ui-skel" style="width:${[62, 48, 71, 55, 66, 44, 58, 69, 51][i]}%"></span></td><td><span class="ui-skel" style="width:64px"></span></td><td data-m="end"><span class="ui-skel" style="width:28px;margin-left:auto"></span></td><td></td><td><span class="ui-skel" style="width:48px;margin-left:auto"></span></td></tr>`).join('')}</tbody></table></div>`; };
   const query = () => $('#find')?.value.trim() ?? '';
-  const found = (rows) => (query() ? rows.filter((p) => ui.matches(`${p.name} ${p.group} ${p.sku}`, query())) : rows);
+  const found = (rows) => (query() ? rows.filter((p) => ui.matches(`${p.name} ${p.group} ${p.sku} ${{ o: 'Out of stock', l: 'Low stock' }[p.kind] ?? p.note}`, query())) : rows);
   $('#find')?.addEventListener('input', () => { shown = 25; refresh(); });
 
   /* ---- Add product: a short form, then the new row on top with a way back ---- */
@@ -244,7 +248,7 @@ Wine glass, set of 6|Kitchen|48.95|43|
     const price = parseFloat($('#a-price').value.replace(/[$,]/g, ''));
     const bad = need.filter(([id, text]) => wrong(id, id === 'a-price' ? (price > 0 ? '' : text) : $(`#${id}`).value.trim() ? '' : text));
     if (bad.length) return document.getElementById(bad[0][0]).focus();
-    const p = { id: PRODUCTS.length, name: $('#a-name').value.trim(), sku: $('#a-sku').value.trim() || `NEW-${PRODUCTS.length + 1}`, group: $('#a-cat').value, price, stock: +$('#a-stock').value || 0, kind: '', note: '' };
+    const p = { id: PRODUCTS.length, name: $('#a-name').value.trim(), sku: $('#a-sku').value.trim() || `NEW-${PRODUCTS.length + 1}`, group: $('#a-cat').value, price, stock: +$('#a-stock').value || 0, kind: +$('#a-stock').value ? '' : 'o', note: 'Added just now' };
     PRODUCTS.unshift(p); fresh = p; if ($('#find')) $('#find').value = '';
     ui.close('add'); form.reset(); refresh();
     ui.toast(`${p.name} added`, { action: 'Undo', onAction: () => { PRODUCTS.splice(PRODUCTS.indexOf(p), 1); refresh(); hf.announce(`${p.name} removed`); } });
@@ -267,7 +271,7 @@ Wine glass, set of 6|Kitchen|48.95|43|
   const rowsOf = (v) => {
     const s = span(), rows = PRODUCTS.filter((p) => (!v.kind || p.kind === v.kind) && (!v.group || p.group === v.group)).map((p) => ({ ...p, sold: sold(p, s) }));
     const by = { sold: (a, b) => b.sold - a.sold, least: (a, b) => a.sold - b.sold, name: (a, b) => a.name.localeCompare(b.name), stock: (a, b) => a.stock - b.stock }[v.sort];
-    return (v.slow ? rows.filter((p) => p.stock > p.sold * 4) : rows).sort((a, b) => by(a, b) || a.name.localeCompare(b.name));
+    return (v.slow ? rows.filter((p) => p.stock > p.sold * 4) : rows).sort((a, b) => (b.id === fresh?.id) - (a.id === fresh?.id) || by(a, b) || a.name.localeCompare(b.name));
   };
   const changed = () => now.group !== VIEWS[view].group || now.sort !== VIEWS[view].sort;
 
@@ -287,7 +291,7 @@ Wine glass, set of 6|Kitchen|48.95|43|
     $('#group').value = now.group; $('#sort').value = now.sort;
     $('#changed').hidden = !changed(); $('#save').hidden = !VIEWS[view].mine;
     const cut = rows.slice(0, shown);
-    $('#list').innerHTML = rows.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow sold"><caption class="ui-sr">${esc(document.title)}</caption><thead><tr><th>Product</th><th>Category</th><th class="is-num">In stock</th><th class="is-num">Sold</th><th class="is-num">Sales</th></tr></thead><tbody>${cut.map((p) => `<tr><td data-m="title"><span class="ui-two"><span>${esc(p.name)}</span><small>${esc(p.sku)}</small></span></td><td>${p.group}</td><td class="is-num" data-m="meta">${n(p.stock)}<span class="on-phone"> in stock</span></td><td class="is-num" data-m="end">${n(p.sold)}<span class="on-phone"> sold</span></td><td class="is-num" data-m="meta-end">${ui.money(p.sold * p.price)}</td></tr>`).join('')}</tbody></table></div>${rows.length > cut.length ? `<p class="more"><button type="button" class="ui-btn" id="more">Show ${Math.min(25, rows.length - cut.length)} more</button><span class="ui-muted">${cut.length} of ${rows.length}</span></p>` : ''}` : `<div class="ui-empty"><h3>No products in this view</h3><p>${now.group ? 'Try another category.' : ''}</p></div>`;
+    $('#list').innerHTML = rows.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow sold"><caption class="ui-sr">${esc(document.title)}</caption><thead><tr><th>Product</th><th>Category</th><th class="is-num">In stock</th><th class="is-num">Sold</th><th class="is-num">Sales</th></tr></thead><tbody>${cut.map((p) => `<tr${p.id === fresh?.id ? ' class="is-new"' : ''}><td data-m="title"><span class="ui-two"><span>${esc(p.name)}</span><small>${esc(p.sku)}</small></span></td><td>${p.group}</td><td class="is-num" data-m="meta">${n(p.stock)}<span class="on-phone"> in stock</span></td><td class="is-num" data-m="end">${n(p.sold)}<span class="on-phone"> sold</span></td><td class="is-num" data-m="meta-end">${ui.money(p.sold * p.price)}</td></tr>`).join('')}</tbody></table></div>${rows.length > cut.length ? `<p class="more"><button type="button" class="ui-btn" id="more">Show ${Math.min(25, rows.length - cut.length)} more</button><span class="ui-muted">${cut.length} of ${rows.length}</span></p>` : ''}` : `<div class="ui-empty"><h3>No products in this view</h3><p>${now.group ? 'Try another category.' : ''}</p></div>`;
     $('#more')?.addEventListener('click', () => { shown += 25; refresh(); });
     menus(); if (say) hf.announce(`${document.title.replace(', Northgate', '')}, ${rows.length} products`);
   }
@@ -305,7 +309,7 @@ Wine glass, set of 6|Kitchen|48.95|43|
   });
   let pair = null;
   const tell = (v) => { pair = v; $('#picked').textContent = v[0] === v[1] ? `${day(v[0])}. Press a second day to end it.` : `${day(v[0])} to ${day(v[1])}`; };
-  function dates() { const c = $('#cal'); if (!c.firstChild) { c.dataset.months = innerWidth > 640 ? 2 : 1; c.dataset.value = '2026-11-02/2026-11-15'; c.setAttribute('data-ui-calendar', ''); const p = c.parentNode, k = c.cloneNode(); c.replaceWith(k); k.addEventListener('ui:change', (e) => tell([e.detail.from, e.detail.to])); } tell(own ?? ['2026-11-02', '2026-11-15']); ui.open('dates', $('#b-when')); }
+  function dates() { const c = $('#cal'); if (!c.firstChild) { c.dataset.months = innerWidth > 640 ? 2 : 1; c.dataset.value = '2026-11-02/2026-11-15'; c.setAttribute('data-ui-calendar', ''); const p = c.parentNode, k = c.cloneNode(); c.replaceWith(k); k.addEventListener('ui:change', (e) => tell([e.detail.from, e.detail.to])); } tell(own ?? ['2026-11-02', '2026-11-15']); ui.open('dates', $('#b-when')); requestAnimationFrame(() => $('#cal [tabindex="0"]')?.focus()); }
   $('#use').addEventListener('click', () => { own = pair; when = 'own'; ui.close('dates'); write(); refresh(true); });
 
   const edit = () => { now.group = $('#group').value; now.sort = $('#sort').value; shown = 25; refresh(); };

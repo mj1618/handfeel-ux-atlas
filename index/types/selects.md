@@ -315,7 +315,7 @@ Arrow and dotted line are always shown. The value stands under its label, and th
 
 - Native select (`selects/system-list`): A styled field that opens the device's own list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/system-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/system-list.jpg)
 - Select with descriptions (`selects/rich-rows`): Each option shows a second line, a price, or why it is unavailable. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/rich-rows.jpg)
-- description-lists/press-a-value (not in the index yet)
+- Click-to-edit values (`description-lists/press-a-value`): Click a value to edit it in place. It saves by itself, with Undo in the row. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/press-a-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/press-a-value.jpg)
 - Reads as text, edits in place (`text-fields/edits-in-place`): The value is plain text until you press it; then the same words become a box in the same spot, and leaving saves. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/edits-in-place.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/edits-in-place.jpg)
 - saving-changes/saves-itself (not in the index yet)
 - table-filters/a-sentence (not in the index yet)
@@ -562,7 +562,7 @@ Not separate options. Vary these yourself.
 - Radio groups and choice cards (`choice-lists`): Choose one of a few options with everything needed to decide in view. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md)
 - Multi-selects and tag inputs (`multi-selects`): Let someone pick several things from a list, and see what they picked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md)
 - saving-changes (not in the index yet)
-- description-lists (not in the index yet)
+- Details and inline editing (`description-lists`): Show the details of one record, and let people correct them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md)
 
 ## Sources
 

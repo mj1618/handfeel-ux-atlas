@@ -85,6 +85,7 @@ const RULES = {
 const ORDER = Object.keys(RULES), kept = {}, shown = {}; // kept: the exact value somebody said yes to
 
 function paint(id) {
+  if (id === 'day') { const d = ui.date.parse(el(id).value), f = el(id).closest('[data-ui-date]'); if (d && f.uiValue !== ui.date.iso(d)) f.uiSet?.(ui.date.iso(d)); } // the calendar opens on the same day
   const i = el(id), r = RULES[id](i.value), box = i.closest('.ui-control') ?? i, out = el(`${id}-say`), ok = r?.odd && kept[id] === i.value.trim();
   if (!r?.odd) delete kept[id];
   shown[id] = r; box.classList.toggle('is-doubt', !!r?.odd && !ok);
@@ -112,8 +113,10 @@ form.addEventListener('focusout', (e) => { const id = e.target.id; if (RULES[id]
 form.addEventListener('input', (e) => { const id = e.target.id; if (!shown[id]) return;
   /* A question about the old value goes with the first key; the new value is judged on leaving. An error goes when it is right. */
   if (shown[id].odd || !RULES[id](e.target.value)?.wrong) { delete kept[id]; shown[id] = null; el(`${id}-say`).innerHTML = ''; (e.target.closest('.ui-control') ?? e.target).classList.remove('is-doubt'); e.target.removeAttribute('aria-invalid'); e.target.removeAttribute('aria-describedby'); count(); } });
+/* A bill is paid in the future: a day without a year that has just passed means next year. */
+const ahead = (v) => { const d = ui.date.parse(v); return d && /^\s*\d{1,2}(st|nd|rd|th)?[\s/.-]*([a-z]{3,}|\d{1,2})\s*$/i.test(v) && d < ui.date.today() ? ui.date.text(new Date(d.getFullYear() + 1, d.getMonth(), d.getDate())) : v; };
 /* The kit's date box has its own message for a day it cannot read; here ours is used. */
-form.addEventListener('change', (e) => { if (e.target.id === 'day' && !ui.date.parse(e.target.value)) e.stopPropagation(); }, true);
+form.addEventListener('change', (e) => { if (e.target.id !== 'day') return; e.target.value = ahead(e.target.value); if (!ui.date.parse(e.target.value)) e.stopPropagation(); }, true);
 form.addEventListener('ui:change', (e) => { if (e.target.matches('[data-ui-date]')) { paint('day'); count(); } });
 form.addEventListener('click', (e) => {
   const c = e.target.closest('[data-change]'), k = e.target.closest('[data-keep]'), id = c?.dataset.change ?? k?.dataset.keep; if (!id) return;

@@ -87,7 +87,7 @@ const RULES = {
 const ORDER = Object.keys(RULES), was = {}; // was: fields that have been wrong at least once
 const problem = (id, all) => { const v = el(id).value, r = RULES[id]; return v.trim() ? r.check(v) || null : all && r.need ? { text: r.need } : null; };
 
-function paint(id, p) {
+function paint(id, p, tick = true) {
   const input = el(id), field = input.closest('.ui-field'), help = $('.ui-help', field);
   $('.ui-error', field)?.remove(); $('.okay', field)?.remove();
   if (p) {
@@ -98,7 +98,7 @@ function paint(id, p) {
     field.append(m);
   } else {
     input.removeAttribute('aria-invalid');
-    if (was[id] && input.value.trim()) $('.ui-label', field).insertAdjacentHTML('beforeend', `<span class="okay">${ui.icon('check', 'sm')}Fixed</span>`);
+    if (tick && was[id] && input.value.trim()) $('.ui-label', field).insertAdjacentHTML('beforeend', `<span class="okay">${ui.icon('check', 'sm')}Fixed</span>`);
   }
   if (help) help.hidden = !!p;
   const by = [p && `${id}-err`, help && !p && help.id].filter(Boolean).join(' ');
@@ -115,14 +115,17 @@ for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, () 
 function leave(id) {
   const i = el(id); if (['name', 'email', 'post', 'phone'].includes(id)) i.value = i.value.trim();
   const had = i.hasAttribute('aria-invalid'), p = problem(id, had);
-  if (!had && !p) return; // right the first time: nothing to say
+  if (!had && !p) { // right the first time: nothing to say. Put right just now: say so
+    if (was[id] && i.value.trim() && !$('.okay', i.closest('.ui-field'))) { paint(id, null); ui.say(`${$('.ui-label', i.closest('.ui-field')).firstChild.textContent.replace('optional', '').trim()} is fixed`); }
+    return;
+  }
   if (p && $(`#${id}-err > span`)?.textContent === p.text && !p.fix === !$(`#${id}-err .fix`)) return;
   paint(id, p); count(); if (p) ui.say(p.text);
 }
 const form = el('form');
 form.addEventListener('focusout', (e) => { const id = e.target.id; if (!RULES[id]) return; if (pressing) document.addEventListener('click', () => setTimeout(() => form.hidden || leave(id)), { once: true }); else leave(id); });
-/* While it is wrong, every key checks again, so the message goes the moment it is right. */
-form.addEventListener('input', (e) => { const id = e.target.id; if (!RULES[id]) return; if (e.target.hasAttribute('aria-invalid') && !problem(id, true)) { paint(id, null); count(); ui.say(`${$('.ui-label', e.target.closest('.ui-field')).firstChild.textContent.trim()} is fixed`); }
+/* While it is wrong, every key checks again, so the message goes the moment it is right. The tick waits for leaving: 3 may become 300. */
+form.addEventListener('input', (e) => { const id = e.target.id; if (!RULES[id]) return; if (e.target.hasAttribute('aria-invalid') && !problem(id, true)) { paint(id, null, false); count(); }
   else { $(`#${id}-err .fix`)?.remove(); if (problem(id)) $('.okay', e.target.closest('.ui-field'))?.remove(); } // a suggestion for the old value would mislead
   });
 form.addEventListener('click', (e) => { const b = e.target.closest('[data-fix]'); if (!b) return; const id = b.closest('.ui-error').id.replace('-err', ''), i = el(id); i.value = b.dataset.fix; paint(id, problem(id, true)); count(); i.focus(); ui.say(`Changed to ${b.dataset.fix}`); });

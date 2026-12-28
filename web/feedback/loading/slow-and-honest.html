@@ -1,234 +1,131 @@
 <!doctype html>
-<html lang="en-AU" data-theme="plain">
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loading: slow, and honest about it</title>
+<title>Long-wait loading message</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  body { background: var(--surface); }
-  main { max-width: 1360px; margin: 0 auto; padding: 24px 24px 56px; display: grid; gap: 20px; }
-  .brand { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-md); background: var(--text); color: var(--surface); }
-  .brand svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .ui-topbar { gap: 10px; padding: 0 16px; }
-
-  /* The strip that sets how fast the pretend server answers. It is not part of the design. */
-  .demo { display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; min-height: 48px; padding: 7px 24px; border-bottom: 1px dashed var(--line-field); background: var(--bg); color: var(--text-muted); font-size: var(--fs-13); }
-  .demo b { color: var(--text); font-weight: var(--fw-strong); }
-  .demo .ui-segment > button { padding: 0 10px; font-size: var(--fs-13); }
-  [data-preview] .demo { display: none; }
-
-  /* Outline bars. Each stands in a line box of the text it replaces, so both have the same height. */
-  .bar { display: block; height: 20px; padding: 5px 0; }
-  .bar > .ui-skel { max-width: 100%; }
-  .ui-two .bar { height: 18px; padding: 4px 0; overflow: visible; }
-  .is-num .bar > .ui-skel { margin-left: auto; }
-  @media (prefers-reduced-motion: reduce) { .ui-skel, .ui-progress { animation: none !important; } }
-
-  @media (max-width: 860px) { .ui-toasts { bottom: 72px; } main { padding: 16px 16px 96px; gap: 16px; } .demo { padding: 7px 16px; } }
+  body { background: var(--bg); }
+  main { max-width: 808px; margin: 0 auto; padding: 32px 24px 24px; }
+  /* The panel. Its body always has room for six rows, so nothing below it ever moves. */
+  .panel .ui-card__head { min-height: 56px; padding-left: 16px; padding-right: 12px; } .panel .ui-card__title { font-size: var(--fs-16); line-height: 24px; } .panel .ui-card__title:focus { outline: 0; }
+  .panel__body { position: relative; display: grid; align-content: start; min-height: 308px; }
+  .orders { table-layout: fixed; } .orders th:nth-child(1) { width: 92px; } .orders th:nth-child(3) { width: 24%; } .orders th:nth-child(4) { width: 116px; }
+  .orders :is(td, th):first-child { padding-left: 16px; } .orders :is(td, th):last-child { padding-right: 16px; } .orders td { height: 45px; } .orders th { height: 38px; }
+  .orders tbody tr:last-child > * { border-bottom: 0; } .orders td.ui-truncate { max-width: 0; }
+  .miss { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 308px; padding: 24px 16px; text-align: center; } .miss p { margin: 0; } .miss .ui-icon { color: var(--bad); margin-bottom: 4px; } .miss .ui-btn { margin-top: 12px; }
+  /* Sets how long the pretend server takes. Not part of the design. */
+  .demo { display: flex; align-items: center; justify-content: center; gap: 8px 12px; margin-top: 20px; color: var(--text-muted); font-size: var(--fs-13); } [data-preview] .demo { display: none; }
+  /* The spinner has a fixed place, so it does not move when the words below it change. */
+  .wait { display: grid; justify-items: center; align-content: start; gap: 4px; min-height: 308px; padding: 56px 16px 16px; text-align: center; } .wait p { margin: 0; } .wait p:focus { outline: 0; } .wait .ui-spinner { width: 32px; height: 32px; border-width: 3px; margin-bottom: 12px; }
+  .wait__acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; margin-top: 16px; min-height: 32px; }
   @media (max-width: 640px) {
-    .demo { gap: 8px; } .demo .ui-segment { flex: 1; } .demo .ui-segment > button { flex: 1; padding: 0 4px; }
-    .demo__long { display: none; }
+    main { padding: 16px 12px 24px; }
+    .panel .ui-card__head { flex-wrap: wrap; padding: 8px 12px 12px 16px; gap: 8px; } .panel .ui-card__head .ui-segment { order: 3; flex: 1 0 100%; margin-left: -4px; width: 100%; } .panel .ui-segment > button { flex: 1; height: 40px; }
+    .panel__body, .miss { min-height: 390px; }
+    .orders.ui-table--reflow tbody tr, .orders.ui-table--reflow tbody tr:not(:has([data-m="check"])) { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 8px; padding: 11px 16px 11px 8px; height: 65px; } .orders.ui-table--reflow tbody tr:last-child { border-bottom: 0; }
+    .orders.ui-table--reflow tbody :is(td, th) { height: auto; padding: 0; max-width: none; } .orders [data-m="title"] { font-weight: var(--fw-medium); }
+    .demo { flex-direction: column; } .demo .ui-segment { width: 100%; } .demo .ui-segment > button { flex: 1; height: 40px; }
+    .wait { min-height: 390px; padding-top: 72px; }
   }
-
-  main { max-width: 960px; }
-  .ask { display: flex; gap: 8px; } .ask .ui-control { flex: 1; } .ask .ui-btn { min-width: 88px; }
-
-  /* The waiting place has one height from the first second to the last, so the buttons never move under a finger. */
-  .wait { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 14px; align-content: start; min-height: 208px; padding: 24px 0; border-top: 1px solid var(--line); }
-  .wait > .ui-spinner, .wait > .ui-icon { margin-top: 2px; color: var(--text-muted); }
-  .wait h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; letter-spacing: -.006em; text-wrap: pretty; } .wait h2:focus { outline: 0; }
-  .wait__text { min-height: 60px; padding-top: 4px; } .wait__text p { margin: 0; max-width: 60ch; text-wrap: pretty; } .wait__text p + p { margin-top: 2px; color: var(--text-muted); }
-  #told:focus { outline: 0; }
-  .wait__acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-
-  .log { table-layout: fixed; } .log :is(td, th):first-child { padding-left: 0; } .log :is(td, th):last-child { padding-right: 0; }
-  .log th:nth-child(1) { width: 124px; } .log th:nth-child(3) { width: 15%; } .log th:nth-child(4) { width: 72px; } .log__when { display: none; }
-  .found { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; } .found h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .found h2:focus { outline: 0; } .found p { margin: 0; color: var(--text-muted); } .found > div:first-child { padding: 8px 0; }
-  .more { padding-top: 16px; }
-  .today .ui-list__row { min-height: 52px; } .today .ui-num { width: 44px; font-weight: var(--fw-medium); }
-  .run { flex: none; width: 14px; height: 14px; } .run--done { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); } .ui-tabbar a { position: relative; } .ui-tabbar .run { position: absolute; top: 7px; left: calc(50% + 13px); } .ui-navbar .ui-tab .run { order: 2; }
-  @container ui-table (max-width: 640px) {
-    .log.ui-table--reflow tbody tr { padding: 10px 0; grid-template-columns: minmax(0, 1fr) auto; } .log.ui-table--reflow [data-m="title"] { grid-column: 1; } .log.ui-table--reflow [data-m="end"] { grid-column: 2; align-self: start; } .log__when { display: inline; }
-  }
-  @media (max-width: 640px) { .wait { min-height: 268px; } .wait__text { min-height: 84px; } }
 </style>
 </head>
 <body>
-<aside class="demo" aria-label="Demo controls, not part of the design">
-  <span><b>Demo</b><span class="demo__long"> &nbsp;The search takes</span></span>
-  <span class="ui-segment" role="group" aria-label="The search takes">
-    <button type="button" aria-pressed="false" value="2">2 s</button><button type="button" aria-pressed="true" value="20">20 s</button><button type="button" aria-pressed="false" value="75">75 s</button><button type="button" aria-pressed="false" value="fail">Fails</button>
-  </span>
-  <button type="button" class="ui-btn ui-btn--sm" id="fast" data-ui-press aria-pressed="false">5 times faster</button>
-</aside>
+<main>
 <!-- handfeel:component:start -->
-<div id="frame"></div>
-<main id="page"></main>
-<nav class="ui-tabbar" id="tabs" aria-label="Main"></nav>
+<section class="ui-card panel" aria-labelledby="t-orders" id="orders">
+  <div class="ui-card__head"><h2 class="ui-card__title" id="t-orders" tabindex="-1">Orders</h2>
+    <span class="ui-segment" role="group" aria-label="Show"><button type="button" aria-pressed="true" value="All">All</button><button type="button" aria-pressed="false" value="Unpaid">Unpaid</button><button type="button" aria-pressed="false" value="Paid">Paid</button></span>
+    <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-refresh aria-label="Refresh orders" title="Refresh"><i data-ui-icon="refresh"></i></button></div>
+  <div class="panel__body"></div>
+</section>
 <!-- handfeel:component:end -->
+<div class="demo"><span id="demo-l">Demo: play it again with a wait of</span><span class="ui-segment" role="group" aria-labelledby="demo-l" id="demo"><button type="button" aria-pressed="false" value="2000">2 s</button><button type="button" aria-pressed="false" value="10000">10 s</button><button type="button" aria-pressed="true" value="40000">40 s</button><button type="button" aria-pressed="false" value="fail">Fails</button></span></div>
+</main>
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
-  const esc = ui.escape, hold = hf.preview; // a gallery card stands still
-  const bar = (w) => `<span class="bar"><span class="ui-skel" style="width:${w}"></span></span>`;
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
 
-  /* ---- The frame: the same links in the bar on top and at the bottom of a phone ---- */
-  const logo = '<span class="brand" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M2 8c3-2.500 5.500-1.500 8 2.500C12.500 6.500 15 5.500 18 8M7.500 12.500 10 14.500l2.500-2"/></svg></span>';
-  function frame(pages = [], current) {
-    const link = (p, cls) => `<a ${cls ? `class="${cls}"` : ''} href="#${p.id}" data-page="${p.id}"${p.id === current ? ' aria-current="page"' : ''}>${cls ? '' : ui.icon(p.icon)}<span>${p.name}</span></a>`;
-    $('#frame').innerHTML = `<header class="ui-navbar"><span class="ui-navbar__brand">${logo}Fulmar Flight School</span>${pages.length ? `<nav class="ui-navbar__links" aria-label="Main">${pages.map((p) => link(p, 'ui-tab')).join('')}</nav>` : ''}<span class="ui-navbar__end"><span class="ui-avatar ui-avatar--3 ui-avatar--sm" role="img" aria-label="Signed in as Edda Holm">EH</span></span></header>
-      <header class="ui-topbar">${logo}<span class="ui-truncate">Fulmar Flight School</span></header>`;
-    if (pages.length) $('#tabs').innerHTML = pages.map((p) => link(p, '')).join('');
+/* ---- The orders. A refresh finds one more, and that one bill was paid. ---- */
+const ORDERS = [
+  ['#1046', 'Harbour Bakery', 'Unpaid', 420], ['#1045', 'Lakeside Property Management and Maintenance Services', 'Paid', 1280], ['#1044', 'Imogen Clarke', 'Paid', 64.5],
+  ['#1043', 'Northside Dental', 'Paid', 312], ['#1042', 'Malik Osei', 'Refunded', 89], ['#1041', 'Greenway Cycles', 'Unpaid', 756.2]];
+const NEWER = [['#1047', 'Priya Shah', 'Unpaid', 138], ...ORDERS.slice(0, 5).map((o, i) => (i ? o : [o[0], o[1], 'Paid', o[3]]))];
+const rowsOf = (q) => (q.fresh ? NEWER : ORDERS).filter((o) => q.show === 'All' || o[2] === q.show);
+const named = (q) => (q.show === 'All' ? 'orders' : `${q.show.toLowerCase()} orders`), big = (s) => s[0].toUpperCase() + s.slice(1);
+const mark = { Paid: 'ui-status--done', Unpaid: 'ui-status--warn', Refunded: 'ui-status--stopped' };
+const table = (body, attrs = '') => `<div class="ui-tablewrap" ${attrs}><table class="ui-table ui-table--reflow orders"><caption class="ui-sr">Orders</caption><thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Status</th><th scope="col" class="is-num">Total</th></tr></thead><tbody>${body}</tbody></table></div>`;
+const orders = (q) => table(rowsOf(q).map(([no, who, st, sum]) => `<tr><td class="ui-num" data-m="meta">${no}</td><td class="ui-truncate" data-m="title" title="${who}">${who}</td><td data-m="meta-end"><span class="ui-status ${mark[st]}">${st}</span></td><td class="is-num" data-m="end">${ui.money(sum)}</td></tr>`).join(''));
+const miss = (what) => `<div class="miss">${ui.icon('alert')}<p class="ui-strong">${what} did not load</p><p class="ui-muted">The server did not answer.</p><button type="button" class="ui-btn" data-retry>Try again</button></div>`;
+
+/* ---- A pretend server ----
+   Nothing shows for 300 ms, so quick answers have no flicker. What did show stays for at least 500 ms. The last question wins. */
+const QUIET = 300, STAY = 500;
+let speed = '40000';
+const failing = () => speed === 'fail', takes = () => (failing() ? 2000 : +speed);
+function loader(view) {
+  let timers = [];
+  const after = (ms, fn) => { if (!hf.preview) timers.push(setTimeout(fn, Math.max(0, ms))); };
+  const stop = () => { timers.forEach(clearTimeout); timers = []; view.box?.setAttribute('aria-busy', 'false'); };
+  /** ran: how much of the wait is already over, for a demo that opens in the middle of one */
+  function ask(q, { ms = takes(), fails = failing(), ran = 0 } = {}) {
+    stop(); view.box?.setAttribute('aria-busy', 'true');
+    if (ms > QUIET && ms < QUIET + STAY) ms = QUIET + STAY;
+    if (ran >= QUIET) view.wait(q, ran); else if (ms > QUIET) after(QUIET - ran, () => view.wait(q, QUIET));
+    (view.later ?? []).forEach(([at, fn]) => { if (at < ms) ran >= at ? fn(q, ran) : after(at - ran, () => fn(q, at)); });
+    after(ms - ran, () => { stop(); fails ? view.failed(q) : view.done(q); });
   }
-  const current = (id) => $$('[data-page]').forEach((a) => (a.dataset.page === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  return { ask, stop };
+}
+const setSpeed = (v) => { speed = v; $$('#demo button').forEach((b) => b.setAttribute('aria-pressed', b.value === v)); };
+const card = $('#orders'), box = $('.panel__body', card), title = $('#t-orders');
+const press = (show) => $$('.ui-segment button', card).forEach((b) => b.setAttribute('aria-pressed', b.value === show));
+$('#demo').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { setSpeed(b.value); replay(); } });
 
-  /* ---- A pretend server. ask() returns a function that forgets the question, so a late answer can never land. ---- */
-  const ask = (ms, answer) => { if (hold) return () => {}; const t = setTimeout(answer, ms); return () => clearTimeout(t); };
+let shown = null, asked = { show: 'All', fresh: false };
+const get = loader({ box, later: [[5000, (q, ran) => phase(q, 1, ran)], [30000, (q, ran) => phase(q, 2, ran)]],
+  wait(q, ran) { phase(q, 0, ran); },
+  done(q) { shown = q; box.innerHTML = orders(q); hf.announce(`${rowsOf(q).length} ${named(q)} loaded`); if (told) ui.toast('Your orders are ready', { kind: 'good' }); told = false; clearInterval(clock); },
+  failed(q) { told = false; clearInterval(clock); shown = null; box.innerHTML = miss(big(named(q))); hf.announce(`${big(named(q))} did not load`); } });
+const load = (q, o) => { asked = q; get.ask(q, o); };
+$('.ui-segment', card).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.value !== asked.show) load({ ...asked, show: b.value }); });
+$('[data-refresh]').addEventListener('click', () => { if (box.getAttribute('aria-busy') !== 'true') load({ ...asked, fresh: true }); });
+/* In this demo a second try works. The button goes away, so focus moves to the heading. */
+box.addEventListener('click', (e) => { if (e.target.closest('[data-retry]')) { if (failing()) setSpeed('2000'); title.focus({ preventScroll: true }); load(asked);  } });
 
-  /* ---- Saturday 14 March at Fulmar Flight School. It is 09:24. ---- */
-  const FLIGHTS = [
-    ['08:00', 'Oliver Hartley', 'Check before first solo', 'Priya Nair', 'Petrel', 'landed', 'Landed 08:52'],
-    ['09:15', 'Amara Obi', 'Circuits and landings', 'Tomas Lindqvist', 'Tern', 'flying', 'Flying since 09:18'],
-    ['10:30', 'Maximiliana Featherstonehaugh-Abernathy', 'Navigation 3: Fulmar Bay to Port Erskine and back', 'Wen Zhao', 'Skua', 'due'],
-    ['11:45', 'Jonas Beck', 'Stalls and slow flight', 'Priya Nair', 'Petrel', 'due'],
-    ['13:00', '', '', 'Tomas Lindqvist', 'Tern', 'free'],
-    ['14:15', 'Sina Rahimi', 'Trial lesson, 30 minutes', 'Priya Nair', 'Shearwater', 'due'],
-    ['15:30', 'Lucy Tran', 'Crosswind landings', 'Tomas Lindqvist', 'Tern', 'due'],
-    ['16:45', 'Hugo Martins', 'Night circuits', 'Wen Zhao', 'Skua', 'off', 'Cancelled by student'],
-  ].map(([at, name, lesson, with_, plane, state, note], i) => ({ i, at, name, lesson, with: with_, plane, state, note }));
-  const MARKS = { landed: ['Landed', 'done'], flying: ['Flying', 'part ui-status--info'], due: ['Due', ''], in: ['Checked in', 'done ui-status--good'], free: ['Free', ''], off: ['Cancelled', 'stopped'] };
-
-  const stateOf = (f) => `<span class="ui-status ui-status--${MARKS[f.state][1] || 'open'}">${f.note ?? MARKS[f.state][0]}</span>${f.state === 'due' || f.state === 'in' ? `<button type="button" class="ui-btn ui-btn--sm" data-check="${f.i}" aria-label="${f.state === 'due' ? 'Check in' : 'Undo check-in for'} ${esc(f.name)}">${f.state === 'due' ? 'Check in' : 'Undo'}</button>` : ''}`;
-  const first = (n) => n.split(' ')[0];
-  const flightRow = (f) => `<tr><td class="ui-num at" data-m="check">${f.at}</td>
-    <td data-m="title">${f.name ? `<span class="ui-two"><span class="ui-strong" title="${esc(f.name)}">${esc(f.name)}</span><small title="${esc(f.lesson)}">${esc(f.lesson)}</small></span>` : '<span class="ui-two"><span class="ui-muted">Nobody booked</span><small>One hour, dual</small></span>'}</td>
-    <td class="ui-truncate">${f.with}</td><td class="ui-truncate">${f.plane}</td><td data-m="end"><div class="state state--${f.state}">${stateOf(f)}</div></td><td class="who" data-m="meta">${first(f.with)}, ${f.plane}</td></tr>`;
-  /* The outline has the real columns, the real start times (the school has eight slots a day) and bars for the rest. */
-  const flightBars = (f, i) => `<tr><td class="ui-num at" data-m="check">${f.at}</td><td data-m="title"><span class="ui-two">${bar(['34%', '28%', '46%', '30%', '38%', '32%', '26%', '36%'][i])}${bar(['52%', '44%', '62%', '48%', '36%', '54%', '40%', '34%'][i])}</span></td>
-    <td>${bar('72%')}</td><td>${bar('64%')}</td><td data-m="end"><div class="state">${bar('72px')}</div></td><td class="who" data-m="meta">${bar('96px')}</td></tr>`;
-  const flightTable = (rows, caption = 'Bookings') => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow flights"><caption class="ui-sr">${caption}</caption><thead><tr><th scope="col">Start</th><th scope="col">Student</th><th scope="col">Instructor</th><th scope="col">Aircraft</th><th scope="col">Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-
-  /* Checking in works as soon as the row is there, whatever else is still on its way. */
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-check]'); if (!b) return;
-    const f = FLIGHTS[b.dataset.check], cell = b.closest('.state'); f.state = f.state === 'due' ? 'in' : 'due';
-    cell.className = `state state--${f.state}`; cell.innerHTML = stateOf(f); $('button', cell).focus(); hf.announce(f.state === 'in' ? `${f.name} checked in` : `${f.name} is due again`);
-  });
-
-  /* ---- Nine years of flights. The search reads them backwards, newest first. ---- */
-  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  const PEOPLE = ['Lucy Tran', 'Oliver Hartley', 'Amara Obi', 'Maximiliana Featherstonehaugh-Abernathy', 'Hugo Martins', 'Jonas Beck', 'Dev Patel', 'Ines Correia', 'Sven Aalto', 'Ruth Okafor'], CRAFT = ['Tern', 'Petrel', 'Skua', 'Shearwater', 'Tern', 'Gannet'];
-  const NOTES = ['Third landing held straight, crosswind 11 kt', 'Crosswind too strong for solo, flew dual instead', 'Good crosswind take-off, late flare', 'Runway 19, crosswind from the right, two go-arounds', 'Crosswind landings signed off', 'Diverted to Port Erskine, crosswind over the limit'];
-  const LOG = Array.from({ length: 64 }, (_, i) => { const back = Math.round(i * 1.64), m = 2026 * 12 + 2 - back; return { m, day: ((i * 11 + 7) % 13) + 1, who: PEOPLE[(i * 7) % 10], plane: CRAFT[(i * 5) % 6], mins: 45 + ((i * 17) % 8) * 5, note: NOTES[(i * 5 + (i >> 2)) % 6] }; });
-  const month = (m) => `${MONTHS[m % 12]} ${Math.floor(m / 12)}`, NEWEST = 2026 * 12 + 2, OLDEST = 2017 * 12 + 3;
-
-  /* ---- The search: how long it has run is the only thing that decides what is said ---- */
-  const WORDS = 5, LONG = 30, USUAL = 'Usually about 20 seconds'; // seconds: words replace the bare spinner, then "longer than usual"
-  let take = '20', text = 'crosswind', s = null, tick, page = 'log', shown = 10;
-  const total = () => (take === 'fail' ? 24 : +take);
-  const hits = () => { const t = s.text.toLowerCase(); return LOG.filter((f) => f.m >= s.at && `${f.who} ${f.plane} ${f.note}`.toLowerCase().includes(t)); };
-  const n = (k) => `${k} flight${k === 1 ? '' : 's'}`;
-
-  /* `top` is where it starts reading, `low` the oldest month it will read. */
-  function begin({ sec = 0, top = NEWEST, low = OLDEST, secs = total(), fails = take === 'fail' } = {}) {
-    clearInterval(tick); shown = 10;
-    s = { text, sec, secs, top, low, at: top, fails, mode: 'running', stage: '', tell: false, seen: true };
-    advance(0); if (!sec) hf.announce('Searching the flight log');
-    if (!hold) tick = setInterval(() => advance(0.25 * ($('#fast').getAttribute('aria-pressed') === 'true' ? 5 : 1)), 250);
-  }
-  function advance(by) {
-    s.sec += by; const part = Math.min(1, s.sec / s.secs); s.at = Math.round(s.top - (s.top - s.low) * part);
-    if (s.fails && part > 0.6) return end('failed');
-    if (part >= 1) return end('done');
-    const stage = s.sec < 1 ? 'quiet' : s.sec < WORDS ? 'short' : s.sec < LONG ? 'slow' : 'long';
-    if (stage !== s.stage) { s.stage = stage; paint(); if (stage === 'slow') hf.announce(`Still looking through 9 years of flights. ${USUAL}. You can stop, or be told when it is ready`); if (stage === 'long') hf.announce('This is taking longer than usual. Still working'); }
-    else facts();
-  }
-  function end(mode) {
-    clearInterval(tick); s.mode = mode; s.seen = page === 'log'; paint();
-    const k = n(hits().length), line = mode === 'done' ? `${k} found` : `${mode === 'failed' ? 'The search broke off' : 'Stopped'} at ${month(s.at)}. ${k} kept`;
-    if (s.tell && !s.seen) ui.toast(mode === 'done' ? `Your search is ready: ${k}` : 'Your search broke off before the end', { kind: mode === 'done' ? 'good' : 'bad', ms: 0, action: 'Show', onAction: () => { go('log'); $('#found').focus(); } });
-    else hf.announce(line);
-  }
-
-  const facts = () => {
-    const el = $('#facts'); if (!el || s.stage === 'quiet' || s.stage === 'short') return; const k = hits().length;
-    el.textContent = `${Math.floor(s.sec)} seconds so far. ${k ? `${n(k)} found, back to ${month(s.at)}` : `Nothing found yet, back to ${month(s.at)}`}.`;
-  };
-  function waiting() {
-    if (s.stage === 'quiet') return '<div class="wait"></div>';
-    const b = (id, t, cls = '') => `<button type="button" class="ui-btn ${cls}" id="${id}">${t}</button>`;
-    if (s.stage === 'short') return `<div class="wait"><span class="ui-spinner"></span><div><h2>Looking through the flight log</h2><div class="wait__text"></div><div class="wait__acts">${b('stop', 'Stop')}</div></div></div>`;
-    const long = s.stage === 'long';
-    return `<div class="wait"><span class="ui-spinner"></span><div><h2>${long ? 'This is taking longer than usual' : 'Still looking through 9 years of flights'}</h2>
-      <div class="wait__text"><p>${long ? 'It is still working. A shorter period would be much quicker.' : `${USUAL}.`}</p><p class="ui-num" id="facts" style="white-space:normal"></p></div>
-      <div class="wait__acts">${b('stop', 'Stop')}${s.tell ? `<span class="ui-row ui-muted" id="told" tabindex="-1">${ui.icon('check', 'sm')}We’ll tell you on any page, or by email if you close this one</span>` : b('tell', 'Tell me when it’s ready')}${long ? b('recent', 'Only the last 12 months') : ''}</div></div></div>`;
-  }
-  function result() {
-    const list = hits(), k = list.length, part = s.mode !== 'done';
-    const back = month(s.low), year = s.low !== OLDEST;
-    const head = part ? `<div class="wait" style="min-height:0;padding-bottom:16px">${ui.icon(s.mode === 'failed' ? 'alert' : 'pause')}<div><h2 id="found" tabindex="-1">${s.mode === 'failed' ? `The search broke off at ${month(s.at)}` : `Stopped at ${month(s.at)}`}</h2>
-        <div class="wait__text" style="min-height:0"><p>${k ? `${n(k)} found up to there. Anything older has not been looked at.` : 'Nothing found up to there. Anything older has not been looked at.'}</p></div><div class="wait__acts"><button type="button" class="ui-btn" id="carry">Carry on from ${month(s.at)}</button></div></div></div>`
-      : `<div class="found" style="border-top:1px solid var(--line)"><div><h2 id="found" tabindex="-1">${k ? `${n(k)} with “${esc(s.text)}”` : `No flights with “${esc(s.text)}”`}</h2><p>${k ? `Newest first, back to ${back}` : `Looked through every flight back to ${back}. Try an instructor’s note, a student or an aircraft.`}</p></div>${year ? '<button type="button" class="ui-btn ui-btn--sm" id="all">Search all 9 years</button>' : ''}</div>`;
-    if (!k) return head;
-    return `${head}<div class="ui-tablewrap"><table class="ui-table ui-table--reflow log"><caption class="ui-sr">Flights found</caption><thead><tr><th scope="col">Date</th><th scope="col">Student and note</th><th scope="col">Aircraft</th><th scope="col" class="is-num">Flown</th></tr></thead><tbody>
-      ${list.slice(0, shown).map((f) => { const d = `${f.day} ${MONTHS[f.m % 12].slice(0, 3)} ${Math.floor(f.m / 12)}`; return `<tr><td class="ui-num">${d}</td><td data-m="title"><span class="ui-two"><span class="ui-strong">${esc(f.who)}</span><small title="${esc(f.note)}">${ui.mark(f.note, s.text)}</small><small class="log__when">${d}, ${f.plane}</small></span></td><td>${f.plane}</td><td class="is-num" data-m="end">${f.mins} min</td></tr>`; }).join('')}</tbody></table></div>
-      ${k > shown ? `<div class="more"><button type="button" class="ui-btn" id="more">Show ${Math.min(10, k - shown)} more of ${k - shown}</button></div>` : ''}`;
-  }
-  const FRONT = '<div class="ui-pagehead"><div class="ui-pagehead__title"><h1>Flight log</h1></div></div>';
-  const paint = () => {
-    if (page !== 'log') return marks();
-    const box = $('#out'), was = document.activeElement?.id, inside = box.contains(document.activeElement);
-    box.setAttribute('aria-busy', s?.mode === 'running'); box.innerHTML = !s ? '' : s.mode === 'running' ? waiting() : result(); if (s) facts(); marks();
-    if (inside) ($(`#${was}`, box) ?? $('#found') ?? $('#stop'))?.focus({ preventScroll: true }); // the same button stays under the keyboard
-  };
-  /* While you are elsewhere, the page that is working says so in the menu. */
-  function marks() {
-    $$('.run').forEach((x) => x.remove()); if (!s || page === 'log' || (s.mode !== 'running' && s.seen)) return;
-    $$('[data-page="log"]').forEach((a) => a.insertAdjacentHTML('beforeend', s.mode === 'running' ? '<span class="ui-spinner run" role="img" aria-label="Searching"></span>' : `<span class="run run--done" role="img" aria-label="${s.mode === 'done' ? 'Ready' : 'Broke off'}"></span>`));
-  }
-
-  function go(id) {
-    page = id; current(id);
-    if (id === 'log') {
-      if (s) s.seen = true;
-      $('#page').innerHTML = `${FRONT}<form class="ask" role="search" id="form"><div class="ui-control"><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-search"/></svg><input class="ui-input" id="q" type="text" autocomplete="off" aria-label="Search every flight since April 2017" value="${esc(text)}"></div><button class="ui-btn ui-btn--primary ui-btn--lg">Search</button></form><div id="out"></div>`;
-      paint();
-    } else {
-      $('#page').innerHTML = `<div class="ui-pagehead"><div class="ui-pagehead__title"><h1>Saturday 14 March</h1></div></div><ul class="ui-list ui-list--flush today">${FLIGHTS.map((f) => `<li class="ui-list__row"><span class="ui-num">${f.at}</span><span class="ui-two"><span class="ui-strong">${esc(f.name || 'Nobody booked')}</span><small>${f.name ? esc(f.lesson) : 'One hour, dual'}</small></span><span class="ui-status ui-status--${MARKS[f.state][1] || 'open'}">${MARKS[f.state][0]}</span></li>`).join('')}</ul>`;
-      marks();
-    }
-    scrollTo(0, 0);
-  }
-
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('[data-page]'); if (a) { e.preventDefault(); if (a.dataset.page !== page) go(a.dataset.page); return; }
-    const id = e.target.closest('button')?.id;
-    if (id === 'stop') end('stopped');
-    if (id === 'tell') { s.tell = true; paint(); $('#told').focus({ preventScroll: true }); /* not on Stop: a second Enter would cancel */ hf.announce('We’ll tell you when it’s ready. You can leave this page'); }
-    if (id === 'recent') { begin({ low: NEWEST - 11, secs: 2, fails: false }); $('#q').focus({ preventScroll: true }); }
-    if (id === 'carry') { begin({ top: s.at, low: s.low, secs: Math.max(4, 20 * (s.at - s.low) / (NEWEST - OLDEST)), fails: false }); $('#q').focus({ preventScroll: true }); }
-    if (id === 'all') { begin(); $('#q').focus({ preventScroll: true }); }
-    if (id === 'more') { const at = shown; shown += 10; paint(); const row = $$('.log tbody tr')[at]; row.tabIndex = -1; row.focus({ preventScroll: true }); }
-  });
-  document.addEventListener('submit', (e) => { e.preventDefault(); const v = $('#q').value.trim(); if (!v) return $('#q').focus(); text = v; begin(); });
-  $('.demo').addEventListener('ui:change', (e) => { take = e.detail.value; if (page !== 'log') go('log'); begin(); });
-
-  frame([{ id: 'day', name: 'Day plan', icon: 'calendar' }, { id: 'log', name: 'Flight log', icon: 'history' }], 'log');
-  const set = (v) => { take = v; $$('.demo .ui-segment [aria-pressed]').forEach((b) => b.setAttribute('aria-pressed', b.value === v)); };
-  go('log');
-  /* ?state= jumps to a moment and runs on from there. */
-  const jump = (secs, sec, fails = false) => begin({ secs, sec, fails });
-  ({
-    slow: () => jump(20, 8), 'very-slow': () => { set('75'); jump(75, 41); }, failed: () => { set('fail'); jump(24, 14.2, true); advance(1); },
-    cancelled: () => { jump(20, 9); end('stopped'); }, told: () => { jump(20, 7); s.tell = true; go('day'); }, arrived: () => jump(20, 20),
-  }[hold ? 'slow' : ui.state] ?? (() => begin()))();
+/* ---- Three steps: a spinner, then words and two ways out after 5 s, then "longer than usual" after 30 s ---- */
+let clock, told = false, before = null, started = 0;
+const USUAL = 20;
+function phase(q, step, ran) {
+  started = performance.now() - ran; clearInterval(clock); if (hf.preview) started = null;
+  const secs = () => Math.round(started === null ? ran / 1000 : (performance.now() - started) / 1000);
+  const words = [[`Loading ${named(q)}`], [`Still loading ${named(q)}`, `This usually takes about ${USUAL} seconds.`], ['This is taking longer than usual', `It usually takes about ${USUAL} seconds.`]][step];
+  if (!$('.wait', box)) box.innerHTML = '<div class="wait"><span class="ui-spinner" aria-hidden="true"></span><p class="ui-strong" id="w1"></p><p id="w2"></p><p class="ui-muted ui-num" id="w3"></p><div class="wait__acts" id="acts"></div></div>';
+  $('#w1').textContent = words[0]; $('#w2').textContent = words[1] ?? ''; hf.announce(words.join('. '));
+  if (!step) return;
+  const tick = () => { const el = $('#w3'); if (el) el.textContent = `${secs()} seconds so far`; }; tick(); if (!hf.preview) clock = setInterval(tick, 1000);
+  if (!$('#acts').children.length) $('#acts').innerHTML = `<button type="button" class="ui-btn" id="cancel">Cancel</button>${told ? '' : '<button type="button" class="ui-btn" id="tell">Notify me when it’s ready</button>'}`;
+}
+/* Cancel brings back what was there before. On a first opening there is nothing, so it offers to load again. */
+function cancel() {
+  get.stop(); clearInterval(clock); told = false; const was = shown; 
+  if (was) { asked = was; press(was.show); box.innerHTML = orders(was); hf.announce(`Cancelled. Showing ${was.show === 'All' ? 'all' : was.show.toLowerCase()} orders again`); }
+  else { box.innerHTML = `<div class="miss"><p class="ui-strong">You cancelled loading</p><p class="ui-muted">Nothing was changed.</p><button type="button" class="ui-btn" data-retry>Load ${named(asked)}</button></div>`; hf.announce('Loading cancelled'); }
+  title.focus({ preventScroll: true });
+}
+box.addEventListener('click', (e) => {
+  if (e.target.closest('#cancel')) cancel();
+  if (e.target.closest('#tell')) { told = true; $('#tell').outerHTML = '<p tabindex="-1" id="ok">We’ll notify you. You can leave this page.</p>'; $('#ok').focus({ preventScroll: true }); hf.announce('We’ll notify you when it’s ready'); }
 });
+function replay(o) { press('All'); shown = null; told = false; clearInterval(clock); box.innerHTML = ''; load({ show: 'All', fresh: false }, o); }
+if (ui.state === 'loaded') { setSpeed('2000'); box.innerHTML = orders(shown = asked); }
+else if (ui.state === 'failed') { setSpeed('fail'); box.innerHTML = miss('Orders'); }
+else if (ui.state === 'cancelled') { cancel(); title.blur(); }
+else replay({ ran: { 'first-seconds': QUIET, 'very-slow': 34000 }[ui.state] ?? 8000 });
 </script>
 </body>
 </html>

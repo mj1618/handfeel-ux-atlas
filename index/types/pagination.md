@@ -493,7 +493,7 @@ Not separate options. Vary these yourself.
 
 - table-filters (not in the index yet)
 - Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
-- Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
+- Loading states (`loading`): Show that content is on its way, and what to do when it is slow or fails. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
 - Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
 - Tables on small screens (`small-screen-tables`): Let someone find a record or compare figures from a wide table on a phone. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md)
 

@@ -377,7 +377,7 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 **Also consider**
 
 - long-jobs (not in the index yet)
-- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
+- Buttons (`buttons`): Let someone press to do something, and see that it worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
 - Persistent error toast (`toasts/persistent-error-toast`): An error stays until you retry or close it, and is kept in a Messages list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/persistent-error-toast.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/persistent-error-toast.jpg)
 
 ### 5. Persistent error toast (`toasts/persistent-error-toast`)
@@ -593,7 +593,7 @@ Not separate options. Vary these yourself.
 - long-jobs (not in the index yet)
 - Notification centres (`notification-centres`): Show people what is new, and take them to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md)
 - banners (not in the index yet)
-- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
+- Buttons (`buttons`): Let someone press to do something, and see that it worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
 
 ## Sources
 

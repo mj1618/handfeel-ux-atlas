@@ -204,7 +204,7 @@ Name and value on two lines, an arrow at the right, rows at least 64 px. The row
 
 - Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/menu-and-page.jpg)
 - Find the setting (`settings-pages/find-the-setting`): Search is the front door: it understands everyday words, shows the current value, and goes to the exact row and marks it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/find-the-setting.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/find-the-setting.jpg)
-- description-lists (not in the index yet)
+- Details and inline editing (`description-lists`): Show the details of one record, and let people correct them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md)
 
 ### 3. Find the setting (`settings-pages/find-the-setting`)
 

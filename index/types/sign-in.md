@@ -252,7 +252,7 @@ No password: we email a link and a code that sign you in.
 - Send again rests for 30 seconds with the seconds shown. After sending: "Sent again at 10:42. Only the newest mail works."
 - The code takes spaces and pasting. A wrong one is selected, ready to type over. A code from an older mail is named as that.
 - After five wrong codes the code stops working, and the page offers a new mail.
-- The waiting page writes the address in full, so a slip is seen. Pages opened from a link show only o•••@postbox.example, because anybody may hold that link.
+- The waiting page writes the address in full, so a slip is seen. Pages opened from a link show only a•••@keller.example, because anybody may hold that link.
 - Opening the link on another device never signs in by itself. It asks first, so a forwarded mail or a scanner lets nobody in.
 - The code for the first device is shown only after pressing for it.
 - Unknown address: the same waiting page, and the mail offers to join.
@@ -642,7 +642,7 @@ The same list over the full width. Rows are 68 px, the proof uses the whole row,
 **The same job elsewhere**
 
 - tv: Large pictures side by side, chosen with the arrows, with a PIN for grown-ups.
-- tablet: The till or the ward tablet: the same list with larger rows and a number pad.
+- tablet: A shared tablet at a counter: the same list with larger rows and a number pad.
 - phone: Your own accounts in a sheet behind your picture. See switchers/your-menu (not in the index yet)
 - desktop: The names on the lock screen of the computer.
 

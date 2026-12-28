@@ -122,7 +122,7 @@ function go(id) {
   requestAnimationFrame(() => { el(id).focus({ preventScroll: true }); holder(id).scrollIntoView({ block: 'center', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); });
 }
 el('list').addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); go(a.hash.slice(1)); } });
-el('next').onclick = () => { const open = list.filter((x) => !x.fixed), now = document.activeElement.id === 'next' ? last : ''; const at = ORDER.indexOf(now); go((open.find((x) => ORDER.indexOf(x.id) > at) ?? open[0]).id); };
+el('next').onclick = () => { const open = list.filter((x) => !x.fixed), at = ORDER.indexOf(last); go((open.find((x) => ORDER.indexOf(x.id) > at) ?? open[0]).id); };
 let last = ''; document.addEventListener('focusin', (e) => { const f = e.target.closest('fieldset, .ui-field'), id = f && ORDER.find((k) => holder(k) === f); if (id) last = id; });
 
 /* Before Send nothing is said. After it, only the problems in the list are followed, and each is struck out when it is right. */
@@ -130,7 +130,7 @@ const recheck = () => { let changed = false; list.forEach((x) => { const t = RUL
 el('form').addEventListener('input', recheck); el('form').addEventListener('change', recheck);
 
 function check(focus = true) {
-  list = ORDER.map((id) => ({ id, text: RULES[id]() })).filter((x) => x.text);
+  last = ''; list = ORDER.map((id) => ({ id, text: RULES[id]() })).filter((x) => x.text);
   ORDER.forEach((id) => mark(id, list.find((x) => x.id === id)?.text)); paint();
   if (list.length && focus) { el('list').focus({ preventScroll: true }); el('list').scrollIntoView({ block: 'center' }); }
   return !list.length;

@@ -20,10 +20,12 @@
   .prods tr.is-new > * { background: var(--wash-accent); }
   @media (min-width: 641px) { .prods tr:is(:hover, .is-new) > :first-child { box-shadow: -12px 0 var(--wash-1); } .prods tr:is(:hover, .is-new) > :last-child { box-shadow: 12px 0 var(--wash-1); }
     .prods tr.is-new > :first-child { box-shadow: -12px 0 var(--wash-accent); } .prods tr.is-new > :last-child { box-shadow: 12px 0 var(--wash-accent); } }
+  .sold tr.is-new > *, .answers tr.is-new > * { background: var(--wash-accent); }
   .more { display: flex; align-items: center; justify-content: center; gap: var(--sp-3); margin: var(--sp-5) 0 0; }
   .brand { display: flex; align-items: center; gap: 10px; min-height: 40px; margin-bottom: var(--sp-3); padding: 0 6px; font-weight: var(--fw-strong); }
   @media (max-width: 640px) {
     .on-phone { display: inline; }
+    #list tr.is-new { background: var(--wash-accent); } #list tr.is-new > * { background: none; }
     .ui-pagehead__title { flex: 1 1 auto; } .ui-pagehead__actions { flex: 0 0 auto; }
     .ui-page { gap: var(--sp-4); } .ui-table--reflow tr.is-wait { height: 84px; align-content: start; row-gap: 0; } .ui-table--reflow tr.is-wait > * { height: 20px !important; }
     #list { margin-inline: calc(var(--sp-4) * -1); } 
@@ -37,6 +39,7 @@
   .ui-tabs { --l: 0px; --r: 0px; mask-image: linear-gradient(to right, transparent, var(--text) var(--l), var(--text) calc(100% - var(--r)), transparent); } .ui-tabs.has-more { --r: 40px; } .ui-tabs.has-less { --l: 40px; }
   .plain-table { table-layout: auto; } .plain-table :is(th, td):first-child { padding-left: 0; } .plain-table :is(th, td):last-child { padding-right: 0; }
   @media (min-width: 641px) { .plain-table tr:hover > :first-child { box-shadow: -12px 0 var(--wash-1); } .plain-table tr:hover > :last-child { box-shadow: 12px 0 var(--wash-1); } }
+  .plain-table td:nth-child(n+3) { white-space: nowrap; }
   .rows { min-width: 0; }
   @media (max-width: 640px) { .rows { margin-inline: calc(var(--sp-4) * -1); } .plain-table :is([data-m="end"], [data-m="meta-end"]) { text-align: right; } }
   #main-part { display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); } @media (max-width: 640px) { #main-part { gap: var(--sp-4); } }
@@ -91,6 +94,8 @@ addEventListener('DOMContentLoaded', () => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   $('#drawer .ui-dialog__body').append($('.ui-sidebar nav').cloneNode(true));
   document.addEventListener('click', (e) => {
+    // After Undo the message is gone: the focus goes back to the header, not to nowhere.
+    if (e.target.closest('.ui-toast')) setTimeout(() => { if (document.activeElement === document.body) ($('#figs [aria-current]') ?? $('.ui-pagehead .ui-btn--primary:not([hidden])'))?.focus({ preventScroll: true, focusVisible: false }); });
     const a = e.target.closest('.ui-nav__item'); if (!a) return;
     e.preventDefault(); if (a.closest('dialog')) ui.close('drawer');
     if (!a.hasAttribute('aria-current')) ui.toast('Only the Products page is part of this demo', { kind: 'info' });
@@ -223,7 +228,7 @@ Wine glass, set of 6|Kitchen|48.95|43|
   }
   const skeleton = () => { $('#list').innerHTML = `<div class="ui-tablewrap" aria-busy="true"><table class="ui-table ui-table--reflow prods">${HEAD}<tbody>${Array.from({ length: 9 }, (_, i) => `<tr class="is-wait"><td data-m="title"><span class="ui-skel" style="width:${[62, 48, 71, 55, 66, 44, 58, 69, 51][i]}%"></span></td><td><span class="ui-skel" style="width:64px"></span></td><td data-m="end"><span class="ui-skel" style="width:28px;margin-left:auto"></span></td><td></td><td><span class="ui-skel" style="width:48px;margin-left:auto"></span></td></tr>`).join('')}</tbody></table></div>`; };
   const query = () => $('#find')?.value.trim() ?? '';
-  const found = (rows) => (query() ? rows.filter((p) => ui.matches(`${p.name} ${p.group} ${p.sku}`, query())) : rows);
+  const found = (rows) => (query() ? rows.filter((p) => ui.matches(`${p.name} ${p.group} ${p.sku} ${{ o: 'Out of stock', l: 'Low stock' }[p.kind] ?? p.note}`, query())) : rows);
   $('#find')?.addEventListener('input', () => { shown = 25; refresh(); });
 
   /* ---- Add product: a short form, then the new row on top with a way back ---- */
@@ -235,7 +240,7 @@ Wine glass, set of 6|Kitchen|48.95|43|
     const price = parseFloat($('#a-price').value.replace(/[$,]/g, ''));
     const bad = need.filter(([id, text]) => wrong(id, id === 'a-price' ? (price > 0 ? '' : text) : $(`#${id}`).value.trim() ? '' : text));
     if (bad.length) return document.getElementById(bad[0][0]).focus();
-    const p = { id: PRODUCTS.length, name: $('#a-name').value.trim(), sku: $('#a-sku').value.trim() || `NEW-${PRODUCTS.length + 1}`, group: $('#a-cat').value, price, stock: +$('#a-stock').value || 0, kind: '', note: '' };
+    const p = { id: PRODUCTS.length, name: $('#a-name').value.trim(), sku: $('#a-sku').value.trim() || `NEW-${PRODUCTS.length + 1}`, group: $('#a-cat').value, price, stock: +$('#a-stock').value || 0, kind: +$('#a-stock').value ? '' : 'o', note: 'Added just now' };
     PRODUCTS.unshift(p); fresh = p; if ($('#find')) $('#find').value = '';
     ui.close('add'); form.reset(); refresh();
     ui.toast(`${p.name} added`, { action: 'Undo', onAction: () => { PRODUCTS.splice(PRODUCTS.indexOf(p), 1); refresh(); hf.announce(`${p.name} removed`); } });
@@ -250,7 +255,7 @@ Wine glass, set of 6|Kitchen|48.95|43|
   const PARTS = {
     all: { name: 'All products', action: 'Add product' },
     deliveries: { name: 'Deliveries', action: 'Add delivery', title: 'Add a delivery', cols: ['Supplier', 'Products', 'Units', 'Expected'],
-      rows: [['Fernlea Lighting', 'Bedside lamp, brass', 24, 'Wed 30 Dec'], ['Bellhaven Textiles', 'Doona, shower curtain', 60, 'Wed 30 Dec'], ['Rosehill Office Supplies', 'Desk chair, adjustable height', 15, 'Thu 31 Dec'], ['Tarrawood Furniture', 'Sofa, three seats', 6, 'Fri 1 Jan']],
+      rows: [['Fernlea Lighting', 'Bedside lamp, brass', 24, 'Wed 30 Dec'], ['Bellhaven Textiles', 'Doona, shower curtain, laundry basket', 72, 'Wed 30 Dec'], ['Rosehill Office Supplies', 'Desk chair, adjustable height', 15, 'Thu 31 Dec'], ['Pickering Kitchenware', 'Toaster, picnic blanket', 38, 'Thu 31 Dec'], ['Pickering Kitchenware', 'Frying pan, 28 cm', 30, 'Fri 1 Jan'], ['Tarrawood Furniture', 'Sofa, three seats', 6, 'Fri 1 Jan']],
       form: () => pick('d-who', 'Supplier', FROM.map((g) => g[0])) + text('d-what', 'Products', 'autofocus') + text('d-units', 'Units', 'inputmode="numeric"'), need: ['d-what', 'Enter at least one product'], make: () => [val('d-who'), val('d-what'), +val('d-units') || 0, 'Not confirmed'], said: 'Delivery added' },
     returns: { name: 'Returns', action: 'Record return', title: 'Record a return', cols: ['Product', 'Reason', 'Units', 'Returned'],
       rows: [['Desk lamp, black', 'Arrived damaged', 1, 'Today'], ['Bath towel, white', 'Wrong colour', 4, 'Yesterday'], ['Coffee table, walnut', 'Too large', 1, 'Thu 24 Dec'], ['Kettle, electric', 'Faulty', 1, 'Wed 23 Dec'], ['Sheet set, queen, grey', 'Wrong size', 2, 'Tue 22 Dec'], ['Wine glass, set of 6', 'Arrived damaged', 1, 'Mon 21 Dec']],
