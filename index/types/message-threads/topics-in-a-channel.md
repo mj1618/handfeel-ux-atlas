@@ -4,7 +4,7 @@
 Every message belongs to a named topic; read one topic at a time.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Rooms where messages are about orders, cases or jobs, and people come back after hours or days.
 - Avoid when: Small talk, or people who will not give things a name.
@@ -19,14 +19,14 @@ Rebuild it with the product's own components. Not tested yet.
 1. Left, 312 px: channel name, "New topic", "All messages", then the topics. Row: name, time of the last message, its first words, number of new ones.
 2. Done topics fold away below: "Done (3)".
 3. Right: topic name, "14 messages from 5 people", "Mark as done".
-4. Rows as in a channel message list, without quoted lines.
+4. Rows as in a channel message list, and a reply shows the line it answers.
 5. At the end of the messages: "Next: New Year roster (3 new)".
 6. Box: "Write in this topic".
 
 ## Flow
 
 1. Press a topic: it opens at the first new message.
-2. Read to the end, then press Next or N for the next topic with something new. After the last one: "You have read every topic".
+2. Read to the end, then press Next or N for the next topic with something new; focus goes to its name. After the last one: "You have read every topic".
 3. All messages: everything in order of time, with a bar that names the topic wherever it changes. The bar stays on top while you scroll and opens the topic. A list above the box says which topic your message goes to.
 4. New topic: name and first message. While you type the name, a topic that already has it is offered.
 5. Move to another topic, in the menu of a message: choose the topic, and "Only this message" or "This and the 3 messages after it".
@@ -37,11 +37,12 @@ Rebuild it with the product's own components. Not tested yet.
 - Within 60 px of the end a new message scrolls into view. Further up nothing moves: a button at the bottom centre says "Go to latest", and "2 new messages" once some arrive.
 - Enter sends, Shift and Enter makes a new line. With a finger, Enter makes a line and only the button sends. The box grows to 180 px, then scrolls.
 - A text over 420 characters shows 4 lines and "Show all". Another language has "Show in English" below it. A deleted message leaves "Tom deleted this message" in its place.
-- Order of topics: those with new messages first, then by the last message.
+- Order of topics: by the last message. Reading a topic does not move it.
 - A message without a topic cannot be sent.
 - Unsent text is kept for each topic.
 - A new message in a done topic does not reopen it, and a line above the box says so.
 - Topic names have at most 60 characters.
+- An edit changes the quote of that message too. The button says "Save" while you edit. Text you had half written when you press Edit comes back after Save or cancel.
 
 ## States
 
@@ -84,3 +85,12 @@ The list of topics is the first screen, a topic the second, with Back. Next goes
 - [Channel message list](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/channel-message-list.md): One row per message, all on the left, with name and time.
 - [Split view](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/split-view-discussion.md) in Discussion and question pages: All answers in a list on the left; the one you pick is open on the right.
 - [Latest discussions list](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/latest-discussions-list.md) in Forum and community home pages: All topics in one table, the last answered on top, with a line at your last visit.
+
+## Tested by agents, not by people
+
+- Feel: Next, Next, Next: 21 messages in six short talks instead of one long mix.
+- Reached 12 of 12 goals, 3.7 presses on average, ease 5.6 of 7
+- Easy: Next leads through every topic with something new and says when you are done; The date is in the topic of that order; nothing else is in the way
+- Hard: Who needs you shows in the list only while it is the last message of a topic; Each new matter needs a name before the first word
+- Still open: Topics whose question to you is followed by other messages do not show it in the list
+- Verdict: ship

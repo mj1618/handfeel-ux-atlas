@@ -9,19 +9,19 @@ Rebuild it with the product's own components.
 - Best for: Teams of more than about five who rely on their figures, or sales with contracts and approvals.
 - Avoid when: One or two people sell, or nobody uses the details that are asked for.
 - Gains: Details are complete when a report needs them; Shows what is missing before anybody tries to move; Asks for little at a time
-- Costs: Slows down every move; Somebody has to keep the rules short; Strict rules invite made-up answers, and the list does not say which deals were forgotten
+- Costs: Slows down every move; Somebody has to keep the rules short; Strict rules invite made-up answers
 - Seen in: Pipedrive, HubSpot
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/asks-at-the-door.html (add `?state=skipping-ahead`, `?state=ready`, `?state=won`, `?state=lost`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/asks-at-the-door.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/asks-at-the-door-phone.jpg)
 
 ## Anatomy
 
-1. List of deals at the left, by stage. Each says 2 details missing for Proposal sent, or Ready for Negotiation
+1. List of deals at the left, by stage. Each says 2 details missing for Proposal sent, or Ready for Negotiation, and below it No next activity or Call overdue when that is so
 2. Deal at the right: company, what they want, Mark as lost
 3. The stages as a path: done with a tick, the current one dark, the chosen one tinted, Won at the end
 4. Panel under the path, headed Move to Proposal sent: how many details are needed, the known ones with a tick and their value, the missing ones as fields
 5. Buttons: Move to Proposal sent (filled), Save without moving
-6. All details of the deal below, with Edit
+6. All details of the deal below, with Edit. Without a next activity there is a Plan one button
 
 ## Flow
 
@@ -37,7 +37,7 @@ Rebuild it with the product's own components.
 - Moving back asks for nothing and loses nothing
 - A close date that has passed counts as missing, and says what it was
 - The Move button is never switched off. Pressing it too early marks the missing fields and goes to the first
-- Answers typed so far stay when another stage is chosen
+- Answers typed so far stay when another stage or another deal is chosen
 - An error goes away while the field is being filled, not on leaving it, so nothing shifts under the pointer
 - The stage cannot be changed anywhere that avoids the rules: from a board or by import the same panel opens as a dialog
 - The message about the last move goes away when another deal or stage is opened, so it never covers the next form
@@ -91,8 +91,8 @@ The list and the deal are two pages with a way back. The path becomes a line in 
 ## Tested by agents, not by people
 
 - Feel: Calm and clear for one deal: it says what is missing and moves on. For questions about all deals it is the wrong place.
-- Reached 4 of 10 goals, 3.8 presses on average, ease 3.7 of 7
-- Easy: The next stage and what it needs are open as soon as the deal is; Losing a deal asks one question, and which supplier won
-- Hard: Finding deals nobody follows up means opening them one by one; The close date is behind Edit
-- Still open: The list of deals does not mark deals without a next activity. Pair it with a board or a list by next activity.
+- Reached 10 of 14 goals, 3.7 presses on average, ease 4.6 of 7
+- Easy: The next stage and what it needs are open as soon as the deal is; Losing a deal asks one question, and which supplier won; Answers typed for one deal are still there after looking at another
+- Hard: Forgotten deals are marked, but stand between all the others; Value and close date are behind Edit; Recording a signed deal takes two dates
+- Still open: No filter for deals without a next activity. Pair it with a board or a list by next activity.
 - Verdict: ship-with-caveats

@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. Left: title, facts, "10 min in 8 parts"
 3. One row for each part: picture 168 px of its most telling moment, start, length, state (Seen, Playing, Paused), name, one line with the answer, and two quiet buttons at the right: Read, Copy link
 4. Right, 400 px, stays in view: the player, a switch "Stop after each part", Save, Share, two sentences about it, the next session as a link
-5. Player, the same in all six layouts: 16:9 picture with a large play button in the middle until the first play. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
+5. Player, the same in all six layouts: 16:9 picture with a large play button in the middle until the first play or the first move along the time line. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
 
 ## Flow
 
@@ -65,7 +65,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The player comes first and stays at the top. Then title and rows: picture 104 px with time and name beside it, the line below at full width, Read and Copy link under it. The switch, Save, Share, the text and the next session follow after the last part.
+The player comes first and stays at the top. Then title and rows: picture 104 px with time and name beside it, the line below at full width, Read and Copy link under it. The switch, Save and Share stand between title and rows. The text and the next session follow after the last part.
 
 ## Accessibility
 
@@ -100,8 +100,8 @@ The player comes first and stays at the top. Then title and rows: picture 104 px
 ## Tested by agents, not by people
 
 - Feel: You read what it says before you play anything, and often that is enough.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 5.6 of 7
-- Easy: The parts answer the question in one line; Sending one part with a clear stop; What has been seen is marked
-- Hard: Works only when somebody writes good summaries; The player is small while the list is open; With the Tab key 24 stops come before the player
-- Still open: The player comes after all parts in the Tab order
+- Reached 10 of 10 goals, 1.6 presses on average, ease 5.7 of 7
+- Easy: The line under each name led to the right part at the first press; Read opens the words of one part only, so there is little to read; A whole part can be sent, and it stops when it is over
+- Hard: Works only when somebody writes good lines; The player is small while you choose; With the Tab key 24 stops come before the player
+- Still open: The player comes after all parts in the Tab order; On a phone the next session is at the end of a long page
 - Verdict: ship

@@ -3,7 +3,7 @@
 
 See what is kept about me, change what it is used for, and get a copy or have it deleted.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 8 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: privacy settings, privacy center, privacy dashboard, data and privacy page, your data, cookie settings page, consent management, preference center, GDPR page, CCPA, do not sell or share, right to be forgotten, right of access, data portability, DSAR, subject access request, withdraw consent.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -15,7 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you record searches, views, plays or places over time: **Activity history with delete** (`activity-history`). People want to take out one embarrassing entry or one day, not everything.
 - If data piles up for years, and people would rather decide once: **Auto-delete settings** (`auto-delete`). One choice keeps cleaning up, and shows first what goes today.
 - If staff, partners or apps open sensitive records: health, money, school, children: **Who viewed my record** (`access-log`). It answers the one question that settings cannot: has somebody looked who should not have?
-- If the settings exist but nobody opens them: **Privacy checkup** (`privacy-checkup`). Four plain questions, one at a time, are done in a minute.
+- If the settings exist but nobody opens them: **Privacy checkup** (`privacy-checkup`). Five plain questions, one at a time, and it points at access nobody uses any more.
 - If your team answers requests by hand and has a legal date to meet: **Data request desk** (`data-request-desk`). It sorts by days left and goes through the same three steps every time.
 
 ## Compare
@@ -35,42 +35,42 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Consent settings page (`consent-settings-page`)
 
-Each use of your data has a Yes and a No, with what is stored and for how long. Best for: Any site or product with statistics, adverts, suggestions or marketing emails. It is where the footer link and the cookie banner lead. Avoid when: You only use what is needed to run the service. Then a paragraph in the privacy policy is enough.
+Each use of your data has a Yes and a No, with what is stored and for how long. Best for: Any site or product with statistics, adverts, suggestions or marketing emails. It is where the footer link and the cookie banner lead. Avoid when: You only use what is needed to run the service. Then a paragraph in the privacy policy is enough. In the test: Plain and quick: each line says what a no changes, so you dare to press it. It is about what happens from now on, not about what is already there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/consent-settings-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/previews/consent-settings-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/previews/consent-settings-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/consent-settings-page.html)
 
 ### 2. Download your data (`download-your-data`)
 
-Tick what you want, see the size and the time, and get an email when the file is ready. Best for: Every product with accounts. It answers most requests for a copy without a person in between. Avoid when: The copy takes seconds. Then a plain Export button does it without a waiting stage.
+Tick what you want, see the size and the time, and get an email when the file is ready. Best for: Every product with accounts. It answers most requests for a copy without a person in between. Avoid when: The copy takes seconds. Then a plain Export button does it without a waiting stage. In the test: You know the size, the time and the last day before you ask. The waiting is honest, and you can walk away from it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/download-your-data.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/previews/download-your-data.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/previews/download-your-data-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/download-your-data.html)
 
 ### 3. Personal data overview (`personal-data-overview`)
 
-Every fact kept about you in a row: why, who sees it, and Correct or Delete. Best for: Products with sensitive facts, or that draw conclusions about people: health, insurance, shops with suggestions, HR. Avoid when: All you have is a name and an email. The profile page shows that already.
+Every fact kept about you in a row: why, who sees it, and Correct or Delete. Best for: Products with sensitive facts, or that draw conclusions about people: health, insurance, shops with suggestions, HR. Avoid when: All you have is a name and an email. The profile page shows that already. In the test: A little startling and then reassuring: the real values, why they are there, and a button to put each one right.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/personal-data-overview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/previews/personal-data-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/previews/personal-data-overview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/personal-data-overview.html)
 
 ### 4. Activity history with delete (`activity-history`)
 
-What was recorded, day by day. Delete one entry, a day or a period, or pause it. Best for: Search, video, music, shopping, maps, assistants: products that remember what people do and use it for suggestions. Avoid when: The record must stay as it is, such as an audit log or a patient file.
+What was recorded, day by day. Delete one entry, a day or a period, or pause it. Best for: Search, video, music, shopping, maps, assistants: products that remember what people do and use it for suggestions. Avoid when: The record must stay as it is, such as an audit log or a patient file. In the test: Like tidying a drawer: you see each thing, press the cross and it is gone, with one way back if the finger slipped.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/activity-history.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/previews/activity-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/previews/activity-history-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/activity-history.html)
 
 ### 5. Auto-delete settings (`auto-delete`)
 
-Choose how long data is kept, and see at once how much of today’s data goes. Best for: Data that piles up: activity, messages, recordings, logs. Also for administrators who set how long a whole team’s data is kept. Avoid when: There is little old data, or the law sets every period. Then write the periods into the policy.
+Choose how long data is kept, and see at once how much of today’s data goes. Best for: Data that piles up: activity, messages, recordings, logs. Also for administrators who set how long a whole team’s data is kept. Avoid when: There is little old data, or the law sets every period. Then write the periods into the policy. In the test: You see the past shrink as you choose, and the number on the button leaves no doubt. One night to change your mind takes the fear away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/auto-delete.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/previews/auto-delete.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/previews/auto-delete-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/auto-delete.html)
 
 ### 6. Privacy checkup (`privacy-checkup`)
 
-One question per screen about your settings. Keep each answer or change it. Best for: Products with several privacy settings that people never open. Once a year, after a big change, or for new customers. Avoid when: There are only one or two choices, or somebody wants one certain setting. A settings page is quicker.
+One question per screen about your settings. Keep each answer or change it. Best for: Products with several privacy settings that people never open. Once a year, after a big change, or for new customers. Avoid when: There are only one or two choices, or somebody wants one certain setting. A settings page is quicker. In the test: Somebody walks you through it. Each question is small and the button says whether you keep or change, so you simply go on.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/privacy-checkup.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/previews/privacy-checkup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/previews/privacy-checkup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/privacy-checkup.html)
 
 ### 7. Who viewed my record (`access-log`)
 
-A list of people and apps that opened your record, when and why. Ask, or stop them. Best for: Health, schools, banks, insurance, HR and government: records that many people may open and few should. Avoid when: Only software reads the data, or names would put staff at risk. Then show roles, or answer on request.
+A list of people and apps that opened your record, when and why. Ask, or stop them. Best for: Health, schools, banks, insurance, HR and government: records that many people may open and few should. Avoid when: Only software reads the data, or names would put staff at risk. Then show roles, or answer on request. In the test: Calm until one row has no reason. Then the question is already written, and it goes to somebody other than the person you ask about.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/access-log.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/previews/access-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/previews/access-log-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/access-log.html)
 
 ### 8. Data request desk (`data-request-desk`)
 
-Staff side: requests sorted by legal date, each with identity check, search and reply. Best for: Teams that get more than a few requests a month, or whose data lies in several systems and on paper. Avoid when: There is one system and one request a year. A checklist and a calendar entry do it.
+Staff side: requests sorted by legal date, each with identity check, search and reply. Best for: Teams that get more than a few requests a month, or whose data lies in several systems and on paper. Avoid when: There is one system and one request a year. A checklist and a calendar entry do it. In the test: A checklist that knows the date. The next button is the only one that is lit, and it will not send while somebody else’s name is still in it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/data-request-desk.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/previews/data-request-desk.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/previews/data-request-desk-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/data-request-desk.html)
 
 ## Pitfalls
@@ -85,6 +85,40 @@ Staff side: requests sorted by legal date, each with identity check, search and 
 - Asking for an identity card when the person is already signed in. A password or a code is enough.
 - A file with everything about somebody that anyone with the link can open. Ask for the sign-in, and let the link end.
 - Periods and rights written as if one law held everywhere. Take the days and the reasons from the law that applies to you.
+
+## Test results
+
+Agent-driven browser session at 1280 and 390 px, the same first five goals on every option, first by pictures and presses before reading the code. Options that were changed were used again afterwards for the goals they can reach. A press is a click, a tap or Enter; typing and scrolling are not counted. The options answer different questions, so most goals are reached by one or two of them: “not reached” with 0 presses means that the page has nothing for it. The goals after the fifth belong to one option each and were also tried on its neighbours., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Saying no to adverts, statistics or suggestions: **Consent settings page**. Two presses with ease 7 at 1280 px. The checkup needed three, and no other page offered it.
+- Best for Leaving with everything, or keeping a copy: **Download your data**. The only page a customer can use to take the whole history along: four presses, the password included.
+- Best for Seeing and correcting what is known: **Personal data overview**. The only one where the old number could be replaced: Correct, type, Enter, at both widths.
+- Best for Removing one awkward thing: **Activity history with delete**. Two entries of one evening went in two presses, and the rest stayed. The overview could only delete all 487.
+- Best for Never having to tidy up again: **Auto-delete settings**. Two presses for all kinds of data, with the number before it happens. The checkup covered only searches and visits.
+- Best for Records that many people may open: **Who viewed my record**. The only one that reached the hard goal: two presses at 1280 px, three at 390.
+- Best for People who never open their settings: **Privacy checkup**. The only one that covered uses, periods and access together: nine presses with four changes. For one certain setting the settings page is quicker.
+- Best for Staff who answer requests by hand: **Data request desk**. Four presses from a missing paper file to a sent copy, and it would not send before the other person was blacked out.
+
+Goals:
+1. What you looked at in this shop follows you around the internet. Make that stop
+2. Last night you looked something up about your child. Get rid of that, and of nothing else
+3. They still text your old phone. Put the new one in
+4. You are changing to another chemist. Take your whole history along, in a form they can load
+5. Hard: somebody in a branch you have never been to had your file on the screen. Get an explanation
+6. Old stuff should vanish without you ever having to think of it again
+7. You have two minutes. Be certain that nothing is looser than you like
+8. Somebody wants everything you hold on them. Answer in time, and give nothing away about other people
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Consent settings page | 1/7 | 0.6 | 2/7 | 2.6 | 1/7 | 0.6 | 2/7 | 2.4 | 0 |
+| Download your data | 1/6 | 0.7 | 1/6 | 2.2 | 1/6 | 0.7 | 1/6 | 2.2 | 0 |
+| Personal data overview | 1/5 | 0.8 | 3/5 | 3.4 | 1/5 | 0.8 | 3/5 | 3.4 | 0 |
+| Activity history with delete | 1/6 | 0.5 | 2/6 | 2.5 | 1/6 | 0.5 | 2/6 | 2.3 | 0 |
+| Auto-delete settings | 1/6 | 0.3 | 1/6 | 2.2 | 1/6 | 0.3 | 1/6 | 2.2 | 0 |
+| Privacy checkup | 2/7 | 2.4 | 3/7 | 2.9 | 2/7 | 2.4 | 3/7 | 2.9 | 0 |
+| Who viewed my record | 1/6 | 0.7 | 2/6 | 2.3 | 1/6 | 0.8 | 2/6 | 2.2 | 0 |
+| Data request desk | 1/6 | 0.7 | 1/6 | 1.8 | 1/6 | 0.8 | 1/6 | 1.8 | 0 |
 
 ## Often used with it
 

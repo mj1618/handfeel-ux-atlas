@@ -117,8 +117,7 @@ The head has two lines: month and count, then search and the menu. The rail is o
 ## Tested by agents, not by people
 
 - Feel: Fast and light: ten years pass under one drag, and a whole day is one press.
-- Reached 8 of 10 goals, 2.2 presses on average, ease 5.2 of 7
-- Easy: Taking a whole day at once; Going to any month by drag, by press or by key
-- Hard: Anything that is not about a date or a word; Listing what is no longer allowed
-- Still open: Ended licences cannot be listed; A double press on the circle of a day chooses it and lets go again
+- Reached 10 of 10 goals, 3 presses on average, ease 6.1 of 7
+- Easy: Taking a whole day at once; Going to any month by drag, by press or by key; Coming back from a search to the month you were in
+- Hard: Anything that is not about a date or a word; Old and new problems are far apart, because the order is always by day
 - Verdict: ship

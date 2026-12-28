@@ -3,7 +3,7 @@
 
 Click a value to edit it in place. It saves by itself, with Undo in the row.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Records with small corrections all day: contacts, tasks, tickets, deals.
@@ -101,7 +101,7 @@ Label right above the value. The value is a button over the full width, 44 px hi
 ## Tested by agents, not by people
 
 - Feel: As quick as it gets: click, type, Enter. The answer and Undo stand in the same row.
-- Reached 9 of 9 goals, 2.1 presses on average, ease 6.2 of 7
+- Reached 9 of 13 goals, 1.8 presses on average, ease 4.6 of 7
 - Easy: The field opens with everything selected, so typing replaces it; Undo has no timer; Clicking elsewhere saves, also a half-typed name that fits one person
 - Hard: Values that depend on each other have an order; About eight rows fit on a phone screen
 - Verdict: ship

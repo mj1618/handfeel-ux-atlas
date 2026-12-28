@@ -4,11 +4,11 @@
 The question says what happens, and when, if nobody answers in time.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Small choices that must not hold up work and can still be changed afterwards: dates, rooms, versions, wording.
 - Avoid when: Money above a small limit, anything final, access rights, or where law wants a person’s yes.
-- Gains: Work never stops because of a missing answer; The approver may do nothing if the default is right; The deadline has a reason and a result; Easy to stop with one press
+- Gains: Work never stops because of a missing answer; The approver may do nothing if the default is right; The deadline has a reason and a result; Easy to stop with one press or one message
 - Costs: Something can happen that nobody wanted; People on holiday do not see it; Loses its force if used for everything; Needs a time in which it can still be changed
 - Seen in: Apache projects (lazy consensus, usually after 72 hours)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/silence-means.html (add `?state=clock-stopped`, `?state=answered`, `?state=default-used`, `?state=asking`)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. A tinted box with a clock: “If you do not answer by Wednesday 30 December, 12:00 pm, Thursday 7 January is booked.” Then how long that is and until when it can be changed
 3. A line with three points: Now, Thursday is booked by itself, Last time to change
 4. The choices as cards. The default has a frame in the accent and “Happens without an answer”, cost, details, and its own button
-5. Wait for my answer, which stops the clock
+5. Wait for my answer and Write to Marcus. Both stop the clock
 6. For the asker: a form with question, two choices with extra cost, what happens without an answer, day and time, and the sentence the other person will read
 
 ## Flow
@@ -28,8 +28,9 @@ Rebuild it with the product's own components. Not tested yet.
 1. Read the box. If the default is fine, close the page: nothing more to do
 2. Or press Book Thursday now or Book Tuesday: done at once, with Undo and Change to the other day
 3. Or press Wait for my answer: nothing happens until you choose. The asker is told
-4. Without an answer the default happens at the stated time. Both get a message with a way to change it
-5. Asking: New question, fill in the choices, pick the default, check the sentence, Send
+4. Or press Write to Marcus: a question, or why neither choice works. Sending it stops the clock, and message and reply stand above the choices
+5. Without an answer the default happens at the stated time. Both get a message with a way to change it
+6. Asking: New question, fill in the choices, pick the default, check the sentence, Send
 
 ## Behaviour
 
@@ -38,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - At least one working day to answer. Weekends, public holidays and days the person is away do not count
 - One reminder, three hours before the deadline, with the same sentence
 - Anyone who was asked can stop the clock. Starting it again gives at least one more working day
-- A question back also stops the clock
+- A message to the asker also stops the clock: silence about a problem must not become a yes
 - The history says “Booked without an answer”, never “Approved by Dana”
 - If the message could not be delivered, the default does not happen
 - At most a few such questions at a time per person. More belong in one list
@@ -46,19 +47,20 @@ Rebuild it with the product's own components. Not tested yet.
 ## States
 
 - Open: the clock runs, default marked
-- Clock stopped: grey box, no default marked, Start the clock again
+- Clock stopped: grey box, no default marked, your message if there is one, Start the clock again
 - Answered: what you chose, until when it can change
 - Default used: a clock instead of a check, and that nobody answered
 - Asking: the form with the sentence as a preview
 - Default not allowed: message under the choice, sending is refused
+- Question or choice left empty: “Write the question” or “Name this choice” under that field
 - Not in the demo. Too late to change: what was booked, and whom to call
 
 ## Keyboard
 
-- Tab: New question, the choices in order, Wait for my answer
+- Tab: New question, the choices in order, Wait for my answer, Write to Marcus
 - Enter: books that choice
 - In the form: arrow keys move between the defaults
-- Escape: closes the calendar
+- Escape: closes the calendar, or the message form and back to its button
 
 ## On a phone
 
@@ -94,3 +96,12 @@ Box first, then the line with three points going down the page, then the cards b
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
 - Alternative to [Approve or decline by email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/approval-email.md) in Transactional emails: The facts and two buttons, Approve and Decline. One more press on a page confirms.
 - Alternative to [Pay preview before payday](https://mj1618.github.io/handfeel-ui-library/index/types/pay-runs/pay-preview-before-payday.md) in Pay runs and payslips: Staff see their draft pay two days early and say what is missing while it can be fixed.
+
+## Tested by agents, not by people
+
+- Feel: Relaxed for small choices: doing nothing is fine, and the page says exactly what that means.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 5.1 of 7
+- Easy: Knowing what happens without an answer; Changing the choice later
+- Hard: Saying that no choice is right; Anything that cannot be undone
+- Still open: Only for choices that can be changed afterwards
+- Verdict: ship-with-caveats

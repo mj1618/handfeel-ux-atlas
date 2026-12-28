@@ -89,3 +89,4 @@ Only name and cost are open; when, how and the amount to keep are behind one but
 - [Cash flow planner](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/cash-flow-planner.md) in Accounting screens: Six weeks side by side; drag a bill to a later week and see if the money lasts.
 - [Budget cards with spending limits](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/spending-limits.md): One card per budget: who looks after it, what is left, and a button to ask for more.
 - [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
+- Alternative to [Reverse calculator](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/reverse-calculator.md) in Checkers and calculators: Type the result you can live with and see which inputs would get you there.

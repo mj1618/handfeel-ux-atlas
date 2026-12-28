@@ -3,7 +3,7 @@
 
 Five key details first, a button to show all 41, and a search box.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Records with 25 to several hundred details: CRM customers, patients, properties, product specifications.
@@ -85,11 +85,12 @@ Label above value in one column. The search box sticks to the top. Pins are 44 p
 - [Show more text](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/show-the-rest.md) in Accordions and show more: The first lines are there to read; Show more opens the rest below them.
 - [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 - [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- Alternative to [Last confirmed dates](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/last-confirmed.md): Details show when they were last confirmed. Use an old one and it asks if it is still right.
 
 ## Tested by agents, not by people
 
 - Feel: Five large answers, and any other detail is one typed word away.
-- Reached 3 of 6 goals, 0.2 presses on average, ease 3.7 of 7
+- Reached 3 of 10 goals, 0.5 presses on average, ease 2.6 of 7
 - Easy: Search finds other words too: "paid" brings up Payment terms and Balance; Everything is in groups after one press; Pins let people choose their own five
 - Hard: Pressing a value does nothing, so a correction has no way in; A hit through another word shows no marked letters
 - Still open: Reading only. Where people also correct records, add click-to-edit values to these rows

@@ -4,12 +4,12 @@
 A few sentences from a named person, with no logo or button. A reply reaches them.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A welcome, a quote, an apology, a question to somebody who stopped using the product.
 - Avoid when: Nobody reads the replies, or the content is a record or a code. A person’s name on a machine’s email is soon seen through.
 - Gains: People answer it, and you learn what they need; Looks the same in every reader, dark or light, with or without pictures; Nothing to design or test
-- Costs: Somebody has to answer, every working day; Hard to scan: no headline, no table, one link at most; Feels false if it is sent by a machine at 3 am with a filled-in first name
+- Costs: Somebody has to answer, every working day; Hard to scan: no headline, no table, one link at most; Opened later, it cannot say what is true now: there is no page behind it; Feels false if it is sent by a machine at 3 am with a filled-in first name
 - Seen in: Reflect and Podia welcome emails, CloudForecast onboarding, with replies that get help by hand
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/personal-email.html (add `?state=quote`, `?state=apology`, `?state=answering`, `?state=answered`, `?state=person-away`, `?state=inbox`, `?state=dark-mode`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/personal-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/personal-email-phone.jpg)
@@ -83,3 +83,12 @@ Nothing changes. Lines wrap by themselves, because none was broken by hand.
 - [Comment email you can reply to](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/comment-email-with-reply.md): Shows the whole comment. Reply from your inbox, and the answer appears in the product.
 - [Drip sequence builder](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
 - [Book a call](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/talk-to-someone.md) in Calls to action, newsletter and contact: The next free times with a named person as buttons: press one, leave a number, done.
+
+## Tested by agents, not by people
+
+- Feel: Friendly and quick to answer. It reads like a colleague, and is as vague as one.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 4.8 of 7
+- Easy: A reply goes to a named person, and it says when she answers; Nothing distracts: one question, no buttons
+- Hard: Neither subject nor preview said whether it could wait; Opened later, nothing says whether the order arrived, and there is no page to look
+- Still open: The state of the thing cannot be looked up from this email. This belongs to the approach: do not use it for things that change.
+- Verdict: ship

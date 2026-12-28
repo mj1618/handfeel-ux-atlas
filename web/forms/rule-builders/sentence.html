@@ -33,12 +33,18 @@
   .ready-head { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); }
   @media (max-width: 640px) { .rule { font-size: var(--fs-20); line-height: 44px; } .plus { display: flex; margin: 12px 0 0; } .plus .ui-btn { min-height: 44px; } .proof .ui-btn { margin-top: 4px; }
     .ui-popover.edit { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: 100vw; max-width: none; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; padding: 20px 16px calc(16px + env(safe-area-inset-bottom)); } .ui-popover.edit::backdrop { background: color-mix(in srgb, var(--bg) 20%, transparent); backdrop-filter: brightness(.6); } .edit .ui-segment { justify-self: stretch; } .edit .ui-segment > button { flex: 1; } .edit .ui-choice { min-height: 44px; align-items: center; } }
+  /* changes that wait for Save: on a phone the two buttons stand at the bottom, near the thumb */
+  @media (max-width: 640px) {
+    html:has(#drop:not([hidden])) { --bar-bottom: 72px; } html:has(#drop:not([hidden])) .ui-page { padding-bottom: 96px; }
+    .ui-pagehead__actions:has(#drop:not([hidden])) { position: fixed; inset: auto 0 0; z-index: 5; display: flex; gap: 8px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line-press); }
+    .ui-pagehead__actions:has(#drop:not([hidden])) > * { flex: 1; } .ui-pagehead__actions:has(#drop:not([hidden])) > span > #save { width: 100%; } .ui-pagehead__actions:has(#drop:not([hidden])) > [data-ui-menu] { display: none; }
+  }
 </style>
 </head>
 <body>
 <main class="ui-main">
   <div class="ui-page" style="max-width:960px;margin-inline:auto">
-    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Order rule</h1><span class="ui-badge" id="on">Off</span></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="save">Turn on rule</button></div></header>
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Order rule</h1><span class="ui-badge" id="on">Off</span></div><div class="ui-pagehead__actions"><button class="ui-btn" id="drop" hidden>Discard</button><button class="ui-btn ui-btn--primary" id="save">Turn on rule</button></div></header>
     <div class="rule" id="rule" role="group" aria-label="Rule, as a sentence"></div>
     <p class="proof" id="proof"></p>
     <section id="ready" hidden class="ui-stack ui-stack--sm"><h2 class="ready-head">Or start from a ready sentence</h2><ul class="ready" id="ready-list"></ul></section>
@@ -134,6 +140,13 @@
     ['When an order is cancelled and the total is more than $200, add the tag “Check” and tell the shop manager.', () => ({ event: 'cancel', ifs: [C('total', 'more', 200)], act: 'tag', tell: 'manager' })],
   ];
   let R = ui.state === 'empty' ? { event: '', ifs: [], act: '', tell: 'nobody' } : FULL(), on = ui.state === 'on', missing = false;
+  const snapped = () => JSON.stringify(R), dirty = () => on && snapped() !== kept; let kept = snapped();
+  /* a rule that is on changes only when it is saved: nobody wants half an amount to be live */
+  function head() {
+    const d = dirty(); id('on').textContent = !on ? 'Off' : d ? 'On, not saved' : 'On'; id('save').textContent = d ? 'Save changes' : on ? 'Turn off rule' : 'Turn on rule';
+    id('save').classList.toggle('ui-btn--primary', !on || d); id('drop').hidden = !d;
+  }
+
 
   const word = (key, text, blankOne, label) => `<button type="button" class="word${blankOne ? ' is-blank' : ''}${blankOne && missing ? ' is-missing' : ''}" id="w-${key}" data-word="${key}" data-ui-popover="edit" aria-label="${label}: ${esc(text)}">${esc(text)}</button>`;
   function draw(focus) {
@@ -144,10 +157,10 @@
     id('rule').innerHTML = `${stop(lead, ',')} ${stop(end, '.')} <span class="plus"><button class="ui-btn ui-btn--sm" id="and" data-ui-menu="m-and">${icon('plus', 'sm')}Add</button></span>`;
     $$('#rule [data-ui-popover], #rule [data-ui-menu]').forEach((b) => { b.setAttribute('aria-haspopup', b.dataset.uiMenu ? 'menu' : 'dialog'); b.setAttribute('aria-expanded', false); });
     const use = usable(R.ifs), hits = RECENT.filter((o) => use.every((c) => test(o, c))), done = R.event && R.act;
-    id('proof').innerHTML = !done ? 'Press the underlined words to fill in the sentence.' : on ? `<span>On since today. It has <b>caught nothing</b> so far.</span>` : R.event !== 'new' ? 'It starts with the next order. Earlier orders stay as they are.' : hits.length ? `<span>In the last 30 days this would have been <b>${plural(hits.length, 'order')}</b>, about ${Math.max(1, Math.round(hits.length / 4.3))} a week.</span><button class="ui-btn ui-btn--link" id="see">See them</button>` : '<span>In the last 30 days this would have been <b>no orders</b>.</span>';
+    id('proof').innerHTML = !done ? 'Press the underlined words to fill in the sentence.' : on && !dirty() ? `<span>On since today. It has <b>caught nothing</b> so far.</span>` : R.event !== 'new' ? 'It starts with the next order. Earlier orders stay as they are.' : hits.length ? `<span>In the last 30 days this would have been <b>${plural(hits.length, 'order')}</b>, about ${Math.max(1, Math.round(hits.length / 4.3))} a week.</span><button class="ui-btn ui-btn--link" id="see">See them</button>` : '<span>In the last 30 days this would have been <b>no orders</b>.</span>';
     id('list').innerHTML = hits.slice(0, 40).map((o) => orderRow(o)).join('');
     id('ready').hidden = !!done || R.ifs.length > 0 || !!R.event;
-    id('on').textContent = on ? 'On' : 'Off'; id('save').textContent = on ? 'Turn off rule' : 'Turn on rule'; id('save').classList.toggle('ui-btn--primary', !on);
+    head();
     if (focus) id(focus)?.focus({ focusVisible: false });
   }
   /* ---- one small editor for each kind of blank ---- */
@@ -197,10 +210,12 @@
   id('ready-list').innerHTML = READY.map(([t], i) => `<li><button type="button" data-ready="${i}"><span>${esc(t)}</span>${icon('chevron-right', 'sm')}</button></li>`).join('');
   id('save').onclick = (e) => {
     if (e.detail > 1) return; // the second half of a double press
+    if (on && !dirty()) { on = false; draw('save'); ui.toast('Rule is off', { kind: 'info', replace: 'on' }); return; }
     const first = !R.event ? 'w-event' : R.ifs.findIndex(blank) >= 0 ? `w-if${R.ifs.findIndex(blank)}` : !R.act ? 'w-act' : null;
-    if (!on && first) { missing = true; draw(first); ui.toast('Fill in the red words first', { kind: 'warn', replace: 'on' }); return; }
-    on = !on; missing = false; draw('save'); ui.toast(on ? 'Rule is on for new orders' : 'Rule is off', { kind: on ? 'good' : 'info', replace: 'on' });
+    if (first) { missing = true; draw(first); ui.toast('Fill in the red words first', { kind: 'warn', replace: 'on' }); return; }
+    const was = on; on = true; missing = false; kept = snapped(); draw('save'); ui.toast(was ? 'Changes saved' : 'Rule is on for new orders', { kind: 'good', replace: 'on' });
   };
+  id('drop').onclick = () => { const was = snapped(); R = JSON.parse(kept); missing = false; draw('save'); ui.toast('Changes discarded', { kind: 'info', replace: 'on', action: 'Undo', onAction() { R = JSON.parse(was); draw(); } }); };
   draw();
 })();
 </script>

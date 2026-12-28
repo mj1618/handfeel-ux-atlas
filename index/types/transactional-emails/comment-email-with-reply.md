@@ -4,7 +4,7 @@
 Shows the whole comment. Reply from your inbox, and the answer appears in the product.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Comments, tickets, questions about a booking or an order, above all with people who rarely sign in.
 - Avoid when: The answer needs a file check, a form or a formal yes. Then lead to the page, or use two buttons.
@@ -93,3 +93,11 @@ The comment is in sight without scrolling. Reply is the button of the mail progr
 - [Comment thread](https://mj1618.github.io/handfeel-ui-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
 - [Collapsed email thread](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/collapsed-email-thread.md) in Conversations and threads: Older emails fold to one line each; the newest is open to read.
 - Alternative to [Daily or weekly digest](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/digest-email.md): Many updates in one email: what waits for you on top, the rest grouped by topic.
+
+## Tested by agents, not by people
+
+- Feel: Like answering a colleague. You never notice that a product is in between.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.2 of 7
+- Easy: The whole question was in the email, and the answer needed no page; The answer stood on the order without the signature; A very long answer was shown completely
+- Hard: The subject is only the order, so what is asked depends on the preview, which was cut off at both widths; A question to the company itself does not belong here: everybody on the order reads it
+- Verdict: ship

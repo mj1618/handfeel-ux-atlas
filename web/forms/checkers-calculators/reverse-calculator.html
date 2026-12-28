@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start from the monthly cost you want</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1120px; margin-inline: auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); }
+  .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } }
+  /* ---------- This option ---------- */
+  .wrap { max-width: 1040px; }
+  .goal { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-4) var(--sp-10); align-items: center; margin-top: var(--sp-6); padding: var(--sp-5) var(--sp-6); border-radius: var(--r-lg); background: var(--surface-2); }
+  .goal .ui-label { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .goal .ui-control { width: 208px; max-width: 100%; height: 52px; } .goal .ui-input { font-size: var(--fs-24); font-weight: var(--fw-strong); height: 50px; } .goal .ui-field { width: 212px; max-width: 100%; }
+  .state { min-width: 0; } .state h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: pretty; }
+  .meter { position: relative; height: 10px; margin: var(--sp-8) 0 var(--sp-1); border-radius: 5px; background: var(--wash-3); } .meter__fill { height: 100%; border-radius: 5px; background: var(--primary); } .meter__over { position: absolute; top: 0; height: 100%; border-radius: 0 5px 5px 0; background: var(--bad); }
+  .meter__goal { position: absolute; top: -6px; width: 2px; height: 22px; margin-left: -1px; background: var(--text); } .meter__goal span { position: absolute; bottom: 24px; left: 50%; translate: -50% 0; white-space: nowrap; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); }
+  .state p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .t { width: 100%; margin-top: var(--sp-8); border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .t caption { text-align: left; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); padding-bottom: var(--sp-3); caption-side: top; }
+  .t th, .t td { padding: 14px var(--sp-4) 14px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: var(--fw-regular); } .t :is(th, td):last-child { padding-right: 0; text-align: right; }
+  .t thead th { padding-block: 0 var(--sp-2); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); border-bottom-color: var(--line-press); }
+  .t tbody th { padding-top: 22px; font-weight: var(--fw-medium); } .t .ui-control, .t .ui-select { width: 168px; } .t .ui-error { max-width: 220px; }
+  .t .need b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .t .need small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .t .need { padding-top: 12px; } .t .need:has(small[hidden]) { padding-top: 22px; } .t .need.is-none b { font-size: var(--fs-14); font-weight: var(--fw-regular); }
+  .t .ui-btn { white-space: nowrap; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-top: var(--sp-6); } .note { margin-top: var(--sp-4); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 760px) {
+    .goal { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); margin-top: var(--sp-4); gap: var(--sp-4); } .goal .ui-control { width: 100%; } .goal .ui-field { width: 100%; }
+    .t, .t tbody { display: block; } .t thead { display: none; } .t caption { display: block; } .t { margin-top: var(--sp-6); } .t tbody { border-top: 1px solid var(--line-press); } .t caption { padding-bottom: var(--sp-3); }
+    .t tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-3); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .t tbody :is(th, td) { display: block; padding: 0; border: 0; }
+    .t tbody th { grid-column: 1; align-self: center; } .t .now { grid-column: 2; } .t .ui-control, .t .ui-select { width: 152px; } .t .need, .t .need:has(small[hidden]) { grid-column: 1; padding: 0; } .t .act { grid-column: 2; align-self: center; } .t .need.is-none { grid-column: 1 / -1; } .t .need.is-none + .act { display: none; }
+    .foot > .ui-btn { flex: 1 1 auto; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1>What can I buy for the money I have each month?</h1><p class="lead">Say what you can pay. We work back to the price, deposit, time or rate that fits.</p></header>
+  <section class="goal">
+    <div class="ui-field"><label class="ui-label" for="goal">The most I can pay a month</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="goal" inputmode="decimal" autocomplete="off" aria-describedby="goal-h goal-e"></div><p class="ui-help" id="goal-h">For the loan, council rates and home insurance together.</p><p class="ui-error" id="goal-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="state"><h2 id="say" role="status"></h2><div class="meter" id="meter" role="img"><div class="meter__fill"></div><div class="meter__over"></div><div class="meter__goal"><span></span></div></div><p id="sub"></p></div>
+  </section>
+  <table class="t" role="table"><caption id="cap"></caption><thead role="rowgroup"><tr role="row"><th role="columnheader">Figure</th><th role="columnheader">You have now</th><th role="columnheader" id="col">Change only this one to</th><th role="columnheader"><span class="ui-sr">Use it</span></th></tr></thead><tbody id="rows" role="rowgroup"></tbody></table>
+  <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">See this loan in full</button><button class="ui-btn ui-btn--lg" id="reset">Start again</button></div>
+  <p class="note">Our lowest rate today is 5.79%, and 30 years is our longest loan. Council rates and home insurance are $315 a month. The rate stays the same to the end.</p>
+</main>
+<script>
+/* The same home, loan and rules in every option of this type. An invented lender. */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], by = (id) => document.getElementById(id);
+const US = { price: 680000, deposit: 120000, rate: 6.1, years: 30, council: 2100, cover: 1680 };
+const LEAST = 0.05, FREE = 0.2; // the smallest deposit we lend on, and the deposit from which there is no loan insurance
+const dollars = (n) => (Math.round(n) < 0 ? '\u2212' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-AU');
+const plain = (n) => Math.round(n).toLocaleString('en-AU');
+const part = (n) => `${+(n * 100).toFixed(1)}%`;
+const rateText = (n) => `${n.toFixed(2)}%`;
+const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+/* 680000, $680,000, 680k and 1.2m are all read. Anything else is no number. */
+const readMoney = (t) => { const m = /^(\d*\.?\d+)(k|m)?$/.exec(String(t).toLowerCase().replace(/[$,\s]/g, '')); return m ? m[1] * ({ k: 1e3, m: 1e6 }[m[2]] || 1) : NaN; };
+const readRate = (t) => { const s = String(t).replace(/[%\s]/g, '').replace(',', '.'); return /^\d*\.?\d+$/.test(s) ? +s : NaN; };
+const insuranceShare = (d) => (d >= FREE ? 0 : d >= 0.15 ? 0.01 : d >= 0.1 ? 0.018 : 0.03);
+const repayment = (loan, rate, years) => { const n = years * 12, r = rate / 1200; return r ? (loan * r) / (1 - (1 + r) ** -n) : loan / n; };
+function work(f) {
+  const base = Math.max(0, f.price - f.deposit), share = f.deposit / f.price, fee = Math.round(base * insuranceShare(share)), loan = base + fee;
+  const pay = repayment(loan, f.rate, f.years), council = (f.council || 0) / 12, cover = (f.cover || 0) / 12;
+  return { base, share, fee, loan, pay, council, cover, total: pay + council + cover, interest: pay * f.years * 12 - loan };
+}
+/* The first payment is in January 2027. */
+const monthAt = (n, short) => { const m = ui.date.MONTHS[(n - 1) % 12]; return `${short ? m.slice(0, 3) : m} ${2027 + Math.floor((n - 1) / 12)}`; };
+function faults(f) {
+  const e = {};
+  if (!(f.price >= 50000)) e.price = Number.isNaN(f.price) ? 'Enter the price of the home, such as 680,000' : 'Enter the whole price, such as 680,000';
+  else if (f.price > 10e6) e.price = 'We lend on homes up to $10,000,000';
+  if (Number.isNaN(f.deposit)) e.deposit = 'Enter your deposit, such as 120,000';
+  else if (!e.price && f.deposit >= f.price) e.deposit = 'This pays for the whole home, so you need no loan';
+  else if (!e.price && f.deposit < f.price * LEAST) e.deposit = `We lend from a deposit of 5%, which is ${dollars(f.price * LEAST)} here`;
+  if (!(f.rate > 0 && f.rate <= 20)) e.rate = 'Enter a rate between 0.1 and 20, such as 6.10';
+  for (const k of ['council', 'cover']) if (k in f && Number.isNaN(f[k])) e[k] = 'Enter an amount, or 0';
+  return e;
+}
+/* Shows or clears the message under a field without drawing the field again. */
+function mark(input, msg) {
+  const box = input.closest('.ui-field'), p = $('.ui-error', box);
+  p.hidden = !msg; if (msg) $('span', p).textContent = msg;
+  msg ? input.setAttribute('aria-invalid', 'true') : input.removeAttribute('aria-invalid');
+}
+let sayAt; const sayLater = (t) => { clearTimeout(sayAt); sayAt = setTimeout(() => ui.say(t), 900); };
+
+/* A press beside the digits of a field that already has the focus would put the cursor in front of them, and the new figure would run into the old one. */
+document.addEventListener('click', (e) => { const i = e.target; if (i.matches?.('.ui-input--num')) setTimeout(() => { if (i === document.activeElement && i.value && i.selectionStart === 0 && i.selectionEnd === 0) i.select(); }); });
+
+/* ---------- This option ---------- */
+const LOW = 5.79, LONG = 30, OWN = (US.council + US.cover) / 12, OPEN = 3400;
+const ROWS = [['price', 'Home price'], ['deposit', 'Deposit'], ['years', 'Years to pay it off'], ['rate', 'Interest rate a year']];
+let f = { ...US }, goal = OPEN, good = { ...US }, goodGoal = goal;
+let settled = { f: good, goal }; // what counted before this field was typed in: a half-typed figure is not an "earlier figure"
+const cost = (o) => work({ ...good, ...o }).total;
+/* The nearest value that fits, changing one figure and leaving the others. Null when no value does. */
+function need(k, g) {
+  if (k === 'price') { let v = null; for (let p = Math.ceil(good.deposit / 1000) * 1000 + 1000; p <= good.deposit / LEAST; p += 1000) { if (cost({ price: p }) <= g) v = p; else break; } return v; }
+  if (k === 'deposit') { for (let d = Math.ceil(good.price * LEAST / 1000) * 1000; d < good.price; d += 1000) if (cost({ deposit: d }) <= g) return d; return null; }
+  if (k === 'years') { for (let y = 5; y <= LONG; y++) if (cost({ years: y }) <= g) return y; return null; }
+  for (let r = 20; r >= 0.05; r = +(r - 0.01).toFixed(2)) if (cost({ rate: r }) <= g) return r; return null;
+}
+by('rows').innerHTML = ROWS.map(([k, t]) => `<tr role="row" id="r-${k}"><th role="rowheader" scope="row"><label for="i-${k}">${t}</label></th><td role="cell" class="now"><div class="ui-field">${k === 'years' ? `<span class="ui-select"><select id="i-years" data-k="years">${Array.from({ length: 26 }, (_, i) => `<option value="${i + 5}">${i + 5} years</option>`).join('')}</select></span>` : `<div class="ui-control">${k === 'rate' ? '' : '<span class="ui-control__affix">$</span>'}<input class="ui-input ui-input--num" id="i-${k}" data-k="${k}" inputmode="decimal" autocomplete="off" aria-describedby="e-${k}">${k === 'rate' ? '<span class="ui-control__affix">%</span>' : ''}</div>`}<p class="ui-error" id="e-${k}" hidden>${ui.icon('alert', 'sm')}<span></span></p></div></td>
+  <td role="cell" class="need"><b></b><small></small></td><td role="cell" class="act"><button class="ui-btn ui-btn--lg" type="button" data-use="${k}">Use this</button></td></tr>`).join('');
+const show = (k, v) => (k === 'rate' ? rateText(v) : k === 'years' ? count(v, 'year') : dollars(v));
+function goalFault() { return Number.isNaN(goal) ? 'Enter an amount, such as 3,400' : goal <= OWN + 50 ? `Enter more than ${dollars(OWN + 50)}: council rates and insurance take ${dollars(OWN)}, and the loan comes on top` : goal > 50000 ? 'Enter the amount for one month' : ''; }
+let sols = {};
+function draw(typed) {
+  const bad = faults(f), gf = goalFault(); good = Object.keys(bad).length ? { ...settled.f } : { ...f }; goodGoal = gf ? settled.goal : goal;
+  if (!typed || typed === 'years') settled = { f: good, goal: goodGoal };
+  if (typed !== 'goal' || !gf) mark(by('goal'), typed === 'goal' ? '' : gf);
+  for (const [k] of ROWS) if (k !== 'years') { if (typed === k) { if (!bad[k]) mark(by(`i-${k}`), ''); } else mark(by(`i-${k}`), bad[k] || ''); }
+  const r = work(good), gap = Math.round(r.total) - Math.round(goodGoal), over = gap > 0, top = Math.max(r.total, goodGoal) * 1.04;
+  by('say').innerHTML = over ? `This home costs ${dollars(r.total)} a month. That is ${dollars(gap)} too much.` : gap === 0 || -gap < 12 ? `It fits: ${dollars(r.total)} a month.` : `It fits: ${dollars(r.total)} a month, with ${dollars(-gap)} to spare.`;
+  $('.meter__fill').style.width = `${Math.min(r.total, goodGoal) / top * 100}%`; const o = $('.meter__over'); o.style.left = `${goodGoal / top * 100}%`; o.style.width = `${Math.max(0, r.total - goodGoal) / top * 100}%`;
+  $('.meter__goal').style.left = `${goodGoal / top * 100}%`; $('.meter__goal span').textContent = dollars(goodGoal); by('meter').setAttribute('aria-label', `Costs ${dollars(r.total)} of the ${dollars(goodGoal)} you can pay`);
+  by('sub').textContent = gf || Object.keys(bad).length ? 'Still for your earlier figures' : `${dollars(r.pay)} for the loan, ${dollars(r.council)} council rates, ${dollars(r.cover)} insurance`;
+  by('cap').textContent = over ? `Ways to get to ${dollars(goodGoal)}. Each changes one figure` : 'How far each figure could go'; by('col').textContent = over ? 'Change only this one to' : 'This one alone could go to';
+  for (const [k] of ROWS) {
+    const v = need(k, goodGoal), row = by(`r-${k}`), box = $('.need', row), b = $('b', box), s = $('small', box), btn = $('.act button', row), now = good[k], d = v === null ? 0 : v - now;
+    let head = v === null ? '' : show(k, v), sub = '', none = false;
+    if (k === 'price') { if (v === null) { none = true; head = 'No home fits with this deposit'; } else sub = v === now ? 'What you have now' : `${dollars(Math.abs(d))} ${d < 0 ? 'less' : 'more'}, with the same deposit`; if (v !== null && v >= Math.floor(good.deposit / LEAST / 1000) * 1000) sub = 'As far as a 5% deposit goes'; }
+    if (k === 'deposit') { if (v === null) { none = true; head = 'Not with a deposit alone'; } else sub = v === now ? 'What you have now' : d > 0 ? `${dollars(d)} more to save` : `${dollars(-d)} you could keep`; if (v !== null && v >= FREE * good.price && now < FREE * good.price) sub += ', and no loan insurance'; }
+    if (k === 'years') { if (v === null) { none = true; head = now >= LONG ? 'You are at 30 years, the longest' : `Not even over ${LONG} years`; } else sub = v === now ? 'What you have now' : v > now ? `${count(v - now, 'year')} longer` : `${count(now - v, 'year')} sooner, ${dollars(r.interest - work({ ...good, years: v }).interest)} less interest`; }
+    if (k === 'rate') { if (v === null) { none = true; head = 'No rate is low enough'; } else if (over && v < LOW) { none = true; head = `It would take ${rateText(v)}`; sub = `Below our lowest rate today, ${rateText(LOW)}`; } else sub = Math.abs(d) < 0.005 ? 'What you have now' : over ? `${Math.abs(d).toFixed(2)} points lower. Ask us for this rate` : `It still fits if rates rise by ${d.toFixed(2)} points`; }
+    sols[k] = v; b.textContent = over || none || v === null ? head : k === 'years' ? `${head}` : `Up to ${head}`; if (!over && k === 'deposit' && v !== null) b.textContent = `From ${head}`; if (over && v !== null && !none) b.textContent = k === 'price' ? `Up to ${head}` : k === 'deposit' ? `From ${head}` : k === 'rate' ? `${head} or lower` : head;
+    s.textContent = sub; s.hidden = !sub; box.classList.toggle('is-none', none);
+    btn.hidden = none || Math.abs(d) < 0.005 || (!over && k === 'rate'); btn.setAttribute('aria-label', `Use ${show(k, v ?? now)} as the ${k === 'years' ? 'time' : ROWS.find((x) => x[0] === k)[1].toLowerCase()}`);
+  }
+}
+const fill = () => { by('goal').value = plain(goal); by('i-price').value = plain(f.price); by('i-deposit').value = plain(f.deposit); by('i-rate').value = f.rate.toFixed(2); by('i-years').value = f.years; };
+by('goal').addEventListener('input', () => { goal = readMoney(by('goal').value); draw('goal'); });
+by('goal').addEventListener('change', () => { if (!Number.isNaN(goal)) ui.write(by('goal'), plain(goal)); draw(); });
+by('rows').addEventListener('input', (e) => { const k = e.target.dataset.k; if (!k) return; f[k] = k === 'years' ? +e.target.value : (k === 'rate' ? readRate : readMoney)(e.target.value); draw(k); });
+by('rows').addEventListener('change', (e) => { const k = e.target.dataset.k; if (!k || k === 'years') return; if (!Number.isNaN(f[k])) { const t = k === 'rate' ? f[k].toFixed(2) : plain(f[k]); if (t !== e.target.value) ui.write(e.target, t); } draw(); });
+by('rows').addEventListener('click', (e) => { const k = e.target.closest('[data-use]')?.dataset.use; if (!k) return; const old = { ...good }, t = ROWS.find((x) => x[0] === k)[1]; f = { ...good, [k]: sols[k] }; fill(); draw(); by(`i-${k}`).focus({ preventScroll: true }); ui.toast(`${t}: ${show(k, f[k])}`, { action: 'Undo', onAction() { f = old; fill(); draw(); } }); });
+by('reset').addEventListener('click', () => { const old = [f, goal]; f = { ...US }; goal = OPEN; fill(); draw(); ui.toast('Back to the first figures', { action: 'Undo', onAction() { [f, goal] = old; fill(); draw(); } }); });
+by('next').addEventListener('click', () => ui.toast('The calculator opens here with these figures.'));
+document.addEventListener('ui:state', () => {
+  f = { ...US }; goal = OPEN; const s = ui.state;
+  if (s === 'fits') f.deposit = need.call(null, 'deposit', OPEN);
+  if (s === 'room-to-spare') goal = 4200;
+  if (s === 'out-of-reach') goal = 1500;
+  if (s === 'too-low') goal = 250;
+  if (s === 'shorter-loan') { f.years = 20; goal = 3800; }
+  good = { ...f }; goodGoal = goalFault() ? OPEN : goal; settled = { f: good, goal: goodGoal }; fill(); draw();
+});
+</script>
+</body>
+</html>

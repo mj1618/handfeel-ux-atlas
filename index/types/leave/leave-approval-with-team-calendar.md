@@ -4,7 +4,7 @@
 The request drawn on the team's calendar, with how many people are in each day.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/leave.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Managers of teams that need a minimum number of people: support, shops, care, warehouses.
 - Avoid when: Nobody has to cover for anybody. Then approve by rule, and only tell the manager.
@@ -34,12 +34,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- The count for a day is everybody who works that weekday, minus those away the whole day. Half a day away still counts as in
+- The count for a day is everybody who works that weekday, minus those away the whole day. Half a day away still counts as in, and the verdict then says "for at least half the day"
 - The calendar shows the weeks the request touches, two at least
 - The count includes the open request and approved leave. Waiting requests are not counted, but a line says what happens if you approve both
 - Approving one request changes the verdict of the others at once: Sofia's fits until Priya's is approved
 - "Approve anyway" is possible in a clash. It is a plain button, not a filled one
-- Other dates offers first the part of the wish that fits, then the same weekdays one to four weeks away. Each line has the days and the lowest number in
+- Other dates offers first the part of the wish that fits, then the same weekdays one to four weeks away. Each line has the days and the lowest number in. The first one as long as the wish is already chosen
 - A suggestion waits for the person to accept. It books nothing
 - The reason for declining is required, and the person reads it word for word
 - The next request opens only when you press Next. Nothing slides under the pointer
@@ -89,3 +89,11 @@ One request fills the screen, with "All requests" on top. The calendar drops wee
 - [Approvals inbox](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
 - [Team absence calendar](https://mj1618.github.io/handfeel-ui-library/index/types/leave/team-absence-calendar.md): A row per person across four weeks, with a bar when they are away. Or a list by day.
 - Alternative to [Manager team dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen/manager-team-dashboard.md) in HR screens: What a team lead must settle, most urgent first and answered in place; beside it, who is in today.
+
+## Tested by agents, not by people
+
+- Feel: The decision is made by the first sentence. The calendar below is there to believe it.
+- Reached 2 of 10 goals, 0.8 presses on average, ease 2.2 of 7
+- Easy: It warned about the second request before the first was approved; Other dates came with three times that work, one as long as the wish already chosen; Undo and the next request stand where the buttons were, and a double press did no harm
+- Hard: Without a set number of people who must stay, the sentence on top has nothing to say; It counts heads only, so a missing skill is not noticed
+- Verdict: ship

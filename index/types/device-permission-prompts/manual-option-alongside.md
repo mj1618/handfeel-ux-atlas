@@ -27,7 +27,7 @@ Rebuild it with the product's own components.
 1. Type "Carlton" and press Enter: 12 minutes, leave by 2:10 pm. Nothing was asked
 2. Or press "Use my location": the browser asks, then the place is written into the same field and the same answer appears
 3. Pick "Notification in this browser": the browser asks. Until it says yes, email stays in use
-4. Block: the quick button goes away, one line says why, with "How to allow it" as a small link, and the field gets the focus
+4. Block: the quick button goes away, one line says why, with "How to allow it" as a small link, and the field gets the focus. A travel time already shown stays
 
 ## Behaviour
 
@@ -89,8 +89,8 @@ Field and its button in one row, "or" centred below, then the quick button in fu
 ## Tested by agents, not by people
 
 - Feel: Calm: the way by hand is in front, so the browser's question hardly matters. More to look at than a single button.
-- Reached 8 of 8 goals, 3.3 presses on average, ease 5.8 of 7
+- Reached 8 of 8 goals, 3 presses on average, ease 5.8 of 7
 - Easy: The only one where a refusal costs nothing: same field, same travel time; A wrong position is doubted in words, and the field is there to correct it
-- Hard: Most to read of all, and on a phone the choices of the third job run off the first screen; Getting the quick way back took five presses, the longest route
+- Hard: Most to read of all, and on a phone the choices of the third job run off the first screen; Getting the quick way back took four presses, the longest route
 - Still open: The list of places is small, so most real suburbs are unknown in the demo
 - Verdict: ship

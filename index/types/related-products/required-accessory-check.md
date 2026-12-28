@@ -93,6 +93,7 @@ Low picture on top, then the needs one below the other. Result, total and button
 - [Specification-first product page](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
 - [Product configurator](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/product-configurator.md) in Product pages: Build it from parts. The picture and price change with every choice.
 - [Basket add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/basket-add-ons.md): Up to three small extras under a line in the basket, each added with one press.
+- Alternative to [Shop by what you own](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/shop-by-what-you-own.md) in Product lists and shop filters: Say once which lamp, car or printer you have. Every list then shows what fits it.
 
 ## Tested by agents, not by people
 

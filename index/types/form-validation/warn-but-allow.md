@@ -87,11 +87,11 @@ The last bills come above the form. The box is as wide as the field and its two 
 - [Partial submit with held rows](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/hold-only-the-doubtful.md): Good rows are sent; the few that look wrong wait in a list for your answer.
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md): The message appears under a field when you leave it, and goes once it is right.
 - [Cross-field validation](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-between-fields.md): When two fields clash, one message joins both and offers ways to settle it.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete something without losing the wrong thing.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
 - [Duplicate check while creating](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/duplicate-check.md): Existing records that match appear beside the form as you type. Pick one instead.
 - Alternative to [Confirm only when unusual](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/ask-only-when-unusual.md) in Confirmations and undo: Ordinary deletions go at once. It asks only when something is unusual, and shows what.
 - Alternative to [Address verification](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/suggested-correction.md) in Address and place fields: After Continue, the corrected address stands beside yours, with the changes marked.
-- Alternative to [Required fields per stage](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/asks-at-the-door.md) in Sales pipelines: Pick the next stage and fill in only what it needs. Losing a deal asks why.
+- Alternative to [Interruption page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/interruption-page.md) in Confirmations and undo: A full page in another colour says one thing. One button goes on, a link goes back.
 
 ## Tested by agents, not by people
 

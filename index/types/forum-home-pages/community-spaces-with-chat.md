@@ -40,6 +40,7 @@ Rebuild it with the product's own components.
 - One kept answer per question. Keeping another one replaces it, with Undo.
 - A quiet room says since when, and how many people hear about a new message.
 - Search goes through all rooms and opens the thread.
+- A room whose name or description fits comes up below the messages as a result of its own.
 - A closed board keeps its name, a lock and the number of members in sight. Opening it shows why it is closed and one question to answer, then "Ask to join". Afterwards it says who will read the request, with a way to take it back.
 - Every topic and reply has a menu with Copy link and Report. Report asks for one of four reasons. The reply folds to "You reported this reply. It is hidden for you. Show it again". A reply a moderator took away leaves the line "Removed by a moderator: advertising."
 
@@ -90,8 +91,8 @@ Three screens: rooms with their last line, the room, the thread. Each has a way 
 ## Tested by agents, not by people
 
 - Feel: Easiest to write in, slowest to catch up with.
-- Reached 10 of 10 goals, 5.4 presses on average, ease 5.7 of 7
-- Easy: A question is out after two presses; A closed group stands in the same list as the other rooms
-- Hard: Reading all that is new took 11 presses, 24 on a phone; Unanswered questions scroll away without a mark
+- Reached 10 of 10 goals, 5.2 presses on average, ease 5.5 of 7
+- Easy: Writing needs no title, board or form; All rooms are in sight in one list
+- Hard: Reading all that is new took 11 presses, 23 on a phone; Unanswered questions scroll away without a mark
 - Still open: No single place lists new thread replies of all rooms.
 - Verdict: ship-with-caveats

@@ -28,9 +28,14 @@
   .ogm-card.is-last p { font-size: 24px; line-height: 28px; } .ogm-card.is-last span { font-size: 15px; }
   .ogm-fly { z-index: 2; pointer-events: none; }
   .ogm-votes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 3px; }
-  .ogm-votes button { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; height: 76px; padding: 10px 12px; border: 0; background: var(--text); color: var(--bg); font-size: 17px; font-weight: 700; transition: background var(--dur-1), color var(--dur-1); }
+  .ogm-votes button { --hot: var(--accent); --on-hot: var(--on-accent); position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; height: 76px; padding: 10px 12px; border: 0; background: var(--text); color: var(--bg); font-size: 17px; font-weight: 700; transition: background var(--dur-1), color var(--dur-1); }
   .ogm-votes button svg { display: block; }
-  .ogm-votes button:hover, .ogm-votes button.is-hit { background: var(--accent-2); color: var(--on-accent-2); }
+  /* the colour of a vote is the colour it gets on the map */
+  .ogm-votes [data-v="-1"] { --hot: var(--accent-2); --on-hot: var(--on-accent-2); } .ogm-votes [data-v="0"] { --hot: var(--text-muted); --on-hot: var(--bg); }
+  .ogm-votes button.is-hit { background: var(--hot); color: var(--on-hot); }
+  .ogm-votes kbd { position: absolute; right: 10px; top: 9px; font: 600 13px/18px var(--font-mono); }
+  @media (hover: hover) { .ogm-votes button:hover:enabled { background: var(--hot); color: var(--on-hot); } }
+  @media (hover: none) { .ogm-votes kbd { display: none; } }
   .ogm-votes button:active { transform: translateY(2px); }
   .ogm-votes button:disabled { background: var(--surface-2); color: var(--text-muted); cursor: default; transform: none; }
   .ogm-back { align-self: flex-start; height: 44px; padding: 0; border: 0; background: none; color: var(--text); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
@@ -38,7 +43,7 @@
   .ogm-write { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--text); }
   .ogm-write label { display: flex; justify-content: space-between; font-weight: 700; } .ogm-write label span { font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .ogm-write div { display: flex; gap: 3px; margin-top: 8px; }
-  .ogm-write textarea { flex: 1; min-width: 0; height: 64px; padding: 8px 10px; border: 1px solid var(--text-muted); border-radius: 0; background: var(--surface); resize: none; line-height: 20px; }
+  .ogm-write textarea { flex: 1; min-width: 0; height: 80px; padding: 8px 10px; border: 1px solid var(--text-muted); border-radius: 0; background: var(--surface); resize: none; line-height: 20px; }
   .ogm-write textarea::placeholder { color: var(--text-muted); opacity: 1; }
   .ogm-write button { width: 64px; border: 0; background: var(--text); color: var(--bg); font-weight: 700; }
   .ogm-write button:disabled { background: var(--surface-2); color: var(--text-muted); cursor: default; }
@@ -52,7 +57,8 @@
   .ogm-g { background: color-mix(in srgb, var(--bg) 82%, transparent) !important; position: absolute; left: 0; top: 0; min-width: 48px; height: 44px; padding: 0 6px; border: 0; background: none; color: var(--text); display: flex; align-items: baseline; gap: 5px; font-size: 14px; font-variant-numeric: tabular-nums; line-height: 44px; }
   .ogm-g b { font-size: 34px; letter-spacing: -.03em; } .ogm-g[aria-pressed=true] { background: var(--text) !important; color: var(--bg); }
   .ogm-you { position: absolute; left: 0; top: 0; padding: 0 6px; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700; line-height: 20px; white-space: nowrap; pointer-events: none; }
-  .ogm-key { position: absolute; left: 20px; bottom: 8px; display: flex; gap: 16px; font-size: 13px; color: var(--text-muted); pointer-events: none; background: var(--bg); }
+  .ogm-key { position: absolute; left: 20px; right: 20px; bottom: 8px; display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 13px; color: var(--text-muted); pointer-events: none; background: var(--bg); }
+  .ogm-key b { flex: 0 0 100%; overflow: hidden; color: var(--text); font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
   .ogm-key span { display: flex; align-items: center; gap: 6px; }
   .ogm-why { flex: none; height: 148px; padding: 14px 24px 0; border-top: 1px solid var(--text); }
   .ogm-why p { font-size: 21px; line-height: 27px; font-weight: 600; letter-spacing: -.01em; text-wrap: pretty; }
@@ -74,7 +80,8 @@
   .ogm-panel li { border-top: 1px solid var(--border); }
   .ogm-line { padding: 10px 0 12px !important; margin-top: 0; border-top: 3px solid var(--text) !important; color: var(--text-muted); font-size: 14px; }
   .ogm-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; width: 100%; padding: 11px 0 12px; border: 0; background: none; color: var(--text); text-align: left; font-size: 15px; line-height: 19px; }
-  .ogm-row:hover, .ogm-row[aria-pressed=true] { box-shadow: inset 4px 0 var(--accent), -12px 0 var(--surface-2), 12px 0 var(--surface-2); background: var(--surface-2); padding-left: 12px; }
+  .ogm-row:hover, .ogm-row[aria-pressed=true] { box-shadow: -8px 0 var(--surface-2), -12px 0 var(--accent), 12px 0 var(--surface-2); background: var(--surface-2); }
+  .ogm-row em { margin-right: 6px; padding: 0 5px; background: var(--accent); color: var(--on-accent); font-size: 13px; font-style: normal; font-weight: 700; }
   .ogm-row strong { font-size: 24px; line-height: 24px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
   .ogm-bars { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 12px; font-size: 13px; line-height: 16px; font-variant-numeric: tabular-nums; }
   .ogm-bars > span { display: block; color: var(--text-muted); } .ogm-bars > span.is-me { color: var(--text); font-weight: 700; }
@@ -99,9 +106,9 @@
   <section class="ogm-ask" aria-label="Your answer">
     <div class="ogm-deck" id="ogm-deck"><div class="ogm-card" id="ogm-card"><p id="ogm-now"></p><span id="ogm-count"></span></div></div>
     <div class="ogm-votes" role="group" aria-label="Vote" aria-describedby="ogm-now">
-      <button type="button" data-v="1" aria-keyshortcuts="a"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/></svg>Agree</button>
-      <button type="button" data-v="-1" aria-keyshortcuts="d"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5.500" fill="none" stroke="currentColor" stroke-width="3"/></svg>Disagree</button>
-      <button type="button" data-v="0" aria-keyshortcuts="p"><svg width="16" height="16" aria-hidden="true"><path d="M1 8h14" stroke="currentColor" stroke-width="3"/></svg>Pass</button>
+      <button type="button" data-v="1" aria-keyshortcuts="a"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/></svg>Agree<kbd aria-hidden="true">A</kbd></button>
+      <button type="button" data-v="-1" aria-keyshortcuts="d"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5.500" fill="none" stroke="currentColor" stroke-width="3"/></svg>Disagree<kbd aria-hidden="true">D</kbd></button>
+      <button type="button" data-v="0" aria-keyshortcuts="p"><svg width="16" height="16" aria-hidden="true"><path d="M1 8h14" stroke="currentColor" stroke-width="3"/></svg>Pass<kbd aria-hidden="true">P</kbd></button>
     </div>
     <button class="ogm-back" id="ogm-back" type="button" aria-keyshortcuts="u">Take back last vote</button>
     <form class="ogm-write" id="ogm-write">
@@ -113,7 +120,7 @@
 
   <section class="ogm-mid" aria-label="Map of everybody, close together means similar votes">
     <div class="ogm-map" id="ogm-map"><canvas id="ogm-dots" aria-hidden="true"></canvas><div class="ogm-you" id="ogm-you"></div>
-      <div class="ogm-key" id="ogm-key" aria-hidden="true" hidden><span><svg width="10" height="10"><circle cx="5" cy="5" r="4.500" fill="var(--accent)"/></svg>agree</span><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.500" fill="none" stroke="var(--accent-2)" stroke-width="2"/></svg>disagree</span><span><svg width="10" height="10"><path d="M1 5h8" stroke="var(--text-muted)" stroke-width="2"/></svg>passed or not asked</span></div>
+      <div class="ogm-key" id="ogm-key" aria-hidden="true" hidden><b id="ogm-about"></b><span><svg width="10" height="10"><circle cx="5" cy="5" r="4.500" fill="var(--accent)"/></svg>agree</span><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.500" fill="none" stroke="var(--accent-2)" stroke-width="2"/></svg>disagree</span><span><svg width="10" height="10"><path d="M1 5h8" stroke="var(--text-muted)" stroke-width="2"/></svg>passed or not asked</span></div>
     </div>
     <div class="ogm-why"><p id="ogm-why"></p><span id="ogm-sub"></span></div>
   </section>
@@ -190,28 +197,33 @@
 
   function explain(j, v, from, to) {
     if (!v) return ['Passing leaves you where you are.', 'It counts as an answer, not as a vote against.'];
-    const moved = Math.hypot(to[0] - from[0], to[1] - from[1]), like = (g) => { const h = share(g, j); return (v === 1 ? h.a : h.d) / (h.a + h.d || 1); };
+    const moved = Math.hypot(to[0] - from[0], to[1] - from[1]), like = (g) => { const h = share(g, j); return v === 1 ? h.a : h.d; }; // of everybody who answered, passes too, like the lists on the right
     const near = groups.map((g) => [g, Math.hypot(from[0] - g.c[0], from[1] - g.c[1]) - Math.hypot(to[0] - g.c[0], to[1] - g.c[1])]).sort((a, b) => b[1] - a[1])[0][0];
     const verb = v === 1 ? 'agree' : 'disagree', low = Math.min(...groups.map(like));
-    if (low > .7) return [`${DID[v]} hardly sets you apart: at least ${pct(low)} of every group does the same.`, 'Common ground shows up as standing still.'];
+    if (low > .65) return [`${DID[v]} hardly sets you apart: at least ${pct(low)} of every group does the same.`, 'Common ground shows up as standing still.'];
     if (moved < .22) return [`${DID[v]} hardly moved you.`, `${groups.map((g) => `${g.name} ${pct(like(g))}`).join(', ')} ${verb} too.`];
     const g = near, l = like(g);
-    return l > .5 ? [`${DID[v]} put you nearer ${g.name}, where ${pct(l)} ${verb} too.`, `Elsewhere: ${groups.filter((o) => o !== g).map((o) => `${o.name} ${pct(like(o))}`).join(', ')}.`]
+    return l > .5 ? [`${DID[v]} moved you toward ${g.name}, where ${pct(l)} ${verb} too.`, `Elsewhere: ${groups.filter((o) => o !== g).map((o) => `${o.name} ${pct(like(o))}`).join(', ')}.`]
       : [`${DID[v]} moved you away from ${groups.map((o) => [o, like(o)]).sort((a, b) => a[1] - b[1])[0][0].name}, toward ${g.name}.`, `Even in ${g.name} only ${pct(l)} ${verb}.`];
   }
   function settle(j, v, words) { // recompute after any change
     const from = trail.at(-1), before = nearest, to = place(ORDER.map((_, i) => mine[i] ?? null), true);
-    if (Math.hypot(to[0] - from[0], to[1] - from[1]) > .001) { trail.push(to); if (trail.length > 14) trail.shift(); }
+    const back = words && trail.at(-2), same = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < .001;
+    if (back && !same(to, from) && same(to, back)) trail.pop(); // a vote taken back takes its stretch of the trail with it
+    else if (!same(to, from)) { trail.push(to); if (trail.length > 14) trail.shift(); }
     const now = home(), said = words || explain(j, v, from, to);
     nearest = now;
     if (now && now !== before) { if (before) { said.unshift(`You crossed over. You are now nearest ${now.name}.`); said.pop(); } else said.splice(0, 2, `You are now nearest ${now.name}.`, 'Four votes are enough for a first guess. The next ones sharpen it.'); } // the news goes first, the reason below it
     $('why').textContent = said[0]; $('sub').textContent = said[1];
     if (!hf.reducedMotion) $('why').animate([{ transform: 'translateY(8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
     if (!hf.preview) hf.announce(said.join(' '));
-    flash = { j, t: 0 }; goal = to; refresh();
+    flash = words ? null : { j, t: 0 }; goal = to; // taken back: do not show the others' answers before you answer again
+    refresh();
   }
+  let votedAt = -1e9;
   function vote(v) {
-    const j = next(); if (j === undefined) return;
+    const j = next(), now = performance.now(); if (j === undefined || now - votedAt < 400) return; // the second half of a double click would answer a statement nobody has read
+    votedAt = now;
     const btn = document.querySelector(`.ogm-votes [data-v="${v}"]`), card = $('card');
     if (!hf.reducedMotion) { // the card goes into the answer; the next one is already underneath
       const f = card.cloneNode(true); f.removeAttribute('id'); f.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id')); f.classList.add('ogm-fly'); f.setAttribute('aria-hidden', 'true'); $('deck').append(f);
@@ -259,7 +271,7 @@
   function open(k) { view = k; pinned = tint = null; $('panel').scrollTop = 0; list(); if (!hf.preview && k !== 'mine') hf.announce($('panel').querySelector('.ogm-lead')?.textContent || ''); }
   function row(ul, j, me, big) {
     const b = el('button', 'ogm-row', el('li', '', ul)); b.type = 'button'; b.setAttribute('aria-pressed', pinned === j);
-    el('span', '', b, texts[j]); if (big) el('strong', '', b, big);
+    const what = el('span', '', b); if (j >= N) { el('em', '', what, 'Yours'); what.append(' '); } what.append(texts[j]); if (big) el('strong', '', b, big);
     const bars = el('span', 'ogm-bars', b);
     for (const g of groups) { const h = share(g, j), c = el('span', g === me ? 'is-me' : '', bars, `${g.name} ${pct(h.a)} agree`), bar = el('span', 'ogm-bar', c); for (const v of [h.a, h.p, h.d]) el('i', '', bar).style.width = v * 100 + '%'; }
     b.onpointerenter = (e) => { if (e.pointerType !== 'touch') tint = j; }; b.onpointerleave = () => { tint = null; }; b.onfocus = () => { if (b.matches(':focus-visible')) tint = j; }; b.onblur = () => { tint = null; };
@@ -291,7 +303,7 @@
   }
 
   /* ---- writing one ---- */
-  let own = null;
+  let own = null, asking = []; // the latest one is reported, all of them keep collecting
   $('text').addEventListener('input', () => {
     const t = $('text').value; $('left').textContent = 140 - t.length; $('add').disabled = t.trim().length < 8;
     $('hint').textContent = /\b(and|but)\b/i.test(t) && t.trim().split(/\s+/).length > 6 ? `"${t.match(/\b(and|but)\b/i)[0]}" often joins two ideas. People can only answer one.` : own ? own.said : '';
@@ -302,13 +314,16 @@
     if (texts.some((x) => x.toLowerCase() === t.toLowerCase())) { $('hint').textContent = 'Somebody already said exactly that.'; return; }
     const j = texts.push(t) - 1, near = home(), like = groups.map((g) => g === near ? .84 : .3 + rnd() * .5); people.forEach((p) => { p.v[j] = null; });
     $('text').value = ''; $('left').textContent = '140'; $('add').disabled = true;
-    own = { j, like, queue: [...people].sort(() => rnd() - .5).slice(0, 96), total: 0, clock: 0, said: '' }; report(); hf.announce('Added. Others are being asked now.');
+    asking.push(own = { j, like, queue: [...people].sort(() => rnd() - .5).slice(0, 96), total: 0, clock: 0, said: '' }); report(); hf.announce('Added. Others are being asked now.');
   });
   function report() { const c = { 1: 0, '-1': 0, 0: 0 }; people.forEach((p) => { const v = p.v[own.j]; if (v !== null) c[v]++; }); own.total = c[1] + c[-1] + c[0]; own.said = own.total ? `Yours has ${own.total} answers: ${c[1]} agree, ${c[-1]} disagree, ${c[0]} pass.` : 'Yours is out. Others are being asked now.'; if (!$('text').value) $('hint').textContent = own.said; }
   function trickle(dt) { // about ten seconds of other people reading it
-    if (!own?.queue.length) return; own.clock += dt; if (own.clock < 100) return; own.clock = 0;
-    const p = own.queue.pop(), r = rnd(); p.v[own.j] = r < .08 ? 0 : rnd() < own.like[groups.indexOf(p.g)] ? 1 : -1; p.pop = 1; report();
-    if (!own.queue.length) { if (view === 'all') list(); if (!hf.preview) hf.announce(own.said); }
+    for (const o of asking) {
+      o.clock += dt; if (o.clock < 100) continue; o.clock = 0;
+      const p = o.queue.pop(), r = rnd(); p.v[o.j] = r < .08 ? 0 : rnd() < o.like[groups.indexOf(p.g)] ? 1 : -1; p.pop = 1; if (o === own) report();
+      if (!o.queue.length) { if (view === 'all') list(); if (o === own && !hf.preview) hf.announce(own.said); }
+    }
+    asking = asking.filter((o) => o.queue.length);
   }
 
   /* ---- the map ---- */
@@ -332,9 +347,9 @@
   function draw(dt) {
     time += dt; const still = hf.reducedMotion;
     if (still) me = [...goal]; else for (let n = 0; n < 4; n++) for (const i of [0, 1]) { vel[i] += ((goal[i] - me[i]) * 95 - vel[i] * 14) * dt / 4000; me[i] += vel[i] * dt / 4000; } // a spring with a little give
-    if (flash && (flash.t += dt) > 1150) flash = null;
+    if (flash && (flash.t += dt) > 2400) flash = null;
     const j = tint ?? pinned ?? flash?.j ?? null; if (j !== null) mixJ = j; mixT = still ? (j === null ? 0 : 1) : clamp(mixT + (j === null ? -dt : dt) / 160, 0, 1); // colour by vote, then back to colour by group
-    $('key').hidden = mixT < .5;
+    $('key').hidden = mixT < .5; if (mixJ !== null && $('about').textContent !== texts[mixJ]) $('about').textContent = texts[mixJ];
     g2.clearRect(0, 0, W, H);
     const sel = groups.find((g) => g.name === view);
     for (const g of groups) { const on = !sel || sel === g; g2.globalAlpha = on ? .13 : .05; g2.fillStyle = col[g.col]; g2.fill(g.path); g2.globalAlpha = on ? 1 : .35; g2.strokeStyle = col[g.col]; g2.lineWidth = sel === g ? 3 : 1.75; g2.setLineDash(g.dash); g2.stroke(g.path); } g2.setLineDash([]);
@@ -367,7 +382,7 @@
     if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches?.('textarea')) return;
     const key = e.key.toLowerCase(); if (e.repeat) return;
     if (key === 'a') vote(1); else if (key === 'd') vote(-1); else if (key === 'p') vote(0); else if (key === 'u') takeBack();
-    else if (key === 'c') open('all'); else if (key === 'escape') open('mine'); else if (groups[key - 1]) open(groups[key - 1].name);
+    else if (key === 'e') open('all'); else if (key === 'escape') open('mine'); else if (groups[key - 1]) open(groups[key - 1].name);
   });
 
   /* ---- start: three answers in, one short of being placed ---- */

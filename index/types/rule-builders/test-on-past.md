@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Rules that touch money or customers and where the outcome is known later: fraud, approvals, routing.
 - Avoid when: There is no history, or nobody knows afterwards whether a case was good or bad. Then a count is enough.
 - Gains: Shows the price of a rule, not only its size; Missed cases say why, so the rule gets better; Two versions can be compared
-- Costs: Needs stored history and known outcomes; The past may not be like the future; A second step after building the rule; Lists show groups of records, not the verdict on one you name
+- Costs: Needs stored history and known outcomes; The past may not be like the future; A second step after building the rule; A reason is given only for bad orders that were missed, not for any record you name
 - Seen in: Stripe Radar, QuickBooks Online
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/test-on-past.html (add `?state=changed`, `?state=running`, `?state=no-history`, `?state=watching`, `?state=on`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/test-on-past.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/test-on-past-phone.jpg)
@@ -42,6 +42,7 @@ Rebuild it with the product's own components.
 - A test never changes a record
 - When the action changes, the words change too: good orders held, asked or tagged
 - Turn on rule stops at an incomplete condition and at a rule without conditions, and marks what is missing
+- While the rule is on, a change waits: the badge says "On, not saved" and Discard and Save changes take the place of Turn off rule. Discard has Undo
 
 ## States
 
@@ -60,7 +61,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The three figures stay side by side with shorter lines, then the orders, then the amounts. The reason for a miss goes below the order.
+The three figures stay side by side with shorter lines, then the orders, then the amounts. The reason for a miss goes below the order. While changes wait, Discard and Save changes stand in a bar at the bottom edge.
 
 ## Accessibility
 
@@ -92,8 +93,8 @@ The three figures stay side by side with shorter lines, then the orders, then th
 
 ## Tested by agents, not by people
 
-- Feel: It answers what the others leave open: is this rule worth it? $400 catches one more bad order and holds 14 good ones.
-- Reached 6 of 10 goals, 3.2 presses on average, ease 4.7 of 7
-- Easy: One press tries another amount, with the result for five amounts in view; Each missed order says why it got through; Every figure keeps the first version beside it
+- Feel: It answers what the others leave open: is this rule worth it? At $800 it caught 3 bad orders of 23 and tagged 7 good ones.
+- Reached 8 of 10 goals, 3.2 presses on average, ease 5.1 of 7
+- Easy: One press tries another amount, with the result for five amounts in view; Each missed bad order says why it got through; Every figure keeps the first version beside it
 - Hard: Needs records of what went wrong later; No look-up of one order that was let through rightly; Changing the action or a condition is one step away, behind Change rule
 - Verdict: ship

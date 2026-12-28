@@ -3,7 +3,7 @@
 
 Labels and values in titled groups. One Edit button opens a form.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Nearly every record page: customer, order, product, employee. People look up more than they change.

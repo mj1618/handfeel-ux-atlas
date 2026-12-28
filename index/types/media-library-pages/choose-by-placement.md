@@ -116,8 +116,8 @@ The places scroll sideways as cards. Search and dates are below each other. Bann
 ## Tested by agents, not by people
 
 - Feel: Like asking a careful colleague: it only shows what will work, and says why the rest is missing.
-- Reached 8 of 10 goals, 4.4 presses on average, ease 4.1 of 7
+- Reached 10 of 10 goals, 4.3 presses on average, ease 4.6 of 7
 - Easy: Being sure that a banner is large enough and allowed for all its days; Seeing the cut before anything is placed; Moving the frame, also with the arrow keys
 - Hard: Finding a known picture that does not fit; Anything that is not about a place
-- Still open: The new idea held up: the hard goal was answered with proof only here. For everyday finding it is the weakest, so it suits a second way in; No search over all files whatever the place
+- Still open: The new idea held up: only here was the hard goal answered with proof. For everyday finding it is the weakest of those with a search, so it suits a second way in
 - Verdict: ship-with-caveats

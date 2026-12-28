@@ -69,8 +69,8 @@
   @keyframes hsl-red { 0%, 55% { opacity: 1; } 75%, 90% { opacity: .15; } }
   .hsl-can { color: var(--bad); opacity: 0; }
   .hsl-lid { transform-origin: 5px 7px; }
-  .hsl-hold canvas { flex: none; width: 70px; height: 30px; margin-left: 12px; color: var(--text-muted); }
-  .hsl-slide { position: absolute; right: 92px; top: 0; line-height: 48px; font-size: 15px; white-space: nowrap; color: var(--text-muted); }
+  .hsl-hold canvas { flex: none; width: clamp(0px, 100vw - 334px, 56px); height: 30px; margin-left: 12px; color: var(--text-muted); }
+  .hsl-slide { position: absolute; right: 106px; top: 0; line-height: 48px; font-size: 15px; white-space: nowrap; color: var(--text-muted); }
   .hsl-slide.is-fate { color: var(--text); font-weight: 600; }
   .hsl-slide.is-call { background: linear-gradient(100deg, var(--text-muted) 40%, var(--text) 50%, var(--text-muted) 60%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: hsl-shimmer 2.2s linear infinite; }
   @keyframes hsl-shimmer { from { background-position: 0 0; } to { background-position: 150% 0; } }
@@ -270,7 +270,9 @@
     if (!held) return;
     const h = held; held = null; guard = now() + 150;
     if (mode !== 'hold') return;
-    if (cancelled || now() - h.at < TAP) lock(!cancelled); // a tap, or the system took the finger away: never send, never lose
+    if (cancelled) { // the system took the finger away, a call perhaps: never send, never lose, and never keep listening
+      if (rec.t >= TAP) { draft(); say(`Paused, ${mmss(rec.t)}. Draft kept.`); } else { rec = null; axis = ''; p = 0; said = ''; setMode('idle'); }
+    } else if (now() - h.at < TAP) lock(true); // a tap
     else if (axis === 'left' && p >= DOUBT) { draft(); say('Kept as a draft'); }
     else if (axis === 'up' && p >= DOUBT) lock(true);
     else send();
@@ -381,9 +383,11 @@
   let lockIn = 0;
 
   /* ---- input ---- */
+  let quiet = 0;                     // after Send the same spot is the microphone again: the second tap of a double tap must not start it
   const typed = () => $('field').value.trim();
   orb.addEventListener('pointerdown', (e) => {
     if (e.button || held || mode !== 'idle' || typed() || fly) return;
+    if (now() < quiet) { guard = now() + 500; return; }
     guard = Infinity; orb.setPointerCapture(e.pointerId); press(e.pointerId, e.clientX, e.clientY, e.pointerType === 'touch');
   });
   orb.addEventListener('pointermove', (e) => { if (held?.id === e.pointerId) pull(e.clientX, e.clientY); });
@@ -392,9 +396,9 @@
   orb.addEventListener('contextmenu', (e) => e.preventDefault());
   orb.addEventListener('keydown', (e) => { if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault(); });
   orb.addEventListener('click', () => {
-    if (now() < guard || mode === 'bin') return;
-    if (mode === 'rec' || mode === 'draft') return send();
-    if (typed()) return sendText();
+    if (now() < guard || now() < quiet || mode === 'bin') return;
+    if (mode === 'rec' || mode === 'draft') { quiet = now() + 500; return send(); }
+    if (typed()) { quiet = now() + 500; return sendText(); }
     record(); lock(false); // keyboard, switch or screen reader: no holding needed
   });
   function sendText() { const li = text(true, typed(), 'Sent'); $('field').value = ''; setMode('idle'); rise(put(li)); if (!calm()) li.animate([{ transform: 'translateY(50px)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 280, easing: 'cubic-bezier(.2,.9,.2,1)' }); reply(li, 0); }
@@ -412,7 +416,7 @@
     const onButton = e.target.closest?.('button');
     if (e.key === 'p' || e.key === 'P') { e.preventDefault(); if (!e.repeat) pauseOrGo(); }
     else if (e.key === 'Escape') { if (mode === 'rec') pauseOrGo(); }
-    else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); trash(); }
+    else if (e.key === 'Delete' || e.key === 'Backspace') { if (thread.contains(e.target)) return; e.preventDefault(); trash(); } // on a message it would seem to delete the message
     else if (e.key === 'Enter' && !onButton && !e.repeat) { e.preventDefault(); if (now() >= guard) send(); }
   });
   addEventListener('blur', () => { if (held && !hf.preview) lift(true); });

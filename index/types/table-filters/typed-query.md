@@ -89,6 +89,7 @@ The line has the full width, with the two buttons on the next line. Capitals, co
 
 - [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
 - [Natural-language filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/ask-in-words.md): Type what you want in plain words; it becomes filters you can see and correct.
+- [Logs, errors and traces](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
 - [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
 - Alternative to [Search with filter tokens](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/words-become-filters.md) in Search and results: Type status:unpaid and it turns into a filter chip inside the search field.
 - Alternative to [Nested AND/OR groups](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/nested-groups.md) in Rule and condition builders: Conditions sit in boxes; each box says all or any, and boxes can hold boxes.

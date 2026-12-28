@@ -3,7 +3,7 @@
 
 Purposes at the left; the chosen one lists its templates with a line on when to use each.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Work tools with 20 to some hundreds of templates, where people arrive with a task and need to know which template fits it
@@ -26,7 +26,7 @@ Rebuild it with the product's own components.
 
 1. Press a purpose: the list at the right changes and starts at its top. The sidebar stays.
 2. Read the lines and press Use, or press the row for the preview.
-3. Use opens a small dialog: Project name, filled with the template name and selected; Starts on, filled with next Monday; under it the result, "14 tasks, Mon 4 Jan to Fri 29 Jan", which follows the date. Create project.
+3. Use opens a small dialog: Project name, filled with the template name and selected; Starts on, filled with next Monday (or First day, Moving day, Show opens or Closing date); under it the result, "14 tasks, Mon 4 Jan to Fri 29 Jan", which follows the date. Create project.
 4. The new project opens with its tasks in the first view of the template. A toast says "Vale Clinic was created" with Undo. Back to templates returns to the same place in the page.
 
 ## Behaviour
@@ -39,6 +39,10 @@ Rebuild it with the product's own components.
 - Order inside a purpose: most used first.
 - A template above the plan stays in the list, with a lock and "Business plan" in its facts. It can be previewed. Instead of Use it offers "See the Business plan" and the closest template on the present plan.
 - Tasks hold working days counted from the start, never fixed dates. Weekends are skipped. A day typed without a year that is already over means next year.
+- Some templates are built around one day: New starter asks for the First day, Office move for the Moving day, a trade show for the day it opens, a tender for the Closing date. Their tasks count back and forward from that day, so "Send the contract" falls ten working days before somebody starts. The day suggested is the earliest one that leaves the usual time.
+- If a task would fall before today it is due today, and the sum says so: "3 are due today, because there is less time than usual."
+- A day that is missing or cannot be read stops Create project, and its field says what to write. It is never swapped for another day.
+- Start with a blank project, pressed after a search that found nothing, takes the searched words as its name, selected.
 
 ## States
 
@@ -83,12 +87,13 @@ The purposes become one row of round buttons that scrolls sideways, with the cho
 - [Template grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-grid-with-filters.md): A grid of filled-in previews, with search, filters and sorting on top.
 - [Template preview and use](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-preview-and-use.md): Names at the left, a large live preview at the right that takes your name and dates.
 - [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
+- Alternative to [Choose the type, then its own form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/pick-the-kind-first.md) in Form layouts: First choose a type from a short page. The next page asks only what that type needs.
 
 ## Tested by agents, not by people
 
-- Feel: Calm and clear. The line on when to use a template settles most choices without a preview.
-- Reached 10 of 10 goals, 3.8 presses on average, ease 6.1 of 7
-- Easy: Finding something without typing; Close calls, thanks to the lines
-- Hard: On a phone the last purposes are two swipes away
+- Feel: Calm. You think of your task, press its purpose, and one line says whether it is the right one.
+- Reached 10 of 10 goals, 3.7 presses on average, ease 5.6 of 7
+- Easy: Four of five goals without typing; Seeing that nothing fits: every purpose says 0
+- Hard: On a phone, the last purposes: two swipes along the row
 - Still open: While somebody searches, Suggested for you leaves the sidebar and the purposes move up a row.
 - Verdict: ship

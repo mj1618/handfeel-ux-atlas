@@ -4,12 +4,12 @@
 Scan items one after another; the newest shows large on top and the list fills the screen.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops with hundreds or thousands of labelled goods: grocery, books, hardware, pharmacy, gifts.
 - Avoid when: Most of what you sell has no label, such as coffee, haircuts or cut flowers.
 - Gains: Fastest for full baskets; Any number of products; Stock counts stay right, because the exact item is known
-- Costs: Every product needs a code in the list; Needs a scanner, or a phone camera; Unlabelled goods need a second way in
+- Costs: Every product needs a code in the list; Needs a scanner, or a phone camera; Unlabelled goods need a second way in; Its small payment window cannot split a payment
 - Seen in: Odoo Point of Sale
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/barcode-first-till.html (add `?state=unknown`, `?state=by-name`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/barcode-first-till.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/barcode-first-till-phone.jpg)
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Unknown codes and their prices are noted for whoever keeps the product list
 - Search shows six matches at most, the first one marked
 - Real scanners read twice now and then: ignore the same code within 0.3 seconds
+- After payment: the change stays until New sale is pressed, and a double press on a note cannot reach it
 
 ## States
 
@@ -62,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Name, quantity and amount in one row per item. Taking one off at quantity 1 removes it. Total and Pay stay at the bottom. The camera scans in a strip on top; the field remains for names.
+Name, quantity and amount in one row per item. Taking one off at quantity 1 removes it. Total and Pay stay at the bottom. In a real app the camera scans in a strip on top; the demo has only the field and its product buttons.
 
 ## Accessibility
 
@@ -89,3 +90,12 @@ Name, quantity and amount in one row per item. Taking one off at quantity 1 remo
 - [Scan-to-pack station](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
 - [Barcode stocktake](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
 - [Barcode and code lookup field](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
+
+## Tested by agents, not by people
+
+- Feel: Fast and forgiving. A code nobody knows becomes a line without a price, and scanning goes on.
+- Reached 6 of 10 goals, 1.4 presses on average, ease 4.4 of 7
+- Easy: The newest item is large on top, so a wrong scan is noticed; The field takes the focus back after each press; "3*" before a code adds three
+- Hard: On a phone the buttons for goods without a code slide down as the list grows; A payment cannot be split in the small window
+- Still open: Tested with typed codes and the demo buttons, not with a scanner or a camera.
+- Verdict: ship

@@ -67,7 +67,7 @@
   .paf-side h2 { flex: none; display: flex; justify-content: space-between; margin: 0; padding: 0 14px; height: 40px; align-items: center; font-size: 13px; font-weight: 700; }
   .paf-side h2 span { font-weight: 400; color: var(--text-muted); }
   .paf-people { flex: none; margin: 0; padding: 0; list-style: none; }
-  .paf-people button { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 0 8px; width: 100%; height: 44px; padding: 0 14px 0 10px; border: 0; background: none; color: var(--text); text-align: left; font-size: 14px; line-height: 17px; }
+  .paf-people button { position: relative; display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 0 8px; width: 100%; height: 44px; padding: 0 14px 0 10px; border: 0; background: none; color: var(--text); text-align: left; font-size: 14px; line-height: 17px; }
   .paf-people button:hover { background: var(--surface-2); }
   .paf-people button:focus-visible { outline-offset: -3px; }
   .paf-people canvas { width: 24px; height: 32px; image-rendering: pixelated; }
@@ -77,9 +77,9 @@
   .paf-bars i { width: 4px; background: var(--border); }
   .paf-bars i:nth-child(1) { height: 5px; } .paf-bars i:nth-child(2) { height: 10px; } .paf-bars i:nth-child(3) { height: 15px; }
   .paf-bars i.is-on { background: var(--accent); }
-  .paf-go { display: none; font-size: 12px; font-weight: 700; color: var(--accent); }
+  .paf-go { position: absolute; right: 14px; top: 6px; display: none; font-size: 12px; line-height: 14px; font-weight: 700; color: var(--accent); }
   .paf-people button:is(:hover, :focus-visible) .paf-go { display: block; }
-  .paf-people button:is(:hover, :focus-visible) .paf-bars { display: none; }
+  .paf-people button:is(:hover, :focus-visible) .paf-bars { align-self: end; margin-bottom: 5px; }
   .paf-heard { flex: 1; min-height: 0; margin: 0; padding: 0 14px 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; font-size: 13px; line-height: 17px; -webkit-mask-image: linear-gradient(transparent, #000 28px); mask-image: linear-gradient(transparent, #000 28px); }
   .paf-heard p { margin: 0; }
   .paf-heard p b { font-weight: 600; } .paf-heard p { color: var(--text-muted); } .paf-heard p:last-child { color: var(--text); }
@@ -338,13 +338,13 @@
     }
     const path = [];
     for (let at = best; at && from.get(key(...at)); at = from.get(key(...at))) path.unshift(at);
-    return { path, exact: bestD === 0 };
+    return { path, exact: bestD < 1 };
   }
   let path = [], pending = null, held = [], buffer = null, t = 0, step = null, pushing = 0, bump = null, ringT = 0, lastMark = null;
   function walkTo(x, y) { pending = null; const r = route((a, b) => Math.hypot(a - x, b - y)); path = r.path; if (MAP[y]?.[x] === 'D' && !r.exact) pending = { door: true }; if (!path.length && pending) arrived(); }
   function walkToPerson(g) {
     pending = { guest: g };
-    const beside = route((a, b) => { const d = Math.abs(a - g.x) + Math.abs(b - g.y), odd = zone(a, b) !== zone(g.x, g.y); return d === 1 && !odd ? 0 : d + (odd ? 3 : 0); });
+    const beside = route((a, b) => { const d = Math.abs(a - g.x) + Math.abs(b - g.y), odd = zone(a, b) !== zone(g.x, g.y); return d === 1 && !odd ? (b === g.y ? 0 : 0.5) : d + (odd ? 3 : 0); }); // left or right: above or below, one name covers the other's face
     if (!beside.exact && talks[g.talk].zone === 'dome') path = route((a, b) => Math.hypot(a - DOOR.x, b - DOOR.y - 1)).path; else path = beside.path;
     if (!path.length) arrived();
   }
@@ -378,7 +378,9 @@
     after(2300, () => {
       doorOpen = true; doorSay.innerHTML = '<b>Ferelith</b>Right. In you come.'; hf.announce('The dome door is open.');
       after(1600, () => { doorSay.hidden = true; });
-      if (pending?.guest) walkToPerson(pending.guest); else if (pending?.door) { pending = null; path = [[DOOR.x, DOOR.y], [DOOR.x, DOOR.y - 1]]; }
+      after(700, () => { // long enough to read the answer before you are through the door
+        if (pending?.guest) walkToPerson(pending.guest); else if (pending?.door) { pending = null; path = [[DOOR.x, DOOR.y], [DOOR.x, DOOR.y - 1]]; }
+      });
     });
   }
 
@@ -425,7 +427,7 @@
     const sign = $('sign'), lamp = onLamp();
     sign.hidden = !z && !lamp && !(quiet);
     sign.textContent = z ? `Private: ${guests.filter((g) => g.on).length + 1} here` : lamp ? 'On the lamp: the whole roof hears you' : 'Quiet: only the next tile';
-    if (z) at(sign, z === 'sofa' ? 25.4 : 25, z === 'sofa' ? 15.05 : 5.1); 
+    if (z) at(sign, z === 'sofa' ? 25.4 : 25.7, z === 'sofa' ? 15.05 : 6.15); 
     else if (lamp) at(sign, 18.5, 9.6);
     const byDoor = !doorOpen && !knocked && !z && Math.abs(me.x - DOOR.x) <= 1 && me.y === DOOR.y + 1;
     $('knock').hidden = !byDoor; at($('knock'), DOOR.x + 2.6, DOOR.y + 1.1);
@@ -578,7 +580,7 @@
     }
     for (const p of [me, ...here]) {
       const now = talks[p.talk]?.now, talk = now?.g === p && now.age < now.ms - 500, beat = Math.floor(clock / 110);
-      const mouth = talk ? 1 + (beat * 7 + p.name.length) % 3 : 0, blink = (clock + p.name.length * 700) % 3700 < 130, key = `${mouth}${blink}${hf.theme}`;
+      const mouth = !talk ? 0 : hf.reducedMotion ? 2 : 1 + (beat * 7 + p.name.length) % 3, blink = !hf.reducedMotion && (clock + p.name.length * 700) % 3700 < 130, key = `${mouth}${blink}${hf.theme}`;
       if (key !== p.drawn) { p.drawn = key; face(p.cam, p, mouth, blink); }
       p.tile.classList.toggle('is-talking', talk && p.vol > 0.35);
       if (p.you) continue;
@@ -624,10 +626,11 @@
       if (!still && talking && Math.floor(clock / 220) % 3 === 0) y -= 1;
       if (p.you && bump && !still) { const k = Math.sin(clamp(bump.t / 150, 0, 1) * Math.PI) * 4; x += bump.dx * k; y += bump.dy * k; }
       map.globalAlpha = 0.28; box(map, C.dark, Math.round(p.px * T) + 3, Math.round(p.py * T) + 14, 10, 2); map.globalAlpha = p.you && ghost ? 0.5 : 1;
-      map.drawImage(sprite(p, walkFrame, talking && Math.floor(clock / 130) % 2 === 0 ? 1 : 0, p.wave ? 1 + (still ? 0 : Math.floor(p.wave / 130) % 2) : 0), Math.round(x), Math.round(y));
+      map.drawImage(sprite(p, walkFrame, talking && (still || Math.floor(clock / 130) % 2 === 0) ? 1 : 0, p.wave ? 1 + (still ? 0 : Math.floor(p.wave / 130) % 2) : 0), Math.round(x), Math.round(y));
       map.globalAlpha = 1;
       if (talking && talks[p.talk].say.hidden) for (let i = 0; i < 3; i++) { const h = still ? 3 : 2 + Math.round(2 + 2 * Math.sin(clock / 110 + i * 1.9)); box(map, C.dark, Math.round(p.px * T) + 3 + i * 4, Math.round(p.py * T) - 13 - (h >> 1), 3, h + 2); box(map, C.pale, Math.round(p.px * T) + 4 + i * 4, Math.round(p.py * T) - 12 - (h >> 1), 1, h); }
-      const pos = `${p.px},${p.py}`; if (pos !== p.tagAt) { p.tagAt = pos; p.tag.style.transform = `translate(${(p.px + 0.5) * PX}px, ${(p.py + 1) * PX + 3}px) translateX(-50%)`; }
+      const next = p.you ? (guestAt(p.x - 1, p.y) ? 10 : 0) - (guestAt(p.x + 1, p.y) ? 10 : 0) : 0; // side by side, your label makes room for theirs
+      const pos = `${p.px},${p.py},${next}`; if (pos !== p.tagAt) { p.tagAt = pos; p.tag.style.transform = `translate(${(p.px + 0.5) * PX + next}px, ${(p.py + 1) * PX + 3}px) translateX(-50%)`; }
     }
     // a private area shuts the rest of the roof out
     if (z) dimZone = z;
@@ -638,6 +641,7 @@
     }
     for (const g of guests) { const o = z && !g.on; if (o !== g.off) { g.off = o; g.tag.style.visibility = o ? 'hidden' : ''; } }
     if (quiet && !z && !onLamp()) at($('sign'), me.px + 0.5, me.py + 1.8);
+    if (z === 'dome') doorSay.hidden = true; // inside, it would cover you and Ferelith
     if (!doorSay.hidden) { const w = doorSay.offsetWidth, h = doorSay.offsetHeight; doorSay.style.transform = `translate(${DOOR.x * PX + 16 - w / 2}px, ${DOOR.y * PX - h - 6}px)`; }
     const vw = floor.clientWidth, vh = floor.clientHeight, side = (v, size, p) => size <= v ? (v - size) / 2 : -clamp(p * PX + 16 - v / 2, 0, size - v);
     cam = { x: Math.round(side(vw, W * PX, me.px)), y: Math.round(side(vh, H * PX, me.py)) };
@@ -647,6 +651,7 @@
   /* ---- input ---- */
   const KEYS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right' };
   const setQuiet = (on) => { quiet = on; $('quiet').setAttribute('aria-pressed', on); refresh(); if (!on) ringT = 1500; hf.announce(on ? 'Quiet mode. Only the next tile can hear you.' : 'Quiet mode off.'); };
+  let ghostHeld = false; // by the G key; the button latches
   const setGhost = (on) => { if (ghost === on) return; ghost = on; $('ghost').setAttribute('aria-pressed', on); if (!on) { const g = guestAt(me.x, me.y); if (g) makeRoom(g); } };
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -654,7 +659,7 @@
     if (dir) { e.preventDefault(); if (e.repeat) return; stopTour(); held = held.filter((d) => d !== dir); held.push(dir); buffer = dir; bump = null; path = []; pending = null; return; }
     if (e.repeat) { if (k === ' ' && !onButton) e.preventDefault(); return; }
     if (k === 'q') setQuiet(!quiet);
-    else if (k === 'g') setGhost(true);
+    else if (k === 'g') { ghostHeld = !ghost; setGhost(!ghost); }
     else if (k === 'm') setSound(!sound);
     else if (k === ' ' && !onButton) { e.preventDefault(); wave(); $('wave').classList.add('is-down'); }
     else if (k === 'Enter' && !onButton && !$('knock').hidden) { pending = { door: true }; knock(); }
@@ -663,10 +668,12 @@
   addEventListener('keyup', (e) => {
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     if (KEYS[k]) held = held.filter((d) => d !== KEYS[k]);
-    if (k === 'g') setGhost(false);
+    if (k === 'g' && ghostHeld) { ghostHeld = false; setGhost(false); }
     if (k === ' ') $('wave').classList.remove('is-down');
   });
-  addEventListener('blur', () => { held = []; setGhost(false); });
+  addEventListener('blur', () => { held = []; if (ghostHeld) { ghostHeld = false; setGhost(false); } });
+  // After a mouse click the keys belong to the floor again, or Space would press the same button instead of waving.
+  document.querySelector('.paf').addEventListener('click', (e) => { if (e.detail && e.target.closest('button')) floor.focus({ preventScroll: true }); });
   $('wave').addEventListener('click', wave);
   $('quiet').addEventListener('click', () => setQuiet(!quiet));
   $('ghost').addEventListener('click', () => setGhost(!ghost));

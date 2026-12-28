@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. Path back to the list, link button
 2. Title, edited in place
-3. Notice when it waits for something or was given back
+3. Notice when it waits for something, with "Ask Alexander" and "Do not wait", or when it was given back
 4. Description, subtasks with progress, files
 5. Activity: comments and changes in one stream, or comments only
 6. Side column: status, person, due date, priority, waits for, others wait
@@ -43,6 +43,8 @@ Rebuild it with the product's own components.
 - Without the right to edit, fields are text and only comments are possible
 - A new subtask has only a title. Its person is shown, a day in the words stays plain text
 - Mark as done with open subtasks finishes the task and offers to tick them too; Reopen takes both away
+- "Ask Alexander" puts @Alexander in the comment box and the cursor behind it
+- @ in a comment lists the team; letters narrow it. Only names of people are marked
 
 ## States
 
@@ -71,7 +73,7 @@ One column. Side fields become buttons under the title, or plain text for people
 
 ## Wording
 
-- Notice: "This waits for the bank to open the account", then who has that task and when it is due
+- Notice: "This waits for the signed payment contract", then who has that task and when it is due
 - "Give back" with "What is missing?"
 - History as sentences: "Marcus changed the date to 11 Jan"
 
@@ -94,7 +96,7 @@ One column. Side fields become buttons under the title, or plain text for people
 ## Tested by agents, not by people
 
 - Feel: Everything about one task in a sensible order, and every change is saved with Undo.
-- Reached 6 of 10 goals, 1.2 presses on average, ease 3.8 of 7
-- Easy: The main action stays in one place, also for taking it back; A task marked as waiting says for what, for whom and until when
+- Reached 6 of 12 goals, 1.3 presses on average, ease 3.7 of 7
+- Easy: The main action stays in one place, also for taking it back; A task marked as waiting says for what, for whom and until when, and Ask starts the message
 - Hard: What holds a task up is only as clear as people make it: a comment is easily missed
 - Verdict: ship

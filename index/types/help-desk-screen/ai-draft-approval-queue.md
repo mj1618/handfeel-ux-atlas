@@ -4,19 +4,19 @@
 The AI has written the answers; you check each one beside its message and sources, then send.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams with many similar questions who want AI answers but not without a person
 - Avoid when: Few or very different messages, or no clean help articles: the drafts will be wrong too often
 - Gains: Reading and pressing Send is quicker than writing; Every claim leads to its source; A correction can teach the next drafts
-- Costs: People stop reading after fifty good ones; Needs help articles and order data that are right; Sounds alike to customers who write often
+- Costs: The person who waits longest may be the one without a draft, at the end of the list; People stop reading after fifty good ones; Needs help articles and order data that are right; Sounds alike to customers who write often
 - Seen in: Zendesk, CommsLayer
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/ai-draft-approval-queue.html (add `?state=fact-not-found`, `?state=money-goes-back`, `?state=changing`, `?state=left-for-you`, `?state=all-looked-at`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/previews/ai-draft-approval-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/previews/ai-draft-approval-queue-phone.jpg)
 
 ## Anatomy
 
-1. Left, about 264 px: "6 to look at" in three groups: Ready to send, Look twice, Left for you. A row in Look twice says why: money goes back, one fact not found
+1. Left, about 264 px: "6 to look at" in three groups: Ready to send, Look twice, Left for you. Each row has the time left, late in red. A row in Look twice says why: money goes back, one fact not found
 2. Head: subject, customer, number, time left
 3. Two columns: what the customer wrote, with the order under it, and the draft. Claims in the draft are underlined with dots
 4. Under the draft: what will happen on Send ("Refunds $189.00 to the card ending 4471")
@@ -29,7 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Point at an underlined claim: its line in the list below lights up. Open shows the page it comes from
 3. Press Enter to send. The next draft opens, with Undo for 10 seconds
 4. Something is off: Change turns the draft into a text field
-5. A claim without a source is marked. Send stays off until you change the draft or take the proposed correction
+5. A claim without a source is marked. Send stays off until those words are gone from the text, or you take the proposed correction
 6. After a correction it asks "Tell the AI for next time?"
 
 ## Behaviour
@@ -42,6 +42,10 @@ Rebuild it with the product's own components. Not tested yet.
 - Skipped drafts come back at the end of the list
 - Nothing leaves without a person. The page says so when it is empty
 - There is no "Send all": it would remove the check this page exists for
+- Changing something else does not unlock Send: the claim without a source is selected in the text
+- What you typed stays with its message when you open another one
+- There is no passing on to a colleague here. That happens in the workspace
+- The message about the last one sent stands at the left, so it never covers the sources of the next draft on a wide screen
 
 ## States
 
@@ -94,3 +98,12 @@ The list is a page of its own. A draft opens in full: message, draft, what it do
 - Alternative to [Chat with document canvas](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/chat-with-document-canvas.md) in AI product pages: Talk at the left, the document grows at the right, and every change is marked until you keep it.
 - Alternative to [AI answer review](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/ai-answer-review.md) in AI product pages: What the chatbot could not answer last week, by topic; write the answer once and try it on those questions.
 - Alternative to [AI visit note review](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/ai-visit-note-review.md) in Health app screens: An AI drafts the note from the recording; press a sentence to see the words it came from.
+
+## Tested by agents, not by people
+
+- Feel: Fast on good drafts, and it stops you where the AI guessed.
+- Reached 6 of 10 goals, 1.3 presses on average, ease 3.4 of 7
+- Easy: Checking a claim against its source; Refunding with one button that names the amount
+- Hard: The most urgent customer can be last in the list; Everything without a draft is slower than in the workspace
+- Still open: No way to pass a message to a colleague.; A message without a draft has no order actions here.; The list is grouped by how sure the AI is, not by time.
+- Verdict: ship-with-caveats

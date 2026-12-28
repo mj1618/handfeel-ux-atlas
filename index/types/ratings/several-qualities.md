@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 1. Press a number in each row, in any order
 2. Not sure for what you cannot judge
 3. Save ratings: the result shows where you differ from the others, with the biggest difference named on top
-4. Change my ratings goes back with everything filled in
+4. Change my ratings goes back with everything filled in. Remove my ratings empties the form and offers Undo
 
 ## Behaviour
 
@@ -38,7 +38,7 @@ Rebuild it with the product's own components.
 - Every row needs a number or Not sure. Save with gaps marks each open row and goes to the first
 - Not sure is stored as no answer and never counts as 0 or 3
 - Overall is asked, never worked out from the rows. The two often differ, and the difference is worth reading
-- The result names a difference of 1 step or more. Below that: “You see this chair much as other buyers do.”
+- The result names a difference of 1 step or more. Below that: “You see this chair much as other buyers do.” With only Not sure: “You were not sure about any of these, so nothing counts in the average.” A comment is confirmed on the same line
 - Show the average of others only after saving, or people follow it
 - Interviews: each person rates alone, then all see the table
 
@@ -84,13 +84,14 @@ Each quality is a block: the name at the left, the chosen word at the right, and
 - [Star rating](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/star-rating.md): Five stars in a row. Press one to give your score, press another to change it.
 - [Star rating with follow-up](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/score-then-why.md): Press a star and it is saved. Then a short question appears that fits your score.
 - [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
+- Alternative to [Question grid (matrix)](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/question-grid.md) in Radio groups and choice cards: Questions down the side, the same answers across the top, one mark per row.
 - Alternative to [Blind interview scorecards](https://mj1618.github.io/handfeel-ui-library/index/types/hiring/blind-interview-scorecards.md) in Hiring and performance reviews: Each interviewer scores alone; the others’ scores show only after yours is in.
 
 ## Tested by agents, not by people
 
-- Feel: Quick row by row, but it wants all of them, and the result is the reward.
-- Reached 6 of 10 goals, 2.7 presses on average, ease 4.5 of 7
+- Feel: Quick row by row, but it wants every row. The comparison at the end is the reward.
+- Reached 6 of 10 goals, 3 presses on average, ease 4.4 of 7
 - Easy: Not sure is an honest way out of a row; The result names where you differ most from others
-- Hard: No short way for somebody with one overall opinion; Four red rows at once after an early Save
+- Hard: No short way for somebody with one overall opinion; A comment gets no reply, and nothing says so
 - Still open: An overall score alone is not accepted
 - Verdict: ship-with-caveats

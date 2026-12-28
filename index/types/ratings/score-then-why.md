@@ -8,7 +8,7 @@ Rebuild it with the product's own components.
 
 - Best for: After a delivery, a stay, a repair or a support conversation, when a team will act on the answers
 - Avoid when: The text will be published, or nobody will read the reasons
-- Gains: The score is kept even if the person leaves; Reasons can be counted, because most people press a button instead of typing; A bad score can lead to a person who helps
+- Gains: The score is kept even if the person leaves, and one press takes it back; Reasons can be counted, because most people press a button instead of typing; A bad score can lead to a person who helps
 - Costs: Somebody has to answer those who ask for contact; The reasons need care: a missing one ends up under Something else; The card grows after the press, so it needs room below
 - Seen in: Airbnb: other options after a high than after a low rating, Zendesk: reasons after a negative rating, ServiceM8
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/score-then-why.html (add `?state=low`, `?state=high`, `?state=sent`, `?state=not-saved`)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. Question as the title: How is your new chair?
 2. What it is about, in one line: product and delivery date
 3. Five stars, and the line “1 is poor, 5 is excellent”
-4. After the press: a check mark and “2 out of 5 saved”
+4. After the press: a check mark, “2 out of 5 saved” and a small Remove button
 5. A hairline, then the question that fits the score, with six reasons as buttons, several can be chosen
 6. Text box: Tell us more, Optional
 7. Only for 1 and 2 stars: a checkbox “Contact me about this” with the answer time, and the email or phone field when it is ticked
@@ -31,15 +31,17 @@ Rebuild it with the product's own components.
 2. Press Damaged, type a line, tick Contact me about this and check the address
 3. Send comment: the questions are replaced by “Comment sent. Thank you.”, the reasons, and who replies by when
 4. Edit comment opens the questions again as they were
+5. Pressed by accident: Remove empties the stars and closes the question, with “Rating removed” and Undo
 
 ## Behaviour
 
 - Three groups: 1 and 2 “What went wrong?”, 3 “What should be better?”, 4 and 5 “What did you like?”
 - Changing the stars saves again. When the group changes, the question and reasons change; typed words stay, and the reasons come back if the person returns to that group
 - Arrow keys choose as they pass, so save 350 ms after the last change and only the last score
+- Remove takes the score back, and the comment too if it was sent. Undo brings back the score, reasons, words and contact box
 - The question never blocks: leaving the page keeps the score
 - Sending without reasons or words is fine: “Rating kept without a comment.”
-- Contact me needs an address: the error is “Add an email or phone number, or untick the box”
+- Contact me needs an address: an @ with an ending, or at least 8 digits. If not, the error is “Add an email or phone number, or untick the box”
 - Same public review link for everybody, whatever the score. Never only after 5 stars
 - The stars stay where they are; only the space below grows
 
@@ -50,10 +52,11 @@ Rebuild it with the product's own components.
 - High: What did you like?, without it
 - Sent: thank you, the reasons, who replies and by when, Edit comment
 - Not saved: “Your rating was not saved.” with Try again beside it; the stars stay filled
+- Removed: empty stars, “Rating removed” or “Rating and comment removed”, Undo
 
 ## Keyboard
 
-- Tab: stars, reasons one by one, text, checkbox, Send comment
+- Tab: stars, Remove, reasons one by one, text, checkbox, Send comment
 - Enter on a star: chooses it. It never sends the comment form that has just opened
 - Arrow keys in the stars: change the score. Focus stays in the stars when the question opens
 - Space on a reason: on or off
@@ -66,7 +69,7 @@ Full width card. Reasons are 44 px high and wrap. The question opens under the s
 
 - Stars are radio inputs, reasons are checkboxes in a fieldset with the question as its legend
 - After saving, announce the score and the new question: “2 out of 5 saved. What went wrong?”
-- Focus is not moved when the question opens; after sending it goes to the thank-you
+- Focus is not moved when the question opens. After sending it goes to the thank-you, after Remove to Undo
 
 ## Wording
 
@@ -93,8 +96,8 @@ Full width card. Reasons are 44 px high and wrap. The question opens under the s
 
 ## Tested by agents, not by people
 
-- Feel: The score is in before you notice, and the next question already fits what you pressed.
-- Reached 8 of 10 goals, 1.2 presses on average, ease 5.6 of 7
-- Easy: One press is a complete answer; Reason and call back without typing a word; The confirmation names the day of the reply
-- Hard: The card grows, and Send comment moves down when the contact box is ticked; Nothing says before the press that more will open
+- Feel: The score is in after one press, the next question fits it, and a slip is gone with Remove.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 5.6 of 7
+- Easy: One press is a complete answer; Text, reason and contact in one place, with the day of the reply; Remove and Undo stand beside the score
+- Hard: Send comment moves down when the contact box is ticked; Nothing says before the press that it saves at once
 - Verdict: ship

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landlord portal with monthly statement</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; } .muted { color: var(--text-muted); } .bad { color: var(--bad); } .s13 { font-size: var(--fs-13); line-height: 20px; } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } [tabindex='-1']:focus { outline: 0; } .ui-navbar__brand { white-space: nowrap; } a.ui-link:is([href^='tel:'], [href^='mailto:']) { display: inline-block; padding-block: 3px; }
+  .page { max-width: 1120px; margin: 0 auto; padding: 32px 32px 72px; display: grid; gap: 32px; } .page > * { min-width: 0; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .page h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: balance; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 40px 56px; } .cols > * { display: grid; gap: 40px; align-content: start; min-width: 0; } section { display: grid; gap: 16px; min-width: 0; }
+  #ask:empty { display: none; } .ask { padding: 20px 24px 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); gap: 18px; } .ask .ui-choice__text { flex: 1; } .ask .ui-choice { align-items: flex-start; } .ask .pr { font-weight: var(--fw-strong); } .two { display: flex; justify-content: space-between; gap: 12px; } .go { display: flex; flex-wrap: wrap; gap: 8px; } .effect { padding-top: 14px; border-top: 1px solid var(--line); }
+  .sthead { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: end; } .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .st { width: 100%; border-collapse: collapse; } .st th { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: right; padding: 6px 0 6px 16px; border-bottom: 1px solid var(--line-press); white-space: nowrap; } .st :is(th, td):first-child { text-align: left; padding-left: 0; } .st td { padding: 12px 0 12px 16px; text-align: right; vertical-align: top; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; } .st td:not(:first-child) { white-space: nowrap; } .st .you { font-weight: var(--fw-strong); } .st tfoot td { border-top: 1px solid var(--text); border-bottom: 3px double var(--text); font-weight: var(--fw-strong); }
+  .fold { display: flex; gap: 8px; align-items: flex-start; border: 0; background: none; padding: 0; margin: 0; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; min-height: 24px; } .fold svg { margin-top: 2px; color: var(--text-muted); transition: rotate var(--dur-1); } .fold[aria-expanded='true'] svg { rotate: 90deg; } .fold:hover span { text-decoration: underline; text-underline-offset: 3px; } .st .note { padding-left: 24px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); white-space: normal; text-wrap: pretty; } .st tr.has-lines td { border-bottom: 0; } .lines td { padding: 0 0 14px 24px !important; text-align: left !important; } .lines ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .lines li { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto 92px; gap: 4px 12px; padding: 7px 0; align-items: baseline; font-size: var(--fs-13); line-height: 20px; border-bottom: 1px solid var(--line); } .lines li:last-child { border: 0; } .lines li > :last-child { text-align: right; }
+  .docs { margin: -8px 0 0; padding: 0; list-style: none; } .docs button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .docs button:hover span { text-decoration: underline; text-underline-offset: 3px; } .docs svg { color: var(--text-muted); } .sec { padding-bottom: 8px; border-bottom: 1px solid var(--line-press); }
+  @media (max-width: 1000px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 860px) { .page { padding: 20px 16px 48px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+  @media (max-width: 640px) { .ask { padding: 16px; } .ask .go > * { flex: 1 1 auto; } .st, .st tbody, .st tfoot { display: block; } .st thead { display: none; } .st tr:not([hidden]) { display: grid; grid-template-columns: repeat(3, auto) minmax(0, 1fr); gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); } .st td { display: block; padding: 0; border: 0 !important; text-align: left; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .st td:not(:first-child, .you) { white-space: normal; } .st td:first-child { grid-column: 1 / -1; grid-row: 1; color: var(--text); font-size: var(--fs-14); padding-right: 104px; } .st td.you { grid-column: 1 / -1; grid-row: 1; justify-self: end; color: var(--text); font-size: var(--fs-14); } .st td[data-l]::before { content: attr(data-l) ' '; } .st tfoot tr { border-top: 1px solid var(--text); border-bottom: 3px double var(--text); } .st .note { padding-left: 24px; margin-right: -104px; } .fold { min-height: 24px; position: relative; } .fold::after { content: ''; position: absolute; inset: -10px 0; } .st tr.has-lines { border-bottom: 0; } .st tr.lines { display: block; padding: 0 0 12px; } .st tr.lines[hidden] { display: none; } .lines td { padding: 0 !important; color: var(--text) !important; } .lines li { grid-template-columns: 52px minmax(0, 1fr) auto; } .lines li > :nth-child(3) { grid-column: 2; grid-row: 2; justify-self: start; } .lines li > :last-child { grid-column: 3; grid-row: 1; } .sthead > .ui-segment { width: 100%; } .sthead > .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#x"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">F</span>Fallowfield Lettings</a><div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--3">ME</span><span>Margaret Ellison</span></span></div></header>
+<div class="ui-topbar"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" style="margin-inline:8px 6px">F</span><span class="ui-truncate">Fallowfield Lettings</span><span class="ui-avatar ui-avatar--sm ui-avatar--3" style="margin-right:8px">ME</span></div>
+<main class="page"><div><h1 tabindex="-1" id="h">Your 4 homes</h1><p class="muted" id="lead"></p></div>
+  <div class="cols"><div><div id="ask"></div><section id="st" aria-labelledby="stT"></section></div>
+  <div><section><h2 class="sec">Paid to you</h2><figure class="ui-chart" id="chart"><figcaption class="ui-sr">Paid to you in each of the last six months</figcaption></figure></section>
+    <section><h2 class="sec">Documents</h2><ul class="docs" id="docs"></ul></section>
+    <section><h2 class="sec">Your property manager</h2><div style="margin-top:-6px"><p>Renee Castellano</p><p><a class="ui-link" href="tel:0355500100">03 5550 0100</a></p><p><a class="ui-link" href="mailto:renee@fallowfield.example">renee@fallowfield.example</a></p></div></section></div></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="doc" aria-labelledby="docT"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="docT"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="docB"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Close</button></div></dialog>
+<script>
+/* ---------- The scenario, the same in every option: Fallowfield Lettings looks after 46 homes. Monday 28 December 2026, 2:14 pm. Rents are per month. ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape, I = (n, sm = 'sm') => ui.icon(n, sm);
+const D = ui.date, TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n)), gap = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5);
+const cash = (n) => ui.money(n).replace(/\.00$/, ''), plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`, Up = (s) => s[0].toUpperCase() + s.slice(1);
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${iso.slice(0, 4) === '2026' ? '' : ` ${iso.slice(0, 4)}`}`; }, wd = (iso) => D.DAYS[D.fromIso(iso).getDay()].slice(0, 3);
+const near = (iso) => `${wd(iso)} ${short(iso).replace(' 2027', '')}`, day = (iso) => (iso === TODAY ? 'today' : iso === plus(TODAY, 1) ? 'tomorrow' : iso === plus(TODAY, -1) ? 'yesterday' : near(iso));
+const initials = (n) => n.split(/[ -]/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join('').slice(0, 2);
+const face = (n, size = '') => `<span class="ui-avatar ${size} ui-avatar--${1 + [...n].reduce((s, c) => s + c.charCodeAt(0), 0) % 6}" aria-hidden="true">${esc(initials(n))}</span>`;
+/* number street | bedrooms | rent | tenant | day rent is due | moved in | lease ends (none: month to month) | owner */
+const HOMES = `1 Weir House|1|1980|Beatriz Moreno|1|2024-03-16|2027-03-15|H
+2 Weir House|2|2180|Oliver Tate|1|2025-06-01|2027-05-31|H
+3 Weir House|2|2180|Connor Walsh|19|2025-08-19|2027-08-18|H
+4 Weir House|1|1960|Mei-Ling Chua|1|2023-11-01||H
+5 Weir House|2|2210|Patrick and Orla Dunne|1|2026-02-01|2028-01-31|H
+6 Weir House|1|1990|Yusuf Demir|1|2026-09-05|2027-09-04|H
+7 Weir House|2|2160|Lena Vogt|14|2025-02-15|2027-02-14|H
+8 Weir House|1|1970|Marcus Bell|1|2024-10-01|2027-09-30|H
+9 Weir House|2|2240|Samira Haddad|1|2025-08-15|2027-08-14|H
+10 Weir House|3|2690|The Ferreira-Montgomery household|1|2025-04-10|2027-04-09|H
+11 Weir House|2|2140|Hamish O’Rourke|15|2026-01-15|2027-07-14|H
+12 Weir House|2|2230|Joy Achterberg|1|2025-12-01|2027-11-30|H
+13 Weir House|1|1985|Rahul Menon|1|2026-05-20|2027-05-19|H
+14 Weir House|3|2720|Claire Beaumont|1|2024-07-01|2027-06-30|H
+1 Station Court|1|1850|Tariq Aziz|1|2025-10-01|2027-09-30|S
+2 Station Court|1|1890|Ruth Vandermeer|1|2025-05-01|2027-04-30|M
+3 Station Court|2|2050|Jonas Lind|1|2026-06-15|2027-06-14|S
+4 Station Court|1|1860|Kiri Parata|1|2024-04-01|2027-11-30|S
+5 Station Court|2|2070|Emma and Leo Fischer|1|2026-07-01|2027-06-30|S
+6 Station Court|1|1845|Desmond Clarke|1|2022-09-01||S
+7 Station Court|2|1950|Dale Prentice|1|2024-08-01|2027-07-31|M
+8 Station Court|1|1870|Anika Rao|1|2026-10-12|2027-10-11|S
+9 Station Court|2|2100||1|||S
+10 Station Court|2|2040|Victor Salgado|1|2025-11-01|2027-10-31|S
+11 Station Court|1|1855|Freya Lindqvist|1|2025-03-01|2027-02-28|S
+12 Station Court|3|2480|Noor Rahimi|1|2026-04-01|2028-03-31|S
+1 Mill Row|2|2360|Gareth Pugh|1|2025-07-20|2027-07-19|E
+2 Mill Row|2|2340|Sophie Nakamura|1|2026-03-01|2028-02-29|E
+3 Mill Row|3|2690|Abena and Kofi Mensah|1|2024-12-01|2027-11-30|E
+4 Mill Row|2|2450||1|||M
+5 Mill Row|2|2380|Theo Marchetti|1|2025-09-12|2027-09-11|E
+6 Mill Row|2|2390|Ines Duarte|25|2025-01-25|2027-07-24|E
+7 Mill Row|3|2710|William Hargreaves|1|2023-05-01||E
+8 Mill Row|2|2365|Zara Whitcombe|1|2026-08-01|2027-07-31|E
+1 Orchard Terrace|3|2850|Ibrahim Kone|1|2025-06-10|2027-06-09|O
+2 Orchard Terrace|3|2790|Hannah Lindell|1|2025-02-01|2027-01-31|O
+3 Orchard Terrace|4|3150|The Novak family|1|2024-01-15|2028-01-14|O
+4 Orchard Terrace|3|2820|Grace Whitlow|1|2026-05-01|2027-04-30|O
+5 Orchard Terrace|3|2780|Aaliyah Brooks|5|2025-10-05|2027-10-04|O
+6 Orchard Terrace|3|2840|Peter Okonkwo|1|2025-12-15|2027-12-14|O
+23 Canal Street|3|2650|Lucia Ferrante|1|2025-03-21|2027-03-20|M
+8 Priory Lane|4|3300||1|||O
+41 Priory Lane|3|2900|Edwin Baxter|1|2024-06-01|2027-05-31|O
+17 Kiln Close|2|2250|Maya Sorensen|1|2026-11-01|2027-10-31|E
+19 Kiln Close|2|2260|Arjun Pillai|1|2026-01-10|2028-01-09|E
+102 Bridge Street|4|3420|Dr Constance Adeyemi|1|2025-08-01|2027-07-31|S`.split('\n').map((r) => { const [id, beds, rent, tenant, due, from, to, own] = r.split('|'), i = id.indexOf(' '); return { id, no: +id.slice(0, i), street: id.slice(i + 1), beds: +beds, rent: +rent, tenant, due: +due, from, to, own }; });
+HOMES.forEach((h, i) => { h.phone = `0491 570 ${String(100 + i)}`; h.mail = h.tenant && `${h.tenant.replace(/^(The|Dr) /, '').split(/ |-/)[0].toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')}@mail.example`; });
+const OWNERS = { H: 'Harrow Street Housing', S: 'Station Court Holdings', M: 'Margaret Ellison', E: 'Ellison Family Trust', O: 'David and Ruth Osei' };
+const home = (id) => HOMES.find((h) => h.id === id);
+/* Rent that has not come in. since: the day the oldest unpaid rent was due */
+const LATE = {
+  '7 Station Court': { owed: 3400, since: '2026-11-01', last: 'Paid $500 on 12 Dec', chased: ['2026-12-14', 'Letter'] },
+  '5 Orchard Terrace': { owed: 2780, since: '2026-12-05', last: 'Nothing for December', chased: ['2026-12-22', 'Phone call'], promise: '2026-12-30' },
+  '11 Weir House': { owed: 120, since: '2026-12-15', last: 'Paid $2,020 of $2,140 on 15 Dec', chased: null },
+  '3 Weir House': { owed: 2180, since: '2026-12-19', last: 'Nothing for this month', chased: ['2026-12-22', 'Text'] },
+  '6 Mill Row': { owed: 2390, since: '2026-12-25', last: 'Nothing for this month', chased: null } };
+const lateDays = (id) => gap(LATE[id].since, TODAY);
+/* Homes nobody lives in */
+const EMPTY = {
+  '4 Mill Row': { since: '2026-12-14', was: 2350, next: 'Advertised at $2,450', views: ['Wed 30 Dec, 11:00 am', 'Wed 30 Dec, 11:30 am'] },
+  '9 Station Court': { since: '2026-12-01', was: 2050, next: 'Let from 9 Jan', letFrom: '2027-01-09', letTo: '2028-01-08', to: 'Malik Osei' },
+  '8 Priory Lane': { since: '2026-11-30', was: 3250, next: 'New bathroom until 22 Jan', until: '2027-01-22' } };
+/* Repairs. stage: new, yes (waiting for a yes), booked, done. how: now, soon, whenever */
+const REPAIRS = [
+  { id: 'R1', home: '9 Weir House', what: 'Water through the ceiling', how: 'now', stage: 'new', on: TODAY, at: '1:52 pm', kind: 'plumber' },
+  { id: 'R2', home: '3 Weir House', what: 'No hot water', how: 'soon', stage: 'booked', on: '2026-12-24', at: '7:40 am', kind: 'heating', who: 'Halloran Heating', when: '2026-12-29', slot: '10 am to 12', cost: 220 },
+  { id: 'R3', home: '2 Station Court', what: 'Oven does not heat', how: 'soon', stage: 'yes', on: '2026-12-21', at: '6:15 pm', kind: 'electrician', cost: 780, asked: '2026-12-23' },
+  { id: 'R4', home: '4 Mill Row', what: 'Paint bedroom and hall', how: 'whenever', stage: 'booked', on: '2026-12-15', at: '9:20 am', kind: 'painter', who: 'Kerr Decorating', when: '2027-01-04', slot: '8 am to 4 pm', cost: 1150 },
+  { id: 'R5', home: '9 Weir House', what: 'Kitchen tap drips', how: 'whenever', stage: 'booked', on: '2026-12-22', at: '8:05 pm', kind: 'plumber', who: 'Tran Plumbing', when: '2026-12-29', slot: '8 to 10 am', cost: 140 },
+  { id: 'R6', home: '2 Orchard Terrace', what: 'Fence panel is down', how: 'whenever', stage: 'new', on: '2026-12-26', at: '10:12 am', kind: 'handyman' },
+  { id: 'R7', home: '23 Canal Street', what: 'Smoke alarm keeps beeping', how: 'soon', stage: 'new', on: '2026-12-27', at: '9:48 pm', kind: 'electrician' },
+  { id: 'R8', home: '10 Station Court', what: 'Bedroom window does not lock', how: 'soon', stage: 'yes', on: '2026-12-23', at: '4:30 pm', kind: 'locksmith', cost: 640, asked: TODAY },
+  { id: 'R9', home: '5 Station Court', what: 'Shower drain is blocked', how: 'soon', stage: 'done', on: '2026-12-19', at: '7:55 am', kind: 'plumber', who: 'Tran Plumbing', when: '2026-12-22', cost: 185 },
+  { id: 'R10', home: '12 Weir House', what: 'Washing machine tap replaced', how: 'soon', stage: 'done', on: '2026-12-16', at: '5:20 pm', kind: 'plumber', who: 'Tran Plumbing', when: '2026-12-18', cost: 165 },
+  { id: 'R11', home: '1 Mill Row', what: 'Gutter overflows', how: 'whenever', stage: 'done', on: '2026-12-08', at: '8:10 am', kind: 'handyman', who: 'Reid Property Care', when: '2026-12-15', cost: 210 }];
+const HOW = { now: 'Emergency', soon: 'Urgent', whenever: 'Can wait' };
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); if (a.dataset.away !== undefined) ui.toast(`${a.textContent.trim()} is not part of this example`, { kind: 'info', replace: 'away' }); });
+/* Trades and the first time each is free */
+const TRADES = [['Tran Plumbing', 'plumber', TODAY, '3 to 4 pm', 140, '03 5550 0142'], ['Blackwood Plumbing', 'plumber', '2026-12-29', '1 to 3 pm', 120, '03 5550 0177'], ['Halloran Heating', 'heating', '2026-12-29', '10 am to 12', 160, '03 5550 0119'], ['Marsden Electrical', 'electrician', '2026-12-29', '3 to 5 pm', 165, '03 5550 0128'], ['Volt and Sons', 'electrician', '2026-12-30', '9 to 11 am', 130, '03 5550 0135'], ['Reid Property Care', 'handyman', '2027-01-04', '9 to 11 am', 95, '03 5550 0163'], ['City Locksmiths', 'locksmith', '2026-12-29', '11 am to 1 pm', 150, '03 5550 0154'], ['Kerr Decorating', 'painter', '2027-01-04', '8 am to 4 pm', 0, '03 5550 0181']].map(([name, kind, on, slot, call, tel]) => ({ name, kind, on, slot, call, tel }));
+
+/* ---------- This option: the page of Margaret Ellison, who owns four of the homes. Every figure is added up from these lines ---------- */
+const FEE = 0.07, MINE = ['2 Station Court', '7 Station Court', '4 Mill Row', '23 Canal Street'], r2 = (n) => Math.round(n * 100) / 100;
+/* [home, date, what, amount (minus: a cost), invoice] */
+const BOOK = {
+  '2026-12': { name: 'December', pays: '2027-01-05', open: true, lines: [['2 Station Court', '2026-12-01', 'Rent, Ruth Vandermeer', 1890], ['7 Station Court', '2026-12-12', 'Part of the November rent, Dale Prentice', 500], ['4 Mill Row', '2026-12-01', 'Rent until 13 Dec, 13 days', 1004.38], ['4 Mill Row', '2026-12-16', 'Clean after moving out', -320, 'Brightwell Cleaning'], ['4 Mill Row', '2026-12-17', 'Photos and advert', -165, 'Fallowfield Lettings'], ['23 Canal Street', '2026-12-01', 'Rent, Lucia Ferrante', 2650]] },
+  '2026-11': { name: 'November', pays: '2026-12-04', lines: [['2 Station Court', '2026-11-02', 'Rent, Ruth Vandermeer', 1890], ['4 Mill Row', '2026-11-01', 'Rent', 2350], ['23 Canal Street', '2026-11-01', 'Rent, Lucia Ferrante', 2650], ['23 Canal Street', '2026-11-18', 'Gutter cleaned', -210, 'Reid Property Care']] },
+  '2026-10': { name: 'October', pays: '2026-11-04', lines: [['2 Station Court', '2026-10-01', 'Rent, Ruth Vandermeer', 1890], ['7 Station Court', '2026-10-01', 'Rent, Dale Prentice', 1950], ['7 Station Court', '2026-10-22', 'Kitchen fan replaced', -285, 'Volt and Sons'], ['4 Mill Row', '2026-10-01', 'Rent', 2350], ['23 Canal Street', '2026-10-01', 'Rent, Lucia Ferrante', 2650]] } };
+const NOTE = { '2026-12': { '7 Station Court': `<span class="bad">Rent is 57 days late: ${cash(3400)}.</span> Two reminders and a letter are out. Next is the written notice.`, '4 Mill Row': 'Empty since 14 Dec, advertised at $2,450. Two viewings on Wed 30 Dec. Painting is booked for 4 Jan.' }, '2026-11': { '7 Station Court': '<span class="bad">No rent came in for November.</span>' } };
+const WAYS = [['new', 'New oven, fitted', 780, 'Marsden Electrical, Tue 5 Jan. Two years’ guarantee. Renee suggests this one.'], ['fix', 'Repair the old one', 340, 'Marsden Electrical, Tue 5 Jan. The oven is 14 years old and was repaired in 2024 for $290.']];
+const S = { month: '2026-12', way: 'new', answer: null, asked: true, open: new Set(), extra: 0 };
+const linesOf = (m) => [...BOOK[m].lines, ...(m === '2026-12' && S.extra ? [['23 Canal Street', '2026-12-21', 'Hot water system and floor after a leak', -S.extra, 'Halloran Heating']] : [])];
+const sums = (m, h) => { const l = linesOf(m).filter((x) => !h || x[0] === h), rent = r2(l.filter((x) => x[3] > 0).reduce((n, x) => n + x[3], 0)), cost = r2(-l.filter((x) => x[3] < 0).reduce((n, x) => n + x[3], 0)), fee = h ? r2(rent * FEE) : r2(MINE.reduce((n, x) => n + sums(m, x).fee, 0)); return { rent, cost, fee, you: r2(rent - cost - fee) }; };
+const minus = (n) => (n ? ui.money(-n) : ui.money(0));
+function drawAsk() {
+  const w = WAYS.find((x) => x[0] === S.way), a = S.answer, you = sums('2026-12').you;
+  if (!S.asked) return void ($('#ask').innerHTML = '');
+  if (a) return void ($('#ask').innerHTML = `<section class="ask" role="status"><div><h2>${a === 'no' ? 'You said no to the oven' : `You agreed to ${cash(w[2])} for 2 Station Court`}</h2><p>${a === 'no' ? 'Renee rings you today or tomorrow. The tenant has no oven until then.' : `${w[1]}. Marsden Electrical comes Tue 5 Jan, and Ruth Vandermeer knows. The invoice will be in your January statement.`}</p></div><div class="go"><button class="ui-btn" type="button" data-do="change">Change my answer</button></div></section>`);
+  $('#ask').innerHTML = `<form class="ask" style="display:grid"><div><h2>The oven in 2 Station Court is broken. What should we do?</h2><p class="muted">Ruth Vandermeer has had no oven since Mon 21 Dec. We need your answer because it costs more than ${cash(500)}.</p></div>
+    <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="What should we do">${WAYS.map(([v, t, p, d]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="way" value="${v}"${S.way === v ? ' checked' : ''}><span class="ui-choice__text"><span class="two"><span>${t}</span><span class="pr num">${cash(p)}</span></span><span class="ui-small ui-muted">${d}</span></span></label>`).join('')}</div>
+    <p class="effect" id="effect"></p><div class="go"><button class="ui-btn ui-btn--primary" id="yes"></button><button class="ui-btn" type="button" data-do="no">Say no and talk to Renee</button><button class="ui-btn ui-btn--ghost" type="button" data-do="quote">See the quote</button></div></form>`;
+  effect(); void you;
+}
+function effect() { const w = WAYS.find((x) => x[0] === S.way); $('#yes').textContent = `Agree to ${cash(w[2])}`; $('#effect').textContent = `It is taken from the rent of January, which is paid to you on 4 February. Your payment on 5 January stays the same.`; }
+function drawSt(focus) {
+  const m = S.month, b = BOOK[m], t = sums(m), short0 = t.you < 0;
+  $('#st').innerHTML = `<div class="sthead"><div><h2 id="stT">${b.name}${b.open ? ', until today' : ''}</h2><p class="big num">${short0 ? ui.money(0) : ui.money(t.you)}</p><p class="muted">${short0 ? `The costs were ${ui.money(-t.you)} more than the rent. That is taken from the rent of January.` : b.open ? `Comes to your account ending 2208 on ${near(b.pays)}, if nothing else happens` : `Paid to your account ending 2208 on ${near(b.pays)}`}</p></div><span class="ui-segment" role="group" aria-label="Month">${Object.entries(BOOK).map(([k, x]) => `<button type="button" data-month="${k}" aria-pressed="${k === m}">${x.name.slice(0, 3)}</button>`).join('')}</span></div>
+  <table class="st"><thead><tr><th scope="col">Home</th><th scope="col">Rent in</th><th scope="col">Costs</th><th scope="col">Our fee, 7%</th><th scope="col">To you</th></tr></thead><tbody>${MINE.map((h, i) => { const s = sums(m, h), l = linesOf(m).filter((x) => x[0] === h), open = S.open.has(h), note = NOTE[m]?.[h]; return `<tr class="${open ? 'has-lines' : ''}"><td>${l.length ? `<button type="button" class="fold" data-fold="${h}" aria-expanded="${open}" aria-controls="ln${i}">${I('chevron-right')}<span>${h}</span></button>` : `<span style="padding-left:24px;font-weight:var(--fw-medium)">${h}</span>`}${note ? `<p class="note">${note}</p>` : ''}</td><td data-l="Rent">${ui.money(s.rent)}</td><td data-l="Costs">${minus(s.cost)}</td><td data-l="Fee">${minus(s.fee)}</td><td class="you">${ui.money(s.you)}</td></tr>${l.length ? `<tr class="lines" id="ln${i}"${open ? '' : ' hidden'}><td colspan="5"><ul>${l.map((x) => `<li><span class="muted">${short(x[1])}</span><span>${x[2]}${x[4] ? `<br><span class="muted">${x[4]}</span>` : ''}</span><span>${x[4] ? `<button type="button" class="ui-link" style="border:0;background:none;padding:0;font:inherit;cursor:pointer" data-do="invoice" data-n="${linesOf(m).findIndex((y) => y[1] === x[1] && y[2] === x[2])}" aria-label="Invoice from ${x[4]}">Invoice</button>` : ''}</span><span class="num">${ui.money(x[3])}</span></li>`).join('')}</ul></td></tr>` : ''}`; }).join('')}</tbody><tfoot><tr><td>Together</td><td data-l="Rent">${ui.money(t.rent)}</td><td data-l="Costs">${minus(t.cost)}</td><td data-l="Fee">${minus(t.fee)}</td><td class="you">${ui.money(t.you)}</td></tr></tfoot></table>
+  <div class="go"><button class="ui-btn" type="button" data-do="pdf">${I('download')}${b.open ? 'Statement so far' : `Statement for ${b.name}`}</button></div>`;
+  if (focus) $(focus)?.focus({ preventScroll: true });
+}
+const lead = () => { $('#lead').textContent = `${S.asked && !S.answer ? 'One question needs your answer. ' : ''}3 homes are let, 1 is empty.`; };
+/* A quote or an invoice, opened over the page: who, for which home, the lines, the sum */
+const QUOTE = { new: [['Oven, 60 cm, two years’ guarantee', 610], ['Fitting and safety test', 130], ['Taking the old oven away', 40]], fix: [['Call-out and one hour of work', 165], ['New heating element', 175]] };
+function paper(title, who, lines) { $('#docT').textContent = title; $('#docB').innerHTML = `<p class="muted">${who}</p><dl class="ui-dl" style="margin-top:12px;grid-template-columns:minmax(0,1fr) auto">${lines.map(([a, b]) => `<dt>${a}</dt><dd class="num">${ui.money(b)}</dd>`).join('')}<dt><b>Together</b></dt><dd class="num"><b>${ui.money(lines.reduce((n, x) => n + x[1], 0))}</b></dd></dl>`; ui.open('doc'); }
+const DOC = { pdf: 'The statement', doc: 'This document' };
+document.addEventListener('click', (e) => {
+  const m = e.target.closest('[data-month]'); if (m) { S.month = m.dataset.month; S.open.clear(); return drawSt(`[data-month="${S.month}"]`); }
+  const f = e.target.closest('[data-fold]'); if (f) { const h = f.dataset.fold, on = !S.open.has(h); on ? S.open.add(h) : S.open.delete(h); f.setAttribute('aria-expanded', String(on)); document.getElementById(f.getAttribute('aria-controls')).hidden = !on; f.closest('tr').classList.toggle('has-lines', on); return; }
+  const k = e.target.closest('[data-do]')?.dataset.do; if (!k) return;
+  if (k === 'no') { S.answer = 'no'; drawAsk(); lead(); $('[data-do=change]').focus(); } else if (k === 'change') { S.answer = null; drawAsk(); lead(); $('#ask input:checked').focus(); }
+  else if (k === 'quote') { const w = WAYS.find((x) => x[0] === S.way); paper(`Quote: ${w[1].toLowerCase()}`, 'Marsden Electrical, Wed 23 Dec, for 2 Station Court', QUOTE[S.way]); }
+  else if (k === 'invoice') { const b = e.target.closest('[data-do]'), x = linesOf(S.month)[+b.dataset.n]; paper(`Invoice from ${x[4]}`, `${near(x[1])}, for ${x[0]}`, [[x[2], -x[3]]]); }
+  else ui.toast(`${DOC[k]} is not part of this example`, { kind: 'info', replace: 'away' });
+});
+document.addEventListener('change', (e) => { if (e.target.name === 'way') { S.way = e.target.value; effect(); } });
+document.addEventListener('submit', (e) => { e.preventDefault(); S.answer = 'yes'; drawAsk(); lead(); $('[data-do=change]').focus(); });
+$('#docs').innerHTML = ['Statements of 2026', 'Tax summary 2025 to 2026', 'Agreement with us'].map((t) => `<li><button type="button" data-do="doc">${ui.icon('file')}<span>${t}</span></button></li>`).join('');
+document.addEventListener('ui:state', () => { const s = ui.state;
+  if (s === 'answered') S.answer = 'yes'; if (s === 'earlier-month') { S.month = '2026-11'; S.open.add('23 Canal Street'); S.asked = false; } if (s === 'nothing-to-decide') S.asked = false; if (s === 'costs-above-rent') { S.extra = 5900; S.asked = false; S.open.add('23 Canal Street'); }
+  lead(); drawAsk(); drawSt(); queueMicrotask(() => ui.chart($('#chart'), { type: 'bar', format: 'money', height: 150, labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], series: [{ name: 'Paid to you', values: [8221, 7936, 8221, 7806, sums('2026-10').you, sums('2026-11').you] }] })); });
+</script>
+</body>
+</html>

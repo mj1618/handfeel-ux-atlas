@@ -4,7 +4,7 @@
 Card is one button; cash has one button per likely note, each showing the change to give.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The last step of any till, and anywhere staff take cash, cards and mixed payments in person.
 - Avoid when: Customers pay by themselves online, or only one way to pay exists: then a card terminal alone is enough.
@@ -34,11 +34,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Suggested notes: the amount rounded up to $5, $10, $20, $50 and $100, without repeats, the three smallest
+- Suggested notes, three at most: the next round amount, the sum in $20 notes and the sum in $50 notes. Where two are the same, the next larger one fills the gap. So $64.28 offers $65, $80 and $100
 - Cash is rounded to the nearest 5 cents, and the heading says so. Cards and parts paid by card are not rounded
-- Cash that is less than the amount is offered as a part payment, with how much is missing
+- Cash that is less than the amount is offered as a part payment, with how much is missing. The typed amount stays selected, so a slip is typed over
 - The change is made of the largest notes and coins first
-- The change stays until New sale is pressed. No timer
+- The change stays until New sale is pressed. No timer. For 0.4 seconds after the screen changes, presses count for nothing, so a double press on a note cannot reach New sale
 - "That is not what they gave me" takes the cash payment back and shows the notes again
 - Each part can be given back while the sale is open: card parts go back to the card, cash is handed back
 - Leaving is not possible while a part is paid and the rest is open
@@ -96,3 +96,11 @@ One column in the same order, notes two by two. Once a part is paid, the list of
 - Alternative to [Amount keypad](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/amount-keypad.md): Type each price on a large number pad and charge the sum; no product list needed.
 - Alternative to [Table plan with open bills](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/table-plan-with-open-bills.md): Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
 - Alternative to [Cash drawer closing](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/cash-drawer-closing.md): Count notes and coins, then see if the drawer is short or over, and what goes to the bank.
+
+## Tested by agents, not by people
+
+- Feel: Calm and quick. The change is known before the note is pressed, and then fills the screen.
+- Reached 6 of 10 goals, 1.4 presses on average, ease 4.7 of 7
+- Easy: Each note button already says its change; Half each took four presses, with the rest shown as the new big figure; A declined card says that nothing was charged, and keeps every other way in sight
+- Hard: More on screen than a shop with cards only needs; It is only the last step: another screen has to ring up the sale
+- Verdict: ship

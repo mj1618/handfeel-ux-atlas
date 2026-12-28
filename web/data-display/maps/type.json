@@ -344,6 +344,7 @@
         "behaviour": [
           "The map opens showing the start, the whole way and the door, with 58 to 84 px around them",
           "Train is chosen at first, or the way most visitors come",
+          "The label at the door stands on the side the way does not come from, so it never covers the dotted line",
           "Scrolling the page over the map scrolls the page. Ctrl or Cmd with the wheel zooms, and the wheel alone shows that hint for 1.4 seconds",
           "On a touch screen one finger scrolls the page and two fingers move the map",
           "Steps name what a person sees: a street, an exit, a door colour. The last one has the minutes on foot",
@@ -463,6 +464,7 @@
           "Point at a row: its pin, or the circle it is in, turns dark. Point at a pin: its row is tinted",
           "Press a row or a pin: the row opens, the pin grows and gets its name. If the pin is out of sight, the map moves to show it and your address",
           "Press a circle: the map zooms until its places separate",
+          "Press “Collect here”: the button says “Chosen”, the row keeps the line “Your order goes here” when it is closed, and a toast offers Undo",
           "Move the map: the list stays as it is, and “Search this area” appears. Press it, and the list holds what is in the picture"
         ],
         "behaviour": [
@@ -483,7 +485,8 @@
           "Nothing near: “Nothing within 2 km. The nearest is Baker Lane Lockers, 3.4 km from 3 Reservoir Road”, with “Show the nearest”",
           "2,000 places: circles with numbers, 50 rows at a time",
           "Location refused: one line under the field asks for an address, and nothing else changes",
-          "No map: the list keeps working, the map area says so and offers Try again"
+          "No map: the list keeps working, the map area says so and offers Try again",
+          "Unknown address: “No such address. Check the spelling.” in the open field. Leaving the field puts the last address back"
         ],
         "keyboard": [
           "Tab goes through the field, filters and rows, then “Search this area” and the pins in sight",
@@ -606,19 +609,21 @@
         "flow": [
           "Drag the slider, type a number or drag the knob on the edge of the circle. Area and count follow at once",
           "Choose Districts: tick them in the list or press them on the map",
-          "Choose Draw: it starts from the circle you had, with 12 corners. Drag a corner, or press a small dot between two corners to add one",
+          "Choose Draw: it starts from the circle you had, with 12 corners and the same size of area, so an address on the edge stays in. Drag a corner, or press a small dot between two corners to add one",
           "“Draw from scratch”: press the map for each corner, then the first corner to close the shape",
           "Check an address: “Outside. 2.9 km past the edge.” Press “Include it”: the circle grows, the district is ticked, or the nearest edge moves out",
           "Save. New orders use the area from then on, with Undo for 6 seconds"
         ],
         "behaviour": [
           "Distance goes from 1 to 8 km in steps of 0.1",
+          "“Include it” is missing in Distance when the address lies beyond 8 km: only a drawn shape reaches it",
           "Each way keeps its own values while you look at the others. Only the one in view is saved",
           "Every change counts the last 30 days again, within 100 ms",
           "The map fits the area when the slider is let go, not while it moves",
           "A shape needs three corners. A line that crosses itself turns red and cannot be saved",
           "Without dragging: press a corner, then press where it should go",
-          "Save stays off while nothing changed, while a shape is open, when it crosses itself and when no order is inside"
+          "Save stays off while nothing changed, while a shape is open, when it crosses itself and when no order is inside",
+          "After Save the focus goes to the map, because the button is switched off"
         ],
         "states": [
           "Distance: circle with a knob on its edge",
@@ -710,7 +715,8 @@
         "costs": [
           "Needs travel times between all stops",
           "One route at a time, not a plan for ten vans",
-          "Long lists are tiring to drag"
+          "Long lists are tiring to drag",
+          "Moving one early stop shifts nearly every customer after it"
         ]
       },
       "seenIn": [
@@ -760,7 +766,7 @@
           "Escape while dragging: put it back",
           "On the map: arrows move it, + and - zoom"
         ],
-        "phone": "Heading, a map 240 px high, the strip that sticks to the top while you scroll, then the list. Send is fixed at the bottom. Rows are dragged by a 40 by 44 px handle, or moved from the menu.",
+        "phone": "Heading, a map 240 px high, the strip that sticks to the top while you scroll, then the list. Send is fixed at the bottom. Rows are dragged by a 44 by 44 px handle, or moved from the menu.",
         "a11y": [
           "An ordered list. The handle is a button that says what the arrow keys do",
           "After each move the new place, the extra minutes and the new times are read out",
@@ -839,7 +845,8 @@
         "costs": [
           "Needs a position from every van",
           "Watching people: they must know, and it must stop after work",
-          "Movement draws the eye all day"
+          "Movement draws the eye all day",
+          "Two times per van, now and after this stop, have to be read together"
         ]
       },
       "seenIn": [
@@ -862,13 +869,15 @@
           "Type an address: vans sort by minutes, the first three show their minutes on the map, the map fits them",
           "Each row has two figures: minutes if they leave now, and minutes if they finish this stop first",
           "Press a van: its way ahead and numbered stops appear, and the map keeps it in sight until you move the map yourself",
-          "Press “Give Malik this job”: it is his, with Undo"
+          "Press “Give Malik this job”: the search closes, the map shows all vans, and his row says “then Central Station”. Undo takes it back and opens the search again"
         ],
         "behaviour": [
           "A new position every 5 seconds. The circle glides to it, and jumps when reduced motion is on",
           "No position for 2 minutes: the van counts as No signal, stays where it was last seen, and shows that time",
           "The order of the list never changes by itself. It is sorted once, when an address is chosen",
           "Minutes are by road from the place of the van. A van without a signal shows “Unknown” and comes last, one on a break comes before it",
+          "Closing a van puts the map back where it was before, unless you moved it yourself",
+          "A filter moves the map only when one of its vans is out of sight",
           "A van without a signal or on a break cannot be given the job. The reason stands beside the button, Call stays",
           "Positions are kept and shown during working hours only"
         ],
@@ -1008,7 +1017,7 @@
         "keyboard": [
           "Tab through the ranking: each region lights up on the map",
           "Enter: open the region. Escape: back",
-          "Legend steps are buttons with a pressed state",
+          "Legend steps are buttons, with a pressed state. Escape shows all regions again",
           "Regions on the map are for the pointer only. The ranking has the same ones"
         ],
         "phone": "Map at full width with figures and no names, legend under it, then the ranking with 44 px rows. Pressing a region scrolls to its details. The table becomes one card per region.",

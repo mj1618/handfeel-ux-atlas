@@ -88,7 +88,7 @@ Under 860 px an accordion with the same buttons: title, line and an arrow, and t
 ## Tested by agents, not by people
 
 - Feel: Compact and quick. The claims are all there, and the picture follows at once.
-- Reached 10 of 10 goals, 0.6 presses on average, ease 5.7 of 7
+- Reached 10 of 10 goals, 1 presses on average, ease 5.4 of 7
 - Easy: The whole section fits one screen at 1280 px; Arrow keys change the picture, and the page never moves; On a phone the pressed line stays where it was
-- Hard: Only the first picture is seen without a press
+- Hard: Only the first picture is seen without a press; A detail such as the fee takes two presses
 - Verdict: ship

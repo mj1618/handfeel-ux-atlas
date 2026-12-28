@@ -4,16 +4,17 @@
 Change many values right in the table, and know that they are saved.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: inline editing table, editable data grid, data grid, spreadsheet, table editor, bulk editor, edit in place table, editable table.
+8 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: inline editing table, editable data grid, data grid, spreadsheet, table editor, bulk editor, edit in place table, editable table, paste by SKU, match on paste, bulk price update.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If people mostly read the table and correct a value now and then: **Inline cell editing** (`cell-by-cell`). It costs no room and no mode. Click, type, Enter. Build this first.
 - If one value per row has to be typed for a whole list: a count, a price, a mark, hours: **Always-open input column** (`one-column-open`). The fields are already open, so it is type, Enter, type, Enter. It also shows what is still missing.
-- If people would otherwise export to a spreadsheet, or paste from one: **Spreadsheet grid** (`like-a-spreadsheet`). Ranges, paste and fill are why they leave. Anything less sends them back to the export button.
+- If people would otherwise export to a spreadsheet, or paste blocks in the same order as the table: **Spreadsheet grid** (`like-a-spreadsheet`). Ranges, paste and fill are why they leave. Anything less sends them back to the export button.
 - If values in a row must be right together, such as price, sale price and cost: **Row edit mode** (`one-row-at-a-time`). The row is checked and saved as one, so it is never half right.
 - If a wrong figure is expensive, or all changes must go live at the same moment: **Batch edits with review** (`change-now-apply-later`). Nothing is live until somebody has seen old and new next to each other.
+- If new values arrive as a list with codes or names, in another order than the table: **Paste and match by SKU or name** (`paste-and-match`). Each value finds its own row: ten prices took three presses, against 22 or more by hand. Add it to any grid that people paste into.
 - If the same change often belongs to variants or items at the same price: **Apply edit to similar rows** (`same-for-similar-rows`). Add it to inline cell editing. Four equal prices took three presses, against five one by one, and it can be ignored.
 - If a text column can be put together from words already in the other columns: **Fill from examples** (`show-it-how`). Two typed titles filled 14 more in the test, and one press corrected the rows with a second reading. For numbers it does nothing.
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Spreadsheet grid | Blocks, pasting, filling | Every action, at once | Red cells, undo and redo | Spreadsheet habits needed | Weak: small jobs only | Very high: consider a library |
 | Row edit mode | Several values in one row | Save on the row | The row is checked together | Nothing: Edit, Save | Good: row becomes a form | Low |
 | Batch edits with review | Many changes, one decision | Apply, after a review | Odd ones first in a review | A little: nothing is live yet | Good: review fills the screen | High: drafts, conflicts, dates |
+| Paste and match by SKU or name | A list from somebody else | One press, after looking | Only exact matches; doubts are asked | Nothing: paste as usual | Good: paste box, then cards | High: matching, doubts, columns |
 | Apply edit to similar rows | Same change, many variants | Cell at once, others on a press | Shown first, Undo step by step | Nothing: it offers itself | Good: bar at the bottom | Medium: rules for similar |
 | Fill from examples | Filling a whole text column | Keep, after looking | Doubtful held back; slips are not | A little: type two first | Good, for short lists | High: finding the pattern |
 
@@ -56,12 +58,17 @@ Press Edit and the whole row turns into fields, with Save and Cancel. Best for: 
 Changes are collected and marked, reviewed as old and new, then applied together. Best for: Price lists, pay rates, tax and budgets: many changes that must be right and go live together. Avoid when: Small daily corrections, or values others need to see at once. In the test: Calm for a big price change, because old and new stand together before anything is live.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/change-now-apply-later.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/change-now-apply-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/change-now-apply-later-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/change-now-apply-later.html)
 
-### 6. Apply edit to similar rows (`same-for-similar-rows`)
+### 6. Paste and match by SKU or name (`paste-and-match`)
+
+New idea, not seen in a product yet. Paste codes and new values in any order, and each value finds its own row. Best for: Price lists, stock counts and rates that arrive as a spreadsheet or email with codes, about 5 to 500 rows at a time. Avoid when: The records have no code and no unique name, the list creates new records, or it has thousands of rows (use a file import). In the test: An ordinary table until you paste a list. Then it sorts the list out and shows old and new before it writes.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/paste-and-match.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/paste-and-match.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/paste-and-match-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/paste-and-match.html)
+
+### 7. Apply edit to similar rows (`same-for-similar-rows`)
 
 Change one price and the table offers the same change for similar rows. Best for: Variants, categories and repeated entries, where one change is rarely alone. Avoid when: Rows have little in common, or a wrong extra change would go unnoticed. In the test: Inline editing that thinks along: it saves your edit, then offers the obvious rest.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/same-for-similar-rows.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/same-for-similar-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/same-for-similar-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/same-for-similar-rows.html)
 
-### 7. Fill from examples (`show-it-how`)
+### 8. Fill from examples (`show-it-how`)
 
 Type two values by hand and the rest of the column is suggested in grey. Best for: Building or cleaning a text column from other columns: titles, codes, names, addresses. Avoid when: A fixed rule exists already (use a formula or a default), or the text needs judgement. In the test: Feels like a shortcut that explains itself, as long as the words are already in the row.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/show-it-how.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/show-it-how.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/show-it-how-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/show-it-how.html)
@@ -80,6 +87,7 @@ Type two values by hand and the rest of the column is suggested in grey. Best fo
 - Two people edit the same cell and the last one wins silently
 - Arrow keys move between cells while somebody is correcting a word inside one
 - A message under the active cell covers the next cell down, just where the person is heading. Put it beside the cell
+- A list in another order is pasted by position, and prices land on the wrong products without a word. Look for codes in what was pasted
 
 ## Test results
 
@@ -92,6 +100,7 @@ agent-driven browser session, same goals on every option, 2026-12-28. Tests were
 - Best for Changes that are costly to get wrong: **Batch edits with review**. Nothing is live before a review with the odd values first
 - Best for One record whose values belong together: **Row edit mode**. Checked and saved as a whole, but 30 presses for ten rows by keyboard
 - Best for Writing a text column: **Fill from examples**. 24 titles in nine presses with two typed
+- Best for A list of new values from somebody else, in its own order: **Paste and match by SKU or name**. Ten prices with one misspelled code in three presses. The spreadsheet grid took 23, batch edits 22
 
 Goals:
 1. The dark cup now sells for 19.50. Put that in and be sure it stuck
@@ -100,14 +109,16 @@ Goals:
 4. New figures for ten lines, one after another, by keyboard
 5. Hard: enter nonsense, letters and then far too little, and see that it cannot slip through
 6. Every item needs a written web name made of words already in its line (only for the option made for text)
+7. A supplier mails new prices for ten items, in another order and with one code misspelled. Get each into its own row (only for the option made for lists and its two nearest)
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
 | Inline cell editing | 5/5 | 4.6 | 5/5 | 6.4 | 5/5 | 4.6 | 5/5 | 6.4 | 0 |
 | Always-open input column | 5/5 | 4.6 | 5/5 | 6.4 | 5/5 | 4.8 | 5/5 | 6.2 | 0 |
-| Spreadsheet grid | 5/5 | 5 | 5/5 | 6.2 | 5/5 | 5.2 | 5/5 | 4.8 | 0 |
+| Spreadsheet grid | 6/6 | 8 | 5/6 | 5.7 | 6/6 | 9.3 | 6/6 | 4.3 | 1 |
 | Row edit mode | 5/5 | 9 | 5/5 | 5.4 | 5/5 | 7 | 5/5 | 5.4 | 0 |
-| Batch edits with review | 5/5 | 5.2 | 5/5 | 5.8 | 5/5 | 5 | 5/5 | 5.6 | 0 |
+| Batch edits with review | 6/6 | 8 | 6/6 | 5.3 | 6/6 | 7.8 | 6/6 | 5.2 | 0 |
+| Paste and match by SKU or name | 6/6 | 4.3 | 6/6 | 6.5 | 6/6 | 4.5 | 6/6 | 6.5 | 0 |
 | Apply edit to similar rows | 5/5 | 4.2 | 5/5 | 6.6 | 5/5 | 4.2 | 5/5 | 6.4 | 0 |
 | Fill from examples | 5/6 | 5 | 6/6 | 5.3 | 5/6 | 5.2 | 6/6 | 5.3 | 0 |
 

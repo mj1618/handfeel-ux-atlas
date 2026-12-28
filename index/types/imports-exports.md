@@ -4,13 +4,14 @@
 Bring a list of records in, or take it out, without damage or surprises.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: CSV import, import wizard, data import, column mapping, field mapping, bulk upload, spreadsheet import, import preview, paste from Excel, data migration, switch from another tool, export dialog, CSV export, download data, scheduled export, recurring report.
+8 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: CSV import, import wizard, data import, column mapping, field mapping, bulk upload, spreadsheet import, import preview, paste from Excel, data migration, switch from another tool, export dialog, CSV export, download data, scheduled export, recurring report, import diff, update existing records.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If customers bring spreadsheets with their own column names: **Column mapping import** (`match-check-import`). It copes with any file, and codes, dates and leftovers are settled in one list.
-- If people mostly fear damaging the list they already have: **Import preview** (`see-the-result-first`). It shows the old and the new value of every record that changes, before saving.
+- If a file updates a few dozen records, and people fear damaging the list: **Import preview** (`see-the-result-first`). It shows the old and the new value of every record that changes, and values can be repaired there.
+- If a file updates hundreds of records you already have: **Review changes by kind** (`changes-by-kind`). An emptied column or swapped date is one line with a count, and stays out until ticked.
 - If the list is short and already open in a spreadsheet: **Paste from spreadsheet** (`paste-it`). Copy and paste skips saving a file, choosing it and matching steps.
 - If people move from a known product with linked records: **Import from another app** (`import-from-another-app`). Orders stay with their customers, which one flat file cannot do.
 - If people want a list or report out, now: **Export dialog** (`take-it-out`). One dialog settles rows, columns and file, and shows what comes out.
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Import preview | In, from a file | 10 to 100,000 rows | The finished list | One screen | Good, rows become cards | High |
 | Paste from spreadsheet | In, from the clipboard | 1 to 500 rows | Rows under the pasted text | One screen | Weak: copying cells is hard | Medium |
 | Import from another app | In, from another account | Everything, with links between records | Kinds, amounts and people | Four, few decisions | Good | Very high: one per app |
+| Review changes by kind | In, from a file | 10 to 100,000 rows | Kinds of change, then examples | One screen, after matching columns | Good, one block per kind | High |
 | Scheduled export | Out, again and again | Any | The sentence and next dates | One form, once | Good | High: jobs, delivery, failures |
 | Sample record mapping | In, from a file | 10 to 100,000 rows | Three finished records, and counts | Three yes answers, then Import | Good, one record at a time | High |
 
@@ -56,12 +58,17 @@ Copy cells, paste them into a box, and see them as rows right below. Best for: U
 Connect your old app and tick what should come over: customers, orders, notes. Best for: Winning customers from a few known competitors, where records belong together. Avoid when: Your customers come from hundreds of different tools, or only from spreadsheets. In the test: The least work of all, if your old app is on the list. You decide about kinds and people, not about columns.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/import-from-another-app.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/import-from-another-app.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/import-from-another-app-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/import-from-another-app.html)
 
-### 6. Scheduled export (`scheduled-export`)
+### 6. Review changes by kind (`changes-by-kind`)
 
-Set the days, time and people once; the file is sent by itself. Best for: The same file for a bookkeeper, supplier or other system, every week or month. Avoid when: People need it once, or the other system can be connected directly. In the test: Trustworthy. One sentence says what will happen, and the dates beside it leave no doubt.
+New idea, not seen in a product yet. Changes to records you already have are grouped by kind; tick the kinds to save. Best for: Files that update hundreds or thousands of existing records: customers, prices, stock or staff lists that come back from a spreadsheet. Avoid when: First imports, where nearly everything is new, or files that change only a few dozen records. In the test: Like a colleague who read all the rows and tells you the nine things that matter. You decide nine times, not 263.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/changes-by-kind.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/changes-by-kind.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/changes-by-kind-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/changes-by-kind.html)
+
+### 7. Scheduled export (`scheduled-export`)
+
+Set the days, time and people once; the file is sent by itself. Best for: The same file for a bookkeeper, supplier or other system, every week or month. Avoid when: People need it once, or the other system can be connected directly. Take report-builders/sent-by-itself when people read the figures in the email; this one when another system or a bookkeeper needs the rows as a file. In the test: Trustworthy. One sentence says what will happen, and the dates beside it leave no doubt.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/scheduled-export.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/scheduled-export.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/scheduled-export-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/scheduled-export.html)
 
-### 7. Sample record mapping (`sample-record-mapping`)
+### 8. Sample record mapping (`sample-record-mapping`)
 
 New idea, not seen in a product yet. Check three finished records and fix what is wrong; all rows follow. Best for: People who know their customers but not columns and fields: small shops, clubs, clinics. Avoid when: Files that update many records, experts with wide files, or fields filled in only a few rows. In the test: Friendly. You check a customer, not a file. After the third one you still wonder about the other 637.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/sample-record-mapping.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/sample-record-mapping.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/sample-record-mapping-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/sample-record-mapping.html)
@@ -81,13 +88,15 @@ New idea, not seen in a product yet. Check three finished records and fix what i
 - An export button that does not say whether it takes the filtered list or everything.
 - Sending personal data as an attachment. Send a link that needs a sign-in and expires.
 - Matching names of columns only. Look at the values as well, for files without headings.
+- Listing 200 changed records one by one when it is one change made 200 times. Say it once, with the count.
 
 ## Test results
 
 agent-driven browser session. The type holds two opposite jobs, so goals 1 to 6 were tried on the five ways in, and goals 7 to 9 on the two ways out, 2026-12-28. Tests were done by agents, not by people.
 
 - Best for Most products that take in spreadsheets: **Column mapping import**. It coped with every file tried, and gave codes, dates and leftover columns a clear place. It took 3 presses, and 12 bad rows did not hold up 628 good ones.
-- Best for Files that update records you already have: **Import preview**. The only file import that showed what would be overwritten: old and new value side by side, one press away. It also took the fewest presses.
+- Best for Files that change a few dozen records, or that need repair on the spot: **Import preview**. Old and new value side by side for each of 28 records, one press away, and a wrong value or column is repaired where it stands. Two presses for the whole import.
+- Best for Files that change hundreds of records you already have: **Review changes by kind**. 263 changed customers became 9 lines. Emptied phone numbers and swapped dates were the first thing on the page and stayed out without a press. It repairs nothing, so match the columns before it.
 - Best for A short list that is already open: **Paste from spreadsheet**. No file at all. Paste and add, and the changed value says what it replaces. Choose something else above 500 rows.
 - Best for Moving over from a known product: **Import from another app**. Customers, orders and notes came over together in 4 presses. It pays only when many customers come from the same few apps.
 - Best for Taking a list out once: **Export dialog**. The filtered list was chosen already, and the first rows showed what the bookkeeper would see. Two presses with the small arrow.
@@ -112,6 +121,7 @@ Goals:
 | Import preview | 6/6 | 2.2 | 6/6 | 6.7 | 6/6 | 2.3 | 6/6 | 6.5 | 0 |
 | Paste from spreadsheet | 6/6 | 1.2 | 6/6 | 6.3 | 6/6 | 1.3 | 6/6 | 6.3 | 0 |
 | Import from another app | 2/6 | 0.5 | 2/6 | 3.3 | 2/6 | 0.5 | 2/6 | 3.3 | 0 |
+| Review changes by kind | 4/6 | 1 | 4/6 | 5.2 | 4/6 | 1 | 4/6 | 5.2 | 0 |
 | Scheduled export | 1/3 | 1 | 1/3 | 4 | 1/3 | 1 | 1/3 | 4 | 0 |
 | Sample record mapping | 4/6 | 2.2 | 4/6 | 4.7 | 4/6 | 2.2 | 4/6 | 4.7 | 0 |
 

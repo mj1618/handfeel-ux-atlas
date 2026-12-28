@@ -83,6 +83,7 @@ Headline, one sentence, then the form directly, one field per row with 44 px fie
 - [Search hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/search-hero.md): A large search bar under the headline; its button says how many results are waiting.
 - [Contact form with details beside](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
 - [Request a quote page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
+- Alternative to [Big type landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
 
 ## Tested by agents, not by people
 

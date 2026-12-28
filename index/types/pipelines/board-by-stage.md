@@ -40,6 +40,7 @@ Rebuild it with the product's own components.
 - A mouse drags after 4 px. A finger holds for 0.3 s first, so scrolling never moves a deal
 - A folded column keeps its name, number and total, and still takes cards
 - Sorted by close date, every card also shows that date, in red with the word passed when it is over
+- In the opened deal every field saves by itself, also a next activity whose day was chosen before the panel was closed. A close date without a year is the next one
 
 ## States
 
@@ -98,7 +99,7 @@ Columns are 84 percent wide and snap, so the next one shows at the edge. The car
 ## Tested by agents, not by people
 
 - Feel: Quick for moving and closing deals, and forgotten ones stand out. It has no answer about months or about last week.
-- Reached 6 of 10 goals, 3 presses on average, ease 4.3 of 7
+- Reached 10 of 14 goals, 3 presses on average, ease 4.9 of 7
 - Easy: Moving a deal is one drag, or two presses in its menu; Deals without a next activity say so on the card; A deal marked as won came back in place with one press on Undo
 - Hard: What a month is worth: sorting by close date shows dates, not a sum; On a phone, later stages are swipes away
 - Verdict: ship

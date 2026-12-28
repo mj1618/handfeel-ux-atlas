@@ -104,6 +104,6 @@ The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Ch
 
 - Feel: Calm and complete: every price and every condition is on the page, so nothing has to be opened. Long on a phone.
 - Reached 8 of 10 goals, 2.7 presses on average, ease 4.8 of 7
-- Easy: The cheapest refundable price: 2 presses against 8 to 12 elsewhere; A price with a bag needs no filter
+- Easy: The cheapest refundable price: 2 presses at 1280, against 3 or 4 elsewhere; A price with a bag needs no filter
 - Hard: Much scrolling on a phone, with one flight in each block of about 170 px; Finding a cheaper day
 - Verdict: ship

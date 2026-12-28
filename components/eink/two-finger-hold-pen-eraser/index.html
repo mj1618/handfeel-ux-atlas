@@ -177,7 +177,7 @@
     $('title').textContent = P().title; $('no').textContent = `${page + 1}/${pages.length}`; $('n').textContent = n;
     $('stars').setAttribute('aria-label', `Star index, ${n} ${n === 1 ? 'star' : 'stars'}`);
     $('prev').setAttribute('aria-disabled', page === 0); $('next').setAttribute('aria-disabled', page === pages.length - 1); $('undo').setAttribute('aria-disabled', !past.length);
-    live.setAttribute('aria-label', `Handwritten page ${page + 1} of ${pages.length}, ${P().title}. ${P().ink.length} pen strokes, ${P().stars.length} stars.`);
+    live.setAttribute('aria-label', `Handwritten page ${page + 1} of ${pages.length}, ${P().title}. ${P().ink.length} pen strokes, ${P().stars.length} ${P().stars.length === 1 ? 'star' : 'stars'}.`);
   }
   function refresh() { draw(); chrome(); }
   function size() {
@@ -247,7 +247,8 @@
   pad.addEventListener('click', (e) => { if (!e.detail) { by.latch = !by.latch; mode(); } });
   pad.addEventListener('contextmenu', (e) => e.preventDefault());
 
-  /* Two fingers of the free hand, anywhere: down together, a hand's width apart, and still. */
+  /* Two fingers of the free hand, anywhere: down within half a second of each other, a hand's width apart, and still.
+     Wide contacts and touches that were there long before are the resting hand, and do not count. */
   const touches = new Map();
   let hold = null, sawPen = false;
   function tips(on) {
@@ -295,17 +296,18 @@
 
   /* ---- circling: care is not needed, most of a letter inside is enough ---- */
   const inside = (x, y, q) => { let c = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) { const a = q[i], b = q[j]; if (a[1] > y !== b[1] > y && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+  const dense = (p, step = 3) => { const out = [p[0]]; for (let i = 1; i < p.length; i++) { const a = p[i - 1], b = p[i], n = Math.ceil(dist(a, b) / step) || 1; for (let j = 1; j <= n; j++) out.push([a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n]); } return out; };
   function caught(c) {
-    const q = c.pts.filter((_, i) => i % 2 === 0 || i === c.pts.length - 1), out = new Set();
+    const q = c.pts, path = dense(q), out = new Set(); // a fast pen reports a point every 20 px or more: compare the lines, not the points
     let area2 = 0; q.forEach((a, i) => { const b = q[(i + 1) % q.length]; area2 += a[0] * b[1] - b[0] * a[1]; });
     const scrub = Math.abs(area2) / 2 / c.len < 4; // rubbed or crossed out instead of circled: take what was touched
     const xs = q.map((p) => p[0]), ys = q.map((p) => p[1]), box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
     for (const s of P().ink) {
       if (s.x1 < box[0] - 4 || s.x0 > box[2] + 4 || s.y1 < box[1] - 16 || s.y0 > box[3] + 16) continue;
-      if (scrub) { const near = s.x1 - s.x0 < 7 && s.y1 - s.y0 < 7 ? 15 : 5; /* dots and commas go with their word */ if (s.p.some((a) => c.pts.some((b) => Math.abs(a[0] - b[0]) < 5 && Math.abs(a[1] - b[1]) < near))) out.add(s.id); }
+      if (scrub) { const near = s.x1 - s.x0 < 13 && s.y1 - s.y0 < 7 ? 15 : 5; /* dots, commas and the bars of t and f go with their word */ if ((s.fine ??= dense(s.p)).some((a) => path.some((b) => Math.abs(a[0] - b[0]) < 5 && Math.abs(a[1] - b[1]) < near))) out.add(s.id); }
       else if (s.p.filter((a) => inside(a[0], a[1], q)).length >= s.p.length * .6) out.add(s.id);
     }
-    for (const s of P().stars) if (scrub ? c.pts.some((b) => dist(b, [s.x, s.y]) < s.r * .7) : inside(s.x, s.y, q)) out.add(s.id);
+    for (const s of P().stars) if (scrub ? path.some((b) => dist(b, [s.x, s.y]) < s.r * .7) : inside(s.x, s.y, q)) out.add(s.id);
     return out;
   }
   function loopMove() {
@@ -322,10 +324,10 @@
       const p = c.pts[0]; let best = null, d = 22;
       P().ink.forEach((s) => s.p.forEach((a) => { const q = dist(a, p); if (q < d) { d = q; best = s; } }));
       P().stars.forEach((s) => { if (dist([s.x, s.y], p) < s.r + 8) best = s; });
-      if (best) remove(new Set([best.id])); else draw();
+      if (best) remove(new Set([best.id])); else { draw(); hf.announce('Nothing to erase here.'); }
       return;
     }
-    if (!remove(caught(c))) draw();
+    if (!remove(caught(c))) { draw(); hf.announce('Nothing to erase here.'); }
   }
 
   /* ---- a star drawn in one go ---- */
@@ -378,20 +380,24 @@
     if (e.pointerType === 'pen') sawPen = true;
     if (e.pointerType !== 'touch' || by.fingers) { if (!cur && !hold?.f.some((f) => f.id === e.pointerId)) { if (e.pointerType !== 'touch' && hold && !by.fingers) dropHold(); penDown(e.pointerId, p, force(e), e.timeStamp, e.pointerType === 'touch'); } return; }
     // A touch. Is it the second finger of a pair, the palm, or a finger used as a pen?
-    const f = { id: e.pointerId, x0: p[0], y0: p[1], t: e.timeStamp, still: true };
-    const others = [...touches.values()];
+    const f = { id: e.pointerId, x0: p[0], y0: p[1], t: e.timeStamp, still: true, palm: Math.max(e.width || 0, e.height || 0) > 60 };
+    const others = [...touches.values()], fresh = others.filter((o) => !o.palm && f.t - o.t <= 500);
     touches.set(e.pointerId, f);
     const penBusy = cur && !cur.touch;
-    if (others.length === 1 && !penBusy && !hold) {
-      const o = others[0], gap = Math.hypot(o.x0 - f.x0, o.y0 - f.y0);
-      if (f.t - o.t <= 220 && o.still && gap >= 55 && gap <= 270) {
+    if (fresh.length === 1 && !f.palm && !penBusy && !hold) {
+      const o = fresh[0], gap = Math.hypot(o.x0 - f.x0, o.y0 - f.y0);
+      if (o.still && gap >= 55 && gap <= 270) {
         if (cur) { cur = null; wipe(); draw(); } // the first finger had begun to write: take it back
         hold = { f: [o, f] };
         hold.timer = setTimeout(() => { by.fingers = true; tips(true); mode(); navigator.userActivation?.hasBeenActive && navigator.vibrate?.(8); }, 120);
       }
       return;
     }
-    if (others.length) { if (hold && !by.fingers) dropHold(); return; } // three or more: a palm
+    if (others.length) { // a third at once is a palm, and one that came late is no pen: whatever the first finger dotted is taken back
+      if (hold && !by.fingers && !f.palm) dropHold();
+      if (cur?.touch && touches.get(cur.id)?.still) { cur = null; wipe(); draw(); }
+      return;
+    }
     if (!sawPen && !cur) penDown(e.pointerId, p, null, e.timeStamp, true);
   });
   live.addEventListener('pointermove', (e) => {

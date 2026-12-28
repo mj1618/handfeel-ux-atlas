@@ -1,0 +1,153 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "developer cleaning up a messy branch at the end of the day, keyboard first",
+      "tasks": [
+        {
+          "task": "Stage the bug fix hunk but leave the debug logging behind",
+          "completed": true,
+          "steps": 7,
+          "note": "Down, Space for the hunk, then Tab, A, Down twice and Space to take the console.log line back out. The count in each message made it easy to trust."
+        },
+        {
+          "task": "Stage exactly two adjacent lines out of a five-line hunk",
+          "completed": true,
+          "steps": 3,
+          "note": "From the hunk: A, Shift+Down, Space. With a mouse: click a line, Shift-click the next, press the button on the selection. Both staged exactly 2 lines of the 5."
+        },
+        {
+          "task": "Unstage one line you staged by mistake",
+          "completed": true,
+          "steps": 4,
+          "note": "Tab, A, arrows, Space. Going back with Tab landed on the first hunk of the file, not where work had stopped."
+        },
+        {
+          "task": "Commit the fix, then confirm the leftover changes are still there",
+          "completed": true,
+          "steps": 3,
+          "note": "C, type, Enter. The message says 18 lines are still here, and the diff shows them. Undo took the commit back."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "With the commit message open, clicking a file or a line moved focus to the diff but left the form up. Every key was then dead, Escape included.",
+          "fixed": true,
+          "fix": "Going anywhere else puts the form away and keeps the typed message for the next C. Escape closes the form wherever focus is."
+        },
+        {
+          "severity": "major",
+          "what": "The Stage line button covered the end of a long selected line. On the added test it hid .toBe(false), the part that matters before staging.",
+          "fixed": true,
+          "fix": "The button moves one line up when it would touch the text of the selected line."
+        },
+        {
+          "severity": "minor",
+          "what": "When a range was longer than the pane, its button scrolled out of sight with the first line.",
+          "fixed": true,
+          "fix": "The button sits on the first selected line that is visible, also while scrolling."
+        },
+        {
+          "severity": "minor",
+          "what": "Long lines ran off the right edge. The keyboard could not scroll sideways, and with a wheel the highlight stopped short of the text.",
+          "fixed": true,
+          "fix": "Long lines wrap."
+        },
+        {
+          "severity": "minor",
+          "what": "Tab to the staged side and back always returned to the first change of the file.",
+          "fixed": true,
+          "fix": "Each side keeps its place. If that line is gone, the next change after it is taken."
+        },
+        {
+          "severity": "minor",
+          "what": "Commit messages were cut at 72 characters without a word.",
+          "fixed": true,
+          "fix": "No limit. The history shows up to three lines of a message."
+        },
+        {
+          "severity": "minor",
+          "what": "Pressing Enter with an empty message only swapped one grey placeholder for another.",
+          "fixed": true,
+          "fix": "The field and its hint turn to the error colour until something is typed, and the field is marked invalid."
+        },
+        {
+          "severity": "minor",
+          "what": "The key hints offered to stage a hunk in an empty pane, in a clean working tree and on unchanged lines.",
+          "fixed": true,
+          "fix": "Hints that cannot do anything are left out, and on an unchanged line Space reads: nothing to stage."
+        },
+        {
+          "severity": "minor",
+          "what": "After a commit or two, the oldest entry in the history box can be cut off at the bottom edge.",
+          "fixed": false,
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "developer splitting a messy change into a clean commit",
+    "feel": "The selected lines leave the pane as you stage them and the cursor drops onto the next change, so a hunk empties like a list.",
+    "easy": [
+      "The hint line always says what Space will do right now, down to the number of lines",
+      "A line staged by mistake: Tab to the other side, pick it, Space",
+      "Undo takes back a commit too, and what was staged is staged again"
+    ],
+    "hard": [
+      "Commit shows a count, not the lines. I committed 2 lines of a 4-line fix and saw it only afterwards; Z would have taken it back",
+      "Leaving out one line in the middle means two ranges, one on each side of it",
+      "End goes to the last line, which is unchanged, so Space there does nothing"
+    ],
+    "scores": {
+      "learnability": 3,
+      "efficiency": 4,
+      "comfort": 4,
+      "feedback": 4,
+      "forgiveness": 5,
+      "delight": 3
+    },
+    "tasks": [
+      {
+        "task": "Stage the bug fix hunk but leave the debug logging behind",
+        "completed": true,
+        "steps": 8,
+        "note": "Two ranges of two lines, around the console.log line"
+      },
+      {
+        "task": "Stage exactly two adjacent lines out of a five-line hunk",
+        "completed": true,
+        "steps": 6,
+        "note": "Down, A, Down, V, Down, Space. The button read Stage 2 lines"
+      },
+      {
+        "task": "Unstage one line you staged by mistake",
+        "completed": true,
+        "steps": 5,
+        "note": "Tab, A, Down twice, Space. 4 of the 5 lines stayed staged"
+      },
+      {
+        "task": "Commit the fix, then confirm the leftover changes are still there",
+        "completed": true,
+        "steps": 3,
+        "note": "C, message, Enter. The page said 18 lines still here, and the file list agreed. Undo then brought the commit back as staged lines, which is why forgiveness is 5"
+      }
+    ],
+    "measured": {
+      "minTargetPx": 20,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 4.76
+    },
+    "openIssues": [
+      "Tab flips between the two sides, so the buttons cannot be reached with it. Each has a key, but a web version needs another way through",
+      "Redo without Ctrl or Cmd depends on a capital Z. A small z with Shift held, as Caps Lock sends it, undoes instead",
+      "Rows are 20 px high, fine for a mouse and small for a finger"
+    ],
+    "verdict": "ship"
+  }
+}

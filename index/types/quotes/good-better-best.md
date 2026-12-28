@@ -4,7 +4,7 @@
 Three versions side by side, extras to tick, and a total that follows.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Jobs with room for choice: repairs, renovation, events, websites, service plans.
 - Avoid when: There is one right solution, or the three versions would only differ in price.
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Title that says what to do: choose one of three
 2. Three cards, cheapest first: name, price with tax, how much more than the one before, one sentence, then what it adds
-3. One card may say who recommends it. The reason stands under the cards in one line
+3. One card may say who recommends it. The reason stands under the cards in one line, and below it "Ask Marco a question"
 4. Extras: tick box, name, detail, price with a plus
 5. Compare line by line, with a switch "Only what differs"
 6. Not included and how you pay
@@ -29,12 +29,12 @@ Rebuild it with the product's own components. Not tested yet.
 1. Press a card. It gets a strong border, its column in the table is tinted, and the bar shows the total.
 2. Tick extras. The total follows at once.
 3. Change the package at any time. Extras stay where they make sense.
-4. Press "Accept Complete". A window lists package, extras and total and asks for the full name.
+4. In doubt, ask in writing. The question shows as sent, and the choice stays. Press "Accept Complete". A window lists package, extras and total and asks for the full name.
 5. After accepting the page shows what was chosen, the total and what happens next.
 
 ## Behaviour
 
-- Nothing is chosen at the start, also not the recommended one. Accept then says to pick a package first and goes there
+- Nothing is chosen at the start, also not the recommended one. Accept then says "Choose a package first" in the bar, until one is chosen, and goes there
 - The second and third card list only what they add to the one before
 - An extra that is part of the chosen package shows "Included" and costs nothing. If it was ticked before, a message says how much came off
 - An extra that cannot go with a package is off and says why
@@ -91,3 +91,11 @@ Cards stand under each other, cheapest first, so each reads as "the one before, 
 - Alternative to [Quote builder with margin](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/lines-and-margin.md): Type the lines of a quote and see beside them what you earn. The customer never does.
 - Alternative to [Line items with sections and subtotals](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/sections-and-extras.md) in Repeating rows and line items: Lines are grouped under headings with subtotals; some can be optional extras.
 - Alternative to [Request a quote page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
+
+## Tested by agents, not by people
+
+- Feel: The choice is easy, because each card says only what it adds. The steps in price are big, so it does not fit an exact sum.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 5.8 of 7
+- Easy: What more money buys can be read in a few seconds; Extras that are included, or do not fit, say so by themselves; The bar always names the choice in words
+- Hard: Nothing between two packages, unless extras fill the gap; Long on a phone: the three cards do not fit on one screen
+- Verdict: ship

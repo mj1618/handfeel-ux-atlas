@@ -43,6 +43,11 @@
       "because": "One column per person or room shows what is free, and the waiting list stands beside it."
     },
     {
+      "if": "You can build only one page for the staff",
+      "use": "resource-day-schedule",
+      "because": "In the test it was the only page that did all five jobs: book, greet, refill, help somebody who waits, move."
+    },
+    {
       "if": "Somebody stands at a counter and asks “who are you here for?”",
       "use": "front-desk",
       "because": "Type three letters, press Enter, and the person is marked as here. Form and payment are in the same row."
@@ -88,7 +93,7 @@
         "The person at the counter",
         "Who comes next",
         "Check-in in one press",
-        "Finding a free time",
+        "Moving or refilling a time",
         "Rows become cards",
         "Low to medium"
       ],
@@ -96,7 +101,7 @@
         "The whole team",
         "Where everybody is",
         "Waits and free rooms",
-        "Anything after today",
+        "New bookings, moves, refilling",
         "One column at a time",
         "Medium: live updates"
       ],
@@ -104,7 +109,7 @@
         "Whoever rings people",
         "Who may not come",
         "Fewer empty times",
-        "The day itself",
+        "Anything that happens today",
         "Good, tap to ring",
         "Medium: texts and answers"
       ]
@@ -270,7 +275,8 @@
         "costs": [
           "One question is open at a time, so nobody sees all of it before starting",
           "Free times must be checked again at the last press",
-          "With 30 services the first question needs groups and search"
+          "With 30 services the first question needs groups and search",
+          "Staff who book for a caller have to ask for email and card number as well"
         ]
       },
       "seenIn": [
@@ -297,7 +303,7 @@
           "Fill in three fields, press Continue.",
           "Press “Pay $30 and book”, or “Book this visit” when nothing is due now.",
           "Read “You are booked” with everything needed on the day.",
-          "Change the time: the same page with only When and Check. The old time stays until “Move to Thu 31 Dec, 9:30 am” is pressed."
+          "Change the time: the same page with only When and Check. The old time stays until “Move to Thu 31 Dec, 2:00 pm” is pressed, and “Keep the time I have” goes back without a change."
         ],
         "behaviour": [
           "“Anyone” is the default. Each time shows once, and the first free person gets it.",
@@ -306,10 +312,11 @@
           "Changing the service clears the time, because length and people differ. Name, phone and email are kept.",
           "Changing an earlier answer goes back to the first question that is now open, not through all of them.",
           "Times closer than one hour are not offered.",
-          "The time is checked again at the last press. If it is gone: nothing is charged, When opens with “10:00 am has just been taken”, the three closest times as buttons, and all details kept.",
+          "The time is checked again at the last press. If it is gone: nothing is charged, When opens with “10:00 am has just been taken”, the three closest times as buttons, and all details kept. If that day is now full, the next free day is open instead.",
           "Fields are checked when somebody leaves them and at the button. The first wrong one gets the focus.",
           "The rule names the last free moment: “Free to move or cancel until Tue 29 Dec, 5:00 pm. After that we keep the $30.”",
-          "Cancelling asks once and says what happens to the money."
+          "Cancelling asks once and says what happens to the money.",
+          "The promise of a text two days before is only made when the visit is more than two days away."
         ],
         "states": [
           "Default: first question open, nothing in the summary yet.",
@@ -409,7 +416,8 @@
         "costs": [
           "The most work of the five: grid, dragging, clash rules, a way without dragging",
           "More than eight columns get too narrow and need a filter",
-          "Names are small, so greeting somebody from it is slow"
+          "Names are small, so greeting somebody from it is slow",
+          "The longest wait has to be found by comparing small lines, on a phone person by person"
         ]
       },
       "seenIn": [
@@ -432,8 +440,8 @@
           "Fill a gap: press the gap. The panel says why it is free and lists who fits. “Offer by text” holds the time for 15 minutes; “Book in” is for somebody on the phone.",
           "Move: drag the booking to a time or person. It stands there with an outline, the old place is dashed, and the panel says “Nothing is changed yet” with from, to and the text. “Move and text Joel” or “Put it back”.",
           "Clash: the outline turns red, the panel names who is in the way and by how many minutes, with the two closest free times as buttons, then “Book both anyway” and “Put it back”.",
-          "Cancel: the booking goes and the panel shows at once who could take the time.",
-          "New booking: name, service, one list of all free times that are long enough."
+          "Cancel: the booking goes and the panel shows at once who could take the time. Once the start is over, the same button says “Did not come”.",
+          "New booking: name, mobile (optional), service, one list of all free times that are long enough. Nothing free on this day: “Next free: Tuesday 29 December, 11:00 am with Elena” and a button that goes there with the name kept."
         ],
         "behaviour": [
           "Everything snaps to 15 minutes. Free stretches under 30 minutes are not shown as gaps.",
@@ -444,7 +452,9 @@
           "An offer goes to one person at a time. A yes books it, a no or the end of the time frees it.",
           "Every change has Undo for 10 seconds, and the text waits as long.",
           "The day opens a little before the present time.",
-          "Somebody from the waiting list can be dragged onto the day. If it does not fit, a message says why and nothing changes."
+          "Somebody from the waiting list can be dragged onto the day. If it does not fit, a message says why and nothing changes.",
+          "Move with nobody free: “Priya has no other free time on this day”, then up to two free times of each other person who does the service, as buttons.",
+          "“Mark as here” says who was told: “Joel Pemberton is here. Priya has a message.”"
         ],
         "states": [
           "Default: today with the waiting list.",
@@ -460,7 +470,7 @@
           "Move in the panel: person and start as two lists with only free times, the way without dragging",
           "Escape: drops a drag, puts a move back, closes the panel"
         ],
-        "phone": "One person at a time. A row of faces with their free time switches between them. No dragging: press a booking, then Move. The panel is a sheet from the bottom, and the waiting list is a button in the bar.",
+        "phone": "One person at a time. A row of faces with their free time switches between them. No dragging: press a booking, then Move. The panel is a sheet from the bottom, and the waiting list is a button in the bar. An hour is 92 px high, so that half an hour is still 44 px to press.",
         "a11y": [
           "Each booking is a button that reads name, time, service, person, room and what is wrong.",
           "Gaps are buttons too: “Tom is free 11:00 to 11:45 am, 2 on the waiting list fit”.",
@@ -537,7 +547,7 @@
           "Learned in a minute by somebody who helps out"
         ],
         "costs": [
-          "Shows no free time and no lengths",
+          "Cannot move a booking, and a time that comes free is not offered to anybody here",
           "Says little about the rooms behind",
           "About seven people on the screen, because rows are large"
         ]
@@ -562,8 +572,8 @@
           "The row says “10:40 am” with a tick, and under the name what to tell them: “Tom knows. Goes in now.” or “She is running 10 min behind.”",
           "“Give form” shows a code for the tablet. The row says “Filling it in” until the form arrives.",
           "“Take $96” opens the amount with card, cash or invoice. The card goes to the reader.",
-          "Somebody does not come: more, “Did not come”. It asks about the fee and the text, then the time is free.",
-          "Walk-in: name, service, the first three free times today. Booked and marked as here in one press."
+          "Somebody does not come: more, “Did not come”. It says until when the time is then free, and asks about the fee and the text.",
+          "Walk-in: name, service, the first three free times today. Booked and marked as here in one press. Nothing free today: the first times tomorrow, and the button says “Book for tomorrow”."
         ],
         "behaviour": [
           "Sorted by time. Late means the start is over and the person is not here.",
@@ -665,7 +675,7 @@
         ],
         "costs": [
           "Only true if everybody presses when something happens",
-          "Shows the next hour only",
+          "Shows the next hour, and cannot book, move or refill a time",
           "Needs about 1,000 px for all four columns"
         ]
       },
@@ -685,19 +695,21 @@
         ],
         "flow": [
           "Somebody comes: “Here”. The card goes to Waiting and the clock starts.",
-          "“Take to Room 2”. If their room is busy the button is “Choose another room” and opens the free ones.",
+          "“Take to Room 2”. If their own room is busy and one other is free, the button names that one. If several are free it says “Choose another room” and opens them.",
+          "In a room while the person who treats them is still busy: “Waiting for Priya, who is with Marcus”, the minutes go on, and the button is “Back to Waiting”.",
           "“Finished” frees the room and moves the card to To pay, or to Gone if it is paid already.",
           "“Mark $96 paid” ends the visit.",
           "With a mouse a card can also be dragged to a column or onto a room."
         ],
         "behaviour": [
           "Waiting counts from arrival. From 10 minutes it is amber, from 20 minutes red with “tell them why”.",
-          "In a room the bar fills with the booked time. Over time it says “3 min over” in amber.",
+          "In a room the bar fills with the booked time, from when the treatment starts. Over time it is full and says “3 min over” in amber.",
           "One visit per room. A busy room refuses and says who is in it.",
           "A new minute redraws the board every 60 seconds, but not while a menu is open or a card is held.",
           "Every step can be undone in the message, and one step back is in the menu.",
           "Choosing one person hides other people’s cards but still shows their rooms as busy.",
-          "Screen view shows first names with one letter, larger, without buttons."
+          "Screen view shows first names with one letter, larger, without buttons.",
+          "“Did not come” says how long the person who treats is now free: “Tom is free until 11:45 am.”"
         ],
         "states": [
           "Default: two waiting, Room 2 free.",
@@ -790,7 +802,8 @@
         "costs": [
           "Needs reminders that people can answer",
           "Of use for half an hour a day, then done",
-          "Calls take time. Good texts have to come first"
+          "Calls take time. Good texts have to come first",
+          "Knows only tomorrow: a no-show today has to be refilled in the schedule"
         ]
       },
       "seenIn": [
@@ -822,7 +835,8 @@
           "Nobody gets a second text from here on the same day.",
           "“Did not pick up” notes the time and keeps the person on the list. “Next” first goes to those not rung yet.",
           "After the deadline each person without an answer also has “Keep the time” and “Give the time away”. Nothing is given away by itself.",
-          "Undo is on the card of each result."
+          "Undo is on the card of each result.",
+          "A freed time, also after a move, is offered to one person who fits. Nobody gets two offers at once."
         ],
         "states": [
           "Default: seven not certain.",

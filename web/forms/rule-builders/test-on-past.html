@@ -45,18 +45,24 @@
   .tried { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 20px 40px; align-items: start; } .tried > header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; padding-top: 16px; border-top: 2px solid var(--text); } .tried h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .tried header p { margin: 0; color: var(--text-muted); }
   .res { min-width: 0; display: grid; gap: 0; } .ui-fig { flex-basis: 150px; } .ui-fig > span { white-space: normal; } .ui-fig small { font-size: var(--fs-13); color: var(--text-muted); min-height: 18px; font-variant-numeric: tabular-nums; }
   .res .orders { border-top: 0; } .res .note { margin: 0; padding: 14px 0 6px; color: var(--text-muted); max-width: 64ch; } .res .ui-btn { justify-self: start; margin-top: 12px; }
-  .orders .end small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .orders .why { flex: 1; min-width: 0; color: var(--text-muted); }
+  .orders .end small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .orders .end { min-width: 84px; } .orders .why { flex: 1; min-width: 0; color: var(--text-muted); }
   .what h3 { margin: 0 0 4px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .what > p { margin: 0 0 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
   .steps { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .steps th { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); text-align: right; padding: 6px 0; vertical-align: bottom; } .steps th:first-child { text-align: left; } .steps td { padding: 0; text-align: right; border-top: 1px solid var(--line); } .steps td:first-child { text-align: left; }
   .steps label { display: flex; gap: 10px; align-items: center; min-height: 40px; cursor: pointer; } .steps tr:has(:checked) td { font-weight: var(--fw-strong); }
   @media (max-width: 960px) { .tried { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) { #editor .cond { grid-template-columns: 34px minmax(0, 1.8fr) minmax(0, 1fr) 44px; } #editor .foot { padding-left: 34px; } #editor .then { grid-template-columns: 34px minmax(0, 1fr); } #editor .then > .ui-select { max-width: none; } .orders > li { flex-wrap: wrap; } .orders .why { flex: 1 0 100%; order: 3; margin-top: -8px; } .ui-fig { flex: 1 0 104px; padding-inline: 10px; } .steps label { min-height: 44px; } .ui-pagehead__actions .ui-btn-group { flex: 1; } .ui-pagehead__actions .ui-btn-group > :first-child { flex: 1; } }
+  /* changes that wait for Save: on a phone the two buttons stand at the bottom, near the thumb */
+  @media (max-width: 640px) {
+    html:has(#drop:not([hidden])) { --bar-bottom: 72px; } html:has(#drop:not([hidden])) .ui-page { padding-bottom: 96px; }
+    .ui-pagehead__actions:has(#drop:not([hidden])) { position: fixed; inset: auto 0 0; z-index: 5; display: flex; gap: 8px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line-press); }
+    .ui-pagehead__actions:has(#drop:not([hidden])) > * { flex: 1; } .ui-pagehead__actions:has(#drop:not([hidden])) > span > #save { width: 100%; } .ui-pagehead__actions:has(#drop:not([hidden])) > [data-ui-menu] { display: none; }
+  }
 </style>
 </head>
 <body>
 <main class="ui-main">
   <div class="ui-page ui-page--wide">
-    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Check large first orders</h1><span class="ui-badge" id="on">Off</span></div><div class="ui-pagehead__actions"><span class="ui-btn-group"><button class="ui-btn ui-btn--primary" id="save">Turn on rule</button><button class="ui-btn ui-btn--primary ui-btn--icon" id="other" data-ui-menu="ways" data-ui-align="end" aria-label="Other ways to start"><i data-ui-icon="chevron-down sm"></i></button></span></div></header>
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Check large first orders</h1><span class="ui-badge" id="on">Off</span></div><div class="ui-pagehead__actions"><button class="ui-btn" id="drop" hidden>Discard</button><span class="ui-btn-group"><button class="ui-btn ui-btn--primary" id="save">Turn on rule</button><button class="ui-btn ui-btn--primary ui-btn--icon" id="other" data-ui-menu="ways" data-ui-align="end" aria-label="Other ways to start"><i data-ui-icon="chevron-down sm"></i></button></span></div></header>
     <div class="ui-menu" id="ways" popover><button class="ui-menu__item" id="watch"><span class="ui-two"><span>Only watch for 2 weeks</span><small>Marks orders, does nothing else</small></span></button></div>
     <section class="rule" aria-label="Rule"><div class="ui-spread"><p class="says" id="reads"></p><span class="ui-row"><button class="ui-btn ui-btn--ghost" id="undo" hidden>Go back to the first version</button><button class="ui-btn" id="edit" aria-expanded="false" aria-controls="editor">Change rule</button></span></div>
       <div id="editor" hidden><div id="rows"></div><div class="foot"><button class="ui-btn ui-btn--ghost ui-btn--sm" id="add"><i data-ui-icon="plus sm"></i>Add condition</button></div><div class="then"><span class="cond__lead">Then</span><span class="ui-select"><select id="act" aria-label="What happens"><option value="hold">Hold the order for a check</option><option value="ask">Ask the customer to confirm</option><option value="tag">Add the tag “Check”</option></select></span></div></div></section>
@@ -150,6 +156,19 @@
         : `<input class="ui-input" ${at('v')} autocomplete="off" aria-label="${f.name}, text" placeholder="${c.f === 'code' ? 'Such as SUMMER15' : 'Such as @company.com'}" value="${esc(c.v)}">`;
     return `${field}${op}<span class="cond__v">${value}</span>`;
   }
+  /* Typing ahead in a select works only while it stays in the page. So a redraw swaps everything around the one in use, never that one. */
+  function redraw(holder, html, focus) {
+    const used = document.activeElement, box = document.createElement('div'); box.innerHTML = html;
+    const twin = used?.tagName === 'SELECT' && used.id === focus && holder.contains(used) && [...box.querySelectorAll('select')].find((s) => s.id === focus);
+    if (!twin) { holder.replaceChildren(...box.childNodes); if (focus) document.getElementById(focus)?.focus({ focusVisible: false }); return; }
+    const swap = (now, next) => {
+      if (now === used) { $('option[value=""]', used)?.remove(); return; }
+      if (now !== holder) for (const a of next.attributes) now.setAttribute(a.name, a.value);
+      const mine = [...now.childNodes].find((n) => n.contains(used)), its = [...next.childNodes], at = its.findIndex((n) => n.contains(twin));
+      [...now.childNodes].forEach((n) => { if (n !== mine) n.remove(); }); mine.before(...its.slice(0, at)); mine.after(...its.slice(at + 1)); swap(mine, its[at]);
+    };
+    swap(holder, box);
+  }
   /** Listens on root. get(key) gives the condition; changed(key, whole) is called after each change; whole: other controls are needed now. */
   function listen(root, get, changed) {
     const vals = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'ui-popover ui-popover--flush', id: 'vals' })); vals.setAttribute('popover', 'auto'); vals.setAttribute('role', 'dialog'); vals.setAttribute('aria-label', 'Choose values');
@@ -214,11 +233,12 @@
     id('list').hidden = !l.length; id('list').innerHTML = some.map((o) => (tab === 'missed' ? orderRow(o).replace('<span class="end">', `<span class="why">${esc(why(o))}</span><span class="end">`) : orderRow(o))).join('');
     id('all').hidden = l.length <= 5; id('all').textContent = more ? 'Show fewer' : l.length > 40 ? 'Show 40' : `Show all ${l.length}`;
   }
-  function state() { id('on').textContent = { on: 'On', watch: 'Watching until 11 Jan', off: 'Off' }[mode]; id('save').textContent = mode === 'on' ? 'Turn off rule' : 'Turn on rule'; id('save').classList.toggle('ui-btn--primary', mode !== 'on'); id('other').hidden = mode !== 'off'; id('other').parentElement.classList.toggle('ui-btn-group', mode === 'off'); }
+  const snapped = () => JSON.stringify([usable(rule), act]), dirty = () => mode === 'on' && snapped() !== kept, all = () => JSON.stringify([rule, act]); let kept = snapped(), keptAll = all();
+  // a rule that is on changes only when it is saved
+  function state() { const d = dirty(); id('drop').hidden = !d; id('on').textContent = d ? 'On, not saved' : { on: 'On', watch: 'Watching until 11 Jan', off: 'Off' }[mode]; id('save').textContent = d ? 'Save changes' : mode === 'on' ? 'Turn off rule' : 'Turn on rule'; id('save').classList.toggle('ui-btn--primary', mode !== 'on' || d); id('other').hidden = mode !== 'off'; id('other').parentElement.classList.toggle('ui-btn-group', mode === 'off'); }
   const again = () => { more = false; draw(); clearTimeout(speak); speak = setTimeout(() => ui.say(`${now.caught.length} bad orders caught, ${now.needless.length} good orders ${ACT[act].did}, ${now.missed.length} missed`), 700); };
   function rows(focus) {
-    id('rows').innerHTML = rule.map((c, i) => `<div class="cond${c.op === 'between' ? ' is-wide' : ''}" data-cond="${i}"><span class="cond__lead">${i ? 'and' : 'If'}</span>${parts(c, `c${i}`)}<button class="ui-btn ui-btn--ghost ui-btn--icon cond__x" data-del="${i}" aria-label="Remove condition ${i + 1}">${icon('x', 'sm')}</button></div>`).join('');
-    if (focus) id(focus)?.focus({ focusVisible: false });
+    redraw(id('rows'), rule.map((c, i) => `<div class="cond${c.op === 'between' ? ' is-wide' : ''}" data-cond="${i}"><span class="cond__lead">${i ? 'and' : 'If'}</span>${parts(c, `c${i}`)}<button class="ui-btn ui-btn--ghost ui-btn--icon cond__x" data-del="${i}" aria-label="Remove condition ${i + 1}">${icon('x', 'sm')}</button></div>`).join(''), focus);
   }
   listen(id('rows'), (k) => rule[k], (k, redraw) => { if (redraw) rows(document.activeElement.id); again(); });
   id('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-del]'); if (!b) return; rule.splice(+b.dataset.del, 1); rows('add'); again(); });
@@ -232,14 +252,15 @@
   const set = (m, t) => { mode = m; state(); ui.toast(t, { kind: m === 'off' ? 'info' : 'good', replace: 'on' }); };
   id('save').onclick = (e) => {
     if (e.detail > 1) return; // the second half of a double press
-    if (mode === 'on') return set('off', 'Rule is off');
+    if (mode === 'on' && !dirty()) return set('off', 'Rule is off');
     const bad = rule.findIndex(blank);
     if (bad >= 0 || !rule.length) {
-      if (id('editor').hidden) id('edit').click(); const el = id(`c${bad}-v`) ?? id(`c${bad}-list`) ?? id(`c${bad}-f`) ?? id('add'); if (bad >= 0) el.setAttribute('aria-invalid', true); el.focus();
+      if (id('editor').hidden) id('edit').click(); const el = id(`c${bad}-v`) ?? id(`c${bad}-list`) ?? id(`c${bad}-f`) ?? id('add'); if (bad >= 0) el.setAttribute('aria-invalid', true); el.focus(); el.scrollIntoView({ block: 'center' });
       return void ui.toast(bad >= 0 ? 'Fill in the marked condition first' : 'Add a condition first', { kind: 'warn', replace: 'on' });
     }
-    set('on', 'Rule is on for new orders');
+    kept = snapped(); keptAll = all(); set('on', mode === 'on' ? 'Changes saved' : 'Rule is on for new orders');
   };
+  id('drop').onclick = () => { const was = all(), to = (s) => { [rule, act] = JSON.parse(s); id('act').value = act; rows(); again(); }; to(keptAll); id('save').focus({ focusVisible: false }); ui.toast('Changes discarded', { kind: 'info', replace: 'on', action: 'Undo', onAction() { to(was); } }); };
   id('watch').onclick = id('watch2').onclick = () => set('watch', 'Watching new orders. They are only marked');
   const only = (x) => { for (const k of ['tried', 'wait', 'none']) id(k).hidden = k !== x; };
   draw(); if (ui.state === 'changed') { $('[data-value="needless"]').click(); }

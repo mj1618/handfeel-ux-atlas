@@ -334,21 +334,22 @@
     }
     const mx = xOf(mark); $('knob').style.transform = `translateX(${mx + (seeking ? bump * 14 : 0)}px)`;
     seg.forEach(({ i, c }) => { i.style.transform = `scaleX(${clamp(((seeking ? Math.min(mark, origin) : mark) - c.at) / (c.to - c.at), 0, 1)})`; });
-    let nx = mx, near = false;
+    let near = false, lo = W, hi = 0; const at0 = clamp(64 + mx - 32, 64, W - 134);
     if (home) {
       const ox = xOf(origin), a = Math.min(ox, mx); $('origin').style.transform = `translateX(${ox}px)`; $('span').style.transform = `translateX(${a}px) scaleX(${Math.abs(ox - mx) / LW})`;
       const btn = $('home'), bw = btn.offsetWidth || 120; btn.hidden = false; put(btn.lastElementChild, clock(origin)); btn.setAttribute('aria-label', `Return to ${spoken(origin)}`);
       const bx = clamp(64 + ox - bw / 2, 54, W - 54 - bw); btn.style.transform = `translateX(${bx}px)`;
-      $('start').style.opacity = bx < 130 ? 0 : 1; $('end').style.opacity = bx + bw > W - 150 ? 0 : 1; near = seeking || Math.abs(ox - mx) < 120;
-    } else { $('home').hidden = true; $('start').style.opacity = mx < 100 ? 0 : 1; $('end').style.opacity = mx > LW - 130 ? 0 : 1; }
-    $('now').hidden = near; if (!near) { put($('now'), clock(now)); $('now').style.transform = `translateX(${clamp(64 + nx - 32, 64, W - 134)}px)`; }
+      lo = bx; hi = bx + bw; near = seeking || (at0 < hi + 10 && at0 + 70 > lo - 10);
+    } else $('home').hidden = true;
+    $('now').hidden = near; if (!near) { put($('now'), clock(now)); $('now').style.transform = `translateX(${at0}px)`; lo = Math.min(lo, at0); hi = Math.max(hi, at0 + 70); }
+    $('start').style.opacity = lo < 130 ? 0 : 1; $('end').style.opacity = hi > W - 150 ? 0 : 1; // the two ends give way to whatever comes close
     pace();
     const cap = mode === 'watch' && playing && now < captionTo && now >= captionFrom; $('caption').hidden = !cap; if (cap) put($('caption'), lineAt(now));
   }
 
   let sayTimer, valueAt = 0;
   function value(force) { // screen readers get the resting place, not every frame on the way
-    const at = performance.now(); if (!force && at - valueAt < 400) { clearTimeout(sayTimer); sayTimer = setTimeout(() => value(true), 420); return; }
+    const at = performance.now(); clearTimeout(sayTimer); if (!force) { sayTimer = setTimeout(() => value(true), 420); if (at - valueAt < 400) return; }
     valueAt = at; const t = mode === 'watch' ? now : scan ? framed() : target, line = $('line'), d = mode === 'seek' ? Math.round(t - origin) : 0;
     const text = `${spoken(t)}, ${chapterAt(t).name}${d ? `, ${spoken(Math.abs(d))} ${d > 0 ? 'ahead' : 'back'}` : ''}`;
     line.setAttribute('aria-valuenow', Math.round(t)); line.setAttribute('aria-valuetext', text);
@@ -415,13 +416,13 @@
     const again = () => { hold.n++; hold.size = hold.n > 18 ? 60 : hold.n > 11 ? 30 : hold.n > 5 ? 20 : STEP; go(target + dir * hold.size, hold.size); holdTimer = setTimeout(again, 140); };
     holdTimer = setTimeout(again, 350);
   }
-  function release() { clearTimeout(holdTimer); if (!hold) return; hold = null; if (mode === 'seek' && !scan) { relayer(target, STEP); value(true); } }
+  function release(dir) { if (dir && hold?.dir !== dir) return; clearTimeout(holdTimer); if (!hold) return; hold = null; if (mode === 'seek' && !scan) { relayer(target, STEP); value(true); } }
 
   function chapter(dir) {
     const from = scan ? stopScan() : target, c = chapterAt(from); scan = 0;
     if (dir > 0) go(CHAPTERS[c.i + 1]?.at ?? LAST + 1); else go(from - c.at > 15 || !c.i ? c.at : CHAPTERS[c.i - 1].at);
   }
-  function fast(dir) { open(); release(); setScan(Math.sign(scan) === dir ? dir * (Math.abs(scan) % 3 + 1) : dir); hf.announce(`${dir > 0 ? 'Forward' : 'Rewind'} ${Math.abs(scan)} times`); }
+  function fast(dir) { open(); release(); setScan(Math.sign(scan) === dir ? dir * (Math.abs(scan) % 3 + 1) : dir); hf.announce(`${dir > 0 ? 'Fast forward' : 'Rewind'}, speed ${Math.abs(scan)} of 3`); }
 
   function land() { // the frame in the window becomes the picture
     const t = scan ? stopScan() : target; release();
@@ -450,15 +451,16 @@
   }
   function ok() {
     if (mode === 'leaving') { clearTimeout(leaveTimer); leave(); return; } if (mode === 'seek') return land();
-    if (!playing && now > END - 1) now = 0;
-    playing = !playing; origin = null; awakeUntil = 0; wake(playing ? 1200 : 1e9); if (playing) awakeUntil = performance.now() + 1200;
-    hf.announce(playing ? 'Playing' : `Paused at ${spoken(now)}`);
+    if (!playing && now > END - 1) { now = 0; origin = null; }
+    playing = !playing; awakeUntil = 0; // pausing to look keeps the offer to go back
+    wake(playing ? 1200 : 1e9); if (playing) awakeUntil = performance.now() + 1200;
+    hf.announce(playing ? 'Playing' : `Paused at ${spoken(now)}`); value(true);
   }
   function replay() {
     if (mode !== 'watch') return step(-1);
     captionTo = Math.max(captionTo, now); now = Math.max(0, now - 10); captionFrom = now; playing = true; origin = null; awakeUntil = 0; wake(2200);
     back.getContext('2d').drawImage(film, 0, 0); if (!hf.reducedMotion) film.animate([{ transform: 'translateX(-46px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: 'ease-out' });
-    hf.announce('Back 10 seconds, with captions');
+    hf.announce('Back 10 seconds, with captions'); value(true);
   }
 
   /* ================= remote ================= */
@@ -470,8 +472,9 @@
       Enter: ok, ' ': ok, Escape: goBack, Backspace: goBack, q: () => fast(-1), e: () => fast(1), r: replay }[k];
     if (!act) return; e.preventDefault(); if (!e.repeat) act();
   });
-  addEventListener('keyup', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') release(); });
-  addEventListener('blur', release);
+  addEventListener('keyup', (e) => { if (e.key === 'ArrowLeft') release(-1); if (e.key === 'ArrowRight') release(1); }); // rolling from one arrow to the other keeps the new one
+  addEventListener('blur', () => release());
+  $('line').addEventListener('focus', () => value(true));
   $('home').addEventListener('click', () => { goBack(); $('line').focus({ preventScroll: true }); });
 
   /* ================= finger and mouse ================= */

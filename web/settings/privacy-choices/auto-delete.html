@@ -29,9 +29,9 @@
   .kind { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 296px) 168px; gap: 4px 28px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); } .kind h3 { font-weight: var(--fw-medium); } .kind .goes { color: var(--bad); }
   .bars { display: flex; align-items: flex-end; gap: 2px; height: 40px; border-bottom: 1px solid var(--line-press); } .bars i { flex: 1; min-width: 0; border-radius: 1px 1px 0 0; } .axis { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; }
   .fix { display: flex; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; grid-column: 2 / -1; } .fix .ui-icon { margin-top: 2px; }
-  .do { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; } .do p { flex: 1 1 280px; }
+  .do { margin-top: 16px; padding-block: 12px; gap: 8px 24px; }
   .wait { margin-top: 20px; }
-  @media (max-width: 760px) { .kind { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px 0; } .fix { grid-column: 1; } .do .ui-btn { width: 100%; } .do p { flex-basis: 100%; } }
+  @media (max-width: 760px) { .kind { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px 0; } .fix { grid-column: 1; } .do { flex-wrap: wrap; } .do .ui-btn { width: 100%; } .do > p { flex-basis: 100%; } }
 </style>
 </head>
 <body>
@@ -43,7 +43,7 @@
   <form id="f" novalidate>
     <section class="pick"><h2 id="pick-h">Keep my data for</h2><div class="ui-cards" role="radiogroup" aria-labelledby="pick-h" id="cards"></div></section>
     <section class="keep" aria-labelledby="keep-h"><div class="keep__h"><h2 id="keep-h">What that does to today’s data</h2><p class="key" aria-hidden="true"><span><i class="on"></i>Stays</span><span><i class="off"></i>Will go</span></p></div><div id="kinds"></div></section>
-    <div class="do" id="do"><button class="ui-btn ui-btn--primary" id="save"><span id="save-t"></span></button><p class="sub" id="do-p" aria-live="polite"></p></div>
+    <div class="ui-savebar do" id="do"><p class="sub" id="do-p"></p><button class="ui-btn ui-btn--primary" id="save"><span id="save-t"></span></button></div>
   </form>
 </main>
 <script>
@@ -89,7 +89,7 @@
   id('f').addEventListener('change', (e) => {
     if (e.target.name === 't') { base = +e.target.value; Object.keys(own).forEach((k) => { if (own[k] === base) delete own[k]; }); }
     if (e.target.dataset.own) { const v = e.target.value; v === '' ? delete own[e.target.dataset.own] : own[e.target.dataset.own] = +v; }
-    paint();
+    paint(); const n = total(); ui.say(n ? `${n} items will go` : 'Nothing is deleted today');
   });
   function note(focus) {
     const el = id('note');

@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: People who set up a rule now and then: reminders, alerts, simple order and booking rules.
-- Avoid when: Rules need or, more than about four conditions, or fields that customers define themselves.
+- Avoid when: Rules need or, more than about four conditions, or fields that customers define themselves. Take table-filters/a-sentence when the sentence only narrows the list on the page; this one when it is a rule that acts by itself later.
 - Gains: Reads as exactly what it will do; Nothing to learn, no empty form; Fits on a phone without change
 - Costs: Every phrase has to be written, and again in each language; Hard to scan with many conditions; Slower for people who make many rules; Does not say why one record is left out
 - Seen in: monday.com
@@ -40,6 +40,7 @@ Rebuild it with the product's own components.
 - The line of proof is worked out again when the editor closes. For events without history it says that the rule starts with the next order
 - A ready sentence fills everything in and stays fully changeable
 - Turn on rule with an open blank turns the blanks red and focuses the first one
+- While the rule is on, a change waits: the badge says "On, not saved" and Discard and Save changes take the place of Turn off rule. Discard has Undo. The count for 30 days comes back meanwhile
 
 ## States
 
@@ -47,7 +48,7 @@ Rebuild it with the product's own components.
 - Half filled: dashed blanks among the words
 - Filled
 - No match in 30 days: "no orders"
-- On: "It has caught nothing so far"
+- On: "It has caught nothing so far", without a count for the past
 
 ## Keyboard
 
@@ -59,7 +60,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The same sentence at 20 px with 44 px between lines. The editor opens as a sheet at the bottom, and Add stands on its own line.
+The same sentence at 20 px with 44 px between lines. The editor opens as a sheet at the bottom, and Add stands on its own line. While changes wait, Discard and Save changes stand in a bar at the bottom edge.
 
 ## Accessibility
 
@@ -94,5 +95,5 @@ The same sentence at 20 px with 44 px between lines. The editor opens as a sheet
 - Feel: You read what it does and change the word that is wrong. It stops being enough at the first or.
 - Reached 6 of 10 goals, 2.4 presses on average, ease 5 of 7
 - Easy: No labels to learn: the sentence is the rule; The editor opens under the word, or as a sheet on a phone, and Enter ends it; Red words show exactly what is still open
-- Hard: No reason when one order is left out; The count moves only after the small editor is closed; Only and, and each field once
+- Hard: The list shows who is caught, and never why one order is not; The count moves only after the small editor is closed; Only and, and each field once
 - Verdict: ship

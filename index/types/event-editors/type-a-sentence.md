@@ -4,12 +4,12 @@
 Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who live on the keyboard, a quick-add shortcut, and phones with dictation.
 - Avoid when: Your users write in many languages, or every event needs fixed fields such as service and price.
 - Gains: The fastest way for somebody who types well; All facts in one line, in any order; Doubtful words are marked and asked about
-- Costs: An empty line does not say what it understands; Each language has to be taught; A wrong guess can go unseen, so the result must be shown
+- Costs: An empty line does not say what it understands; Cannot change an event that exists: “move the class” makes a new one; Never says when the people invited are busy; Each language has to be taught; A wrong guess can go unseen, so the result must be shown
 - Seen in: Fantastical
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/type-a-sentence.html (add `?state=empty`, `?state=two-meanings`, `?state=no-day`, `?state=repeating`, `?state=added`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/type-a-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/type-a-sentence-phone.jpg)
@@ -36,7 +36,8 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - The sentence is the only thing that is kept. Every correction changes its words, so sentence and event cannot disagree, and undo with the keyboard works
-- Understood: today, tomorrow, Friday, next Friday, 12 Jan, 12/1, in 2 weeks; 3pm, 15:30, at 4, noon, 9-9:30am; for 45 min; every second Tuesday until 29 June; with names; at or in a place
+- Understood: today, tomorrow, Friday, next Friday, next week, 12 Jan, 12/1, in 2 weeks; 3pm, 15:30, at 4, noon, 9-9:30am; for 45 min, 1 hour; every other Tuesday, every Tuesday and Thursday, every 2 weeks; until 29 June, until the end of May; with names; at or in a place
+- “Next week” without a day asks which day. A date that does not exist is named, never swapped: “There is no 31 Feb. When is it?” A length without a time asks for the time
 - What is left over is the title. Words in quotation marks are always title
 - No length: one hour, marked as the usual length. A day without a time: all day. A time without a day: the next time it is that late
 - Without am or pm, 1 to 5 is the afternoon and 9 to 11 the morning. 6 to 8 is asked; dinner, drinks or tonight make it evening
@@ -44,6 +45,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Names are matched with the team by first or full name. Unknown names stay as text: “Sam Lee is not in your team, so gets no invitation”
 - It never adds an event without a title and a day
 - At most 240 characters
+- An overlap is only looked for in your own calendar
 
 ## States
 
@@ -57,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Enter: add. When the day is missing, go to the first answer
+- Enter: add. When the day or the time is missing, go to the first answer
 - Tab: from the sentence to the question, Change and Add
 - Command or Control Z: take back the last words, also when a button wrote them
 
@@ -93,3 +95,12 @@ The same page in one column. The box wraps to several lines, and the microphone 
 - [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
 - [Relative date](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/relative-date.md) in Date and time fields: Set 3 days before Launch, and the date moves when Launch moves.
 - [AI rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/describe-in-words.md) in Rule and condition builders: Type the rule in your own words and check how each phrase was understood.
+
+## Tested by agents, not by people
+
+- Feel: By far the fastest for something new, and it shows what it understood while you type.
+- Reached 4 of 8 goals, 1.3 presses on average, ease 4.5 of 7
+- Easy: One press for a single event and for a repeat with an end; Asks one short question when the day, the hour or a word is unclear
+- Hard: It can only add. A sentence about an existing event makes a wrong new one; Never says that an invited person is busy
+- Still open: “Move ...” and “cancel ...” should be recognised and refused, or lead to the event
+- Verdict: ship-with-caveats

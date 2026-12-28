@@ -124,7 +124,7 @@ function writer({ label, placeholder = '', send = 'Comment', value = '', draft =
   input.addEventListener('input', () => { form.classList.remove('is-idle'); check(); people(); }); input.addEventListener('focus', () => form.classList.remove('is-idle')); input.addEventListener('blur', () => ui.hide(list));
   const stop = () => { if (idle) { input.value = ''; check(); form.classList.add('is-idle'); input.blur(); } onCancel?.(); };
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (list.matches(':popover-open')) { refused = true; ui.hide(list); } else if (input.value.trim() && input.value !== value && (!draft || draft === 'new' || draft === 'pin')) input.blur(); else stop(); } // Escape never throws words away, Cancel does
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (list.matches(':popover-open')) { refused = true; ui.hide(list); } else if (input.value.trim() && input.value !== value && (idle || !draft || draft === 'new' || draft === 'pin')) input.blur(); else stop(); } // Escape never throws words away, Cancel does
     else if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); form.requestSubmit(); }
   });
   form.addEventListener('click', (e) => {
@@ -201,6 +201,7 @@ THREADS = [
   { id: 't6', n: 6, spot: 'hours', x: 80, y: 60, items: [{ id: 'f1', by: 'yuki', at: at(24, 14, 5), text: 'Are we open on Tuesday 26 January? That is a public holiday.' }] },
 ];
 if (ui.state === 'none') THREADS = [];
+const solved = (t) => `Resolved by ${t.done.by === 'me' ? 'you' : esc(first(t.done.by))}`;
 let sel = null, tab = ui.state === 'resolved' ? 'done' : 'open', draft = null, aiming = null, box = null;
 const shownPins = () => THREADS.filter((t) => (tab === 'done') === !!t.done), spotOf = (t) => $(`[data-spot="${t.spot}"]`, mk), first1 = (t) => t.items.find((c) => !c.hide);
 const spotXY = (t) => { const s = spotOf(t); if (!s) return null; const a = s.getBoundingClientRect(), b = stage.getBoundingClientRect(); return { x: a.left - b.left + a.width * t.x / 100, y: a.top - b.top + a.height * t.y / 100 }; };
@@ -227,7 +228,7 @@ function placeTalk() {
 }
 function list() {
   const open = THREADS.filter((t) => !t.done), done = THREADS.filter((t) => t.done); document.getElementById('nOpen').textContent = open.length; document.getElementById('nDone').textContent = done.length; document.getElementById('openList').textContent = `Comments, ${open.length} open`;
-  const row = (t) => { const c = first1(t), n = t.items.filter((x) => !x.hide).length - 1; return `<button class="row" type="button" data-t="${t.id}" ${sel === t ? 'aria-current="true"' : ''}><span class="row__n ${t.done ? 'is-done' : ''}">${t.n}</span><span><span class="row__h"><b>${esc(full(c.by))}</b><time>${when(c.at)}</time>${t.fresh ? '<span class="ui-badge ui-badge--accent">New</span>' : ''}</span><span class="row__t">${c.gone ? '<i>Comment deleted</i>' : rich(c.text)}</span>${n ? `<small>${many(n, 'reply', 'replies')}</small>` : ''}</span></button>`; };
+  const row = (t) => { const c = first1(t), n = t.items.filter((x) => !x.hide).length - 1; return `<button class="row" type="button" data-t="${t.id}" ${sel === t ? 'aria-current="true"' : ''}><span class="row__n ${t.done ? 'is-done' : ''}">${t.n}</span><span><span class="row__h"><b>${esc(full(c.by))}</b><time>${when(c.at)}</time>${t.fresh ? '<span class="ui-badge ui-badge--accent">New</span>' : ''}</span><span class="row__t">${c.gone ? '<i>Comment deleted</i>' : rich(c.text)}</span>${t.done ? `<small>${solved(t)}</small>` : n ? `<small>${many(n, 'reply', 'replies')}</small>` : ''}</span></button>`; };
   const l = tab === 'done' ? done : open, here = l.filter(spotOf), lost = l.filter((t) => !spotOf(t));
   rows.innerHTML = l.length ? here.map(row).join('') + (lost.length ? `<h3 class="grp">Their place is no longer on the page</h3>${lost.map(row).join('')}` : '') : `<p class="none">${tab === 'done' ? 'Nothing is resolved yet.' : THREADS.length ? 'Every comment is resolved.' : 'No comments yet. Press the page where you want to say something.'}</p>`;
 }
@@ -235,7 +236,7 @@ const draw = () => { pins(); list(); };
 function open(t, { focus = 'talk' } = {}) {
   if (draft && box?.input.value.trim() && !sel) DRAFTS.set('pin', box.input.value); draft = null; aim(null); sel = t; t.fresh = false; rev.classList.remove('is-list');
   const l = shownPins(), i = l.indexOf(t), gone = !spotOf(t); talk.hidden = false; talk.setAttribute('aria-label', `Comment ${t.n}`);
-  talk.innerHTML = `<div class="talk__head"><b>Comment ${t.n}</b>${l.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-go="-1" aria-label="Comment before">${icon('chevron-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-go="1" aria-label="Next comment">${icon('chevron-down')}</button>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-done>${t.done ? 'Reopen' : 'Resolve'}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-shut aria-label="Close">${icon('x')}</button></div><div class="talk__body">${gone ? `<div class="was">Version ${V} no longer has this part:<div class="mk">${part[t.spot]?.(1) ?? ''}</div><button class="linky" type="button" data-again-pin>Pin it to another place</button></div>` : ''}<div data-items>${itemsHtml(t)}</div></div>`;
+  talk.innerHTML = `<div class="talk__head"><b>Comment ${t.n}</b>${l.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-go="-1" aria-label="Comment before">${icon('chevron-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-go="1" aria-label="Next comment">${icon('chevron-down')}</button>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-done>${t.done ? 'Reopen' : 'Resolve'}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-shut aria-label="Close">${icon('x')}</button></div><div class="talk__body">${gone ? `<div class="was">Version ${V} no longer has this part:<div class="mk">${part[t.spot]?.(1) ?? ''}</div><button class="linky" type="button" data-again-pin>Pin it to another place</button></div>` : ''}<div data-items>${itemsHtml(t)}</div>${t.done ? `<p class="ui-small ui-muted" style="margin: 8px 0 0">${solved(t)}</p>` : ''}</div>`;
   box = writer({ label: `Reply to comment ${t.n}`, placeholder: 'Reply', send: 'Reply', idle: true, draft: t.id, onSend(text) { const c = { id: newId(), by: 'me', at: now(), text }; t.items.push(c); changed(t); const n = $(`[data-item="${c.id}"]`, talk); n.scrollIntoView({ block: 'nearest' }); light(n); box.input.focus({ preventScroll: true }); ui.say('Reply added'); } }); if (box.input.value) box.classList.remove('is-idle');
   talk.append(box); draw(); reveal(t); if (focus === 'talk') talk.focus({ preventScroll: true }); $(`.row[data-t="${t.id}"]`)?.scrollIntoView({ block: 'nearest' });
 }
@@ -262,6 +263,7 @@ function toggleDone(t) {
   ui.toast(t.done ? `Comment ${t.n} resolved` : `Comment ${t.n} is open again`, { action: 'Undo', onAction() { t.done = t.done ? null : { by: 'me' }; draw(); } });
 }
 mk.addEventListener('click', (e) => { // with a finger a pin needs the button first, so scrolling and tapping stay harmless
+  if (e.detail > 1) return; // the second half of a double press on Comment lands here
   if ((small.matches || matchMedia('(pointer: coarse)').matches) && !aiming) { if (!talk.hidden && !draft) shut(false); return; }
   const typed = draft && !aiming; if (!typed) { sel = null; if (!draft) draft = { id: 'draft' }; } setDraft(e.clientX, e.clientY); if (typed) { placeTalk(); box.input.focus({ preventScroll: true }); } else write();
 });

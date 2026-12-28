@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last confirmed dates</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The same card around every option */
+body { background: var(--surface); }
+  .frame { max-width: 880px; margin-inline: auto; width: 100%; padding-top: 32px; gap: 16px; }
+  .none { color: var(--text-muted); }
+  .frame > .ui-card > .ui-card__head h1, .title { margin: 0; flex: 1; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .frame > .ui-card > .ui-card__head { min-height: 56px; padding-inline: 20px 12px; }
+  @media (max-width: 640px) { .frame { padding: 16px; } .frame > .ui-card > .ui-card__head { padding-left: 16px; } }
+
+/* This option */
+  .facts { margin: 0; padding: 4px 20px; }
+  .fact { display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; gap: 0 20px; align-items: start; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .fact:last-child { border-bottom: 0; }
+  .fact dt { padding-top: 8px; line-height: 20px; color: var(--text-muted); } .fact dd { margin: 0; min-width: 0; }
+  /* The value and its field share one box, so opening it moves nothing */
+  .val { display: flex; align-items: flex-start; gap: 8px; width: calc(100% + 12px); min-height: var(--h-lg); margin: 0 0 0 -12px; padding: 7px 11px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; line-height: 20px; text-align: left; overflow-wrap: anywhere; cursor: text; }
+  .val:hover { background: var(--wash-1); } .val > span { flex: 0 1 auto; min-width: 0; } .val > .ui-badge { flex: none; } .val > .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); } .val:hover > .ui-icon { color: var(--text); }
+  .field { margin-left: -12px; } .field .ui-error { padding: 4px 0 4px 12px; }
+  /* The age of a value: one quiet line under it, darker with a clock when it is old */
+  .when { display: flex; width: fit-content; align-items: center; gap: 4px; min-height: 24px; margin: -4px 0 2px -4px; padding: 2px 4px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; }
+  .when:hover { background: var(--wash-1); color: var(--text); } .when .ui-icon { flex: none; width: 16px; height: 16px; } .when.is-old { color: var(--text); } .when.is-old .ui-icon { color: var(--warn); } .when.is-bad, .when.is-bad .ui-icon { color: var(--bad); }
+  .side { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 6px 8px; min-height: var(--h-lg); font-size: var(--fs-13); color: var(--text-muted); }
+  .side > span { display: inline-flex; align-items: center; gap: 4px; } .side .ui-spinner { width: 14px; height: 14px; }
+  /* The question takes the free place beside the value */
+  .ask { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin: 0; padding: 7px 8px 7px 12px; border-radius: var(--r-md); background: var(--wash-accent); color: var(--text); font-size: var(--fs-14); line-height: 20px; }
+  .ask p { flex: 1 1 auto; margin: 0; font-weight: var(--fw-strong); } .ask:focus { outline: none; } .ask:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ask > div { display: flex; gap: 6px; }
+  .frame > .ui-card > .ui-card__head:has(.call) { padding-right: 20px; } .foot { margin: 0; padding: 12px 20px; border-top: 1px solid var(--line); }
+  .call { display: flex; align-items: center; gap: 12px; font-size: var(--fs-14); }
+  .how { width: 300px; } .how p { margin: 0; } .how .ui-btn { margin-top: 12px; }
+  .sum { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px 16px; margin: 0; line-height: 20px; } .sum dt { color: var(--text-muted); } .sum dd { margin: 0; min-width: 0; overflow-wrap: anywhere; } .sum dd:focus { outline: none; } .sum .ask { margin-top: 10px; } .sum .age { display: flex; align-items: center; gap: 4px; margin-top: 2px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .sum .age.is-old { color: var(--text); } .sum .age.is-old .ui-icon { color: var(--warn); } .sum .age.is-bad, .sum .age.is-bad .ui-icon { color: var(--bad); }
+  .sum .new { display: grid; gap: 10px; } .sum .ui-choice { margin: 0; }
+  #use .ui-dialog__body { padding-top: 8px; }
+  @media (max-width: 800px) {
+    .fact { grid-template-columns: minmax(0, 1fr) auto; padding: 6px 0 8px; gap: 0 12px; } .fact dt { align-self: center; padding: 0; font-size: var(--fs-13); line-height: 18px; } .fact .main { grid-column: 1 / -1; grid-row: 2; }
+    .side { min-height: 32px; } .fact dt { grid-column: 1; grid-row: 1; } .fact { grid-template-rows: 32px auto; } .side:has(.ask) { grid-column: 1 / -1; grid-row: 3; justify-content: stretch; min-height: 0; margin: 4px 0 6px; } .side .ask { flex: 1; }
+  }
+  @media (max-width: 640px) {
+    .facts, .foot { padding-inline: 16px; } .frame > .ui-card > .ui-card__head:has(.call) { padding-right: 16px; }
+    .fact { grid-template-rows: 40px auto; padding-top: 6px; } .fact dt, .side:not(:has(.ask)) { margin-bottom: 4px; } .side { min-height: 36px; } .side .ui-btn { height: 36px; } .side .ui-btn::before { inset: -5px; }
+    .val { min-height: 44px; padding-block: 6px 14px; font-size: var(--fs-16); line-height: 22px; } .val > .ui-icon { margin-left: auto; margin-top: 3px; }
+    .when { position: relative; margin-top: -8px; } .when::before { content: ''; position: absolute; inset: -4px 0 -16px; } .field + .when { margin-top: 2px; }
+    .ask { padding: 12px; } .ask p { flex-basis: 100%; } .ask > div { flex: 1; } .ask .ui-btn { flex: 1; height: 44px; }
+    .call .who { display: none; }
+    .sum { grid-template-columns: minmax(0, 1fr); gap: 2px; } .sum dd { margin-bottom: 12px; font-size: var(--fs-16); line-height: 22px; }
+  }
+  p.when { cursor: default; } p.when:hover { background: none; }
+</style>
+</head>
+<body>
+<main class="ui-page frame">
+  <section class="ui-card" aria-labelledby="t">
+    <div class="ui-card__head"><h1 id="t">Customer details</h1><div class="call" id="call" hidden></div></div>
+    <dl class="facts" id="facts"></dl>
+    <p class="ui-small ui-muted foot" id="foot"></p>
+  </section>
+</main>
+<div class="ui-popover how" id="how" popover aria-label="How we know"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="use" aria-labelledby="use-t">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="use-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><dl class="sum" id="use-b"></dl></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="use-go"></button></div>
+</dialog>
+<span class="ui-sr" id="change">Change</span>
+<script>
+/* ---- One customer. The same details in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, date: D } = ui;
+const PEOPLE = [['Maya Chen', 'Sales, 24 customers'], ['Daniel Ortiz', 'Sales, 31 customers'], ['Sam Whitfield', 'On leave until 11 January'], ['Alexandra Papadopoulos-Winterbourne', 'Key accounts, 8 customers']];
+const PLANS = [['Starter', '$4.00 a seat each month, up to 10 seats'], ['Team', '$7.20 a seat each month, up to 50 seats'], ['Business', '$12.80 a seat each month, no seat limit']];
+const STATES = [['New South Wales', 'Postcodes start with 2'], ['Victoria', 'Postcodes start with 3'], ['Queensland', 'Postcodes start with 4'], ['South Australia', 'Postcodes start with 5'], ['Western Australia', 'Postcodes start with 6'], ['Tasmania', 'Postcodes start with 7']];
+const TERMS = [['On receipt', ''], ['14 days', ''], ['30 days', ''], ['60 days', '']], USED = 22; // people with a login
+const FACTS = [
+  ['contact', 'Contact', 'Contact name', 'Hannah Brooks', 'text', { must: 'Write a name.' }], ['email', 'Contact', 'Email', 'hannah@northgatedental.example', 'email'], ['phone', 'Contact', 'Phone', '(02) 5550 0142'], ['mobile', 'Contact', 'Mobile', ''],
+  ['owner', 'Contact', 'Account owner', 'Maya Chen', 'pick', { opts: PEOPLE, must: 'Choose who looks after this customer.' }], ['website', 'Contact', 'Website', 'northgatedental.example'], ['industry', 'Contact', 'Industry', 'Health care'], ['staff', 'Contact', 'Employees', '48', 'num', { unit: 'people' }], ['language', 'Contact', 'Language', 'English'],
+  ['zone', 'Contact', 'Time zone', 'Sydney, UTC+11'], ['source', 'Contact', 'Lead source', 'Referral'], ['since', 'Contact', 'Customer since', '2021-03-08', 'date'],
+  ['notes', 'Contact', 'Notes', 'Prefers email. Hannah is away on Fridays, so call reception and ask for Ravi. Deliveries go to the back entrance before 11 am, and somebody has to sign for them.', 'long'],
+  ['plan', 'Billing', 'Plan', 'Team', 'pick', { opts: PLANS, must: 'Choose a plan.' }], ['seats', 'Billing', 'Seats', '25', 'num', { unit: 'seats' }], ['renews', 'Billing', 'Renews', '2027-01-17', 'date'], ['terms', 'Billing', 'Payment terms', '30 days', 'pick', { opts: TERMS }],
+  ['pays', 'Billing', 'Payment method', 'Bank transfer'], ['billto', 'Billing', 'Invoice email', 'accounts@northgatedental.example', 'email'], ['last', 'Billing', 'Last invoice', 'INV-2046, $180.00'], ['owes', 'Billing', 'Balance', '$180.00'], ['tax', 'Billing', 'Tax number', '51 000 417 829'],
+  ['currency', 'Billing', 'Currency', 'Australian dollar'], ['credit', 'Billing', 'Credit limit', '$5,000.00'], ['discount', 'Billing', 'Discount', '10%'], ['po', 'Billing', 'Purchase order', ''],
+  ['street', 'Address', 'Street', '18 Market Street, level 2'], ['suburb', 'Address', 'Suburb', 'Newcastle'], ['state', 'Address', 'State', 'New South Wales', 'pick', { opts: STATES, must: 'Choose a state.' }], ['postcode', 'Address', 'Postcode', '2300'], ['country', 'Address', 'Country', 'Australia'], ['shipto', 'Address', 'Deliver to', 'Back entrance, Dock Lane'], ['shipby', 'Address', 'Delivery method', 'Standard, 3 to 5 days'],
+  ['number', 'Account', 'Customer number', 'C-10482'], ['status', 'Account', 'Status', 'Active'], ['signed', 'Account', 'Contract signed', '2024-01-17', 'date'], ['ends', 'Account', 'Contract ends', '2028-01-17', 'date'], ['support', 'Account', 'Support level', 'Priority, reply in 4 hours'], ['seen', 'Account', 'Last login', '2026-12-28', 'date'], ['made', 'Account', 'Created by', 'Maya Chen'], ['parent', 'Account', 'Parent company', ''],
+].map(([id, group, label, value, type = 'text', more]) => ({ id, group, label, value, type, ...more }));
+const fact = (id) => FACTS.find((f) => f.id === id), GROUPS = ['Contact', 'Billing', 'Address', 'Account'];
+/** The value as people read it: dates in words, numbers with their unit */
+const read = (f, v = f.value) => (!v ? '' : f.type === 'date' ? D.text(D.fromIso(v)) : f.type === 'num' ? `${Number(v).toLocaleString('en-AU')} ${f.unit}` : v);
+/** An email address may break after the @, not in the middle of a word */
+const soft = (html) => html.replace('@', '@<wbr>');
+const daysTo = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5);
+/** A date that comes up within 30 days says so */
+const soon = (f) => { if (!f.value || !['renews', 'ends'].includes(f.id)) return ''; const n = daysTo(f.value); return n > 30 ? '' : ` <span class="ui-badge ui-badge--${n < 0 ? 'bad' : 'warn'}">${n < 0 ? 'Ended' : `In ${n} days`}</span>`; };
+
+/* ---- This option ---- */
+/* The control that suits each kind of fact, what is in it, and what is wrong with it */
+const control = (f, id, v = f.value, more = '') => f.type === 'pick'
+  ? `<div class="ui-combo" data-ui-combo><div class="ui-control"><input class="ui-input" id="${id}" ${more}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show the list"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="${f.label}">${f.opts.map(([o, note]) => `<div class="ui-option" role="option" data-value="${o}"${o === v ? ' aria-selected="true"' : ''}>${note ? `<span class="ui-two"><span>${o}</span><small>${note}</small></span>` : `<span class="ui-option__text">${o}</span>`}</div>`).join('')}</div></div>`
+  : f.type === 'date' ? `<div class="ui-control" data-ui-date><input class="ui-input" id="${id}" data-value="${v}" autocomplete="off" ${more}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div>`
+  : f.type === 'num' ? `<div class="ui-control"><input class="ui-input" id="${id}" inputmode="decimal" value="${v}" autocomplete="off" ${more}><span class="ui-control__affix">${f.unit}</span></div>`
+  : f.type === 'long' ? `<textarea class="ui-textarea" id="${id}" ${more}>${esc(v)}</textarea>` : `<input class="ui-input" id="${id}" value="${esc(v)}" autocomplete="off" ${more}>`;
+const typed = (f, el) => { const t = el.value.trim(); return f.type === 'date' ? (t ? D.iso(D.parse(t)) || t : '') : f.type === 'pick' ? f.opts.find(([o]) => o.toLowerCase() === t.toLowerCase())?.[0] ?? t : f.type === 'num' ? t.replace(/[,\s]|[a-z]+$/gi, '') : t; };
+function problem(f, v) {
+  if (!v) return f.must ?? '';
+  if (f.type === 'date' && !D.fromIso(v)) return 'Write a date like 17 Jan 2028.';
+  if (f.type === 'num' && !/^\d+(\.\d+)?$/.test(v)) return `Write a number of ${f.unit}, such as ${read(f).split(' ')[0]}.`;
+  if (f.id === 'seats' && +v < USED) return `At least ${USED}. That many people have a login.`;
+  const max = (plan) => ({ Starter: 10, Team: 50 })[plan] ?? Infinity; // each value saves alone, so a pair has to be changed in an order that is right at every step
+  if (f.id === 'seats' && +v > max(fact('plan').value)) return `${fact('plan').value} has up to ${max(fact('plan').value)} seats. Change the plan first.`;
+  if (f.id === 'plan' && +fact('seats').value > max(v)) return `${v} has up to ${max(v)} seats and there are ${fact('seats').value}. Change the seats first.`;
+  if (['phone', 'mobile'].includes(f.id) && !/^\+?[\d\s().-]{6,}(\s*(ext|x)\.?\s*\d+)?$/i.test(v)) return 'Write a phone number, such as (02) 5550 0142.';
+  if (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(v)) return 'Write an address like name@company.com.';
+  if (f.type === 'pick' && !f.opts.some(([o]) => o === v)) return `Choose a ${f.label.toLowerCase()} from the list.`;
+  return '';
+}
+/* Typed "Vic" and went on without Enter: when only one choice starts like that, it is taken. The list alone would put the old answer back. */
+document.addEventListener('blur', (e) => {
+  const box = e.target.closest?.('[data-ui-combo]'), q = e.target.value?.trim().toLowerCase(); if (!box || !q) return;
+  const fits = $$('[role=option]', box).map((o) => o.dataset.value).filter((o) => o.toLowerCase().startsWith(q)); if (fits.length === 1) [e.target.value] = fits;
+}, true);
+const SHOWN = ['contact', 'phone', 'mobile', 'email', 'billto', 'shipto', 'plan', 'seats', 'renews'], YEAR = 365;
+fact('billto').must = 'Write the address that invoices go to.'; fact('shipto').must = 'Write where deliveries go.';
+/* When each fact was last known to be right, and how. Only facts the customer can change without telling us have a date. */
+const KNOWN = {
+  contact: { on: '2026-12-19', how: 'Hannah signed an email with this name.' },
+  phone: { on: '2025-10-14', how: 'Daniel Ortiz reached Hannah on this number.' },
+  email: { on: '2026-12-19', how: 'Hannah wrote to us from this address.' },
+  billto: { on: '', how: 'It came with the import from the old system in March 2021. Nobody has checked it since.' },
+  shipto: { on: '2024-11-20', how: 'A delivery was signed for here.' },
+};
+const NAMES = { contact: 'contact name', phone: 'phone', mobile: 'mobile', email: 'email', billto: 'invoice email', shipto: 'delivery address' };
+const AGES = Object.keys(KNOWN).concat('mobile');
+/* What people do with a fact, and the question that comes up when it is old */
+const USES = { phone: ['call', 'Call', 'phone'], mobile: ['call', 'Call', 'phone'], email: ['mail', 'Email', 'mail'], billto: ['invoice', 'Send invoice', 'send'], shipto: ['order', 'New order', 'box'] };
+const first = () => fact('contact').value.split(' ')[0];
+const QUESTION = { phone: () => `Still ${first()}’s number?`, mobile: () => `Still ${first()}’s mobile?`, billto: () => 'Still the address for invoices?', shipto: () => 'Still where deliveries go?' };
+const s = ui.state;
+if (s === 'all-fresh') Object.assign(KNOWN, { phone: { on: '2026-12-02', how: 'Maya Chen reached Hannah on this number.' }, billto: { on: '2026-11-17', how: 'Hannah confirmed it in an order.' }, shipto: { on: '2026-11-19', how: 'A delivery was signed for here.' } });
+if (s === 'proved-wrong') KNOWN.billto = { on: '2026-12-27', bad: 'Mail came back yesterday', how: 'INV-2046 was returned: this mailbox does not exist.' };
+
+const age = (iso) => -daysTo(iso);
+function ago(iso) { const n = age(iso); return n < 1 ? 'today' : n < 2 ? 'yesterday' : n < 14 ? `${n} days ago` : n < 61 ? `${Math.floor(n / 7)} weeks ago` : n < 730 ? `${Math.floor(n / 30.44)} months ago` : `${Math.floor(n / 365.25)} years ago`; }
+const old = (id) => { const k = KNOWN[id]; return !!k && !!fact(id).value && !k.bad && (!k.on || age(k.on) > YEAR); };
+const since = (id) => { const k = KNOWN[id]; return k.bad ?? (k.now ? `${k.now} just now` : k.on ? `Confirmed ${ago(k.on)}` : 'Never confirmed'); };
+const look = (id) => (KNOWN[id].bad ? 'is-bad' : old(id) ? 'is-old' : ''), sign = (id) => (KNOWN[id].bad ? icon('alert', 'sm') : old(id) ? icon('clock', 'sm') : '');
+const ask = (id, more = '') => `<div class="ask" role="group" tabindex="-1"${more ? '' : ' autofocus'} aria-labelledby="q-${more ? 'row' : 'use'}"><p id="q-${more ? 'row' : 'use'}">${QUESTION[id]()}</p><div><button type="button" class="ui-btn ui-btn--sm" data-do="yes">Yes</button><button type="button" class="ui-btn ui-btn--sm" data-do="change">Change</button>${more}</div></div>`;
+
+let online = s !== 'not-saved', call = null;
+/* The pretend server: it answers after a moment */
+const send = () => new Promise((yes) => setTimeout(() => yes(online), 600));
+
+const rows = {};
+for (const id of SHOWN) {
+  const row = document.createElement('div'); row.className = 'fact'; row.innerHTML = `<dt id="k-${id}">${fact(id).label}</dt><dd class="main"></dd><dd class="side"></dd>`;
+  $('#facts').append(row); rows[id] = { id, f: fact(id), row, main: $('.main', row), side: $('.side', row), mode: '' };
+}
+/* mode: '' at rest, calling, ask, edit, saving, failed */
+function draw(r) {
+  const { f, id } = r, text = read(f) || `Add ${f.label.toLowerCase()}`, k = KNOWN[id];
+  if (r.mode !== 'edit') {
+    r.main.innerHTML = `<button type="button" class="val" aria-labelledby="change k-${id} v-${id}"><span id="v-${id}" class="${f.value ? '' : 'none'}">${soft(esc(text))}</span>${soon(f)}${icon(f.value ? 'edit' : 'plus', 'sm')}</button>${r.mode === 'failed' ? `<p class="when is-bad">${icon('alert', 'sm')}<span>Not saved. Check your connection.</span></p>` : k && f.value ? `<button type="button" class="when ${look(id)}" data-ui-popover="how" data-how="${id}">${sign(id)}<span>${since(id)}</span><span class="ui-sr">, ${f.label}. How we know</span></button>` : ''}`;
+  }
+  const use = USES[id], busy = call && use?.[0] === 'call' && r.mode !== 'calling';
+  const act = !use || !f.value || busy ? '' : `<button type="button" class="ui-btn ui-btn--sm" data-do="${use[0]}"${r.mode === 'calling' ? ' aria-busy="true"' : ''} aria-label="${use[1]}${use[0] === 'call' ? ` ${esc(f.value)}` : ''}">${icon(use[2], 'sm')}${use[1]}</button>`;
+  r.side.innerHTML = r.mode === 'ask' ? ask(id, '<button type="button" class="ui-btn ui-btn--sm" data-do="unsure">Not sure</button>')
+    : r.mode === 'edit' ? `${f.type === 'pick' ? '' : '<button type="button" class="ui-btn ui-btn--sm ui-btn--primary" data-do="save">Save</button>'}<button type="button" class="ui-btn ui-btn--sm" data-do="cancel">Cancel</button>`
+    : r.mode === 'saving' ? '<span><span class="ui-spinner"></span>Saving</span>'
+    : r.mode === 'failed' ? `<button type="button" class="ui-btn ui-btn--sm" data-do="again">Try again</button><button type="button" class="ui-btn ui-btn--sm" data-do="undo">Undo</button>`
+    : `${r.said ? `<span>${r.said}</span>` : ''}${r.was ? `<button type="button" class="ui-btn ui-btn--sm" data-do="undo" aria-label="Undo: ${f.label.toLowerCase()}">Undo</button>` : ''}${act}`;
+  foot();
+}
+function foot() {
+  const late = AGES.filter(old).map((id) => NAMES[id]), wrong = AGES.filter((id) => KNOWN[id]?.bad).map((id) => NAMES[id]);
+  const list = (a) => new Intl.ListFormat('en-AU').format(a);
+  $('#foot').textContent = wrong.length || late.length ? `${wrong.length ? `Known to be wrong: ${list(wrong)}. ` : ''}${late.length ? `Not confirmed for over a year: ${list(late)}. We ask when you next use ${late.length > 1 ? 'one' : 'it'}.` : ''}` : 'Everything that can go out of date was confirmed in the last 12 months.';
+}
+const set = (r, mode, focus) => { r.mode = mode; draw(r); if (focus) $(focus, r.row)?.focus({ focusVisible: false }); };
+
+/* Every answer keeps the value and the date before it, so Undo takes back both */
+async function store(r, value, now, inDialog) {
+  r.was ??= { value: r.f.value, known: KNOWN[r.id] }; r.said = ''; r.f.value = value;
+  if (AGES.includes(r.id)) { if (value) KNOWN[r.id] = { on: '2026-12-28', now, how: now === 'Confirmed' ? 'You confirmed it.' : 'You entered it.' }; else delete KNOWN[r.id]; }
+  const slow = now !== 'Confirmed'; set(r, slow ? 'saving' : '', inDialog ? '' : slow ? '.val' : '[data-do=undo]');
+  ui.say(`${r.f.label}: ${read(r.f) || 'empty'}. ${now} just now.`);
+  const ok = await send(); if (ok) { if (slow) { const had = r.row.contains(document.activeElement); set(r, '', had ? '.val' : ''); if (!AGES.includes(r.id) || !value) { r.said = `${icon('check', 'sm')}Saved`; draw(r); if (had) $('.val', r.row).focus({ focusVisible: false }); } } recheck(); }
+  else { const had = r.row.contains(document.activeElement); set(r, 'failed', had ? '[data-do=again]' : ''); ui.say('Not saved. Check your connection.'); }
+}
+function undo(r) {
+  const clash = problem(r.f, r.was.value); if (clash && r.was.value) { r.said = clash; draw(r); $('.val', r.row).focus(); ui.say(clash); return; }
+  r.f.value = r.was.value; if (r.was.known) KNOWN[r.id] = r.was.known; else delete KNOWN[r.id]; r.was = null; r.said = ''; set(r, '', '.val'); ui.say(`${r.f.label}: back to what it was`); recheck();
+}
+
+/* Editing: the same field from the pencil and from Change */
+function edit(r, focus = true) {
+  if (r.mode === 'edit' || r.mode === 'saving') return; Object.values(rows).forEach((x) => { if (x.mode === 'edit') finish(x, false); });
+  const { f, id } = r; r.from = r.mode; r.mode = 'edit'; r.said = '';
+  r.main.innerHTML = `<div class="field ui-field">${control(f, `in-${id}`, f.value, `aria-labelledby="k-${id}" aria-describedby="e-${id}"`)}<p class="ui-error" id="e-${id}" hidden>${icon('alert', 'sm')}<span></span></p></div>${KNOWN[id] && f.value ? `<p class="when ${look(id)}">${sign(id)}<span>${since(id)}</span></p>` : ''}`;
+  ui.enhance(r.main); draw(r); const input = $(`#in-${id}`);
+  input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') && !problem(f, typed(f, input))) complain(input, ''); });
+  if (f.type === 'pick') $('[data-ui-combo]', r.main).addEventListener('ui:change', () => finish(r, true));
+  if (f.type === 'date') { let typing = false; input.addEventListener('input', () => { typing = true; }); $('[data-ui-date]', r.main).addEventListener('ui:change', () => { if (!typing) finish(r, true); typing = false; }); }
+  if (focus) { input.focus(); input.select(); if (f.type === 'pick') input.click(); }
+}
+function complain(input, text) {
+  const p = $(`#${input.getAttribute('aria-describedby').split(' ')[0]}`); p.hidden = !text; $('span', p).textContent = text; if (text) { input.setAttribute('aria-invalid', true); ui.say(text); } else input.removeAttribute('aria-invalid');
+  $$('.ui-error', p.parentElement).forEach((x) => { if (x !== p) x.remove(); }); // the date box brings its own message
+}
+function finish(r, back) {
+  if (r.mode !== 'edit') return; const input = $(`#in-${r.id}`), v = typed(r.f, input), wrong = problem(r.f, v); if (wrong) { complain(input, wrong); if (back) input.focus(); return; }
+  if (v === r.f.value) { cancel(r, back); return; } $$('body > .ui-popover:not(#how)').forEach((p) => p.remove()); r.was = null; store(r, v, r.f.value ? 'Changed' : 'Added', !back);
+}
+/* Cancel goes back to the question, when that is where they came from */
+function cancel(r, back) { $$('body > .ui-popover:not(#how)').forEach((p) => p.remove()); set(r, r.from === 'ask' ? 'ask' : '', back ? (r.from === 'ask' ? '[data-do=change]' : '.val') : ''); }
+/* A saved value can make another one right: its message goes */
+function recheck() { for (const x of Object.values(rows)) { const el = x.mode === 'edit' && $(`#in-${x.id}`); if (el && el.getAttribute('aria-invalid') && !problem(x.f, typed(x.f, el))) complain(el, ''); } }
+
+/* A call: the question waits until somebody has answered, because before that nobody can know */
+function ring(r, now) {
+  if (call) return; call = { r, sec: 0 }; r.said = ''; r.was = null; set(r, 'calling', '[data-do=call]'); bar('Calling');
+  const pickUp = () => { if (call?.r !== r) return; call.live = true; bar(); call.clock = setInterval(() => { call.sec += 1; const n = $('#call .ui-num'); if (n) n.textContent = time(); }, 1000); const had = r.row.contains(document.activeElement); set(r, old(r.id) ? 'ask' : '', had ? (old(r.id) ? '.ask' : '.val') : ''); if (old(r.id)) ui.say(`On a call. ${QUESTION[r.id]()}`); SHOWN.forEach((id) => { if (USES[id]?.[0] === 'call' && rows[id] !== r && !rows[id].mode) draw(rows[id]); }); };
+  if (now) { call.sec = 12; pickUp(); } else call.wait = setTimeout(pickUp, 1500);
+}
+const time = () => `${Math.floor(call.sec / 60)}:${String(call.sec % 60).padStart(2, '0')}`;
+function bar(text) { const el = $('#call'); el.hidden = false; el.innerHTML = `<span>${text ? `${text}<span class="who"> ${esc(first())}</span>` : `<span class="who">On a call with ${esc(first())} </span><span class="ui-num">${time()}</span>`}</span><button type="button" class="ui-btn ui-btn--sm ui-btn--danger-quiet" id="end">End call</button>`; }
+$('#call').addEventListener('click', (e) => { if (!e.target.closest('#end')) return; const { r } = call; clearInterval(call.clock); clearTimeout(call.wait); call = null; $('#call').hidden = true; if (r.mode === 'calling') r.mode = ''; SHOWN.forEach((id) => { if (USES[id]?.[0] === 'call' && !['edit', 'saving'].includes(rows[id].mode)) draw(rows[id]); }); $(r.mode === 'ask' ? '.ask' : '.val', r.row)?.focus({ focusVisible: false }); ui.say('Call ended'); });
+
+/* A second press of a double press falls on whatever came up in the same place: a field, or Call. It is let go. */
+let pressed = -1e4;
+for (const box of ['#facts', '#use']) for (const type of ['mousedown', 'click']) $(box).addEventListener(type, (e) => { if (e.detail && performance.now() - pressed < 400) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+const answered = () => { pressed = performance.now(); };
+
+$('#facts').addEventListener('click', (e) => {
+  const r = Object.values(rows).find((x) => x.row.contains(e.target)); if (!r) return; const act = e.target.closest('[data-do]'), on = act?.dataset.do;
+  if (!act) { if (e.target.closest('button.val') && !String(getSelection())) edit(r); return; } if (act.getAttribute('aria-busy')) return; answered();
+  if (on === 'yes') store(r, r.f.value, 'Confirmed'); else if (on === 'change') edit(r); else if (on === 'unsure') { set(r, '', '.when'); ui.say('Left as it was'); }
+  else if (on === 'save') finish(r, true); else if (on === 'cancel') cancel(r, true); else if (on === 'undo') undo(r); else if (on === 'again') { online = true; store(r, r.f.value, KNOWN[r.id]?.now ?? 'Changed'); }
+  else if (on === 'call') ring(r); else if (on === 'mail') { r.said = 'Opened in your mail app'; r.was = null; set(r, '', '[data-do=mail]'); ui.say(r.said); } else openUse(r, on);
+});
+$('#facts').addEventListener('keydown', (e) => {
+  const r = Object.values(rows).find((x) => x.row.contains(e.target)); if (!r || e.isComposing) return;
+  if (r.mode === 'edit' && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cancel(r, true); ui.say('Not changed'); }
+  else if (r.mode === 'edit' && e.key === 'Enter' && e.target.matches('input') && r.f.type !== 'pick') { e.preventDefault(); finish(r, true); }
+  else if (r.mode === 'ask' && e.key === 'Escape') { set(r, '', '.when'); ui.say('Left as it was'); }
+}, true);
+/* Going on to anything else on the page keeps the change; another window leaves the field open */
+$('#facts').addEventListener('focusout', (e) => { const r = Object.values(rows).find((x) => x.mode === 'edit' && x.row.contains(e.target)); setTimeout(() => { if (r?.mode !== 'edit' || !document.hasFocus() || r.row.contains(document.activeElement) || document.activeElement.closest?.('.ui-popover:not(#how)')) return; finish(r, false); }, 0); });
+
+/* How we know: opens from the date */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest?.('[data-how]'); if (!b) return; const id = b.dataset.how, k = KNOWN[id];
+  $('#how').innerHTML = `<p>${k.on && !k.now ? `<b>${D.text(D.fromIso(k.on))}</b><br>` : ''}${esc(k.how)}</p>${k.now || k.bad ? '' : `<button type="button" class="ui-btn ui-btn--sm" data-now="${id}">It is still right</button>`}`;
+}, true);
+$('#how').addEventListener('click', (e) => { const id = e.target.closest('[data-now]')?.dataset.now; if (!id) return; ui.hide($('#how')); rows[id].was = null; store(rows[id], fact(id).value, 'Confirmed'); });
+
+/* Using a fact in a step that cannot be taken back: the question stands beside the value there, and never holds the step up */
+const KIND = { invoice: ['Send INV-2046', 'Send', [['Invoice', 'INV-2046, $180.00']], 'Send to', 'invoice', 'Send anyway'], order: ['New order for Northgate Dental', 'Create order', [['Items', '2 card readers'], ['Total', '$318.00']], 'Deliver to', 'order', 'Create anyway'] };
+const SAFE = '#use-v'; // the value itself: a second Enter must not send or close anything
+let step = null;
+function openUse(r, kind) { step = { r, kind, value: r.f.value, was: r.was }; r.said = ''; $('#use-t').textContent = KIND[kind][0]; const body = $('#use .ui-dialog__body'); body.style.minHeight = ''; drawUse(); ui.open('use', $(`[data-do=${kind}]`, r.row)); body.style.minHeight = `${body.offsetHeight}px`; } // the question goes after Yes, and Send stays where it was
+function drawUse(focus) {
+  const { r, kind } = step, [, , lines, label, word] = KIND[kind], id = r.id, k = KNOWN[id], dead = !!k.bad && !step.only && !step.editing;
+  $('#use-go').textContent = dead ? KIND[kind][5] : KIND[kind][1]; $('#use-go').classList.toggle('ui-btn--primary', !dead); // a place that is known to be wrong is never the obvious next press
+  $('#use-b').innerHTML = lines.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('') + `<dt id="use-k">${label}</dt><dd id="use-v" tabindex="-1">${step.editing
+    ? `<div class="new"><div class="ui-field">${control(r.f, 'use-in', step.value, 'aria-labelledby="use-k" aria-describedby="use-e"')}<p class="ui-error" id="use-e" hidden>${icon('alert', 'sm')}<span></span></p></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="use-only"${step.only ? ' checked' : ''}><span>Only for this ${word}</span></label><div class="ui-row"><button type="button" class="ui-btn ui-btn--sm" data-do="save">Save</button><button type="button" class="ui-btn ui-btn--sm" data-do="cancel">Don’t change</button></div></div>`
+    : `${soft(esc(step.value))}<span class="age ${step.only ? '' : look(id)}">${step.only ? `Only for this ${word}` : `${sign(id)}${since(id)}`}</span>${step.only ? '' : k.bad ? `<div class="ask" role="group" tabindex="-1" autofocus aria-labelledby="q-use"><p id="q-use">Ask ${esc(first())} for the new one.</p><div><button type="button" class="ui-btn ui-btn--sm ui-btn--primary" data-do="change">Change</button></div></div>` : old(id) ? ask(id) : ''}`}</dd>`;
+  if (step.editing) { const input = $('#use-in'); input.focus(); input.select(); input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') && !problem(r.f, typed(r.f, input))) complain(input, ''); }); } else if (focus) $(focus, $('#use')).focus({ focusVisible: false });
+}
+function keep() { // the typed value, for the customer or for this once
+  const input = $('#use-in'), v = typed(step.r.f, input), wrong = problem(step.r.f, v); if (wrong) { complain(input, wrong); input.focus(); return false; }
+  step.only = $('#use-only').checked && v !== step.r.f.value; step.value = v; step.editing = false; if (!step.only && v !== step.r.f.value) { step.r.was = null; store(step.r, v, 'Changed', true); } drawUse(SAFE); return true;
+}
+$('#use').addEventListener('click', (e) => {
+  const on = e.target.closest('[data-do]')?.dataset.do; if (on) answered();
+  if (on === 'yes') { step.r.was = null; store(step.r, step.value, 'Confirmed', true); drawUse(SAFE); } if (on === 'change') { step.editing = true; drawUse(); } if (on === 'save') keep(); if (on === 'cancel') { step.editing = false; drawUse('.ask, #use-go'); }
+  if (e.target.closest('#use-go')) { if (step.editing && !keep()) return; const { value, kind } = step; ui.close('use'); ui.toast(kind === 'invoice' ? `INV-2046 sent to ${value}` : `Order 1084 created. It goes to ${value}.`, { kind: 'good' }); }
+});
+$('#use').addEventListener('keydown', (e) => { if (!step?.editing || !e.target.matches('#use-in')) return; if (e.key === 'Enter') { e.preventDefault(); keep(); } if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); step.editing = false; drawUse('.ask, #use-go'); } }, true);
+
+SHOWN.forEach((id) => draw(rows[id]));
+/* Demo states. The first one opens in the middle of a call, to show the question. */
+addEventListener('load', () => {
+  if (['default', 'asking', 'changing', 'confirmed', 'not-saved'].includes(s)) ring(rows.phone, true);
+  if (s === 'changing') edit(rows.phone); if (s === 'confirmed' || s === 'not-saved') store(rows.phone, fact('phone').value, 'Confirmed', true);
+  if (s === 'in-an-order') openUse(rows.shipto, 'order');
+});
+</script>
+</body>
+</html>

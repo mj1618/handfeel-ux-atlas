@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Ticket sites and city guides with many events, good pictures and visitors who only know they want to go out
 - Avoid when: You have no pictures, fewer than about 30 events, or people always come for a certain day
 - Gains: Works for people without a plan; Shows the whole range in one page; A category page is a good address to link and to find in search; Room for one row you choose yourself, such as most saved
-- Costs: Few events for the space: about four in the first screen; Dates jump from card to card, so comparing one evening is slow; Lives from pictures; a bad one hides a good event
+- Costs: Few events for the space: about four in the first screen; Dates jump from card to card and are not in order of time, so comparing one evening is slow; Lives from pictures; a bad one hides a good event
 - Seen in: Meetup (popular, weekend, then rows with See all), Luma (category tiles with counts), City of Sydney What’s On (cards, day choices)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/event-cards-by-category.html (add `?state=category`, `?state=this-weekend`, `?state=sold-out`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/previews/event-cards-by-category.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/previews/event-cards-by-category-phone.jpg)
@@ -34,7 +34,7 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- An event that repeats appears once, with its next date and “every Tuesday”
+- An event that repeats appears once, with its next date that still has places and “Again every Saturday”
 - Rows are sorted by how many people saved them, sold-out ones last; a category page can switch to soonest, cheapest or nearest first
 - An event that is in the first row is not left out of its own category
 - The numbers on the tiles follow the day, the town and Free only; a tile with 0 stays in its place, so the others do not move
@@ -42,6 +42,8 @@ Rebuild it with the product's own components.
 - Pictures keep their space while they load
 - Kind, day, order and search are in the address
 - The chosen tile stays in sight after the press, also when the row of tiles is scrolled on a phone
+- Places left belong to one date of a weekly event, never to the whole series
+- The window of an event that repeats has buttons for up to six dates with places left or “Sold out”; save and tickets follow the chosen date
 
 ## States
 
@@ -95,9 +97,8 @@ Days, tiles and each row swipe sideways with the next one showing at the edge; �
 
 ## Tested by agents, not by people
 
-- Feel: Lively and inviting, and a kind is one press away. For one evening you hunt through the rows for cards that start late.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 5.6 of 7
-- Easy: Music, then Alderton, gave the answer with its date on the card; Tomorrow and Family left only what mattered; A weekly class is one card with “Again every Saturday”
-- Hard: Any other day than the weekend takes three presses in the date picker; Evening events of one day are scattered over the kinds
-- Still open: On a phone the link “All 19” beside a row is 24 px high
+- Feel: Lively and inviting, and a kind is one press away. For one evening you hunt through cards that are not in order of time.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 5 of 7
+- Easy: This weekend, then Family: three cards, with day and time on each; A weekly class is one card, with its next date that still has places
+- Hard: Any day but today, tomorrow and the weekend takes three presses in the date picker; Today’s events stand by how often they were saved, not by time; Which date has room for two is seen only after opening the card
 - Verdict: ship

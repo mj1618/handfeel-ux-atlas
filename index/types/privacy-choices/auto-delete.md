@@ -4,7 +4,7 @@
 Choose how long data is kept, and see at once how much of today’s data goes.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Data that piles up: activity, messages, recordings, logs. Also for administrators who set how long a whole team’s data is kept.
 - Avoid when: There is little old data, or the law sets every period. Then write the periods into the policy.
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. “What that does to today’s data”: a row per kind with its name, “203 of 487 entries will go”, small bars per month over three years, and a select to choose differently for this kind
 4. In the bars, what stays is dark and what goes is pale red with an outline
 5. Rows that cannot be changed, with a lock and the reason
-6. The button with the total, “Save and delete 243 items”, and beside it when it happens and a link to get a copy first
+6. A bar at the bottom of the window, there only when something differs: when it happens, a link to get a copy first, and the button with the total, “Save and delete 243 items”
 
 ## Flow
 
@@ -58,13 +58,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Cards below each other. A row becomes: name, number, bars over the full width, select. The button is full width.
+Cards below each other. A row becomes: name, number, bars over the full width, select. The save bar stays in view at the bottom, so the total is seen right after choosing. Its button is full width.
 
 ## Accessibility
 
 - The bars are one picture with a sentence: “203 of 487 entries are older than 18 months”
 - The number is in words beside the bars; red is never the only sign
-- The text beside the button is read out when it changes
+- The new total is read out after each choice: “591 items will go”
 - After saving, the focus goes to the message
 
 ## Wording
@@ -84,3 +84,11 @@ Cards below each other. A row becomes: name, number, bars over the full width, s
 - [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/wait-then-gone.md) in Confirmations and undo: It is erased on a set date, and anyone can stop it until then.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
 - [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
+
+## Tested by agents, not by people
+
+- Feel: You see the past shrink as you choose, and the number on the button leaves no doubt. One night to change your mind takes the fear away.
+- Reached 2 of 12 goals, 0.3 presses on average, ease 2.2 of 7
+- Easy: Seeing what goes before it goes; “Stop this” put the earlier setting back in one press
+- Hard: Only fixed periods: half a year is not offered; Does not help with something recent
+- Verdict: ship

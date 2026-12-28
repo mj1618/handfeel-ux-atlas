@@ -4,12 +4,12 @@
 One person fills the screen; press a number for the result and the next call starts.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Blocks of 10 to 100 similar calls: old quotes, reminders, renewals, new sign-ups
 - Avoid when: Each customer needs preparing, or calls are mixed with emails and visits
 - Gains: Nothing to decide between two calls; The result is one key, and sets the next step; Reason, first sentence and last contact are in view
-- Costs: No overview and no free order; Pressure: the next call comes by itself; Needs a telephone connection
+- Costs: No overview, no free order, and only the last two contacts in view; Pressure: the next call comes by itself; Needs a telephone connection
 - Seen in: Close
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/call-queue.html (add `?state=between-calls`, `?state=call-back`, `?state=paused`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/call-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/call-queue-phone.jpg)
@@ -38,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - “Pause after this” can be pressed during the call. The list keeps its place, also after closing the page
 - Order by value; people outside their office hours are left for later
 - Skipped people stay on the list and are offered again at the end
-- “Change” goes back to the last person with the note and without dialling
+- “Change” goes back to the last person with the note and without dialling. It is there until the next call starts, and again for every person in the list at the end
 - Numbers work as keys only outside the note; Escape leaves the note
 - Two people can share a list: nobody is called twice
 
@@ -53,7 +53,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- 1 to 6: save that result
+- 1 to 6: that result. 3 and 5 ask one question first, with an answer already chosen: Enter takes it
 - Escape: from the note to the results, or back from a question
 - Enter: “Call now” between two calls, it has the focus
 - Tab: note, results, pause, end
@@ -91,3 +91,13 @@ Order: name, reason and first sentence, the call with note and results, then quo
 - [Record page with previous and next](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
 - [Deal list by next activity](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/list-by-next-step.md) in Sales pipelines: Deals listed by what to do next and when: overdue, today, nothing planned, later.
 - Alternative to [Phone support call screen](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/phone-support-call-screen.md) in Help desk pages: Who is calling, why they probably call, what to say, and notes to type while you talk.
+- Alternative to [Rent arrears list](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen/rent-arrears-list.md) in Property: homes, rents and repairs: Who is late, by how many days, and the one step to take today: text, call, letter or notice.
+
+## Tested by agents, not by people
+
+- Feel: Fast and a little pushy. There is nothing to decide between two calls.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 6 of 7
+- Easy: Result and next step in one press; The next person and the reason, before the call starts; Pause is always in view
+- Hard: 8 seconds to correct a result, then not before the end of the list; Two past entries per person, and nothing about others in the company beyond them
+- Still open: During the next call the last result cannot be changed.
+- Verdict: ship-with-caveats

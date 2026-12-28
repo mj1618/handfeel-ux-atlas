@@ -115,8 +115,8 @@ The column becomes a sheet from the bottom, opened with Filters beside the searc
 ## Tested by agents, not by people
 
 - Feel: Quick and sure once you can say what you want; the numbers keep you from dead ends.
-- Reached 10 of 10 goals, 4.8 presses on average, ease 5.5 of 7
-- Easy: Cutting 18,720 files to 295 with one tick; Listing exactly the ended licences; Getting out of nothing found with one press
-- Hard: One day: the filter for the date knows only years; The licence filter is far down the column
-- Still open: No filter by day or month; No action for several files that takes them off their pages
+- Reached 10 of 10 goals, 3.6 presses on average, ease 5.9 of 7
+- Easy: Listing exactly the ended licences with one tick; Cutting 18,720 files to 295 with Very wide; Getting out of nothing found with one press
+- Hard: The licence filter is far down the column; A day or a month has to be typed; the ticks know only years
+- Still open: Nothing on the page says that the search also takes a date
 - Verdict: ship

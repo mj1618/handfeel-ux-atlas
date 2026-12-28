@@ -4,7 +4,7 @@
 Name a person and a day in a comment; it stays on their list until it is done.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comments.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Reviews with a deadline, handovers, month end: comments that ask for something.
 - Avoid when: You already have a task list people live in. Then turn the comment into a task there.
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Comment box. When you name a person: a tick "Give this to Malik", and "Due" with a date box.
-2. Tabs with numbers: For you 3, You gave 2, Done 2.
+2. Tabs with numbers: For you 3, You gave 2, Done 2, All 8.
 3. Row: round tick, the comment, "From Yuki Tanabe, Price of the wall shelf", when it is due at the right, Reply, "Give to somebody else".
 4. In You gave: also "seen", Remind, "Change person or day".
 5. Done: green tick, who and when, the note that came with it.
@@ -40,6 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - What you tick off stays in place as one line until you change the tab.
 - One reminder for each job and day. Then it says "Reminded today".
 - Only the person who has it can say done. Whoever gave it can take it off their list.
+- A comment without a person is no job. It has no tick and stands only in All, with "Give to somebody".
 
 ## States
 
@@ -88,3 +89,11 @@ The same list. The day stands above the comment instead of at its right. "Give t
 - [Before and after for each comment](https://mj1618.github.io/handfeel-ui-library/index/types/comments/before-and-after-check.md): A new version comes back: each comment shows its spot before and after. Say right or not yet.
 - Alternative to [Pinned annotations](https://mj1618.github.io/handfeel-ui-library/index/types/comments/on-the-exact-spot.md): Click a spot on a picture or page to leave a numbered pin with a comment.
 - Alternative to [Task assigned to an agent](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/agent-as-assignee.md) in Agents at work: Pick the assistant as the assignee of a task. It reports and asks in the task’s comments.
+
+## Tested by agents, not by people
+
+- Feel: Clear about who has to do what. After sending you see the job in the list, with the name and the day.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.8 of 7
+- Easy: Naming a person offers to give the job, and reads the day from the text; Done says who did it, when, and with what note; The same number of presses on a phone
+- Hard: The place is only a line of text under the comment; A comment without a person is found only under All
+- Verdict: ship

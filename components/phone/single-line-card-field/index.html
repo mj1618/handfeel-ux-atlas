@@ -78,7 +78,9 @@
   /* ---- keypad ---- */
   .slc-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 12px; padding: 7px 7px 24px; background: var(--surface-2); transition: transform var(--dur-3) cubic-bezier(.5, 0, .8, .4); }
   .slc .slc-pad button { height: 47px; display: grid; place-items: center; border-radius: calc(var(--radius) * .7); background: var(--surface); font-size: 24px; font-weight: 500; font-variant-numeric: tabular-nums; touch-action: none; transition: background 260ms; }
-  .slc .slc-pad .is-plain { background: transparent; font-size: 16px; font-weight: 600; }
+  .slc .slc-pad.is-letters { grid-template-columns: repeat(7, 1fr); }
+  .slc .slc-pad.is-letters button { font-size: 20px; }
+  .slc .slc-pad .is-plain, .slc .slc-pad.is-letters .is-plain { background: transparent; font-size: 16px; font-weight: 600; }
   .slc .slc-pad .is-down { background: color-mix(in srgb, var(--accent) 34%, var(--surface)); transition: none; }
   .slc .slc-pad .is-lit { background: var(--accent); color: var(--on-accent); }
 
@@ -153,7 +155,7 @@
     <button type="submit" class="slc-pay" id="slc-pay"><span id="slc-label">Pay 41.50</span></button>
   </form>
 
-  <div class="slc-pad" id="slc-pad" role="group" aria-label="Number pad"></div>
+  <div class="slc-pad" id="slc-pad" role="group" aria-label="Keypad"></div>
 
   <section class="slc-done" id="slc-done">
     <div><div class="slc-stamp" aria-hidden="true">PAID</div><h2 tabindex="-1" id="slc-thanks">Paid. Your books ship Thursday.</h2><p id="slc-receipt"></p></div>
@@ -179,6 +181,8 @@
   let last = { num: '', exp: '', cvc: '', zip: '' }, padded = false;
   let trouble = null;           // { part, text }
   let paying = false, paid = false, moveOn, reopened = false;
+  let owner = '';               // the card number that the expiry and the code were typed for
+  let letters = false;          // the keypad shows A to Z, for postcodes that have them
 
   const digits = (s) => s.replace(/\D/g, '');
   const net = (d = digits(last.num)) => Object.keys(NETS).find((k) => NETS[k].test.test(d)) ?? null;
@@ -210,7 +214,7 @@
     num: () => !check.num() ? 'Type a new number, or tap a digit to change it' : net() ? `${NETS[net()].name} card number` : 'Card number, the long one',
     exp: () => 'Expiry date, as printed on the card',
     cvc: () => spec().code === 4 ? 'The 4 digits on the front, above the number' : 'The 3 digits on the back of the card',
-    zip: () => ready() ? 'Everything checks out' : 'Postcode your card is registered to'
+    zip: () => ready() && last.zip.trim().length > 3 ? 'Everything checks out' : 'Postcode your card is registered to'
   };
 
   function dress(part, d) {
@@ -264,6 +268,11 @@
     if (adding && full[part]()) {
       const wrong = check[part]();
       if (wrong) return complain(part, wrong, true);
+      if (part === 'num') { // a digit or two is a mended typo. More is another card, and it has its own date and code
+        const d = digits(text);
+        if (owner && (d.length !== owner.length || [...d].filter((c, i) => c !== owner[i]).length > 2)) for (const p of ['exp', 'cvc']) last[p] = box[p].value = '';
+        owner = d;
+      }
       if (part !== 'zip' && now === part) {
         if (atEnd) return go(next(part));
         // Mended in the middle: show that it is right now, then carry on unless they keep typing.
@@ -336,8 +345,11 @@
     root.classList.toggle('is-ready', ready());
     $('pay').setAttribute('aria-disabled', !ready());
     $('test').style.visibility = d ? 'hidden' : '';
-    const nextKey = pad.querySelector('[data-key=next]');
-    nextKey.classList.toggle('is-lit', now !== 'zip' && !!last[now] && !check[now]());
+    // The postcode is the last part, so there the Next key gives way to the letters.
+    if (letters && now !== 'zip') fill(false);
+    const side = pad.querySelector('[data-side]'), key = letters ? 'num' : now === 'zip' ? 'abc' : 'next';
+    if (side.dataset.key !== key) { side.dataset.key = key; side.textContent = { num: '123', abc: 'ABC', next: 'Next' }[key]; side.setAttribute('aria-label', { num: 'Digits', abc: 'Letters', next: 'Next' }[key]); }
+    side.classList.toggle('is-lit', key === 'next' && !!last[now] && !check[now]());
     caret();
   }
   // Drawn only while no real field has the focus, to say "just type".
@@ -392,7 +404,7 @@
     el.addEventListener('keydown', (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === 'Backspace') { flash('back'); if (!el.value) { e.preventDefault(); if (!e.repeat) stepBack(); } }
-      else if (e.key.length === 1) flash(e.key);
+      else if (e.key.length === 1) flash(e.key.toUpperCase());
       const at = el.selectionStart, flat = at === el.selectionEnd && !e.shiftKey, i = ORDER.indexOf(p);
       if (e.key === 'ArrowLeft' && flat && at === 0 && i) { e.preventDefault(); go(ORDER[i - 1]); }
       if (e.key === 'ArrowRight' && flat && at === el.value.length && i < 3 && !check[p]()) { e.preventDefault(); go(ORDER[i + 1], 0); }
@@ -415,14 +427,14 @@
   /* Typing works before anything has been tapped. */
   document.addEventListener('keydown', (e) => {
     if (paid || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input') || (e.target.closest?.('button') && !(onPad() && e.key !== 'Enter'))) return;
-    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3 }[e.key];
+    const cols = letters ? 7 : 3, step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key];
     if (step && onPad()) {
       const all = [...pad.children], to = all[all.indexOf(document.activeElement) + step];
       e.preventDefault();
       if (to) { all.forEach((b) => { b.tabIndex = b === to ? 0 : -1; }); to.focus(); }
       return;
     }
-    if (/^\d$/.test(e.key)) { e.preventDefault(); flash(e.key); insert(e.key); }
+    if (/^\d$/.test(e.key) || (now === 'zip' && /^[a-z]$/i.test(e.key))) { e.preventDefault(); flash(e.key.toUpperCase()); insert(e.key); }
     else if (e.key === 'Backspace') { e.preventDefault(); erase(); }
     else if (e.key === 'Enter') { e.preventDefault(); submit(); }
   });
@@ -433,10 +445,20 @@
   });
 
   /* ---- keypad. It acts on the way down, like a phone keyboard, and never takes the focus from the field ---- */
-  const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'next', '0', 'back'];
-  pad.innerHTML = KEYS.map((k) => `<button type="button" tabindex="${k === '1' ? 0 : -1}" data-key="${k}" ${k === 'back' ? 'class="is-plain" aria-label="Delete"' : k === 'next' ? 'class="is-plain"' : ''}>${k === 'back'
-    ? '<svg width="28" height="22" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h14a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H9l-7-9zM13 7.5l7 7M20 7.5l-7 7"/></svg>' : k === 'next' ? 'Next' : k}</button>`).join('');
-  const act = (k) => k === 'back' ? erase() : k === 'next' ? forward() : insert(k);
+  const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'next', '0', 'back'], ABC = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'next', 'back'];
+  function fill(on) {
+    letters = on;
+    pad.classList.toggle('is-letters', on);
+    pad.innerHTML = (on ? ABC : KEYS).map((k, i) => `<button type="button" tabindex="${i ? -1 : 0}" data-key="${k}" ${k === 'back' ? 'class="is-plain" aria-label="Delete"' : k === 'next' ? 'class="is-plain" data-side' : ''}>${k === 'back'
+      ? '<svg width="28" height="22" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h14a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H9l-7-9zM13 7.5l7 7M20 7.5l-7 7"/></svg>' : k === 'next' ? 'Next' : k}</button>`).join('');
+  }
+  fill(false);
+  function swap() { // digits for letters and back, keeping a keyboard user on the same key
+    const held = onPad();
+    fill(!letters); paint();
+    if (held) { const b = pad.querySelector('[data-side]'); [...pad.children].forEach((k) => { k.tabIndex = k === b ? 0 : -1; }); b.focus(); }
+  }
+  const act = (k) => k === 'back' ? erase() : k === 'next' ? forward() : k === 'abc' || k === 'num' ? !paying && swap() : insert(k);
   let holding;
   pad.addEventListener('pointerdown', (e) => {
     const b = e.target.closest('button');
@@ -503,7 +525,7 @@
   }
   form.addEventListener('submit', (e) => { e.preventDefault(); submit(); });
   function reset() {
-    paid = false; trouble = null; padded = false;
+    paid = false; trouble = null; padded = false; owner = '';
     root.classList.remove('is-paid');
     pad.inert = form.inert = false;
     $('label').textContent = 'Pay 41.50';

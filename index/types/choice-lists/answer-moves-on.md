@@ -3,7 +3,7 @@
 
 Click an answer and the next question appears. No Continue button.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: A short run of easy questions: first set-up, triage, surveys, finding a product
@@ -79,8 +79,8 @@ Rows of 52 px across the full width, one question to a screen. The button at the
 - kiosk: The normal form: large tiles, a press goes on, and a Start again button for the next person in the queue.
 - watch: One question and two or three buttons, each press shows the next. More than three questions belong on the phone.
 - voice: A conversation already works like this: each reply brings the next question, and Go back is always understood.
+- Equivalent to [Question grid (matrix)](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/question-grid.md): Questions down the side, the same answers across the top, one mark per row.
 - Equivalent to [Search and product finder](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/search-and-filter-home.md) in Shop home pages: A large search box and a size finder take the place of the banner.
-- Equivalent to [Product configurator](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/product-configurator.md) in Product pages: Build it from parts. The picture and price change with every choice.
 
 ## Also consider
 
@@ -89,12 +89,12 @@ Rows of 52 px across the full width, one question to a screen. The button at the
 - [Radio with conditional fields](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/opens-its-own-questions.md): Selecting an option opens the extra fields it needs, right under it.
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Product finder quiz](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
-- Alternative to [NPS survey in email](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/one-to-ten-from-a-message.md) in Ratings and reviews: Press a number from 0 to 10 in the email. The page that opens already has your answer.
+- Alternative to [Clarifying questions before it starts](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/asks-before-it-starts.md) in Prompt boxes: After you send a job, it asks two or three short questions with answers to press.
 
 ## Tested by agents, not by people
 
 - Feel: Fast, like a short conversation. My answers stayed below with Change beside them, so a wrong press did not worry me.
-- Reached 6 of 10 goals, 1.7 presses on average, ease 5 of 7
+- Reached 8 of 12 goals, 2.1 presses on average, ease 5.3 of 7
 - Easy: One press per question; A double click answered one question, not two; The browser's Back button goes one question back and keeps the answers
 - Hard: You commit before you know what comes next; A closed list has no room for anything unusual; From the keyboard, Save details comes after three Change buttons
 - Still open: Inside a frame, as on the index page, the browser's Back button belongs to the page around the demo

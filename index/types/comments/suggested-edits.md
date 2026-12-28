@@ -4,12 +4,12 @@
 Change the text yourself. The owner accepts or declines each change.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comments.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Texts with one owner and several people who know better: prices, dates, legal lines, translations.
 - Avoid when: It is about an opinion or a question, or everybody may simply edit. Take versions-suggestions/track-changes when several people work on the exact words of a whole document; this one when readers send a few corrections to a page with one owner.
 - Gains: The better wording is there, ready to take; One press for each decision, or one for all; You see exactly which words change
-- Costs: Heavy rewriting turns into a patchwork of crossed-out words; No room for "I am not sure about this"; Accept all is quickly pressed without reading
+- Costs: Heavy rewriting turns into a patchwork of crossed-out words; No room for "I am not sure about this", and no way to bring in a colleague; Accept all is quickly pressed without reading
 - Seen in: Google Docs (suggesting), GitHub (suggested changes in a review), Notion (suggested edits)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/suggested-edits.html (add `?state=writing`, `?state=decided`, `?state=final`, `?state=out-of-date`, `?state=suggest-only`, `?state=none`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/suggested-edits.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/suggested-edits-phone.jpg)
@@ -19,11 +19,11 @@ Rebuild it with the product's own components. Not tested yet.
 1. Bar that stays on top: "4 suggestions", a switch Changes or Final text, Accept all.
 2. Text, 17 px. Removed words crossed out in grey, new words in the accent colour with a line under them.
 3. Card at the right of the paragraph: face, name, time; "Monday 18 → Sunday 17"; the reason; Accept, Decline, Change it.
-4. Decided card: one grey line, "Accepted" or "Declined", with Undo.
+4. Decided card: "Accepted" or "Declined" with Undo, and in grey what the change was.
 
 ## Flow
 
-1. Press a paragraph (or its pencil): it becomes a box with the same letters, in place. Below it: "Why? Optional", Cancel, Suggest.
+1. Press a paragraph (or its pencil): it becomes a box with the same letters, in place, with the cursor where you pressed. Below it: "Why? Optional", Cancel, Suggest.
 2. Suggest: the paragraph shows what goes and what comes, and your card stands beside it.
 3. Accept: the new words become normal text, the card shrinks to "Accepted, Undo".
 4. Decline: the old text stays, the card says "Declined" with "Say why" and Undo. The reason is sent to the writer.
@@ -53,7 +53,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Tab: pencils, cards and their buttons, in the order of the text
-- Enter: suggest. Escape: leave the paragraph as it was
+- Enter: suggest. Escape: with changes in the box it goes to Cancel first; again leaves the paragraph as it was
 - After Accept or Decline the focus is on Undo; Tab goes on to the next card
 
 ## On a phone
@@ -86,3 +86,12 @@ The card stands under its paragraph, full width, with Accept and Decline side by
 - [Before and after for each comment](https://mj1618.github.io/handfeel-ui-library/index/types/comments/before-and-after-check.md): A new version comes back: each comment shows its spot before and after. Say right or not yet.
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/document-editor.md) in Text and block editors: A sheet of paper under one bar with every tool, and a list of contents at the left.
 - [Track changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
+
+## Tested by agents, not by people
+
+- Feel: The quickest way from a mistake to the right words. It is a tool for wording only, and goes quiet when you want to talk.
+- Reached 6 of 10 goals, 2 presses on average, ease 4.4 of 7
+- Easy: The correction itself is the message, so nobody has to type it again; One press accepts, one more takes that back
+- Hard: No way to ask, or to bring in a colleague; What was decided earlier has to be looked up in the history
+- Still open: No place for a question about a suggestion. Combine it with comments beside the text.
+- Verdict: ship-with-caveats

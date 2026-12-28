@@ -4,7 +4,7 @@
 See whether this is the right thing, choose the version, and buy it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: PDP, product detail page, product details, item page, buy box, add to cart page, product gallery, variant picker, technical product page, quick order list, bulk order form, product builder, customiser, product landing page, quick view, quick shop.
+7 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: PDP, product detail page, product details, item page, buy box, add to cart page, product gallery, variant picker, technical product page, quick order list, bulk order form, product builder, customiser, product landing page, quick view, quick shop, tile calculator, flooring calculator, coverage calculator, how much do I need, boxes per square metre.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you run an ordinary shop: a few pictures, a few choices, one item at a time: **Gallery with sticky buy box** (`gallery-with-sticky-buy-box`). Price, version, delivery day and button stay in view while people read. Everybody knows it.
 - If the buyer already knows the kind of thing and must be sure it fits or meets a standard: **Specification-first product page** (`specification-first-product-page`). Measurements, a fit check and documents come before pictures.
 - If business buyers order many sizes or colours of one product at once: **Variant order table** (`variant-order-table`). One number per version, one total and one button. A normal page needs a round for each version.
+- If it is sold in packs but bought for a wall, a floor or a garden: tiles, paint, wallpaper, soil: **Quantity calculator** (`quantity-calculator`). People know the size of their room, not how many packs they need. The page does the sum.
 - If the product is made to order from more than about 50 possible combinations: **Product configurator** (`product-configurator`). The picture and price follow each choice, so nobody orders something they did not imagine.
 - If it is new or costly, you have few products, and people ask why they need it: **Scrolling story product page** (`scrolling-story-product-page`). It explains one reason at a time, with the price and button always there.
 - If people choose by eye from a long list and compare several: **Quick view over the list** (`quick-view`). They keep their place in the list. Build it on top of a full page, never instead of one.
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Gallery with sticky buy box | Large pictures | Box beside the pictures | One at a time | Little, more below | One column, slim buy bar | Low |
 | Variant order table | Table of all versions | A number in each row | Many at once | Almost none | Works, sizes fold | Medium |
 | Specification-first product page | Measurements and fit check | Row under the title | One, in any quantity | Much, made to scan | Good, long | Medium: needs complete data |
+| Quantity calculator | Picture, then your measurements | Box beside the pictures | One, for several rooms | Little, but measure first | Good, slim buy bar | Medium: needs coverage per pack |
 | Quick view over the list | The list behind it | Dialog over the list | One at a time | Very little | A tall sheet, less gain | Low, needs a full page too |
 | Product configurator | Your version, drawn live | Steps beside the picture | One, built by you | Little, much choosing | Works, picture stays on top | High: pictures and rules |
 | Scrolling story product page | A promise and one picture | Sheet, or end of page | One at a time | Much, in a fixed order | Good, much scrolling | High: content per product |
@@ -44,17 +46,22 @@ Every size and colour is a row. Type how many of each, then add all at once. Bes
 Measurements, a fit check and documents come first. The picture is small. Best for: Parts, tools, equipment and anything a buyer has to justify: it must fit, carry, connect or meet a standard. Avoid when: Goods chosen by eye, or when your data is incomplete: a specification with gaps costs more trust than none. In the test: Like asking somebody at the counter who knows the figures. Dry, and it settles the question.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/specification-first-product-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/specification-first-product-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/specification-first-product-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/specification-first-product-page.html)
 
-### 4. Quick view over the list (`quick-view`)
+### 4. Quantity calculator (`quantity-calculator`)
+
+Type the size of your room. The page says how many boxes you need and what they cost. Best for: Goods sold in packs and used by area, length or volume: tiles, flooring, paint, wallpaper, fabric, turf, soil. Avoid when: People buy a number of things, not an amount, or you cannot say for certain how much one pack covers. In the test: Like a shop assistant who does the sum with you: number, reason and price change at every key.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/quantity-calculator.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/quantity-calculator.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/quantity-calculator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/quantity-calculator.html)
+
+### 5. Quick view over the list (`quick-view`)
 
 A dialog over the product list shows enough to choose and buy, then closes. Best for: Long lists of things chosen by eye: clothes, furniture, posters, gifts. Also for adding several things in one visit. Avoid when: Technical goods, short lists, or when better facts on the cards would make it unnecessary. In the test: A quick look and back again. Next stays under the pointer while the desks change.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/quick-view.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/quick-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/quick-view-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/quick-view.html)
 
-### 5. Product configurator (`product-configurator`)
+### 6. Product configurator (`product-configurator`)
 
 Build it from parts. The picture and price change with every choice. Best for: Made to order goods: furniture, bikes, kitchens, computers, signs, engraved gifts. Avoid when: Up to three simple choices: swatches in a buy box are quicker. Also when you cannot show the choices in a picture. In the test: Playful and safe: the picture answers every press, and a choice that cannot work explains itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/product-configurator.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/product-configurator.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/product-configurator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/product-configurator.html)
 
-### 6. Scrolling story product page (`scrolling-story-product-page`)
+### 7. Scrolling story product page (`scrolling-story-product-page`)
 
 Scroll through one reason at a time. The price and buy button stay on top. Best for: One to five products that are new, costly or hard to understand from a picture. Avoid when: Known everyday goods, large catalogues, or people who come back to buy the same thing again. In the test: Calm and persuasive. The desk rises as you scroll, and the button is never far away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/scrolling-story-product-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/scrolling-story-product-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/scrolling-story-product-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/scrolling-story-product-page.html)
@@ -71,14 +78,16 @@ Scroll through one reason at a time. The price and buy button stay on top. Best 
 - No picture that shows the real size. Include one with a person or a known object, and the measurements in words.
 - Reviews, offers and similar products between the name and the button.
 - A chosen version that is not in the address, so a shared link opens another colour.
+- A calculator that leaves out a half-filled room, or adds extra for cuts, without saying so. The number looks right and is not. Say what is in it.
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. The quantity calculator came later and sells floor tiles, not desks: goal 1 does not apply to it, goals 2 to 4 were asked with floor colours and boxes, and goal 5 was only possible there, because no other page turns a room into a number. Goal 4 was done again beside it on the gallery and the order table, and goal 2 on the gallery, with the same numbers as before, 2026-12-28. Tests were done by agents, not by people.
 
 - Best for An ordinary shop, one thing at a time: **Gallery with sticky buy box**. Three presses to a chosen version at both widths, with price, arrival day and button in one block. Nothing had to be learnt.
 - Best for Several versions in one order: **Variant order table**. The only one that showed both versions, the discount for five and one total before adding. Every other option needed a round per version.
 - Best for It has to fit, carry or meet a standard: **Specification-first product page**. The only one that answered "will it suit me" directly: what is too wide, by how much, and the size that fits, in one press.
+- Best for Sold in packs, bought for an area: **Quantity calculator**. From two measurements and a cupboard to the right number of boxes in the basket in 5 presses, at both widths. No other page here does that sum.
 - Best for Made to order from parts: **Product configurator**. The picture, price and ready day followed every press, and parts that do not go together said why.
 - Best for Something new that needs explaining: **Scrolling story product page**. The height question was answered in one sentence beside one picture. It cost one press more than the gallery to buy.
 - Best for Looking through a long list by eye: **Quick view over the list**. Chosen and added without leaving the list. Only on top of a full page: it could not answer whether the product suits.
@@ -89,18 +98,20 @@ Goals:
 3. I want the dark wood with pale legs, not the one shown first.
 4. The light wood with pale legs has run out. What now?
 5. Five for the office: three in one colour, two in another.
+6. My floor is 6.2 by 4.1 metres with a cupboard 1.5 by 0.8 that stays. Get me enough, and not much too much.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
 | Gallery with sticky buy box | 5/5 | 2.6 | 5/5 | 6 | 5/5 | 3 | 5/5 | 5.4 | 0 |
 | Variant order table | 4/5 | 2.2 | 4/5 | 5.2 | 4/5 | 2.2 | 4/5 | 4.6 | 0 |
 | Specification-first product page | 5/5 | 3 | 5/5 | 6 | 5/5 | 3 | 5/5 | 5.6 | 0 |
+| Quantity calculator | 5/5 | 3.6 | 5/5 | 6.2 | 5/5 | 3.6 | 5/5 | 5.6 | 0 |
 | Quick view over the list | 4/5 | 2.4 | 4/5 | 5.4 | 4/5 | 2.4 | 4/5 | 4.8 | 0 |
 | Product configurator | 4/5 | 2.4 | 4/5 | 5.4 | 4/5 | 2.4 | 4/5 | 5 | 0 |
 | Scrolling story product page | 5/5 | 3 | 5/5 | 5.6 | 5/5 | 3 | 5/5 | 5.2 | 0 |
 
 ## Often used with it
 
-[Storefront: finding and buying](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [Shop home pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md), [Feature sections](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md), [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md), [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md)
+[Storefront: finding and buying](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [Shop home pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md), [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md), [Feature sections](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md), [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md), [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=product-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.json

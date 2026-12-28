@@ -4,7 +4,7 @@
 Old version left, new version right, line by line, with unchanged lines folded away.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Code, price lists, settings, translations and other text made of lines.
 - Avoid when: Long flowing paragraphs, or readers who have never seen a diff. Same UX as code-blocks/code-diff. Open that one, unless you want to choose any two versions, comment on a line or see where lines moved.
@@ -29,9 +29,9 @@ Rebuild it with the product's own components. Not tested yet.
 1. Choose the two versions. The later one is on the right
 2. Read down, or press the arrow or n to go from change to change. The current one has a bar at its left edge
 3. Press a fold to see what is in between
-4. Press a line number to comment on that line. The field opens under it
+4. Press a line number to comment on that line. With the mouse on a line its number turns into a plus. The field opens under it
 5. Press "Moved from line 19" to see where a line came from
-6. Tick "Checked": the file folds, its changes leave the count, and the next file moves up
+6. Tick "Checked": the file folds and the next one moves up. The top bar says "1 checked", and "all checked" at the end
 
 ## Behaviour
 
@@ -45,6 +45,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Under 860 px there is one column: old line, then new line. The choice of layout is remembered for wide screens
 - If a file changes after it was checked, the tick goes away
 - An open comment with words in it is not lost when another line is pressed
+- Folding a file by its arrow does not mark it as checked
 
 ## States
 
@@ -65,7 +66,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Always one column, with old and new line under each other and both numbers at the left. The versions and the arrows fill two lines on top.
+Always one column, with old and new line under each other and both numbers at the left. The versions and the arrows fill two lines on top. A line number is still the button for a comment, but nothing shows that without a mouse, so add a line that says it.
 
 ## Accessibility
 
@@ -93,4 +94,15 @@ Always one column, with old and new line under each other and both numbers at th
 - [Version history](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/version-history.md): Pick an earlier version from a list, see what changed, and restore all or one paragraph.
 - [Track changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/track-changes.md): Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
 - [Code diff](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks/code-diff.md) in Code blocks and snippets: Removed lines in red, added lines in green, in one column or side by side.
+- Alternative to [Conflicting record comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
+- Alternative to [Before and after comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
 - Alternative to [Two-sided performance review](https://mj1618.github.io/handfeel-ui-library/index/types/hiring/two-sided-performance-review.md) in Hiring and performance reviews: Employee and manager answer the same questions, then see both answers side by side.
+
+## Tested by agents, not by people
+
+- Feel: Exact but passive. Every difference is there, level with the old line, and then it is up to you.
+- Reached 2 of 10 goals, 0.4 presses on average, ease 2.8 of 7
+- Easy: n and p go through all 13 changes; The changed word is marked inside the line; Folded lines keep a long text short
+- Hard: No yes, no or way back: only comments and a tick for each file; On a phone each line is there twice, one under the other; On a phone nothing shows that a line number opens a comment
+- Still open: On a touch screen nothing tells that the line number is the button for a comment
+- Verdict: ship-with-caveats

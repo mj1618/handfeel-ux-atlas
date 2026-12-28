@@ -49,6 +49,8 @@ Rebuild it with the product's own components.
 - The products named here search by free time; adding travel both ways and “nearly fits” is our addition
 - Searching for something that does not fit opens the last group at once, with the reason: the event is found, not hidden
 - Hours are ordinary lists that stay in place, so “9 am” can be typed
+- Places left belong to one date of a weekly event, never to the whole series
+- The window of an event that repeats has buttons for up to six dates with places left or “Sold out”; save and tickets follow the chosen date
 
 ## States
 
@@ -103,9 +105,9 @@ The sentence becomes a small form of three lines. The hour line spans the full w
 
 ## Tested by agents, not by people
 
-- Feel: Feels like a helpful friend: when to leave and when you are back. But every question starts with setting day and hours.
-- Reached 10 of 10 goals, 2.8 presses on average, ease 4.9 of 7
-- Easy: After choosing 7 pm only what can still be reached is left, with the time to be home; Starting in Alderton on foot found the vinyl night and said you would be back 15 minutes too late
-- Hard: The hours stay from the last day, so tomorrow morning needs two settings; No pictures and no advice: weak for people without a plan; Six settings for a certain day in another town
+- Feel: Like a helpful friend: when to leave and when you are back. But every question starts with setting a day and hours.
+- Reached 10 of 10 goals, 5.6 presses on average, ease 4.5 of 7
+- Easy: With Sunday 8 am to 1 pm and Family one event was left, with “Leave 9:35 am, back 12:25 pm”; What does not fit is one press away, each with its reason
+- Hard: The most presses for a certain day: nine for the concert on 16 January, the list took two or three; The hours stay from the last question, so tonight needs two settings; No pictures and no advice: weak for people without a plan
 - Still open: Travel times in the demo are estimates; a real page needs a route service; Shows one day at a time
 - Verdict: ship-with-caveats

@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open a business account: delegate a question</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); height: 56px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); }
+  .bar__brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: var(--fw-strong); }
+  .bar__end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-3); }
+  .col { width: min(var(--col, 640px), 100%); margin-inline: auto; padding: var(--sp-10) var(--sp-4) var(--sp-16); }
+  .col h1, .over h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); }
+  .lead { margin: var(--sp-1) 0 0; color: var(--text-muted); max-width: 60ch; text-wrap: pretty; }
+  .qs { display: grid; gap: var(--sp-6); max-width: 520px; }
+  .qs .ui-label { justify-content: start; }
+  .qs [role="radiogroup"] .ui-choices, .qs [role="group"] .ui-choices { margin-top: 2px; }
+  .ui-choices--list > .ui-choice { min-height: 44px; }
+  .ui-choices--list > .ui-choice:first-child { border-radius: calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0 0; } .ui-choices--list > .ui-choice:last-child { border-radius: 0 0 calc(var(--r-md) - 1px) calc(var(--r-md) - 1px); }
+  .linkbtn { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; min-height: 24px; }
+  .linkbtn:hover { text-decoration-color: currentColor; }
+  .over { display: grid; gap: var(--sp-6); }
+  .over__say { display: flex; gap: 10px; align-items: flex-start; } .over__say > .ui-icon { margin-top: 6px; } .over__say > .ui-icon.is-good { color: var(--good); }
+  h1:focus, h2:focus, h3:focus { outline: 0; }
+  @media (min-width: 641px) and (max-width: 840px) { .col { padding-inline: var(--sp-6); } }
+  @media (max-width: 640px) {
+    html { scroll-padding: 16px 0 96px; }
+    .bar { padding: 0 var(--sp-2) 0 var(--sp-4); } .bar__more, .bar__saved { display: none; }
+    .col { padding-top: var(--sp-6); padding-bottom: var(--sp-10); }
+    .linkbtn { min-height: 44px; }
+    .qs .ui-choices:not(.ui-choices--list) > .ui-choice { min-height: 32px; align-items: center; }
+  }
+  /* ---------- This option ---------- */
+  .col { --col: 872px; }
+  .split { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; align-items: start; }
+  .over-top { display: none; }
+  .parts { margin: 0 0 0 -10px; padding: 0; list-style: none; display: grid; gap: 2px; }
+  .parts li > * { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 2px 10px; align-items: center; width: 100%; min-height: 36px; padding: 8px 10px; border: 0; border-radius: var(--r-md); background: none; font: inherit; line-height: 20px; text-align: left; color: var(--text); }
+  .parts button { cursor: pointer; } .parts button:hover { background: var(--wash-1); }
+  .parts li > span { color: var(--text-muted); } .parts li[aria-current] > * { background: var(--wash-2); font-weight: var(--fw-strong); color: var(--text); }
+  .parts small { grid-column: 2; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); } .parts .is-bad small, .parts .is-bad .ui-icon { color: var(--bad); }
+  .asked { margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .asked h2 { margin: 0 0 var(--sp-1); font-size: var(--fs-14); line-height: 20px; }
+  .asked ul { margin: 0 0 0 -10px; padding: 0; list-style: none; }
+  .asked button { display: grid; gap: 1px; width: 100%; padding: 8px 10px; border: 0; border-radius: var(--r-md); background: none; font: inherit; text-align: left; color: var(--text); cursor: pointer; } .asked button:hover { background: var(--wash-1); }
+  .asked small { display: flex; gap: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; min-width: 0; } .asked small .ui-icon { flex: none; margin-top: 1px; } .asked small.is-bad { color: var(--bad); }
+  .step-of { margin: 0 0 var(--sp-1); font-size: var(--fs-13); color: var(--text-muted); }
+  #form > .qs { margin-top: var(--sp-6); gap: var(--sp-8); }
+  .q { position: relative; display: grid; gap: var(--sp-2); } .q:has(> [data-f][hidden]) { display: none; }
+  .q__ask { position: absolute; top: -4px; right: -10px; } .q--can > .ui-field > .ui-label { padding-right: 136px; }
+  .q__from { margin-top: var(--sp-1); display: flex; align-items: flex-start; gap: 10px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; } .q__from p { margin: 0; } .q__from .ui-avatar { flex: none; } .q__from b { color: var(--text); font-weight: var(--fw-medium); }
+  .q__from.is-bad { color: var(--text); } .q__from.is-bad > .ui-icon { color: var(--bad); margin-top: 1px; }
+  .wait { display: grid; gap: var(--sp-3); padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); background: color-mix(in oklab, var(--surface-2) 55%, var(--surface)); } .wait:focus { outline: 0; }
+  .wait__who { display: flex; gap: var(--sp-3); align-items: flex-start; } .wait__who > div { min-width: 0; overflow-wrap: anywhere; } .wait p { margin: 0; } .wait__who p + p { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); margin-top: 1px; }
+  .wait__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .foot { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-8); } .foot p { margin: 0 0 0 var(--sp-2); color: var(--text-muted); }
+  .sums { margin-top: var(--sp-6); } .sums > .ui-alert { margin-bottom: var(--sp-6); }
+  .sum { border-top: 1px solid var(--line); padding: var(--sp-4) 0; } .sum__head { display: flex; align-items: center; justify-content: space-between; min-height: 32px; } .sum__head .ui-btn { margin-right: -8px; } .sum__head h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; }
+  .sum .ui-dl { grid-template-columns: minmax(0, 176px) minmax(0, 1fr); } .sum dd { overflow-wrap: anywhere; } .sum dd small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .sum dd.is-bad { color: var(--bad); }
+  .guestbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); padding: var(--sp-2) var(--sp-6); border-bottom: 1px solid var(--line); background: var(--surface-2); } .guestbar p { margin: 0; }
+  .guest { max-width: 520px; margin-inline: auto; } .guest .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .guest blockquote { margin: var(--sp-5) 0 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); overflow-wrap: anywhere; } .guest blockquote footer { font-size: var(--fs-13); color: var(--text-muted); }
+  .guest .qs { margin-top: var(--sp-6); } .guest .ui-small { margin: var(--sp-5) 0 0; }
+  .pick { display: grid; gap: var(--sp-5); } .pick .ui-small { margin: 0; }
+  @media (max-width: 860px) {
+    .split { display: block; } .split > aside { display: none; }
+    .over-top { display: flex; align-items: center; gap: var(--sp-3); width: calc(100% + 2 * var(--edge)); min-height: 52px; margin: calc(-1 * var(--sp-10)) calc(-1 * var(--edge)) var(--sp-6); padding: 8px var(--edge); border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+    .over-top > span { flex: 1; min-width: 0; color: var(--text-muted); } .over-top b { color: var(--text); } .over-top small { font-size: var(--fs-13); line-height: 18px; text-align: right; } .over-top small.is-bad { color: var(--bad); } .over-top .ui-icon { flex: none; }
+    .col { --edge: var(--sp-6); } .asked { margin-inline: 0; }
+  }
+  @media (max-width: 640px) {
+    .col { --edge: var(--sp-4); }
+    main:has(#form) { display: flex; flex-direction: column; min-height: calc(100dvh - 56px); } .col:has(#form) { width: 100%; flex: 1; display: flex; flex-direction: column; padding-bottom: 0; } .split { flex: 1; display: flex; flex-direction: column; align-items: stretch; } #form { flex: 1; display: flex; flex-direction: column; }
+    .over-top { margin-top: calc(-1 * var(--sp-6)); margin-bottom: var(--sp-5); }
+    .q__ask { position: relative; top: 0; right: 0; justify-self: start; margin-left: -10px; } .q--can > .ui-field > .ui-label { padding-right: 0; }
+    .foot { position: sticky; bottom: 0; z-index: 2; flex-wrap: nowrap; margin: auto calc(-1 * var(--sp-4)) 0; padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); } .foot .ui-btn--primary { flex: 1; min-width: 0; white-space: normal; } #form > .qs, .sums { padding-bottom: var(--sp-8); }
+    .wait__do .ui-btn { flex: 1 1 auto; } .parts li > *, .asked button { min-height: 44px; }
+    .sum .ui-dl { grid-template-columns: minmax(0, 1fr); row-gap: 0; } .sum .ui-dl dd { margin-bottom: var(--sp-3); }
+    .guestbar { padding-inline: var(--sp-4); } .guest .foot { flex-wrap: wrap; } .guest .foot .ui-btn { flex: 1 1 100%; } .guest .foot:has(.ui-btn + .ui-btn) { position: static; border: 0; margin-top: var(--sp-6); padding-inline: 0; margin-inline: 0; }
+  }
+  .held .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 6px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<header class="bar"><span class="bar__brand"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span>Northfield<span class="bar__more"> Business Accounts</span></span></span><div class="bar__end"><button class="ui-btn ui-btn--ghost" type="button" id="leave">Save and leave</button></div></header>
+<main><div id="strip"></div><div class="col" id="col"></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask-box" data-ui-strict aria-labelledby="ask-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><form id="ask-form" novalidate style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t">Ask somebody</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="ask-b"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" id="ask-copy">Copy a link</button><button class="ui-btn ui-btn--primary" id="ask-go">Send</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="parts-box" aria-labelledby="parts-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="parts-t">Your application</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="parts-b"></div></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  /* ---------- The application itself: the same questions and answers in every option of this type ---------- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id);
+  const esc = ui.escape, ICON = (n, sm = 'sm') => ui.icon(n, sm);
+  const KEPT = 'Mon 25 January 2027';
+  const Q = {
+    name: { label: 'Full name', auto: 'name', none: 'Enter your full name', ask: 'What is your full name?', why: 'As it is on your passport or driver licence.' },
+    email: { label: 'Email', type: 'email', auto: 'email', none: 'Enter your email address', ask: 'What is your email address?', why: 'We send your call time and a copy of your answers here.' },
+    phone: { label: 'Phone', type: 'tel', auto: 'tel', none: 'Enter your phone number', ask: 'What is your phone number?', why: 'Only for the ID check, if the video call drops out.', help: 'Only for the ID check, if the video call drops out.' },
+    company: { label: 'Business name', auto: 'organization', none: 'Enter the name of the business', ask: 'What is the business called?', why: 'It is printed on your cards and statements.' },
+    place: { label: 'Where is it registered?', row: 'Registered in', opts: [['au', 'Australia'], ['nz', 'New Zealand'], ['other', 'Another country']], none: 'Choose the country', ask: 'Where is your business registered?', why: 'We can open accounts in Australia and New Zealand.' },
+    others: { label: 'Does anyone else own 25% or more?', row: 'Other owner', opts: [['no', 'No, only me'], ['yes', 'Yes']], none: 'Choose yes or no', ask: 'Does anyone else own 25% or more of the business?', why: 'By law we have to know everybody who owns a large part.' },
+    oname: { label: 'Other owner’s full name', row: 'Owner’s name', none: 'Enter the other owner’s full name', ask: 'What is the other owner’s full name?', why: 'As it is on their passport or driver licence.' },
+    omail: { label: 'Other owner’s email', row: 'Owner’s email', type: 'email', none: 'Enter the other owner’s email address', ask: 'What is the other owner’s email?', why: 'We write to them once, to confirm who they are.', help: 'We write to them once, to confirm who they are.' },
+    volume: { label: 'How much will come in each month?', row: 'Monthly turnover', opts: [['low', 'Up to $10,000'], ['mid', '$10,000 to $50,000'], ['high', 'More than $50,000']], none: 'Choose an amount', why: 'A guess is fine. It decides which plans fit you.' },
+    abroad: { label: 'Will you send money abroad?', row: 'Money abroad', opts: [['no', 'No'], ['yes', 'Yes'], ['unsure', 'I am not sure yet']], none: 'Choose yes, no or not sure', why: 'You can switch this on later as well.' },
+    team: { label: 'Who else needs access?', row: 'Access', many: true, opts: [['accountant', 'Accountant'], ['bookkeeper', 'Bookkeeper'], ['staff', 'Staff with cards'], ['none', 'Nobody else']], none: 'Choose who needs access, or Nobody else', why: 'Tick all that apply. Nobody is invited yet.' },
+    rights: { label: 'Can your accountant make payments?', row: 'Accountant can', opts: [['view', 'No, only view'], ['pay', 'Yes, view and pay'], ['unsure', 'I am not sure yet']], none: 'Choose what your accountant can do', why: 'If you are not sure, we start with view only.' },
+    plan: { label: 'Which plan do you want?', row: 'Plan', list: true, opts: [['starter', 'Starter', 'Free. Up to $10,000 in each month, 1 card.'], ['business', 'Business', '$15 a month. No limit, 5 cards.'], ['plus', 'Plus', '$49 a month. No limit, 25 cards, payments with two approvals.']], none: 'Choose a plan', why: 'You can change it at any time.' },
+    call: { label: 'When can we call you?', row: 'Video call', list: true, opts: [['tue10', 'Tue 29 December, 10:00 am'], ['tue14', 'Tue 29 December, 2:30 pm'], ['wed9', 'Wed 30 December, 9:15 am'], ['mon11', 'Mon 4 January, 11:15 am']], none: 'Choose a time for the call', ask: 'When can we call you to check your ID?', why: 'A video call of about 10 minutes. Have your passport or driver licence with you.', help: 'About 10 minutes, on video. Have your passport or driver licence with you.' },
+    note: { label: 'Anything we should know before the call?', row: 'Note', area: true, optional: true },
+  };
+  const ORDER = Object.keys(Q);
+  const ME = { name: 'Dana Whitlock', email: 'dana@whitlockdesign.example', phone: '0491 570 156', company: 'Whitlock Design Studio', place: 'au', others: 'yes', oname: 'Rafael Moreno', omail: 'rafael@whitlockdesign.example', volume: 'low', abroad: 'no', team: ['accountant'], rights: 'view', plan: 'business', call: 'tue10', note: 'Rafael can join the call from 10:15.' };
+  const some = (...ids) => Object.fromEntries(ids.map((id) => [id, ME[id]]));
+  /* Some questions only exist because of another answer. */
+  const shown = (id, a) => id === 'oname' || id === 'omail' ? a.others === 'yes' : id === 'rights' ? !!a.team?.includes('accountant') : true;
+  const clash = (a) => a.plan === 'starter' && a.volume && a.volume !== 'low' ? 'Starter takes up to $10,000 a month, and you expect ' + (a.volume === 'mid' ? '$10,000 to $50,000' : 'more than $50,000') + '. Choose another plan, or change the amount.' : '';
+  const has = (v) => Array.isArray(v) ? v.length > 0 : !!v;
+  const mailOk = (v) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v);
+  const mailSays = (v) => !v.includes('@') ? 'An email address has an @ in it' : v.split('@').length > 2 ? 'An email address has only one\u00a0@' : /@[^.\s]/.test(v) ? 'Add the ending, such as .com' : 'Add the part after the @, such as company.com';
+  const digits = (v) => v.replace(/\D/g, '').replace(/^61/, '0');
+  function fault(id, a) {
+    const v = a[id], q = Q[id];
+    if (!shown(id, a)) return '';
+    if (!has(v)) return q.optional ? '' : q.none;
+    if (q.type === 'email' && !mailOk(v)) return mailSays(v);
+    if (q.type === 'tel' && !/^0\d{9}$/.test(digits(v))) return 'A phone number has 10 digits, such as 0491 570 156';
+    if (id === 'place' && v === 'other') return 'We can only open accounts in Australia and New Zealand for now';
+    return id === 'plan' ? clash(a) : '';
+  }
+  const faults = (ids, a) => ids.filter((id) => fault(id, a));
+  const word = (id, v) => (Q[id].opts.find((o) => o[0] === v) ?? [])[1] ?? '';
+  const says = (id, a) => { const v = a[id]; if (!has(v)) return ''; if (!Q[id].opts) return Q[id].type === 'tel' ? v.replace(/ /g, '\u00a0') : v; return Array.isArray(v) ? v.map((x) => word(id, x)).join(', ') : word(id, v); };
+  /* One question as a field. `bare` leaves out the label and help, for a page that already has them in its heading. */
+  function field(id, a, o = {}) {
+    const q = Q[id], v = a[id] ?? (q.many ? [] : ''), help = o.bare ? '' : q.help ?? '', d = (help ? 'h-' + id + ' ' : '') + (o.bare ? 'why ' : '') + 'e-' + id;
+    const list = o.bare || q.list, lab = o.bare ? 'ask' : 'l-' + id, hint = q.optional ? ' <span class="ui-label__hint">Optional</span>' : '';
+    const err = '<p class="ui-error" id="e-' + id + '" hidden>' + ICON('alert') + '<span></span></p>', hp = help ? '<p class="ui-help" id="h-' + id + '">' + esc(help) + '</p>' : '';
+    if (q.opts) return '<div class="ui-field" data-f="' + id + '" role="' + (q.many ? 'group' : 'radiogroup') + '" aria-labelledby="' + lab + '" aria-describedby="' + d + '"' + (shown(id, a) ? '' : ' hidden') + '>' + (o.bare ? '' : '<span class="ui-label" id="l-' + id + '">' + esc(q.label) + '</span>') + hp + '<div class="ui-choices' + (list ? ' ui-choices--list' : '') + '">' + q.opts.map(([val, t, sub]) => '<label class="ui-choice"><input class="' + (q.many ? 'ui-check' : 'ui-radio') + '" type="' + (q.many ? 'checkbox' : 'radio') + '" name="' + id + '" value="' + val + '"' + ((q.many ? v.includes(val) : v === val) ? ' checked' : '') + '>' + (sub ? '<span class="ui-choice__text"><span>' + esc(t) + '</span><span class="ui-small ui-muted">' + esc(sub) + '</span></span>' : '<span>' + esc(t) + '</span>') + '</label>').join('') + '</div>' + err + '</div>';
+    const at = ' id="f-' + id + '" name="' + id + '" aria-describedby="' + d + '"' + (q.auto ? ' autocomplete="' + q.auto + '"' : '') + (o.bare ? ' aria-labelledby="ask"' : '');
+    return '<div class="ui-field" data-f="' + id + '"' + (shown(id, a) ? '' : ' hidden') + '>' + (o.bare ? '' : '<label class="ui-label" for="f-' + id + '">' + esc(q.label) + hint + '</label>') + (q.area ? '<textarea class="ui-textarea"' + at + '>' + esc(v) + '</textarea>' : '<input class="ui-input' + (o.bare ? ' ui-input--xl' : '') + '" type="' + (q.type ?? 'text') + '"' + at + ' value="' + esc(v) + '">') + hp + err + '</div>';
+  }
+  function mark(id, msg, root = document) {
+    const box = $('[data-f="' + id + '"]', root); if (!box) return;
+    const p = $('.ui-error', box); if (!p) return; p.hidden = !msg; $('span', p).textContent = msg;
+    const t = box.getAttribute('role') === 'radiogroup' ? box : $('.ui-input, .ui-textarea', box);
+    if (t) msg ? t.setAttribute('aria-invalid', true) : t.removeAttribute('aria-invalid');
+  }
+  const goTo = (id, root = document) => { const b = $('[data-f="' + id + '"]', root), i = b && ($('input:checked', b) || $('input, textarea, select', b)); if (i) { b.scrollIntoView({ block: 'center' }); i.focus({ preventScroll: true }); } };
+  /* Answers are kept at every key press. Nothing turns red until somebody leaves a wrong address or presses the button. */
+  function listen(root, a, after = () => {}) {
+    const take = (e) => {
+      const t = e.target, id = t.name, q = Q[id]; if (!q) return;
+      if (q.many) { if (t.checked) $$('input', t.closest('[data-f]')).forEach((x) => { if (x !== t && (t.value === 'none' || x.value === 'none')) x.checked = false; }); a[id] = $$('input:checked', t.closest('[data-f]')).map((x) => x.value); }
+      else if (q.opts) a[id] = t.value; else a[id] = t.value.trim();
+      $$('[data-f]', root).forEach((b) => { b.hidden = !shown(b.dataset.f, a); });
+      const p = by('e-' + id); if (p && !p.hidden && !fault(id, a)) mark(id, '', root);
+      if (!clash(a)) { const c = by('e-plan'); if (c && !c.hidden && a.plan) mark('plan', '', root); }
+      after(id, e.type);
+    };
+    root.addEventListener('input', take);
+    root.addEventListener('change', (e) => {
+      const id = e.target.name, q = Q[id]; if (!q) return;
+      if (q.type === 'tel' && /^0\d{9}$/.test(digits(e.target.value))) { a[id] = e.target.value = digits(e.target.value).replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3'); }
+      if (q.type && a[id]) mark(id, fault(id, a), root);
+    });
+  }
+  /* A double press counts once. And a press on a button lands, even when leaving the field makes a message above it come or go. */
+  let press = { t: -1e4, x: 0, y: 0 };
+  const again = (e) => performance.now() - press.t < 500 && (e.detail > 1 || Math.hypot(e.clientX - press.x, e.clientY - press.y) < 24);
+  document.addEventListener('mousedown', (e) => { if (e.target.closest('.ui-btn') || again(e)) e.preventDefault(); });
+  document.addEventListener('click', (e) => {
+    if (!e.detail) return;
+    if (again(e)) { e.preventDefault(); return e.stopImmediatePropagation(); }
+    if (!e.target.closest('button')) return;
+    press = { t: performance.now(), x: e.clientX, y: e.clientY };
+    const f = document.activeElement; if (f?.matches('input:not([type=radio]):not([type=checkbox]), textarea')) f.blur();
+  }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.repeat && !e.target.matches('textarea')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  const land = (el) => { scrollTo(0, 0); el?.focus({ preventScroll: true, focusVisible: false }); };
+  /* The browser's Back button walks through the steps, never out of them with the answers lost. */
+  const past = { go(s, swap) { try { history[swap ? 'replaceState' : 'pushState'](s, ''); } catch { } } };
+  const callDay = (a) => says('call', a) || 'Tue 29 December, 10:00 am';
+  function sentPage(a) {
+    return '<div class="over"><div class="over__say">' + ui.icon('check-circle').replace('ui-icon', 'ui-icon is-good') + '<div><h1 tabindex="-1">We have your application</h1><p class="lead">Your number is <b class="ui-num">NB-2046</b>. A copy is on its way to ' + esc(a.email || ME.email) + '.</p></div></div><section><div class="ui-heading"><h2>What happens now</h2></div><ol class="ui-timeline" style="margin-top:12px"><li class="is-done"><span>You sent it</span><time>Today, Mon 28 December</time></li><li class="is-next"><span>ID check on a video call</span><time>' + esc(callDay(a)) + '</time></li><li class="is-next"><span>Your account opens</span><time>Within 2 working days after the call</time></li></ol></section><p class="ui-muted" style="margin:0">Something changed? Reply to the email. You do not need to apply again.</p></div>';
+  }
+  function awayPage(a, where, line) {
+    return '<div class="over"><div class="over__say">' + ui.icon('clock') + '<div><h1 tabindex="-1">Your answers are kept until ' + KEPT + '</h1><p class="lead">' + (a.email && mailOk(a.email) ? 'The link we sent to ' + esc(a.email) + ' brings you back here, on any device.' : 'Come back to this page on this device. Add your email in the form and we send you a link for any other.') + ' ' + esc(line) + '</p></div></div><div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="resume">Carry on with ' + esc(where) + '</button></div></div>';
+  }
+
+  /* ---------- This option ---------- */
+  const PARTS = [
+    { id: 'you', name: 'Details', title: 'Your details', lead: 'So we know who is opening the account.', f: ['name', 'email', 'phone'] },
+    { id: 'biz', name: 'Business', title: 'Your business', lead: 'As it is on your registration papers.', f: ['company', 'place', 'others', 'oname', 'omail'] },
+    { id: 'money', name: 'Payments', lead: 'A guess is fine. It decides which plans fit you.', f: ['volume', 'abroad'] },
+    { id: 'plan', name: 'Plan', title: 'Plan and access', lead: 'You can change both at any time.', f: ['plan', 'team', 'rights'] },
+    { id: 'call', name: 'ID check', lead: 'The last thing we need before the account opens.', f: ['call', 'note'] },
+    { id: 'check', name: 'Check and send', title: 'Check and send', lead: 'Nothing has been sent yet.', f: [] },
+  ];
+  const P = (id) => PARTS.find((p) => p.id === id), partOf = (id) => PARTS.find((p) => p.f.includes(id));
+  /* Somebody else can know these. Your own name, your own phone and your own diary are for you. */
+  const CAN = ['company', 'place', 'others', 'oname', 'omail', 'volume', 'abroad', 'plan', 'team', 'rights'];
+  /* The same question for a reader who is not the owner of the form. */
+  const biz = () => a.company || 'the business';
+  const TO = { company: () => 'What is the business called?', place: () => 'Where is ' + biz() + ' registered?', others: () => 'Does anyone besides ' + me() + ' own 25% or more of ' + biz() + '?', oname: () => 'What is the other owner’s full name?', omail: () => 'What is the other owner’s email?', volume: () => 'How much comes in for ' + biz() + ' each month?', abroad: () => 'Will ' + biz() + ' send money abroad?', plan: () => 'Which plan suits ' + biz() + '?', team: () => 'Besides ' + me() + ', who needs access to the account?', rights: () => 'Should the accountant be able to make payments?' };
+  const SHORT = (id) => ({ volume: 'Monthly turnover', others: 'Other owner', company: 'Business name' })[id] ?? Q[id].row ?? Q[id].label;
+  const a = {}, asks = {}, people = [];               /* asks[question] = { who, state: wait | came | unknown, note, before, said, by } */
+  let at = 'you', seen = new Set(['you']), tried = new Set(), timer, guest = null, target = '';
+  const me = () => a.name || ME.name, first = (n) => n.split(' ')[0];
+  const who = (id) => people.find((p) => p.key === asks[id]?.who);
+  const waits = (id) => asks[id]?.state === 'wait' && shown(id, a);
+  const waiting = () => Object.keys(asks).filter(waits), gap = (id) => waits(id) ? '' : fault(id, a), gaps = (p) => p.f.filter(gap);
+  const needs = (p) => p.id !== 'check' && (!seen.has(p.id) || gaps(p).length > 0);
+  const far = () => Math.max(...PARTS.map((p, i) => seen.has(p.id) ? i : 0));
+  const ini = (n) => n.split(/\s+/).map((x) => x[0]).slice(0, 2).join('').toUpperCase();
+  const face = (p, size = 'sm') => '<span class="ui-avatar ui-avatar--' + size + ' ui-avatar--' + (1 + [...p.name].reduce((n, c) => n + c.charCodeAt(0), 0) % 6) + '" aria-hidden="true">' + esc(ini(p.name)) + '</span>';
+  const names = (l) => { const n = [...new Set(l.map((id) => who(id).name))]; return n.length < 2 ? n[0] ?? '' : n.slice(0, -1).join(', ') + ' and ' + n.at(-1); };
+  const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+
+  /* What a part still needs, in two or three words. Quiet when there is nothing to say. */
+  function mood(p) {
+    if (p.id === 'check' || !seen.has(p.id)) return ['', ''];
+    const w = p.f.filter(waits).length, g = gaps(p), un = g.filter((id) => asks[id]?.state === 'unknown').length;
+    if (p.f.includes('plan') && has(a.plan) && clash(a)) return ['Look again', 'bad'];
+    if (un && p.id !== at) return [plural(un, 'needs', 'need') + ' an answer', 'bad'];
+    if (g.length && p.id !== at && (tried.has(p.id) || p.f.some((id) => has(a[id])))) return [g.length + ' to answer', 'bad'];
+    return w ? [w + ' waiting', 'wait'] : ['', g.length ? '' : 'done'];
+  }
+  function overview() {
+    const f = far(), list = Object.keys(asks).filter((id) => shown(id, a));
+    const line = (id) => { const k = asks[id], n = esc(who(id).name); return k.state === 'wait' ? '<small>' + ICON('clock') + 'Waiting for ' + n + '</small>' : k.state === 'came' ? '<small>' + ICON('check') + (says(id, a) === k.said ? n + ' answered' : 'You changed the answer') + '</small>' : has(a[id]) ? '<small>' + ICON('check') + 'You answered it</small>' : '<small class="is-bad">' + ICON('alert') + n + ' does not know</small>'; };
+    return '<nav aria-label="Parts"><ol class="parts">' + PARTS.map((p, i) => { const [t, k] = mood(p), open = i <= f || seen.has(p.id), ic = k === 'bad' ? 'alert' : k === 'wait' ? 'clock' : k === 'done' && p.id !== at ? 'check' : p.id === at ? 'arrow-right' : 'circle', b = ICON(ic) + '<span>' + p.name + (k === 'done' && p.id !== at ? '<span class="ui-sr"> done</span>' : '') + '</span>' + (t ? '<small>' + t + '</small>' : ''); return '<li' + (p.id === at ? ' aria-current="step"' : '') + (k === 'bad' ? ' class="is-bad"' : '') + '>' + (open && p.id !== at ? '<button type="button" data-to="' + p.id + '">' + b + '</button>' : '<span>' + b + '</span>') + '</li>'; }).join('') + '</ol></nav>' +
+      (list.length ? '<section class="asked"><h2>Asked</h2><ul>' + list.map((id) => '<li><button type="button" data-show="' + id + '"><span>' + esc(SHORT(id)) + '</span>' + line(id) + '</button></li>').join('') + '</ul></section>' : '');
+  }
+  /* Only the overview is drawn again while somebody types, never the fields. */
+  function side() {
+    const o = overview(), el = $('.split > aside'); if (!el) return;
+    if (el.innerHTML !== o) el.innerHTML = o;
+    by('parts-b').innerHTML = o;                       /* the same overview in the phone's sheet */
+    const w = waiting().length, bad = PARTS.filter((p) => mood(p)[1] === 'bad' && p.id !== at).length, i = PARTS.indexOf(P(at));
+    $('.over-top').innerHTML = '<span>Part ' + (i + 1) + ' of ' + PARTS.length + ' <b>' + P(at).name + '</b></span>' + (bad || w ? '<small' + (bad ? ' class="is-bad"' : '') + '>' + (bad ? bad + ' to look at' : w + ' waiting') + '</small>' : '') + ICON('chevron-down');
+    const n = by('next'); if (n && at !== 'check') n.textContent = seen.has('check') && nextOf().id === 'check' ? 'Save and check' : 'Next: ' + nextOf().name;
+  }
+  const nextOf = () => seen.has('check') ? PARTS.find((p) => p.id !== at && needs(p)) ?? P('check') : PARTS[PARTS.indexOf(P(at)) + 1];
+
+  /* One question: its field, a way to ask somebody, and who answered it. Or, while it is away, who has it. */
+  function one(id) {
+    const k = asks[id], p = who(id), can = CAN.includes(id), hid = shown(id, a) ? '' : ' hidden';
+    if (k?.state === 'wait') return '<div class="q" data-q="' + id + '"><div class="ui-field" data-f="' + id + '"' + hid + '><span class="ui-label" id="w-' + id + '">' + esc(Q[id].label) + '</span><div class="wait" role="group" tabindex="-1" aria-labelledby="w-' + id + '"><div class="wait__who">' + face(p, 'md') + '<div><p><b>Waiting for ' + esc(p.name) + '</b></p><p>' + (k.mail ? 'Asked today at ' + esc(p.mail) + '. We remind them once, on Wed 30 December.' : 'You have the link. Send it to ' + esc(first(p.name)) + ' yourself, we do not write to them.') + '</p></div></div><div class="wait__do"><button class="ui-btn ui-btn--sm" type="button" data-mine="' + id + '">Answer it myself</button><button class="ui-btn ui-btn--sm" type="button" data-ui-copy="https://northfield.example/q/' + p.key + '">Copy their link</button><button class="ui-btn ui-btn--sm" type="button" data-guest="' + p.key + '">See their page</button></div></div></div></div>';
+    let from = '';
+    if (k?.state === 'came') { const same = says(id, a) === k.said; from = '<div class="q__from" data-from="' + id + '">' + face(p, 'xs') + '<p>' + fromWords(id, same) + '</p></div>'; }
+    if (k?.state === 'unknown') from = '<div class="q__from is-bad" data-from="' + id + '">' + ICON('alert') + '<p><b>' + esc(k.by) + ' does not know this.</b>' + (k.note ? ' “' + esc(k.note) + '”' : '') + ' Answer it yourself, or ask somebody else.</p></div>';
+    return '<div class="q' + (can ? ' q--can' : '') + '" data-q="' + id + '">' + field(id, a) + from + (can ? '<button class="ui-btn ui-btn--ghost ui-btn--sm q__ask" type="button" data-ask="' + id + '" aria-label="Ask somebody: ' + esc(SHORT(id)) + '">' + ICON('user-plus') + 'Ask somebody</button>' : '') + '</div>';
+  }
+  const fromWords = (id, same) => { const k = asks[id]; return same ? '<b>' + esc(k.by) + ' answered this today.</b>' + (k.note ? ' “' + esc(k.note) + '”' : '') : '<b>You changed this.</b> ' + esc(k.by) + ' answered “' + esc(k.said) + '”. <button class="linkbtn" type="button" data-putback="' + id + '">Use that</button>'; };
+  const spot = (el) => el && ($('.wait', el) ?? $('input:checked', el) ?? $('input', el));   /* where the focus belongs in a question */
+  function again1(id) { const el = $('[data-q="' + id + '"]'); if (!el) return; const had = el.contains(document.activeElement); el.outerHTML = one(id); $$('[data-f]', by('col')).forEach((b) => { b.hidden = !shown(b.dataset.f, a); }); if (had) spot($('[data-q="' + id + '"]'))?.focus({ preventScroll: true }); if (id === 'plan' || id === 'volume') { if (by('e-plan') && clash(a)) mark('plan', clash(a)); } }
+
+  function check() {
+    const w = waiting(), bad = PARTS.filter(needs);
+    return '<div class="sums">' + (bad.length ? '<div class="ui-alert ui-alert--bad" id="stop" tabindex="-1">' + ui.icon('alert') + '<div class="ui-alert__body"><p class="ui-alert__title">' + (bad.length === 1 ? 'One part needs you before this can go' : bad.length + ' parts need you before this can go') + '</p>' + bad.map((p) => '<p><button class="linkbtn" type="button" data-to="' + p.id + '">' + p.name + '</button> ' + (p.f.includes('plan') && clash(a) ? 'does not fit the monthly turnover any more' : gaps(p).length + ' to answer') + '</p>').join('') + '</div></div>'
+      : w.length ? '<div class="ui-alert ui-alert--info" id="stop" tabindex="-1">' + ui.icon('clock') + '<div class="ui-alert__body"><p class="ui-alert__title">Waiting for ' + esc(names(w)) + '</p><p>There is nothing for you to do right now. We email you when ' + (w.length === 1 ? 'the answer is' : 'the last answer is') + ' here, and then you can send it.</p></div></div>' : '') +
+      PARTS.slice(0, -1).map((p) => '<section class="sum"><div class="sum__head"><h2>' + p.name + '</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-to="' + p.id + '" aria-label="Change ' + p.name + '">Change</button></div><dl class="ui-dl ui-dl--start">' + p.f.filter((id) => shown(id, a) && (has(a[id]) || waits(id) || !Q[id].optional)).map((id) => '<dt>' + (Q[id].row ?? Q[id].label) + '</dt><dd' + (gap(id) ? ' class="is-bad"' : '') + '>' + (waits(id) ? '<span class="held">' + ICON('clock') + 'Waiting for ' + esc(who(id).name) + '</span>' : (esc(says(id, a)) || 'Not answered') + (asks[id]?.state === 'came' ? '<small>' + (says(id, a) === asks[id].said ? 'Answered by ' : 'Changed by you. Before, from ') + esc(asks[id].by) + (says(id, a) === asks[id].said ? '' : ': ' + esc(asks[id].said)) + '</small>' : '')) + '</dd>').join('') + '</dl></section>').join('') + '</div>';
+  }
+  function draw(focus = true) {
+    seen.add(at); guest = null; by('strip').innerHTML = ''; by('leave').hidden = false; const p = P(at), i = PARTS.indexOf(p), hold = at === 'check' && waiting().length && !PARTS.some(needs);
+    by('col').innerHTML = '<div class="split"><aside></aside><form id="form" novalidate><button class="over-top" type="button" data-ui-dialog="parts-box"></button><h1 tabindex="-1">' + (p.title ?? p.name) + '</h1><p class="lead">' + p.lead + '</p>' + (at === 'check' ? check() : '<div class="qs">' + p.f.map(one).join('') + '</div>') + '<div class="foot">' + (i ? '<button class="ui-btn ui-btn--lg" type="button" id="back">Back</button>' : '') + (hold ? '<p>You can send it when ' + esc(first(names(waiting()))) + (new Set(waiting().map((x) => asks[x].who)).size > 1 ? ' and the others have' : ' has') + ' answered.</p>' : '<button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Send application</button>') + '</div></form></div>';
+    side(); if (tried.has(at)) p.f.forEach((id) => { if (!waits(id) && (seen.has('check') || has(a[id]))) mark(id, word1(id)); });
+    if (at === 'plan' && clash(a)) mark('plan', clash(a));
+    if (focus) land($('h1'));
+  }
+  /* A gap says that there are two ways out of it. */
+  const word1 = (id) => { const f = gap(id); return f && !has(a[id]) && CAN.includes(id) && asks[id]?.state !== 'unknown' ? f + ', or ask somebody who knows' : f; };
+  function to(id, push = true) { for (const d of ['parts-box', 'ask-box']) if (by(d).open) ui.close(d); if (guest === null) tried.add(at); at = id; if (push) past.go({ at }); draw(); soon(); }
+  by('col').addEventListener('submit', (e) => {
+    e.preventDefault(); if (guest) return;
+    if (at === 'check') { if (PARTS.some(needs)) { const s = by('stop'); s.scrollIntoView({ block: 'center' }); return s.focus({ preventScroll: true }); } at = 'sent'; clearTimeout(timer); ui.toast.clear(); past.go({ at }); by('leave').hidden = true; by('col').innerHTML = '<div class="guest">' + sentPage(a) + '</div>'; return land($('h1')); }
+    tried.add(at); const bad = gaps(P(at)); P(at).f.forEach((id) => { if (!waits(id)) mark(id, word1(id)); });
+    bad.length ? goTo(bad[0]) : to(nextOf().id);
+  });
+  listen(by('col'), a, (id) => { if (guest) return; const k = asks[id], el = $('[data-from="' + id + '"]'); if (k && el) { if (k.state === 'came') { const same = says(id, a) === k.said, was = $('p', el); if (was.innerHTML !== fromWords(id, same)) was.innerHTML = fromWords(id, same); } else if (k.state === 'unknown') el.hidden = has(a[id]); } if (id === 'plan') mark('plan', fault('plan', a)); side(); });
+
+  /* ---------- Asking ---------- */
+  function known() { if (a.others === 'yes' && a.oname && mailOk(a.omail ?? '') && !people.some((p) => p.mail === a.omail)) people.push({ key: 'r' + (people.length + 7), name: a.oname, mail: a.omail, role: 'Other owner' }); return people; }
+  function askFor(id) {
+    target = id; const l = known().filter((p) => !(asks[id]?.state === 'unknown' && asks[id].who === p.key) && !(P('biz').f.slice(3).includes(id) && p.role === 'Other owner')), pre = l.find((p) => Object.values(asks).some((k) => k.who === p.key && k.state !== 'unknown')) ?? l[0] ?? null;
+    by('ask-t').textContent = 'Ask somebody';
+    by('ask-b').innerHTML = '<div class="pick"><p style="margin:0"><b>' + esc(TO[id]()) + '</b></p>' +
+      (l.length ? '<div class="ui-field"><span class="ui-label" id="who-l">Who knows this?</span><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="who-l">' + l.map((p) => '<label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="' + p.key + '"' + (p === pre ? ' checked autofocus' : '') + '><span class="ui-choice__text"><span>' + esc(p.name) + '</span><span class="ui-small ui-muted">' + esc([p.role, p.mail].filter(Boolean).join(', ')) + '</span></span></label>').join('') + '<label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="new"' + (pre ? '' : ' checked') + '><span>Somebody else</span></label></div></div>' : '') +
+      '<div class="ui-fields" id="new"' + (pre ? ' hidden' : '') + '><div class="ui-field is-half"><label class="ui-label" for="n-name">Their name</label><input class="ui-input" id="n-name" autocomplete="off"' + (pre ? '' : ' autofocus') + ' aria-describedby="n-name-e"><p class="ui-error" id="n-name-e" hidden>' + ICON('alert') + '<span></span></p></div><div class="ui-field is-half"><label class="ui-label" for="n-mail">Their email</label><input class="ui-input" id="n-mail" type="email" autocomplete="off" aria-describedby="n-mail-e"><p class="ui-error" id="n-mail-e" hidden>' + ICON('alert') + '<span></span></p></div></div>' +
+      '<div class="ui-field"><label class="ui-label" for="n-note">Message <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="n-note" autocomplete="off" maxlength="200"></div>' +
+      '<p class="ui-small ui-muted">They get a link to this question only, and need no account. They see your name' + (a.company && id !== 'company' ? ' and ' + esc(a.company) : '') + ', and none of your other answers.</p></div>';
+    goWords(); const by0 = $('[data-ask="' + id + '"]'); by0?.focus({ preventScroll: true, focusVisible: false }); ui.open('ask-box', by0);
+  }
+  const chosen = () => { const r = $('#ask-b input[name=who]:checked'); return r && r.value !== 'new' ? people.find((p) => p.key === r.value) : null; };
+  function goWords() { const n = chosen()?.name ?? by('n-name').value.trim(); by('ask-go').textContent = n ? 'Send to ' + (n.length > 24 ? first(n).slice(0, 24) : n) : 'Send'; }
+  const err = (id, m) => { const e = by(id + '-e'); e.hidden = !m; $('span', e).textContent = m; m ? by(id).setAttribute('aria-invalid', true) : by(id).removeAttribute('aria-invalid'); return m; };
+  by('ask-b').addEventListener('input', (e) => { if (e.target.name === 'who') { by('new').hidden = e.target.value !== 'new'; } if (e.target.id === 'n-name') err('n-name', ''); if (e.target.id === 'n-mail' && mailOk(e.target.value.trim())) err('n-mail', ''); goWords(); });
+  function send(mail) {
+    let p = chosen();
+    if (!p) {
+      const n = by('n-name').value.trim(), m = by('n-mail').value.trim();
+      const e1 = err('n-name', n ? '' : 'Enter their name'), e2 = err('n-mail', mail || m ? (!m ? 'Enter their email address' : !mailOk(m) ? mailSays(m) : m.toLowerCase() === (a.email ?? '').toLowerCase() ? 'This is your own address' : '') : '');
+      if (e1 || e2) return by(e1 ? 'n-name' : 'n-mail').focus();
+      p = people.find((x) => m && x.mail.toLowerCase() === m.toLowerCase()) ?? { key: 'p' + (people.length + 4), name: n, mail: m }; if (!people.includes(p)) people.push(p);
+    }
+    const id = target, note = by('n-note').value.trim(); asks[id] = { who: p.key, state: 'wait', mail, ask: note, before: asks[id]?.state === 'wait' ? asks[id].before : a[id] }; delete a[id]; live = true;
+    let copied = Promise.resolve(false); if (!mail) copied = navigator.clipboard?.writeText('https://northfield.example/q/' + p.key).then(() => true, () => false) ?? copied;
+    ui.close('ask-box'); again1(id); side(); setTimeout(() => { const w = $('[data-q="' + id + '"] .wait'); w?.focus({ preventScroll: true }); w?.scrollIntoView({ block: 'nearest' }); }, 60);
+    if (mail) ui.say('Sent to ' + p.name + '. You can carry on.'); else copied.then((ok) => ui.toast(ok ? 'Link copied. Send it to ' + first(p.name) + ' yourself' : 'The link is ready under the question', { kind: ok ? 'good' : 'info', replace: true }));
+    soon();
+  }
+  by('ask-form').addEventListener('submit', (e) => { e.preventDefault(); send(true); });
+  by('ask-copy').onclick = () => send(false);
+
+  /* ---------- An answer comes in while you do something else ---------- */
+  let live = ui.state !== 'check' && ui.state !== 'default' && ui.state !== 'asked';
+  function soon() { clearTimeout(timer); if (!live) return; const id = waiting()[0]; if (id) timer = setTimeout(() => { if (by('ask-box').open || by('parts-box').open || !$('.split')) return soon(); const same = waiting().filter((x) => asks[x].who === asks[id].who); same.forEach((x) => come(x, id === 'volume' && x === 'volume' ? 'mid' : ME[x], x === 'volume' ? 'The average of the last six months.' : '', who(x).name)); arrived(same); soon(); }, 9000); }
+  function come(id, v, note, name) { if (note && !/[.!?…]$/.test(note)) note += '.'; Object.assign(asks[id], { state: has(v) ? 'came' : 'unknown', note, by: name }); if (has(v)) { a[id] = asks[id].raw = v; asks[id].said = says(id, a); } else delete a[id]; }
+  /* Never moves what somebody is working on: the question itself changes in place, the news stands at the top. */
+  function arrived(ids) {
+    if (at === 'check') { const f = document.activeElement?.closest('#form') ; draw(false); if (f) $('h1').focus({ preventScroll: true, focusVisible: false }); } else ids.forEach(again1);
+    side(); const id = ids[0], k = asks[id], here = P(at).f.includes(id), t = k.state === 'came' ? first(k.by) + ' answered: ' + (ids.length > 1 ? ids.length + ' questions' : SHORT(id).toLowerCase() + ', ' + k.said) : first(k.by) + ' does not know: ' + SHORT(id).toLowerCase();
+    ui.toast(t, { at: 'top', kind: k.state === 'came' ? 'good' : 'warn', replace: 'news', ms: 9000, ...(here || at === 'check' ? {} : { action: 'Show', onAction: () => show(id) }) });
+  }
+  function show(id) { const p = partOf(id); if (at !== p.id || !$('.split')) to(p.id); else for (const d of ['parts-box']) if (by(d).open) ui.close(d); setTimeout(() => { const el = $('[data-q="' + id + '"]'); if (!el) return; el.scrollIntoView({ block: 'center' }); spot(el)?.focus({ preventScroll: true }); }, 60); }
+
+  /* ---------- Their page: one question, no account ---------- */
+  function theirs(key, done, push = true) {
+    clearTimeout(timer); const p = people.find((x) => x.key === key), open = Object.keys(asks).filter((id) => asks[id].who === key && (waits(id) || done?.includes(id))); guest = { key, open, a: Object.create(a) }; if (push) past.go({ at: 'guest', key });
+    by('leave').hidden = true; for (const d of ['parts-box', 'ask-box']) if (by(d).open) ui.close(d);
+    by('strip').innerHTML = '<div class="guestbar"><p><b>You are looking at ' + esc(first(p.name)) + '’s page.</b> Answer here to play their part.</p><button class="ui-btn ui-btn--sm" type="button" id="home">' + ICON('arrow-left') + 'Back to your form</button></div>';
+    const uno = open.length === 1, id0 = open[0], note = open.map((id) => asks[id].ask).filter(Boolean).join(' ');
+    const label = (id) => { const l = Q[id].label; Q[id].label = TO[id](); const h = field(id, guest.a, { bare: uno }); Q[id].label = l; return h; };
+    by('col').innerHTML = '<form class="guest" id="g-form" novalidate><p class="lead" style="margin-bottom:var(--sp-2)"><b>' + esc(me()) + '</b> asks you ' + (uno ? 'one question' : 'for a few answers') + (uno ? ' for ' : ', to open ') + (a.company && !open.includes('company') ? 'the business account of ' + esc(a.company) : 'a business account') + '.</p><h1 id="ask" tabindex="-1">' + (uno ? esc(TO[id0]()) : open.length + ' questions from ' + esc(first(me()))) + '</h1>' + (uno && GWHY[id0] ? '<p class="lead" id="why">' + GWHY[id0] + '</p>' : '<span id="why"></span>') + (note ? '<blockquote>' + esc(note) + '<footer>' + esc(first(me())) + '</footer></blockquote>' : '') +
+      '<div class="qs">' + open.map(label).join('') + '<div class="ui-field"><label class="ui-label" for="g-note">Anything ' + esc(first(me())) + ' should know <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="g-note" autocomplete="off" maxlength="200"></div><div class="ui-field" id="g-who" hidden><label class="ui-label" for="g-name">Your name</label><input class="ui-input" id="g-name" autocomplete="name" value="' + esc(p.name) + '"></div></div>' +
+      '<p class="ui-small ui-muted" id="g-as">Answering as ' + esc(p.name) + '. <button class="linkbtn" type="button" id="g-not">Not you?</button></p>' +
+      '<div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="g-send">Send to ' + esc(first(me())) + '</button><button class="ui-btn ui-btn--lg" type="button" id="g-no">' + (uno ? 'I do not know this' : 'I do not know these') + '</button></div>' +
+      '<p class="ui-small ui-muted">Your answer goes to ' + esc(me()) + ', and with your name to Northfield when the application is sent. This page never asks for a password or a card. The link works until ' + KEPT + '.</p></form>';
+    /* Their typing stays on their page: nothing reaches the form before they send it. */
+    const gf = by('g-form'); listen(gf, guest.a); for (const ev of ['input', 'change']) gf.addEventListener(ev, (e) => e.stopPropagation()); land($('h1'));
+  }
+  const GWHY = { volume: 'A guess is fine. It decides which plans fit.', abroad: 'It can be switched on later as well.', others: 'By law we have to know everybody who owns a large part.', place: 'Look at the registration certificate.', oname: 'As it is on their passport or driver licence.', omail: 'We write to them once, to confirm who they are.', team: 'Tick all that apply. Nobody is invited yet.', rights: 'If you are not sure, we start with view only.', plan: 'It can be changed at any time.', company: 'As it is on the registration certificate.' };
+  function reply(no) {
+    const g = guest, name = by('g-name').value.trim() || people.find((x) => x.key === g.key).name, note = by('g-note').value.trim();
+    const gave = g.open.filter((id) => has(g.a[id]));
+    if (!no) { for (const id of g.open) { const f = has(g.a[id]) && fault(id, { ...a, ...g.a, plan: id === 'plan' ? g.a.plan : '' }); if (f && !(id === 'place')) { mark(id, f, by('g-form')); return goTo(id); } } if (!gave.length) { mark(g.open[0], Q[g.open[0]].none.replace('your ', 'their ') + ', or say that you do not know', by('g-form')); return goTo(g.open[0]); } }
+    const did = no ? g.open.filter((id) => !gave.includes(id)) : gave; if (no) gave.forEach((id) => come(id, g.a[id], note, name)); did.forEach((id) => come(id, no ? '' : g.a[id], note, name));
+    const left = g.open.filter((id) => waits(id)).length, d = esc(first(me())); g.did = no ? g.open : did;
+    by('col').innerHTML = '<div class="guest over"><div class="over__say">' + ui.icon('check-circle').replace('ui-icon', 'ui-icon is-good') + '<div><h1 tabindex="-1">' + (no ? d + ' knows that you cannot answer this' : d + ' has your answer') + '</h1><p class="lead">' + (left ? plural(left, 'question is', 'questions are') + ' still open. The same link brings you back to it.' : 'You are done. ' + (no ? d + ' will ask somebody else.' : 'You can change it with the same link until ' + d + ' sends the application.')) + '</p></div></div><div><button class="ui-btn ui-btn--lg" type="button" id="g-again">' + (left ? 'Answer the rest' : 'Change my answer') + '</button></div></div>';
+    land($('h1'));
+  }
+  by('col').addEventListener('submit', (e) => { if (e.target.id === 'g-form') reply(false); });
+  function home(push = true) { const g = guest, id = g.did?.[0] ?? g.open[0]; at = partOf(id).id; if (push) past.go({ at }); draw(false); if (g.did) arrived(g.did); show(id); soon(); }
+
+  document.addEventListener('click', (e) => {
+    const t = (s) => e.target.closest(s); let b;
+    if ((b = t('[data-to]'))) return to(b.dataset.to);
+    if ((b = t('[data-show]'))) return show(b.dataset.show);
+    if ((b = t('[data-ask]'))) return askFor(b.dataset.ask);
+    if ((b = t('[data-guest]'))) return theirs(b.dataset.guest);
+    if ((b = t('[data-putback]'))) { const id = b.dataset.putback, k = asks[id]; a[id] = k.raw; again1(id); mark(id, id === 'plan' ? fault(id, a) : ''); side(); return spot($('[data-q="' + id + '"]'))?.focus({ preventScroll: true }); }
+    if ((b = t('[data-mine]'))) { const id = b.dataset.mine, k = asks[id], n = who(id).name; delete asks[id]; if (has(k.before)) a[id] = k.before; again1(id); side(); goTo(id); soon(); return ui.toast(first(n) + '’s link now says that you have answered it', { ms: 5000, replace: 'news' }); }
+    if (t('#back')) return to(PARTS[PARTS.indexOf(P(at)) - 1].id);
+    if (t('#home')) return home();
+    if (t('#g-no')) return reply(true);
+    if (t('#g-again')) return theirs(guest.key, guest.did, false);
+    if (t('#g-not')) { by('g-who').hidden = false; by('g-as').hidden = true; const n = by('g-name'); n.focus(); n.select(); }
+  });
+  by('leave').onclick = () => { const w = waiting(); clearTimeout(timer); by('leave').hidden = true; by('col').innerHTML = '<div class="guest">' + awayPage(a, P(at).name, w.length ? names(w) + ' can answer while you are away, and we email you when it is here.' : PARTS.filter((p) => mood(p)[1] === 'done').length + ' of ' + PARTS.length + ' parts are done.') + '</div>'; land($('h1')); by('resume').onclick = () => draw(); };
+  addEventListener('popstate', (e) => { if (at === 'sent') return past.go({ at }); const s = e.state ?? {}; if (s.at === 'guest' && Object.values(asks).some((k) => k.who === s.key && k.state === 'wait')) return theirs(s.key, null, false); if (P(s.at)) to(s.at, false); else past.go({ at }); });
+
+  const st = ui.state === 'default' ? 'asked' : ui.state, PRIYA = { key: 'p1', name: 'Priya Nair', mail: 'priya@nairaccounting.example', role: 'Accountant' };
+  Object.assign(a, some('name', 'email', 'phone', 'company', 'place', 'others', 'oname', 'omail')); at = 'money'; seen = new Set(['you', 'biz', 'money']);
+  if (st !== 'asking') { people.push(PRIYA); asks.volume = { who: 'p1', state: 'wait', mail: true, ask: 'You have the figures from last year. A rough number is enough.' }; }
+  if (st === 'came-back') { Object.assign(a, { abroad: 'no', plan: 'starter', team: ['accountant'], rights: 'view' }); seen.add('plan'); come('volume', 'mid', 'The average of the last six months.', 'Priya Nair'); }
+  if (st === 'does-not-know') come('volume', '', 'I only do the yearly return. Rafael sends the invoices, he will know.', 'Priya Nair');
+  if (st === 'check') { Object.assign(a, some('abroad', 'plan', 'team', 'rights', 'call')); seen = new Set(PARTS.map((p) => p.id)); at = 'check'; }
+  past.go({ at }, true);
+  if (st === 'their-page') { draw(false); theirs('p1', null, false); } else draw(false);
+  if (st === 'asking') askFor('volume');
+  if (st === 'asked' || st === 'check') addEventListener('click', () => { live = true; if (!guest) soon(); }, { once: true });
+});
+</script>
+</body>
+</html>

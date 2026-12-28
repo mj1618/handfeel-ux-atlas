@@ -41,10 +41,11 @@ A new idea of this library, not seen in a product yet. In every other layout the
 - "Good if" and "Not if" are written by a moderator from the posts, one line each.
 - A new suggestion gets its own row. It needs a name of at most 50 characters.
 - Several rows can be open.
-- What is half written is kept for each post, a change to your own post too. After Escape the button says "Go on writing".
+- What is half written is kept for each post, a change to your own post too. After Escape the button says "Go on writing", for an answer to the question also the main one at the top.
 - After posting: the page goes to the new post, and a message offers Undo for 6 seconds. Undo brings the text back into the field.
 - Deleted by you: one line in its place with Undo. Deleted by others or removed by a moderator: one line that says which of the two, and the reason. The numbers of the others never change.
 - A reply that arrives while you read waits behind "Show 1 new reply". The page does not move by itself.
+- The steps through new posts: "New 1 to 5 of 9" names those on the screen. Next skips what you have seen, opens what is folded, and is off when nothing is left. A post counts as seen once its whole text was on the screen.
 - While you write, everything that floats at the bottom goes away: messages, the way back, the steps through new posts. A second press on Post, or Escape while it is sending, does nothing.
 
 ## States
@@ -95,8 +96,8 @@ Name and conditions first, the result with its bar below them. The opened row us
 ## Tested by agents, not by people
 
 - Feel: Five rows instead of 37 replies. You compare results first and read stories second.
-- Reached 10 of 10 goals, 3.6 presses on average, ease 5.3 of 7
-- Easy: Good if and Not if rule out what does not suit without a press; A heading and a button lead to the failures
-- Hard: The letter post that would suit cheap things is advice in a reply and has no row; You have to know which suggestion a person belongs to before you can answer them; Nine presses for nine new posts
-- Still open: Needs somebody who sorts posts and writes the conditions; The idea in newIdea held up: it needed no press to see what suits, which no other layout managed without reading posts or a summary
+- Reached 10 of 10 goals, 3.6 presses on average, ease 5.6 of 7
+- Easy: Good if and Not if rule out what does not suit without a press; A heading and a button lead to the failures; At a desk two presses for nine new posts, the fewest after the time order and the summary
+- Hard: The letter post that would suit cheap things is advice in a reply and has no row; You have to know which suggestion a person belongs to before you can answer them; Writing needs one more choice than elsewhere
+- Still open: Needs somebody who sorts posts and writes the conditions; The idea in newIdea held up: it showed what suits without a press, which no other layout managed without reading posts or a summary
 - Verdict: ship-with-caveats

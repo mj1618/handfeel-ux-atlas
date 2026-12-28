@@ -3,14 +3,14 @@
 
 Know whom to talk to today, have their story in front of you, and never lose the next step.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: CRM dashboard, sales dashboard, sales workspace, sales home page, contact page, company page, account view, deal page, opportunity page, power dialer, pipeline review, CRM UI.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If people call, write and visit all day, and start with “what now?”: **Sales task list with contact panel** (`task-list-with-contact-panel`). It says whom to contact and why, and the story is beside it. Not sure what a CRM should open on? Start here.
-- If customers stay for years and several people talk to them: **Account record page** (`account-record-page`). It keeps people, contracts and conversations of one company together, and shows where they contradict each other.
+- If people call, write and visit all day, and start with “what now?”: **Sales task list with contact panel** (`task-list-with-contact-panel`). It picks the next person, shows the whole story beside the form and never saves without a next step. Not sure what a CRM should open on? Start here.
+- If customers stay for years and several people talk to them: **Account record page** (`account-record-page`). It puts people, contracts and conversations of one company together, shows where they contradict each other, and takes a note in two presses.
 - If a sale takes weeks and the customer has to do things too: **Deal page with closing plan** (`deal-page-with-closing-plan`). Every step has a side, a name and a date, so it is clear who holds it up.
 - If somebody leads a sales team and meets each person every week: **Team deal review** (`team-deal-review`). It picks the few deals worth the half hour and turns what is agreed into tasks.
 - If there is a list of 10 to 100 similar calls to get through: **Call queue, one contact at a time** (`call-queue`). One person fills the screen, one key saves the result, and the next call starts by itself.
@@ -20,7 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | First thing it answers | Who it is for | Log a call | See the whole story | Forgotten next step | On a phone | Work to build |
 |---|---|---|---|---|---|---|---|
 | Sales task list with contact panel | Whom to contact now | Everybody who sells | 4 presses, next one opens | The part needed now | Own group in the list | Good: list, then contact | High: tasks from many sources |
-| Account record page | How things stand with them | Account owners, stand-ins | Box above the history | Best: all people, all years | Shown, on this account only | Good: one long column | Medium: read, note, settle |
+| Account record page | How things stand with them | Account owners, stand-ins | Box above the history | Best: all people, all years | Shown and set, this account only | Good: one long column | Medium: read, note, settle |
 | Deal page with closing plan | Who holds up the start | Sellers of larger deals | No, only steps | This deal only | Offers a ready plan | Good: one column of steps | High: dates, customer view |
 | Team deal review | Which deals need talk | Sales leads | No | Reason and last promise | Best: cannot be waved through | Fair: made for a meeting | Medium: rules pick the deals |
 | Call queue, one contact at a time | What to say now | Call teams, call blocks | Best: 1 key | Last two contacts | Set by the result | Good: thumb-sized results | High: telephone connection |
@@ -29,27 +29,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Sales task list with contact panel (`task-list-with-contact-panel`)
 
-Today’s calls, emails and visits on the left; the person, the reason and the form beside them. Best for: People who call, write and visit all day, with 5 to 40 contacts to handle. Avoid when: Managers want totals, or hundreds of equal calls have to be made: use a call queue. Take pipelines/list-by-next-step when the list is about deals and a short form in the row is enough; this one when people need the customer's history beside each task.
+Today’s calls, emails and visits on the left; the person, the reason and the form beside them. Best for: People who call, write and visit all day, with 5 to 40 contacts to handle. Avoid when: Managers want totals, or hundreds of equal calls have to be made: use a call queue. Take pipelines/list-by-next-step when the list is about deals and a short form in the row is enough; this one when people need the customer's history beside each task. In the test: Never leaves you wondering what to do next. Each save brings up the next person.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/task-list-with-contact-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/task-list-with-contact-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/task-list-with-contact-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/task-list-with-contact-panel.html)
 
 ### 2. Account record page (`account-record-page`)
 
-One company on one page: what is open, everyone involved and what each of them said. Best for: Customers of many years, several contacts, and colleagues who stand in for each other. Avoid when: People buy once and alone, or the page is only opened to log a call.
+One company on one page: what is open, everyone involved and what each of them said. Best for: Customers of many years, several contacts, and colleagues who stand in for each other. Avoid when: People buy once and alone, or the page is only opened to log a call. In the test: A clear briefing. The disagreement between two contacts is the first thing you read.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/account-record-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/account-record-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/account-record-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/account-record-page.html)
 
 ### 3. Deal page with closing plan (`deal-page-with-closing-plan`)
 
-Dated steps to the start, in two columns: what we do and what the customer does. Best for: Sales over weeks with several steps on both sides: services, software, building, contracts. Avoid when: Deals close in one or two calls, or nobody will keep the dates.
+Dated steps to the start, in two columns: what we do and what the customer does. Best for: Sales over weeks with several steps on both sides: services, software, building, contracts. Avoid when: Deals close in one or two calls, or nobody will keep the dates. Sellers who log calls all day need the account page or the task list beside it. In the test: One look tells whose turn it is and how late. It is a plan, not a diary.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/deal-page-with-closing-plan.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/deal-page-with-closing-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/deal-page-with-closing-plan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/deal-page-with-closing-plan.html)
 
 ### 4. Team deal review (`team-deal-review`)
 
-For each seller, only the deals worth talking about, why, and what you agree on. Best for: A sales lead with 3 to 12 people and a short weekly meeting with each of them. Avoid when: You sell alone, or the meeting is about the total forecast.
+For each seller, only the deals worth talking about, why, and what you agree on. Best for: A sales lead with 3 to 12 people and a short weekly meeting with each of them. Avoid when: You sell alone, or the meeting is about the total forecast. In the test: Like a good agenda: four deals, one reason each, and a question to ask.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/team-deal-review.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/team-deal-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/team-deal-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/team-deal-review.html)
 
 ### 5. Call queue, one contact at a time (`call-queue`)
 
-One person fills the screen; press a number for the result and the next call starts. Best for: Blocks of 10 to 100 similar calls: old quotes, reminders, renewals, new sign-ups. Avoid when: Each customer needs preparing, or calls are mixed with emails and visits.
+One person fills the screen; press a number for the result and the next call starts. Best for: Blocks of 10 to 100 similar calls: old quotes, reminders, renewals, new sign-ups. Avoid when: Each customer needs preparing, or calls are mixed with emails and visits. In the test: Fast and a little pushy. There is nothing to decide between two calls.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/call-queue.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/call-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/call-queue-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/call-queue.html)
 
 ## Pitfalls
@@ -60,10 +60,37 @@ One person fills the screen; press a number for the result and the next call sta
 - “Last activity: today” because a newsletter went out. Count only conversations.
 - Hiding a contradiction. Two contacts with different wishes look like two harmless notes unless the page puts them side by side.
 - A score or a colour without the reason. Write “Nothing planned for 17 days”, not “Health 42”.
+- An Undo that takes back the entry and throws away the words. Open the form again with everything still in it.
+- A note filed under the first person in the list. Start with the person who is on the screen, and show the name beside Save.
 - Showing the customer internal steps, prices or notes on a shared plan. Mark them where they are written, and offer a view as the customer.
 - Calls that start without a way to pause, or that start while somebody is still writing the note.
 - Every deal in every meeting. Leave out the healthy ones, and say how many there are.
 - Greeting, weather and charts above the work.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for The page a salesperson has open all day: **Sales task list with contact panel**. It reached all five goals, with the whole history beside the form and the order left to you. A note costs 6 presses, more than elsewhere, but it never saves without a next step.
+- Best for Getting ready for a talk with a customer of many years: **Account record page**. What two contacts want stood side by side without a press, and a note took 2 presses. It reached every goal except choosing whom to contact.
+- Best for Working through a list of similar calls: **Call queue, one contact at a time**. It also reached all five goals. A note with its result took 2 presses and the next person came by itself, but only two past entries are in view.
+- Best for A long sale with work on both sides: **Deal page with closing plan**. The first line named who holds it up, and a new step took 3 presses. A talk cannot be written down, so it needs the account page beside it.
+- Best for The weekly meeting of a sales lead with each seller: **Team deal review**. The four deals worth talking about came with a reason and no press, and an agreement with a date took 3 presses. It is no place to log calls.
+
+Goals:
+1. Who should hear from me first, and what about?
+2. Before I ring: what did they tell us, and does everybody there want the same?
+3. We just talked. Get down what I heard.
+4. Make sure I get back to them on the last day of the year.
+5. Hard: I filed that wrong. Take it back without losing my words.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Sales task list with contact panel | 5/5 | 1.8 | 5/5 | 6.4 | 5/5 | 2 | 5/5 | 6.2 | 0 |
+| Account record page | 4/5 | 1 | 4/5 | 5.8 | 4/5 | 1 | 4/5 | 5.6 | 0 |
+| Deal page with closing plan | 3/5 | 1 | 3/5 | 4 | 3/5 | 1 | 3/5 | 3.6 | 0 |
+| Team deal review | 4/5 | 0.8 | 4/5 | 5.4 | 4/5 | 0.8 | 4/5 | 5.4 | 0 |
+| Call queue, one contact at a time | 5/5 | 1.2 | 5/5 | 6.2 | 5/5 | 1.2 | 5/5 | 5.8 | 0 |
 
 ## Often used with it
 

@@ -83,6 +83,7 @@ Questions first, all details below. Still right and It changed share the row, an
 - [Customer context panel](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-context-panel.md): A narrow panel beside the message shows who is writing and what is open.
 - [Change link on each row](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/change-each-row.md) in Details and inline editing: Each row has a Change link. It opens a small dialog for that one value.
 - Alternative to [Personal data overview](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/personal-data-overview.md) in Privacy settings and data requests: Every fact kept about you in a row: why, who sees it, and Correct or Delete.
+- Alternative to [Last confirmed dates](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/last-confirmed.md) in Details and inline editing: Details show when they were last confirmed. Use an old one and it asks if it is still right.
 
 ## Tested by agents, not by people
 

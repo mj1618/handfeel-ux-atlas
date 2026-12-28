@@ -3,7 +3,7 @@
 
 Get booked, then run the day of bookings without gaps, waits or surprises.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: appointment page, booking page, booking system, scheduling screen, reception view, front desk software, appointment book, day sheet, check-in screen, waiting room board, patient flow board, salon calendar, clinic schedule.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -11,6 +11,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If customers book by themselves on your website: **Public booking page** (`public-booking-page`). Service, time, details and deposit are one page without an account. Build this first.
 - If staff book by phone, move people and fill gaps: **Resource day schedule** (`resource-day-schedule`). One column per person or room shows what is free, and the waiting list stands beside it.
+- If you can build only one page for the staff: **Resource day schedule** (`resource-day-schedule`). In the test it was the only page that did all five jobs: book, greet, refill, help somebody who waits, move.
 - If somebody stands at a counter and asks “who are you here for?”: **Front desk check-in list** (`front-desk`). Type three letters, press Enter, and the person is marked as here. Form and payment are in the same row.
 - If visits have several steps and people wait between them: **Visit status board** (`visit-status-board`). It shows who waits, for how long, and which room is free. A list cannot show that.
 - If empty times and no-shows cost you money: **Next-day confirmation list** (`next-day-confirmation-list`). It lists only the bookings that are not certain, one day before, while the time can still be given away.
@@ -21,35 +22,35 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Public booking page | The customer | One question at a time | Booking without a call | Comparing people or places | The same page | Medium: times, payment, changes |
 | Resource day schedule | Staff who plan | The whole day, all people | Gaps, moves and clashes | Greeting somebody fast | One person at a time | High: grid, dragging, rules |
-| Front desk check-in list | The person at the counter | Who comes next | Check-in in one press | Finding a free time | Rows become cards | Low to medium |
-| Visit status board | The whole team | Where everybody is | Waits and free rooms | Anything after today | One column at a time | Medium: live updates |
-| Next-day confirmation list | Whoever rings people | Who may not come | Fewer empty times | The day itself | Good, tap to ring | Medium: texts and answers |
+| Front desk check-in list | The person at the counter | Who comes next | Check-in in one press | Moving or refilling a time | Rows become cards | Low to medium |
+| Visit status board | The whole team | Where everybody is | Waits and free rooms | New bookings, moves, refilling | One column at a time | Medium: live updates |
+| Next-day confirmation list | Whoever rings people | Who may not come | Fewer empty times | Anything that happens today | Good, tap to ring | Medium: texts and answers |
 
 ## Options
 
 ### 1. Public booking page (`public-booking-page`)
 
-Four questions on one page; each folds to one line when it is answered. Best for: Clinics, salons, garages, tutors and studios whose customers book by themselves, often on a phone. Avoid when: Staff book for others all day, or the price needs a visit or a quote first. Take slot-pickers/what-who-when when you only need the choice of service, person and time inside your own page, and local-business-pages/booking-first-page when booking belongs on the home page of the site; this one for a whole page that also takes details and a deposit.
+Four questions on one page; each folds to one line when it is answered. Best for: Clinics, salons, garages, tutors and studios whose customers book by themselves, often on a phone. Avoid when: Staff book for others all day, or the price needs a visit or a quote first. Take slot-pickers/what-who-when when you only need the choice of service, person and time inside your own page, and local-business-pages/booking-first-page when booking belongs on the home page of the site; this one for a whole page that also takes details and a deposit. In the test: Calm: one question at a time, and the old answers stay in sight. Losing a time costs two presses, not the form.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/public-booking-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/public-booking-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/public-booking-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/public-booking-page.html)
 
 ### 2. Resource day schedule (`resource-day-schedule`)
 
-One column per person or room over the day, with the waiting list beside it. Best for: Two to eight people, rooms, chairs or courts, and somebody who answers the phone and fills gaps. Avoid when: Customers book by themselves, or people only need to be greeted. Take team-schedulers/staff-columns-day when you only need the day columns to put into your own page; this one when the page must also fill gaps from a waiting list and settle clashes.
+One column per person or room over the day, with the waiting list beside it. Best for: Two to eight people, rooms, chairs or courts, and somebody who answers the phone and fills gaps. Avoid when: Customers book by themselves, or people only need to be greeted. Take team-schedulers/staff-columns-day when you only need the day columns to put into your own page; this one when the page must also fill gaps from a waiting list and settle clashes. In the test: Dense but complete. Every gap leads to somebody who wants it, and nothing is changed or texted before you say so.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/resource-day-schedule.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/resource-day-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/resource-day-schedule-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/resource-day-schedule.html)
 
 ### 3. Front desk check-in list (`front-desk`)
 
-A large list of who comes next, with Here, Form and Paid as buttons in each row. Best for: Reception at a clinic, salon, studio, gym or office, with somebody standing in front of you. Avoid when: You plan ahead or look for a free time. Take team-schedulers/who-is-here when people wait to be called and the longest wait matters most; this one when each arrival also needs a form or a payment.
+A large list of who comes next, with Here, Form and Paid as buttons in each row. Best for: Reception at a clinic, salon, studio, gym or office, with somebody standing in front of you. Avoid when: You plan ahead or look for a free time. Take team-schedulers/who-is-here when people wait to be called and the longest wait matters most; this one when each arrival also needs a form or a payment. In the test: The fastest page for a person at the counter: letters, Enter, done, and it tells you what to say to them.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/front-desk.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/front-desk.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/front-desk-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/front-desk.html)
 
 ### 4. Visit status board (`visit-status-board`)
 
-Four columns from Expected to To pay show where everybody is and how long they wait. Best for: Clinics, vets, garages and salons where people wait, change rooms and pay at the end. Avoid when: One person works alone, or people arrive and simply start. Take team-schedulers/who-is-here when only the front desk needs to know; this one when the whole team moves people between rooms.
+Four columns from Expected to To pay show where everybody is and how long they wait. Best for: Clinics, vets, garages and salons where people wait, change rooms and pay at the end. Avoid when: One person works alone, or people arrive and simply start. Take team-schedulers/who-is-here when only the front desk needs to know; this one when the whole team moves people between rooms. In the test: You read it from across the room. Each card has one large next step, but it only knows the present hour.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/visit-status-board.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/visit-status-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/visit-status-board-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/visit-status-board.html)
 
 ### 5. Next-day confirmation list (`next-day-confirmation-list`)
 
-Tomorrow’s bookings that are not certain yet, with a call card for each person. Best for: Places where an empty hour costs money and reminders alone are not enough. Avoid when: People pay in full when they book, or drop in.
+Tomorrow’s bookings that are not certain yet, with a call card for each person. Best for: Places where an empty hour costs money and reminders alone are not enough. Avoid when: People pay in full when they book, or drop in. In the test: A short list with an end. You press what the person said, and the next step is already there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/next-day-confirmation-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/next-day-confirmation-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/next-day-confirmation-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/next-day-confirmation-list.html)
 
 ## Pitfalls
@@ -66,6 +67,32 @@ Tomorrow’s bookings that are not certain yet, with a call card for each person
 - A cancelled time stays empty because the waiting list is on another page.
 - Full names on a screen that people in the waiting room can read.
 - An empty day when the bookings have failed to load.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Only one page for the staff: **Resource day schedule**. The only one that reached all five goals, at both widths, in 2 to 5 presses each.
+- Best for Customers who book by themselves: **Public booking page**. Booked in four presses and six fields, and a time that was just taken cost two presses more, without typing again.
+- Best for A queue at the counter: **Front desk check-in list**. Four letters and Enter marked the person as here and told the right colleague. In the schedule the name had to be found among about 30 boxes.
+- Best for People who wait and change rooms: **Visit status board**. The longest wait was readable before any press, and one press took the person to the free room. In the schedule it took 4 to 5 presses and comparing times.
+- Best for Filling tomorrow before it is too late: **Next-day confirmation list**. Two presses moved somebody who asked for it, three refilled a cancelled time.
+- Best for Refilling a no-show today: **Resource day schedule**. Three presses from “Did not come” to an offer by text. The desk and the board can only note it.
+
+Goals:
+1. Someone rings with a sore back. Get them a massage as soon as you can.
+2. A patient just walked through the door. Make sure the right person knows.
+3. Someone dropped out or never showed up. Do not let that time go to waste.
+4. Who has been kept longest, and can anything be done about it?
+5. Hard: shift one person to another hour without ending up with two people at once.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Public booking page | 2/5 | 2 | 2/5 | 2.4 | 2/5 | 2 | 2/5 | 2.4 | 0 |
+| Resource day schedule | 5/5 | 3.6 | 5/5 | 5.6 | 5/5 | 4 | 5/5 | 5.2 | 0 |
+| Front desk check-in list | 2/5 | 2.4 | 4/5 | 3.8 | 2/5 | 2.4 | 4/5 | 3.8 | 2 |
+| Visit status board | 2/5 | 1.2 | 3/5 | 3.8 | 2/5 | 2 | 3/5 | 3.6 | 4 |
+| Next-day confirmation list | 2/5 | 1.2 | 2/5 | 3.2 | 2/5 | 1.2 | 2/5 | 3.2 | 2 |
 
 ## Often used with it
 

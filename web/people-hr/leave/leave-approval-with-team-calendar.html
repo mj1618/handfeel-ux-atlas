@@ -152,7 +152,7 @@ function verdict(r) {
   const v = cover(r), rivals = waiting(r.id).filter((x) => x.from <= r.to && x.to >= r.from); let out = '';
   if (v.bad.length) { const why = [...new Set(v.bad.flatMap((x) => TEAM.filter((p) => p.id !== r.who && awayOn(p, x.s, agreed())).map(first)))];
     return `<p class="say say--bad">${ui.icon('alert')}<span><b>Too few people on ${dayList(v.bad)}: ${v.low} in, ${NEEDED} needed.</b> ${list(why)} ${why.length === 1 ? 'is' : 'are'} already away.</span></p>`; }
-  out = `<p class="say say--good">${ui.icon('check-circle')}<span><b>Enough people ${v.rows.length === 1 ? 'that day' : 'every day'}.</b> ${v.rows.length === 1 ? '' : 'At least '}${v.low} of ${TEAM.length} are in, and ${NEEDED} are needed.</span></p>`;
+  out = `<p class="say say--good">${ui.icon('check-circle')}<span><b>Enough people ${v.rows.length === 1 ? 'that day' : 'every day'}.</b> ${v.rows.length === 1 ? '' : 'At least '}${v.low} of ${TEAM.length} are in${r.part ? ' for at least half the day' : ''}, and ${NEEDED} are needed.</span></p>`;
   if (rivals.length && !answers[r.id]) { const both = cover(r, rivals); if (both.bad.length) out += `<p class="say">${ui.icon('info')}<span>${list(rivals.map((x) => first(person(x.who))))} asked later for ${shortRange(rivals[0].from, rivals[0].to)}. If you approve both, only ${both.low} are in on ${dayList(both.bad)}.</span></p>`; }
   return out;
 }
@@ -178,9 +178,9 @@ function fits(r) {
 }
 let found = null, own = null;
 function openOther() {
-  const r = req(open), p = person(r.who); found = fits(r); own = null;
+  const r = req(open), p = person(r.who); found = fits(r); own = null; const whole = Math.max(0, found.list.findIndex((f) => f.days >= costOf(r).days)); // as long as asked, if any
   $('other-lead').textContent = `${first(p)} asked for ${shortRange(r.from, r.to)}, ${days(costOf(r).days)}. Enough people are in on these dates:`;
-  $('other-list').innerHTML = found.list.map((f, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="fit" value="${i}"${i ? '' : ' checked'}><span class="ui-choice__text"><span>${sayRange(f.from, f.to)}</span><span class="ui-small ui-muted">${cap(days(f.days))}, at least ${f.low} in</span></span></label>`).join('') + '<label class="ui-choice"><input class="ui-radio" type="radio" name="fit" value="own"><span>Choose dates</span></label>';
+  $('other-list').innerHTML = found.list.map((f, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="fit" value="${i}"${i === whole ? ' checked' : ''}><span class="ui-choice__text"><span>${sayRange(f.from, f.to)}</span><span class="ui-small ui-muted">${cap(days(f.days))}, at least ${f.low} in</span></span></label>`).join('') + '<label class="ui-choice"><input class="ui-radio" type="radio" name="fit" value="own"><span>Choose dates</span></label>';
   $('own-row').hidden = true; $('own-box').uiSet?.(''); $('own-say').innerHTML = ''; ui.open('other');
 }
 $('other-list').onchange = (e) => { $('own-row').hidden = e.target.value !== 'own'; if (e.target.value === 'own') $('own').focus(); };

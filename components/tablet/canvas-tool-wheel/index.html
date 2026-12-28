@@ -130,8 +130,8 @@
   const pt = (s) => 0.5 * 128 ** s, unpt = (v) => Math.log(v / 0.5) / Math.log(128);
   const SETS = [
     { key: 'size', label: 'Size', at: -90, xy: [0, -65, -50], text: (s) => (pt(s) < 10 ? pt(s).toFixed(1) : Math.round(pt(s))) + ' pt', step: 0.03, say: (s) => `${pt(s).toFixed(pt(s) < 10 ? 1 : 0)} points` },
-    { key: 'opacity', label: 'Opacity', at: 30, xy: [53, 34, 50], text: (s) => Math.round(5 + s * 95) + '%', step: 1 / 19, say: (s) => `${Math.round(5 + s * 95)} percent` },
-    { key: 'smooth', label: 'Smooth', at: 150, xy: [-53, 34, 50], text: (s) => Math.round(s * 100) + '%', step: 0.05, say: (s) => `${Math.round(s * 100)} percent` },
+    { key: 'opacity', label: 'Opacity', at: 30, xy: [57, 35, 50], text: (s) => Math.round(5 + s * 95) + '%', step: 1 / 19, say: (s) => `${Math.round(5 + s * 95)} percent` },
+    { key: 'smooth', label: 'Smooth', at: 150, xy: [-57, 35, 50], text: (s) => Math.round(s * 100) + '%', step: 0.05, say: (s) => `${Math.round(s * 100)} percent` },
   ];
   const op = (o) => (o - 5) / 95;
   const tool = (key, name, size, opacity, smooth, c, barrel, tip) => ({ key, name, size: unpt(size), opacity: op(opacity), smooth: smooth / 100, colour: c, barrel, tip });
@@ -337,7 +337,7 @@
   /* ================= what the dial can do ================= */
   function choose(i, quiet) {
     if (i !== active) { active = i; paint(); navigator.userActivation?.hasBeenActive && navigator.vibrate?.(5); if (pinned) bubble(false); }
-    if (!quiet) { tag(now().name, SLOT(i)); }
+    if (!quiet) { tag(now().name, SLOT(i), i === 4 ? 217 : 172); } // the lowest tool: below undo and redo, not on them
   }
   function openSet(i, pin) { if (wheelOn) setWheel(false); open = i; pinned = pin; $('arc').classList.add('is-on'); $('pres').style.display = pin ? '' : 'none'; paint(); }
   function closeSet() { open = -1; pinned = false; $('arc').classList.remove('is-on'); bubble(false); paint(); }
@@ -350,7 +350,7 @@
   function setWheel(on) {
     if (on && now().key === 'rubber') { tag('The eraser has no colour', flip(0), 160); return; }
     if (on) closeSet();
-    wheelOn = on; $('wheel').classList.toggle('is-on', on); $('sats').classList.toggle('is-off', on); $('mid').setAttribute('aria-expanded', on);
+    gliding = false; wheelOn = on; $('wheel').classList.toggle('is-on', on); $('sats').classList.toggle('is-off', on); $('mid').setAttribute('aria-expanded', on);
     if (on) { turn(facing(now().colour[0]) + (hf.reducedMotion ? 0 : right ? 34 : -34)); spinGoal = facing(now().colour[0]); spinGoal = nearest(spinGoal); spinTau = 110; wake(); }
     paint();
   }
@@ -362,7 +362,7 @@
   }
 
   /* ---- one press on the dial ---- */
-  let hold = null, flight = null;
+  let hold = null, flight = null, gliding = false;
   const angleAt = (e) => Math.atan2(e.clientY - cy, e.clientX - cx) / RAD;
   const wrap = (a) => ((a + 540) % 360 + 360) % 360 - 180;
   const alongArc = (e) => clamp((SPAN - wrap(right ? 180 - angleAt(e) : angleAt(e))) / (SPAN * 2), 0, 1);
@@ -373,13 +373,14 @@
     hold = { id: e.pointerId, hit, el, i, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, moved: false, t: e.timeStamp };
     if (hit === 'tool') choose(i);                                        // on the press, not on the release
     else if (hit === 'set') { hold.again = pinned && open === i; hold.was = now()[SETS[i].key]; openSet(i, hold.again); bubble(true); }
-    else if (hit === 'arc') { setValue(alongArc(e)); }
-    else if (hit === 'pre') { hold.was = now()[SETS[open].key]; setValue(now().presets[SETS[open].key][i]); }
-    else if (hit === 'chip') { spinGoal = spin; hold.a = angleAt(e); hold.v = 0; }
+    else if (hit === 'arc') { hold.was = now()[SETS[open].key]; setValue(alongArc(e)); }
+    else if (hit === 'pre') { hold.was = now()[SETS[open].key]; hold.preset = now().presets[SETS[open].key][i]; setValue(hold.preset); }
+    else if (hit === 'chip') { hold.caught = gliding && Math.abs(spinGoal - spin) > 4; gliding = false; spinGoal = spin; // a touch on a gliding wheel stops it, and chooses nothing
+      hold.a = angleAt(e); hold.v = 0; }
     else if (hit === 'grip') { hold.dx = cx - e.clientX; hold.dy = cy - e.clientY; hold.vx = hold.vy = 0; flight = null; if (open >= 0) closeSet(); }
   });
   dial.addEventListener('pointermove', (e) => {
-    if (!hold) { const el = e.pointerType === 'mouse' && e.target.closest?.('[data-hit="tool"]'); if (el && el !== dial.over) tag(TOOLS[el.dataset.i].name, SLOT(+el.dataset.i), 172, 900); dial.over = el; return; }
+    if (!hold) { const el = e.pointerType === 'mouse' && e.target.closest?.('[data-hit="tool"]'); if (el && el !== dial.over) tag(TOOLS[el.dataset.i].name, SLOT(+el.dataset.i), +el.dataset.i === 4 ? 217 : 172, 900); dial.over = el; return; }
     if (e.pointerId !== hold.id) return;
     const far = Math.hypot(e.clientX - hold.x, e.clientY - hold.y), dt = Math.max(1, e.timeStamp - hold.t);
     if (!hold.moved && far > 6) { hold.moved = true; if (hold.hit === 'set' && !hold.again) $('pres').style.display = 'none'; if (hold.hit !== 'chip') { hold.ly = e.clientY; } }
@@ -406,13 +407,15 @@
       if (gone) { now()[SETS[h.i].key] = h.was; closeSet(); }
       else if (h.moved) { say(`${SETS[h.i].label} ${SETS[h.i].say(now()[SETS[h.i].key])}`); h.again ? bubble(false) : closeSet(); }
       else if (h.again) closeSet(); else { openSet(h.i, true); bubble(false); }
-    } else if (h.hit === 'arc' || h.hit === 'pre') { bubble(false); if (!gone) say(`${SETS[open].label} ${SETS[open].say(now()[SETS[open].key])}`); }
+    } else if (h.hit === 'arc' || h.hit === 'pre') {
+      if (gone) { const k = SETS[open].key; if (h.hit === 'pre') now().presets[k][h.i] = h.preset; now()[k] = h.was; paint(); }
+      bubble(false); if (!gone) say(`${SETS[open].label} ${SETS[open].say(now()[SETS[open].key])}`); }
     else if (h.hit === 'mid' && !gone && !h.moved) setWheel(!wheelOn);
     else if (h.hit === 'undo' && !gone && !h.moved) undo();
     else if (h.hit === 'redo' && !gone && !h.moved) redo();
     else if (h.hit === 'chip') {
-      if (!h.moved && !gone) pick(+h.el.dataset.f, +h.el.dataset.t);
-      else { const fresh = e.timeStamp - h.t < 60 ? clamp(h.v, -1.6, 1.6) : 0; spinTau = hf.reducedMotion ? 1 : 260; spinGoal = Math.round((spin + fresh * 260) / 18) * 18; wake(); }
+      if (!h.moved && !gone && !h.caught) pick(+h.el.dataset.f, +h.el.dataset.t);
+      else { const fresh = e.timeStamp - h.t < 60 ? clamp(h.v, -1.6, 1.6) : 0; spinTau = hf.reducedMotion ? 1 : 260; spinGoal = Math.round((spin + fresh * 260) / 18) * 18; gliding = true; wake(); }
     } else if (h.hit === 'grip') { const fresh = !gone && e.timeStamp - h.t < 60 ? 190 : 0; fly(cx + h.vx * fresh, cy + h.vy * fresh, h.vx, h.vy); }
   }
   dial.addEventListener('pointerup', letGo); dial.addEventListener('pointercancel', letGo);
@@ -440,9 +443,10 @@
   /* ================= drawing on the sheet ================= */
   let pen = null;
   sheet.addEventListener('pointerdown', (e) => {
+    if (pen && e.pointerType === 'touch' && pen.touch && e.timeStamp - pen.at < 250) { live = null; show(); } // two fingers down together are not a stroke
     if (e.button || pen) return;
     e.preventDefault(); sheet.setPointerCapture(e.pointerId);
-    pen = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: e.timeStamp, p: 0.45, away: open >= 0 || wheelOn };
+    pen = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: e.timeStamp, p: 0.45, at: e.timeStamp, touch: e.pointerType === 'touch', away: !hold && (open >= 0 || wheelOn) }; // one hand may hold the dial while the other draws
     begin(e.clientX, e.clientY, pressure(e, 0));
     if (!pen.away) { near(e); wake(); }
   });
@@ -453,7 +457,7 @@
   const near = (e) => { if (Math.hypot(e.clientX - cx, e.clientY - cy) < 250) dial.classList.add('is-faint'); else dial.classList.remove('is-faint'); };
   sheet.addEventListener('pointermove', (e) => {
     if (e.pointerId !== pen?.id) return;
-    if (pen.away && Math.hypot(e.clientX - pen.x0, e.clientY - pen.y0) > 5) { pen.away = false; closeSet(); if (wheelOn) setWheel(false); } // draw on, and open things get out of the way
+    if (pen.away && Math.hypot(e.clientX - pen.x0, e.clientY - pen.y0) > 5) { pen.away = false; if (!hold) { closeSet(); if (wheelOn) setWheel(false); } } // draw on, and open things get out of the way
     const list = e.getCoalescedEvents?.() || []; for (const q of list.length ? list : [e]) {
       const d = Math.hypot(q.clientX - pen.x, q.clientY - pen.y); if (d < 0.7) continue;
       const v = d / Math.max(1, q.timeStamp - pen.t);
@@ -464,7 +468,7 @@
   function lift(e) {
     if (e.pointerId !== pen?.id) return;
     const tapAway = pen.away; pen = null; dial.classList.remove('is-faint');
-    if (e.type === 'pointercancel' || tapAway) { live = null; show(); if (tapAway) { closeSet(); if (wheelOn) setWheel(false); } return; }
+    if (e.type === 'pointercancel' || tapAway) { live = null; show(); if (tapAway && !hold) { closeSet(); if (wheelOn) setWheel(false); } return; }
     finish(); show();
   }
   sheet.addEventListener('pointerup', lift); sheet.addEventListener('pointercancel', lift);
@@ -503,7 +507,7 @@
     else if (cmd || e.altKey) return;
     else if (e.key >= '1' && e.key <= '8') { choose(e.key - 1); say(now().name); }
     else if (e.key === '[' || e.key === ']') nudge(0, e.key === ']' ? 1 : -1);
-    else if (e.key === 'Escape') { if (wheelOn) { setWheel(false); focus($('mid')); } else if (open >= 0) { const s = setEls[open], inside = $('arc').contains(document.activeElement); closeSet(); if (inside) focus(s); } }
+    else if (e.key === 'Escape') { if (hold) letGo({ type: 'pointercancel', pointerId: hold.id, timeStamp: e.timeStamp }); else if (wheelOn) { setWheel(false); focus($('mid')); } else if (open >= 0) { const s = setEls[open], inside = $('arc').contains(document.activeElement); closeSet(); if (inside) focus(s); } }
   });
 
   /* ================= the sheet somebody has already started ================= */

@@ -309,8 +309,9 @@ function showInfo(id, by) {
     if (d === 'edit') open(e.day, e.start, e.end, { ...e, note: e.note ?? '', cal: e.cal ?? 'clinic' });
     else { const before = E; E = E.filter((y) => y.id !== id); draw(); week.focus({ preventScroll: true }); ui.toast(`Deleted: ${e.title}`, { action: 'Undo', onAction() { E = before; draw(); } }); } };
 }
-$('#new').addEventListener('click', () => { // the first free hour from now
-  for (const day of WEEK) for (let s = day === T ? Math.ceil(NOW / 30) * 30 : 540; s <= 1020; s += 30) if (!off(day) && !clashes({ day, start: s, end: s + 60 }).length) return open(day, s, s + 60);
+$('#new').addEventListener('click', () => { // the first free hour from now; on a phone from the day that is on the screen
+  const here = small() ? on : T;
+  for (const day of WEEK.slice(WEEK.indexOf(here))) for (let s = day === T ? Math.ceil(NOW / 30) * 30 : 540; s <= 1020; s += 30) if ((!off(day) || day === here) && !clashes({ day, start: s, end: s + 60 }).length) return open(day, s, s + 60);
 });
 $('#strip').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (draft && isUp() && !draft.title.trim()) close(); on = b.dataset.day; draw(); $(`#strip [data-day="${on}"]`).focus(); });
 

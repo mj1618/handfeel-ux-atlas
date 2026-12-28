@@ -27,8 +27,8 @@ Rebuild it with the product's own components.
 2. Tick what is done; it stays in place, struck through, for about 4 seconds, longer while the pointer is over the list
 3. Move a task with T, M, W or D, or with the date button. It goes to its group and the next row gets the focus
 4. Add in a group: the task has that day already. A day typed at the end wins: "ring the bank thursday" goes to Thursday, and the toast says where it went
-5. Click a title to change the words in place
-6. More gives the task to somebody else or deletes it. It leaves the list, with Undo, and the next row gets the focus
+5. Click a title to change the words in place. A day added at the end moves the task, with Undo
+6. More has Rename, Due, Give to and Delete. A task given away leaves the list, with Undo, and the next row gets the focus
 
 ## Behaviour
 
@@ -95,7 +95,7 @@ The same groups with two-line rows. The date button opens the choices, More stan
 ## Tested by agents, not by people
 
 - Feel: It answers "what first?" before anything is pressed, and one key pushes a task to next week.
-- Reached 8 of 10 goals, 1.8 presses on average, ease 5.4 of 7
+- Reached 8 of 12 goals, 1.5 presses on average, ease 4.8 of 7
 - Easy: Late and today come first; A new day is two presses, or W; After every move the next row has the focus
 - Hard: Shows neither who else is involved nor what holds a task up
 - Verdict: ship

@@ -4,7 +4,7 @@
 Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Contracts, policies, articles and reports where people agree on exact words.
 - Avoid when: Most sentences are rewritten, or the reader only needs to know what matters. Take comments/suggested-edits when readers send a few corrections to a page with one owner; this one when several people work on the exact words of a whole document.
@@ -28,15 +28,15 @@ Rebuild it with the product's own components. Not tested yet.
 1. The first change is chosen. Read it in the bar or in the text
 2. Press "Accept" or "Reject". The marks go, the text is normal again, and the next change moves into the bar. The buttons stay where they are
 3. Press any marked words to jump to that change
-4. Two people suggest different words for the same place: the bar offers "Keep 30 days", "45 days, Priya" and "35 days, Grace". One press settles all of it
+4. Two people suggest different words for the same place: the bar gets a second row with "45 days, Priya", "35 days, Grace" and "Keep 30 days". One press settles all of it
 5. Type in the text: new words are underlined, deleted words are crossed out, and both belong to you
 6. "All at once" accepts or rejects everything that is shown, with one Undo
-7. When nothing is left, the bar says so and offers to send the document on
+7. When nothing is left, the bar says so and offers "Send to Calder and Finch". After that it says who got it, and the text is closed for typing
 
 ## Behaviour
 
 - Order: as in the text. After the last change the bar goes to the first one that is still open
-- A second press within 350 milliseconds is ignored, so a double press cannot decide the next change
+- A second press within 350 milliseconds is ignored, so a double press cannot decide the next change. When other buttons appear, the pause is 1 second
 - Deleting and typing in the same place is one change, not two
 - Taking out words you added yourself removes them without a mark
 - Words suggested by somebody else cannot be deleted. The bar jumps to that change instead
@@ -46,6 +46,7 @@ Rebuild it with the product's own components. Not tested yet.
 - "Final" reads as if all were accepted, "Original" as if none were. Typing is off in both
 - Undo and Redo cover typing and decisions in one order. Quick typing in one paragraph is one step
 - Clause numbers follow the final text. A removed paragraph has no number
+- Accept and Reject never share their place with other buttons. The choice between two people and the button to send stand at the left, so quick presses on Accept stop there
 
 ## States
 
@@ -56,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Original: the text before the changes
 - One person: only the changes by Grace Abara
 - Suggest only: you may type suggestions and take back your own, and the bar says who decides
-- All decided: a line in the bar and the button to send the document
+- All decided: a line in the bar and the button to send the document. Once sent, the bar says who gets it, and Undo is off
 - None: how to start
 
 ## Keyboard
@@ -69,7 +70,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The decision bar moves to the bottom, with the two buttons side by side at the full width. Writers' faces in the margin go away. The view switch and the people menu stay on top. Typing is always tracked there, so its switch is left out.
+The decision bar moves to the bottom, with the two buttons side by side at the full width. Two suggestions for the same words are stacked, one button in each row. Writers' faces in the margin go away. The view switch and the people menu stay on top. Typing is always tracked there, so its switch is left out.
 
 ## Accessibility
 
@@ -97,7 +98,15 @@ The decision bar moves to the bottom, with the two buttons side by side at the f
 - [Summary of changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/summary-of-changes.md): Changes as a short list by topic, old and new value side by side, money first.
 - [Side-by-side diff](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/side-by-side-diff.md): Old version left, new version right, line by line, with unchanged lines folded away.
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/document-editor.md) in Text and block editors: A sheet of paper under one bar with every tool, and a list of contents at the left.
-- [Quote with change requests](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/ask-for-a-change.md) in Quotes and approvals by customers: Press a line to say what should differ. The next version shows only what changed.
+- [Quote with change requests](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/ask-for-a-change.md) in Quotes and approvals by customers: Say on each line what should differ. The next version shows only what changed.
 - Alternative to [Rewrite selected text](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
 - Alternative to [Action preview and approval](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/this-act-this-effect.md) in AI approvals and permissions: You see the finished email or change, edit it in place, then send it or not.
 - Alternative to [Article editor with comments](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/article-editor-with-comments.md) in Content management pages: The text in the middle, comments and checks beside it, and Schedule at the top.
+
+## Tested by agents, not by people
+
+- Feel: Quick and steady. The buttons stay put, so ten changes go by in ten presses, each in its sentence.
+- Reached 10 of 10 goals, 3 presses on average, ease 6.5 of 7
+- Easy: Yes, no and undo are one press each and never move; Two suggestions for the same words stop the row of quick presses; Typing is tracked and can be undone together with decisions
+- Hard: A clause with two suggestions is dense: one old and two new amounts in a row; A small word asks for the same press as the price; On a phone the clause must be found by scrolling or by stepping through
+- Verdict: ship

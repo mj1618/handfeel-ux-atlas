@@ -44,6 +44,9 @@
     background: color-mix(in srgb, var(--surface) 96%, transparent);
     box-shadow: inset 0 1px 0 var(--rim), inset 0 0 0 1px color-mix(in srgb, var(--text) 20%, transparent), 0 26px 60px rgb(0 0 0 / .38);
   }
+  /* Until the labels can be read only the icon column can be hit: a pinch aimed at the window still reaches the window. */
+  .grt:not(.is-ready) :is(.grt-rail, .grt-tabs, .grt-tab) { pointer-events: none; }
+  .grt-tab::before { content: ""; position: absolute; left: 0; top: 0; width: 60px; height: 60px; pointer-events: auto; }
   .grt-tabs { position: relative; }
   .grt-plate {
     position: absolute; inset: 0 0 auto; height: 60px; border-radius: 30px; background: var(--accent);
@@ -299,10 +302,18 @@
   /* ---- the rail: opens when the eyes rest on it, never because they pass over it ---- */
   let gazeOpen = false, keyOpen = false, muted = false, dwell = 0, away = 0, grace = 0;
   const isOpen = () => gazeOpen || keyOpen;
-  function sync() { root.classList.toggle('is-open', isOpen()); }
+  const FOLDED = 76, WIDE = 214, READY = 300; // px, px, ms until the widened part takes a pinch
+  let readyTimer;
+  function sync(now) {
+    const on = isOpen();
+    if (on !== root.classList.contains('is-open')) { clearTimeout(readyTimer); if (on) readyTimer = setTimeout(() => root.classList.add('is-ready'), READY); }
+    if (on && now) { clearTimeout(readyTimer); root.classList.add('is-ready'); }
+    if (!on) root.classList.remove('is-ready');
+    root.classList.toggle('is-open', on);
+  }
   function near(i) { tabs.forEach((b, n) => b.style.setProperty('--far', Math.abs(n - i))); }
 
-  const eye = { x: 600, y: 300, on: false, touch: false, speed: 0, sx: 600, sy: 300, down: false };
+  const eye = { x: 600, y: 300, on: false, touch: false, speed: 0, across: 0, sx: 600, sy: 300, down: false };
   let seen = null, pressed = null, last = 0, raf = 0;
   function mark(el) {
     if (el === seen) return;
@@ -314,13 +325,13 @@
   function frame(t) {
     raf = requestAnimationFrame(frame);
     const dt = Math.min(50, t - last || 16); last = t;
-    eye.speed *= Math.exp(-dt / 50);
-    const r = rail.getBoundingClientRect();
-    const off = eye.on ? Math.hypot(Math.max(r.left - eye.x, 0, eye.x - r.right), Math.max(r.top - eye.y, 0, eye.y - r.bottom)) : 999;
+    eye.speed *= Math.exp(-dt / 50); eye.across *= Math.exp(-dt / 30);
+    const r = rail.getBoundingClientRect(), wide = gazeOpen ? WIDE : FOLDED;
+    const off = eye.on ? Math.hypot(Math.max(r.left - eye.x, 0, eye.x - r.left - wide), Math.max(r.top - eye.y, 0, eye.y - r.bottom)) : 999;
     if (off < 3) {
       away = 0; grace = 0;
       if (!gazeOpen && !muted) {
-        dwell += dt * (eye.speed > .7 ? .3 : 1); // px per ms. A moving eye counts for less than a resting one
+        dwell += dt * (eye.across > .12 ? .1 : eye.speed > .7 ? .3 : 1); // px per ms. Going sideways is passing through, going up and down is reading the icons
         if (dwell >= pref.delay) { gazeOpen = true; sync(); }
       }
     } else {
@@ -345,7 +356,7 @@
     play(dt);
   }
   function look(x, y, dt) {
-    if (dt > 0) eye.speed = Math.max(eye.speed, Math.hypot(x - eye.x, y - eye.y) / dt);
+    if (dt > 0) { eye.speed = Math.max(eye.speed, Math.hypot(x - eye.x, y - eye.y) / dt); eye.across = Math.max(eye.across, Math.abs(x - eye.x) / dt); }
     if (!eye.on) { eye.sx = x; eye.sy = y; }
     eye.x = x; eye.y = y; eye.on = true;
   }
@@ -368,7 +379,7 @@
     const touch = e.pointerType === 'touch';
     pressed = { id: e.pointerId, el, touch }; eye.down = true;
     eye.touch = touch; look(e.clientX, e.clientY, 0);
-    if (touch) { near(+el.dataset.tab); gazeOpen = true; muted = false; sync(); } // a finger cannot hover, so contact is the look
+    if (touch) { near(+el.dataset.tab); gazeOpen = true; muted = false; sync(true); } // a finger cannot hover, so contact is the look
     rail.setPointerCapture(e.pointerId);
     press(el, true);
   });
@@ -382,15 +393,16 @@
     if (e.pointerId !== pressed?.id) return;
     const { el, touch } = pressed, over = tabAt(e.clientX, e.clientY);
     press(el, false); pressed = null; eye.down = false;
-    if (touch) { eye.on = false; away = 0; grace = 900; }
-    if (e.type === 'pointerup' && over && over === el) choose(+el.dataset.tab, true);
+    const done = e.type === 'pointerup' && over && over === el;
+    if (touch) { eye.on = false; away = 0; grace = done ? 700 : 200; } // time to read the label, none after a cancel
+    if (done) choose(+el.dataset.tab, true);
   };
   rail.addEventListener('pointerup', lift);
   rail.addEventListener('pointercancel', lift);
   rail.addEventListener('contextmenu', (e) => e.preventDefault());
   tabsEl.addEventListener('click', (e) => { const el = e.target.closest('.grt-tab'); if (el && !e.detail) choose(+el.dataset.tab, true); }); // Enter, Space, assistive tech
 
-  root.addEventListener('pointerdown', (e) => { if (e.button) return; const el = e.target.closest('[data-look]'); eye.down = true; if (el && !rail.contains(el)) press(el, true); });
+  root.addEventListener('pointerdown', (e) => { if (e.button) return; const el = e.target.closest('[data-look]'); eye.down = true; if (el && !rail.contains(el)) { press(el, true); if (gazeOpen) { gazeOpen = false; muted = true; sync(); } } });
   for (const type of ['pointerup', 'pointercancel']) addEventListener(type, (e) => {
     eye.down = false;
     root.querySelectorAll('.is-press').forEach((el) => press(el, false));
@@ -513,7 +525,7 @@
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const el = document.activeElement, i = tabs.indexOf(el), dir = DIR[e.key];
     eye.on = false;
-    if (e.key === 'Escape') { if (isOpen()) { gazeOpen = keyOpen = false; muted = true; sync(); e.preventDefault(); } return; }
+    if (e.key === 'Escape') { if (isOpen()) { gazeOpen = keyOpen = false; muted = true; sync(); e.preventDefault(); } else if (el && el !== document.body && i < 0) { e.preventDefault(); focusTab(tab); } return; }
     if (e.key === ' ' && (!el || el === document.body)) { e.preventDefault(); return setPlaying(!playing); }
     if (el === scrub && (dir?.[0] || e.key === 'Home' || e.key === 'End')) { e.preventDefault(); return seek(e.key === 'Home' ? 0 : e.key === 'End' ? 1e9 : at + dir[0] * 5); }
     if (i >= 0 && (e.key === 'Home' || e.key === 'End')) { e.preventDefault(); return focusTab(e.key === 'Home' ? 0 : 4); }
@@ -532,9 +544,9 @@
   hf.on('voice', (said) => { // say what you see
     const s = String(said).toLowerCase(), i = TABS.findIndex(([, n]) => s.includes(n.toLowerCase()));
     if (i >= 0) return choose(i, true);
-    if (/pause|stop/.test(s)) return setPlaying(false);
+    if (/pause|stop/.test(s)) { setPlaying(false); return hf.announce('Paused'); }
     if (/next/.test(s)) return cue((now + 1) % RECS.length);
-    if (/play/.test(s)) return setPlaying(true);
+    if (/play/.test(s)) { setPlaying(true); return hf.announce(`Playing ${RECS[now].t}`); }
     hf.announce('Say a section name, play, pause or next');
   });
 
@@ -550,8 +562,8 @@
     playing = !hf.reducedMotion; paintBar(); refresh();
     const middle = (el, dx = 0) => { const b = el.getBoundingClientRect(); return [Math.min(b.left + b.width / 2, b.left + 90) + dx, b.top + b.height / 2]; };
     const over = (x, y) => () => { const b = win.getBoundingClientRect(); return [b.left + x, b.top + y]; };
-    let i = 0, order = [1, 3, 2, 0], from = over(600, 220)(), timer;
-    look(...from, 0);
+    let i = 0, order = [1, 3, 2, 0], timer;
+    look(...middle(tabs[0]), 0); gazeOpen = true; sync(true); // the card starts with the labels out
     const glide = (to, ms, then) => {
       const a = [eye.x, eye.y], t0 = performance.now(), b = to();
       const step = () => {
@@ -573,7 +585,7 @@
       hf.on('pause', () => clearTimeout(timer));
       hf.on('resume', () => { clearTimeout(timer); wait(400, loop); });
       if (!hf.paused) wait(500, loop);
-    } else { gazeOpen = true; look(...middle(tabs[0]), 0); sync(); }
+    }
   }
 })();
 </script>

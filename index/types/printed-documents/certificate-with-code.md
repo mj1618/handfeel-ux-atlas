@@ -4,7 +4,7 @@
 One page with a name, a date and a code. Anybody can scan it and see if it is real.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Course certificates, tickets, permits, vouchers and warranties that are shown to somebody who does not know you.
 - Avoid when: Nobody will ever check it, or a pass on the phone does the job. A thank-you needs no code.
@@ -38,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A code is random, never a running number: nobody can guess the next one
 - Withdrawn: it cannot be printed again, and the check page gives the day and the reason
 - The check page shows only what is on the paper. No email, no address, no other courses
-- Slow down after ten wrong codes in a minute
+- Not in the demo: slow down after ten wrong codes in a minute
 - Several tickets: one page and one code for each person
 
 ## States
@@ -85,3 +85,11 @@ The page is shown whole, with the check below it and print at the bottom. For th
 - [Ticket wallet](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/ticket-wallet.md) in My bookings and trips pages: Each booking is a ticket with a large code, one per person, ready to scan.
 - [Invoice PDF](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/invoice-pdf.md): Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
 - [Guided contract signing](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
+
+## Tested by agents, not by people
+
+- Feel: The paper and what a stranger sees when checking it stand side by side, so it is clear what the code is for.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.9 of 7
+- Easy: The answer comes first: valid, ended, withdrawn, used; A code typed in small letters with a space works; The second scan of a ticket says when it was used
+- Hard: A withdrawn paper says to ask for the new one, but nothing here makes it
+- Verdict: ship

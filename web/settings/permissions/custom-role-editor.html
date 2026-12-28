@@ -15,15 +15,16 @@ html { scroll-padding: 76px 0 110px; } body { background: var(--surface); }
 .ui-pagehead > nav { flex-basis: 100%; }
 .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; }
 .work { display: grid; grid-template-columns: 184px minmax(0, 1fr) 268px; gap: 36px; align-items: start; border-top: 1px solid var(--line-press); padding-top: 20px; }
+@media (min-width: 861px) { .work { min-height: calc(100dvh - 268px); } }
 .areas { position: sticky; top: 16px; display: grid; gap: 2px; } .areas a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; margin-left: -10px; border-radius: var(--r-md); color: var(--text); text-decoration: none; line-height: 20px; } .areas a:hover { background: var(--wash-2); } .areas span { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
 .find { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; } .find .ui-control { flex: 1; min-width: 0; }
 .area { border-bottom: 1px solid var(--line); padding: 12px 0; } .area:last-of-type { border: 0; }
 .area > summary { display: flex; align-items: center; gap: 8px; padding: 6px 0; cursor: pointer; list-style: none; font-size: var(--fs-16); font-weight: var(--fw-strong); } .area > summary::-webkit-details-marker { display: none; } .area > summary .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2); } .area[open] > summary .ui-icon { rotate: 90deg; } .area > summary small { margin-left: auto; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
-.r { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; min-height: 36px; padding: 4px 0 4px 24px; } .r .ui-choice { min-width: 0; } .r .ui-select { width: 116px; } .r .tag { color: var(--text-muted); font-size: var(--fs-13); }
+.r { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; min-height: 36px; padding: 4px 0 4px 24px; } .r .ui-choice { min-width: 0; min-height: 28px; align-items: center; } .r .ui-select { width: 116px; } .r .tag { color: var(--text-muted); font-size: var(--fs-13); }
 .r .note { grid-column: 1 / -1; margin: 0 0 4px 26px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
 .r.new .ui-choice > span { font-weight: var(--fw-strong); }
 .sum { position: sticky; top: 16px; display: grid; gap: 16px; } .sum h2 { margin: 0; font-size: var(--fs-16); } .sum h3 { margin: 0 0 6px; font-size: var(--fs-13); font-weight: var(--fw-strong); } .sum ul, .hit { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; } .sum li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; line-height: 20px; } .sum li .ui-icon { margin-top: 2px; width: 16px; height: 16px; color: var(--text-muted); } .sum li small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .sum p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-wrap: pretty; }
-.none { padding: 28px 0; color: var(--text-muted); }
+.none { overflow-wrap: anywhere; padding: 28px 0; color: var(--text-muted); }
 .ui-savebar { margin-top: 0; background: var(--surface); } .ui-savebar p small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
 .hit { gap: 0; border-top: 1px solid var(--line); } .hit li { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); } .hit .ui-two { flex: 1; } .hit > li > span:last-child { color: var(--text-muted); font-size: var(--fs-13); text-align: right; }
 @media (max-width: 1020px) { .work { grid-template-columns: minmax(0, 1fr) 256px; } .areas { display: none; } }
@@ -108,6 +109,9 @@ const avatar = (n, size = '') => `<span class="ui-avatar${size ? ` ui-avatar--${
 const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
 </script>
 <script>
+/* other words people type for the same thing: found by search, never shown */
+const SAME = { orders: 'sale purchase', customers: 'client buyer contact', products: 'item goods catalogue', stock: 'inventory', money: 'bill payment finance', reports: 'analytics figures', team: 'staff user employee member', settings: 'options', 'o.refund': 'give send money back return repay', 'o.refundany': 'give send money back return repay large', 'o.export': 'download', 'c.export': 'download', 'r.export': 'download', 'o.pack': 'ship send', 'o.cancel': 'stop', 'p.price': 'sell', 'p.cost': 'profit', 'p.discount': 'coupon voucher', 's.count': 'adjust', 's.buy': 'purchase', 't.roles': 'access rights', 't.log': 'history audit', 'g.apps': 'integration', 'g.bill': 'subscription billing' };
+const found = (r, a, q) => ui.matches(`${r.words} ${a.name} ${SAME[a.id]} ${SAME[r.id] ?? ''}`, q);
 const SCOPED = { 'o.view': 'orders', 'o.edit': 'orders', 'o.cancel': 'orders', 'c.view': 'customers', 'c.edit': 'customers' };
 const OWNER_ONLY = ['m.bank', 'g.bill', 'g.close'];
 const editing = { review: 'sales', 'own-role': 'manager' }[ui.state] ?? '';        // '' = a new role
@@ -120,8 +124,11 @@ let done = null;                                                   // what was s
 const baseSet = () => ({ ...(done ?? from(base)) }), names = (ids) => list(ids.map((i) => `“${right(i).words}”`));
 const needsAll = (id) => right(id).needs.flatMap((n) => [n, ...needsAll(n)]);
 const dependants = (id) => RIGHTS.filter((r) => needsAll(r.id).includes(id)).map((r) => r.id);
+let last = null;                                                   // the press before this one, so pressing again takes back what came along
 function put(id, v) {
   notes = {};
+  if (last?.id === id && last.was === v) { d = last.d; last = null; return; }
+  last = { id, was: d[id], d: { ...d } };
   if (v) { const also = [...new Set(needsAll(id))].filter((n) => !d[n]); also.forEach((n) => { d[n] = 'all'; }); if (also.length) notes[id] = `Also turned on ${names(also)}, which this needs.`; }
   else { const also = dependants(id).filter((n) => d[n]); also.forEach((n) => { d[n] = ''; }); if (also.length) notes[id] = `Also turned off ${names(also)}, which ${also.length > 1 ? 'need' : 'needs'} this.`; }
   d[id] = v;
@@ -135,7 +142,7 @@ function row(r) {
 }
 function draw() {
   let any = false;
-  $('rights').innerHTML = AREAS.map((a) => { const some = a.rights.filter((r) => ui.matches(`${r.words} ${a.name}`, q)); if (!some.length) return ''; any = true; const on = a.rights.filter((r) => d[r.id]).length;
+  $('rights').innerHTML = AREAS.map((a) => { const some = a.rights.filter((r) => found(r, a, q)); if (!some.length) return ''; any = true; const on = a.rights.filter((r) => d[r.id]).length;
     return `<details class="area" id="a-${a.id}" data-area="${a.id}"${q || !shut.has(a.id) ? ' open' : ''}><summary>${ui.icon('chevron-right', 'sm')}${a.name}<small>${on} of ${a.rights.length} on</small></summary>${some.map(row).join('')}</details>`; }).join('') || `<p class="none">No permission matches “${esc(q)}”. Try the thing it is about, such as refund or stock.</p>`;
   $('areas').innerHTML = AREAS.map((a) => `<a href="#a-${a.id}">${a.name}<span>${a.rights.filter((r) => d[r.id]).length}/${a.rights.length}</span></a>`).join('');
   const c = changes(), b = baseSet(), start = base === 'none' ? 'an empty role' : role(base).name, added = c.filter((r) => d[r.id] && !b[r.id]), gone = c.filter((r) => !d[r.id]), other = c.filter((r) => d[r.id] && b[r.id]);
@@ -146,13 +153,13 @@ function draw() {
   $('undo').hidden = !c.length; $('save').disabled = !!editing && !c.length; if (!editing) $('save').textContent = 'Create role';
 }
 function redraw(sel) { draw(); document.querySelector(sel)?.focus({ preventScroll: true }); }
-$('rights').addEventListener('change', (e) => { const t = e.target; if (t.dataset.r) { put(t.dataset.r, t.checked ? 'all' : ''); redraw(`[data-r="${t.dataset.r}"]`); if (notes[t.dataset.r]) ui.say(notes[t.dataset.r]); } if (t.dataset.scope) { notes = {}; d[t.dataset.scope] = t.value; redraw(`[data-scope="${t.dataset.scope}"]`); } });
+$('rights').addEventListener('change', (e) => { const t = e.target; if (t.dataset.r) { put(t.dataset.r, t.checked ? 'all' : ''); redraw(`[data-r="${t.dataset.r}"]`); if (notes[t.dataset.r]) ui.say(notes[t.dataset.r]); } if (t.dataset.scope) { notes = {}; last = null; d[t.dataset.scope] = t.value; redraw(`[data-scope="${t.dataset.scope}"]`); } });
 $('rights').addEventListener('toggle', (e) => { const a = e.target.dataset?.area; if (a && !q) shut[e.target.open ? 'delete' : 'add'](a); }, true);
 $('areas').addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); const t = document.querySelector(a.getAttribute('href')); if (!t) return; t.open = true; t.scrollIntoView({ block: 'start' }); t.querySelector('summary').focus({ preventScroll: true }); });
 $('q').oninput = () => { q = $('q').value.trim(); draw(); };
 $('from').innerHTML = `<option value="none">An empty role</option>` + ROLES.filter((r) => r.id !== 'owner').map((r) => `<option value="${r.id}">${r.name}</option>`).join('');
-$('from').onchange = () => { const had = changes().length; base = $('from').value; d = baseSet(); notes = {}; draw(); if (had) ui.toast('Permissions replaced with the new starting role'); };
-$('undo').onclick = () => { d = baseSet(); notes = {}; draw(); $('q').focus({ preventScroll: true }); };
+$('from').onchange = () => { const had = changes().length, was = [base, d]; base = $('from').value; d = baseSet(); notes = {}; last = null; draw(); if (had) ui.toast(`${many(had, 'change')} replaced by the new starting role`, { action: 'Undo', onAction() { [base, d] = was; $('from').value = base; last = null; draw(); } }); };
+$('undo').onclick = () => { const n = changes().length, was = d; d = baseSet(); notes = {}; last = null; draw(); $('q').focus({ preventScroll: true }); ui.toast(`${many(n, 'change')} undone`, { action: 'Bring back', onAction() { d = was; last = null; draw(); } }); };
 function wrong(text) { $('nm-e').hidden = !text; $('nm-e').querySelector('span').textContent = text; $('nm')[text ? 'setAttribute' : 'removeAttribute']('aria-invalid', 'true'); if (text) $('nm').focus(); return !!text; }
 const check = () => { const n = $('nm').value.trim(); return wrong(!n ? 'Give the role a name, such as the job title' : ROLES.some((r) => r.id !== editing && r.name.toLowerCase() === n.toLowerCase()) ? `There is already a role called ${n}. Choose another name` : ''); };
 $('nm').onblur = () => { if ($('nm').value.trim()) { const f = document.activeElement; check(); f?.focus?.(); } };
@@ -167,7 +174,9 @@ $('save').onclick = () => {
   ${gone.length ? `<div><h3 style="margin:0 0 8px;font-size:var(--fs-14)">Who used it in the last 30 days</h3><ul class="hit">${[...who].sort((a, b2) => uses(b2).reduce((s, x) => s + x[1], 0) - uses(a).reduce((s, x) => s + x[1], 0)).map((p) => { const u = uses(p); return `<li>${avatar(p.name)}<span class="ui-two"><span>${esc(p.name)}</span><small>${p.job}</small></span><span>${u.length ? u.map(([r, n]) => gone.length > 1 ? `${r.words}: ${n}` : many(n, 'time')).join('<br>') : 'Not used'}</span></li>`; }).join('')}</ul></div>` : ''}`;
   ui.open('rev');
 };
-$('rev-ok').onclick = () => { ui.close('rev'); const was = done; done = { ...d }; notes = {}; draw(); $('q').focus({ preventScroll: true }); ui.toast(`${role(editing).name} saved for ${many(inRole(editing).length, 'person', 'people')}`, { kind: 'good', action: 'Undo', onAction() { done = was; d = baseSet(); draw(); } }); };
+let quiet = 0;                                                      // the second press of a double press must not land on a tick behind the dialog
+$('rights').addEventListener('click', (e) => { if (performance.now() < quiet) e.preventDefault(); }, true);
+$('rev-ok').onclick = () => { quiet = performance.now() + 500; ui.close('rev'); last = null; const was = done; done = { ...d }; notes = {}; draw(); $('q').focus({ preventScroll: true }); ui.toast(`${role(editing).name} saved for ${many(inRole(editing).length, 'person', 'people')}`, { kind: 'good', action: 'Undo', onAction() { done = was; d = baseSet(); draw(); } }); };
 /* start */
 if (ui.state === 'empty') base = 'none';
 d = baseSet(); $('from').value = base;

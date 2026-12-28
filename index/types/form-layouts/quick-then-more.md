@@ -3,11 +3,11 @@
 
 A small dialog asks for two things. The full form is one press away.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Adding a record in the middle of other work, or several in a row
-- Avoid when: The record is useless or unsafe until it is complete
+- Avoid when: The record is useless or unsafe until it is complete. Take dialogs/one-short-job when the few fields are all there is; this one when the record has many more, which can be filled in now or later
 - Gains: A new record in two answers, without leaving the page; What was typed moves along to the full page; Good for a phone call or a passing thought
 - Costs: Leaves half-finished records, so the list has to show them; Two forms to design and keep in step; Rules can only be strict at a later moment, not at creation
 - Seen in: Linear, Carbon Design System (dialog for fewer than five inputs)
@@ -99,7 +99,7 @@ The window is a sheet at the bottom, above the keyboard, with a handle to pull i
 ## Tested by agents, not by people
 
 - Feel: Name, customer, done. An interruption costs nothing.
-- Reached 10 of 10 goals, 4.2 presses on average, ease 6.4 of 7
+- Reached 14 of 14 goals, 4.4 presses on average, ease 6.1 of 7
 - Easy: Escape keeps what was typed, and says so; A missing date is a link in the list that opens the right field; The full page opens with the two answers already in it
 - Hard: Date and price are behind a second press, so many records will start without them; Two forms ask for the same name and customer
 - Verdict: ship

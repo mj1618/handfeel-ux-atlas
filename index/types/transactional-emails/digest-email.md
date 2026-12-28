@@ -4,12 +4,12 @@
 Many updates in one email: what waits for you on top, the rest grouped by topic.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products that produce several events a day per person: projects, orders, comments, monitoring, courses.
 - Avoid when: Something is urgent or worth money today. That gets its own email at once and appears here again.
 - Gains: One email instead of twenty, at a time people expect; What waits is found without signing in; Brings back people who have not been there for a week
-- Costs: Part of it is out of date when it is read; Skipped easily if the subject is the same every week; Hard to get right: a list of everything is as bad as twenty emails
+- Costs: Part of it is out of date when it is read; Skipped easily if the subject is the same every week; Hard to get right: a list of everything is as bad as twenty emails; Clearing it takes a trip per task: each opens its own page
 - Seen in: Sentry: a first alert at once, then summaries, ServiceNow: digests every hour, day or week, Postmark guide: several comments in one email
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/digest-email.html (add `?state=quiet-week`, `?state=busy-week`, `?state=how-often`, `?state=already-done`, `?state=inbox`, `?state=plain-text`, `?state=dark-mode`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/digest-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/digest-email-phone.jpg)
@@ -92,3 +92,11 @@ Same order in one column. Each link has at least 44 px with its line, and the bo
 - [Grouped notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
 - [Unsubscribe page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/from-the-message.md) in Notification preferences: A link in the email opens a page to stop that kind, or get it less often.
 - [Comment email you can reply to](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/comment-email-with-reply.md): Shows the whole comment. Reply from your inbox, and the answer appears in the product.
+
+## Tested by agents, not by people
+
+- Feel: A good overview in one place, but clearing it means going there and back for each thing.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 5 of 7
+- Easy: How many things wait was in the subject, and all three stood in one box on top; A thing that somebody else had done said so
+- Hard: Eight presses for three things: each has its own page; The email cannot show what is done, so on the second visit all three looked open; About 1.7 screens long
+- Verdict: ship

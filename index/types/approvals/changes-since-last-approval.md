@@ -4,7 +4,7 @@
 A repeat request shows only what differs from the last yes. If nothing does, it is one line.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Requests that come back: supplier bills, subscriptions, rent, payroll, access that is checked every quarter.
 - Avoid when: Most requests happen once, or earlier answers are not stored line by line.
@@ -22,7 +22,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. Card, left: the difference in large words, “$132.40 more”, and one line on why. A changed bank account has a warning mark
 5. Card, right: a small table with the columns You approved, 27 Nov, and Now. Only lines that differ, with the percentage or a short note beside the new value
 6. Under the table: one sentence that names what stayed the same, and Whole request
-7. Card, foot: Approve with the amount, Ask, Reject. With a new bank account a tick box stands above them: “I called Brightwell on 03 5550 0142, the number we had before”
+7. Card, foot: one line on what a yes sets off, “If you approve, it is paid on Thursday 31 December.”, then Approve with the amount, Ask, Reject. With a new bank account a tick box stands above that line: “I called Brightwell on 03 5550 0142, the number we had before”
 8. Group “Nothing changed”: one line per request with name, “Same as 27 November”, how often it was the same, the amount, Whole request and Approve. In the head: Approve all 3 with the sum
 
 ## Flow
@@ -30,7 +30,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Open the page. Requests with a difference come first, and each says in large words what it is
 2. Read the changed lines, press Approve $1,264.30. The buttons give way to “Approved $1,264.30. It is paid on Thursday 31 December.” and Take it back. The card stays where it is
 3. New bank account: Approve asks for the tick first. Without it: “Call them first, then tick this. Or ask Marcus to do it.”
-4. Whole request opens every line under the card: changed lines in bold with the old value, the lines that always differ, earlier amounts, and Open the bill
+4. Whole request opens every line under the card or line, and in a line also what a yes sets off, Ask and Reject: changed lines in bold with the old value, the lines that always differ, earlier amounts, and Open the bill
 5. Ask opens a text field with questions that fit the difference: “Can somebody else give up a seat?” The answer appears in the same card
 6. Reject asks for a reason and tells the asker
 7. Nothing changed: Approve on the line, or Approve all 3 for the group. The button then becomes Take all 3 back
@@ -104,3 +104,11 @@ One column. In a card the difference comes first, then the table with its three 
 - [Auto-approval rules](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/auto-approval-rules.md) in Bills, receipts and expense claims: Set a limit for a supplier and see which past bills it would have approved.
 - [Summary of changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/summary-of-changes.md) in Versions and suggested changes: Changes as a short list by topic, old and new value side by side, money first.
 - [Changes since your last visit](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/changes-since-last-visit.md) in Change history and audit logs: Fields that changed since you last opened the record are highlighted, with the old value.
+
+## Tested by agents, not by people
+
+- Feel: The one line that changed is the largest thing on the card, and routine requests shrink to one line.
+- Reached 10 of 12 goals, 1.8 presses on average, ease 5.8 of 7
+- Easy: Spotting a new bank account with the same amount; Clearing the requests that did not change
+- Hard: Agreeing to a part; The first time: there is nothing to compare
+- Verdict: ship

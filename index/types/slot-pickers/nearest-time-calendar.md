@@ -3,7 +3,7 @@
 
 Set the time that suits you; every day shows its free time closest to it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Other calendars mark days that have any free time, so people who need 5:30 open day after day. Filters for morning or evening come closest, but still list times day by day. Here the hour comes first and each day answers with one time. It fails if people miss the slider, or if days are so full that every answer is far off.
@@ -42,7 +42,7 @@ A new idea of this library, not seen in a product yet. Other calendars mark days
 - Looking at a day holds nothing.
 - The side shows the eight other times closest to the wish, four on a phone. If there are more, a button says how many: "Show 3 more".
 - A time is held for 10 minutes from the press. The page gives the end as a clock time and shows no countdown. If the 10 minutes run out while the form is open, what was typed stays, and the line says whether the time is still free.
-- Move opens the picker again with a grey bar: "Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another." Name and mobile are not asked again.
+- Move opens the picker again with a grey bar: "Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another." Name and mobile are not asked again. The present time is not in the list, because moving to it would change nothing.
 - Cancel works at once and offers Undo in the same place. The time is kept for 5 minutes for that.
 - The time zone is always written. For a place people travel to it is the zone of that place. For a call it is the zone of the visitor, and can be changed.
 
@@ -92,6 +92,7 @@ Days are 52 px high and show "5:30" without pm. The chosen day sticks to the bot
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
 - [Week availability grid](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/week-in-columns.md): Seven days side by side with all free times, so the whole week is seen at once.
 - [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md): The next few free times as large buttons, with no calendar to search.
+- [Preferred days and times first](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/your-times-first.md): Tick the days and hours that suit you; only free times that fit are listed, soonest first.
 - Alternative to [Month calendar of events](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/month-calendar-of-events.md) in Event listing pages: A whole month with event names in each day, and the chosen day in full beside it.
 
 ## Tested by agents, not by people

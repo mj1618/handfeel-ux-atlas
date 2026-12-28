@@ -1,0 +1,103 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "stage manager in the wings, left hand resting on the slate, pen in the right",
+      "tasks": [
+        {
+          "task": "Write a short word, erase only its last letter, then carry on writing without touching a toolbar",
+          "completed": true,
+          "steps": 4,
+          "note": "Done with a pen pointer and two real touches that landed 40 ms apart. The letter pales before the loop closes."
+        },
+        {
+          "task": "Star an important line, go to another page, and come back using the star index",
+          "completed": true,
+          "steps": 4,
+          "note": "Draw, next page, star button, row. The star is ringed on arrival. Also done with keys only."
+        },
+        {
+          "task": "Erase something by mistake and get it back",
+          "completed": true,
+          "steps": 2,
+          "note": "One undo brings the whole line back, also from another page."
+        },
+        {
+          "task": "Draw a badly shaped star and see whether it is taken as ink or as a mark",
+          "completed": true,
+          "steps": 2,
+          "note": "A wobbly closed star became a mark, one with a loose end stayed ink. Undo gives the raw ink back."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "Two fingers that landed 250 ms or more apart did not start the eraser, and nothing said so, so the pen would go on writing over the text. The same happened when a palm was already resting on the page.",
+          "fixed": true,
+          "fix": "The fingers may land up to half a second apart. Touches that were there before, and wide contacts, count as the resting hand and no longer block the pair. Tested at gaps from 0 to 350 ms, and with a palm down first."
+        },
+        {
+          "severity": "major",
+          "what": "Crossing out a line fast left pieces behind. Of the 26 strokes in 'blue wash, count of four', 10 stayed with 25 px between pen events, 15 with 35 px, and 4 even at 6 px.",
+          "fixed": true,
+          "fix": "The eraser compares the lines between pen events with the ink, not only the points, and small bars go with their word. All 26 strokes went in one pass at 25 px per event."
+        },
+        {
+          "severity": "minor",
+          "what": "Without a pen, a first finger that rested before the second one landed left a dot of ink each time the pair failed.",
+          "fixed": true,
+          "fix": "The dot is taken back when a second finger lands."
+        },
+        {
+          "severity": "minor",
+          "what": "Erasing where there is no ink gave no answer to a screen reader.",
+          "fixed": true,
+          "fix": "It announces 'Nothing to erase here.'"
+        },
+        {
+          "severity": "minor",
+          "what": "The page label said '1 stars'.",
+          "fixed": true,
+          "fix": "Singular and plural are right."
+        },
+        {
+          "severity": "minor",
+          "what": "If the fingers land more than half a second apart the eraser still does not start. Only the missing 'erasing' sign tells.",
+          "fixed": false,
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "stage manager taking cue notes during a rehearsal",
+    "feel": "The eraser is only there while two fingers rest, so I never had to ask which tool the pen was. The next stroke just wrote.",
+    "easy": [
+      "With two fingers down, one scratch removed both strokes of the last letter. After lifting, the next stroke was ink again.",
+      "A sign above the fingers and the dark corner pad both say \"erasing\" for as long as it lasts.",
+      "A star turns solid at once, the counter goes up, and the index shows the handwriting around it, so I recognised the line."
+    ],
+    "hard": [
+      "A star that is not good enough stays ink without any hint. One of mine looked like a star to the eye and was still not taken.",
+      "Erasing goes by whole strokes. Crossing out a line by a hair too short left \"alt'\" standing.",
+      "Nothing on the page explains the two-finger hold or the star. The corner pad shows two fingers, but only says \"hold to erase\"."
+    ],
+    "scores": {"learnability": 3, "efficiency": 4, "comfort": 4, "feedback": 4, "forgiveness": 4, "delight": 4},
+    "tasks": [
+      {"task": "Write a short word, erase only its last letter, then carry on writing without touching a toolbar", "completed": true, "steps": 3, "note": "Wrote LUX, rested two fingers, scratched out the X, lifted and wrote a V. Pen and touch were sent as real, separate inputs."},
+      {"task": "Star an important line, go to another page, and come back using the star index", "completed": true, "steps": 4, "note": "Star, next page, index, tap. A ring marked the star after the jump. Also done with keys only."},
+      {"task": "Erase something by mistake and get it back", "completed": true, "steps": 1, "note": "A loop round \"3 apples, 1 in wax\" took 19 strokes. One undo brought them all back."},
+      {"task": "Draw a badly shaped star and see whether it is taken as ink or as a mark", "completed": true, "steps": 3, "note": "Two crooked ones stayed ink, a slightly wobbly one became a mark. One undo turned that one back into ink."}
+    ],
+    "measured": {"minTargetPx": 46, "keyboardOnly": false, "consoleErrors": 0, "minContrast": 7.64},
+    "openIssues": [
+      "Palm rejection, pen pressure and how two resting fingers feel on glass need real hardware.",
+      "Fingers that land more than half a second apart do not start the eraser (open since round 1, not repeated here).",
+      "Everything except the writing itself works by keyboard: choosing, erasing, starring, the index and undo."
+    ],
+    "verdict": "ship"
+  }
+}

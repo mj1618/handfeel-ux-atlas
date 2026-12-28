@@ -3,7 +3,7 @@
 
 One line per message across the page; a message opens as its own page.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md
 Rebuild it with the product's own components. 
 
 - Best for: Lots of mail, much of it cleared in groups without opening, and inboxes inside another product.
@@ -92,7 +92,7 @@ Rows get three lines: sender and time, subject, one line of text. A "Select" but
 ## Tested by agents, not by people
 
 - Feel: Quick to scan and to clear. Reading several messages is a lot of in and out.
-- Reached 10 of 10 goals, 6.1 presses on average, ease 5.4 of 7
+- Reached 10 of 12 goals, 5.3 presses on average, ease 4.7 of 7
 - Easy: Sixteen messages in view at once; Back returns to the same row; Later and Archive are on the row under the pointer
 - Hard: Nine presses to find who needs an answer today, four of them Back; The one line of text ends before the date
 - Verdict: ship

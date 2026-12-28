@@ -34,7 +34,7 @@
     .stage { padding: 0 0 40px; background: var(--surface); } .sheet { padding: 20px 16px 32px; border: 0; border-radius: 0; } .doc h1 { font-size: 24px; line-height: 32px; } .cl { margin-inline: -8px; padding: 3px 8px 3px 40px; } .cl::before { left: 8px; }
   }
 /* ---- this option ---- */
-  .doc .cl { cursor: pointer; } .s { border-radius: 2px; } .s:hover { background: var(--wash-2); } .is-busy .s:hover, .is-asking .s:hover { background: none; }
+  .doc .cl { cursor: pointer; } .s { padding: 4px 0; border-radius: 2px; } .s:hover { background: var(--wash-2); } .is-busy .s:hover, .is-asking .s:hover { background: none; }
   .sel { padding: 2px 0; border-radius: 2px; background: color-mix(in oklab, var(--accent) 22%, var(--surface)); color: var(--text); font-weight: inherit; text-decoration: none; } .sel.is-wait { animation: wait 1.2s ease-in-out infinite alternate; } @keyframes wait { to { background: color-mix(in oklab, var(--accent) 8%, var(--surface)); } } .was { background: var(--wash-accent); border-radius: 2px; }
   .cl:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
   .ask { position: absolute; z-index: 4; width: 440px; max-width: calc(100% - 16px); padding: 12px; background: var(--surface-float); border-radius: var(--r-lg); box-shadow: var(--shadow); } .ask[hidden] { display: none; }
@@ -43,7 +43,7 @@
   .ask__head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; } .ask__head b { flex: 1; min-width: 0; font-weight: var(--fw-strong); } .ask .ui-textarea { min-height: 84px; margin-bottom: 0; } .tries { display: inline-flex; align-items: center; font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
   .hint { max-width: 720px; margin: 0 auto 12px; color: var(--text-muted); font-size: var(--fs-13); }
   .log { width: 380px; max-width: calc(100vw - 32px); } .log li + li { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); } .log p { margin: 0 0 4px; line-height: 21px; overflow-wrap: anywhere; } .log h3 { margin: 0 0 12px; font-size: var(--fs-14); font-weight: var(--fw-strong); }
-  @media (max-width: 860px) { .ask { position: fixed; inset: auto 0 0 !important; width: auto; max-width: none; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; } .ask__foot .ui-btn--primary { flex: 1; } .ask__head:has(#look) { flex-wrap: wrap; } .ask__head b.ui-truncate { flex: 1 1 100%; white-space: normal; } #look { margin-left: auto; } .hint { margin: 12px 16px 0; } .has-ask .stage { padding-bottom: 60vh; } }
+  @media (max-width: 860px) { .ask { position: fixed; inset: auto 0 0 !important; width: auto; max-width: none; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; } .ask__foot .ui-btn--primary { flex: 1; } .ask__head:has(#look) { flex-wrap: wrap; } .ask__head b.ui-truncate { flex: 1 1 100%; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; } #look { margin-left: auto; } .hint { margin: 12px 16px 0; } .has-ask .stage { padding-bottom: 60vh; } }
   @media (prefers-reduced-motion: reduce) { .sel.is-wait { animation: none; } }
 </style>
 </head>
@@ -126,9 +126,9 @@ const IDEAS = {
 };
 const SWAP = { simpler: [[/public liability insurance/, 'insurance for accidents'], [/wherever possible/, 'whenever we can'], [/continues from month to month/, 'goes on month by month'], [/confidential/, 'private'], [/two access cards/, '2 entry cards'], [/no more than/, 'at most'], [/are valid only in writing/, 'count only when written down']], shorter: [[/ together every three months/, ' every three months'], [/ wherever possible/, ' if possible'], [/all equipment and cleaning products/, 'all equipment and products'], [/from month to month/, 'monthly'], [/by no more than/, 'by at most'], [/ on the same day/, ' that day']], formal: [[/\bcan\b/, 'may'], [/\bpays\b/, 'shall pay'], [/\bgives\b/, 'shall provide'], [/\bkeep\b/, 'shall keep'], [/\bbrings\b/, 'shall supply'], [/\breports\b/, 'shall report'], [/\breturns\b/, 'shall return'], [/\bdo not\b/, 'shall not'], [/\bstarts\b/, 'commences']] };
 const KINDS = { simpler: 'Simpler', shorter: 'Shorter', formal: 'More formal' };
-const wants = (t) => (/\b(simpl|plain|easy|easier|clear)/i.test(t) ? 'simpler' : /\b(short|brief|cut|concise)/i.test(t) ? 'shorter' : /\bformal|legal|official/i.test(t) ? 'formal' : null);
+const wants = (t) => (/\b(simpl|plain|easy|easier|clear|understand|friendl|no legal)/i.test(t) ? 'simpler' : /\b(short|brief|cut|concise)/i.test(t) ? 'shorter' : /\bformal|legal|official/i.test(t) ? 'formal' : null);
 function answers(text, ask) {
-  const say = /(?:replace (?:it|this) (?:with|by)|change (?:it|this)? ?to|say|write)\s*[:“"']?(.+?)[”"']?$/i.exec(ask), num = /(\$\s?\d[\d,.]*|\d[\d,.]*%?)\s*([a-z]+)?/i.exec(ask);
+  const say = /(?:replace (?:it|this) (?:with|by)|change (?:(?:it|this) )?to|\bsay|\bwrite(?=\s*[:“"']))\s*[:“"']?(.+?)[”"']?$/i.exec(ask), num = /(\$\s?\d[\d,.]*|\d[\d,.]*%?)\s*([a-z]+)?/i.exec(ask);
   if (num) { const money = num[1].startsWith('$'), pc = num[1].endsWith('%'), unit = (num[2] ?? '').replace(/s$/, ''), all = [...text.matchAll(/\$?\d[\d,.]*\d%?|\$?\d%?/g)]; const hit = all.find((m) => (money ? m[0][0] === '$' : pc ? m[0].endsWith('%') : m[0][0] !== '$' && !m[0].endsWith('%') && unit && text.slice(m.index + m[0].length).trim().toLowerCase().startsWith(unit.toLowerCase()))); if (hit) return [text.slice(0, hit.index) + num[1].replace(/\s/g, '').replace(/[.,]$/, '') + text.slice(hit.index + hit[0].length)]; }
   if (say) return [say[1].trim()];
   const kind = wants(ask); if (!kind) return null;
@@ -140,7 +140,7 @@ const list = AGREEMENT.map((p) => ({ ...p, was: null })), num = numbers(list), P
 let sel = null, mode = '', tries = [], n = 0, look = 'both', request = '', done = [], timer, OFF = state === 'could-not-connect', DENY = state === 'view-only';
 const sentences = (t) => t.split(/(?<=\.)\s+(?=\S)/), spans = (t) => { let i = 0; return sentences(t).map((s) => { const a = t.indexOf(s, i); i = a + s.length; return [a, i]; }); };
 /* Word by word while most of it stays; old and new as a whole when a sentence is rewritten, because a patchwork cannot be read */
-const both = (old, now) => { const near = words(old, now), same = near.filter((s) => s.k === 'same').reduce((x, s) => x + s.t.length, 0) / Math.max(old.length, now.length, 1); return same > 0.72 ? marked(near) : `<del>${esc(old)}</del><ins>${esc(now)}</ins>`; };
+const both = (old, now) => { const near = words(old, now), same = near.filter((s) => s.k === 'same').reduce((x, s) => x + s.t.length, 0) / Math.max(old.length, now.length, 1); return same > 0.72 && near.filter((s, i) => s.k !== 'same' && (near[i - 1]?.k ?? 'same') === 'same').length < 3 ? marked(near) : `<del>${esc(old)}</del><ins>${esc(now)}</ins>`; };
 function inner(p) {
   if (sel?.id === p.id) {
     const a = esc(p.t.slice(0, sel.a)), b = esc(p.t.slice(sel.b)), old = p.t.slice(sel.a, sel.b), now = tries[n];
@@ -182,7 +182,8 @@ function panel() {
 function stand() { // under the words, or above them when there is no room; on a phone a sheet at the bottom
   const mark = $$('.sel, .cl ins, .cl del', $(`[data-p="${sel.id}"]`)), s = $('#stage'), box = s.getBoundingClientRect(); if (!mark.length) return; const rs = mark.map((m) => m.getBoundingClientRect()), top = Math.min(...rs.map((r) => r.top)), bottom = Math.max(...rs.map((r) => r.bottom));
   if (matchMedia('(max-width: 860px)').matches) { const room = innerHeight - ask.offsetHeight; if (bottom > room - 12 || top < box.top) s.scrollBy({ top: top - box.top - 40 }); return; }
-  const left = Math.min(Math.max(rs[0].left - box.left, 8), box.width - ask.offsetWidth - 24), y = bottom - box.top + s.scrollTop + 8; ask.style.left = `${left}px`; ask.style.top = `${y}px`; const over = y + ask.offsetHeight - s.scrollTop - box.height + 12; if (over > 0) s.scrollBy({ top: over });
+  if (mode === 'ask' || !(sel.x >= 0)) sel.x = Math.max(rs[0].left - box.left, 8); // the panel keeps its place when the answer comes
+  const left = Math.min(sel.x, box.width - ask.offsetWidth - 24), y = bottom - box.top + s.scrollTop + 8; ask.style.left = `${left}px`; ask.style.top = `${y}px`; const over = y + ask.offsetHeight - s.scrollTop - box.height + 12; if (over > 0) s.scrollBy({ top: over });
 }
 function send(text) {
   request = text.charAt(0).toUpperCase() + text.slice(1); mode = 'wait'; paint(P(sel.id)); panel(); $('[data-stop]').focus({ preventScroll: true }); ui.say('Working');
@@ -190,16 +191,17 @@ function send(text) {
 }
 function use() {
   const p = P(sel.id), before = p.t, old = before.slice(sel.a, sel.b), now = tries[n].trim(); if (!now) return ui.toast('Write something, or discard it', { kind: 'warn' }); if (now === old) return drop();
-  p.t = before.slice(0, sel.a) + now + before.slice(sel.b); const d = { p, before, after: p.t, old, now, request }; done.unshift(d); drop(); log(); flash(p, d.now);
+  usedAt = Date.now(); p.t = before.slice(0, sel.a) + now + before.slice(sel.b); const d = { p, before, after: p.t, old, now, request }; done.unshift(d); drop(); log(); flash(p, d.now);
   ui.toast(`${num[p.id]} is changed. Everything else is as it was.`, { action: 'Undo', ms: 10000, onAction() { back(d); } });
 }
 const flash = (p, now) => { const e = $(`[data-p="${p.id}"]`), a = p.t.indexOf(now); e.innerHTML = `${esc(p.t.slice(0, a))}<span class="was">${esc(now)}</span>${esc(p.t.slice(a + now.length))}`; setTimeout(() => { if (sel?.id !== p.id) paint(p); }, 4000); };
-function back(d) { if (sel) drop(false); d.p.t = d.p.t === d.after ? d.before : d.p.t.replace(d.now, d.old); done = done.filter((x) => x !== d); paint(d.p); log(); ui.say('Put back'); const e = $(`[data-p="${d.p.id}"]`); e.focus({ preventScroll: true }); }
+function back(d) { ui.toast.clear(); if (sel) drop(false); d.p.t = d.p.t === d.after ? d.before : d.p.t.replace(d.now, d.old); done = done.filter((x) => x !== d); paint(d.p); log(); ui.say('Put back'); const e = $(`[data-p="${d.p.id}"]`); e.focus({ preventScroll: true }); }
 function log() { const b = $('#logbtn'); b.hidden = !done.length; b.innerHTML = `${icon('history')}${many(done.length, 'change')}`; $('#saved').textContent = 'Draft, saved just now'; $('#log').innerHTML = `<div class="log"><h3>Changed today</h3><ul class="plain">${done.map((d, i) => `<li><p>${num[d.p.id]} ${both(d.old, d.now)}</p><button class="ui-btn ui-btn--sm" type="button" data-back="${i}">${icon('undo', 'sm')}Put back</button></li>`).join('')}</ul></div>`; }
 
-let from = null; $('#doc').addEventListener('pointerdown', (e) => { from = [e.clientX, e.clientY]; });
+let from = null, usedAt = 0; document.addEventListener('mousedown', (e) => { if (e.detail > 1 && Date.now() - usedAt < 500) e.preventDefault(); }); // the second half of a double press must not select what was under the panel
+ $('#doc').addEventListener('pointerdown', (e) => { from = [e.clientX, e.clientY]; });
 const where = (node, off) => { const e = (node.nodeType === 1 ? node : node.parentElement).closest('[data-p]'); if (!e) return null; const r = document.createRange(); r.setStart(e, 0); r.setEnd(node, off); return { id: e.dataset.p, o: r.toString().length }; };
-document.addEventListener('pointerup', (e) => { if (ask.contains(e.target)) return; setTimeout(() => {
+document.addEventListener('pointerup', (e) => { if (ask.contains(e.target) || Date.now() - usedAt < 500) return; setTimeout(() => {
   const s = getSelection(); if (!s.isCollapsed && s.rangeCount && $('#doc').contains(s.anchorNode)) { const r = s.getRangeAt(0), a = where(r.startContainer, r.startOffset), b = where(r.endContainer, r.endOffset); if (!a || (['result', 'edit'].includes(mode) && a.id === sel?.id)) return; if (['result', 'edit'].includes(mode)) return ui.toast('Use or discard the open change first', { replace: true }); if (sel?.id === a.id && mode === 'wait') return; return pick(a.id, a.o, b && b.id === a.id ? b.o : P(a.id).t.length); }
   const q = e.target.closest?.('.s'); if (q && from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 6) { if (['result', 'edit', 'wait'].includes(mode)) return ui.toast('Use or discard the open change first', { replace: true }); return pick(q.closest('[data-p]').dataset.p, +q.dataset.a, +q.dataset.b); }
   if (sel && ['ask', 'none', 'unclear'].includes(mode) && !e.target.closest?.('.sel') && $('#stage').contains(e.target)) drop(false);

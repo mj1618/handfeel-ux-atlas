@@ -3,7 +3,7 @@
 
 Every paragraph, list point and picture is a block you can add with /, move or change.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Help pages, wikis, project notes and web pages that mix text with pictures, tables and notes, and are often rearranged.

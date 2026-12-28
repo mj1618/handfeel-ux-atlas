@@ -48,6 +48,7 @@ body { margin: 0; background: var(--surface); }
 .ui-btn[aria-pressed="true"] > .ui-count { color: var(--text); }
 
 /* ---- This option ---- */
+.find { width: 160px; }
 .work { max-width: 1040px; margin: 0 auto; padding-bottom: 48px; }
 .agenda { padding: 0 24px; }
 .day { margin: 0 0 24px; }
@@ -82,7 +83,7 @@ body { margin: 0; background: var(--surface); }
 .quiet { padding: 28px 0; }
 .quiet h3 { margin: 0; font-size: var(--fs-16); } .quiet p { margin: 4px 0 0; color: var(--text-muted); }
 @media (max-width: 760px) {
-  #only { flex: 1 1 auto; } #only > button { flex: 1 1 auto; padding: 0 8px; }
+  .find { flex: 1 0 100%; } #only { flex: 1 1 auto; } #only > button { flex: 1 1 auto; padding: 0 8px; }
   .agenda { padding: 0 16px; }
   .item__row { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 2px 8px; padding: 12px 0; align-items: start; }
   .tick { grid-row: 1 / span 3; width: 40px; height: 44px; margin: -8px 0 0 -8px; } .tick::before { inset: 9px 7px; border-width: 1.5px; width: 24px; height: 24px; }
@@ -99,6 +100,7 @@ body { margin: 0; background: var(--surface); }
   <header class="top">
     <div class="top__name"><h1>What to do next</h1><p id="sub"></p></div>
     <div class="top__tools">
+      <div class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" placeholder="Find a deal" aria-label="Find a deal" data-ui-key="/"></div>
       <span class="ui-segment" role="group" aria-label="Show" id="only"><button value="all" aria-pressed="true">All</button><button value="Call" aria-pressed="false">Calls</button><button value="none" aria-pressed="false">Nothing planned</button></span>
       <button class="ui-btn" data-ui-menu="owners"><span id="owner">My deals</span><i data-ui-icon="chevron-down sm"></i></button>
     </div>
@@ -210,11 +212,11 @@ const parseMoney = (t) => { const s = String(t).trim().replace(/[$,\s]/g, ''); r
 /* ---- Every change ends here: draw again, say it, offer Undo ---- */
 let draw = () => {}, afterDraw = () => {}, stay = false; // stay: leave the opened deal as it is, so the field being left keeps its place in the Tab order
 function redraw(focus) {
-  const k = document.activeElement?.closest?.('[data-k]')?.dataset.k, want = focus ?? k, keys = $$('[data-k^="open-"]').map((x) => x.dataset.k), i = keys.indexOf(want); draw(); afterDraw();
+  const k = document.activeElement?.closest?.('[data-k]')?.dataset.k, want = focus ?? k, keys = $$('[data-k^="open-"]').map((x) => x.dataset.k), i = keys.indexOf(want?.replace(/^[a-z]+-/, 'open-')); draw(); afterDraw();
   if ($('#deal').open && !stay) fillDeal();
   if (want) requestAnimationFrame(() => { // a deal that left the page gives the focus to its neighbour
     const a = document.activeElement; if (a && a !== document.body && !focus) return;
-    const near = i < 0 ? null : $(`[data-k="${keys[i + 1]}"]`) ?? $(`[data-k="${keys[i - 1]}"]`); ($(`[data-k="${want}"]`) ?? near)?.focus();
+    const near = i < 0 ? null : $(`[data-k="${keys[i + 1]}"]`) ?? $(`[data-k="${keys[i - 1]}"]`), same = near && $(`[data-k="${want.split('-')[0]}-${near.dataset.k.slice(5)}"]`); ($(`[data-k="${want}"]`) ?? same ?? near)?.focus();
   });
 }
 function tell(text, o) { $$('.ui-toast').forEach((x) => x.remove()); return ui.toast(text, o); }
@@ -263,6 +265,8 @@ document.addEventListener('click', (e) => {
   $('[data-plan-on]', p).uiSet(b.dataset.soon); $('[data-plan-error]', p).hidden = true; $$('[data-soon]', p).forEach((x) => x.setAttribute('aria-pressed', x === b));
 });
 document.addEventListener('ui:change', (e) => { const p = e.target.matches?.('[data-plan-on]') && e.target.closest('[data-planner]'); if (p) { $('[data-plan-error]', p).hidden = true; $$('[data-soon]', p).forEach((x) => x.setAttribute('aria-pressed', x.dataset.soon === e.detail.value)); } });
+// The message goes while the day is typed: if it went on leaving the field, the button being pressed would jump away.
+document.addEventListener('input', (e) => { const x = e.target.closest?.('[data-plan-on]'); if (x && ui.date.parse(e.target.value, e.target.dataset.min)) $('[data-plan-error]', x.closest('[data-planner]')).hidden = true; });
 function readPlan(root) {
   const p = $('[data-planner]', root), on = $('[data-plan-on]', p).uiValue;
   if (!on) { $('[data-plan-error]', p).hidden = false; $('[data-plan-on] input', p).focus(); return null; }
@@ -282,7 +286,7 @@ function fillDeal() {
     <div class="ui-field is-half"><label class="ui-label" for="dl-stage">Stage</label><span class="ui-select"><select id="dl-stage" data-k="dl-stage"${open && !lockStage ? '' : ' disabled'}>${(open ? STAGES : [{ id: d.stage, name: stageName(d.stage) }]).map((s) => `<option value="${s.id}"${s.id === d.stage ? ' selected' : ''}>${s.name}</option>`).join('')}</select></span>${lockStage ? '<p class="ui-help">Change it on the deal page</p>' : ''}</div>
     <div class="ui-field is-half"><label class="ui-label" for="dl-owner">Owner</label><span class="ui-select"><select id="dl-owner" data-k="dl-owner">${PEOPLE.map((p) => `<option value="${p.id}"${p.id === d.owner ? ' selected' : ''}>${p.name}</option>`).join('')}</select></span></div>
     <div class="ui-field is-half"><label class="ui-label" for="dl-value">Value</label><div class="ui-control"><span class="ui-control__affix">${d.cur}$</span><input class="ui-input ui-input--num" id="dl-value" data-k="dl-value" inputmode="numeric" value="${d.value == null ? '' : d.value.toLocaleString('en-AU')}"></div>${d.cur ? `<p class="ui-help">${money(inDollars(d))} at today's rate of ${RATE}</p>` : ''}</div>
-    <div class="ui-field is-half"><label class="ui-label" for="dl-close">Expected close</label><div class="ui-control" data-ui-date id="dl-close-box"><input class="ui-input" id="dl-close" data-value="${d.close ?? ''}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div>${open && d.close && away(d.close) < 0 ? '<p class="ui-help late">This date has passed</p>' : ''}</div></div></section>
+    <div class="ui-field is-half"><label class="ui-label" for="dl-close">Expected close</label><div class="ui-control" data-ui-date id="dl-close-box"><input class="ui-input" id="dl-close" data-value="${d.close ?? ''}"${open ? ' data-min="2026-12-28"' : ''}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div>${open && d.close && away(d.close) < 0 ? '<p class="ui-help late">This date has passed</p>' : ''}</div></div></section>
   <section class="block"><h3>History</h3><ol class="ui-timeline">${d.log.map((l) => `<li class="is-done"><span>${esc(l.text)}</span><time>${l.on === '2026-12-28' ? 'Today' : day(l.on)}</time></li>`).join('')}<li class="is-done"><span>${esc(d.note)}</span><time>Last contact with ${esc(d.who)}</time></li></ol></section>`;
 }
 $('#deal').addEventListener('click', (e) => {
@@ -290,13 +294,17 @@ $('#deal').addEventListener('click', (e) => {
   if (e.target.closest('[data-plan-cancel]')) { planning = false; fillDeal(); $('#dl-body [data-plan-open]').focus(); }
   const o = e.target.closest('[data-outcome]')?.dataset.outcome; if (o === 'won') { ui.close('deal'); setStage(openId, 'won'); } if (o === 'lost') askLost([openId]);
 });
+$('#deal').addEventListener('close', () => { // a day that was chosen is kept, like every other field here
+  const d = dealById(openId), p = planning && d && isOpen(d) && $('#dl-body [data-planner]'); if (!p || !$('[data-plan-on]', p).uiValue) return; const n = readPlan($('#dl-body')); planning = false;
+  if (n && ['kind', 'on', 'at'].some((k) => n[k] !== (d.next?.[k] ?? null))) change(`${d.co}: ${n.kind.toLowerCase()} ${when(n.on)}`, () => { d.next = n; }, { focus: `open-${d.id}` });
+});
 $('#deal').addEventListener('close', () => setTimeout(() => { const a = document.activeElement; if (!$('dialog[open]') && (!a || a === document.body)) $(`[data-k="open-${openId}"]`)?.focus({ preventScroll: true }); }, 0));
 $('#deal').addEventListener('submit', (e) => { e.preventDefault(); const n = readPlan(e.target); if (!n) return; planning = false; change(`${n.kind} planned for ${when(n.on)}`, () => { dealById(openId).next = n; }, { focus: 'replan' }); });
 $('#deal').addEventListener('change', (e) => {
   const d = dealById(openId), v = e.target.value;
   if (e.target.id === 'dl-stage') setStage(openId, v, { focus: null });
   if (e.target.id === 'dl-owner') change(`${d.co} given to ${person(v).name}`, () => { d.owner = v; }, { focus: null });
-  if (e.target.id === 'dl-value') { const n = parseMoney(v); if (Number.isNaN(n)) { e.target.setAttribute('aria-invalid', 'true'); tell('The value has to be a number, such as 12,500', { kind: 'warn' }); return; } if (n === d.value) return; stay = true; change(`${d.co}: value changed`, () => { d.value = n; }, { focus: null }); stay = false; e.target.removeAttribute('aria-invalid'); e.target.value = n == null ? '' : n.toLocaleString('en-AU'); const h = $('.ui-help', e.target.closest('.ui-field')); if (h) h.textContent = `${money(inDollars(d))} at today's rate of ${RATE}`; }
+  if (e.target.id === 'dl-value') { const n = parseMoney(v); if (Number.isNaN(n)) { e.target.setAttribute('aria-invalid', 'true'); tell('The value has to be a number, such as 12,500', { kind: 'warn' }); return; } if (n === d.value) return; stay = true; change(`${d.co}: ${d.value == null ? 'value added' : n == null ? 'value removed' : `${price(d)} changed to ${price({ ...d, value: n })}`}`, () => { d.value = n; }, { focus: null }); stay = false; e.target.removeAttribute('aria-invalid'); e.target.value = n == null ? '' : n.toLocaleString('en-AU'); const h = $('.ui-help', e.target.closest('.ui-field')); if (h) h.textContent = `${money(inDollars(d))} at today's rate of ${RATE}`; }
 });
 $('#deal').addEventListener('ui:change', (e) => { if (e.target.id === 'dl-close-box' && e.detail.value) { const d = dealById(openId); if (e.detail.value === d.close) return; stay = true; change(`${d.co}: expected close ${day(e.detail.value)}`, () => { d.close = e.detail.value; }, { focus: null }); stay = false; const f = e.target.closest('.ui-field'); $('.late', f)?.remove(); if (isOpen(d) && away(d.close) < 0) f.insertAdjacentHTML('beforeend', '<p class="ui-help late">This date has passed</p>'); } });
 
@@ -316,25 +324,29 @@ document.addEventListener('click', (e) => {
 
 /* ---- Deal list by next activity: the order is what to do and when, not the stage ---- */
 if (ui.state === 'day-done') deals.forEach((d) => { if (d.owner === ME && (!d.next || away(d.next.on) < 1)) d.next = N(d.next?.kind ?? 'Call', d.id > 'd2' ? '2027-01-05' : '2027-01-04', '10:00 am'); });
-const view = { only: ui.state === 'nothing-planned' ? 'none' : 'all', owner: ME, log: ui.state === 'logging' ? 'd1' : null, done: ui.state === 'day-done' ? 7 : 0 };
+const QUIET = Object.fromEntries(deals.map((d) => [d.id, d.days])), drafts = {}; // days without contact; half-filled forms wait until you come back
+const view = { q: '', only: ui.state === 'nothing-planned' ? 'none' : 'all', owner: ME, log: ui.state === 'logging' ? 'd1' : null, done: ui.state === 'day-done' ? 7 : 0 };
 const VERB = { Call: 'Call', Email: 'Email', Meeting: 'Meet', Task: 'Follow up with' };
 const OUT = { Call: ['Spoke', 'Left a message', 'No answer'], Email: ['Sent', 'Not sent yet'], Meeting: ['Met', 'Did not happen'], Task: ['Done', 'Not done yet'] };
 const GROUPS = [['late', 'Overdue', (d) => d.next && away(d.next.on) < 0], ['today', 'Today', (d) => d.next && away(d.next.on) === 0], ['none', 'Nothing planned', (d) => !d.next], ['soon', 'Tomorrow', (d) => d.next && away(d.next.on) === 1], ['week', 'This week', (d) => d.next && away(d.next.on) > 1 && away(d.next.on) < 7], ['later', 'Later', (d) => d.next && away(d.next.on) >= 7]];
 const mail = (d) => `${d.who.split(' ')[0].toLowerCase()}@${d.co.split(' ')[0].toLowerCase()}.example`;
 const mine = () => deals.filter((d) => isOpen(d) && (!view.owner || d.owner === view.owner));
-const passes = (d) => view.only === 'all' || (view.only === 'none' ? !d.next : d.next?.kind === view.only);
+const found = (d) => ui.matches(`${d.co} ${d.what} ${d.who}`, view.q);
+const passes = (d) => found(d) && (view.only === 'all' || (view.only === 'none' ? !d.next : d.next?.kind === view.only));
+function keep() { const f = $('.log[data-log]'); if (!f) return; drafts[f.dataset.log] = { out: $('#lg-out [aria-pressed="true"]')?.textContent, note: $('#lg-note')?.value ?? '', kind: $('[data-plan-kind] [aria-pressed="true"]', f).dataset.value, on: $('[data-plan-on]', f).uiValue, at: esc($('[data-plan-at] input', f).value) }; }
+const forget = (id) => { delete drafts[id]; $('.log')?.removeAttribute('data-log'); };
 function logForm(d) {
-  const k = d.next?.kind, outs = k && OUT[k];
+  const k = d.next?.kind, outs = k && OUT[k], had = drafts[d.id] ?? {}, on = Math.max(0, outs ? outs.indexOf(had.out) : 0);
   return `<form class="log" data-log="${d.id}" novalidate>${view.started === d.id && k ? `<p class="log__now">${k === 'Call' ? `Calling ${esc(d.who)} on ${d.phone}` : `A new email to ${mail(d)} is open in your mail`}</p>` : ''}<p class="log__last">Last contact: ${esc(d.note)}</p>
-    ${outs ? `<div class="log__side"><h3 style="margin:0">How did it go?</h3><span class="ui-segment outs" role="group" aria-label="Result" id="lg-out">${outs.map((o, i) => `<button type="button" aria-pressed="${!i}">${o}</button>`).join('')}</span><div class="ui-field"><label class="ui-label" for="lg-note">Note <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="lg-note" rows="3"></textarea></div></div>` : ''}
-    <div class="log__side"><h3 style="margin:0">Next activity</h3>${planHtml(d, 'lg', { kind: 'Call' })}</div>
+    ${outs ? `<div class="log__side"><h3 style="margin:0">How did it go?</h3><span class="ui-segment outs" role="group" aria-label="Result" id="lg-out">${outs.map((o, i) => `<button type="button" aria-pressed="${i === on}">${o}</button>`).join('')}</span><div class="ui-field"><label class="ui-label" for="lg-note">Note <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="lg-note" rows="3">${esc(had.note ?? '')}</textarea></div></div>` : ''}
+    <div class="log__side"><h3 style="margin:0">Next activity</h3>${planHtml(d, 'lg', { kind: 'Call', ...had })}</div>
     <div class="log__foot"><button class="ui-btn ui-btn--primary" type="submit">${outs ? 'Save and plan next' : 'Save activity'}</button><button class="ui-btn" type="button" data-log-cancel>Cancel</button><span class="is-end"><button class="ui-btn" type="button" data-end="lost">Mark as lost</button><button class="ui-btn" type="button" data-end="won">Mark as won</button></span></div></form>`;
 }
 function item(d, g) {
   const open = view.log === d.id, n = d.next, name = d.co, act = !n ? '' : `${VERB[n.kind]} ${d.who}`;
   return `<li class="item${open ? ' is-open' : ''}"><div class="item__row">
     ${n ? `<button type="button" class="tick" data-do="${d.id}" data-k="tick-${d.id}" aria-expanded="${open}" data-ui-tip="Done" aria-label="Done: ${esc(act)}, ${esc(name)}">${ui.icon('check', 'sm')}</button>` : `<span class="tick is-warn">${ui.icon('alert', 'sm')}</span>`}
-    <span class="at${g === 'late' ? ' late' : ''}">${!n ? `${count(d.days, 'day', 'days')}<small>no contact</small>` : g === 'today' ? n.at ?? 'Any time' : g === 'late' ? day(n.on) : g === 'soon' ? n.at ?? 'Any time' : weekday(n.on)}</span>
+    <span class="at${g === 'late' ? ' late' : ''}">${!n ? `${count(QUIET[d.id] ?? 0, 'day', 'days')}<small>no contact</small>` : g === 'today' ? n.at ?? 'Any time' : g === 'late' ? day(n.on) : g === 'soon' ? n.at ?? 'Any time' : weekday(n.on)}</span>
     <button type="button" class="todo" data-open="${d.id}" data-k="open-${d.id}"><b>${n ? esc(act) : esc(name)}</b><small>${n ? `${n.kind === 'Call' ? d.phone : n.kind === 'Email' ? mail(d) : n.kind === 'Meeting' ? 'At their office, 1 hour' : 'Send what they asked for'}` : esc(d.what)}</small></button>
     <span class="which"><span>${n ? esc(name) : esc(d.who)}</span><small>${n ? esc(d.what) : d.phone}</small></span>
     <span class="worth">${price(d)}<br><small class="ui-small ui-muted">${stageName(d.stage)}</small></span>
@@ -343,13 +355,13 @@ function item(d, g) {
 }
 let shown = [];
 draw = () => {
-  const all = mine(), l = all.filter(passes).sort(byNext), due = all.filter((d) => d.next && away(d.next.on) <= 0).length, none = all.filter((d) => !d.next).length; shown = [];
-  $('#sub').textContent = `Monday 28 December. ${due ? `${due} to do` : 'Nothing left to do'}${view.done ? `, ${view.done} done` : ''}${none ? `, ${count(none)} with nothing planned` : ''}`;
+  keep(); const all = mine(), l = all.filter(passes).sort(byNext), due = all.filter((d) => d.next && away(d.next.on) <= 0).length, none = all.filter((d) => !d.next).length; shown = [];
+  $('#sub').textContent = `Monday 28 December. ${due ? `${due} to do` : 'Nothing left to do'}${view.done ? `, ${view.done} done` : ''}${none ? `, ${none} with nothing planned` : ''}`;
   $('#owner').textContent = view.owner ? (view.owner === ME ? 'My deals' : person(view.owner).name) : 'Everyone';
   $$('#only button').forEach((b) => b.setAttribute('aria-pressed', b.value === view.only));
   const groups = GROUPS.map(([id, name, is]) => ({ id, name, list: l.filter(is) })).filter((g) => g.list.length); groups.forEach((g) => shown.push(...g.list.map((d) => d.id)));
-  const quiet = !due && !none && view.only === 'all' ? `<div class="quiet"><h3>Done for today</h3><p>Every deal has a next activity. The first is ${l[0]?.next ? `${VERB[l[0].next.kind].toLowerCase()} ${esc(l[0].who)}, ${weekday(l[0].next.on)}` : 'not planned'}.</p></div>` : '';
-  $('#agenda').innerHTML = quiet + (groups.map((g) => `<section class="day" aria-label="${g.name}"><h2 class="day__head${g.id === 'late' ? ' is-late' : g.id === 'none' ? ' is-none' : ''}"><b>${g.name}</b><span>${g.list.length}</span></h2><ul>${g.list.map((d) => item(d, g.id)).join('')}</ul></section>`).join('') || (quiet ? '' : `<div class="quiet"><h3>${view.only === 'none' ? 'Every deal has a next activity' : 'No calls planned'}</h3><p>Choose All to see the rest.</p></div>`));
+  const quiet = !due && !none && view.only === 'all' && !view.q ? `<div class="quiet"><h3>Done for today</h3><p>Every deal has a next activity. The first is ${l[0]?.next ? `${VERB[l[0].next.kind].toLowerCase()} ${esc(l[0].who)}, ${weekday(l[0].next.on)}` : 'not planned'}.</p></div>` : '';
+  $('#agenda').innerHTML = quiet + (groups.map((g) => `<section class="day" aria-label="${g.name}"><h2 class="day__head${g.id === 'late' ? ' is-late' : g.id === 'none' ? ' is-none' : ''}"><b>${g.name}</b><span>${g.list.length}</span></h2><ul>${g.list.map((d) => item(d, g.id)).join('')}</ul></section>`).join('') || (quiet ? '' : view.q ? `<div class="quiet"><h3>No deal ${view.owner === ME ? 'of yours ' : ''}matches “${esc(view.q)}”</h3><p>Search looks at company, contact and what they want.</p><div class="ui-row" style="margin-top:12px">${view.owner || view.only !== 'all' ? '<button class="ui-btn" id="wider">Search everyone’s deals</button>' : ''}<button class="ui-btn" id="unfind">Clear search</button></div></div>` : `<div class="quiet"><h3>${view.only === 'none' ? 'Every deal has a next activity' : 'No calls planned'}</h3><p>Choose All to see the rest.</p></div>`));
 };
 function openLog(id) { view.log = view.log === id ? null : id; redraw(view.log ? undefined : `tick-${id}`); if (view.log) requestAnimationFrame(() => { ($('#lg-out button') ?? $('.log [data-soon]')).focus({ preventScroll: true }); $('.item.is-open').scrollIntoView({ block: 'nearest' }); }); }
 const after = (id) => { const i = shown.indexOf(id); return `tick-${shown[i + 1] ?? shown[i - 1]}`; };
@@ -357,20 +369,26 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest?.('button'); if (!b) return; const v = b.dataset;
   if (v.do) { view.started = null; openLog(v.do); }
   if (v.start) { view.log = null; view.started = v.start; openLog(v.start); }
-  if (v.logCancel !== undefined) openLog(view.log);
-  if (v.end) { const id = view.log, next = after(id); if (v.end === 'lost') askLost([id]); else { view.log = null; view.done += 1; setStage(id, 'won', { focus: next }); } }
+  if (v.logCancel !== undefined) { forget(view.log); openLog(view.log); }
+  if (b.id === 'wider') { view.owner = null; view.only = 'all'; draw(); $('.todo')?.focus(); }
+  if (b.id === 'unfind') { view.q = $('#find').value = ''; draw(); $('#find').focus(); }
+  if (v.end) { const id = view.log, next = after(id); if (v.end === 'lost') askLost([id]); else { forget(id); view.log = null; view.done += 1; setStage(id, 'won', { focus: next }); } }
   if (b.closest('#lg-out')) { const again = !['Spoke', 'Sent', 'Met', 'Done'].includes(b.textContent), p = $('.log [data-planner]'); if (again) { const k = dealById(view.log).next.kind; $$('[data-plan-kind] button', p).forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === k)); $('[data-soon]', p).click(); } }
   if (v.owner !== undefined) { view.owner = v.owner || null; view.log = null; draw(); }
 });
 $('#agenda').addEventListener('click', (e) => { // the whole row opens the deal, not only its first words
   if (e.target.closest('button') || getSelection().toString()) return; const r = e.target.closest('.item:not(.is-open) .item__row'); if (r) openDeal($('.todo', r).dataset.open);
 });
+$('#agenda').addEventListener('keydown', (e) => { // Escape closes the form and keeps what was typed; an open calendar or list of times goes first
+  const f = e.target.closest('.log'); if (e.key === 'Escape' && f && !e.defaultPrevented && !$(':popover-open') && !$('[aria-expanded="true"]', f)) { e.preventDefault(); openLog(view.log); }
+});
 $('#agenda').addEventListener('submit', (e) => {
   e.preventDefault(); const n = readPlan(e.target); if (!n) return; const id = view.log, d = dealById(id), was = d.next, out = $('#lg-out [aria-pressed="true"]')?.textContent, note = $('#lg-note')?.value.trim(), next = after(id), before = view.done;
-  view.log = null; if (was) view.done += 1;
+  forget(id); view.log = null; if (was) view.done += 1;
   change(`${was ? `${was.kind} logged. ` : ''}Next for ${d.co}: ${n.kind.toLowerCase()} ${when(n.on)}`, () => { if (was) d.log.unshift({ on: '2026-12-28', text: `${was.kind}: ${out.toLowerCase()}${note ? `. ${note}` : ''}` }); if (note) d.note = note; d.next = n; }, { focus: next });
   $('.ui-toast button')?.addEventListener('click', () => { view.done = before; draw(); });
 });
+$('#find').addEventListener('input', (e) => { view.q = e.target.value; view.log = null; draw(); });
 $('#only').addEventListener('ui:change', (e) => { view.only = e.detail.value; view.log = null; draw(); });
 for (const k of ['click', 'keydown']) document.addEventListener(k, (e) => { if (e.target.closest?.('[data-ui-menu="owners"]')) $('#owners').innerHTML = [['', 'Everyone'], ...PEOPLE.map((p) => [p.id, p.id === ME ? 'My deals' : p.name])].map(([id, t]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${(view.owner ?? '') === id}" data-owner="${id}">${ui.icon('check')}<span>${t}</span></button>`).join(''); }, true);
 draw();

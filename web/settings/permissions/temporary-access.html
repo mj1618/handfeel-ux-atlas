@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temporary access</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.ui-page { max-width: 1160px; margin-inline: auto; gap: 28px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: start; }
+.lists { display: grid; gap: 32px; min-width: 0; }
+.sec > header { padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .sec h2, .give h2 { outline: 0; margin: 0; font-size: var(--fs-16); line-height: 24px; } .sec header p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+.p { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 4px 14px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.p.new { background: var(--wash-accent); box-shadow: 0 0 0 8px var(--wash-accent); clip-path: inset(0 -8px); }
+.p h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .p p { margin: 2px 0 0; text-wrap: pretty; } .p .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .p p b { font-weight: var(--fw-medium); }
+.p .acts { display: flex; gap: 8px; align-items: center; }
+.p details { margin-top: 4px; font-size: var(--fs-13); } .p summary { cursor: pointer; color: var(--text-muted); width: max-content; max-width: 100%; } .p summary:hover { color: var(--text); } .p details ul { margin: 4px 0 0; padding: 0 0 0 16px; line-height: 20px; }
+.give { display: grid; gap: 18px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); min-width: 0; }
+.give .ui-segment { display: flex; } .give .ui-segment button { flex: 1 1 auto; min-width: 0; padding-inline: 8px; }
+.give .ui-choice > span { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; } .give .ui-choice small { color: var(--text-muted); font-size: var(--fs-13); }
+.two { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; } .two > * { min-width: 0; }
+.give .note, .gain { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-wrap: pretty; } .gain summary { cursor: pointer; } .gain ul { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; max-height: 190px; overflow: auto; } .gain li { display: flex; justify-content: space-between; gap: 12px; color: var(--text); } .gain li small { color: var(--text-muted); font-size: var(--fs-13); }
+.lists .ui-alert .acts { display: flex; gap: 8px; } #run:empty { display: none; }
+.parts { display: grid; gap: 12px; } .phone-only, .bottom { display: none; }
+.ui-banner .ui-btn { background: transparent; color: inherit; border-color: currentColor; } .ui-banner .ui-num { opacity: 1; }
+.run { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .run p { margin: 0; flex: 1 1 240px; min-width: 0; } .run .q { color: var(--text-muted); } .run > .ui-icon { flex: none; color: var(--text-muted); }
+.run.soon { border-color: var(--warn); background: color-mix(in oklab, var(--warn) 8%, var(--surface)); } .run.soon > .ui-icon { color: var(--warn); }
+.order { max-width: 760px; } .refund { display: grid; gap: 20px; } .refund .ui-fields { max-width: 520px; }
+.box { display: grid; gap: 14px; max-width: 520px; } .box p { margin: 0; text-wrap: pretty; } #len { display: flex; } #len button { flex: 1 1 auto; min-width: 0; padding-inline: 6px; }
+#later { min-height: 24px; padding-block: 3px; }
+.okay { display: flex; gap: 8px; } .okay .ui-icon { color: var(--good); flex: none; } .box .row { display: flex; flex-wrap: wrap; gap: 8px; } .box .ask { display: grid; gap: 14px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+@media (max-width: 860px) {
+  .split { grid-template-columns: minmax(0, 1fr); gap: 0; } [data-at="list"] .give, [data-at="give"] :is(.lists, .ui-pagehead) { display: none; } .give { border: 0; padding: 0; } .phone-only { display: block; margin: -4px 0 -8px -12px; }
+  #admin:not([hidden]) { display: flex; flex-direction: column; min-height: 100dvh; } #admin > .ui-page { flex: 1; width: 100%; }
+  [data-at="list"] ~ .bottom { display: block; position: sticky; bottom: 0; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line-press); }
+}
+@media (max-width: 1040px) and (min-width: 861px) { .split { gap: 32px; grid-template-columns: minmax(0, 1fr) 330px; } .p { grid-template-columns: 32px minmax(0, 1fr); } .p .acts { grid-column: 2; margin-top: 6px; } }
+@media (max-width: 640px) { .lists .ui-alert { flex-wrap: wrap; } .lists .ui-alert__body { flex-basis: 200px; } .lists .ui-alert .acts { flex: 1 1 100%; } .lists .ui-alert .ui-btn { flex: 1; } .p { grid-template-columns: 32px minmax(0, 1fr); } .p .acts { grid-column: 1 / -1; margin-top: 8px; } .p .acts:not(:has(.ui-btn + .ui-btn)) { grid-column: 3; grid-row: 1; margin: -8px 0 0; } .p:not(:has(.ui-btn + .ui-btn)) { grid-template-columns: 32px minmax(0, 1fr) auto; } .p .acts .ui-btn:not(.ui-btn--icon) { flex: 1 1 0; min-width: 0; height: auto; min-height: 40px; white-space: normal; } .p summary { padding: 8px 0; } .gain summary { padding: 6px 0; } .run .ui-btn { flex: 1; } .box .row .ui-btn { flex: 1 1 auto; } }
+@media (max-width: 380px) { #ref-f > .ui-field { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<div id="admin">
+  <main class="ui-page" id="page" data-at="list">
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Temporary access</h1></div><p class="ui-pagehead__lead">Extra access on top of somebody’s role. It ends by itself, and the role stays.</p></header>
+    <div class="split">
+      <div class="lists" id="lists"></div>
+      <form class="give" id="give" aria-labelledby="give-h" novalidate>
+        <div class="phone-only"><button class="ui-btn ui-btn--ghost" type="button" id="back"><i data-ui-icon="chevron-left"></i>Temporary access</button></div>
+        <h2 id="give-h" tabindex="-1">Give extra access</h2>
+        <div class="ui-field"><label class="ui-label" for="g-who">Person</label><span class="ui-select"><select id="g-who"></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="g-what">Extra access</label><span class="ui-select"><select id="g-what"></select></span><div class="gain" id="gain" hidden></div></div>
+        <div class="parts">
+          <div class="ui-field"><span class="ui-label" id="when-l">For how long</span><span class="ui-segment" role="group" aria-labelledby="when-l" id="when"><button type="button" aria-pressed="true" data-value="until">Until</button><button type="button" aria-pressed="false" data-value="need">When needed</button><button type="button" aria-pressed="false" data-value="always">Always</button></span></div>
+          <div id="w-until" class="parts">
+            <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Ends" id="ends"></div>
+            <div class="two" id="other" hidden><div class="ui-field"><label class="ui-label" for="g-d">Day</label><div class="ui-control" data-ui-date id="g-date"><input class="ui-input" id="g-d" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field"><label class="ui-label" for="g-t">Time</label><div class="ui-combo" data-ui-time="30"><div class="ui-control"><input class="ui-input" id="g-t" data-value="6:00 pm"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div></div>
+            <p class="ui-error" id="g-err" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+            <p class="note" id="starts">Starts now. <button class="ui-link" type="button" id="later">Start later</button></p>
+            <div class="two" id="from" hidden><div class="ui-field"><label class="ui-label" for="f-d">Starts on</label><div class="ui-control" data-ui-date id="f-date"><input class="ui-input" id="f-d" data-min="2026-12-28" data-value="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field"><label class="ui-label" for="f-t">At</label><div class="ui-combo" data-ui-time="30"><div class="ui-control"><input class="ui-input" id="f-t" data-value="9:00 am"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div></div>
+          </div>
+          <div id="w-need" class="parts" hidden>
+            <div class="ui-field"><label class="ui-label" for="n-max">At most, each time</label><span class="ui-select"><select id="n-max"><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120" selected>2 hours</option><option value="240">4 hours</option></select></span></div>
+            <label class="ui-choice"><input class="ui-check" type="checkbox" id="n-ask"><span>An owner says yes each time</span></label>
+            <p class="note" style="margin:0">Off until they turn it on. They write one line why, and it turns itself off.</p>
+          </div>
+          <p class="note" id="w-always" style="margin:0" hidden>No end. It stays until somebody takes it back, and comes up in every access review.</p>
+        </div>
+        <div class="ui-field" id="why-f"><label class="ui-label" for="g-why">What for <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="g-why" maxlength="80"></div>
+        <div class="parts"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="g-ok">Give access</button><p class="note" id="told"></p></div>
+      </form>
+    </div>
+  </main>
+  <div class="bottom" id="bottom" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="open-give">Give extra access</button></div>
+</div>
+<div id="staff" hidden>
+  <div class="ui-banner" role="region" aria-label="Trying it as Fatima"><p>Trying it as Fatima Siddiqui, customer service. It is <span class="ui-num" id="clock"></span></p><button class="ui-btn ui-btn--sm" id="skip" hidden></button><button class="ui-btn ui-btn--sm" id="isobel">Back to Isobel’s page</button></div>
+  <main class="ui-page order" id="order">
+    <div id="run"></div>
+    <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Orders</a></li></ol></nav><div class="ui-pagehead__title"><h1>Order 4182</h1></div><p class="ui-pagehead__lead">Bellbird Primary School paid $1,064.00 by card on 21 December.</p></header>
+    <div class="ui-tablewrap"><table class="ui-table"><thead><tr><th>Item</th><th class="is-num">Number</th><th class="is-num">Total</th></tr></thead><tbody><tr><td>Monitor arm, black</td><td class="is-num">8</td><td class="is-num">$960.00</td></tr><tr><td>Cable tray, 60 cm</td><td class="is-num">4</td><td class="is-num">$104.00</td></tr></tbody></table></div>
+    <section class="refund" aria-labelledby="ref-h"><div class="ui-heading"><h2 id="ref-h">Refund</h2></div>
+      <div class="ui-fields" id="ref-f"><div class="ui-field is-half is-keep"><label class="ui-label" for="amt">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" value="480.00" aria-describedby="amt-h"></div><p class="ui-help" id="amt-h">4 arms at $120.00</p></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="rs">Reason</label><span class="ui-select"><select id="rs"><option>Arrived damaged</option><option>Not wanted</option><option>Wrong item</option></select></span></div></div>
+      <div class="box" id="box"></div>
+    </section>
+  </main>
+</div>
+<div class="ui-menu ui-menu--sheet" id="longer" popover aria-label="New end"></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="Change"></div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="day"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">When should it end?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="parts"><p style="margin:0" id="d-now"></p><div class="two"><div class="ui-field"><label class="ui-label" for="d-d">Day</label><div class="ui-control" data-ui-date id="d-date"><input class="ui-input" id="d-d" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field"><label class="ui-label" for="d-t">Time</label><div class="ui-combo" data-ui-time="30"><div class="ui-control"><input class="ui-input" id="d-t" data-value="6:00 pm"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div></div><p class="ui-error" id="d-err" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="d-ok">Set the end</button></div>
+</dialog>
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with 24 people, 7 roles and 44 permissions. */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const small = matchMedia('(max-width: 860px)');
+const ROLES = [
+  ['owner', 'Owner', 'Can do everything, including billing and closing the account.'],
+  ['manager', 'Manager', 'Runs the business day to day. Everything except bank details and billing.'],
+  ['sales', 'Sales', 'Creates orders and quotes, and looks after their own customers.'],
+  ['service', 'Customer service', 'Answers customers, changes orders and gives refunds up to $200.'],
+  ['warehouse', 'Warehouse', 'Packs orders, receives deliveries and counts stock.'],
+  ['accounts', 'Accounts', 'Handles invoices, payments, refunds and reports.'],
+  ['viewer', 'Viewer', 'Looks at orders, stock and sales. Changes nothing.'],
+].map(([id, name, does]) => ({ id, name, does }));
+/* area, then: id, words, who has it (M S C W A V, small letter = only their own), needs, ! = sensitive */
+const AREAS = [
+  ['orders', 'Orders', [
+    ['o.view', 'See orders', 'MSCWAV'], ['o.create', 'Create orders', 'MSC', 'o.view c.view'], ['o.edit', 'Change orders before they ship', 'MsC', 'o.view'],
+    ['o.pack', 'Pack and dispatch orders', 'MW', 'o.view s.view'], ['o.cancel', 'Cancel orders', 'MsC', 'o.edit'], ['o.refund', 'Refund up to $200', 'MSCA', 'o.view'],
+    ['o.refundany', 'Refund any amount', 'MA', 'o.refund', 1], ['o.export', 'Export orders', 'MA', 'o.view']]],
+  ['customers', 'Customers', [
+    ['c.view', 'See customers', 'MSCWAV'], ['c.edit', 'Add and edit customers', 'MsC', 'c.view'], ['c.notes', 'Write notes on customers', 'MSCA', 'c.view'],
+    ['c.credit', 'Change credit limits', 'MA', 'c.edit m.view', 1], ['c.export', 'Export customer lists', 'M', 'c.view', 1], ['c.delete', 'Delete customers', 'M', 'c.edit', 1]]],
+  ['products', 'Products', [
+    ['p.view', 'See products', 'MSCWAV'], ['p.edit', 'Add and edit products', 'MW', 'p.view'], ['p.price', 'Change selling prices', 'M', 'p.edit'],
+    ['p.cost', 'See cost prices and margins', 'MA', 'p.view', 1], ['p.discount', 'Create discount codes', 'MS', 'p.view']]],
+  ['stock', 'Stock', [
+    ['s.view', 'See stock levels', 'MSCWAV', 'p.view'], ['s.count', 'Correct stock counts', 'MW', 's.view'], ['s.move', 'Move stock between locations', 'MW', 's.view'],
+    ['s.receive', 'Receive deliveries', 'MW', 's.view'], ['s.buy', 'Order from suppliers', 'M', 's.view p.cost']]],
+  ['money', 'Invoices and payments', [
+    ['m.view', 'See invoices', 'MSCA', 'c.view'], ['m.send', 'Create and send invoices', 'MSA', 'm.view'], ['m.pay', 'Record payments', 'MA', 'm.view'], ['m.credit', 'Issue credit notes', 'MA', 'm.send'],
+    ['m.payout', 'See payouts and bank balance', 'MA', '', 1], ['m.bank', 'Change bank details', '', 'm.payout', 1]]],
+  ['reports', 'Reports', [
+    ['r.sales', 'See sales reports', 'MSAV', 'o.view'], ['r.profit', 'See profit reports', 'MA', 'r.sales p.cost', 1], ['r.staff', 'See figures for each person', 'M', 'r.sales'], ['r.export', 'Export reports', 'MA', 'r.sales']]],
+  ['team', 'Team', [
+    ['t.view', 'See the team list', 'MSCWAV'], ['t.invite', 'Invite and remove people', 'M', 't.view', 1], ['t.roles', 'Change roles and permissions', 'M', 't.view', 1], ['t.log', 'See the activity log', 'M', 't.view']]],
+  ['settings', 'Settings', [
+    ['g.shop', 'Change store details', 'M'], ['g.ship', 'Change delivery and tax', 'M'], ['g.apps', 'Connect other apps', 'M', '', 1], ['g.brand', 'Change logo and emails', 'M'], ['g.bill', 'Change the plan and pay for it', '', '', 1], ['g.close', 'Close the account', '', '', 1]]],
+].map(([id, name, rows]) => ({ id, name, rights: rows.map(([r, words, who, needs = '', hot = 0]) => ({ id: r, area: id, words, who, needs: needs.split(' ').filter(Boolean), hot: !!hot })) }));
+const RIGHTS = AREAS.flatMap((a) => a.rights), right = (id) => RIGHTS.find((r) => r.id === id), role = (id) => ROLES.find((r) => r.id === id);
+const LETTER = { manager: 'M', sales: 'S', service: 'C', warehouse: 'W', accounts: 'A', viewer: 'V' };
+/* 'all', 'own' or '' */
+const has = (roleId, r) => { r = typeof r === 'string' ? right(r) : r; const l = LETTER[roleId]; return !l || r.who.includes(l) ? 'all' : r.who.includes(l.toLowerCase()) ? 'own' : ''; };
+const PEOPLE = [
+  ['Isobel Tan', 'owner', 'General manager'], ['Marcus Webb', 'owner', 'Director'], ['Priya Raghunathan', 'manager', 'Sales lead'], ['Dylan Foster', 'manager', 'Warehouse manager'],
+  ['Alexandra Konstantinopoulos-Whitfield', 'service', 'Customer service'], ['Fatima Siddiqui', 'service', 'Customer service'], ['Hannah Brooks', 'service', 'Customer service'],
+  ['Grace Whitlock', 'sales', 'Sales'], ['Luca Moretti', 'sales', 'Sales'], ['Oscar Reyes', 'sales', 'Sales'], ['Tom Abara', 'sales', 'Sales'], ['Chloe Nguyen', 'sales', 'Marketing'], ['Daniel Kim', 'sales', 'Marketing'],
+  ['Ben Carter', 'warehouse', 'Warehouse'], ['Jack Sullivan', 'warehouse', 'Warehouse'], ['Noah Lindqvist', 'warehouse', 'Warehouse'], ['Suresh', 'warehouse', 'Warehouse'], ['Elena Petrova', 'warehouse', 'Purchasing'], ['Mei Nakamura', 'warehouse', 'Purchasing'],
+  ['Amira Haddad', 'accounts', 'Accounts'], ['Henry Doyle', 'viewer', 'Board'], ['Ruth Okonkwo', 'viewer', 'Board'], ['Sam Whitaker', 'viewer', 'Outside accountant'], ['Zoe Campbell', 'viewer', 'Trainee'],
+].map(([name, role, job], i) => ({ id: i + 1, name, role, job, first: name.split(' ')[0] }));
+const person = (id) => PEOPLE.find((p) => p.id === +id), byName = (n) => PEOPLE.find((p) => p.name === n), inRole = (id) => PEOPLE.filter((p) => p.role === id);
+const initials = (n) => n.split(/[\s-]+/).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+const tint = (n) => ([...n].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 6) + 1;
+const avatar = (n, size = '') => `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ''} ui-avatar--${tint(n)}" aria-hidden="true">${esc(initials(n))}</span>`;
+</script>
+<script>
+const me = byName('Isobel Tan'), fatima = byName('Fatima Siddiqui'), REFUND = 'o.refundany', LIMIT = 200, PAID = 1064, MIN = 60000;
+/* The clock of the demo: Monday 28 December, 2:10 pm. It runs, and “Skip” moves it on. */
+const at = (days, h, m = 0) => { const d = ui.date.addDays(ui.date.today(), days); d.setHours(h, m, 0, 0); return d; };
+const plus = (d, min) => { const x = at(0, 0); x.setTime(d.getTime() + min * MIN); return x; };
+const T0 = at(0, 14, 10); let skipped = 0;
+const now = () => plus(T0, skipped + performance.now() / MIN);
+const daysTo = (d) => { const a = plus(d, 0), b = at(0, 0); a.setHours(0, 0, 0, 0); return Math.round((a - b) / 864e5); };
+const time = (d) => `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'am' : 'pm'}`;
+const date = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const nb = (s) => s.replaceAll(' ', '\u00a0');
+const when = (d) => { const n = daysTo(d); return `${n === 0 ? 'today' : n === 1 ? 'tomorrow' : nb(date(d))}, ${nb(time(d))}`; };
+const span = (min) => min < 60 ? many(min, 'minute') : min % 60 ? `${Math.floor(min / 60)} h ${min % 60} min` : many(min / 60, 'hour');
+const left = (d) => { const m = Math.max(1, Math.ceil((d - now()) / MIN)); return m < 60 ? `${m} min` : m < 360 ? m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : many(m / 60, 'hour') : m < 2880 ? `${Math.floor(m / 60)} hours` : `${Math.floor(m / 1440)} days`; };
+const DYLAN = at(14, 9);            // back from leave on Monday 11 January
+const nameOf = (w) => role(w)?.name ?? right(w).words;
+const closure = (id, seen = new Set()) => { if (!seen.has(id)) { seen.add(id); right(id).needs.forEach((n) => closure(n, seen)); } return seen; };
+const RANK = { '': 0, own: 1, all: 2 };
+const gains = (p, w) => (role(w) ? RIGHTS.filter((r) => RANK[has(w, r)] > RANK[has(p.role, r)]) : [...closure(w)].map(right).filter((r) => has(p.role, r) !== 'all')).sort((a, b) => b.hot - a.hot);
+
+let uid = 1; const grant = (n, what, to, why, more = {}) => ({ id: uid++, p: byName(n), what, from: at(0, 9), to, why, by: 'you', did: [], ...more });
+let ON = [grant('Ben Carter', 's.buy', at(0, 18), 'Restock before the New Year'), grant('Grace Whitlock', REFUND, at(3, 18), 'Christmas returns'), grant('Sam Whitaker', 'accounts', at(18, 18), 'Year-end accounts', { by: 'Marcus Webb' })];
+let READY = [{ id: uid++, p: fatima, what: REFUND, max: 120, ask: false, last: 'Last used on 22 December' }, { id: uid++, p: byName('Daniel Kim'), what: 'c.export', max: 30, ask: true, last: 'Never used' }];
+let OVER = [
+  { id: uid++, p: fatima, what: REFUND, how: 'Turned off by Fatima on 22 Dec, 11:20 am, after 40 minutes', did: ['Refunded $360.00 on order 4127, 10:52 am'] },
+  { id: uid++, p: byName('Chloe Nguyen'), what: 'p.price', how: 'Ended by itself on 18 Dec, 6:00 pm, after 4 days', did: ['Changed 46 selling prices, 15 and 16 Dec', 'Made one API key on 15 Dec. It was switched off at the end'] }];
+let ASK = null, fresh = 0, view = 'admin', target = null;
+
+/* ---- the owner's page ---- */
+const row = (p, body, acts, cls = '') => `<article class="p${cls}">${avatar(p.name)}<div><h3>${esc(p.name)}</h3>${body}</div>${acts ? `<div class="acts">${acts}</div>` : ''}</article>`;
+const base = (p) => role(p.role).name;
+const lower = (s) => s[0].toLowerCase() + s.slice(1);
+function drawLists() {
+  const f = document.activeElement, key = f?.closest?.('#lists') && Object.entries(f.dataset)[0];
+  ON.sort((a, b) => (a.to ?? 9e15) - (b.to ?? 9e15));
+  const n = ON.length;
+  $('lists').innerHTML = `${ASK ? `<div class="ui-alert ui-alert--info">${ui.icon('key')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(ASK.p.name)} asks for ${span(ASK.min)}</p><p>${esc(nameOf(ASK.what))}. “${esc(ASK.why)}”</p></div><div class="acts"><button class="ui-btn ui-btn--sm" data-no="1">Say no</button><button class="ui-btn ui-btn--sm" data-yes="1">Allow ${span(ASK.min)}</button></div></div>` : ''}
+  <section class="sec"><header><h2>On now${ON.some((g) => g.from > now()) ? ' and coming up' : ''}</h2><p>${n ? `${many(n, 'extra')}, on top of a role. The next to end stands first` : 'Everybody has only their own role'}</p></header>
+  ${ON.map((g) => { const later = g.from > now(); return row(g.p, `<p>${base(g.p)}, and <b>${esc(nameOf(g.what))}</b> ${g.to ? `${later ? `from ${when(g.from)}, ` : ''}<b>until ${when(g.to)}</b>` : '<b>with no end</b>'}</p><p class="q">${g.to ? later ? 'Not started yet. ' : `<span data-left="${g.id}">${left(g.to)}</span> left. ` : ''}${g.why ? `${g.self ? `“${esc(g.why)}”` : `${esc(g.why)}.`} ` : ''}${g.self ? `Turned on by ${esc(g.p.first)}.` : `Given by ${g.by}.`}</p>`,
+    `${g.to ? `<button class="ui-btn" data-longer="${g.id}" aria-haspopup="menu" aria-label="Longer for ${esc(g.p.name)}">Longer</button>` : `<button class="ui-btn" data-longer="${g.id}" aria-haspopup="menu" aria-label="Set an end for ${esc(g.p.name)}">Set an end</button>`}<button class="ui-btn" data-end="${g.id}" aria-label="End the extra access of ${esc(g.p.name)} now">End now</button>`, g.id === fresh ? ' new' : ''); }).join('') || '<p class="ui-muted" style="margin:14px 0 0">When you give somebody extra access, it stands here with the time it ends.</p>'}</section>
+  ${READY.length ? `<section class="sec"><header><h2>Can turn it on when needed</h2><p>Off until they do, and only for a short time</p></header>${READY.map((r) => row(r.p, `<p>${base(r.p)}, and <b>${esc(nameOf(r.what))}</b> for up to <b>${span(r.max)}</b></p><p class="q">${r.ask ? 'An owner says yes each time.' : 'Starts at once, with a reason.'} ${r.last}.</p>`,
+    `${r.p === fatima && r.what === REFUND ? '<button class="ui-btn" data-try="1">Try it as Fatima</button>' : ''}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ready="${r.id}" aria-haspopup="menu" aria-label="Change this for ${esc(r.p.name)}">${ui.icon('more')}</button>`, r.id === fresh ? ' new' : '')).join('')}</section>` : ''}
+  ${OVER.length ? `<section class="sec"><header><h2>Ended</h2><p>Back to their own role</p></header>${OVER.map((o) => row(o.p, `<p>Had <b>${esc(nameOf(o.what))}</b></p><p class="q">${o.how}.</p>${o.did.length ? `<details><summary>What was done (${o.did.length})</summary><ul>${o.did.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></details>` : '<p class="q">Nothing was done with it.</p>'}`, '')).join('')}</section>` : ''}`;
+  if (key) [...$('lists').querySelectorAll('button')].find((b) => b.dataset[key[0]] === key[1])?.focus({ preventScroll: true });
+}
+const byId = (list, id) => list.find((x) => x.id === +id);
+function finish(g, how) { ON = ON.filter((x) => x !== g); OVER.unshift({ id: uid++, p: g.p, what: g.what, how, did: g.did, g }); if (g.p === fatima && g.what === REFUND) { staff.stage = 'offer'; if (how.startsWith('Ended by itself')) staff.ended = g.to; } }
+function endsFor(from, today = true) {
+  const fri = (5 - ui.date.today().getDay() + 7) % 7, list = [];
+  if (today) list.push(['Today', at(0, 18)]); if (fri > 0) list.push(['Friday', at(fri, 18)]);
+  list.push(['End of Dylan’s leave', DYLAN]);
+  return list.filter(([, d]) => d - from > 30 * MIN);
+}
+
+/* ---- the form ---- */
+$('g-who').innerHTML = `<option value="">Choose a person</option>${PEOPLE.filter((p) => p.role !== 'owner').sort((a, b) => a.name.localeCompare(b.name)).map((p) => `<option value="${p.id}">${esc(p.name)}, ${base(p)}</option>`).join('')}`;
+$('g-what').innerHTML = `<option value="">Choose a role or a permission</option><optgroup label="A whole role">${ROLES.filter((r) => !['owner', 'viewer'].includes(r.id)).map((r) => `<option value="${r.id}">${r.name}</option>`).join('')}</optgroup>${AREAS.map((a) => { const r = a.rights.filter((x) => x.who && x.who !== 'MSCWAV'); return r.length ? `<optgroup label="${a.name}">${r.map((x) => `<option value="${x.id}">${x.words}</option>`).join('')}</optgroup>` : ''; }).join('')}`;
+let kind = 'until', end = 'Today', laterOn = false;
+function drawEnds() {
+  const list = endsFor(laterOn ? readTime('f') ?? now() : now());
+  if (end !== 'other' && !list.some(([t]) => t === end)) end = list[0][0];   // “Today” goes away when it starts later
+  $('ends').innerHTML = list.map(([t, d]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="end" value="${t}"${end === t ? ' checked' : ''}><span>${t}<small>${t === 'Today' ? time(d) : `${date(d).replace(t === 'Friday' ? 'Fri ' : '', '')}, ${time(d)}`}</small></span></label>`).join('') + `<label class="ui-choice"><input class="ui-radio" type="radio" name="end" value="other"${end === 'other' ? ' checked' : ''}><span>Another day</span></label>`;
+  $('ends').ends = list;
+}
+/* reads a day box and a time box; null when one of them cannot be read */
+function readTime(k) {
+  const d = $(`${k}-date`).uiValue ?? $(`${k}-d`).dataset.value, m = /^(\d+):(\d+) (am|pm)$/.exec($(`${k}-t`).value || $(`${k}-t`).dataset.value);
+  if (!d || !m) return null; const x = ui.date.fromIso(d); x.setHours(+m[1] % 12 + (m[3] === 'pm' ? 12 : 0), +m[2], 0, 0); return x;
+}
+const bad = (id, text) => { $(id).hidden = !text; $(id).querySelector('span').textContent = text ?? ''; };
+function drawForm() {
+  const p = person($('g-who').value), w = $('g-what').value, ok = $('g-ok');
+  $('w-until').hidden = kind !== 'until'; $('w-need').hidden = kind !== 'need'; $('w-always').hidden = kind !== 'always'; $('why-f').hidden = kind === 'need';
+  $('other').hidden = end !== 'other'; $('from').hidden = !laterOn; $('starts').firstChild.textContent = laterOn ? '' : 'Starts now. '; $('later').textContent = laterOn ? 'Start now instead' : 'Start later';
+  const g = $('gain'); g.hidden = !(p && w); let stop = !p || !w;
+  if (p && w) {
+    const all = gains(p, w), hot = all.filter((r) => r.hot), have = ON.find((x) => x.p === p && x.what === w), li = (r) => `<li>${r.words}${r.hot ? '<small>Sensitive</small>' : ''}</li>`;
+    if (have) { stop = true; g.innerHTML = `${esc(p.first)} has this already${have.to ? `, until ${when(have.to)}. Press Longer in the list to move the end` : ''}.`; }
+    else if (!all.length) { stop = true; g.innerHTML = `${esc(p.first)} can do this already, as ${base(p)}.`; }
+    else if (all.length < 4) g.innerHTML = `${esc(p.first)} can then also:<ul>${all.map(li).join('')}</ul>`;
+    else if (g.dataset.k !== `${p.id} ${w}`) g.innerHTML = `<details><summary>${esc(p.first)} can then do ${all.length} more things${hot.length ? `, ${hot.length} of them sensitive` : ''}</summary><ul tabindex="0" aria-label="What is added">${all.map(li).join('')}</ul></details>`;
+    if (g.dataset.k !== `${p.id} ${w}`) ui.say(g.querySelector('summary')?.textContent ?? g.textContent);
+    g.dataset.k = `${p.id} ${w}`;
+  }
+  ok.disabled = stop; ok.textContent = p ? `Give ${p.first} access` : 'Give access';
+  const who = p?.first ?? 'The person', to = endOf();
+  $('told').textContent = kind === 'until' ? `${who} is told now, ${to && to - now() > 864e5 ? 'the day' : '15 minutes'} before it ends, and when it has ended.` : `${who} is told now.`;
+}
+const endOf = () => end === 'other' ? readTime('g') : $('ends').ends.find(([t]) => t === end)?.[1];
+$('when').addEventListener('ui:change', (e) => { kind = e.detail.value; bad('g-err'); drawForm(); });
+$('ends').addEventListener('change', (e) => { end = e.target.value; bad('g-err'); drawForm(); if (end === 'other') $('g-d').focus(); });
+$('give').addEventListener('ui:change', (e) => { if (e.target.closest('#from')) drawEnds(); if (!e.target.closest('#when')) { bad('g-err'); drawForm(); } });
+$('g-who').onchange = $('g-what').onchange = drawForm;
+$('later').onclick = () => { laterOn = !laterOn; drawEnds(); drawForm(); if (laterOn) $('f-d').focus(); };
+function resetForm() { $('g-who').value = $('g-what').value = $('g-why').value = ''; end = 'Today'; laterOn = false; $('n-ask').checked = false; if (kind !== 'until') $('when').querySelector('button').click(); drawEnds(); drawForm(); }
+function go(where) { $('page').dataset.at = where; scrollTo(0, 0); }
+$('give').addEventListener('submit', (e) => {
+  e.preventDefault(); const p = person($('g-who').value), w = $('g-what').value; if (!p || !w || $('g-ok').disabled) return;
+  const why = $('g-why').value.trim().replace(/\.$/, ''); let made, text, to = null, from = now();
+  if (kind === 'until') {
+    to = endOf(); if (laterOn) from = readTime('f');
+    if (!from) { bad('g-err', 'Write the day and the time when it starts'); return $('f-d').focus(); }
+    if (!to) { bad('g-err', 'Write the day and the time when it ends'); return $('g-d').focus(); }
+    if (to <= now()) { bad('g-err', `That has passed. It is ${time(now())} now`); return $('g-t').focus(); }
+    if (to <= from) { bad('g-err', 'It has to end after it starts'); return $('g-d').focus(); }
+  }
+  if (kind === 'need') { made = { id: uid++, p, what: w, max: +$('n-max').value, ask: $('n-ask').checked, last: 'Never used' }; READY = [...READY.filter((r) => r.p !== p || r.what !== w), made]; text = `${p.first} can turn on ${lower(nameOf(w))} for ${span(made.max)} at a time`; }
+  else { made = { id: uid++, p, what: w, from, to, why, by: 'you', did: [] }; ON.push(made); text = `${p.first} has ${role(w) ? nameOf(w) : `“${nameOf(w)}”`} ${from > now() ? `from ${when(from)} ` : ''}${to ? `until ${when(to)}` : 'with no end'}`; }
+  fresh = made.id; resetForm(); drawLists(); go('list');
+  const b = $('lists').querySelector('.new button'); b.focus({ preventScroll: true }); b.closest('.p').scrollIntoView({ block: 'nearest' });
+  setTimeout(() => { fresh = 0; $('lists').querySelector('.new')?.classList.remove('new'); }, 4000);
+  ui.toast(text, { action: 'Undo', onAction() { ON = ON.filter((x) => x !== made); READY = READY.filter((x) => x !== made); drawLists(); } });
+});
+
+/* ---- presses on the lists ---- */
+function moveEnd(g, to) { const was = g.to; g.to = to; drawLists(); $('lists').querySelector(`[data-longer="${g.id}"]`)?.focus({ preventScroll: true }); ui.toast(`${g.p.first} has it until ${when(to)}`, { action: 'Undo', onAction() { g.to = was; drawLists(); } }); }
+function allow() { const a = ASK, min = a.min; ASK = null; const g = { id: uid++, p: a.p, what: a.what, from: now(), to: plus(now(), min), why: a.why, self: true, did: [] }; ON.push(g); staff.stage = 'offer'; staff.ended = null; if (offer()) offer().last = 'Last used today'; drawLists(); ui.toast(`${a.p.first} can use it until ${time(g.to)}`); $('lists').querySelector(`[data-end="${g.id}"]`).focus({ preventScroll: true }); }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const s = b.dataset;
+  if (e.detail > 1 && (s.end || s.yes || s.no)) return;              // rows move up: a double press must not end the next one
+  if (s.longer) {
+    target = byId(ON, s.longer); const g = target, from = g.to ?? now(), same = g.to && daysTo(g.to) === 0;
+    const list = [...(same ? [['1 hour more', plus(g.to, 60)], ['Tomorrow', at(1, 18)]] : []), ...endsFor(from, !g.to), ...(g.to && !same ? [['1 week more', plus(g.to, 10080)]] : [])];
+    $('longer').innerHTML = `<div class="ui-menu__label">${g.to ? `Ends ${when(g.to)}. Move it to` : 'End it'}</div>${list.sort((a, b) => a[1] - b[1]).map(([t, d]) => `<button class="ui-menu__item" data-to="${d.getTime()}"><span>${t}</span><span class="ui-menu__end">${daysTo(d) < 2 ? time(d) : `${date(d).replace(t === 'Friday' ? 'Fri ' : '', '')}, ${time(d)}`}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-day="1"><span>Another day</span></button>`;
+    ui.show($('longer'), b, { align: 'end' }); $('longer').querySelector('button').focus({ focusVisible: false });
+  }
+  if (s.to) { ui.hide($('longer')); moveEnd(target, plus(at(0, 0), (+s.to - at(0, 0)) / MIN)); }
+  if (s.day) { ui.hide($('longer')); bad('d-err'); $('d-now').textContent = target.to ? `Ends ${when(target.to)} now. An earlier time works too.` : `${target.p.first} has it with no end now.`; $('d-date').uiSet(ui.date.iso(target.to ?? ui.date.today())); if (target.to) ui.write($('d-t'), time(target.to)); ui.open('day', $('lists').querySelector(`[data-longer="${target.id}"]`)); $('d-d').focus(); }
+  if (b.id === 'd-ok') { const to = readTime('d'); if (!to) return bad('d-err', 'Write a day and a time'); if (to <= now()) return bad('d-err', `That has passed. It is ${time(now())} now`); ui.close('day'); moveEnd(target, to); }
+  if (s.end) {
+    const g = byId(ON, s.end); finish(g, `Ended by you today, ${time(now())}`); const o = OVER[0]; drawLists(); ($('lists').querySelector('[data-longer]') ?? $('g-who')).focus({ preventScroll: true });
+    ui.toast(`Ended. ${g.p.first} is back to ${base(g.p)} and is told`, { action: 'Undo', onAction() { OVER = OVER.filter((x) => x !== o); ON.push(g); drawLists(); $('lists').querySelector(`[data-end="${g.id}"]`)?.focus({ preventScroll: true }); } });
+  }
+  if (s.ready) { target = byId(READY, s.ready); $('more').innerHTML = `<button class="ui-menu__item" role="menuitemcheckbox" aria-checked="${target.ask}" data-flip="1">${ui.icon('check')}<span>An owner says yes each time</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-gone="1"><span>Take it away</span></button>`; ui.show($('more'), b, { align: 'end' }); $('more').querySelector('button').focus({ focusVisible: false }); }
+  if (s.flip) { ui.hide($('more')); target.ask = !target.ask; drawLists(); ui.say(target.ask ? 'An owner says yes each time' : 'Starts at once'); }
+  if (s.gone) { ui.hide($('more')); const r = target, i = READY.indexOf(r); READY = READY.filter((x) => x !== r); drawLists(); ui.toast(`${r.p.first} can no longer turn it on`, { action: 'Undo', onAction() { READY.splice(i, 0, r); drawLists(); } }); }
+  if (s.yes) allow();
+  if (s.no) { staff.no = now(); staff.stage = 'offer'; const a = ASK; ASK = null; drawLists(); ui.toast(`${a.p.first} is told that you said no`, { action: 'Undo', onAction() { ASK = a; staff.no = null; staff.stage = 'waiting'; drawLists(); } }); }
+  if (s.try) show('staff');
+  if (b.id === 'open-give') { go('give'); $('give-h').focus({ preventScroll: true }); }
+  if (b.id === 'back') { go('list'); $('open-give').focus({ preventScroll: true }); }
+});
+
+/* ---- the same thing for the person who needs it ---- */
+const staff = { stage: 'offer', ended: null, no: null, sent: false, asked: null, done: null };
+const live = () => ON.find((g) => g.p === fatima && g.what === REFUND && g.from <= now()), offer = () => READY.find((r) => r.p === fatima && r.what === REFUND);
+const amount = () => { const t = $('amt').value.replace(/[$,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(t) ? +t : NaN; };
+let runKey = '', boxKey = '';
+function drawRun() {
+  const g = live(), soon = g?.to && g.to - now() <= 15 * MIN + 500, key = g ? `${g.id} ${soon} ${g.ext} ${+g.to}` : `none ${+staff.ended}`;
+  $('clock').textContent = time(now()); $('skip').hidden = !g?.to || daysTo(g.to) > 0; $('skip').textContent = soon ? 'Skip to the end' : 'Skip to the last 15 minutes';
+  if (key === runKey) { if (g) $('run').querySelector('[data-left]').textContent = left(g.to); return; }
+  const f = document.activeElement?.id; runKey = key;
+  $('run').innerHTML = g ? `<div class="run${soon ? ' soon' : ''}" role="region" aria-label="Extra access">${ui.icon('clock')}<p><b>${nameOf(REFUND)}</b> ${soon ? `ends in <span data-left class="ui-num">${left(g.to)}</span>, at ${nb(time(g.to))}` : `is on until ${when(g.to).replace('today, ', '')}. <span class="q"><span data-left class="ui-num">${left(g.to)}</span> left</span>`}${soon && g.ext ? '<br><span class="q">You have had the 30 minutes more. What you type is kept.</span>' : ''}</p>${soon && !g.ext ? '<button class="ui-btn" id="extend">30 minutes more</button>' : ''}<button class="ui-btn" id="finished">I am done</button></div>`
+    : staff.ended ? `<div class="run" role="status">${ui.icon('lock')}<p><b>${nameOf(REFUND)}</b> ended at ${nb(time(staff.ended))}. You are back to ${base(fatima)}.</p></div>` : '';
+  if (f && $(f) && $('run').contains($(f))) $(f).focus({ preventScroll: true });
+  if (soon) ui.say(`${nameOf(REFUND)} ends in ${left(g.to)}`);
+}
+function drawBox(force) {
+  const n = amount(), g = live(), r = offer(), cents = Number.isNaN(n) ? '' : ui.money(n), wrong = Number.isNaN(n) || n <= 0 || n > PAID;
+  let mode = staff.done ? 'done' : wrong ? 'wrong' : n <= LIMIT || g ? 'free' : staff.stage; if (mode === 'offer' && !r) mode = 'none';
+  if ((mode === 'why' || mode === 'waiting') && mode === boxKey.split(' ')[0] && !force) return;
+  const key = [mode, cents, +staff.ended, +staff.no, staff.sent].join(' '); if (key === boxKey && !force) return; boxKey = key;
+  $('ref-f').hidden = mode === 'done';
+  $('box').innerHTML = {
+    done: () => `<p class="okay">${ui.icon('check-circle')}<span><b>Refunded ${staff.done}</b> to the card, today at ${time(staff.doneAt)}.</span></p>`,
+    wrong: () => `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${n > PAID ? `Only ${ui.money(PAID)} was paid. Write that or less` : 'Write an amount, such as 480'}</span></p>`,
+    free: () => `<div class="row"><button class="ui-btn ui-btn--primary" id="refund">Refund ${cents}</button></div>`,
+    none: () => `<p>You can refund up to ${ui.money(LIMIT)}. Ask Isobel Tan or Marcus Webb for more.</p><div class="row"><button class="ui-btn" disabled>${ui.icon('lock', 'sm')}Refund ${cents}</button></div>`,
+    offer: () => `${staff.ended ? `<p><b>Your refund of ${cents} is saved, not sent.</b></p>` : staff.no ? `<p><b>Isobel Tan said no at ${time(staff.no)}.</b> Your refund is saved, not sent.</p>` : ''}<p>You can refund up to ${ui.money(LIMIT)}. For more, you can turn on “${nameOf(REFUND)}” for ${span(r.max)}${r.ask ? ', after a yes from an owner' : ''}.</p><div class="row"><button class="ui-btn ui-btn--primary" id="turn">${r.ask ? 'Ask for' : 'Turn on for'} ${span(r.max)}</button><button class="ui-btn" disabled>${ui.icon('lock', 'sm')}Refund ${cents}</button></div>${staff.ended ? staff.sent ? '<p class="ui-small ui-muted">Isobel Tan and Marcus Webb have it now.</p>' : '<p><button class="ui-btn ui-btn--link" id="hand">Ask an owner to send it</button></p>' : ''}`,
+    why: () => `<form class="ask" id="ask" novalidate><div class="ui-field"><label class="ui-label" for="why">Why do you need it?</label><input class="ui-input" id="why" maxlength="80" placeholder="Such as: 4 arms arrived damaged" aria-describedby="why-h"><p class="ui-help" id="why-h">The owners see this, and what you do with it.</p><p class="ui-error" id="why-e" hidden>${ui.icon('alert', 'sm')}<span>Say why in a few words</span></p></div><div class="ui-field"><span class="ui-label" id="len-l">For</span><span class="ui-segment" role="group" aria-labelledby="len-l" id="len">${[30, 60, 120, 240].filter((m) => m <= r.max).map((m) => `<button type="button" data-value="${m}" aria-pressed="${m === r.max}">${span(m)}</button>`).join('')}</span></div><div class="row"><button class="ui-btn ui-btn--primary">${r.ask ? 'Ask an owner' : 'Turn it on'}</button><button class="ui-btn" type="button" id="not">Cancel</button></div></form>`,
+    waiting: () => `<div class="ask" role="status"><p><b>Asked Isobel Tan and Marcus Webb at ${time(staff.asked)}</b></p><p class="ui-muted">Your refund of ${cents} is saved. You get a message when one of them answers. The ${span(ASK?.min ?? 120)} start with the yes.</p><div class="row"><button class="ui-btn" id="unask">Cancel the request</button></div></div>`,
+  }[mode]();
+}
+$('amt').addEventListener('input', () => { if (staff.stage === 'why' && amount() <= LIMIT) staff.stage = 'offer'; drawBox(); });
+$('amt').addEventListener('change', () => { const n = amount(); if (!Number.isNaN(n)) ui.write($('amt'), n.toFixed(2)); $('amt-h').hidden = n !== 480; });
+function start(min, why, ago = 0) { const g = { id: uid++, p: fatima, what: REFUND, from: plus(now(), -ago), to: plus(now(), min - ago), why, self: true, did: [] }; ON.push(g); staff.ended = staff.no = null; staff.stage = 'offer'; const r = offer(); if (r) r.last = 'Last used today'; return g; }
+$('box').addEventListener('input', (e) => { if (e.target.id === 'why' && e.target.value.trim()) { $('why-e').hidden = true; e.target.removeAttribute('aria-invalid'); } });
+$('box').addEventListener('submit', (e) => {
+  e.preventDefault(); const why = $('why').value.trim(), min = +$('len').querySelector('[aria-pressed="true"]').dataset.value;
+  if (!why) { $('why-e').hidden = false; $('why').setAttribute('aria-invalid', 'true'); return $('why').focus(); }
+  if (offer().ask) { ASK = { p: fatima, what: REFUND, min, why }; staff.asked = now(); staff.stage = 'waiting'; staff.no = staff.ended = null; drawRun(); drawBox(true); $('unask').focus({ preventScroll: true }); return; }
+  const g = start(min, why); drawRun(); drawBox(true); $('refund')?.focus({ preventScroll: true }); ui.say(`${nameOf(REFUND)} is on until ${time(g.to)}`);
+});
+$('staff').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const id = b.id, g = live(); if (e.detail > 1 && ['refund', 'finished', 'turn', 'extend'].includes(id)) return;
+  if (id === 'turn') { staff.stage = 'why'; drawBox(); $('why').focus(); }
+  if (id === 'not') { staff.stage = 'offer'; drawBox(); $('turn').focus(); }
+  if (id === 'unask') { ASK = null; staff.stage = 'offer'; drawBox(); $('turn').focus(); ui.toast('Request cancelled'); }
+  if (id === 'hand') { staff.sent = true; drawBox(); $('turn').focus(); }
+  if (id === 'refund') { const n = ui.money(amount()); staff.done = n; staff.doneAt = now(); if (g && amount() > LIMIT) g.did.push(`Refunded ${n} on order 4182, ${time(now())}`); drawBox(); ui.say(`Refunded ${n}`); ($('finished') ?? $('isobel')).focus({ preventScroll: true }); }
+  if (id === 'extend') { g.to = plus(g.to, 30); g.ext = true; drawRun(); $('finished').focus({ preventScroll: true }); ui.toast(`On until ${time(g.to)}. This works once`); }
+  if (id === 'finished') { finish(g, `Turned off by Fatima today, ${time(now())}`); const o = OVER[0]; drawRun(); drawBox(); ($('turn') ?? $('isobel')).focus({ preventScroll: true }); ui.toast(`${nameOf(REFUND)} is off. You are back to ${base(fatima)}`, { action: 'Turn back on', onAction() { if (g.to <= now()) return; OVER = OVER.filter((x) => x !== o); ON.push(g); drawRun(); drawBox(); } }); }
+  if (id === 'skip') { const soon = g.to - now() <= 15 * MIN + 500; skipped += (g.to - now()) / MIN - (soon ? 0 : 15); tick(); if (!$('skip').hidden) $('skip').focus(); else $('isobel').focus(); }
+  if (id === 'isobel') show('admin');
+});
+function show(v) { view = v; $('admin').hidden = v !== 'admin'; $('staff').hidden = v !== 'staff'; ui.toast.clear(); if (v === 'admin') { drawEnds(); drawLists(); drawForm(); go('list'); ($('lists').querySelector('[data-yes]') ?? $('lists').querySelector('[data-try]') ?? $('g-who')).focus({ preventScroll: true }); } else { runKey = boxKey = ''; drawRun(); drawBox(); scrollTo(0, 0); $('amt').focus({ preventScroll: true }); } }
+function tick() {
+  const gone = ON.filter((g) => g.to && g.to <= now()); gone.forEach((g) => finish(g, `Ended by itself today, ${time(g.to)}`));
+  if (view === 'staff') { drawRun(); drawBox(); } else if (gone.length) drawLists(); else ON.forEach((g) => { const x = $('lists').querySelector(`[data-left="${g.id}"]`); if (x) x.textContent = left(g.to); });
+}
+setInterval(tick, 1000);
+
+/* ---- states ---- */
+const st = ui.state;
+if (st === 'empty') { ON = []; READY = []; OVER = []; }
+if (st === 'asked') { offer().ask = true; ASK = { p: fatima, what: REFUND, min: 60, why: '4 arms arrived damaged, order 4182' }; staff.asked = now(); staff.stage = 'waiting'; }
+if (st === 'on') start(120, '4 arms arrived damaged', 5);
+if (st === 'last-minutes') { start(120, '4 arms arrived damaged'); skipped = 107; }
+if (st === 'ended') { start(120, '4 arms arrived damaged'); skipped = 121; }
+drawEnds(); drawLists(); drawForm();
+if (['blocked', 'on', 'last-minutes', 'ended'].includes(st)) { view = 'staff'; $('admin').hidden = true; $('staff').hidden = false; tick(); }
+if (st === 'giving') { $('g-who').value = byName('Elena Petrova').id; $('g-what').value = 'manager'; end = 'End of Dylan’s leave'; $('g-why').value = 'Covers for Dylan Foster'; $('page').dataset.at = 'give'; drawEnds(); drawForm(); }
+</script>
+</body>
+</html>

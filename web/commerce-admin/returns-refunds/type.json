@@ -3,7 +3,7 @@
   "name": "Returns and refunds",
   "section": "commerce-admin",
   "job": "Take something back and return the right amount of money.",
-  "summary": "Refund by item or amount, let buyers ask for a return, offer an exchange, and check what comes back.",
+  "summary": "Refund by item or amount, handle return requests and exchanges, check what comes back, and track the money.",
   "usefulness": 63,
   "aka": [
     "refund form",
@@ -16,7 +16,10 @@
     "store credit",
     "return label",
     "returns processing",
-    "credit note"
+    "credit note",
+    "refund status",
+    "refund tracker",
+    "where is my refund"
   ],
   "tags": [
     "orders",
@@ -44,7 +47,7 @@
     {
       "if": "Someone from your team is talking to the customer",
       "use": "refund-exchange-or-store-credit",
-      "because": "All three ways out are on the screen with amount and date, ready to read aloud."
+      "because": "All three ways out are on the screen with amount and date, ready to read aloud, for one item."
     },
     {
       "if": "Some requests need a person to say yes or no",
@@ -55,6 +58,11 @@
       "if": "Goods must be looked at before the money goes back",
       "use": "return-inspection",
       "because": "What was found decides the refund and the shelf, with a photo as proof."
+    },
+    {
+      "if": "Customers write to ask where their refund is",
+      "use": "refund-status-tracker",
+      "because": "The last day, the card and the next step are on one page, and after that day the bank reference."
     }
   ],
   "compare": {
@@ -114,6 +122,14 @@
         "Goods that can be worn or broken",
         "Good, with the camera",
         "Medium: photos, stock"
+      ],
+      "refund-status-tracker": [
+        "The customer, and support",
+        "A refund that was decided",
+        "No",
+        "The wait for the money",
+        "Very good, steps stack",
+        "Medium: payment service events"
       ]
     }
   },
@@ -129,7 +145,7 @@
   ],
   "pitfalls": [
     "A refund of the full price when a discount code was used. Refund what was paid for that item, not what it costs.",
-    "No upper limit, so a second refund goes past what was paid. Count earlier refunds and say what is left.",
+    "No upper limit, so a second refund goes past what was paid. Count earlier refunds and say what is left, also right after refunding.",
     "\"3 to 5 working days\" without saying from when. Name the date.",
     "A button that says \"Submit\". Put the amount in it: \"Refund $153.10\".",
     "Treating a fault like a change of mind: the label fee, the 30 days and \"final sale\" must not apply to it.",
@@ -137,7 +153,8 @@
     "Telling people about the return fee on the last step. Show it beside the choice that costs it.",
     "Promising that the money is there when the shop has only sent it. Say \"refunded\" and \"on the card by\".",
     "Putting worn or broken goods back on sale because the restock box was ticked by default.",
-    "A refund to a closed card that fails silently. Say that no money has arrived and offer another way."
+    "A refund to a closed card that fails silently. Say that no money has arrived and offer another way.",
+    "An empty field where the bank reference should be. It can come 7 working days later, so say when, and what to do until then."
   ],
   "usedIn": [
     "shop-orders-screen",
@@ -177,7 +194,7 @@
       "title": "Refund and cancel payments",
       "url": "https://docs.stripe.com/refunds",
       "publisher": "Stripe",
-      "howUsed": "Full amount by default, a smaller one can be typed, a reason with a note for Other, never more than was paid, and what happens when a refund fails. Basis for refund-by-amount.",
+      "howUsed": "Full amount by default, a smaller one can be typed, a reason with a note for Other, never more than was paid, and what happens when a refund fails. Basis for refund-by-amount. Also when a bank reference exists, quick refunds that go through as a reversal, and closed cards. Informed refund-status-tracker.",
       "accessed": "2026-12-28",
       "verified": true
     },
@@ -260,6 +277,38 @@
       "howUsed": "Returned stock goes to a place that fits its condition: shelf, quarantine, or written off.",
       "accessed": "2026-12-28",
       "verified": true
+    },
+    {
+      "title": "Track refunds with ARN",
+      "url": "https://helpcenter.shoplazza.com/hc/en-us/articles/44099553431705-Shoplazza-Payments-Track-refunds-with-ARN",
+      "publisher": "Shoplazza",
+      "howUsed": "The bank reference in the order timeline for the shop to pass on, up to 7 business days after the refund, and no separate line when a payment was voided. Informed refund-status-tracker.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Customer refunds",
+      "url": "https://razorpay.com/docs/payments/customers/customer-refunds",
+      "publisher": "Razorpay",
+      "howUsed": "A page where customers look up a refund themselves, and emails that bring the bank reference later. Informed refund-status-tracker.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "When you’ll get your refund",
+      "url": "https://www.airbnb.com/help/article/1967",
+      "publisher": "Airbnb",
+      "howUsed": "Track refund on the trip, times per way of paying, the bank reference in the refund status to give to the bank when it is late, and closed accounts. Basis for refund-status-tracker.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "About Where’s My Refund?",
+      "url": "https://www.irs.gov/refunds/about-wheres-my-refund",
+      "publisher": "IRS",
+      "howUsed": "The same problem in another field: three stages, received, approved and sent, with a date for this one refund.",
+      "accessed": "2026-12-28",
+      "verified": true
     }
   ],
   "variants": [
@@ -308,6 +357,7 @@
           "The amount per item is what was paid for it after discounts. A code that covers the whole order is spread over the items by price when the order is placed",
           "A quantity cannot go above what was bought less what was refunded before. A higher number typed in is set back to the most allowed",
           "The refund never goes above what was paid less earlier refunds, and never below 0",
+          "After a refund the order opens with those items, that delivery and that money taken off. The empty form never comes back as if nothing had happened, because that invites a second refund",
           "When a reason is a fault or a wrong item, the label fee switches off. When that is true for everything chosen, the delivery switches on",
           "Whoever sets one of these boxes by hand keeps it: later changes do not overrule them",
           "\"Put back in stock\" is on, except for faulty items",
@@ -317,17 +367,18 @@
         ],
         "states": [
           "Nothing chosen: the box explains itself, the button is off and says \"Choose items to refund\"",
-          "Already refunded: the item has the date and amount in place of the stepper",
+          "Already refunded: the item has \"Refunded today\" or the date in place of the stepper, and the line under the title has the sum",
           "Whole order: two payments, and \"Nothing is left to refund after this\"",
           "Card refused: a full page says that no money has arrived, and offers a link for a bank account or store credit",
-          "Done: receipt with the amount in the title"
+          "Done: receipt with the amount in the title",
+          "All refunded: every row is settled and the button says \"Nothing left to refund\""
         ],
         "keyboard": [
           "Tab goes stepper, reason, stock box, then the next item",
           "Arrow up and down in a quantity: one more, one fewer",
           "Enter on the button refunds. Enter in a field does not"
         ],
-        "phone": "One column. Quantity and amount go under the name, reason takes the full width. The button with the amount stays at the bottom of the screen, and the sum comes after the items.",
+        "phone": "One column. Quantity and amount go under the name, reason takes the full width. The button with the amount stays at the bottom of the screen. When a fee or the delivery changes the amount, one line above it says so: \"1 item $134.10, less $8.00 for the label\".",
         "a11y": [
           "Each stepper is named after its item, as are reason and stock box",
           "The refund total is a polite live region",
@@ -422,8 +473,10 @@
         ],
         "behaviour": [
           "The most that can be refunded is what was paid less earlier refunds",
+          "After a refund the order opens with that sum already taken off, and the field empty. A sum that waits for approval is taken off too",
           "Too much is said at once while typing, because more digits cannot repair it, with a link that puts in the highest amount. Every other mistake waits until the field is left",
-          "Leaving the field writes the amount with two decimals. Commas and a dollar sign are accepted",
+          "Leaving the field writes the amount with two decimals. Dollar signs and thousands commas are accepted, and \"1,50\" is read as $1.50, not $150",
+          "A message never appears or goes away while a button is being pressed, because the buttons would move and the press would miss",
           "Percentages are taken from the whole order",
           "A reason is required, and Other needs a few words",
           "Money goes back to the card first, then to the gift card. Both are listed when both are used",
@@ -522,7 +575,7 @@
       "spec": {
         "anatomy": [
           "Four steps, named at the top: Items, Reason, Your choice, Send it back",
-          "Items: a card per product with tick box, picture, version and price paid. A stepper appears when several were bought",
+          "Items: a card per product with tick box, picture, version and price paid. When several were bought the price says \"each\". A stepper appears once the card is ticked, and the price follows it",
           "Reason: six cards per item. A fault adds a text field and a photo",
           "Your choice: exchange with sizes, store credit, money back, each with its sum, its date and its cost",
           "At the side from step 3: \"You get\", with the sum after the label",
@@ -543,7 +596,7 @@
           "Store credit is worth 10% more, and is ready when the parcel is scanned at the drop-off. The exchange leaves at that moment too. Money waits until the goods were checked",
           "The label costs $8.00, once per return, and only for money back without a fault. It shows in the choice and in the sum",
           "A finished step can be opened again from the row on top. The answers stay",
-          "The new item is reserved until the last day to send",
+          "Each faulty item has its own words and photo. The new item is reserved until the last day to send",
           "Cancelling is possible until the drop-off, with Undo"
         ],
         "states": [
@@ -619,6 +672,134 @@
       ]
     },
     {
+      "id": "refund-status-tracker",
+      "name": "Refund status tracker",
+      "usefulness": 58,
+      "idea": "Shows the amount, the card it goes to, the step it is at and the last day it should arrive.",
+      "bestFor": "Shops, travel and bookings that refund to cards, where the money takes days and people write to ask.",
+      "avoidWhen": "The money is there at once, such as store credit or a gift card. A receipt says enough.",
+      "tradeoffs": {
+        "gains": [
+          "Answers \"where is my refund?\" without an email to support",
+          "Names one last day, so people know how long to wait",
+          "After that day they have what their bank needs, ready to copy"
+        ],
+        "costs": [
+          "Nobody can see the money arrive, so the page ends at a date, not at a result",
+          "The payment service must report sent, sent back and the bank reference",
+          "The bank reference can come days late, or never",
+          "It starts after the decision: nothing can be refunded here"
+        ]
+      },
+      "seenIn": [
+        "Airbnb",
+        "Razorpay",
+        "IRS Where’s My Refund"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Way back to the order, then the title with amount and destination: \"$153.10 is on its way to your Visa ending 4417\"",
+          "One line with the last day in bold: \"It should be there by Tuesday 5 January\"",
+          "Three dated steps: Approved, Sent to your bank, Latest arrival. The line to the last one is dashed, because it is only expected",
+          "What to look for on the statement: the refund as a line of its own, above the payment, which stays",
+          "One button: \"Email me if it changes\"",
+          "At the side what the refund is made of: items, label or delivery, and the sum",
+          "For a refund in parts: one row per card or gift card, with its own amount and its own news"
+        ],
+        "flow": [
+          "The page opens from the refund email, from the order, or from the last page of the return",
+          "Before the last day it only informs. One press asks for an email when something changes",
+          "After the last day the title changes to \"should be on your Visa by now\", and a box opens with the bank reference and a message for the bank, each with Copy",
+          "\"My bank cannot find it\" asks for their answer in one field and starts a trace. The page then names the day the shop will reply",
+          "If the bank sends the money back, the title says so, and the ways to get it otherwise stand right under it: a bank account or store credit",
+          "A bank account starts new steps with a new last day, and can be changed until the money is sent. Store credit is there at once and needs no steps"
+        ],
+        "behaviour": [
+          "The last day is worked out once, when the refund is sent: 5 working days for a card, without weekends and holidays. It is a day, never \"3 to 5 days\"",
+          "The page never says \"arrived\". It knows approved, sent and sent back, nothing else",
+          "The bank reference is kept from the customer until the last day has passed. Staff see it, or the day it is due, at any time",
+          "A reference can take 7 working days, and some banks give none. The box then says so and names the day, and the message works with amount and date alone",
+          "If the payment service reports that the payment itself was dropped, because the order was cancelled soon after, the page says that no refund line will come and that the payment disappears",
+          "A new card since then is no failure: the bank usually moves the money over. Only a refund that was sent back is one",
+          "The money that was sent back can go to a bank account or become store credit. It cannot go to another card",
+          "A refund that failed is always emailed, also to people who did not ask for emails",
+          "Staff open the same page from the order, with one bar on top: bank reference, and a button to email the page"
+        ],
+        "states": [
+          "Approved, not sent: \"We send it to your bank today\", and the last two steps are open",
+          "On its way: two steps done, the last day open",
+          "In parts: rows for card and gift card. The gift card says \"Ready to spend\", because the shop knows that",
+          "After the last day: the box for the bank, with reference and message",
+          "No bank reference yet: the day it is expected, an offer to email it, and the message without it",
+          "Sent back: reason and day, \"you have not got it yet\", and two other ways",
+          "Payment dropped: the statement line crossed out, with \"You will not see a refund\"",
+          "Staff: the same page with a bar"
+        ],
+        "keyboard": [
+          "Tab goes order link, button or fields, in the order of the page",
+          "Arrow up and down move between bank account and store credit",
+          "Enter in a bank field sends the form. What is missing gets the focus",
+          "Escape closes the question about the bank, and what was typed stays"
+        ],
+        "phone": "One column: title, steps downwards with their dates, statement, button, then the items. Copy and send buttons take the full width. The answer and all three steps fit on the first screen.",
+        "a11y": [
+          "The steps are an ordered list, and each says in words what happened and when",
+          "Copy buttons say what they copy, and that it was copied is read out",
+          "After a choice the focus goes to the new title",
+          "Crossed out amounts have the words \"This line disappears\" beside them"
+        ],
+        "copy": [
+          "\"It should be there by\", never \"will arrive\" or \"has arrived\"",
+          "\"We sent it, but only your bank can see where it is.\"",
+          "\"Your bank sent it back because the card is closed. The money is with us, and you have not got it yet.\"",
+          "For the bank: \"I am looking for a refund of $153.10 from Larkfield to my Visa ending 4417. It was sent on 28 December 2026 with the reference ...\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A notification on the last day: \"$153.10 should be on your Visa by now\". It opens the message for the bank"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Where is my refund?\" is answered with amount, card and last day in one sentence. The reference goes to the phone as text"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "At the shop counter: hold the card or scan the receipt, and the last day is on the screen and on paper"
+        }
+      ],
+      "alternatives": [
+        "self-service-return-request",
+        "status-trackers/stages-with-dates",
+        "transactional-emails/order-status-email",
+        "order-history-pages"
+      ],
+      "states": [
+        "default",
+        "approved",
+        "two-cards",
+        "after-the-last-day",
+        "no-bank-reference",
+        "sent-back",
+        "to-account",
+        "credit",
+        "charge-removed",
+        "staff-view"
+      ],
+      "height": 680,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "booking",
+        "support"
+      ]
+    },
+    {
       "id": "refund-exchange-or-store-credit",
       "name": "Refund, exchange or store credit",
       "usefulness": 52,
@@ -632,7 +813,7 @@
           "The price difference is worked out on the spot"
         ],
         "costs": [
-          "One item at a time",
+          "One item at a time, and no refund for a whole order",
           "Needs live stock and prices",
           "Can feel like pushing when the refund is hidden or harder"
         ]
@@ -650,7 +831,7 @@
           "Three cards with the same four lines in the same place: what the customer gets, when, the return label, what it means for the shop",
           "Under the cards the details of the chosen one: sizes with stock, another product, send before the old one is back",
           "A box \"Tell Elena\" with a sentence to read aloud or copy",
-          "Decide later, and a button that names the outcome"
+          "Decide later, and a button that names the outcome. Both stay at the bottom of the window, because the details are longer than one screen"
         ],
         "flow": [
           "Open it from the order or the ticket. When the reason is a size, exchange is chosen, with the next size",
@@ -666,7 +847,8 @@
           "\"Send it before the old pair is back\" shows how often this customer returned things, so staff can judge the risk",
           "Credit given before the goods are back is blocked when they do not come within 30 days",
           "For a faulty item the label is free in all three cards",
-          "The order of the cards is fixed. The refund has the same size and is never hidden"
+          "The order of the cards is fixed. The refund has the same size and is never hidden",
+          "Once decided, the order shows the outcome and opens the receipt. The three cards do not come back for the same item"
         ],
         "states": [
           "Exchange for the same price: nothing to pay",
@@ -728,7 +910,7 @@
         "sold-out",
         "done"
       ],
-      "height": 760,
+      "height": 900,
       "width": "container",
       "apps": [
         "commerce",
@@ -781,7 +963,8 @@
           "Oldest first in each group. From two days on the age is coloured",
           "A fault is checked against no other rule: neither final sale nor the 30 days",
           "Every answer can be undone for 10 seconds. The email leaves after that",
-          "Decline writes the message from the reason, and it can be changed before sending. \"Need more photos first\" asks and does not decline",
+          "After an answer the three buttons ignore presses for 0.7 seconds. The next request is under the same button, and a double press would answer it unread",
+          "Decline writes the message from the reason, and it can be changed before sending. Once somebody has typed in it, another reason or percentage does not replace their words. \"Need more photos first\" asks and does not decline",
           "Declining something faulty shows a warning about the law",
           "An offer is only an offer: the customer can take it or still send the item back",
           "A request comes back to the list when the customer answers"
@@ -807,7 +990,7 @@
         "copy": [
           "Row: \"5 days late\", \"Final sale\": what is against it, in two or three words",
           "Button for a fault: \"Approve with a free label\"",
-          "A decline names the reason and leaves a door open: \"reply with a photo and we look at it again\""
+          "A decline names the reason and leaves a door open: \"reply with a photo and we will look at it again\""
         ]
       },
       "equivalents": [
@@ -852,7 +1035,7 @@
       "id": "return-inspection",
       "name": "Return inspection",
       "usefulness": 46,
-      "idea": "Compare each item with what was announced; its condition sets refund and shelf.",
+      "idea": "Check each item as it arrives. Its condition sets the refund and the shelf.",
       "bestFor": "A returns desk or stock room where parcels are opened and somebody decides what they are worth.",
       "avoidWhen": "The money goes back before the goods, or things are too cheap to be worth a look.",
       "tradeoffs": {
@@ -877,33 +1060,34 @@
         "anatomy": [
           "Title with the return number, the customer, when it was asked for and when it arrived",
           "Field for the scanner at the top right",
-          "One block per announced item. Left: picture, price paid, the reason and the words of the customer",
+          "One block per item the customer asked to return. Left: picture, price paid, the reason and the words of the customer",
           "Right: what arrived, as buttons: As new, Worn or marked, Damaged, Wrong item, Not in the parcel",
           "For worn or damaged: photo, a note the customer reads, and three outcomes",
           "At the side: refund per item, label, total, where each item goes, and the button"
         ],
         "flow": [
-          "Scan the label. The return opens with what was announced",
+          "Scan the label. The return opens with what the customer asked to send back",
           "Look at each item and press its condition, or a number key",
-          "As announced: one line confirms the refund, and that is all",
+          "As described: one line confirms the refund, and that is all",
           "Worn or damaged: take a photo, write a few words, then take off a percentage, refund in full, or send it back",
           "When every item has a condition, press \"Refund $161.10 and finish\"",
           "The next parcel is one press or one scan away"
         ],
         "behaviour": [
-          "The announcement and the finding decide together. A fault that is there: full refund, free label. No fault found: full refund, label charged",
-          "Announced faulty items have their own buttons: No fault found, Faulty as announced, Wrong item, Not in the parcel",
+          "The reason given and the finding decide together. A fault that is there: full refund, free label. No fault found: full refund, label charged",
+          "Items sent back as faulty have their own buttons: No fault found, Fault confirmed, Wrong item, Not in the parcel",
           "Suggested deduction: 20% for worn, 40% for damaged, with the usual range beside it. The amount follows while typing",
           "No deduction without a photo. The button leads to the item that has none",
           "As new goes back to its shelf, worn to the outlet, damaged is written off",
           "A missing or wrong item holds only its own money. The rest is refunded now, and the return stays open",
           "The label is charged once, and not when one of the items was faulty",
-          "One email with all results, the note and the photo"
+          "One email with all results, the note and the photo",
+          "Scanning another parcel keeps what was already checked on this one. A finished return cannot be opened for a second refund"
         ],
         "states": [
           "Nothing checked: \"Check 3 more items\"",
           "In the middle: finished items have an amount, the others say \"Not checked\"",
-          "All as announced",
+          "All as described",
           "Item missing: no refund for it, and the customer is asked",
           "Unknown number: says what was scanned and where to look",
           "Finished: what was refunded, where each item went, and the next parcel"
@@ -921,8 +1105,8 @@
           "Number keys do nothing while somebody types in a field"
         ],
         "copy": [
-          "\"As announced. $134.10 back in full.\"",
-          "\"Announced: too small\", in the words the customer chose",
+          "\"As described. $134.10 back in full.\"",
+          "\"Reason: too small\", in the words the customer chose",
           "\"A photo is needed to take money off\"",
           "The hint \"Elena reads this\" beside the note keeps it polite"
         ]
@@ -952,7 +1136,7 @@
       "states": [
         "default",
         "nothing-checked",
-        "all-as-announced",
+        "all-as-described",
         "item-missing",
         "finished"
       ],

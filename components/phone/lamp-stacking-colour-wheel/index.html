@@ -55,12 +55,12 @@
   .lsw-undo[aria-disabled="true"] svg { opacity: .5; }
 
   /* ---- what is in hand ---- */
-  .lsw-row { position: absolute; left: 20px; right: 16px; top: 608px; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .lsw-row b { display: block; font-size: 17px; line-height: 22px; font-weight: 650; }
+  .lsw-row { position: absolute; left: 20px; right: 16px; top: 608px; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .lsw-row b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; line-height: 22px; font-weight: 650; }
   .lsw-row span { display: block; font-size: 14px; line-height: 18px; color: var(--text-muted); }
   .lsw-row span.is-hint { color: var(--text); font-weight: 550; }
   .lsw-row div { min-width: 0; }
-  .lsw .lsw-act { flex: none; height: 44px; padding: 0 16px; border-radius: 22px; background: var(--accent); color: var(--on-accent); font-size: 15px; }
+  .lsw .lsw-act { flex: none; height: 44px; padding: 0 13px; border-radius: 22px; background: var(--accent); color: var(--on-accent); font-size: 15px; }
   .lsw .lsw-act.is-quiet { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--border); }
   .lsw-act:active, .lsw-scenes button:active, .lsw-undo:active { transform: scale(.96); }
 
@@ -68,6 +68,7 @@
   .lsw-dim:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .lsw-dim i { position: absolute; inset: 0 auto 0 0; width: 100%; transform-origin: 0 50%; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 35%, #16181c), var(--c)); }
   .lsw-dim u { position: absolute; left: -5px; top: 7px; width: 6px; height: 30px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 1.5px #16181c; }
+  .lsw-dim.is-idle { opacity: .4; }
   .lsw-dim em { position: absolute; top: 9px; padding: 0 8px; border-radius: 13px; background: var(--surface); color: var(--text); font: 600 14px/26px var(--font-ui); font-variant-numeric: tabular-nums; }
 
   .lsw-scenes { position: absolute; left: 20px; right: 20px; top: 720px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -339,7 +340,8 @@
     const lv = Math.max(1, Math.round(level(p) * 100));
     $('dim').setAttribute('aria-label', `Brightness, ${names(p)}`);
     $('dim').setAttribute('aria-valuenow', lv); $('dim').setAttribute('aria-valuetext', `${lv} percent`);
-    $('pct').textContent = lv + '%';
+    $('pct').textContent = lv + '%'; $('pct').hidden = asking;
+    $('dim').classList.toggle('is-idle', asking); // the globe has no brightness to set while it is off
     $('undo').setAttribute('aria-disabled', !before.length);
     [...$('scenes').children].forEach((b, i) => b.setAttribute('aria-pressed', i === scene));
 
@@ -526,12 +528,14 @@
   }
   function carry(dt) { // every frame: where the counter wants to be
     const d = drag, p = d.pin;
-    if (d.touch) { const k = still() ? 1 : 1 - Math.exp(-dt * 16); d.gx += (0 - d.gx) * k; d.gy += (-LIFT - d.gy) * k; }
-    let x = d.p.x + d.gx, y = d.p.y + d.gy;
+    // A nudge moves the counter by exactly that much. Only on a longer way does it rise out from under the finger.
+    const k = d.touch ? clamp((Math.hypot(d.p.x - d.from.x, d.p.y - d.from.y) - 12) / 110, 0, 1) : 0, up = k * k * (3 - 2 * k);
+    let x = d.p.x + d.gx * (1 - up), y = d.p.y + d.gy * (1 - up) - LIFT * up;
     const r = Math.hypot(x, y); if (r > R) { x *= R / r; y *= R / r; } // slides along the rim
     let on = null, near = d.on ? LET_GO : CATCH;
     for (const q of pins) if (q !== p) { const m = Math.hypot(px(q) - x, py(q) - y); if (m < near) { near = m; on = q; } }
-    if (d.shy) { if (on) on = null; else if (Math.min(...pins.filter((q) => q !== p).map((q) => Math.hypot(px(q) - x, py(q) - y)), 99) > LET_GO) d.shy = 0; }
+    if (!on && up > 0.5) for (const q of pins) if (q !== p && Math.hypot(px(q) - d.p.x, py(q) - d.p.y) < (d.on === q ? 26 : 18)) on = q; // the finger itself is on a counter: that is meant too
+    if (d.shy) { if (on) on = null; else if (Math.min(...pins.filter((q) => q !== p).map((q) => Math.min(Math.hypot(px(q) - x, py(q) - y), Math.hypot(px(q) - d.p.x, py(q) - d.p.y))), 99) > LET_GO) d.shy = 0; }
     if (on && !d.on && d.speed > 900) on = null; // sweeping past is not a drop
     d.speed *= Math.exp(-dt * 14);
     if (on !== d.on) { d.on = on; if (on && d.touch && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(9); }
@@ -565,7 +569,7 @@
       return;
     }
     if (cancel || d.stray) return tell();
-    if (d.out) { remember(); scene = -1; const out = takeOut(d.pin, d.out); choose(out); settle(); hf.announce(`${lamps[d.out].name} is out of the group. Its colour has not changed`); return; }
+    if (d.out) { remember(); scene = -1; const out = takeOut(d.pin, d.out); choose(out); settle(); elOf(out).focus({ preventScroll: true, focusVisible: false }); hf.announce(`${lamps[d.out].name} is out of the group. Its colour has not changed`); return; }
     if (d.pin) { fan = d.pin.sealed && fan !== d.pin ? d.pin : null; return settle(); }
     if (Math.hypot(d.p.x, d.p.y) > 160) return tell();
     if (fan) { fan = null; return settle(); }
@@ -654,7 +658,7 @@
   const dimAt = (e) => { const b = dim.getBoundingClientRect(); return (e.clientX - b.left - 18) / (b.width - 26); };
   dim.addEventListener('pointerdown', (e) => {
     if (e.button || dimming) return;
-    if (note === 'globe') note = '';
+    if (note === 'globe') { note = ''; return tell(); } // back to the lamp in hand first, nothing dims unannounced
     dim.setPointerCapture(e.pointerId); remember();
     const grip = (dimAt(e) - level(sel)); // on the grip it does not jump; elsewhere it comes to the finger
     dimming = { id: e.pointerId, off: Math.abs(grip) < 0.07 ? grip : 0 };
@@ -662,7 +666,7 @@
   });
   dim.addEventListener('pointermove', (e) => { if (e.pointerId === dimming?.id) setLevel(dimAt(e) - dimming.off); });
   for (const t of ['pointerup', 'pointercancel']) dim.addEventListener(t, (e) => { if (e.pointerId === dimming?.id) { dimming = null; if (t === 'pointercancel') undo(); else tell(); } });
-  function dimBy(d) { const now = performance.now(); if (now - dimmed > 900) remember(); dimmed = now; setLevel(Math.round(level(sel) * 100 + d) / 100); }
+  function dimBy(d) { if (note === 'globe') note = ''; const now = performance.now(); if (now - dimmed > 900) remember(); dimmed = now; setLevel(Math.round(level(sel) * 100 + d) / 100); }
   dim.addEventListener('keydown', (e) => {
     const d = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, PageUp: 20, PageDown: -20, Home: -100, End: 100 }[e.key];
     if (d && !e.ctrlKey && !e.metaKey) { e.preventDefault(); dimBy(d); }

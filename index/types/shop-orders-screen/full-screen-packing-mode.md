@@ -95,6 +95,7 @@ The note stands above the items. Tiles are 88 px high with a 72 px picture. Box,
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - [Daily dispatch checklist](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/daily-dispatch-checklist.md): The day in five steps, from stuck orders to counting parcels with the courier.
 - Alternative to [Call queue, one contact at a time](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/call-queue.md) in CRM screens: One person fills the screen; press a number for the result and the next call starts.
+- Alternative to [Driver stop-by-stop view](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen/driver-stop-by-stop.md) in Logistics and delivery pages: One stop fills the screen: where to go in, what to take, then the proof. The next stop follows by itself.
 
 ## Tested by agents, not by people
 

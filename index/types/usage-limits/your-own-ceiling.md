@@ -3,8 +3,8 @@
 
 You type the most you want to spend a month, when to be told, and what stops at the limit.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md
-Rebuild it with the product's own components. Not tested yet.
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md
+Rebuild it with the product's own components. 
 
 - Best for: Prices by use where the bill can grow without anybody pressing a button.
 - Avoid when: The price is flat, or stopping would do more harm than the cost, such as a shop that goes offline.
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Title and one line: what the plan costs, and that the limit is for what comes on top
 2. So far this month: amount, limit, a bar with a mark at each alert, and the forecast
-3. Table of what costs extra: item with its price, how much was used, amount
+3. Table of what costs extra: item with its price, how much was used, amount. What is still free says from when it costs, so the forecast makes sense
 4. Most to spend a month: one field, with what recent months cost below it
 5. Tell me before: 50, 75 and 90%, each with its amount. "At the limit" is always on
 6. When the limit is reached: stop what costs extra, or keep going and tell me. Below it, what stops and what always works
@@ -42,6 +42,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Counting runs a few minutes behind, so the page says by how much the bill can go over
 - Raising "only until 8 January" goes back to the old limit by itself
 - Removing the limit can be undone for 10 seconds
+- Entering the field selects the amount, so typing 90 gives 90 and not 6090
+- An amount above $10,000 is not taken. It is nearly always a slip
 
 ## States
 
@@ -54,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Tab: field, alerts, what happens, Save
-- Enter in the field: saves
+- Enter in the field: saves. In the dialog it raises the limit
 - Up and down: between the two choices
 - Escape: closes the dialog without a change
 
@@ -68,6 +70,7 @@ Labels go above their fields, alerts under each other, and the two lists of what
 - The line under the field belongs to the field, so it is read with it
 - An error is tied to the field and says what to enter
 - After raising the limit, focus goes to the notice that says what works again
+- "Raise the limit" opens with the focus in the amount, selected
 
 ## Wording
 
@@ -89,5 +92,14 @@ Labels go above their fields, alerts under each other, and the two lists of what
 - [Usage meters with reset date](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/meters-with-a-date.md): One bar per resource: how much is left, when it resets, and whether it lasts until then.
 - [Itemised usage bill](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/bill-so-far.md) in Billing, payment methods and cancelling: The bill of the running month, item by item, with an estimate of where it will end.
 - [Pricing calculator](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
+- Alternative to [Cost estimate before you run it](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/estimate-before-run.md): Beside the button stands what this run will cost, and it changes with every setting.
 - Alternative to [Budget cards with spending limits](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/spending-limits.md) in Budgets and cash forecasts: One card per budget: who looks after it, what is left, and a button to ask for more.
 - Alternative to [Priority order at the limit](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/priority-at-the-limit.md): Put your automations in order. A line shows which ones the remaining runs are enough for.
+
+## Tested by agents, not by people
+
+- Feel: Reassuring: the worst case is a number you typed, and what stops is written next to it.
+- Reached 8 of 10 goals, 1.2 presses on average, ease 5.5 of 7
+- Easy: Every percentage has its amount beside it; Raising the limit suggests an amount that lasts
+- Hard: A long form on a phone, with the first "Set limit" button at the far end; There is no free way out, only more money or a stop
+- Verdict: ship

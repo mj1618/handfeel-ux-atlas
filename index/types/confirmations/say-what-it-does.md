@@ -3,7 +3,7 @@
 
 A dialog lists what will be lost and who is affected before you confirm.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md
 Rebuild it with the product's own components. 
 
 - Best for: Deleting something that takes other things or people with it, now and then.
@@ -92,6 +92,7 @@ The window is a sheet from the bottom with a handle, at most the height of the s
 - [Reassign before delete](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/move-things-first.md): You choose where the contents go, then it is deleted.
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
 - [Alert dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-thing-to-know.md) in Dialogs: One important message in the middle, with a button to answer it.
+- [Cancel dialog with reason and refund](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/cancel-and-settle.md): One dialog asks why, and what happens to the money, the booked time and the customer.
 - Alternative to [Plan change with proration](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.
 - Alternative to [Change link on each row](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/change-each-row.md) in Details and inline editing: Each row has a Change link. It opens a small dialog for that one value.
 - Alternative to [Bulk edit form](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.

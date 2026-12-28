@@ -87,6 +87,7 @@ The line stands upright with the text to its right. Form below it in one column.
 - [Billing overview](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/next-charge-on-top.md) in Billing, payment methods and cancelling: Your next payment in large type, who pays and how beside it, and all invoices below.
 - [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
 - Alternative to [Locked feature with upgrade](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/locked-but-visible.md) in Usage and limits: A paid feature stays in its place and shows part of your own data, with a trial or a request.
+- Alternative to [Year-by-year projection](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/year-by-year-projection.md) in Checkers and calculators: A chart and a table spread the sum over years; pick a year to read where you stand.
 
 ## Tested by agents, not by people
 

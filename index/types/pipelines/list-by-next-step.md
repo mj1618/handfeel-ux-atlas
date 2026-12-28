@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Head: What to do next, the date, how many are left, how many are done, how many have nothing planned
-2. Filter: All, Calls, Nothing planned. Whose deals, mine first
+2. Search, then the filter: All, Calls, Nothing planned. Whose deals, mine first
 3. Groups in this order: Overdue, Today, Nothing planned, Tomorrow, This week, Later. Empty groups are left out
 4. Row: round tick, time or date, who and how (Call Rosa Lindgren, with the number), the deal, value and stage, and a Call or Email button if it is due
 5. The form opens inside the row, in a frame, with the last contact on top
@@ -39,6 +39,8 @@ Rebuild it with the product's own components.
 - Nothing planned stands before tomorrow and says how long there was no contact: 16 days, no contact
 - Several rows never open at the same time
 - Undo puts back the activity, the note and the count of done ones
+- Search looks at company, contact and what they want, among your own deals first. When none matches, a button searches everyone’s
+- A half-filled form is kept when it is closed with Escape or another row is opened. Cancel throws it away
 
 ## States
 
@@ -47,6 +49,7 @@ Rebuild it with the product's own components.
 - Day done: Done for today, and what comes first next
 - Save without a day: Choose a day, under the field
 - No calls: No calls planned, choose All to see the rest
+- Nothing found: repeats the words, with Search everyone’s deals and Clear search
 
 ## Keyboard
 
@@ -54,6 +57,8 @@ Rebuild it with the product's own components.
 - Enter on the tick: open or close the form
 - Arrow keys: inside kind, time and calendar
 - Enter in a field: save
+- Escape: close the form, keep what was typed
+- /: search
 
 ## On a phone
 
@@ -69,7 +74,7 @@ One column. Who and how on the first line with the time at the right, then the d
 ## Wording
 
 - Rows start with the verb: Call, Email, Meet
-- 6 to do, 2 deals with nothing planned
+- 6 to do, 2 with nothing planned
 - Call logged. Next for Bellbird Primary School: call tomorrow
 - Done for today. Every deal has a next activity.
 
@@ -93,9 +98,8 @@ One column. Who and how on the first line with the time at the right, then the d
 
 ## Tested by agents, not by people
 
-- Feel: The best at forgotten customers, equally good on a phone. Anything else about a deal goes through the opened deal.
-- Reached 6 of 10 goals, 4 presses on average, ease 3.8 of 7
-- Easy: A filter named Nothing planned, with a Plan button on each row; After saving, the focus is on the next deal to plan
-- Hard: Starts with your own deals, so a colleague's deal seems to be missing; No totals anywhere
-- Still open: Escape does not close the form in a row; Cancel does.
+- Feel: The best at forgotten customers, equally good on a phone. A colleague's deal is one search away. Every other change goes through the opened deal.
+- Reached 10 of 14 goals, 4 presses on average, ease 4.3 of 7
+- Easy: A filter named Nothing planned, with a Plan button on each row; After saving, the focus is on the next deal to plan; A half-filled form is still there after closing it with Escape
+- Hard: Starts with your own deals; a colleague's deal takes a search and one more press; No totals anywhere
 - Verdict: ship

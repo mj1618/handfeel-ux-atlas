@@ -113,8 +113,8 @@ Two columns on a phone, three on an upright tablet, and no panel. A tap opens th
 ## Tested by agents, not by people
 
 - Feel: Like a good file window: press anything and the answer stands beside it, nothing moves.
-- Reached 10 of 10 goals, 4.9 presses on average, ease 5.1 of 7
-- Easy: Reading the licence and the pages without leaving the grid; Finding by word, also with another everyday word; Arrow keys move and the panel follows
-- Hard: Taking one day out of the row: tiles carry no date; Judging whether a picture is large and wide enough for a place
-- Still open: No date on the tiles or in the order, so a day has to be found by opening files
+- Reached 10 of 10 goals, 3.6 presses on average, ease 5.9 of 7
+- Easy: Reading the licence and the pages without leaving the grid; Finding by thing, colour or date, also with another everyday word; Clearing ended licences off their pages in one go, even when others are chosen with them
+- Hard: Judging whether a picture is large and wide enough for a place; On a phone every file of a day needs its own tick
+- Still open: No date on the tiles: a day has to be typed, or found by opening files
 - Verdict: ship

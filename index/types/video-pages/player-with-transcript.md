@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Meetings, interviews, sales calls, webinars and lectures, where people look for one thing that was said
 - Avoid when: The picture carries the meaning (music, product films), or nobody will check the text
 - Gains: A word finds the moment in seconds; Can be read without sound, and faster than it is spoken; A quote is copied together with a link to its second; Works for people who do not hear
-- Costs: The video gets about half the width; An everyday word gives too many places: "free" has 12; Wrong words are there for all to see, so somebody has to correct names and figures; A wall of text for somebody who only wants to watch; What comes next is one small row
+- Costs: The video gets about half the width; An everyday word gives too many places: "free" has 13; Wrong words are there for all to see, so somebody has to correct names and figures; A wall of text for somebody who only wants to watch; What comes next is one small row
 - Seen in: Vimeo, YouTube
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/player-with-transcript.html (add `?state=following`, `?state=searched`, `?state=no-words`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-transcript.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-transcript-phone.jpg)
@@ -18,14 +18,14 @@ Rebuild it with the product's own components.
 
 1. Site header, 56 px. Below it two panes that fill the window, each with its own scroll
 2. Left, about 54%: player, title, facts, Save and Share, two sentences, the next session as one small row
-3. Player, the same in all six layouts: 16:9 picture with a large play button in the middle until the first play. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
+3. Player, the same in all six layouts: 16:9 picture with a large play button in the middle until the first play or the first move along the time line. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
 4. Right, about 46%: heading Transcript and a search field that stays
 5. First line of the text: who wrote it and who corrected it
-6. Then the name of each part as a heading, and paragraphs: time at the left, name of the speaker when it changes, sentences
+6. Then the name of each part as a heading that can be pressed to play it, and paragraphs: time at the left, name of the speaker when it changes, sentences
 
 ## Flow
 
-1. Press / and type "free": 12 places are marked in the text and as small marks over the time line, and the first is in view
+1. Press / and type "free": 13 places are marked in the text and as small marks over the time line, and the first is in view
 2. Enter goes to the next one. The film does not move while you look
 3. Press the sentence: the film goes there and plays. The search stays until you clear it
 4. The sentence being said is tinted, and the text moves along with it
@@ -34,7 +34,7 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- The search looks for the words together as typed, from the first letter, in any case. The count says "3 of 12", and after the last comes the first
+- The search looks for the words together as typed, from the first letter, in any case. Names of parts are searched too. The count says "3 of 13", and after the last comes the first
 - It starts at the first place after the moment you are watching
 - Following scrolls only when the sentence leaves the upper two thirds, and puts it at a third of the height
 - Your own scroll always wins. Following comes back with the Back button, with a press on a sentence, or when the search is cleared
@@ -62,11 +62,11 @@ Rebuild it with the product's own components.
 - P and N: part before and next part
 - C captions, M sound, F full screen, < and > slower and faster, ? shows all keys
 - No key works while somebody types in a field
-- /: search. Enter and Shift Enter: next place and place before. Escape: clear and go to the text
+- /: search. Enter and Shift Enter: next place and place before. Escape: empty the field, a second time go to the text
 
 ## On a phone
 
-The player stays at the top, the search field sticks under it, and the text scrolls below. About ten lines are in view. The next session is a row above the search. The text about the session is left out. Share is at the top of a long page, so scroll up or use Copy with link.
+The player stays at the top, the search field sticks under it, and the text scrolls below. About ten lines are in view. The next session is a row above the search. Play does not move the page: the text follows only after you have scrolled to it. The text about the session is left out. Share is at the top of a long page, so scroll up or use Copy with link.
 
 ## Accessibility
 
@@ -101,8 +101,9 @@ The player stays at the top, the search field sticks under it, and the text scro
 
 ## Tested by agents, not by people
 
-- Feel: Like searching a document that can talk. With one remembered word it is the quickest of the six.
-- Reached 10 of 10 goals, 2.4 presses on average, ease 5.7 of 7
-- Easy: One word finds a remark that no heading mentions; Marks over the time line show where the hits are; A selected sentence copies with speaker, time and link
-- Hard: A common word gives too many hits; On a phone Share is far above the text you are reading
+- Feel: Like searching a document that can talk. One word from memory is enough.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.1 of 7
+- Easy: One word finds a remark or the name of a part; The film stays put while you look, and a press on the sentence plays it; Marks over the time line show where the hits are
+- Hard: You need a word that was really said: "far" leads somewhere else; The next session is one small row; On a phone Share is far above the text you are reading
+- Still open: The search finds words as spoken, not words that mean the same
 - Verdict: ship

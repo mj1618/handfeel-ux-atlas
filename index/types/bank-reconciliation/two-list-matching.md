@@ -40,9 +40,10 @@ Rebuild it with the product's own components.
 - Help looks for one entry with the missing sum, then two of the same name that add up, then one of the same name within 2 percent, the nearest day first
 - If several entries have the sum, it says how many and chooses none
 - "Leave the rest open" keeps the document in the list with the sum that is left: "INV-1190, the rest", 6.00
-- The filter looks in names, document numbers, bank text and sums, in both lists. Ticks stay when their rows are filtered out
+- The filter looks in names, document numbers, bank text and sums, in both lists. Ticks stay when their rows are filtered out, and the bar then says how many ticked lines are hidden
 - Undo brings back the match with its ticks. Any match can be taken apart under Matched
-- While the filter is used, each count says "3 of 18"
+- While the filter is used, each count says "3 of 18", also on the phone switch
+- An entry from a receipt shows its account, so the kind of cost can be read before matching: "Receipt 40, Equipment hire"
 
 ## States
 

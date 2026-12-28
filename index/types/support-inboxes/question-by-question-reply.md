@@ -89,7 +89,7 @@ Everything in one column: message with the numbers on top, "Customer and order" 
 ## Tested by agents, not by people
 
 - Feel: Like ticking off a list. The email builds itself beside it, and you cannot overlook the open question.
-- Reached 4 of 12 goals, 1.2 presses on average, ease 2.8 of 7
+- Reached 4 of 12 goals, 1.3 presses on average, ease 2.8 of 7
 - Easy: One question went to a colleague, and the answer came back into its row; The send button counts: three answers go, one stays open; Sending with open questions asks first and offers a promise with a date
 - Hard: The email reads like a list; It depends on the questions being found well. The demo only shows messages where they were
 - Still open: It is a way to answer, not an inbox: it needs one of the others for the list

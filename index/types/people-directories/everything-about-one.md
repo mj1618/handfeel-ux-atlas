@@ -4,12 +4,12 @@
 One page per person; every group of facts says who can see it.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/people-directories.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: HR products, and any company tool where the person, the manager and HR open the same record
 - Avoid when: People only want a number or an email: the panel in the directory is enough
 - Gains: Everybody opens the same page and sees only what is theirs to see; A change is planned with its start day, and nothing is overwritten; People correct their own phone and address, so HR does not have to
-- Costs: Access rules for each group must be right from the first day; Many facts: without tabs it becomes a long form; Two kinds of editing, at once and through HR, need explaining
+- Costs: Access rules for each group must be right from the first day; Many facts: without tabs it becomes a long form; Two kinds of editing, at once and through HR, need explaining; Finds nobody by itself: it needs a directory or a chart in front of it
 - Seen in: Tellent HR, Microsoft Dynamics 365 Human Resources, PeopleSoft, NetSuite
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/everything-about-one.html (add `?state=planned-change`, `?state=own-view`, `?state=manager-view`, `?state=everyone-view`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/previews/everything-about-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/previews/everything-about-one-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. If a change is planned: a box under the header, “From Mon 1 Feb: 4 days a week”
 4. Tabs: Overview, Job and pay, Time off, Documents. Everyone else gets no tabs, only the public part of the overview
 5. Each group: title at the left, who sees it at the right, with a lock or a people sign, then rows of label, value and one button
-6. Overview: Contact, Ask Grace about, Personal; at the side manager and people partner, the team as photos, and since when
+6. Overview: Contact, Ask Grace about, Personal; at the side the manager and who that manager reports to, the people partner, the team as photos, and since when
 7. Job and pay: Now, then Changes, newest first, with planned ones on top
 8. Documents: name, one line of what it is, and who sees that document
 
@@ -51,7 +51,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Own view: own words (“You and HR”), Edit and Ask to change in the personal rows
 - Manager view: no pay, bank or home address, the planned change without the amount
 - Everyone view: contact, what to ask, manager and team, no tabs
-- Pay not a number: “Write a yearly amount, such as 62,400”
+- Pay not a number: Plan change does not close the dialog, the field gets the focus and says “Write a yearly amount, such as 62,400”
 
 ## Keyboard
 
@@ -89,3 +89,12 @@ One column: photo and name, two buttons, the planned change, tabs that scroll si
 - [Customer profile with highlights](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-profile-with-highlights.md) in Customer profiles and duplicates: Name on top, then what is open now, then the history with details beside it.
 - [Public profile pages](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages.md): See who somebody is, decide whether to trust them, and follow or contact them.
 - [Member page with access by location](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/member-page.md) in Team members and invitations: Open one person, set what they may do in each location, then save.
+
+## Tested by agents, not by people
+
+- Feel: Quiet and complete for one person, and of no use for finding one. A raise with a start day is three presses.
+- Reached 6 of 14 goals, 0.6 presses on average, ease 3.4 of 7
+- Easy: New pay from 1 February: the old amount stays crossed out beside the new one, and Undo is offered; One press shows the page as everyone else sees it, without home address or pay; The manager and the manager above stand in one line
+- Hard: Four of the five search goals cannot start here: there is no way to look for somebody else; On a phone the manager comes near the end of the page; Names of other people only say where they would lead in this demo
+- Still open: Links to other people and to the team are not built in the demo
+- Verdict: ship

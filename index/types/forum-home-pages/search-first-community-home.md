@@ -42,9 +42,11 @@ Rebuild it with the product's own components.
 - The three examples under the field are the most frequent searches, not advertising.
 - For members who came more than about five times, make the band lower or start with "Latest".
 - New means: started or answered since the last visit. A topic stops being new when it is opened, not when it is scrolled past. "Mark everything as read" is in the person menu, with Undo.
+- "1 new reply" under the title of a topic goes to the line "New since yesterday". The last new topic ends with "That was the last new topic."
 - A closed board keeps its name, a lock and the number of members in sight. Opening it shows why it is closed and one question to answer, then "Ask to join". Afterwards it says who will read the request, with a way to take it back.
 - Every topic and reply has a menu with Copy link and Report. Report asks for one of four reasons. The reply folds to "You reported this reply. It is hidden for you. Show it again". A reply a moderator took away leaves the line "Removed by a moderator: advertising."
 - "Ask the community" and "New topic" open a dialog with title, board and details. Closing it keeps the draft, with "Discard" in the message.
+- A board whose name or description fits comes up below the topics as a result of its own.
 
 ## States
 
@@ -91,7 +93,7 @@ Title, field and examples, then the boards two in a row. The lists follow below.
 ## Tested by agents, not by people
 
 - Feel: The fastest way to an answer. For daily visitors the news sits below a large band.
-- Reached 10 of 10 goals, 2.4 presses on average, ease 6.3 of 7
+- Reached 10 of 10 goals, 3.4 presses on average, ease 6.3 of 7
 - Easy: The fix was readable without opening a topic; A plain sentence works; Asking takes over the typed words
 - Hard: Questions without a reply are far down on a phone; It is only as good as its search
 - Verdict: ship

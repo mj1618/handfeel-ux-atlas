@@ -78,28 +78,28 @@ New idea, not seen in a product yet. First say where the picture will go; then s
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for One library page for everyday work: **Thumbnail grid with details panel**. Reached all five goals at both widths, and licence and pages are one press away
-- Best for Finding by what is in the picture among many thousands: **Faceted media search**. Reached all five goals; one tick left 295 of 18,720, another exactly the four ended licences
-- Best for Passing a chosen set to people outside: **Albums and collections**. The only one with a link to a set, with an end date
-- Best for Everything from one day or shoot: **Photo timeline by date**. Two presses, against five or more in the others
-- Best for Clearing up licences, copies and missing descriptions: **Media clean-up list**. Four presses for four ended licences, against nine or more elsewhere
-- Best for Filling a fixed place such as a banner: **Choose by placement and size**. The only one that proved size, cut and licence for the days on show
+- Best for One library page for everyday work: **Thumbnail grid with details panel**. Reached all five goals at both widths, and licence and pages are one press away with the grid still in view
+- Best for Finding by what is in the picture among many thousands: **Faceted media search**. Reached all five goals; one tick left 295 of 18,720, another exactly the four ended licences, off their pages in 4 presses at 1280
+- Best for Passing a chosen set to people outside: **Albums and collections**. The only one with a link to a set, with an end date; it also reached all five goals
+- Best for Everything from one day or shoot: **Photo timeline by date**. Two presses at both widths, against 4 at 1280 and 6 at 390 in the next best
+- Best for Clearing up licences, copies and missing descriptions: **Media clean-up list**. The four ended licences stood first: 4 presses at both widths and nothing to choose, against 6 to 8 on a phone elsewhere
+- Best for Filling a fixed place such as a banner: **Choose by placement and size**. The only one that proved size, cut and licence for the days on show: 3 presses and ease 7, where the others left it to the eye
 
 Goals:
-1. You need a copy of a shot of the green couch on your own computer.
-2. You want to run the shot of the blue couch again. May you, and where is it showing now?
-3. Get everything that was shot two days before Christmas onto your computer, or to a colleague, in one go.
-4. Find something for the strip across the top of the shop's front page that you may show until the end of March.
-5. Stop showing every picture you are no longer allowed to show. There are four.
+1. You need a shot of the dark blue hanging light on your own computer.
+2. The white pot with twigs: until when may you show it, and where is it out now?
+3. Get everything that was shot on the 22nd of this month onto your computer in one go.
+4. Stop showing every picture you are no longer allowed to show. There are four.
+5. Is there a shot of the dark blue couch from the summer of 2024 that will do for the strip across the top of the shop’s front page, until the end of February?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Thumbnail grid with details panel | 5/5 | 4.2 | 4/5 | 5.4 | 5/5 | 5.6 | 4/5 | 4.8 | 2 |
-| Faceted media search | 5/5 | 4.4 | 4/5 | 5.8 | 5/5 | 5.2 | 5/5 | 5.2 | 1 |
-| Albums and collections | 4/5 | 4.6 | 3/5 | 5 | 4/5 | 5.2 | 3/5 | 4.8 | 4 |
-| Photo timeline by date | 4/5 | 2.2 | 4/5 | 5.2 | 4/5 | 2.2 | 4/5 | 5.2 | 4 |
-| Media clean-up list | 2/5 | 0.8 | 2/5 | 3.4 | 2/5 | 0.8 | 2/5 | 3.4 | 0 |
-| Choose by placement and size | 4/5 | 4.4 | 3/5 | 4.2 | 4/5 | 4.4 | 3/5 | 4 | 4 |
+| Thumbnail grid with details panel | 5/5 | 3.2 | 5/5 | 6.2 | 5/5 | 4 | 5/5 | 5.6 | 0 |
+| Faceted media search | 5/5 | 3 | 5/5 | 6.2 | 5/5 | 4.2 | 5/5 | 5.6 | 0 |
+| Albums and collections | 5/5 | 3.4 | 5/5 | 5.8 | 5/5 | 4.2 | 5/5 | 5.4 | 0 |
+| Photo timeline by date | 5/5 | 2.8 | 5/5 | 6.2 | 5/5 | 3.2 | 5/5 | 6 | 0 |
+| Media clean-up list | 2/5 | 0.8 | 2/5 | 3.2 | 2/5 | 0.8 | 2/5 | 3 | 0 |
+| Choose by placement and size | 5/5 | 4 | 3/5 | 4.8 | 5/5 | 4.6 | 3/5 | 4.4 | 4 |
 
 ## Often used with it
 

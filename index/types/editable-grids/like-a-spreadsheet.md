@@ -3,13 +3,13 @@
 
 Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: People who live in spreadsheets and change dozens of values at a desk: price lists, budgets, plans.
 - Avoid when: Occasional users, mostly phones, or fewer than about ten changes at a time.
 - Gains: Paste from a spreadsheet works, so nobody exports and imports; Fifty equal values are one drag; Sum and average of any block without a formula; Undo and redo for every action, however large
-- Costs: By far the most work to build and to make accessible; Dense, and it frightens occasional users; One wrong drag changes a hundred records; Hard to use with a finger
+- Costs: By far the most work to build and to make accessible; Dense, and it frightens occasional users; One wrong drag changes a hundred records; Hard to use with a finger; Pasting goes by position: one missing row puts every later value on the wrong record
 - Seen in: Shopify bulk editor, Google Sheets, Airtable, AG Grid
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/like-a-spreadsheet.html (add `?state=filling`, `?state=pasted`, `?state=five-thousand`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/like-a-spreadsheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/like-a-spreadsheet-phone.jpg)
@@ -94,6 +94,7 @@ For small corrections only. Rows are 44 px, number and name stay in view, the re
 ## Also consider
 
 - [Always-open input column](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/one-column-open.md): One column is a row of open fields: type, Enter, type, Enter, down the list.
+- [Paste and match by SKU or name](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/paste-and-match.md): Paste codes and new values in any order, and each value finds its own row.
 - [Fill from examples](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/show-it-how.md): Type two values by hand and the rest of the column is suggested in grey.
 - [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/dense-for-experts.md) in Data tables: A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
@@ -105,8 +106,8 @@ For small corrections only. Rows are 44 px, number and name stay in view, the re
 ## Tested by agents, not by people
 
 - Feel: Strong at a desk for people who know spreadsheets, cramped on a phone.
-- Reached 10 of 10 goals, 5.1 presses on average, ease 5.5 of 7
+- Reached 12 of 12 goals, 8.7 presses on average, ease 5 of 7
 - Easy: A fill or a paste is one step, and one step back; Sum and average without a formula; Bad pasted cells stay red and can be visited one by one
-- Hard: For only four rows a fill takes more presses than typing; On a phone the value is edited far from its cell
+- Hard: For only four rows a fill takes more presses than typing; On a phone the value is edited far from its cell; A list in another order does not find its rows: ten prices took 23 presses
 - Still open: On a phone the column head Supplier and SKU are out of sight until you scroll sideways
 - Verdict: ship

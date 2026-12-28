@@ -3,7 +3,7 @@
 
 Ask for time off, answer requests, and see who is away.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 54 of 100, which is how likely a normal product needs this. Also called: time off request, PTO, annual leave, vacation request, holiday booking, leave management, absence calendar, holiday planner, wallchart, who's away, leave balance, vacation tracker, sick leave.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Leave request with balance (`leave-request-with-balance`)
 
-A short form; beside it the days it costs, what is left, and who else is away. Best for: Everybody who already knows roughly when they want to go. The standard form in any HR, rota or payroll product. Avoid when: People do not have dates in mind yet, or plan the whole year in one sitting. Fixed closures need no request at all.
+A short form; beside it the days it costs, what is left, and who else is away. Best for: Everybody who already knows roughly when they want to go. The standard form in any HR, rota or payroll product. Avoid when: People do not have dates in mind yet, or plan the whole year in one sitting. Fixed closures need no request at all. In the test: Quick and calm. Two dates and everything you worry about is answered beside them.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/leave/leave-request-with-balance.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/leave-request-with-balance.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/leave-request-with-balance-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/leave-request-with-balance.html)
 
 ### 2. Team absence calendar (`team-absence-calendar`)
 
-A row per person across four weeks, with a bar when they are away. Or a list by day. Best for: Seeing who is away tomorrow and next week, before planning a meeting, a shift or your own leave. Avoid when: The team is three people, or shifts change daily. Then a line on the home page or a roster does it.
+A row per person across four weeks, with a bar when they are away. Or a list by day. Best for: Seeing who is away tomorrow and next week, before planning a meeting, a shift or your own leave. Avoid when: The team is three people, or shifts change daily. Then a line on the home page or a roster does it. In the test: You look, and you know. The first sentence and the bars do the work without a press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/leave/team-absence-calendar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/team-absence-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/team-absence-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/team-absence-calendar.html)
 
 ### 3. Leave approval with team calendar (`leave-approval-with-team-calendar`)
 
-The request drawn on the team's calendar, with how many people are in each day. Best for: Managers of teams that need a minimum number of people: support, shops, care, warehouses. Avoid when: Nobody has to cover for anybody. Then approve by rule, and only tell the manager.
+The request drawn on the team's calendar, with how many people are in each day. Best for: Managers of teams that need a minimum number of people: support, shops, care, warehouses. Avoid when: Nobody has to cover for anybody. Then approve by rule, and only tell the manager. In the test: The decision is made by the first sentence. The calendar below is there to believe it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/leave/leave-approval-with-team-calendar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/leave-approval-with-team-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/leave-approval-with-team-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/leave-approval-with-team-calendar.html)
 
 ### 4. Year calendar leave planner (`year-calendar-leave-planner`)
 
-The whole year on one page: drag over days, add several leaves, request them together. Best for: Planning the year in January, families with school holidays, and teams that must hand in all leave at once. Avoid when: Most requests are a single day next week. The form is faster. Take calendars/year-planner when everybody looks at one year of projects, terms or seasons; this one when somebody plans their own days off and must see what is left.
+The whole year on one page: drag over days, add several leaves, request them together. Best for: Planning the year in January, families with school holidays, and teams that must hand in all leave at once. Avoid when: Most requests are a single day next week. The form is faster. Take calendars/year-planner when everybody looks at one year of projects, terms or seasons; this one when somebody plans their own days off and must see what is left. In the test: Satisfying for a whole year at once: you see the year fill up. Heavy for four days in May.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/leave/year-calendar-leave-planner.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/year-calendar-leave-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/year-calendar-leave-planner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/year-calendar-leave-planner.html)
 
 ### 5. Leave balance over time (`leave-balance-over-time`)
 
-A line shows the balance day by day: earned, taken, and what ends with the leave year. Best for: Leave that is earned month by month, limits on what moves into the next year, and anybody saving up for a long trip. Avoid when: Everybody gets a flat 25 days on 1 January. Then "18 left" is enough.
+A line shows the balance day by day: earned, taken, and what ends with the leave year. Best for: Leave that is earned month by month, limits on what moves into the next year, and anybody saving up for a long trip. Avoid when: Everybody gets a flat 25 days on 1 January. Then "18 left" is enough. In the test: One clear answer to one question. The red drop in March is what makes people act.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/leave/leave-balance-over-time.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/leave-balance-over-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/leave-balance-over-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/leave-balance-over-time.html)
 
 ### 6. Suggested leave dates (`suggested-leave-dates`)
 
-Say how long you want to be away; get dates that use the fewest leave days and fit the team. Best for: "I need ten days off some time this spring." People with free dates, and teams where requests are often turned down. Avoid when: The dates are fixed by a wedding, a flight or school holidays.
+Say how long you want to be away; get dates that use the fewest leave days and fit the team. Best for: "I need ten days off some time this spring." People with free dates, and teams where requests are often turned down. Avoid when: The dates are fixed by a wedding, a flight or school holidays. In the test: Feels like a favour: the hard sum is done and the answer is a short list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/leave/suggested-leave-dates.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/suggested-leave-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/suggested-leave-dates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/suggested-leave-dates.html)
 
 ## Pitfalls
@@ -72,6 +72,33 @@ Say how long you want to be away; get dates that use the fewest leave days and f
 - Not holding requested days, so the same days are planned twice.
 - Sick days during leave that still use up annual leave. Whether they come back depends on the country: make it a rule you can set.
 - First come, first served at Christmas. Collect wishes until a date, then answer them together.
+
+## Test results
+
+agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, two for a dropdown, and not typing, Enter or scrolling. On the phone the months in Suggested leave dates were set by script and counted as two dropdowns. A goal the option is not made for counts as not reached, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One screen for time off, for people who know their dates: **Leave request with balance**. Three presses from nothing to sent, at both widths, with the cost, what is left and the team beside it. The only form that also answered the balance and the "who is missing" goals, though less directly.
+- Best for Knowing who is away before planning something: **Team absence calendar**. Answered without a single press. The form needed two dates and the others could not answer it.
+- Best for Answering requests in a team that must stay covered: **Leave approval with team calendar**. Two clashing requests settled in four presses, the second with new dates instead of a no. No other option can do this job.
+- Best for A long break for few days, when the dates are free: **Suggested leave dates**. The hard goal was the first row: 10 days off for 3 days of leave. The form ended at 7 days, and the year calendar needed a good eye.
+- Best for Planning most of the year at once: **Year calendar leave planner**. Three leaves were planned and sent together, with what is left after each. For a single leave the form is easier.
+- Best for Leave that is earned monthly or ends with the leave year: **Leave balance over time**. One date gave the balance in July exactly, and it showed without asking that 5.2 days would be lost in March.
+
+Goals:
+1. Be gone from Monday 10 to Thursday 13 May, and put it to the boss
+2. If I hold off until the start of July, what will I have saved up by then?
+3. I need the whole support group on Tuesday 5 January. Who will be missing?
+4. Two colleagues want the same Easter week. Settle both, and give the one who loses out something better than a flat no
+5. Hard: about ten days in a row this spring that use up as little as possible, with the support desk still covered
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Leave request with balance | 3/5 | 2 | 4/5 | 4 | 3/5 | 2 | 4/5 | 4 | 0 |
+| Team absence calendar | 1/5 | 0.8 | 3/5 | 2.2 | 1/5 | 1.4 | 3/5 | 2.4 | 0 |
+| Leave approval with team calendar | 1/5 | 0.8 | 1/5 | 2.2 | 1/5 | 0.8 | 1/5 | 2.2 | 0 |
+| Year calendar leave planner | 3/5 | 1.4 | 3/5 | 3.2 | 3/5 | 1.8 | 3/5 | 2.8 | 0 |
+| Leave balance over time | 1/5 | 0.6 | 2/5 | 2.6 | 1/5 | 0.6 | 2/5 | 2.6 | 0 |
+| Suggested leave dates | 1/5 | 1.8 | 2/5 | 2.6 | 1/5 | 1.8 | 2/5 | 2.6 | 0 |
 
 ## Often used with it
 

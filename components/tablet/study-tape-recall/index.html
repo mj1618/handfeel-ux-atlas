@@ -503,8 +503,9 @@
     if (gone) return;
     const tap = !a.moved && quick;
     if (a.tool === 'pen') {
-      const dot = a.host && lastInk.id === a.host.id && e.timeStamp - lastInk.t < 1500; // dotting an i is writing, not a tap
-      if (!tap || dot || !a.on) { remember(); (a.host ? a.host.ink : free).push(a.pts); lastInk = { t: e.timeStamp, id: a.host?.id }; hideChip(); return redraw(); }
+      // Dotting an i is writing, not a tap: right after a stroke and close to it. A dot does not extend the time, so a second tap always reveals.
+      const dot = tap && a.host && lastInk.id === a.host.id && e.timeStamp - lastInk.t < 700 && a.host.ink.some((st) => st.some((q) => dist(q, a.p0) < 26));
+      if (!tap || dot || !a.on) { remember(); (a.host ? a.host.ink : free).push(a.pts); if (!dot) lastInk = { t: e.timeStamp, id: a.host?.id }; hideChip(); return redraw(); }
     }
     if (tap) { if (a.on) toggle(a.on, a.p); else hideChip(); }
   };

@@ -35,6 +35,12 @@
   .cwb-say:active { background: var(--surface-2); }
   .cwb-say.is-talking { box-shadow: inset 0 0 0 4px var(--accent); }
   .cwb-chip { flex: none; display: grid; justify-items: center; gap: 4px; min-width: 66px; padding: 10px 10px 8px; border-radius: var(--radius); font-size: 21px; font-weight: 600; line-height: 1.1; transition: background var(--dur-1), color var(--dur-1), translate var(--dur-2) var(--ease-spring); }
+  /* A long message fades where it goes on out of sight. */
+  .cwb-say::before, .cwb-say::after { content: ""; position: sticky; z-index: 1; flex: none; align-self: stretch; width: 56px; margin-block: 4px; pointer-events: none; opacity: 0; transition: opacity var(--dur-1); }
+  .cwb-say::before { left: 4px; margin-right: -62px; background: linear-gradient(90deg, var(--surface) 25%, transparent); }
+  .cwb-say::after { right: 4px; margin-left: -62px; background: linear-gradient(270deg, var(--surface) 25%, transparent); }
+  .cwb-say.has-before::before, .cwb-say.has-after::after { opacity: 1; }
+  .cwb-chip { scroll-margin-inline: 60px; }
   .cwb-chip svg { width: 46px; height: 46px; }
   .cwb-say.is-said .cwb-chip { color: var(--text-muted); }
   .cwb-say.is-said .cwb-chip svg { opacity: .55; }
@@ -97,13 +103,14 @@
   .cwb-bar { display: flex; gap: var(--gap); align-items: stretch; font-size: 17px; font-weight: 600; }
   .cwb .cwb-bar button { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 60px; padding: 0 18px; border-radius: calc(var(--radius) + 6px); background: var(--surface-2); transition: scale var(--dur-1), background var(--dur-1); white-space: nowrap; }
   .cwb-bar svg { width: 28px; height: 28px; flex: none; }
+  .cwb .cwb-bar #cwb-voice { min-width: 144px; } /* as wide as its longest label, or the bar shifts when the label changes */
   .cwb-steps { display: flex; align-items: center; gap: 4px; margin: 0 auto; padding: 0 4px 0 18px; border-radius: calc(var(--radius) + 6px); box-shadow: inset 0 0 0 2px var(--border); }
   .cwb-steps span { margin-right: 10px; min-width: 5.2em; font-variant-numeric: tabular-nums; }
   .cwb .cwb-steps button { height: 60px; background: transparent; padding: 0; }
   .cwb .cwb-bar button[aria-checked="true"], .cwb .cwb-bar button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
   .cwb-ghost { position: absolute; left: 0; top: 0; z-index: 9; pointer-events: none; }
 
-  @media (max-width: 820px) { .cwb-bar button span { display: none; } .cwb-top { grid-template-columns: 1fr 64px 64px; } .cwb { --gap: 5px; } }
+  @media (max-width: 820px) { .cwb-bar button span { display: none; } .cwb .cwb-bar #cwb-voice { min-width: 60px; } .cwb-top { grid-template-columns: 1fr 64px 64px; } .cwb { --gap: 5px; } }
   @media (prefers-reduced-motion: reduce) { .cwb *, .cwb *::before, .cwb *::after { transition: none !important; animation-duration: .01ms !important; } .cwb .cwb-tool.is-undo::after { animation: none !important; } }
 </style>
 
@@ -218,6 +225,8 @@
   const face = (label, sym) => `${svg(sym)}<b style="font-weight:inherit">${label}</b>`;
 
   function paint() {
+    if (topic && !peek && FOLDERS[topic].step > step) topic = null; // the folder itself is not on this step, so nothing may stay open under it
+    const on = document.activeElement;
     cells.forEach((key) => {
       const x = wordAt(+key.dataset.c, +key.dataset.r), show = x.step <= step || peek, before = key.dataset.w, was = key.dataset.show === '1', folder = !!FOLDERS[x.w];
       key.className = `cwb-key is-${x.type}${folder ? ' is-folder' : ''}${listOf(x.forms).length ? ' has-forms' : ''}${show ? '' : ' is-hidden'}${show && x.step > step ? ' is-extra' : ''}${show && before && (!was || before !== x.w) ? ' is-new' : ''}`;
@@ -229,11 +238,12 @@
       if (folder) key.setAttribute('aria-expanded', topic === x.w);
     });
     if (!cells.some((k) => k.tabIndex === 0 && !k.disabled)) { cells.forEach((k) => { k.tabIndex = -1; }); at(0, 0).tabIndex = 0; }
+    if (cells.includes(on) && on.disabled) cells.find((k) => k.tabIndex === 0 && !k.disabled).focus({ preventScroll: true });
     board.classList.toggle('is-peek', peek); board.classList.toggle('is-topic', !!topic);
     document.querySelectorAll('.cwb-steps button').forEach((b, i) => { b.setAttribute('aria-checked', i + 1 === step); b.tabIndex = i + 1 === step ? 0 : -1; });
     $('many').textContent = `${peek ? 60 : TOTAL.filter((x) => x.step <= step).length} words`;
     $('peek').setAttribute('aria-pressed', peek);
-    $('voice').innerHTML = `<svg viewBox="0 0 32 32"><path class="${sound ? 'f' : ''}" d="M4 12h6l8-7v22l-8-7H4z"/>${sound ? '<path d="M22 11c3 3 3 7 0 10M26 7c5 5 5 13 0 18"/>' : '<path d="M23 12l7 8M30 12l-7 8"/>'}</svg><span>${!sound ? 'Voice off' : silent ? 'No voice on this device' : 'Voice on'}</span>`;
+    $('voice').innerHTML = `<svg viewBox="0 0 32 32"><path class="${sound ? 'f' : ''}" d="M4 12h6l8-7v22l-8-7H4z"/>${sound ? '<path d="M22 11c3 3 3 7 0 10M26 7c5 5 5 13 0 18"/>' : '<path d="M23 12l7 8M30 12l-7 8"/>'}</svg><span>${!sound ? 'Voice off' : silent ? 'No voice' : 'Voice on'}</span>`;
     $('voice').setAttribute('aria-label', !sound ? 'Voice is off' : silent ? 'No voice on this device. Words light up instead' : 'Voice is on');
   }
 
@@ -246,6 +256,7 @@
     say.setAttribute('aria-label', words.length ? `Say: ${text()}` : 'Your message is empty');
     $('back').setAttribute('aria-disabled', !words.length);
     say.scrollTo({ left: say.scrollWidth, behavior: hf.reducedMotion ? 'auto' : 'smooth' });
+    edges();
     const undo = !!cleared, c = $('clear');
     if (c.dataset.undo !== String(undo)) {
       c.dataset.undo = undo; c.classList.toggle('is-undo', undo);
@@ -300,9 +311,13 @@
   }
   function endUndo() { clearTimeout(clearTimer); cleared = null; }
 
+  const edges = () => { say.classList.toggle('has-before', say.scrollLeft > 4); say.classList.toggle('has-after', say.scrollLeft + say.clientWidth < say.scrollWidth - 4); };
+  say.addEventListener('scroll', edges, { passive: true }); addEventListener('resize', edges);
+
   /* ---------- voice ---------- */
   const synth = window.speechSynthesis;
   synth?.getVoices(); // some browsers only start to load their voices when asked
+  synth?.addEventListener?.('voiceschanged', () => { if (synth.getVoices().length) noVoice(false); });
   const canSpeak = () => sound && !hf.preview && !!synth && synth.getVoices().length > 0;
   let talk = 0, talkTimer;
   function hush() { talk++; clearTimeout(talkTimer); if (!hf.preview) synth?.cancel(); say.classList.remove('is-talking'); say.querySelector('.is-now')?.classList.remove('is-now'); }
@@ -429,7 +444,7 @@
     if (!p) return;
     press.delete(e.pointerId); clearTimeout(p.timer); lastUp = performance.now();
     p.key.classList.remove('is-down'); p.over?.classList.remove('is-over');
-    if (e.type !== 'pointerup') return;
+    if (e.type !== 'pointerup') { if (p.held) closeForms(); return; } // the system took the touch away: nothing was chosen
     if (p.held) { // let go on a form to say it, let go where you started to keep looking
       if (forms && p.over && !p.over.classList.contains('is-base')) choose(p.over); else if (forms && p.moved && !p.over) closeForms();
       return;

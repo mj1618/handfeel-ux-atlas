@@ -88,6 +88,7 @@ One column: choices, what changes, amounts with both buttons, export last.
 - [Plan change with proration](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
 - [Subscription management page](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/subscription-control-page.md) in My account pages: Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.
+- Alternative to [Cancel dialog with reason and refund](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/cancel-and-settle.md) in Confirmations and undo: One dialog asks why, and what happens to the money, the booked time and the customer.
 
 ## Tested by agents, not by people
 

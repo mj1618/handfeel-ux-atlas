@@ -3,7 +3,7 @@
 
 A button in the top bar lists every running job, on whichever page you are.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 - Best for: Products where people start sending, importing and exporting and then work on other pages.

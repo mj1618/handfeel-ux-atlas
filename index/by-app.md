@@ -6,52 +6,52 @@ For somebody starting a product. These types have options made for that kind of 
 ## Shop: products, orders, stock, checkout
 
 - Screens: product-listings, product-pages, baskets, order-handling, shop-home-pages, storefront-screen, shop-orders-screen, seller-shop-pages
-- Parts: product-editors, returns-refunds, rates-zones, related-products, stock-control, report-builders, discounts, funnel-retention-charts
+- Parts: address-fields, product-editors, returns-refunds, rates-zones, related-products, stock-control, discounts, funnel-retention-charts
 
 ## Accounting: invoices, bills, bank, reports
 
-- Screens: order-history-pages, approvals, report-library-pages, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, automation-runs
+- Screens: order-history-pages, approvals, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, automation-runs, property-screen
 - Parts: line-items, invoice-editors, getting-paid, bills-expenses, bank-reconciliation, financial-reports, budgets-forecasts, pay-runs
 
 ## CRM: contacts, deals, quotes
 
-- Screens: record-pages, slot-pickers, customer-profiles, support-inboxes, report-library-pages, quotes, crm-screen, automation-runs
-- Parts: line-items, timelines, first-run, triage-queues, pipelines, automation-builders, campaigns, funnel-retention-charts
+- Screens: record-pages, customer-profiles, support-inboxes, report-library-pages, quotes, crm-screen, template-gallery-pages, automation-runs
+- Parts: timelines, first-run, triage-queues, pipelines, change-history, automation-builders, campaigns, funnel-retention-charts
 
 ## Help desk: inbox, tickets, help centre
 
 - Screens: list-and-detail, help-centres, support-inboxes, team-wiki-pages, help-desk-screen, content-screen, discussion-pages, forum-home-pages
-- Parts: kanban, triage-queues, message-threads, returns-refunds, working-hours, agent-work, automation-builders, shared-lists
+- Parts: kanban, text-editors, triage-queues, message-threads, returns-refunds, working-hours, agent-work, automation-builders
 
 ## Projects: tasks, boards, plans
 
 - Screens: app-home-pages, task-lists, project-home-pages, approvals, quotes, projects-screen, template-gallery-pages, discussion-pages
-- Parts: line-items, kanban, toolbars, text-editors, comments, automation-builders, budgets-forecasts, gantt
+- Parts: line-items, kanban, text-editors, toolbars, comments, automation-builders, budgets-forecasts, gantt
 
 ## Booking: appointments, reservations, calendars
 
-- Screens: checkouts, baskets, order-confirmation-pages, booking-screen, my-bookings-pages, local-business-pages, point-of-sale, availability-results-pages
-- Parts: date-time-fields, address-fields, first-run, ratings, attention-insights, working-hours, team-schedulers, discounts
+- Screens: checkouts, baskets, slot-pickers, order-confirmation-pages, booking-screen, my-bookings-pages, point-of-sale, availability-results-pages
+- Parts: number-fields, address-fields, first-run, ratings, attention-insights, working-hours, team-schedulers, discounts
 
 ## Banking: accounts, payments, cards
 
 - Screens: faq-pages, help-centres, contact-pages, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, status-pages
-- Parts: stat-tiles, trend-charts, bills-expenses, rule-builders, bank-reconciliation, connect-and-verify, financial-reports, budgets-forecasts
+- Parts: stat-tiles, trend-charts, bills-expenses, rule-builders, bank-reconciliation, financial-reports, checkers-calculators, budgets-forecasts
 
 ## HR: staff, leave, rosters, pay
 
-- Screens: approvals, team-wiki-pages, people-directories, hr-screen, job-board-pages, education-screen, course-home-pages, lesson-pages
+- Screens: search-results-pages, team-wiki-pages, people-directories, hr-screen, job-board-pages, education-screen, course-home-pages, lesson-pages
 - Parts: pipelines, change-history, working-hours, leave, rosters, pay-runs, hiring, quizzes
 
 ## Analytics: reports, charts, metrics
 
 - Screens: dashboards, docs-pages, ai-assistant-pages, analytics-report-pages, report-library-pages, analytics-screen, template-gallery-pages, hr-screen
-- Parts: data-tables, table-filters, trend-charts, bar-share-charts, report-builders, financial-reports, tree-tables, funnel-retention-charts
+- Parts: table-filters, trend-charts, share-dialogs, bar-share-charts, report-builders, financial-reports, tree-tables, funnel-retention-charts
 
 ## Content: articles, pages, media
 
 - Screens: public-profile-pages, social-feeds, media-library-pages, content-screen, page-builders, video-pages, discussion-pages, event-discovery-pages
-- Parts: card-grids, text-editors, toolbars, trees-reordering, comments, comparisons, versions-suggestions, gantt
+- Parts: card-grids, text-editors, toolbars, trees-reordering, share-dialogs, comments, versions-suggestions, gantt
 
 ## Health: patients, records, appointments
 
@@ -60,15 +60,15 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Education: courses, lessons, students
 
-- Screens: directory-pages, social-feeds, video-pages, discussion-pages, education-screen, course-home-pages, forum-home-pages, lesson-pages
+- Screens: slot-pickers, directory-pages, social-feeds, discussion-pages, education-screen, course-home-pages, forum-home-pages, lesson-pages
 - Parts: text-editors, share-dialogs, comments, getting-paid, working-hours, campaigns, hiring, quizzes
 
 ## Property: listings, tenants, viewings
 
-- Screens: product-listings, project-home-pages, quotes, saved-items-pages, client-portal-pages, map-search-pages, listing-detail-pages, availability-results-pages
+- Screens: product-listings, slot-pickers, quotes, saved-items-pages, client-portal-pages, map-search-pages, listing-detail-pages, property-screen
 - Parts: wayfinding, status-trackers, getting-paid, bills-expenses, pipelines, file-viewers, maps, gantt
 
 ## Logistics: shipments, routes, warehouse
 
-- Screens: record-pages, product-pages, order-handling, shop-orders-screen, my-bookings-pages, map-search-pages, availability-results-pages, hr-screen
+- Screens: product-pages, order-handling, shop-orders-screen, my-bookings-pages, map-search-pages, availability-results-pages, hr-screen, logistics-screen
 - Parts: address-fields, status-trackers, rates-zones, stock-control, report-builders, team-schedulers, maps, rosters

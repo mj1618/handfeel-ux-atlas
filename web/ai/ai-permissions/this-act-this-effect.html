@@ -11,7 +11,7 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   /* ---- the same in every option of this type ---- */
-  body { background: var(--surface); } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
   h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h1:focus, h2:focus, h3:focus, .was:focus { outline: 0; }
   .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
   .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
@@ -92,10 +92,12 @@
     while (i < x.length || j < y.length) { if (i < x.length && j < y.length && x[i] === y[j]) { if (/^\s+$/.test(x[i]) && (d || n)) { d += x[i]; n += x[i]; } else { flush(); out += esc(x[i]); } i++; j++; } else if (j < y.length && (i === x.length || t[i][j + 1] >= t[i + 1][j])) n += y[j++]; else d += x[i++]; } flush(); return out; }
   const changed = () => body.value !== base || subj.value !== baseSubj;
   const wrong = () => (body.value.match(/\$[\d,]+(?:\.\d+)?/g) || []).map((m) => m.replace(/[.,]$/, '')).find((m) => +m.replace(/[$,]/g, '') !== c.sum);
+  const empty = () => !body.value.trim() || !subj.value.trim();
   function under() { const u = $('#under'), w = wrong(); let h;
     if (mode !== 'ask') h = changed() ? '<span>With your changes</span>' : '<span>As the assistant wrote it</span>';
+    else if (empty()) h = `<span style="color:var(--bad)"><b>${body.value.trim() ? 'The subject' : 'The email'} is empty.</b> Write something, or undo all changes.</span>`;
     else if (w) h = `<span style="color:var(--warn)"><b>Your text says ${esc(w)}.</b> The invoice is for ${money(c.sum)}.</span>`;
-    else if (changed()) h = '<span>You changed the text</span>'; else h = '<span>Click the text to change it</span>';
+    else if (changed()) h = '<span>You changed the text</span>'; else h = `<span>${matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click'} the text to change it</span>`;
     if (mode === 'ask') h += `<span class="btns" style="gap:0 16px">${changed() ? `<button class="words" type="button" data-do="diff" aria-pressed="${showDiff}">${showDiff ? 'Hide changes' : 'Show changes'}</button><button class="words" type="button" data-do="back">Undo all changes</button>` : ''}${baseSubj === THANKS ? '' : `<button class="words more" type="button" data-ui-menu="other" data-ui-align="end">Another version${icon('chevron-down', 'sm')}</button>`}</span>`;
     if (u.innerHTML !== h) { const f = u.contains(document.activeElement) && document.activeElement.dataset.do; u.innerHTML = h; if (f) (u.querySelector(`[data-do="${f}"]`) || body).focus(); }
     $('#diff').hidden = !showDiff; body.hidden = showDiff; if (showDiff) $('#diff').innerHTML = diff(base, body.value); }
@@ -114,12 +116,13 @@
     under(); count(); if (focus) { $('#title').focus({ preventScroll: true }); scrollTo({ top: 0 }); ui.say(`${T[0]}. ${T[1]}`); }
   }
   const count = () => { const l = $('#left'); if (l) l.textContent = `Leaves in ${left} second${left === 1 ? '' : 's'}. After that it cannot be called back.`; };
-  const go = (m, focus = true) => { clearInterval(tick); mode = m; draw(focus); if (m === 'sending') tick = setInterval(() => { left--; if (left <= 0) go('sent'); else count(); }, 1000); };
+  const go = (m, focus = true) => { clearInterval(tick); if (m !== 'ask') ui.toast.clear(); mode = m; draw(focus); if (m === 'sending') tick = setInterval(() => { left--; if (left <= 0) go('sent'); else count(); }, 1000); };
   body.addEventListener('input', () => { grow(); under(); }); subj.addEventListener('input', under); subj.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); body.focus(); } });
   $('#terms').addEventListener('change', () => draw());
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-do], [data-v]'); if (!b) return; const d = b.dataset.do; if (b.closest('#foot')) { if (e.detail && performance.now() - pressed < 300) return; pressed = performance.now(); }
     if (b.dataset.v) { const old = body.value, was = base; setTimeout(() => { showDiff = false; body.hidden = false; $('#diff').hidden = true; fill(VERSIONS[b.dataset.v]); base = VERSIONS[b.dataset.v]; under(); body.setSelectionRange(0, 0); ui.toast(`${b.innerText.trim()} version written`, { action: 'Undo', onAction() { fill(old); base = was; under(); } }); }, 30); }
     if (d === 'diff') { showDiff = !showDiff; under(); } if (d === 'back') { showDiff = false; body.hidden = false; $('#diff').hidden = true; subj.value = baseSubj; fill(base); under(); }
+    if (d === 'send' && empty()) { const f = body.value.trim() ? subj : body; f.setAttribute('aria-invalid', 'true'); f.addEventListener('input', () => f.removeAttribute('aria-invalid'), { once: true }); ui.say($('#under > span').textContent); return f.focus(); }
     if (d === 'send') { left = 10; go('sending'); $('[data-do=stop]').focus({ preventScroll: true }); } if (d === 'stop') { go('ask'); } if (d === 'no') go('no'); if (d === 'again') go('ask');
     if (d === 'drop') { go('no'); $('#lead').textContent = 'It was deleted. The invoice is paid, so there is nothing left to do.'; $('#foot').innerHTML = ''; }
     if (d === 'thanks') { base = 'Hello Dana,\n\nThank you, your payment for invoice INV-2031 arrived today.\n\nKind regards,\nPriya Nair\nMarlowe Office Supply'; body.value = base; subj.value = baseSubj = THANKS; go('ask'); why(true); }

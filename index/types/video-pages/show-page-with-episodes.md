@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 2. Or press the round button of any row. Its title takes the accent colour and the button shows pause
 3. Go on looking around: change the season, search, open a title
 4. Press a title: the row opens with the parts, Mark as finished and Share
-5. Press Large player: the film fills the window over a dark ground. Escape makes it small again
+5. Press Large player, or the title in the bar: the film fills the window over a dark ground, with Share among its controls. Escape makes it small again
 
 ## Behaviour
 
@@ -64,11 +64,11 @@ Rebuild it with the product's own components.
 - C captions, M sound, F full screen, < and > slower and faster, ? shows all keys
 - No key works while somebody types in a field
 - /: search the episodes
-- Escape: from the large player back to the bar, with the focus on its button
+- Escape: closes an open menu or Share first, then goes from the large player back to the bar, with the focus on its button
 
 ## On a phone
 
-Picture 96 px beside the name, text and buttons below. Each row has picture, title and play button in one line, the text under it. The bar has only the time line, title, pause and Large player. Speed, captions and 10 s jumps are only in Large, which fills the screen: film on top, controls, title, then the parts to press.
+Picture 96 px beside the name, text and buttons below. Each row has picture, title and play button in one line, the text under it. The bar has only the time line, title, pause and Large player. Speed, captions and 10 s jumps are only in Large, which fills the screen: film on top, controls, title with Share beside it, then the parts to press.
 
 ## Accessibility
 
@@ -103,8 +103,8 @@ Picture 96 px beside the name, text and buttons below. Each row has picture, tit
 ## Tested by agents, not by people
 
 - Feel: Like a podcast app: everything goes on while you look around.
-- Reached 10 of 10 goals, 2.1 presses on average, ease 5.7 of 7
-- Easy: Any episode is one press; It keeps playing while you search and change the season; What is left is said in minutes
-- Hard: The picture is tiny until it is made large; No transcript, so a remark has to be guessed from the parts; No Share in the large player on a phone
-- Still open: No Share in the large player
+- Reached 10 of 10 goals, 2.1 presses on average, ease 5.6 of 7
+- Easy: Any episode is one press, and each keeps its place; It keeps playing while you look around; What is left is said in minutes
+- Hard: The picture is tiny until it is made large; No transcript, so a remark has to be guessed from the parts and listened for
+- Still open: No transcript anywhere on the page
 - Verdict: ship

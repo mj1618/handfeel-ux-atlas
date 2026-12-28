@@ -87,6 +87,7 @@ Text is left-aligned, both buttons take the full width. The picture is a second 
 - [Product screenshot landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/product-screenshot-landing-page.md) in Landing pages: A large product picture fills the first screen, and each section shows another part.
 - [Interactive hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/try-it-right-here.md): A small working tool in the hero: move a slider and your own price changes at once.
 - [Text-only hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/words-first.md): One very large sentence, a line under it and one button. No picture at all.
+- Alternative to [Dark product landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
 
 ## Tested by agents, not by people
 

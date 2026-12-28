@@ -25,8 +25,8 @@
   .tov-ic { width: 56px; height: 56px; padding: 12px; border-radius: 50%; background: var(--good); fill: none; stroke: var(--bg); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } .is-bad > .tov-ic { background: var(--bad); } .is-info > .tov-ic { background: var(--accent); stroke: var(--on-accent); }
   .tov-toast b { display: block; font-size: 30px; line-height: 36px; } .tov-toast small { display: block; font-size: 25px; line-height: 32px; color: var(--text-muted); } .tov-foot { grid-column: 2; display: flex; margin-top: 10px; } .tov .tov-do { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 0 24px 0 14px; border-radius: 16px; background: var(--surface-2); font-weight: 650; transform-origin: left; } .tov-do kbd { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 3px solid currentColor; font: inherit; } .tov-do kbd svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; } .tov-do.is-ring kbd, .tov-do:focus kbd { font-size: 24px; font-weight: 800; width: auto; padding: 0 9px; border-radius: 19px; } 
 
-  .tov-panel { position: absolute; top: 0; right: 0; bottom: 0; width: 640px; padding: 44px 48px; background: var(--bg); box-shadow: var(--shadow); } .tov-panel h2 { margin: 0 0 20px; font-size: 38px; line-height: 46px; }
-  .tov .tov-old { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; width: 100%; margin-bottom: 14px; padding: 14px 20px; border-radius: 18px; background: var(--surface); text-align: left; } .tov-old b { font-size: 27px; line-height: 34px; } .tov-old small { grid-column: 1; font-size: 24px; line-height: 30px; opacity: .85; } .tov-old em { grid-area: 1 / 2 / 3; align-self: center; font-style: normal; font-weight: 700; } .tov .tov-old.is-ring, .tov .tov-old:focus { transform: none; }
+  .tov-panel { position: absolute; top: 0; right: 0; bottom: 0; width: 640px; padding: 40px 48px; background: var(--bg); box-shadow: var(--shadow); } .tov-panel h2 { margin: 0 0 14px; font-size: 38px; line-height: 46px; }
+  .tov .tov-old { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; width: 100%; margin-bottom: 12px; padding: 9px 20px; border-radius: 18px; background: var(--surface); text-align: left; } .tov-old b { font-size: 27px; line-height: 34px; } .tov-old small { grid-column: 1; font-size: 24px; line-height: 30px; opacity: .85; } .tov-old em { grid-area: 1 / 2 / 3; align-self: center; font-style: normal; font-weight: 700; } .tov .tov-old.is-ring, .tov .tov-old:focus { transform: none; }
   @media (prefers-reduced-motion: reduce) { .tov-cloud { animation: none; } }
 </style>
 <main class="tov has-controls" id="tov">
@@ -41,13 +41,13 @@
   const $ = (i) => document.getElementById('tov-' + i), root = document.getElementById('tov'), toast = $('toast');
   const IC = { ok: '<path d="m4 13 5 5L20 6"/>', bad: '<path d="M12 4v10M12 19.500v.010"/>', info: '<path d="M12 10v9M12 5v.010"/>', phones: '<path d="M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H4zM17 14h3v6h-3z"/>' };
   const S = { play: true, subs: false, list: false, rec: false, full: true };
-  let log = [], now = null, left = 0, from = null, news = 0, swapped = -1e9, down = 0, shown = Date.now();
+  let log = [], now = null, left = 0, from = null, swapped = -1e9, down = 0, shown = Date.now();
   const B = [
     ['play', () => S.play ? 'Pause' : 'Play', () => { S.play = !S.play; root.classList.toggle('is-paused', !S.play); draw(); }], // the picture shows it: no message
     ['subs', () => S.subs ? 'Subtitles off' : 'Subtitles', () => { S.subs = !S.subs; $('subs').hidden = !S.subs; draw(); }],
     ['list', () => S.list ? 'In My list' : 'Add to My list', () => list(!S.list)],
     ['rec', () => S.rec ? 'Will record' : 'Record episode 4', () => S.rec ? record(false) : record(true)],
-    ['msgs', () => 'Messages' + (news ? `<span>${news}</span>` : ''), panel],
+    ['msgs', () => { const n = log.filter((m) => m.missed).length; return 'Messages' + (n ? `<span>${n}</span>` : ''); }, panel],
   ];
   B.forEach(([id, , fn]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tov-btn'; b.id = 'tov-b-' + id; b.onclick = fn; $('row').append(b); });
   const draw = () => B.forEach(([id, text]) => { const b = $('b-' + id), t = text(); if (b.innerHTML !== t) b.innerHTML = t; });
@@ -61,8 +61,9 @@
   /* One message at a time. It stays 8 seconds, a problem 15, and then waits under Messages. */
   function say(kind, title, text, act, icon) {
     if (now) shelve(now, now.bad && !now.used); const was = toast.contains(document.activeElement);
-    log.forEach((m) => { if (m.act?.[0] === 'Undo' || m.used) m.act = null; }); // only the newest can be undone
-    now = { kind, title, text, act, bad: kind === 'bad' }; log.unshift(now); log = log.slice(0, 5); left = kind === 'bad' ? 15000 : 8000; swapped = performance.now();
+    if (act?.[0] === 'Undo') log.forEach((m) => { if (m.act?.[0] === 'Undo') m.act = null; }); // only the last thing done can be undone; a message about something else does not end that
+    if (kind === 'bad') log = log.filter((m) => !(m.bad && m.title === title)); // the same problem again is one line, not two
+    now = { kind, title, text, act, bad: kind === 'bad' }; log.unshift(now); log = log.slice(0, 5); draw(); left = kind === 'bad' ? 15000 : 8000; swapped = performance.now();
     toast.className = 'tov-toast is-' + kind; toast.innerHTML = `<svg class="tov-ic" viewBox="0 0 24 24" aria-hidden="true">${IC[icon ?? kind]}</svg><div><b></b><small></small></div>${act ? '<div class="tov-foot"><button type="button" class="tov-do"><kbd aria-hidden="true"></kbd><span></span></button></div>' : ''}`;
     toast.querySelector('b').textContent = title; toast.querySelector('small').textContent = text; toast.hidden = false;
     const b = toast.querySelector('button'); if (b) { const m = now; key(false); b.querySelector('span').textContent = act[0]; b.onclick = () => use(m); b.onfocus = () => key(true); b.onblur = () => key(false); }
@@ -72,16 +73,16 @@
   /* The key to press stands on the button: first the arrow that leads there, then OK. */
   const key = (there) => { const k = toast.querySelector('kbd'); if (k) k.innerHTML = there ? 'OK' : '<svg viewBox="0 0 24 24"><path d="M12 20V5M5 11l7-7 7 7"/></svg>'; };
   function use(m) { if (!m.act) return; const fn = m.act[1]; m.used = true; m.act = null; home(); fn(); }
-  function shelve(m, missed) { if (missed) { news++; draw(); } now = null; }
+  function shelve(m, missed) { m.missed = missed; now = null; draw(); }
   function close(seen) { if (!now) return; const was = toast.contains(document.activeElement); shelve(now, now.bad && !seen); toast.hidden = true; if (was) home(); }
   function home() { if ($('panel').hidden) { controls(true); focus(from?.isConnected && from.offsetParent ? from : $('b-play')); } }
   function controls(on) { $('ctl').hidden = !on; root.classList.toggle('has-controls', on); }
 
   function panel() {
-    if (now) { toast.hidden = true; shelve(now, false); } news = 0; draw(); from = $('b-msgs'); const p = $('panel'); p.innerHTML = '<h2>Messages</h2>';
-    log.forEach((m) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tov-old'; b.innerHTML = '<b></b><small></small>'; b.children[0].textContent = m.title; b.children[1].textContent = m.text; if (m.act) { b.insertAdjacentHTML('beforeend', '<em></em>'); b.lastChild.textContent = m.act[0] === 'Undo' ? 'Undo' : 'Solve'; } b.onclick = () => { if (!m.act) return; if (m.act[0] !== 'Undo' && !b.dataset.sure) { b.dataset.sure = 1; b.children[1].textContent = m.act[0] + '? Press OK again'; b.lastChild.textContent = 'OK'; swapped = performance.now(); return; } p.hidden = true; use(m); }; p.append(b); });
+    if (now) { toast.hidden = true; shelve(now, false); } log.forEach((m) => { m.missed = false; }); draw(); from = $('b-msgs'); const p = $('panel'); p.innerHTML = '<h2>Messages</h2>';
+    log.forEach((m) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tov-old'; b.innerHTML = '<b></b><small></small>'; b.children[0].textContent = m.title; b.children[1].textContent = m.text; if (m.act) { b.insertAdjacentHTML('beforeend', '<em></em>'); b.lastChild.textContent = m.act[0] === 'Undo' ? 'Undo' : 'Fix'; } b.onclick = () => { if (!m.act) return; if (m.act[0] !== 'Undo' && !b.dataset.sure) { b.dataset.sure = 1; b.children[1].textContent = m.act[0] + '? Press OK again'; b.lastChild.textContent = 'OK'; swapped = performance.now(); return; } p.hidden = true; use(m); }; p.append(b); });
     if (!log.length) p.insertAdjacentHTML('beforeend', '<p>No messages yet.</p>');
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'tov-btn'; b.textContent = 'Back to the film'; b.onclick = shut; p.append(b);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tov-btn'; b.textContent = 'Back to episode 3'; b.onclick = shut; p.append(b);
     p.hidden = false; swapped = performance.now(); focus(p.querySelector('button'));
   }
   function shut() { $('panel').hidden = true; controls(true); focus($('b-msgs')); }
@@ -102,11 +103,11 @@
   $('row').addEventListener('focusin', (e) => { from = e.target; });
 
   hf.on('voice', (t) => {
-    const w = t.toLowerCase().replace(/[.,!?]/g, '').trim().replace(/ (please|thanks)$/, ''); const newest = log[0];
-    if (/^(undo|undo (that|it)|take (it|that) back)$/.test(w)) newest?.act?.[0] === 'Undo' ? ($('panel').hidden = true, use(newest)) : say('info', 'Nothing to undo', 'Nothing was changed');
+    const w = t.toLowerCase().replace(/[.,!?]/g, '').trim().replace(/ (please|thanks)$/, ''); const last = log.find((m) => m.act?.[0] === 'Undo');
+    if (/^(undo|undo (that|it)|take (it|that) back)$/.test(w)) last ? ($('panel').hidden = true, use(last)) : say('info', 'Nothing to undo', 'Nothing was changed');
     else if (/^(add (this|it) to my list|save (this|it) for later)$/.test(w)) S.list ? say('info', 'Already in My list', 'Harbour Kitchen') : list(true);
     else if (/^record (the next episode|episode (4|four))$/.test(w)) S.rec ? say('info', 'Already set to record', 'Tonight at 8:00') : record(true);
-    else if (/\b(undo|list|record)\b/.test(w)) say('info', 'I did not get all of that', 'Nothing was changed');
+    else if (w) say('info', 'I did not get that', 'Say undo, add this to my list, or record the next episode');
   });
 
   let played = 0, told = false; setInterval(() => {

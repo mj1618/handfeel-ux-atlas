@@ -59,7 +59,7 @@
   .title { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); margin-top: var(--sp-4); } .title > div:first-child { flex: 1 1 360px; } .facts { margin-top: 4px; }
   .about { max-width: 72ch; margin: var(--sp-5) 0 var(--sp-4); font-size: 15px; line-height: 24px; }
   .fold { border-top: 1px solid var(--line); } .fold:last-of-type { border-bottom: 1px solid var(--line); } .fold > summary { display: flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 600; cursor: pointer; list-style: none; } .fold > summary::-webkit-details-marker { display: none; } .fold > summary span { color: var(--text-muted); font-weight: 400; } .fold > summary > svg { margin-left: auto; transition: rotate var(--dur-2); } .fold[open] > summary > svg { rotate: 180deg; } .fold > div { padding-bottom: var(--sp-5); }
-  .plist { columns: 2; column-gap: var(--sp-8); margin: 0 0 0 -8px; padding: 0; list-style: none; } .plist button { display: flex; gap: 12px; width: 100%; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; font-size: var(--fs-14); line-height: 20px; text-align: left; cursor: pointer; break-inside: avoid; } .plist button:hover { background: var(--wash-1); } .plist span { flex: none; width: 34px; color: var(--accent); font-variant-numeric: tabular-nums; } .plist [aria-current] { background: var(--wash-accent); font-weight: 600; }
+  .plist { columns: 2; column-gap: var(--sp-8); margin: 0 0 0 -8px; padding: 0; list-style: none; } .plist button { display: flex; gap: 12px; width: 100%; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; font-size: var(--fs-14); line-height: 20px; text-align: left; cursor: pointer; break-inside: avoid; } .plist button:hover:not([aria-current]) { background: var(--wash-1); } .plist span { flex: none; width: 34px; color: var(--accent); font-variant-numeric: tabular-nums; } .plist [aria-current] { background: var(--wash-accent); font-weight: 600; }
   .words { max-width: 72ch; max-height: 460px; overflow-y: auto; }
   .side h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .side .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; } .side .top .ui-choice { font-size: var(--fs-13); }
   .side h3 { margin: var(--sp-5) 0 var(--sp-1); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: 500; }
@@ -354,10 +354,11 @@ function Player(root, o = {}) {
     range.max = P.sec; B('cc').disabled = !P.words || P.n !== NOW; B('cc').setAttribute('aria-label', B('cc').disabled ? 'This recording has no captions' : 'Captions'); const ps = parts().length ? parts() : [{ at: 0, end: P.sec }];
     segs.innerHTML = ps.map((p) => `<i style="flex:${p.end - p.at}" data-a="${p.at}" data-b="${p.end}"></i>`).join(''); $('.pl-time span', root).textContent = ` / ${fmt(P.sec)}`; paint();
   }
-  const actions = { play: P.toggle, back: () => P.seek(P.t - 10), fwd: () => P.seek(P.t + 10), mute: P.mute, cc: () => P.setCaptions(!P.captions), full: P.full };
+  const moved = (t) => { P.begun = true; look(); P.seek(t); }; /* whoever looks for a place wants to see the picture, without the big button on it */
+  const actions = { play: P.toggle, back: () => moved(P.t - 10), fwd: () => moved(P.t + 10), mute: P.mute, cc: () => P.setCaptions(!P.captions), full: P.full };
   root.addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b && actions[b.dataset.p]) actions[b.dataset.p](); if (e.target.closest('.pl-hit') && e.detail < 2) P.toggle(); }); /* a double press is one press */
-  range.addEventListener('input', () => P.seek(+range.value));
-  range.addEventListener('keydown', (e) => { const by = { ArrowLeft: -5, ArrowRight: 5, PageDown: -30, PageUp: 30 }[e.key]; if (by && !e.altKey) { e.preventDefault(); P.seek(P.t + by); } if (e.key === ' ') { e.preventDefault(); P.toggle(); } });
+  range.addEventListener('input', () => moved(+range.value));
+  range.addEventListener('keydown', (e) => { const by = { ArrowLeft: -5, ArrowRight: 5, PageDown: -30, PageUp: 30 }[e.key]; if (by && !e.altKey) { e.preventDefault(); moved(P.t + by); } if (e.key === ' ') { e.preventDefault(); P.toggle(); } });
   const line = $('.pl-line', root);
   line.addEventListener('pointermove', (e) => {
     const r = range.getBoundingClientRect(), t = Math.min(P.sec, Math.max(0, (e.clientX - r.left) / r.width * P.sec)); tip.hidden = false;
@@ -375,11 +376,11 @@ function Player(root, o = {}) {
   document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu" id="speeds" popover aria-label="Speed"><div class="ui-menu__label">Speed</div>${SPEEDS.map((r) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${r === 1}" data-r="${r}">${ui.icon('check')}<span>${r === 1 ? 'Normal' : r + '×'}</span></button>`).join('')}</div>
 <dialog class="ui-dialog ui-dialog--sm" id="keys"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Keys for the player</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows">${[['Play or pause', 'Space or K'], ['Back or forward 10 seconds', 'J, L'], ['Back or forward 5 seconds', '← →'], ['Part before, next part', 'P, N'], ['Captions', 'C'], ['Mute', 'M'], ['Slower, faster', '&lt; &gt;'], ['Full screen', 'F'], ...(o.keys || [])].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></dialog>`);
   $('#speeds').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (b) P.setRate(+b.dataset.r); });
-  P.step = (d) => { const ps = parts(); if (!ps.length) return; const i = partAt(P.t).i; P.seek(d < 0 && P.t - ps[i].at > 3 ? ps[i].at : (ps[i + d] ?? ps[i]).at); };
+  P.step = (d) => { const ps = parts(); if (!ps.length) return; const i = partAt(P.t).i; moved(d < 0 && P.t - ps[i].at > 3 ? ps[i].at : (ps[i + d] ?? ps[i]).at); };
   document.addEventListener('keydown', (e) => {
     if (P.blocked || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input:not([type=range], [type=checkbox]), textarea, select, dialog, [popover], [role=tablist]')) return;
     const press = e.target.closest('button, a, summary, input'), k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-    const act = { k: P.toggle, j: actions.back, l: actions.fwd, n: () => P.step(1), p: () => P.step(-1), c: () => !B('cc').disabled && actions.cc(), m: P.mute, f: P.full, '?': () => ui.open('keys'), '<': () => P.setRate(SPEEDS[Math.max(0, SPEEDS.indexOf(P.rate) - 1)]), '>': () => P.setRate(SPEEDS[Math.min(5, SPEEDS.indexOf(P.rate) + 1)]), ...(press ? {} : { ' ': P.toggle, ArrowLeft: () => P.seek(P.t - 5), ArrowRight: () => P.seek(P.t + 5) }) }[k];
+    const act = { k: P.toggle, j: actions.back, l: actions.fwd, n: () => P.step(1), p: () => P.step(-1), c: () => !B('cc').disabled && actions.cc(), m: P.mute, f: P.full, '?': () => ui.open('keys'), '<': () => P.setRate(SPEEDS[Math.max(0, SPEEDS.indexOf(P.rate) - 1)]), '>': () => P.setRate(SPEEDS[Math.min(5, SPEEDS.indexOf(P.rate) + 1)]), ...(press ? {} : { ' ': P.toggle, ArrowLeft: () => moved(P.t - 5), ArrowRight: () => moved(P.t + 5) }) }[k];
     if (act) { e.preventDefault(); act(); }
   });
   P.mute(); P.mute(); B('cc').setAttribute('aria-pressed', P.captions); build(); return P;

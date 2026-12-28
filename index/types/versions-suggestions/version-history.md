@@ -4,7 +4,7 @@
 Pick an earlier version from a list, see what changed, and restore all or one paragraph.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Documents, pages, designs and templates that people edit over days or weeks.
 - Avoid when: The question is about one field of a record, or each change needs a yes or no. Take change-history/restore-previous-version when it is a record with fields, such as a product or a set-up; this one when it is a document of running text.
@@ -66,6 +66,7 @@ Rebuild it with the product's own components. Not tested yet.
 - F7 and Shift+F7: next and previous change
 - Escape in the name field: leave it without saving
 - After restoring, the focus goes to the document
+- Arrow down on the menu button of a row opens the menu for that row
 
 ## On a phone
 
@@ -98,3 +99,11 @@ The document fills the screen. "Versions" and "Restore this version" stand in a 
 - [Side-by-side diff](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/side-by-side-diff.md): Old version left, new version right, line by line, with unchanged lines folded away.
 - [Draft and publish](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
 - Alternative to [AI text attribution](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/who-wrote-what.md) in Writing and filling-in help: Marks which passages you typed, AI wrote or you pasted, and which nobody has checked.
+
+## Tested by agents, not by people
+
+- Feel: Calm and safe. Going back never feels risky, but it only looks back: nothing here asks for an answer.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 4.5 of 7
+- Easy: One paragraph comes back in two presses, and the rest of the text stays; Restoring adds a version, so the state before is still in the list; Reading a version with the arrow keys, without leaving the list
+- Hard: Finding the right version from times and names; "Changed then" and "Compare with now" answer two different questions and look alike
+- Verdict: ship

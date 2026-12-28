@@ -11,7 +11,7 @@
 <style>
   .tfx { height: 100%; min-height: 560px; padding: 20px 24px; overflow: hidden; background: var(--bg); color: var(--text); font: 18px/27px var(--font-mono); font-variant-ligatures: none; cursor: text; }
   .tfx pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; } .tfx em { font-style: normal; color: var(--text-muted); } .tfx i { font-style: normal; color: var(--accent); } .tfx .ok { color: var(--good); } .tfx .bad { color: var(--bad); } .tfx .ask { color: var(--warn); } .tfx .is-hit .bad { background: var(--bad); color: var(--bg); }
-  .tfx label { display: flex; } .tfx label > span { color: var(--accent); font-weight: 700; white-space: pre; }
+  .tfx #tfx-read { padding-left: 12ch; } .tfx label { display: flex; } .tfx label > span { color: var(--accent); font-weight: 700; white-space: pre; }
   .tfx-in { position: relative; flex: 1; min-width: 0; display: flex; overflow: hidden; } .tfx input { flex: 1; min-width: 0; height: 27px; padding: 0; border: 0; outline: 0; background: none; font: inherit; caret-color: transparent; } .tfx input::placeholder { color: var(--text-muted); opacity: 1; }
   .tfx-in::after { content: ""; position: absolute; left: calc(var(--at, 0) * 1ch - var(--x, 0px)); top: 2px; width: 1ch; height: 23px; background: color-mix(in oklab, var(--text) 50%, transparent); }
   .tfx-in::before { content: ""; position: absolute; left: calc(var(--from, 999) * 1ch - var(--x, 0px)); top: 1px; right: 0; max-width: calc(var(--over, 0) * 1ch); height: 25px; background: color-mix(in oklab, var(--bad) 28%, transparent); }
@@ -44,18 +44,18 @@
   const addr = () => slug(input.value.trim() || a.guess);
   /* The line below the answer: help first, then what the answer means, and what is wrong only when it cannot get right by typing on. */
   function draw() {
-    const v = input.value, back = prev() ? [['↑', 'back']] : [], stop = ['ctrl+c', 'stop'];
+    const v = input.value, last = step !== 'shell' && !asked().some((k) => k !== step && !(k in a.done)), on = last ? 'make it' : 'next', back = prev() ? [['↑', 'back']] : [], stop = ['ctrl+c', 'stop'];
     let read = '';
-    if (step === 'name') { read = '<em>What people see. It can be changed later.</em>'; keys(['enter', 'next'], stop); }
+    if (step === 'name') { read = '<em>What people see. It can be changed later.</em>'; keys(['enter', on], stop); }
     if (step === 'address') {
       const s = addr(), url = `${s || '…'}.cloud.example`, t = { wait: '<em>checking…</em>', free: '<span class="ok">free</span>', taken: '<span class="bad">taken</span>', offline: '<span class="ask">could not be checked</span>', '': '' }[state];
-      read = !s ? '<span class="bad">Use letters or numbers</span>' : `${esc(url)}  ${t}` + (state === 'taken' ? `\n${PAD.slice(0, 12)}<i>tab</i> <em>takes</em> ${near(s)}` : state === 'offline' ? `\n${PAD.slice(0, 12)}<em>Enter uses it anyway. We check again before making it.</em>` : '');
-      keys(['enter', state === 'taken' || !s ? 'not yet' : v.trim() ? 'next' : 'use this one'], ...back, stop);
+      read = !s ? '<span class="bad">Use letters or numbers</span>' : `${esc(url)}  ${t}` + (state === 'taken' ? `\n<i>tab</i> <em>takes</em> ${near(s)}` : state === 'offline' ? `\n<em>Enter uses it anyway. We check again before making it.</em>` : '');
+      keys(['enter', state === 'taken' || !s ? 'not yet' : last ? on : v.trim() ? 'next' : 'use this one'], ...back, stop);
     }
-    if (step === 'about') { const n = count(v); read = n > MOST ? `<span class="bad">${n - MOST} too many</span> <em>of ${MOST}. Nothing was cut off.</em>` : n > MOST * .8 ? `<em>${MOST - n} left</em>` : '<em>One line for your team. You can leave it empty.</em>'; keys(['enter', n > MOST ? 'not yet' : n ? 'finish' : 'skip'], ...back, stop); }
+    if (step === 'about') { const n = count(v); read = n > MOST ? `<span class="bad">${n - MOST} too many</span> <em>of ${MOST}. Nothing was cut off.</em>` : n > MOST * .8 ? `<em>${MOST - n} left</em>` : '<em>One line for your team. You can leave it empty.</em>'; keys(['enter', n > MOST ? 'not yet' : on], ...back, stop); }
     if (step === 'shell') keys(['cloud new', 'asks'], ['cloud new --no-input', 'for scripts'], ...(made ? [['cloud undo', 'takes it back']] : []));
-    if (note) { read += `\n${PAD.slice(0, 12)}<span class="ask">${note}</span>`; }
-    $('read').classList.remove('is-hit'); $('read').innerHTML = step === 'shell' ? '' : PAD.slice(0, 12) + read; mark();
+    if (note) { read += `\n<span class="ask">${note}</span>`; }
+    $('read').classList.remove('is-hit'); $('read').innerHTML = step === 'shell' ? '' : read; mark();
   }
   function check() {
     clearTimeout(timer); const s = addr(), mine = ++turn; if (!s) { state = ''; return; } state = 'wait';
@@ -79,6 +79,8 @@
     if (/^(clear|cls)$/.test(s)) { $('log').textContent = ''; return shell(); }
     if (s === 'cloud undo') { if (made) { TAKEN.delete(made.address); say(`  <span class="ok">✓</span> ${esc(made.name)} is taken away again\n`); made = null; } else say('  Nothing to undo.\n'); return shell(); }
     if (!/^cloud new\b/.test(s)) { say('  Not found. Try <i>cloud new</i>\n'); return shell(); }
+    const odd = s.replace(/"(?:\\.|[^"\\])*"|'[^']*'/g, '').match(/--(?!(?:name|address|about|no-input)(?=[ =]|$))\S*/);
+    if (odd) { say(`  <span class="bad">There is no ${esc(odd[0])}.</span> There is --name, --address, --about and --no-input\n  <em>Nothing was made.</em>\n`); hf.announce(`There is no ${odd[0]}. Nothing was made.`); return shell(); }
     a = { given: {}, done: {} }; for (const m of s.matchAll(/--(name|address|about)[ =]("(?:\\.|[^"\\])*"|'[^']*'|[^\s"']\S*)/g)) { const v = m[2].replace(/^(["'])([\s\S]*)\1$/, '$2').replace(/\\(.)/g, '$1').trim(); if (v) a.given[m[1]] = a[m[1]] = m[1] === 'address' ? slug(v) : v; }
     /* In a script nobody can answer: name what is missing and stop. */
     if (/--no-input\b/.test(s)) { if (!a.name) { say('  <span class="bad">Name is missing.</span> Add it: cloud new --name "Harbour Bakery"\n  <em>Nothing was made.</em>\n'); hf.announce('Name is missing. Nothing was made.'); return shell(); } a.address ||= slug(a.name); a.about ||= ''; if (TAKEN.has(a.address)) { say(`  <span class="bad">${a.address} is taken.</span> Add another: --address ${near(a.address)}\n  <em>Nothing was made.</em>\n`); return shell(); } if (count(a.about) > MOST) { say(`  <span class="bad">About is ${count(a.about) - MOST} too long.</span> ${MOST} is the most.\n  <em>Nothing was made.</em>\n`); return shell(); } return finish(); }
@@ -87,7 +89,7 @@
   }
   function enter() {
     const v = input.value.trim(); if (step === 'shell') return run(input.value);
-    if (step === 'name') { if (!v) { $('read').innerHTML = `${PAD.slice(0, 12)}<span class="bad">Type a name, such as Harbour Bakery</span>`; return refuse('Type a name'); } a.name = v; }
+    if (step === 'name') { if (!v) { $('read').innerHTML = `<span class="bad">Type a name, such as Harbour Bakery</span>`; return refuse('Type a name'); } a.name = v; }
     if (step === 'address') { if (!addr()) return refuse('Use letters or numbers'); if (state === 'wait') { waiting = true; note = ''; return; } if (state === 'taken') return refuse(`${addr()} is taken. Tab takes ${near(addr())}`); a.address = addr(); }
     if (step === 'about') { if (count(v) > MOST) return refuse(`${count(v) - MOST} letters too many`); a.about = v; }
     a.done[step] = 1; say(`  <em>${pad(LABEL[step])}</em>${esc(a[step]) || '<em>empty</em>'}`); next();
@@ -104,13 +106,14 @@
     if (c === 'u' || c === 'w') { e.preventDefault(); const at = input.selectionStart, from = c === 'u' ? 0 : input.value.slice(0, at).replace(/\S+\s*$/, '').length; input.setRangeText('', from, at, 'end'); note = ''; if (step === 'address') check(); return draw(); }
     if (e.key === 'Tab' && !e.shiftKey && input.value) e.preventDefault(); // Tab never drops a half-typed line. On an empty one it leaves, as everywhere on the web
     if (e.key === 'Tab' && !e.shiftKey && step === 'address' && state === 'taken') { e.preventDefault(); input.value = near(addr()); check(); return draw(); }
+    if (e.key === 'Tab' && !e.shiftKey && step === 'address' && !input.value && a.guess) { e.preventDefault(); input.value = a.guess; return draw(); }
     if (e.key === 'ArrowUp') { e.preventDefault(); if (step !== 'shell') return up(); if (past.length) { pastAt = Math.max(0, pastAt - 1); input.value = past[pastAt]; draw(); } return; } if (e.key === 'ArrowDown') { e.preventDefault(); if (step === 'shell') { pastAt = Math.min(past.length, pastAt + 1); input.value = past[pastAt] || ''; draw(); } return; }
     setTimeout(mark);
   });
   for (const t of ['keyup', 'click', 'select', 'scroll']) input.addEventListener(t, mark);
   $('log').parentNode.addEventListener('click', () => { if (!String(getSelection())) input.focus({ preventScroll: true }); });
   /* Typing belongs to the terminal, also when nothing has focus. */
-  document.addEventListener('keydown', (e) => { if (document.activeElement !== input && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) input.focus({ preventScroll: true }); });
+  document.addEventListener('keydown', (e) => { if (document.activeElement === document.body && e.key === 'Enter') { e.preventDefault(); input.focus({ preventScroll: true }); return enter(); } if (document.activeElement !== input && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) input.focus({ preventScroll: true }); });
   run('cloud new');
   if (hf.preview) {
     a.name = 'Northgate Dental'; a.done.name = 1; say(`  <em>${pad('Name')}</em>Northgate Dental`); ask('address'); clearTimeout(timer); state = 'taken'; draw();

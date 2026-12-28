@@ -3,7 +3,7 @@
  "name": "Text and block editors",
  "section": "files-content",
  "job": "Let someone write and format text, from a short field to a long page.",
- "summary": "Rich text field, document editor, blocks, floating toolbar, guided template, Markdown and focus writing.",
+ "summary": "Rich text field, document editor, blocks, floating toolbar, placeholder check, template, Markdown, focus writing.",
  "usefulness": 72,
  "aka": [
   "rich text editor",
@@ -19,7 +19,11 @@
   "focus mode",
   "zen mode",
   "article editor",
-  "text formatting"
+  "text formatting",
+  "TK reminders",
+  "placeholder text check",
+  "unfinished text warning",
+  "fill in later"
  ],
  "tags": [
   "writing",
@@ -28,7 +32,9 @@
   "toolbar",
   "paste",
   "headings",
-  "lists"
+  "lists",
+  "placeholders",
+  "publishing"
  ],
  "decide": [
   {
@@ -52,9 +58,14 @@
    "because": "Tools appear only when words are selected."
   },
   {
+   "if": "Writers wait for a price, a date or a name, and texts go out with \"TK\" or \"[name]\" in them",
+   "use": "placeholder-check",
+   "because": "A gap is marked while writing, counted, and named before the text is published."
+  },
+  {
    "if": "Many people write the same kind of document, and parts get forgotten",
    "use": "guided-template",
-   "because": "Questions show what belongs where, and gaps are counted."
+   "because": "Questions show what belongs where, and empty parts are counted."
   },
   {
    "if": "The writers are developers, or the text is kept as plain files",
@@ -132,6 +143,14 @@
     "Cut and paste",
     "Good, tools appear on selection",
     "Medium: scrolling and dimming"
+   ],
+   "placeholder-check": [
+    "In one bar, plus Fill in later",
+    "One to ten screens",
+    "High: gaps are coloured and counted",
+    "Cut and paste",
+    "Good, gap count at the bottom",
+    "Medium: marks and a check"
    ]
   }
  },
@@ -297,6 +316,42 @@
    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/",
    "publisher": "W3C",
    "howUsed": "A toolbar is one stop for Tab, arrow keys move inside it, and an editor should have a documented key that leads to it. Used by every option.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "What are TK reminders?",
+   "url": "https://ghost.org/help/what-are-tk-reminders",
+   "product": "Ghost",
+   "publisher": "Ghost",
+   "howUsed": "The letters TK are marked beside the text while writing, and publishing with one left brings a warning. Basis for placeholder-check.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "TK reminders",
+   "url": "https://buttondown.com/blog/2025-12-05-tk-reminders",
+   "product": "Buttondown",
+   "publisher": "Buttondown",
+   "howUsed": "TK and its variants are highlighted in the text as you type, with a warning before the mail is sent. Informed which leftovers placeholder-check recognises.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Pre-send checks",
+   "url": "https://support.pandadoc.com/en/articles/15002199-pre-send-checks",
+   "product": "PandaDoc",
+   "publisher": "PandaDoc",
+   "howUsed": "Pressing Send lists every placeholder that is still empty, and people can go on with some left. Informed the list before publishing and Publish anyway.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Contract & Proposal Preflight",
+   "url": "https://workspace.google.com/marketplace/app/contract_proposal_preflight/737142797971",
+   "product": "Google Docs add-on",
+   "publisher": "Google Workspace Marketplace",
+   "howUsed": "Finds placeholders in brackets that were never replaced, and leads from a finding to its place in the text. Informed Go to it.",
    "accessed": "2026-12-28",
    "verified": true
   }
@@ -833,6 +888,155 @@
    "previewPhone": "web/files-content/text-editors/previews/selection-toolbar-phone.jpg"
   },
   {
+   "id": "placeholder-check",
+   "name": "Placeholder check before publishing",
+   "usefulness": 50,
+   "idea": "Mark what is still missing while you write. Publish then names every gap that is left.",
+   "bestFor": "Articles, newsletters, offers and product texts where a price, date or name comes later from somebody else.",
+   "avoidWhen": "Short texts written in one go, or texts that are full of square brackets, such as code and legal quotes.",
+   "tradeoffs": {
+    "gains": [
+     "Writing goes on when a fact is missing",
+     "No \"TK\" or \"[name]\" goes out by accident",
+     "The note says what is missing and who has it"
+    ],
+    "costs": [
+     "False alarms on real brackets, though \"This is meant\" settles each once",
+     "Typing ??, then Tab for the note, has to be learned",
+     "Finds marked gaps, not facts that are wrong"
+    ]
+   },
+   "seenIn": [
+    "Ghost",
+    "Buttondown",
+    "PandaDoc",
+    "Contract & Proposal Preflight for Google Docs"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Top: back, Saved, undo, Publish changes",
+     "One bar of format buttons, with Fill in later at its right end",
+     "The page: title and text. A gap is a coloured chip with a dashed edge in the line, showing its note or \"fill in\"",
+     "Leftovers somebody typed or pasted get the same colour with a dashed underline: ??, TK, XXX, [words in brackets], and a link without an address",
+     "A small card under the chosen gap: \"Type to fill this in.\" with Change note and Remove gap",
+     "Foot, always visible: \"4 gaps left, Next gap\" at the left, and the hint \"Not sure yet? Type ?? and write on.\""
+    ],
+    "flow": [
+     "Type ?? where a fact is missing. A gap stands there and the cursor is behind it, so the sentence goes on",
+     "Stop for a moment and a card asks \"What is missing?\". Tab goes into it: \"price from Noor\", Enter, and on with the text. Or ignore it",
+     "Or select words and press Fill in later: they become the note of a gap",
+     "Press \"4 gaps left\" to go to the next gap. It is selected, so the first letter replaces it",
+     "Press Publish changes. Without gaps it goes out at once. With gaps a list opens, each in its own sentence: Go to it, or remove the sentence, line or table row",
+     "When the last one is settled the list says \"Nothing is missing any more\" and offers Publish changes"
+    ],
+    "behaviour": [
+     "Recognised signs are few: ?? on its own, TK, three or more X, and 1 to 40 characters in square brackets. Not recognised: \"Really??\", XXXL, [1], [sic], [x], an empty [ ], and anything in code",
+     "A sign still being typed is not marked until the cursor has moved on or 1.2 seconds have passed",
+     "\"This is meant\" settles one place for good, with Undo. The same words elsewhere are still marked",
+     "The count follows every change: typing, pasting, undo. While a gap is chosen it reads \"Gap 2 of 4\"",
+     "Next gap goes on from the cursor and starts again at the top",
+     "Filling, removing and adding a gap are each one step in the same undo history as the text",
+     "The card with the note opens 0.6 seconds after ?? and never takes the focus by itself",
+     "Fill in later never cuts a word in two: it goes to the end of the word, with a space on both sides",
+     "Publish is never switched off. \"Publish anyway\" is a quiet link at the left of the list",
+     "Published with gaps left, readers see \"…\" and never the note. Leftovers go out as typed, and the list says so",
+     "A removed part stays in the list as one line, \"Sentence removed\". The latest one has Undo",
+     "Removing a sentence with two gaps settles both: the other says \"Removed with it\"",
+     "Copying or moving a gap keeps it a gap, and a link without an address stays one",
+     "A press in the empty space below the last line puts the cursor at the end of the text",
+     "In a real product: gaps are kept as marks in the text, so other writers see them, and a text planned for later is checked when it is planned"
+    ],
+    "states": [
+     "Gaps left: count at the foot, chips in the text",
+     "None left: a tick and \"No gaps left\"",
+     "New gap: chip with \"fill in\", and the card for the note",
+     "Leftover chosen: \"Still to fill in? Type to replace it.\" with This is meant",
+     "Link without an address: Add address or Remove link",
+     "List before publishing: heading with the number, the part of the text above each sentence",
+     "Published with gaps: an amber message that says how many, with Undo"
+    ],
+    "keyboard": [
+     "??: a new gap. Tab right after it: write its note",
+     "F8: next gap. Shift + F8: the one before",
+     "Any letter on a chosen gap: replaces it. Backspace: removes it",
+     "Arrow keys: stop on a gap, then go past it",
+     "Enter saves the note, Escape leaves it as it was",
+     "Alt + F10: to the format buttons, Escape back to the text"
+    ],
+    "phone": "The foot sits above the keyboard with the count at the left and Fill in later at the right, because ?? is slow to type there. Five format buttons stay on top. The list before publishing is a sheet from the bottom.",
+    "a11y": [
+     "A gap is read as \"gap, price from Noor\", never as part of the sentence",
+     "Next gap says \"Gap 2 of 4, price from Noor. Type to fill it in.\"",
+     "The new number is announced about a second after a change, not at every key",
+     "Marks have a dashed edge or underline as well as a colour",
+     "The list is a dialog. The focus starts on the first Go to it, and moves to Undo after a part was removed"
+    ],
+    "copy": [
+     "\"4 gaps left\", not \"4 errors\": nothing is wrong yet",
+     "Name what is removed: \"Remove sentence\", \"Remove row\", not \"Fix\"",
+     "Notes say what and who: \"price from Noor\"",
+     "Say what readers will see before they see it: \"readers see … in place of a gap, never your note\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Count and Fill in later on the bar above the keyboard; a gap can be filled by dictating or from the share sheet"
+    },
+    {
+     "formFactor": "email",
+     "ref": "message-composers/checks-before-you-send",
+     "how": "The same moment in a mail: pressing Send names what does not add up before it goes out"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Not for writing: a colleague gets \"Price for New Zealand returns?\" and answers with one number, which fills the gap"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A check before the text is merged: lists file, line and sentence for every TK, XXX and [name], and stops"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "While dictating, say \"fill in later, price from Noor\" and go on with the sentence"
+    }
+   ],
+   "alternatives": [
+    "text-editors/guided-template",
+    "message-composers/checks-before-you-send",
+    "page-builders/publish-checklist",
+    "text-editors/document-editor"
+   ],
+   "states": [
+    "default",
+    "none",
+    "new-gap",
+    "leftover",
+    "publish"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "content",
+    "support",
+    "commerce",
+    "projects"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/text-editors/placeholder-check.html",
+   "preview": "web/files-content/text-editors/previews/placeholder-check.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/files-content/text-editors/previews/placeholder-check-phone.jpg"
+  },
+  {
    "id": "guided-template",
    "name": "Guided template editor",
    "usefulness": 47,
@@ -960,7 +1164,7 @@
      "as": "alternative"
     },
     {
-     "ref": "content-screen/fields-beside-live-preview",
+     "ref": "text-editors/placeholder-check",
      "as": "alternative"
     }
    ],
@@ -1223,7 +1427,7 @@
  "doc": "index/types/text-editors.md",
  "devices": [],
  "review": {
-  "method": "agent-driven browser session, same goals on every option at 1280 and 390 px, repeated on the final version. Presses count clicks, taps, drags and command keys, not typed letters. Goals 0 to 2 also in Safari's engine",
+  "method": "agent-driven browser session, same goals on every option at 1280 and 390 px, repeated on the final version. Presses count clicks, taps, drags and command keys, not typed letters. Goals 0 to 2 also in Safari's engine. Goal 5 came with the placeholder check and was tried on it and its two nearest neighbours",
   "date": "2026-12-28",
   "tester": "Claude (Opus 5.6), did not build it",
   "goals": [
@@ -1231,7 +1435,8 @@
    "Let people get from a term to another site.",
    "Put in a further topic near the bottom, with a name of its own.",
    "Bring the closing topic forward by one, with everything that belongs to it.",
-   "Hard case: take over material from another site without its odd look, then regret it."
+   "Hard case: take over material from another site without its odd look, then regret it.",
+   "One fact has not come in yet. Get on with the writing, and be sure it cannot go out half done."
   ],
   "options": {
    "rich-text-field": {
@@ -1283,33 +1488,34 @@
     "hard": [
      "Moving a topic is selecting, cutting and pasting",
      "On a phone half of the tools are behind Aa and the plus",
-     "On a phone Delete table is reached by scrolling its bar sideways"
+     "On a phone Delete table is reached by scrolling its bar sideways",
+     "A \"[weight limit]\" or \"TK\" left in the text went live without a word"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
-     "goals": 10,
+     "goals": 12,
      "reached": 10,
-     "presses": 3.8,
+     "presses": 3.7,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 6.1,
+     "ease": 5.4,
      "byWidth": {
       "390": {
-       "goals": 5,
+       "goals": 6,
        "reached": 5,
-       "presses": 3.8,
+       "presses": 3.7,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 5.8
+       "ease": 5.2
       },
       "1280": {
-       "goals": 5,
+       "goals": 6,
        "reached": 5,
-       "presses": 3.8,
+       "presses": 3.7,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 6.4
+       "ease": 5.7
       }
      }
     }
@@ -1395,6 +1601,47 @@
      }
     }
    },
+   "placeholder-check": {
+    "feel": "An ordinary editor that remembers what you still owe it. Pressing Publish feels safe.",
+    "easy": [
+     "Writing goes on past a missing fact, and Publish shows it in its own sentence",
+     "The count at the foot leads from gap to gap, and the next letter fills it",
+     "Leftovers in pasted text are found too, such as \"[closing time]\""
+    ],
+    "hard": [
+     "After ?? the note needs Tab first. Without it, the note lands in the text",
+     "Moving a topic is selecting, cutting and pasting",
+     "On a phone the message about a paste covers what was pasted until it goes"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 12,
+     "reached": 12,
+     "presses": 3.7,
+     "wrongTurns": 1,
+     "firstPressRight": 12,
+     "ease": 6.3,
+     "byWidth": {
+      "390": {
+       "goals": 6,
+       "reached": 6,
+       "presses": 3.7,
+       "wrongTurns": 0,
+       "firstPressRight": 6,
+       "ease": 6.2
+      },
+      "1280": {
+       "goals": 6,
+       "reached": 6,
+       "presses": 3.7,
+       "wrongTurns": 1,
+       "firstPressRight": 6,
+       "ease": 6.3
+      }
+     }
+    }
+   },
    "guided-template": {
     "feel": "You answer questions, and suddenly the article is there. What is missing is always in sight.",
     "easy": [
@@ -1404,33 +1651,34 @@
     ],
     "hard": [
      "Topics cannot change places",
-     "The questions stay on the page while writing. Preview shows it without them"
+     "The questions stay on the page while writing. Preview shows it without them",
+     "A part with \"[number]\" in it counts as written and goes live. Only empty parts are held back"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
-     "goals": 10,
+     "goals": 12,
      "reached": 8,
-     "presses": 2.2,
+     "presses": 2.5,
      "wrongTurns": 0,
      "firstPressRight": 8,
-     "ease": 5.4,
+     "ease": 5,
      "byWidth": {
       "390": {
-       "goals": 5,
+       "goals": 6,
        "reached": 4,
-       "presses": 2.2,
+       "presses": 2.3,
        "wrongTurns": 0,
        "firstPressRight": 4,
-       "ease": 5
+       "ease": 4.7
       },
       "1280": {
-       "goals": 5,
+       "goals": 6,
        "reached": 4,
-       "presses": 2.2,
+       "presses": 2.7,
        "wrongTurns": 0,
        "firstPressRight": 4,
-       "ease": 5.8
+       "ease": 5.3
       }
      }
     }
@@ -1538,8 +1786,13 @@
     "for": "Running text on a page that should look published"
    },
    {
+    "option": "placeholder-check",
+    "why": "The only one of three that stopped a missing fact from going live, in 4 presses. Everything else took as many presses as in the document editor, or fewer.",
+    "for": "Texts that wait for a price, a date or a name"
+   },
+   {
     "option": "guided-template",
-    "why": "A further topic in 2 presses, and it is the only one that says what is missing. Topics cannot change places.",
+    "why": "A further topic in 2 presses, and it says which parts are still empty. A gap inside a sentence it does not see. Topics cannot change places.",
     "for": "Many people writing the same kind of document"
    },
    {
@@ -1637,6 +1890,24 @@
     "severity": "minor",
     "what": "The message said \"Pasted with signs instead of fonts\", and an empty article gave no hint.",
     "fix": "\"Pasted as Markdown, without fonts and colours\", and an example line in the empty text."
+   },
+   {
+    "option": "placeholder-check",
+    "severity": "major",
+    "what": "A link without an address stopped being a gap when its sentence was cut and pasted: the count went from 4 to 3 and it would have gone out broken.",
+    "fix": "It keeps having no address when it is moved, so it is still marked and listed."
+   },
+   {
+    "option": "placeholder-check",
+    "severity": "major",
+    "what": "A press in the empty space below the text took the cursor away, and the next format button changed words far above, out of sight.",
+    "fix": "The space below the last line belongs to the text: a press there puts the cursor at the end."
+   },
+   {
+    "option": "placeholder-check",
+    "severity": "minor",
+    "what": "A double press on Fill in later made two gaps.",
+    "fix": "The second press does nothing."
    }
   ]
  }

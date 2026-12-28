@@ -88,8 +88,8 @@ One list at a time with a switch for Backlog and Sprint. The bar stays at the bo
 ## Tested by agents, not by people
 
 - Feel: The bar makes "too much" visible while there is still time, and it offers a way out.
-- Reached 2 of 10 goals, 0.4 presses on average, ease 1.8 of 7
-- Easy: The sum follows every move; It says what to put back so that it fits
+- Reached 4 of 12 goals, 1.1 presses on average, ease 2.4 of 7
+- Easy: The sum follows every move, also a change of person; It says what to put back, or who has room
 - Hard: Only for the planning day: no ticking, no dates, no today
 - Still open: Works only next to a list or board where the work is done
 - Verdict: ship-with-caveats

@@ -8,7 +8,7 @@ Rebuild it with the product's own components.
 
 - Best for: City guides, venues, communities, campuses: any mix of 5 to 500 events where the day comes first
 - Avoid when: Nearly everything runs for weeks, or the page must tempt people who came without a plan
-- Gains: Answers “what is on Saturday?” in one press; Start times line up, so an evening is easy to put together; Works with no pictures and with uneven data; The day counts show busy and empty days before you press; The same layout on every screen size
+- Gains: Answers “what is on Saturday?” in one press; Start times line up, so an evening is easy to put together; Works with no pictures and with uneven data; The day counts show busy and empty days before you press; The same layout on every screen size; A search shows each date of a class with its free places
 - Costs: Plain; nothing in it says what is special; A busy Saturday is a long list; Things that run for weeks need a line of their own; A weekly event stands under each of its dates, also in a search
 - Seen in: Barbican (days ahead, type filter), What’s On Melbourne (what, when, where), The Events Calendar (list and day views)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/events-list-by-day.html (add `?state=weekend`, `?state=nothing-that-day`, `?state=busy-saturday`)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. Title and one line that says what the list covers
 3. Filters in one row: All days, This weekend, Pick a date; then kind, town, Free only
 4. Day strip: 14 days with weekday, number and how many events; arrows go two weeks on. It stays at the top while the list scrolls
-5. One line “Open most days” for exhibitions, each with its last day
+5. One line “Open most days” for exhibitions, each with its last day. With one day chosen it is “Also open” and leaves out what is closed then
 6. One section for each day: the date at the left stays beside its events, with the number
 7. Event row: start time, end time under it, title, place and town, one sentence, price with places left under it, save
 8. On a day with more than ten events: headings Morning, Afternoon, Evening
@@ -50,6 +50,8 @@ Rebuild it with the product's own components.
 - Taking something out of Saved can be undone from the message
 - Something open for weeks is never repeated for each day
 - Search also knows other words for a kind: “kids” finds Family, “gig” finds Music
+- Places left belong to one date of a weekly event, never to the whole series
+- The window of an event that repeats has buttons for up to six dates with places left or “Sold out”; save and tickets follow the chosen date
 
 ## States
 
@@ -110,7 +112,7 @@ Same order in one column. Search has its own line, filters and days swipe sidewa
 ## Tested by agents, not by people
 
 - Feel: Plain and quick: press the day and read down the times. It answers every question with a day in it and none about what is good.
-- Reached 10 of 10 goals, 2 presses on average, ease 5.6 of 7
-- Easy: The free morning event stood on the page as it opened; One press on a day, then start and end times line up; Search for “clay” showed the date and “2 places left” in the row
-- Hard: Nothing says which of 32 weekend events is worth it; On a phone the evening of a day with 20 events is a long scroll; Kind and town are two separate menus, and on a phone the filters swipe sideways
+- Reached 10 of 10 goals, 1.3 presses on average, ease 6.1 of 7
+- Easy: One press on Sunday, and the morning stands in order of time; Tonight needed no press at all; A search for pottery showed “Sold out”, “1 place left” and “2 places left” under three dates, so the right one was saved in the row
+- Hard: Nothing says which of 32 weekend events is worth it; What is for children has no mark in the row; you read the titles or open the kind menu; On a phone the evening of a day comes after a scroll, and the filters swipe sideways
 - Verdict: ship

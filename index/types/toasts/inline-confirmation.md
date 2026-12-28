@@ -83,7 +83,7 @@ The same rows. "Paid" shrinks to the tick alone, and Undo keeps a 44 px target. 
 - [Toast with undo](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/toast-with-undo.md): Says what happened and gives you a few seconds to take it back.
 - [Stacked toasts](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/stacked-toasts.md): Several toasts pile up; open the pile to undo any one of them.
 - [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete something without losing the wrong thing.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
 - Alternative to [Message beside the button](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/at-the-control.md) in Alerts and inline messages: The result appears next to the button you pressed, with Undo or a fix.
 - Alternative to [Optimistic update](https://mj1618.github.io/handfeel-ui-library/index/types/loading/optimistic-update.md) in Loading states: Your change shows at once, with a small mark if saving takes a while.
 

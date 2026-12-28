@@ -20,7 +20,7 @@
   .cap-ink { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #000; filter: drop-shadow(0 0 .6px var(--line, #888)) drop-shadow(0 0 .6px var(--line, #888)); }
   .cap-body { position: absolute; left: 0; top: 0; }
   .cap-hit { position: absolute; inset: -4px; border-radius: 26px; pointer-events: auto; }
-  .cap .cap-hit { touch-action: none; }
+  .cap .cap-hit, .cap .cap-x .cap-btn { touch-action: none; } /* a swipe that starts on a button still moves the card */
   .cap-hit:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
   .cap-clip { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
   .cap-c, .cap-m { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; height: 37px; padding: 0 12px 0 7px; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -122,8 +122,8 @@
   <div class="cap-home" id="cap-home">
     <div class="cap-day">Tuesday<small>7&deg;, rain by nine</small></div>
     <div class="cap-cards">
-      <div class="cap-card"><span>Kitchen timer<small>Starts right away</small></span>
-        <button class="cap-go" type="button" data-start="egg" aria-label="Start soft eggs, 6 minutes 30">Soft eggs <span>6:30</span></button>
+      <div class="cap-card"><span>Kitchen timer<small id="cap-egg-s">Starts right away</small></span>
+        <button class="cap-go" type="button" data-start="egg" id="cap-egg" aria-label="Start soft eggs, 6 minutes 30">Soft eggs <span id="cap-egg-t">6:30</span></button>
       </div>
       <div class="cap-card"><span>Low Tide Radio<small>The Quiet Ferry</small></span>
         <button class="cap-go is-main" type="button" data-start="music" id="cap-play">Play</button>
@@ -212,7 +212,7 @@
       label: (a) => { const s = Math.ceil(a.left / 30) * 30; return `Soft eggs timer, ${!a.left ? 'ready' : `about ${s >= 60 ? Math.floor(s / 60) + ' minutes' : ''}${s % 60 ? ' 30 seconds' : ''} left${a.on ? '' : ', paused'}`}`; },
       compact: () => `${ringArt(25)}<span data-n></span>`, mini: () => ringArt(25),
       card: () => `<div class="cap-top"><div class="cap-lead">${ringArt(28)}<span>Soft eggs</span></div><div class="cap-trail" style="font-size:15px" data-e></div></div>
-        <div class="cap-row" style="align-items:center;margin-top:12px"><div class="cap-big"><span data-n></span></div><button class="cap-btn cap-round" type="button" data-do="more" aria-label="Add one minute" style="font-size:15px">+1</button><button class="cap-btn cap-round is-main" type="button" data-do="pause"></button><button class="cap-btn cap-round" type="button" data-do="stop" aria-label="Stop the timer">${icon(ART.stop)}</button></div>`,
+        <div class="cap-row" style="align-items:center;margin-top:12px"><div class="cap-big"><span data-n></span></div><button class="cap-btn cap-round" type="button" data-do="more" aria-label="Add one minute" style="font-size:13px">+1 min</button><button class="cap-btn cap-round is-main" type="button" data-do="pause"></button><button class="cap-btn cap-round" type="button" data-do="stop" aria-label="Stop the timer">${icon(ART.stop)}</button></div>`,
       paint(a, el) {
         const s = Math.ceil(a.left);
         el.querySelectorAll('[data-n]').forEach((n) => roll(n, s ? mmss(s) : n.closest('.cap-c') ? 'Done' : '0:00'));
@@ -222,7 +222,7 @@
         if (b.dataset.k !== k) { b.dataset.k = k; b.innerHTML = icon(ART[k]); b.setAttribute('aria-label', a.on ? 'Pause' : 'Resume'); }
         b.hidden = !s; el.querySelector('.cap-c').style.opacity = a.on || !s ? '' : .7;
       },
-      act(a, what) { if (what === 'stop') return end(a); if (what === 'more') { a.left += 60; a.total = Math.max(a.total, a.left); a.on = true; say('One minute more'); } else { a.on = !a.on; say(a.on ? 'Timer running' : `Paused at ${mmss(Math.ceil(a.left))}`); } }
+      act(a, what) { if (what === 'stop') return end(a); if (what === 'more') { if (!a.left) a.on = true; a.left += 60; a.total = Math.max(a.total, a.left); say('One minute more'); } else { a.on = !a.on; say(a.on ? 'Timer running' : `Paused at ${mmss(Math.ceil(a.left))}`); } }
     },
     music: {
       tint: '--music', h: 158, name: 'Low Tide Radio',
@@ -258,6 +258,7 @@
     const had = acts.find((a) => a.type === type);
     if (had) { // already running: show where it lives
       if (type === 'music' && had.on !== undefined) { TYPES.music.act(had, 'pause'); }
+      else if (type === 'timer' && had.left) { if (kbd) had.hit.focus({ preventScroll: true }); return expand(had); } // never throw away a timer that is counting
       else if (type === 'timer') { Object.assign(had, TYPES.timer.make()); say('Timer started again, 6 minutes 30'); }
       tucked = false; kick(had, 1); return refresh();
     }
@@ -315,6 +316,9 @@
     labels();
     const lead = open || s[0]; $('isle').style.setProperty('--line', lead && !tucked ? `color-mix(in srgb, var(${lead.T.tint}) 75%, transparent)` : 'rgb(150 150 150 / .45)');
     const m = acts.find((a) => a.type === 'music'); put($('play'), '', m?.on ? 'Pause' : 'Play'); $('play').setAttribute('aria-label', (m?.on ? 'Pause' : 'Play') + ' music');
+    const t = acts.find((a) => a.type === 'timer'), going = !!t?.left;
+    put($('egg-s'), '', going ? t.on ? 'Counting down' : 'Paused' : 'Starts right away'); put($('egg-t'), '', going ? 'Show' : '6:30'); $('egg').setAttribute('aria-label', going ? 'Show the soft eggs timer' : 'Start soft eggs, 6 minutes 30');
+    $('home').inert = !!inApp || (!!open && !$('home').contains(document.activeElement)); // Tab stays with the card, not with what is dimmed behind it
     if (hf.reducedMotion) for (const a of acts) a.clip.animate([{ opacity: 0 }, { opacity: 1 }], 150);
     paintApp(); wake();
   }

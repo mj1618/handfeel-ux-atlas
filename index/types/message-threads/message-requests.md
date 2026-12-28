@@ -4,7 +4,7 @@
 A new person waits until you accept, decline or block them.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Public profiles, marketplaces and work addresses that strangers can write to.
 - Avoid when: Every message is a customer who must get an answer, as on a support line.
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Press a request and read all of it. They cannot see that you did.
 2. Accept: the bar becomes a box to write in, pictures and links work, the person is in Chats.
 3. Decline: the next request opens. Later messages go to Decided without a sound.
-4. Block and report: one question with "Report as spam" ticked. Later messages are thrown away.
+4. Block and report: one question that names the person and says "this address" or "this number", with "Report as spam" ticked. Later messages are thrown away.
 5. Decided: every answer with a way to change it.
 
 ## Behaviour
@@ -38,6 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Every answer has Undo in a toast; blocking asks first.
 - Say where a fact comes from: "says her address", "says the message".
 - No notification for each request; put the number on the tab.
+- Unsent text is kept for each chat.
 
 ## States
 
@@ -78,3 +79,12 @@ List first, then the request with Back. The buttons stay at the bottom: Accept a
 
 - [Split inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/split-by-kind.md) in Inbox pages: Tabs for People, Updates, Receipts and Reading, each shown its own way.
 - [Request access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/ask-to-get-in.md) in Sharing and access: Somebody without access asks for it. The owner lets them in or says no.
+
+## Tested by agents, not by people
+
+- Feel: One clear question for each new person, with the facts above it.
+- Reached 8 of 12 goals, 2.2 presses on average, ease 4 of 7
+- Easy: The warning "Sent the same text to 6 people" decided the case at once; Blocking asks once, says what it does, and can be undone
+- Hard: After accepting it is a plain chat box: no reply to one message, no edit
+- Still open: The accepted chat is only a sketch; take chat bubbles for it
+- Verdict: ship

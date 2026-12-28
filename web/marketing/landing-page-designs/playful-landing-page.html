@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumblejar: chores and pocket money for families</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Six flat colours, one per part of the page. No outlines, no gradients, no shadows: shapes sit on shapes. */
+  :root {
+    color-scheme: light;
+    --sun: #ffc719; --coin: #ff9f0a; --pink: #ffa3cb; --rose: #f2679f; --blue: #2347e6; --navy: #1733b4; --mint: #58d8a1; --leaf: #12805a; --tomato: #ff6242; --white: #fffdf7; --ink: #1d1a33; --sky: #bfe0ff;
+    --round: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Varela Round", Nunito, Quicksand, "Baloo 2", "Segoe UI Black", "Trebuchet MS", "DejaVu Sans", sans-serif;
+    --plain: "Avenir Next", Avenir, Nunito, "Segoe UI", "Trebuchet MS", "Noto Sans", sans-serif;
+    --edge: clamp(20px, 5vw, 88px); --boing: cubic-bezier(.3, 1.9, .5, 1);
+  }
+  html { scroll-behavior: smooth; background: var(--ink); overflow-x: clip; } body { margin: 0; background: var(--sun); color: var(--ink); font: 500 20px/31px var(--plain); overflow-x: clip; overflow-wrap: break-word; }
+  h1, h2, h3, p, ul, dl, dd, figure, blockquote { margin: 0; padding: 0; } ul { list-style: none; }
+  h1, h2, h3, .big { font-family: var(--round); font-weight: 700; } h1, h2 { text-wrap: balance; } p { text-wrap: pretty; }
+  h2 { font-size: clamp(44px, 7.2vw, 112px); line-height: .95; letter-spacing: -.04em; } h2:focus, h3:focus { outline: 0; }
+  a { color: inherit; } button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; border-radius: 16px; } .on-dark :focus-visible { outline-color: var(--white); }
+  .wrap { max-width: 1440px; margin-inline: auto; padding-inline: var(--edge); }
+  .skip { position: absolute; left: 16px; top: -90px; z-index: 9; padding: 12px 20px; border-radius: 30px; background: var(--ink); color: var(--white); } .skip:focus { top: 12px; }
+  .lead { font-size: 23px; line-height: 34px; max-width: 26em; }
+  .go { display: inline-flex; align-items: center; justify-content: center; min-height: 68px; padding: 8px 36px; border-radius: 40px; background: var(--blue); color: var(--white); font: 700 23px/28px var(--round); letter-spacing: -.01em; text-decoration: none; transition: transform .35s var(--boing), background .2s; }
+  .go:hover { background: var(--navy); transform: scale(1.05) rotate(-2deg); } .go:active { transform: scale(1.08, .84); transition-duration: .08s; } .go:focus-visible { border-radius: 40px; }
+  .ch svg, .jar svg { display: block; width: 100%; height: auto; overflow: visible; } .pu { transition: transform .12s linear; }
+  .lids { transform-box: fill-box; transform-origin: center; animation: blink 5.200s infinite; } .ch:nth-child(2n) .lids { animation-delay: -2.100s; } .ch:nth-child(3n) .lids { animation-delay: -3.700s; }
+  @keyframes blink { 0%, 95%, 100% { transform: none; } 97.500% { transform: scaleY(.08); } }
+
+  /* Header */
+  .top { display: flex; align-items: center; gap: 8px 34px; padding-block: 18px 0; position: relative; z-index: 4; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-right: auto; font: 700 28px/32px var(--round); letter-spacing: -.035em; text-decoration: none; } .logo svg { width: 34px; height: 40px; transition: transform .4s var(--boing); transform-origin: 50% 100%; } .logo:hover svg { transform: rotate(-14deg); }
+  .top nav { display: flex; gap: 8px; } .top nav a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 24px; font-weight: 600; font-size: 19px; text-decoration: none; } .top nav a:hover { background: var(--white); }
+  .top button { display: none; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 24px; background: var(--white); font: 700 18px/24px var(--round); }
+
+  /* Hero */
+  .hero { position: relative; background: var(--sun); overflow: clip; }
+  .hero::after { content: ""; position: absolute; left: -12%; width: 124%; bottom: -190px; height: 360px; border-radius: 50%; background: var(--pink); }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(250px, 27vw, 400px); column-gap: 40px; padding-block: clamp(14px, 1.8vw, 30px) 26px; }
+  h1 { font-size: clamp(66px, 13.2vw, 212px); line-height: .84; letter-spacing: -.042em; margin-left: -.03em; } h1 span { display: block; } h1 .b { white-space: nowrap; position: relative; z-index: 2; }
+  .hero__say { display: flex; align-items: center; gap: 24px 36px; margin-top: clamp(38px, 4vw, 60px); } .hero__say .go { flex: none; } .hero__say p { max-width: 21em; font-size: 22px; line-height: 31px; }
+  .jobs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px clamp(10px, 2.4vw, 40px); margin-top: clamp(20px, 2.2vw, 32px); align-items: end; max-width: 860px; }
+  .job { position: relative; display: block; text-align: center; border-radius: 28px; } .job .ch { display: block; width: min(100%, 158px); margin: auto; transition: transform .4s var(--boing); transform-origin: 50% 100%; } .job:hover .ch { transform: rotate(-5deg) scale(1.05); } .job:active .ch { transform: scale(1.12, .8); transition-duration: .08s; }
+  .job__n { display: block; margin-top: 8px; font: 700 18px/23px var(--round); } .job__n b { display: inline-block; padding: 2px 10px; border-radius: 14px; background: var(--white); }
+  .hop .ch { animation: hop .55s var(--boing); } @keyframes hop { 30% { transform: translateY(-34px) rotate(8deg) scale(.95, 1.08); } 70% { transform: scale(1.1, .88); } }
+  .lid, .leaf, .tail, .ear { transition: transform .35s var(--boing); } .lid { transform-origin: 166px 74px; } .job:hover .lid { transform: rotate(12deg); } .hop .lid { transform: rotate(42deg) !important; } .leaf { transform-origin: 100px 118px; } .job:hover .leaf { transform: scale(1.1); } .hop .leaf { transform: scale(1.25, 1.35) !important; }
+  .psst { position: absolute; left: 50%; bottom: calc(100% - 10px); transform: translateX(-30%) rotate(-4deg); padding: 7px 16px 8px; border-radius: 20px 20px 20px 4px; background: var(--ink); color: var(--white); font: 700 17px/22px var(--round); white-space: nowrap; transition: opacity .2s; } .psst.is-off { opacity: 0; }
+  .jar { align-self: end; margin-bottom: 26px; transform-origin: 50% 100%; } .jar.bump { animation: bump .4s; } @keyframes bump { 35% { transform: scale(1.05, .94); } 70% { transform: scale(.98, 1.03); } } .jar.no { animation: no .5s; } @keyframes no { 20%, 60% { transform: rotate(-5deg); } 40%, 80% { transform: rotate(5deg); } }
+  .jar text { font-family: var(--round); font-weight: 700; letter-spacing: -.03em; } .jar .fall { animation: fall .5s cubic-bezier(.5, 0, .9, .6); } @keyframes fall { from { transform: translateY(-300px); } }
+  .fly { position: fixed; left: 0; top: 0; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: var(--coin); border: 6px solid var(--sun); box-sizing: border-box; z-index: 20; pointer-events: none; box-shadow: 0 0 0 5px var(--coin); }
+  .snd { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 4px; font-size: 17px; font-weight: 600; } .snd i { width: 44px; height: 26px; border-radius: 13px; background: var(--ink); position: relative; } .snd i::after { content: ""; position: absolute; left: 4px; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--white); transition: transform .25s var(--boing); } .snd[aria-pressed=true] i { background: var(--blue); } .snd[aria-pressed=true] i::after { transform: translateX(18px); }
+
+  /* Whose turn */
+  .turn { background: var(--pink); } .turn .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 72px 120px; }
+  .turn .lead, .tick .lead { margin: 26px 0 32px; } .turn .go { background: var(--ink); } .turn .go:hover { background: var(--blue); }
+  .wheel { position: relative; max-width: 560px; width: 100%; margin-inline: auto; } .wheel > svg:first-child { display: block; width: 100%; overflow: visible; } #spin { transform-origin: 250px 250px; transition: transform 1.900s cubic-bezier(.15, .75, .2, 1.03); } .wheel__pin { position: absolute; left: 50%; top: -20px; width: 54px; margin-left: -27px; }
+  .who { min-height: 40px; margin-top: 20px; font: 700 26px/34px var(--round); letter-spacing: -.02em; }
+
+  /* Tick it off */
+  .tick { background: var(--blue); color: var(--white); position: relative; } .tick::before { content: ""; position: absolute; left: 0; right: 0; top: -39px; height: 40px; background: radial-gradient(circle at 50% 100%, var(--blue) 39.500px, transparent 40px) 50% 0 / 80px 40px repeat-x; }
+  .tick .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: 88px 150px; } .tick .wrap > div:last-child { order: 2; }
+  .paper { order: -1; padding: 34px 30px 26px; border-radius: 48px; background: var(--white); color: var(--ink); transform: rotate(-3deg); } .paper h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 10px 14px; font-size: 38px; line-height: 44px; letter-spacing: -.035em; } .paper h3 span { font-size: 20px; letter-spacing: 0; }
+  .paper label { display: grid; grid-template-columns: 48px minmax(0, 1fr) 74px; gap: 16px; align-items: center; min-height: 84px; padding: 0 10px; border-radius: 28px; font: 700 23px/28px var(--round); letter-spacing: -.02em; cursor: pointer; } .paper label:hover { background: var(--sky); } .paper label:focus-within { outline: 4px solid var(--ink); }
+  .paper input { appearance: none; -webkit-appearance: none; width: 48px; height: 48px; margin: 0; border: 5px solid var(--ink); border-radius: 50%; background: none; display: grid; place-items: center; outline: 0; transition: transform .3s var(--boing), background .15s; } .paper input:checked { background: var(--leaf); border-color: var(--leaf); transform: scale(1.08) rotate(-8deg); } .paper input:checked::after { content: ""; width: 20px; height: 10px; margin-top: -7px; border: solid var(--white); border-width: 0 0 6px 6px; border-radius: 2px; transform: rotate(-45deg); }
+  .paper .t { background: linear-gradient(var(--tomato), var(--tomato)) 0 56% / 0 5px no-repeat; transition: background-size .3s; } .paper input:checked ~ .t { background-size: 100% 5px; } .paper .ch { width: 66px; transition: transform .45s var(--boing); transform-origin: 50% 100%; } .paper input:checked ~ .ch { transform: scale(1.1) rotate(-11deg); } .paper label:nth-of-type(2n) input:checked ~ .ch { transform: scale(1.1) rotate(11deg); }
+
+  /* Three pots */
+  .pots { background: var(--mint); position: relative; } .pots > svg { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 90px; display: block; } .pots .wrap { padding-block: 40px 130px; } .pots__top { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px 56px; align-items: end; }
+  .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2.4vw, 36px); margin-top: 44px; } .pot { position: relative; height: clamp(250px, 27vw, 360px); overflow: hidden; border-radius: 36px 36px 90px 90px; background: var(--white); text-align: left; transition: transform .35s var(--boing); isolation: isolate; } .pot:nth-child(2) { border-radius: 90px 90px 36px 36px; } .pot:nth-child(3) { border-radius: 90px 36px 90px 36px; } .pot:hover:not([aria-disabled=true]) { transform: translateY(-8px); } .pot:active:not([aria-disabled=true]) { transform: scale(1.03, .94); }
+  .pot::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--c); transform: translateY(calc(100% - var(--f) * 13% - 8%)); transition: transform .6s var(--boing); } .pot__in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px 10px; } .pot b { font: 700 clamp(28px, 3.4vw, 50px)/1.05 var(--round); letter-spacing: -.04em; } .pot .amt { font: 700 clamp(44px, 7.4vw, 108px)/1 var(--round); letter-spacing: -.05em; }
+  .pots__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; margin-top: 28px; } .hand { display: flex; align-items: center; gap: 8px; min-height: 44px; font: 700 21px/28px var(--round); } .hand i { width: 34px; height: 34px; border-radius: 50%; background: var(--sun); box-shadow: inset 0 0 0 6px var(--coin); } .soft { min-height: 48px; padding: 0 22px; border-radius: 24px; background: var(--ink); color: var(--white); font: 700 18px/24px var(--round); transition: transform .3s var(--boing); } .soft:hover { transform: rotate(-3deg) scale(1.04); }
+
+  /* What they say */
+  .said { background: var(--white); position: relative; } .said .wrap { padding-block: 96px 60px; } .said > svg { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 70px; display: block; } .said h2 em { font-style: normal; color: var(--blue); }
+  .bub { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px 40px; margin-top: 56px; align-items: start; } .bub figure { display: flex; flex-direction: column; gap: 18px; } .bub blockquote { position: relative; padding: 34px 38px 36px; border-radius: 48px 48px 48px 0; background: var(--c); color: var(--t, var(--ink)); font: 700 clamp(24px, 2.6vw, 38px)/1.2 var(--round); letter-spacing: -.025em; } .bub figcaption { display: flex; align-items: center; gap: 14px; font-weight: 600; } .bub .ch { width: 72px; flex: none; }
+  .bub figure:nth-child(1) { grid-row: span 2; } .bub figure:nth-child(1) blockquote { font-size: clamp(30px, 4vw, 60px); line-height: 1.06; padding: 48px 50px 54px; border-radius: 80px 80px 80px 0; } .bub figure:nth-child(3) { margin-left: 12%; } .bub figure:nth-child(3) blockquote { border-radius: 60px 60px 0 60px; } .bub figure:nth-child(3) figcaption { flex-direction: row-reverse; }
+
+  /* The long dog, then the price */
+  .dog { display: flex; align-items: flex-end; width: 100%; height: 190px; position: relative; background: var(--white); overflow: clip; border-radius: 0; } .dog__pad { flex: 0 0 var(--edge); } .dog svg { flex: none; height: 190px; width: auto; display: block; overflow: visible; } .dog__mid { flex: 1; align-self: flex-start; height: 66.500px; margin: 76px -1px 0; background: var(--rose); position: relative; } .tail { transform-origin: 44px 100px; } .dog:hover .tail, .dog.wag .tail { animation: wag .22s 6 alternate; } @keyframes wag { to { transform: rotate(38deg); } } .ear { transform-origin: 84px 34px; } .dog.wag .ear { transform: rotate(-60deg); } .dog__mid span { position: absolute; inset: 0; display: grid; place-items: center; font: 700 22px/26px var(--round); overflow: hidden; }
+  .dog:focus-visible { outline-offset: -6px; }
+  .cost { background: var(--tomato); } .cost .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 64px; align-items: center; padding-block: 88px 150px; } .cost ul { margin: 30px 0 34px; font-size: 22px; line-height: 32px; } .cost li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; padding: 7px 0; } .cost li::before { content: ""; width: 20px; height: 20px; margin: 6px 0 0 6px; border-radius: 50%; background: var(--ink); } .cost li:nth-child(2)::before { border-radius: 4px; transform: rotate(45deg); } .cost li:nth-child(3)::before { border-radius: 0 20px 20px 20px; } .cost .go { background: var(--ink); } .cost .go:hover { background: var(--blue); }
+  .flip { display: block; width: min(100%, 500px); aspect-ratio: 1; margin-inline: auto; perspective: 1400px; border-radius: 50%; } .flip:focus-visible { border-radius: 50%; } .flip__in { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3, 1.4, .5, 1); } .flip:hover .flip__in { transform: rotateY(14deg) rotate(-4deg); } .flip[aria-pressed=true] .flip__in { transform: rotateY(180deg); } .flip[aria-pressed=true]:hover .flip__in { transform: rotateY(166deg) rotate(4deg); }
+  .face { position: absolute; inset: 0; border-radius: 50%; background: var(--sun); box-shadow: inset 0 0 0 clamp(16px, 2.2vw, 30px) var(--coin); display: flex; flex-direction: column; align-items: center; justify-content: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; } .face + .face { transform: rotateY(180deg); background: var(--white); box-shadow: inset 0 0 0 clamp(16px, 2.2vw, 30px) var(--sky); } .face b { font: 700 clamp(130px, 17vw, 236px)/.86 var(--round); letter-spacing: -.07em; } .face span { margin-top: 1.5em; font: 700 clamp(22px, 2.2vw, 32px)/1.3 var(--round); } .face small { margin-top: 10px; font: 600 18px/24px var(--plain); }
+
+  .ask { background: var(--white); position: relative; } .ask > svg { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 80px; display: block; } .ask .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 64px; padding-block: 64px 220px; } .ask details { border-radius: 40px; background: var(--c); margin-bottom: 14px; } .ask summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 80px; box-sizing: border-box; padding: 16px 22px 16px 32px; font: 700 24px/30px var(--round); letter-spacing: -.02em; cursor: pointer; list-style: none; border-radius: 40px; } .ask summary::-webkit-details-marker { display: none; } .ask summary:focus-visible { border-radius: 40px; } .ask summary::after { content: ""; flex: none; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(var(--ink), var(--ink)) center / 20px 5px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 5px 20px no-repeat, var(--white); transition: transform .4s var(--boing); } .ask details[open] summary::after { transform: rotate(45deg); } .ask details p { padding: 0 32px 30px; max-width: 34em; }
+
+  /* Name the jar */
+  .end { background: var(--sun); position: relative; } .end::before { content: ""; position: absolute; left: -10%; width: 120%; top: -110px; height: 240px; border-radius: 50%; background: var(--sun); } .end { overflow-x: clip; } .end .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px 72px; align-items: center; padding-block: 20px 90px; } .end .jar { max-width: 420px; width: 100%; margin: 0 auto; }
+  .end form, .done { margin-top: 32px; max-width: 560px; } .lab { display: block; margin-bottom: 8px; font: 700 20px/26px var(--round); } .end input { box-sizing: border-box; width: 100%; height: 72px; padding: 0 28px; border: 5px solid var(--ink); border-radius: 36px; background: var(--white); color: var(--ink); font: 700 26px/32px var(--round); } .end input:focus-visible { outline: 0; border-color: var(--blue); border-radius: 36px; box-shadow: 0 0 0 4px var(--blue); } .end input[aria-invalid=true] { background: #ffe3dc; } .oops { display: inline-block; margin-top: 12px; padding: 10px 20px; border-radius: 4px 22px 22px 22px; background: var(--ink); color: var(--white); font-weight: 600; font-size: 19px; line-height: 26px; }
+  .step { display: flex; align-items: center; gap: 14px; margin: 24px 0 30px; } .step .lab { margin: 0 auto 0 0; } .step button { flex: none; width: 60px; height: 60px; border-radius: 50%; background: var(--white); font: 700 32px/56px var(--round); transition: transform .3s var(--boing); } .step button:hover { transform: scale(1.1); } .step button:active { transform: scale(.86); } .step button[aria-disabled=true] { background: none; cursor: default; transform: none; } .step output { min-width: 86px; text-align: center; font: 700 36px/44px var(--round); letter-spacing: -.03em; } .end form .go { width: 100%; }
+  .done h3 { font-size: clamp(34px, 3.8vw, 52px); line-height: 1.05; letter-spacing: -.035em; } .done p { margin: 14px 0 24px; font-size: 22px; line-height: 32px; }
+  .foot { background: var(--ink); color: var(--white); } .foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; padding-block: 40px 44px; font-size: 18px; } .foot a:not(.logo) { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 5px; } .foot p { flex: 1 1 100%; color: #cbc7e3; font-size: 17px; line-height: 26px; }
+
+  @media (max-width: 960px) {
+    .turn .wrap, .tick .wrap, .pots__top, .cost .wrap, .ask .wrap, .end .wrap { grid-template-columns: minmax(0, 1fr); } .paper { order: 3; } .wheel { max-width: 460px; } .bub { grid-template-columns: minmax(0, 1fr); } .bub figure:nth-child(3) { margin-left: 0; } .hero__say { flex-wrap: wrap; } .end .jar { max-width: 300px; } .end::before { top: -70px; } .ask .wrap { padding-bottom: 130px; }
+  }
+  @media (max-width: 700px) {
+    body { font-size: 18px; line-height: 28px; } .lead, .hero__say p, .cost ul, .done p { font-size: 19px; line-height: 28px; } h2 { font-size: clamp(46px, 13.4vw, 80px); }
+    .top { flex-wrap: wrap; padding-top: 10px; } .top button { display: inline-flex; } .top nav { display: none; flex: 1 1 100%; flex-direction: column; padding: 10px; border-radius: 28px; background: var(--white); } .top nav.is-open { display: flex; } .top nav a:hover { background: var(--sun); }
+    .hero__grid { display: flex; flex-direction: column; padding-block: 26px 22px; } h1 { font-size: clamp(74px, 22.8vw, 150px); line-height: .84; } .hero__say { margin-top: 34px; gap: 20px; } .hero__say .go { width: 100%; } .hero__in { display: contents; } .hero .jar { order: 1; width: 56%; margin: 26px auto 0; } .jobs { order: 2; width: 100%; margin-top: 46px; gap: 8px; } .job__n { font-size: 15px; line-height: 20px; } .snd { order: 3; align-self: center; } .hero::after { height: 420px; bottom: -200px; left: -40%; width: 180%; } .psst { transform: translateX(-45%) rotate(-4deg); bottom: calc(100% + 12px); font-size: 16px; }
+    .turn .wrap { padding-block: 48px 90px; } .tick::before { background-size: 60px 30px; height: 30px; top: -29px; background-image: radial-gradient(circle at 50% 100%, var(--blue) 29.500px, transparent 30px); } .tick .wrap { padding-block: 60px 110px; gap: 36px; } .paper { padding: 26px 12px 16px; border-radius: 36px; margin-inline: -4px; } .paper label { grid-template-columns: 44px minmax(0, 1fr) 56px; gap: 12px; font-size: 19px; line-height: 24px; min-height: 76px; } .paper input { width: 44px; height: 44px; } .paper .ch { width: 52px; }
+    .pots .wrap { padding-block: 24px 100px; } .pots > svg, .said > svg, .ask > svg { height: 46px; } .row { margin-top: 30px; } .pot { height: 220px; border-radius: 26px 26px 54px 54px; } .pot:nth-child(2) { border-radius: 54px 54px 26px 26px; } .pot:nth-child(3) { border-radius: 54px 26px 54px 26px; } .said .wrap { padding-block: 60px 40px; } .bub { margin-top: 34px; } .bub blockquote, .bub figure:nth-child(1) blockquote { padding: 28px 28px 32px; border-radius: 40px 40px 40px 0; } .bub figure:nth-child(3) blockquote { border-radius: 40px 40px 0 40px; }
+    .dog, .dog svg { height: 130px; } .dog__mid { height: 45.500px; margin-top: 52px; } .dog__mid span { font-size: 17px; } .cost .wrap { padding-block: 56px 100px; } .ask .wrap { padding-block: 40px 110px; } .ask summary { padding-left: 24px; font-size: 20px; line-height: 26px; } .ask details p { padding: 0 24px 26px; } .end .wrap { padding-block: 10px 60px; } .step { gap: 8px; } .step button { width: 52px; height: 52px; line-height: 48px; } .step output { min-width: 60px; font-size: 30px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="hero" id="start"><div class="wrap">
+  <header class="top">
+    <a class="logo" href="#start"><svg viewBox="0 0 34 40" aria-hidden="true"><rect x="5" y="0" width="24" height="7" rx="3.500" fill="var(--blue)"/><path d="M8 8h18c0 4 7 5 7 12v13c0 5-3 7-7 7H8c-4 0-7-2-7-7V20C1 13 8 12 8 8Z" fill="var(--white)"/><circle cx="11" cy="31" r="5" fill="var(--coin)"/><circle cx="22" cy="31" r="5" fill="var(--coin)"/><circle cx="13" cy="19" r="2" fill="var(--ink)"/><circle cx="21" cy="19" r="2" fill="var(--ink)"/></svg>Tumblejar</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="#how">How it works</a><a href="#said">Families</a><a href="#cost">Price</a><a href="#ask">Questions</a></nav>
+  </header>
+  <div class="hero__grid">
+    <div class="hero__in">
+      <h1><span>Chores</span> <span class="b">go clink.</span></h1>
+      <div class="hero__say"><a class="go" href="#end" data-end>Make your first jar</a><p>The family app that shares out the jobs and pays the kids. You can stop nagging now.</p></div>
+      <div class="jobs" id="jobs" role="group" aria-label="Try it: do a job and watch the jar fill"></div>
+    </div>
+    <div class="jar" id="jar"></div>
+    <button class="snd" type="button" id="snd" aria-pressed="false" style="grid-column:1/-1;justify-self:end"><i></i>Clink out loud</button>
+  </div>
+</div></div>
+
+<main id="main">
+  <section class="turn" id="how" aria-labelledby="h-turn"><div class="wrap">
+    <div><h2 id="h-turn">Whose turn is it?</h2><p class="lead">Nobody argues with a wheel. It remembers who did the bins last time, so it stays fair.</p><button class="go" type="button" id="spinb">Spin for the bins</button><p class="who" id="who" role="status"></p></div>
+    <div class="wheel"><svg viewBox="0 0 500 500" aria-hidden="true"><g id="spin"></g></svg><svg class="wheel__pin" viewBox="0 0 54 70" aria-hidden="true"><path d="M27 70 4 32C-6 12 10 0 27 0s33 12 23 32Z" fill="var(--ink)"/><circle cx="27" cy="22" r="8" fill="var(--white)"/></svg></div>
+  </div></section>
+
+  <section class="tick on-dark" aria-labelledby="h-tick"><div class="wrap">
+    <div><h2 id="h-tick">Tick. Done. Paid.</h2><p class="lead">Kids tick off their own jobs. You get one quiet message at the end, not eleven along the way.</p></div>
+    <div class="paper" id="paper"><h3>Saturday <span id="left" role="status"></span></h3></div>
+  </div></section>
+
+  <section class="pots" aria-labelledby="h-pots">
+    <svg viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V60C150 0 300 0 480 46s330 40 480-6c90-28 170-26 240 0V90Z" fill="var(--mint)"/></svg>
+    <div class="wrap">
+      <div class="pots__top"><h2 id="h-pots">Some to spend. Some to keep.</h2><p class="lead">Every payday lands in three pots. Kids choose the split. Go on, you have six dollars.</p></div>
+      <div class="row" id="row"></div>
+      <div class="pots__foot"><p class="hand" id="hand" role="status"></p><button class="soft" type="button" id="reset">Take it all back</button></div>
+    </div>
+  </section>
+
+  <section class="said" id="said" aria-labelledby="h-said">
+    <svg viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V40C260-20 420 70 640 40S1000 0 1200 34V70Z" fill="var(--white)"/></svg>
+    <div class="wrap">
+      <h2 id="h-said"><em>2.3 million</em> jobs done. No sticker charts.</h2>
+      <div class="bub">
+        <figure style="--c:var(--sun)"><blockquote>“My son asked if he could do the bins. I checked he was feeling all right.”</blockquote><figcaption><span class="ch" data-c="bin"></span>Parent of three, eight months in</figcaption></figure>
+        <figure style="--c:var(--blue);--t:var(--white)"><blockquote>“I am saving for a drum kit. Mum says keep going, very slowly.”</blockquote><figcaption><span class="ch" data-c="plate"></span>Age 9, washes up</figcaption></figure>
+        <figure style="--c:var(--pink)"><blockquote>“I have been matched twice this week.”</blockquote><figcaption><span class="ch" data-c="sock"></span>A sock</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <button class="dog" type="button" id="dog" aria-label="Pat the dog"><span class="dog__pad"></span>
+    <svg viewBox="0 0 120 200" aria-hidden="true"><path class="tail" d="M46 100C20 92 12 70 16 44" fill="none" stroke="var(--rose)" stroke-width="16" stroke-linecap="round"/><path d="M121 80v70H70c-22 0-36-14-36-35s14-35 36-35Z" fill="var(--rose)"/><path d="M44 120h26v80H44ZM82 130h26v70H82Z" fill="var(--rose)"/></svg>
+    <span class="dog__mid"><span id="woof"></span></span>
+    <svg viewBox="0 0 230 200" aria-hidden="true"><path d="M-1 80h70c26 0 40 14 40 40v80H83v-50H60v50H34v-50H-1Z" fill="var(--rose)"/><path d="M58 90V56c0-26 18-42 44-42h22c22 0 32 10 38 22l36 6c18 4 26 14 24 28-2 16-14 22-32 22h-52l-14 20H72Z" fill="var(--rose)"/><path d="M60 92h50l-6 16H62Z" fill="var(--blue)"/><circle cx="84" cy="112" r="9" fill="var(--sun)"/><circle cx="216" cy="54" r="12" fill="var(--ink)"/><g class="lids"><circle cx="134" cy="46" r="13" fill="var(--white)"/><g class="pu"><circle cx="136" cy="47" r="7" fill="var(--ink)"/></g></g><path d="M168 78q14 8 28 0" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path class="ear" d="M92 26C62 20 48 50 54 84c2 14 24 14 30 0 6-16 16-30 8-58Z" fill="var(--tomato)"/></svg>
+  <span class="dog__pad"></span></button>
+  <section class="cost" id="cost" aria-labelledby="h-cost"><div class="wrap">
+    <div><h2 id="h-cost">One price. The whole family.</h2><ul><li>Up to eight people, grandparents included</li><li>Every job, jar and pot</li><li>No ads, and nothing to buy inside</li></ul><a class="go" href="#end" data-end>Try a month free</a></div>
+    <button class="flip" type="button" id="flip" aria-pressed="false" aria-label="$4 a month. Flip the coin for the yearly price"><span class="flip__in"><span class="face"><b>$4</b><span>a month</span><small>Press to flip</small></span><span class="face"><b>$40</b><span>a year</span><small>Two months on us</small></span></span></button>
+  </div></section>
+
+  <section class="ask" id="ask" aria-labelledby="h-ask">
+    <svg viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V30C200 90 400 80 600 36S1000-14 1200 40V80Z" fill="var(--white)"/></svg>
+    <div class="wrap"><h2 id="h-ask">Good question.</h2><div>
+      <details style="--c:var(--pink)" open><summary>Is it real money?</summary><p>Only if you want it to be. Tumblejar keeps count. You pay in coins, by bank transfer or in extra screen time.</p></details>
+      <details style="--c:var(--mint)"><summary>How old should they be?</summary><p>Four and up. Little ones get pictures in place of words, and shorter jobs.</p></details>
+      <details style="--c:var(--sky)"><summary>What if a job is only half done?</summary><p>Send it back with one tap. The coin waits at the top of the jar until the job is finished.</p></details>
+      <details style="--c:var(--sun)"><summary>Do the kids need a phone?</summary><p>No. Leave a tablet on the kitchen bench, or print the week and stick it on the fridge.</p></details>
+      <details style="--c:var(--pink)"><summary>Can we stop whenever we like?</summary><p>Yes, in two taps. The first month is free, and nothing is paid if you stop before it ends.</p></details>
+    </div></div>
+  </section>
+
+  <section class="end" id="end" aria-labelledby="h-end"><div class="wrap">
+    <div>
+      <h2 id="h-end">Who is it for?</h2>
+      <form id="form" novalidate>
+        <label class="lab" for="kid">Their name</label><input id="kid" autocomplete="off" maxlength="14" aria-describedby="oops"><p class="oops" id="oops" hidden>Every jar needs a name. A nickname is fine.</p>
+        <div class="step"><span class="lab" id="lw">Pocket money a week</span><button type="button" id="less" aria-label="One dollar less">−</button><output id="amt" aria-labelledby="lw">$5</output><button type="button" id="more" aria-label="One dollar more">+</button></div>
+        <button class="go" type="submit">Make the jar</button>
+      </form>
+      <div class="done" id="done" hidden><h3 tabindex="-1" id="done-h"></h3><p id="done-p"></p><button class="go" type="button" id="another">Make another</button></div>
+    </div>
+    <div class="jar" id="jar2"></div>
+  </div></section>
+</main>
+<footer class="foot on-dark"><div class="wrap"><a class="logo" href="#start">Tumblejar</a><a href="#how">How it works</a><a href="#cost">Price</a><a href="#ask">Questions</a><p>Tumblejar is an invented app. No socks were lost in the making of this page.</p></div></footer>
+
+<script>
+const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const eyes = (a, b, y, r = 14) => `<g class="lids"><circle cx="${a}" cy="${y}" r="${r}" fill="var(--white)"/><circle cx="${b}" cy="${y}" r="${r}" fill="var(--white)"/><g class="pu"><circle cx="${a}" cy="${y}" r="${r * .55}" fill="var(--ink)"/><circle cx="${b}" cy="${y}" r="${r * .55}" fill="var(--ink)"/></g></g>`;
+const smile = (x, y, w = 12, k = 12) => `<path d="M${x - w} ${y}q${w} ${k} ${w * 2} 0" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>`;
+const legs = y => `<path d="M76 ${y}V210H62M124 ${y}V210H138" fill="none" stroke="var(--ink)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+let uid = 0;
+const CAST = {
+  sock: () => { const i = 'k' + uid++, p = 'M56 40H140V108c0 16 8 24 22 32 26 14 32 40 20 58-8 12-22 16-38 16H96c-28 0-40-18-40-44Z'; return `<clipPath id="${i}"><path d="${p}"/></clipPath><path d="${p}" fill="var(--tomato)"/><g clip-path="url(#${i})"><circle cx="190" cy="196" r="42" fill="var(--blue)"/><circle cx="54" cy="206" r="42" fill="var(--blue)"/></g><rect x="46" y="16" width="104" height="44" rx="18" fill="var(--sky)"/><path d="M46 38h104" stroke="var(--blue)" stroke-width="9"/>${eyes(82, 116, 92)}${smile(99, 120)}`; },
+  plate: () => `${legs(170)}<circle cx="100" cy="106" r="84" fill="#86bdff"/><circle cx="100" cy="106" r="62" fill="var(--sky)"/>${eyes(80, 120, 98, 15)}${smile(100, 128, 15, 16)}<path d="M36 52c-14-20 6-40 24-32 6-22 40-26 50-8 18-12 44 0 40 22 20 4 18 30 0 32-20 4-30-8-46-6s-20 12-36 8-14-12-32-16Z" fill="var(--rose)"/><circle cx="168" cy="22" r="11" fill="var(--rose)"/><circle cx="186" cy="2" r="6" fill="var(--rose)"/>`,
+  bin: () => `${legs(186)}<circle cx="96" cy="76" r="26" fill="var(--tomato)"/><path d="M34 76H166L152 184c-1 9-7 14-16 14H64c-9 0-15-5-16-14Z" fill="var(--leaf)"/><path d="M76 158v24M100 158v24M124 158v24" stroke="var(--mint)" stroke-width="9" stroke-linecap="round"/>${eyes(80, 120, 108, 15)}${smile(100, 134, 14)}<g class="lid"><rect x="80" y="28" width="40" height="30" rx="14" fill="var(--ink)"/><rect x="22" y="48" width="156" height="32" rx="16" fill="var(--ink)"/></g>`,
+  plant: () => `<g class="leaf"><path d="M100 122C48 112 18 74 26 36c42 6 74 40 74 86Z" fill="var(--leaf)"/><path d="M100 122c52-10 82-48 74-86-42 6-74 40-74 86Z" fill="var(--leaf)"/><path d="M100 124C68 88 72 28 100 2c28 26 32 86 0 122Z" fill="#1fa877"/></g><path d="M50 128H150L138 200c-1 9-7 14-16 14H78c-9 0-15-5-16-14Z" fill="var(--rose)"/><rect x="40" y="112" width="120" height="32" rx="14" fill="var(--blue)"/>${eyes(82, 118, 166)}${smile(100, 190, 11, 10)}`
+};
+const draw = c => `<svg viewBox="0 0 200 220" aria-hidden="true">${CAST[c]()}</svg>`;
+document.querySelectorAll('[data-c]').forEach(e => e.innerHTML = draw(e.dataset.c));
+
+/* Eyes follow the pointer */
+let px = 0, py = 0, due = false;
+const look = () => { due = false; document.querySelectorAll('.pu').forEach(p => { const s = p.closest('svg').getBoundingClientRect(); if (s.bottom < 0 || s.top > innerHeight) return; const r = p.parentNode.getBoundingClientRect(), dx = px - r.x - r.width / 2, dy = py - r.y - r.height / 2, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 60) * 5.500; p.setAttribute('transform', `translate(${(dx / d * k).toFixed(1)} ${(dy / d * k).toFixed(1)})`); }); };
+if (!calm) addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; if (!due) { due = true; requestAnimationFrame(look); } }, { passive: true });
+
+/* A jar that fills up */
+const SPOTS = []; [[6, 0], [5, 21.600], [6, 0]].forEach(([n, o], r) => { for (let i = 0; i < n; i++) SPOTS.push([62 + o + i * 43.200, 384 - r * 38]); });
+const order = [2, 3, 1, 4, 0, 5, 8, 7, 9, 6, 10, 13, 14, 12, 15, 11, 16];
+const coin = ([x, y], cls = '') => `<g class="${cls}"><circle cx="${x}" cy="${y}" r="22" fill="var(--coin)"/><circle cx="${x}" cy="${y}" r="13" fill="var(--sun)"/></g>`;
+const jarArt = (label, n) => `<svg viewBox="0 0 340 416" role="img" aria-label="A jar of coins"><path d="M76 52H264c0 32 60 42 60 98V358c0 36-20 54-54 54H70c-34 0-54-18-54-54V150c0-56 60-66 60-98Z" fill="var(--white)"/><g data-pile>${order.slice(0, n).map(i => coin(SPOTS[i])).join('')}</g><path d="M42 168c0-30 12-44 30-54" fill="none" stroke="var(--sky)" stroke-width="13" stroke-linecap="round"/><rect x="60" y="6" width="220" height="50" rx="20" fill="var(--blue)"/><rect x="124" y="20" width="92" height="13" rx="6.500" fill="var(--ink)"/>${eyes(134, 206, 126, 23)}${smile(170, 156, 22, 22)}<text data-label x="170" y="240" text-anchor="middle" font-size="56" fill="var(--ink)">${label}</text></svg>`;
+let cents = 300, n = 6; const jar = $('jar'), cash = c => '$' + (c / 100).toFixed(2);
+jar.innerHTML = jarArt(cash(cents), n); const pile = jar.querySelector('[data-pile]'), total = jar.querySelector('[data-label]');
+const bump = (el, c = 'bump', ms = 550) => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); setTimeout(() => el.classList.remove(c), ms); };
+
+let audio, loud = false; const clink = () => { if (!loud) return; audio ||= new AudioContext(); [2093, 3136].forEach((f, i) => { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .05; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .35); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .4); }); };
+$('snd').onclick = e => { loud = !loud; e.currentTarget.setAttribute('aria-pressed', loud); clink(); };
+
+const JOBS = [['sock', 'Match socks', 50], ['plate', 'Wash up', 100], ['bin', 'Bins out', 100], ['plant', 'Water Fern', 20]];
+$('jobs').innerHTML = JOBS.map(([c, t, p], i) => `<button class="job" type="button" data-i="${i}">${i !== 2 ? '' : '<span class="psst" id="psst">Psst. Press us.</span>'}<span class="ch">${draw(c)}</span><span class="job__n">${t} <b>${p < 100 ? p + 'c' : '$' + p / 100}</b></span></button>`).join('');
+$('jobs').onclick = e => {
+  const b = e.target.closest('.job'); if (!b) return; const pay = JOBS[b.dataset.i][2]; $('psst').classList.add('is-off'); bump(b, 'hop', 600);
+  const land = () => { if (n === order.length) { n = 0; cents = 0; pile.innerHTML = ''; } pile.insertAdjacentHTML('beforeend', coin(SPOTS[order[n++]], 'fall')); cents += pay; total.textContent = cash(cents); setTimeout(() => { bump(jar, 'bump', 420); clink(); }, calm ? 0 : 420); ui.say(n === order.length ? `The jar is full. ${cash(cents)}. Payday.` : `${cash(cents)} in the jar`); };
+  if (calm) return land();
+  const a = b.getBoundingClientRect(), j = jar.getBoundingClientRect(), x0 = a.x + a.width / 2, y0 = a.y + 40, x1 = j.x + j.width / 2, y1 = j.y + j.height * .06, top = Math.min(y0, y1) - 130, f = document.createElement('i'); f.className = 'fly'; document.body.append(f);
+  const at = t => { const u = 1 - t; return { transform: `translate(${u * u * x0 + 2 * u * t * (x0 + x1) / 2 + t * t * x1}px, ${u * u * y0 + 2 * u * t * top + t * t * y1}px) scale(${1 - t * .35}, ${1 - t * .35})` }; };
+  f.animate(Array.from({ length: 13 }, (_, i) => at(i / 12)), { duration: 620, easing: 'linear' }).onfinish = () => { f.remove(); land(); };
+};
+
+/* The wheel */
+const KIDS = [['Ada', 'var(--sun)', 'var(--tomato)'], ['Theo', 'var(--mint)', 'var(--blue)'], ['Bee', 'var(--white)', 'var(--leaf)']];
+const hair = [`<path d="M-62 4C-70-60-30-78 0-76S70-60 62 4C46-26 20-34 0-34S-46-26-62 4Z"/><circle cx="-54" cy="-54" r="24"/><circle cx="54" cy="-54" r="24"/>`, `<path d="M-60-8-66-60-38-48-24-82 0-54 24-82 38-48 66-60 60-8C30-36-30-36-60-8Z"/>`, `<path d="M-60 34C-84-50-40-76 0-76S84-50 60 34C58-10 40-30 10-36-10-20-50-20-60 34Z"/>`];
+$('spin').innerHTML = `<circle cx="250" cy="250" r="250" fill="var(--ink)"/>` + KIDS.map(([k, bg, h], i) => `<g transform="translate(250 250) rotate(${i * 120})"><path d="M0 0L${-232 * Math.sin(Math.PI / 3)} ${-116}A232 232 0 0 1 ${232 * Math.sin(Math.PI / 3)} -116Z" fill="${bg}"/><g transform="translate(0 -142)"><circle r="58" fill="${['#f5b98f', '#9a5b3c', '#ffd3b0'][i]}"/><g fill="${h}">${hair[i]}</g><g transform="translate(-100 -100)">${eyes(80, 120, 102, 12)}${smile(100, 126, 12)}</g><text y="${88}" text-anchor="middle" style="font:700 27px var(--round)" fill="var(--ink)">${k}</text></g></g>`).join('') + `<circle cx="250" cy="250" r="26" fill="var(--ink)"/><circle cx="250" cy="250" r="10" fill="var(--white)"/>`;
+let turn = 0, deg = 0, busy = false;
+$('spinb').onclick = () => { if (busy) return; busy = true; const next = (turn + 1 + (Math.random() * 2 | 0)) % 3, goal = -next * 120; turn = next; deg = Math.ceil((deg + 900 - goal) / 360) * 360 + goal; $('spin').style.transform = `rotate(${deg}deg)`; $('who').textContent = 'Round it goes.'; setTimeout(() => { busy = false; $('who').textContent = `${KIDS[next][0]}, it is you. Bins, please.`; clink(); }, calm ? 0 : 1900); };
+
+/* The list */
+$('paper').insertAdjacentHTML('beforeend', [['Feed the fern', 'plant', 1], ['Wash the big pan', 'plate', 1], ['Find the other sock', 'sock', 0], ['Bins to the kerb', 'bin', 0]].map(([t, c, on]) => `<label><input type="checkbox" ${on ? 'checked' : ''}><span><span class="t">${t}</span></span><span class="ch">${draw(c)}</span></label>`).join('').replace(/<span><span class="t">(.*?)<\/span><\/span>/g, '<span class="t" style="justify-self:start">$1</span>'));
+const count = () => { const k = $('paper').querySelectorAll(':checked').length; $('left').textContent = k === 4 ? 'All done. Go and play.' : `${k} of 4 done`; }; $('paper').onchange = e => { count(); if (e.target.checked) clink(); }; count();
+
+/* The pots */
+const POTS = [['Spend', 'var(--tomato)', 2], ['Save', 'var(--sun)', 2], ['Give', 'var(--pink)', 1]]; const split = POTS.map(p => p[2]);
+$('row').innerHTML = POTS.map(([t, c], i) => `<button class="pot" type="button" data-i="${i}" style="--c:${c}"><span class="pot__in"><b>${t}</b><span class="amt"></span></span></button>`).join('');
+const pour = () => { const left = 6 - split.reduce((a, b) => a + b); [...$('row').children].forEach((p, i) => { p.style.setProperty('--f', split[i]); p.querySelector('.amt').textContent = '$' + split[i]; p.setAttribute('aria-disabled', !left); p.setAttribute('aria-label', `${POTS[i][0]}, $${split[i]}. ${left ? 'Add a dollar' : 'No dollars left to add'}`); });
+  $('hand').innerHTML = left ? '<i></i>'.repeat(left) + `<span>${left === 1 ? 'One dollar' : left + ' dollars'} left. Press a pot.</span>` : `<span>${split[1] ? `At $${split[1]} a week, the $30 skateboard is ${Math.ceil(30 / split[1])} weeks away.` : 'Nothing saved this week. It happens.'}</span>`; };
+$('row').onclick = e => { const p = e.target.closest('.pot'); if (!p || split.reduce((a, b) => a + b) === 6) return; split[p.dataset.i]++; pour(); clink(); }; $('reset').onclick = () => { split.fill(0); pour(); }; pour();
+
+$('dog').onclick = () => { bump($('dog'), 'wag', 1300); $('woof').textContent = 'Woof.'; ui.say('Woof'); setTimeout(() => $('woof').textContent = '', 1500); };
+$('flip').onclick = e => { const y = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', y); e.currentTarget.setAttribute('aria-label', y ? '$40 a year. Flip the coin for the monthly price' : '$4 a month. Flip the coin for the yearly price'); ui.say(y ? '$40 a year' : '$4 a month'); clink(); };
+const nav = $('nav'), mb = $('menu'), menu = on => { nav.classList.toggle('is-open', on); mb.setAttribute('aria-expanded', on); }; mb.onclick = () => menu(!nav.classList.contains('is-open')); nav.onclick = e => e.target.closest('a') && menu(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { menu(false); mb.focus(); } });
+
+/* Name the jar */
+const kid = $('kid'), jar2 = $('jar2'); let week = 5; jar2.innerHTML = jarArt('?', week); const tag = jar2.querySelector('[data-label]'), pile2 = jar2.querySelector('[data-pile]');
+const label = () => { const t = kid.value.trim(); tag.textContent = t || '?'; tag.setAttribute('font-size', Math.min(56, 440 / Math.max(1, t.length))); };
+const oops = on => { $('oops').hidden = !on; on ? kid.setAttribute('aria-invalid', 'true') : kid.removeAttribute('aria-invalid'); };
+kid.oninput = () => { label(); if (kid.value.trim()) oops(false); };
+const setWeek = v => { const up = v > week; week = Math.max(1, Math.min(17, v)); $('amt').textContent = '$' + week; $('less').setAttribute('aria-disabled', week === 1); $('more').setAttribute('aria-disabled', week === 17); pile2.innerHTML = order.slice(0, week).map((i, k) => coin(SPOTS[i], up && k === week - 1 ? 'fall' : '')).join(''); };
+$('less').onclick = () => week > 1 && setWeek(week - 1); $('more').onclick = () => { if (week < 17) { setWeek(week + 1); clink(); } };
+document.querySelectorAll('[data-end]').forEach(a => a.onclick = e => { e.preventDefault(); $('end').scrollIntoView(); ($('form').hidden ? $('done-h') : kid).focus({ preventScroll: true }); });
+const make = (focus = true) => { const t = kid.value.trim(); if (!t) { oops(true); bump(jar2, 'no', 520); focus && kid.focus(); return; } oops(false); label(); $('h-end').textContent = 'Clink.'; $('done-h').textContent = `${t}’s jar is ready.`; $('done-p').textContent = `The first $${week} drops in on Saturday 2 January. Now pick a job. Start with something easy, like socks.`; $('form').hidden = true; $('done').hidden = false; bump(jar2); clink(); if (focus) $('done-h').focus({ preventScroll: true }); };
+$('form').onsubmit = e => { e.preventDefault(); make(); };
+$('another').onclick = e => { if (e.detail > 1) return; /* the second half of a double press on Make the jar */ $('h-end').textContent = 'Who is it for?'; kid.value = ''; label(); $('done').hidden = true; $('form').hidden = false; kid.focus(); };
+document.addEventListener('ui:state', () => { if (ui.state === 'default') return; if (ui.state === 'ready') kid.value = 'Bee'; make(false); requestAnimationFrame(() => $('end').scrollIntoView({ behavior: 'instant' })); });
+</script>
+</body>
+</html>

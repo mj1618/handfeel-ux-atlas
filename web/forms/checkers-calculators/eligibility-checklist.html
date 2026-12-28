@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home loan requirements checklist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1120px; margin-inline: auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); }
+  .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } }
+  /* ---------- This option ---------- */
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8) var(--sp-10); align-items: start; margin-top: var(--sp-6); }
+  .list { padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .req { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 2px var(--sp-4); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .req__mark { width: 24px; height: 24px; display: grid; place-items: center; color: var(--text-muted); } .req__mark .ui-icon { width: 24px; height: 24px; } .req.is-met .req__mark { color: var(--good); } .req.is-not .req__mark { color: var(--bad); }
+  .req h3 { font-size: var(--fs-14); line-height: 24px; font-weight: var(--fw-strong); } .req__why { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .req__in { grid-column: 3; grid-row: 1 / span 2; } .req--money .req__in { grid-column: 2 / -1; grid-row: auto; display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); margin-top: var(--sp-3); } .req--money .ui-field { width: 176px; }
+  .req__say { grid-column: 2 / -1; margin-top: var(--sp-2); font-size: var(--fs-13); line-height: 20px; } .req.is-not .req__say, .req.is-unsure .req__say { padding: var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); }
+  .out { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .out h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .out .ui-progress { width: 100%; } .out p { text-wrap: pretty; }
+  .out__head { display: flex; gap: 10px; } .out__head .ui-icon { flex: none; width: 24px; height: 24px; margin-top: 2px; } .out__head .is-ok { color: var(--good); }
+  .acts { display: grid; gap: var(--sp-2); }
+  .small { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .bar { display: none; }
+  @media (max-width: 860px) {
+    html { --bar-bottom: 72px; }
+    .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); margin-top: var(--sp-5); } .out { position: static; padding: var(--sp-4); }
+    .wrap { padding-bottom: 96px; } .bar:not([hidden]) { position: fixed; inset: auto 0 0; z-index: 4; display: flex; align-items: center; gap: var(--sp-3); padding: 10px var(--sp-4); border-top: 1px solid var(--line-press); background: var(--surface); } .bar p { flex: 1; min-width: 0; line-height: 20px; } .bar small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  }
+  @media (max-width: 640px) { .req { gap: 2px var(--sp-3); } .req__in { grid-column: 2 / -1; grid-row: auto; margin-top: var(--sp-3); } .req__in .ui-segment { display: flex; } .req__in .ui-segment > button { flex: 1; min-height: 44px; } .req--money .ui-field { width: auto; flex: 1 1 130px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1>Can you get this home loan?</h1><p class="lead">These are all our requirements. Answer each one to see where you stand. Nothing goes on your credit record.</p></header>
+  <div class="two">
+    <ul class="list" id="list"></ul>
+    <aside class="out" id="out" aria-label="Your result"><div class="out__head" id="out-h"></div><progress class="ui-progress ui-progress--thick" id="bar" max="6" value="0" aria-label="Requirements met"></progress><p id="out-p"></p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="act"></button><button class="ui-btn ui-btn--lg" id="keep"><i data-ui-icon="copy"></i><span>Copy this list</span></button></div><p class="small">A guide, not an offer. We decide after we have seen your papers.</p></aside>
+  </div>
+</main>
+<div class="bar" id="foot"><p><b id="foot-t"></b><small id="foot-s"></small></p><button class="ui-btn ui-btn--lg" id="foot-go"></button></div>
+<script>
+/* The same home, loan and rules in every option of this type. An invented lender. */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], by = (id) => document.getElementById(id);
+const US = { price: 680000, deposit: 120000, rate: 6.1, years: 30, council: 2100, cover: 1680 };
+const LEAST = 0.05, FREE = 0.2; // the smallest deposit we lend on, and the deposit from which there is no loan insurance
+const dollars = (n) => (Math.round(n) < 0 ? '\u2212' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-AU');
+const plain = (n) => Math.round(n).toLocaleString('en-AU');
+const part = (n) => `${+(n * 100).toFixed(1)}%`;
+const rateText = (n) => `${n.toFixed(2)}%`;
+const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+/* 680000, $680,000, 680k and 1.2m are all read. Anything else is no number. */
+const readMoney = (t) => { const m = /^(\d*\.?\d+)(k|m)?$/.exec(String(t).toLowerCase().replace(/[$,\s]/g, '')); return m ? m[1] * ({ k: 1e3, m: 1e6 }[m[2]] || 1) : NaN; };
+const readRate = (t) => { const s = String(t).replace(/[%\s]/g, '').replace(',', '.'); return /^\d*\.?\d+$/.test(s) ? +s : NaN; };
+const insuranceShare = (d) => (d >= FREE ? 0 : d >= 0.15 ? 0.01 : d >= 0.1 ? 0.018 : 0.03);
+const repayment = (loan, rate, years) => { const n = years * 12, r = rate / 1200; return r ? (loan * r) / (1 - (1 + r) ** -n) : loan / n; };
+function work(f) {
+  const base = Math.max(0, f.price - f.deposit), share = f.deposit / f.price, fee = Math.round(base * insuranceShare(share)), loan = base + fee;
+  const pay = repayment(loan, f.rate, f.years), council = (f.council || 0) / 12, cover = (f.cover || 0) / 12;
+  return { base, share, fee, loan, pay, council, cover, total: pay + council + cover, interest: pay * f.years * 12 - loan };
+}
+/* The first payment is in January 2027. */
+const monthAt = (n, short) => { const m = ui.date.MONTHS[(n - 1) % 12]; return `${short ? m.slice(0, 3) : m} ${2027 + Math.floor((n - 1) / 12)}`; };
+function faults(f) {
+  const e = {};
+  if (!(f.price >= 50000)) e.price = Number.isNaN(f.price) ? 'Enter the price of the home, such as 680,000' : 'Enter the whole price, such as 680,000';
+  else if (f.price > 10e6) e.price = 'We lend on homes up to $10,000,000';
+  if (Number.isNaN(f.deposit)) e.deposit = 'Enter your deposit, such as 120,000';
+  else if (!e.price && f.deposit >= f.price) e.deposit = 'This pays for the whole home, so you need no loan';
+  else if (!e.price && f.deposit < f.price * LEAST) e.deposit = `We lend from a deposit of 5%, which is ${dollars(f.price * LEAST)} here`;
+  if (!(f.rate > 0 && f.rate <= 20)) e.rate = 'Enter a rate between 0.1 and 20, such as 6.10';
+  for (const k of ['council', 'cover']) if (k in f && Number.isNaN(f[k])) e[k] = 'Enter an amount, or 0';
+  return e;
+}
+/* Shows or clears the message under a field without drawing the field again. */
+function mark(input, msg) {
+  const box = input.closest('.ui-field'), p = $('.ui-error', box);
+  p.hidden = !msg; if (msg) $('span', p).textContent = msg;
+  msg ? input.setAttribute('aria-invalid', 'true') : input.removeAttribute('aria-invalid');
+}
+let sayAt; const sayLater = (t) => { clearTimeout(sayAt); sayAt = setTimeout(() => ui.say(t), 900); };
+/* What the lender asks for. The same rules in both checkers of this type. */
+const MOST = 0.35, PAPERS = ['Photo ID for everybody who is buying', 'Payslips for the last 3 months', 'Bank statements for the last 3 months', 'The sale contract, if you have one'];
+const strain = (a) => { const r = work({ ...US, ...a }), month = a.income / 12; return { ...r, month, out: r.pay + a.debts, share: (r.pay + a.debts) / month }; };
+const fits = (a) => strain(a).share <= MOST;
+/* The nearest single change that makes it fit: a cheaper home, a larger deposit, or more income. */
+function ways(a) {
+  const seek = (lo, hi, step, ok, up) => { const n = Math.round((hi - lo) / step); for (let i = 0; i <= n; i++) { const v = up ? lo + i * step : hi - i * step; if (ok(v)) return v; } return null; };
+  const s = strain(a);
+  return {
+    price: seek(50000, a.price, 1000, (v) => a.deposit < v && a.deposit >= v * LEAST && fits({ ...a, price: v })),
+    deposit: seek(a.deposit, a.price * 0.9, 1000, (v) => fits({ ...a, deposit: v }), true),
+    income: Math.ceil((s.out / MOST) * 12 / 1000) * 1000,
+  };
+}
+
+/* A press beside the digits of a field that already has the focus would put the cursor in front of them, and the new figure would run into the old one. */
+document.addEventListener('click', (e) => { const i = e.target; if (i.matches?.('.ui-input--num')) setTimeout(() => { if (i === document.activeElement && i.value && i.selectionStart === 0 && i.selectionEnd === 0) i.select(); }); });
+
+/* ---------- This option ---------- */
+/* met, not, unsure or open: worked out from the answer, never stored. */
+const R = [
+  { id: 'live', t: 'You will live in the home', why: 'Not for a home you rent out.', opts: 'yn', fix: 'Look at our rental property loan instead. It starts from a 10% deposit.' },
+  { id: 'status', t: 'One buyer is a citizen or permanent resident', why: 'Of Australia. It does not matter which of you.', opts: 'ynu', fix: 'On a temporary visa, look at our visa home loan. It starts from a 20% deposit.', find: 'Your visa letter says “permanent” or “temporary”. You can also call us, and we look it up with you.' },
+  { id: 'job', t: 'Your income has been steady for 2 years', why: 'The same kind of work counts, also with another employer.', opts: 'ynu', fix: 'Call us. With a new job or business we look at your papers together, and it can still be a yes.', find: 'If you changed jobs but not the kind of work, it counts as steady. Your last two tax returns show it.' },
+  { id: 'late', t: 'No missed loan or card payments this year', why: 'More than 30 days late counts as missed.', opts: 'ynu', fix: 'Wait until 12 months after the last missed payment, or call us if it was a mistake.', find: 'Ask for your credit report. It is free every 3 months and lists every late payment.' },
+  { id: 'dep', t: 'Your deposit is 5% of the price or more', why: '', money: [['price', 'Home price'], ['deposit', 'Your deposit']] },
+  { id: 'fit', t: 'Repayments and debts are 35% of your income or less', why: 'Income before tax, of everybody who is buying.', money: [['income', 'Income a year'], ['debts', 'Other debts a month']] },
+];
+const YN = { yn: [['yes', 'Yes'], ['no', 'No']], ynu: [['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure']] };
+let a = {};
+const touched = new Set(), num = (k) => a[k] !== undefined && !Number.isNaN(a[k]);
+function look(r) {
+  if (r.opts) return { yes: ['met', ''], no: ['not', r.fix], unsure: ['unsure', r.find] }[a[r.id]] || ['open', ''];
+  if (r.money.some(([k]) => Number.isNaN(a[k]) && touched.has(k))) return ['open', 'Write the amounts as numbers, such as 138,000 or 138k.'];
+  if (r.id === 'dep') {
+    if (!num('price') || !num('deposit') || a.price < 50000 || a.price > 10e6) return ['open', !touched.has('price') || !num('price') ? '' : a.price < 50000 ? 'Enter the whole price, such as 680,000.' : a.price > 10e6 ? 'We lend on homes up to $10,000,000.' : ''];
+    const s = part(a.deposit / a.price); return a.deposit >= a.price * LEAST ? ['met', `Yours is ${s} of the price.${a.deposit < a.price * FREE ? ` From 20%, ${dollars(a.price * FREE)}, there is no loan insurance to pay.` : ''}`] : ['not', `Yours is ${s}. You need ${dollars(a.price * LEAST)} for this home, ${dollars(a.price * LEAST - a.deposit)} more.`];
+  }
+  if (!num('income') || !num('debts') || a.income < 5000) return ['open', a.income > 0 && a.income < 5000 && touched.has('income') ? 'Enter the income for a whole year, such as 138,000.' : ''];
+  if (look(R[4])[0] !== 'met' || a.deposit >= a.price) return ['open', 'This needs a home price and a deposit that is large enough, in the lines above.'];
+  const s = strain(a), t = `Yours take ${part(s.share)}: ${dollars(s.pay)} for the loan and ${dollars(a.debts)} for debts, out of ${dollars(s.month)} a month.`;
+  if (s.share <= MOST) return ['met', t];
+  const w = ways(a); return ['not', `${t} It would fit with ${[w.price && `a home for up to ${dollars(w.price)}`, w.deposit && `a deposit of ${dollars(w.deposit)}`].filter(Boolean).join(', or with ') || `an income of ${dollars(w.income)} a year`}.`];
+}
+const ICON = { met: 'check-circle', not: 'x-circle', unsure: 'help', open: 'circle' }, WORD = { met: 'Met', not: 'Not met', unsure: 'Not sure', open: 'Not answered' };
+/* Drawn once. Later only marks and words change, so typing keeps its cursor and its undo. */
+by('list').innerHTML = R.map((r) => `<li class="req${r.money ? ' req--money' : ''}" id="r-${r.id}" tabindex="-1" style="outline-offset:4px"><span class="req__mark"></span><div><h3 id="t-${r.id}">${r.t}</h3>${r.why ? `<p class="req__why">${r.why}</p>` : ''}</div>
+  <div class="req__in">${r.opts ? `<span class="ui-segment" role="group" aria-labelledby="t-${r.id}" data-r="${r.id}">${YN[r.opts].map(([v, t]) => `<button type="button" value="${v}" aria-pressed="false">${t}</button>`).join('')}</span>`
+    : r.money.map(([k, t]) => `<div class="ui-field"><label class="ui-label" for="i-${k}">${t}</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="i-${k}" data-k="${k}" inputmode="decimal" autocomplete="off" aria-describedby="s-${r.id}"></div></div>`).join('')}</div><p class="req__say" id="s-${r.id}" hidden></p></li>`).join('');
+let was = '';
+function draw(quiet) {
+  const all = R.map((r) => [r, ...look(r)]), n = (s) => all.filter((x) => x[1] === s).length, met = n('met'), not = n('not'), unsure = n('unsure'), open = n('open');
+  for (const [r, s, t] of all) {
+    const li = by(`r-${r.id}`); li.className = `req${r.money ? ' req--money' : ''} is-${s}`;
+    const m = $('.req__mark', li); if (m.dataset.s !== s) { m.dataset.s = s; m.innerHTML = `${ui.icon(ICON[s])}<span class="ui-sr">${WORD[s]}</span>`; }
+    const p = $('.req__say', li); p.textContent = t; p.hidden = !t;
+    $$('.ui-segment button', li).forEach((b) => b.setAttribute('aria-pressed', b.value === a[r.id]));
+  }
+  const end = !open, left = (k) => count(k, 'requirement');
+  const many = unsure > 1 ? `${unsure} things` : 'one thing', [icon, title, text, act] = not ? ['x-circle', not === 1 ? 'One thing is in the way' : `${not} things are in the way`, `You meet ${met} of 6. ${not === 1 ? 'The line that is not met says' : 'The lines that are not met say'} what you can do.`, 'Show me']
+    : !end ? ['', `${met} of 6 met`, open === 1 ? 'One left to answer. Then you get your result.' : `Answer ${open === 6 ? 'all' : 'the other'} ${open} to get your result.`, 'Next one to answer']
+    : unsure ? ['help', `Probably, if you can clear up ${many}`, `You meet ${met} of 6 and are not sure about ${unsure === 1 ? 'one' : unsure}. ${unsure === 1 ? 'The line says' : 'Their lines say'} how to find out.`, 'Show me']
+    : ['check-circle', 'Yes, you can probably get this loan', `You meet all 6. You would borrow ${dollars(strain(a).loan)} at about ${dollars(strain(a).pay)} a month.`, 'Apply with these answers'];
+  by('out-h').innerHTML = `${icon ? `<span class="${met === 6 ? 'is-ok' : ''}">${ui.icon(icon)}</span>` : ''}<h2>${title}</h2>`;
+  by('bar').value = met; by('out-p').textContent = text; by('act').textContent = act; by('act').dataset.to = not ? 'not' : open ? 'open' : unsure ? 'unsure' : 'apply';
+  by('foot-t').textContent = title; by('foot-s').textContent = !not && !end ? `${open} to answer` : `${met} of 6 met`; by('foot-go').textContent = !end && !not ? 'Next' : 'See result';
+  if (!quiet && was !== title) sayLater(`${title}. ${text}`); was = title;
+}
+by('list').addEventListener('click', (e) => { const b = e.target.closest('.ui-segment button'); if (b) { a[b.parentElement.dataset.r] = b.value; draw(); } });
+by('list').addEventListener('input', (e) => { const k = e.target.dataset.k; if (k) { a[k] = e.target.value.trim() ? readMoney(e.target.value) : undefined; draw(); } });
+by('list').addEventListener('change', (e) => { const k = e.target.dataset.k; if (!k) return; touched.add(k); if (num(k)) ui.write(e.target, plain(a[k])); Number.isNaN(a[k]) ? e.target.setAttribute('aria-invalid', 'true') : e.target.removeAttribute('aria-invalid'); draw(); });
+function go(s) { const r = R.find((x) => look(x)[0] === s); if (!r) return; const li = by(`r-${r.id}`), c = $('button, input', li); li.scrollIntoView({ block: 'center' }); (s === 'open' ? r.money ? $$('input', li).find((i) => !num(i.dataset.k)) || c : c : li).focus({ preventScroll: true }); }
+const act = () => { const to = by('act').dataset.to; to === 'apply' ? ui.toast('The application opens here, with your answers filled in.') : go(to); };
+by('act').addEventListener('click', act);
+by('foot-go').addEventListener('click', () => (by('act').dataset.to === 'open' ? go('open') : by('out').scrollIntoView({ block: 'center' })));
+by('keep').addEventListener('click', () => { navigator.clipboard?.writeText(R.map((r) => { const [s, t] = look(r); return `${WORD[s]}: ${r.t}${t ? `. ${t}` : ''}`; }).join('\n')).catch(() => {}); ui.toast('List copied, with your answers', { kind: 'good' }); });
+new IntersectionObserver(([e]) => { by('foot').hidden = e.isIntersecting; }, { threshold: 0.2 }).observe(by('out'));
+document.addEventListener('ui:state', () => {
+  const all = { live: 'yes', status: 'yes', job: 'yes', late: 'yes', price: US.price, deposit: US.deposit, income: 138000, debts: 450 };
+  a = { all, met: { ...all }, 'not-met': { ...all, income: 112000 }, 'not-sure': { ...all, job: 'unsure' }, empty: {} }[ui.state] || { live: 'yes', status: 'yes', job: 'unsure', price: US.price, deposit: US.deposit };
+  touched.clear(); $$('#list input').forEach((i) => { i.value = num(i.dataset.k) ? plain(a[i.dataset.k]) : ''; }); draw(true);
+});
+</script>
+</body>
+</html>

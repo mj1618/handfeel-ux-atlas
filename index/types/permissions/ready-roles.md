@@ -3,13 +3,13 @@
 
 Pick a role by reading what it can and cannot do, then give it to someone.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md
-Rebuild it with the product's own components. Not tested yet.
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md
+Rebuild it with the product's own components. 
 
 - Best for: Most team products, above all in their first years and for teams under about 50 people.
 - Avoid when: Many customers need exceptions, or access differs per project or location.
 - Gains: One decision per person; Reads like a job description, so an owner needs no training; Easy to support: everybody has the same few roles
-- Costs: No place for exceptions, so people get a role that is too powerful; Adding or changing a role later touches every customer
+- Costs: No exceptions: one more right means a whole other role; To find who can do one thing you open every role; Adding or changing a role later touches every customer
 - Seen in: Shopify, Slack, Jobber
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/ready-roles.html (add `?state=change-role`, `?state=last-owner`, `?state=read-only`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/ready-roles.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/ready-roles-phone.jpg)
@@ -28,18 +28,19 @@ Rebuild it with the product's own components. Not tested yet.
 1. Open the page: one role is chosen and explained
 2. Press another role: the right side changes at once
 3. Press “Give someone this role”, or “Change role” beside a person
-4. A dialog asks for person and new role. As soon as both are chosen it lists what the person can now also do, and what they can no longer do
+4. A dialog asks for person and new role. As soon as both are chosen it lists what the person can now also do, and what they can no longer do. The two fields stay where they are while the list grows
 5. Confirm with “Change Zoe’s role”. The person appears in the new role, with Undo in a message
 
 ## Behaviour
 
 - One role per person
 - Cannot lists what people would expect of this role and do not get, not everything that is missing
-- Gains and losses are worked out from the two roles: sensitive ones first, at most five, then “and 12 more”
-- The change works from the next page that person opens
+- Gains and losses are worked out from the two roles: sensitive ones first and marked Sensitive. Up to six are listed, otherwise five and “Show 6 more”, which opens the rest in place
+- Undo in the message puts the person back in the old role. The second press of a double press does nothing
 - The only owner cannot change role. The dialog says to make somebody else an owner first, and the button stays off
 - Changing your own role to one without access to this page warns that you will lose it
 - The people without the right to change roles see the same page without buttons, open at their own role
+- “All 44 permissions” stays open while going from role to role, so roles can be compared line by line
 
 ## States
 
@@ -72,6 +73,7 @@ First the list of roles with their sentences. A role opens as its own page with 
 - Lines start with a verb: “Refund up to $200”
 - Give the limit in the words, not in a note
 - The button names the person: “Change Zoe’s role”
+- Say in the plain lines who can export customer lists and refund large sums: these are what owners look for
 
 ## The same job elsewhere
 
@@ -85,5 +87,13 @@ First the list of roles with their sentences. A role opens as its own page with 
 - [Access level per area](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/access-levels-by-area.md): Set None, View, Edit or Full for each area of the product.
 - [Members table with roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/list-with-roles.md) in Team members and invitations: Everyone in one table. Change a role in the row, and see open invitations on top.
 - Alternative to [Permission matrix](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/grid-of-rights.md): Permissions down, roles across. Press a cell to change it.
+- Alternative to [Temporary access](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/temporary-access.md): Give extra access until a set day or hour. It ends by itself.
 - Alternative to [View as another user](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/view-as-user.md): See the product with somebody else’s access, and ask why something is hidden.
-- Alternative to [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md) in Team members and invitations: Give each company directory group a role. People come, change and go with the group.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a job description. You decide once per person and see at once what changes, until you need one exception.
+- Reached 8 of 16 goals, 3.2 presses on average, ease 3.6 of 7
+- Easy: Can and Cannot answer the usual questions without a press; The dialog lists gains and losses before you confirm
+- Hard: One more right means a whole other role; Finding everybody who can do one thing takes a visit to every role
+- Verdict: ship

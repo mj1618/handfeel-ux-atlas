@@ -30,6 +30,7 @@ h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacin
 .qty { display: flex; align-items: center; gap: 10px; } .qty .ui-stepper { width: 116px; } .qty span:last-child { width: 32px; } .sum { text-align: right; } .sum.is-none { color: var(--text-muted); }
 .how { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-top: 8px; } .how[hidden] { display: none; } .how .ui-select { flex: 0 1 230px; min-width: 0; } .warnline { flex: 1 0 100%; display: flex; gap: 6px; color: var(--warn); font-size: var(--fs-13); line-height: var(--lh-13); } .warnline[hidden] { display: none; } .warnline svg { flex: none; margin-top: 1px; }
 .extra { display: grid; gap: 4px; margin-top: 20px; } .extra label { padding: 6px 0; }
+.extra[hidden] { display: none; }
 .bill { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); position: sticky; top: 24px; } .bill .ui-totals { width: 100%; } .bill .to { display: grid; gap: 4px; } .bill .to h3 { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } .to div { display: flex; justify-content: space-between; gap: 12px; }
 .none { padding: 12px 0; color: var(--text-muted); }
 .foot { display: none; }
@@ -37,8 +38,8 @@ h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacin
 @media (max-width: 860px) { .cols { gap: 24px; } .bill { position: static; } }
 @media (max-width: 640px) {
   .lines > li { grid-template-columns: 56px minmax(0, 1fr) auto; } .what { grid-column: 2 / -1; } .qty { grid-column: 2; margin-top: 6px; } .sum { grid-column: 3; margin-top: 6px; } .past { grid-column: 2; margin-top: 6px; } .how { grid-column: 1 / -1; } .how .ui-select { flex: 1 1 100%; }
-  .bill { padding: 0; border: 0; } .bill .go { display: none; } main:has(.bill) { padding-bottom: 112px; }
-  .foot:not([hidden]) { display: grid; position: fixed; z-index: 4; inset: auto 0 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); }
+  .bill { padding: 0; border: 0; } .bill .go { display: none; } main:has(.bill) { padding-bottom: 136px; }
+  .foot:not([hidden]) { display: grid; gap: 8px; position: fixed; z-index: 4; inset: auto 0 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); }
 }
 </style>
 </head>
@@ -71,39 +72,42 @@ const land = (id) => { const h = by(id); if (h) { h.focus({ preventScroll: true 
 
 // ==== This option ====
 const WHY = ['Too small', 'Too big', 'Not as expected', 'Changed their mind', 'Arrived faulty or damaged', 'Wrong item sent'], OURS = WHY.slice(4);
-let q, why, stock, extra, touched, back, card;
+let q, why, stock, extra, touched, back, card, gift, when, sent, posted, pending, waits;
 function make(kind) {
-  q = { boots: 1, jumper: 0, tee: 1, scarf: 0 }; why = { boots: 'Too small', tee: 'Not as expected' }; stock = {}; extra = { postage: false, label: true, mail: true }; touched = {}; back = {}; card = CARD;
+  q = { boots: 1, jumper: 0, tee: 1, scarf: 0 }; why = { boots: 'Too small', tee: 'Not as expected' }; stock = {}; extra = { postage: false, label: true, mail: true }; touched = {}; back = {}; card = CARD; gift = GIFT; when = {}; sent = null; posted = false; pending = 0; waits = false;
   if (kind === 'nothing-chosen') q = { boots: 0, jumper: 0, tee: 0, scarf: 0 }, why = {};
   if (kind === 'whole-order') { q = { boots: 1, jumper: 1, tee: 3, scarf: 1 }; why = { boots: OURS[1], jumper: OURS[1], tee: OURS[1], scarf: OURS[1] }; auto(); }
   if (kind === 'faulty-item') { q = { boots: 0, jumper: 1, tee: 0, scarf: 0 }; why = { jumper: OURS[0] }; auto(); }
-  if (kind === 'already-refunded') { back = { boots: 1 }; card = r2(CARD - 134.10); q.boots = 0; q.tee = 2; }
+  if (kind === 'already-refunded') { back = { boots: 1 }; when = { boots: 'Refunded 22 December' }; card = r2(CARD - 134.10); q.boots = 0; q.tee = 2; }
 }
-const left = (id) => ITEMS[id].n - (back[id] ?? 0), chosen = () => Object.keys(q).filter((id) => q[id]), spare = () => r2(card + GIFT);
+const left = (id) => ITEMS[id].n - (back[id] ?? 0), chosen = () => Object.keys(q).filter((id) => q[id]), spare = () => r2(card + gift);
 // Our mistake: no label fee. When it is the reason for everything, the delivery goes back too. Somebody who set a box by hand keeps it.
-function auto() { const c = chosen(), bad = c.filter((id) => OURS.includes(why[id])).length; if (!touched.label) extra.label = !bad; if (!touched.postage) extra.postage = bad > 0 && bad === c.length; c.forEach((id) => { if (!touched[id]) stock[id] = why[id] !== OURS[0]; }); }
-function total() { const goods = r2(chosen().reduce((t, id) => t + q[id] * ITEMS[id].paid, 0)), post = extra.postage ? POSTAGE : 0, label = extra.label && goods ? LABEL : 0; return { goods, post, label, sum: Math.max(0, r2(goods + post - label)) }; }
+function auto() { const c = chosen(), bad = c.filter((id) => OURS.includes(why[id])).length; if (!touched.label) extra.label = !bad; if (posted) extra.postage = false; else if (!touched.postage) extra.postage = bad > 0 && bad === c.length; c.forEach((id) => { if (!touched[id]) stock[id] = why[id] !== OURS[0]; }); }
+function total() { const goods = r2(chosen().reduce((t, id) => t + q[id] * ITEMS[id].paid, 0)), post = extra.postage ? POSTAGE : 0, label = extra.label && goods ? LABEL : 0; return { goods, post, label, sum: Math.min(spare(), Math.max(0, r2(goods + post - label))) }; }
+// After a refund the order opens again with that money and those items taken off, so nothing can be refunded twice
+function settle() { if (!sent) return false; chosen().forEach((id) => { back[id] = (back[id] ?? 0) + q[id]; when[id] = waits ? 'Waits for bank details' : 'Refunded today'; }); if (waits) pending = r2(pending + sent); const c = Math.min(sent, card); card = r2(card - c); gift = r2(gift - (sent - c)); posted = posted || extra.postage; sent = null; q = { boots: 0, jumper: 0, tee: 0, scarf: 0 }; why = {}; stock = {}; touched = {}; extra = { ...extra, postage: false, label: true }; return true; }
 function draw() {
-  by('page').innerHTML = `<header class="head"><h1 id="h" tabindex="-1">Refund order 6214</h1><p>Elena Marsh paid $331.20 on Monday 14 December. Delivered on Thursday 17 December.</p></header>
+  by('page').innerHTML = `<header class="head"><h1 id="h" tabindex="-1">Refund order 6214</h1><p>Elena Marsh paid $331.20 on Monday 14 December. Delivered on Thursday 17 December.${spare() + pending < PAID ? ` ${money(PAID - spare() - pending)} is already refunded.` : ''}${pending ? ` ${money(pending)} waits for her bank details.` : ''}</p></header>
   <div class="ui-with-aside cols"><section aria-label="Items"><ul class="lines">${Object.entries(ITEMS).map(([id, i]) => `<li data-id="${id}">${pic(id)}<div class="what"><b>${i.name}</b><small>${i.ver}</small><small>${money(i.paid)} ${i.n > 1 ? 'each' : 'paid'}${i.final ? ', final sale' : ', after 10% off'}</small></div>
     ${left(id) ? `<div class="qty"><span class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer ${i.name}">${ui.icon('minus', 'sm')}</button><input class="ui-input" type="number" min="0" max="${left(id)}" value="${q[id]}" aria-label="How many to refund: ${i.name}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more ${i.name}">${ui.icon('plus', 'sm')}</button></span><span class="mute small">of ${left(id)}</span></div><span class="ui-num sum"></span>
     <div class="how"><span class="ui-select ui-select--sm"><select aria-label="Reason: ${i.name}"><option value="">Reason, optional</option>${WHY.map((w) => `<option ${why[id] === w ? 'selected' : ''}>${w}</option>`).join('')}</select></span><label class="ui-choice"><input class="ui-check" type="checkbox"><span>Put back in stock</span></label>${i.final ? `<p class="warnline">${ui.icon('alert', 'sm')}<span>Final sale. Refund it only when it is faulty or you make an exception.</span></p>` : ''}</div>`
-    : `<span class="mute small past">Refunded 22 December</span><span class="ui-num sum mute">${money(i.paid * i.n)}</span>`}</li>`).join('')}</ul>
-    <div class="extra"><label class="ui-choice"><input class="ui-check" type="checkbox" id="postage"><span>Refund the $12.00 delivery too</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="label"><span class="ui-choice__text"><span>Take off $8.00 for the return label</span><span class="ui-small ui-muted" id="labelwhy"></span></span></label></div></section>
+    : `<span class="mute small past">${when[id]}</span><span class="ui-num sum mute">${money(i.paid * i.n)}</span>`}</li>`).join('')}</ul>
+    <div class="extra"><label class="ui-choice"><input class="ui-check" type="checkbox" id="postage" ${posted ? 'disabled' : ''}><span>${posted ? 'The $12.00 delivery is refunded' : 'Refund the $12.00 delivery too'}</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="label"><span class="ui-choice__text"><span>Take off $8.00 for the return label</span><span class="ui-small ui-muted" id="labelwhy"></span></span></label></div></section>
     <aside class="bill" aria-labelledby="bh"><h2 id="bh">Refund</h2><div id="bill"></div><label class="ui-choice" id="mailbox"><input class="ui-check" type="checkbox" id="mail" ${extra.mail ? 'checked' : ''}><span>Email Elena a receipt</span></label><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-go></button></div><p class="small mute">A refund cannot be taken back once it is sent.</p></aside></div>`;
-  by('foot').hidden = false; by('foot').innerHTML = '<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-go></button>';
+  by('foot').hidden = false; by('foot').innerHTML = '<p class="small mute" id="parts"></p><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-go></button>';
   ui.enhance(by('page')); update();
 }
 function update() {
   document.querySelectorAll('.lines > li').forEach((li) => { const id = li.dataset.id, inp = li.querySelector('input[type=number]'); if (!inp) return;
     const s = li.querySelector('.sum'); s.textContent = money(q[id] * ITEMS[id].paid); s.classList.toggle('is-none', !q[id]); li.querySelector('.how').hidden = !q[id]; li.querySelector('.how input').checked = !!stock[id]; const w = li.querySelector('.warnline'); if (w) w.hidden = OURS.includes(why[id]); });
-  by('postage').checked = extra.postage; by('label').checked = extra.label; const ours = chosen().some((id) => OURS.includes(why[id])); by('labelwhy').textContent = ours ? 'Off when something was faulty or wrong, because that was our mistake' : 'Your return rule when a customer changes their mind';
+  by('postage').checked = extra.postage; by('label').checked = extra.label; const ours = chosen().some((id) => OURS.includes(why[id])); document.querySelector('.extra').hidden = !spare(); by('labelwhy').textContent = ours ? 'Off when something was faulty or wrong, because that was our mistake' : 'Your return rule when a customer changes their mind';
   const t = total(), n = chosen().reduce((a, id) => a + q[id], 0), all = r2(spare() - t.sum);
   by('bill').innerHTML = t.sum ? `<dl class="ui-totals">${n ? `<dt>${some(n, 'item')}</dt><dd>${money(t.goods)}</dd>` : ''}${t.post ? `<dt>Delivery</dt><dd>${money(t.post)}</dd>` : ''}${t.label ? `<dt>Return label</dt><dd>${money(-t.label)}</dd>` : ''}<div class="ui-totals__sum"><dt>Refund</dt><dd aria-live="polite">${money(t.sum)}</dd></div></dl>
-    <div class="to" style="margin-top:16px"><h3>Goes back to</h3>${split(t.sum, card).map(([a, b]) => `<div><span>${a}</span><span class="ui-num">${money(b)}</span></div>`).join('')}<p class="small mute">On the card by Tuesday 5 January.${all ? ` ${money(all)} can still be refunded later.` : ' Nothing is left to refund after this.'}</p></div>` : '<p class="none">Choose how many of each item to refund. The sum adds up here.</p>';
-  by('mailbox').hidden = !t.sum; document.querySelectorAll('[data-go]').forEach((b) => { b.disabled = !t.sum; const word = t.sum ? `Refund ${money(t.sum)}` : 'Choose items to refund'; if (b.textContent !== word) b.textContent = word; });
+    <div class="to" style="margin-top:16px"><h3>Goes back to</h3>${split(t.sum, card).map(([a, b]) => `<div><span>${a}</span><span class="ui-num">${money(b)}</span></div>`).join('')}<p class="small mute">On the card by Tuesday 5 January.${all ? ` ${money(all)} can still be refunded later.` : ' Nothing is left to refund after this.'}</p></div>` : `<p class="none">${spare() ? 'Choose how many of each item to refund. The sum adds up here.' : 'Nothing is left to refund on this order.'}</p>`;
+  const parts = by('parts'); parts.hidden = !t.sum || !(t.post || t.label); parts.textContent = [n ? `${some(n, 'item')} ${money(t.goods)}` : '', t.post ? `delivery ${money(t.post)}` : '', t.label ? `less ${money(t.label)} for the label` : ''].filter(Boolean).join(', ').replace(/^d/, 'D');
+  by('mailbox').hidden = !t.sum; document.querySelectorAll('[data-go]').forEach((b) => { b.disabled = !t.sum; const word = t.sum ? `Refund ${money(t.sum)}` : spare() ? 'Choose items to refund' : 'Nothing left to refund'; if (b.textContent !== word) b.textContent = word; });
 }
-function receipt(sum, how) {
+function receipt(sum, how) { sent = total().sum; waits = !!how && !sum;
   const c = chosen(), shelf = c.filter((id) => stock[id]); by('foot').hidden = true; by('foot').innerHTML = '';
   by('page').innerHTML = `<div class="after"><header class="head"><h1 id="h" tabindex="-1">${how ?? `${money(sum)} refunded to Elena`}</h1><p>Order 6214, today at 11:20 am.</p></header>
     <dl class="ui-dl ui-dl--rows">${how ? '' : split(sum, card).map(([a, b]) => `<div><dt>${a}</dt><dd class="ui-num">${money(b)}</dd></div>`).join('') + '<div><dt>On the card by</dt><dd>Tuesday 5 January</dd></div>'}<div><dt>Items</dt><dd>${c.map((id) => `${q[id]} × ${ITEMS[id].name}`).join(', ') || 'Delivery only'}</dd></div>${shelf.length ? `<div><dt>Back in stock</dt><dd>${shelf.map((id) => `${ITEMS[id].name}, shelf ${ITEMS[id].shelf}`).join('<br>')}</dd></div>` : ''}<div><dt>Receipt</dt><dd>${extra.mail ? 'Emailed to elena.marsh@mail.example' : 'Not emailed'}</dd></div><div><dt>Can still be refunded</dt><dd class="ui-num">${money(spare() - sum)}</dd></div></dl>
@@ -118,12 +122,12 @@ function refused() {
 function show() { make(ui.state); if (ui.state === 'card-refused') { stock = { boots: true, tee: true }; refused(); } else if (ui.state === 'done') { stock = { boots: true, tee: true }; receipt(total().sum); } else { auto(); draw(); } }
 document.addEventListener('input', (e) => { const li = e.target.closest('.lines > li'); if (li && e.target.type === 'number') { const id = li.dataset.id; q[id] = Math.max(0, Math.min(left(id), Math.floor(+e.target.value) || 0)); auto(); update(); } });
 document.addEventListener('change', (e) => { const li = e.target.closest('.lines > li'), t = e.target;
-  if (li && t.type === 'number') t.value = q[li.dataset.id]; else if (li && t.tagName === 'SELECT') { why[li.dataset.id] = t.value; auto(); update(); } else if (li) { stock[li.dataset.id] = t.checked; touched[li.dataset.id] = true; }
+  if (li && t.type === 'number') ui.write(t, q[li.dataset.id]); else if (li && t.tagName === 'SELECT') { why[li.dataset.id] = t.value; auto(); update(); } else if (li) { stock[li.dataset.id] = t.checked; touched[li.dataset.id] = true; }
   if (t.id === 'postage' || t.id === 'label') { extra[t.id] = t.checked; touched[t.id] = true; update(); } if (t.id === 'mail') extra.mail = t.checked;
   if (t.name === 'way') document.querySelector('[data-way]').textContent = t.value === 'bank' ? 'Send Elena the link' : `Give ${money(total().sum)} credit`; });
 document.addEventListener('click', (e) => {
   const go = e.target.closest('[data-go]'); if (go && !go.disabled && go.getAttribute('aria-busy') !== 'true') { document.querySelectorAll('[data-go]').forEach((b) => b.setAttribute('aria-busy', 'true')); setTimeout(() => { if (!go.isConnected) return; receipt(total().sum); land('h'); }, 700); }
-  if (e.target.closest('[data-again]')) { make('default'); auto(); draw(); land('h'); }
+  if (e.target.closest('[data-again]')) { if (!settle()) make('default'); auto(); draw(); land('h'); }
   if (e.target.closest('[data-way]')) { const w = document.querySelector('[name=way]:checked').value, s = total().sum; receipt(w === 'bank' ? 0 : s, w === 'bank' ? 'Link sent. The refund waits for Elena' : `${money(s)} store credit given to Elena`); land('h'); } });
 show(); document.addEventListener('ui:state', show);
 </script>

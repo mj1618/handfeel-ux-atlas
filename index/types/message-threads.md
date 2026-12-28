@@ -3,8 +3,8 @@
 
 Let people follow what was said, see what is new, and answer.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: chat, message list, chat window, conversation view, thread, direct messages, DM, group chat, team chat, channel, email thread, email chain, reply in thread, video call, video meeting, message request, chat UI.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+8 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: chat, message list, chat window, conversation view, thread, direct messages, DM, group chat, team chat, channel, email thread, email chain, reply in thread, video call, video meeting, message request, chat UI, chat messages, conversation thread, direct message.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,11 +12,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If two to five people exchange short messages (or you are not sure): **Chat bubbles** (`chat-bubbles`). Everybody knows it from their phone, and who said what needs no reading.
 - If a team shares one room and reads a lot: **Channel message list** (`channel-message-list`). Rows on one edge read faster than bubbles on two, and names stay in view. Add side threads when talks start to cross.
 - If customers write long emails about one matter: **Collapsed email thread** (`collapsed-email-thread`). Old emails fold to a line, so the newest is what you read. Quoted text stays out of the way.
-- If several talks run at once in the same room: **Thread side panel** (`thread-side-panel`). Replies leave the main list.
+- If several talks run at once in the same room: **Thread side panel** (`thread-side-panel`). Replies leave the main list. Catching up takes the most presses, and what a thread decides has to be sent to the channel too.
 - If questions get lost, and somebody pays for it: **Chat with open questions on top** (`open-questions`). What waits for you stays on top until you answer. Add it to a chat you already have.
 - If anybody can write to your people: **Message requests** (`message-requests`). One answer for each new person, not one for each message. Add it in front of any of the others.
 - If people have to see or show something: an appointment, a lesson, an interview: **Video call** (`video-call`). A matter with several questions is settled in one go. Nothing is left to read afterwards, so write down what was agreed.
-- If every message belongs to an order, a case or a job, and people come back after hours or days: **Channel with topics** (`topics-in-a-channel`). A matter that ran for days reads like one talk, and whole topics can be skipped. Each new one needs a name first.
+- If every message belongs to an order, a case or a job, and people come back after hours or days: **Channel with topics** (`topics-in-a-channel`). You read topic by topic with one button and can skip whole ones. Each new one needs a name first.
 
 ## Compare
 
@@ -24,53 +24,53 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Chat bubbles | Mixed, quotes help a little | Fine for a few messages | You read and remember | Narrow, long texts fold | Best: made for it | Hard to follow with many people |
 | Channel message list | Mixed, each reply quotes | Starts at the first new one | Look for your name | Good, wide lines | Same list, tools behind dots | Talks cross each other |
-| Collapsed email thread | One subject only | New ones are open | Read the newest | Best: full page | Good, one column | Reply goes to the wrong people |
-| Thread side panel | Main list stays short | Several threads to open | Look in each thread | Panel is narrow | Thread covers the channel | Decisions hidden in a thread |
+| Collapsed email thread | One subject only | New ones are open | Read the newest | Best: full page | Good, two lines each | Reply goes to the wrong people |
+| Thread side panel | Main list stays short | Slow: open thread after thread | Look in each thread | Panel is narrow | Thread covers the channel | Decisions hidden in a thread |
 | Video call | One at a time | Nothing left to read | Asked on the spot | Show it on the screen | Works, small pictures | Nothing is written down |
-| Channel with topics | Best: one place for each | Pick topics, skip the rest | Look for your name | Good, wide lines | Topic list, then topic | Messages in the wrong topic |
+| Channel with topics | Best: one place for each | Best: Next, topic by topic | Last lines show your name | Good, wide lines | Topic list, then topic | Messages in the wrong topic |
 | Message requests | One person at a time | New people wait in a list | One decision for each person | Files held back until accepted | List, then the person | A real customer waits unseen |
-| Chat with open questions on top | Mixed, but questions stand apart | Your questions are on top | Best: a list, no search | Good, wide lines | List takes a third | Wrong or forgotten questions |
+| Chat with open questions on top | Mixed, but questions stand apart | Questions on top, then scroll back | Best: a list, no search | Good, wide lines | List takes a third | Wrong or forgotten questions |
 
 ## Options
 
 ### 1. Chat bubbles (`chat-bubbles`)
 
-Your messages on the right, theirs on the left, like on a phone. Best for: Short messages between two to about five people: colleagues, a customer and a shop, a guest and a host. Avoid when: More than about six people write, or texts are often longer than a few lines.
+Your messages on the right, theirs on the left, like on a phone. Best for: Short messages between two to about five people: colleagues, a customer and a shop, a guest and a host. Avoid when: More than about six people write, or texts are often longer than a few lines. In the test: Like the chat on any phone. New messages, reply and edit are where the hand goes first.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/chat-bubbles.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/chat-bubbles-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/chat-bubbles.html)
 
 ### 2. Channel message list (`channel-message-list`)
 
-One row per message, all on the left, with name and time. Best for: Teams of about 5 to 50 in one room, where people read far more than they write. Avoid when: Only two people talk, or many matters run at once.
+One row per message, all on the left, with name and time. Best for: Teams of about 5 to 50 in one room, where people read far more than they write. Avoid when: Only two people talk, or many matters run at once. In the test: Opens where you stopped and reads down like a page. The price is reading other people's talks too.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/channel-message-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/channel-message-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/channel-message-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/channel-message-list.html)
 
 ### 3. Collapsed email thread (`collapsed-email-thread`)
 
-Older emails fold to one line each; the newest is open to read. Best for: Email with customers and suppliers: long texts, files, copies to others, days between answers. Avoid when: People answer within minutes in one line.
+Older emails fold to one line each; the newest is open to read. Best for: Email with customers and suppliers: long texts, files, copies to others, days between answers. Avoid when: People answer within minutes in one line. In the test: Calm. The newest email is open, the rest is one line each, and the draft stays put.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/collapsed-email-thread.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/collapsed-email-thread.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/collapsed-email-thread-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/collapsed-email-thread.html)
 
 ### 4. Thread side panel (`thread-side-panel`)
 
-Replies to one message open beside the channel, not in it. Best for: Busy channels, where one message can start a long talk that most people do not need. Avoid when: Groups under about 8 people, where a second place to look costs more than it saves.
+Replies to one message open beside the channel, not in it. Best for: Busy channels, where one message can start a long talk that most people do not need. Avoid when: Groups under about 8 people, where a second place to look costs more than it saves. In the test: The channel stays short, but catching up is opening thread after thread.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/thread-side-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/thread-side-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/thread-side-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/thread-side-panel.html)
 
 ### 5. Video call (`video-call`)
 
-Check sound and picture, join, then keep the call in a small window. Best for: Appointments, lessons, interviews and support, where people have to see or show something. Avoid when: A written answer is enough, or people need to find it again later.
+Check sound and picture, join, then keep the call in a small window. Best for: Appointments, lessons, interviews and support, where people have to see or show something. Avoid when: A written answer is enough, or people need to find it again later. In the test: Joining is safe: you see yourself, hear nothing by surprise, and the button says the microphone is off.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/video-call.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/video-call.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/video-call-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/video-call.html)
 
 ### 6. Channel with topics (`topics-in-a-channel`)
 
-Every message belongs to a named topic; read one topic at a time. Best for: Rooms where messages are about orders, cases or jobs, and people come back after hours or days. Avoid when: Small talk, or people who will not give things a name.
+Every message belongs to a named topic; read one topic at a time. Best for: Rooms where messages are about orders, cases or jobs, and people come back after hours or days. Avoid when: Small talk, or people who will not give things a name. In the test: Next, Next, Next: 21 messages in six short talks instead of one long mix.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/topics-in-a-channel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/topics-in-a-channel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/topics-in-a-channel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/topics-in-a-channel.html)
 
 ### 7. Message requests (`message-requests`)
 
-A new person waits until you accept, decline or block them. Best for: Public profiles, marketplaces and work addresses that strangers can write to. Avoid when: Every message is a customer who must get an answer, as on a support line.
+A new person waits until you accept, decline or block them. Best for: Public profiles, marketplaces and work addresses that strangers can write to. Avoid when: Every message is a customer who must get an answer, as on a support line. In the test: One clear question for each new person, with the facts above it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/message-requests.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/message-requests.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/message-requests-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/message-requests.html)
 
 ### 8. Chat with open questions on top (`open-questions`)
 
-New idea, not seen in a product yet. Questions to you stay on top of the chat until you answer them. Best for: Teams who ask each other for things in chat all day, and people who are often away for hours. Avoid when: The chat is mostly news and small talk, or a task list already holds what people ask for.
+New idea, not seen in a product yet. Questions to you stay on top of the chat until you answer them. Best for: Teams who ask each other for things in chat all day, and people who are often away for hours. Avoid when: The chat is mostly news and small talk, or a task list already holds what people ask for. In the test: The only one that tells you who waits. For everything else it is a channel with less room.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/open-questions.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/open-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/open-questions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/open-questions.html)
 
 ## Pitfalls
@@ -85,6 +85,41 @@ New idea, not seen in a product yet. Questions to you stay on top of the chat un
 - Hiding reply, edit and delete behind hover only.
 - Reading out the whole conversation to a screen reader when it opens. Announce only what arrives after that.
 - Marking everything as read on opening. Do it when the end was in view for about a second.
+- Losing half-written text when somebody presses Edit, opens another thread or changes the tab. Keep a draft for each place.
+
+## Test results
+
+agent-driven browser session, same goals on every option. First by position after looking at a picture, which gave the wrong turns and the first press; then the final version was run again with real input at both widths, which gave the presses. Presses count clicks, taps and the Enter that sends; typed letters, hovering and scrolling are not counted. Goals 6 to 8 are for the option made for them and its neighbours., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Two to five people, short messages: **Chat bubbles**. New messages and the settled date were in view with no press, at both widths.
+- Best for Not missing people who wait for you: **Chat with open questions on top**. Both were listed on opening and one was answered in 2 presses; side threads took 7, and 12 on a phone.
+- Best for Coming back after days to many matters: **Channel with topics**. 21 messages in six topics took 5 presses on Next, 6 on a phone. Side threads took 6 and 11.
+- Best for One room where everybody reads everything: **Channel message list**. Opened at the first of 21 new messages; no press needed, only scrolling.
+- Best for Long texts and files with customers: **Collapsed email thread**. The settled date was in the open newest email, and an earlier one was answered by itself in 3 presses.
+- Best for A busy channel that has to stay short: **Thread side panel**. 6 messages in the channel instead of 31, but the new date was only in the thread. Take it for order, not for catching up.
+- Best for People have to see or show something: **Video call**. Joining with the microphone off took 2 presses, and the button said so before.
+- Best for Strangers can write to you: **Message requests**. The pushy sender was gone in 3 presses, with a warning that made it an easy choice.
+
+Goals:
+1. Catch up on what you missed while you were away
+2. Respond to one particular thing from before, so nobody wonders which one you mean
+3. Find out what day it was settled on in the end
+4. Put right a slip in something you just said
+5. Hard: get halfway through a response, look at something else there, come back and finish it
+6. Get rid of a pushy stranger, for good
+7. Talk to them face to face, but make sure nobody hears the room around you
+8. Find everybody who still needs to hear from you, and deal with one
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Chat bubbles | 5/7 | 1.6 | 5/7 | 4.9 | 5/7 | 1.6 | 5/7 | 4.9 | 4 |
+| Channel message list | 6/6 | 2 | 6/6 | 5.5 | 6/6 | 2.3 | 6/6 | 5.2 | 0 |
+| Collapsed email thread | 5/5 | 1.6 | 5/5 | 6.2 | 5/5 | 1.6 | 5/5 | 6.2 | 0 |
+| Thread side panel | 5/6 | 4.2 | 6/6 | 4.3 | 5/6 | 6.7 | 6/6 | 3.5 | 0 |
+| Video call | 2/6 | 0.5 | 2/6 | 2.3 | 2/6 | 0.7 | 2/6 | 2.3 | 0 |
+| Channel with topics | 6/6 | 3.2 | 6/6 | 5.8 | 6/6 | 4.2 | 6/6 | 5.3 | 0 |
+| Message requests | 4/6 | 1.7 | 4/6 | 4.2 | 4/6 | 2.7 | 4/6 | 3.8 | 0 |
+| Chat with open questions on top | 6/6 | 2 | 6/6 | 5.8 | 6/6 | 2 | 6/6 | 5.5 | 0 |
 
 ## On other devices
 
@@ -92,6 +127,6 @@ New idea, not seen in a product yet. Questions to you stay on top of the chat un
 
 ## Often used with it
 
-[Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Device permission prompts](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts.md), [Help desk pages](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md), [Forum and community home pages](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages.md), [Health app screens](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen.md)
+[Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Device permission prompts](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts.md), [Help desk pages](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md), [Forum and community home pages](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages.md), [Health app screens](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=message-threads. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.json

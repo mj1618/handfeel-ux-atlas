@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Title, number done, Hide done or Show done
-2. Row: grip, fold arrow, tick, text, done of direct parts, person, date, More
+2. Row: grip, fold arrow, tick, text, done of all tasks inside, person, date, More
 3. Path of parents while only one branch is shown
 4. Hints for the keys at the end
 
@@ -36,10 +36,11 @@ Rebuild it with the product's own components.
 - Ticking a parent ticks everything inside, with Undo
 - A parent with some parts done shows a dash
 - Putting an open task into a finished one opens the finished one again
-- The number counts direct parts only
+- The number counts every task inside that has no parts of its own
 - Enter in an empty line goes one level out; Backspace in an empty line deletes it
 - Dragging by the grip: a line shows the place and the level, chosen by moving sideways
 - Folds are remembered per person
+- A day at the end of the words becomes the date when you leave the line or press Enter: "Ring the bank thursday". The message offers "Keep the words"
 
 ## States
 
@@ -92,7 +93,7 @@ Rebuild it with the product's own components.
 ## Tested by agents, not by people
 
 - Feel: Writes like a text editor, and the parts fall into place with Enter and Tab.
-- Reached 6 of 10 goals, 1.6 presses on average, ease 4 of 7
-- Easy: Enter, Tab and Alt with the arrows do everything; Dragging shows both the place and the level; On a phone Add stays in reach
-- Hard: Does not say what comes first; A day in the words is not understood
+- Reached 8 of 12 goals, 2 presses on average, ease 4.5 of 7
+- Easy: Enter, Tab and Alt with the arrows do everything; A day at the end of the words becomes the date; On a phone Add stays in reach
+- Hard: Does not say what comes first; The person is only changed in the More menu
 - Verdict: ship

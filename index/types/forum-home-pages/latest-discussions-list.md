@@ -36,6 +36,7 @@ Rebuild it with the product's own components.
 
 - Sorted by last reply. Announcements marked with a pin stay on top (at most two).
 - New means: started or answered since the last visit. A topic stops being new when it is opened, not when it is scrolled past. "Mark everything as read" is in the person menu, with Undo.
+- "1 new reply" under the title of a topic goes to the line "New since yesterday". The last new topic ends with "That was the last new topic."
 - The line stands only in Latest, and only when there is something above it.
 - "No reply yet" lists questions without any reply. In Latest their 0 is dark and bold, the other numbers are grey.
 - "Top this month" sorts by thanks and "I have this too".
@@ -46,6 +47,7 @@ Rebuild it with the product's own components.
 - Every topic and reply has a menu with Copy link and Report. Report asks for one of four reasons. The reply folds to "You reported this reply. It is hidden for you. Show it again". A reply a moderator took away leaves the line "Removed by a moderator: advertising."
 - Under about 30 topics, leave out boards, tabs and the menu.
 - Search looks in titles, texts, replies and board names. All words come first. When nothing has them all, it says "Nothing has all these words. Closest:" and lists up to five topics that share the most words. "Ask" with the typed words stands below in both cases.
+- A board whose name or description fits comes up below the topics as a result of its own.
 
 ## States
 
@@ -95,8 +97,8 @@ Same page. Views and faces go. A row is the title over two lines, then replies, 
 
 ## Tested by agents, not by people
 
-- Feel: Calm and quick. The line at the last visit answers the first question without a press.
-- Reached 10 of 10 goals, 2.4 presses on average, ease 6.6 of 7
-- Easy: Everything new at a glance; People without a reply are one tab away; Works with 12 members
-- Hard: The closed group is the last entry of a menu; A newcomer does not see which subjects exist
+- Feel: Calm and quick. The line at the last visit shows what is new without a press.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 6.6 of 7
+- Easy: Everything new at a glance, and one chain through all of it; People without a reply are one tab away; Works with 12 members
+- Hard: A newcomer does not see which subjects exist; The boards are hidden in a menu
 - Verdict: ship

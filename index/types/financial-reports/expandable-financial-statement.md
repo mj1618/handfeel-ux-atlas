@@ -101,6 +101,7 @@ Name and amount only; the percent column and its switch in View go. Each line is
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
 - Alternative to [Spending by category](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/spending-by-category.md) in Transaction history pages: Categories with total and bar, largest first. Each opens to show its payments.
 - Alternative to [Tree table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
+- Alternative to [Calculation with working](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/calculation-with-working.md) in Checkers and calculators: The answer is a sum you can read; press a line to see its source or change it.
 
 ## Tested by agents, not by people
 

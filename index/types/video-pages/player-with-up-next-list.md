@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. Site header, 56 px
 2. Left, all the width that is over: the player, as high as the window allows without pushing the title out of sight
-3. Player, the same in all six layouts: 16:9 picture with a large play button in the middle until the first play. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
+3. Player, the same in all six layouts: 16:9 picture with a large play button in the middle until the first play or the first move along the time line. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
 4. Title, one line of facts (series and number, guest, date), Save and Share at the right end
 5. Two or three sentences about it
 6. Parts, open: the time and name of each in two columns. Transcript, closed: everything that is said
@@ -99,9 +99,9 @@ The player goes edge to edge and stays at the top while the page scrolls under i
 
 ## Tested by agents, not by people
 
-- Feel: Nothing to learn. Going on is the easiest thing on the page, finding a remark is not.
-- Reached 10 of 10 goals, 1.9 presses on average, ease 5.3 of 7
-- Easy: The next one is one press away without scrolling; Parts sit under the player and the player stays on top on a phone; The Back button of the browser returns to the session before
-- Hard: The transcript has no search, so a passing remark means reading; Share is at the top of a long page on a phone
+- Feel: Nothing to learn. Going on is the easiest thing here. Finding a remark means reading.
+- Reached 10 of 10 goals, 1.7 presses on average, ease 5.5 of 7
+- Easy: The next one is one press, without scrolling; A part can be pressed by name under the player; The Back button of the browser returns to the session before, at its place
+- Hard: The transcript has no search, so a remark means reading; On a phone Parts and Transcript are closed, and Share is far above them
 - Still open: The transcript under the player cannot be searched
 - Verdict: ship

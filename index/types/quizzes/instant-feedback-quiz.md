@@ -96,4 +96,5 @@ The layout to design first. The question is on top, the bar with the buttons is 
 - [Quiz on one page](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/one-page-quiz.md): All questions stand on one page like a form. Hand in once, then see each one marked.
 - [Results with targeted practice](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/results-with-targeted-practice.md): The result lists topics, weakest first. One button starts a short round on that topic.
 - [Card-by-card lesson](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/card-by-card-lesson.md) in Lesson pages: One small step fills the screen; press Continue, and answer a question now and then.
+- Alternative to [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - Alternative to [Live quiz with a host](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/live-quiz.md): A host runs the questions on a big screen, and everybody answers on their own phone.

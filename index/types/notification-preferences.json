@@ -19,7 +19,12 @@
   "push settings",
   "notification frequency",
   "digest settings",
-  "mute notifications"
+  "mute notifications",
+  "notification fallback",
+  "notification escalation",
+  "email if unread",
+  "staff notifications",
+  "notification recipients"
  ],
  "tags": [
   "notifications",
@@ -39,6 +44,11 @@
    "if": "People want some things by email and others on the phone",
    "use": "grid-of-kinds",
    "because": "It is the only one that sets each kind for each channel."
+  },
+  {
+   "if": "The same news arrives in the app, on the phone and by email",
+   "use": "email-if-not-seen",
+   "because": "Each channel is used only while the news has not been seen in the one before. One wait to set, two presses."
   },
   {
    "if": "You send newsletters, tips or offers by email",
@@ -64,6 +74,11 @@
    "if": "People complain that they get too many notifications",
    "use": "volume-review",
    "because": "It names the loudest kinds and bundles them once a day in one press. Add it to a settings page."
+  },
+  {
+   "if": "Something important at work must always reach somebody in the team",
+   "use": "team-recipients",
+   "because": "It puts what reaches nobody on top, and three presses close the gap. Personal settings stay beside it."
   }
  ],
  "compare": {
@@ -131,6 +146,22 @@
     "Yes, before and after",
     "On Save, with Undo",
     "Cards with a bar"
+   ],
+   "email-if-not-seen": [
+    "The order of channels",
+    "Two waits, plus exceptions",
+    "Unseen news shares one email",
+    "Yes, an example with times",
+    "At once",
+    "Same steps, waits underneath"
+   ],
+   "team-recipients": [
+    "Event and people",
+    "People or a role per event",
+    "No",
+    "Yes, who is really told",
+    "On Save, with Undo",
+    "Rows with a sheet"
    ]
   }
  },
@@ -154,7 +185,9 @@
   "Turning everything off by one switch and forgetting the old choices.",
   "Sending the same thing three times. When it was read in one place, hold it back in the others.",
   "A new kind of notification that is on for everybody without being asked for.",
-  "Times without a time zone. Say which one counts, and what happens when somebody travels."
+  "Times without a time zone. Say which one counts, and what happens when somebody travels.",
+  "An app left open in a background tab counted as “seen”. Then nothing reaches the phone, and the news is lost.",
+  "Everybody turned the same event off for good reasons, and nobody notices that it now reaches no one."
  ],
  "usedIn": [
   "settings-pages",
@@ -170,7 +203,8 @@
   "saving-changes",
   "date-time-fields",
   "campaigns",
-  "working-hours"
+  "working-hours",
+  "alert-watch"
  ],
  "sources": [
   {
@@ -292,6 +326,62 @@
    "howUsed": "Ask for permission after a press in a settings panel, show whether notifications are blocked, and explain how to allow them again. Used for the blocked state.",
    "accessed": "2026-12-28",
    "verified": true
+  },
+  {
+   "title": "Guide to desktop notifications",
+   "url": "https://slack.com/help/articles/201355156-Guide-to-desktop-notifications",
+   "publisher": "Slack",
+   "howUsed": "A setting for when the phone is told: at once, as soon as somebody is inactive, or after a further delay; by default 10 minutes after the last activity on the computer. Informed the wait per step in email-if-not-seen.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Multi-channel fallback",
+   "url": "https://docs.novu.co/guides/use-cases/multi-channel-fallback",
+   "publisher": "Novu",
+   "howUsed": "A workflow for developers: in the app first, a delay, a check whether it is still unread, then email or text message. The order of steps in email-if-not-seen.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "New comment notification recipe",
+   "url": "https://knock.app/recipes/new-comment",
+   "publisher": "Knock",
+   "howUsed": "Comments are collected, shown in the app, and sent by email and phone an hour later only if still unseen. Informed the bundling in email-if-not-seen.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Push, email, chat and post notifications for customers",
+   "url": "https://www.intercom.com/help/en/articles/250-push-email-chat-and-post-notifications-for-customers",
+   "publisher": "Intercom",
+   "howUsed": "The phone waits 10 seconds and the email 3 minutes, and neither is sent when the message was read before. The waits are fixed; email-if-not-seen lets people set them.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Staff notifications",
+   "url": "https://help.shopify.com/en/manual/fulfillment/setup/notifications/staff-notifications",
+   "publisher": "Shopify",
+   "howUsed": "Recipients are managed person by person, each with chosen kinds, a test message and a way to turn them off. team-recipients turns this around and lists by event.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Notification settings",
+   "url": "https://www.owox.com/docs/project-settings/notifications/notification-settings",
+   "publisher": "OWOX",
+   "howUsed": "One row per kind with the people who receive it, and a warning mark on members who turned theirs off. The closest thing to team-recipients.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Manage sensor notification recipients",
+   "url": "https://documentation.lakesidesoftware.com/docs/manage-sensor-notification-recipients.md",
+   "publisher": "Lakeside Software",
+   "howUsed": "Warns when removing a person leaves a notification without recipients. Informed the warning in team-recipients.",
+   "accessed": "2026-12-28",
+   "verified": true
   }
  ],
  "variants": [
@@ -409,7 +499,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "notification-preferences/email-if-not-seen",
+     "as": "alternative"
+    },
+    {
      "ref": "device-permission-prompts/settings-switch",
+     "as": "alternative"
+    },
+    {
+     "ref": "notification-preferences/team-recipients",
      "as": "alternative"
     }
    ],
@@ -528,7 +626,7 @@
      "as": "alternative"
     },
     {
-     "ref": "device-permission-prompts/settings-switch",
+     "ref": "notification-preferences/email-if-not-seen",
      "as": "alternative"
     }
    ],
@@ -659,6 +757,10 @@
     },
     {
      "ref": "transactional-emails/digest-email",
+     "as": "alternative"
+    },
+    {
+     "ref": "mail-inbox/manage-by-sender",
      "as": "alternative"
     }
    ],
@@ -796,6 +898,139 @@
    "previewPhone": "web/settings/notification-preferences/previews/three-levels-phone.jpg"
   },
   {
+   "id": "email-if-not-seen",
+   "name": "Notify by email only if not seen",
+   "usefulness": 60,
+   "idea": "News shows in the app first, then on the phone, then by email, only while you have not seen it.",
+   "bestFor": "Products that people have open during the day and that also reach them by phone and email",
+   "avoidWhen": "You cannot tell reliably whether something was seen, or email is the only channel",
+   "tradeoffs": {
+    "gains": [
+     "The same news does not arrive three times",
+     "Nobody has to turn off a channel to get peace, so nothing is lost",
+     "Two waits replace a table of boxes, and the example shows their effect at once"
+    ],
+    "costs": [
+     "Everything depends on knowing what was seen, on every device",
+     "The email comes late by design: what is urgent must be on the list of exceptions",
+     "One kind cannot go by email only or by phone only, just “everywhere at once” or “only in the app”"
+    ]
+   },
+   "seenIn": [
+    "Slack (a wait before the phone is told)",
+    "Linear (email digest only for what is unread)",
+    "Notion (email only when the app is not open, or after five minutes unseen)",
+    "Intercom (phone after 10 seconds, email after 3 minutes, if unread)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Column of at most 720 px. Heading “Notifications”, one line: “News shows in the app first. It goes to your phone, then to your email, only while you have not seen it.”",
+     "“Where it goes”: three steps under each other, joined by a line. Each has an icon, the channel, the device or address, and at the right a sentence that ends in a menu.",
+     "Step 1, In the app: “At once, under the bell”. No menu.",
+     "Step 2, Phone: “If not seen after” [1, 5, 10 or 30 minutes, 1 hour, Off]. 10 minutes at the start.",
+     "Step 3, Email: “If still not seen after another” [15 minutes, 1 hour, 4 hours, 8:00 am next day, Off]. 1 hour at the start.",
+     "Switch “Always send a copy by email”, off at the start. Under it a line that unfolds: “What counts as seen”.",
+     "Example on a tinted panel: “Sam mentions you at 2:10 pm”, a choice “You open it: 2:14 pm, 2:45 pm, Not today”, the list of what is sent at which time, and one sentence that sums it up.",
+     "“Exceptions”: two lines of named kinds, “Everywhere at once” and “Only in the app”, each with Add."
+    ],
+    "flow": [
+     "Read the three steps from top to bottom.",
+     "Change a wait. The times in the example change at once, and “Saved” shows beside the heading.",
+     "Press another moment under “You open it” to see what is still sent, and what is not.",
+     "Press Add beside “Everywhere at once” and choose the kinds that must not wait. Take one off with its cross."
+    ],
+    "behaviour": [
+     "Each wait counts from the step before. With the phone at 10 minutes and email at 1 hour, the email leaves 1 hour 10 minutes after the event. So no pair of waits can contradict each other.",
+     "When a step is off, has no device or is blocked, it is skipped, and the next wait counts from the step above it. “If still not seen after another” then reads “If not seen after”.",
+     "Seen means: opened, or the page it is about was open in the window in use, on any device. A tab left open in the background does not count. A notification that was swiped away on the phone does not count either.",
+     "Whether it was seen is checked again just before every step, across all devices. If the server cannot tell, it sends.",
+     "What is unseen when a step is due goes out together: one buzz, one email. Three things within ten minutes give one email with three entries.",
+     "“8:00 am next day” collects everything still unseen in one email.",
+     "Kinds under “Everywhere at once” go to the app, the phone and email together, without waiting. Security alerts are locked there. Requests for your approval are there at the start.",
+     "Kinds under “Only in the app” never leave it. A kind can be in one list only: the Add menu says where it is now, and choosing it moves it.",
+     "The example follows the exceptions too: with mentions under “Only in the app” it says “Phone: mentions are only in the app”, under “Everywhere at once” phone and email go at 2:10 pm.",
+     "With “Always send a copy by email” on, each email goes out at once, seen or not, and the email menu gives way to “A copy of everything, at once”. The old wait comes back when it is switched off.",
+     "With phone and email both off, the example says plainly: “Nothing tells you. It waits under the bell until you look.”",
+     "Everything saves at once. Taking a kind off an exception list can be undone from the message."
+    ],
+    "states": [
+     "default: phone after 10 minutes, email after another hour.",
+     "several: three things in ten minutes, one buzz and one email.",
+     "phone-blocked: the phone step says it is skipped, with “How to allow” in place of its menu.",
+     "no-phone: “No phone connected, so this step is skipped”, with “Connect a phone”.",
+     "email-copy: a copy of everything at once.",
+     "app-only: both steps off.",
+     "save-failed: “Not saved, so it is still 1 hour. Check your connection.” with “Try again”, under the step."
+    ],
+    "keyboard": [
+     "Tab: phone wait, email wait, copy, what counts as seen, the three moments, then the exceptions",
+     "Up and Down in a menu: another wait, the focus stays",
+     "Space: turns the copy on or off",
+     "Enter on Add: opens the kinds, arrow keys move, Escape closes",
+     "After removing a kind the focus goes to Add in the same line"
+    ],
+    "phone": "The same three steps with their line. The sentence and its menu stand under the name of the channel. The example runs from edge to edge with three equal buttons, and Add opens a sheet from the bottom.",
+    "a11y": [
+     "The steps are an ordered list.",
+     "Each menu is named with its channel: “Phone: If not seen after”.",
+     "The summing-up sentence under the example is a live status, the list above it is not.",
+     "“Not sent” is written out, never only grey.",
+     "“Saved” is announced."
+    ],
+    "copy": [
+     "Say when it stops, not only when it starts: “only while you have not seen it”.",
+     "Say why something was not sent: “Phone: you had already seen it”, “Phone: skipped, it is blocked there”.",
+     "The last sentence states the result: “You open it at 2:45 pm. No email is sent.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "settings-pages-on-phone",
+     "how": "Three stacked rows, each opening the system’s list of waits. The phone itself tells the server when a notification was opened."
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "settings-pages-on-tablet",
+     "how": "The same column, with the example at the right of the steps in landscape."
+    },
+    {
+     "formFactor": "watch",
+     "ref": "settings-pages-on-watch",
+     "how": "No settings of its own. It buzzes in place of the phone when it is worn, and opening it there counts as seen."
+    }
+   ],
+   "alternatives": [
+    "grid-of-kinds",
+    "quiet-times",
+    "switch-list",
+    "notification-centres/list-from-the-bell"
+   ],
+   "states": [
+    "default",
+    "several",
+    "phone-blocked",
+    "no-phone",
+    "email-copy",
+    "app-only",
+    "save-failed"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/notification-preferences/email-if-not-seen.html",
+   "preview": "web/settings/notification-preferences/previews/email-if-not-seen.jpg",
+   "previewSize": [
+    1200,
+    900
+   ],
+   "previewPhone": "web/settings/notification-preferences/previews/email-if-not-seen-phone.jpg"
+  },
+  {
    "id": "default-with-exceptions",
    "name": "Per-project notification settings",
    "usefulness": 54,
@@ -906,7 +1141,12 @@
     "crm",
     "content"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "notification-preferences/team-recipients",
+     "as": "alternative"
+    }
+   ],
    "path": "web/settings/notification-preferences/default-with-exceptions.html",
    "preview": "web/settings/notification-preferences/previews/default-with-exceptions.jpg",
    "previewSize": [
@@ -1050,6 +1290,10 @@
      "as": "alternative"
     },
     {
+     "ref": "notification-preferences/email-if-not-seen",
+     "as": "alternative"
+    },
+    {
      "ref": "alert-watch/quiet-until-worse",
      "as": "alternative"
     }
@@ -1061,6 +1305,131 @@
     980
    ],
    "previewPhone": "web/settings/notification-preferences/previews/quiet-times-phone.jpg"
+  },
+  {
+   "id": "team-recipients",
+   "name": "Team notification recipients",
+   "usefulness": 47,
+   "idea": "Each work event with the people who are really told about it, and a warning when it is nobody.",
+   "bestFor": "Teams of about 4 to 50 people where failed payments, outages or new enquiries must not go unnoticed",
+   "avoidWhen": "One or two people do everything, or only personal news is sent",
+   "tradeoffs": {
+    "gains": [
+     "An event that reaches nobody stands on top, before it costs money",
+     "Shows the real result, after everybody’s own settings and days off",
+     "A role keeps the answer right when the shift changes"
+    ],
+    "costs": [
+     "Everybody can see who turned a work event off: limit it to work events, and say so",
+     "It needs the real settings and absences of everybody, or it gives false calm",
+     "It does not replace each person’s own settings page"
+    ]
+   },
+   "seenIn": [
+    "OWOX (receivers per kind, with a mark on those who turned it off)",
+    "Shopify (recipients person by person, with a test message)",
+    "Lakeside SysTrack (warns when a notification would have no recipients)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Column of at most 880 px. Heading “Team notifications”, one line: “Who is really told when something happens at Marlow, after everybody’s own settings and days off.”",
+     "First a line that sums up: “1 important event reaches nobody”, or “Every important event reaches somebody”. Below it the rows without anybody.",
+     "Two groups: “Always needs somebody” and “Good to know”.",
+     "Row: the event in plain words, a real example, how often it happened in the last 30 days. In the middle the people who are told, each with a small picture, name, and signs for phone or email. Under them who is not told, and why. At the right “Change”.",
+     "A row without anybody says “Nobody is told. It happened 4 times in the last 30 days.” and has the button “Choose someone”.",
+     "Dialog per event: the example, a search field, roles, then people with a box each, and the result. Cancel and Save. The list scrolls inside the dialog, so the result is always in view.",
+     "Under the list: who can see this page, and what it does not show."
+    ],
+    "flow": [
+     "Read the first line. If something reaches nobody, press “Choose someone”.",
+     "Tick people or a role. The result under the list changes with each tick: “Told: Laura Bennett”. Or press one of the names offered beside the result, and the list scrolls to that person.",
+     "Send them a test if you want to be sure.",
+     "Press Save. The row shows the new names in its place, and a message offers Undo."
+    ],
+    "behaviour": [
+     "Told means: chosen, has not turned this event off, and is not away today. Only those people count, in the rows, in the result and in the first line.",
+     "Rows are sorted by how serious the event is, not by name or number. Rows without anybody come first, but only for events that always need somebody. “Good to know” may reach nobody, and says so quietly.",
+     "A row that was just filled stays where it is until the page is opened again. The first line changes at once.",
+     "A role is worked out when the event happens: “Whoever is on support” is Priya Nair this week and Omar Haddad from 4 January. The row shows the person of today, with the role behind the name. A person who is chosen twice is told once.",
+     "More than four people: the first three and “and 7 more”.",
+     "Nobody is switched on against their will. For somebody who turned it off there is “Ask James to turn it on”. The question goes out on Save, and until the answer is yes the person does not count.",
+     "Somebody who is away can be chosen, counts again from the day they are back, and does not fill the gap until then.",
+     "An event that always needs somebody cannot be saved without anyone: the result asks “Who takes over?” and offers three people who are free. One exception: when it already reached nobody and somebody is asked now, Save works, and the event stays on top until the answer is yes.",
+     "The same question comes in a person’s own settings when they are the last one and switch the event off.",
+     "When a person leaves, or absences leave an event without anybody, the owner of the account gets an email with a link to this row.",
+     "The test goes to the people who would be told now, saved or not, and says it is a test.",
+     "Unticking and Cancel changes nothing. Save without a change closes without a message."
+    ],
+    "states": [
+     "default: a customer’s payment fails and nobody is told, one turned it off, one is away.",
+     "all-covered: every important event reaches somebody.",
+     "last-one: you take yourself off as the only one, and are asked who takes over.",
+     "asked: somebody was asked to turn it on and has not answered, so the event still reaches nobody.",
+     "not-checked: the settings could not be read, the names are from 9:02 am, and the page does not claim that all is well.",
+     "look-only: no buttons, and who to ask."
+    ],
+    "keyboard": [
+     "Tab: from one button to the next, row by row",
+     "Enter: opens the dialog, the focus is on the first person offered, or on the first one ticked",
+     "Space: tick or untick",
+     "Escape: closes without saving, the focus returns to the row"
+    ],
+    "phone": "Each event is a block: name and example, “Change” at the top right, the people underneath. “Choose someone” has the full width. The dialog is a sheet from the bottom.",
+    "a11y": [
+     "The button of a row is named with the event: “Change: A customer’s website is down”.",
+     "Signs for phone and email are also read out: “Laura Bennett, by phone and email”.",
+     "The result in the dialog is a live status.",
+     "“Nobody is told” is written out in words, the colour only supports it."
+    ],
+    "copy": [
+     "Events in the words of the business: “A customer’s payment fails”, not “payment.failed”.",
+     "“Told”, never “subscribed” or “recipient”.",
+     "Say the reason, not a judgement: “James Whitlock: turned off”, “Emma Costa: away until Monday 4 January”."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "settings-pages-on-phone",
+     "how": "One block per event, the choice of people as a sheet. An event without anybody also comes as a notification with “I take it”."
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "settings-pages-on-tablet",
+     "how": "The events at the left, the people of the chosen one at the right."
+    }
+   ],
+   "alternatives": [
+    "grid-of-kinds",
+    "default-with-exceptions",
+    "alert-watch/whose-move",
+    "multi-selects/ticks-with-a-count"
+   ],
+   "states": [
+    "default",
+    "all-covered",
+    "last-one",
+    "asked",
+    "not-checked",
+    "look-only"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "accounting",
+    "projects",
+    "support"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/notification-preferences/team-recipients.html",
+   "preview": "web/settings/notification-preferences/previews/team-recipients.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/settings/notification-preferences/previews/team-recipients-phone.jpg"
   },
   {
    "id": "volume-review",
@@ -1174,6 +1543,10 @@
     {
      "ref": "notification-preferences/from-the-message",
      "as": "alternative"
+    },
+    {
+     "ref": "mail-inbox/manage-by-sender",
+     "as": "alternative"
     }
    ],
    "path": "web/settings/notification-preferences/volume-review.html",
@@ -1188,17 +1561,17 @@
  "created": "2026-12-28",
  "linkedFrom": [
   "transactional-emails",
+  "mail-inbox",
   "integrations",
   "device-permission-prompts",
   "saved-items-pages",
-  "privacy-choices",
-  "alert-watch"
+  "privacy-choices"
  ],
  "path": "web/settings/notification-preferences",
  "doc": "index/types/notification-preferences.md",
  "devices": [],
  "review": {
-  "method": "agent-driven browser session, same goals on every option at 1280 and 390 px, pressed by position from screenshots, then by keyboard only. A press is a click, a tap or Enter; typing is not counted. The seven answer different questions (what, where, when, which project), so no option holds all goals. Where a page does not offer a goal it is marked as not reached, with 0 presses and ease 1: that says nothing about how the page does its own job",
+  "method": "agent-driven browser session, the first five goals on every option at 1280 and 390 px, pressed by position from screenshots, then by keyboard only. A press is a click, a tap or Enter; typing is not counted, and choosing from a list counts as two. The nine answer different questions (what, where, when, which project, who in the team), so no option holds all goals. Where a page does not offer a goal it is marked as not reached, with 0 presses and ease 1: that says nothing about how the page does its own job. The last two goals came with the two options added later, and were also tried on their closest neighbours",
   "date": "2026-12-28",
   "tester": "web-test agent, not the builder",
   "goals": [
@@ -1206,7 +1579,9 @@
    "I still want to know about that, but bundled now and then, not every single time",
    "When somebody needs my sign-off, tell me in my inbox only, not on my mobile",
    "On Fridays I stop at three. Nothing may buzz after that until the next working day",
-   "Hard: one job matters this month. Tell me all of it, and as little as possible about everything else"
+   "Hard: one job matters this month. Tell me all of it, and as little as possible about everything else",
+   "The same thing reaches me three times. Leave me half an hour at my desk before my mobile goes, but it must still find me when I am out",
+   "When a customer’s card is refused, somebody here has to hear about it, holidays or not"
   ],
   "options": {
    "grid-of-kinds": {
@@ -1223,28 +1598,28 @@
     "verdict": "ship",
     "openIssues": [],
     "tested": {
-     "goals": 10,
+     "goals": 14,
      "reached": 4,
-     "presses": 1.2,
+     "presses": 0.9,
      "wrongTurns": 0,
      "firstPressRight": 4,
-     "ease": 2.8,
+     "ease": 2.3,
      "byWidth": {
       "390": {
-       "goals": 5,
+       "goals": 7,
        "reached": 2,
-       "presses": 1.6,
+       "presses": 1.1,
        "wrongTurns": 0,
        "firstPressRight": 2,
-       "ease": 2.6
+       "ease": 2.1
       },
       "1280": {
-       "goals": 5,
+       "goals": 7,
        "reached": 2,
-       "presses": 0.8,
+       "presses": 0.6,
        "wrongTurns": 0,
        "firstPressRight": 2,
-       "ease": 3
+       "ease": 2.4
       }
      }
     }
@@ -1261,28 +1636,28 @@
     "verdict": "ship",
     "openIssues": [],
     "tested": {
-     "goals": 10,
+     "goals": 12,
      "reached": 2,
      "presses": 0.2,
      "wrongTurns": 0,
      "firstPressRight": 2,
-     "ease": 2.2,
+     "ease": 2,
      "byWidth": {
       "390": {
-       "goals": 5,
+       "goals": 6,
        "reached": 1,
        "presses": 0.2,
        "wrongTurns": 0,
        "firstPressRight": 1,
-       "ease": 2.2
+       "ease": 2
       },
       "1280": {
-       "goals": 5,
+       "goals": 6,
        "reached": 1,
        "presses": 0.2,
        "wrongTurns": 0,
        "firstPressRight": 1,
-       "ease": 2.2
+       "ease": 2
       }
      }
     }
@@ -1379,28 +1754,28 @@
     "verdict": "ship",
     "openIssues": [],
     "tested": {
-     "goals": 10,
+     "goals": 12,
      "reached": 2,
-     "presses": 1.2,
+     "presses": 1,
      "wrongTurns": 0,
      "firstPressRight": 2,
-     "ease": 1.8,
+     "ease": 1.7,
      "byWidth": {
       "390": {
-       "goals": 5,
+       "goals": 6,
        "reached": 1,
-       "presses": 1.2,
+       "presses": 1,
        "wrongTurns": 0,
        "firstPressRight": 1,
-       "ease": 1.8
+       "ease": 1.7
       },
       "1280": {
-       "goals": 5,
+       "goals": 6,
        "reached": 1,
-       "presses": 1.2,
+       "presses": 1,
        "wrongTurns": 0,
        "firstPressRight": 1,
-       "ease": 1.8
+       "ease": 1.7
       }
      }
     }
@@ -1488,6 +1863,90 @@
       }
      }
     }
+   },
+   "email-if-not-seen": {
+    "feel": "Three steps you read like a sentence, and an example with times that proves what you just set.",
+    "easy": [
+     "Changing a wait and seeing the new times at once",
+     "“Not sent” always comes with the reason",
+     "One buzz and one email for several things"
+    ],
+    "hard": [
+     "Email only, or phone only, for one kind is not possible",
+     "The exceptions stand below the example, off the first screen on a phone"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Works only as well as the product knows what was seen. The demo cannot show that part."
+    ],
+    "tested": {
+     "goals": 14,
+     "reached": 4,
+     "presses": 0.6,
+     "wrongTurns": 0,
+     "firstPressRight": 4,
+     "ease": 2.4,
+     "byWidth": {
+      "390": {
+       "goals": 7,
+       "reached": 2,
+       "presses": 0.6,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 2.3
+      },
+      "1280": {
+       "goals": 7,
+       "reached": 2,
+       "presses": 0.6,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 2.4
+      }
+     }
+    }
+   },
+   "team-recipients": {
+    "feel": "The one thing that is wrong stands on top with its button. The rest is a calm list you can check in a minute.",
+    "easy": [
+     "Seeing that nobody is told, and why",
+     "Free people are offered by name, so no search is needed",
+     "The result under the list changes with each tick"
+    ],
+    "hard": [
+     "Useless for your own settings, so it is always a second page",
+     "Asking the person who turned it off leaves the gap open until the answer"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Needs everybody’s real settings and days off. Without them the page must say so, as “not-checked” does."
+    ],
+    "tested": {
+     "goals": 14,
+     "reached": 2,
+     "presses": 0.4,
+     "wrongTurns": 0,
+     "firstPressRight": 2,
+     "ease": 1.9,
+     "byWidth": {
+      "390": {
+       "goals": 7,
+       "reached": 1,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 1.9
+      },
+      "1280": {
+       "goals": 7,
+       "reached": 1,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 1.9
+      }
+     }
+    }
    }
   },
   "best": [
@@ -1525,6 +1984,16 @@
     "for": "Too many notifications, and nobody knows which ones",
     "option": "volume-review",
     "why": "The original idea held up. It was the only page for work news that could bundle one kind once a day, in two presses, and it shows 107 a week becoming 81 before saving. It does not replace a settings page: it reached two of the five goals"
+   },
+   {
+    "for": "The same news in the app, on the phone and by email",
+    "option": "email-if-not-seen",
+    "why": "The only one that reached “once is enough, but find me when I am out”: two presses at both widths. Matrix and switch list could only turn a channel off for good"
+   },
+   {
+    "for": "Making sure that somebody in the team is told",
+    "option": "team-recipients",
+    "why": "The gap stood on top, and three presses closed it at both widths. No personal settings page showed that nobody was told"
    }
   ],
   "fixed": [
@@ -1605,6 +2074,24 @@
     "severity": "minor",
     "what": "The state “required” opened its explanation while the row it belongs to was below the screen",
     "fix": "The page scrolls to that row first"
+   },
+   {
+    "option": "email-if-not-seen",
+    "severity": "major",
+    "what": "With mentions moved to “Only in the app” or “Everywhere at once”, the example still said that the phone buzzes after the wait, so it stated something false",
+    "fix": "The example follows both lists of exceptions, and says “Phone: mentions are only in the app”"
+   },
+   {
+    "option": "email-if-not-seen",
+    "severity": "minor",
+    "what": "On a phone one menu stood beside its words and the next one under them, and a menu set to Off was out of line",
+    "fix": "Every menu stands under its words, all in one line"
+   },
+   {
+    "option": "team-recipients",
+    "severity": "minor",
+    "what": "After pressing an offered name, the tick was set further down the list, out of sight",
+    "fix": "The list scrolls to that person"
    }
   ]
  }

@@ -4,7 +4,7 @@
 Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Anything with lines and a sum that goes to somebody outside: invoice, quote, order confirmation, credit note, receipt.
 - Avoid when: The reader only needs one figure and a button. Then an email or a payment page does it, with this as the attachment.
@@ -95,3 +95,11 @@ Pages stand under each other at the width of the screen. The print button is a b
 - Alternative to [Print template editor](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/template-editor.md): Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
 - Alternative to [Batch print](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/batch-print.md): Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
 - Alternative to [Certificate with a check code](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/certificate-with-code.md): One page with a name, a date and a code. Anybody can scan it and see if it is real.
+
+## Tested by agents, not by people
+
+- Feel: What you see is what prints. The only decision is the paper, and a bad page end is pointed out with a button that repairs it.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6 of 7
+- Easy: Nothing to set before the first print; Two pages stand beside each other, with the sum carried over; The offer to fit on one page keeps the letters the same size
+- Hard: On a phone, a line of the table is wider than the screen at real size
+- Verdict: ship

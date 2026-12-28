@@ -1,0 +1,131 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "parent paying at the kitchen table, card in one hand, thumb on the phone",
+      "tasks": [
+        {
+          "task": "Pay with the test card 4242 4242 4242 4242, expiry 08/29, code 123, postcode 3056",
+          "completed": true,
+          "steps": 28,
+          "note": "27 digits and Pay, no field tapped. The hint said Everything checks out one digit too early, at 305."
+        },
+        {
+          "task": "Enter a number with one wrong digit and correct it",
+          "completed": true,
+          "steps": 3,
+          "note": "Shake and a clear sentence. Backspace and the right digit moved on at once; tapping a digit and typing over it works as well."
+        },
+        {
+          "task": "After reaching the security code, go back and change the card number",
+          "completed": false,
+          "steps": 17,
+          "note": "Going back is easy, one tap on the card picture. The new number was accepted together with the old card's expiry."
+        },
+        {
+          "task": "Try an expiry date in the past",
+          "completed": true,
+          "steps": 4,
+          "note": "That card ran out in August 2023. Two deletes and a new year fixed it."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "Replacing a finished card with another of the same network kept the old card's expiry and code. The field said Everything checks out with a green tick and took the payment with the wrong details.",
+          "fixed": true,
+          "fix": "The expiry and code now belong to the number they were typed for. More than two changed digits, typed or pasted, clears both and moves on to the expiry. Mending a digit keeps them."
+        },
+        {
+          "severity": "major",
+          "what": "A postcode with letters could not be entered on a phone: the drawn keypad had digits only and the phone's own keyboard is suppressed.",
+          "fixed": true,
+          "fix": "At the postcode the Next key, which had nowhere to go, becomes ABC and swaps the keypad to letters. SW1A1AA went in with taps alone. Arrow keys and Enter reach the letters too."
+        },
+        {
+          "severity": "minor",
+          "what": "Everything checks out appeared after three of the four digits of 3056.",
+          "fixed": true,
+          "fix": "The sentence waits for a fourth character. Pay still lights up at three, because some countries have three-digit postcodes."
+        },
+        {
+          "severity": "minor",
+          "what": "A postcode that mixes letters and digits needs the keypad swapped five times for SW1A 1AA.",
+          "fixed": false,
+          "fix": ""
+        },
+        {
+          "severity": "minor",
+          "what": "There is no declined payment: every complete card is paid.",
+          "fixed": false,
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "shopper paying on a phone with the card in one hand",
+    "feel": "I typed the digits off the card in one go and never looked for the next box: it slid along by itself and only stopped when a digit was wrong.",
+    "easy": [
+      "All four parts went in as one run of typing. Each valid part passed the turn to the next.",
+      "A wrong digit is found at once. Tapping it selects it, and one key replaced it and moved on.",
+      "Pressing Pay too early named the missing part and went there.",
+      "Typing a different number cleared the old expiry and code, so the cards cannot be mixed up."
+    ],
+    "hard": [
+      "After the slide only four digits of the number are left. Checking the whole number needs a tap, and nothing says that those digits can be tapped.",
+      "For a postcode with letters the keypad must be swapped with a small ABC key, and its letters are in alphabetical order, not in the usual keyboard order.",
+      "An expiry in the past is explained, but unlike with the number, the message does not say what to do next."
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 5,
+      "comfort": 4,
+      "feedback": 4,
+      "forgiveness": 4,
+      "delight": 4
+    },
+    "tasks": [
+      {
+        "task": "Pay with the test card 4242 4242 4242 4242, expiry 08/29, code 123, postcode 3056",
+        "completed": true,
+        "steps": 2,
+        "note": "One run of digits and Enter, by keyboard alone. No move between parts was needed, hence the 5 for efficiency."
+      },
+      {
+        "task": "Enter a number with one wrong digit and correct it",
+        "completed": true,
+        "steps": 2,
+        "note": "Tapped the wrong digit in the middle and typed over it. The expiry followed by itself."
+      },
+      {
+        "task": "After reaching the security code, go back and change the card number",
+        "completed": true,
+        "steps": 2,
+        "note": "Tapped the last four digits, then typed another number. Expiry and code had to be entered again, which is right."
+      },
+      {
+        "task": "Try an expiry date in the past",
+        "completed": true,
+        "steps": 3,
+        "note": "\"That card ran out in August 2024\". One delete and one digit mended it."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 44,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 5.19
+    },
+    "openIssues": [
+      "No first-use test from screenshots alone has been run, so how easily a newcomer finds the first press is not known.",
+      "A declined payment is not shown: every complete card is paid.",
+      "A postcode that mixes letters and digits needs several keypad swaps.",
+      "Autofill and card scanning on a real phone were not tried."
+    ],
+    "verdict": "ship-with-caveats"
+  }
+}

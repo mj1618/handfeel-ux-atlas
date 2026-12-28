@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Ideas, craft, design, shops and food: places where people look around and collect.
-- Avoid when: People need to talk, find something again, or read in the order of time.
+- Avoid when: People need to talk, find something again, or read in the order of time. Take card-grids/masonry-columns when you only need the grid for your own pictures; this one when members post the pictures and people save them.
 - Gains: Eight to ten pictures at once: the eye chooses, not the order; Every picture keeps its own shape; Saving takes one press and makes people come back
 - Costs: Does not show what is new or when you are done; Text posts and questions get lost between pictures; Weak pictures make the whole page weak
 - Seen in: Pinterest
@@ -36,7 +36,7 @@ Rebuild it with the product's own components.
 - Pictures are never cropped. Their size is known before they load, so nothing jumps.
 - About three picture posts to one text post. The order is mixed, and the page does not pretend to be a timeline.
 - 20 tiles, then "Show more". A button, not endless scrolling, so the end can be reached.
-- What is saved shows a dark Saved button all the time.
+- What is saved shows a dark button with a filled mark all the time, so it can be told apart without the word.
 - A hidden post leaves a small tile with Undo until the page is opened again.
 - Nothing here says what is new or when you are done. If people need that, offer a second view in the order of time.
 - A post opened in a window is a step in the browser's history: Back closes it and does not leave the feed. What was typed is still in the field.
@@ -84,8 +84,8 @@ Two columns, 12 px apart. Save is always visible, as a round 44 px button on the
 ## Tested by agents, not by people
 
 - Feel: Pleasant to look around in, useless for keeping up.
-- Reached 8 of 10 goals, 2.8 presses on average, ease 4.8 of 7
-- Easy: One press on a filter shows one group.; Saving works on the tile, and Saved is one of the filters.
-- Hard: No way to see what is new.; Text posts are small grey tiles; the warning about prices is near the bottom.; On a phone the filter for a group must be scrolled into view.
+- Reached 8 of 10 goals, 2.4 presses on average, ease 4.3 of 7
+- Easy: Saving works on the tile, and Saved is one of the filters.; One press on a filter shows one group.
+- Hard: No way to see what is new or when you are done.; Text posts and questions are small grey tiles between pictures.; Hide, mute and report are only in the opened post.
 - Still open: Not for keeping up: offer a view in the order of time beside it.
 - Verdict: ship-with-caveats

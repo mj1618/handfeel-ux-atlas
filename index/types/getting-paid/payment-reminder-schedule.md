@@ -4,12 +4,12 @@
 Reminders stand on a line around the due date. Press one to change its day and words.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Anybody with more than about twenty invoices a month.
 - Avoid when: A handful of customers you know well: a "Send reminder" button on the invoice is kinder.
 - Gains: Asks on time, every time, without anybody thinking of it; The whole sequence is visible, so gaps and repeats show; The same line shows what happened with one invoice
-- Costs: Asks people who have paid when payments are matched late; One tone for everybody, unless you leave customers out; Somebody has to handle the replies
+- Costs: Asks people who have paid when payments are matched late; One tone for everybody, and a promise is set one invoice at a time; Somebody has to handle the replies
 - Seen in: Xero, Zoho Books, QuickBooks Online, Upflow, Chaser, Microsoft Dynamics 365 Business Central
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/payment-reminder-schedule.html (add `?state=one-invoice`, `?state=skipped`, `?state=promised`, `?state=stopped-paid`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/previews/payment-reminder-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/previews/payment-reminder-schedule-phone.jpg)
@@ -30,7 +30,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Add a reminder: it starts 21 days after, or 7 days later if that day is taken
 4. Save plan: "Changes start tomorrow"
 5. Choose one invoice above the line: the same stops now show "Sent 14 Dec, opened", "Goes out today, 10 am" or "Not sent, already paid"
-6. There, press the next one and Skip this one or Send now
+6. There, press the next one: Skip this one, Send now, or They promised a day. Type the day and press Pause until then
 
 ## Behaviour
 
@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Day from 1 to 180
 - Weekend days move: before the due date to Friday, after it to Monday. The line shows the day after moving
 - Paid, covered by credit, or cancelled: nothing more goes out
-- A promised day pauses everything for that customer until the first working day after it
+- A promised day pauses what is still to come on that invoice until the first working day after it. Remove the promise starts it again
 - An open question pauses it until somebody answers
 - Several late invoices of one customer go in one email, at the latest step
 - When the plan is switched on, customers who are already late get only the next step, not the missed ones
@@ -52,7 +52,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Default: the plan with the first reminder open
 - One invoice: three sent, the next goes out today
 - Skipped: dashed dot, "Skipped by you", Put it back
-- Promised: the next one waits until Monday 4 January
+- Promised: the next one waits until Monday 4 January, with Remove the promise
 - Stopped, paid: later stops are dashed, "Not sent, already paid"
 - Switched off: "Nothing goes out until you switch it on"
 
@@ -92,3 +92,13 @@ The line stands upright at the left, one stop below the other. The editor follow
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
 - [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
 - Alternative to [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
+- Alternative to [Rent arrears list](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen/rent-arrears-list.md) in Property: homes, rents and repairs: Who is late, by how many days, and the one step to take today: text, call, letter or notice.
+
+## Tested by agents, not by people
+
+- Feel: The whole sequence reads at a glance, and the same line tells the story of one invoice.
+- Reached 2 of 10 goals, 0.8 presses on average, ease 2.5 of 7
+- Easy: No work at all once it is set up; A promised day pauses the invoice and says which day it starts again; A second reminder on the same day and a misspelt field are refused with a reason
+- Hard: One invoice is found through a list next to the title, which is easy to overlook; It does not know about money that is in the bank and not recorded; On a phone the buttons for one invoice are below the whole line
+- Still open: Asks people who have paid when payments are recorded late. Pair it with the check before sending
+- Verdict: ship-with-caveats

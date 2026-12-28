@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interruption page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 800px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); }
+  .page h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .page__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 40px; margin-bottom: var(--sp-3); }
+  .projects { table-layout: fixed; }
+  .projects .c-check { width: 40px; } .projects .c-due { width: 25%; } .projects .c-tasks { width: 116px; } .projects .c-act { width: 56px; }
+  .projects td:last-child { text-align: right; padding-right: 8px; }
+  .projects td[data-m="title"] { padding-block: 7px; }
+  .projects .also { display: none; }
+  .why p { margin: 0; } .why p + p { margin-top: 4px; color: var(--text-muted); }
+  @container ui-table (max-width: 640px) {
+    .projects td.act { display: block; grid-column: 3; grid-row: 1 / span 2; }
+    .projects .also { display: inline; } .ui-table--reflow.projects td[data-m="title"] { padding: 0; }
+    .ui-table--reflow.projects tbody tr { padding-inline: 0; min-height: 68px; }
+    .projects:not([data-ui-select]) tbody tr { column-gap: 0; } .projects:not([data-ui-select]) td.act { padding-left: 14px; }
+  }
+  @media (max-width: 640px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-8); } }
+  .projects tr.is-back { background: var(--wash-accent); }
+  .said { margin-bottom: var(--sp-4); } .said:has([data-undo]) { align-items: center; }
+  /* The page that stops you: one filled panel, larger type than anywhere else, one button. */
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: -6px 0 var(--sp-2) -4px; }
+  .stop { padding: var(--sp-10); border-radius: var(--r-lg); background: var(--primary); color: var(--on-primary); }
+  .page .stop h1 { max-width: 20em; font-size: var(--fs-32); line-height: 40px; letter-spacing: -.015em; text-wrap: balance; overflow-wrap: anywhere; outline: 0; }
+  .stop > p { max-width: 64ch; margin: var(--sp-4) 0 0; font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; }
+  .stop__do { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-6); margin-top: var(--sp-8); }
+  .stop .ui-btn { background: var(--on-primary); color: var(--primary); border-color: var(--on-primary); }
+  .stop .ui-btn:hover { background: color-mix(in oklab, var(--on-primary) 90%, var(--primary)); }
+  .stop .ui-btn[aria-busy="true"] { color: transparent; } .stop .ui-btn[aria-busy="true"]::after { color: var(--primary); }
+  .stop .ui-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-primary); font-size: var(--fs-16); text-decoration: underline; text-underline-offset: 3px; }
+  .stop__do:has([aria-busy="true"]) > .ui-link { visibility: hidden; } /* too late to say no */
+  .stop :focus-visible { outline: 2px solid var(--on-primary); outline-offset: 3px; }
+  @media (max-width: 640px) {
+    .stop { padding: var(--sp-6) var(--sp-5) var(--sp-5); } .page .stop h1 { font-size: var(--fs-24); line-height: 32px; }
+    .stop__do { margin-top: var(--sp-6); } .stop__do > .ui-btn { width: 100%; } .stop__do > .ui-link { margin-inline: auto; }
+  }
+</style>
+</head>
+<body>
+<main class="page" id="page"></main>
+<div class="ui-popover why" id="why" popover aria-label="Why it cannot be deleted"><p>Only Head office can delete this project.</p><p>They share it with 14 teams.</p></div>
+<script>
+  /* ---- A team's projects. The same list and the same job in every option of this type: delete a project. ---- */
+  const PROJECTS = [
+    { id: 'catalogue', name: 'Autumn catalogue', by: 'Daniel Petrie', due: '30 January', tasks: 67, open: 34, people: 6, files: 3, hours: 118, meeting: { day: '30 December', guests: [] } },
+    { id: 'brand', name: 'Brand guidelines', by: 'Head office', due: 'No end date', tasks: 208, locked: true },
+    { id: 'survey', name: 'Customer survey', by: 'Bettina Okonkwo', due: '14 March', tasks: 312, open: 78, people: 19, files: 6, hours: 402, meeting: { day: '6 January', guests: ['Thomas Wren'] } },
+    { id: 'app', name: 'Mobile app', by: 'James Fairweather', due: '27 March', tasks: 41, open: 12, people: 8, files: 12, hours: 64, meeting: { day: '5 January', guests: ['Maya Cohen', 'Samir Haddad'] } },
+    { id: 'office', name: 'Office move', by: 'James Fairweather', due: 'No date yet', tasks: 0, open: 0, people: 0, files: 0, hours: 0 },
+    { id: 'translation', name: 'Translation of the help centre into French, German and Spanish', code: 'help-centre', by: 'Philippa Vandersteen-Achebe', due: '8 May', tasks: 19, open: 9, people: 4, files: 2, hours: 31, meeting: { day: '8 January', guests: [] } },
+  ];
+  const project = (id) => PROJECTS.find((s) => s.id === id), $ = (sel, at = document) => at.querySelector(sel), $$ = (sel, at = document) => [...at.querySelectorAll(sel)];
+  const count = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const state = ui.state;
+
+  Object.assign(project('app'), { live: '20 minutes ago', who: 'Lucas Moreau' });
+  const page = $('#page'); let failNext = state === 'failed', shownAt = 0, working = false, pushed = 0;
+
+  /* A row. A project that others own has a lock with the reason in place of the bin. */
+  const cells = (s) => `<td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(s.name)}</span><small>${esc(s.by)}</small></span></td>
+    <td data-m="meta">${/^\d/.test(s.due) ? '<span class="also">Due </span>' : ''}${s.due}<span class="also">, ${count(s.tasks, 'task')}</span></td><td class="is-num">${s.tasks.toLocaleString('en-AU')}</td>
+    <td class="act">${s.locked ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-popover="why" data-ui-align="end" aria-label="Why ${esc(s.name)} cannot be deleted">${ui.icon('lock')}</button>` : `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-delete="${s.id}" data-ui-tip="Delete" aria-label="Delete ${esc(s.name)}">${ui.icon('trash')}</button>`}</td>`;
+
+  /* ---- Page one: the list ---- */
+  function showList({ said, undo, focus } = {}) {
+    document.title = 'Projects'; working = false; shownAt = performance.now();
+    page.innerHTML = `${said ? `<div class="ui-alert ui-alert--good said" id="said" tabindex="-1">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${said}</p></div>${undo ? `<button type="button" class="ui-btn ui-btn--sm" data-undo="${undo}">Undo</button>` : ''}</div>` : ''}
+      <div class="page__head"><h1 tabindex="-1">Projects</h1></div>
+      <div class="ui-tablewrap"><table class="ui-table ui-table--reflow projects">
+        <thead><tr><th class="c-name">Project</th><th class="c-due">Due</th><th class="c-tasks is-num">Tasks</th><th class="c-act"><span class="ui-sr">Delete</span></th></tr></thead>
+        <tbody>${PROJECTS.filter((s) => !s.gone).map((s) => `<tr data-id="${s.id}">${cells(s)}</tr>`).join('')}</tbody></table></div>`;
+    scrollTo(0, 0); (said ? $('#said') : $(`[data-delete="${focus}"]`))?.focus({ focusVisible: false });
+  }
+
+  /* ---- Page two: it says one thing, the most serious one ---- */
+  function showStop(id, by) {
+    const s = project(id); shownAt = performance.now();
+    const lost = `${count(s.tasks, 'task')} ${s.tasks === 1 ? 'goes' : 'go'} with it, and ${count(s.people, 'member')} ${s.people === 1 ? 'loses' : 'lose'} access`;
+    const title = s.gone ? `${esc(s.name)} is already deleted` : s.live ? `${s.who} worked in ${esc(s.name)} ${s.live}` : `Delete ${esc(s.name)} for good?`;
+    const text = s.gone ? 'There is nothing left to do here.' : s.live ? `Is it the right project? ${lost}. Nobody can bring it back.` : `${lost}. Nobody can bring it back.`;
+    document.title = `${title.replace(/&[^;]+;/g, '')} - Projects`;
+    page.innerHTML = `<a class="ui-link back" href="#projects" data-back="${id}">${ui.icon('chevron-left', 'sm')}Back to projects</a>
+      <section class="stop" aria-labelledby="stopTitle"><h1 id="stopTitle" tabindex="-1">${title}</h1><p>${text}</p>
+      <div class="stop__do">${s.gone ? `<button type="button" class="ui-btn ui-btn--xl" data-back="${id}">See your projects</button>` : `<button type="button" class="ui-btn ui-btn--xl" id="go" data-id="${id}">${s.live ? 'Yes, delete it anyway' : 'Yes, delete the project'}</button><a class="ui-link" href="#projects" data-back="${id}">No, keep it</a>`}</div></section>`;
+    scrollTo(0, 0); if (by) $('#stopTitle').focus({ focusVisible: false });
+  }
+
+  /* ---- Real pages: the browser's own Back works, and a page that is done with is not in the history any more ---- */
+  const address = (id) => { const u = new URL(location.href); u.searchParams.delete('state'); u.hash = ''; if (id) u.searchParams.set('delete', id); else u.searchParams.delete('delete'); return u; };
+  const goTo = (id) => { history.pushState({ stop: id }, '', address(id)); pushed++; showStop(id, true); };
+  function goBack(id) { if (pushed) history.back(); else { history.replaceState({}, '', address()); showList({ focus: id }); } }
+  addEventListener('popstate', (e) => { const id = e.state?.stop ?? new URLSearchParams(location.search).get('delete'); if (id && project(id)) { pushed++; showStop(id, true); } else { pushed = Math.max(0, pushed - 1); showList({ focus: page.querySelector('[data-back]')?.dataset.back }); } });
+
+  async function go(id) {
+    const s = project(id), b = $('#go'); if (working) return;
+    working = true; $('#failure')?.remove(); b.setAttribute('aria-busy', 'true'); ui.say('Deleting'); await wait(1100);
+    if (!b.isConnected) { s.gone = true; if (!$('.stop')) showList({ said: `${esc(s.name)} is deleted` }); return; } // Back does not stop what was already sent: the list says how it ended
+    if (failNext) {
+      failNext = working = false; b.removeAttribute('aria-busy');
+      $('.stop').insertAdjacentHTML('beforebegin', `<div class="ui-alert ui-alert--bad said" role="alert" id="failure">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Nothing was deleted</p><p>We could not reach the server. Everything is still there.</p></div></div>`);
+      b.textContent = 'Try again'; b.focus({ focusVisible: false }); scrollTo(0, 0); return;
+    }
+    s.gone = true; history.replaceState({}, '', address()); pushed = Math.max(0, pushed - 1); showList({ said: `${esc(s.name)} is deleted` });
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button, a'); if (!b) return;
+    if (b.matches('a')) e.preventDefault();
+    if (e.detail && performance.now() - shownAt < 400) return; // the second half of a double-click lands on a new page: it presses nothing
+    if (b.dataset.delete) {
+      const s = project(b.dataset.delete);
+      if (s.tasks) goTo(s.id); else { s.gone = true; showList({ said: `${esc(s.name)} is deleted. It was empty.`, undo: s.id }); } // nothing to lose: no page in between
+    }
+    else if (b.dataset.back) goBack(b.dataset.back);
+    else if (b.dataset.undo) { project(b.dataset.undo).gone = false; showList({ focus: b.dataset.undo }); const tr = $(`tr[data-id="${b.dataset.undo}"]`); tr.classList.add('is-back'); setTimeout(() => tr.classList.remove('is-back'), 1200); ui.say(`${project(b.dataset.undo).name} is back.`); }
+    else if (b.id === 'go') go(b.dataset.id);
+  });
+
+  document.addEventListener('mousedown', (e) => { if (performance.now() - shownAt < 400) e.preventDefault(); }); // nor does it take the focus from the heading
+
+  /* ---- States ---- */
+  const wanted = new URLSearchParams(location.search).get('delete');
+  if (state === 'default' && wanted && project(wanted)?.tasks) showStop(wanted);
+  else if (['default', 'final', 'working', 'failed'].includes(state)) showStop('catalogue');
+  if (state === 'unusual') showStop('app');
+  if (state === 'long-name') showStop('translation');
+  if (state === 'working') { working = true; $('#go').setAttribute('aria-busy', 'true'); } // stays, so it can be looked at
+  if (state === 'failed') go('catalogue');
+  if (state === 'already-gone') { project('catalogue').gone = true; showStop('catalogue'); }
+  if (state === 'deleted') { project('catalogue').gone = true; showList({ said: 'Autumn catalogue is deleted' }); }
+</script>
+</body>
+</html>

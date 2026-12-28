@@ -35,7 +35,7 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- A changed or finished task keeps its place in the list while it is open. It moves to its new group 4 seconds after you go to another task, never while the pointer is over the list
+- A changed or finished task keeps its place in the list while it is open. It moves to its new group 4 seconds after you go to another task, or when you close the panel or go back to the list on a phone, never under a moving pointer
 - The message after a new person, day or priority, and after finishing or deleting, names the task and has Undo: another task may be open by then. Undo moves no other row
 - So "next" always means the row below the one you see, also after a new date
 - The title in the row changes with every letter typed in the panel. Leaving the field saves it, with Undo; Escape brings the old title back
@@ -48,6 +48,7 @@ Rebuild it with the product's own components.
 - A link to a waiting task opens it in the same panel. If the filter hides it, the filter goes back to Everyone
 - Within a group: by date, then priority. Done has the newest first
 - The address names the open task, so a link opens the list with that task beside it
+- @ in a comment lists the team; letters narrow it, Enter puts the name in, Escape closes the list and keeps the text
 
 ## States
 
@@ -104,7 +105,7 @@ Under 860 px the list and the task are two screens. A row opens the task, the ar
 ## Tested by agents, not by people
 
 - Feel: You read, answer and move on without losing the list. It is calm: nothing jumps while you work.
-- Reached 14 of 18 goals, 1.8 presses on average, ease 5 of 7
+- Reached 14 of 18 goals, 2.6 presses on average, ease 4.8 of 7
 - Easy: Three tasks read one after another took three presses; the list by status took five, because its task covers the list; A half-written comment is still there when you come back, and the row says Draft; Everything works from the keyboard: J, K, X, D, A and C
-- Hard: One task at a time: twenty changes are twenty visits; The latest comment is below the fold when a task has many steps; No word for not needed or for waiting on somebody outside
+- Hard: One task at a time: twenty changes are twenty visits; The latest comment is below the fold when a task has many steps; Only Mine or Everyone, so the tasks of one colleague are found by the face
 - Verdict: ship

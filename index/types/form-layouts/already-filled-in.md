@@ -3,7 +3,7 @@
 
 The form is already filled in. You only check the few doubtful answers.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Repeat orders, uploads, emails and imported data
@@ -88,8 +88,10 @@ The same single column. Questions keep the quote above the answer. In the folded
 
 - [AI field suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/drafts-in-the-fields.md) in Writing and filling-in help: Empty fields get a suggested answer with its source; accept them one by one or all at once.
 - [Partial submit with held rows](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/hold-only-the-doubtful.md) in Validation and errors: Good rows are sent; the few that look wrong wait in a list for your answer.
+- [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
 - [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
 - Alternative to [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
+- Alternative to [Bulk upload sorted into a checklist](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/bulk-upload-sorted-into-checklist.md) in File uploads: Drop all papers at once; each goes to its place on the list, and a doubtful one asks.
 - Alternative to [Pre-visit check-in form](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/pre-visit-check-in.md) in Health app screens: Before the visit, patients confirm or correct what the clinic knows, one part at a time.
 
 ## Tested by agents, not by people

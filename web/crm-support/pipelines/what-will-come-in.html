@@ -213,11 +213,11 @@ const parseMoney = (t) => { const s = String(t).trim().replace(/[$,\s]/g, ''); r
 /* ---- Every change ends here: draw again, say it, offer Undo ---- */
 let draw = () => {}, afterDraw = () => {}, stay = false; // stay: leave the opened deal as it is, so the field being left keeps its place in the Tab order
 function redraw(focus) {
-  const k = document.activeElement?.closest?.('[data-k]')?.dataset.k, want = focus ?? k, keys = $$('[data-k^="open-"]').map((x) => x.dataset.k), i = keys.indexOf(want); draw(); afterDraw();
+  const k = document.activeElement?.closest?.('[data-k]')?.dataset.k, want = focus ?? k, keys = $$('[data-k^="open-"]').map((x) => x.dataset.k), i = keys.indexOf(want?.replace(/^[a-z]+-/, 'open-')); draw(); afterDraw();
   if ($('#deal').open && !stay) fillDeal();
   if (want) requestAnimationFrame(() => { // a deal that left the page gives the focus to its neighbour
     const a = document.activeElement; if (a && a !== document.body && !focus) return;
-    const near = i < 0 ? null : $(`[data-k="${keys[i + 1]}"]`) ?? $(`[data-k="${keys[i - 1]}"]`); ($(`[data-k="${want}"]`) ?? near)?.focus();
+    const near = i < 0 ? null : $(`[data-k="${keys[i + 1]}"]`) ?? $(`[data-k="${keys[i - 1]}"]`), same = near && $(`[data-k="${want.split('-')[0]}-${near.dataset.k.slice(5)}"]`); ($(`[data-k="${want}"]`) ?? same ?? near)?.focus();
   });
 }
 function tell(text, o) { $$('.ui-toast').forEach((x) => x.remove()); return ui.toast(text, o); }
@@ -266,6 +266,8 @@ document.addEventListener('click', (e) => {
   $('[data-plan-on]', p).uiSet(b.dataset.soon); $('[data-plan-error]', p).hidden = true; $$('[data-soon]', p).forEach((x) => x.setAttribute('aria-pressed', x === b));
 });
 document.addEventListener('ui:change', (e) => { const p = e.target.matches?.('[data-plan-on]') && e.target.closest('[data-planner]'); if (p) { $('[data-plan-error]', p).hidden = true; $$('[data-soon]', p).forEach((x) => x.setAttribute('aria-pressed', x.dataset.soon === e.detail.value)); } });
+// The message goes while the day is typed: if it went on leaving the field, the button being pressed would jump away.
+document.addEventListener('input', (e) => { const x = e.target.closest?.('[data-plan-on]'); if (x && ui.date.parse(e.target.value, e.target.dataset.min)) $('[data-plan-error]', x.closest('[data-planner]')).hidden = true; });
 function readPlan(root) {
   const p = $('[data-planner]', root), on = $('[data-plan-on]', p).uiValue;
   if (!on) { $('[data-plan-error]', p).hidden = false; $('[data-plan-on] input', p).focus(); return null; }
@@ -285,7 +287,7 @@ function fillDeal() {
     <div class="ui-field is-half"><label class="ui-label" for="dl-stage">Stage</label><span class="ui-select"><select id="dl-stage" data-k="dl-stage"${open && !lockStage ? '' : ' disabled'}>${(open ? STAGES : [{ id: d.stage, name: stageName(d.stage) }]).map((s) => `<option value="${s.id}"${s.id === d.stage ? ' selected' : ''}>${s.name}</option>`).join('')}</select></span>${lockStage ? '<p class="ui-help">Change it on the deal page</p>' : ''}</div>
     <div class="ui-field is-half"><label class="ui-label" for="dl-owner">Owner</label><span class="ui-select"><select id="dl-owner" data-k="dl-owner">${PEOPLE.map((p) => `<option value="${p.id}"${p.id === d.owner ? ' selected' : ''}>${p.name}</option>`).join('')}</select></span></div>
     <div class="ui-field is-half"><label class="ui-label" for="dl-value">Value</label><div class="ui-control"><span class="ui-control__affix">${d.cur}$</span><input class="ui-input ui-input--num" id="dl-value" data-k="dl-value" inputmode="numeric" value="${d.value == null ? '' : d.value.toLocaleString('en-AU')}"></div>${d.cur ? `<p class="ui-help">${money(inDollars(d))} at today's rate of ${RATE}</p>` : ''}</div>
-    <div class="ui-field is-half"><label class="ui-label" for="dl-close">Expected close</label><div class="ui-control" data-ui-date id="dl-close-box"><input class="ui-input" id="dl-close" data-value="${d.close ?? ''}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div>${open && d.close && away(d.close) < 0 ? '<p class="ui-help late">This date has passed</p>' : ''}</div></div></section>
+    <div class="ui-field is-half"><label class="ui-label" for="dl-close">Expected close</label><div class="ui-control" data-ui-date id="dl-close-box"><input class="ui-input" id="dl-close" data-value="${d.close ?? ''}"${open ? ' data-min="2026-12-28"' : ''}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div>${open && d.close && away(d.close) < 0 ? '<p class="ui-help late">This date has passed</p>' : ''}</div></div></section>
   <section class="block"><h3>History</h3><ol class="ui-timeline">${d.log.map((l) => `<li class="is-done"><span>${esc(l.text)}</span><time>${l.on === '2026-12-28' ? 'Today' : day(l.on)}</time></li>`).join('')}<li class="is-done"><span>${esc(d.note)}</span><time>Last contact with ${esc(d.who)}</time></li></ol></section>`;
 }
 $('#deal').addEventListener('click', (e) => {
@@ -293,13 +295,17 @@ $('#deal').addEventListener('click', (e) => {
   if (e.target.closest('[data-plan-cancel]')) { planning = false; fillDeal(); $('#dl-body [data-plan-open]').focus(); }
   const o = e.target.closest('[data-outcome]')?.dataset.outcome; if (o === 'won') { ui.close('deal'); setStage(openId, 'won'); } if (o === 'lost') askLost([openId]);
 });
+$('#deal').addEventListener('close', () => { // a day that was chosen is kept, like every other field here
+  const d = dealById(openId), p = planning && d && isOpen(d) && $('#dl-body [data-planner]'); if (!p || !$('[data-plan-on]', p).uiValue) return; const n = readPlan($('#dl-body')); planning = false;
+  if (n && ['kind', 'on', 'at'].some((k) => n[k] !== (d.next?.[k] ?? null))) change(`${d.co}: ${n.kind.toLowerCase()} ${when(n.on)}`, () => { d.next = n; }, { focus: `open-${d.id}` });
+});
 $('#deal').addEventListener('close', () => setTimeout(() => { const a = document.activeElement; if (!$('dialog[open]') && (!a || a === document.body)) $(`[data-k="open-${openId}"]`)?.focus({ preventScroll: true }); }, 0));
 $('#deal').addEventListener('submit', (e) => { e.preventDefault(); const n = readPlan(e.target); if (!n) return; planning = false; change(`${n.kind} planned for ${when(n.on)}`, () => { dealById(openId).next = n; }, { focus: 'replan' }); });
 $('#deal').addEventListener('change', (e) => {
   const d = dealById(openId), v = e.target.value;
   if (e.target.id === 'dl-stage') setStage(openId, v, { focus: null });
   if (e.target.id === 'dl-owner') change(`${d.co} given to ${person(v).name}`, () => { d.owner = v; }, { focus: null });
-  if (e.target.id === 'dl-value') { const n = parseMoney(v); if (Number.isNaN(n)) { e.target.setAttribute('aria-invalid', 'true'); tell('The value has to be a number, such as 12,500', { kind: 'warn' }); return; } if (n === d.value) return; stay = true; change(`${d.co}: value changed`, () => { d.value = n; }, { focus: null }); stay = false; e.target.removeAttribute('aria-invalid'); e.target.value = n == null ? '' : n.toLocaleString('en-AU'); const h = $('.ui-help', e.target.closest('.ui-field')); if (h) h.textContent = `${money(inDollars(d))} at today's rate of ${RATE}`; }
+  if (e.target.id === 'dl-value') { const n = parseMoney(v); if (Number.isNaN(n)) { e.target.setAttribute('aria-invalid', 'true'); tell('The value has to be a number, such as 12,500', { kind: 'warn' }); return; } if (n === d.value) return; stay = true; change(`${d.co}: ${d.value == null ? 'value added' : n == null ? 'value removed' : `${price(d)} changed to ${price({ ...d, value: n })}`}`, () => { d.value = n; }, { focus: null }); stay = false; e.target.removeAttribute('aria-invalid'); e.target.value = n == null ? '' : n.toLocaleString('en-AU'); const h = $('.ui-help', e.target.closest('.ui-field')); if (h) h.textContent = `${money(inDollars(d))} at today's rate of ${RATE}`; }
 });
 $('#deal').addEventListener('ui:change', (e) => { if (e.target.id === 'dl-close-box' && e.detail.value) { const d = dealById(openId); if (e.detail.value === d.close) return; stay = true; change(`${d.co}: expected close ${day(e.detail.value)}`, () => { d.close = e.detail.value; }, { focus: null }); stay = false; const f = e.target.closest('.ui-field'); $('.late', f)?.remove(); if (isOpen(d) && away(d.close) < 0) f.insertAdjacentHTML('beforeend', '<p class="ui-help late">This date has passed</p>'); } });
 
@@ -413,7 +419,7 @@ draw = () => {
 };
 function toMonth(id, m) { const d = dealById(id); if (monthOf(d) === m && !passed(d)) return; const on = shift(d.close, m); view.open.add(m); change(`${d.co} closes ${day(on)}${d.close ? ` instead of ${day(d.close)}` : ''}`, () => { d.close = on; }, { focus: `open-${id}` }); }
 onDrop.drop = toMonth;
-$('#undo-all').addEventListener('click', () => change('All dates are back', () => { const was = JSON.parse(base); deals.forEach((d) => { const w = was.find((x) => x.id === d.id); if (w) d.close = w.close; }); }));
+$('#undo-all').addEventListener('click', () => { const first = deals.find((d) => isOpen(d) && d.id in before && before[d.id] !== d.close); change('All dates are back', () => { const was = JSON.parse(base); deals.forEach((d) => { const w = was.find((x) => x.id === d.id); if (w) d.close = w.close; }); }, { focus: `open-${first.id}` }); });
 let menuId = null; const radio = (on, attr, text) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${on}" ${attr}>${ui.icon('check')}<span>${text}</span></button>`;
 function fill(e) {
   const c = e.target.closest?.('[data-ui-menu="cardmenu"], [data-ui-context="cardmenu"]');

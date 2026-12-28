@@ -4,7 +4,7 @@
 The whole receipt is in the email: items, total, tax and address. No click needed.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Payments, orders, bookings, refunds and monthly charges: anything a person files, forwards or claims back.
 - Avoid when: The record holds something private, such as medical or salary details. Then say that it is ready and link to it.
@@ -92,3 +92,11 @@ The table keeps three columns: the item wraps, quantity and amount do not. The p
 - [Order status email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/order-status-email.md): The same email comes at each stage, with the arrival day on top and all stages below.
 - [Receipt confirmation page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/receipt-confirmation.md) in Order confirmation and thank-you pages: The page is the receipt: number, items, tax and address on one sheet you can print.
 - [Pay an invoice online](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md): Let a customer see what they owe, trust it, and pay it from a link.
+
+## Tested by agents, not by people
+
+- Feel: The amount in the inbox line is often all you need, and the rest is there when you do.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 6.2 of 7
+- Easy: How much was paid could be read without opening it; Items, tax, address and tax number are all in the email, and the same in the PDF; A wrong name is corrected on a page with two fields
+- Hard: The length: 1.8 screens at 1280 px and 1.7 on a phone, with four items; The link to the order is one word in small print at the very end
+- Verdict: ship

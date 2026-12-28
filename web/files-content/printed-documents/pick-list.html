@@ -21,7 +21,7 @@ body { margin: 0; background: var(--bg); }
 .pd-note > .ui-alert { max-width: 1160px; margin-inline: auto; }
 .desk { flex: 1; min-width: 0; padding: var(--sp-6); overflow-x: auto; display: flex; flex-wrap: wrap; justify-content: safe center; align-content: flex-start; align-items: flex-start; gap: var(--sp-6); }
 .desk[data-view="real"] { flex-wrap: nowrap; flex-direction: column; align-items: safe center; }
-.ui-paper.sheet { zoom: var(--z, 1); flex: none; box-sizing: border-box; max-width: none; margin: 0; padding: 0; width: var(--w); height: var(--h); border-radius: 0; overflow: hidden; position: relative; font-size: 9.5pt; line-height: 1.42; text-align: left; }
+.ui-paper.sheet { zoom: var(--z, 1); transition: none !important; /* measured right after a change */ flex: none; box-sizing: border-box; max-width: none; margin: 0; padding: 0; width: var(--w); height: var(--h); border-radius: 0; overflow: hidden; position: relative; font-size: 9.5pt; line-height: 1.42; text-align: left; }
 .sheet *, .measure * { box-sizing: border-box; }
 .sheet__in { display: flex; flex-direction: column; height: 100%; padding: 14mm 16mm 10mm 20mm; }
 .ui-paper.measure { zoom: 1; position: absolute; left: 0; top: 0; visibility: hidden; height: auto; pointer-events: none; }
@@ -146,11 +146,14 @@ function fit() {
   new ResizeObserver(fit).observe(desk); addEventListener('resize', fit);
   $('view')?.addEventListener('ui:change', (e) => { desk.dataset.view = e.detail.value; fit(); });
   desk.addEventListener('click', (e) => { // press the page: closer, at the spot that was pressed
-    const s = e.target.closest('.sheet'); if (!s || !$('view') || e.target.closest('button') || String(getSelection())) return;
+    const s = e.target.closest('.sheet'); if (!s || !$('view')?.offsetParent || e.target.closest('button') || String(getSelection())) return;
     const r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    $('view').querySelector(`[data-value="${desk.dataset.view === 'real' ? 'whole' : 'real'}"]`).click();
+    const to = desk.dataset.view === 'real' ? 'whole' : 'real';
+    $('view').querySelector(`[data-value="${to}"]`).click();
     const q = s.getBoundingClientRect();
-    desk.scrollLeft += q.left + x * q.width - innerWidth / 2; scrollBy(0, q.top + y * q.height - innerHeight / 2);
+    const port = desk.closest('.right'), own = port && port.clientHeight && innerWidth > 900 && getComputedStyle(desk).overflowX === 'visible' ? port : null, v = (own ?? desk).getBoundingClientRect();
+    const right = q.left + x * q.width - v.left - v.width / 2, down = q.top + y * q.height - (own ? v.top + v.height / 2 : innerHeight / 2);
+    if (own) own.scrollBy(right, down); else { desk.scrollLeft += right; scrollBy(0, down); }
   });
 }
 /* ---------- Codes: a QR code (versions 1 to 4, level M) and Code 128, drawn as SVG so that they print sharp ---------- */

@@ -4,7 +4,7 @@
 The same places as a list and as pins. Point at one and it lights up in the other.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/maps.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops, pick-up points, branches, customers or jobs near an address.
 - Avoid when: There is one place, or place does not matter for the choice: then a card or a plain list does. Take map-search-pages/split-map-and-list when people compare homes or stays by price and facts and need the whole search page, and contact-pages/office-locations-page when a few branches belong on the contact page; this one when they look for the nearest branch, pick-up point or job.
@@ -30,7 +30,8 @@ Rebuild it with the product's own components. Not tested yet.
 2. Point at a row: its pin, or the circle it is in, turns dark. Point at a pin: its row is tinted
 3. Press a row or a pin: the row opens, the pin grows and gets its name. If the pin is out of sight, the map moves to show it and your address
 4. Press a circle: the map zooms until its places separate
-5. Move the map: the list stays as it is, and “Search this area” appears. Press it, and the list holds what is in the picture
+5. Press “Collect here”: the button says “Chosen”, the row keeps the line “Your order goes here” when it is closed, and a toast offers Undo
+6. Move the map: the list stays as it is, and “Search this area” appears. Press it, and the list holds what is in the picture
 
 ## Behaviour
 
@@ -53,6 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 - 2,000 places: circles with numbers, 50 rows at a time
 - Location refused: one line under the field asks for an address, and nothing else changes
 - No map: the list keeps working, the map area says so and offers Try again
+- Unknown address: “No such address. Check the spelling.” in the open field. Leaving the field puts the last address back
 
 ## Keyboard
 
@@ -97,3 +99,12 @@ List first. A dark button at the bottom centre changes between Map and List. On 
 - [Map with bottom sheet](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/map-with-bottom-sheet.md) in Map and list search pages: The map fills the screen. Pull a sheet up from the bottom for the list.
 - [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md): Let someone give a correct address with little typing.
 - [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
+
+## Tested by agents, not by people
+
+- Feel: Quick and calm. The list answers, and the map shows whether the answer suits you.
+- Reached 2 of 12 goals, 1.3 presses on average, ease 2.3 of 7
+- Easy: Distance, kind and closing time are in the row, so nothing has to be opened to compare; What you chose stays marked in the list
+- Hard: On a phone the list and the map are never in sight together; The door and the way in are missing: that is the job of the location card
+- Still open: The demo knows five addresses. Anything else says “No such address”.
+- Verdict: ship

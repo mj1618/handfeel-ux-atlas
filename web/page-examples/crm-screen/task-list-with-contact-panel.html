@@ -100,7 +100,13 @@ const T = [
   { id: 'juniper', g: 'none', k: 'call', do: 'Call Hannah Boyle', side: '17 days ago', why: 'You visited 17 days ago and nothing is planned since', say: 'Looks good. We will talk to the parents’ committee.', src: 'Site visit, Fri 11 Dec', facts: ['No quote has been sent yet', 'The centre opens again on Monday 11 January'], hist: [{ k: 'visit', t: 'Site visit. 6 rooms, wants plant-based products. Will talk to the committee.', d: day(-17), by: 'Nadia' }] }];
 const GROUPS = [['wait', 'Waiting for you'], ['time', 'At a set time'], ['any', 'Any time today'], ['none', 'Nothing planned']];
 const DOIT = { call: 'Call', email: 'Answer', visit: 'Log the visit' }, HOW = { call: [['spoke', 'Spoke'], ['message', 'Left a message'], ['none', 'No answer']], visit: [['spoke', 'Visited'], ['moved', 'They moved it'], ['none', 'Nobody there']] };
-let cur = 'fairmile', writing = false, seconds = 0, tick, failed = false, lastMail = {};
+let cur = 'fairmile', writing = false, seconds = 0, tick, failed = false, drafts = {}, called = false;
+// what is typed is kept per person: after Cancel, after opening somebody else, and after Undo
+const stash = () => { if ($('#log')) drafts[cur] = { note: $('#note').value, how: $('#how') && chosen($('#how')), next: chosen($('#next')), kind: $('#kind').value, other: $('#other input').value }; };
+function restore() {
+  const f = drafts[cur]; if (!f) return; const press = (box, v) => $$('[data-value]', box).forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+  $('#note').value = f.note; if ($('#how')) press($('#how'), f.how); press($('#next'), f.next); $('#kind').value = f.kind; $('#other input').value = f.other; $('#other').hidden = f.next !== 'other'; if (['won', 'lost'].includes(f.next)) $('#nextKind').hidden = true;
+}
 const phone = matchMedia('(max-width: 860px)'), left = () => T.filter((t) => !t.done), task = (id) => T.find((t) => t.id === id);
 function drawList() {
   const done = T.filter((t) => t.done && !t.moved), moved = T.filter((t) => t.moved), all = T.length - moved.length;
@@ -111,8 +117,8 @@ function drawList() {
 const nextStep = (t) => `<fieldset id="next"><legend>${t.k === 'email' ? 'No answer? Remind me' : 'What is next?'}</legend><div class="ui-stack ui-stack--sm"><span class="ui-select" id="nextKind" ${t.k === 'email' ? 'hidden' : ''}><select aria-label="What to do next" id="kind"><option value="call">Call</option><option value="email">Email</option><option value="visit">Visit</option></select></span>${chips('Next step', [['1', 'Tomorrow'], ['3', 'Thu 31 Dec'], ['7', 'Mon 4 Jan'], ['other', 'Other date'], ['won', 'Deal won'], ['lost', 'Deal lost']], t.k === 'email' ? '3' : '')}<div class="ui-control other" data-ui-date id="other" hidden><input class="ui-input" aria-label="Other date" data-min="2026-12-29" placeholder="Such as 12 Jan"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="nextE" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></fieldset>`;
 function logForm(t) {
   const d = deal(t.id), last = left().length === 1, save = (w) => `<div class="go"><button class="ui-btn ui-btn--primary" id="save" data-ui-key="mod+enter">${w} ${last ? 'and finish' : 'and open next'}</button><button class="ui-btn ui-btn--ghost" type="button" id="cancel">Cancel</button></div>`;
-  if (t.k === 'email') return `<form class="log" id="log" novalidate><dl class="to"><dt>To</dt><dd>${esc(d.who)}, ${d.mail}</dd><dt>File</dt><dd>${t.file}</dd></dl><textarea class="ui-textarea mail" id="note" aria-label="Message">${esc(lastMail[t.id] || t.mail)}</textarea>${nextStep(t)}${save('Send')}</form>`;
-  return `<form class="log" id="log" novalidate>${t.k === 'call' ? `<p class="log__call"><span class="live"></span>Calling ${d.tel}<span class="num" id="clock">0:00</span></p>` : ''}<fieldset id="how"><legend>How did it go?</legend>${chips('How did it go', HOW[t.k], '')}<p class="ui-error" id="howE" hidden style="margin-top:8px"><i data-ui-icon="alert sm"></i><span>Choose how it went</span></p></fieldset><div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" placeholder="What did they say?"></textarea></div>${nextStep(t)}${save('Save')}</form>`;
+  if (t.k === 'email') return `<form class="log" id="log" novalidate><dl class="to"><dt>To</dt><dd>${esc(d.who)}, ${d.mail}</dd><dt>File</dt><dd>${t.file}</dd></dl><textarea class="ui-textarea mail" id="note" aria-label="Message">${esc(t.mail)}</textarea>${nextStep(t)}${save('Send')}</form>`;
+  return `<form class="log" id="log" novalidate>${t.k === 'call' ? `<p class="log__call">${called ? `Called ${d.tel}` : `<span class="live"></span>Calling ${d.tel}<span class="num" id="clock">0:00</span>`}</p>` : ''}<fieldset id="how"><legend>How did it go?</legend>${chips('How did it go', HOW[t.k], '')}<p class="ui-error" id="howE" hidden style="margin-top:8px"><i data-ui-icon="alert sm"></i><span>Choose how it went</span></p></fieldset><div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" placeholder="What did they say?"></textarea></div>${nextStep(t)}${save('Save')}</form>`;
 }
 const history = (t) => failed ? `<div class="ui-alert ui-alert--bad"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The history did not load</p><p>You can still call and write a note.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>` : `<ol class="hist">${t.hist.map(histRow).join('')}</ol>`;
 function drawPanel(focus) {
@@ -127,24 +133,24 @@ function drawPanel(focus) {
     <section class="ui-stack ui-stack--sm"><h3>What happened before</h3>${history(t)}</section></div>
     <aside class="side" aria-label="Deal and contact"><section><h3>Good to know</h3><ul class="facts">${t.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></section><section><h3>Deal</h3><p>${esc(d.what)}</p><dl class="ui-dl"><dt>A year</dt><dd class="num">${money(d.worth)}</dd><dt>Stage</dt><dd>${t.stage || d.stage}</dd></dl></section>
     <section><h3>Contact</h3><p>${d.tel}<br><span style="overflow-wrap:anywhere">${d.mail}</span></p></section></aside></div>`;
-  panel.scrollTop = 0;
-  if (writing && t.k === 'call') { seconds = 0; tick = setInterval(() => { const c = $('#clock'); if (c && !hf.paused) c.textContent = mmss(++seconds); }, 1000); }
+  panel.scrollTop = 0; if (writing) restore();
+  if (writing && !called && t.k === 'call') { seconds = 0; tick = setInterval(() => { const c = $('#clock'); if (c && !hf.paused) c.textContent = mmss(++seconds); }, 1000); }
   if (focus) $('h2', panel).focus();
 }
-function open(id, focus) { cur = id; writing = false; $('#top').classList.add('is-open'); drawList(); drawPanel(focus || phone.matches); if (phone.matches) scrollTo(0, 0); }
+function open(id, focus) { stash(); cur = id; writing = false; $('#top').classList.add('is-open'); drawList(); drawPanel(focus || phone.matches); if (phone.matches) scrollTo(0, 0); }
 openDeal = (id) => open(id, true);
 function finish(t, text, extra = {}) {
-  const was = { ...t, x: cur }; Object.assign(t, { done: text }, extra); if (extra.entry) t.hist = [extra.entry, ...t.hist];
+  const was = { ...t }; stash(); Object.assign(t, { done: text }, extra); if (extra.entry) t.hist = [extra.entry, ...t.hist];
   const rest = left(), i = T.indexOf(t), next = T.slice(i + 1).find((x) => !x.done) || rest[0]; cur = next ? next.id : ''; writing = false; drawList(); drawPanel(phone.matches);
   if (phone.matches) scrollTo(0, 0); else ($(`.task[data-id="${cur}"]`) || $('#panel h2')).focus();
-  ui.toast(`${first(deal(t.id).who)}: ${text}`, { kind: 'good', action: 'Undo', ms: 10000, onAction() { ['done', 'moved', 'day', 'nk', 'stage', 'entry'].forEach((k) => delete t[k]); t.hist = was.hist; cur = t.id; drawList(); drawPanel(true); } });
+  ui.toast(`${first(deal(t.id).who)}: ${text}`, { kind: 'good', action: 'Undo', ms: 10000, onAction() { ['done', 'moved', 'day', 'nk', 'stage', 'entry'].forEach((k) => delete t[k]); t.hist = was.hist; stash(); cur = t.id; writing = called = !extra.moved; $('#top').classList.add('is-open'); drawList(); drawPanel(!writing); called = false; if (writing) { $('#note').focus(); $('#log').scrollIntoView({ block: 'nearest' }); } } });
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.matches('.task')) open(b.dataset.id);
   else if (b.id === 'act') { writing = true; drawPanel(); const n = $('#note'); $('#log').scrollIntoView({ block: 'nearest' }); n.focus(); if (task(cur).k === 'email') n.setSelectionRange(0, 0); }
-  else if (b.id === 'cancel') { const t = task(cur); if (t.k === 'email') lastMail[cur] = $('#note').value; writing = false; drawPanel(); $('#act').focus(); }
-  else if (b.id === 'back') { $('#top').classList.remove('is-open'); writing = false; clearInterval(tick); drawList(); ($(`.task[data-id="${cur}"]`) || $('.task')).focus(); }
+  else if (b.id === 'cancel') { stash(); writing = false; drawPanel(); $('#act').focus(); }
+  else if (b.id === 'back') { stash(); $('#top').classList.remove('is-open'); writing = false; clearInterval(tick); drawList(); ($(`.task[data-id="${cur}"]`) || $('.task')).focus(); }
   else if (b.id === 'again') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { failed = false; if (writing) { b.closest('section').lastElementChild.outerHTML = history(task(cur)); } else drawPanel(); ui.say('History loaded'); }, 700); }
   else if (b.dataset.later) { const t = task(cur), d = day(+b.dataset.later); finish(t, `Moved to ${when(d)}`, { day: d, nk: t.k, moved: true }); }
 });
@@ -164,7 +170,7 @@ document.addEventListener('submit', (e) => {
 $('#rows').addEventListener('keydown', (e) => { const step = { ArrowDown: 1, ArrowUp: -1 }[e.key], all = $$('.task'), i = all.indexOf(document.activeElement); if (!step || i < 0) return; e.preventDefault(); const to = all[i + step]; if (!to) return; if (phone.matches) return to.focus(); open(to.dataset.id); $(`.task[data-id="${cur}"]`).focus(); });
 const START = JSON.stringify(T);
 document.addEventListener('ui:state', () => {
-  JSON.parse(START).forEach((t, i) => { Object.keys(T[i]).forEach((k) => delete T[i][k]); Object.assign(T[i], t); }); cur = 'fairmile'; writing = false; failed = ui.state === 'history-failed'; const doneText = ['Quote sent, next: call Thu 31 Dec', 'Spoke, next: visit Tue 5 Jan', 'Deal won', 'Visited, next: email tomorrow', 'Spoke, next: call Mon 11 Jan', 'Spoke, next: call Mon 4 Jan', 'Left a message, next: call tomorrow'];
+  JSON.parse(START).forEach((t, i) => { Object.keys(T[i]).forEach((k) => delete T[i][k]); Object.assign(T[i], t); }); cur = 'fairmile'; writing = false; drafts = {}; $('#panel').textContent = ''; failed = ui.state === 'history-failed'; const doneText = ['Quote sent, next: call Thu 31 Dec', 'Spoke, next: visit Tue 5 Jan', 'Deal won', 'Visited, next: email tomorrow', 'Spoke, next: call Mon 11 Jan', 'Spoke, next: call Mon 4 Jan', 'Left a message, next: call tomorrow'];
   const upTo = (n) => { T.slice(0, n).forEach((t, i) => { t.done = doneText[i]; }); Object.assign(T[3], n > 3 ? { day: day(1), nk: 'email' } : {}); Object.assign(T[6], n > 6 ? { day: day(1), nk: 'call' } : {}); cur = T[n]?.id || ''; };
   if (ui.state === 'one-done') upTo(1); if (ui.state === 'all-done') upTo(7); if (ui.state === 'in-call') { cur = 'riaet'; writing = true; }
   $('#top').classList.toggle('is-open', ui.state === 'in-call' || ui.state === 'all-done' || failed); drawList(); drawPanel();

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live log stream</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .app { display: flex; flex-direction: column; height: 100dvh; min-height: 480px; }
+  .top { display: grid; gap: 12px; padding: 20px 24px 12px; border-bottom: 1px solid var(--line-press); } .top h1 { margin: 0; }
+  .ttl { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; } .ttl .ui-btn { margin-left: auto; }
+  .now { display: inline-flex; gap: 8px; align-items: center; margin: 0; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .now i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); } .now.is-off i { background: none; border: 2px solid var(--text-muted); } .now.is-lost { color: var(--bad); } .now.is-lost i { background: var(--bad); border: 0; }
+  @media (prefers-reduced-motion: no-preference) { .now.is-live i { animation: beat 2s var(--ease-out) infinite; } @keyframes beat { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--good) 50%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } } }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .bar .ui-control { flex: 1 1 240px; min-width: 0; } .chips { display: flex; flex-wrap: wrap; gap: 8px; } .chips[hidden] { display: none; }
+  .wrap { position: relative; flex: 1; min-height: 0; } .log { position: absolute; inset: 0; overflow-y: auto; padding: 8px 0 24px; overflow-anchor: none; } .log:focus-visible { outline-offset: -2px; }
+  .l { display: grid; grid-template-columns: 24px 100px 48px 76px minmax(0, 1fr); gap: 0 10px; align-items: start; padding: 3px 24px 3px 16px; font: 13px/20px var(--font-mono); cursor: pointer; } .l:hover { background: var(--wash-1); }
+  .l > * { min-width: 0; } .l time, .l .f, .l .lv { color: var(--text-muted); white-space: nowrap; } .l .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .is-wrapped .l .t, .l.is-open .t { white-space: normal; overflow-wrap: anywhere; }
+  .why { margin-left: 1ch; color: var(--text-muted); }
+  .l.is-error .lv { color: var(--bad); font-weight: 600; } .l.is-error { background: color-mix(in oklab, var(--bad) 7%, var(--surface)); } .l.is-warn .lv { color: var(--text); font-weight: 600; }
+  .l.is-new { animation: come 900ms var(--ease-out); } @keyframes come { from { background: var(--wash-accent); } }
+  .l .tw { display: grid; place-items: center; width: 24px; height: 24px; margin-block: -2px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); cursor: pointer; } .l .tw .ui-icon { width: 14px; height: 14px; } .l.is-open .tw .ui-icon { transform: rotate(90deg); }
+  .l.is-open { background: var(--wash-accent); } .l.is-hit { box-shadow: inset 2px 0 var(--accent); }
+  .open { margin: 0 24px 8px 50px; padding: 12px 0 16px; border-bottom: 1px solid var(--line-press); } .open dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 0 24px; margin: 0 0 12px; } .open dl > div { display: flex; gap: 8px; align-items: center; min-height: 32px; min-width: 0; } .open dt { flex: none; width: 84px; font-size: var(--fs-13); color: var(--text-muted); } .open dd { flex: 1; margin: 0; min-width: 0; }
+  .v { max-width: 100%; margin-left: -6px; padding: 4px 6px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: 13px/20px var(--font-mono); text-align: left; overflow-wrap: anywhere; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; } .v:hover { background: var(--wash-1); }
+  .gap { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin: 6px 24px 6px 50px; padding: 6px 0; border-block: 1px dashed var(--line-press); font-size: var(--fs-13); color: var(--text-muted); }
+  .early { padding: 8px 24px 12px 50px; } .new { position: absolute; right: 0; bottom: 20px; left: 0; display: grid; justify-items: center; pointer-events: none; } .new .ui-btn { pointer-events: auto; box-shadow: var(--shadow); } .new[hidden] { display: none; }
+  .wait { display: grid; justify-items: center; gap: 4px; padding: 88px 24px; text-align: center; } .wait h2 { margin: 12px 0 0; font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .wait p { margin: 0 0 12px; }
+  .say { padding: 10px 24px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; } .say[hidden] { display: none; }
+  @media (max-width: 720px) {
+    .top { padding: 12px 16px; } .ttl { flex-wrap: nowrap; column-gap: 12px; } .ttl h1 { flex: none; } .ttl .now { flex: 1; min-width: 0; } .ttl .ui-btn { flex: none; } .now i { flex: none; } .bar .ui-control { flex-basis: 100%; } .bar .ui-segment { flex: 1; } .l { grid-template-columns: 24px auto auto minmax(0, 1fr); gap: 0 8px; padding: 8px 16px 8px 8px; border-bottom: 1px solid var(--line); font-size: 12px; } .l .t { grid-column: 2 / -1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: anywhere; } .is-wrapped .l .t, .l.is-open .t { display: block; } .l .tw { grid-row: 1 / 3; height: 40px; } .open, .gap { margin-inline: 40px 16px; } .early { padding-left: 40px; } .v { min-height: 40px; } .say { padding-inline: 16px; }
+  }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="ttl"><h1 class="ui-title">Live log</h1><p class="now" id="now"><i></i><span id="now-t"></span></p><button class="ui-btn" id="pause" aria-label="Pause"></button></div>
+    <div class="bar">
+      <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Only lines with these words" aria-label="Only lines with these words" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+      <span class="ui-segment" role="group" aria-label="Level" id="level"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="warn">Warnings</button><button aria-pressed="false" data-value="error">Errors</button></span>
+      <button class="ui-btn ui-btn--icon" data-ui-menu="view" data-ui-align="end" data-ui-tip="View"><i data-ui-icon="settings"></i></button>
+    </div>
+    <div class="chips" id="chips" hidden></div>
+  </header>
+  <p class="say" id="say" hidden></p>
+  <div class="wrap"><div class="log" id="log" role="log" aria-live="off" aria-label="Log lines, newest at the bottom" tabindex="0"></div><div class="new" id="new" hidden><button class="ui-btn ui-btn--sm" id="latest"></button></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="view" popover aria-label="View"><button class="ui-menu__item" role="menuitemcheckbox" aria-checked="false" id="wrapit"><i data-ui-icon="check"></i><span>Show long lines in full</span></button><div class="ui-menu__sep"></div><div class="ui-menu__label">Times in</div><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-tz="0"><i data-ui-icon="check"></i><span>Melbourne</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-tz="-11"><i data-ui-icon="check"></i><span>UTC, 11 hours earlier</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="val" popover aria-label="This value"><div class="ui-menu__label" id="val-l"></div><button class="ui-menu__item" data-v="only"><i data-ui-icon="filter"></i><span>Show only these</span></button><button class="ui-menu__item" data-v="not"><i data-ui-icon="eye-off"></i><span>Hide these</span></button><button class="ui-menu__item" data-v="copy"><i data-ui-icon="copy"></i><span>Copy</span></button></div>
+
+<script>
+  /* Fernhill Homewares, an online shop. Monday 28 December 2026, 7:00 to 8:06 pm.
+     7:41 pm: release 4.18 goes to half of the visitors. From 7:42 pm, saved cards on 4.18 time out. All made up, always the same. */
+  const LOG = (() => {
+    let s = 41813; const r = () => (s = (s * 48271) % 2147483647) / 2147483647, pick = (a) => a[Math.floor(r() * a.length)], some = (w) => { let x = r() * w.reduce((n, i) => n + i[1], 0); for (const i of w) if ((x -= i[1]) < 0) return i[0]; return w[0][0]; };
+    const who = ['Hannah Ofori', 'Marcus Lindqvist', 'Priya Raghunathan', 'Tom Whitfield', 'Aroha Ngata', 'Jun Watanabe', 'Beatriz Carvalho', 'Oliver Brandt', 'Siobhan Keane', 'Daniel Mwangi', 'Leila Haddad', 'Grace Pemberton', 'Ivan Petrov', 'Chloe Marchetti', 'Samuel Adeyemi', 'Ingrid Solberg', 'Alexandria Featherstonehaugh-Montgomery', 'Rohan Desai', 'Mei Tran', 'Kirsty Douglas'];
+    const items = ['linen-duvet-cover', 'oak-side-table', 'stoneware-bowl-set', 'wool-throw', 'glass-carafe', 'brass-desk-lamp'], words = ['lamp', 'duvet+cover', 'oak+table', 'gift+card', 'towels'];
+    const all = [];
+    const add = (t, fail) => {
+      const kind = fail ? 'pay' : some([['item', 38], ['search', 15], ['basket', 16], ['pay', 14], ['stock', 9], ['login', 5], ['address', 3]]);
+      const x = { t, who: pick(who), release: t > 70860 && r() < .5 ? '4.18' : '4.17', country: some([['Australia', 74], ['New Zealand', 18], ['Singapore', 8]]), browser: some([['Chrome', 46], ['Safari', 38], ['Firefox', 9], ['Edge', 7]]), device: some([['Phone', 62], ['Computer', 38]]), server: pick(['web-1', 'web-2', 'web-3']), status: 200, method: 'GET', id: 'req_' + Math.floor(r() * 2e9 + 4e8).toString(36), basket: 48000 + Math.floor(r() * 900), total: Math.round((r() * 340 + 24) * 20) / 20, card: 1000 + Math.floor(r() * 8999) };
+      x.ms = Math.round(40 + r() * r() * 380);
+      if (kind === 'item') { x.path = '/products/' + pick(items); if (r() < .025) { x.path = '/products/rattan-mirror'; x.status = 404; x.err = 'Page not found'; } }
+      if (kind === 'search') x.path = '/search?q=' + pick(words);
+      if (kind === 'basket') { x.method = 'POST'; x.path = '/basket/items'; if (r() < .012) { x.status = 500; x.err = 'Gift card has no amount'; } }
+      if (kind === 'stock') { x.path = '/api/stock/' + pick(items); x.who = ''; if (r() < .03) { x.status = 503; x.err = 'Stock service is busy'; x.ms += 900; } }
+      if (kind === 'login') { x.method = 'POST'; x.path = '/sign-in'; if (r() < .12) { x.status = 401; x.err = 'Wrong password'; } }
+      if (kind === 'address') x.path = '/checkout/address';
+      if (kind === 'pay') {
+        x.method = 'POST'; x.path = '/checkout/pay'; x.pay = some([['Saved card', 34], ['New card', 48], ['Bank transfer', 18]]); x.ms = Math.round(420 + r() * 700);
+        if (fail) { x.pay = 'Saved card'; x.release = '4.18'; }
+        else if (t > 70920 && x.pay === 'Saved card') x.release = '4.17';
+        if (fail) { x.status = 504; x.err = 'Card provider timed out'; x.ms = 3020 + Math.round(r() * 160); }
+        else if (r() < .07) { x.status = 402; x.err = 'Card declined'; }
+      }
+      all.push(x);
+    };
+    for (let m = 0; m < 66; m++) {
+      const base = 68400 + m * 60; for (let i = 0, n = 18 + Math.round(r() * 9); i < n; i++) add(base + r() * 60);
+      if (m >= 42) for (let i = 0, n = [5, 9, 12, 11, 13, 10][m - 42] || 8 + Math.round(r() * 4); i < n; i++) add(base + (m === 42 ? 7 : 0) + r() * 52, true);
+    }
+    return all.sort((a, b) => a.t - b.t);
+  })();
+  /* what one request wrote down */
+  const linesOf = (x) => {
+    const L = [], put = (at, level, from, text) => L.push({ t: x.t + at / 1000, level, from, text, x, n: L.length });
+    if (x.pay) {
+      put(4, 'info', 'checkout', `Basket ${x.basket} is ready to pay, total $${x.total.toFixed(2)}`);
+      if (x.pay !== 'Bank transfer') put(12, 'info', 'payments', `Charging ${x.pay.toLowerCase()} ending ${x.card}, $${x.total.toFixed(2)}`);
+      if (x.status === 504) { put(3014, 'error', 'payments', 'Card provider timed out: no answer within 3000 ms'); put(3017, 'warn', 'checkout', `Payment not taken, basket ${x.basket} kept`); }
+      else if (x.status === 402) put(x.ms - 9, 'warn', 'payments', 'Card declined by the bank: insufficient funds');
+      else put(x.ms - 9, 'info', 'payments', `Payment accepted, $${x.total.toFixed(2)}`);
+    } else if (x.status >= 500) put(x.ms - 5, 'error', x.path.startsWith('/api') ? 'stock' : 'basket', x.err);
+    put(x.ms, x.status >= 500 ? 'error' : x.status >= 400 ? 'warn' : 'info', 'web', `${x.method} ${x.path} ${x.status} in ${x.ms} ms`);
+    return L;
+  };
+  const clock = (t, sec = true) => { const h = Math.floor(t / 3600) % 24, m = Math.floor(t / 60) % 60, z = (n) => String(n).padStart(2, '0'); return `${h % 12 || 12}:${z(m)}${sec ? ':' + z(Math.floor(t % 60)) : ''} ${h < 12 ? 'am' : 'pm'}`; };
+  const took = (ms) => (ms < 1000 ? ms + ' ms' : (ms / 1000).toFixed(1) + ' s');
+  const num = (n) => n.toLocaleString('en-AU');
+
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state, box = $('log');
+  const all = LOG.flatMap(linesOf).sort((a, b) => a.t - b.t), START = 72330; let key = 0;
+  all.push({ t: START - 5, level: 'info', from: 'stock', text: 'Stock sync wrote 48 products: ' + ['linen-duvet-cover', 'oak-side-table', 'stoneware-bowl-set', 'wool-throw', 'glass-carafe', 'brass-desk-lamp'].flatMap((p, i) => ['white', 'sand', 'forest', 'ink', 'clay', 'oat', 'slate', 'rose'].map((c, j) => `${p}-${c}=${(i * 7 + j * 5) % 31}`)).join(', '), x: { id: 'job_stock_2005', server: 'web-3' } });
+  all.sort((a, b) => a.t - b.t);
+  const again = all.filter((l) => l.t >= 71400 && l.t < 72360), FIELD = { from: 'Part', path: 'Address', who: 'Customer', pay: 'Paid with', release: 'Release', server: 'Server', id: 'Request' };
+  const seen = []; let queue = [], round = 0, paused = false, by = '', missed = 0, cut = 0, q = '', level = 'all', facets = [], openKey = null, tz = 0, lost = false, latestT = START, show = 300;
+  all.forEach((l) => { l.k = key++; (l.t < START ? seen : queue).push(l); });
+  const get = (l, k) => (k === 'from' ? l.from : l.x[k]);
+  const fits = (l) => (level === 'all' || l.level === 'error' || (level === 'warn' && l.level === 'warn')) && facets.every((f) => (get(l, f.k) === f.v) !== f.not) && (!q || ui.matches(`${l.text} ${l.level} ${Object.keys(FIELD).map((k) => get(l, k) || '').join(' ')}`, q));
+  /* the words were found in a field that the line does not show: say which */
+  const why = (l) => { if (!q || ui.matches(l.text, q)) return ''; const k = Object.keys(FIELD).find((k) => k !== 'from' && get(l, k) && ui.matches(get(l, k), q)); return k ? ` <span class="why">${FIELD[k]}: ${ui.mark(get(l, k), q)}</span>` : ''; };
+  const stamp = (t) => { t = (t + tz * 3600 + 86400) % 86400; const z = (n, w = 2) => String(n).padStart(w, '0'); return `${z(Math.floor(t / 3600))}:${z(Math.floor(t / 60) % 60)}:${z(Math.floor(t % 60))}.${z(Math.floor(t * 1000) % 1000, 3)}`; };
+  const line = (l, isNew) => { const o = openKey === l.k; return `<div class="l is-${l.level} ${o ? 'is-open' : ''} ${isNew ? 'is-new' : ''}" data-l="${l.k}"><button class="tw" tabindex="-1" aria-expanded="${o}" aria-label="Fields of this line, ${stamp(l.t)}">${ui.icon('chevron-right', 'sm')}</button> <time>${stamp(l.t)}</time> <span class="lv">${l.level}</span> <span class="f">${l.from}</span> <span class="t">${ui.mark(l.text, q)}${why(l)}</span></div>${o ? fields(l) : ''}`; };
+  const fields = (l) => { const n = (paused ? seen.slice(0, cut) : seen).filter((o) => o.x.id === l.x.id).length; return `<div class="open"><dl>${Object.keys(FIELD).filter((k) => get(l, k)).map((k) => `<div><dt>${FIELD[k]}</dt><dd><button class="v" data-ui-menu="val" data-k="${k}">${esc(get(l, k))}</button></dd></div>`).join('')}</dl><div class="ui-row ui-row--wrap">${n > 1 ? `<button class="ui-btn ui-btn--sm" data-same>All ${n} lines of this request</button>` : ''}<button class="ui-btn ui-btn--sm" data-ui-copy="https://admin.fernhill.example/log/${l.x.id}#${l.k}">${ui.icon('link', 'sm')}Copy link to this line</button></div></div>`; };
+
+  function draw() {
+    const L = (paused ? seen.slice(0, cut) : seen).filter(fits); box.classList.toggle('is-wrapped', $('wrapit').getAttribute('aria-checked') === 'true');
+    $('chips').hidden = !facets.length; $('chips').innerHTML = facets.map((f, i) => `<span class="ui-chip"><button type="button" data-flip="${i}" aria-label="${FIELD[f.k]} ${f.not ? 'is not' : 'is'} ${esc(f.v)}. Press to turn around">${FIELD[f.k]} ${f.not ? 'is not' : 'is'} <b>${esc(f.v)}</b></button><button type="button" data-off="${i}" aria-label="Remove filter ${FIELD[f.k]}">${ui.icon('x', 'sm')}</button></span>`).join('');
+    if (!L.length) { box.innerHTML = `<div class="wait">${ui.icon('clock')}<h2>Waiting for a line that fits</h2><p class="ui-muted">None since 7:00 pm. ${paused ? 'The log is paused.' : 'The next one appears here by itself.'}</p><button class="ui-btn" data-clear>Show all lines</button></div>`; tell(); return; }
+    box.innerHTML = `<div class="early ui-small ui-muted">${L.length > show ? `<button class="ui-btn ui-btn--sm" data-early>Show ${Math.min(300, L.length - show)} earlier</button>` : `Start of what fits, since ${tz ? '08:00 UTC' : '7:00 pm'}`}</div>` + L.slice(-show).map((l) => (l.gap ? l.gap : '') + line(l)).join('');
+    tell();
+  }
+  const end = () => { box.scrollTop = box.scrollHeight; };
+  function tell() {
+    missed = paused ? seen.slice(cut).filter(fits).length : 0;
+    const c = lost ? 'is-lost' : paused ? 'is-off' : 'is-live'; $('now').className = 'now ' + c;
+    $('now-t').textContent = lost ? 'No connection, trying again' : paused ? `Paused at ${stamp(tell.at).slice(0, 8)}` : `Live, ${state === 'busy' ? 'about 400 lines a second' : 'about 70 lines a minute'}`;
+    const word = paused ? 'Resume' : 'Pause'; if ($('pause').dataset.w !== word) { $('pause').dataset.w = word; $('pause').innerHTML = ui.icon(paused ? 'play' : 'pause') + word; $('pause').setAttribute('aria-label', word); }
+    $('new').hidden = !(paused && (missed || by === 'scroll')); $('latest').innerHTML = `${ui.icon('arrow-down', 'sm')}${missed ? `${num(missed)} new ${missed === 1 ? 'line' : 'lines'}, go to the latest` : 'Go to the latest'}`;
+  }
+  function pause(how) { if (paused) return; paused = true; by = how; tell.at = latestT; cut = seen.length; tell(); ui.say('Paused'); }
+  function resume() { paused = false; by = ''; openKey = null; draw(); end(); ui.say('Live'); }
+  function arrive(l) {
+    l.k ??= key++; seen.push(l); latestT = Math.max(latestT, l.t); if (!fits(l)) return;
+    if (paused) { tell(); return; }
+    if (box.querySelector('.wait')) { draw(); end(); return; }
+    box.insertAdjacentHTML('beforeend', (l.gap || '') + line(l, true)); const rows = box.querySelectorAll('.l'); if (rows.length > show + 50) for (let i = 0; i < 50; i++) rows[i].remove(); end();
+  }
+  /* real seconds, invented lines */
+  let clockT = START, before = performance.now();
+  function tick() {
+    const n = performance.now(), dt = Math.min(2, (n - before) / 1000); before = n;
+    if (!hf.paused) { clockT += dt * (state === 'busy' ? 6 : 1); if (!lost) while (queue.length ? queue[0].t <= clockT : true) { if (!queue.length) { round++; queue = again.map((l) => ({ ...l, k: undefined, t: l.t + 960 * round })); continue; } arrive(queue.shift()); } }
+    setTimeout(tick, 120);
+  }
+
+  let mine = 0; box.addEventListener('scroll', () => { const away = box.scrollHeight - box.scrollTop - box.clientHeight; if (away > 60 && !paused && performance.now() - mine < 1500) pause('scroll'); else if (away < 4 && paused && by === 'scroll' && openKey === null) resume(); });
+  ['wheel', 'touchmove', 'pointerdown', 'keydown'].forEach((t) => box.addEventListener(t, () => { mine = performance.now(); }, { passive: true }));
+  $('pause').onclick = () => (paused ? resume() : (pause('button'), draw(), end())); $('latest').onclick = () => { resume(); box.focus(); };
+  let wait; $('q').addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => { if (q === $('q').value.trim()) return; q = $('q').value.trim(); show = 300; draw(); end(); }, 150); });
+  $('level').addEventListener('ui:change', (e) => { level = e.detail.value; draw(); end(); });
+  $('wrapit').onclick = () => queueMicrotask(() => { draw(); if (!paused) end(); });
+  $('view').addEventListener('click', (e) => { const b = e.target.closest('[data-tz]'); if (b) { tz = +b.dataset.tz; draw(); if (!paused) end(); } });
+  function toggle(k, focus) {
+    const top = box.querySelector(`[data-l="${k}"]`)?.getBoundingClientRect().top; pause('open'); openKey = openKey === k ? null : k; draw(); const r = box.querySelector(`[data-l="${k}"]`); if (r && top != null) box.scrollTop += r.getBoundingClientRect().top - top;
+    const b = box.querySelector('.open')?.getBoundingClientRect(), v = box.getBoundingClientRect(); if (b && b.bottom > v.bottom - 60) box.scrollTop += b.bottom - v.bottom + 60; if (focus) r?.querySelector('.tw').focus();
+  }
+  box.addEventListener('click', (e) => { const l = e.target.closest('.l'); if (l && !String(getSelection())) toggle(+l.dataset.l, !!e.target.closest('.tw')); });
+  /* the list is one tab stop: up and down go from line to line */
+  box.addEventListener('keydown', (e) => {
+    const d = { ArrowUp: -1, ArrowDown: 1 }[e.key], t = e.target.closest('.tw'); if (!d || e.ctrlKey || e.metaKey || e.altKey || (!t && e.target !== box)) return;
+    const T = [...box.querySelectorAll('.tw')], end_ = box.getBoundingClientRect().bottom, i = t ? T.indexOf(t) + d : T.findLastIndex((b) => b.getBoundingClientRect().bottom <= end_); if (!T[i]) return;
+    e.preventDefault(); pause('open'); T[i].focus({ preventScroll: true }); T[i].closest('.l').scrollIntoView({ block: 'nearest' });
+  });
+  let pressed; const cur = () => seen.find((l) => l.k === openKey);
+  const narrow = (f) => { facets = facets.filter((o) => o.k !== f.k || (f.not && o.not && o.v !== f.v)); facets.push(f); draw(); const r = box.querySelector('.l.is-open'); if (r) r.scrollIntoView({ block: 'center' }); else end(); [...$('chips').querySelectorAll('[data-flip]')].pop()?.focus(); };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.k) { pressed = { k: d.k, v: get(cur(), d.k) }; $('val-l').textContent = `${FIELD[d.k]}: ${pressed.v}`; }
+    else if (d.v === 'copy') { navigator.clipboard?.writeText(pressed.v).catch(() => {}); ui.toast(`Copied “${pressed.v}”`); }
+    else if (d.v) narrow({ ...pressed, not: d.v === 'not' });
+    else if ('same' in d) narrow({ k: 'id', v: cur().x.id, not: false });
+    else if (d.flip) { facets[d.flip].not = !facets[d.flip].not; draw(); end(); $('chips').querySelectorAll('[data-flip]')[d.flip].focus(); }
+    else if (d.off) { facets.splice(d.off, 1); draw(); end(); $('q').focus(); }
+    else if ('clear' in d) { facets = []; q = ''; $('q').value = ''; level = 'all'; $('level').querySelectorAll('button').forEach((o) => o.setAttribute('aria-pressed', o.dataset.value === 'all')); $('q').dispatchEvent(new Event('input')); draw(); end(); box.focus(); }
+    else if ('early' in d) { const h = box.scrollHeight; pause('button'); show += 300; draw(); box.scrollTop = box.scrollHeight - h; box.focus({ preventScroll: true }); }
+    else if ('retry' in d) back();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === ' ' && !e.target.closest('button, input, [popover]')) { e.preventDefault(); $('pause').click(); } if (e.key === 'End' && e.target === box) { e.preventDefault(); resume(); } if (e.key === 'Escape' && openKey !== null && !document.querySelector('.ui-menu:popover-open') && e.target !== $('q')) toggle(openKey, true); });
+  /* the connection comes back: what was missed is fetched and put in its place */
+  function back() { lost = false; $('say').hidden = true; const n = queue.filter((l) => l.t <= clockT && fits(l)).length; if (queue[0]) queue[0].gap = `<div class="gap">Connected again. ${n} lines from the time between were added here.</div>`; tell(); ui.say('Connected again'); $('pause').focus(); }
+
+  const press = (v) => { level = v; $('level').querySelectorAll('button').forEach((o) => o.setAttribute('aria-pressed', o.dataset.value === v)); };
+  if (state === 'filtered') { press('error'); facets = [{ k: 'from', v: 'payments', not: false }]; }
+  if (state === 'nothing-yet') { q = 'refund'; $('q').value = q; queueMicrotask(() => $('q').dispatchEvent(new Event('input'))); }
+  if (state === 'connection-lost') { lost = true; $('say').hidden = false; $('say').innerHTML = 'The log stopped at 8:05:30 pm. Your shop is not affected. Lines written meanwhile are fetched later. <button class="ui-link" data-retry>Connect now</button>'; }
+  if (state === 'busy') { $('say').hidden = false; $('say').textContent = 'You see 1 line in 40, picked at random, because more arrive than anyone can read. Narrow it down to see every line.'; }
+  tell.at = START; draw(); end();
+  if (state === 'paused') pause('button');
+  if (state === 'line-open') { const l = seen.filter((o) => o.level === 'error' && o.from === 'payments').at(-1); toggle(l.k); box.querySelector('.l.is-open').scrollIntoView({ block: 'center' }); }
+  requestAnimationFrame(() => { if (!paused) end(); }); tick();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Copy cells, paste them into a box, and see them as rows right below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
 Rebuild it with the product's own components. 
 
 - Best for: Up to a few hundred rows that are open in a spreadsheet, a table or an email.
@@ -83,6 +83,7 @@ The box stays. Fields come first as a short list, then each row is a card. The f
 - tablet: Drag selected cells from a spreadsheet beside the app.
 - desktop: Paste straight into the list or grid, which adds rows.
 - terminal: Lines piped in from the clipboard.
+- Equivalent to [Paste and match by SKU or name](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/paste-and-match.md) in Editable tables: Paste codes and new values in any order, and each value finds its own row.
 
 ## Also consider
 
@@ -92,7 +93,6 @@ The box stays. Fields come first as a short list, then each row is a card. The f
 - [Spreadsheet grid](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 - Alternative to [Dense data entry](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/dense-entry.md) in Form layouts: The whole record on one screen, filled with the keyboard only. Enter moves on.
 - Alternative to [Form from pasted text or AI prompt](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/paste-or-describe.md) in Form and field builders: Paste your questions, or describe the form, and check the form it makes beside it.
-- Alternative to [Set up from your first entries](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/set-up-from-first-entries.md) in First-run questions and templates: Type your next few jobs, one per line; clients, services and team come from them.
 
 ## Tested by agents, not by people
 

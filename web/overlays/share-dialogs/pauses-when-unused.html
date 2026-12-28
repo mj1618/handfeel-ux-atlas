@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Access that pauses when unused</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Just enough of a page to have something behind the window */
+  body { background: var(--surface); }
+  html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
+  .back { max-width: 860px; margin-inline: auto; padding: var(--sp-6); }
+  .back > header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); }
+  .back h1 { margin: 2px 0 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .doc { max-width: 640px; padding-top: var(--sp-5); } .doc h2 { margin: var(--sp-6) 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; } .doc p { margin: 0 0 var(--sp-3); }
+  .ui-dialog .ui-dialog__body { padding-top: var(--sp-3); } .ui-dialog__title:focus { outline: 0; }
+  @media (max-width: 640px) { .back { padding: var(--sp-4); } .ui-dialog .ui-dialog__head { padding-top: var(--sp-4); } .ui-dialog__head > .ui-btn--icon { margin: -8px 0; } }
+
+  #share { width: min(560px, calc(100vw - 32px)); }
+  /* The top edge stays where it is when the window grows or shrinks, so nothing moves away from the pointer */
+  @media (min-width: 641px) { #share { --top: clamp(16px, 6dvh, 56px); margin-top: var(--top); max-height: calc(100dvh - var(--top) - 16px); } }
+  #share .ui-dialog__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } #share .ui-dialog__body p { margin: 0; text-wrap: pretty; }
+  .add { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--sp-2); } .add .ui-select { width: 136px; } .add + .ui-error { margin-top: 6px !important; }
+  .rule { display: grid; gap: 2px; padding: 10px 14px; border-radius: var(--r-md); background: var(--surface-2); } .rule > label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-weight: var(--fw-medium); } .rule .ui-select { width: 112px; }
+  .news .answer { margin-top: 8px; }
+  #share h3 { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); margin: 0 0 2px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); } h3 > span { font-weight: var(--fw-regular); color: var(--text-muted); text-align: right; }
+  #share ul { margin: 0; padding: 0; list-style: none; } #share ul.is-long { max-height: 212px; overflow-y: auto; margin-inline: calc(var(--sp-2) * -1); padding-inline: var(--sp-2); overscroll-behavior: contain; }
+  .row { display: flex; align-items: center; gap: 12px; min-height: 48px; } .row > .ui-two { flex: 1; } .row .who { display: flex; align-items: center; gap: 6px; } .row .who > b { font-weight: var(--fw-regular); overflow: hidden; text-overflow: ellipsis; } .row .soon { color: var(--warn); }
+  .row > .ui-btn { flex: none; } .row > .role { margin-right: -10px; gap: 4px; font-weight: var(--fw-regular); } .row > .fixed { color: var(--text-muted); } .row > .dots { margin-right: -8px; }
+  #sleep { padding-top: var(--sp-3); border-top: 1px solid var(--line); } #sleep .who > b { color: var(--text-muted); }
+  #sleep > summary { display: flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; list-style: none; font-size: var(--fs-13); } #sleep > summary::-webkit-details-marker { display: none; } #sleep > summary > b { font-weight: var(--fw-strong); } #sleep > summary > span { color: var(--text-muted); } #sleep > summary > .ui-icon { margin-left: auto; color: var(--text-muted); transition: rotate var(--dur-2); } #sleep[open] > summary > .ui-icon { rotate: 180deg; }
+  #note { margin: 0 auto 0 0; }
+
+  /* What the other person gets */
+  .gate { display: grid; place-items: center; min-height: 100dvh; padding: 72px var(--sp-4) var(--sp-4); background: var(--bg); } .gate > div { display: grid; gap: var(--sp-4); width: min(380px, 100%); } .gate h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .gate p { margin: 0; text-wrap: pretty; } .gate .ui-btn--link { justify-self: center; }
+  .strip { position: fixed; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 8px var(--sp-4); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); z-index: 1; } .strip .ui-btn { flex: none; }
+  body.is-visitor > .back { padding-top: 80px; } body.is-visitor #open { display: none; }
+  @media (max-width: 640px) {
+    #share { width: 100vw; } #share ul.is-long { max-height: 330px; overscroll-behavior: auto; } .row { min-height: 60px; padding-block: 6px; } .row .ui-two > small { white-space: normal; } .row > .ui-btn--sm { min-height: 44px; } #sleep > summary { min-height: 44px; }
+    .add { grid-template-columns: minmax(0, 1fr) auto; } .add > :first-child { grid-column: 1 / -1; } .add .ui-select { width: 100%; } #foot { flex-wrap: wrap; } #note { flex: 1 0 100%; order: -1; }
+  }
+</style>
+</head>
+<body>
+<main class="back" id="page">
+  <header><div><span class="ui-small ui-muted">Bellbird website</span><h1>Website proposal</h1></div><button class="ui-btn ui-btn--primary" type="button" id="open"><i data-ui-icon="users"></i>Share</button></header>
+  <article class="doc">
+    <p>A new website for Bellbird Foods, with online ordering for shops and cafes, ready before the winter season.</p>
+    <h2>What we will do</h2>
+    <p>We plan the pages with your team in January, design them in February and build them in March. You get a working version to try from week six.</p>
+    <h2>Price</h2>
+    <table class="ui-table"><tbody><tr><td>Planning and design</td><td class="is-num">$14,200.00</td></tr><tr><td>Building and testing</td><td class="is-num">$21,600.00</td></tr><tr><td>Moving the old content</td><td class="is-num">$3,400.00</td></tr></tbody></table>
+  </article>
+</main>
+<div class="strip" id="strip" hidden><span id="strip-t"></span><button class="ui-btn ui-btn--sm" type="button" id="back">Back to sharing</button></div>
+<main class="gate" id="gate" hidden><div>
+  <div class="ui-stack ui-stack--sm"><h1 id="gate-h">Your access to “Website proposal” is paused</h1><p id="why"></p></div>
+  <div class="ui-alert ui-alert--bad" id="gate-bad" role="alert" hidden><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">It is still paused</p><p>We could not reach the server. Try again in a moment.</p></div></div>
+  <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="wake">Open it again</button>
+  <p class="ui-small ui-muted" id="told">Imogen Kerr, who owns it, will see that you did.</p>
+  <button class="ui-btn ui-btn--link" type="button" id="leave">I do not need it any more</button>
+</div></main>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="share" aria-labelledby="share-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="share-t" tabindex="-1">Share “Website proposal”</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="x" aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <div class="news" id="news" hidden></div>
+    <form id="add" novalidate><div class="add"><div class="ui-combo" id="pick" data-ui-combo data-ui-create="Invite {}"><div class="ui-control"><input class="ui-input" id="mail" placeholder="Name or email" aria-label="Person to add" aria-describedby="mail-e" autocapitalize="none"></div><div class="ui-listbox" role="listbox" aria-label="People"><p class="ui-listbox__none" hidden>Nobody by that name. Type a full email address.</p></div></div><span class="ui-select"><select id="as" aria-label="They can"><option value="view">Can view</option><option value="comment">Can comment</option><option value="edit">Can edit</option></select></span><button class="ui-btn ui-btn--lg">Invite</button></div><p class="ui-error" id="mail-e" hidden></p></form>
+    <div class="rule"><label for="days"><span id="lead">Pause after</span> <span class="ui-select ui-select--sm"><select id="days" aria-describedby="rule-h"><option value="30">30 days</option><option value="90">90 days</option><option value="180">180 days</option><option value="0">Never</option></select></span> <span id="tail">without use</span></label><p class="ui-small ui-muted" id="rule-h"></p></div>
+    <div class="ui-control ui-control--sm" id="findbox" hidden><i data-ui-icon="search sm"></i><input class="ui-input" id="find" type="search" placeholder="Find a person" aria-label="Find a person"></div>
+    <section><h3><b>Can open it now</b><span id="n-on"></span></h3><ul id="on" aria-label="Can open it now"></ul></section>
+    <details id="sleep" open><summary><b>Paused</b><span id="n-off"></span><i data-ui-icon="chevron-down sm"></i></summary><ul id="off" aria-label="Paused"></ul></details>
+  </div>
+  <div class="ui-dialog__foot" id="foot"><button class="ui-btn is-start" type="button" id="copy"><i data-ui-icon="link"></i><span>Copy link</span></button><p class="ui-small ui-muted" id="note" role="status">Works only for these people</p><button class="ui-btn ui-btn--primary" type="button" id="done">Done</button></div>
+  <div class="ui-menu ui-menu--sheet" id="menu" popover></div>
+</dialog>
+
+<script>
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const initials = (n) => n.replace(/[^\p{L} @-]/gu, '').split(/[ @]/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+  const tint = (n) => ([...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 6) + 1;
+  /** Opens the window. The cursor goes to the first field, except on a phone, where the keyboard would cover the list. */
+  const openOn = (dlg, by, field) => { ui.open(dlg, by); (innerWidth > 640 && field ? field : dlg.querySelector('.ui-dialog__title')).focus(); };
+  const { date } = ui, today = date.today(), HOME = 'northfield.example', ROLES = { view: ['Can view', 'Read it and make a copy'], comment: ['Can comment', 'Also leave comments'], edit: ['Can edit', 'Also change it and invite people'] };
+  const ago = (n) => date.addDays(today, -n), since = (d) => Math.round((today - d) / 864e5), day = (d) => date.text(d).replace(` ${today.getFullYear()}`, ''), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  // seen: last opened. from: the day the count starts (last opened, or invited, or resumed)
+  const P = (name, box, role, n, more = {}) => ({ name, mail: box.includes('@') ? box : `${box}@${HOME}`, role, seen: n === null ? null : ago(n), from: n === null ? null : ago(n), ...more });
+  let days = 90, people = [
+    P('Imogen Kerr', 'imogen', 'owner', 0, { me: true, at: '2:30 pm' }), P('Malik Osei', 'malik', 'edit', 0, { member: true, at: '9:12 am' }), P('Grace Whitlock', 'grace@bellbird.example', 'view', 6), P('Priya Raghunathan', 'priya', 'comment', 55, { member: true }), P('Daniel Okafor', 'daniel', 'view', 85),
+    { name: 'Bellbird website', team: 9, role: 'view' },
+    P('Tomas Lindqvist', 'tomas', 'view', 139, { paused: ago(49) }), P('Renata Silva', 'renata@quayside.example', 'view', null, { from: ago(117), sent: ago(117), paused: ago(27) })];
+  const KNOWN = [['Clara Voss', 'clara'], ['Hana Sato', 'hana'], ['Anna Kowalczyk', 'anna.kowalczyk'], ['Oliver Tran', 'oliver@bellbird.example']].map(([n, m]) => [n, m.includes('@') ? m : `${m}@${HOME}`]);
+  const outside = (p) => p.mail && !p.mail.endsWith(`@${HOME}`), first = (p) => (p.team ? p.name : p.name.split(/[ @]/)[0]), exempt = (p) => p.me || p.team || p.keep;
+  const still = (p) => (p.member && people.some((x) => x.team && !x.gone) ? 'Can still view, through the project' : '');
+  let news = null, target = null, seeing = null, failNext = false, noteT;
+  const say = (t) => { $('note').textContent = t; clearTimeout(noteT); noteT = setTimeout(() => { $('note').textContent = 'Works only for these people'; }, 4000); };
+
+  /* ---- the two lists ---- */
+  function line(p) {
+    if (p.gone) return still(p) || 'Can no longer open this'; if (p.team) return `Everyone in this project, ${p.team} people. Not paused here`;
+    if (p.paused && still(p)) return `Paused ${since(p.paused) ? `since ${day(p.paused)}` : 'today'}. ${still(p)}`;
+    if (p.paused) return `${p.seen ? `Last opened ${day(p.seen)}` : `Invited ${day(p.sent)}, never opened`}. Paused ${since(p.paused) ? `since ${day(p.paused)}` : 'today'}`;
+    if (p.resumed) return `Resumed today. ${p.seen ? `Last opened ${day(p.seen)}` : 'Never opened'}`; if (!p.seen) return `Invited ${since(p.sent) ? `on ${day(p.sent)}` : 'just now'}, not opened yet`;
+    const n = since(p.seen), left = days - since(p.from), open = n === 0 ? `Opened today, ${p.at}` : n === 1 ? 'Opened yesterday' : `Last opened ${day(p.seen)}`;
+    if (p.keep) return `${open}. Never paused`; return days && !p.me && left <= 14 ? `${open}. <span class="soon">Pauses in ${plural(left, 'day')}</span>` : open;
+  }
+  function row(p) {
+    const i = people.indexOf(p), face = p.team ? `<span class="ui-avatar ui-avatar--square" aria-hidden="true">${ui.icon('folder', 'sm')}</span>` : `<span class="ui-avatar ui-avatar--${tint(p.name)}" aria-hidden="true">${initials(p.name)}</span>`, menu = `type="button" data-ui-menu="menu" data-ui-align="end" data-who="${i}"`;
+    const end = p.gone ? `<button class="ui-btn ui-btn--sm" type="button" data-undo="${i}" aria-label="Undo for ${esc(p.name)}">Undo</button>` : p.me ? '<span class="fixed">Owner</span>'
+      : p.paused ? `<button class="ui-btn ui-btn--sm" type="button" data-resume="${i}" aria-label="Resume access for ${esc(p.name)}">Resume</button><button class="ui-btn ui-btn--ghost ui-btn--icon dots" ${menu} aria-label="More for ${esc(p.name)}">${ui.icon('more')}</button>`
+      : `<button class="ui-btn ui-btn--ghost role" ${menu} aria-label="${esc(p.name)}: ${ROLES[p.role][0]}">${ROLES[p.role][0]}${ui.icon('chevron-down', 'sm')}</button>`;
+    return `<li class="row">${face}<span class="ui-two"><span class="who"><b title="${esc(p.name)}${p.mail ? `, ${esc(p.mail)}` : ''}">${esc(p.name)}</b>${p.me ? '<span class="ui-muted">(you)</span>' : ''}${outside(p) ? '<span class="ui-badge ui-badge--warn">Outside</span>' : ''}</span><small>${line(p)}</small></span>${end}</li>`;
+  }
+  function draw() {
+    offer();
+    const q = $('find').value.trim(), hit = (p) => ui.matches(`${p.name} ${p.mail ?? ''}`, q), rank = (p) => (p.me ? -2 : p.fresh ? -1 : p.team ? 1e6 : p.seen ? since(p.seen) : 1e5);
+    const on = people.filter((p) => !p.paused).sort((a, b) => rank(a) - rank(b)), off = people.filter((p) => p.paused).sort((a, b) => b.paused - a.paused), live = on.filter((p) => !p.gone && !p.team).length, team = on.some((p) => p.team && !p.gone), asleep = off.filter((p) => !p.gone).length;
+    $('on').innerHTML = on.filter(hit).map(row).join('') || '<li class="row ui-muted">Nobody by that name</li>'; $('off').innerHTML = off.filter(hit).map(row).join('') || '<li class="row ui-muted">Nobody by that name</li>';
+    $('n-on').textContent = `${live} ${live === 1 ? 'person' : 'people'}${team ? ' and 1 team' : ''}`; $('n-off').textContent = `${asleep} ${asleep === 1 ? 'person' : 'people'}${off.some((p) => !p.gone && still(p)) ? '' : ', out until they press Open it again'}`; $('sleep').hidden = !off.length;
+    $('on').classList.toggle('is-long', on.length > 8); $('off').classList.toggle('is-long', off.length > 8); $('findbox').hidden = people.length < 14;
+    $('days').value = days; $('lead').hidden = !days; $('tail').textContent = days ? 'without use' : 'pause access'; $('rule-h').textContent = days ? `${asleep ? `${asleep} ${asleep === 1 ? 'person is' : 'people are'} paused. ` : ''}One press brings a person back, and you see it here.` : 'Everybody keeps access until you remove them.';
+    $('news').hidden = !news; if (news) $('news').innerHTML = news.html;
+  }
+  $('find').oninput = () => { if ($('find').value) $('sleep').open = true; draw(); };
+  const back = (p) => { const i = people.indexOf(p); (document.querySelector(`#share [data-undo="${i}"]`) ?? document.querySelector(`#share .row [data-who="${i}"]`))?.focus(); };
+  const resume = (p) => { p.paused = null; p.from = today; p.resumed = true; };
+  $('share').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset, p = people[d.resume ?? d.undo ?? d.off];
+    if (d.resume) { resume(p); draw(); back(p); say(`${first(p)} can open it again`); }
+    if (d.undo) { p.gone = false; draw(); back(p); say('Undone'); }
+    if (d.off) { p.gone = true; news = null; draw(); back(p); say(`${first(p)}: ${(still(p) || 'can no longer open this').toLowerCase()}`); }
+    if (d.fine) { news = null; draw(); $('share-t').focus(); }
+    if (d.revert) { days = news.days; news.who.forEach((x) => { x.paused = null; }); news = null; draw(); $('days').focus(); say('Undone'); }
+  });
+
+  /* ---- the rule: a shorter time pauses people at once, a longer one never lets anybody back in ---- */
+  $('days').onchange = (e) => {
+    const before = days; days = +e.target.value; const who = days ? people.filter((p) => !exempt(p) && !p.paused && !p.gone && since(p.from) >= days) : []; who.forEach((p) => { p.paused = today; });
+    const names = who.map((p) => p.name), text = names.length > 3 ? `${names.length} people are` : `${names.join(' and ').replace(/ and (?=.* and )/g, ', ')} ${names.length === 1 ? 'is' : 'are'}`;
+    news = who.length ? { days: before, who, html: `<div class="ui-alert" role="status"><i data-ui-icon="pause"></i><div class="ui-alert__body"><p>${esc(text)} paused now.</p></div><button class="ui-btn ui-btn--sm" type="button" data-revert="1">Undo</button></div>` } : null;
+    if (who.length > 8) $('sleep').open = false; draw(); $('days').focus(); if (!who.length) say(days ? 'Saved. Nobody is paused by this' : 'Saved. Nobody will be paused');
+  };
+
+  /* ---- one menu for every row, filled just before it opens ---- */
+  function fill(b) {
+    const p = target = people[b.dataset.who]; $('menu').setAttribute('aria-label', p.name);
+    $('menu').innerHTML = Object.entries(ROLES).map(([k, [t, d]]) => `<button class="ui-menu__item" type="button" role="menuitemradio" aria-checked="${p.role === k}" data-role="${k}">${ui.icon('check')}<span class="ui-two"><span>${t}</span><small>${d}</small></span></button>`).join('') + '<div class="ui-menu__sep"></div>'
+      + (p.team ? '' : `<button class="ui-menu__item" type="button" role="menuitemcheckbox" aria-checked="${!!p.keep}" data-do="keep">${ui.icon('check')}<span class="ui-two"><span>Never pause</span><small>For somebody who opens it once a year</small></span></button>`)
+      + (p.paused ? `<button class="ui-menu__item" type="button" data-do="see"><span>See what ${esc(first(p))} sees</span></button>` : '') + '<button class="ui-menu__item ui-menu__item--danger" type="button" data-do="remove"><span>Remove access</span></button>';
+  }
+  for (const type of ['click', 'keydown']) $('share').addEventListener(type, (e) => { const b = e.target.closest?.('[data-who]'); if (b) fill(b); }, true);
+  $('menu').addEventListener('click', (e) => {
+    const b = e.target.closest('button'), p = target; if (!b) return; ui.hide($('menu'));
+    if (b.dataset.role) { p.role = b.dataset.role; say(`${first(p)} ${ROLES[p.role][0].toLowerCase()}`); }
+    if (b.dataset.do === 'keep') { p.keep = !p.keep; if (p.keep && p.paused) resume(p); say(p.keep ? `${first(p)} is never paused` : `${first(p)} is paused after ${days || 90} days without use`); }
+    if (b.dataset.do === 'remove') { p.gone = true; say(`${first(p)}: ${(still(p) || 'can no longer open this').toLowerCase()}`); }
+    if (b.dataset.do === 'see') return visit(p); draw(); setTimeout(back, 0, p);
+  });
+
+  /* ---- inviting ---- */
+  const fault = (t) => { $('mail-e').hidden = !t; $('mail-e').innerHTML = t ? `${ui.icon('alert', 'sm')}<span>${esc(t)}</span>` : ''; if (t) { $('mail').setAttribute('aria-invalid', true); $('mail').focus(); } else $('mail').removeAttribute('aria-invalid'); };
+  const list = $('pick').querySelector('.ui-listbox');
+  const offer = () => { list.querySelectorAll('[role="option"]').forEach((o) => o.remove()); list.insertAdjacentHTML('afterbegin', KNOWN.filter(([, m]) => !people.some((p) => p.mail === m && !p.gone)).map(([n, m]) => `<div class="ui-option" role="option" data-value="${m}" data-label="${n}"><span class="ui-avatar ui-avatar--sm ui-avatar--${tint(n)}" aria-hidden="true">${initials(n)}</span><span class="ui-two"><span>${n}</span><small>${m}</small></span></div>`).join('')); };
+  // The box empties itself when it is left with a text it does not know. An address typed in full has to stay: the next press is on Invite
+  let typed = ''; $('mail').addEventListener('input', () => { typed = $('mail').value; }); $('pick').addEventListener('ui:change', () => { typed = ''; });
+  $('mail').addEventListener('focusout', () => { if (typed && !$('mail').value) ui.write($('mail'), typed); });
+  // "Invite x" is offered only for something that can be an address
+  $('pick').addEventListener('input', () => { if (!$('mail-e').hidden) fault(''); const c = list.querySelector('[data-create]'); if (c && !$('mail').value.includes('@')) c.remove(); list.querySelector('.ui-listbox__none').hidden = !!list.querySelector('[role="option"]:not([hidden])'); });
+  // Enter with nothing to choose from: say what is wrong at once, instead of only closing the list
+  $('pick').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'mail' && !list.querySelector('[role="option"]:not([hidden])')) { e.preventDefault(); e.stopPropagation(); e.target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true })); $('add').requestSubmit(); } }, true);
+  $('add').onsubmit = (e) => {
+    e.preventDefault(); const v = $('mail').value.trim(), all = [...KNOWN, ...people.filter((p) => p.mail).map((p) => [p.name, p.mail])], known = all.find(([n, m]) => [n.toLowerCase(), m].includes(v.toLowerCase())), m = known?.[1] ?? v.toLowerCase(), empty = () => { typed = ''; $('pick').uiSet([]); $('as').value = 'view'; }; if (!v) return fault('Type a name or an email address');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) return fault(v.includes('@') ? `“${v}” is not a full email address` : `Nobody called “${v}” works here. Type their email address`);
+    const has = people.find((p) => p.mail === m && !p.gone); if (has?.paused) { resume(has); draw(); empty(); return say(`${first(has)} was paused and can open it again`); } if (has) return fault(`${has.name} has access already`);
+    people = people.filter((p) => p.mail !== m); people.push({ name: known?.[0] ?? m, mail: m, role: $('as').value, seen: null, from: today, sent: today, fresh: true }); empty(); draw(); $('on').scrollTop = 0; say(`Invitation sent to ${known?.[0] ?? m}`);
+  };
+
+  /* ---- the other side ---- */
+  function visit(p) {
+    seeing = p; ui.close($('share')); document.body.classList.add('is-visitor'); $('strip').hidden = $('gate').hidden = false; $('page').hidden = true; $('strip-t').textContent = `This is what ${first(p)} sees`;
+    $('gate-h').textContent = 'Your access to “Website proposal” is paused'; $('why').textContent = p.seen ? `You last opened it on ${day(p.seen)}, ${since(p.seen)} days ago. Nothing has been removed.` : `You were invited on ${day(p.sent)} and have not opened it yet. Nothing has been removed.`;
+    $('gate-bad').hidden = true; $('wake').hidden = $('told').hidden = $('leave').hidden = false; $('wake').textContent = 'Open it again'; $('wake').focus();
+  }
+  $('wake').onclick = () => {
+    if ($('wake').ariaBusy === 'true') return; $('wake').setAttribute('aria-busy', true); $('gate-bad').hidden = true;
+    setTimeout(() => {
+      $('wake').removeAttribute('aria-busy'); if (failNext) { failNext = false; $('gate-bad').hidden = false; $('wake').textContent = 'Try again'; return $('wake').focus(); }
+      cameBack(seeing); $('gate').hidden = true; $('page').hidden = false; $('back').focus(); ui.toast('You are back in. Imogen Kerr can see that.');
+    }, 500);
+  };
+  function cameBack(p) {
+    const n = p.seen ? `after ${since(p.seen)} days` : 'for the first time'; Object.assign(p, { paused: null, seen: today, from: today, at: '2:41 pm', resumed: false });
+    news = { html: `<div class="ui-alert ui-alert--info"><i data-ui-icon="info"></i><div class="ui-alert__body"><p><b>${esc(p.name)} opened it again</b> today at 2:41 pm, ${n}.</p><div class="ui-row ui-row--wrap answer"><button class="ui-btn ui-btn--sm" type="button" data-fine="1">That is fine</button><button class="ui-btn ui-btn--sm ui-btn--danger-quiet" type="button" data-off="${people.indexOf(p)}">Remove access</button></div></div></div>` };
+  }
+  $('leave').onclick = () => { seeing.gone = true; $('gate-h').textContent = 'You have given up your access'; $('why').textContent = 'If you need it again, open the link and ask for it.'; $('wake').hidden = $('told').hidden = $('leave').hidden = $('gate-bad').hidden = true; $('back').focus(); };
+  $('back').onclick = () => { ui.toast.clear(); document.body.classList.remove('is-visitor'); $('strip').hidden = $('gate').hidden = true; $('page').hidden = false; draw(); ui.open($('share'), $('open')); if (seeing?.paused || seeing?.gone) back(seeing); else $('share-t').focus(); $('share').querySelector('.ui-dialog__body').scrollTop = 0; };
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('strip').hidden) { e.preventDefault(); $('back').click(); } });
+
+  $('open').onclick = (e) => { people = people.filter((p) => !p.gone); draw(); openOn($('share'), e.currentTarget, $('mail')); };
+  $('x').onclick = $('done').onclick = () => ui.close($('share'));
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText('https://app.northfield.example/d/website-proposal'); } catch { /* not allowed here */ } $('copy').lastElementChild.textContent = 'Copied'; ui.say('Link copied. It works only for people who have access.'); setTimeout(() => { $('copy').lastElementChild.textContent = 'Copy link'; }, 1600); };
+
+  addEventListener('DOMContentLoaded', () => {
+    const s = ui.state; 
+    if (s === 'many') { 'Ada Ben Carmen Dev Elif Farid Greta Hugo Ines Jonas Keiko Leon Mara Noor Otto'.split(' ').forEach((a, i) => 'Abara Brandt Castillo Dunne Eriksen Fontaine Garcia Holm Ito Jansen Keller Laurent Moreau Novak'.split(' ').forEach((b, j) => { const k = i * 14 + j; if (k > 204) return; const n = k % 4 ? 95 + ((k * 7) % 300) : (k * 3) % 88; people.push(P(`${a} ${b}`, `${a}.${b}`.toLowerCase(), 'view', n, { at: '8:20 am', ...(n >= 90 && { paused: ago(n - 90) }) })); })); $('sleep').open = false; }
+    if (s === 'nobody-paused') people = people.filter((p) => !p.paused);
+    if (s === 'came-back') cameBack(people[6]);
+    if (s === 'removed') { people[1].gone = people[4].gone = true; }
+    $('open').disabled = false; draw(); if (s === 'removed') openOn($('share'), $('open'), $('mail')); else $('open').click();
+    if (s === 'shorter-time' || s === 'never') { $('days').value = s === 'never' ? '0' : '30'; $('days').onchange({ target: $('days') }); }
+    if (s === 'paused-person') visit(people[6]); if (s === 'wake-failed') { visit(people[6]); failNext = true; $('wake').click(); }
+  });
+</script>
+</body>
+</html>

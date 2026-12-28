@@ -3,7 +3,7 @@
  "name": "Usage and limits",
  "section": "billing",
  "job": "See how much of a plan is used, and act before a limit or a high bill hits.",
- "summary": "Usage meters, a warning at the upload, locked features, a spending limit, prepaid credit and priorities.",
+ "summary": "Usage meters, upload warnings, locked features, a spending limit, prepaid credit, priorities, and the cost before a run.",
  "usefulness": 57,
  "aka": [
   "usage meter",
@@ -18,7 +18,14 @@
   "feature gating",
   "storage full",
   "rate limit",
-  "overage"
+  "overage",
+  "metered usage",
+  "feature gate",
+  "storage limit",
+  "top-up",
+  "cost estimate",
+  "credit estimate",
+  "price before running"
  ],
  "tags": [
   "quota",
@@ -27,7 +34,8 @@
   "forecast",
   "storage",
   "credits",
-  "limits"
+  "limits",
+  "estimate"
  ],
  "decide": [
   {
@@ -39,6 +47,11 @@
    "if": "One action can go past the limit: an upload, an import, a send, an invitation",
    "use": "told-in-time",
    "because": "People do not read a usage page first. Warn where they act, with ways to finish."
+  },
+  {
+   "if": "One press spends credit, and its settings change how much: AI, bulk enrichment, sends",
+   "use": "estimate-before-run",
+   "because": "The figure beside the button follows every setting, so nobody has to press to find out."
   },
   {
    "if": "A higher plan has a feature this person could use",
@@ -58,7 +71,7 @@
   {
    "if": "Many jobs share one allowance and only some of them matter",
    "use": "priority-at-the-limit",
-   "because": "The important ones keep their share when the rest has to wait."
+   "because": "The important ones keep their share when the rest has to wait, and it costs nothing."
   }
  ],
  "compare": {
@@ -86,6 +99,14 @@
     "This one action is held back",
     "Everybody has a way on",
     "Medium: check before the action"
+   ],
+   "estimate-before-run": [
+    "What will this run cost?",
+    "Before every larger run",
+    "Change a setting, or run",
+    "It offers the part that fits",
+    "Everybody who may run it",
+    "High: estimate, cap, partial runs"
    ],
    "locked-but-visible": [
     "What would I get?",
@@ -139,13 +160,16 @@
   "Going ahead and failing halfway, so nobody knows which files or messages went out",
   "\"Limit reached\" with an upgrade button as the only way on. Leaving something out is often enough",
   "An upgrade button for somebody who cannot buy. Give them a request with a name on it",
+  "A switch or a single button that charges a card or deletes files without saying so first",
   "Not saying what still works. People fear that their data is gone",
   "A budget that only sends an email, but looks like a limit that stops things",
   "Exact figures from a count that runs a day behind. Say until when it was counted",
   "Blurred fake data behind a lock. It says nothing about the person's own work",
   "Things that never reset, such as storage, listed as if the 1st of the month would help",
   "Auto top-up without a maximum a month",
-  "Checking the limit only in the browser. Somebody else may use the rest in the meantime, so check again on the server when the action starts"
+  "Checking the limit only in the browser. Somebody else may use the rest in the meantime, so check again on the server when the action starts",
+  "An estimate that is too low. Round up, name the most it can cost, and stop there",
+  "A price on every tiny action. Below a small amount say nothing, or people stop trying things"
  ],
  "usedIn": [
   "settings-pages",
@@ -285,6 +309,54 @@
    "howUsed": "Home batteries sort circuits into must have, nice to have and non-essential, and switch off the lower ones first. The closest relative of the priority order.",
    "accessed": "2026-12-28",
    "verified": true
+  },
+  {
+   "title": "AI Tools Credit Consumption Guide",
+   "url": "https://help.flexclip.com/en/articles/13165556-ai-tools-credit-consumption-guide",
+   "publisher": "FlexClip",
+   "howUsed": "The credits a generation needs are shown and confirmed before it starts. Basis for the figure beside the button.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Credit Estimation & Model Pricing",
+   "url": "https://intercom.help/fluidfitai-inc/en/articles/15432249-credit-estimation-model-pricing",
+   "publisher": "Fluidfit AI",
+   "howUsed": "Hovering over Run shows estimated credits per tool and a total, and it has to be checked again after an edit. Basis for the parts, here without hover and always up to date.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "How AI credits work",
+   "url": "https://www.sanity.io/docs/content-agent/how-ai-credits-work",
+   "publisher": "Sanity",
+   "howUsed": "Bulk operations ask for a yes from 100 credits or when the estimate reaches what is left. Estimates are rounded up. Basis for one question above a set amount.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Estimate and control costs",
+   "url": "https://docs.cloud.google.com/bigquery/docs/estimate-costs",
+   "publisher": "Google Cloud",
+   "howUsed": "The console shows how much a query will read before it runs, and a maximum can be set. A query whose estimate is above it fails without a charge. Basis for the upper bound.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Credit usage",
+   "url": "https://university.clay.com/docs/credit-usage",
+   "publisher": "Clay",
+   "howUsed": "Total, cost per column and number of rows before a run. A warning only for runs that are large against the monthly budget.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Loopster Run Enrichment Confirmation",
+   "url": "https://www.saasframe.io/examples/loopster-run-enrichment-confirmation",
+   "publisher": "SaaSFrame",
+   "howUsed": "A question before a run on 10 rows with this run, the balance and what is left, and the note that only rows with a result are charged.",
+   "accessed": "2026-12-28",
+   "verified": true
   }
  ],
  "variants": [
@@ -302,7 +374,7 @@
      "Shows what uses it up, so there is a free way out"
     ],
     "costs": [
-     "People have to come and look, so it needs an email or a warning at the action too",
+     "People have to come and look. Nothing on the page warns them, so add an email or a warning at the action",
      "A forecast is wrong when use is uneven",
      "Counting has to be close to live"
     ]
@@ -356,7 +428,8 @@
      "Each bar has the role meter, with \"4,180 of 5,000 used\" as its text",
      "The state is in the words, not only in the colour",
      "After a pause the new forecast is read out, and focus stays on the button",
-     "After buying, focus goes to the notice"
+     "After buying, focus goes to the notice",
+     "The dialog opens with the focus on the chosen amount, so the arrow keys change it at once"
     ],
     "copy": [
      "\"At this pace they run out about 31 December, 9 days early\"",
@@ -415,6 +488,10 @@
      "as": "alternative"
     },
     {
+     "ref": "file-managers/storage-cleanup",
+     "as": "alternative"
+    },
+    {
      "ref": "usage-limits/prepaid-credits",
      "as": "alternative"
     }
@@ -443,7 +520,7 @@
     "costs": [
      "Every place that uses the resource has to check",
      "The size must be known before the action starts",
-     "Comes late: it cannot help to plan the month"
+     "Comes late: it says nothing about the rest of the month"
     ]
    },
    "seenIn": [
@@ -462,7 +539,8 @@
      "Choose files. Before anything is sent, the total is compared with what is left",
      "Too big: \"These 5 files are 500 MB too big\"",
      "Press \"Upload the other 4\": the named file is unticked and the rest starts",
-     "Or untick files yourself. Verdict, bar and ways follow with each tick",
+     "Or untick files yourself. Verdict, bar and ways follow with each tick, and the title says \"Upload 4 of 5 files\"",
+     "Or delete old versions: a question first, because the space is used at once and nothing can be undone. \"Keep them\" has the focus",
      "Or add 10 GB: a dialog shows the monthly price, what is charged today and the card. After paying, the upload starts by itself",
      "At the end the files are in the project, and a button offers the one that was left out"
     ],
@@ -474,7 +552,8 @@
      "All or nothing: the upload never starts when it is known not to fit",
      "Files go one after the other, in the order of the list",
      "The files stay chosen while you decide or pay",
-     "Cross or Cancel during the upload stops it and adds nothing"
+     "The cross during the upload stops it and adds nothing. The files stay chosen",
+     "One way on is the main button: leaving something out. When nothing fits, a free way and a paid way look the same, so nobody is pushed to pay"
     ],
     "states": [
      "Too big: verdict, bar with a red end, ways on",
@@ -488,7 +567,7 @@
      "Tab: files, then the ways on, in reading order",
      "Space: tick or untick a file. The verdict is read out",
      "Enter on a way: does it",
-     "Escape: closes the storage dialog and keeps the chosen files"
+     "Escape: closes a dialog and keeps the chosen files"
     ],
     "phone": "The panel fills the width. Each way on has its text first and a full-width button below.",
     "a11y": [
@@ -550,6 +629,10 @@
      "as": "alternative"
     },
     {
+     "ref": "usage-limits/estimate-before-run",
+     "as": "alternative"
+    },
+    {
      "ref": "usage-limits/locked-but-visible",
      "as": "alternative"
     }
@@ -561,6 +644,149 @@
     912
    ],
    "previewPhone": "web/billing/usage-limits/previews/told-in-time-phone.jpg"
+  },
+  {
+   "id": "estimate-before-run",
+   "name": "Cost estimate before you run it",
+   "usefulness": 51,
+   "idea": "Beside the button stands what this run will cost, and it changes with every setting.",
+   "bestFor": "AI jobs, enrichment, exports and bulk sends that are paid by use, where settings change the price a lot.",
+   "avoidWhen": "Every run costs about the same, or next to nothing. Then say the price once, on the plan page.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody has to press to find out the price",
+     "Shows which setting costs most, so people save without help",
+     "A run never costs more than the amount it named"
+    ],
+    "costs": [
+     "Estimates that are often wrong are worse than none",
+     "Rows, files and lengths must be counted before the run",
+     "The run has to be able to stop and go on halfway",
+     "Says nothing about the month. Show the credit and its end date on another page"
+    ]
+   },
+   "seenIn": [
+    "Fluidfit AI: credits per tool and in total at the Run button",
+    "Google BigQuery: how much a query will read, before it runs",
+    "Sanity Content Agent: a yes for bulk work from 100 credits",
+    "Clay: cost per column and number of rows before a run"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "A normal form for the job. Which tasks: all open (240), changed in the last 7 days (62), overdue (18), only 20 to try it. Each with its number at the end of the row",
+     "Length: Sentence, Paragraph, Detailed. Quality: Standard, Best. A check box: Read attached files too, with the number of files",
+     "The foot of the form: left the figure in large type, \"Uses about $2.55\", with a small arrow. Under it what is left afterwards, and where the run stops and asks. Right the one filled button, \"Summarise 240 tasks\"",
+     "Under the foot, opened by pressing the figure: what makes it up, dearest first, then the total, one cheaper choice with its price, the amount above which it asks once more, and what the last run was estimated at and used",
+     "The run takes the place of the form: how many are done, a bar, what has been used so far and the most it can be, Stop",
+     "Result: used, estimated, credit left, what failed, the next step with its price, and the first summaries"
+    ],
+    "flow": [
+     "Open the form. The figure is there before anything is pressed",
+     "Change a setting. Figure, amount left, button and parts change at once",
+     "Press the figure to see the parts. \"Choose 20 tasks\" changes the form to the cheaper choice and starts nothing",
+     "Press the button. A run up to $5.00 starts at once",
+     "Above that, one dialog: \"Use about $7.60 for 240 tasks?\", with the most it can be, credit now and after, and a trial of 20 tasks with its price, unless some are done already",
+     "At the end: \"Used $2.37, estimated about $2.55\". The button for the rest names its own price"
+    ],
+    "behaviour": [
+     "Estimate = sum of the parts: tasks x length, comments, files, each x quality. Each part is rounded up to 5 cents, and the total is the sum of the rounded parts, so it adds up",
+     "Upper bound = estimate + 20%, rounded up to 10 cents, never above the credit. The run stops there and asks, it never goes past it",
+     "Under $0.20 there is no figure, only \"Uses less than $0.20\", and no parts to open",
+     "One cheaper choice, never a list: a trial of 20 when more than 40 are chosen, otherwise standard quality when best is chosen, otherwise none",
+     "The amount above which it asks again is $2.00, $5.00 or $10.00 and is set by the owner. Members read it",
+     "Too little credit: the button does the part whose upper bound the credit covers, rounded down to ten. Tasks go in order of the newest activity",
+     "Only finished tasks are charged. What fails costs nothing and can be tried again",
+     "Stop keeps what is finished and charges only that",
+     "After a run the finished tasks leave the choice: \"The other open tasks\", 220",
+     "Adding credit never starts the run by itself. The button is there again with the full number, and the line under the figure says what was added",
+     "After a pause the rest keeps the price that the run itself showed, not the first estimate",
+     "No choice offers more tasks than are still open"
+    ],
+    "states": [
+     "Estimate: $2.55 for 240 tasks, $15.85 left after this",
+     "Small: \"Uses less than $0.20\", the button starts at once",
+     "Needs a yes: $7.60 at best quality, and the line says \"Over $5.00, so it asks first\"",
+     "Too little credit: \"Needs about $2.55. You have $1.20. That is enough for 90 of the 240 tasks\", Add credit beside the button for 90",
+     "Member: the same, with \"Ask Imogen for credit\"",
+     "Running: 96 of 240, used so far, the most it can be, Stop",
+     "Paused at the upper bound: how many are done, why, what the rest needs, go on or finish here",
+     "Done: used beside estimated, what failed and cost nothing, the first summaries"
+    ],
+    "keyboard": [
+     "Tab: tasks, length, quality, files, the figure, the button",
+     "Up and down: which tasks",
+     "Enter or Space on the figure: opens and closes the parts",
+     "Enter on a task choice or the check box: runs it",
+     "Escape: closes the question. The focus is on Cancel first, so a second Enter does not spend"
+    ],
+    "phone": "The foot of the form stays at the bottom of the screen, so the figure is in view while the settings change. The figure is above a full-width button. The parts open under it and scroll into view. The question is a sheet.",
+    "a11y": [
+     "The figure is a button with an expanded state, so it does not need hover",
+     "After each change one status region reads the new figure and what is left",
+     "The parts are a list of names and values",
+     "Focus goes to the heading when the run starts, pauses and ends"
+    ],
+    "copy": [
+     "\"About\" for every estimate, no \"about\" for what was used",
+     "\"It stops and asks at $3.10\" instead of \"maximum cost\"",
+     "\"3 tasks could not be read and cost nothing\"",
+     "The button counts the work, \"Summarise 240 tasks\". The figure beside it is the price",
+     "If you sell credits and not money, the same sentences: \"Uses about 48 credits. 312 left after this\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The figure and the button in a bar at the thumb. The parts open under them, the question comes up as a sheet."
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A dry run prints the parts and the total. The real run asks above a set amount, and a flag names the most it may cost."
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"That is 240 tasks, about two dollars fifty. Go ahead?\" Small runs start without the question."
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The same foot in the window, and a notification with what was used when the run ends in the background."
+    }
+   ],
+   "alternatives": [
+    "told-in-time",
+    "prepaid-credits",
+    "your-own-ceiling",
+    "ai-assistant-pages/batch-prompt-table",
+    "ai-permissions/this-act-this-effect"
+   ],
+   "states": [
+    "estimate",
+    "small",
+    "needs-a-yes",
+    "too-little",
+    "member",
+    "running",
+    "paused",
+    "done"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/billing/usage-limits/estimate-before-run.html",
+   "preview": "web/billing/usage-limits/previews/estimate-before-run.jpg",
+   "previewSize": [
+    1200,
+    662
+   ],
+   "previewPhone": "web/billing/usage-limits/previews/estimate-before-run-phone.jpg"
   },
   {
    "id": "locked-but-visible",
@@ -605,7 +831,7 @@
      "The preview works fully on the part it shows. It is never blurred and never invented",
      "The headline is the strongest true finding in the preview. Without one, say in one sentence what the feature does",
      "A trial needs no card, ends by itself and says the date",
-     "During the trial the box shows the days left and \"Keep Business\". Keeping it charges on the day the trial ends",
+     "During the trial the box shows the days left and \"Keep Business\". Keeping it charges on the day the trial ends, and \"End it with the trial\" takes it back until then",
      "One request at a time. It can be taken back. After a no, asking again is possible after a month",
      "\"Hide this tab\" hides it for this person only and can be undone"
     ],
@@ -717,7 +943,7 @@
     "anatomy": [
      "Title and one line: what the plan costs, and that the limit is for what comes on top",
      "So far this month: amount, limit, a bar with a mark at each alert, and the forecast",
-     "Table of what costs extra: item with its price, how much was used, amount",
+     "Table of what costs extra: item with its price, how much was used, amount. What is still free says from when it costs, so the forecast makes sense",
      "Most to spend a month: one field, with what recent months cost below it",
      "Tell me before: 50, 75 and 90%, each with its amount. \"At the limit\" is always on",
      "When the limit is reached: stop what costs extra, or keep going and tell me. Below it, what stops and what always works",
@@ -738,7 +964,9 @@
      "Reminders that could not be sent wait. When the limit is raised they can go out, with their price, or stay",
      "Counting runs a few minutes behind, so the page says by how much the bill can go over",
      "Raising \"only until 8 January\" goes back to the old limit by itself",
-     "Removing the limit can be undone for 10 seconds"
+     "Removing the limit can be undone for 10 seconds",
+     "Entering the field selects the amount, so typing 90 gives 90 and not 6090",
+     "An amount above $10,000 is not taken. It is nearly always a slip"
     ],
     "states": [
      "Set: amount, limit and forecast",
@@ -749,7 +977,7 @@
     ],
     "keyboard": [
      "Tab: field, alerts, what happens, Save",
-     "Enter in the field: saves",
+     "Enter in the field: saves. In the dialog it raises the limit",
      "Up and down: between the two choices",
      "Escape: closes the dialog without a change"
     ],
@@ -758,7 +986,8 @@
      "The bar is a meter with \"$30.88 of $60.00\" as its text",
      "The line under the field belongs to the field, so it is read with it",
      "An error is tied to the field and says what to enter",
-     "After raising the limit, focus goes to the notice that says what works again"
+     "After raising the limit, focus goes to the notice that says what works again",
+     "\"Raise the limit\" opens with the focus in the amount, selected"
     ],
     "copy": [
      "\"Most to spend a month\", not \"Budget cap threshold\"",
@@ -809,6 +1038,10 @@
     "commerce"
    ],
    "linkedFrom": [
+    {
+     "ref": "usage-limits/estimate-before-run",
+     "as": "alternative"
+    },
     {
      "ref": "budgets-forecasts/spending-limits",
      "as": "alternative"
@@ -862,18 +1095,19 @@
      "Read the amount and the date",
      "Press \"Add credit\", choose $20, $50, $100 or another amount. Each says how long it lasts",
      "Pay. The amount grows, the notice says how long it lasts now, the list has a new line",
-     "Turn on auto top-up: it works at once with the amounts in the sentence",
+     "Turn on auto top-up: it works at once with the amounts in the sentence. When credit is already below the amount, the switch only opens the sentence, and \"Turn on and pay $40.00\" does it",
      "Change an amount in the sentence: the next date follows, and Save appears"
     ],
     "behaviour": [
      "Lasts until: credit ÷ use a day, with runs above the plan from the day they start",
-     "The switch works at once and can be undone. Amounts need Save, because they move money",
-     "If credit is already below the new amount, the page says before saving that the card is charged at once",
+     "The switch works at once and can be undone, but it never charges the card. Amounts need Save, because they move money",
+     "If credit is already below the amount, the line says that the card is charged at once, and the button names the sum",
      "The maximum a month counts automatic top-ups only, not what somebody adds by hand",
      "A top-up that would go over the maximum does not happen",
      "A declined card: no charge, one notice, the credit goes on until zero, \"Try the card again\"",
      "At zero only what costs credit stops. Reminders wait and go out with the next payment, and their price is shown first",
-     "Smallest amount $10, largest $500. Credit is valid for 12 months, and that is said before paying"
+     "Smallest amount $10, largest $500. Credit is valid for 12 months, and that is said before paying",
+     "A maximum below one top-up is refused as soon as the field is left"
     ],
     "states": [
      "Enough: amount, date, next top-up",
@@ -946,7 +1180,12 @@
     "analytics",
     "support"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "usage-limits/estimate-before-run",
+     "as": "alternative"
+    }
+   ],
    "path": "web/billing/usage-limits/prepaid-credits.html",
    "preview": "web/billing/usage-limits/previews/prepaid-credits.jpg",
    "previewSize": [
@@ -971,12 +1210,12 @@
     "costs": [
      "Somebody has to think about the order",
      "The system must keep runs aside for each automation, not only count them",
-     "The dates are a forecast, and a busy day moves the line"
+     "The dates are a forecast, and a busy day moves the line. Nothing on the page warns when it does"
     ]
    },
    "seenIn": [],
    "origin": "original",
-   "newIdea": "In the products we looked at, a limit stops everything at once, or people hunt for something to pause. Here the order decides, and the line shows what fits until the reset. The closest thing is a home battery that switches off non-essential circuits first. It fails if use is so uneven that the line jumps every day, or if everything is called important.",
+   "newIdea": "In the products we looked at, a limit stops everything at once, or people hunt for something to pause. Here the order decides, and the line shows what fits until the reset. The closest thing is a home battery that switches off non-essential circuits first. In the test the important automations were safe without a single press, against three presses on the usage meters. It fails if use is so uneven that the line jumps every day, or if everything is called important.",
    "spec": {
     "anatomy": [
      "Title as a question, then the two numbers: runs left and runs needed until the reset",
@@ -995,7 +1234,7 @@
     ],
     "behaviour": [
      "From the top, each automation gets runs a day × days to the reset. What is left goes to the next one",
-     "The first one that does not get everything runs until its share is used. Its date is shown. The ones below get what then remains, often nothing",
+     "The first one that does not get everything takes all that is left and shows until when it runs. Every one below it waits, so a lower place never runs longer than a higher one",
      "A share that is kept cannot be used by the others",
      "There is always an order. It counts only when runs get short",
      "New automations start at the bottom, so nothing important loses its place",
@@ -1007,7 +1246,7 @@
      "Not enough: line in the list",
      "Enough: no line, \"All your automations can run\"",
      "First too big: the line is on top, \"What is left is not enough for the first one\"",
-     "None left: all wait, the order decides who catches up first",
+     "None left: all wait, the order decides who catches up first, and the page says what still works",
      "Member: order and dates to read, no handles, and who sets the order"
     ],
     "keyboard": [
@@ -1025,7 +1264,7 @@
     ],
     "copy": [
      "\"820 runs are left until 9 January and about 2,640 are needed\"",
-     "\"Runs until about 29 December\", \"Waits from today\"",
+     "\"Runs until about 29 December\", \"Runs out today\", \"Waits from today\"",
      "\"Skip what it misses\" and \"Catch up on 9 January\", not \"Drop\" and \"Queue\""
     ]
    },
@@ -1081,9 +1320,452 @@
   }
  ],
  "created": "2026-12-28",
- "linkedFrom": [],
+ "linkedFrom": [
+  "file-managers"
+ ],
  "path": "web/billing/usage-limits",
  "doc": "index/types/usage-limits.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "agent-driven browser session, same goals on every option \"Cost estimate before you run it\" was added and tested later, with the prepaid credit and the upload warning beside it. Goal 5 came with it and was tried on these three only. Its goal 4 starts with $1.20 left, because it has no state at zero.",
+  "date": "2026-12-28",
+  "tester": "A testing agent, not the builder. It used every option by pressing places on the picture before reading its code. The recorded numbers are for the final version, where buttons were found by their name. A press is a click, a tap or a key that starts something. Typing and scrolling are not counted. Goals 0 to 2 start in the first state, goal 3 where nothing is set up yet, goal 4 where the limit is reached. The options do different jobs, so \"not reached\" often means that the job belongs to another one.",
+  "goals": [
+   "Are we going to be all right until the new period starts, or will something dry up before then?",
+   "Get on with things without paying a cent more.",
+   "Throw money at it, but tell me the price first.",
+   "See to it that we are never caught out again, by a big bill or by things going quiet without a word.",
+   "It hit zero this morning. What is dead, what is still fine, and get it going again. (hard case)",
+   "A big job. Find out beforehand what it will set you back, bring that down, and only then let it go."
+  ],
+  "options": {
+   "meters-with-a-date": {
+    "feel": "Calm. The one coloured row says what is wrong and until when, and the free way out is one press away.",
+    "easy": [
+     "The day it runs out, without a press",
+     "Pausing something changes the date at once",
+     "The chosen pack is the smallest that lasts"
+    ],
+    "hard": [
+     "Two pauses are needed before it is enough, and the page does not suggest which",
+     "Nothing here warns people who do not visit"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "The forecast is an average. The demo cannot show a week with a sudden peak"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 1.4,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 5.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1.4,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1.4,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.8
+      }
+     }
+    }
+   },
+   "told-in-time": {
+    "feel": "Helpful at the right moment: it names the file to leave out, and money is the last of three ways.",
+    "easy": [
+     "One press finishes the job for free",
+     "Ticking files changes the verdict at once"
+    ],
+    "hard": [
+     "No view of the month",
+     "The deleted old versions are gone, so the extra question is needed"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "The files are examples. The demo has no file picker"
+    ],
+    "tested": {
+     "goals": 12,
+     "reached": 6,
+     "presses": 0.8,
+     "wrongTurns": 0,
+     "firstPressRight": 6,
+     "ease": 4.5,
+     "byWidth": {
+      "390": {
+       "goals": 6,
+       "reached": 3,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 4.5
+      },
+      "1280": {
+       "goals": 6,
+       "reached": 3,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 4.5
+      }
+     }
+    }
+   },
+   "locked-but-visible": {
+    "feel": "Persuasive without being pushy, because the headline and the rows are the team's own.",
+    "easy": [
+     "The preview can be pressed, not only looked at",
+     "A member can ask with a ready message and take it back"
+    ],
+    "hard": [
+     "The table is long on a phone, below a tall box",
+     "It answers none of the questions about amounts"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "The headline needs a finding. The version without one is described but not shown"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 4,
+     "presses": 0.6,
+     "wrongTurns": 0,
+     "firstPressRight": 4,
+     "ease": 3.2,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.6,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 3.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.6,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 3.2
+      }
+     }
+    }
+   },
+   "your-own-ceiling": {
+    "feel": "Reassuring: the worst case is a number you typed, and what stops is written next to it.",
+    "easy": [
+     "Every percentage has its amount beside it",
+     "Raising the limit suggests an amount that lasts"
+    ],
+    "hard": [
+     "A long form on a phone, with the first \"Set limit\" button at the far end",
+     "There is no free way out, only more money or a stop"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 1.2,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 5.5,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1.2,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1.2,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.6
+      }
+     }
+    }
+   },
+   "prepaid-credits": {
+    "feel": "Clear as a bus card: one amount, one date, one button.",
+    "easy": [
+     "How long each amount lasts, before paying",
+     "A failed card says that nothing was charged"
+    ],
+    "hard": [
+     "The sentence with three amounts takes a second reading",
+     "No way on without paying"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 12,
+     "reached": 8,
+     "presses": 1,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 4.8,
+     "byWidth": {
+      "390": {
+       "goals": 6,
+       "reached": 4,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 4.8
+      },
+      "1280": {
+       "goals": 6,
+       "reached": 4,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 4.8
+      }
+     }
+    }
+   },
+   "priority-at-the-limit": {
+    "feel": "Makes a hard decision early and calmly. Moving a row shows straight away who loses out.",
+    "easy": [
+     "What matters keeps running for free",
+     "Handle, arrow buttons and arrow keys all move a row"
+    ],
+    "hard": [
+     "Two ideas to learn: the order, and catch up or skip",
+     "No warning when the line moves"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "Adding runs charges with one press. A real product may want a question first",
+     "The idea held up for work that shares one allowance. With one or two automations it has no point"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 0.4,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 5.6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.6
+      }
+     }
+    }
+   },
+   "estimate-before-run": {
+    "feel": "Like a taxi with a fixed top price: you see the amount, play with the settings and press without worry.",
+    "easy": [
+     "Every setting changes the price at once, so what costs most shows by itself",
+     "The price stays in view above the button on a phone",
+     "With too little credit it offers the part that fits"
+    ],
+    "hard": [
+     "The amount above which it asks again is hidden behind the price",
+     "It says nothing about the month, or about other work that stopped"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Enter on a task choice or the check box starts the run, as in any form. Where every run is dear, let only the button start it"
+    ],
+    "tested": {
+     "goals": 12,
+     "reached": 8,
+     "presses": 1.7,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 4.8,
+     "byWidth": {
+      "390": {
+       "goals": 6,
+       "reached": 4,
+       "presses": 1.7,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 4.8
+      },
+      "1280": {
+       "goals": 6,
+       "reached": 4,
+       "presses": 1.7,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 4.8
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "A plan with several allowances, and people asking whether it lasts",
+    "option": "meters-with-a-date",
+    "why": "The day it runs out is there without a press, with a free way (3 presses) and a paid way (2) on the same page."
+   },
+   {
+    "for": "One action that can go over the limit, such as an upload or an import",
+    "option": "told-in-time",
+    "why": "One press finished the job for free, because it names what to leave out. It says nothing about the month, so pair it with the meters."
+   },
+   {
+    "for": "One press that spends credit, where the settings change the price: AI, enrichment, bulk sends",
+    "option": "estimate-before-run",
+    "why": "The only one of the three tried that gave the price of a job beforehand. Two settings took it from $2.55 to $0.65, a third press ran it. It says nothing about the month."
+   },
+   {
+    "for": "A feature that belongs to a higher plan",
+    "option": "locked-but-visible",
+    "why": "One press starts it for free, and members can ask. It answers none of the questions about amounts, so it never replaces a meter."
+   },
+   {
+    "for": "Fear of a high bill",
+    "option": "your-own-ceiling",
+    "why": "Two presses and an amount give a stop and two warnings. Only this one and prepaid credit reached the goal of never being caught out."
+   },
+   {
+    "for": "Pay before use, with work that must not stop",
+    "option": "prepaid-credits",
+    "why": "Auto top-up was on in two presses, with a maximum a month. After zero, two presses sent everything that waited."
+   },
+   {
+    "for": "Many automations on one allowance, and no money to add",
+    "option": "priority-at-the-limit",
+    "why": "The important ones were safe without a press. On the usage meters the same took three, and two automations had to be paused completely."
+   }
+  ],
+  "fixed": [
+   {
+    "option": "told-in-time",
+    "severity": "major",
+    "what": "\"Delete them and upload\" deleted old versions for good with one press, and did not say so.",
+    "fix": "A question first, with the focus on \"Keep them\", that says it cannot be undone and that the newest versions stay."
+   },
+   {
+    "option": "your-own-ceiling",
+    "severity": "major",
+    "what": "A click in the amount and typing 90 gave 6090, and Enter saved a limit of $6,090.",
+    "fix": "The amount is selected when the field is entered. The same in the auto top-up fields."
+   },
+   {
+    "option": "prepaid-credits",
+    "severity": "major",
+    "what": "Turning on auto top-up with little credit said \"Now, $40.00 is added\", but nothing was added, and it was unclear whether the card was charged.",
+    "fix": "The switch opens the sentence, the line says what is charged, and \"Turn on and pay $40.00\" does it. \"Not now\" goes back."
+   },
+   {
+    "option": "priority-at-the-limit",
+    "severity": "major",
+    "what": "After one move an automation in place 4 waited while the one in place 5 went on running, so the order looked wrong.",
+    "fix": "The first one that does not fit takes all that is left, and everything below it waits. \"Runs out today\" for less than a day."
+   },
+   {
+    "option": "told-in-time",
+    "severity": "minor",
+    "what": "With storage full the paid way was the main button, although a free way solved it.",
+    "fix": "Both ways look the same now."
+   },
+   {
+    "option": "told-in-time",
+    "severity": "minor",
+    "what": "The title said 5 files while 3 were ticked, and the cross was called \"Close without uploading\" during an upload.",
+    "fix": "\"Upload 3 of 5 files\", and \"Stop the upload\"."
+   },
+   {
+    "option": "locked-but-visible",
+    "severity": "minor",
+    "what": "\"Keep Business\" said that you can change your mind, but offered no way to do it.",
+    "fix": "\"End it with the trial\" beside it."
+   },
+   {
+    "option": "your-own-ceiling",
+    "severity": "minor",
+    "what": "The forecast rose faster than the table explained, because extra runs had not started yet.",
+    "fix": "The row says from when they cost: \"from about 31 December\"."
+   },
+   {
+    "option": "your-own-ceiling",
+    "severity": "minor",
+    "what": "Any amount was accepted, up to 123,456,789,012.",
+    "fix": "Above $10,000 the field asks for less."
+   },
+   {
+    "option": "your-own-ceiling",
+    "severity": "minor",
+    "what": "The message about saving covered the Save button when the amount was changed again.",
+    "fix": "It goes away as soon as somebody types."
+   },
+   {
+    "option": "prepaid-credits",
+    "severity": "minor",
+    "what": "A maximum below one top-up showed no message until Save.",
+    "fix": "Said as soon as the field is left."
+   },
+   {
+    "option": "meters-with-a-date",
+    "severity": "minor",
+    "what": "The dialog opened with the focus on the cross, so choosing an amount took extra keys. The same in \"Add credit\" and \"Raise the limit\".",
+    "fix": "Focus on the chosen amount or in the field."
+   },
+   {
+    "option": "priority-at-the-limit",
+    "severity": "minor",
+    "what": "The message with Undo covered the button that adds runs, and with none left the page did not say what still works.",
+    "fix": "The message is at the top. The introduction says that boards, tasks and files work as usual."
+   },
+   {
+    "option": "estimate-before-run",
+    "severity": "major",
+    "what": "On a phone the line with the progress did not wrap and pushed the bar and Stop almost to the edge of the card.",
+    "fix": "The line wraps and the card keeps its padding."
+   },
+   {
+    "option": "estimate-before-run",
+    "severity": "minor",
+    "what": "A paused run said the last 26 tasks need about $0.40. After Finish here the same 26 cost about $0.35.",
+    "fix": "The rest keeps the price from the pause, on the button and in the form."
+   },
+   {
+    "option": "estimate-before-run",
+    "severity": "minor",
+    "what": "With 3 open tasks left, the list still offered 62 changed in the last 7 days.",
+    "fix": "No choice holds more tasks than are still open."
+   },
+   {
+    "option": "estimate-before-run",
+    "severity": "minor",
+    "what": "The focus ring of the price cut through the line below it.",
+    "fix": "The ring is drawn inside."
+   }
+  ]
+ }
 }

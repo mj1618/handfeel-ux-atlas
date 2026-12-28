@@ -34,7 +34,7 @@
   .msg--ours .msg__text { padding: 10px 14px; border-radius: var(--r-lg); background: var(--surface-2); width: fit-content; max-width: 100%; }
   .shot { display: inline-flex; margin-top: 8px; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); background: none; cursor: zoom-in; } .shot .pic { width: 112px; height: 84px; padding: 8px; }
   .event { margin: 0; display: flex; gap: 8px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); }
-  .foot { flex: none; padding: 0 24px 20px; display: grid; gap: 12px; } .foot > * { min-width: 0; }
+  .foot { flex: none; padding: 0 24px 20px; display: grid; gap: 12px; } .foot > *, .foot .ui-stack > * { min-width: 0; }
   .ready { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .box { border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); } .box:focus-within { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .box.is-note { background: color-mix(in oklab, var(--warn) 8%, var(--surface)); }
   .box__top { display: flex; align-items: center; gap: 12px; padding: 8px 8px 0; } .box__top .ui-segment { flex: none; white-space: nowrap; } .box__top .ui-small { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -57,7 +57,7 @@
     .app[data-show="list"] :is(.phonebar, .phonetabs) { display: none; } .app:not([data-show="list"]) > .ui-tabbar { display: none; }
     .phonebar { display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 8px; border-bottom: 1px solid var(--line); flex: none; } .phonebar .ui-two { flex: 1; }
     .phonetabs { display: flex; padding: 0 16px; border-bottom: 1px solid var(--line); flex: none; }
-    .talk__head { padding: 12px 16px; } .talk__head h2 { font-size: var(--fs-16); line-height: 24px; } .talk__head .ui-btn { display: none; } .side { border: 0; padding: 20px 16px 32px; } .foot { padding: 0 12px 12px; } .nothing { height: 100%; }
+    .talk__head { padding: 12px 16px; } .talk__head h2 { font-size: var(--fs-16); line-height: 24px; } .side { border: 0; padding: 20px 16px 32px; } .foot { padding: 0 12px 12px; } .nothing { height: 100%; }
     .box__end .ui-btn-group { min-width: 0; } .ready { flex-wrap: nowrap; overflow-x: auto; margin: 0 -12px; padding: 2px 12px; } .ready .ui-btn { flex: none; } .ready > .ui-small { display: none; }
   }
 </style>
@@ -256,7 +256,7 @@
   function send() {
     const t = open; if (!text.value.trim()) { el('err').hidden = false; text.focus(); return; }
     if (t.mode === 'note') { (t.notes ??= []).push(text.value.trim()); t.note = text.value = ''; t.mode = 'reply'; text.value = t.draft; drawTalk(); drawFoot(); ui.say('Note saved'); return; }
-    t.sent = { did: t.fix ? FIX[t.fix.kind].did() : '', back: true, words: text.value, owner: t.owner }; t.owner = 'nadia'; t.talk.push(['nadia', 'Just now', text.value]); picked = null;
+    t.sent = { at: Date.now(), did: t.fix ? FIX[t.fix.kind].did() : '', back: true, words: text.value, owner: t.owner }; t.owner = 'nadia'; t.talk.push(['nadia', 'Just now', text.value]); picked = null;
     drawRows(); drawTalk(); drawFoot(); drawSide(); el('next')?.focus(); ui.say(`Sent to ${person(t)[0]}`);
     setTimeout(() => { if (t.sent) { t.sent.back = false; if (open === t) el('undo')?.remove(); } }, 10000);
   }
@@ -267,8 +267,8 @@
     if (d.no) go(T.find((t) => t.no === +d.no)); else if (d.ready) ready(+d.ready);
     else if (d.fix) { picked = { kind: d.fix, v: open.fix?.kind === d.fix ? { ...open.fix.v } : FIX[d.fix].start(open) }; drawSide(); el('fixtitle').focus(); }
     else if (d.give) { const t = open; const was = t.owner; t.owner = d.give; drawRows(); drawTalk(); ui.toast(`Given to ${TEAM[d.give][0]}`, { action: 'Undo', onAction() { t.owner = was; drawRows(); if (open === t) drawTalk(); } }); }
-    else if (d.saved !== undefined) { const add = SAVED[+d.saved][1]; text.setRangeText((text.value && !/\s$/.test(text.value.slice(0, text.selectionStart)) ? ' ' : '') + add, text.selectionStart, text.selectionEnd, 'end'); drawTools(); setTimeout(() => text.focus()); }
-    else ({ send, undo, next: () => next() ? go(next()) : finished(), skip: () => go(next()), again: () => { down = false; drawSide(); ui.say('The order is up to date'); },
+    else if (d.saved !== undefined) { const add = SAVED[+d.saved][1]; setTimeout(() => { text.focus(); document.execCommand('insertText', false, (text.value && !/\s$/.test(text.value.slice(0, text.selectionStart)) ? ' ' : '') + add); drawTools(); }); }
+    else ({ send, undo, /* the second half of a double press on Send lands here */ next: () => { if (Date.now() - (open.sent?.at ?? 0) < 600) return; next() ? go(next()) : finished(); }, skip: () => next() ? go(next()) : finished(), again: () => { down = false; drawSide(); ui.say('The order is up to date'); },
       fixno: () => { const k = picked.kind; picked = null; drawSide(); $(`[data-fix="${k}"]`)?.focus(); }, fixoff: () => { setFix(null); text.focus(); }, fixedit: () => { picked = { kind: open.fix.kind, v: { ...open.fix.v } }; if (matchMedia('(max-width:860px)').matches) show('side'); drawSide(); el('fixtitle').focus(); },
       same: () => { retype(text, DELAY(first(person(open)[0]), open.order, open.delay)); el('notice').hidden = true; drawTools(); text.focus(); text.scrollTop = 0; }, tellnote: () => { open.mode = 'note'; text.value = open.note || '@Tom '; drawFoot(); text.focus(); }, take: () => { open.busy = ''; open.owner = 'nadia'; drawRows(); drawTalk(); drawFoot(); text.focus(); ui.toast('It is yours now. Tom has been told and keeps his draft.'); },
       later: () => { const t = open; t.gone = true; const n = next(); if (n) go(n); else finished(); ui.toast(`${person(t)[0]} comes back tomorrow, 9 am`, n && { action: 'Undo', onAction() { t.gone = false; go(t); } }); }, back: () => { keep(); show('list'); $(`[data-no="${open.no}"]`)?.focus(); }, 't-talk': () => show('talk'), 't-side': () => show('side'),

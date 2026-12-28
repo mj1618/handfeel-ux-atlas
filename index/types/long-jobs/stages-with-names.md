@@ -3,11 +3,11 @@
 
 Named steps, one below the other: done, running now, still to come.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 - Best for: Jobs made of different kinds of work: publish, migrate, close the month, pay everybody.
-- Avoid when: One step repeated many times: a bar with a count says more.
+- Avoid when: One step repeated many times: a bar with a count says more. Take agent-work/steps-in-plain-words when an AI chooses the steps and people may correct it on the way; this one when the steps are always the same.
 - Gains: Explains why it takes so long; Shows until when it is safe to stop; A problem has a place and an answer
 - Costs: Takes more room; Steps of very different length feel uneven; Every step must be able to go on after a stop
 - Seen in: Vercel deployments, GitHub Actions
@@ -89,6 +89,7 @@ The same vertical line at full width. The question of a stuck step has a full-wi
 - [Automation overviews and runs](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs.md): See that automations work, find out why one did not, and put it right.
 - [Agent step log](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/steps-in-plain-words.md) in Agents at work: A list of steps in plain words: done, running now and still to come. Open one to see the work.
 - Alternative to [Run detail by step](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/run-detail.md) in Automation overviews and runs: One run from top to bottom, opened at the step that failed, with the field to repair it.
+- Alternative to [Job log with folding steps](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers/step-log.md) in Logs, errors and traces: The output of one run, folded into its steps. The step that failed is already open.
 
 ## Tested by agents, not by people
 

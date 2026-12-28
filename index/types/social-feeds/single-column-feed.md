@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Small and middle-sized communities, team news, and anything mostly read on a phone.
-- Avoid when: People follow hundreds of others, or choose by title and skip most posts.
+- Avoid when: People follow hundreds of others, or choose by title and skip most posts. Take stacked-lists/stream-with-an-end when a few people post news and the others read; this one when members write posts themselves and need groups, order and mute.
 - Gains: Nothing to learn: everybody has used one; Each post gets the whole width, so text and pictures read well; The phone version is the same page
 - Costs: Only one or two posts are in sight at a time; One person who posts a lot fills it; Everything beside the feed (groups, events) needs a place elsewhere
 - Seen in: Instagram (with a message when you are caught up), Mastodon (default layout), LinkedIn (Top or Recent)
@@ -66,7 +66,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Posts run from edge to edge with 8 px of page colour between them. The order and group menus stay in the title row. The menu of a post comes up from the bottom. Buttons under a post are 44 px high.
+Posts run from edge to edge with 8 px of page colour between them. The order and group menus stay in the title row. The menu of a post comes up from the bottom. Buttons under a post are 44 px high. Name of shop and group may take two lines, never cut.
 
 ## Accessibility
 
@@ -98,8 +98,8 @@ Posts run from edge to edge with 8 px of page colour between them. The order and
 ## Tested by agents, not by people
 
 - Feel: Nothing to work out. It reads slowly but says honestly when you have seen everything.
-- Reached 10 of 10 goals, 3.2 presses on average, ease 6.1 of 7
-- Easy: Answers open under the post, so you never lose your place.; The end names the time it goes back to.; A half-written answer stays while you change group.
-- Hard: Only one or two posts are in sight, so catching up is a lot of scrolling.; Saved posts are hidden under your picture; only the message after saving tells you.; Going to another group and back takes four presses.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 5.8 of 7
+- Easy: Answers open under the post, so you never lose your place.; The end names the time it goes back to.; Escape in the post box keeps what you wrote as a draft.
+- Hard: Only one or two posts are in sight, so finding one post is a lot of scrolling.; Questions without an answer are not gathered anywhere.; Saved posts and muted people are both hidden under your picture.
 - Still open: When scrolled down, the "Show 1 new post" button lies over the text under the top bar.
 - Verdict: ship

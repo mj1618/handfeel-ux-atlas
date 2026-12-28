@@ -1,0 +1,135 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "documentary editor late in the evening, mouse and keyboard, then touch",
+      "tasks": [
+        {
+          "task": "Move the final wide shot to the opening and check that its title came too",
+          "completed": true,
+          "steps": 1,
+          "note": "One drag. The title rode along and the status line said so. First visible change after 26 ms."
+        },
+        {
+          "task": "Trim two seconds off the longest clip without creating a hole",
+          "completed": true,
+          "steps": 1,
+          "note": "Dragged the end of Interview A. A tag by the edge counted to 12.0 s and the total went from 1:04.0 to 1:02.0."
+        },
+        {
+          "task": "Move a clip with the Position tool so the total length stays the same",
+          "completed": true,
+          "steps": 2,
+          "note": "P, then one drag. The total stayed the same and the vacated 11.0 s showed as a gap."
+        },
+        {
+          "task": "Start moving a clip, change your mind and cancel",
+          "completed": true,
+          "steps": 1,
+          "note": "Escape in mid-drag put all 8 clips back. A system cancel on touch did the same."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "When zoomed in, holding a clip at the edge of the timeline did not scroll it. With the pointer held 20 px from the left edge for over two seconds the view stayed where it was, so a clip could not be carried to a place that was off screen.",
+          "fixed": true,
+          "fix": "Each step was under one pixel, was rounded away, and the loop then stopped. Fractions are now saved up until they make a pixel. The same drag carried Interview B from sixth place to first, and another back to the end."
+        },
+        {
+          "severity": "major",
+          "what": "A long message after an edit widened the whole window past its edge: play, undo and redo slid sideways and the zoom slider was cut off, just when somebody would reach for Undo.",
+          "fixed": true,
+          "fix": "The layout can no longer be widened by its content, and the message wraps to two lines. Undo stays at the same x after the same edit."
+        },
+        {
+          "severity": "minor",
+          "what": "During a drag the status line still showed the previous edit, and the change in length could contradict the current trim (-3.0 s while the clip was getting longer).",
+          "fixed": true,
+          "fix": "It now says what is being moved or trimmed and that Escape puts it back. The old change disappears when a drag starts."
+        },
+        {
+          "severity": "minor",
+          "what": "Undoing the last delete from an empty story left nothing selected and no keyboard focus.",
+          "fixed": true,
+          "fix": "Undo selects the clip that came back and gives it the focus."
+        },
+        {
+          "severity": "minor",
+          "what": "Pressing Later by keyboard until the clip was last disabled the button and dropped the focus.",
+          "fixed": true,
+          "fix": "The focus goes to the selected clip. Checked with Later, Undo and the shorter button."
+        },
+        {
+          "severity": "minor",
+          "what": "Lifting a clip out and putting it back leaves its title and cutaway on the neighbour they moved to. The message says so and Undo restores it.",
+          "fixed": false,
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "documentary editor trimming a one-minute rough cut",
+    "feel": "Clips part around the one you hold and close behind it, so I never went looking for a hole, and the title stayed on its shot.",
+    "easy": [
+      "Moving the last shot to the front is one drag, and the message says that its title came along",
+      "Trimming two seconds shows the new total and the difference at once, with everything after it closed up",
+      "The status line says that Escape puts the clip back, and it does, with nothing added to undo"
+    ],
+    "hard": [
+      "The edge of a clip is a narrow target at full zoom-out. Grabbing too far inside moved the clip instead of trimming it; it snapped back because it had not passed a neighbour",
+      "After a move the picture stays at the playhead. The new opening was not shown until I pressed Home",
+      "In Position mode an edge drag eats into the next clip: Press rolling went from 8.0 to 4.6 s, and the message only said that nothing else moved"
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 4,
+      "comfort": 3,
+      "feedback": 5,
+      "forgiveness": 5,
+      "delight": 4
+    },
+    "tasks": [
+      {
+        "task": "Move the final wide shot to the opening and check that its title came too",
+        "completed": true,
+        "steps": 1,
+        "note": "One drag. The message names the title that came along, so feedback is 5"
+      },
+      {
+        "task": "Trim two seconds off the longest clip without creating a hole",
+        "completed": true,
+        "steps": 2,
+        "note": "The first drag took hold of the clip body. The second gave 12.0 s and a total of 1:02.0"
+      },
+      {
+        "task": "Move a clip with the Position tool so the total length stays the same",
+        "completed": true,
+        "steps": 2,
+        "note": "Ink close-up covered part of Interview B, left a marked 4.0 s gap, and the total stayed 1:04.0"
+      },
+      {
+        "task": "Start moving a clip, change your mind and cancel",
+        "completed": true,
+        "steps": 2,
+        "note": "Escape in the middle of the drag put every clip back at the same pixel, and Undo stayed unavailable. This is why forgiveness is 5"
+      }
+    ],
+    "measured": {
+      "minTargetPx": 24,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 5.02
+    },
+    "openIssues": [
+      "Keyboard moves happen at once, so there is nothing to cancel: use undo",
+      "After a trim the music can run on past the last picture, and nothing points it out",
+      "Lifting a clip out and putting it back leaves its title and cutaway on the neighbour. Undo restores them"
+    ],
+    "verdict": "ship"
+  }
+}

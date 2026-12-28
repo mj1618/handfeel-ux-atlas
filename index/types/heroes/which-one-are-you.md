@@ -78,7 +78,7 @@ Cards become three rows with an arrow at the right, all on the first screen toge
 
 - [Audience split home page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/audience-split-home-page.md) in Landing pages: Visitors pick their group first, and each group gets its own page and button.
 - [Text-only hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/words-first.md): One very large sentence, a line under it and one button. No picture at all.
-- [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md): Let someone choose one of a few options, with all of them in view.
+- [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
 - Alternative to [Testimonial tabs](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/testimonial-tabs.md) in Testimonials and social proof: Press the customer most like you; one large quote and one figure change below.
 
 ## Tested by agents, not by people

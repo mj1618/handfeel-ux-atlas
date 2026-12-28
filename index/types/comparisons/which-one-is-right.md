@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 
 1. Nothing is chosen at first. The person reads a fact and presses the card that is right
 2. The sentence below says what follows: "Your margin goes from 39% to 36%. The shop price stays $749."
-3. If neither is right they press "Both are wrong", type the value and press "Use this"
+3. If neither is right they press "Both are wrong", type the value and press "Use this". Answering the next fact or pressing Save takes the typed value too
 4. The button counts along: "Save 2, leave 2 open", then "Save 4 answers"
 5. After saving: a table with what it was and what it is now, a line about what was kept or is still open, "Next" and "Undo"
 
@@ -41,6 +41,7 @@ Rebuild it with the product's own components.
 - The two sides never change places from line to line
 - A value you kept is remembered. The same difference is not asked again until the other side changes it
 - Differences only in spelling, spaces or units are solved without asking
+- A typed value is never dropped. With or without its unit is fine: "35" and "35 min" are the same, and so are "$1,250" and "1250". What is not a number stays in the box, and Save stops there and says how to write it
 - Open answers stay in a list called "To check"
 - Undo after saving puts back all values and keeps the answers in the form
 
@@ -85,15 +86,17 @@ The name of the fact stands above, both cards stay next to each other below it, 
 ## Also consider
 
 - [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
+- [Merge duplicate contacts](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/merge-duplicate-contacts.md) in Customer profiles and duplicates: Two contacts side by side: choose between what differs and see the result.
+- [Side-by-side diff](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/side-by-side-diff.md) in Versions and suggested changes: Old version left, new version right, line by line, with unchanged lines folded away.
 - [Before and after comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/before-and-after.md): One place at two moments; drag the divider or read the list of changes.
 - Alternative to [Field mapping](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/match-the-fields.md) in Integrations, API keys and webhooks: Say which field goes where, and see a real record change as you choose.
-- Alternative to [Merge duplicate contacts](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/merge-duplicate-contacts.md) in Customer profiles and duplicates: Two contacts side by side: choose between what differs and see the result.
 - Alternative to [Duplicate review list](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/duplicate-review-list.md) in Customer profiles and duplicates: All suspected duplicates in one list: merge the certain ones together, check the rest.
+- Alternative to [Compare both systems](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/compare-both-sides.md) in Integrations, API keys and webhooks: Put both systems side by side and see which records are missing or different.
 
 ## Tested by agents, not by people
 
 - Feel: A short form that asks fair questions and says what each answer causes.
-- Reached 10 of 10 goals, 0.8 presses on average, ease 6 of 7
-- Easy: Nothing is preselected and nothing changes before Save; A part can be saved, the button says how much stays open; A third value can be typed
+- Reached 12 of 18 goals, 1 presses on average, ease 4.3 of 7
+- Easy: Nothing is preselected and nothing changes before Save; A part can be saved, the button says how much stays open; A third value can be typed, with or without its unit, and is never dropped
 - Hard: The consequence shows only after choosing; Four questions fill more than one phone screen
 - Verdict: ship

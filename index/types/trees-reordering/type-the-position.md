@@ -87,6 +87,7 @@ The best way to move far on a phone: the number pad opens, and the Move button i
 - [Select rows, then click where they go](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-up-and-place.md): Tick rows, press Move, then click the gap where they should go. Nothing is dragged.
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- Alternative to [Ranking question](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/rank-the-answers.md) in Radio groups and choice cards: Click answers in the order you like them, or drag them. A number shows the place.
 
 ## Tested by agents, not by people
 

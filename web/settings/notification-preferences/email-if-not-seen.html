@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notify by email only if not seen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 768px; margin-inline: auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); }
+  .page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .lead { margin: 4px 0 0; color: var(--text-muted); max-width: 78ch; text-wrap: pretty; }
+  .part { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); margin-top: var(--sp-8); padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .part h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .saved { display: inline-flex; align-items: center; gap: 4px; min-height: 20px; font-size: var(--fs-13); color: var(--text-muted); }
+  .steps { margin: 0; padding: 0; list-style: none; }
+  .step { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 0 var(--sp-4); min-height: 76px; padding: 14px 0; }
+  .step__dot { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--wash-accent); color: var(--accent); }
+  .step:not(:last-child)::before { content: ""; position: absolute; left: 17px; top: calc(50% + 22px); bottom: calc(-50% + 22px); width: 2px; background: var(--line-press); }
+  .step.is-out .step__dot { background: var(--surface-2); color: var(--text-muted); }
+  .step__t { display: grid; min-width: 0; } .step__t b { font-weight: var(--fw-strong); } .step__t small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; } .step__t small.is-warn { color: var(--warn); }
+  .wait { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-3); } .wait .ui-select { width: 168px; } .wait label { font-weight: var(--fw-regular); }
+  .wait > p { margin: 0; width: 168px; padding-left: 13px; }
+  .step > .ui-error { grid-column: 2 / -1; margin: 8px 0 0; align-items: center; flex-wrap: wrap; }
+  .step > .ui-error > span { flex: 0 1 auto; max-width: calc(100% - 28px); }
+  .copy { align-items: center; min-height: 64px; padding: 10px 0; border-block: 1px solid var(--line); }
+  .seen summary { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; cursor: pointer; font-size: var(--fs-13); color: var(--text-muted); list-style: none; } .seen summary::-webkit-details-marker { display: none; } .seen summary .ui-icon { transition: rotate var(--dur-1); } .seen[open] summary .ui-icon { rotate: 90deg; } .seen summary:hover { color: var(--text); }
+  .seen p { margin: 0 0 var(--sp-2); padding-left: 20px; max-width: 68ch; font-size: var(--fs-13); line-height: 20px; }
+  .try { margin-top: var(--sp-5); padding: var(--sp-5); border-radius: var(--r-lg); background: var(--bg); }
+  .try__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); } .try h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .try__when { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .run { margin: var(--sp-4) 0 0; padding: 0; list-style: none; } .run li { display: grid; grid-template-columns: 76px 20px minmax(0, 1fr); gap: 0 var(--sp-3); padding: 7px 0; } .run time, .run .no { font-variant-numeric: tabular-nums; color: var(--text-muted); } .run li > .ui-icon { color: var(--text-muted); }
+  .run .is-you { font-weight: var(--fw-strong); } .run .is-you > .ui-icon { color: var(--accent); } .run .is-not { color: var(--text-muted); }
+  .end { margin: var(--sp-3) 0 0; padding-top: var(--sp-4); border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); text-wrap: pretty; }
+  .ways { margin: 0; } .way { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 4px var(--sp-5); padding: 14px 0; border-bottom: 1px solid var(--line); } .way dt { line-height: 28px; font-weight: var(--fw-medium); } .way dd { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; min-width: 0; }
+  .way .ui-token { background: var(--surface-2); max-width: 100%; } .way .ui-token .ui-icon { flex: none; margin-right: 4px; color: var(--text-muted); }
+  .how { width: 300px; } .how ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; } .how .ui-btn { margin-top: 14px; }
+  @media (max-width: 640px) {
+    .page { padding: var(--sp-5) var(--sp-4) var(--sp-10); }
+    .step { grid-template-columns: 36px minmax(0, 1fr); align-items: start; gap: 0 var(--sp-3); padding: 12px 0; min-height: 0; } .step__t { min-height: 36px; align-content: center; } .step:not(:last-child)::before { top: 54px; bottom: -6px; }
+    .wait { grid-column: 2; justify-content: flex-start; flex-wrap: wrap; gap: 4px var(--sp-3); margin-top: 6px; } .wait label { flex: 1 0 100%; } .wait label.is-bare { position: absolute; } .wait .ui-select { flex: 0 1 220px; width: auto; } .step.is-first .wait { display: none; }
+    .try { margin-inline: -16px; padding: var(--sp-5) var(--sp-4); border-radius: 0; } .try__when { width: 100%; } .try__when .ui-segment { width: 100%; } .try__when .ui-segment > button { flex: 1; padding: 0 4px; } .run li { grid-template-columns: 68px 20px minmax(0, 1fr); gap: 0 var(--sp-2); }
+    .way { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Notifications</h1>
+  <p class="lead">News shows in the app first. It goes to your phone, then to your email, only while you have not seen it.</p>
+  <div class="part"><h2>Where it goes</h2><span class="saved" role="status"></span></div>
+  <ol class="steps" id="steps"></ol>
+  <label class="ui-choice copy"><input class="ui-switch" type="checkbox" role="switch" id="copy"><span class="ui-choice__text"><span>Always send a copy by email</span><span class="ui-small ui-muted">At once, even when you have seen it. For people who keep an archive.</span></span></label>
+  <details class="seen"><summary><i data-ui-icon="chevron-right sm"></i>What counts as seen</summary><p>You opened it, or the page it is about, on any computer or phone. A tab left open in the background does not count. We look once more just before each step.</p></details>
+  <section class="try" aria-labelledby="try-h"><div class="try__top"><h2 id="try-h"></h2><div class="try__when"><span id="when-l">You open it</span><span class="ui-segment" role="group" aria-labelledby="when-l" id="when"></span></div></div>
+    <ol class="run" id="run"></ol><p class="end" id="end" role="status"></p></section>
+  <div class="part"><h2>Exceptions</h2><span class="saved" role="status"></span></div>
+  <dl class="ways" id="ways"></dl>
+</main>
+<div class="ui-menu ui-menu--sheet" id="add-all" popover></div>
+<div class="ui-menu ui-menu--sheet" id="add-app" popover></div>
+<div class="ui-popover how" id="how" popover role="dialog" aria-label="Allow notifications on your phone"><ol><li>On your phone, open Settings, then Notifications.</li><li>Choose this app.</li><li>Turn on Allow notifications.</li></ol><button class="ui-btn" id="recheck" type="button"><span>Check again</span></button></div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, PM = 14 * 60, DAY = 1440;
+  const WAITS = { phone: [['1', '1 minute'], ['5', '5 minutes'], ['10', '10 minutes'], ['30', '30 minutes'], ['60', '1 hour'], ['off', 'Off']], email: [['15', '15 minutes'], ['60', '1 hour'], ['240', '4 hours'], ['next', '8:00 am next day'], ['off', 'Off']] };
+  const NAME = { phone: 'Phone', email: 'Email' }, WHERE = { phone: 'Kate’s phone', email: 'kate@marlow.example' };
+  const KINDS = [['safe', 'Security alerts'], ['approve', 'Requests for your approval'], ['mention', 'Mentions and replies'], ['assigned', 'Tasks assigned to you'], ['due', 'Due dates'], ['comment', 'Comments'], ['update', 'Project updates'], ['status', 'Status changes'], ['file', 'New files']];
+  const WAYS = { all: ['Everywhere at once', 'Add something urgent'], app: ['Only in the app', 'Add something quiet'] };
+  const ONE = [[PM + 10, 'Sam Okafor mentions you in Proposal for Oakline Furniture', 'mention']], THREE = [[PM + 10, 'Sam Okafor mentions you', 'mention'], [PM + 13, 'Priya Nair assigns you a task', 'assigned'], [PM + 17, 'Daniel Kim replies to you', 'mention']];
+  let wait, phone, copy, items, seen, times, way, failed, tick;
+  const clock = (m) => { const d = m % DAY; return `${Math.floor(d / 60) % 12 || 12}:${String(d % 60).padStart(2, '0')} ${d < 720 ? 'am' : 'pm'}`; };
+  const when = (m) => clock(m) + (m >= DAY ? ' tomorrow' : '');
+  const works = (c) => c === 'email' ? !copy && wait.email !== 'off' : phone === 'ok' && wait.phone !== 'off';
+
+  /* The rows are drawn once per state; afterwards only words change, so a menu never loses the focus. */
+  function rows() {
+    const step = (c) => `<li class="step" id="st-${c}"><span class="step__dot">${ui.icon(c === 'phone' ? 'mobile' : 'mail')}</span><span class="step__t"><b>${NAME[c]}</b><small id="sub-${c}"></small></span><span class="wait" id="w-${c}"><label for="s-${c}" id="l-${c}"></label><span class="ui-select"><select id="s-${c}" data-c="${c}">${WAITS[c].map(([v, t]) => `<option value="${v}" ${wait[c] === v ? 'selected' : ''}>${t}</option>`).join('')}</select></span></span></li>`;
+    $('steps').innerHTML = `<li class="step is-first"><span class="step__dot">${ui.icon('bell')}</span><span class="step__t"><b>In the app</b><small>At once, under the bell</small></span></li>${step('phone')}${step('email')}`;
+    if (phone !== 'ok') $('w-phone').innerHTML = phone === 'none' ? '<button class="ui-btn" type="button" id="connect"><span>Connect a phone</span></button>' : phone === 'sent' ? '<span class="ui-muted">Link sent</span>' : '<button class="ui-btn" type="button" data-ui-popover="how" data-ui-align="end" id="allow">How to allow</button>';
+    $('copy').checked = copy; ui.enhance($('steps')); words();
+  }
+  function words() {
+    const later = works('phone');
+    for (const c of ['phone', 'email']) {
+      const out = !works(c) && !(c === 'email' && copy), l = $(`l-${c}`), sub = $(`sub-${c}`); $(`st-${c}`).classList.toggle('is-out', out);
+      sub.className = ''; sub.textContent = WHERE[c];
+      if (c === 'phone' && phone !== 'ok') { sub.textContent = { none: 'No phone connected, so this step is skipped', sent: 'Open the link in your email on your phone', blocked: 'Blocked on Kate’s phone, so this step is skipped' }[phone]; sub.className = phone === 'blocked' ? 'is-warn' : ''; }
+      if (l) l.classList.toggle('is-bare', wait[c] === 'off'); if (l) l.innerHTML = wait[c] === 'off' ? `<span class="ui-sr">${NAME[c]}</span>` : `<span class="ui-sr">${NAME[c]}: </span>${c === 'email' && later ? 'If still not seen' : 'If not seen'} ${wait[c] === 'next' ? 'by' : c === 'email' && later ? 'after another' : 'after'}`;
+    }
+    if (copy) $('sub-email').textContent = 'A copy of everything, at once'; $('w-email').hidden = copy;
+    play();
+  }
+  /* One step after the other: what is unseen when the first one is due goes out together. The two lists of exceptions count here too. */
+  function send() {
+    let list = items.map(([t], i) => ({ i, t })).filter((x) => !way.has(items[x.i][2])); const out = { phone: [], email: [] };
+    items.forEach(([t, , k]) => { if (way.get(k) !== 'all') return; if (phone === 'ok') out.phone.push([t, 1]); if (!copy) out.email.push([t, 1]); });
+    for (const c of ['phone', 'email']) {
+      if (!works(c)) continue;
+      const due = (x) => wait[c] === 'next' ? DAY + 480 : x.t + +wait[c]; let left = [...list]; const next = [];
+      while (left.length) { const at = Math.min(...left.map(due)); if (seen !== null && at >= seen) break; const go = left.filter((x) => items[x.i][0] <= at); out[c].push([at, go.length]); go.forEach((x) => next.push({ i: x.i, t: at })); left = left.filter((x) => !go.includes(x)); }
+      list = next;
+    }
+    for (const c of ['phone', 'email']) out[c].sort((a, b) => a[0] - b[0]);
+    return out;
+  }
+  function play() {
+    const many = items.length > 1, out = send(), ev = [];
+    $('try-h').textContent = many ? 'Example: three things in ten minutes' : 'Example: Sam mentions you at 2:10 pm';
+    $('when').innerHTML || ($('when').innerHTML = times.map((t) => `<button type="button" data-value="${t ?? 'never'}" aria-pressed="${t === seen}">${t === null ? 'Not today' : clock(t)}</button>`).join(''));
+    items.forEach(([t, text, k]) => { ev.push([t, 'bell', `In the app: ${esc(text)}`]); if (copy && way.get(k) !== 'app') ev.push([t, 'mail', 'A copy goes to your email']); });
+    out.phone.forEach(([t, n]) => ev.push([t, 'mobile', n > 1 ? `Your phone buzzes once, for all ${n}` : 'Your phone buzzes'])); out.email.forEach(([t, n]) => ev.push([t, 'mail', n > 1 ? `One email, with all ${n} in it` : 'You get an email']));
+    if (seen !== null) ev.push([seen, 'eye', many ? 'You open the list under the bell' : 'You open it', 'is-you']);
+    ev.sort((a, b) => a[0] - b[0]);
+    const quiet = items.every(([, , k]) => way.get(k) === 'app'), only = `${many ? 'these are' : 'mentions are'} only in the app`;
+    const not = []; if (!out.phone.length) not.push(['mobile', quiet ? `Phone: ${only}` : phone === 'ok' ? wait.phone === 'off' ? 'Phone: this step is off' : 'Phone: you had already seen it' : `Phone: skipped, ${phone === 'blocked' ? 'it is blocked there' : 'none is connected'}`]);
+    if (!out.email.length && (!copy || quiet)) not.push(['mail', quiet ? `Email: ${only}` : wait.email === 'off' ? 'Email: this step is off' : 'Email: you had already seen it']);
+    $('run').innerHTML = ev.map(([t, i, x, k = '']) => `<li class="${k}"><time>${t >= DAY ? `Tomorrow ${clock(t)}` : clock(t)}</time>${ui.icon(i)}<span>${x}</span></li>`).join('') + not.map(([i, x]) => `<li class="is-not"><span class="no">Not sent</span>${ui.icon(i)}<span>${x}</span></li>`).join('');
+    const p = out.phone[0], m = out.email[0], it = many ? 'them' : 'it';
+    const end = seen === null
+      ? p || m ? `You do not open ${it}. ${[p && `Your phone tells you at ${when(p[0])}`, m && `${p ? 'an email' : 'An email'} comes at ${when(m[0])}`].filter(Boolean).join(', ')}.` : copy && !quiet ? `You do not open ${it}. Only the copy by email tells you.` : `Nothing tells you. ${many ? 'They wait' : 'It waits'} under the bell until you look.`
+      : `You open ${it} at ${clock(seen)}. ${m ? 'No more is sent.' : copy && !quiet ? p ? 'Your phone buzzed once.' : 'Your phone stays quiet.' : p ? 'No email is sent.' : 'Nothing else is sent.'}`;
+    if ($('end').textContent !== end) $('end').textContent = end;
+  }
+  function lists() {
+    if (times) play();
+    $('ways').innerHTML = Object.entries(WAYS).map(([k, [name, add]]) => `<div class="way"><dt>${name}</dt><dd>${KINDS.filter(([id]) => way.get(id) === k).map(([id, n]) => id === 'safe' ? `<span class="ui-token">${ui.icon('lock', 'sm')}${n}, always</span>` : `<span class="ui-token"><span class="ui-truncate">${n}</span><button type="button" data-out="${id}" aria-label="Remove ${n} from ${name}">${ui.icon('x', 'sm')}</button></span>`).join('')}<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-add="${k}" data-ui-menu="add-${k}" aria-label="${add}">${ui.icon('plus', 'sm')}Add</button></dd></div>`).join('');
+    for (const k of Object.keys(WAYS)) { $(`add-${k}`).innerHTML = `<div class="ui-menu__label">${WAYS[k][0]}</div>${KINDS.filter(([id]) => id !== 'safe' && way.get(id) !== k).map(([id, n]) => `<button class="ui-menu__item" type="button" data-in="${id}" data-to="${k}"><span>${n}</span>${way.has(id) ? `<span class="ui-menu__end">${WAYS[way.get(id)][0]}</span>` : ''}</button>`).join('')}`; ui.enhance($(`add-${k}`)); }
+  }
+  const saved = (part, say) => { const all = [...document.querySelectorAll('.saved')], clear = () => all.forEach((x) => { x.textContent = ''; }); clear(); all[part].innerHTML = `${ui.icon('check', 'sm')}Saved`; clearTimeout(tick); tick = setTimeout(clear, 2500); if (say) ui.say(say); };
+  const wrong = (c, v) => { failed = [c, v]; $(`s-${c}`).value = wait[c]; $(`st-${c}`).querySelector('.ui-error')?.remove(); $(`st-${c}`).insertAdjacentHTML('beforeend', `<p class="ui-error" role="alert">${ui.icon('alert', 'sm')}<span>Not saved, so it is still ${WAITS[c].find((x) => x[0] === wait[c])[1]}. Check your connection.</span><button class="ui-btn ui-btn--sm" type="button" id="again">Try again</button></p>`); };
+  const set = (c, v) => { failed = null; $('steps').querySelector('.ui-error')?.remove(); wait[c] = v; $(`s-${c}`).value = v; words(); saved(0); };
+  document.addEventListener('change', (e) => { const t = e.target; if (t.dataset.c) set(t.dataset.c, t.value); if (t.id === 'copy') { copy = t.checked; words(); saved(0); } });
+  $('when').addEventListener('ui:change', (e) => { seen = e.detail.value === 'never' ? null : +e.detail.value; play(); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const s = b.dataset;
+    if (b.id === 'again') { const [c, v] = failed; set(c, v); $(`s-${c}`).focus(); }
+    if (b.id === 'connect') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { phone = 'sent'; rows(); ui.toast('Link sent to kate@marlow.example. Open it on your phone.'); $('s-email')?.focus({ preventScroll: true }); }, 600); }
+    if (b.id === 'recheck') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.hide($('how')); phone = 'ok'; rows(); $('s-phone').focus({ preventScroll: true }); ui.toast('Notifications are allowed on Kate’s phone'); }, 600); }
+    if (s.in) { ui.hide($(`add-${s.to}`)); way.set(s.in, s.to); lists(); saved(1, `Saved. ${KINDS.find((x) => x[0] === s.in)[1]}: ${WAYS[s.to][0].toLowerCase()}`); document.querySelector(`[data-add="${s.to}"]`).focus({ preventScroll: true }); }
+    if (s.out) { const id = s.out, old = way.get(id), n = KINDS.find((x) => x[0] === id)[1]; way.delete(id); lists(); saved(1); document.querySelector(`[data-add="${old}"]`).focus({ preventScroll: true }); ui.toast(`${n}: step by step, like everything else`, { action: 'Undo', onAction() { way.set(id, old); lists(); saved(1); } }); }
+  });
+  const start = () => {
+    const s = ui.state; wait = { phone: '10', email: '60' }; phone = s === 'phone-blocked' ? 'blocked' : s === 'no-phone' ? 'none' : 'ok'; copy = s === 'email-copy'; failed = null;
+    items = s === 'several' ? THREE : ONE; times = s === 'several' ? [PM + 19, PM + 45, null] : [PM + 14, PM + 45, null]; seen = s === 'several' ? null : PM + 45; way = new Map([['safe', 'all'], ['approve', 'all'], ['status', 'app'], ['file', 'app']]);
+    if (s === 'app-only') { wait = { phone: 'off', email: 'off' }; seen = null; }
+    $('when').innerHTML = ''; rows(); lists(); if (s === 'save-failed') wrong('email', '240');
+  };
+  document.addEventListener('ui:state', start); start();
+});
+</script>
+</body>
+</html>

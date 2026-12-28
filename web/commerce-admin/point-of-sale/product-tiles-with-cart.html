@@ -47,7 +47,7 @@
   .dock { display: none; }
   @media (max-width: 860px) {
     .till { min-height: 0; } .sell { grid-template-columns: minmax(0, 1fr); } .side { display: none; } .find { flex-wrap: wrap; gap: 4px; padding: 8px 16px 0; } .find .ui-control { order: -1; flex: 1 0 100%; } .find .ui-tabs { flex-basis: 100%; } .tiles { padding: 12px 16px 16px; } .tiles ul { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; } .tile { min-height: 116px; padding: 10px; } .tile .pic { width: 40px; height: 40px; margin-bottom: 4px; } .tile b { font-size: var(--fs-14); line-height: 18px; } .tile .in { top: 8px; right: 8px; }
-    .dock { flex: none; display: block; border-top: 1px solid var(--line); background: var(--surface); padding: 0 0 env(safe-area-inset-bottom); } .dock .just { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line); } .dock .just[hidden] { display: none; } .dock .just > span { flex: 1; min-width: 0; } .dock .go { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 8px; padding: 10px 16px 12px; } .dock .go .ui-btn { min-height: 56px; --_h: 56px; min-width: 0; }
+    .dock { flex: none; display: block; border-top: 1px solid var(--line); background: var(--surface); padding: 0 0 env(safe-area-inset-bottom); } .dock .just { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--line); } .dock .just[hidden] { display: none; } .dock .just > span { flex: 1; min-width: 0; } .dock .go { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 8px; padding: 10px 16px 12px; } .dock .go .ui-btn { min-height: 56px; --_h: 56px; min-width: 0; }
     .saledlg .ui-dialog__body { padding: 0; } .saledlg .sale { border: 0; } .saledlg .sale__lines { flex: none; overflow: visible; } .saledlg .sale__foot { position: sticky; bottom: 0; background: var(--surface); }
   }
 </style>
@@ -71,7 +71,7 @@
 </div>
 <dialog class="ui-dialog ui-dialog--sheet saledlg" id="saledlg" aria-label="This sale" tabindex="-1" autofocus><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="saleslot"></div></dialog>
 <div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" id="disc" role="menuitemcheckbox" aria-checked="false"><i data-ui-icon="check"></i><span>Staff discount, 20%</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" id="clear"><i data-ui-icon="trash"></i><span>Clear the sale</span></button></div>
-<div class="ui-popover ui-popover--sheet" id="holdpop" popover><form id="holdform" class="ui-stack ui-stack--sm"><div class="ui-field"><label class="ui-label" for="holdname">Whose sale is it? <span class="ui-label__hint">Optional</span></label><input class="ui-input ui-input--xl" id="holdname" autocomplete="off" placeholder="Grace, blue coat"></div><button class="ui-btn ui-btn--primary ui-btn--xl">Hold this sale</button></form></div>
+<div class="ui-popover ui-popover--sheet" id="holdpop" popover><form id="holdform" class="ui-stack ui-stack--sm"><div class="ui-field"><label class="ui-label" for="holdname">Whose sale is it? <span class="ui-label__hint">Optional</span></label><input class="ui-input ui-input--xl" id="holdname" maxlength="40" autocomplete="off" placeholder="Grace, blue coat"></div><button class="ui-btn ui-btn--primary ui-btn--xl">Hold this sale</button></form></div>
 <div class="ui-popover ui-popover--sheet ui-popover--flush heldpop" id="heldpop" popover aria-label="Sales on hold"><div id="heldlist"></div></div>
 <div class="ui-menu ui-menu--sheet" id="staff" popover><div class="ui-menu__label">Who is serving?</div><div id="stafflist"></div></div>
 <dialog class="ui-dialog ui-dialog--sheet" id="paybox" data-ui-strict aria-labelledby="payt"><button class="ui-sheet__grip" type="button"></button>
@@ -133,8 +133,8 @@
   };
   const pic = (g) => `<svg class="pic t-${g.tone}" viewBox="0 0 40 40" aria-hidden="true">${DRAW[g.pic]}</svg>`;
   const NOTES = [10000, 5000, 2000, 1000, 500], COINS = [200, 100, 50, 20, 10, 5], coinName = (d) => (d < 100 ? `${d}c` : `$${d / 100}`);
-  /** What people are likely to hand over: each amount rounded up to a note, never more than four with the exact one. */
-  const likely = (c) => { const e = to5(c); return [e, ...[...new Set([500, 1000, 2000, 5000, 10000].map((d) => Math.ceil(e / d) * d))].filter((x) => x > e).sort((a, b) => a - b).slice(0, 3)]; };
+  /** What people are likely to hand over: the next round amount, the sum in $20 notes, the sum in $50 notes. Never more than four with the exact one. */
+  const likely = (c) => { const e = to5(c), up = (d) => Math.ceil(e / d) * d, all = [500, 1000, 2000, 5000, 10000].map(up).filter((x) => x > e).sort((a, b) => a - b); return [e, ...[...new Set([all[0], up(2000), up(5000), ...all])].filter((x) => x > e).slice(0, 3).sort((a, b) => a - b)]; };
   const breakUp = (c) => { const out = []; for (const d of [...NOTES, ...COINS]) while (c >= d) { out.push(d); c -= d; } return out; };
   const handOver = (c) => `<ul class="hand" aria-label="Hand over">${breakUp(c).map((d) => `<li class="${d >= 500 ? 'note' : 'coin'}">${coinName(d)}</li>`).join('')}</ul>`;
   /** "50", "50.5", "$1,250.00" to cents; null when it is not an amount */
@@ -173,7 +173,7 @@
     const li = e.target.closest('.line'); if (!li) return; const l = S.lines.find((x) => x.k === +li.dataset.k), b = e.target.closest('button');
     if (!b) return; if (b.matches('.line__row')) { const was = S.open === l.k; fold(); S.open = was ? 0 : l.k; draw(); } else if (b.dataset.o) { l.pick[b.dataset.o] = +b.dataset.v; draw(); } else if (b.dataset.d) { if (l.n + +b.dataset.d < 1) return remove(l); l.n += +b.dataset.d; draw(); } else if ('rm' in b.dataset) remove(l);
   };
-  const pay = () => { fold(); draw(); if ($('#saledlg').open) ui.close('saledlg'); Pay(total(), `Sale ${S.no}, ${plural(items(), 'item')}`, (how) => { S.before = { no: S.no, sum: total(), how }; S.lines = []; S.just = 0; S.off = 0; S.no = ++S.last; draw(); }); };
+  const pay = () => { fold(); draw(); if ($('#saledlg').open) ui.close('saledlg'); Pay(total(), `Sale ${S.no}, ${plural(items(), 'item')}`, (how) => { S.before = { no: S.no, sum: total(), how }; S.lines = []; S.just = 0; S.off = 0; S.no = ++S.last; $('#q').value = ''; draw(); }); };
   $('#foot').onclick = (e) => { if (e.target.closest('[data-pay]')) pay(); }; $('#dockpay').onclick = pay;
   $('#disc').onclick = () => { S.off = S.off ? 0 : 20; draw(); };
   $('#clear').onclick = () => { const was = [S.lines, S.off]; S.lines = []; S.open = S.just = S.off = 0; draw(); ui.toast('Sale cleared', { action: 'Undo', onAction: () => { [S.lines, S.off] = was; draw(); } }); };
@@ -184,19 +184,21 @@
   const phone = matchMedia('(max-width: 860px)'), place = () => { (phone.matches ? $('#saleslot') : $('#side')).append($('#sale')); if (!phone.matches && $('#saledlg').open) ui.close('saledlg'); }; phone.addEventListener('change', () => { place(); draw(); }); place();
   // ---- Sales on hold, and who is serving
   const heldRows = () => { $('#heldn').textContent = S.held.length; $('#heldn').hidden = !S.held.length; $('#heldlist').innerHTML = S.held.length ? `<ul>${S.held.map((h, i) => `<li><button type="button" data-i="${i}"><b>${esc(h.name)}</b><span class="ui-num">${usd(Math.round(sum(h.lines, lineSum) * (100 - (h.off || 0)) / 100))}</span><small>${h.at}, ${esc(h.lines.map((l) => (l.n > 1 ? `${l.n} × ` : '') + lineName(l)).join(', '))}</small></button></li>`).join('')}</ul>` : '<p>Nothing on hold. “Hold” keeps a sale here while you serve the next person.</p>'; };
-  const hold = (name) => { const h = { name: name || `Sale ${S.no}`, at: '10:42 am', no: S.no, off: S.off || 0, lines: S.lines }; S.held.unshift(h); S.lines = []; S.open = S.off = 0; S.no = ++S.last; heldRows(); draw(); return h; };
-  $('#holdform').onsubmit = (e) => { e.preventDefault(); if (!S.lines.length) return; const h = hold($('#holdname').value.trim()); $('#holdname').value = ''; ui.hide($('#holdpop')); ui.toast(`${h.name} is on hold`, { action: 'Bring back', onAction: () => bring(S.held.indexOf(h)) }); };
+  const hold = (name) => { const h = { name: name || `Sale ${S.no}`, at: '10:42 am', no: S.no, off: S.off || 0, lines: S.lines }; S.held.unshift(h); S.lines = []; S.open = S.off = 0; S.no = ++S.last; $('#q').value = ''; heldRows(); draw(); return h; };
+  $('#holdform').onsubmit = (e) => { e.preventDefault(); if (!S.lines.length) return; const h = hold($('#holdname').value.trim()); $('#holdname').value = ''; ui.hide($('#holdpop')); $('[data-ui-popover="heldpop"]').focus({ preventScroll: true }); ui.toast(`${h.name} is on hold`, { action: 'Bring back', onAction: () => bring(S.held.indexOf(h)) }); };
   const bring = (i) => { const h = S.held[i]; if (!h) return; S.held.splice(i, 1); if (S.lines.length) { const now = hold(''); ui.toast(`${now.name} was put on hold`); } S.lines = h.lines; S.no = h.no; S.off = h.off || 0; S.open = 0; heldRows(); draw(); ui.say(`${h.name} is open again`); };
   $('#heldlist').onclick = (e) => { const b = e.target.closest('button'); if (b) { ui.hide($('#heldpop')); bring(+b.dataset.i); } };
   $('#stafflist').innerHTML = ['Priya', 'Malik', 'Tom', 'Annika'].map((n, i) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${!i}" data-who="${n}"><i data-ui-icon="check"></i><span>${n}</span></button>`).join('');
   $('#stafflist').onclick = (e) => { const b = e.target.closest('[data-who]'); if (!b) return; $$('#stafflist [data-who]').forEach((x) => x.setAttribute('aria-checked', x === b)); $('#who').textContent = b.dataset.who; ui.toast(`${b.dataset.who} is serving now. The sale stays open.`); };
   // ---- Taking the payment, the same small window on every till. The full version is the option "Payment screen with change".
   const Pay = (() => {
-    let due = 0, wait = 0, done = null, how = '';
+    let due = 0, wait = 0, done = null, how = '', drawn = -1000;
+    // When the screen changes under a finger, its second press counts for nothing: a double press on a note must not reach "New sale" and take the change away.
+    ['mousedown', 'click'].forEach((type) => document.addEventListener(type, (e) => { if (performance.now() - drawn < 400) { e.preventDefault(); e.stopImmediatePropagation(); } }, true));
     const step = (id) => ['payask', 'paywait', 'paydone'].forEach((x) => { $(`#${x}`).hidden = x !== id; });
     const paid = (kind, got) => {
       const back = kind === 'cash' ? got - to5(due) : 0; how = kind === 'cash' ? 'Cash' : 'Card';
-      step('paydone'); $('#payx').hidden = true;
+      step('paydone'); drawn = performance.now(); $('#payx').hidden = true;
       $('#donewhat').textContent = back ? 'Change' : 'Paid'; $('#donesum').textContent = usd(back || (kind === 'cash' ? got : due));
       $('#donehand').innerHTML = back ? handOver(back) : ''; $('#donehow').textContent = kind === 'cash' ? (back ? `From ${usd(got)} in cash, for ${usd(to5(due))}` : 'In cash, exact amount') : 'By card, approved';
       ui.say(back ? `Change ${usd(back)}` : 'Paid'); $('#paynext').focus();
@@ -204,14 +206,14 @@
     const ask = () => { step('payask'); $('#payx').hidden = false; $('#paysum').textContent = usd(due); $('#otheramt').value = ''; $('#othererr').hidden = true;
       $('#paynotes').innerHTML = likely(due).map((n, i) => `<button type="button" data-n="${n}">${usd(n).replace('.00', '')}${i ? '' : '<small>exact</small>'}</button>`).join(''); };
     $('#paynotes').onclick = (e) => { const b = e.target.closest('button'); if (b) paid('cash', +b.dataset.n); };
-    $('#payother').onsubmit = (e) => { e.preventDefault(); const c = cents($('#otheramt').value), bad = c === null ? 'Type an amount, such as 45' : c < to5(due) ? `That is ${usd(to5(due) - c)} short` : ''; $('#othererr').hidden = !bad; $('#othererr span').textContent = bad; $('#otheramt').setAttribute('aria-invalid', !!bad); if (!bad) paid('cash', to5(c)); };
+    $('#payother').onsubmit = (e) => { e.preventDefault(); const c = cents($('#otheramt').value), bad = c === null ? `Type an amount, such as ${Math.ceil(due / 1000) * 10}` : c < to5(due) ? `That is ${usd(to5(due) - c)} short` : ''; $('#othererr').hidden = !bad; $('#othererr span').textContent = bad; $('#otheramt').setAttribute('aria-invalid', !!bad); if (!bad) paid('cash', to5(c)); };
     $('#paycard').onclick = () => { step('paywait'); $('#waitsum').textContent = `${usd(due)} is on the card terminal`; $('#paystop').focus(); ui.say('Ask the customer to tap their card'); wait = setTimeout(() => paid('card'), 1800); };
     $('#paystop').onclick = () => { clearTimeout(wait); ask(); $('#paycard').focus(); };
     $('#payfix').onclick = () => { ask(); $('#paycard').focus(); };
     $('#payprint').onclick = () => ui.toast('Receipt printed');
-    $('#paynext').onclick = () => { const f = done, h = how; done = null; ui.close('paybox'); f(h); };
+    $('#paynext').onclick = () => { const f = done, h = how; done = null; ui.close('paybox'); ui.toast.clear(); f(h); drawn = performance.now(); };
     $('#paybox').addEventListener('close', () => { clearTimeout(wait); if (done && !$('#paydone').hidden) { const f = done, h = how; done = null; f(h); } });
-    return (sum, what, after, last = 'New sale') => { $('#paynext').textContent = last; due = sum; done = after; $('#paywhat').textContent = what; ask(); ui.open('paybox'); };
+    return (sum, what, after, last = 'New sale') => { $('#paynext').textContent = last; due = sum; done = after; $('#paywhat').textContent = what; ask(); ui.open('paybox'); drawn = performance.now(); };
   })();
   const start = { empty() { S.lines = []; }, options() { S.lines = [line('ba', 1, [1]), line('hb'), line('fw')]; S.open = S.just = S.lines[2].k; }, 'on-hold'() { S.lines = []; S.no = S.last = 1048; S.held.unshift({ name: 'Tom from next door', at: '10:40 am', no: 1047, lines: SAMPLE() }); }, offline() { $('#offbar').hidden = false; } };
   start[ui.state]?.(); heldRows(); draw();

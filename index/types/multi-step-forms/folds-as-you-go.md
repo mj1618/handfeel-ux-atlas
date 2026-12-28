@@ -3,11 +3,11 @@
 
 All steps on one page; a finished one folds to a summary and the next one opens.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
 Rebuild it with the product's own components. 
 
 - Best for: 3 to 5 short parts finished in one go: checkouts, bookings, quick set-ups, sign-ups.
-- Avoid when: A part is longer than a screen, there are more than about 5, or people need papers and have to come back on other days.
+- Avoid when: A part is longer than a screen, there are more than about 5, or people need papers and have to come back on other days. Take checkouts/accordion-checkout when people pay for a basket; this one for every other form, such as a booking, a set-up or an application.
 - Gains: Earlier answers stay in sight, so it needs no review page; Changing one part leaves the others as they are; All the titles are there from the start, so the length is clear; One page to build, with no moving between pages
 - Costs: The page grows and shrinks, and must be kept from jumping; Long parts push the rest out of sight; Browser Back needs extra work: people expect it to open the part before; A good summary has to be written for every part, and what it leaves out is not checked again before sending
 - Seen in: Nike, Everlane and Gap checkouts, as shown by Baymard Institute, WooCommerce MultiStep Checkout

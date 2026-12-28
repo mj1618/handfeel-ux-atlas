@@ -3,7 +3,7 @@
 
 The next few free times as large buttons, with no calendar to search.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: When soon matters most: repairs, urgent care, support calls, first contact.
@@ -36,9 +36,10 @@ Rebuild it with the product's own components.
 - A part of the day filters over all days, so "After 5" may start next week.
 - Later times are added below and focus goes to the first new one. After 16 rows the button goes away and the date field remains.
 - A date in the field starts the list from that day, and the heading says so: "Free from Mon 18 Jan". Emptying it goes back to the soonest. The part of the day stays.
+- A day that was asked for can be opened up: "Show 3 more on Mon 18 Jan" stands under its two times and shows the rest in place.
 - Ticking "Text me if something earlier comes free" puts the person on a list. They keep their time until they accept another.
 - A time is held for 10 minutes from the press. The page gives the end as a clock time and shows no countdown. If the 10 minutes run out while the form is open, what was typed stays, and the line says whether the time is still free.
-- Move opens the picker again with a grey bar: "Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another." Name and mobile are not asked again.
+- Move opens the picker again with a grey bar: "Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another." Name and mobile are not asked again. The present time is not in the list, because moving to it would change nothing.
 - Cancel works at once and offers Undo in the same place. The time is kept for 5 minutes for that.
 - The time zone is always written. For a place people travel to it is the zone of that place. For a call it is the zone of the visitor, and can be changed.
 
@@ -89,6 +90,8 @@ The same list. Rows are 64 px high, the four choices take the full width, and "S
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
 - [Preferred time calendar](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/nearest-time-calendar.md): Set the time that suits you; every day shows its free time closest to it.
 - [Booking calendar on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
+- [Waitlist for an earlier time](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/earlier-time-waitlist.md): Book a time now; when an earlier one opens, see both and choose to move or keep.
+- [Preferred days and times first](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/your-times-first.md): Tick the days and hours that suit you; only free times that fit are listed, soonest first.
 - Alternative to [Public booking page](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/public-booking-page.md) in Appointment booking pages: Four questions on one page; each folds to one line when it is answered.
 - Alternative to [Departure list with ticket panel](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/departure-list-with-ticket-panel.md) in Travel and availability results pages: Departures in time order, earlier and later; the chosen one’s tickets stay beside it.
 
@@ -97,6 +100,6 @@ The same list. Rows are 64 px high, the four choices take the full width, and "S
 - Feel: The fastest page to finish. You read four lines and press one.
 - Reached 10 of 12 goals, 1.8 presses on average, ease 5.3 of 7
 - Easy: The soonest time is the first thing on the page; After 5 filters all days at once: two presses to an evening; Each row says who and how many days away
-- Hard: No idea how full other days are; At most two times a day are listed, so a free time can be missing from the list
+- Hard: No idea how full other days are; At most two times of a day are listed until a day is asked for by date, so a free time can be missing at first
 - Still open: The date field sits below the list and is easy to overlook on a first visit
 - Verdict: ship

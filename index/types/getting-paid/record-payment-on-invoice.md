@@ -4,11 +4,11 @@
 A short form beside the invoice. The amount left is filled in; change it if they paid less or more.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Every product with invoices: money that came by transfer, cash, cheque or a card terminal.
 - Avoid when: One payment covers several invoices, or all payments come through your own checkout and are recorded by themselves.
-- Gains: Two presses for the usual case: the full amount, today; Short and too large payments are settled in the same form; The invoice stays in view, so the figures can be compared
+- Gains: One press for the usual case: the full amount, today; Short and too large payments are settled in the same form; The invoice stays in view, so the figures can be compared
 - Costs: One invoice at a time; Typed by hand, so it can double what the bank feed brings; Nobody sees the other invoices of the same customer
 - Seen in: Zoho Books, QuickBooks Online, Xero, Cliniko
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/record-payment-on-invoice.html (add `?state=part`, `?state=too-much`, `?state=in-the-bank`, `?state=paid`)
@@ -34,6 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - The meaning of the amount changes while typing. The field itself is never redrawn, so undo and the cursor stay
 - The amount is written as 1,234.50 when the field is left
+- More than the next open invoice can take: the choice says how much goes there, and the rest stays as credit
 - How sets the account: cash goes to the cash box, card to the card account
 - A date in the future is refused
 - The same amount within 3 days of another payment is asked once: "Press again if this is a second payment"
@@ -87,3 +88,11 @@ One column: title with what is left, then the form, then the lines and the payme
 - [Allocate a payment to invoices](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/allocate-payment-to-invoices.md): One payment is spread over open invoices, oldest first. You correct the amounts.
 - [Suggested matches side by side](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
 - [Invoice with payment panel](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md) in Pay an invoice online: The whole invoice on the left, the amount and the ways to pay on the right.
+
+## Tested by agents, not by people
+
+- Feel: The quickest way to say that money has come. The answer to a wrong sum sits right under the sum.
+- Reached 4 of 10 goals, 0.8 presses on average, ease 3.4 of 7
+- Easy: One press for the usual case, at both widths; A sum that is 20.00 short was settled in three presses, and the invoice was paid in full; The button names the amount, and Undo stays in view
+- Hard: It shows one invoice, so you must know which one the money is for; It cannot note that somebody will pay later
+- Verdict: ship

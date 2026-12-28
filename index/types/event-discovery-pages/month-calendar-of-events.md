@@ -40,6 +40,8 @@ Rebuild it with the product's own components.
 - The chosen day, month and filters are in the address
 - Search filters the cells. When the chosen day has no match, its list names the next match with its time and offers that day, also when it is in a later month
 - All weeks have the same height, so the page does not jump between months
+- Places left belong to one date of a weekly event, never to the whole series
+- The window of an event that repeats has buttons for up to six dates with places left or “Sold out”; save and tickets follow the chosen date
 
 ## States
 
@@ -61,7 +63,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The month keeps seven columns but a cell holds only the date and the number of events. The chosen day follows directly below. The line of exhibitions is left out. Consider opening with the list by day instead and offering the month as a second view.
+The month keeps seven columns but a cell holds only the date and the number of events. The chosen day follows directly below. The line of exhibitions is left out. Consider opening with the list by day instead and offering the month as a second view. The name of the month and the arrows share one row; Today appears only after you have moved to another month.
 
 ## Accessibility
 
@@ -95,7 +97,7 @@ The month keeps seven columns but a cell holds only the date and the number of e
 ## Tested by agents, not by people
 
 - Feel: The clearest view of when things happen, and the day beside it fills the gaps. On a phone it is a number grid with a list below.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 5.3 of 7
-- Easy: A weekly class shows as a column of Saturdays after a search; A day and its evening are one press and a short scroll
-- Hard: A busy Saturday shows three names and “17 more”; On a phone the cells hold only counts, so a kind or a name means pressing days; Nothing recommends one event
+- Reached 10 of 10 goals, 1.2 presses on average, ease 6 of 7
+- Easy: 16 January, three weeks away, was one press; The empty New Year’s Day could be seen before pressing it; A search leaves only the Saturdays of the class in the month
+- Hard: A busy Saturday shows three names and “17 more”; Room for two is not in the cells: you press Saturday after Saturday; On a phone the cells hold only counts, and the evening of a day is a scroll below the month
 - Verdict: ship

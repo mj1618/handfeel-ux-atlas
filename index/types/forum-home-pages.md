@@ -31,7 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Latest discussions list (`latest-discussions-list`)
 
-All topics in one table, the last answered on top, with a line at your last visit. Best for: Active communities whose members come back often, and small ones that do not need boards yet. Avoid when: Most visitors come once from a search engine, with one question and no idea what the place covers. In the test: Calm and quick. The line at the last visit answers the first question without a press.
+All topics in one table, the last answered on top, with a line at your last visit. Best for: Active communities whose members come back often, and small ones that do not need boards yet. Avoid when: Most visitors come once from a search engine, with one question and no idea what the place covers. In the test: Calm and quick. The line at the last visit shows what is new without a press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/latest-discussions-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/latest-discussions-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/latest-discussions-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/latest-discussions-list.html)
 
 ### 2. Categories with latest topics (`categories-with-latest-topics`)
@@ -77,30 +77,30 @@ A list of rooms at the left; each opens as a running chat, with threads and kept
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option; after the last fixes the paths were replayed on the finished demos and the presses counted again. Typing is not counted as a press., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Members come back often, or you are not sure: **Latest discussions list**. What was new took one press, or none because of the line at the last visit. Its small state, 12 members and 4 topics, still looks like a place in use.
-- Best for Newcomers and regulars on one page, at a desk: **Categories with latest topics**. Fewest presses, or as few as any, in four of five goals, and the person still waiting was found without a filter: 3 presses.
+- Best for Members come back often, or you are not sure: **Latest discussions list**. A line shows what is new without a press, and one chain of 8 presses read all of it. Its small state, 12 members and 4 topics, still looks like a place in use.
+- Best for Newcomers and regulars on one page, at a desk: **Categories with latest topics**. At a desk it was fastest, or level with the fastest, in four of five goals: the person still waiting took 3 presses, the right board 1.
 - Best for Customers with one problem who come once: **Search-first community home**. One press and a plain sentence: the whole fix stood in the results at both widths.
-- Best for Stopping the same question from being asked again: **Question and answer board**. Earlier questions come as a step before the form, with their answers. But only 5 of 7 new things were marked and nothing lists them.
-- Best for Many separate subjects, some of them quiet: **Forum categories table**. Every subject keeps its own row with its purpose, 9 of 12 on the first screen. The price: 4 presses to help somebody, because the front page does not show who waits.
-- Best for A group that talks every day: **Community spaces with chat**. Asking took 2 presses, the least of all. Catching up took 11, and 24 on a phone, against 1 in the lists.
+- Best for Stopping the same question from being asked again: **Question and answer board**. Earlier questions come as a step before the form, with their answers. But nothing lists what is new.
+- Best for Many separate subjects, some of them quiet: **Forum categories table**. Every subject keeps its own row with its purpose, so the right one took one press at both widths. The price: 4 presses to help somebody, because the front page does not show who waits.
+- Best for A group that talks every day: **Community spaces with chat**. Writing needs no title, board or form. Catching up took 11 presses, and 23 on a phone, against 7 to 9 in the others.
 
 Goals:
-1. What did I miss? Show me that and nothing else.
-2. My money movements have not come in for days. Get the fix.
-3. Find out from the others how to hand a buyer their cash back.
-4. Lend a hand: somebody with a wages problem is still waiting. Write to them.
+1. You were away since yesterday. Read everything that came in, one thing after the other, until nothing is left.
+2. Somebody has written in and heard nothing back. Help them out.
+3. One supplier invoice has to be paid by two projects. Did somebody have that before?
+4. You keep the books of a charity. Where do people like you talk?
 5. Hard: you want to know when to charge tax on money you got up front. Do not double up: find out if it came up already and what was said.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Latest discussions list | 5/5 | 2.4 | 5/5 | 6.6 | 5/5 | 2.4 | 5/5 | 6.6 | 0 |
-| Categories with latest topics | 5/5 | 2.2 | 5/5 | 6.8 | 5/5 | 2.2 | 5/5 | 6.8 | 0 |
-| Search-first community home | 5/5 | 2.4 | 5/5 | 6.4 | 5/5 | 2.4 | 5/5 | 6.2 | 0 |
-| Question and answer board | 4/5 | 2.4 | 4/5 | 5.6 | 4/5 | 2.6 | 4/5 | 5.6 | 0 |
-| Forum categories table | 5/5 | 2.4 | 5/5 | 6 | 5/5 | 2.4 | 5/5 | 6 | 0 |
-| Community spaces with chat | 5/5 | 3.8 | 5/5 | 5.8 | 5/5 | 7 | 5/5 | 5.6 | 0 |
+| Latest discussions list | 5/5 | 3.6 | 5/5 | 6.6 | 5/5 | 3.6 | 5/5 | 6.6 | 0 |
+| Categories with latest topics | 5/5 | 3.2 | 5/5 | 7 | 5/5 | 3.4 | 5/5 | 6.8 | 0 |
+| Search-first community home | 5/5 | 3.4 | 5/5 | 6.4 | 5/5 | 3.4 | 5/5 | 6.2 | 0 |
+| Question and answer board | 5/5 | 3 | 5/5 | 6.4 | 5/5 | 3.2 | 5/5 | 6.2 | 0 |
+| Forum categories table | 5/5 | 3.6 | 5/5 | 6.4 | 5/5 | 3.6 | 5/5 | 6.4 | 0 |
+| Community spaces with chat | 5/5 | 3.8 | 5/5 | 5.6 | 5/5 | 6.6 | 5/5 | 5.4 | 0 |
 
 ## Often used with it
 

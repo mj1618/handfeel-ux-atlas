@@ -4,7 +4,7 @@
  "section": "onboarding",
  "usefulness": 70,
  "job": "Bring a list of records in, or take it out, without damage or surprises.",
- "summary": "Column mapping, import preview, paste, import from another app, export dialog and scheduled export.",
+ "summary": "Column mapping, import preview, changes by kind, paste, import from another app, export dialog and scheduled export.",
  "aka": [
   "CSV import",
   "import wizard",
@@ -21,7 +21,9 @@
   "CSV export",
   "download data",
   "scheduled export",
-  "recurring report"
+  "recurring report",
+  "import diff",
+  "update existing records"
  ],
  "tags": [
   "csv",
@@ -39,9 +41,14 @@
    "because": "It copes with any file, and codes, dates and leftovers are settled in one list."
   },
   {
-   "if": "People mostly fear damaging the list they already have",
+   "if": "A file updates a few dozen records, and people fear damaging the list",
    "use": "see-the-result-first",
-   "because": "It shows the old and the new value of every record that changes, before saving."
+   "because": "It shows the old and the new value of every record that changes, and values can be repaired there."
+  },
+  {
+   "if": "A file updates hundreds of records you already have",
+   "use": "changes-by-kind",
+   "because": "An emptied column or swapped date is one line with a count, and stays out until ticked."
   },
   {
    "if": "The list is short and already open in a spreadsheet",
@@ -103,6 +110,14 @@
     "Good, rows become cards",
     "High"
    ],
+   "changes-by-kind": [
+    "In, from a file",
+    "10 to 100,000 rows",
+    "Kinds of change, then examples",
+    "One screen, after matching columns",
+    "Good, one block per kind",
+    "High"
+   ],
    "paste-it": [
     "In, from the clipboard",
     "1 to 500 rows",
@@ -160,7 +175,8 @@
   "Keeping people on the page for 80,000 rows. Go on in the background and send an email.",
   "An export button that does not say whether it takes the filtered list or everything.",
   "Sending personal data as an attachment. Send a link that needs a sign-in and expires.",
-  "Matching names of columns only. Look at the values as well, for files without headings."
+  "Matching names of columns only. Look at the values as well, for files without headings.",
+  "Listing 200 changed records one by one when it is one change made 200 times. Say it once, with the count."
  ],
  "usedIn": [
   "first-run",
@@ -302,6 +318,33 @@
    "accessed": "2026-12-28",
    "verified": true,
    "product": "FileMaker Pro"
+  },
+  {
+   "title": "Preview changes before import",
+   "url": "https://www.smackcoders.com/?p=334805993",
+   "publisher": "Smackcoders",
+   "howUsed": "Counts of new, updated and unchanged rows, then the old and new value field by field, with a tick per row. It neither groups by kind of change nor warns about emptied fields. Close to changes-by-kind.",
+   "accessed": "2026-12-28",
+   "verified": true,
+   "product": "WP Ultimate CSV Importer"
+  },
+  {
+   "title": "Viewing the comparison results",
+   "url": "https://documentation.red-gate.com/sdc/reviewing-the-comparison-results/viewing-the-comparison-results",
+   "publisher": "Redgate",
+   "howUsed": "Differences grouped as added, different or removed, with a tick for a whole table or category. It does not look at how values changed. The closest thing to changes-by-kind.",
+   "accessed": "2026-12-28",
+   "verified": true,
+   "product": "SQL Data Compare"
+  },
+  {
+   "title": "Using CSV files to import and export products",
+   "url": "https://help.shopify.com/en/manual/products/import-export/using-csv.md",
+   "publisher": "Shopify",
+   "howUsed": "With overwrite on, a blank cell replaces the stored value with nothing, while a missing column leaves it alone. The damage that changes-by-kind puts on top.",
+   "accessed": "2026-12-28",
+   "verified": true,
+   "product": "Shopify"
   }
  ],
  "variants": [
@@ -418,6 +461,7 @@
    ],
    "alternatives": [
     "see-the-result-first",
+    "changes-by-kind",
     "sample-record-mapping",
     "uploads/dropzone-with-file-list"
    ],
@@ -443,7 +487,7 @@
      "as": "equivalent"
     },
     {
-     "ref": "imports-exports/paste-it",
+     "ref": "uploads/bulk-upload-sorted-into-checklist",
      "as": "alternative"
     }
    ],
@@ -613,7 +657,8 @@
     "costs": [
      "Wide tables need room",
      "A wrong guess fills the table with errors at first",
-     "On a phone, columns are behind a button, not at the headings"
+     "On a phone, columns are behind a button, not at the headings",
+     "With hundreds of changed rows, a repeated mistake is easy to miss"
     ]
    },
    "seenIn": [
@@ -702,6 +747,7 @@
    ],
    "alternatives": [
     "match-check-import",
+    "changes-by-kind",
     "sample-record-mapping",
     "editable-grids/change-now-apply-later"
    ],
@@ -858,15 +904,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "editable-grids/paste-and-match",
+     "as": "equivalent"
+    },
+    {
      "ref": "form-layouts/dense-entry",
      "as": "alternative"
     },
     {
      "ref": "form-builders/paste-or-describe",
-     "as": "alternative"
-    },
-    {
-     "ref": "first-run/set-up-from-first-entries",
      "as": "alternative"
     }
    ],
@@ -1015,12 +1061,165 @@
    "previewPhone": "web/onboarding/imports-exports/previews/import-from-another-app-phone.jpg"
   },
   {
+   "id": "changes-by-kind",
+   "name": "Review changes by kind",
+   "usefulness": 47,
+   "idea": "Changes to records you already have are grouped by kind; tick the kinds to save.",
+   "bestFor": "Files that update hundreds or thousands of existing records: customers, prices, stock or staff lists that come back from a spreadsheet.",
+   "avoidWhen": "First imports, where nearly everything is new, or files that change only a few dozen records.",
+   "tradeoffs": {
+    "gains": [
+     "A mistake made 200 times is one line, not 200 rows",
+     "Lost values and likely mistakes come first and stay out until ticked",
+     "80,000 rows make a list no longer than 640 do",
+     "After the import, one kind can be undone and the rest kept"
+    ],
+    "costs": [
+     "What happens to one customer is spread over several lines",
+     "Nothing can be repaired here: columns are matched before, bad rows outside",
+     "Says nothing about mistakes in new records",
+     "The rules that group and suspect have to be made for each kind of field"
+    ]
+   },
+   "seenIn": [],
+   "origin": "original",
+   "newIdea": "Import previews count the records that change, or list them row by row. None that we found says how they change. This groups by what happened to the value: emptied, moved from Trade to Wholesale, up by $5.00, day and month swapped. Closest are database comparison tools, which group rows only as added, different or removed. It could fail when changes have no pattern, or when a wanted change looks suspicious and is forgotten. So the last page lists again what stayed out.",
+   "spec": {
+    "anatomy": [
+     "Head: \"Import customers\" and a cross to leave",
+     "Title with the answer: \"263 customers would change, in 9 ways\". Below: the file name and \"Ticked changes go in. The rest stays as it is now.\" At the right: Choose another file",
+     "Part 1, \"Check these first\", with a small warning sign: kinds that remove something or look like a mistake. All unticked",
+     "Part 2, \"Other changes\": all ticked",
+     "Part 3, \"Not in your list yet\": one line for all new records, ticked",
+     "Part 4, \"Cannot go in\": one line for the rows with a problem, without a tick",
+     "A line per kind, left to right: tick; what happens in bold with the reason below; one real example, old value crossed out, arrow, new value, and whose it is; number of customers with \"All go in\", \"26 go in\" or \"All stay out\"; arrow to open",
+     "Opened: a hint, a search field when there are more than 10, and a table: tick, customer, now, after the import, what else changes for this customer",
+     "Last line: how many customers in the file are the same as now",
+     "Foot, always visible: \"Nothing is saved yet. 186 new, 234 changed. 4 kinds of change stay out.\" and \"Import 420 customers\""
+    ],
+    "flow": [
+     "Choose a file and match its columns, as in Column mapping import. This page follows",
+     "Read \"Check these first\". Leave a kind out by doing nothing, or tick it to let it in",
+     "Untick a kind under \"Other changes\" that should not happen",
+     "Press a line to open it and see every customer in it. Tick or untick single ones",
+     "Press Import. A bar counts; the page may be closed",
+     "The last page lists what was saved, kind by kind, each with Undo, and what was left out, with \"Look again\""
+    ],
+    "behaviour": [
+     "Records are matched by email address (or number, or code). Only fields that have a column in the file are compared",
+     "One change is one field of one record. A record with three changes is in three kinds, and each is decided by itself",
+     "Kinds for every field: emptied; added (it was empty); written differently (the same letters and digits, other spaces, capitals or signs); the same value for all, in free text such as phone or company; replaced",
+     "Also for dates: day and month swapped. For amounts: set to zero, up or down by the same step, up or down by different amounts. For a field with fixed choices: from one choice to another. For names: partly changed when a word stays, otherwise replaced by another",
+     "When a change fits several, the first of these wins: emptied, added, written differently, swapped or set to zero, the same value for all, the same step or move, replaced",
+     "A pattern needs at least 5 records. The same value for all must also be 1 in 200 of the changes in that field, the same step or move 1 in 5. Without this a long file makes hundreds of kinds out of chance",
+     "\"Check these first\" takes: emptied, set to zero, swapped dates, the same value for all, a name replaced by another, and any kind that touches more than half of the customers found in a file with 20 or more, which hints at a wrong column. \"Written differently\" is never suspicious",
+     "Order in part 1: emptied first, then the fewest records first. In part 2: the fewest first, \"written differently\" last",
+     "The tick of a kind sets all its records. With some left out it shows a dash; pressing it then ticks all",
+     "A kind never moves to another part when it is ticked or unticked",
+     "The button counts records, not changes. A record whose changes are all left out is not counted. With nothing ticked the button is off",
+     "If a kind that empties a field is let in, the foot says so: \"Phone number will be emptied for 9 customers\"",
+     "Opened kinds show 10 records, then 50 more on request. Search looks at name, company and email and never changes the ticks",
+     "Several kinds can be open at once. Ticking writes only the status and the foot again, so nothing jumps",
+     "Undo works for 30 days, per kind or for the whole import. A value that somebody changed since then is kept",
+     "\"Look again\" opens this page with only what was left out. So does the same file, imported a second time",
+     "The second half of a double press on Import is ignored"
+    ],
+    "states": [
+     "Changes: with or without \"Check these first\". Without it, part 2 is called \"Changes\"",
+     "A kind opened; a kind with some records left out",
+     "Only new records: \"Nothing you have would change\", one line of new customers",
+     "Same file again: \"Everything in this file is already here\", no foot",
+     "No file yet, or refused with the file name and what to do",
+     "Importing: bar with counts",
+     "Done: kinds saved, kinds left out, rows with a problem to download"
+    ],
+    "keyboard": [
+     "Tab: tick, then line, kind after kind",
+     "What has the focus stays above the bar at the bottom",
+     "Space on a tick: let the kind in or leave it out",
+     "Enter or Space on a line: open or close it",
+     "After \"Show 50 more\": focus on the first new record",
+     "Escape in the undo dialog: back, nothing changed"
+    ],
+    "phone": "Each kind is a block: what happens, the reason, the number with its status, the example. The tick stays at the left, a press anywhere else opens. Opened customers are cards with the old and new value on one line. The main button fills the foot.",
+    "a11y": [
+     "Each tick is named after its kind and number: \"Phone number emptied, 9 customers\"",
+     "The line is a button with aria-expanded, separate from the tick",
+     "An example is read as \"was\", old, \"becomes\", new",
+     "A field without a value says \"empty\" in words",
+     "The four parts have headings, so people can jump between them",
+     "Focus goes to the title after choosing a file, importing and undoing"
+    ],
+    "copy": [
+     "Name what happens to the value, not the technique: \"Phone number emptied\", \"Customer since: day and month swapped\"; never \"null\", \"diff\" or \"overwrite\"",
+     "The reason is a fact, not a verdict: \"No word in common\", \"Every customer here would get 0491 570 006\"",
+     "\"Goes in\" and \"Stays out\"; \"would change\" as long as nothing is saved",
+     "Button: \"Import 420 customers\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same list as blocks. Fits well, because nine kinds need no wide table"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same page. In landscape the opened kind can stand beside the list"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The same list in the import window, with the opened kind in a pane below"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "line-staging-diff",
+     "how": "A dry run prints one line per kind with its number; a flag leaves a kind out. Choosing single changes works like staging lines"
+    }
+   ],
+   "alternatives": [
+    "see-the-result-first",
+    "match-check-import",
+    "bulk-actions/alike-ones-together",
+    "editable-grids/change-now-apply-later",
+    "change-history/undo-bulk-change"
+   ],
+   "states": [
+    "default",
+    "open-kind",
+    "only-new",
+    "same-file",
+    "choose",
+    "done"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "imports-exports/sample-record-mapping",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/onboarding/imports-exports/changes-by-kind.html",
+   "preview": "web/onboarding/imports-exports/previews/changes-by-kind.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/onboarding/imports-exports/previews/changes-by-kind-phone.jpg"
+  },
+  {
    "id": "scheduled-export",
    "name": "Scheduled export",
    "usefulness": 44,
    "idea": "Set the days, time and people once; the file is sent by itself.",
    "bestFor": "The same file for a bookkeeper, supplier or other system, every week or month.",
-   "avoidWhen": "People need it once, or the other system can be connected directly.",
+   "avoidWhen": "People need it once, or the other system can be connected directly. Take report-builders/sent-by-itself when people read the figures in the email; this one when another system or a bookkeeper needs the rows as a file.",
    "tradeoffs": {
     "gains": [
      "Nobody has to remember",
@@ -1112,7 +1311,8 @@
    "alternatives": [
     "take-it-out",
     "report-library-pages/report-table-with-owners",
-    "automation-builders"
+    "automation-builders",
+    "report-builders/sent-by-itself"
    ],
    "states": [
     "default",
@@ -1132,10 +1332,6 @@
    "linkedFrom": [
     {
      "ref": "privacy-choices/download-your-data",
-     "as": "alternative"
-    },
-    {
-     "ref": "report-builders/sent-by-itself",
      "as": "alternative"
     }
    ],
@@ -1244,6 +1440,7 @@
    ],
    "alternatives": [
     "match-check-import",
+    "changes-by-kind",
     "see-the-result-first"
    ],
    "states": [
@@ -1587,6 +1784,49 @@
       }
      }
     }
+   },
+   "changes-by-kind": {
+    "feel": "Like a colleague who read all the rows and tells you the nine things that matter. You decide nine times, not 263.",
+    "easy": [
+     "Seeing emptied phone numbers and swapped dates at once, already left out",
+     "Taking back one kind of change after the import",
+     "Leaving out one customer of a kind"
+    ],
+    "hard": [
+     "Seeing everything that happens to one customer",
+     "Repairing anything: a wrong value can only stay out",
+     "On a phone, nine kinds make about two and a half screens"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "There is no way from this page back to the columns. A product needs one, because a wrong column shows up here first."
+    ],
+    "tested": {
+     "goals": 12,
+     "reached": 8,
+     "presses": 1,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 5.2,
+     "byWidth": {
+      "390": {
+       "goals": 6,
+       "reached": 4,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.2
+      },
+      "1280": {
+       "goals": 6,
+       "reached": 4,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.2
+      }
+     }
+    }
    }
   },
   "best": [
@@ -1596,9 +1836,14 @@
     "why": "It coped with every file tried, and gave codes, dates and leftover columns a clear place. It took 3 presses, and 12 bad rows did not hold up 628 good ones."
    },
    {
-    "for": "Files that update records you already have",
+    "for": "Files that change a few dozen records, or that need repair on the spot",
     "option": "see-the-result-first",
-    "why": "The only file import that showed what would be overwritten: old and new value side by side, one press away. It also took the fewest presses."
+    "why": "Old and new value side by side for each of 28 records, one press away, and a wrong value or column is repaired where it stands. Two presses for the whole import."
+   },
+   {
+    "for": "Files that change hundreds of records you already have",
+    "option": "changes-by-kind",
+    "why": "263 changed customers became 9 lines. Emptied phone numbers and swapped dates were the first thing on the page and stayed out without a press. It repairs nothing, so match the columns before it."
    },
    {
     "for": "A short list that is already open",
@@ -1710,6 +1955,12 @@
     "severity": "minor",
     "what": "For an unused value, the list started with fields that were filled already.",
     "fix": "Empty fields come first."
+   },
+   {
+    "option": "changes-by-kind",
+    "severity": "major",
+    "what": "With the keyboard, the tick or line in focus could be behind the bar with the Import button.",
+    "fix": "The page scrolls far enough to keep it above the bar. The same line was added to the other four imports with such a bar, and Tab was tried through all five."
    }
   ]
  }

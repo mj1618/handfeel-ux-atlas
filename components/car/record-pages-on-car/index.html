@@ -17,6 +17,7 @@
   .rcr dl { margin-top: auto; } .rcr dl > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; min-height: 74px; border-top: 2px solid var(--border); font-size: 30px; line-height: 36px; } .rcr dt { font-size: 26px; color: var(--text-muted); } .rcr dd { font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .rcr-say { margin-top: 18px !important; font-size: 32px; line-height: 42px; }
   .rcr-acts { display: grid; gap: 14px; grid-auto-rows: 1fr; min-height: 0; } .rcr-acts.first { grid-template-rows: 1.5fr; }
+  .rcr-acts:has(button:only-child) { grid-auto-rows: 200px; }
   .rcr button { border: 0; margin: 0; padding: 0 24px; min-height: 84px; display: flex; align-items: center; gap: 20px; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); color: inherit; font: inherit; font-size: 29px; line-height: 34px; font-weight: 650; text-align: left; cursor: pointer; touch-action: manipulation; }
   .rcr button.go { background: var(--accent); color: var(--on-accent); box-shadow: none; } .rcr button.is-on { outline: 6px solid var(--accent); outline-offset: 0; } .rcr button.go.is-on { outline-color: var(--text); }
   .rcr button:focus-visible:not(.is-on) { outline: none; }
@@ -44,8 +45,9 @@
   const rows = (l) => `<dl>${l.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`, line = (t) => `<p class="rcr-say">${t}</p>`;
   function stop(quiet) {
     const s = cur(); if (!s) { show('none', 'Today', 'No more stops', line('Drive safely. The rest is on your phone.'), [['back', 'Start the day again', () => { stops = DAY.map((x) => ({ ...x })); at = 0; route = false; stop(); }]]); return say('No more stops today.'); }
-    if (s.here) { show('here', 'You are here', s.org, rows([['Go to', s.where], ['Bring', s.bring], ['Collect', s.collect]]), [['tick', 'Handed over', handed], ['no', 'Nobody there', nobody], ['call', `Call ${s.who.slice(0, 8)}`, call]], 'good'); if (!quiet) say(`You are here. ${s.where}. Bring ${s.bring}. Collect ${s.collect}.`); return; }
-    show('stop', route ? `On the way, ${s.min} min left` : 'Next stop', s.org, rows([['Drive', `${s.min} min`], ['Bring', s.bring], ['Collect', s.collect]]), [route ? ['no', 'End the route', () => { route = false; stop(); say('Route ended.'); }] : ['go', 'Go there', go], ['call', `Call ${s.who.slice(0, 8)}`, call], ['read', 'Read the note', read], ['mic', 'Speak', listen]], route ? 'good' : '');
+    if (route && !s.min && !s.here) { s.here = true; route = quiet = false; } /* The car arrived while another page was open. */
+    if (s.here) { show('here', 'You are here', s.org, rows([['Go to', s.where], ['Bring', s.bring], ['Collect', s.collect]]), [['tick', 'Handed over', handed], ['no', 'Nobody there', nobody], ['call', `Call ${s.who.length > 8 ? 'them' : s.who}`, call]], 'good'); if (!quiet) say(`You are here. ${s.where}. Bring ${s.bring}. Collect ${s.collect}.`); return; }
+    show('stop', route ? `On the way, ${s.min} min left` : 'Next stop', s.org, rows([['Drive', `${s.min} min`], ['Bring', s.bring], ['Collect', s.collect]]), [...(route ? [] : [['go', 'Go there', go]]), ['call', `Call ${s.who.length > 8 ? 'them' : s.who}`, call], ...(s.note ? [['read', 'Read the note', read]] : []), ['mic', 'Speak', listen], ...(route ? [['no', 'End the route', () => { route = false; stop(); say('Route ended.'); }]] : [])], route ? 'good' : '');
   }
   function go() { route = true; stop(true); say(`Going to ${cur().org}, ${cur().min} minutes.`); }
   function call() {
@@ -53,11 +55,11 @@
     show('call', 'Calling', `${s.who}, ${s.org}`, line(''), [['no', 'End call', () => stop(true)]]);
   }
   const note = () => cur().note || 'There is no note for this stop.';
-  function read() { show('read', 'Note', note(), '', [['back', 'Back', () => stop(true)], ['read', 'Read again', read]], '', 14000, () => stop(true)); say(note()); }
+  function read() { show('read', 'Note', cur().org, `<p class="rcr-say" style="font-size:36px;line-height:46px">${note()}</p>`, [['back', 'Back', () => stop(true)], ['read', 'Read again', read]], '', 14000, () => stop(true)); say(note()); }
   function handed() { const s = cur(); undo = () => { stops.splice(at, 0, s); stop(true); say(`Taken back. ${s.org} is open again.`); }; stops.splice(at, 1); done('Handed over', s.org, s.collect === 'Nothing' ? 'Nothing to collect.' : `Take the ${s.collect} on your phone.`); }
   function nobody() { const s = cur(), i = at; stops.splice(i, 1); const again = { ...s, here: false, min: 25 }; stops.push(again); undo = () => { stops.splice(stops.indexOf(again), 1); stops.splice(i, 0, s); stop(true); say(`Taken back. You are at ${s.org}.`); }; done('Nobody there', s.org, 'It is now your last stop today.'); }
-  function done(top, head, t) { route = false; show('done', top, head, line(t), [['tick', 'Next stop', () => stop()], ['back', 'Undo', takeBack]], 'good', 9000, () => stop(true)); say(`${top}. ${t}`); }
-  function takeBack() { const u = undo; undo = null; u ? u() : say('There is nothing to take back.'); }
+  function done(top, head, t) { route = false; show('done', top, head, line(t), [['tick', 'Next stop', () => stop()], ['back', 'Undo', takeBack]], top === 'Handed over' ? 'good' : '', 9000, () => stop(true)); say(`${top}. ${t}`); }
+  function takeBack() { const u = undo; undo = null; u ? u() : answer('Undo', 'Nothing to take back'); }
   /* The demo has no microphone: it hears these in turn. */
   const HEAR = ['Read me the note', 'How much do they owe?', 'Call Tomas']; let ear = 0;
   function listen() { show('hear', 'Listening', 'Go ahead', line('“Read the note”<br>“How much do they owe?”<br>“Call them”'), [['no', 'Cancel', () => stop(true)]], '', 2600, () => heard(HEAR[ear++ % 3])); }
@@ -80,6 +82,7 @@
     if (is('go there|go|start (the )?(route|navigation)|navigate( there)?|take me there') && !s.here) return go();
     if (is('(end|stop) (the )?(route|navigation)') && route) { route = false; return stop(); }
     if (s.here && is("handed over|(it's |it is )?done|i('ve| have) handed it over")) return handed(); if (s.here && is("nobody('s| is)? (there|here|home)|no one('s| is)? (there|here)")) return nobody();
+    if (!s.here && screen !== 'done' && is("handed over|(it's |it is )?done|i('ve| have) handed it over|nobody('s| is)? (there|here|home)|no one('s| is)? (there|here)")) return answer('You are not there yet', `${s.org} stays open`);
     if (/^(call|ring|phone)\b/.test(t) && t.split(' ').length < 4) { show('sure', 'Did you mean', `Call ${s.who}?`, '', [['call', 'Yes, call', call], ['no', 'No', () => stop(true)]], '', 9000, () => stop(true)); return say(`Call ${s.who}?`); }
     if (asked) { show('what', 'Not understood', 'Nothing was done', line('“Read the note”<br>“Call them”<br>“Go there”'), [['mic', 'Say it again', listen], ['back', 'Back', () => stop(true)]], 'warn', 12000, () => stop(true)); say('I did not understand that. Nothing was done.'); }
   }

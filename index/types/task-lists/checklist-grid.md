@@ -109,7 +109,7 @@ No grid. A switch at the top picks Customers or Steps. Each is a list with what 
 ## Tested by agents, not by people
 
 - Feel: One look shows who is stuck and where. Ticking feels as light as in a plain list.
-- Reached 16 of 18 goals, 2 presses on average, ease 5.4 of 7
+- Reached 12 of 18 goals, 2 presses on average, ease 4.8 of 7
 - Easy: The next step is named in each row; A second press puts the cell back exactly as it was; A step done for everybody is two presses, with Undo; A new customer brings nine steps with people and dates
 - Hard: Nothing outside the fixed steps can be written down; On a phone the overview is gone, only two lists remain; Why a step waits is only in the note: hover it, or open the customer
 - Verdict: ship

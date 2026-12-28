@@ -4,7 +4,7 @@
 A list beside the text gives each mistake, the reason and better wordings to choose from.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Checking spelling, style, house rules or completeness before a text goes out.
 - Avoid when: People made the changes themselves, or the text needs rewriting as a whole.
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - "Ignore all of this kind" holds for this document. Turning a rule off for good belongs in the settings
 - Ignored suggestions do not come back unless the sentence changes
 - New text is checked about a second after the last key. The open card does not move because of it
+- Undo works for each fix under Done, also long after its message is gone
 
 ## States
 
@@ -63,7 +64,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The text stays on top. Below it stands one card with "4 of 8" and arrows. "List" shows all rows and what is done.
+The text stays on top. Below it stands one card with "4 of 8" and arrows. "List" shows all rows, how many are left, and what is done. Messages appear at the top, so they never cover the buttons of the card.
 
 ## Accessibility
 
@@ -91,3 +92,11 @@ The text stays on top. Below it stands one card with "4 of 8" and arrows. "List"
 - [Track changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/track-changes.md): Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
 - [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.
 - Alternative to [Underlined corrections](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/underlined-corrections.md) in Writing and filling-in help: Mistakes are underlined as you write; press one to see the fix and change or ignore it.
+
+## Tested by agents, not by people
+
+- Feel: Fast. Clear mistakes are gone in one press, and the doubtful ones come one at a time with a reason.
+- Reached 8 of 10 goals, 2.3 presses on average, ease 5.7 of 7
+- Easy: Eight suggestions are done in five presses; The text shows the new wording before it is used; Each fix can be undone on its own later
+- Hard: It says nothing about what other people changed; On a phone, undoing an older fix takes a way through List and Done
+- Verdict: ship

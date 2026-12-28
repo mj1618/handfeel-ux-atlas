@@ -314,6 +314,10 @@
     c.globalAlpha = 1;
   }
 
+  // At rest a thumbnail shows the finished touch, not its first instant.
+  const restAt = (m) => m.kind === 'fire' || m.kind === 'heart' ? 0 : 1e6;
+  const poster = (it) => paint(it.cv, it.m, restAt(it.m), { still: true, few: true });
+
   /* ================= what a touch is called ================= */
   const TITLE = (m) => m.kind === 'taps' ? (m.taps.length === 1 ? '1 tap' : `${m.taps.length} taps`) : m.kind === 'kiss' ? (m.kisses.length === 1 ? 'Kiss' : `${m.kisses.length} kisses`)
     : m.kind === 'sketch' ? 'Sketch' : m.kind === 'fire' ? 'Fireball' : m.broken ? 'Broken heart' : 'Heartbeat';
@@ -327,6 +331,7 @@
   const items = []; let view = 'thread', loopItem = null, loopFrom = 0, busyUntil = 0;
   const born = Date.now(), clock = () => { const t = 2 * 60 + 16 + Math.floor((Date.now() - born) / 60000); return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
   function add(m, me, note) {
+    const atEnd = list.scrollHeight - list.clientHeight - list.scrollTop < 24;
     const li = document.createElement('li'), b = document.createElement('button');
     b.type = 'button'; b.className = 'wtm-row' + (me ? ' is-me' : '');
     b.innerHTML = '<canvas class="wtm-thumb"></canvas><span class="wtm-cap"><span></span><small></small></span>';
@@ -343,8 +348,8 @@
     b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') loop(it); });
     items.push(it);
     if (items.length > 12) items.shift().el.remove();
-    list.scrollTop = list.scrollHeight;
-    paint(it.cv, m, 0, { still: true, few: true });
+    if (me || atEnd) list.scrollTop = list.scrollHeight;               // a reply does not pull away what you are reading
+    poster(it);
     return it;
   }
   function status(it, text) {
@@ -353,10 +358,10 @@
   }
   function loop(it) { // plays three times, then rests on a still
     if (calm() || it === loopItem) return;
-    if (loopItem) paint(loopItem.cv, loopItem.m, 0, { still: true, few: true });
+    if (loopItem) poster(loopItem);
     loopItem = it; loopFrom = performance.now(); wake();
   }
-  function rest() { if (loopItem) paint(loopItem.cv, loopItem.m, 0, { still: true, few: true }); loopItem = null; }
+  function rest() { if (loopItem) poster(loopItem); loopItem = null; }
 
   /* ================= the stage flies between full screen and its place in the thread ================= */
   function fly(rect, out, ms) {
@@ -420,7 +425,7 @@
     let ms = STILL[k];
     if (k === 'taps') ms = Math.min(ms, Math.max(200, LIMIT - since()));
     ring(ms);
-    if (!cur.told && !hf.preview) { cur.told = true; hf.announce('Sends by itself. Escape discards.'); }
+    if (!cur.told && !hf.preview) { cur.told = true; hf.announce(`${{ taps: 'Taps', kiss: 'Kiss', sketch: 'Sketch', fire: 'Fireball' }[k] ?? (cur.m.drag.at(-1).s >= .5 ? 'Broken heart' : 'Heartbeat')}. Sends by itself. Escape discards.`); }
   }
   function buzz(k = 1) {
     if (!calm()) $('haptic').animate([{ opacity: .85 * k }, { opacity: 0 }], { duration: 190 + 120 * k, easing: 'ease-out' });
@@ -458,7 +463,8 @@
     } else m.go = t;
     send();
   }
-  function send() {
+  let strayUntil = 0;  // the canvas has just left by itself: a finger still drumming must not land on the thread behind it
+  function send(byItself) {
     if (!cur || cur.sending || cur.out) return;
     const c = cur, m = c.m;
     c.sending = true; c.held = false; ring(null); stage.classList.remove('is-held'); stage.classList.add('is-busy'); $('say').textContent = '';
@@ -467,12 +473,13 @@
       for (const p of all) { const gap = p.t - prev; prev = p.t; if (gap > 220) shift += gap - 220; p.t -= shift; }
       const k = Math.min(1, 3600 / Math.max(1, all.at(-1).t)); for (const p of all) p.t *= k;
     }
-    const linger = m.kind === 'fire' || m.kind === 'heart' ? Math.max(0, lengthOf(m) - since()) : 0;
+    const linger = calm() ? 0 : m.kind === 'fire' || m.kind === 'heart' ? Math.max(0, lengthOf(m) - since()) : 0;
     c.leave = setTimeout(() => {
       if (cur !== c) return;
       const it = add(m, true);
       it.cv.style.visibility = 'hidden';
       c.flying = true;
+      if (byItself) strayUntil = now() + 1000;
       mode('thread');
       const inside = stage.contains(document.activeElement);
       fly(it.cv.getBoundingClientRect(), true, 430).then(() => {
@@ -554,6 +561,12 @@
   pad.addEventListener('pointermove', (e) => { for (const s of e.getCoalescedEvents?.() ?? [e]) move(e.pointerId, spot(s)); });
   pad.addEventListener('pointerup', (e) => up(e.pointerId));
   pad.addEventListener('pointercancel', (e) => up(e.pointerId, true));
+  let stray = false;
+  root.addEventListener('pointerdown', (e) => {
+    stray = view === 'thread' && now() < strayUntil && !e.target.closest('.wtm-open');
+    if (stray) { strayUntil = now() + 800; e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  root.addEventListener('click', (e) => { if (stray && e.detail) { e.preventDefault(); e.stopPropagation(); } stray = false; }, true);
   root.addEventListener('contextmenu', (e) => e.preventDefault());
 
   /* ================= the same five touches without the gestures ================= */
@@ -574,16 +587,16 @@
     if (fx === 'break') { const c = cur, t0 = now() + 900; c.act = setInterval(() => { if (cur !== c || c.out) return clearInterval(c.act); const s = clamp((now() - t0) / 700, 0, 1); if (s > 0) tear(s); if (s === 1) { clearInterval(c.act); $('say').textContent = ''; settle(); } }, 16); }
     else settle();
   }
-  const finish = () => { // ring ran out, or Enter
+  const finish = (byItself) => { // ring ran out, or Enter
     if (!cur || cur.sending || cur.out || cur.held || g) return;
-    if (cur.m.kind === 'fire' || cur.m.kind === 'heart') { if (cur.m.kind === 'heart' && cur.act && cur.m.drag.at(-1).s > 0 && cur.m.drag.at(-1).s < 1) return; clearInterval(cur.act); letGo(); } else send();
+    if (cur.m.kind === 'fire' || cur.m.kind === 'heart') { if (cur.m.kind === 'heart' && cur.act && cur.m.drag.at(-1).s > 0 && cur.m.drag.at(-1).s < 1) return; clearInterval(cur.act); letGo(); } else send(byItself);
   };
 
   /* ================= replay ================= */
   let shown = null, playFrom = 0, playFelt = -1, playing = false;
   function replay(it) {
     rest(); shown = it; stage.hidden = false; hush(); mode('replay');
-    paint(pad, it.m, 0, { still: true });
+    paint(pad, it.m, restAt(it.m), { still: true });
     const inside = !hf.preview;
     fly(it.cv.getBoundingClientRect(), false, 320).then(() => { if (view === 'replay') startReplay(); });
     if (inside) $('again').focus({ preventScroll: true });
@@ -647,7 +660,7 @@
         c = paint(pad, cur.m, t);
         if (cur.m.kind === 'taps' && !cur.flying) strip(c, cur.m, t);
         if (!cur.flying) { for (const b of bumps(cur.m)) if (b > cur.felt && b <= t) buzz(cur.m.kind === 'heart' ? (b % BEAT ? .35 : .6) : .8); cur.felt = t; }
-        if (cur.end) { $('ring').firstElementChild.setAttribute('stroke-dashoffset', clamp(1 - (cur.end - at) / cur.len, 0, 1)); if (at >= cur.end) { cur.end = 0; finish(); } }
+        if (cur.end) { $('ring').firstElementChild.setAttribute('stroke-dashoffset', clamp(1 - (cur.end - at) / cur.len, 0, 1)); if (at >= cur.end) { cur.end = 0; finish(true); } }
         more = true;
       } else c = paint(pad, null);
       if (g?.mode === 'press' && !cur?.out) { // under the finger: ink colour, warming up if a hold is on its way
@@ -729,12 +742,12 @@
   const knock = () => ({ kind: 'taps', taps: [[0, 72, 150], [360, 104, 118], [540, 122, 132], [720, 136, 104], [1260, 104, 76]].map(([t, x, y]) => ({ t, x, y, c: 1 })) });
   let ready = false;
   readColours();
-  hf.on('theme', () => { readColours(); if (ready) { items.forEach((i) => paint(i.cv, i.m, 0, { still: true, few: true })); wake(); } });
+  hf.on('theme', () => { readColours(); if (ready) { items.forEach(poster); wake(); } });
   add(moon(), true, 'Felt 01:52');
   const first = add(knock(), false, '02:14');
   ready = true; mode('thread');
   if (!hf.preview) loop(first);
-  addEventListener('resize', () => { items.forEach((i) => paint(i.cv, i.m, 0, { still: true, few: true })); list.scrollTop = list.scrollHeight; wake(); });
+  addEventListener('resize', () => { items.forEach(poster); list.scrollTop = list.scrollHeight; wake(); });
   addEventListener('blur', () => { if (cur?.held && !hf.preview && g) up(g.id, true); });
   hf.on('resume', wake);
 

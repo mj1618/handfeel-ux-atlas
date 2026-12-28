@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 
 1. Choose stars, then write. The preview follows every key
 2. Add photos by pressing or dropping; they appear at once in form and preview
-3. Submit review: the page becomes “Review sent”, what happens next, and the review under “Waiting to be published”. With stars and nothing else it asks for a few words and offers Send only the stars, which ends in “Stars sent”
+3. Submit review: the page becomes “Review sent”, what happens next, and the review under “Waiting to be published”. With stars and nothing else it asks for a few words and offers Send only the stars, which ends in “Stars sent”. Below it: “Need help with this order? Contact support.”
 4. Edit review opens the form again with everything in it; Delete review offers Undo
 
 ## Behaviour
@@ -41,6 +41,7 @@ Rebuild it with the product's own components.
 - More than 5 photos: the first 5 are kept and a line says so. Files that are not pictures are refused with a sentence
 - Arriving from a star press on another page: those stars are already filled
 - After approval an edited review is checked again and shows the date of the change
+- The way to support stands on the sent page for every score, never instead of the review: a low rating must not be led away from publishing
 
 ## States
 
@@ -89,9 +90,8 @@ One column. The preview follows below the button, since stars and words are alre
 
 ## Tested by agents, not by people
 
-- Feel: A calm form that shows you the finished review while you write, name included.
-- Reached 6 of 10 goals, 1.1 presses on average, ease 4.6 of 7
-- Easy: The preview answers who will see what; Errors name the exact number or word to take out
-- Hard: Stars alone are refused at first; No way to ask the shop for help with the problem
-- Still open: A complaint about a faulty product ends in a public review, with no link to support
-- Verdict: ship-with-caveats
+- Feel: A calm form that shows the finished review, name included, while you type.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 4.8 of 7
+- Easy: The preview answers who will see what; Errors name the exact number or word to take out; Edit and Delete stand on the sent page
+- Hard: Stars alone are refused at first; Somebody who wants help writes in public first and finds support only after sending
+- Verdict: ship

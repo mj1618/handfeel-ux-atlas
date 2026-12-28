@@ -15,16 +15,17 @@
   .hox [hidden] { display: none !important; }
   .hox code { font-family: var(--font-mono); font-size: 12px; }
 
-  .hox-query { display: flex; align-items: center; gap: 6px; flex: none; min-height: 48px; padding: 8px 20px; background: var(--bg); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .hox-query { display: flex; align-items: flex-start; gap: 6px; flex: none; min-height: 48px; padding: 8px 20px; background: var(--bg); border-bottom: 1px solid var(--border); line-height: 30px; }
+  .hox-clauses { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
   .hox-query em { font: 600 11px/18px var(--font-ui); letter-spacing: .06em; color: var(--text-muted); margin: 0 2px 0 10px; }
   .hox-query em:first-child { margin-left: 0; }
-  .hox-query > span { color: var(--text-muted); }
+  .hox-count, .hox-clauses > span:not(.hox-chip) { color: var(--text-muted); white-space: nowrap; }
   .hox-chip { display: inline-flex; align-items: center; height: 30px; padding: 0 0 0 10px; border-radius: min(8px, var(--radius)); background: var(--surface-2); font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
   .hox-chip.is-fixed { padding-right: 10px; }
   .hox-chip i { font-style: normal; color: var(--accent); font-weight: 600; padding: 0 .6ch; }
   .hox-chip button { display: grid; place-items: center; width: 28px; height: 30px; margin-left: 4px; border: 0; background: none; color: var(--text-muted); border-radius: inherit; }
   .hox-chip button:hover { color: var(--text); background: color-mix(in srgb, var(--text) 10%, transparent); }
-  .hox-count { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .hox-count { font-variant-numeric: tabular-nums; }
   .hox-undo { height: 30px; padding: 0 11px; margin-left: 10px; border: 1px solid var(--border); border-radius: min(8px, var(--radius)); background: var(--surface); }
   .hox-undo:hover { background: var(--surface-2); }
   .hox-undo[aria-disabled=true] { color: var(--text-muted); background: none; border-style: dashed; cursor: default; }
@@ -69,8 +70,8 @@
   .hox-filter::placeholder { color: var(--text-muted); opacity: 1; }
   .hox-filter:focus { outline: 2px solid var(--accent); outline-offset: 0; }
 
-  .hox-low { flex: 1 0 318px; display: flex; gap: 12px; min-height: 0; padding: 0 20px 14px; }
-  .hox-cards { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); grid-auto-rows: 150px; gap: 10px 26px; align-content: start; overflow: auto; margin: 0 -6px; padding: 2px 6px; }
+  .hox-low { flex: 1 0 296px; display: flex; gap: 12px; min-height: 0; padding: 0 20px 14px; }
+  .hox-cards { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); grid-auto-rows: 138px; gap: 6px 26px; align-content: start; overflow: auto; margin: 0 -6px; padding: 2px 6px; }
   .hox-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding-top: 5px; border-top: 1px solid var(--border); background: var(--surface); }
   .hox-card.is-open { grid-row: span 2; }
   .hox-card::before { content: ""; position: absolute; top: -2px; left: 0; width: 100%; height: 3px; background: var(--accent); transform: scaleX(var(--apart, 0)); transform-origin: 0 0; transition: transform var(--dur-2) var(--ease-out); }
@@ -83,8 +84,8 @@
   .hox-row > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 12px/16px var(--font-mono); }
   .hox-row > span:last-child { text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; }
   .hox-row em { display: none; font-style: normal; color: var(--text-muted); }
-  .hox-row:hover em, .hox-row:focus-visible em, .hox-row[aria-expanded=true] em { display: inline; }
-  .hox-row:hover > span:last-child, .hox-row:focus-visible > span:last-child, .hox-row[aria-expanded=true] > span:last-child { z-index: 1; justify-self: end; padding-left: 6px; background: var(--surface-2); white-space: nowrap; }
+  .hox-row:is(:hover, :focus-visible, [aria-expanded=true]) em { display: block; }
+  .hox-row:is(:hover, :focus-visible, [aria-expanded=true]) > span:last-child:has(em) { font-size: 11px; line-height: 12px; } /* each share sits beside its own bar */
   .hox-row.is-rest em { display: none !important; }
   .hox-row div { position: relative; height: 17px; }
   .hox-row div i { position: absolute; left: 0; width: 100%; height: 8px; transform-origin: 0 0; }
@@ -218,6 +219,7 @@
   let past = [];
   let pop = [], cells = new Float32Array(COLS * ROWS), from = cells.slice(), shown = cells.slice(), max = 1, mapT = 1;
   let peek = null;       // hovering a value: light up only its events
+  let at = '', rest = '', peekRow = null; // where the pointer is, and where it was when the data last changed
   let stats = null, live = false, onlyFields = '';
   const pass = (e, fs) => fs.every((f) => (e[f.f] === f.v) === (f.op === '='));
   const inSel = (i) => { const e = events[i]; return sel.f ? e[sel.f] === sel.v : e.c >= sel.c0 && e.c <= sel.c1 && e.r >= sel.r0 && e.r <= sel.r1; };
@@ -227,7 +229,7 @@
     pop = []; for (let i = 0; i < N; i++) if (pass(events[i], filters)) pop.push(i);
     from = shown.slice(); cells = countCells(pop);
     max = Math.max(4, ...cells);
-    peek = null;
+    peek = null; peekRow = null; rest = at; $('cell').textContent = '';
     if (animate && !hf.reducedMotion) { mapT = 0; const t0 = performance.now(); const go = (now) => { mapT = clamp((now - t0) / 220, 0, 1); paint(); if (mapT < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }
     else { mapT = 1; paint(); }
     drawQuery(); compare(); drawTable();
@@ -237,7 +239,9 @@
     if (!past.length) return;
     const was = JSON.parse(past.pop()); closeMenu(false);
     filters = was.filters; group = was.group; sel = was.sel;
-    requery(); hf.announce(`Undone. ${plainLine()}`);
+    live = false; clearTimeout(keyTimer);
+    const held = document.activeElement !== document.body;
+    requery(); keepFocus(held); hf.announce(`Undone. ${plainLine()}`);
   }
 
   /* ---- compare inside with outside ---- */
@@ -261,6 +265,8 @@
     stats = { nIn, nOut };
     drawCards(); drawLine(); drawBox();
   }
+  // The value that differs most. Of two that differ as much, the one there is more of inside.
+  const gap = (f, i) => Math.abs(f.in[i] - f.out[i]) + (f.in[i] > f.out[i] ? 1e-6 : 0);
   const ranked = () => [...fields].sort((a, b) => a.unique - b.unique || (sel && stats.nIn ? b.apart - a.apart : 0) || FIELDS.indexOf(a.name) - FIELDS.indexOf(b.name));
   const share = (p) => p > 0 && p < .01 ? '<1%' : p < 1 && p > .99 ? '>99%' : Math.round(p * 100) + '%';
 
@@ -275,7 +281,7 @@
     const small = nIn < 20 ? soft(` Small sample, ${nIn === 1 ? '1 event' : nIn + ' events'}: treat this as a hint.`) : '';
     const top = ranked()[0];
     if (top.apart < .1) return `This selection looks like everything else.${small || ' ' + soft('No field differs by much.')}`;
-    let v = 0; top.values.forEach((_, i) => { if (top.in[i] - top.out[i] > top.in[v] - top.out[v]) v = i; });
+    let v = 0; top.values.forEach((_, i) => { if (gap(top, i) > gap(top, v)) v = i; });
     return `Differs most in ${mark(top.name)}: ${mark(top.values[v])} is ${share(top.in[v])} ${sel.f ? 'of this group' : 'of the box'} and ${share(top.out[v])} of the rest.${small}`;
   }
   const plainLine = () => lead(false);
@@ -323,7 +329,7 @@
     const has = sel && stats.nIn > 0 && stats.nOut > 0;
     const rowsFor = (f) => {
       if (f.unique) return;
-      if (!live) f.order = f.numeric ? f.values.map((_, i) => i) : f.values.map((_, i) => i).sort((a, b) => has ? Math.abs(f.in[b] - f.out[b]) - Math.abs(f.in[a] - f.out[a]) || a - b : f.out[b] - f.out[a] || a - b);
+      if (!live) f.order = f.numeric ? f.values.map((_, i) => i) : f.values.map((_, i) => i).sort((a, b) => has ? gap(f, b) - gap(f, a) || a - b : f.out[b] - f.out[a] || a - b);
       const room = f.numeric || f.open || visible.length < 6 ? 9 : 4, cut = f.order.length > room ? room - 1 : f.order.length;
       const show = f.order.slice(0, cut), rest = f.order.slice(cut);
       slide(f.rows, () => { f.box.replaceChildren(...show.map((i) => f.rows[i]), ...(rest.length ? [f.rest] : [])); }, 260);
@@ -332,7 +338,7 @@
         const big = f.numeric ? Math.max(.01, ...f.in, ...f.out) : 1;
         if (f.numeric) { i.style.transformOrigin = o.style.transformOrigin = '0 100%'; o.style.transform = 'none'; o.style.top = (1 - b / big) * 100 + '%'; } else o.style.width = b * 100 + '%';
         i.style.transform = `${k}(${a / big})`;
-        el.lastElementChild.innerHTML = has ? `${share(a)}<em> vs ${share(b)}</em>` : share(b);
+        el.lastElementChild.innerHTML = has ? `${share(a)}<em>${share(b)}</em>` : share(b);
       };
       for (const i of show) {
         bar(f.rows[i], f.in[i], f.out[i]);
@@ -465,10 +471,14 @@
     $('cell').textContent = e.target.closest?.('.hox-box') ? 'Drag to move, pull an edge to resize' : `${clock(p.c)}, ${msAt(p.r)} to ${msAt(p.r + 1)} ms: ${n || 'no'} ${n === 1 ? 'request' : 'requests'}`;
   }
   map.addEventListener('pointerleave', () => { if (!drag) $('cell').textContent = ''; });
+  // Redrawing can take away the bar or group that had focus. The heatmap is one step back, so go there.
+  const keepFocus = (held) => { if (held && !hf.preview && document.activeElement === document.body) map.focus({ preventScroll: true }); };
   function clearBox(store = true) {
     if (!sel) return false;
     if (store) remember();
-    sel = null; live = false; compare(); paint(); drawQuery(); drawTable();
+    const held = document.activeElement !== document.body;
+    clearTimeout(keyTimer);
+    sel = null; live = false; compare(); paint(); drawQuery(); drawTable(); keepFocus(held);
     if (!hf.preview) hf.announce('Selection cleared');
     return true;
   }
@@ -479,7 +489,7 @@
   map.addEventListener('focus', showCursor); map.addEventListener('blur', () => { $('cursor').hidden = true; });
   map.addEventListener('keydown', (e) => {
     const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
-    if (e.key === 'Enter') { e.preventDefault(); rove(cards.querySelector('.hox-row')); return; }
+    if (e.key === 'Enter') { e.preventDefault(); if (live) { clearTimeout(keyTimer); settle(); drawQuery(); } rove(cards.querySelector('.hox-row')); return; }
     if (!d || e.ctrlKey || e.metaKey || e.altKey) return;
     e.preventDefault();
     run = e.repeat ? run + 1 : 0;
@@ -505,7 +515,15 @@
   const holds = (f, v) => pop.filter((i) => f.code[i] === v);
   function look(list) { peek = list; paint(); }
   const rowOf = (t) => { const r = t.closest?.('.hox-row'); return r && r.hoxField ? r : null; };
-  cards.addEventListener('pointerover', (e) => { if (hf.preview || e.pointerType === 'touch' || !$('menu').hidden) return; const r = rowOf(e.target); if (r) { look(holds(r.hoxField, r.hoxValue)); caption(r); } else if (peek) unlook(); });
+  // New bars can slide in under a pointer that is not moving. That is not a wish to peek: it would grey out the result just asked for.
+  const spot = (e) => `${e.clientX},${e.clientY}`;
+  addEventListener('pointermove', (e) => { at = spot(e); }, true); addEventListener('pointerdown', (e) => { at = spot(e); }, true);
+  const over = (e) => {
+    if (hf.preview || e.pointerType === 'touch' || !$('menu').hidden || spot(e) === rest) return;
+    const r = rowOf(e.target); if (r && r === peekRow && peek) return;
+    if (r) { peekRow = r; look(holds(r.hoxField, r.hoxValue)); caption(r); } else if (peek) unlook();
+  };
+  cards.addEventListener('pointerover', over); cards.addEventListener('pointermove', over);
   cards.addEventListener('pointerleave', () => { if ($('menu').hidden) unlook(); });
   cards.addEventListener('focusin', (e) => { const r = rowOf(e.target); if (r && r.matches(':focus-visible')) { look(holds(r.hoxField, r.hoxValue)); caption(r); } });
   cards.addEventListener('focusout', () => { if ($('menu').hidden) unlook(); });
@@ -590,9 +608,9 @@
   /* ---- query chips and groups ---- */
   function drawQuery() {
     const X12 = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m1 1 8 8M9 1 1 9" stroke="currentColor" stroke-width="1.600"/></svg>';
-    $('query').innerHTML = `<em>SHOW</em><span class="hox-chip is-fixed">heatmap(duration)</span><em>WHERE</em>${filters.length ? filters.map((f, i) => `<span class="hox-chip">${f.f}<i>${f.op === '=' ? '=' : '\u2260'}</i>${esc(f.v)}<button type="button" data-x="${i}" aria-label="Remove filter ${f.f} ${f.op === '=' ? 'is' : 'is not'} ${esc(f.v)}">${X12}</button></span>`).join('') : '<span>anything</span>'}` +
+    $('query').innerHTML = `<div class="hox-clauses"><em>SHOW</em><span class="hox-chip is-fixed">heatmap(duration)</span><em>WHERE</em>${filters.length ? filters.map((f, i) => `<span class="hox-chip">${f.f}<i>${f.op === '=' ? '=' : '\u2260'}</i>${esc(f.v)}<button type="button" data-x="${i}" aria-label="Remove filter ${f.f} ${f.op === '=' ? 'is' : 'is not'} ${esc(f.v)}">${X12}</button></span>`).join('') : '<span>anything</span>'}` +
       (group ? `<em>GROUP BY</em><span class="hox-chip">${group}<button type="button" data-x="g" aria-label="Remove grouping by ${group}">${X12}</button></span>` : '') +
-      `<span class="hox-count">${pop.length === N ? num(N) : `${num(pop.length)} of ${num(N)}`} requests</span><button type="button" class="hox-undo" data-x="undo" aria-disabled="${!past.length}">Undo</button>`;
+      `</div><span class="hox-count">${pop.length === N ? num(N) : `${num(pop.length)} of ${num(N)}`} requests</span><button type="button" class="hox-undo" data-x="undo" aria-disabled="${!past.length}">Undo</button>`;
   }
   $('query').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
@@ -616,7 +634,11 @@
     peek = null; settle(); drawTable(); drawQuery();
     $('table').querySelector(`[data-v="${b.dataset.v}"]`).focus();
   });
-  $('table').addEventListener('pointerover', (e) => { const b = e.target.closest('button'); if (b && e.pointerType !== 'touch') look(holds(field[group], +b.dataset.v)); });
+  const overGroup = (e) => {
+    const b = e.target.closest('button'); if (!b || e.pointerType === 'touch' || spot(e) === rest || (b === peekRow && peek)) return;
+    peekRow = b; look(holds(field[group], +b.dataset.v));
+  };
+  $('table').addEventListener('pointerover', overGroup); $('table').addEventListener('pointermove', overGroup);
   $('table').addEventListener('pointerleave', unlook);
 
   $('filter').addEventListener('input', () => { onlyFields = $('filter').value.trim().toLowerCase().replace(/\s+/g, '_'); drawCards(); });
@@ -626,6 +648,8 @@
     if (e.key !== 'Escape') return;
     if (drag) { sel = drag.was; drag = null; settle(); return; }
     if (e.target === $('filter') && $('filter').value) { $('filter').value = onlyFields = ''; drawCards(); return; }
+    const open = cardOrder.find((f) => f.open && f.el.contains(document.activeElement));
+    if (open) { open.el.querySelector('[data-title]').click(); return; }
     clearBox(); showCursor();
   });
 

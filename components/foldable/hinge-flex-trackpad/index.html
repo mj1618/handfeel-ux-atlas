@@ -40,7 +40,7 @@
   .hft-film .hft-play { position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px; border-radius: 50%; background: rgb(4 16 22 / .62); display: grid; place-items: center; transition: transform 200ms var(--ease-spring); }
   .hft-play svg { width: 30px; height: 30px; fill: currentColor; stroke-width: 1.5; }
   .hft-film button:focus-visible, .hft-seek:focus-visible { outline-color: #fff; }
-  .hft-seek { position: absolute; left: 14px; right: 14px; bottom: 0; height: 44px; cursor: pointer; touch-action: none; }
+  .hft-seek { position: absolute; left: 14px; right: 14px; bottom: 0; height: 48px; cursor: pointer; touch-action: none; }
   .hft-seek::before, .hft-seek i { content: ""; position: absolute; left: 0; bottom: 12px; height: 4px; width: 100%; border-radius: 2px; background: rgb(255 255 255 / .38); }
   .hft-seek i { width: 100%; background: #fff; transform-origin: 0 0; transform: scaleX(var(--p, 0)); border-radius: 0; }
   .hft-seek b { position: absolute; bottom: 7px; left: calc(var(--p, 0) * 100%); width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #fff; }
@@ -72,6 +72,7 @@
   .hft-almost { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; background: rgb(0 0 0 / .78); color: #fff; font-size: 17px; font-weight: 600; opacity: 0; visibility: hidden; transition: opacity 260ms, visibility 0s 260ms; }
   .is-almost .hft-almost { opacity: 1; visibility: visible; transition: opacity 260ms; }
   .hft-almost small { font-size: 14px; font-weight: 400; }
+  .is-almost .hft-panel .hft-pad, .is-almost .hft-panel .hft-strip { opacity: .35; }
   .hft-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
   .hft-shot { position: absolute; right: 14px; bottom: 14px; width: 132px; border-radius: 10px; border: 3px solid #fff; box-shadow: 0 6px 20px rgb(0 0 0 / .4); pointer-events: none; }
 
@@ -154,7 +155,7 @@
     </div>
     <div class="hft-shade"></div>
     <div class="hft-night" id="hft-night"></div>
-    <div class="hft-almost" id="hft-almost">Almost closed<small>Paused where you were</small></div>
+    <div class="hft-almost" id="hft-almost">Almost closed<small>Paused. Open it a little to carry on</small></div>
     <div class="hft-cur" id="hft-cur"></div>
     <div class="hft-flash" id="hft-flash"></div>
   </div>
@@ -261,7 +262,7 @@
   });
   function watch(i) {
     now = i; playing = true; const mid = document.activeElement?.classList.contains('hft-card');
-    paintApp(); list.scrollTop = 0; poke(); hf.announce(`Playing ${F().name}`);
+    paintApp(); list.scrollTop = placed = back = 0; poke(); hf.announce(`Playing ${F().name}`);
     if (mid) q('play').focus({ preventScroll: true });
   }
   function paintApp() {
@@ -296,8 +297,9 @@
   let hudTimer; function hud(html) { const h = q('hud'); h.innerHTML = html; h.classList.add('is-on'); clearTimeout(hudTimer); hudTimer = setTimeout(() => h.classList.remove('is-on'), 1100); }
 
   /* ==== scrolling the upper app: from the strip, two fingers, a wheel, or a direct drag ==== */
-  let over = 0, glide = 0, ridges = 0;
+  let over = 0, glide = 0, ridges = 0, placed = 0, back = 0; // back: frames left to find the old place while the layout grows
   function scroll(dy, loose) {
+    back = 0;
     const max = list.scrollHeight - list.clientHeight;
     if (over && Math.sign(dy) !== Math.sign(over)) { const eat = Math.abs(dy) > Math.abs(over) ? -over : dy; over += eat; dy -= eat; }
     const to = list.scrollTop + dy, end = clamp(to, 0, max), extra = to - end;
@@ -324,10 +326,11 @@
     const show = isFlex && !away, wasSplit = split;
     if (isFlex !== flex || show !== root.classList.contains('is-flex')) {
       const crossed = isFlex !== flex; flex = isFlex;
+      if (!show) placed = list.scrollTop; else if (placed) back = 40; // the whole list fits on the flat screen, so its place has to be remembered
       root.classList.toggle('is-flex', show);
       panel.inert = !show; if (!show) dropPad();
       cur.on = false;
-      if (show) { poke(4500); busy(); cur.x = 220; cur.y = 190; } else if (panel.contains(document.activeElement)) hinge.focus({ preventScroll: true });
+      if (show) { poke(4500); busy(); cur.x = 220; cur.y = 190; showCur(); } else if (panel.contains(document.activeElement)) hinge.focus({ preventScroll: true });
       if (crossed) { buzz(16); if (!hf.preview) hf.announce(flex ? 'Half open. Trackpad on the lower half' : 'Flat. Full screen'); if (!hf.reducedMotion) hinge.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' }); }
     }
     root.classList.toggle('is-away', flex && away);
@@ -335,7 +338,7 @@
     if (split && !wasSplit) copyDown();
     root.classList.toggle('is-split', split); root.classList.toggle('is-bent', split || show);
     const near = almost ? angle < 90 : angle < 85;
-    if (near !== almost) { almost = near; root.classList.toggle('is-almost', near); if (near) { resume = playing; toggle(false); hf.announce('Almost closed. Paused'); } else if (resume) toggle(true); }
+    if (near !== almost) { almost = near; root.classList.toggle('is-almost', near); if (near) { cur.on = false; resume = playing; toggle(false); hf.announce('Almost closed. Paused'); } else if (resume) toggle(true); }
   }
   const upperLine = hinge.querySelector('line'), lowerLine = hinge.querySelectorAll('line')[1];
   function paintHinge() {
@@ -355,12 +358,12 @@
   });
   hinge.addEventListener('pointermove', (e) => {
     if (held?.id !== e.pointerId) return; const dy = e.clientY - held.y; held.far = Math.max(held.far, Math.abs(dy)); if (held.far < 4) return;
-    let a = held.a - dy * .56; if (a > 180) a = 180 + (a - 180) * 0; if (a < 76) a = 76 + (a - 76) * .15;
+    let a = held.a - dy * .42; if (a > 180) a = 180; if (a < 76) a = 76 + (a - 76) * .15;
     angle = target = Math.min(180, a); posture(); paintHinge(); showDeg();
   });
   const letGo = (e) => {
     if (held?.id !== e.pointerId) return; const h = held; held = null; hinge.classList.remove('is-held');
-    if (e.type === 'pointercancel') target = h.a; else if (h.far < 4) target = angle > 150 ? 112 : 180; else if (angle > 171) target = 180; else if (angle < 76) target = 76;
+    if (e.type === 'pointercancel') target = h.a; else if (h.far < 4) target = angle > 150 ? 112 : 180; else if (angle > 171) target = 180; else target = Math.max(76, angle);
     showDeg();
   };
   hinge.addEventListener('pointerup', letGo); hinge.addEventListener('pointercancel', letGo);
@@ -393,17 +396,18 @@
     for (const el of app.querySelectorAll('[data-t]')) {
       const b = rectOf(el), kind = el.dataset.t; let y0 = b.y, y1 = b.y + b.h;
       if (kind === 'card') { y0 = Math.max(y0, top); y1 = Math.min(y1, HALF); if (y1 - y0 < 24) continue; }
-      if (kind === 'seek') { y0 += 20; y1 -= 6; }
+      if (kind === 'seek') { y0 += 24; y1 -= 6; }
       const d = Math.hypot(Math.max(b.x - cur.x, 0, cur.x - b.x - b.w), Math.max(y0 - cur.y, 0, cur.y - y1)), reach = kind === 'button' ? 14 : 2;
       if (d <= reach && d < near) { near = d || -1; best = { el, kind, x: b.x, y: y0, w: b.w, h: y1 - y0 }; }
     }
     return best;
   }
-  function showCur() { cur.on = true; clearTimeout(curTimer); curTimer = setTimeout(() => { if (!pad) cur.on = false; }, 3500); poke(3500); }
-  function moveCur(dx, dy) { cur.x = clamp(cur.x + dx, 4, 436); cur.y = clamp(cur.y + dy, 4, HALF - 6); showCur(); }
+  function nudge() { if (!hf.reducedMotion) $('almost').animate([{ transform: 'none' }, { transform: 'translateY(-8px)' }, { transform: 'none' }], 260); }
+  function showCur() { if (almost) return; cur.on = true; clearTimeout(curTimer); curTimer = setTimeout(() => { if (!pad) cur.on = false; }, 3500); poke(3500); }
+  function moveCur(dx, dy) { cur.x = clamp(cur.x + dx, 13, 427); cur.y = clamp(cur.y + dy, 13, HALF - 13); showCur(); }
   function click() {
+    if (almost) return nudge();
     showCur(); const a = aim(); ripple(a && a.kind !== 'card' && a.kind !== 'seek' ? a.x + a.w / 2 : cur.x, a && a.kind === 'button' ? a.y + a.h / 2 : cur.y); buzz(8);
-    if (almost) return;
     if (!a) return poke(); if (a.kind === 'seek') seekTo((cur.x - a.x) / a.w * F().len); else a.el.click();
   }
   function ripple(x, y) { const r = document.createElement('div'); r.className = 'hft-ripple'; r.style.left = x + 'px'; r.style.top = y + 'px'; upper.append(r); r.animate(hf.reducedMotion ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: 'scale(.3)', opacity: 1 }, { transform: 'scale(1.250)', opacity: 0 }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }).onfinish = () => r.remove(); if (!hf.reducedMotion) curPress = 1; }
@@ -412,7 +416,7 @@
   /* ==== trackpad ==== */
   const padEl = $('pad'), fingers = new Map(); let pad = null;
   function glow(x, y) { padEl.style.setProperty('--x', x + 'px'); padEl.style.setProperty('--y', y + 'px'); }
-  function padDown(x, y, t) { pad = { x, y, t, far: 0, two: false, v: 0 }; padEl.classList.add('is-held'); glow(x, y); glide = 0; showCur(); }
+  function padDown(x, y, t) { pad = { x, y, t, woke: !cur.on && !almost, far: 0, two: false, v: 0 }; padEl.classList.add('is-held'); glow(x, y); glide = 0; showCur(); }
   function padMove(x, y, t) {
     const dx = x - pad.x, dy = y - pad.y, dt = Math.max(1, t - (pad.lt || pad.t)); pad.x = x; pad.y = y; pad.lt = t; pad.far += Math.hypot(dx, dy); glow(x, y);
     pad.v = lerp(pad.v, Math.hypot(dx, dy) / dt, .4);
@@ -421,7 +425,8 @@
   }
   function padUp(t) {
     const p = pad; pad = null; padEl.classList.remove('is-held'); if (!p) return;
-    if (!p.two && t - p.t < 220 && p.far < 8) click();
+    // Nobody clicks what they cannot see: the first tap after a rest only brings the cursor back
+    if (!p.two && !p.woke && t - p.t < 220 && p.far < 8) click();
     const a = aim(); if (a?.kind === 'button') { cur.x = a.x + a.w / 2; cur.y = a.y + a.h / 2; } // it rests on the button, so the next move starts from its middle
     showCur();
   }
@@ -446,7 +451,7 @@
   strip.addEventListener('pointerup', stripEnd); strip.addEventListener('pointercancel', stripEnd);
 
   /* ==== brightness and volume ==== */
-  function setLight(v) { light = clamp(v, 0, 1); root.querySelectorAll('.hft-night').forEach((n) => { n.style.opacity = Math.max(0, .8 - light) * .92; }); paintSl($('light'), light, ICON.light); }
+  function setLight(v) { light = clamp(v, 0, 1); root.querySelectorAll('.hft-night').forEach((n) => { n.style.opacity = Math.max(0, .8 - light) * .6; }); paintSl($('light'), light, ICON.light); }
   function setLoud(v) { loud = clamp(v, 0, 1); paintSl($('loud'), loud, loud < .005 ? ICON.mute : ICON.loud); }
   function paintSl(el, v, icon) { el.style.setProperty('--v', v); el.classList.toggle('is-over', v > .16); el.innerHTML = icon; el.setAttribute('aria-valuenow', Math.round(v * 100)); el.setAttribute('aria-valuetext', v < .005 && el.id.endsWith('loud') ? 'Muted' : Math.round(v * 100) + ' percent'); }
   for (const [el, get, set, icon] of [[$('light'), () => light, setLight, () => ICON.light], [$('loud'), () => loud, setLoud, () => loud < .005 ? ICON.mute : ICON.loud]]) {
@@ -478,11 +483,11 @@
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return; const f = document.activeElement, dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     if (e.key === '[' || e.key === ']') { touched(); e.preventDefault(); return bendTo(Math.round((target + (e.key === '[' ? -6 : 6)) / 2) * 2); }
+    if (e.key === ' ' && !f.closest('button')) { e.preventDefault(); return almost ? nudge() : toggle(); }
     if (f === hinge) { const k = { ArrowUp: 6, ArrowRight: 6, ArrowDown: -6, ArrowLeft: -6, PageUp: 20, PageDown: -20, Home: -200, End: 200 }[e.key]; if (k) { touched(); e.preventDefault(); return bendTo(target + k); } if (e.key === 'Enter' && !e.repeat) { touched(); return bendTo(target > 150 ? 112 : 180); } }
     if (f === seek) { const k = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, PageUp: 30, PageDown: -30, Home: -9e3, End: 9e3 }[e.key]; if (k) { e.preventDefault(); seekTo(F().t + k); } return; }
     if (f === strip) { const k = { ArrowDown: 80, ArrowUp: -80, PageDown: 160, PageUp: -160, Home: -9e3, End: 9e3 }[e.key]; if (k) { e.preventDefault(); busy(); scroll(clamp(k, -list.scrollTop - 40, list.scrollHeight)); } return; }
     const loose = f === document.body || f === padEl;
-    if (e.key === ' ' && loose) { e.preventDefault(); return toggle(); }
     if (!root.classList.contains('is-flex') || (!loose && !panel.contains(f))) { if (dir?.[1] && f === document.body) { e.preventDefault(); scroll(dir[1] * 60); } return; }
     if (dir) {
       e.preventDefault(); busy(); const a = cur.on ? aim() : null, step = e.shiftKey ? 56 : 14;
@@ -490,7 +495,7 @@
       if (a?.kind === 'button') { if (dir[0]) cur.x = dir[0] > 0 ? Math.max(cur.x + step, a.x + a.w + 1) : Math.min(cur.x - step, a.x - 1); if (dir[1]) cur.y = dir[1] > 0 ? Math.max(cur.y + step, a.y + a.h + 1) : Math.min(cur.y - step, a.y - 1); moveCur(0, 0); } else moveCur(dir[0] * step, dir[1] * step);
       // At the bottom of the upper half the list comes up to meet the cursor
       if (dir[1] > 0 && cur.y > HALF - 20) scroll(step * 2); if (dir[1] < 0 && cur.y > list.offsetTop && cur.y < list.offsetTop + 20 && list.scrollTop > 0) { scroll(-step * 2); cur.y = list.offsetTop + 20; }
-    } else if (e.key === 'Enter' && loose && !e.repeat) { e.preventDefault(); busy(); click(); }
+    } else if (e.key === 'Enter' && loose && !e.repeat) { e.preventDefault(); busy(); cur.on || almost ? click() : showCur(); }
   });
 
   /* ==== one clock for everything ==== */
@@ -504,6 +509,7 @@
     }
     const f = F(); if (playing) { f.t += dt; if (f.t >= f.len) { f.t = f.len; playing = false; paintApp(); poke(); } }
     scene(ctx, 880, 496, f.t, f.look); paintTime();
+    if (back) { back--; list.scrollTop = placed; if (Math.abs(list.scrollTop - placed) < 1) back = 0; }
     if (glide) { scroll(glide * dt, true); glide *= Math.exp(-dt * 3.4); if (Math.abs(glide) < 12) glide = 0; }
     if (over && !sd && !(pad?.two) && !ld) { over *= hf.reducedMotion ? 0 : Math.exp(-dt * 13); if (Math.abs(over) < .3) over = 0; }
     inner.style.transform = over ? `translateY(${-over}px)` : ''; strip.firstChild.style.setProperty('--s', (ridges % 14) + 'px');

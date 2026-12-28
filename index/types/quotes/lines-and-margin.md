@@ -4,7 +4,7 @@
 Type the lines of a quote and see beside them what you earn. The customer never does.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams who price each job: trades, agencies, wholesale, B2B sales.
 - Avoid when: Prices are fixed, or you do not know your costs. Then a plain line editor is enough.
@@ -44,6 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Changing between % and $ keeps the same discount
 - A sent quote is read-only. "Edit as version 2" starts a copy, and the customer sees version 1 until it is sent
 - Prices are typed without tax here and shown with tax to a private customer
+- Text that is not a number changes nothing: the field goes back to the figure it had. A discount stops at 100%, or at the subtotal
 
 ## States
 
@@ -94,3 +95,12 @@ Each line is a row with name, total, quantity and margin. Press it to open a she
 - [Good, better, best packages](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/good-better-best.md): Three versions side by side, extras to tick, and a total that follows.
 - Alternative to [Form with live summary](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
 - Alternative to [Line items with sections and subtotals](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/sections-and-extras.md) in Repeating rows and line items: Lines are grouped under headings with subtotals; some can be optional extras.
+- Alternative to [Calculation with working](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/calculation-with-working.md) in Checkers and calculators: The answer is a sum you can read; press a line to see its source or change it.
+
+## Tested by agents, not by people
+
+- Feel: Works like a good spreadsheet with a conscience: every change says at once what is left for you. It is half of the job, the seller's half.
+- Reached 4 of 10 goals, 0.7 presses on average, ease 3.8 of 7
+- Easy: A discount of $2,000 changed total, earnings and margin while typing; Adding an item, its quantity and the next item went without the mouse; It is always clear which figures the customer does not see
+- Hard: The customer's side is missing: pair it with one of the other pages; On a phone each line opens in a sheet, so comparing lines is slow
+- Verdict: ship

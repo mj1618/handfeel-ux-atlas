@@ -3,10 +3,10 @@
 
 Minus and plus buttons around a number you can also type.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
 Rebuild it with the product's own components. 
 
-- Best for: Quantities, guests and copies: small whole numbers with a sensible start.
+- Best for: Quantities, copies and seats: one small whole number with a sensible start.
 - Avoid when: Numbers differ by hundreds, or there is no usual number to start from.
 - Gains: One or two presses for the usual change; Limits and pack sizes are learned by using it; A mistake is undone by the other button
 - Costs: Slow for large numbers unless people type; Wider than a plain box; Holding a button can go too far
@@ -85,6 +85,7 @@ The same control with larger buttons. The number keypad opens only when the numb
 - [Number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/number-input.md): A plain box for typing a number, with a unit or prefix and a short hint.
 - [Preset amounts](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
 - [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
+- [Guest and passenger picker](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/guest-picker.md): One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
 - Alternative to [Slider with number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
 - Alternative to [Stock adjustment with reason](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/change-with-a-reason.md) in Stock and receiving: Remove, add or set the count, say why, and see the new number before you save.
 - Alternative to [Duration field](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/how-long.md) in Date and time fields: Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min.
@@ -92,7 +93,7 @@ The same control with larger buttons. The number keypad opens only when the numb
 ## Tested by agents, not by people
 
 - Feel: The quickest way to one more. For anything else it is an ordinary box with a small number in it.
-- Reached 10 of 10 goals, 3.2 presses on average, ease 6 of 7
+- Reached 12 of 14 goals, 2.9 presses on average, ease 5.6 of 7
 - Easy: One press for a little more, at both widths; The limit and the pack size explain themselves in place
-- Hard: Holding is coarse: 2.5 seconds went from 3 to 31; It cannot be left empty
+- Hard: Holding is coarse: 2.5 seconds went from 3 to 31; It cannot be left empty; Five people can go in, but not that two are children and one a baby
 - Verdict: ship

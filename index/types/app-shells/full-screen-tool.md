@@ -3,7 +3,7 @@
 
 The document fills the screen, with tools around it that you can hide.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
 Rebuild it with the product's own components. 
 
 - Best for: Editors, page and form builders, planners, maps: long sessions on one document
@@ -97,7 +97,7 @@ The page fits the width. Below it two buttons, Sections and Settings, each open 
 ## Tested by agents, not by people
 
 - Feel: A desk with everything around the document. Changes show as you type. On a phone the page is a small picture.
-- Reached 9 of 10 goals, 3.2 presses on average, ease 4.7 of 7
+- Reached 9 of 15 goals, 3.5 presses on average, ease 3.6 of 7
 - Easy: Seeing the result while changing it; Clearing the screen with one press; Undoing a change, also after leaving and coming back
 - Hard: Reading the document on a phone, where its text is very small; Getting to the rest of the product
 - Still open: Minor: on a phone the whole page is shown at once, so its text is very small, and there are no zoom buttons.; Minor: on a phone the field for the name of the price list is 32 px high.

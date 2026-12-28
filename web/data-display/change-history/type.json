@@ -3,7 +3,7 @@
   "name": "Change history and audit logs",
   "section": "data-display",
   "job": "Find out who changed what and when, see the old value, and put it back if needed.",
-  "summary": "History panel, field popover, audit log, versions, undo for imports, visible corrections, news since last visit.",
+  "summary": "History panel, field popover, audit log, your own changes, versions, undo for imports, visible corrections.",
   "usefulness": 60,
   "aka": [
     "audit log",
@@ -20,7 +20,10 @@
     "roll back",
     "restore",
     "undo import",
-    "diff"
+    "diff",
+    "my changes",
+    "my activity",
+    "undo my changes"
   ],
   "tags": [
     "history",
@@ -47,6 +50,11 @@
       "if": "Two or three values matter most, such as a price, a rate or a due date",
       "use": "field-history-popover",
       "because": "One press shows the earlier values, a second one brings one back."
+    },
+    {
+      "if": "People repair their own slips, and remember when they made one but not on which record",
+      "use": "what-i-changed-today",
+      "because": "Only their own day is listed, so the slip is found by its time, and it goes back in the same row."
     },
     {
       "if": "People edit a page, a document or a set-up many times and break it",
@@ -147,6 +155,14 @@
         "By another correction",
         "Very good",
         "Small"
+      ],
+      "what-i-changed-today": [
+        "What did I do today?",
+        "Your own changes, every record",
+        "Own page, from your menu",
+        "One value, or one bulk edit",
+        "Good, one card per change",
+        "Medium: needs a full log"
       ]
     }
   },
@@ -173,7 +189,8 @@
     "Showing \"No changes\" when loading failed.",
     "The name of whoever saved a version shown over values that somebody else set. Name the person at each value.",
     "Searching for a person finds an import, but not that person's old and new values.",
-    "One save with six fields shown as six separate events."
+    "One save with six fields shown as six separate events.",
+    "Putting back your own value over what a colleague set after you. Name the colleague and their value first."
   ],
   "usedIn": [
     "record-pages",
@@ -195,7 +212,8 @@
     "toasts",
     "imports-exports",
     "permissions",
-    "notification-centres"
+    "notification-centres",
+    "switchers"
   ],
   "sources": [
     {
@@ -293,6 +311,42 @@
       "url": "https://www.law.cornell.edu/cfr/text/21/11.10",
       "publisher": "Legal Information Institute, Cornell Law School",
       "howUsed": "Regulated electronic records need time-stamped audit trails, and a change must not obscure what was recorded before. Basis for visible-corrections.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Audit log",
+      "url": "https://help.getuku.com/en/reports/audit-log/",
+      "product": "Uku",
+      "publisher": "Uku",
+      "howUsed": "Everybody opens it on their own changes from today. An entry shows old and new values with an undo for one field or for the whole entry. Undo is left out when it would clash with later changes. Basis for what-i-changed-today, which names the later change instead of hiding the button.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Adding an undo feature in activity tab",
+      "url": "https://community.monday.com/feature-requests/post/adding-an-undo-feature-in-activity-tab-CNNHAGVYwXc9QAp",
+      "product": "monday.com",
+      "publisher": "monday.com community",
+      "howUsed": "A request answered by the maker: an undo button next to entries of the activity log, for 7 days, with bulk actions included, and each undo is a new entry. Informed the button in the row and the rule for bulk edits.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Add a \"Undo\" feature in \"Activity Log\"",
+      "url": "https://forum.asana.com/t/add-a-undo-feature-in-activity-log/1149511",
+      "product": "Asana",
+      "publisher": "Asana community forum",
+      "howUsed": "Describes the need: a date or an assignee changed by accident has to be typed in again from a log that can only be read. A reply suggests to limit undo to the person who made the change.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Help:User contributions",
+      "url": "https://en.wikipedia.org/wiki/Help:User_contributions",
+      "product": "Wikipedia",
+      "publisher": "Wikipedia",
+      "howUsed": "All edits of one person on all pages, newest first. \"(current)\" shows that nobody has changed the page since. Informed how later changes are shown before anything is pressed.",
       "accessed": "2026-12-28",
       "verified": true
     }
@@ -514,7 +568,8 @@
       "alternatives": [
         "change-history/record-history-panel",
         "timelines/repeats-folded",
-        "table-filters"
+        "table-filters",
+        "change-history/what-i-changed-today"
       ],
       "states": [
         "default",
@@ -650,7 +705,7 @@
       "usefulness": 58,
       "idea": "Pick a version from a list, see the record as it was, and restore all or some fields.",
       "bestFor": "Pages, documents, products, templates and set-ups that are edited often.",
-      "avoidWhen": "Only one value is wrong, or the same mistake is in hundreds of records.",
+      "avoidWhen": "Only one value is wrong, or the same mistake is in hundreds of records. Take versions-suggestions/version-history when it is a document of running text; this one when it is a record with fields, such as a product or a set-up.",
       "tradeoffs": {
         "gains": [
           "Shows the whole thing as it was on a day",
@@ -738,7 +793,8 @@
         "change-history/compare-versions",
         "change-history/record-history-panel",
         "saving-changes/draft-and-publish",
-        "change-history/undo-bulk-change"
+        "change-history/undo-bulk-change",
+        "versions-suggestions/version-history"
       ],
       "states": [
         "default",
@@ -759,12 +815,146 @@
       ]
     },
     {
+      "id": "what-i-changed-today",
+      "name": "What I changed today",
+      "usefulness": 51,
+      "idea": "A list of your own changes today on every record, with \"Put back\" in each row.",
+      "bestFor": "Office work with many small edits on many records: payroll, stock, prices, bookings, contacts.",
+      "avoidWhen": "You need to know what others did, or the record is already open: use the audit log or the history panel.",
+      "tradeoffs": {
+        "gains": [
+          "Finds a slip by its time when the record is forgotten",
+          "Still there after the toast has gone and the page was left",
+          "Later changes by others are shown before anything is put back"
+        ],
+        "costs": [
+          "Shows only your own changes, so it explains nothing others did",
+          "You have to know the list exists: it sits in your menu",
+          "What has left, such as an email, is listed but cannot come back"
+        ]
+      },
+      "seenIn": [
+        "Uku audit log, which opens on your own changes from today",
+        "monday.com activity log, undo beside an entry of a board",
+        "Wikipedia user contributions, without the undo"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Your menu (your picture, top right): \"What I changed today\" as the first item, with the number of today's changes at its end",
+          "Page title \"What I changed today\", with the line \"Your own changes on every record, newest first\"",
+          "Search field at the right, only when today has more than 12 changes",
+          "Column heads: Time, Record, Before, After. Two headings divide the day: \"This afternoon\" and \"This morning\"",
+          "One entry per save: time, name of the record as a link, field in small grey under it, the old value in grey, the new value darker, and a \"Put back\" button at the right",
+          "If somebody changed the value after you, yours is struck through, with a second line under it: \"Now 30. Tamsin Ferreira, 1:15 pm\"",
+          "A bulk edit is one entry: \"6 staff\", the field, old and new value, \"Show names\", and \"Put back 6\"",
+          "Foot: \"Putting something back is written to the history of the record.\" and a button for the working day before, such as \"Show Thursday 24 December\""
+        ],
+        "flow": [
+          "Open your menu and choose \"What I changed today\"",
+          "Look near the time you remember. Old and new stand beside each other, so a wrong figure shows",
+          "Press \"Put back\". The old value is there again at once. The row stays in its place and says \"Hourly rate is $29.40 again\", with Undo",
+          "If somebody changed the value after you, a question opens under the row: \"Tamsin Ferreira changed it to 30 at 1:15 pm: “Covers Saturdays too”\", with \"Leave it at 30\" and \"Put back 20\"",
+          "The name of a record opens the staff list at that person, with the values as they are now"
+        ],
+        "behaviour": [
+          "Lists what you saved yourself. What an import or a rule changed for you is one entry that points to its own undo",
+          "One save with two or three fields has one line and one button for each field. More than three fields fold into one line with \"Put back 4\" and \"Show fields\"",
+          "No question before putting back, unless the value was changed after you. That includes a later change of your own: \"You changed it again to $30.10 at 11:40 am\"",
+          "A bulk edit in which others changed something later asks: \"Put back the other 5\", \"Put back all 6\" or \"Cancel\". Each name can also be put back alone under \"Show names\"",
+          "If somebody has already put your value back, the row says so and has no button",
+          "Undo is a link in the text on the left, away from where \"Put back\" was, so a double press does not undo at once",
+          "Undo brings back the value that was there before, also when it was set by somebody else",
+          "Putting back is a new entry in the history of the record. In this list it shows in the row itself and adds no row",
+          "What cannot come back stays in the list with the reason: an email that was sent, a rate locked by an approved pay run, a record you added",
+          "Sign-ins, views and exports are not listed",
+          "Goes back 30 days, one working day at a time. Days without changes are left out. Show it only to the person themselves; managers have the audit log",
+          "Search looks in name, field, both values and the time, 0.2 seconds after the last key. All words must match"
+        ],
+        "states": [
+          "Default: nine entries, among them a bulk edit, a sent email and two values that others changed later",
+          "Menu open: where the list is found, with the number of changes",
+          "Changed by someone: the question under the row, before anything is put back",
+          "Put back: the row with the old value, a tick and Undo",
+          "Busy day: 50 entries, so the search field appears",
+          "Nothing today: says when your last changes were, with \"Show them\"",
+          "Loading failed: says that the changes are saved and only the list is missing, with \"Try again\""
+        ],
+        "keyboard": [
+          "Tab: through names and \"Put back\" buttons, from the newest row down",
+          "Enter or Space on \"Put back\": does it, and the focus stays on the row, so a second Enter does nothing. Tab goes to the name, then to Undo",
+          "When a question opens, the focus moves to it. Escape closes it and returns to \"Put back\"",
+          "Enter on \"Show names\": opens or closes the names"
+        ],
+        "phone": "One card for each change: time, name and field, then \"Before\" and \"After\" below each other, with \"Put back\" at the right. The question opens inside the card.",
+        "a11y": [
+          "Each button has a full name: \"Put back $29.40, hourly rate of Tomasz Wieczorek\"",
+          "Old and new values have the hidden words \"before\" and \"after\", because columns and struck text are not read out",
+          "After putting back, the new value is announced, and that Undo is in the same line",
+          "The question is a group named by its own sentence"
+        ],
+        "copy": [
+          "\"Put back\", not \"Revert\" or \"Roll back\"",
+          "The buttons of the question hold the values: \"Leave it at 30\", \"Put back 20\"",
+          "\"Sent by email. It has left, so it cannot be put back.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same list as cards, from your picture in the top bar"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same columns in landscape, cards in portrait"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"What did I change around eleven?\" reads two or three changes, then asks which one to put back"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "A numbered list of your own changes today, and a command that puts back one number"
+        }
+      ],
+      "alternatives": [
+        "change-history/log-for-everyone",
+        "change-history/record-history-panel",
+        "change-history/undo-bulk-change",
+        "toasts/toast-with-undo",
+        "confirmations/do-it-and-offer-undo"
+      ],
+      "states": [
+        "default",
+        "menu-open",
+        "changed-by-someone",
+        "put-back",
+        "busy-day",
+        "nothing-today",
+        "loading-failed"
+      ],
+      "height": 840,
+      "width": "full",
+      "apps": [
+        "hr",
+        "accounting",
+        "commerce",
+        "crm",
+        "booking",
+        "logistics"
+      ]
+    },
+    {
       "id": "changes-since-last-visit",
       "name": "Changes since your last visit",
       "usefulness": 49,
       "idea": "Fields that changed since you last opened the record are highlighted, with the old value.",
       "bestFor": "Orders, staff, projects and tickets that several people keep up to date.",
-      "avoidWhen": "People open a record once, or nearly everything changes every day.",
+      "avoidWhen": "People open a record once, or nearly everything changes every day. Same UX as record-pages/changes-since-last-visit. Open that one, unless you want marks that stay until \"Mark as seen\", or to compare with another day.",
       "tradeoffs": {
         "gains": [
           "Shows changes to people who did not ask",
@@ -846,7 +1036,8 @@
       "alternatives": [
         "change-history/record-history-panel",
         "notification-centres",
-        "saving-changes/someone-else-changed-it"
+        "saving-changes/someone-else-changed-it",
+        "record-pages/changes-since-last-visit"
       ],
       "states": [
         "default",

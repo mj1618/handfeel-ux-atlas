@@ -3,7 +3,7 @@
  "name": "File uploads",
  "section": "files-content",
  "job": "Let someone add files, see that they arrived, and fix the ones that did not.",
- "summary": "Upload button, dropzone, phone by QR code, document checklist, image slots, full-page drop, background queue.",
+ "summary": "Upload button, dropzone, QR code, checklist, bulk upload that sorts itself, image slots, full page, queue.",
  "usefulness": 75,
  "aka": [
   "file upload",
@@ -29,7 +29,12 @@
   "QR code upload",
   "mobile upload",
   "send photos from phone to computer",
-  "continue on phone"
+  "continue on phone",
+  "bulk upload to checklist",
+  "smart matching",
+  "auto-categorise documents",
+  "document classification",
+  "match files to requests"
  ],
  "tags": [
   "files",
@@ -58,9 +63,14 @@
    "because": "Nobody has to mail files to themselves. Add it beside Choose files, not instead."
   },
   {
-   "if": "You need specific papers and somebody checks them",
+   "if": "You need a few specific papers and somebody checks them",
    "use": "document-checklist",
    "because": "It shows what is missing and sends back only the wrong one."
+  },
+  {
+   "if": "You need five or more papers, and people have them in one folder",
+   "use": "bulk-upload-sorted-into-checklist",
+   "because": "One drop fills most of the list. Needs software that reads the first page."
   },
   {
    "if": "You need a set of pictures in a fixed shape",
@@ -120,6 +130,14 @@
     "Sent back with a reason",
     "Good, camera first"
    ],
+   "bulk-upload-sorted-into-checklist": [
+    "The whole pile at once",
+    "Drop anywhere, button, paste",
+    "You: a fixed list",
+    "A row per document",
+    "One question, or Move",
+    "Good, choose several at once"
+   ],
    "image-slots-with-crop": [
     "Fixed places, about five",
     "Press or drop on a place",
@@ -171,7 +189,9 @@
   "Assuming the file is on this computer. Receipts, IDs and product photos are often on the phone.",
   "A phone link that stays open, works twice or shows more than the upload.",
   "Drawing a moving list again between press and release: the press is lost.",
-  "A double press on a remove button that takes the next file as well."
+  "A double press on a remove button that takes the next file as well.",
+  "Placing files automatically without showing where and why. Name the place, and say what was read on the page.",
+  "Guessing when two places are possible. Ask one question, with the page beside it."
  ],
  "usedIn": [
   "product-editors",
@@ -323,6 +343,42 @@
    "accessed": "2026-12-28",
    "verified": true,
    "product": "Persona"
+  },
+  {
+   "title": "How to bulk upload files with AI",
+   "url": "https://intercom.help/armanino-tms-help-center/en/articles/14002984-how-to-bulk-upload-files-with-ai",
+   "publisher": "Armanino",
+   "howUsed": "Up to 50 files dropped at once, a suggested request for each, a dropdown to change it, counts of matched and unmatched, duplicates flagged. Basis for bulk-upload-sorted-into-checklist.",
+   "accessed": "2026-12-28",
+   "verified": true,
+   "product": "Armanino TMS"
+  },
+  {
+   "title": "AI Smart Matching",
+   "url": "https://help.fileinvite.com/articles/ai-smart-matching",
+   "publisher": "FileInvite",
+   "howUsed": "The content of a file decides, not its name; it goes to the request it fits, and one that fits none is kept apart to be placed by hand.",
+   "accessed": "2026-12-28",
+   "verified": true,
+   "product": "FileInvite"
+  },
+  {
+   "title": "Document auto-categorization",
+   "url": "https://www.thomsonreuters.com/en-us/help/taxcaddy-for-taxpayers/documents/uploading-documents/document-auto-categorization",
+   "publisher": "Thomson Reuters",
+   "howUsed": "One PDF with several papers is split and each part goes to its own category; what is not recognised waits in Uncategorized.",
+   "accessed": "2026-12-28",
+   "verified": true,
+   "product": "TaxCaddy"
+  },
+  {
+   "title": "Product update: AI document request lists",
+   "url": "https://www.getcanopy.com/blog/product-update-ai-document-request-lists",
+   "publisher": "Canopy",
+   "howUsed": "Several files at once, each matched to the item it answers, and that item marked as received.",
+   "accessed": "2026-12-28",
+   "verified": true,
+   "product": "Canopy"
   }
  ],
  "variants": [
@@ -560,7 +616,8 @@
     "file-upload-button",
     "background-upload-queue",
     "imports-exports/match-check-import",
-    "upload-from-phone-by-qr-code"
+    "upload-from-phone-by-qr-code",
+    "bulk-upload-sorted-into-checklist"
    ],
    "states": [
     "default",
@@ -770,7 +827,7 @@
     ],
     "costs": [
      "Somebody has to define every item and its rule",
-     "Each file is a separate step, a pile cannot be dropped at once",
+     "Each file is a separate step: a pile cannot be dropped at once (the sorted bulk upload can)",
      "Needs people or software that check and answer"
     ]
    },
@@ -851,6 +908,7 @@
     }
    ],
    "alternatives": [
+    "bulk-upload-sorted-into-checklist",
     "dropzone-with-file-list",
     "image-slots-with-crop",
     "multi-step-forms/any-order",
@@ -882,6 +940,159 @@
     813
    ],
    "previewPhone": "web/files-content/uploads/previews/document-checklist-phone.jpg"
+  },
+  {
+   "id": "bulk-upload-sorted-into-checklist",
+   "name": "Bulk upload sorted into a checklist",
+   "usefulness": 56,
+   "idea": "Drop all papers at once; each goes to its place on the list, and a doubtful one asks.",
+   "bestFor": "Five or more known papers that people keep in one folder: loans, tax returns, new suppliers, new employees.",
+   "avoidWhen": "One to three papers, or nothing in your product can read a page. Then each document gets its own button.",
+   "tradeoffs": {
+    "gains": [
+     "One drop fills most of the list",
+     "Nobody has to know which scan is which",
+     "What is still missing shows by itself"
+    ],
+    "costs": [
+     "Needs a service that reads the first page, and it will sometimes be wrong",
+     "People have to check the places before sending",
+     "More to explain when a paper is doubtful or not used",
+     "Swapping one file takes 3 presses from the row, where the checklist takes 2"
+    ]
+   },
+   "seenIn": [
+    "Armanino TMS",
+    "FileInvite",
+    "TaxCaddy",
+    "Canopy"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title that counts what is left: \"2 documents still missing\". Under it who needs the papers and by when",
+     "One drop area that is also a button: \"Drop all your papers here or choose files\", then the rule about kinds and size",
+     "One line under it: progress while reading, then the count: \"4 papers in place, 1 question, 1 not used. Check the places, then send.\"",
+     "Questions, only when there are any: the first page as a picture, the question, the file name, what could be read, and one button for each answer",
+     "The list, one row per document, always in the same order: small first page, document, file name, what was read (\"Public liability, ends 30 November 2027\"), Move",
+     "A missing document has a dashed sheet in the same place, what counts, and its own Choose file",
+     "Two-sided papers have two places in their row, Front and Back",
+     "Not used: files that fit nowhere, each with the reason, Use it and Remove",
+     "Foot: a sentence at the left, \"Send 3 documents\" at the right"
+    ],
+    "flow": [
+     "Drop the folder or choose many files. The area says \"Drop 6 files\" while they hover",
+     "Each file is uploaded and read. As soon as one is read it appears in its place, and the row is tinted for 1.5 seconds",
+     "When all are read, doubtful files ask, one question each: \"Is this the business registration or the insurance certificate?\"",
+     "Press the answer. The file goes to that row, and the question goes away",
+     "Look down the list: picture, name and what was read are enough to see a mistake. Move opens the list of places, and one press puts the file there",
+     "Press Send. Only complete documents go, and the message names what is still missing",
+     "Come back with the rest: drop it on the page, or press Choose file on the row"
+    ],
+    "behaviour": [
+     "The page is read, not the file name: IMG_2041.jpg is recognised as the front of a licence. The name only helps when the page says nothing",
+     "Sure means: exactly one document fits and its place is free. Then the file is placed without asking",
+     "Two documents fit: ask, and offer only those two, plus Something else. Never more than two guesses",
+     "Nothing could be read: \"What is this?\" with Choose what it is and Leave it out",
+     "The place is taken by a good file: \"Use this insurance certificate instead of insurance-2027.pdf?\" with Use this one and Keep the other",
+     "The place is taken by one that has run out: the new one takes over by itself, and the old one goes to Not used with that reason",
+     "A paper that has run out is placed, marked in red with the date, and still counts as missing",
+     "A PDF with several papers is split. Every row says which page it shows: \"all-papers-scanned.pdf, page 2\"",
+     "Move to a place that is taken: the two files change places. A front and back that were mixed up are right after one move",
+     "The Move menu ends with Choose another file and Leave it out. The replaced file goes to Not used",
+     "A file dropped on one row goes exactly there, without guessing. Several files dropped anywhere are sorted",
+     "Not used files are kept until the person removes them, and are never sent. Wrong kinds and files over 10 MB go there at once with the reason",
+     "The same file a second time is not added again: \"scan-0043.pdf is already here.\" Chosen for another row, it moves to that row",
+     "Every answer, move and removal has Undo for 6 seconds, until Send. The second half of a double press is ignored, because the next question has moved there",
+     "Questions wait until the whole pile is read, so buttons do not move while somebody reads. The list keeps its order at all times",
+     "Nothing goes to the office before Send. While files are read or a question is open, Send does not send: it says why, and the focus goes to the question",
+     "One bank statement may count for two documents: the empty row offers \"Use the bank statement\"",
+     "After Send a paper cannot be moved. A newer one dropped later asks first, then takes its place and waits for Send",
+     "Stop ends the reading. What is already placed stays"
+    ],
+    "states": [
+     "Nothing yet: the whole list with dashed sheets, so people see what to look for",
+     "Files over the page: solid accent line and the number of files",
+     "Reading: bar, \"Reading 3 of 5\" and Stop. Rows fill one by one",
+     "After reading: places filled, one question, one file not used",
+     "Wrong place: a file under the wrong document, put right with Move",
+     "Trouble: a file that did not arrive with Try again, a scan nobody can read, a certificate that has run out",
+     "Everything sent: \"Everything is in\", a clock and \"Being checked\" on each row, no drop area"
+    ],
+    "keyboard": [
+     "Enter or Space on the area: open the file window. Cmd or Ctrl + V: add files from the clipboard",
+     "Tab: area, questions, then the rows from top to bottom, Send last",
+     "Move: Enter opens the places, arrow keys choose, Enter puts the file there, Escape leaves it",
+     "After an answer: focus on the next question, or on Move of the paper that was just placed. After the last Send: on the title"
+    ],
+    "phone": "The area says \"Choose all your papers, or take photos\". Answers stand under the question at full width. Front and Back stand below each other. Send stays at the bottom, and the list of places comes up as a sheet.",
+    "a11y": [
+     "The list is an ordered list with a heading for each document. The picture is a button: \"Look at scan-0043.pdf\"",
+     "Move names its file: \"Move bank-statement-december.pdf\"",
+     "Announce once when the pile is read: \"4 papers in place. 1 question. 1 not used.\" Not every file",
+     "Everything dragging does also works with a button"
+    ],
+    "copy": [
+     "Ask in the words of the list, with both names in the question and on the buttons",
+     "Say what was read, not how sure the software is: \"Northbank statement, November 2026\", never \"87% match\"",
+     "Say why a file is not used: \"Spreadsheets cannot be used. Add a PDF, JPG or PNG.\"",
+     "Before anything is dropped: \"Nothing is sent until you press Send.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Choose many photos at once or scan one paper after another; answers and places come up as a sheet"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The list at the left, the page in question large at the right"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "Drop the folder on the window or on the app's icon"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "A sheet feeder takes the whole pile, and the screen asks about the doubtful pages"
+    }
+   ],
+   "alternatives": [
+    "document-checklist",
+    "dropzone-with-file-list",
+    "imports-exports/match-check-import",
+    "form-layouts/already-filled-in"
+   ],
+   "states": [
+    "default",
+    "start",
+    "over",
+    "reading",
+    "wrong-place",
+    "problems",
+    "sent"
+   ],
+   "height": 980,
+   "width": "container",
+   "apps": [
+    "banking",
+    "accounting",
+    "hr",
+    "property",
+    "health"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/uploads/bulk-upload-sorted-into-checklist.html",
+   "preview": "web/files-content/uploads/previews/bulk-upload-sorted-into-checklist.jpg",
+   "previewSize": [
+    808,
+    979
+   ],
+   "previewPhone": "web/files-content/uploads/previews/bulk-upload-sorted-into-checklist-phone.jpg"
   },
   {
    "id": "image-slots-with-crop",
@@ -1305,14 +1516,15 @@
  "review": {
   "method": "agent-driven browser session, same goals on every option",
   "date": "2026-12-28",
-  "tester": "Second testing agent, neither the builder nor the first tester. It used every option by mouse, touch and keyboard before reading code or the first record, fixed what it found, then ran the goals again on the final version with scripted presses. So no wrong turns is the best case; what went wrong at first is under \"fixed\". A press is a click, a tap or one drag, and includes the picks in the sample file window. A later agent, new to the type, tried the phone option again next to the upload button and the dropzone, fixed it and repeated the goals on those three. Presses for the two neighbours came out the same.",
+  "tester": "Second testing agent, neither the builder nor the first tester. It used every option by mouse, touch and keyboard before reading code or the first record, fixed what it found, then ran the goals again on the final version with scripted presses. So no wrong turns is the best case; what went wrong at first is under \"fixed\". A press is a click, a tap or one drag, and includes the picks in the sample file window. A later agent, new to the type, tried the phone option again next to the upload button and the dropzone, fixed it and repeated the goals on those three. Presses for the two neighbours came out the same. Another agent, new to the type, then tried the bulk upload next to the document checklist and the dropzone, fixed it and measured it on the final version. It added the last goal, for these three only; at 390 px it ran that one only on the bulk upload.",
   "goals": [
    "Hand over the paper I have here, and be sure it got there.",
    "I gave the wrong one. Swap it for the right one.",
    "One did not get through. Find out why and put it right.",
    "Hand over six things at once, one of them no good, without losing track.",
    "The line goes dead halfway through a big pile. Carry on with my other work and end with all of it there.",
-   "I need a picture of the thing in front of me in here, and only my mobile can take it."
+   "I need a picture of the thing in front of me in here, and only my mobile can take it.",
+   "I do not know which scan is which. Get the whole lot to where each belongs, and tell me what is lacking."
   ],
   "options": {
    "file-upload-button": {
@@ -1373,12 +1585,12 @@
      "No Replace on a row. Add it where people often swap versions."
     ],
     "tested": {
-     "goals": 11,
+     "goals": 12,
      "reached": 8,
-     "presses": 4.6,
+     "presses": 4.3,
      "wrongTurns": 0,
-     "firstPressRight": 11,
-     "ease": 5.2,
+     "firstPressRight": 12,
+     "ease": 4.9,
      "byWidth": {
       "390": {
        "goals": 5,
@@ -1389,12 +1601,12 @@
        "ease": 5.4
       },
       "1280": {
-       "goals": 6,
+       "goals": 7,
        "reached": 4,
-       "presses": 4,
+       "presses": 3.6,
        "wrongTurns": 0,
-       "firstPressRight": 6,
-       "ease": 5
+       "firstPressRight": 7,
+       "ease": 4.6
       }
      }
     }
@@ -1415,12 +1627,12 @@
      "Several files dropped on a row: only the first is used, and a message says so."
     ],
     "tested": {
-     "goals": 10,
+     "goals": 11,
      "reached": 8,
-     "presses": 6,
+     "presses": 5.6,
      "wrongTurns": 0,
-     "firstPressRight": 10,
-     "ease": 5.4,
+     "firstPressRight": 11,
+     "ease": 5.1,
      "byWidth": {
       "390": {
        "goals": 5,
@@ -1431,12 +1643,12 @@
        "ease": 5.4
       },
       "1280": {
-       "goals": 5,
+       "goals": 6,
        "reached": 4,
-       "presses": 6,
+       "presses": 5.3,
        "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 5.4
+       "firstPressRight": 6,
+       "ease": 4.8
       }
      }
     }
@@ -1606,6 +1818,49 @@
       }
      }
     }
+   },
+   "bulk-upload-sorted-into-checklist": {
+    "feel": "You let go of the folder and the list fills itself. One doubtful paper asks one clear question.",
+    "easy": [
+     "Not knowing which scan is which: picture and what was read stand on every row",
+     "Seeing what is missing after one drop",
+     "Putting two mixed-up papers right with one move"
+    ],
+    "hard": [
+     "Swapping one wrong file on a phone: it is inside the Move menu",
+     "A pile where many files break off: each has its own Try again"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "What a page says is acted out in the demo. How often a real reading service is wrong has to be tried in your product.",
+     "Your own files are judged by their name only, and the page says so."
+    ],
+    "tested": {
+     "goals": 13,
+     "reached": 10,
+     "presses": 5,
+     "wrongTurns": 0,
+     "firstPressRight": 13,
+     "ease": 5.4,
+     "byWidth": {
+      "390": {
+       "goals": 6,
+       "reached": 5,
+       "presses": 6.2,
+       "wrongTurns": 0,
+       "firstPressRight": 6,
+       "ease": 5.5
+      },
+      "1280": {
+       "goals": 7,
+       "reached": 5,
+       "presses": 4,
+       "wrongTurns": 0,
+       "firstPressRight": 7,
+       "ease": 5.3
+      }
+     }
+    }
    }
   },
   "best": [
@@ -1625,9 +1880,14 @@
     "why": "5 presses from the open form to the photo in it, and a wrong photo swapped in 4 without leaving the phone. The upload button and the dropzone had no way to do it at 1280 px."
    },
    {
-    "for": "Papers that somebody checks",
+    "for": "A few papers that somebody checks",
     "option": "document-checklist",
-    "why": "The only one that says what is still missing. The paper that came back was put right in 2 presses. Six papers took 12."
+    "why": "It says what is still missing, and the paper that came back was put right in 2 presses. Six papers took 12, against 10 with the bulk upload, or 3 with one drag."
+   },
+   {
+    "for": "Five or more papers that lie in one folder",
+    "option": "bulk-upload-sorted-into-checklist",
+    "why": "One drag and one answer put six files right, and the empty rows said what was missing. The checklist took the back of an ID card as the business registration."
    },
    {
     "for": "A fixed set of photos",
@@ -1873,6 +2133,42 @@
     "severity": "minor",
     "what": "On the phone, Done slid below the screen after a few photos.",
     "fix": "It stays at the bottom of the screen."
+   },
+   {
+    "option": "bulk-upload-sorted-into-checklist",
+    "severity": "major",
+    "what": "After Send, Undo of an earlier move was still on screen. It put sent papers back to not sent.",
+    "fix": "Send clears the older messages."
+   },
+   {
+    "option": "bulk-upload-sorted-into-checklist",
+    "severity": "major",
+    "what": "A good file in a row could not be replaced from that row, only through the area at the top or by dropping.",
+    "fix": "\"Choose another file\" in the Move menu."
+   },
+   {
+    "option": "bulk-upload-sorted-into-checklist",
+    "severity": "major",
+    "what": "A file chosen for a row that lay in another row was refused, and the reason stood off the screen at the top.",
+    "fix": "It moves to the row it was chosen for. In the same row a message says it is already here."
+   },
+   {
+    "option": "bulk-upload-sorted-into-checklist",
+    "severity": "minor",
+    "what": "The list was drawn again while the Move menu was open, so Escape lost the place of the keyboard.",
+    "fix": "Drawing waits until the menu closes."
+   },
+   {
+    "option": "bulk-upload-sorted-into-checklist",
+    "severity": "minor",
+    "what": "After Try again, and after the last Send, the focus was lost.",
+    "fix": "It goes to the next question, or to the title."
+   },
+   {
+    "option": "bulk-upload-sorted-into-checklist",
+    "severity": "minor",
+    "what": "\"Use the bank statement\" was offered when another paper lay in that place.",
+    "fix": "Only when a bank statement was read there."
    }
   ]
  }

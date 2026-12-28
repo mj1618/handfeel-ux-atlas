@@ -3,15 +3,15 @@
 
 Put your automations in order. A line shows which ones the remaining runs are enough for.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md
-Rebuild it with the product's own components. Not tested yet.
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md
+Rebuild it with the product's own components. 
 
-A new idea of this library, not seen in a product yet. In the products we looked at, a limit stops everything at once, or people hunt for something to pause. Here the order decides, and the line shows what fits until the reset. The closest thing is a home battery that switches off non-essential circuits first. It fails if use is so uneven that the line jumps every day, or if everything is called important.
+A new idea of this library, not seen in a product yet. In the products we looked at, a limit stops everything at once, or people hunt for something to pause. Here the order decides, and the line shows what fits until the reset. The closest thing is a home battery that switches off non-essential circuits first. In the test the important automations were safe without a single press, against three presses on the usage meters. It fails if use is so uneven that the line jumps every day, or if everything is called important.
 
 - Best for: Many automations, agents or sends that share one allowance, when some matter far more than others.
 - Avoid when: There are only one or two things that use the allowance, or adding more is cheap and nobody minds.
 - Gains: Invoice reminders go on when the calendar sync has used up the month; Costs nothing: the same allowance, spent on what matters; Shows the effect of each move before the limit is reached
-- Costs: Somebody has to think about the order; The system must keep runs aside for each automation, not only count them; The dates are a forecast, and a busy day moves the line
+- Costs: Somebody has to think about the order; The system must keep runs aside for each automation, not only count them; The dates are a forecast, and a busy day moves the line. Nothing on the page warns when it does
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/priority-at-the-limit.html (add `?state=enough`, `?state=first-too-big`, `?state=none-left`, `?state=member`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/priority-at-the-limit.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/priority-at-the-limit-phone.jpg)
 
@@ -35,7 +35,7 @@ A new idea of this library, not seen in a product yet. In the products we looked
 ## Behaviour
 
 - From the top, each automation gets runs a day × days to the reset. What is left goes to the next one
-- The first one that does not get everything runs until its share is used. Its date is shown. The ones below get what then remains, often nothing
+- The first one that does not get everything takes all that is left and shows until when it runs. Every one below it waits, so a lower place never runs longer than a higher one
 - A share that is kept cannot be used by the others
 - There is always an order. It counts only when runs get short
 - New automations start at the bottom, so nothing important loses its place
@@ -48,7 +48,7 @@ A new idea of this library, not seen in a product yet. In the products we looked
 - Not enough: line in the list
 - Enough: no line, "All your automations can run"
 - First too big: the line is on top, "What is left is not enough for the first one"
-- None left: all wait, the order decides who catches up first
+- None left: all wait, the order decides who catches up first, and the page says what still works
 - Member: order and dates to read, no handles, and who sets the order
 
 ## Keyboard
@@ -72,7 +72,7 @@ No handle: the arrows are 44 px and do the same. What happens to it stands under
 ## Wording
 
 - "820 runs are left until 9 January and about 2,640 are needed"
-- "Runs until about 29 December", "Waits from today"
+- "Runs until about 29 December", "Runs out today", "Waits from today"
 - "Skip what it misses" and "Catch up on 9 January", not "Drop" and "Queue"
 
 ## The same job elsewhere
@@ -87,3 +87,12 @@ No handle: the arrows are 44 px and do the same. What happens to it stands under
 - [Usage meters with reset date](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/meters-with-a-date.md): One bar per resource: how much is left, when it resets, and whether it lasts until then.
 - [Spending limit](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/your-own-ceiling.md): You type the most you want to spend a month, when to be told, and what stops at the limit.
 - [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
+
+## Tested by agents, not by people
+
+- Feel: Makes a hard decision early and calmly. Moving a row shows straight away who loses out.
+- Reached 8 of 10 goals, 0.4 presses on average, ease 5.6 of 7
+- Easy: What matters keeps running for free; Handle, arrow buttons and arrow keys all move a row
+- Hard: Two ideas to learn: the order, and catch up or skip; No warning when the line moves
+- Still open: Adding runs charges with one press. A real product may want a question first; The idea held up for work that shares one allowance. With one or two automations it has no point
+- Verdict: ship-with-caveats

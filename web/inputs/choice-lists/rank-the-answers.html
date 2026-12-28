@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranking question</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 608px; margin-inline: auto; padding: 32px 24px; }
+  main h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); text-wrap: balance; }
+  .lead { margin: 4px 0 20px; text-wrap: pretty; }
+  .list { position: relative; display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; user-select: none; -webkit-user-select: none; }
+  .list > li { display: flex; align-items: center; min-height: 48px; min-width: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); }
+  .in { background: linear-gradient(var(--wash-accent), var(--wash-accent)) var(--surface) !important; }
+  .grip { flex: none; display: grid; place-items: center; align-self: stretch; width: 32px; color: var(--text-muted); cursor: grab; touch-action: none; }
+  .pick, .name { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; align-self: stretch; padding: 8px 12px 8px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
+  .pick { cursor: pointer; border-radius: var(--r-md); touch-action: manipulation; } .name { cursor: grab; }
+  .words { min-width: 0; text-wrap: pretty; } .name .words { font-weight: var(--fw-medium); }
+  .no { flex: none; display: grid; place-items: center; box-sizing: border-box; width: 26px; height: 26px; border-radius: 50%; font-size: var(--fs-13); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .pick .no { border: 1.5px solid var(--line-field); color: transparent; } .name .no { background: var(--primary); color: var(--on-primary); }
+  .slot .no { border: 1.5px dashed var(--line-field); }
+  @media (hover: hover) { li:has(.pick:hover) { background: var(--wash-1); } .is-still li:has(.pick:hover) { background: var(--surface); } .list:not(.is-still) .pick:hover .no { color: var(--text-muted); } }
+  .pick:focus-visible { outline-offset: -2px; }
+  .tools { flex: none; display: flex; padding-right: 6px; }
+  .list > .slot { padding: 8px 12px 8px 32px; gap: 12px; border-style: dashed; border-color: var(--line-field); background: none; color: var(--text-muted); }
+  .slot.is-full { border-color: transparent; } .slot.is-bad { border-color: var(--bad); color: var(--bad); } .slot.is-bad .no { border-color: var(--bad); }
+  li.is-up { z-index: 2; box-shadow: var(--shadow); border-color: var(--accent) !important; } .is-dragging, .is-dragging * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+  .go { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 20px; } .go p { margin: 0; } .go #back { margin-left: auto; }
+  @media (max-width: 640px) {
+    main { padding: 16px 16px 32px; } .lead { margin-bottom: 16px; }
+    .grip { width: 44px; } .list > .slot { padding-left: 44px; } .name { padding-right: 4px; } .pick, .name, .slot { gap: 10px !important; }
+    .tools { padding-right: 0; } .tools .ui-btn { width: 44px; height: 44px; } .down { display: none; }
+    .go > .ui-btn--primary { width: 100%; } .go { min-height: 100px; align-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main><form id="form" novalidate>
+  <h1 id="title">What matters most to you in a delivery?</h1>
+  <p class="lead ui-muted" id="lead"></p>
+  <ul class="list" id="list" role="list" aria-labelledby="title" aria-describedby="lead"></ul>
+  <div class="go"><button class="ui-btn ui-btn--primary" id="save">Save order</button><p class="ui-muted" id="told"></p><button class="ui-btn ui-btn--ghost" type="button" id="back"></button></div>
+</form></main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (s) => document.getElementById(s), icon = ui.icon;
+  const ANSWERS = ['Low price', 'Fast delivery', 'A day I can choose', 'A two-hour time slot', 'A pick-up point nearby', 'Someone who carries heavy things up the stairs'];
+  const Tap = matchMedia('(pointer: coarse), (max-width: 640px)').matches ? 'Tap' : 'Click';
+  const list = $('list'), N = ANSWERS.length;
+  $('lead').textContent = `${Tap} them in order, the most important first. Leave out what does not matter.`;
+  list.innerHTML = ANSWERS.map((a, i) => `<li data-i="${i}"><span class="grip" aria-hidden="true">${icon('grip')}</span>
+    <button class="pick" type="button"><span class="no" aria-hidden="true"></span><span class="words">${a}</span></button>
+    <span class="name" hidden><span class="no"></span><span class="words">${a}</span></span>
+    <span class="tools" hidden><button class="ui-btn ui-btn--ghost ui-btn--icon up" type="button" aria-label="Move up: ${a}">${icon('arrow-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon down" type="button" aria-label="Move down: ${a}">${icon('arrow-down')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon out" type="button" aria-label="Leave out: ${a}">${icon('x')}</button></span></li>`).join('')
+    + '<li class="slot" id="slot"><span class="no" aria-hidden="true"></span><span></span></li>';
+  const items = [...list.querySelectorAll('[data-i]')], slot = $('slot');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  let order = [];      // what is ranked, best first. Everything else is left out and keeps the order it came in.
+  let undo = null, deaf = false, last = null, lifted = null;
+  const rest = () => items.map((_, i) => i).filter((i) => !order.includes(i));
+  const hush = (ms = 350) => { deaf = true; setTimeout(() => { deaf = false; }, ms); };
+
+  function draw({ quiet = false, bad = false } = {}) {
+    const was = new Map([...list.children].map((li) => [li, li.offsetTop])), held = document.activeElement;
+    [...order.map((i) => items[i]), slot, ...rest().map((i) => items[i])].forEach((li, k) => { if (list.children[k] !== li) list.insertBefore(li, list.children[k]); });
+    items.forEach((li, i) => {
+      const at = order.indexOf(i), on = at >= 0;
+      li.classList.toggle('in', on);
+      li.querySelector('.pick').hidden = on; li.querySelector('.name').hidden = li.querySelector('.tools').hidden = !on;
+      li.querySelector('.name .no').textContent = at + 1; li.querySelector('.pick .no').textContent = order.length + 1;
+      li.querySelector('.up').setAttribute('aria-disabled', at === 0); li.querySelector('.down').setAttribute('aria-disabled', at === order.length - 1);
+    });
+    const full = order.length === N;
+    slot.classList.toggle('is-full', full); slot.classList.toggle('is-bad', bad);
+    slot.firstChild.hidden = full; slot.firstChild.textContent = order.length + 1;
+    slot.lastChild.textContent = bad ? 'Choose at least the most important one' : full ? `All ${N} are in order` : order.length ? `${Tap} the next one, or drag it here` : `${Tap} the most important one`;
+    $('back').hidden = !undo && !order.length;
+    $('back').innerHTML = undo ? `${icon('undo')}Undo` : 'Start again';
+    if (held && held !== document.activeElement && list.contains(held) && held.offsetParent) held.focus({ preventScroll: true });
+    if (!quiet && !calm.matches) was.forEach((y, li) => { const d = y - li.offsetTop; if (d && li !== lifted?.li) li.animate([{ translate: `0 ${d}px` }, { translate: '0 0' }], { duration: 180, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
+  }
+  const count = () => !order.length ? '' : order.length === N ? `All ${N} in order` : `${order.length} in order, ${N - order.length} left out`;
+  /* One way in for every change: the new order, what to say, and whether Undo brings the old one back */
+  function set(to, say, keep) {
+    undo = keep ? { order, say } : null; order = to;
+    list.classList.add('is-still'); draw(); $('told').textContent = keep ? say : count(); ui.say(say);
+  }
+  const place = (i, at) => { const to = order.filter((x) => x !== i); to.splice(at, 0, i); return to; };
+
+  function pick(i) {
+    const left = rest(), next = left[left.indexOf(i) + 1] ?? left.find((x) => x !== i);
+    set([...order, i], `${ANSWERS[i]} is number ${order.length + 1}`);
+    (next === undefined ? $('save') : items[next].querySelector('.pick')).focus({ preventScroll: true });
+  }
+  function step(i, by) {
+    const at = order.indexOf(i), to = at + by;
+    if (at < 0 || to < 0 || to >= order.length) return;
+    set(place(i, to), `${ANSWERS[i]} is number ${to + 1}`);
+  }
+  function out(i) {
+    const at = order.indexOf(i);
+    set(order.filter((x) => x !== i), `${ANSWERS[i]} is left out`, true);
+    (order.length ? items[order[Math.min(at, order.length - 1)]].querySelector('.out') : items[i].querySelector('.pick')).focus({ preventScroll: true });
+  }
+
+  const nudge = (i, by) => { step(i, by); items[i].querySelector(by < 0 ? '.up' : '.down').focus({ preventScroll: true }); };
+  const near = (e) => last && Math.hypot(e.clientX - last.x, e.clientY - last.y) <= 4;
+  list.addEventListener('click', (e) => {
+    if (deaf || lifted) return;
+    /* The row moves away under a pointer that stays still. More presses go on with the same row, not with what slid in. */
+    if (e.detail && near(e) && Date.now() - last.t < 1500) { last.t = Date.now(); nudge(last.i, last.by); return; }
+    const li = e.target.closest('[data-i]'); if (!li) return;
+    const i = +li.dataset.i, b = e.target.closest('button'), inOrder = order.includes(i);
+    if (!inOrder) { pick(i); if (e.detail) hush(); return; }
+    if (!b) return;
+    if (b.matches('.out')) { out(i); if (e.detail) hush(); return; }
+    const by = b.matches('.up') ? -1 : 1;
+    last = e.detail ? { i, by, t: Date.now(), x: e.clientX, y: e.clientY } : null;
+    nudge(i, by);
+  });
+  /* The second press of a double click must not take the focus away, or select the words */
+  list.addEventListener('mousedown', (e) => { if (deaf || e.detail > 1) e.preventDefault(); });
+  list.addEventListener('pointermove', (e) => { list.classList.remove('is-still'); if (!near(e)) last = null; });
+
+  list.addEventListener('keydown', (e) => {
+    const li = e.target.closest('[data-i]'); if (!li || e.metaKey || e.ctrlKey || e.altKey) return;
+    const i = +li.dataset.i, n = +e.key;
+    if (e.repeat && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); return; }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      const all = [...list.children].filter((x) => x !== slot), to = all[all.indexOf(li) + (e.key === 'ArrowUp' ? -1 : 1)];
+      if (to) (to.classList.contains('in') ? to.querySelector(e.target.matches('.down, .out') ? (e.target.matches('.down') ? '.down' : '.out') : '.up') : to.querySelector('.pick')).focus();
+    } else if (n >= 1 && n <= N) {
+      e.preventDefault();
+      const at = Math.min(n - 1, order.filter((x) => x !== i).length);
+      set(place(i, at), `${ANSWERS[i]} is number ${at + 1}`); items[i].querySelector('.up').focus();
+    } else if ((e.key === 'Delete' || e.key === 'Backspace') && order.includes(i)) { e.preventDefault(); out(i); }
+  });
+
+  /* Dragging: a finger takes the handle, so the page still scrolls. A mouse takes the row anywhere but on its buttons. */
+  function lift(li, y) { lifted = { li, i: +li.dataset.i, from: order, top: li.offsetTop, y, dy: 0 }; li.classList.add('is-up'); document.documentElement.classList.add('is-dragging'); }
+  function drag(dy) {
+    const { li, i } = lifted, max = list.scrollHeight - li.offsetHeight;
+    lifted.dy = dy; const top = Math.max(-4, Math.min(max + 4, lifted.top + dy));
+    /* Where would it stand if the others closed up? Take the nearest gap. */
+    const others = [...order.filter((x) => x !== i).map((x) => items[x]), slot]; let y = 0, best = 0, far = Infinity;
+    [...others, null].forEach((o, k) => { const d = Math.abs(top - y); if (d < far) { far = d; best = k; } if (o) y += o.offsetHeight + 6; });
+    const to = best < others.length ? place(i, best) : order.filter((x) => x !== i);
+    if (to.join() !== order.join()) { order = to; draw(); $('told').textContent = count(); ui.say(order.includes(i) ? `${ANSWERS[i]} is number ${order.indexOf(i) + 1}` : `${ANSWERS[i]} is left out`); }
+    li.style.translate = `0 ${top - li.offsetTop}px`;
+  }
+  function drop(ok) {
+    const { li, i, from } = lifted, y = li.style.translate, now = order, was = li.offsetTop;
+    li.style.translate = ''; li.classList.remove('is-up'); document.documentElement.classList.remove('is-dragging');
+    order = from; lifted = null;
+    if (ok && now.join() !== from.join()) set(now, now.includes(i) ? `${ANSWERS[i]} is number ${now.indexOf(i) + 1}` : `${ANSWERS[i]} is left out`, !now.includes(i)); else { draw(); $('told').textContent = undo ? undo.say : count(); }
+    if (!calm.matches) li.animate([{ translate: `0 ${parseFloat(y.split(' ')[1] || 0) + was - li.offsetTop}px` }, { translate: '0 0' }], { duration: 150, easing: 'ease-out' });
+  }
+  list.addEventListener('pointerdown', (e) => {
+    const li = e.target.closest('[data-i]');
+    if (!li || e.button || lifted || deaf || e.target.closest('.tools') || (e.pointerType !== 'mouse' && !e.target.closest('.grip'))) return;
+    const y0 = e.clientY + scrollY;
+    const go = (ev) => {
+      if (ev.pointerId !== e.pointerId) return;
+      const dy = ev.clientY + scrollY - y0;
+      if (!lifted) { if (Math.abs(dy) < 4) return; list.setPointerCapture(e.pointerId); lift(li, y0); }
+      drag(dy);
+    };
+    const stop = (ev) => {
+      if (ev.pointerId !== undefined && ev.pointerId !== e.pointerId) return;
+      if (ev.type === 'keydown') { if (ev.key !== 'Escape' || !lifted) return; ev.preventDefault(); }
+      removeEventListener('pointermove', go); ['pointerup', 'pointercancel', 'keydown'].forEach((t) => removeEventListener(t, stop, true));
+      if (lifted) { drop(ev.type === 'pointerup'); hush(50); }
+    };
+    addEventListener('pointermove', go); ['pointerup', 'pointercancel', 'keydown'].forEach((t) => addEventListener(t, stop, true));
+  });
+
+  $('back').addEventListener('click', (e) => {
+    if (deaf) return; if (e.detail) hush();
+    if (undo) { const was = undo.order; set(was, 'Your order is back'); } else set([], 'All answers are left out', true);
+    if ($('back').hidden) items[0].querySelector('.pick').focus();
+  });
+  $('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!order.length) { draw({ quiet: true, bad: true }); ui.say('Choose at least the most important one'); items[rest()[0]].querySelector('.pick').focus(); return; }
+    undo = null; draw({ quiet: true }); $('told').textContent = `Saved: ${count()}`; ui.say($('told').textContent);
+  });
+
+  const start = { empty: [], error: [], all: [1, 2, 0, 3, 4, 5] }[ui.state] || [1, 2, 0];
+  order = start; draw({ quiet: true, bad: ui.state === 'error' }); $('told').textContent = count();
+  if (ui.state === 'left-out') set([1, 0], `${ANSWERS[2]} is left out`, true);
+  if (ui.state === 'saved') $('told').textContent = `Saved: ${count()}`;
+  if (ui.state === 'lifted') { lift(items[4], 0); drag(-150); }
+</script>
+</body>
+</html>

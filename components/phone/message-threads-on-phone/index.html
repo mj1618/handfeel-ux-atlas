@@ -36,6 +36,7 @@
   .ctp-re { margin: -9px 10px 2px; position: relative; display: flex; gap: 4px; padding: 3px 8px; border-radius: 13px; background: var(--surface); box-shadow: 0 0 0 1px var(--border); font-size: 13px; line-height: 20px; align-items: center; }
   .ctp-st { margin: 3px 4px 0; font-size: 13px; line-height: 18px; color: var(--text-muted); } .ctp .ctp-st button { min-height: 44px; margin: -8px 0 -4px; padding: 0 4px; color: var(--bad); font-weight: 650; font-size: 15px; }
   .ctp-time { position: absolute; right: -84px; top: 50%; translate: 0 -50%; width: 66px; font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+  .ctp-mid:has(.ctp-col.drag) .ctp-down { opacity: 0; }
   .ctp-arrow { position: absolute; left: 0; top: 50%; width: 36px; height: 36px; margin-top: -18px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--text); opacity: 0; } .ctp-arrow.hot { background: var(--accent); color: var(--on-accent); }
   .ctp-typing { display: inline-flex; gap: 5px; padding: 17px 16px; border-radius: 20px; background: var(--surface-2); } .ctp-typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); animation: ctp-dot 1.1s infinite; } .ctp-typing i:nth-child(2) { animation-delay: .15s; } .ctp-typing i:nth-child(3) { animation-delay: .3s; } @keyframes ctp-dot { 30% { transform: translateY(-5px); } 60%, 100% { transform: none; } }
   .ctp-old { min-height: 40px; display: grid; place-items: center; font-size: 13px; color: var(--text-muted); text-align: center; }
@@ -47,7 +48,7 @@
   .ctp-foot { flex: none; padding: 8px 8px 26px; background: var(--surface); border-top: 1px solid var(--border); } .ctp.typing .ctp-foot { padding-bottom: 8px; }
   .ctp-re2 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px 8px; padding-left: 10px; border-left: 3px solid var(--accent); font-size: 14px; line-height: 19px; } .ctp-re2 > span { flex: 1; min-width: 0; } .ctp-re2 b { display: block; color: var(--accent); } .ctp-re2 span span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-muted); } .ctp-re2 svg.p { width: 62px; height: 42px; border-radius: 8px; }
   .ctp-bar { display: flex; align-items: flex-end; gap: 6px; } .ctp-bar textarea { flex: 1; min-width: 0; height: 44px; max-height: 118px; padding: 10px 16px; border: 1px solid var(--text-muted); border-radius: 22px; background: var(--bg); color: var(--text); font-size: 17px; line-height: 22px; resize: none; outline: 0; user-select: text; -webkit-user-select: text; scrollbar-width: none; } .ctp-bar textarea:focus { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .ctp-bar textarea::placeholder { color: var(--text-muted); }
-  .ctp .ctp-send { flex: none; width: 48px; height: 44px; border-radius: 22px; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); } .ctp .ctp-send:disabled { background: var(--surface-2); color: var(--text-muted); cursor: default; }
+  .ctp .ctp-send { flex: none; width: 48px; height: 44px; border-radius: 22px; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); } .ctp .ctp-send[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); cursor: default; }
   .ctp-keys { flex: none; padding: 8px 3px 26px; background: var(--surface-2); display: grid; gap: 9px; } .ctp-keys div { display: flex; gap: 6px; justify-content: center; padding: 0 3px; } .ctp-keys div:nth-child(2) { padding: 0 20px; } .ctp .ctp-keys button { flex: 1; min-width: 0; height: 44px; border-radius: 7px; background: var(--surface); font-size: 21px; box-shadow: 0 1px 0 var(--border); } .ctp .ctp-keys .w { flex: 1.7; font-size: 15px; } .ctp .ctp-keys .sp { flex: 5; font-size: 15px; } .ctp .ctp-keys button:active { background: var(--border); }
 
   /* one message, lifted out of the chat */
@@ -77,19 +78,20 @@
   const chats = [
     { id: 'malik', name: 'Malik Osei', sub: 'Warehouse, online', tone: 2, un: 3, pages: 2, msgs: [M('me', '3:52 pm', 'Order 4182 is confirmed: 120 stacking chairs and 6 trolleys for Bellbird Primary School.', { d: 'Thursday 24 December' }), M('malik', '4:05 pm', 'Good. The chairs are in aisle 14, already counted.'), M('malik', '4:06 pm', '', { pic: 1 }), M('malik', '4:06 pm', '8 of them have scratched legs. I put those aside.'), M('me', '4:10 pm', 'Can we replace the 8 before the 6th?'), M('malik', '9:12 am', 'Yes. New ones arrive on Tuesday 5 January, in the morning.', { d: 'Today', q: ['You', 'Can we replace the 8 before the 6th?'] }), M('me', '9:20 am', 'Perfect, thank you.', { re: ['up'] }), M('malik', '2:32 pm', 'The school called here. The hall floor is not dry until Friday 8 January, so delivery moves to Monday 11 January, 7:30 am.', { nw: 3 }), M('malik', '2:32 pm', '', { file: 'gate-measurements.pdf', size: '240 KB' }), M('malik', '2:32 pm', 'Their gate is 2.6 m high. Shall I plan the small truck?')] },
     { id: 'group', name: 'Order 4182, Bellbird Primary School, delivery and unloading', sub: 'Malik, Tom and Dele', tone: 3, un: 0, pages: 0, msgs: [M('tom', '9:15 am', 'I can take them in the small truck, in two trips.', { d: 'Today' }), M('me', '9:20 am', 'Perfect. Who comes along to unload?'), M('dele', '9:26 am', 'Rosa and I. The route is here: https://maps.example/routes/fairlane-warehouse-to-bellbird-primary-school-station-road-gate-2')] },
-    { id: 'yuki', name: 'Yuki Tanabe', sub: 'Accounts', tone: 6, un: 0, pages: 0, broken: true, msgs: [M('yuki', '4:48 pm', 'The invoice for 4182 is ready. I send it after the delivery.', { d: 'Wednesday 23 December' })] },
-    { id: 'rosa', name: 'Rosa Almeida', sub: 'Warehouse', tone: 5, un: 0, pages: 0, msgs: [], tip: 'Rosa works in the warehouse, Monday to Friday, 7 am to 4 pm. Only the two of you can read this.' },
+    { id: 'yuki', name: 'Yuki Tanabe', sub: 'Accounts', tone: 6, un: 0, pages: 0, broken: true, says: ['Thank you, noted.', 'I look at it today.', 'All right.'], msgs: [M('yuki', '4:48 pm', 'The invoice for 4182 is ready. I send it after the delivery.', { d: 'Wednesday 23 December' })] },
+    { id: 'rosa', name: 'Rosa Almeida', sub: 'Warehouse', tone: 5, un: 0, pages: 0, says: ['Hello! Good to hear from you.', 'I look at it today.', 'All right.'], msgs: [], tip: 'Rosa works in the warehouse, Monday to Friday, 7 am to 4 pm. Only the two of you can read this.' },
   ];
   const NAME = { me: 'You', malik: 'Malik', tom: 'Tom', dele: 'Dele Ogunbanjo-Whitfield', yuki: 'Yuki', rosa: 'Rosa' };
-  let c = null, sent = 0, calm = 0, lift = null, fresh = 0, busy = false, toastT;
+  let kb = false, beat = 0, c = null, sent = 0, calm = 0, lift = null, fresh = 0, busy = false, toastT;
   const face = (n, tone) => `<span class="ctp-face" style="--tone:var(--c${tone})" aria-hidden="true">${n.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>`;
-  const what = (m) => m.gone ? 'Deleted message' : m.t || (m.pic ? 'Photo' : m.file), flow = () => $('.ctp-flow'), near = () => { const f = flow(); return !f || f.scrollHeight - f.scrollTop - f.clientHeight < 90; };
+  const what = (m) => m.gone ? 'Deleted message' : m.t || (m.pic ? 'Photo' : m.file), flow = () => $('.ctp-flow'), unsent = (m) => m.st === 'failed' || m.st === 'sending', near = () => { const f = flow(); return !f || f.scrollHeight - f.scrollTop - f.clientHeight < 90; };
 
   /* ---- the list of chats ---- */
   function list() {
     c = null; shut(); app.classList.remove('typing');
     app.innerHTML = `<div class="ctp-list"><h1>Chats</h1><ul>${chats.map((k) => { const m = k.msgs.at(-1); return `<li><button class="ctp-row ${k.un ? 'un' : ''}" data-chat="${k.id}">${face(k.name, k.tone)}<span style="min-width:0"><b>${esc(k.name)}</b><small class="${m?.st === 'failed' ? 'st' : ''}">${k.draft?.t ? 'Draft: ' + esc(k.draft.t) : m ? (m.st === 'failed' ? 'Not sent: ' : m.who === 'me' ? 'You: ' : '') + esc(what(m)) : 'No messages yet'}</small></span><em>${m ? (k.id === 'yuki' ? 'Wed' : m.h) : ''}${k.un ? `<i aria-label="${k.un} new">${k.un}</i>` : ''}</em></button></li>`; }).join('')}</ul></div>`;
   }
+  function relist() { const h = document.activeElement?.dataset?.chat, y = $('.ctp-list')?.scrollTop; list(); $('.ctp-list').scrollTop = y || 0; if (h) $(`[data-chat="${h}"]`).focus({ preventScroll: true, focusVisible: kb }); }
   /* ---- one chat ---- */
   function bubble(m, i, all) {
     const me = m.who === 'me', prev = all[i - 1], next = all[i + 1], run = !prev || prev.who !== m.who || m.d || m.nw, last = !next || next.who !== m.who || next.d || next.nw, group = c.id === 'group';
@@ -102,7 +104,7 @@
     c = chats.find((k) => k.id === id); fresh = 0;
     app.innerHTML = `<header class="ctp-head"><button class="ctp-ib" data-do="back" aria-label="Back to all chats">${I(P.back, 28)}</button>${face(c.name, c.tone)}<div><h1 tabindex="-1">${esc(c.name)}</h1><p>${c.sub}</p></div></header>
       <div class="ctp-mid"><div class="ctp-flow"><div class="ctp-col" role="list" aria-label="Messages"></div></div><button class="ctp-down" data-do="down" hidden></button><div class="ctp-toast" hidden></div></div>
-      <footer class="ctp-foot"><div class="ctp-re2" hidden></div><div class="ctp-bar"><button class="ctp-ib" data-do="pic" aria-label="Add a photo">${I(P.pic, 26)}</button><textarea rows="1" inputmode="none" aria-label="Write to ${esc(c.id === 'group' ? 'the group' : c.name)}" placeholder="Write to ${c.id === 'group' ? 'the group' : c.name.split(' ')[0]}"></textarea><button class="ctp-send" data-do="send" aria-label="Send" disabled>${I(P.send)}</button></div></footer><div class="ctp-keys" aria-hidden="true" hidden></div>`;
+      <footer class="ctp-foot"><div class="ctp-re2" hidden></div><div class="ctp-bar"><button class="ctp-ib" data-do="pic" aria-label="Add a photo">${I(P.pic, 26)}</button><textarea rows="1" inputmode="none" aria-label="Write to ${esc(c.id === 'group' ? 'the group' : c.name)}" placeholder="Write to ${c.id === 'group' ? 'the group' : c.name.split(' ')[0]}"></textarea><button class="ctp-send" data-do="send" aria-label="Send" aria-disabled="true">${I(P.send)}</button></div></footer><div class="ctp-keys" aria-hidden="true" hidden></div>`;
     c.draft ??= { t: '' }; const ta = $('textarea'); ta.value = c.draft.t; ta.addEventListener('input', () => { c.draft.t = ta.value; grow(); });
     ta.addEventListener('focus', () => keys(true)); flow().addEventListener('scroll', scrolled, { passive: true });
     $('.ctp-foot').hidden = c.broken !== undefined; if (c.broken !== undefined && !keep) { $('.ctp-col').innerHTML = '<div class="ctp-sk" style="width:62%"></div><div class="ctp-sk" style="width:48%;align-self:flex-end"></div><div class="ctp-sk" style="width:70%"></div>'; const k = c; setTimeout(() => { if (c !== k) return; if (k.broken) { k.broken = false; $('.ctp-col').innerHTML = `<div class="ctp-none" role="alert"><h2>Messages did not load</h2><p>There was no answer. Nothing is lost.</p><button class="ctp-go" data-do="reload">Try again</button></div>`; } else { delete k.broken; $('.ctp-foot').hidden = false; draw(); bar(); } }, 900); bar(); return; }
@@ -114,7 +116,7 @@
     col.innerHTML = (c.pages ? '<div class="ctp-old" id="ctp-old">Older messages</div>' : c.id === 'malik' ? '<div class="ctp-old">You and Malik started writing on 15 December</div>' : '') + c.msgs.map(bubble).join('') + (c.typing ? `<div class="ctp-m run"><span class="ctp-typing" role="img" aria-label="${c.typing} is writing"><i></i><i></i><i></i></span></div>` : '');
     const l = [...col.querySelectorAll('.ctp-b:not(:disabled)')].at(-1); if (l) l.tabIndex = 0;
   }
-  function redraw(stick) { const f = flow(), y = f?.scrollTop; draw(); if (f) { f.scrollTop = stick ? f.scrollHeight : y; scrolled(); } }
+  function redraw(stick) { const f = flow(), y = f?.scrollTop, h = document.activeElement?.dataset?.b; draw(); const b = h && $(`[data-b="${h}"]:not(:disabled)`); if (b) { app.querySelectorAll('.ctp-b').forEach((x) => { x.tabIndex = x === b ? 0 : -1; }); b.focus({ preventScroll: true, focusVisible: kb }); } if (f) { f.scrollTop = stick ? f.scrollHeight : y; scrolled(); } }
   function scrolled() {
     const f = flow(), d = $('.ctp-down'); if (!f || !d) return; const at = near(); if (at) fresh = 0;
     d.hidden = at || f.scrollHeight - f.scrollTop - f.clientHeight < 260 && !fresh; d.innerHTML = (fresh ? `${fresh} new` : '') + I(P.down, 22); d.setAttribute('aria-label', fresh ? `${fresh} new, go to the newest message` : 'Go to the newest message');
@@ -122,25 +124,25 @@
   }
   /* ---- writing ---- */
   function bar() {
-    const d = c.draft, q = $('.ctp-re2'), m = d.q && c.msgs.find((x) => x.id === d.q); q.hidden = !m && !d.pic;
+    const d = c.draft, q = $('.ctp-re2'), m = d.q && c.msgs.find((x) => x.id === d.q && !x.gone); q.hidden = !m && !d.pic;
     q.innerHTML = m ? `<span><b>Answer to ${m.who === 'me' ? 'yourself' : NAME[m.who].split(' ')[0]}</b><span>${esc(what(m))}</span></span>${d.pic ? PIC('p') : ''}<button class="ctp-ib" data-do="noq" aria-label="Do not quote this message">${I(P.x, 20)}</button>` : d.pic ? `${PIC('p')}<span><b>1 photo</b></span><button class="ctp-ib" data-do="nopic" aria-label="Remove the photo">${I(P.x, 20)}</button>` : ''; grow();
   }
-  function grow() { const t = $('textarea'), at = near(); t.style.height = '44px'; t.style.height = Math.min(118, t.scrollHeight + 2) + 'px'; $('.ctp-send').disabled = !t.value.trim() && !c.draft.pic; if (at) flow().scrollTop = flow().scrollHeight; }
+  function grow() { const t = $('textarea'), at = near(); t.style.height = '44px'; t.style.height = Math.min(118, t.scrollHeight + 2) + 'px'; $('.ctp-send').setAttribute('aria-disabled', !t.value.trim() && !c.draft.pic); if (at) flow().scrollTop = flow().scrollHeight; }
   function keys(on) {
     const k = $('.ctp-keys'), f = flow(); if (!k || k.hidden === !on) return; const end = f.scrollHeight - f.scrollTop - f.clientHeight; k.hidden = !on; app.classList.toggle('typing', on);
     if (on && !k.firstChild) k.innerHTML = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r, i) => `<div>${i === 2 ? '<button tabindex="-1" class="w" data-k="hide">Hide</button>' : ''}${[...r].map((l) => `<button tabindex="-1" data-k="${l}">${l}</button>`).join('')}${i === 2 ? '<button tabindex="-1" class="w" data-k="del">Delete</button>' : ''}</div>`).join('') + '<div><button tabindex="-1" class="w" data-k=",">,</button><button tabindex="-1" class="sp" data-k=" ">space</button><button tabindex="-1" class="w" data-k=".">.</button><button tabindex="-1" class="w" data-k="?">?</button></div>';
     f.scrollTop = f.scrollHeight - f.clientHeight - end;
   }
   function send() {
-    const d = c.draft, t = $('textarea').value.trim(); if (!t && !d.pic) return; const q = d.q && c.msgs.find((x) => x.id === d.q), k = c;
-    const m = M('me', '2:44 pm', t, { st: 'sending', pic: d.pic, q: q ? [NAME[q.who], what(q)] : null }); if (k.msgs.length === 0) m.d = 'Today'; k.msgs.forEach((x) => delete x.nw); k.msgs.push(m); c.draft = { t: '' }; $('textarea').value = ''; bar(); redraw(true); go(m, k, ++sent === 2);
+    const d = c.draft, t = $('textarea').value.trim(); if (!t && !d.pic) return; const q = d.q && c.msgs.find((x) => x.id === d.q && !x.gone), k = c;
+    const m = M('me', '2:44 pm', t, { st: 'sending', pic: d.pic, q: q ? [NAME[q.who], what(q)] : null }); if (k.msgs.length === 0) m.d = 'Today'; k.msgs.forEach((x) => delete x.nw); k.msgs.push(m); k.at = ++beat; c.draft = { t: '' }; $('textarea').value = ''; bar(); redraw(true); go(m, k, ++sent === 2);
   }
   function go(m, k, fail) {
     m.st = 'sending'; if (c === k) redraw(near());
     setTimeout(() => {
-      m.st = fail ? 'failed' : 'sent'; if (c === k) redraw(near()); hf.announce(fail ? 'Message not sent. Try again is below it.' : 'Delivered'); if (fail || k.answering) return; k.answering = true;
+      m.st = fail ? 'failed' : 'sent'; if (c === k) redraw(near()); else if (!c) relist(); hf.announce(fail ? 'Message not sent. Try again is below it.' : 'Delivered'); if (fail || k.answering) return; k.answering = true;
       setTimeout(() => { k.typing = NAME[k.id] || 'Tom'; if (c === k) redraw(near()); }, 900);
-      setTimeout(() => { const w = k.id === 'group' ? 'tom' : k.id, t = ['Good, then I plan it like that.', 'I send you a photo when everything is on the truck.', 'All right.'][k.n = Math.min(2, (k.n ?? -1) + 1)]; k.typing = ''; k.answering = false; k.msgs.forEach((x) => { if (x.st === 'sent') x.st = null; }); k.msgs.push(M(w, '2:45 pm', t)); hf.announce(`${NAME[w]}: ${t}`); if (c === k) { const at = near(); if (!at) fresh++; redraw(at); } else { k.un++; if (!c) list(); } }, 2900);
+      setTimeout(() => { const w = k.id === 'group' ? 'tom' : k.id, t = (k.says || ['Good, then I plan it like that.', 'I send you a photo when everything is on the truck.', 'All right.'])[k.n = Math.min(2, (k.n ?? -1) + 1)]; k.at = ++beat; k.typing = ''; k.answering = false; k.msgs.forEach((x) => { if (x.st === 'sent') x.st = null; }); k.msgs.push(M(w, '2:45 pm', t)); hf.announce(`${NAME[w]}: ${t}`); if (c === k) { const at = near(); if (!at) fresh++; redraw(at); } else { k.un++; if (!c) relist(); } }, 2900);
     }, 700);
   }
   function toast(t, undo) { const b = $('.ctp-toast'); if (!b) return; clearTimeout(toastT); b.hidden = false; b.innerHTML = `<span>${esc(t)}</span>${undo ? '<button>Undo</button>' : ''}`; if (undo) b.querySelector('button').onclick = () => { b.hidden = true; undo(); }; hf.announce(t); toastT = setTimeout(() => { b.hidden = true; }, 6000); }
@@ -148,32 +150,32 @@
   /* ---- hold a message: it comes to the front with everything you can do to it ---- */
   function raise(id) {
     const m = c.msgs.find((x) => x.id === id); if (!m || m.gone || lift) return; keys(false); const el = $(`[data-b="${id}"]`), r = el.getBoundingClientRect(), a = app.getBoundingClientRect(), me = m.who === 'me';
-    const acts = [m.st === 'failed' && ['again', 'Try again', P.again], m.file && ['file', 'Open file', P.file], ['reply', 'Reply', P.reply], m.t && ['copy', 'Copy text', P.copy], me && ['bin', 'Delete for everybody', P.bin, 'bad']].filter(Boolean);
+    const acts = [m.st === 'failed' && ['again', 'Try again', P.again], m.file && ['file', 'Open file', P.file], !unsent(m) && ['reply', 'Reply', P.reply], m.t && ['copy', 'Copy text', P.copy], me && ['bin', unsent(m) ? 'Delete' : 'Delete for everybody', P.bin, 'bad']].filter(Boolean);
     lift = document.createElement('div'); lift.className = 'ctp-lift'; lift.setAttribute('role', 'dialog'); lift.setAttribute('aria-modal', 'true'); lift.setAttribute('aria-label', `Message: ${what(m)}`);
-    lift.innerHTML = `<div class="ctp-dim"></div><div class="ctp-up ${me ? 'me' : ''}"><div class="ctp-reacts" role="group" aria-label="React">${Object.entries(R).map(([k, [n, d]]) => `<button data-r="${k}" aria-label="${n}" aria-pressed="${m.mine === k}">${I(d, 27)}</button>`).join('')}</div><div class="ctp-copy"></div><div class="ctp-acts">${acts.map(([k, n, d, b]) => `<button data-a="${k}" class="${b || ''}">${n}${I(d, 21)}</button>`).join('')}</div></div>`;
+    lift.innerHTML = `<div class="ctp-dim"></div><div class="ctp-up ${me ? 'me' : ''}">${unsent(m) ? '' : `<div class="ctp-reacts" role="group" aria-label="React">${Object.entries(R).map(([k, [n, d]]) => `<button data-r="${k}" aria-label="${n}" aria-pressed="${m.mine === k}">${I(d, 27)}</button>`).join('')}</div>`}<div class="ctp-copy"></div><div class="ctp-acts">${acts.map(([k, n, d, b]) => `<button data-a="${k}" class="${b || ''}">${n}${I(d, 21)}</button>`).join('')}</div></div>`;
     const copy = el.cloneNode(true); copy.removeAttribute('data-b'); copy.tabIndex = -1; copy.setAttribute('aria-hidden', 'true'); copy.style.background = getComputedStyle(el).backgroundColor; if (!me) copy.style.backgroundColor = 'var(--surface-2)'; const wrap = lift.querySelector('.ctp-copy'); if (me) wrap.classList.add('me'); wrap.append(copy);
-    app.append(lift); const up = lift.querySelector('.ctp-up'), h = up.offsetHeight; up.style.top = Math.max(50, Math.min(a.height - h - 26, r.top - a.top - 68)) + 'px'; lift.m = m; calm = performance.now() + 450;
-    if (!hf.preview) lift.querySelector('button').focus({ preventScroll: true, focusVisible: false }); if (navigator.vibrate && !hf.preview && navigator.userActivation?.hasBeenActive) navigator.vibrate(12);
+    app.append(lift); const up = lift.querySelector('.ctp-up'), h = up.offsetHeight; up.style.top = Math.max(50, Math.min(a.height - h - 26, r.top - a.top - (unsent(m) ? 0 : 68))) + 'px'; lift.m = m; calm = performance.now() + 450;
+    if (!hf.preview) lift.querySelector('[data-r], [data-a]').focus({ preventScroll: true, focusVisible: false }); if (navigator.vibrate && !hf.preview && navigator.userActivation?.hasBeenActive) navigator.vibrate(12);
   }
-  function shut(back) { if (!lift) return; const id = lift.m.id; lift.remove(); lift = null; if (back && !hf.preview) $(`[data-b="${id}"]`)?.focus({ preventScroll: true }); }
+  function shut(back) { if (!lift) return; const id = lift.m.id; lift.remove(); lift = null; if (back && !hf.preview) $(`[data-b="${id}"]`)?.focus({ preventScroll: true, focusVisible: kb }); }
   function quote(m) { c.draft.q = m.id; bar(); if (!hf.preview) $('textarea').focus(); hf.announce(`Answering: ${what(m)}`); }
   const act = {
-    back: () => { const id = c.id; list(); if (!hf.preview) $(`[data-chat="${id}"]`).focus({ focusVisible: false }); }, down: () => { flow().scrollTo({ top: flow().scrollHeight, behavior: hf.reducedMotion ? 'instant' : 'smooth' }); }, send, reload: () => { open(c.id); },
+    back: () => { const id = c.id; chats.sort((a, b) => (b.at || 0) - (a.at || 0)); /* newest first, but never while somebody looks at the list */ list(); if (!hf.preview) $(`[data-chat="${id}"]`).focus({ focusVisible: false }); }, down: () => { flow().scrollTo({ top: flow().scrollHeight, behavior: hf.reducedMotion ? 'instant' : 'smooth' }); }, send, reload: () => { open(c.id); $('h1').focus({ preventScroll: true, focusVisible: false }); },
     pic: () => { c.draft.pic = 1; bar(); hf.announce('1 photo added'); }, nopic: () => { delete c.draft.pic; bar(); $('textarea').focus(); }, noq: () => { delete c.draft.q; bar(); $('textarea').focus(); },
   };
   app.addEventListener('click', (e) => {
     const b = e.target.closest('button'), d = b?.dataset;
     if (lift) {
       if (performance.now() < calm) return; const m = lift.m; if (e.target.closest('.ctp-dim')) return shut(true); if (!b) return;
-      if (d.r) { m.re = (m.re || []).filter((x) => x !== m.mine); m.mine = m.mine === d.r ? null : d.r; if (m.mine) m.re.push(m.mine); hf.announce(m.mine ? R[m.mine][0] : 'Reaction removed'); shut(); redraw(near()); $(`[data-b="${m.id}"]`)?.focus({ preventScroll: true, focusVisible: false }); }
-      if (d.a) { shut(true); if (d.a === 'reply') quote(m); if (d.a === 'copy') { navigator.clipboard?.writeText(m.t).catch(() => {}); toast('Copied'); } if (d.a === 'file') toast(`Opening ${m.file}`); if (d.a === 'again') go(m, c); if (d.a === 'bin') { const k = c; m.gone = true; redraw(); toast('Deleted for everybody', () => { m.gone = false; if (c === k) redraw(); }); } }
+      if (d.r) { m.re = (m.re || []).filter((x) => x !== m.mine); m.mine = m.mine === d.r ? null : d.r; if (m.mine) m.re.push(m.mine); hf.announce(m.mine ? R[m.mine][0] : 'Reaction removed'); shut(); redraw(near()); $(`[data-b="${m.id}"]`)?.focus({ preventScroll: true, focusVisible: kb }); }
+      if (d.a) { shut(true); if (d.a === 'reply') quote(m); if (d.a === 'copy') { navigator.clipboard?.writeText(m.t).catch(() => {}); toast('Copied'); } if (d.a === 'file') toast(`Opening ${m.file}`); if (d.a === 'again') go(m, c); if (d.a === 'bin') { const k = c, i = k.msgs.indexOf(m), own = unsent(m); if (own) k.msgs.splice(i, 1); else m.gone = true; redraw(); bar(); toast(own ? 'Deleted' : 'Deleted for everybody', () => { if (own) k.msgs.splice(i, 0, m); else m.gone = false; if (c === k) { redraw(); bar(); } }); } }
       return;
     }
-    if (!b || moved) return; if (d.chat) { open(d.chat); $('h1').focus({ preventScroll: true, focusVisible: false }); } else if (d.do) act[d.do](); else if (d.again) go(c.msgs.find((x) => x.id === +d.again), c); else if (d.b) raise(+d.b);
+    if (!b || moved) return; if (d.chat) { open(d.chat); $('h1').focus({ preventScroll: true, focusVisible: false }); } else if (d.do) act[d.do](); else if (d.again) { const own = document.activeElement === b; go(c.msgs.find((x) => x.id === +d.again), c); if (own) $(`[data-b="${d.again}"]`)?.focus({ preventScroll: true, focusVisible: kb }); } else if (d.b) raise(+d.b);
     else if (d.k) { const t = $('textarea'); if (d.k === 'hide') { t.blur(); keys(false); } else { t.setRangeText(d.k === 'del' ? '' : d.k, d.k === 'del' && t.selectionStart === t.selectionEnd ? Math.max(0, t.selectionStart - 1) : t.selectionStart, t.selectionEnd, 'end'); t.dispatchEvent(new Event('input')); } }
   });
   app.addEventListener('contextmenu', (e) => { if (e.target.closest('.ctp-flow')) e.preventDefault(); });
-  app.addEventListener('mousedown', (e) => { if (e.target.closest('.ctp-keys, .ctp-send')) e.preventDefault(); }); // the field keeps its cursor
+  app.addEventListener('mousedown', (e) => { if (e.target.closest('.ctp-keys, .ctp-send, [data-again]')) e.preventDefault(); }); // the field keeps its cursor, also when Send is pressed twice
 
   /* ---- fingers: message to the right = answer it, chat to the left = times, hold = everything else ---- */
   let g = null, moved = false;
@@ -189,11 +191,12 @@
   });
   app.addEventListener('pointermove', (e) => {
     if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x, dy = e.clientY - g.y;
-    if (!g.ax) { if (Math.hypot(dx, dy) < 9) return; clearTimeout(g.t); if (Math.abs(dy) > Math.abs(dx) || (dx > 0 && !g.row)) { g = null; moved = true; return; } g.ax = dx > 0 ? 'r' : 'l'; moved = true; $('.ctp-flow').setPointerCapture(e.pointerId); if (g.ax === 'r') g.sw.classList.add('drag'); else $('.ctp-col').classList.add('drag'); }
+    if (!g.ax) { if (Math.hypot(dx, dy) < 9) return; clearTimeout(g.t); if (Math.abs(dy) > Math.abs(dx) || (dx > 0 && (!g.row || unsent(c.msgs.find((x) => x.id === +g.row.dataset.m))))) { g = null; moved = true; return; } g.ax = dx > 0 ? 'r' : 'l'; moved = true; $('.ctp-flow').setPointerCapture(e.pointerId); if (g.ax === 'r') g.sw.classList.add('drag'); else $('.ctp-col').classList.add('drag'); }
     if (g.ax === 'l') { $('.ctp-col').style.transform = `translateX(${Math.max(-80, Math.min(0, dx))}px)`; return; }
     g.dx = Math.max(0, dx); const x = g.dx > HOT ? HOT + (g.dx - HOT) * .25 : g.dx, ar = g.row.querySelector('.ctp-arrow'); g.sw.style.transform = `translateX(${x}px)`; ar.style.opacity = Math.min(1, g.dx / HOT); ar.classList.toggle('hot', g.dx >= HOT);
   });
   app.addEventListener('pointerup', () => end(true)); app.addEventListener('pointercancel', () => end(false));
+  addEventListener('pointerdown', () => { kb = false; }, true); addEventListener('keydown', () => { kb = true; }, true);
   document.addEventListener('keydown', (e) => {
     const f = document.activeElement;
     if (lift) { if (e.key === 'Escape') { e.preventDefault(); return shut(true); } const all = [...lift.querySelectorAll('.ctp-reacts button, .ctp-acts button')], i = all.indexOf(f), s = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1, Tab: e.shiftKey ? -1 : 1 }[e.key]; if (s) { e.preventDefault(); all[(i + s + all.length) % all.length].focus({ focusVisible: true }); } return; }

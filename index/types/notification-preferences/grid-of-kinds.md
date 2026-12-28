@@ -3,7 +3,7 @@
 
 A table: kinds of notifications down, channels across, a box where they meet.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with two or more channels and people who want exact control
@@ -87,12 +87,14 @@ No table. Each kind is a row with its channels in words: “Email, desktop”, o
 - [Notification level presets](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/three-levels.md): Pick one of three levels, and see which of last week’s news it lets through.
 - [Checkbox group with select all](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
 - [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- Alternative to [Notify by email only if not seen](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/email-if-not-seen.md): News shows in the app first, then on the phone, then by email, only while you have not seen it.
 - Alternative to [Switch in settings](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/settings-switch.md) in Device permission prompts: The site never asks. A switch on the settings page brings the browser’s question.
+- Alternative to [Team notification recipients](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/team-recipients.md): Each work event with the people who are really told about it, and a warning when it is nobody.
 
 ## Tested by agents, not by people
 
 - Feel: Exact and calm on a wide screen. On a phone the same change takes twice as many presses.
-- Reached 4 of 10 goals, 1.2 presses on average, ease 2.8 of 7
+- Reached 4 of 14 goals, 0.9 presses on average, ease 2.3 of 7
 - Easy: Finding the row by its example; Seeing at a glance where each kind goes; The bar at the bottom counts what is not saved
 - Hard: A press on the dash in the first row turns the whole column on before it turns it off; By keyboard every box is its own stop, so the lower groups are far away
 - Verdict: ship

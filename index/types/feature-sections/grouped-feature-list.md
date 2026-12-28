@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: The "All features" page, buyers who check one requirement, and products with twelve to a hundred features
 - Avoid when: It is the first thing visitors see. Lead with a few features and link here
 - Gains: Answers "does it do X?" in seconds; Easy to keep complete: adding a feature is adding a line; Good for search engines and for sales staff
-- Costs: Persuades nobody: how fast, how much and what it looks like are one press further; Needs a person who keeps names, plans and synonyms right; Looks dry
+- Costs: Persuades nobody: how fast and what it looks like are one press further, two on a phone; Needs a person who keeps names, plans and synonyms right; Looks dry
 - Seen in: Square Invoices (42 features in seven groups), Webflow (categories with jump links), Stripe Invoicing (what is included)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/grouped-feature-list.html (add `?state=searching`, `?state=not-included`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/grouped-feature-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/grouped-feature-list-phone.jpg)
@@ -33,7 +33,7 @@ Rebuild it with the product's own components.
 
 - Search looks at the name, the line, the group and a hidden list of other words: "late" finds Reminders, "estimate" finds Quotes
 - A typed word must be the start of a word in that text, so "late" does not find "template". A plural finds the singular. Small words (can, we, to, the) are ignored, so whole questions work. Matches are marked
-- If no feature has all the words, the ones with the most of them are shown and it says so: "No feature has all these words. The closest one:"
+- If no feature has all the words, the closest are shown. A word that few features have counts more: "euros" beats "client". It says so: "No feature has all these words. The closest one:"
 - Things people look for that you do not have get an honest answer: "Payroll is not included", with the way round
 - Groups are what people do (Getting paid), not what your teams are called. Four to seven groups, most used first
 - Most used features first in each group, not by alphabet
@@ -88,7 +88,7 @@ The left list goes away and the groups fold up: name, number and an arrow, with 
 ## Tested by agents, not by people
 
 - Feel: Dry but dependable: type your own word and get a yes, a no or a "costs extra".
-- Reached 10 of 10 goals, 0.9 presses on average, ease 5.6 of 7
-- Easy: Finds features by everyday words, also from a whole question; Says plainly what is not included
-- Hard: How fast and how much is a press further, two on a phone; Works only as well as its hidden list of other words
+- Reached 10 of 10 goals, 0.8 presses on average, ease 5.5 of 7
+- Easy: A whole question in everyday words leaves two of 26 features; Says plainly what is not included and what costs extra
+- Hard: Gives no idea of the product as a whole; How fast is a press further, two on a phone; Works only as well as its hidden list of other words
 - Verdict: ship

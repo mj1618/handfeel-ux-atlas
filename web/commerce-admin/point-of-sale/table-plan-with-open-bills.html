@@ -74,7 +74,7 @@
 <dialog class="ui-dialog ui-dialog--sheet" id="split" aria-labelledby="splitt" tabindex="-1" autofocus><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="splitt">Split the bill</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
   <div class="ui-dialog__body"><span class="ui-segment" role="group" aria-label="How to split" id="how"><button type="button" aria-pressed="true" data-value="items">By item</button><button type="button" aria-pressed="false" data-value="equal">Equal parts</button></span><div id="splitbody"></div></div>
   <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary pay" type="button" id="splitpay"></button></div></dialog>
-<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="tabdlg" aria-labelledby="tabt"><button class="ui-sheet__grip" type="button"></button><form id="tabform"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="tabt">New tab without a table</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="tabname">Name</label><input class="ui-input ui-input--xl" id="tabname" autocomplete="off" autofocus aria-describedby="tabhelp"><p class="ui-help" id="tabhelp">You call this name when it is ready.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--lg" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary ui-btn--lg">Open tab</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="tabdlg" aria-labelledby="tabt"><button class="ui-sheet__grip" type="button"></button><form id="tabform"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="tabt">New tab without a table</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="tabname">Name</label><input class="ui-input ui-input--xl" id="tabname" maxlength="40" autocomplete="off" autofocus aria-describedby="tabhelp"><p class="ui-help" id="tabhelp">You call this name when it is ready.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--lg" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary ui-btn--lg">Open tab</button></div></form></dialog>
 <dialog class="ui-dialog ui-dialog--sheet" id="paybox" data-ui-strict aria-labelledby="payt"><button class="ui-sheet__grip" type="button"></button>
   <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="payt">Take payment</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="payx" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
   <div class="ui-dialog__body">
@@ -134,8 +134,8 @@
   };
   const pic = (g) => `<svg class="pic t-${g.tone}" viewBox="0 0 40 40" aria-hidden="true">${DRAW[g.pic]}</svg>`;
   const NOTES = [10000, 5000, 2000, 1000, 500], COINS = [200, 100, 50, 20, 10, 5], coinName = (d) => (d < 100 ? `${d}c` : `$${d / 100}`);
-  /** What people are likely to hand over: each amount rounded up to a note, never more than four with the exact one. */
-  const likely = (c) => { const e = to5(c); return [e, ...[...new Set([500, 1000, 2000, 5000, 10000].map((d) => Math.ceil(e / d) * d))].filter((x) => x > e).sort((a, b) => a - b).slice(0, 3)]; };
+  /** What people are likely to hand over: the next round amount, the sum in $20 notes, the sum in $50 notes. Never more than four with the exact one. */
+  const likely = (c) => { const e = to5(c), up = (d) => Math.ceil(e / d) * d, all = [500, 1000, 2000, 5000, 10000].map(up).filter((x) => x > e).sort((a, b) => a - b); return [e, ...[...new Set([all[0], up(2000), up(5000), ...all])].filter((x) => x > e).slice(0, 3).sort((a, b) => a - b)]; };
   const breakUp = (c) => { const out = []; for (const d of [...NOTES, ...COINS]) while (c >= d) { out.push(d); c -= d; } return out; };
   const handOver = (c) => `<ul class="hand" aria-label="Hand over">${breakUp(c).map((d) => `<li class="${d >= 500 ? 'note' : 'coin'}">${coinName(d)}</li>`).join('')}</ul>`;
   /** "50", "50.5", "$1,250.00" to cents; null when it is not an amount */
@@ -220,11 +220,13 @@
   $('#splitpay').onclick = () => { const t = cur(), d = due(t); let a, settle; if (S.mode === 'items') { const sel = units(t).filter((x) => S.pickd.has(x.key)); a = Math.min(d, sum(sel, (x) => each(x.l))); settle = () => { sel.forEach((x) => { if (--x.l.n < 1) t.lines.splice(t.lines.indexOf(x.l), 1); }); }; } else { a = Math.ceil(d / S.ways); settle = () => { t.paid += a; if (S.ways > 2) S.ways--; }; } ui.close('split'); take(t, a, `${title(t)}, ${S.mode === 'items' ? plural(S.pickd.size, 'item') : `one of ${S.ways} parts`}`, settle); };
   // ---- Taking the payment, the same small window on every till. The full version is the option "Payment screen with change".
   const Pay = (() => {
-    let due = 0, wait = 0, done = null, how = '';
+    let due = 0, wait = 0, done = null, how = '', drawn = -1000;
+    // When the screen changes under a finger, its second press counts for nothing: a double press on a note must not reach "New sale" and take the change away.
+    ['mousedown', 'click'].forEach((type) => document.addEventListener(type, (e) => { if (performance.now() - drawn < 400) { e.preventDefault(); e.stopImmediatePropagation(); } }, true));
     const step = (id) => ['payask', 'paywait', 'paydone'].forEach((x) => { $(`#${x}`).hidden = x !== id; });
     const paid = (kind, got) => {
       const back = kind === 'cash' ? got - to5(due) : 0; how = kind === 'cash' ? 'Cash' : 'Card';
-      step('paydone'); $('#payx').hidden = true;
+      step('paydone'); drawn = performance.now(); $('#payx').hidden = true;
       $('#donewhat').textContent = back ? 'Change' : 'Paid'; $('#donesum').textContent = usd(back || (kind === 'cash' ? got : due));
       $('#donehand').innerHTML = back ? handOver(back) : ''; $('#donehow').textContent = kind === 'cash' ? (back ? `From ${usd(got)} in cash, for ${usd(to5(due))}` : 'In cash, exact amount') : 'By card, approved';
       ui.say(back ? `Change ${usd(back)}` : 'Paid'); $('#paynext').focus();
@@ -232,14 +234,14 @@
     const ask = () => { step('payask'); $('#payx').hidden = false; $('#paysum').textContent = usd(due); $('#otheramt').value = ''; $('#othererr').hidden = true;
       $('#paynotes').innerHTML = likely(due).map((n, i) => `<button type="button" data-n="${n}">${usd(n).replace('.00', '')}${i ? '' : '<small>exact</small>'}</button>`).join(''); };
     $('#paynotes').onclick = (e) => { const b = e.target.closest('button'); if (b) paid('cash', +b.dataset.n); };
-    $('#payother').onsubmit = (e) => { e.preventDefault(); const c = cents($('#otheramt').value), bad = c === null ? 'Type an amount, such as 45' : c < to5(due) ? `That is ${usd(to5(due) - c)} short` : ''; $('#othererr').hidden = !bad; $('#othererr span').textContent = bad; $('#otheramt').setAttribute('aria-invalid', !!bad); if (!bad) paid('cash', to5(c)); };
+    $('#payother').onsubmit = (e) => { e.preventDefault(); const c = cents($('#otheramt').value), bad = c === null ? `Type an amount, such as ${Math.ceil(due / 1000) * 10}` : c < to5(due) ? `That is ${usd(to5(due) - c)} short` : ''; $('#othererr').hidden = !bad; $('#othererr span').textContent = bad; $('#otheramt').setAttribute('aria-invalid', !!bad); if (!bad) paid('cash', to5(c)); };
     $('#paycard').onclick = () => { step('paywait'); $('#waitsum').textContent = `${usd(due)} is on the card terminal`; $('#paystop').focus(); ui.say('Ask the customer to tap their card'); wait = setTimeout(() => paid('card'), 1800); };
     $('#paystop').onclick = () => { clearTimeout(wait); ask(); $('#paycard').focus(); };
     $('#payfix').onclick = () => { ask(); $('#paycard').focus(); };
     $('#payprint').onclick = () => ui.toast('Receipt printed');
-    $('#paynext').onclick = () => { const f = done, h = how; done = null; ui.close('paybox'); f(h); };
+    $('#paynext').onclick = () => { const f = done, h = how; done = null; ui.close('paybox'); ui.toast.clear(); f(h); drawn = performance.now(); };
     $('#paybox').addEventListener('close', () => { clearTimeout(wait); if (done && !$('#paydone').hidden) { const f = done, h = how; done = null; f(h); } });
-    return (sum, what, after, last = 'New sale') => { $('#paynext').textContent = last; due = sum; done = after; $('#paywhat').textContent = what; ask(); ui.open('paybox'); };
+    return (sum, what, after, last = 'New sale') => { $('#paynext').textContent = last; due = sum; done = after; $('#paywhat').textContent = what; ask(); ui.open('paybox'); drawn = performance.now(); };
   })();
   const start = { list() { S.look = 'list'; }, 'free-table'() { S.at = 1; S.show = 'bill'; }, 'add-items'() { cur().lines.push({ ...line('cc', 2) }, line('ca')); S.open = 0; S.show = 'menu'; }, move() { S.moving = 4; S.show = 'room'; }, split() { S.show = 'bill'; S.pickd = new Set(units(cur()).slice(0, 2).map((x) => x.key)); } };
   start[ui.state]?.(); if (S.look === 'list') $$('#look button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'list')); draw();

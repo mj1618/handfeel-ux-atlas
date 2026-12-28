@@ -3,7 +3,7 @@
   "name": "Number, money and slider fields",
   "section": "inputs",
   "job": "Let someone enter a number, an amount of money or a range.",
-  "summary": "Number and currency inputs, steppers, sliders, preset amounts, percent fields and price ranges.",
+  "summary": "Number and currency inputs, steppers, guest pickers, sliders, preset amounts, percent fields and price ranges.",
   "usefulness": 88,
   "aka": [
     "stepper",
@@ -19,7 +19,12 @@
     "preset amounts",
     "calculator field",
     "dual range slider",
-    "dollar or percent toggle"
+    "dollar or percent toggle",
+    "guest picker",
+    "passenger selector",
+    "travellers and rooms",
+    "party size",
+    "occupancy picker"
   ],
   "tags": [
     "number",
@@ -28,7 +33,9 @@
     "quantity",
     "slider",
     "percent",
-    "range"
+    "range",
+    "guests",
+    "passengers"
   ],
   "decide": [
     {
@@ -47,9 +54,14 @@
       "because": "The other form and the total are in view, whichever one is typed."
     },
     {
-      "if": "It is a small whole number that changes by one or two",
+      "if": "It is one small whole number that changes by one or two",
       "use": "step-or-type",
       "because": "Two presses are quicker than opening a keyboard."
+    },
+    {
+      "if": "Several small numbers share one limit, such as adults, children and infants",
+      "use": "guest-picker",
+      "because": "One field holds them all, one line says what is left, and each kind has its own rule beside it."
     },
     {
       "if": "People try out values to see the result",
@@ -106,6 +118,14 @@
         "Big buttons, very good",
         "Low to medium"
       ],
+      "guest-picker": [
+        "Yes, by pressing",
+        "Yes, until the first press",
+        "Yes, all of it",
+        "Yes, total against the limit",
+        "Sheet with big buttons",
+        "Medium: limits and ages"
+      ],
       "slider-with-number": [
         "Yes, in the box",
         "No",
@@ -155,7 +175,8 @@
     "Tick marks and labels under a slider",
     "Preset amounts as a row, a grid or a list with a line of explanation",
     "Numbers right-aligned in a column, left-aligned alone",
-    "Digits that fill from the cents, as on a card terminal"
+    "Digits that fill from the cents, as on a card terminal",
+    "Other kinds in a guest picker: seniors, students, pets, rooms, tickets at different prices"
   ],
   "pitfalls": [
     "A press that drops the cursor inside the old number: typing 389 into 1,240.50 gives 3891,240.50. Select it all on the first press",
@@ -172,7 +193,9 @@
     "Storing only the money when the person typed a percentage. When the order changes, the discount is wrong",
     "A line of help that still belongs to the number before, such as the tax of the old amount",
     "Reading every comma as thousands: 2,75 kg becomes 275 kg",
-    "Bars and handles on different scales, so the coloured bars are not the ones that are counted"
+    "Bars and handles on different scales, so the coloured bars are not the ones that are counted",
+    "A total such as \"4 guests\" when the price or the seats depend on who they are",
+    "Counters that all go grey at once, with no word about the limit they share"
   ],
   "usedIn": [
     "product-editors",
@@ -182,7 +205,9 @@
     "product-listings",
     "point-of-sale",
     "product-pages",
-    "bills-expenses"
+    "bills-expenses",
+    "booking-screen",
+    "event-pages"
   ],
   "goesWith": [
     "text-fields",
@@ -289,6 +314,46 @@
       "howUsed": "An amount chosen by the customer can start from a suggested figure and have a lowest and a highest value.",
       "accessed": "2026-12-28",
       "verified": true
+    },
+    {
+      "title": "How to Manage Guest Options, Extra Guests, Price Per Guest in WPRentals",
+      "url": "https://help.wprentals.org/article/how-to-manage-guest-options/",
+      "publisher": "WP Rentals",
+      "howUsed": "An advanced guest picker with adults, children and infants apart, against a dropdown with one number. Capacity, extra guests above it, and a setting for whether children count.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Travelling with children",
+      "url": "https://www.airbnb.com/help/article/433",
+      "publisher": "Airbnb",
+      "howUsed": "Adults, children and infants are added to the search or while booking. Children fall under the host’s maximum number of guests.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Cloudbeds Booking Engine Plus filters and guest stepper behavior",
+      "url": "https://myfrontdesk.cloudbeds.com/hc/en-us/articles/41908793951643-Cloudbeds-Booking-Engine-Plus-Filters-Logic-and-Guest-Steppers",
+      "publisher": "Cloudbeds",
+      "howUsed": "A property chooses between one total and separate adults and children, each checked against the room. The children field goes away where no room takes children.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Passenger types",
+      "url": "https://docs.distribusion.com/dt/api/other-concepts/passenger-types",
+      "publisher": "Distribusion",
+      "howUsed": "Rules between the kinds: a largest group (9 in the example), no children without an adult, one adult for each infant. Age bands differ by carrier.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Children policies",
+      "url": "https://developers.booking.com/demand/docs/accommodations/child-policies",
+      "publisher": "Booking.com",
+      "howUsed": "Children are 0 to 17, and the real age of each child is needed for the right price. A child who stays free can still count toward the limit of the room.",
+      "accessed": "2026-12-28",
+      "verified": true
     }
   ],
   "variants": [
@@ -352,7 +417,7 @@
         ],
         "keyboard": [
           "Tab: into the box with everything selected",
-          "Up and Down: one more or one less, inside the limits",
+          "Up and Down: one more or one less, inside the limits. The new number is selected, so typing replaces it",
           "Enter: checks and tidies the number, selects it, and sends the form where there is one",
           "Escape: puts back the last number that was allowed"
         ],
@@ -520,7 +585,7 @@
       "name": "Number stepper",
       "usefulness": 86,
       "idea": "Minus and plus buttons around a number you can also type.",
-      "bestFor": "Quantities, guests and copies: small whole numbers with a sensible start.",
+      "bestFor": "Quantities, copies and seats: one small whole number with a sensible start.",
       "avoidWhen": "Numbers differ by hundreds, or there is no usual number to start from.",
       "tradeoffs": {
         "gains": [
@@ -616,7 +681,8 @@
       "alternatives": [
         "number-input",
         "common-amounts",
-        "date-time-fields"
+        "date-time-fields",
+        "guest-picker"
       ],
       "states": [
         "default",
@@ -961,6 +1027,134 @@
         "booking"
       ],
       "width": "small"
+    },
+    {
+      "id": "guest-picker",
+      "name": "Guest and passenger picker",
+      "usefulness": 58,
+      "idea": "One field reads \"2 adults, 1 child\"; press it for a plus and minus per kind.",
+      "bestFor": "Stays, travel, tables, classes and tickets: two to five kinds of people with one shared limit.",
+      "avoidWhen": "Only the total matters: use one stepper, one press against three. For groups over about ten, let people type.",
+      "tradeoffs": {
+        "gains": [
+          "Several numbers take the room of one field",
+          "The limit is explained where it is reached",
+          "Rules by age stand next to the counter they are about"
+        ],
+        "costs": [
+          "At least three presses for any change: open, plus or minus, close",
+          "Slow above about ten people: nothing can be typed or pasted",
+          "Rules between the kinds have to be right on the server too"
+        ]
+      },
+      "seenIn": [
+        "Airbnb (adults, children, infants)",
+        "WP Rentals (advanced guest picker)",
+        "Cloudbeds booking engine (adults and children)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Label \"Guests\" above a button that looks like the other fields: people icon, the sum in words, small arrow down",
+          "One line below the field: \"This room sleeps 4, plus 2 infants in cots.\"",
+          "A panel under the field, as wide as the field (360 px). One row per kind, adults first: name, age rule in small text, then minus, number, plus. The buttons are round, 36 px, 44 px on a phone, and the number stands between them without a box because it cannot be typed",
+          "Where the price depends on age: one small list per child under the row of children, three in a line",
+          "One line that explains: how many more fit, the limit, or why a press did nothing. At the limit it also holds the way out: \"Take a room for 6, +$40\"",
+          "Last line: the total against the limit in bold, \"3 of 4 guests\", and Done on the right"
+        ],
+        "flow": [
+          "The field reads \"2 adults, 1 child\". Press it: the panel opens",
+          "Press plus beside Children: 2, the field behind says \"2 adults, 2 children\" at once, the total says \"4 of 4 guests\"",
+          "The room is full: the plus of adults and children turns grey, the plus of infants does not, because they are not counted. The line says \"This room sleeps 4.\" with \"Take a room for 6, +$40\"",
+          "Press that: the limit is 6, the line says \"Now a room for 6, +$40.\" and the plus buttons work again. \"Back to a room for 4\" stays beside it as long as the people fit in one",
+          "Done, Escape or a press outside closes the panel. All three keep the numbers"
+        ],
+        "behaviour": [
+          "Every press counts at once. There is no Apply and no Cancel, because one press on the other button takes a step back",
+          "The sum names each kind that is not zero, in the order of the rows, with the right plural: \"2 adults, 1 child, 1 infant\". It is never shortened to \"3 guests\"; a long sum wraps",
+          "One shared limit for the kinds that count. A kind that does not count has its own limit (2 cots) and says so in its row",
+          "Lowest: one adult as soon as anybody is chosen. A press on the grey minus answers \"One adult has to come.\"",
+          "If nobody is chosen yet and a child or an infant is added, one adult comes along, and the line says so. Done with nobody chosen keeps the panel open, says \"Add at least one adult.\" and moves the focus to the plus of adults",
+          "A press on a grey button changes nothing and gives the reason in the line above the total, with a warning mark. Only a full room keeps the way out beside the reason: a larger room does not help with \"2 cots at most.\" or \"One adult has to come.\" At zero the grey minus needs no reason",
+          "Numbers that no longer fit, for example after another room was chosen, stay as they are. The field turns red: \"5 guests, but this room sleeps 4.\", with the larger room as a button. After that press the line below the field carries the new price: \"This room sleeps 6, plus 2 infants in cots. $40 more a night.\" Nobody is taken out silently",
+          "Ages: a new child adds an empty list \"Child 2\". Taking a child off removes the last list. The ages come into the sum: \"2 children aged 7 and 10\"",
+          "If an age is missing, Done keeps the panel open, marks the list and moves the focus to it. Closing in another way is allowed, and the field then says \"Add the age of child 2. It sets the price.\"",
+          "Nothing jumps: the explaining line keeps its height, and what appears does so below the button that was pressed",
+          "Holding a button does not repeat. The numbers are too small for it",
+          "Send one number per kind and the list of ages, never the sentence. Check the limits again on the server",
+          "Other rules of the same sort, where they apply: one adult for each infant (flights), nine in one booking, a kind that the place does not take is left out rather than shown at zero"
+        ],
+        "states": [
+          "Ordinary: panel open, 2 adults, 1 child, \"Room for 1 more.\"",
+          "At the limit: 4 of 4, plus greyed for adults and children, the larger room offered",
+          "Too many: closed, red, 5 guests in a room for 4, with a button that solves it",
+          "Ages: one list per child, for prices that depend on age",
+          "Age missing: closed, with the error under the field",
+          "Empty: \"Add guests\" in grey. Opening and closing it changes nothing. After Done with nobody, or if the form is sent like this, the field is red with \"Add at least one adult.\""
+        ],
+        "keyboard": [
+          "Enter or Space on the field: opens the panel, focus on the plus of adults",
+          "Tab: minus and plus of each row, then the ages, the way out, Done",
+          "Enter or Space: one step",
+          "Up and Down on either button of a row: one more, one fewer",
+          "Escape: closes, keeps the numbers, focus back on the field"
+        ],
+        "phone": "The panel is a sheet from the bottom with the title \"Guests\", 44 px buttons and a wide Done. The sheet stands on the bottom edge, so room for the ages is kept free from the start. Otherwise the next plus would slide away from under the thumb.",
+        "a11y": [
+          "The field is a button named by its label and its sum, \"Guests, 2 adults, 1 child\", and says whether the panel is open",
+          "The panel is a dialog named Guests. Each row is a group named by its kind and described by its age rule",
+          "Buttons say what they do: \"One more child\", \"One adult fewer\"",
+          "Half a second after the last press one message is read out: \"2 children. 4 of 4 guests. This room sleeps 4.\"",
+          "Grey buttons use aria-disabled, so they can be reached and can give their reason"
+        ],
+        "copy": [
+          "Give the ages in the row, not only the word: \"Aged 2 to 17\"",
+          "Say what a kind costs or counts: \"Under 2, free and not counted\"",
+          "The limit names its reason: \"This room sleeps 4.\", not \"Maximum reached\"",
+          "The way out names its price: \"Take a room for 6, +$40\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same rows in a sheet from the bottom, with Done under the thumb."
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "No field: the rows fill the screen of a ticket machine, with the price beside each kind."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "crown-value-scrubber",
+          "how": "One kind per page, the crown for the number."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Two adults and a child of seven.\" The answer repeats all of them and the limit."
+        }
+      ],
+      "alternatives": [
+        "step-or-type",
+        "number-input",
+        "date-ranges/stay-with-rules"
+      ],
+      "states": [
+        "default",
+        "at-the-limit",
+        "too-many",
+        "child-ages",
+        "age-missing",
+        "empty"
+      ],
+      "height": 440,
+      "width": "small",
+      "apps": [
+        "booking",
+        "commerce"
+      ]
     },
     {
       "id": "range-over-stock",

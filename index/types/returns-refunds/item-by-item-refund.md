@@ -3,8 +3,8 @@
 
 Set how many of each item come back, and the refund adds itself up beside them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds.md
-Rebuild it with the product's own components. Not tested yet.
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds.md
+Rebuild it with the product's own components. 
 
 - Best for: Shop staff refunding orders with several items, discounts, delivery and stock.
 - Avoid when: Nothing comes back, or there are no items: a price correction or a goodwill payment needs only an amount.
@@ -36,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The amount per item is what was paid for it after discounts. A code that covers the whole order is spread over the items by price when the order is placed
 - A quantity cannot go above what was bought less what was refunded before. A higher number typed in is set back to the most allowed
 - The refund never goes above what was paid less earlier refunds, and never below 0
+- After a refund the order opens with those items, that delivery and that money taken off. The empty form never comes back as if nothing had happened, because that invites a second refund
 - When a reason is a fault or a wrong item, the label fee switches off. When that is true for everything chosen, the delivery switches on
 - Whoever sets one of these boxes by hand keeps it: later changes do not overrule them
 - "Put back in stock" is on, except for faulty items
@@ -46,10 +47,11 @@ Rebuild it with the product's own components. Not tested yet.
 ## States
 
 - Nothing chosen: the box explains itself, the button is off and says "Choose items to refund"
-- Already refunded: the item has the date and amount in place of the stepper
+- Already refunded: the item has "Refunded today" or the date in place of the stepper, and the line under the title has the sum
 - Whole order: two payments, and "Nothing is left to refund after this"
 - Card refused: a full page says that no money has arrived, and offers a link for a bank account or store credit
 - Done: receipt with the amount in the title
+- All refunded: every row is settled and the button says "Nothing left to refund"
 
 ## Keyboard
 
@@ -59,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column. Quantity and amount go under the name, reason takes the full width. The button with the amount stays at the bottom of the screen, and the sum comes after the items.
+One column. Quantity and amount go under the name, reason takes the full width. The button with the amount stays at the bottom of the screen. When a fee or the delivery changes the amount, one line above it says so: "1 item $134.10, less $8.00 for the label".
 
 ## Accessibility
 
@@ -83,6 +85,15 @@ One column. Quantity and amount go under the name, reason takes the full width. 
 ## Also consider
 
 - [Refund by amount](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/refund-by-amount.md): Type an amount or pick a common one, give a reason, and see what you keep.
-- [Return inspection](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/return-inspection.md): Compare each item with what was announced; its condition sets refund and shelf.
+- [Return inspection](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/return-inspection.md): Check each item as it arrives. Its condition sets the refund and the shelf.
 - [Order detail page](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/order-detail-page.md) in Orders and dispatch: One order on one page, with the next step in a box on top.
 - Alternative to [Refund, exchange or store credit](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/refund-exchange-or-store-credit.md): Three cards side by side show what each way out gives, when, and what it costs.
+
+## Tested by agents, not by people
+
+- Feel: Like a till that does the sum: raise a number, and the money beside it follows at once.
+- Reached 6 of 16 goals, 1.4 presses on average, ease 3.3 of 7
+- Easy: What is owed is worked out from quantities and reasons.; The button names the sum, and the total is on the same screen on a desktop.
+- Hard: The label fee is taken off until a reason is chosen, and the reason is optional.; On a phone the sum is far below the items, so only the line above the button explains it.
+- Still open: A refund without a reason charges the label fee, also for a fault nobody mentioned
+- Verdict: ship

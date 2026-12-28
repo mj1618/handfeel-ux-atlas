@@ -94,3 +94,4 @@ One column: steps first, facts last. The time stands under the result. The repai
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
 - [Staged progress steps](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/stages-with-names.md) in Progress and long jobs: Named steps, one below the other: done, running now, still to come.
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
+- Alternative to [Job log with folding steps](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers/step-log.md) in Logs, errors and traces: The output of one run, folded into its steps. The step that failed is already open.

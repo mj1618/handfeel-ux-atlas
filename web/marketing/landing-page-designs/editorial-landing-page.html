@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marlpit: financial advice at a printed price</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Ledger paper, ink and one red. The red is for rules, reference marks, our own figure and the main action. */
+  :root {
+    color-scheme: light;
+    --paper: #e6ebe0; --sheet: #fbfcf8; --ink: #17201b; --soft: #49554c; --hair: #a9b4a6; --red: #a3212b; --red-deep: #7f1620;
+    --didone: Didot, "Bodoni 72", "Bodoni MT", "Playfair Display", "Noto Serif Display", "Libre Bodoni", "Times New Roman", "Liberation Serif", serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", "P052", Georgia, serif;
+    --humanist: "Gill Sans", "Gill Sans Nova", "Gill Sans MT", Calibri, Carlito, "Noto Sans", sans-serif;
+    --edge: clamp(20px, 4.4vw, 72px); --gap: 32px;
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; background: var(--paper); }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 19px/30px var(--serif); overflow-wrap: break-word; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, table { margin: 0; padding: 0; border: 0; }
+  ol, ul { list-style: none; }
+  h1, h2, h3, th { font-weight: 400; } h1, h2 { font-family: var(--didone); text-wrap: balance; } p { text-wrap: pretty; }
+  h2 { font-size: clamp(40px, 5vw, 68px); line-height: 1.02; letter-spacing: -.018em; } h2:focus, h3:focus { outline: 0; }
+  h3 { font: 600 21px/28px var(--serif); }
+  a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; } a:hover { color: var(--red); }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 4px; border-radius: 0; }
+  .note { font: 400 16px/23px var(--humanist); color: var(--soft); }
+  .num { font-variant-numeric: lining-nums tabular-nums; }
+  .page { max-width: 1640px; margin-inline: auto; padding-inline: var(--edge); }
+  .skip { position: absolute; left: 20px; top: -90px; z-index: 5; padding: 10px 16px; background: var(--ink); color: var(--sheet); } .skip:focus { top: 12px; color: var(--sheet); }
+  .act { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px 28px 7px; border: 0; border-radius: 0; background: var(--red); color: var(--sheet); font: 600 19px/24px var(--serif); text-decoration: none; cursor: pointer; transition: background .15s; }
+  .act:hover { background: var(--red-deep); color: var(--sheet); } .act:active { background: var(--ink); }
+
+  /* Masthead */
+  .mast { display: flex; align-items: center; gap: 8px 36px; padding-block: 18px 16px; border-bottom: 1px solid var(--ink); position: relative; }
+  .mast::after { content: ""; position: absolute; inset: auto 0 -5px; border-bottom: 3px solid var(--ink); }
+  .name { font: 400 38px/44px var(--didone); letter-spacing: -.02em; text-decoration: none; margin-right: auto; } .name:hover { color: var(--ink); }
+  .mast nav { display: flex; gap: 32px; } .mast nav a, .mast button { display: inline-flex; align-items: center; min-height: 44px; font: 400 18px/24px var(--humanist); text-decoration: none; }
+  .mast nav a:hover { text-decoration: underline; } .mast button { display: none; padding: 0 0 0 12px; border: 0; background: none; color: inherit; cursor: pointer; }
+
+  /* Opening */
+  .open { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: 48px; padding-top: 5px; }
+  .open__words { padding-block: clamp(32px, 4vw, 60px) 48px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-width: 0; }
+  h1 { font-size: clamp(60px, 11.1vw, 172px); line-height: .88; letter-spacing: -.038em; margin-left: -.03em; }
+  h1 span { display: block; } h1 .in { padding-left: .92em; } h1 em { font-style: italic; letter-spacing: -.03em; }
+  .open__foot { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+  .stand { font-size: 22px; line-height: 32px; margin-bottom: 26px; }
+  .rates { font: 400 18px/24px var(--humanist); border-top: 1px solid var(--ink); }
+  .rates div { display: flex; align-items: baseline; gap: 8px; padding: 9px 0 8px; border-bottom: 1px solid var(--hair); }
+  .rates div::before { content: ""; order: 1; flex: 1; min-width: 12px; border-bottom: 2px dotted var(--soft); transform: translateY(-4px); }
+  .rates dt { order: 0; } .rates dd { order: 2; font: 400 24px/26px var(--didone); white-space: nowrap; } .rates .nil { color: var(--red); }
+  .rates + .note { margin-top: 10px; }
+  .plate { margin-right: calc(var(--edge) * -1); position: relative; min-height: 640px; border-left: 1px solid var(--ink); }
+  .plate svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  /* Every later part: a side head, the red ledger rule, then the matter */
+  .part { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); border-top: 1px solid var(--ink); }
+  .part__side { padding: 28px 28px 40px 0; } .part__side .note { max-width: 26ch; }
+  .part__main { min-width: 0; padding: 72px 0 88px 40px; position: relative; }
+  .part__main::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border: solid var(--red); border-width: 0 1px; }
+  .part__side h3 { font: italic 400 26px/32px var(--serif); margin-bottom: 8px; }
+
+  .essay { columns: 2; column-gap: 44px; column-rule: 1px solid var(--hair); margin-top: 44px; hyphens: auto; }
+  .essay p + p { text-indent: 1.4em; } .essay p { orphans: 3; widows: 3; }
+  .essay p:first-child::first-letter { float: left; font: 400 118px/88px var(--didone); padding: 8px 10px 0 0; color: var(--red); }
+  sup { font: 600 13px/0 var(--humanist); vertical-align: 7px; } sup a { color: var(--red); text-decoration: none; padding: 8px 5px; } sup a:hover { text-decoration: underline; }
+  .pull { margin: 56px 0 0 -40px; padding: 30px 0 0 40px; border-top: 1px solid var(--ink); }
+  .pull p { font: italic 400 clamp(32px, 4vw, 54px)/1.12 var(--didone); letter-spacing: -.015em; max-width: 19em; }
+  .pull footer { margin-top: 16px; }
+  .feet { margin-top: 48px; padding-top: 14px; position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 44px; }
+  .feet::before { content: ""; position: absolute; top: 0; left: 0; width: 120px; border-top: 1px solid var(--ink); }
+  .feet li { display: grid; grid-template-columns: 16px 1fr; } .feet b { color: var(--red); font-weight: 600; } .feet a { padding: 6px 4px; }
+
+  /* Figures */
+  .fig__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 20px 44px; align-items: end; margin-bottom: 30px; }
+  .read { font-size: 21px; line-height: 31px; } .read b { font-weight: 600; } .read .ours { color: var(--red); }
+  .chart svg { display: block; width: 100%; overflow: visible; font: 400 16px var(--humanist); }
+  .slide { display: block; font: 400 16px/22px var(--humanist); } .slide span { display: flex; justify-content: space-between; gap: 16px; margin-top: 2px; }
+  .slide output { font: 400 26px/30px var(--didone); }
+  input[type=range] { -webkit-appearance: none; appearance: none; display: block; height: 44px; margin: 0; background: none; cursor: ew-resize; }
+  input[type=range]::-webkit-slider-runnable-track { height: 1px; background: var(--ink); } input[type=range]::-moz-range-track { height: 1px; background: var(--ink); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -14px; border: 7px solid var(--paper); border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+  input[type=range]::-moz-range-thumb { box-sizing: border-box; width: 28px; height: 28px; border: 7px solid var(--paper); border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+  .cap { margin-top: 22px; max-width: 70ch; } .cap b { color: var(--ink); font-weight: 600; }
+
+  /* The specimen page */
+  .spec { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; margin-top: 48px; align-items: start; }
+  .sheet { position: relative; background: var(--sheet); padding: 38px 40px 26px; font-size: 17px; line-height: 26px; box-shadow: 0 0 0 1px var(--hair), 9px 9px 0 -1px var(--sheet), 9px 9px 0 0 var(--hair), 18px 18px 0 -1px var(--sheet), 18px 18px 0 0 var(--hair); }
+  .sheet header { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+  .sheet h3 { font: 400 32px/36px var(--didone); margin: 24px 0 8px; }
+  .sheet li { display: grid; grid-template-columns: 26px minmax(0, 1fr); padding: 13px 0; border-top: 1px solid var(--hair); } .sheet li:first-child { border-top: 0; } .sheet li > span:first-child { font-family: var(--didone); font-size: 22px; }
+  .sheet small { display: block; font: 400 15px/21px var(--humanist); color: var(--soft); } .sheet .leave { font-style: italic; } .sheet .fol { text-align: right; padding-top: 12px; border-top: 1px solid var(--ink); }
+  .mk { font: italic 600 19px/27px var(--serif); color: var(--red); }
+  .keys > div { display: grid; grid-template-columns: 26px minmax(0, 1fr); padding: 18px 0; border-top: 1px solid var(--hair); } .keys > div:first-child { border-top: 1px solid var(--ink); }
+  .keys dd { grid-column: 2; font-size: 18px; line-height: 27px; } .keys dt { display: contents; font-weight: 600; }
+
+  /* The account */
+  .bars { width: 100%; border-collapse: collapse; margin-top: 40px; font: 400 18px/24px var(--humanist); } .bars th, .bars td { text-align: left; padding: 11px 0; border-top: 1px solid var(--hair); vertical-align: middle; } .bars tr:first-child > * { border-top-color: var(--ink); } .bars tr:last-child > * { border-bottom: 1px solid var(--ink); }
+  .bars th { width: 30%; padding-right: 20px; } .bars td:last-child { width: 72px; text-align: right; font: 400 26px/28px var(--didone); }
+  .bar { display: block; height: 30px; width: var(--w); border: 1px solid var(--ink); }
+  .h1 { background: var(--ink); } .h2 { background: repeating-linear-gradient(135deg, var(--ink) 0 1.5px, transparent 1.5px 5px); } .h3 { background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 4px); } .h0 { width: 0; border-width: 0 0 0 3px; border-color: var(--red); }
+  .bars .nil { color: var(--red); }
+  .facts { display: grid; grid-template-columns: 1.3fr 1fr 1fr; margin-top: 56px; } .facts > div { padding: 0 24px 0 24px; border-left: 1px solid var(--hair); } .facts > div:first-child { padding-left: 0; border: 0; }
+  .facts dt { font: 400 clamp(56px, 7vw, 100px)/.95 var(--didone); letter-spacing: -.03em; } .facts dd { margin-top: 10px; font: 400 17px/24px var(--humanist); color: var(--soft); max-width: 24ch; }
+
+  /* The fees */
+  .fees { margin-top: 44px; } .fee { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr) 190px; gap: 8px 36px; align-items: baseline; padding: 26px 0; border-top: 1px solid var(--ink); } .fee:last-child { border-bottom: 1px solid var(--ink); }
+  .fee h3 { font: 400 32px/36px var(--didone); } .fee p:not(.fee__n) { font-size: 18px; line-height: 27px; } .fee__n { font: 400 clamp(48px, 5vw, 70px)/1 var(--didone); letter-spacing: -.03em; text-align: right; } .fee__n small { display: block; margin-top: 6px; font: 400 16px/22px var(--humanist); letter-spacing: 0; color: var(--soft); }
+  .fees + .note { margin-top: 18px; max-width: 64ch; }
+
+  /* Set as an interview */
+  .talk { columns: 2; column-gap: 44px; column-rule: 1px solid var(--hair); margin-top: 44px; } .talk > div { break-inside: avoid; margin-bottom: 30px; }
+  .talk dt { font: italic 400 24px/31px var(--serif); margin-bottom: 6px; }
+
+  /* The reply coupon */
+  .reply { padding: 72px 0 96px; border-top: 1px solid var(--ink); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+  .reply > div > p { margin-top: 22px; max-width: 32ch; font-size: 21px; line-height: 31px; }
+  .coupon { position: relative; background: var(--sheet); outline: 2px dashed var(--ink); outline-offset: -1px; padding: 40px 44px 44px; } .coupon__cut { position: absolute; left: 32px; top: -15px; width: 38px; height: 30px; color: var(--ink); }
+  .coupon h3 { font: 400 34px/38px var(--didone); margin-bottom: 20px; }
+  .fld { margin-bottom: 22px; } .fld label, legend { display: block; padding: 0; font: 400 17px/22px var(--humanist); }
+  .fld input { display: block; box-sizing: border-box; width: 100%; height: 48px; padding: 4px 2px 0; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: none; color: var(--ink); font: 400 22px/30px var(--serif); } .fld input:focus { outline: 0; border-bottom: 3px solid var(--red); }
+  .fld input[aria-invalid=true] { border-bottom: 3px solid var(--red); } .err { margin-top: 7px; font: 600 16px/22px var(--humanist); color: var(--red); }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; margin: 6px 0 26px; } .opts label { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 18px; line-height: 24px; cursor: pointer; }
+  .opts input { appearance: none; -webkit-appearance: none; flex: none; width: 20px; height: 20px; margin: 0; border: 1px solid var(--ink); border-radius: 0; background: none; display: grid; place-items: center; } .opts input:checked::after { content: ""; width: 22px; height: 22px; background: linear-gradient(45deg, transparent 45%, var(--red) 45% 55%, transparent 55%), linear-gradient(-45deg, transparent 45%, var(--red) 45% 55%, transparent 55%); }
+  .coupon .act { width: 100%; } .coupon .note { margin-top: 14px; }
+  .coupon, .sent { min-width: 0; } .sent { overflow-wrap: anywhere; } .sent p { font-size: 20px; line-height: 31px; margin-bottom: 18px; } .sent h3 { font-size: 46px; line-height: 50px; } .link { padding: 0; min-height: 44px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; } .link:hover { color: var(--red); }
+
+  .colo { background: var(--ink); color: var(--paper); } .colo .page { display: grid; grid-template-columns: 3fr 4fr 5fr; gap: 28px 48px; padding-block: 48px 56px; } .colo .name { font-size: 54px; line-height: 56px; margin: 0; } .colo .name:hover, .colo a:hover { color: var(--sheet); } .colo .note { color: var(--hair); } .colo a { display: inline-flex; align-items: center; min-height: 36px; } .colo ul { font: 400 17px/24px var(--humanist); columns: 2; } .colo :focus-visible { outline-color: var(--sheet); }
+
+  @media (max-width: 1080px) { .talk, .essay { column-gap: 32px; } .open { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); column-gap: 28px; } .open__foot { grid-template-columns: 1fr; gap: 32px; } .spec { grid-template-columns: 1fr; gap: 60px; } .part { grid-template-columns: minmax(0, 1fr); } .part__side { padding: 22px 0 0; } .part__side .note { max-width: none; } .part__side h3 { display: inline; margin-right: 10px; } .part__side .note { display: inline; } .part__main { padding: 40px 0 72px; } .part__main::before { display: none; } .part { border-top: 3px double var(--red); border-top-width: 4px; } .pull { margin-left: 0; padding-left: 0; } .reply { grid-template-columns: 1fr; gap: 44px; } .reply > div > p { max-width: 50ch; } }
+  @media (max-width: 760px) {
+    body { font-size: 18px; line-height: 28px; }
+    .mast { padding-block: 8px 6px; flex-wrap: wrap; } .name { font-size: 32px; } .mast button { display: inline-flex; } .mast nav { display: none; flex: 1 1 100%; flex-direction: column; gap: 0; } .mast nav.is-open { display: flex; } .mast nav a { min-height: 48px; border-top: 1px solid var(--hair); }
+    .open { display: block; } .open__words { padding-block: 34px 36px; gap: 30px; } h1 { font-size: clamp(66px, 20.6vw, 120px); } h1 .in { padding-left: .34em; } .stand { font-size: 20px; line-height: 29px; } .open .act { width: 100%; box-sizing: border-box; }
+    .plate { margin-inline: calc(var(--edge) * -1); min-height: 0; aspect-ratio: 1 / 1.06; border: solid var(--ink); border-width: 1px 0; }
+    .essay, .talk { columns: 1; } .essay { margin-top: 28px; hyphens: manual; } .feet, .fig__top, .opts { grid-template-columns: minmax(0, 1fr); } .pull { margin-top: 40px; }
+    .part + .part { margin-top: 0; } .part__main { padding: 30px 0 60px; } .spec { margin-top: 32px; } .sheet { padding: 26px 22px 18px; margin-right: 18px; }
+    .bars th { width: auto; } .bars tr { display: grid; grid-template-columns: 1fr auto; border-top: 1px solid var(--hair); padding: 12px 0; } .bars tr > * { border: 0 !important; padding: 0; } .bars td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; margin-top: 6px; } .bars th { align-self: end; } .bars td:last-child { width: auto; }
+    .facts { grid-template-columns: 1fr 1fr; gap: 30px 0; } .facts > div:first-child { grid-column: 1 / -1; } .facts > div:nth-child(2) { padding-left: 0; border: 0; } .facts > div { padding-right: 12px; } .facts dt { font-size: 68px; } .facts > div:first-child dt { font-size: 104px; }
+    .fee { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; } .fee p:not(.fee__n) { grid-column: 1 / -1; grid-row: 2; } .fee h3 { font-size: 28px; line-height: 32px; } .fee__n { font-size: 44px; }
+    .reply { padding: 48px 0 64px; } .coupon { padding: 32px 22px 28px; } .colo .page { grid-template-columns: 1fr; } .colo a { min-height: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .act { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="page" id="start">
+  <header class="mast">
+    <a class="name" href="#start">Marlpit</a>
+    <button type="button" id="contents" aria-expanded="false" aria-controls="nav">Contents</button>
+    <nav id="nav" aria-label="Main"><a href="#argument">Why a fixed fee</a><a href="#plan">What you get</a><a href="#account">Our own accounts</a><a href="#fees">Fees</a><a href="#questions">Questions</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="open" aria-labelledby="h1">
+      <div class="open__words">
+        <h1 id="h1"><span>The price</span> <span class="in">of advice,</span> <span><em>in print.</em></span></h1>
+        <div class="open__foot">
+          <div>
+            <p class="stand">Marlpit is an independent financial adviser. You pay one fixed fee, agreed in writing before we begin, and nobody else pays us anything.</p>
+            <a class="act" href="#reply" data-reply>Ask for a free first call</a>
+          </div>
+          <div>
+            <dl class="rates num"><div><dt>A first plan</dt><dd>$3,300</dd></div><div><dt>A yearly review</dt><dd>$2,900</dd></div><div><dt>Commission</dt><dd class="nil">None</dd></div></dl>
+            <p class="note">Fees for 2026–27, including GST.</p>
+          </div>
+        </div>
+      </div>
+      <figure class="plate"><svg id="plate" viewBox="0 0 480 820" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Engraving of poplars on rolling hills under a red sun"></svg></figure>
+    </section>
+
+    <section class="part" id="argument" aria-labelledby="h-arg">
+      <div class="part__side"><h3>The argument</h3><p class="note">Why we stopped counting in per cent.</p></div>
+      <div class="part__main">
+        <h2 id="h-arg">The work is the same size. The&nbsp;bill should be too.</h2>
+        <div class="essay" lang="en-AU">
+          <p>Advice is often priced as a share of what you own. It sounds modest, one per cent, until you notice that the bill grows each time your savings do, whether or not anybody did more work that year.<sup><a href="#f1" id="r1" aria-label="Footnote 1">1</a></sup></p>
+          <p>A plan for a couple with $900,000 takes us about as long as a plan for a couple with $400,000. The same meetings, the same reading, the same twenty-odd pages. So it costs the same.</p>
+          <p>A fixed fee also changes what we can say. We earn nothing extra if you invest more, borrow more or move an account to somebody we know. When the right answer is to pay off the house, or to do nothing at all, it costs us nothing to write that down.<sup><a href="#f2" id="r2" aria-label="Footnote 2">2</a></sup></p>
+          <p>There is a catch, and you should hear it from us. If you have less than about $290,000 to look after, one per cent would be the smaller bill. The figure below shows where the lines cross.</p>
+        </div>
+        <ol class="feet note"><li id="f1"><b>1</b><span>One per cent is used here as a round example. Ask any adviser for their own rate, in dollars. <a href="#r1" aria-label="Back to the text, note 1">Back</a></span></li><li id="f2"><b>2</b><span>We hold no shares in, and take no payment from, any fund, bank or insurer. <a href="#r2" aria-label="Back to the text, note 2">Back</a></span></li></ol>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="h-fig">
+      <div class="part__side"><h3>Figure 1</h3><p class="note">Move the marker to your own number. It stays on this page.</p></div>
+      <figure class="part__main">
+        <div class="fig__top"><h2 id="h-fig">Where the lines cross</h2><p class="read num" id="read" aria-live="polite"></p></div>
+        <div class="chart" id="chart"></div>
+        <label class="slide" id="slide"><input type="range" id="bal" min="50000" max="1500000" step="10000" value="800000"><span>Savings and investments <output class="num" id="balout" for="bal"></output></span></label>
+        <figcaption class="cap note"><b>Yearly cost of advice, by amount looked after.</b> Black: one per cent of the balance. Red: our yearly review. Fees only. It says nothing about returns, and it is not a forecast.</figcaption>
+      </figure>
+    </section>
+
+    <section class="part" id="plan" aria-labelledby="h-plan">
+      <div class="part__side"><h3>What you get</h3><p class="note">A page from a sample plan, with our notes beside it.</p></div>
+      <div class="part__main">
+        <h2 id="h-plan">Twenty-four pages you will actually read</h2>
+        <div class="spec">
+          <article class="sheet" aria-label="Sample page from a plan">
+            <header class="note"><span>Plan for a couple, both 58</span><span>Sample</span></header>
+            <h3>What to decide this year <span class="mk" aria-hidden="true">a</span></h3>
+            <ol>
+              <li><span>1</span><span>Pick a date to stop work, even a loose one. We have planned around June 2031.</span></li>
+              <li><span>2</span><span>Agree what an ordinary year costs you. We make it $74,200. <span class="mk" aria-hidden="true">b</span><small>From your own statements, July to June. Workings on page 9.</small></span></li>
+              <li><span>3</span><span>Sign new wills. Yours name a house you sold in 2017.</span></li>
+              <li class="leave"><span>4</span><span>Leave the mortgage alone. Nothing here needs fixing. <span class="mk" aria-hidden="true">c</span></span></li>
+            </ol>
+            <p class="fol note">4</p>
+          </article>
+          <dl class="keys">
+            <div><dt><span class="mk">a</span><span><b>Decisions come first</b></span></dt><dd>Page four, not page sixty. The reasoning follows for whoever wants it.</dd></div>
+            <div><dt><span class="mk">b</span><span><b>Every number has an address</b></span></dt><dd>You can trace each figure to a statement you gave us, and tell us when it is wrong.</dd></div>
+            <div><dt><span class="mk">c</span><span><b>We say what to leave alone</b></span></dt><dd>About a third of what we write is a reason not to do something.</dd></div>
+            <div><dt><span class="mk">&amp;</span><span><b>Then we sit down together</b></span></dt><dd>Two meetings before the plan, one after, and a year of questions by email.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="account" aria-labelledby="h-acc">
+      <div class="part__side"><h3>Our own accounts</h3><p class="note">Figure 2. Income in the year to 30 June 2026, published every August.</p></div>
+      <div class="part__main">
+        <h2 id="h-acc">Who paid us last year? You did.</h2>
+        <table class="bars num"><caption class="ui-sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Marlpit's income by source</caption><tbody>
+          <tr><th scope="row">First plans</th><td><span class="bar h1" style="--w:49%"></span></td><td>49%</td></tr>
+          <tr><th scope="row">Yearly reviews</th><td><span class="bar h2" style="--w:44%"></span></td><td>44%</td></tr>
+          <tr><th scope="row">Advice by the hour</th><td><span class="bar h3" style="--w:7%"></span></td><td>7%</td></tr>
+          <tr><th scope="row">Commission, referrals, gifts</th><td><span class="bar h0"></span></td><td class="nil">Nil</td></tr>
+        </tbody></table>
+        <dl class="facts num"><div><dt>218</dt><dd>households on a yearly review, looked after by four advisers</dd></div><div><dt>93%</dt><dd>of them renewed for another year</dd></div><div><dt>11</dt><dd>people we told, on the first call, that they did not need us</dd></div></dl>
+        <blockquote class="pull"><p>“I had been told what to buy for twenty years. Nobody had ever told me what I could stop worrying about.”</p><footer class="note">A retired school principal, client since 2019</footer></blockquote>
+      </div>
+    </section>
+
+    <section class="part" id="fees" aria-labelledby="h-fee">
+      <div class="part__side"><h3>Fees</h3><p class="note">For the financial year 2026–27, including GST.</p></div>
+      <div class="part__main">
+        <h2 id="h-fee">Three prices. That is the list.</h2>
+        <div class="fees num">
+          <div class="fee"><h3>A first plan</h3><p>Three meetings and a written plan. Half when we start, half when you have it in your hands.</p><p class="fee__n">$3,300<small>once</small></p></div>
+          <div class="fee"><h3>A yearly review</h3><p>One long meeting, an updated plan and your questions answered all year. Stop whenever you like.</p><p class="fee__n">$2,900<small>a year</small></p></div>
+          <div class="fee"><h3>By the hour</h3><p>For a single question, such as reading a contract before you sign it.</p><p class="fee__n">$280<small>an hour</small></p></div>
+        </div>
+        <p class="note">Tax returns, legal documents and fund or platform charges are billed by whoever provides them. We list those in your plan, in dollars.</p>
+      </div>
+    </section>
+
+    <section class="part" id="questions" aria-labelledby="h-q">
+      <div class="part__side"><h3>Questions</h3><p class="note">The five we hear most on a first call.</p></div>
+      <div class="part__main">
+        <h2 id="h-q">Asked, and answered</h2>
+        <dl class="talk">
+          <div><dt>Do I have enough money to need an adviser?</dt><dd>Perhaps not. The first call is free so that we can tell you. If a library book would do, we will name the book.</dd></div>
+          <div><dt>Will you manage my investments?</dt><dd>No. We write the plan and you stay in charge of the accounts. If you want help with the forms, we sit beside you and do them together.</dd></div>
+          <div><dt>What happens on the first call?</dt><dd>Twenty-five minutes by phone or video. You talk for most of it. Have nothing ready: no statements, no passwords.</dd></div>
+          <div><dt>Can the fee change, and can we stop?</dt><dd>No. It is in the letter you sign. If the work turns out larger than we thought, that is our mistake to pay for. You can stop whenever you like.</dd></div>
+          <div><dt>Do we have to come to the office?</dt><dd>Only if you like the biscuits. Around half our clients have never been.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="reply" id="reply" aria-labelledby="h-r">
+      <div><h2 id="h-r">Twenty&#8209;five minutes, no charge, no&nbsp;homework</h2><p>Send the coupon. An adviser writes back within two working days with times to choose from.</p></div>
+      <div class="coupon">
+        <svg class="coupon__cut" viewBox="0 0 38 30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9.5 36 23M12 20.500 36 7" stroke-linecap="round"/><circle cx="7.500" cy="7" r="5" fill="var(--sheet)"/><circle cx="7.500" cy="23" r="5" fill="var(--sheet)"/></svg>
+        <form id="form" novalidate>
+          <h3>Please call me</h3>
+          <div class="fld"><label for="who">Your name</label><input id="who" autocomplete="name" aria-describedby="who-e"><p class="err" id="who-e" hidden>Write a name, so we know who to ask for.</p></div>
+          <div class="fld"><label for="mail">Email</label><input id="mail" type="email" autocomplete="email" aria-describedby="mail-e"><p class="err" id="mail-e" hidden></p></div>
+          <fieldset><legend>What is on your mind?</legend><div class="opts"><label><input type="radio" name="topic" value="stopping work" checked>Stopping work</label><label><input type="radio" name="topic" value="an inheritance">An inheritance</label><label><input type="radio" name="topic" value="a house">A house</label><label><input type="radio" name="topic" value="something else">Something else</label></div></fieldset>
+          <button class="act" type="submit">Send the coupon</button>
+          <p class="note">We use this to arrange one call. No newsletter.</p>
+        </form>
+        <div class="sent" id="sent" hidden><h3 tabindex="-1" id="sent-h"></h3><p id="sent-p"></p><p>Until then there is nothing to prepare.</p><button class="link" type="button" id="again">Change something</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+<footer class="colo"><div class="page">
+  <a class="name" href="#start">Marlpit</a>
+  <ul><li><a href="#argument">Why a fixed fee</a></li><li><a href="#plan">What you get</a></li><li><a href="#account">Our own accounts</a></li><li><a href="#fees">Fees</a></li><li><a href="#questions">Questions</a></li><li><a href="#reply" data-reply>First call</a></li></ul>
+  <p class="note">This page is general information. It does not take account of your goals, your situation or your needs, and nothing here is a recommendation to buy or sell anything. Marlpit is an invented business. Set in Didot, Iowan and Gill Sans, or their nearest relations on your computer.</p>
+</div></footer>
+<script>
+const $ = id => document.getElementById(id);
+
+/* Plate: an engraving made of tapering lines. Each line is a filled shape, so its weight can carry the shading. */
+(() => {
+  const W = 480, INK = 'var(--ink)', out = [];
+  const stroke = (y, w, a = 0, b = W, n = 48) => { let t = '', u = ''; for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, yy = y(x), h = Math.max(.2, w(x, yy)) / 2; t += `${i ? 'L' : 'M'}${x.toFixed(1)} ${(yy - h).toFixed(2)}`; u = `L${x.toFixed(1)} ${(yy + h).toFixed(2)}` + u; } return t + u + 'Z'; };
+  const SX = 318, SY = 236, R = 74; let d = '';
+  for (let y = 4; y < 560; y += 6.500) d += stroke(x => y + Math.sin(x / 90 + y / 60) * 1.500, (x, yy) => { const far = Math.hypot(x - SX, (yy - SY) * 1.1); return far < R + 9 ? .01 : .5 + Math.min(3.300, Math.max(0, far - R) / 95) * (1 - y / 760); });
+  out.push(`<path d="${d}" fill="${INK}"/><circle cx="${SX}" cy="${SY}" r="${R + 5}" fill="var(--paper)"/><circle cx="${SX}" cy="${SY}" r="${R}" fill="var(--red)"/>`);
+  const tree = (x, base, h, w) => { let p = ''; for (let i = 0; i < h; i += 3.600) { const t = i / h, half = w * Math.pow(Math.sin(Math.PI * Math.pow(t, .62)), .8) + .6 + Math.sin(i * 2.7) * 1.300, y = base - h + i; p += stroke(q => y + (q - x) * (q - x) / (w * 9), q => .5 + 3 * Math.pow(Math.min(1, Math.max(0, (x + half * .7 - q) / (half * 2))), .8), x - half, x + half, 8); }
+    out.push(`<ellipse cx="${x}" cy="${base - h * .55}" rx="${w * .9}" ry="${h * .45}" fill="var(--paper)"/><path d="${p}M${x - 1.500} ${base - 8}h3v12h-3Z" fill="${INK}"/>`); };
+  const hills = [
+    [x => 430 - 46 * Math.sin(x / 120 + .5) - 14 * Math.sin(x / 47), 5, .7, 1.100],
+    [x => 492 + 44 * Math.sin(x / 105 + 1.300), 5.500, .8, 1.700],
+    [x => 566 - 52 * Math.sin(x / 138 + .2), 6.500, .9, 2.500],
+    [x => 668 + 40 * Math.sin(x / 118 + 2.300), 8, 1.100, 3.900]];
+  hills.forEach(([f, gap, lo, hi], k) => {
+    let edge = ''; for (let x = 0; x <= W; x += 8) edge += `${x ? 'L' : 'M'}${x} ${f(x).toFixed(1)}`;
+    out.push(`<path d="${edge}V830H0Z" fill="var(--paper)"/>`);
+    let p = stroke(f, () => 1.500);
+    for (let j = 1; j < 34; j++) p += stroke(x => f(x) + j * gap * (.75 + .5 * Math.sin(x / 160 + k) ** 2) + j * j * .05, x => { const s = (f(x + 6) - f(x - 6)) / 12, lit = .5 + s * (k % 2 ? 1.300 : 1.400) * (x < SX ? 1 : -1); return lo + (hi - lo) * Math.min(1, Math.max(0, lit)) + Math.min(1.200, j * .03) - Math.max(0, 1 - j / 4) * .5; });
+    out.push(`<path d="${p}" fill="${INK}"/>`);
+    if (k === 1) [[44, 92, 9], [68, 104, 10], [93, 96, 9], [116, 84, 8]].forEach(([x, h, w]) => tree(x, f(x) + 5, h, w));
+    if (k === 2) [[372, 170, 16], [408, 196, 18], [446, 178, 17]].forEach(([x, h, w]) => tree(x, f(x) + 8, h, w));
+    if (k === 2) { const x = 232, y = f(232) + 8; out.push(`<path d="M${x - 24} ${y}v-26l24-17 24 17v26Z" fill="var(--sheet)" stroke="${INK}" stroke-width="1.500"/><path d="M${x} ${y - 43}l24 17v26h-20v-28Z" fill="${INK}"/><path d="M${x - 16} ${y - 20}h8v9h-8Z" fill="${INK}"/><path d="M${x - 14} ${y - 34}v-13h7v8Z" fill="${INK}"/>`); }
+  });
+  $('plate').innerHTML = out.join('');
+})();
+
+/* Figure 1 */
+const bal = $('bal'), usd = n => '$' + Math.round(n).toLocaleString('en-AU'), FIX = 2900, MAX = 1500000;
+function draw() {
+  const w = Math.max(280, $('chart').clientWidth), H = w < 560 ? 300 : 380, L = 58, R = 16, T = 18, B = 34, v = +bal.value;
+  const x = n => L + n / MAX * (w - L - R), y = n => H - B - n / 15000 * (H - B - T), narrow = w < 560;
+  let s = `<defs><pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="var(--ink)" stroke-width="1.200"/></pattern></defs>`;
+  for (const n of [0, 5000, 10000, 15000]) s += `<path d="M${L} ${y(n)}H${w - R}" stroke="${n ? 'var(--hair)' : 'var(--ink)'}"/><text x="${L - 10}" y="${y(n) + 5}" text-anchor="end" fill="var(--soft)">${n ? '$' + n / 1000 + 'k' : '0'}</text>`;
+  for (const n of [500000, 1000000, 1500000]) s += `<path d="M${x(n)} ${y(0)}v6" stroke="var(--ink)"/><text x="${x(n)}" y="${H - 8}" text-anchor="${n === MAX ? 'end' : 'middle'}" fill="var(--soft)">${n < 1e6 ? '$500,000' : n === 1e6 ? '$1m' : '$1.5m'}</text>`;
+  s += `<path d="M${x(290000)} ${y(FIX)}L${x(v)} ${y(v / 100)}V${y(FIX)}Z" fill="url(#hat)"/><path d="M${x(0)} ${y(0)}L${x(MAX)} ${y(15000)}" stroke="var(--ink)" stroke-width="2"/><path d="M${L} ${y(FIX)}H${w - R}" stroke="var(--red)" stroke-width="4"/>`;
+  s += `<path d="M${x(v)} ${T - 8}V${H - B}" stroke="var(--ink)" stroke-dasharray="2 4"/><circle cx="${x(v)}" cy="${y(v / 100)}" r="6" fill="var(--ink)"/><circle cx="${x(v)}" cy="${y(FIX)}" r="7" fill="var(--red)" stroke="var(--paper)" stroke-width="2"/>`;
+  s += `<g paint-order="stroke" stroke="var(--paper)" stroke-width="6" stroke-linejoin="round" font-size="17"><text x="${x(narrow ? 720000 : 1120000) - 14}" y="${y(narrow ? 8300 : 11900)}" text-anchor="end" fill="var(--ink)">One per cent</text><text x="${w - R}" y="${y(FIX) + 25}" text-anchor="end" fill="var(--red)" font-weight="600">Marlpit, ${usd(FIX)}</text>${narrow ? '' : `<text x="${x(290000) + 4}" y="${y(FIX) + 25}" font-style="italic" fill="var(--ink)">They cross at $290,000</text>`}</g>`;
+  $('chart').innerHTML = `<svg viewBox="0 0 ${w} ${H}" height="${H}" aria-hidden="true">${s}</svg>`;
+  const st = 14; bal.style.marginLeft = x(50000) - st + 'px'; bal.style.width = x(MAX) - x(50000) + 28 + 'px';
+  const gap = v / 100 - FIX; $('balout').textContent = usd(v); bal.setAttribute('aria-valuetext', usd(v));
+  $('read').innerHTML = `On ${usd(v)}, one per cent is <b>${usd(v / 100)}</b> a year. Our review is <b class="ours">${usd(FIX)}</b>. ${gap > 0 ? `You would keep the ${usd(gap)} between them.` : gap < 0 ? `One per cent is cheaper by ${usd(-gap)}.` : 'They cost the same.'}`;
+}
+bal.addEventListener('input', draw); new ResizeObserver(draw).observe($('chart'));
+
+/* Contents on a phone */
+const nav = $('nav'), con = $('contents'), menu = on => { nav.classList.toggle('is-open', on); con.setAttribute('aria-expanded', on); };
+con.onclick = () => menu(!nav.classList.contains('is-open')); nav.addEventListener('click', e => e.target.closest('a') && menu(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { menu(false); con.focus(); } });
+
+/* The coupon */
+const who = $('who'), mail = $('mail');
+const problem = i => i === who ? (who.value.trim() ? '' : 'Write a name, so we know who to ask for.') : !mail.value.trim() ? 'Write an email address, so we can reply.' : /^\S+@\S+\.\S+$/.test(mail.value.trim()) ? '' : 'This address is missing something. It should look like name@example.com.';
+const check = i => { const m = problem(i), e = $(i.id + '-e'); e.textContent = m; e.hidden = !m; m ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); return !m; };
+[who, mail].forEach(i => i.addEventListener('input', () => i.hasAttribute('aria-invalid') && check(i)));
+document.querySelectorAll('[data-reply]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $('reply').scrollIntoView(); ($('form').hidden ? $('sent-h') : who).focus({ preventScroll: true }); }));
+function send(focus = true) {
+  const bad = [who, mail].filter(i => !check(i)); if (bad.length) { focus && bad[0].focus(); return; }
+  const topic = document.querySelector('[name=topic]:checked').value;
+  $('sent-h').textContent = `Thank you, ${who.value.trim()}.`; $('sent-p').textContent = `By the end of Wednesday 30 December an adviser will write to ${mail.value.trim()} with times for a call about ${topic}.`;
+  $('form').hidden = true; $('sent').hidden = false; if (focus) { $('sent-h').focus({ preventScroll: true }); $('sent').scrollIntoView({ block: 'center' }); }
+}
+$('form').addEventListener('submit', e => { e.preventDefault(); send(); });
+$('again').onclick = () => { $('sent').hidden = true; $('form').hidden = false; who.focus(); };
+document.addEventListener('ui:state', () => {
+  if (ui.state === 'default') return;
+  if (ui.state === 'sent') { who.value = 'Robin Example'; mail.value = 'robin@example.com'; } else mail.value = 'robin@example';
+  send(false); requestAnimationFrame(() => $('reply').scrollIntoView({ behavior: 'instant' }));
+});
+</script>
+</body>
+</html>

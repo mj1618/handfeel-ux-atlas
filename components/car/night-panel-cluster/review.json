@@ -1,0 +1,57 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "tired driver on a dark country road, one hand on the wheel",
+      "tasks": [
+        { "task": "Switch to the night display while driving at 90 km/h", "completed": true, "steps": 1, "note": "One press at 88 km/h. The change starts on the next frame and the side dials are dark within about 1.5 s." },
+        { "task": "Accelerate hard and notice which gauge comes back, then goes away", "completed": true, "steps": 1, "note": "The rev counter lit with 'High revs' while the pedal was held and was dark again a few seconds after release. By D-pad or arrow keys it failed if the fuel slider had been touched before: see findings." },
+        { "task": "Run the fuel low and read what is left without leaving night mode", "completed": true, "steps": 1, "note": "Only the fuel half of the twin dial lit, with 'Fuel low, 5 L' under it." },
+        { "task": "Check engine temperature although nothing is wrong", "completed": true, "steps": 1, "note": "One tap on the dark dial shows '90°, normal' for three seconds. I only knew to tap there because I had read the controls." }
+      ],
+      "findings": [
+        { "severity": "major", "what": "After the fuel slider was moved by pointer it kept focus, so holding Up to accelerate refilled the tank instead: fuel went from 4 L to 70 L, the low-fuel gauge went dark, and the car kept slowing down.", "fixed": true, "fix": "A slider or the knob gives up focus when the pointer lets go. The same steps now take the car from 87 to 102 km/h and leave the fuel at 4 L. Focus by Tab still moves the slider." },
+        { "severity": "major", "what": "Nothing on the night screen says that a dark gauge can be tapped. The dials are nearly invisible, so a first-time driver would switch the whole panel back on to check the engine.", "fixed": true, "fix": "The message line shows 'Tap a dark gauge to see it' for six seconds after switching to night, until somebody has peeked once." },
+        { "severity": "minor", "what": "In light themes the speed number and scale faded into the background part of the way through the switch to night (burst frames, terracotta).", "fixed": true, "fix": "Text and marks now change colour quickly around the moment the panel does. One frame of low contrast is left in the burst instead of a near-blank dial." },
+        { "severity": "minor", "what": "With the radio knob focused by keyboard, Up and Down worked the pedals instead of the station, although it is announced as a slider.", "fixed": true, "fix": "Arrow keys tune the radio while the knob has keyboard focus." },
+        { "severity": "minor", "what": "A cold engine at 50° was labelled 'normal'.", "fixed": true, "fix": "Below 70° the label says 'cold'." },
+        { "severity": "minor", "what": "When engine heat passed 118° or fuel fell under 6 L only the colour of the label changed, and nothing was announced.", "fixed": true, "fix": "Both are announced a second time, and the engine label now says 'Too hot'. The fuel label still relies on its number and colour." },
+        { "severity": "minor", "what": "Peeking at a low tank was announced as 'Fuel Fuel low, 0 L', and the button name doubled the words too.", "fixed": true, "fix": "One spoken form is used for the button name, the peek and the warning." },
+        { "severity": "minor", "what": "The number in the rev counter had no label, so its jump from 5 to 3 under hard acceleration was unexplained.", "fixed": true, "fix": "Labelled 'gear'." },
+        { "severity": "minor", "what": "Two station names repeated the frequency line: 'Skarvik FM 91.6 FM' and 'Havn 104 104.0 FM'.", "fixed": true, "fix": "Shortened to Skarvik and Havn." },
+        { "severity": "minor", "what": "With the panel lit, a long station name in the message line ends very close to the engine warning beside it.", "fixed": false, "fix": "" }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "driver on an unlit road after midnight, one hand on the wheel",
+    "feel": "The dash falls silent in one press, and a gauge that lights up again gets noticed because nothing else is lit.",
+    "easy": [
+      "One press leaves only speed. In every screenshot the lit gauge was the one to look at, with its reason written under it.",
+      "A hard push brought back the rev counter with \"High revs\", and it went dark by itself after release.",
+      "Peeking at a gauge with one tap does not disturb the rest of the panel, and a ring shows how long it stays."
+    ],
+    "hard": [
+      "Dark gauges are almost invisible, so where to tap has to be remembered. The hint \"Tap a dark gauge to see it\" is gone after a few seconds.",
+      "At 0 L the text still says \"Fuel low, 0 L\" in the same words as at 10 L. Only the colour and the number tell the difference, and there is no word for empty.",
+      "In a light theme, leaving night mode turns the whole panel nearly white at once, which is harsh for eyes used to the dark."
+    ],
+    "scores": {"learnability": 4, "efficiency": 4, "comfort": 4, "feedback": 4, "forgiveness": 4, "delight": 4},
+    "tasks": [
+      {"task": "Switch to the night display while driving at 90 km/h", "completed": true, "steps": 1, "note": "One tap at 88 km/h. First change after 24 ms, side dials dark within about a second."},
+      {"task": "Accelerate hard and notice which gauge comes back, then goes away", "completed": true, "steps": 1, "note": "Held the pedal 2.6 s: the rev counter lit, and it was dark again in the next picture after release. Past 140 km/h the rest of the speed scale lit too."},
+      {"task": "Run the fuel low and read what is left without leaving night mode", "completed": true, "steps": 2, "note": "The first slide stopped above the threshold, so nothing lit. The second one lit the fuel half with \"Fuel low, 10 L\"."},
+      {"task": "Check engine temperature although nothing is wrong", "completed": true, "steps": 1, "note": "One tap, or key 2, showed \"90 degrees, normal\" for three seconds."}
+    ],
+    "measured": {"minTargetPx": 78, "keyboardOnly": true, "consoleErrors": 0, "minContrast": 7.01},
+    "openIssues": [
+      "Glare, night adaptation and reading at a glance while driving cannot be judged in a browser.",
+      "The low-fuel label has no separate wording for the red stage or for an empty tank.",
+      "With the panel lit, a long station name ends close to the engine warning (left open in round 1, not seen again here)."
+    ],
+    "verdict": "ship"
+  }
+}

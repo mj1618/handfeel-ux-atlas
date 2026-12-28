@@ -3,13 +3,13 @@
 
 Three cards side by side show what each way out gives, when, and what it costs.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds.md
-Rebuild it with the product's own components. Not tested yet.
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds.md
+Rebuild it with the product's own components. 
 
 - Best for: Staff on the phone, in chat or at a counter, who want to keep the sale without pushing.
 - Avoid when: Only money is allowed, by law or by your terms, or nothing similar is in stock.
 - Gains: The customer hears all options in one sentence each; More exchanges, fewer refunds; The price difference is worked out on the spot
-- Costs: One item at a time; Needs live stock and prices; Can feel like pushing when the refund is hidden or harder
+- Costs: One item at a time, and no refund for a whole order; Needs live stock and prices; Can feel like pushing when the refund is hidden or harder
 - Seen in: Loop Returns, Shopify, AfterShip
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/refund-exchange-or-store-credit.html (add `?state=refund`, `?state=store-credit`, `?state=price-difference`, `?state=cheaper-item`, `?state=sold-out`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/refund-exchange-or-store-credit.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/refund-exchange-or-store-credit-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Three cards with the same four lines in the same place: what the customer gets, when, the return label, what it means for the shop
 4. Under the cards the details of the chosen one: sizes with stock, another product, send before the old one is back
 5. A box "Tell Elena" with a sentence to read aloud or copy
-6. Decide later, and a button that names the outcome
+6. Decide later, and a button that names the outcome. Both stay at the bottom of the window, because the details are longer than one screen
 
 ## Flow
 
@@ -40,6 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Credit given before the goods are back is blocked when they do not come within 30 days
 - For a faulty item the label is free in all three cards
 - The order of the cards is fixed. The refund has the same size and is never hidden
+- Once decided, the order shows the outcome and opens the receipt. The three cards do not come back for the same item
 
 ## States
 
@@ -77,6 +78,7 @@ The cards stack. The chosen one shows all its lines, the others only amount and 
 - tablet: Turned towards the customer at the counter, without the line about the shop.
 - kiosk: Three large buttons with a sum each. Then the size, or the card that gets the money.
 - voice: "I can send size 40 today, give you $147.51 to spend, or $126.10 back." The customer answers in one word.
+- Equivalent to [Cancel dialog with reason and refund](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/cancel-and-settle.md) in Confirmations and undo: One dialog asks why, and what happens to the money, the booked time and the customer.
 
 ## Also consider
 
@@ -84,3 +86,12 @@ The cards stack. The chosen one shows all its lines, the others only amount and 
 - [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
 - [Item-by-item refund](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/item-by-item-refund.md): Set how many of each item come back, and the refund adds itself up beside them.
 - Alternative to [Gift card manager](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/gift-cards.md) in Discounts and gift cards: Find a card by its last 4 characters and see its balance and every change to it.
+
+## Tested by agents, not by people
+
+- Feel: Three fair offers on one table, and a sentence you can read aloud while you look at them.
+- Reached 2 of 10 goals, 0.2 presses on average, ease 2.2 of 7
+- Easy: All three amounts are there before anything is chosen, so nobody clicks to compare.
+- Hard: One item at a time.; The details under the cards need scrolling at 1280 by 800.; It comes after an order or a ticket, and does not replace the refund page.
+- Still open: Several items need the page once each
+- Verdict: ship

@@ -1,0 +1,149 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "garden designer sketching on site, thumb on the dial and pen in the other hand",
+      "tasks": [
+        {
+          "task": "Pick the marker and make it noticeably thicker without opening a menu",
+          "completed": true,
+          "steps": 2,
+          "note": "22 to 64 pt in one push. The bubble shows a real stroke at true size."
+        },
+        {
+          "task": "Set smoothing to 100% and draw a wobbly line that becomes straight",
+          "completed": true,
+          "steps": 2,
+          "note": "A 160 px slide stopped at 92%. A longer one reached 100%, and the line relaxed to straight on release."
+        },
+        {
+          "task": "Change the colour to a teal by turning the wheel",
+          "completed": true,
+          "steps": 3,
+          "note": "Open, turn, tap. The name appears only after choosing."
+        },
+        {
+          "task": "Move the dial to the other side of the canvas and keep drawing",
+          "completed": true,
+          "steps": 2,
+          "note": "Sliders and colour wheel then unroll to the left."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "Two hands at once broke it: with one finger sliding Size, a stroke on the canvas closed the slider under that finger, 19 script errors followed and the size stayed at 4.2 pt.",
+          "fixed": true,
+          "fix": "A stroke no longer closes what the other hand is holding. Repeated: the stroke is drawn, the size reaches 16 pt, no errors. Escape during a slide now puts the old value back."
+        },
+        {
+          "severity": "minor",
+          "what": "Touching the colour wheel to stop its glide picked whatever colour was under the finger.",
+          "fixed": true,
+          "fix": "A touch on a gliding wheel only stops it; the next tap chooses. Proved with scripted pointer events, because driven taps arrived after the glide was over."
+        },
+        {
+          "severity": "minor",
+          "what": "Two fingers put down together on the canvas left a stroke, or a hole with the eraser.",
+          "fixed": true,
+          "fix": "A second finger within 250 ms takes the stroke back."
+        },
+        {
+          "severity": "minor",
+          "what": "When the system cancelled a press on a preset, the new value stayed, and after a slide the preset itself was overwritten.",
+          "fixed": true,
+          "fix": "A cancelled press restores both the value and the preset."
+        },
+        {
+          "severity": "minor",
+          "what": "The first digit of \"100%\" was partly hidden under the colour dot.",
+          "fixed": true,
+          "fix": "The two lower values moved outwards."
+        },
+        {
+          "severity": "minor",
+          "what": "The name of the airbrush appeared on top of undo and redo for about a second.",
+          "fixed": true,
+          "fix": "The name now appears below them."
+        },
+        {
+          "severity": "minor",
+          "what": "A tap that lands in the gap between the slider and its presets closes the slider, and the next drag there draws on the sheet.",
+          "fixed": false,
+          "fix": ""
+        },
+        {
+          "severity": "minor",
+          "what": "Pressing a preset and slipping more than 6 px rewrites it, with no undo for presets.",
+          "fixed": false,
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "garden designer sketching on a tablet with a pen",
+    "feel": "Press Size, slide, draw: the tool changes without leaving the sheet. The dial is dense, and with colours open it covers a third of the drawing.",
+    "easy": [
+      "Press and slide changes a value in one movement, with a sample of the stroke next to your finger",
+      "Every tool keeps its own size, opacity, smoothing and colour",
+      "On the right half the slider opens to the left, away from the screen edge"
+    ],
+    "hard": [
+      "A slide of 150 px took smoothing from 30 to 91%, not 100. The 100% preset behind a tap is surer",
+      "While the colour wheel is open, the move handle, undo and redo are gone, and it stays open after you choose. You have to tap the sheet or the centre first",
+      "A press in the gap between the slider and its presets closes the slider, and moving on from there leaves a mark on the sheet"
+    ],
+    "scores": {
+      "learnability": 3,
+      "efficiency": 4,
+      "comfort": 3,
+      "feedback": 4,
+      "forgiveness": 3,
+      "delight": 4
+    },
+    "tasks": [
+      {
+        "task": "Pick the marker and make it noticeably thicker without opening a menu",
+        "completed": true,
+        "steps": 2,
+        "note": "Tap the marker, slide up from Size: 22 to 64 pt in one go."
+      },
+      {
+        "task": "Set smoothing to 100% and draw a wobbly line that becomes straight",
+        "completed": true,
+        "steps": 4,
+        "note": "The first slide stopped at 91%, a longer one reached 100%. On release the zigzag relaxed into a straight line."
+      },
+      {
+        "task": "Change the colour to a teal by turning the wheel",
+        "completed": true,
+        "steps": 4,
+        "note": "The first turn went the wrong way and past it. Turned back, chose Teal 3, and the next stroke was teal."
+      },
+      {
+        "task": "Move the dial to the other side of the canvas and keep drawing",
+        "completed": true,
+        "steps": 2,
+        "note": "Dragged the handle across, then drew. A flick sent it back toward the middle, where it covers the drawing."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 46,
+      "keyboardOnly": false,
+      "consoleErrors": 0,
+      "minContrast": 5.02
+    },
+    "openIssues": [
+      "Keyboard: tool, size, smoothing, shade and position could all be set with keys, but a freehand stroke needs a pen, finger or mouse",
+      "A press between slider and presets can leave a mark. Undo removes it",
+      "Sliding on a preset rewrites it, and that cannot be undone",
+      "The open colour wheel covers about a third of the sheet and runs off the edge when the dial is in a corner",
+      "Pen pressure, palm contact and what the hand hides cannot be judged in a browser"
+    ],
+    "verdict": "ship-with-caveats"
+  }
+}

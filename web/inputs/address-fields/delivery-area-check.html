@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery area check</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { display: grid; grid-template-columns: repeat(2, minmax(0, 440px)); justify-content: center; gap: 24px 64px; padding: 40px 24px 48px; align-items: start; }
+  main:has(.after[hidden]) { grid-template-columns: minmax(0, 440px); }
+  .cell { min-width: 0; } .cell > h2 { margin: 0 0 16px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  #after { display: grid; gap: 16px; }
+  .check { min-width: 0; }
+  .check h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .check h3:focus { outline: 0; }
+  .check form { display: grid; gap: 12px; }
+  .ask { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; } .ask .ui-input { flex: 0 1 160px; width: 160px; min-width: 0; } .ask .ui-btn { flex: none; height: auto; min-height: var(--h-lg); }
+  .answer { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px 12px; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-md); }
+  .answer > .ui-icon { margin-top: 2px; color: var(--text-muted); } .answer > .is-yes { color: var(--good); }
+  .answer > .ui-btn { margin: -2px -8px 0 0; align-self: start; }
+  .answer__body { grid-column: 2 / -1; display: grid; gap: 4px; min-width: 0; } .answer p { margin: 0; line-height: 20px; overflow-wrap: anywhere; }
+  .ways { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; } .ways li { line-height: 20px; } .ways small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .offers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .tell { display: grid; gap: 8px; margin-top: 8px; } .tell .ask .ui-input { flex: 1 1 180px; }
+  .goods { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .goods li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } .goods .ui-two { flex: 1; min-width: 0; }
+  .goods li > .ui-btn { flex: none; min-width: 72px; }
+  .foot { display: grid; gap: 12px; margin-top: 16px; } .foot p { margin: 0; } .foot .ui-btn { justify-self: start; }
+  .checkout { display: grid; gap: 20px; } .ui-fields { gap: 16px 12px; } .is-code .ui-input { max-width: 180px; }
+  .moved { display: grid; gap: 8px; } .moved .ui-row { margin-top: 6px; }
+  .done { display: grid; gap: 16px; } .done address { font-style: normal; line-height: 22px; overflow-wrap: anywhere; }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0, 480px); padding: 24px 16px 40px; gap: 40px; } }
+  @media (max-width: 640px) { .answer > .ui-btn { margin-top: -6px; } .check .ask .ui-input { flex: 1 1 120px; width: auto; } .foot .ui-btn, .checkout .save { width: 100%; justify-self: stretch; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <section class="cell"><h2 id="cap">Before you shop</h2><div id="live"></div></section>
+  <section class="cell after" hidden><h2>The three answers</h2><div id="after"></div></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const esc = ui.escape, live = document.getElementById('live'), cap = document.getElementById('cap'), s = ui.state;
+  const D = ui.date, inDays = (n) => { const d = D.addDays(D.today(), n); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+  const nb = (c) => esc(c).replace(' ', '\u00a0'), gbp = (n) => `£${n}`;
+
+  /* One set of rules. The check, the list, the address form and the total all ask this. */
+  const AREAS = 'AB AL AX B BA BB BD BH BL BN BR BS BT CA CB CF CH CM CO CR CT CV CW DA DD DE DG DH DL DN DT DY E EC EH EN EX FK FY G GL GU HA HD HG HP HR HS HU HX IG IP IV KA KT KW KY L LA LD LE LL LN LS LU M ME MK ML N NE NG NN NP NR NW OL OX PA PE PH PL PO PR RG RH RM S SA SE SG SK SL SM SN SO SP SR SS ST SW SY TA TD TF TN TQ TR TS TW UB W WA WC WD WF WN WR WS WV YO ZE'.split(' ');
+  const SHOP = { name: 'Ashbridge', far: '7 miles away', day: 1 }, PORT = { name: 'Port Cray', far: '4 miles away', day: 2 };
+  function rule(code) {
+    const [, area, n] = /^([A-Z]{1,2})(\d[A-Z\d]?)/.exec(code) ?? [];
+    if (!AREAS.includes(area) || (area === 'AX' && +n > 19) || /ZZ$/.test(code)) return { kind: 'unknown' };
+    if (area === 'AX' && +n <= 3) return { kind: 'van', day: 2, fee: 6, by: 'today' };
+    if (area === 'AX' && +n === 4) return { kind: 'van', day: 3, fee: 6, by: 'Wednesday' };
+    if (area === 'AX' && +n <= 6) return { kind: 'van', day: 5, fee: 9, by: 'Thursday' };
+    if (area === 'AX' && +n === 19) return { kind: 'none', at: PORT };
+    if (/^(HS|ZE|BT)$/.test(area)) return { kind: 'none' };
+    return { kind: 'parcel', day: 3, fee: 4, at: { ...SHOP, far: area === 'AX' ? SHOP.far : '' } };
+  }
+  const full = (c) => /^[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}$/.test(c), half = (c) => /^[A-Z]{1,2}\d[A-Z\d]?$/.test(c);
+  /* any spelling; O and 0, I and 1 are put right where only one of them can be */
+  function tidy(t) {
+    const c = t.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length < 5) return c;
+    const e = c.slice(-3), t2 = `${c.slice(0, -3)} ${e[0].replace('O', '0').replace('I', '1')}${e.slice(1).replace(/0/g, 'O').replace(/1/g, 'I')}`; return full(t2) ? t2 : c;
+  }
+  const wrong = (c) => (!c ? 'Enter your postcode' : full(c) || half(c) ? '' : 'Enter a postcode, such as AX4 2LN');
+  const unknown = (c) => `We do not know ${c}. Check it for a typing slip. If the building is new, go on shopping: we confirm the delivery before you pay.`;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  let down = s === 'unavailable', uid = 0;
+
+  /* ---- the component: a field that turns into its answer ---- */
+  function Check(el, { code = '', collect = false, main = false, changed = () => {} } = {}) {
+    const n = `c${++uid}`, $ = (k) => document.getElementById(`${n}-${k}`); let told = '';
+    el.classList.add('check');
+    function ask(error = '', value = code) {
+      const back = code && rule(code).kind !== 'unknown';
+      el.innerHTML = `<form novalidate><h3 id="${n}-h">Do we deliver to you?</h3><div class="ui-field"><label class="ui-label" for="${n}-in">Postcode</label><div class="ask"><input class="ui-input" id="${n}-in" value="${esc(value)}" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" aria-describedby="${n}-e"><button class="ui-btn${main && !code ? ' ui-btn--primary' : ''}" id="${n}-go">Check</button>${back ? '<button class="ui-btn ui-btn--ghost" type="button" data-back>Cancel</button>' : ''}</div><p class="ui-error" id="${n}-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></form>`;
+      if (error) bad(error);
+    }
+    function bad(t) { const e = $('e'); e.hidden = !t; e.lastElementChild.textContent = t; t ? $('in').setAttribute('aria-invalid', 'true') : $('in').removeAttribute('aria-invalid'); }
+    function answer() {
+      const r = rule(code), c = nb(code), box = (icon, title, body, yes) => { el.innerHTML = `<div class="answer">${ui.icon(icon).replace('class="ui-icon', `class="${yes ? 'is-yes ' : ''}ui-icon`)}<h3 tabindex="-1">${title}</h3><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-change aria-label="Change postcode">Change</button><div class="answer__body">${body}</div></div>`; };
+      if (collect && r.at) box('store', `Collect from ${r.at.name}`, `<p>Free, from ${inDays(r.at.day)}</p><p class="ui-small ui-muted">We do not deliver to ${c}</p>`, true);
+      else if (r.kind === 'van') box('check-circle', `We deliver to ${c}`, `<p>Next on ${inDays(r.day)}, ${gbp(r.fee)}</p><p class="ui-small ui-muted">Order by 5 pm ${r.by}</p>`, true);
+      else if (r.kind === 'parcel') box('info', `Only small items to ${c}`, `<ul class="ways"><li>Small items: ${inDays(r.day)}, ${gbp(r.fee)}<small>By parcel</small></li><li>Furniture: collect from ${r.at.name}, free<small>${r.at.far ? `${r.at.far}, from` : 'From'} ${inDays(r.at.day)}</small></li></ul>`);
+      else box('x-circle', `We do not deliver to ${c}`, (r.at ? `<p>You can collect from ${r.at.name}, ${r.at.far}, free, from ${inDays(r.at.day)}.</p>` : '<p>There is no place to collect near you yet.</p>')
+        + (told ? `<p class="ui-small ui-muted">We will write once to ${esc(told)} when we deliver there.</p>` : '') + `<div class="offers">${r.at ? `<button class="ui-btn" type="button" data-collect>Collect from ${r.at.name}</button>` : ''}${told ? '' : '<button class="ui-btn" type="button" data-tell>Tell me when you do</button>'}</div>`);
+    }
+    const settle = (focus = true) => { answer(); changed({ code, collect }); if (focus) { el.querySelector('h3').focus(); ui.say(el.querySelector('.answer').innerText.replace(/Change\n/, '').replace(/\.?\s*\n\s*/g, '. ')); } };
+    async function go() {
+      const c = tidy($('in').value), w = wrong(c); $('in').value = c; if (w) { bad(w); $('in').focus(); return; }
+      bad(''); const b = $('go'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); await wait(300); if (!b.isConnected) return; b.removeAttribute('aria-busy');
+      if (down) { down = false; bad('We cannot check right now. Try again, or go on shopping: we check again with your address.'); $('in').focus(); return; }
+      if (rule(c).kind === 'unknown') { code = ''; collect = false; told = ''; el.querySelector('[data-back]')?.remove(); changed({ code, collect, typed: c }); bad(unknown(c)); $('in').focus(); return; }
+      if (c !== code) { collect = false; told = ''; } code = c; settle();
+    }
+    el.addEventListener('submit', (e) => {
+      e.preventDefault(); if (!e.target.matches('.tell')) { go(); return; }
+      const i = $('mail'), v = i.value.trim(), er = $('mail-e'), ok = /^\S+@\S+\.\S+$/.test(v); er.hidden = ok; ok ? i.removeAttribute('aria-invalid') : i.setAttribute('aria-invalid', 'true');
+      if (!ok) { i.focus(); return; } told = v; settle();
+    });
+    el.addEventListener('input', (e) => { if (e.target === $('in')) bad(''); });
+    el.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (el.querySelector('[data-back], .tell')) { e.preventDefault(); const from = el.querySelector('.tell') ? '[data-tell]' : '[data-change]'; answer(); el.querySelector(from).focus(); } });
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      if ('change' in b.dataset) { ask(); $('in').focus(); $('in').select(); }
+      if ('back' in b.dataset) { answer(); el.querySelector('[data-change]').focus(); }
+      if ('collect' in b.dataset) { collect = true; settle(); }
+      if ('tell' in b.dataset) { b.parentElement.outerHTML = `<form class="tell" novalidate><label class="ui-label" for="${n}-mail">Your email</label><div class="ask"><input class="ui-input" id="${n}-mail" type="email" autocomplete="email" aria-describedby="${n}-mail-e"><button class="ui-btn">Tell me</button></div><p class="ui-error" id="${n}-mail-e" hidden>${ui.icon('alert', 'sm')}<span>Enter an email address, such as priya@pellrowe.example</span></p></form>`; $('mail').focus(); }
+    });
+    code && !/unknown/.test(rule(code).kind) ? answer() : ask();
+    return { ask, say: (k) => el.querySelector(`[data-${k}]`)?.click() };
+  }
+
+  /* ---- where it stands: a short list to buy from, then the address ---- */
+  const GOODS = [{ id: 'desk', s: 'oak desk', n: 'Oak desk, 120 cm', p: 240, big: true }, { id: 'chair', s: 'office chair', n: 'Office chair', p: 135, big: true }, { id: 'lamp', s: 'desk lamp', n: 'Desk lamp', p: 38 }];
+  const S = { code: '', collect: false, basket: new Set(), a: { line1: '', line2: '', town: '', code: '' } };
+  /* how one item gets to one postcode */
+  function way(g, code = S.code, collect = S.collect) {
+    const r = code ? rule(code) : { kind: 'ask' };
+    if (r.kind === 'ask') return { t: '' };
+    if (r.kind === 'unknown') return { t: 'We confirm the delivery', open: true };
+    if (r.kind === 'van' || (r.kind === 'parcel' && !g.big)) return { t: `Arrives ${inDays(r.day)}`, fee: r.fee, go: true, day: r.day };
+    if (r.kind === 'parcel') return { t: `Collect from ${r.at.name}`, at: r.at };
+    return r.at ? { t: `Collect from ${r.at.name}`, at: r.at, need: !collect } : { t: 'Not available there', no: true };
+  }
+  const picked = () => GOODS.filter((g) => S.basket.has(g.id));
+  function sum(code, collect) {
+    const l = picked().map((g) => way(g, code, collect)), items = picked().reduce((t, g) => t + g.p, 0), fee = Math.max(0, ...l.map((w) => w.fee ?? 0));
+    return { items, fee, total: items + fee, l, known: !!code && !l.some((w) => w.open) };
+  }
+  const townOf = (c) => (/^AX4/.test(c) ? 'Ashbridge' : /^AX7/.test(c) ? 'Lower Cray' : '');
+
+  function shop({ focus } = {}) {
+    live.innerHTML = '<div id="chk"></div><ul class="goods" aria-label="Products"></ul><div class="foot" id="foot"></div>';
+    const c = Check(document.getElementById('chk'), { code: S.code, collect: S.collect, main: true, changed({ code, collect, typed = '' }) { S.code = code; S.collect = collect; S.a.code = code || typed; if (code) S.a.town = townOf(code) || S.a.town; rows(); } });
+    const list = live.querySelector('.goods');
+    list.innerHTML = GOODS.map((g) => `<li><span class="ui-two ui-two--wrap"><span>${g.n}</span><small><span class="ui-num">${gbp(g.p)}</span><span data-way="${g.id}"></span></small></span><button class="ui-btn ui-btn--sm" type="button" data-add="${g.id}"></button></li>`).join('');
+    function rows() {
+      cap.textContent = S.code ? 'After the check' : 'Before you shop';
+      for (const g of GOODS) { const w = way(g), on = S.basket.has(g.id), b = list.querySelector(`[data-add="${g.id}"]`); list.querySelector(`[data-way="${g.id}"]`).textContent = w.t ? ` · ${w.t}` : ''; b.hidden = !!w.no && !on; b.textContent = on ? 'Remove' : 'Add'; b.setAttribute('aria-label', `${on ? 'Remove' : 'Add'} ${g.n}`); }
+      const f = document.getElementById('foot'), t = sum(S.code, S.collect), k = S.basket.size; f.hidden = !k; if (!k) return;
+      if (t.l.some((w) => w.no)) { f.innerHTML = `<p>${k === 1 ? `The ${picked()[0].s}` : `These ${k} items`} cannot go to ${nb(S.code)}. Change the postcode, or remove ${k === 1 ? 'it' : 'them'}.</p>`; return; }
+      f.innerHTML = `<p>${k} ${k === 1 ? 'item' : 'items'}, <span class="ui-num">${gbp(t.items)}</span>. ${!S.code ? '<span class="ui-muted">Delivery is added when we know your postcode.</span>' : !t.known ? '<span class="ui-muted">We confirm the delivery before you pay.</span>' : t.fee ? `Delivery <span class="ui-num">${gbp(t.fee)}</span>. <b>Total <span class="ui-num">${gbp(t.total)}</span></b>` : `<b>Total <span class="ui-num">${gbp(t.total)}</span></b>, to collect, nothing to pay for delivery.`}</p><button class="ui-btn${S.code ? ' ui-btn--primary' : ''}" type="button" id="next">Enter address</button>`;
+    }
+    list.onclick = (e) => { const b = e.target.closest('[data-add]'); if (!b) return; const i = b.dataset.add; S.basket.has(i) ? S.basket.delete(i) : S.basket.add(i); rows(); };
+    document.getElementById('foot').onclick = (e) => { if (e.target.closest('#next')) { if (S.code && rule(S.code).kind === 'none') S.collect = true; S.a.town ||= townOf(S.code); address({ focus: true }); } };
+    rows(); if (focus) live.querySelector('h3').focus?.();
+    return c;
+  }
+
+  function address({ focus } = {}) {
+    cap.textContent = 'Later, at the address'; const a = S.a; let ok = S.code, okCollect = S.collect;
+    const f = (k, label, auto, hint = '', cls = '') => `<div class="ui-field ${cls}"><label class="ui-label" for="a-${k}">${label}${hint && ` <span class="ui-label__hint">${hint}</span>`}</label><input class="ui-input" id="a-${k}" value="${esc(a[k])}" autocomplete="shipping ${auto}" aria-describedby="a-${k}-e"><p class="ui-error" id="a-${k}-e" hidden>${ui.icon('alert', 'sm')}<span></span></p></div>`;
+    live.innerHTML = `<form class="checkout" novalidate><div class="ui-fields">${f('line1', 'Address', 'address-line1')}${f('line2', 'Flat, company or floor', 'address-line2', 'Optional')}${f('town', 'Town or city', 'address-level2')}${f('code', 'Postcode', 'postal-code', '', 'is-code')}</div><div id="moved" role="status"></div><dl class="ui-totals" id="tot"></dl><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary save">Save address</button><button class="ui-btn ui-btn--link" type="button" id="back">Back to the shop</button></div></form>`;
+    const $ = (k) => document.getElementById(`a-${k}`), form = live.firstElementChild, moved = document.getElementById('moved'); let newsAt = -600;
+    const err = (k, t) => { const e = $(`${k}-e`); e.hidden = !t; e.lastElementChild.textContent = t; t ? $(k).setAttribute('aria-invalid', 'true') : $(k).removeAttribute('aria-invalid'); };
+    const stuck = () => sum(S.code, S.collect).l.some((w) => w.no || w.need);
+    function total() {
+      const t = sum(S.code, S.collect), days = [...new Set(t.l.filter((w) => w.go).map((w) => inDays(w.day)))], at = t.l.find((w) => w.at)?.at;
+      document.getElementById('tot').innerHTML = picked().map((g, i) => `<dt>${g.n}${t.l[i].at && days.length ? ', to collect' : ''}</dt><dd>${gbp(g.p)}</dd>`).join('')
+        + (!S.code ? '<dt>Delivery</dt><dd class="ui-muted">Needs your postcode</dd>' : stuck() ? '' : !t.known ? '<dt>Delivery</dt><dd class="ui-muted">We confirm it before you pay</dd>' : (days.length ? `<dt>Delivery, ${days[0]}</dt><dd>${gbp(t.fee)}</dd>` : '') + (at ? `<dt>Collect from ${at.name}, from ${inDays(at.day)}</dt><dd>Free</dd>` : ''))
+        + (S.code && t.known && !stuck() ? `<div class="ui-totals__sum"><dt>Total</dt><dd>${gbp(t.total)}</dd></div>` : '');
+    }
+    /* the postcode is checked again by the same rules; what changed is said, with a way back */
+    function recheck() {
+      const c = tidy($('code').value); $('code').value = a.code = c; if (!full(c)) return;
+      err('code', ''); if (c === S.code) return; const was = S.code && rule(S.code).kind !== 'unknown' ? S.code : ok, r = rule(c); S.collect = c === ok && okCollect; S.code = c; total();
+      const l = sum(c, S.collect).l, cant = picked().filter((g, i) => l[i].at || l[i].no), p = rule(was || 'ZZ'), names = `the ${cant.map((g) => g.s).join(' and ')}`;
+      if (!was && !cant.length && r.kind !== 'unknown') { moved.innerHTML = ''; return; }
+      const same = was && was !== c && !cant.length && r.kind === p.kind && r.day === p.day && r.fee === p.fee; if (c === was || same) { moved.innerHTML = ''; return; }
+      const text = r.kind === 'unknown' ? unknown(c).replace('go on shopping', 'save the address') : r.kind === 'none' && !r.at ? `We do not deliver to ${nb(c)}, and there is no place to collect near it.` : cant.length ? `We cannot deliver ${esc(names)} to ${nb(c)}. Collect ${cant.length === 1 ? 'it' : 'them'} from ${r.at.name}, ${r.at.far ? `${r.at.far}, ` : ''}free.` : `To ${nb(c)} it comes on ${inDays(l[0].day)}, for ${gbp(sum(c).fee)}.`;
+      newsAt = performance.now(); moved.innerHTML = `<div class="ui-alert ui-alert--${cant.length ? 'warn' : 'info'}"><i data-ui-icon="${cant.length ? 'alert' : 'info'}"></i><div class="ui-alert__body"><p class="ui-alert__title">${r.kind === 'unknown' ? 'We cannot check this postcode' : 'Another postcode, another delivery'}</p><p>${text}</p><div class="ui-row ui-row--wrap" style="margin-top:8px">${cant.some((g) => way(g, c, false).need) ? `<button class="ui-btn ui-btn--sm" type="button" data-pickup>Collect from ${r.at.name}</button>` : ''}${was ? `<button class="ui-btn ui-btn--sm" type="button" data-was="${esc(was)}">Use ${nb(was)} again</button>` : ''}</div></div></div>`;
+    }
+    form.addEventListener('input', (e) => { const k = e.target.id.slice(2); a[k] = e.target.value; err(k, ''); });
+    $('code').addEventListener('change', recheck);
+    form.addEventListener('click', (e) => {
+      const w = e.target.closest('[data-was]');
+      if (w) { S.code = ok = w.dataset.was; S.collect = okCollect; $('code').value = a.code = S.code; err('code', ''); moved.innerHTML = ''; total(); $('code').focus(); ui.say(`Back to ${S.code}`); }
+      if (e.target.closest('[data-pickup]')) { S.collect = true; moved.innerHTML = ''; total(); form.querySelector('.save').focus(); ui.say('You collect it. Nothing to pay for delivery.'); }
+      if (e.target.closest('#back')) shop({ focus: true });
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); recheck(); let first; const need = { line1: 'Enter the street and number', town: 'Enter the town or city', code: 'Enter the full postcode, such as AX4 2LN' };
+      for (const k in need) { const miss = k === 'code' ? !full(a.code) : !a[k].trim(); err(k, miss ? need[k] : ''); if (miss) first ??= k; }
+      if (first) { $(first).focus(); return; }
+      if (stuck()) { const b = moved.querySelector('button'); if (b) b.focus(); else err('code', `We do not deliver to ${a.code}. Collect instead, or use another address.`), $('code').focus(); return; }
+      if (moved.innerHTML && performance.now() - newsAt < 600) { form.querySelector('.save').focus(); return; } // Enter or Save straight from the postcode: what changed is read first, the next press saves
+      done({ focus: true });
+    });
+    total(); if (!S.code && full(a.code)) recheck(); if (focus) $('line1').focus();
+    return { recheck };
+  }
+
+  function done({ focus } = {}) {
+    cap.textContent = 'Address saved'; const a = S.a, t = sum(S.code, S.collect), days = t.l.find((w) => w.go), at = t.l.find((w) => w.at)?.at;
+    const line = [!t.known && 'We confirm the delivery by email before you pay.', days && `Arrives ${inDays(days.day)}, ${gbp(t.fee)}.`, at && `${days ? `${picked().filter((g, i) => t.l[i].at).map((g) => g.n).join(' and ')}: collect` : 'Collect'} from ${at.name} from ${inDays(at.day)}, free.`].filter(Boolean).join(' ');
+    live.innerHTML = `<div class="done check"><h3 tabindex="-1">${days || !at ? 'Delivering to' : 'Your address'}</h3><address>${[a.line2, a.line1, a.town, a.code].filter(Boolean).map(esc).join('<br>')}</address><p style="margin:0">${line} ${t.known ? `<b>Total <span class="ui-num">${gbp(t.total)}</span></b>` : ''}</p><div><button class="ui-btn" type="button" id="edit">Edit address</button></div></div>`;
+    document.getElementById('edit').onclick = () => address({ focus: true }); if (focus) { live.querySelector('h3').focus(); ui.say(`Address saved. ${line}`); }
+  }
+
+  const start = (code, basket = [], collect = false) => { Object.assign(S, { code, collect, basket: new Set(basket) }); S.a.code = code; S.a.town = townOf(code); };
+  if (s === 'served') { start('AX4 2LN', ['desk']); shop(); }
+  else if (s === 'some-items') { start('AX7 3JU', ['lamp']); shop(); }
+  else if (s === 'not-served') { start('AX19 7TT'); shop(); }
+  else if (s === 'tell-me') { start('AX19 7TT'); shop().say('tell'); }
+  else if (s === 'unknown') { start(''); shop().ask(unknown('AX4 9ZZ'), 'AX4 9ZZ'); }
+  else if (s === 'unavailable') { start(''); shop().ask('We cannot check right now. Try again, or go on shopping: we check again with your address.', 'AX4 2LN'); down = false; }
+  else if (s === 'address') { start('AX4 2LN', ['desk']); address(); }
+  else if (s === 'address-changed') { start('AX4 2LN', ['desk']); Object.assign(S.a, { line1: '8 Church Row', town: 'Lower Cray' }); const v = address(); document.getElementById('a-code').value = 'AX7 3JU'; v.recheck(); }
+  else {
+    shop(); document.querySelector('.after').hidden = false;
+    for (const code of ['AX4 2LN', 'AX7 3JU', 'AX19 7TT']) { const d = document.createElement('div'); document.getElementById('after').append(d); Check(d, { code }); }
+  }
+</script>
+</body>
+</html>

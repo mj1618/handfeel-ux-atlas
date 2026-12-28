@@ -60,7 +60,8 @@ p, h1, h2, h3, h4, dl, dd { margin: 0; } p { text-wrap: pretty; }
 .tag { position: relative; display: inline-flex; align-items: center; gap: 8px; min-width: 132px; min-height: 48px; padding: 6px 14px; border: 1px dashed var(--accent); border-radius: var(--r-md); background: var(--wash-accent); color: inherit; font: inherit; font-weight: var(--fw-medium); cursor: pointer; } .tag:hover { border-style: solid; } .tag.is-now { border: 2px solid var(--accent); padding: 5px 13px; } .tag.is-ok { border: 1px solid var(--line); background: none; } .tag .script { font-size: 26px; line-height: 34px; } .tag--sig { min-width: min(100%, 280px); min-height: 72px; } .tag--sig .script { font-size: 34px; line-height: 44px; } .tag svg:not(.ui-icon) { height: 52px; width: auto; max-width: 240px; }
 .pickq { display: grid; gap: var(--sp-2); border: 1px dashed var(--accent); background: var(--wash-accent); border-radius: var(--r-md); padding: var(--sp-3) var(--sp-4); margin: 0; min-width: 0; scroll-margin: 200px; } .pickq legend { padding: 0; float: left; font-weight: var(--fw-medium); margin-bottom: 4px; } .pickq.is-ok { border: 1px solid var(--line); background: none; } .pickq.is-now { outline: 2px solid var(--accent); outline-offset: 1px; }
 .sigs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); } .sigs > div { display: grid; gap: 4px; align-content: start; min-width: 0; } .sigs .script { font-size: 34px; line-height: 44px; min-height: 72px; display: grid; align-items: center; }
-.end { max-width: 640px; margin: 0 auto; }
+.sheet .pay li:last-child { border-bottom: 0; }
+@keyframes here { 50% { box-shadow: 0 0 0 6px color-mix(in oklab, var(--accent) 30%, transparent); } } .is-here { animation: here .5s var(--ease-out) 2; } @media (prefers-reduced-motion: reduce) { .is-here { animation: none; } }
 @media (max-width: 960px) { .desk { grid-template-columns: minmax(0, 760px); } .map { display: none; } }
 @media (max-width: 860px) { .desk { padding: var(--sp-3) var(--sp-2) var(--sp-6); } .sheet { padding: var(--sp-6) var(--sp-4); } .bar .ui-btn--primary, .bar__n { display: none; } }
 @media (max-width: 640px) { .fld, .sigs { grid-template-columns: minmax(0, 1fr); } .tag { justify-content: center; } .fld > .tag { width: 100%; } }
@@ -119,7 +120,7 @@ const signBox = (host, { name = '', initials = false, mode = 'type' } = {}) => {
   const path = (s) => s.length > 1 ? `M${s.map((p) => p.join(' ')).join('L')}` : `M${s[0].join(' ')}l.1 .1`;
   const show = () => {
     const draw = mode === 'draw'; box.classList.toggle('is-draw', draw); svg.toggleAttribute('hidden', !draw); script.hidden = draw; clear.hidden = !draw || !strokes.length;
-    script.textContent = input.value.trim(); hint.textContent = draw ? (strokes.length ? '' : 'Sign here with a finger or the mouse') : input.value.trim() ? 'Your typed name is your signature' : 'Your name appears here as you type it';
+    script.textContent = input.value.trim(); script.style.fontSize = ''; if (!draw && script.scrollWidth > script.clientWidth) script.style.fontSize = `${Math.max(13, Math.floor(36 * script.clientWidth / script.scrollWidth) - 1)}px`; hint.textContent = draw ? (strokes.length ? '' : 'Sign here with a finger or the mouse') : input.value.trim() ? 'Your typed name is your signature' : 'Your name appears here as you type it';
     svg.innerHTML = strokes.map((s) => `<path class="ink" d="${path(s)}"/>`).join('');
   };
   const at = (e) => { const b = box.getBoundingClientRect(); return [Math.round(e.clientX - b.left), Math.round(e.clientY - b.top)]; };
@@ -130,7 +131,7 @@ const signBox = (host, { name = '', initials = false, mode = 'type' } = {}) => {
   input.oninput = () => { if (input.value.trim().includes(' ')) { $('#sg-name-e', host).hidden = true; input.removeAttribute('aria-invalid'); } show(); };
   host.addEventListener('ui:change', (e) => { if (!e.detail?.value) return; mode = e.detail.value; $('#sg-e', host).hidden = true; box.removeAttribute('aria-invalid'); show(); });
   const mark = () => {
-    if (mode === 'type') return `<span class="script">${esc(input.value.trim())}</span>`;
+    if (mode === 'type') return `<span class="script"${script.style.fontSize ? ` style="font-size:${script.style.fontSize}"` : ''}>${esc(input.value.trim())}</span>`;
     const p = strokes.flat(), x = p.map((q) => q[0]), y = p.map((q) => q[1]), l = Math.min(...x) - 4, t = Math.min(...y) - 4;
     return `<svg viewBox="${l} ${t} ${Math.max(...x) - l + 4} ${Math.max(...y) - t + 4}" role="img" aria-label="Drawn signature">${strokes.map((s) => `<path class="ink" d="${path(s)}"/>`).join('')}</svg>`;
   };
@@ -152,7 +153,9 @@ const script = (t) => `<span class="script">${t}</span>`;
 let me = null, got = {}, started = false, over = is('finished') ? 'done' : is('second-signer') ? 'other' : is('declined') ? 'no' : '', box, at = '';
 if (is('halfway')) { me = { name: JOB.who, mark: script(JOB.who), initials: 'SW' }; got = { i1: 1, skip: 'On the driveway' }; started = true; }
 if (is('ready')) { me = { name: JOB.who, mark: script(JOB.who), initials: 'SW' }; got = { i1: 1, skip: 'On the driveway', i2: 1, sig: 1 }; started = true; }
-const left = () => MUST.filter((k) => !got[k]), full = () => !left().length;
+const left = () => MUST.filter((k) => !got[k]);
+/* the place we are at, or the first empty one after it; round to the start at the end */
+let cur = ''; const after = (k) => { const l = left(); return l.find((x) => MUST.indexOf(x) > MUST.indexOf(k)) ?? l[0]; }, now = () => got[cur] || !cur ? after(cur) : cur;
 const tag = (k, sig) => `<button type="button" class="tag${sig ? ' tag--sig' : ''}" id="${k}" data-tag="${k}"></button>`;
 const sheet = (i, body) => `<section class="ui-paper sheet" id="${PAGES[i][0]}" aria-label="Page ${i + 1}, ${PAGES[i][1]}">${body}<p class="sheet__n">Page ${i + 1} of 4</p></section>`;
 
@@ -177,15 +180,15 @@ const draw = () => {
     <dialog class="ui-dialog ui-dialog--sheet" id="fin"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Sign and send the agreement?</h2></div><div class="ui-dialog__body form"><p>You agree to a renovation for <b>${money(FULL)}</b>, starting ${day(JOB.start)}. Nothing is charged now.</p><p>You cannot change your answers after this.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep reading</button><button class="ui-btn ui-btn--primary" data-ui-close="go">Sign and send</button></div></dialog>
     <dialog class="ui-dialog ui-dialog--sheet" id="no"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Decline to sign?</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="nw">What is wrong with it? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="nw" rows="3"></textarea><p class="ui-help">${F} reads this. If one point is wrong, calling him is often quicker.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Go back</button><button class="ui-btn ui-btn--danger" data-ui-close="no">Decline to sign</button></div></dialog>`;
   $('#make').addEventListener('ui:open', () => { box = signBox($('#sg'), { name: me?.name ?? '' }); setTimeout(() => $('#sg-name').focus()); });
-  $('#mf').onsubmit = (e) => { e.preventDefault(); const v = box.value(); if (!v) return; me = v; got[at] = 1; ui.close('make'); fill(); };
+  $('#mf').onsubmit = (e) => { e.preventDefault(); const v = box.value(); if (!v) return; me = v; got[at] = 1; cur = at; ui.close('make'); fill(); };
   $('#fin').addEventListener('close', (e) => { if (e.target.returnValue === 'go') { over = 'done'; draw(); scrollTo(0, 0); setTimeout(() => $('#h').focus()); } });
   $('#no').addEventListener('close', (e) => { if (e.target.returnValue === 'no') { over = 'no'; draw(); scrollTo(0, 0); } });
-  $('#later').onclick = () => toast(`Saved. The same link opens it here until ${day(JOB.until)}`); $('#pr').onclick = () => print();
-  $('#skip').onchange = (e) => { got.skip = e.target.value; started = true; fill(); }; $('#pets').oninput = (e) => { got.pets = e.target.value; };
+  $('#later').onclick = () => toast(`Saved. The same link opens it here until ${day(JOB.until)}`, { at: 'top' }); $('#pr').onclick = () => print();
+  $('#skip').onchange = (e) => { got.skip = e.target.value; cur = 'skip'; started = true; fill(); }; $('#pets').oninput = (e) => { got.pets = e.target.value; };
   fill();
 };
 const fill = () => {
-  const l = left(), next = l[0];
+  const l = left(), next = now();
   for (const k of ['i1', 'i2', 'sig']) { const b = document.getElementById(k), sig = k === 'sig', ok = got[k]; b.className = `tag${sig ? ' tag--sig' : ''}${ok ? ' is-ok' : started && next === k ? ' is-now' : ''}`; b.innerHTML = ok ? (sig ? me.mark : script(me.initials)) : `${icon('edit')}${sig ? 'Sign here' : 'Initial here'}`; b.setAttribute('aria-label', ok ? `${NAMES[k]}, done. Press to take away` : `${NAMES[k]}, ${sig ? 'sign' : 'initial'} here`); }
   $('#skip').className = `pickq${got.skip ? ' is-ok' : started && next === 'skip' ? ' is-now' : ''}`;
   $('#sig-n').textContent = got.sig ? me.name : ''; $('#sig-d').textContent = got.sig ? `Signed ${dayY(NOW)}` : 'The date is added when you sign';
@@ -195,9 +198,10 @@ const fill = () => {
 };
 const go = (el, focus) => { el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); focus?.focus({ preventScroll: true }); };
 app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-  if ('next' in d) { started = true; const k = left()[0]; fill(); if (!k) { ui.open('fin', b); return; } const el = document.getElementById(k); go(el, k === 'skip' ? $('input', el) : el); }
+  if ('next' in d) { started = true; const k = cur && !got[cur] ? after(cur) : now(); if (!k) { fill(); ui.open('fin', b); return; } const same = k === cur; cur = k; fill(); const el = document.getElementById(k); go(el, k === 'skip' ? $('input', el) : el);
+    if (same) { el.classList.remove('is-here'); void el.offsetWidth; el.classList.add('is-here'); ui.say(`${NAMES[k]} is the last place to fill in`); } }
   else if (d.pg) document.getElementById(d.pg).scrollIntoView({ block: 'start' });
-  else if (d.tag) { const k = d.tag; started = true; if (got[k]) { delete got[k]; fill(); toast(`${NAMES[k]} taken away`, { action: 'Undo', onAction() { got[k] = 1; fill(); } }); } else if (me) { got[k] = 1; fill(); ui.say(`${NAMES[k]} filled in. ${left().length} left`); } else { at = k; ui.open('make', b); } } });
+  else if (d.tag) { const k = d.tag; started = true; if (got[k]) { delete got[k]; fill(); toast(`${NAMES[k]} taken away`, { action: 'Undo', onAction() { got[k] = 1; fill(); } }); } else if (me) { got[k] = 1; cur = k; fill(); ui.say(`${NAMES[k]} filled in. ${left().length} left`); } else { at = cur = k; fill(); ui.open('make', b); } } });
 draw();
 if (is('halfway')) requestAnimationFrame(() => $('#i2').scrollIntoView({ block: 'center' }));
 if (is('ready')) requestAnimationFrame(() => $('#sig').scrollIntoView({ block: 'center' }));

@@ -3,7 +3,7 @@
 
 The headings are there; each asks a question, and your answer becomes the text.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Documents many people write in the same shape: help articles, job ads, briefs, incident reports, procedures.
@@ -91,12 +91,12 @@ The list becomes one line under the top bar: "4 of 7 parts written", which opens
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.
 - Alternative to [Write with AI button](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/write-with-ai-button.md) in Writing and filling-in help: Press a button in an empty field, give a few words, and get a draft to use or discard.
 - Alternative to [Saved replies](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
-- Alternative to [Content fields with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/fields-beside-live-preview.md) in Content management pages: Fill in fields at the left and see the real page change at the right; click the page to find a field.
+- Alternative to [Placeholder check before publishing](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/placeholder-check.md): Mark what is still missing while you write. Publish then names every gap that is left.
 
 ## Tested by agents, not by people
 
 - Feel: You answer questions, and suddenly the article is there. What is missing is always in sight.
-- Reached 8 of 10 goals, 2.2 presses on average, ease 5.4 of 7
+- Reached 8 of 12 goals, 2.5 presses on average, ease 5 of 7
 - Easy: A further topic took 2 presses, the fewest of the editors that are not plain text; Facts from the settings go in with one press; Publishing with a gap leads straight to the gap
-- Hard: Topics cannot change places; The questions stay on the page while writing. Preview shows it without them
+- Hard: Topics cannot change places; The questions stay on the page while writing. Preview shows it without them; A part with "[number]" in it counts as written and goes live. Only empty parts are held back
 - Verdict: ship

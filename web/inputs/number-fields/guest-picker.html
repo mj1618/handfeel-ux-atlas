@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest and passenger picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 408px; margin: 0 auto; padding: 32px 24px; }
+  @media (max-width: 480px) { .stage { padding: 24px 16px; } }
+  /* The field: looks like the other fields, is a button */
+  .who { width: 100%; height: auto; min-height: var(--h-xl); padding: 9px 12px; font-size: var(--fs-16); line-height: 24px; text-align: left; color: var(--text); cursor: pointer; }
+  .who > span { flex: 1; min-width: 0; } .who > .ui-icon { flex: none; color: var(--text-muted); }
+  .who.is-empty > span { color: var(--text-muted); }
+  .who[aria-expanded="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .who.is-bad { border-color: var(--bad); } .who.is-bad:is(:focus-within, [aria-expanded="true"]) { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+  .under { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: center; } .under .ui-btn--link { margin-left: -2px; font-size: var(--fs-13); }
+  /* The panel: one row per kind, then one line that explains, then the total */
+  .panel { width: 360px; padding: 4px 16px 16px; } .panel:focus { outline: 0; }
+  .top { display: none; }
+  .kind { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .kind__row { display: flex; align-items: center; gap: 12px; } .kind__name { flex: 1; min-width: 0; display: grid; }
+  .kind__name b { font-weight: var(--fw-medium); font-size: var(--fs-16); line-height: 22px; } .kind__name small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .count { display: flex; align-items: center; gap: 4px; }
+  .count .ui-btn { user-select: none; -webkit-user-select: none; touch-action: manipulation; border-radius: 50%; }
+  .count output { min-width: 32px; text-align: center; font-size: var(--fs-16); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+  .ages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; } .ages:empty { display: none; }
+  .ages label { display: grid; gap: 4px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .ages .ui-select select[aria-invalid="true"]:focus { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+  .why { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; min-height: var(--h-sm); margin: 8px 0 4px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .why p { margin: 0; display: flex; gap: 6px; } .why .ui-icon { margin-top: 1px; flex: none; } .why .is-no { color: var(--warn); } .why .is-bad { color: var(--bad); } .why .ui-btn--link { font-size: var(--fs-13); }
+  .end { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .end b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .end b.is-bad { color: var(--bad); }
+  @media (max-width: 640px) {
+    .panel { padding-top: 0; } .top { display: block; } .top .ui-sheet__grip { display: grid; } .top h2 { margin: 0 0 4px; }
+    /* The sheet stands on the bottom edge, so anything that grows would push the buttons up from under the thumb. Its height is reserved. */
+    .has-ages .ages, .has-ages .ages:empty { display: grid; min-height: calc(66px * var(--age-rows, 1) + 8px * (var(--age-rows, 1) - 1)); align-content: start; }
+    .kind { padding: 14px 0; } .end .ui-btn { min-width: 128px; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="ui-field">
+    <span class="ui-label" id="lab">Guests</span>
+    <button class="ui-control who" id="who" type="button" data-ui-popover="panel" aria-labelledby="lab sum" aria-describedby="under"><i data-ui-icon="users"></i><span id="sum"></span><i data-ui-icon="chevron-down sm"></i></button>
+    <div class="under" id="under"></div>
+  </div>
+  <div class="ui-popover ui-popover--sheet panel" id="panel" popover aria-label="Guests">
+    <div class="top"><button class="ui-sheet__grip" type="button"></button><h2 class="ui-title">Guests</h2></div>
+    <div id="kinds"></div>
+    <div class="why" id="why"></div>
+    <div class="end"><b id="total"></b><button class="ui-btn ui-btn--primary ui-btn--lg" id="done" type="button">Done</button></div>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), { icon } = ui, state = ui.state;
+  const askAges = state === 'child-ages' || state === 'age-missing';
+  const COTS = 2;
+  let sleeps = 4;
+  const n = { adults: 2, children: 1, infants: 0 }, ages = [''];
+  const kinds = askAges
+    ? [{ id: 'adults', name: 'Adults', hint: '18 and over', one: 'adult' }, { id: 'children', name: 'Children', hint: '17 and under, all ages count', one: 'child', more: 'children' }]
+    : [{ id: 'adults', name: 'Adults', hint: '18 and over', one: 'adult' }, { id: 'children', name: 'Children', hint: 'Aged 2 to 17', one: 'child', more: 'children' }, { id: 'infants', name: 'Infants', hint: 'Under 2, free and not counted', one: 'infant', free: true }];
+  const words = (k, c = n[k.id]) => `${c} ${c === 1 ? k.one : k.more ?? `${k.one}s`}`, people = () => n.adults + n.children, left = () => sleeps - people();
+  const missing = () => (askAges ? ages.findIndex((a) => a === '') : -1);
+  let tried = state === 'age-missing', nobody = false, lastKind = 'adults';
+
+  $('kinds').innerHTML = kinds.map((k) => `<div class="kind" role="group" aria-labelledby="${k.id}-n" aria-describedby="${k.id}-h" data-kind="${k.id}"><div class="kind__row">
+    <span class="kind__name"><b id="${k.id}-n">${k.name}</b><small id="${k.id}-h">${k.hint}</small></span>
+    <span class="count"><button class="ui-btn ui-btn--icon ui-btn--lg" type="button" data-by="-1" aria-label="One ${k.one} fewer">${icon('minus', 'sm')}</button><output id="${k.id}-c"></output><button class="ui-btn ui-btn--icon ui-btn--lg" type="button" data-by="1" aria-label="One more ${k.one}"${k.id === 'adults' ? ' autofocus' : ''}>${icon('plus', 'sm')}</button></span></div>
+    ${askAges && k.id === 'children' ? '<div class="ages" id="ages"></div>' : ''}</div>`).join('');
+  $('panel').classList.toggle('has-ages', askAges);
+
+  /* A line of words with, at most, one way out as a button. */
+  function line(box, cls, text, act, withIcon) {
+    box.replaceChildren(Object.assign(document.createElement('p'), { className: cls, innerHTML: `${withIcon ? icon('alert', 'sm') : ''}<span>${ui.escape(text)}</span>` }));
+    if (act) box.append(Object.assign(document.createElement('button'), { type: 'button', className: 'ui-btn ui-btn--link ui-btn--sm', textContent: act[0], onclick: act[1] }));
+  }
+  const bigger = (back) => ['Take a room for 6, +$40', () => { sleeps = 6; draw('Now a room for 6, +$40.'); tell(`Now a room for 6, $40 more a night. ${total()}`); (back ? $('who') : plus(lastKind)).focus(); }];
+  const smaller = () => ['Back to a room for 4', () => { sleeps = 4; draw(); tell(`Room for 4 again. ${total()}`); plus(lastKind).focus(); }];
+  const plus = (id) => document.querySelector(`[data-kind="${id}"] [data-by="1"]`);
+  const total = () => `${people()} of ${sleeps} guests`;
+  let wait; const tell = (text) => { clearTimeout(wait); wait = setTimeout(() => ui.say(text), 500); };
+
+  /* A child's age is one small list. Lists are added and taken away at the end, never drawn again, so what was chosen stays. */
+  function drawAges() {
+    const box = $('ages'); if (!box) return;
+    while (box.children.length > ages.length) box.lastElementChild.remove();
+    while (box.children.length < ages.length) {
+      const i = box.children.length, l = document.createElement('label');
+      l.innerHTML = `Child ${i + 1}<span class="ui-select"><select aria-label="Age of child ${i + 1}"><option value="">Age</option><option value="0">Under 1</option>${Array.from({ length: 17 }, (_, a) => `<option>${a + 1}</option>`).join('')}</select></span>`;
+      const s = l.querySelector('select'); s.value = ages[i]; s.onchange = () => { ages[i] = s.value; draw(); }; box.append(l);
+    }
+    [...box.querySelectorAll('select')].forEach((s, i) => (tried && ages[i] === '' ? s.setAttribute('aria-invalid', 'true') : s.removeAttribute('aria-invalid')));
+    box.style.setProperty('--age-rows', Math.ceil((sleeps - 1) / 3));
+  }
+
+  function draw(said, no, brought) {
+    for (const k of kinds) {
+      const row = document.querySelector(`[data-kind="${k.id}"]`), [less, more] = row.querySelectorAll('[data-by]');
+      $(`${k.id}-c`).textContent = n[k.id];
+      less.setAttribute('aria-disabled', n[k.id] <= (k.id === 'adults' ? 1 : 0)); more.setAttribute('aria-disabled', k.free ? n[k.id] >= COTS : left() <= 0);
+    }
+    drawAges();
+    const some = kinds.filter((k) => n[k.id]), gone = missing(), over = -left();
+    if (gone < 0) tried = false;
+    if (some.length) nobody = false;
+    // The field
+    $('sum').textContent = some.length ? some.map((k) => words(k) + (askAges && k.id === 'children' && gone < 0 ? ` aged ${ages.map((a) => (a === '0' ? 'under 1' : a)).join(', ').replace(/, ([^,]*)$/, ' and $1')}` : '')).join(', ') : 'Add guests';
+    $('who').classList.toggle('is-empty', !some.length); $('who').classList.toggle('is-bad', over > 0 || nobody || (tried && gone >= 0));
+    const under = $('under');
+    if (over > 0) line(under, 'ui-error', `${people()} guests, but this room sleeps ${sleeps}.`, sleeps < 6 && people() <= 6 ? bigger(true) : null, true);
+    else if (nobody) line(under, 'ui-error', 'Add at least one adult.', null, true);
+    else if (tried && gone >= 0) line(under, 'ui-error', `Add the age of child ${gone + 1}. It sets the price.`, null, true);
+    else line(under, 'ui-help', `This room sleeps ${sleeps}${askAges ? '' : `, plus ${COTS} infants in cots`}.${sleeps > 4 ? ' $40 more a night.' : ''}`);
+    // The panel
+    $('total').textContent = total(); $('total').className = over > 0 ? 'is-bad' : '';
+    const why = $('why'), out = sleeps < 6 && left() <= 0 ? bigger() : sleeps > 4 && people() <= 4 ? smaller() : null;
+    if (said) line(why, no ? 'is-no' : '', said, brought || no ? null : out, no); // a larger room does not help with cots or with the last adult
+    else if (nobody) line(why, 'is-bad', 'Add at least one adult.', null, true);
+    else if (over > 0) line(why, 'is-bad', `${over} ${over === 1 ? 'guest' : 'guests'} too many.`, out, true);
+    else if (tried && gone >= 0) line(why, 'is-bad', `Choose the age of child ${gone + 1}. It sets the price.`, null, true);
+    else if (!left()) line(why, no ? 'is-no' : '', `This room sleeps ${sleeps}.`, out, no);
+    else line(why, '', people() ? `Room for ${left()} more.` : `This room sleeps ${sleeps}.`, out);
+  }
+
+  function step(k, by) {
+    lastKind = k.id;
+    if (by < 0 && n[k.id] === 0) return;
+    if (by < 0 && k.id === 'adults' && n.adults === 1) { const t = 'One adult has to come.'; draw(t, true); return tell(t); }
+    if (by > 0 && k.free && n[k.id] >= COTS) { const t = `${COTS} cots at most.`; draw(t, true); return tell(t); }
+    if (by > 0 && !k.free && left() <= 0) { draw('', true); return tell(`This room sleeps ${sleeps}.`); }
+    let said;
+    if (by > 0 && k.id !== 'adults' && !n.adults) { n.adults = 1; said = `Added an adult too: ${k.more ?? `${k.one}s`} cannot come alone.`; }
+    n[k.id] += by;
+    if (k.id === 'children' && askAges) by > 0 ? ages.push('') : ages.pop();
+    draw(said, false, true); tell(`${words(k)}. ${total()}. ${said ?? $('why').querySelector('p').textContent}`);
+    ui.emit($('who'), 'ui:change', { value: { ...n, ...(askAges && { ages: [...ages] }) } });
+  }
+  $('kinds').addEventListener('click', (e) => { const b = e.target.closest('[data-by]'); if (b) step(kinds.find((k) => k.id === b.closest('.kind').dataset.kind), Number(b.dataset.by)); });
+  $('kinds').addEventListener('keydown', (e) => {
+    const by = { ArrowUp: 1, ArrowDown: -1 }[e.key], b = e.target.closest('[data-by]'); if (!by || !b) return;
+    e.preventDefault(); step(kinds.find((k) => k.id === b.closest('.kind').dataset.kind), by);
+  });
+  $('done').onclick = () => {
+    if (!kinds.some((k) => n[k.id])) { nobody = true; draw(); plus('adults').focus(); return ui.say('Add at least one adult.'); }
+    const gone = missing(); if (gone < 0) return $('panel').hidePopover();
+    tried = true; draw(); const s = $('ages').querySelectorAll('select')[gone]; s.focus(); ui.say(`Choose the age of child ${gone + 1}. It sets the price.`);
+  };
+  // Every press already counts, so closing in any way keeps it. What is missing is said under the field.
+  $('panel').addEventListener('toggle', (e) => { if (e.newState === 'closed') { if (missing() >= 0) tried = true; draw(); } });
+
+  ({ 'at-the-limit': () => { n.children = 2; }, 'too-many': () => { n.adults = 4; n.infants = 1; }, empty: () => { n.adults = n.children = 0; ages.length = 0; },
+    'child-ages': () => { n.children = 2; ages.splice(0, 1, '7', ''); }, 'age-missing': () => { n.children = 2; ages.splice(0, 1, '7', ''); } })[state]?.();
+  draw();
+  if (!['too-many', 'empty', 'age-missing'].includes(state)) setTimeout(() => { ui.show($('panel'), $('who')); $('panel').tabIndex = -1; $('panel').focus({ focusVisible: false }); }); // open from the start, with no ring on a button nobody pressed
+});
+</script>
+</body>
+</html>

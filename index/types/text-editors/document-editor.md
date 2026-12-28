@@ -3,7 +3,7 @@
 
 A sheet of paper under one bar with every tool, and a list of contents at the left.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Policies, guides, contracts, reports and letters, written by people used to a word processor.
@@ -96,7 +96,7 @@ The sheet fills the screen. A bar at the bottom, above the keyboard, has text st
 ## Tested by agents, not by people
 
 - Feel: The known word processor without fonts and colours. Nothing had to be looked for.
-- Reached 10 of 10 goals, 3.8 presses on average, ease 6.1 of 7
+- Reached 10 of 12 goals, 3.7 presses on average, ease 5.4 of 7
 - Easy: Every tool is in sight, and undo is always the first button; Contents answer where a topic is and whether it moved
-- Hard: Moving a topic is selecting, cutting and pasting; On a phone half of the tools are behind Aa and the plus; On a phone Delete table is reached by scrolling its bar sideways
+- Hard: Moving a topic is selecting, cutting and pasting; On a phone half of the tools are behind Aa and the plus; On a phone Delete table is reached by scrolling its bar sideways; A "[weight limit]" or "TK" left in the text went live without a word
 - Verdict: ship

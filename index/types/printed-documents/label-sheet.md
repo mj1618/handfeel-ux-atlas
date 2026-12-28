@@ -4,11 +4,11 @@
 Set how many of each, press the first free label on the sheet, and see where every label lands.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shelf and price labels, address labels, name badges and asset tags on ready-made sticker sheets.
 - Avoid when: There is a label printer with a roll. Then print one label per page, with no sheet to fill.
-- Gains: Half-used sheets are used up; No wasted stickers: each one is seen in its place; Works with any office printer
+- Gains: Half-used sheets are used up; No wasted stickers: each one is seen in its place; Works with any office printer; Text that does not fit gets smaller letters or is named, never cut
 - Costs: Printers shift by a millimetre or two, so a test and a correction are needed; Every sheet maker has other sizes; Sheets that go through twice can jam
 - Seen in: WorldShare Circulation, Square for Retail, Avery Design & Print
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/label-sheet.html (add `?state=address-labels`, `?state=two-sheets`, `?state=small-labels`, `?state=after-printing`, `?state=nothing-chosen`)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. First free label: a number, and a sentence how many are gone
 4. How many of each: name, detail, and a stepper from 0
 5. Folded: "Print does not land on the labels?" with a test on plain paper, and move right and down in steps of 0.5 mm
-6. Right: the sheet, with each label as a dashed outline. Used ones are hatched, free ones numbered, the others show the real label
+6. Right: number of sheets and label size, Whole sheet or Real size, and below it the sheet, with each label as a dashed outline. Used ones are hatched, free ones numbered, the others show the real label
 7. Shelf label: name, detail, price at 17 pt with "each, with GST", barcode with its code
 8. Address label: name, person, street, town, in the middle of the height
 
@@ -38,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Outlines, numbers and hatching are only on screen. The test print has outlines and nothing else
 - A second sheet starts at its first label. Only the first sheet can be partly used
 - Letters shrink in half points from 11 to 7.5 pt until the text fits. What still does not fit is left out and named with the reason, never cut
-- An address without a street is left out and named
+- An address without a street is left out and named, with "Add street" right there. Saved, the label joins the sheet, with Undo
 - The price on a shelf label includes tax, and says so
 - Exact sizes in millimetres, no scaling: tell people to choose 100% in the print dialog if their browser scales
 - Remember per printer how far it is off
@@ -47,7 +47,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## States
 
 - Default: 4 labels are gone, 15 to print
-- address-labels: 7 of 8, one has no street
+- address-labels: 7 of 8, one has no street, with "Add street"
 - two-sheets: 33 labels over 2 sheets
 - small-labels: 30 on a Letter sheet
 - after-printing: the question, with where the next print starts
@@ -61,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Notes and the question after printing stand at the top. Then the numbers, then the sheet at the width of the screen, where a label is large enough to press. Print is a bar at the bottom.
+Notes and the question after printing stand at the top. Then the numbers, then the sheet at the width of the screen, where a label is large enough to press but not to read. Real size is for reading. Print is a bar at the bottom.
 
 ## Accessibility
 
@@ -86,3 +86,11 @@ Notes and the question after printing stand at the top. Then the numbers, then t
 - [Bulk shipping labels](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/bulk-labels.md) in Orders and dispatch: Buy and print all labels at once; only orders with a problem ask you something.
 - [Batch print](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/batch-print.md): Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
 - [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md): Add a product, with its pictures, price and versions, and keep it right.
+
+## Tested by agents, not by people
+
+- Feel: You see where every sticker lands before you waste one. Pressing the first free label is quicker than counting.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 5.9 of 7
+- Easy: Half-used sheets: press the first free label; Long text gets smaller letters, and what cannot be printed is named; After printing it remembers where the next print starts
+- Hard: American paper hides in the list of label sheets; A press on the sheet moves the start and does not zoom, unlike the other documents
+- Verdict: ship

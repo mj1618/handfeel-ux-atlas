@@ -124,7 +124,7 @@ East Perth WA 6004</textarea><p class="ui-help">Not packed yet, so it can still 
   const col = (k) => $(`.chat[data-k="${k}"]`);
   function draw(k) {
     const c = ALL[k], box = col(k); if (!box) return;
-    $('.wait', box).innerHTML = waitHtml(k); const log = $('.log', box); log.innerHTML = lines(k); log.scrollTop = 1e6;
+    $('.wait', box).innerHTML = waitHtml(k); const log = $('.log', box); /* only what is new, or the whole chat is read out again */ if (log.children.length < c.log.length) { const t = document.createElement('template'); t.innerHTML = lines(k); log.append(...[...t.content.children].slice(log.children.length)); } log.scrollTop = 1e6;
     $('.typing', box).innerHTML = c.typing ? `<b>Is typing:</b> ${esc(c.typing)}` : '';
     if (c.gone) $('textarea', box).placeholder = 'Your answer goes by email';
   }
@@ -147,7 +147,10 @@ East Perth WA 6004</textarea><p class="ui-help">Not packed yet, so it can still 
   }
   function end(k, how) {
     const c = ALL[k], box = col(k); c.back = [c.wait, c.typing]; c.ended = true; c.typing = ''; c.wait = null; if (!box) return;
-    if (how === 'give') { remove(k); ui.toast(`${name(k)} is with Tom now. He sees the whole chat.`); return; }
+    if (how === 'give') {
+      const i = chats.indexOf(k); c.draft = $('textarea', box).value; remove(k);
+      ui.toast(`${name(k)} is with Tom now. He sees the whole chat.`, { action: 'Undo', ms: 10000, onAction() { if (chats.length >= LIMIT) return ui.toast('You have four chats already'); c.ended = false; [c.wait, c.typing] = c.back; const after = chats[i]; chats.splice(i, 0, k); front = k; add(k); if (after) el('cols').insertBefore(col(k), col(after)); head(); $('textarea', col(k)).focus(); } }); return;
+    }
     $$('.typing, .log, .chat__foot, [data-menu]', box).forEach((x) => { x.hidden = true; }); $('.wait', box).innerHTML = waitHtml(k);
     const back = `<button class="ui-btn ui-btn--ghost" type="button" data-back="${k}">Back to the chat</button>`;
     box.insertAdjacentHTML('beforeend', how === 'mail' ? `<form class="end" data-end="${k}"><h3 tabindex="-1">Carry on by email</h3><p class="ui-muted">${first(name(k))} gets the chat so far, and the ticket stays with you.</p><div class="ui-field"><label class="ui-label" for="m-${k}">Email</label><input class="ui-input" id="m-${k}" type="email" value="${PEOPLE[c.c][1]}"></div><div class="ui-field"><label class="ui-label" for="p-${k}">You promise an answer by</label><span class="ui-select"><select id="p-${k}"><option>Today, 5 pm</option><option>Tomorrow, noon</option></select></span></div><button class="ui-btn">Make a ticket</button>${back}</form>`
@@ -164,7 +167,7 @@ East Perth WA 6004</textarea><p class="ui-help">Not packed yet, so it can still 
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.menu) menuFor = d.menu; else if (d.send) { send(d.send); $('textarea', col(d.send)).focus(); } else if (d.frontK) { front = d.frontK; head(); $$('.chat').forEach((x) => { const l = $('.log', x); if (l) l.scrollTop = 1e6; }); }
     else if (d.do) setTimeout(() => end(menuFor, d.do)); else if (d.back) backTo(d.back); else if (d.saved) openPick(d.saved, '');
-    else if (b.id === 'totake') take(); else if (b.id === 'topass') { knock = false; head(); ui.toast('Tom has the chat with Mei Lin'); } else if (b.id === 'takeagain') { on = el('on').checked = true; head(); }
+    else if (b.id === 'totake') take(); else if (b.id === 'topass') { knock = false; head(); ui.toast('Tom has the chat with Mei Lin', { action: 'Undo', onAction() { if (chats.length < LIMIT) { knock = true; head(); el('totake').focus(); } } }); } else if (b.id === 'takeagain') { on = el('on').checked = true; head(); }
   });
   document.addEventListener('submit', (e) => { e.preventDefault(); const k = e.target.dataset.end; if (!k) return; const mail = $('input[type=email]', e.target); if (mail && !/^\S+@\S+\.\S+$/.test(mail.value)) { mail.setAttribute('aria-invalid', 'true'); mail.focus(); return; } const by = $('select', e.target)?.value; remove(k); ui.toast(mail ? `Ticket #5234 for ${name(k)}, answer due ${by.toLowerCase()}` : `Chat with ${name(k)} is saved`); });
   el('on').addEventListener('change', () => { on = el('on').checked; if (!on && knock) { knock = false; } head(); });

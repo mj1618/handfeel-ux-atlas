@@ -4,7 +4,7 @@
 Answer a few questions and watch a price range get narrower beside them.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Websites of trades, movers, cleaners, printers and insurers, before anybody has talked.
 - Avoid when: Every job is so different that the range would be useless, or you have no past jobs to base it on.
@@ -26,7 +26,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Before any answer the widest range shows, $11,700 to $35,800.
 2. Press an answer. The range and the bar change at once, and the list says what this answer adds.
-3. Answer in any order. "Next question" goes to the first one still open.
+3. Answer in any order. "Next question" goes to the first one still open and draws a frame round it.
 4. After five answers the button says "Get a fixed price" and opens the visit form under the questions.
 5. Book. The page repeats the range, the time, the answers and what the visit can still change.
 
@@ -44,7 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Start: widest range, nothing chosen
 - Answered: range and what makes it
-- Cannot be priced online: why, and the visit
+- Cannot be priced online: no figure, why, and the visit
 - Visit: the form is open
 - Booked: time, range, answers, what can change
 
@@ -85,3 +85,12 @@ One column with answers under each other. Range, number of answers and the next 
 - [Good, better, best packages](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/good-better-best.md): Three versions side by side, extras to tick, and a total that follows.
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Pricing calculator](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
+- Alternative to [Calculator with live result](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
+
+## Tested by agents, not by people
+
+- Feel: Pleasant to play with: each answer moves the price. It is a step before the quote and cannot be accepted.
+- Reached 8 of 10 goals, 2.4 presses on average, ease 4.2 of 7
+- Easy: The first range shows before any question is answered; Changing one answer shows at once what it does to the price; It says "After a visit" when it cannot know, and gives the reason
+- Hard: Only an estimate, so the real quote still has to follow; Nothing to agree to at the end, except a visit
+- Verdict: ship

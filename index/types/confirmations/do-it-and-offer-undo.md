@@ -3,7 +3,7 @@
 
 It is deleted at once, and the row offers Undo.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md
 Rebuild it with the product's own components. 
 
 - Best for: Things people remove often and that can be put back: rows, messages, drafts, files.

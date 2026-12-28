@@ -4,7 +4,7 @@
 Districts are shaded by a figure, and a ranking beside the map says the same.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/maps.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Sales, customers, prices or cases by district, state or country, for 5 to about 60 regions.
 - Avoid when: The place has nothing to do with the answer: a sorted bar chart is read faster and more exactly.
@@ -55,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab through the ranking: each region lights up on the map
 - Enter: open the region. Escape: back
-- Legend steps are buttons with a pressed state
+- Legend steps are buttons, with a pressed state. Escape shows all regions again
 - Regions on the map are for the pointer only. The ranking has the same ones
 
 ## On a phone
@@ -87,3 +87,11 @@ Map at full width with figures and no names, legend under it, then the ranking w
 - [Bar and share charts](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
 - [Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md): See how things are going and where to look next.
 - [Service area editor](https://mj1618.github.io/handfeel-ui-library/index/types/maps/service-area.md): Set where you deliver by distance, by district or by drawing, and test an address.
+
+## Tested by agents, not by people
+
+- Feel: The answer is there before you ask, and the ranking gives it exactly.
+- Reached 2 of 12 goals, 0 presses on average, ease 1.9 of 7
+- Easy: Lowest and unknown are both clear without a press: palest shade, and a hatch with words; The switch to totals changes to circles, so large districts do not win by size
+- Hard: At 390 px the map has figures but no names; Shades alone would not separate 16.2 from 17.7: the figures do
+- Verdict: ship

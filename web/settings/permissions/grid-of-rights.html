@@ -23,10 +23,10 @@ body { background: var(--surface); }
 .c { display: flex; align-items: center; justify-content: center; width: 100%; height: 36px; border: 0; background: none; font: inherit; font-size: var(--fs-13); color: var(--text); } button.c { cursor: pointer; border-radius: 0; } button.c:hover { background: var(--wash-2); } button.c:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .c .ui-icon { width: 18px; height: 18px; } .c .off { width: 8px; height: 1.5px; background: var(--line-field); } .c.fix { color: var(--text-muted); }
 .c.new { background: var(--wash-accent); box-shadow: inset 0 0 0 1.5px var(--accent); } .c.new .off { background: var(--accent); }
-.none { padding: 40px 0; text-align: center; color: var(--text-muted); }
+.none { overflow-wrap: anywhere; padding: 40px 0; text-align: center; color: var(--text-muted); }
 .ui-savebar p small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-wrap: pretty; } .gap { height: 24px; }
-.chg { display: grid; gap: 16px; } .chg h3 { margin: 0 0 6px; font-size: var(--fs-14); } .chg h3 span { font-weight: var(--fw-regular); color: var(--text-muted); } .chg ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; } .chg li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; line-height: 20px; } .chg .ui-icon { width: 16px; height: 16px; margin-top: 2px; color: var(--text-muted); }
-.onlysmall { display: none; }
+.chg { display: grid; gap: 16px; } .chg h3 { margin: 0 0 6px; font-size: var(--fs-14); } .chg h4 { margin: 8px 0 4px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } .chg small { margin-left: 6px; color: var(--text-muted); font-size: var(--fs-13); } .chg h3 span { font-weight: var(--fw-regular); color: var(--text-muted); } .chg ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; } .chg li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; line-height: 20px; } .chg .ui-icon { width: 16px; height: 16px; margin-top: 2px; color: var(--text-muted); }
+.m .x th small.wh { white-space: normal; } .onlysmall { display: none; }
 @media (max-width: 760px) {
   .bar > * { width: 100% !important; } .bar .ui-segment > button { flex: 1; } .bar .two .ui-select { flex: 1; width: auto; min-width: 0; } .onlysmall { display: block; } .onlybig { display: none !important; }
   .m col.c0, .m[data-n="2"] col.c0 { width: auto; } .m col:not(.c0) { width: 84px; } .m td { height: 49px; } .c { height: 48px; } .m .x th { padding-block: 6px; } .m .x th small { display: block; margin: 0; }
@@ -108,12 +108,18 @@ const avatar = (n, size = '') => `<span class="ui-avatar${size ? ` ui-avatar--${
 const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
 </script>
 <script>
+/* other words people type for the same thing: found by search, never shown */
+const SAME = { orders: 'sale purchase', customers: 'client buyer contact', products: 'item goods catalogue', stock: 'inventory', money: 'bill payment finance', reports: 'analytics figures', team: 'staff user employee member', settings: 'options', 'o.refund': 'give send money back return repay', 'o.refundany': 'give send money back return repay large', 'o.export': 'download', 'c.export': 'download', 'r.export': 'download', 'o.pack': 'ship send', 'o.cancel': 'stop', 'p.price': 'sell', 'p.cost': 'profit', 'p.discount': 'coupon voucher', 's.count': 'adjust', 's.buy': 'purchase', 't.roles': 'access rights', 't.log': 'history audit', 'g.apps': 'integration', 'g.bill': 'subscription billing' };
+const found = (r, a, q) => ui.matches(`${r.words} ${a.name} ${SAME[a.id]} ${SAME[r.id] ?? ''}`, q);
 const SCOPED = ['o.view', 'o.edit', 'o.cancel', 'c.view', 'c.edit'], OWNER_ONLY = ['m.bank', 'g.bill', 'g.close'];
 const narrow = matchMedia('(max-width: 760px)');
 let saved = Object.fromEntries(ROLES.map((r) => [r.id, Object.fromEntries(RIGHTS.map((x) => [x.id, has(r.id, x)]))])), d = structuredClone(saved);
 let mode = 'all', a = 'service', b = 'sales', one = 'service', q = '', also = '', at = null;
 const needsAll = (id) => right(id).needs.flatMap((n) => [n, ...needsAll(n)]);
+let last = null;                                                   // the press before this one, so pressing again takes back what came along
 function put(ro, id, v) {
+  if (last?.at === `${ro}|${id}` && last.was === v) { d[ro] = last.s; also = ''; last = null; return; }
+  last = { at: `${ro}|${id}`, was: d[ro][id], s: { ...d[ro] } };
   const s = d[ro], q1 = (l) => list(l.map((n) => `“${right(n).words}”`)); s[id] = v; also = '';
   if (v) { const more = [...new Set(needsAll(id))].filter((n) => !s[n]); more.forEach((n) => { s[n] = 'all'; }); if (more.length) also = `Also turned on for ${role(ro).name}: ${q1(more)}, which “${right(id).words}” needs.`; }
   else { const more = RIGHTS.filter((r) => needsAll(r.id).includes(id) && s[r.id]).map((r) => r.id); more.forEach((n) => { s[n] = ''; }); if (more.length) also = `Also turned off for ${role(ro).name}: ${q1(more)}. ${more.length > 1 ? 'They need' : 'It needs'} “${right(id).words}”.`; }
@@ -129,20 +135,21 @@ function cell(ro, x) {
 function draw() {
   const two = mode === 'two', cols = two ? [role(a), role(b)] : narrow.matches ? [role(one)] : ROLES, only = two && $('diff').checked;
   let shown = 0;
-  const body = AREAS.map((ar) => { const rows = ar.rights.filter((x) => ui.matches(`${x.words} ${ar.name}`, q) && (!only || d[a][x.id] !== d[b][x.id])); shown += rows.length;
-    return rows.length ? `<tbody><tr class="g"><th colspan="${cols.length + 1}" scope="rowgroup">${ar.name}</th></tr>${rows.map((x) => `<tr class="x"><th scope="row">${ui.mark(x.words, q)}${OWNER_ONLY.includes(x.id) ? '<small>Owners only</small>' : x.hot ? '<small>Sensitive</small>' : ''}</th>${cols.map((c) => cell(c, x)).join('')}</tr>`).join('')}</tbody>` : ''; }).join('');
+  const body = AREAS.map((ar) => { const rows = ar.rights.filter((x) => found(x, ar, q) && (!only || d[a][x.id] !== d[b][x.id])); shown += rows.length;
+    return rows.length ? `<tbody><tr class="g"><th colspan="${cols.length + 1}" scope="rowgroup">${ar.name}</th></tr>${rows.map((x) => `<tr class="x"><th scope="row">${ui.mark(x.words, q)}${OWNER_ONLY.includes(x.id) ? '<small>Owners only</small>' : x.hot ? '<small>Sensitive</small>' : ''}${q && narrow.matches && !two ? `<small class="wh">Who has it: ${list(ROLES.filter((r) => d[r.id][x.id]).map((r) => r.name))}</small>` : ''}</th>${cols.map((c) => cell(c, x)).join('')}</tr>`).join('')}</tbody>` : ''; }).join('');
   $('wrap').innerHTML = shown ? `<table class="m" data-n="${cols.length}"><colgroup><col class="c0">${cols.map(() => '<col>').join('')}</colgroup><thead><tr><th scope="col">${only ? `${shown} of ${RIGHTS.length} differ` : many(shown, 'permission')}</th>${cols.map((c) => `<th scope="col" data-col="${c.id}">${c.name}<small>${many(inRole(c.id).length, 'person', 'people')}</small></th>`).join('')}</tr></thead>${body}</table>`
-    : `<p class="none">${q ? `No permission matches “${esc(q)}”.` : 'These two roles have exactly the same permissions.'}</p>`;
+    : `<p class="none">${q ? `No permission matches “${esc(q)}”. Try the thing it is about, such as refund or stock.` : 'These two roles have exactly the same permissions.'}</p>`;
   const all = [...$('wrap').querySelectorAll('button.c')], stop = all.find((x) => x.dataset.c === at) ?? all[0]; if (stop) stop.tabIndex = 0;
   const c = changes(), n = c.reduce((s, x) => s + x.items.length, 0), who = c.reduce((s, x) => s + inRole(x.r.id).length, 0);
-  $('sb').hidden = !n; $('sb-t').innerHTML = `${many(n, 'change')} to ${list(c.map((x) => x.r.name))}, ${many(who, 'person', 'people')}${also ? `<small>${also}</small>` : ''}`;
+  $('sb').hidden = !n; $('sb-t').innerHTML = !n ? '' : `${many(n, 'change')} to ${list(c.map((x) => x.r.name))}, ${many(who, 'person', 'people')}${also ? `<small>${also}</small>` : ''}`;
   $('rev-t').textContent = `Save for ${many(who, 'person', 'people')}?`;
-  $('rev-b').innerHTML = c.map((x) => `<div><h3>${x.r.name} <span>${many(inRole(x.r.id).length, 'person', 'people')}</span></h3><ul>${x.items.map((i) => { const v = d[x.r.id][i.id]; return `<li>${ui.icon(v ? 'plus' : 'minus', 'sm')}<span>${i.words}${v === 'own' ? ', only their own' : v && saved[x.r.id][i.id] === 'own' ? ', all records' : ''}</span></li>`; }).join('')}</ul></div>`).join('');
+  $('rev-b').innerHTML = c.map((x) => `<div><h3>${x.r.name} <span>${many(inRole(x.r.id).length, 'person', 'people')}</span></h3>${[['Can now', 'plus', (v, w) => v && !(v === 'own' && w)], ['Can only do for their own', 'edit', (v, w) => v === 'own' && w], ['Can no longer', 'minus', (v) => !v]].map(([t, icon, is]) => { const some = x.items.filter((i) => is(d[x.r.id][i.id], saved[x.r.id][i.id])); return some.length ? `<h4>${t}</h4><ul>${some.map((i) => { const v = d[x.r.id][i.id]; return `<li>${ui.icon(icon, 'sm')}<span>${i.words}${icon !== 'plus' ? '' : v === 'own' ? ', only their own' : saved[x.r.id][i.id] === 'own' ? ', all records' : ''}${i.hot ? ' <small>Sensitive</small>' : ''}</span></li>`; }).join('')}</ul>` : ''; }).join('')}</div>`).join('');
   $('two').hidden = $('diff-w').hidden = !two; $('one-w').hidden = two; 
 }
+let quiet = 0;                                                     // the second press of a double press must not land on a cell behind the dialog
 const refocus = () => $('wrap').querySelector(`[data-c="${at}"]`)?.focus({ preventScroll: true });
 $('wrap').addEventListener('click', (e) => {
-  const c = e.target.closest('button.c'); if (!c) return; at = c.dataset.c; const [ro, id] = at.split('|'), v = d[ro][id];
+  const c = e.target.closest('button.c'); if (!c || performance.now() < quiet) return; at = c.dataset.c; const [ro, id] = at.split('|'), v = d[ro][id];
   if (SCOPED.includes(id)) { $('lv').querySelectorAll('button').forEach((x) => x.setAttribute('aria-checked', x.dataset.v === v)); ui.show($('lv'), c, { align: 'center' }); ($('lv').querySelector('[aria-checked="true"]') ?? $('lv').querySelector('button:not(:disabled)')).focus({ focusVisible: false }); return; }
   put(ro, id, v ? '' : 'all'); draw(); refocus();
 });
@@ -158,8 +165,8 @@ opts($('a'), a); opts($('b'), b); opts($('one'), one);
 $('a').onchange = () => { a = $('a').value; draw(); }; $('b').onchange = () => { b = $('b').value; draw(); }; $('one').onchange = () => { one = $('one').value; draw(); };
 $('diff').onchange = draw; $('q').oninput = () => { q = $('q').value.trim(); draw(); };
 $('mode').addEventListener('ui:change', (e) => { mode = e.detail.value; draw(); });
-$('drop').onclick = () => { const was = d; d = structuredClone(saved); also = ''; draw(); $('q').focus({ preventScroll: true }); ui.toast('Changes discarded', { action: 'Undo', onAction() { d = was; draw(); } }); };
-$('ok').onclick = () => { const was = saved; saved = structuredClone(d); also = ''; ui.close('rev'); draw(); refocus(); ui.toast('Permissions saved', { kind: 'good', action: 'Undo', onAction() { saved = was; d = structuredClone(was); draw(); } }); };
+$('drop').onclick = () => { last = null; const was = d; d = structuredClone(saved); also = ''; draw(); $('q').focus({ preventScroll: true }); ui.toast('Changes discarded', { action: 'Undo', onAction() { d = was; draw(); } }); };
+$('ok').onclick = () => { quiet = performance.now() + 500; last = null; const was = saved; saved = structuredClone(d); also = ''; ui.close('rev'); draw(); refocus(); ui.toast('Permissions saved', { kind: 'good', action: 'Undo', onAction() { saved = was; d = structuredClone(was); draw(); } }); };
 narrow.addEventListener('change', draw);
 if (ui.state === 'differences') { mode = 'two'; $('mode').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.value === "two")); }
 if (ui.state === 'changed') { put('sales', 'o.edit', 'all'); put('warehouse', 's.buy', 'all'); one = 'warehouse'; $('one').value = one; }

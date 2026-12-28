@@ -3,7 +3,7 @@
 
 Pictures at the left. Price, choices and button stay in view at the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Most shops: clothing, furniture, electronics, food, gifts. A handful of pictures and up to three choices.
@@ -102,7 +102,7 @@ One column: pictures to swipe from edge to edge with "1 of 6", name, price, choi
 - [Seller panel on the product page](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-panel-on-product-page.md) in Seller pages in a marketplace: Press "Sold by" and the seller opens beside the product, not on a new page.
 - [Product detail page](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-detail-page.md) in Storefront: finding and buying: One product in full: pictures and choices first, then every question answered in order.
 - Alternative to [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/image-gallery-with-thumbnails.md) in File viewers, galleries and players: One large picture in the page with small ones below it; press a small one to swap.
-- Alternative to [Quick view over the list](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/quick-view.md): A dialog over the product list shows enough to choose and buy, then closes.
+- Alternative to [Quantity calculator](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/quantity-calculator.md): Type the size of your room. The page says how many boxes you need and what they cost.
 
 ## Tested by agents, not by people
 

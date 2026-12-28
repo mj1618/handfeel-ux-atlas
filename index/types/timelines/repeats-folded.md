@@ -83,6 +83,7 @@ The first and last time move under the last value, the arrow stays at the right.
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md): Events run down a line, each with what happened and when.
 - [Timeline with type tabs](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/several-kinds-in-tabs.md): Tabs show only messages, orders, money or files, and keep your place in time.
 - [Grouped notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
+- [Logs, errors and traces](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
 - [Searchable audit log](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
 
 ## Tested by agents, not by people

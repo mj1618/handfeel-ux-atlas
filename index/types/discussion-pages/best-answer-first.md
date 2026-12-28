@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Questions with an answer: support, how-to, courses, internal help. Visitors come from a search.
 - Avoid when: It is about opinions or news. Votes then decide who is right.
 - Gains: Done in a minute: question, answer, proof that it worked; Side talk stays in closed comments; Weak answers sink by themselves
-- Costs: Early answers collect the votes; a better late one stays low; Somebody has to accept, and many never do; New comments are spread over the page: 9 presses for 9 posts; Objections hide in closed comments
+- Costs: Early answers collect the votes; a better late one stays low; Somebody has to accept, and many never do; New comments are spread over the page: 3 presses for 9 posts, 4 on a phone; Objections hide in closed comments
 - Seen in: Stack Overflow (votes decide the order), Microsoft Q&A (accepted answer always first), GitHub Discussions
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/best-answer-first.html (add `?state=unsolved`, `?state=outdated`, `?state=closed`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/best-answer-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/best-answer-first-phone.jpg)
@@ -29,17 +29,18 @@ Rebuild it with the product's own components.
 1. Read the question and the first answer. Most people are done.
 2. Press the arrow above the number if it helped. Press again to take it back.
 3. Press "11 comments, 5 new": they open under the answer, oldest first.
-4. "9 new": goes from one new post to the next, opens what is closed, and counts "New 1 of 9".
+4. "9 new": goes to the first new post and opens what is closed. The counter names what is on the screen: "New 1 to 5 of 9". Next goes to the first one you have not seen yet.
 5. Write an answer: the field opens at the end, below the others, so that they are read first.
 6. The person who asked sees Accept on every answer.
 
 ## Behaviour
 
 - Every post has a number and an address. The number works as a link when somebody writes #20.
-- What is half written is kept for each post, a change to your own post too. After Escape the button says "Go on writing".
+- What is half written is kept for each post, a change to your own post too. After Escape the button says "Go on writing", for an answer to the question also the main one at the top.
 - After posting: the page goes to the new post, and a message offers Undo for 6 seconds. Undo brings the text back into the field.
 - Deleted by you: one line in its place with Undo. Deleted by others or removed by a moderator: one line that says which of the two, and the reason. The numbers of the others never change.
 - A reply that arrives while you read waits behind "Show 1 new reply". The page does not move by itself.
+- The steps through new posts: "New 1 to 5 of 9" names those on the screen. Next skips what you have seen, opens what is folded, and is off when nothing is left. A post counts as seen once its whole text was on the screen.
 - Order: the accepted answer first, then votes, then age. A vote never moves anything while you look; the new order comes with the next visit or a press on the order.
 - When three people report that the accepted answer no longer works, it loses its place: votes decide, the mark turns into "Accepted, but out of date" and a note above the answers says so.
 - Accepting does not move the answer either. It can be undone.
@@ -95,7 +96,7 @@ The votes move from the left into the row of buttons under the text. The button 
 ## Tested by agents, not by people
 
 - Feel: Done before you press anything, as long as the accepted answer is the right one for you.
-- Reached 10 of 10 goals, 3.6 presses on average, ease 5.1 of 7
-- Easy: Advice and result are on the first screen; The field opens right under the answer you comment on
-- Hard: Nine presses for nine new posts, one at a time; That the advice failed for somebody shows only after opening 11 comments; Three answers have to be opened to compare the objections
+- Reached 10 of 10 goals, 2.9 presses on average, ease 5.7 of 7
+- Easy: Advice and result stand together, no press needed; The field opens right under the answer you comment on
+- Hard: That the advice failed for somebody shows only after opening 11 comments; Several answers have to be opened to compare the objections
 - Verdict: ship

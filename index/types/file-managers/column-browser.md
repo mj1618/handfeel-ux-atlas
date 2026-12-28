@@ -3,7 +3,7 @@
 
 Each folder opens as a new column to the right, so the whole way stays in view.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
 Rebuild it with the product's own components. 
 
 - Best for: Deep folders on a wide screen, by people who look through them all day and like the keyboard

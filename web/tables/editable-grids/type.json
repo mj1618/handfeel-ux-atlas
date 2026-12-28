@@ -3,7 +3,7 @@
   "name": "Editable tables",
   "section": "tables",
   "job": "Change many values right in the table, and know that they are saved.",
-  "summary": "Edit by cell, by row, by column or like a spreadsheet, with review, similar rows and fill from examples.",
+  "summary": "Edit by cell, row, column or like a spreadsheet, with review, pasted lists matched by SKU, and filling.",
   "usefulness": 72,
   "aka": [
     "inline editing table",
@@ -13,7 +13,10 @@
     "table editor",
     "bulk editor",
     "edit in place table",
-    "editable table"
+    "editable table",
+    "paste by SKU",
+    "match on paste",
+    "bulk price update"
   ],
   "tags": [
     "inline edit",
@@ -35,7 +38,7 @@
       "because": "The fields are already open, so it is type, Enter, type, Enter. It also shows what is still missing."
     },
     {
-      "if": "People would otherwise export to a spreadsheet, or paste from one",
+      "if": "People would otherwise export to a spreadsheet, or paste blocks in the same order as the table",
       "use": "like-a-spreadsheet",
       "because": "Ranges, paste and fill are why they leave. Anything less sends them back to the export button."
     },
@@ -48,6 +51,11 @@
       "if": "A wrong figure is expensive, or all changes must go live at the same moment",
       "use": "change-now-apply-later",
       "because": "Nothing is live until somebody has seen old and new next to each other."
+    },
+    {
+      "if": "New values arrive as a list with codes or names, in another order than the table",
+      "use": "paste-and-match",
+      "because": "Each value finds its own row: ten prices took three presses, against 22 or more by hand. Add it to any grid that people paste into."
     },
     {
       "if": "The same change often belongs to variants or items at the same price",
@@ -110,6 +118,14 @@
         "Good: review fills the screen",
         "High: drafts, conflicts, dates"
       ],
+      "paste-and-match": [
+        "A list from somebody else",
+        "One press, after looking",
+        "Only exact matches; doubts are asked",
+        "Nothing: paste as usual",
+        "Good: paste box, then cards",
+        "High: matching, doubts, columns"
+      ],
       "same-for-similar-rows": [
         "Same change, many variants",
         "Cell at once, others on a press",
@@ -149,7 +165,8 @@
     "Saving says nothing. Show saving, saved and not saved in one fixed place",
     "Two people edit the same cell and the last one wins silently",
     "Arrow keys move between cells while somebody is correcting a word inside one",
-    "A message under the active cell covers the next cell down, just where the person is heading. Put it beside the cell"
+    "A message under the active cell covers the next cell down, just where the person is heading. Put it beside the cell",
+    "A list in another order is pasted by position, and prices land on the wrong products without a word. Look for codes in what was pasted"
   ],
   "usedIn": [
     "stock-control",
@@ -278,6 +295,54 @@
       "url": "https://v1.lightningdesignsystem.com/components/data-tables/",
       "publisher": "Salesforce",
       "howUsed": "Inline edit has its own looks for a cell that can be edited, one that is changed but not saved, and one with an error.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Bulk paste data in grid view",
+      "url": "https://help.smartsuite.com/en/articles/6882689-bulk-paste-data-in-grid-view",
+      "publisher": "SmartSuite",
+      "howUsed": "Pasting goes by position: values fill to the right and down from the chosen cell. Rows past the last record become new records.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Use the make multiple changes tool in Google Ads Editor",
+      "url": "https://support.google.com/google-ads/editor/answer/47660?hl=en",
+      "publisher": "Google",
+      "howUsed": "A list of items to add, edit or remove, with fields separated by tabs or commas and an optional heading row, goes into a separate tool.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Import a CSV file in Google Ads Editor",
+      "url": "https://support.google.com/google-ads/editor/answer/30564",
+      "publisher": "Google",
+      "howUsed": "Pasted text is imported: each column heading can be corrected in a menu, and the result stands as proposed changes to keep or reject.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Create and edit campaign data in bulk using copy and paste",
+      "url": "https://experienceleague.adobe.com/en/docs/advertising/search-social-commerce/legacy-ui/campaign-management/management/campaigns/copy-paste",
+      "publisher": "Adobe",
+      "howUsed": "Rows pasted into the campaign view go to an input box and are processed as a job. Existing items are recognised by the numeric ID in the row, a blank ID makes a new item.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "CSV import extension",
+      "url": "https://support.airtable.com/docs/csv-import-extension",
+      "publisher": "Airtable",
+      "howUsed": "A file can be merged into existing records by one chosen field. Rows without a match become new records, and of repeated values only the first is used.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Price and Stock Import",
+      "url": "https://woocommerce.com/document/price-stock-import/",
+      "publisher": "WooCommerce",
+      "howUsed": "A file changes prices and stock of products found by ID or SKU. A test lists what each row will do before anything is saved, and skipped rows are named with the reason.",
       "accessed": "2026-12-28",
       "verified": true
     }
@@ -559,7 +624,8 @@
           "By far the most work to build and to make accessible",
           "Dense, and it frightens occasional users",
           "One wrong drag changes a hundred records",
-          "Hard to use with a finger"
+          "Hard to use with a finger",
+          "Pasting goes by position: one missing row puts every later value on the wrong record"
         ]
       },
       "seenIn": [
@@ -655,6 +721,7 @@
       ],
       "alternatives": [
         "editable-grids/one-column-open",
+        "editable-grids/paste-and-match",
         "editable-grids/show-it-how",
         "data-tables/dense-for-experts",
         "line-items/keyboard-grid",
@@ -924,6 +991,151 @@
         "accounting",
         "hr",
         "analytics"
+      ]
+    },
+    {
+      "id": "paste-and-match",
+      "name": "Paste and match by SKU or name",
+      "usefulness": 52,
+      "idea": "Paste codes and new values in any order, and each value finds its own row.",
+      "bestFor": "Price lists, stock counts and rates that arrive as a spreadsheet or email with codes, about 5 to 500 rows at a time.",
+      "avoidWhen": "The records have no code and no unique name, the list creates new records, or it has thousands of rows (use a file import).",
+      "tradeoffs": {
+        "gains": [
+          "A missing or extra line shifts nothing",
+          "Old and new stand side by side in the table before anything is written",
+          "No file, no template and no column set-up for 30 prices",
+          "Unknown rows are named, so they can go back to the sender"
+        ],
+        "costs": [
+          "Needs a code or name that is unique, and lists often have their own",
+          "One more step than a plain paste, even when the order was right",
+          "A wrong code that exists still changes the wrong product: only old and new show it",
+          "The person has to notice which kind of paste is taking place",
+          "On a phone the list has to be pasted into a box first"
+        ]
+      },
+      "seenIn": [],
+      "origin": "original",
+      "newIdea": "Tables put pasted values down by position; updating by code needs a file import or a separate tool. Closest: Adobe’s campaign view takes pasted rows into an input box and finds items by numeric ID, and Google Ads Editor imports pasted text as proposed changes. New: an ordinary paste is recognised by code or name and laid over the same table as old and new, with doubts asked on the spot. It fails when codes are reused or names are vague, so only exact matches go through by themselves.",
+      "spec": {
+        "anatomy": [
+          "The ordinary editable table. Above it a short hint, Undo and a button \"Paste a list\"",
+          "After a paste, in the place of the hint: \"18 of 20 rows recognised by SKU\", under it \"Nothing has changed yet\", which pasted columns are not used, and \"Paste by position instead\" when a cell was active",
+          "On the right one line for each pasted column with numbers: \"Put New cost in\" and a menu with the columns that can be changed, and \"Do not use\"",
+          "The same table with only the rows of the list, and a tick at the start of each",
+          "First group, \"2 rows need you\": what was pasted, why it is not clear, the pasted value in its column, and the answers as buttons",
+          "Second group, \"18 exact matches, largest change first\": the changed cell holds the old value struck through, the new one in bold and the difference. Calculated cells such as margin already use the new value",
+          "Bar at the bottom that stays: \"18 costs will change, up 9.3% on average\", under it what is left out and how many products are not in the list, then Cancel and \"Change 18 costs\"",
+          "After the change: a message above the full table with the time, the codes left out, \"Copy what was left out\" and Undo. The changed cells stay tinted until the next change"
+        ],
+        "flow": [
+          "Copy two or more columns in the spreadsheet or email: a code or name, and the new values",
+          "Press Ctrl or Cmd + V anywhere in the table. No cell has to be chosen",
+          "The table shows only the rows of the list, with old and new. Check the column in the menu",
+          "Look at the top group. Press \"Use MUG-SGE\", find the product, or leave the row out. The row stays where it is, and the focus goes to the next open one",
+          "Take off the tick of anything that should stay as it is",
+          "Press \"Change 18 costs\". The full table is back, the message says what happened, and Undo takes back all of it at once"
+        ],
+        "behaviour": [
+          "Reads tabs from spreadsheets, commas and semicolons, and lines such as \"MUG-WHT 6.90\" from an email. A first row without a code and without a number is the heading",
+          "Every pasted column is tried against the codes and the names of the whole table, whatever filter is set. The one with the most hits is the key",
+          "It matches when at least half of the rows are recognised and there is a column with values. If fewer are recognised, or a block of cells was selected before, it pastes by position as every grid does",
+          "After a paste by position with codes in it, the message says \"The SKUs in your list belong to other rows\" and offers \"Match by SKU instead\". That takes the paste back first",
+          "Exact means the same letters and digits. Capitals, spaces, dashes and commas do not count: \"mug wht\" is MUG-WHT",
+          "The heading of a pasted column decides where it goes: cost, price, stock, reorder. Without a heading it goes to the column whose present values are closest. Each table column can be used once",
+          "A value may be 6.90, $6.90 or +5%, which counts from the present value. A sign without a percent, such as -3, is asked about: \"Read as $3.00 less than now\". An empty cell changes nothing",
+          "A near match is offered, never used without a press: one letter wrong, missing, extra or swapped, or the exact product name in another column. When two products are equally near, none is offered",
+          "Asked on top: unknown code, a name that fits several products (choose one, or all), the same product twice with different values, a value that cannot be read, and an odd value: up by half, down by 40%, or a price below cost",
+          "Rows that are asked about are left out until they are answered. They never hold up the others",
+          "The same product twice with the same value counts once. Rows that have the new value already are not shown, only counted",
+          "After the last answer the focus is on the change button. On an odd value it goes to \"Leave out\", so a second Enter never accepts it",
+          "The whole paste is one step for Undo. The list with all answers is kept: \"Show the list again\" after Undo or Cancel",
+          "One value pasted into an open cell is just typing. A list pasted into an open cell closes it and is read as a list",
+          "A second paste replaces the first. Above 500 rows it points to the file import",
+          "It never adds products and never removes any. Products that are not in the list are counted: \"6 products not in your list stay as they are\"",
+          "Right after the change, a second press of a double press is ignored, so it cannot open the cell that is now under it"
+        ],
+        "states": [
+          "Matched: some rows open, the rest ready",
+          "All settled: the top group says \"Nothing left to decide\"",
+          "By name: \"Fits 3 products. Which one is it?\", \"Twice in your list, with different values\", \"“TBC” is not a price\", \"11 times the old price. Is that right?\"",
+          "Only codes, no values: \"Only SKUs, no values. Copy the column with the new values too.\"",
+          "Nothing recognised and no cell active: a message says to click a cell first to paste by position",
+          "Pasted by position: the message, and the way to matching",
+          "Nothing to change: the button is off, and the bar says why",
+          "Changed: message with Undo, the changed cells tinted",
+          "No permission to edit (not in the demo): pasting says that the table is read-only"
+        ],
+        "keyboard": [
+          "Ctrl or Cmd + V in the table: match, or paste by position on a selected block",
+          "Shift + arrow keys: select a block",
+          "Tab: column menu, open questions, ticks, Cancel, Change",
+          "Enter in a value field: accept and go to the next open question",
+          "Escape: cancel the list, nothing is changed",
+          "Ctrl or Cmd + Z: take back the whole paste"
+        ],
+        "phone": "A table has no paste key there, so \"Paste a list\" opens a box; the result comes as soon as something is pasted. Each row is a card with the tick, the name, and old, new and difference under it. Questions have their buttons across the width. The bar with the count and both buttons stays at the bottom.",
+        "a11y": [
+          "After a paste the focus goes to the heading, so \"18 of 20 rows recognised by SKU\" is read first",
+          "Old and new have hidden words, \"was\" and \"now\"",
+          "The sum in the bar is a live region and is read after each answer",
+          "Ticks are named \"Change Stoneware mug, White\", the value field after column and product",
+          "\"Paste a list\" does the same without a paste key in the table",
+          "Doubtful rows have an icon and words, not only a tint"
+        ],
+        "copy": [
+          "Say how it was recognised: \"18 of 20 rows recognised by SKU\"",
+          "\"Nothing has changed yet\" stands there until the button is pressed",
+          "The button counts and names the column: \"Change 18 costs\"",
+          "Reasons end in a way out: \"No product has the SKU MUG-SEG. Closest: Stoneware mug, Sage\"",
+          "\"Left out\", not \"failed\" or \"error\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "imports-exports/paste-it",
+          "how": "A box to paste into, then a card for each product with old and new"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same table with a finger: Paste a list on top, questions with large buttons"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The same in a native window; Paste and Match stands in the Edit menu beside Paste"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "A command reads the list from the clipboard, prints old and new with the unknown codes, and writes after a yes"
+        }
+      ],
+      "alternatives": [
+        "editable-grids/like-a-spreadsheet",
+        "editable-grids/change-now-apply-later",
+        "bulk-actions/paste-a-list",
+        "imports-exports/match-check-import",
+        "line-items/paste-or-scan-many"
+      ],
+      "states": [
+        "matched",
+        "untouched",
+        "by-name",
+        "by-position",
+        "changed"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "accounting",
+        "logistics",
+        "hr",
+        "education"
       ]
     },
     {

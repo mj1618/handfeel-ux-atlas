@@ -3,7 +3,7 @@
 
 All views are listed on the left with live counts: favourites, mine and shared.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md
 Rebuild it with the product's own components. 
 
 - Best for: Help desks, approvals and sales teams that work through queues all day on a wide screen.
@@ -88,6 +88,7 @@ Below 860 px the column goes away. The title becomes a button that opens the sam
 - [Saved views dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-a-menu.md): The page title is a button that opens all views, with search and who made each.
 - [Saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-as-tabs.md): Saved views stand as tabs above the table. A dot marks one you changed.
 - [Contextual sidebar items](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/there-when-needed.md) in Sidebars: An item appears in the menu only while something is waiting in it.
+- Alternative to [Changes since you last opened the view](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/changes-since-last-opened.md): A line says what is new, changed or gone since your last visit, and marks each row.
 
 ## Tested by agents, not by people
 

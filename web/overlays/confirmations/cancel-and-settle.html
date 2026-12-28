@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancel dialog with reason and refund</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 800px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); }
+  .page h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .page__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 40px; margin-bottom: var(--sp-3); }
+  .projects { table-layout: fixed; }
+  .projects .c-check { width: 40px; } .projects .c-due { width: 25%; } .projects .c-tasks { width: 116px; } .projects .c-act { width: 104px; }
+  .projects td:last-child { text-align: right; padding-right: 8px; }
+  .projects td[data-m="title"] { padding-block: 7px; }
+  .projects .also { display: none; }
+  .why p { margin: 0; } .why p + p { margin-top: 4px; color: var(--text-muted); }
+  @container ui-table (max-width: 640px) {
+    .projects td.act { display: block; grid-column: 3; grid-row: 1 / span 2; }
+    .projects .also { display: inline; } .ui-table--reflow.projects td[data-m="title"] { padding: 0; }
+    .ui-table--reflow.projects tbody tr { padding-inline: 0; min-height: 68px; }
+    .projects:not([data-ui-select]) tbody tr { column-gap: 0; } .projects:not([data-ui-select]) td.act { padding-left: 14px; }
+  }
+  @media (max-width: 640px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-8); } }
+  .projects .act .ui-btn--icon { margin-right: 2px; }
+  .projects .is-off td { color: var(--text-muted); } .projects .is-off .ui-two > span { color: var(--text); }
+  .projects .ui-badge { white-space: nowrap; }
+  .projects tr { transition: background-color var(--dur-3); } .ui-table.projects tr.is-new { background: var(--wash-accent); }
+  /* One question under the other, each with its answer set. A hairline between them, no boxes. */
+  /* It hangs from a fixed height, so it grows downwards only: what was just pressed stays under the pointer. */
+  #ask { --top: max(24px, 7dvh); width: min(540px, calc(100vw - 32px)); }
+  @media (min-width: 641px) { #ask { margin-top: var(--top); max-height: calc(100dvh - var(--top) - 24px); } }
+  .ask { display: grid; gap: var(--sp-4); }
+  .ask > p { margin: 0; }
+  .ask fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .ask fieldset + fieldset { border-top: 1px solid var(--line); padding-top: var(--sp-4); }
+  .ask legend { float: left; width: 100%; padding: 0; margin-bottom: var(--sp-2); font-weight: var(--fw-strong); } .ask legend + * { clear: both; }
+  .reasons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2) var(--sp-4); }
+  .ask .ui-choice small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; }
+  .stack { display: grid; gap: var(--sp-2); }
+  .ask .ui-field { margin-top: var(--sp-3); }
+  .mail { margin: 6px 0 0 28px; } .mail summary { width: fit-content; min-height: 24px; cursor: pointer; color: var(--accent); font-size: var(--fs-13); line-height: 24px; }
+  .mail div { margin-top: 6px; padding: var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); line-height: 20px; } .mail p { margin: 0; } .mail p + p { margin-top: 6px; }
+  .ask .ui-error { margin-top: var(--sp-2); } .ask .ui-alert { margin-bottom: var(--sp-3); }
+  @media (max-width: 640px) {
+    .reasons { row-gap: 0; } .reasons .ui-choice { min-height: 44px; align-items: center; } .stack { gap: var(--sp-3); }
+    #ask { width: 100vw; scroll-padding-bottom: 128px; } .mail summary { line-height: 44px; } .mail { margin-top: 0; }
+    #ask .ui-dialog__foot { flex-wrap: wrap-reverse; } #ask .ui-dialog__foot .ui-btn { flex: 1 1 140px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="page__head"><h1 tabindex="-1">Projects</h1></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow projects">
+    <thead><tr><th class="c-name">Project</th><th class="c-due">Due</th><th class="c-tasks is-num">Tasks</th><th class="c-act"><span class="ui-sr">Cancel</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</main>
+<div class="ui-popover why" id="why" popover aria-label="Why it cannot be cancelled"><p>Only Head office can cancel this project.</p><p>They share it with 14 teams.</p></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" data-ui-strict aria-describedby="lead"></dialog>
+<script>
+  /* ---- A team's projects, the same list as in every option of this type. This time they are called off: the record stays, and what hangs on it is settled. ---- */
+  const PROJECTS = [
+    { id: 'catalogue', name: 'Autumn catalogue', by: 'Daniel Petrie', due: '30 January', tasks: 67, people: 6, client: 'Harbour Bakery', tell: ['Priya Nair'], paid: 1800, via: 'the card ending 2208', booked: 74, from: '30 December', meeting: '30 December' },
+    { id: 'brand', name: 'Brand guidelines', by: 'Head office', due: 'No end date', tasks: 208, locked: true },
+    { id: 'survey', name: 'Customer survey', by: 'Bettina Okonkwo', due: '14 March', tasks: 312, people: 19, client: 'Bellbird Primary School', tell: ['Thomas Wren'], paid: 6500, via: 'their bank account', booked: 210, from: '6 January', meeting: '6 January' },
+    { id: 'app', name: 'Mobile app', by: 'James Fairweather', due: '27 March', tasks: 41, people: 8, client: 'Okafor and Daughters', tell: ['Maya Cohen', 'Samir Haddad'], paid: 2400, via: 'the card ending 4471', booked: 52, from: '5 January', meeting: '5 January' },
+    { id: 'office', name: 'Office move', by: 'James Fairweather', due: 'No date yet', tasks: 0 },
+    { id: 'translation', name: 'Translation of the help centre into French, German and Spanish', by: 'Philippa Vandersteen-Achebe', due: '8 May', tasks: 19, people: 4, client: 'Pellrowe Translation and Language Services', tell: ['Ines Duarte'], paid: 950, via: 'the card ending 7730', booked: 36, from: '8 January', meeting: '8 January' },
+  ];
+  const project = (id) => PROJECTS.find((s) => s.id === id), $ = (sel, at = document) => at.querySelector(sel), $$ = (sel, at = document) => [...at.querySelectorAll(sel)];
+  const count = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const state = ui.state;
+
+  const cash = (n) => `$${n.toLocaleString('en-AU')}`, and = (list) => [list.slice(0, -1).join(', '), list.at(-1)].filter(Boolean).join(' and ');
+  const REASONS = ['Client stopped it', 'No budget left', 'Entered twice', 'Another reason'];
+
+  /* A row. A cancelled project keeps its place and says how it was settled. */
+  const cells = (s) => `<td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(s.name)}</span><small>${s.off ? esc(s.off.text) : esc(s.by)}</small></span></td>
+    <td data-m="meta">${s.off ? (s.off.owes ? `<span class="ui-badge ui-badge--warn">${cash(s.paid)} to settle</span>` : '<span class="ui-status ui-status--stopped">Cancelled</span>') : `${/^\d/.test(s.due) ? '<span class="also">Due </span>' : ''}${s.due}<span class="also">, ${count(s.tasks, 'task')}</span>`}</td><td class="is-num">${s.tasks.toLocaleString('en-AU')}</td>
+    <td class="act">${s.locked ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-popover="why" data-ui-align="end" aria-label="Why ${esc(s.name)} cannot be cancelled">${ui.icon('lock')}</button>` : s.off ? (s.off.owes ? `<button type="button" class="ui-btn ui-btn--sm" data-settle="${s.id}" aria-label="Settle the deposit of ${esc(s.name)}">Settle</button>` : '') : `<button type="button" class="ui-btn ui-btn--sm" data-cancel="${s.id}" aria-label="Cancel ${esc(s.name)}">Cancel</button>`}</td>`;
+  const rowOf = (id) => $(`tr[data-id="${id}"]`);
+  $('#rows').innerHTML = PROJECTS.map((s) => `<tr data-id="${s.id}">${cells(s)}</tr>`).join('');
+
+  /* ---- The dialog: a reason, then only the questions this project raises, each with its usual answer ---- */
+  const box = $('#ask'); let s = null, settling = false, openedAt = 0, working = false, refuseNext = state === 'refused';
+  const picked = (name) => $(`[name="${name}"]:checked`, box)?.value;
+  const ticked = (id) => !!$(`#${id}`, box)?.checked;
+  const radio = (name, value, label, note, on) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${name}" value="${value}"${on ? ' checked' : ''}><span class="ui-choice__text"><span>${label}</span>${note ? `<small>${note}</small>` : ''}</span></label>`;
+  const tick = (id, label, note) => `<label class="ui-choice"><input class="ui-check" type="checkbox" id="${id}" checked><span class="ui-choice__text"><span>${label}</span><small>${note}</small></span></label>`;
+  const money = () => `<fieldset id="money"><legend>${settling ? 'What happens to it' : `The ${cash(s.paid)} deposit`}</legend><div class="stack">
+      ${radio('money', 'refund', `Refund ${cash(s.paid)}`, `To ${s.via}, in 5 to 10 days.`, true)}
+      ${radio('money', 'credit', 'Keep it as credit', `${esc(s.client)} can use it for the next project.`)}
+      ${settling ? '' : radio('money', 'later', 'Decide later', 'After talking to them. It stays marked in the list.')}</div></fieldset>`;
+
+  function ask(id, by, onlyMoney = false) {
+    s = project(id); settling = onlyMoney;
+    const lead = settling ? `${esc(s.client)} paid it for ${esc(s.name)}, which is cancelled. ${esc(and(s.tell))} ${s.tell.length > 1 ? 'get' : 'gets'} an email with your answer.`
+      : s.client ? `For ${esc(s.client)}. You cannot undo it, but it stays in the list.` : 'Nothing was paid or booked, and nobody has to be told. It stays in the list as cancelled.';
+    box.innerHTML = `<button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">${settling ? `Settle the ${cash(s.paid)} deposit` : `Cancel ${esc(s.name)}?`}</h2></div>
+      <div class="ui-dialog__body ask"><p id="lead" class="ui-muted">${lead}</p>
+      ${settling ? '' : `<fieldset id="why-off" role="radiogroup" aria-required="true" aria-describedby="reason-e"><legend>Reason</legend><div class="reasons">${REASONS.map((r) => radio('reason', r, r)).join('')}</div>
+        <div class="ui-field" id="noteField" hidden><label class="ui-label" for="note">What happened?</label><input class="ui-input" id="note" maxlength="140" autocomplete="off" aria-describedby="note-h reason-e"><p class="ui-help" id="note-h">Only your team sees this.</p></div>
+        <p class="ui-error" id="reason-e" hidden>${ui.icon('alert', 'sm')}<span></span></p></fieldset>`}
+      ${s.paid ? money() : ''}
+      ${settling || !s.client ? '' : `<fieldset><legend>Also</legend><div class="stack">
+        ${tick('free', `Free the ${s.booked} booked hours`, `${count(s.people, 'person', 'people')} from ${s.from}. The time opens up in their calendars.`)}
+        <div>${tick('tell', `Email ${esc(and(s.tell))}`, 'About the deposit and the meeting. It leaves out the reason.')}
+        <details class="mail"><summary>Read the email</summary><div id="mail"></div></details></div></div></fieldset>`}</div>
+      <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>${settling ? 'Not now' : 'Keep the project'}</button><button type="button" class="ui-btn ${settling ? 'ui-btn--primary' : 'ui-btn--danger'}" id="go"><span></span></button></div>`;
+    paint(); ui.open(box, by); openedAt = performance.now();
+    ($('[name="reason"]', box) ?? $('[name="money"]:checked', box)).focus({ focusVisible: false });
+  }
+  /* The button and the email follow the answers. Only words change, so no field loses its cursor. */
+  function paint() {
+    const m = picked('money');
+    $('#go span').textContent = settling ? (m === 'refund' ? `Refund ${cash(s.paid)}` : 'Keep as credit') : m === 'refund' ? `Cancel project and refund ${cash(s.paid)}` : 'Cancel project';
+    if ($('#mail')) $('#mail').innerHTML = `<p><b>${esc(s.name)} is cancelled</b></p><p>Hello ${esc(and(s.tell.map((n) => n.split(' ')[0])))}, we have cancelled ${esc(s.name)}. The meeting on ${s.meeting} will not take place. ${m === 'refund' ? `Your deposit of ${cash(s.paid)} goes back to ${s.via.replace('their', 'your')} in 5 to 10 days.` : m === 'credit' ? `Your deposit of ${cash(s.paid)} stays with us as credit for your next project.` : `We will write to you about your deposit of ${cash(s.paid)}.`}</p>`;
+    $('.mail')?.toggleAttribute('hidden', !ticked('tell'));
+  }
+  const reasonError = (text) => { const e = $('#reason-e'); if (!e) return; e.hidden = !text; $('span', e).textContent = text || ''; $('#note').toggleAttribute('aria-invalid', false); if (text && picked('reason')) $('#note').setAttribute('aria-invalid', 'true'); };
+  let byPointer = false; // with the arrow keys the focus stays among the reasons; Tab leads to the note
+  box.addEventListener('pointerdown', () => { byPointer = true; }); box.addEventListener('keydown', () => { byPointer = false; });
+  box.addEventListener('change', (e) => {
+    if (e.target.name === 'reason') { $('#noteField').hidden = e.target.value !== REASONS[3]; reasonError(''); if (e.target.value === REASONS[3] && byPointer) $('#note').focus({ focusVisible: false }); }
+    if (e.target.name === 'money') $('#refused')?.remove();
+    paint();
+  });
+  box.addEventListener('toggle', (e) => { if (e.target.open) e.target.scrollIntoView({ block: 'nearest' }); }, true); // the opened email is not left behind the footer
+  box.addEventListener('input', (e) => { if (e.target.id === 'note') reasonError(''); });
+
+  const settled = () => performance.now() - openedAt > 400; // the second half of a double-click answers nothing
+  box.addEventListener('click', (e) => { if (!settled() && e.detail) { e.preventDefault(); e.stopPropagation(); } }, true);
+  function setWorking(is) {
+    working = is; $$('.ui-dialog__foot .ui-btn, .ui-sheet__grip, input', box).forEach((b) => { if (b.id === 'go') { if (is) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy'); } else b.disabled = is; });
+  }
+  box.addEventListener('cancel', (e) => { if (working) e.preventDefault(); });
+  document.addEventListener('keydown', (e) => { if (working && ['Escape', 'Enter', ' '].includes(e.key)) e.preventDefault(); }, true);
+
+  /* Money first, then the project, then the email: a refused refund leaves everything as it was and nobody gets a wrong message. */
+  async function go() {
+    if (working) return;
+    const reason = picked('reason'), note = $('#note')?.value.trim();
+    if (!settling && !reason) { reasonError('Choose a reason. It is kept with the project.'); $('[name="reason"]', box).focus(); return; }
+    if (reason === REASONS[3] && !note) { reasonError('Write in a few words what happened.'); $('#note').focus(); return; }
+    const m = picked('money'); $('#refused')?.remove(); setWorking(true); ui.say(settling ? 'Settling' : 'Cancelling');
+    await wait(1300); setWorking(false);
+    if (refuseNext && m === 'refund') {
+      refuseNext = false;
+      $('#money').insertAdjacentHTML('afterbegin', `<div class="ui-alert ui-alert--bad" role="alert" id="refused">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Nothing was cancelled</p><p>The bank did not answer, so no money was sent and nobody was emailed. Try again, or choose another way.</p></div></div>`);
+      $('#go span').textContent = 'Try again'; $('#go').focus({ focusVisible: false }); $('#refused').scrollIntoView({ block: 'nearest' }); return;
+    }
+    finish({ reason: reason === REASONS[3] ? note : reason, m, free: ticked('free'), tell: ticked('tell') });
+  }
+  function finish({ reason, m, free, tell }) {
+    const paid = m === 'refund' ? `${cash(s.paid)} refund sent` : m === 'credit' ? `${cash(s.paid)} kept as credit` : '', id = s.id;
+    if (settling) s.off = { reason: s.off.reason, rest: s.off.rest, owes: false }; else s.off = { reason, owes: m === 'later', rest: [free && `${s.booked} hours freed`, tell && 'client emailed'].filter(Boolean) };
+    s.off.text = `${s.off.reason.replace(/[.!?]$/, '')}. ${[paid, ...s.off.rest].filter(Boolean).join(', ')}`.trim().replace(/([^.])$/, '$1.');
+    const row = rowOf(id); row.className = 'is-off is-new'; row.innerHTML = cells(s); setTimeout(() => row.classList.remove('is-new'), 1600);
+    if (box.open) ui.close(box);
+    /* The focus goes to Settle in this row, or to the next project that can still be cancelled. */
+    const rest = $$('#rows [data-cancel]'), next = $('.act .ui-btn', row) ?? rest.find((b) => row.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) ?? rest.at(-1) ?? $('h1');
+    next.focus({ focusVisible: false });
+    ui.toast(settling ? `Deposit settled: ${paid}` : `${s.name} is cancelled${paid ? `, ${paid}` : ''}`, { kind: 'good', replace: true });
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.cancel) ask(b.dataset.cancel, b); else if (b.dataset.settle) ask(b.dataset.settle, b, true); else if (b.id === 'go') go();
+  });
+
+  /* ---- States ---- */
+  const by = (id) => $(`[data-cancel="${id}"]`), choose = (name, value) => { const r = $(`[name="${name}"][value="${value}"]`, box); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); };
+  if (['default', 'open', 'other-reason', 'working', 'refused'].includes(state)) ask('app', by('app'));
+  if (state === 'other-reason') { choose('reason', REASONS[3]); go(); }
+  if (state === 'nothing-to-settle') ask('office', by('office'));
+  if (state === 'working') { choose('reason', REASONS[0]); setWorking(true); } // stays, so it can be looked at
+  if (state === 'refused') { choose('reason', REASONS[0]); go(); }
+  if (state === 'to-settle' || state === 'done') { s = project('app'); finish({ reason: REASONS[0], m: state === 'done' ? 'refund' : 'later', free: true, tell: true }); }
+</script>
+</body>
+</html>

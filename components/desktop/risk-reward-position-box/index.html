@@ -17,7 +17,7 @@
   .rrb button { height: 32px; border: 1px solid var(--border); border-radius: var(--r); padding: 0 12px; background: var(--surface); color: var(--text); font-size: 13px; line-height: 1; font-weight: 600; cursor: pointer; white-space: nowrap; touch-action: manipulation; }
   .rrb button:hover { background: var(--surface-2); }
   .rrb button:active { transform: translateY(1px); }
-  .rrb button:disabled { color: var(--text-muted); border-style: dashed; background: none; cursor: default; transform: none; }
+  .rrb button:disabled, .rrb button[aria-disabled="true"] { color: var(--text-muted); border-style: dashed; background: none; cursor: default; transform: none; }
   .rrb button svg { width: 14px; height: 14px; margin: 0 6px 0 -2px; vertical-align: -2px; }
 
   .rrb-top { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
@@ -276,8 +276,9 @@
     }
 
     // the sum, readable left to right
-    tell('risk', usd(q.risk)); tell('dist', usd(q.d * TICK, 2)); tell('qty', String(q.qty));
-    text($('cost'), q.capped ? `Size limited by account balance: ${usd(q.lose)} at risk` : `shares, costing ${usd(q.cost)}`);
+    tell('risk', usd(q.capped ? q.lose : q.risk)); // capped: what is really at risk, so the sum still adds up
+     tell('dist', usd(q.d * TICK, 2)); tell('qty', String(q.qty));
+    text($('cost'), q.capped ? `Capped by the account: ${p.risk}% would need ${q.want.toLocaleString('en-US')} shares` : `shares, costing ${usd(q.cost)}`);
     $('cost').className = q.capped ? 'is-warn' : '';
     set($('area'), { x: 2, width: Math.max(3, q.qty / 518 * 190), height: clamp(q.d * TICK * 13, 2, 68), y: 36 - clamp(q.d * TICK * 13, 2, 68) / 2 });
     tell('ratio', `$${q.ratio.toFixed(2)}`);
@@ -295,8 +296,9 @@
       text($('rp'), r.both ? 'Both levels were touched that day. The stop is counted first, to be cautious' : settled(r) ? 'Drag any edge to replay these days' : `Target ${gain(q.win)}, stop ${gain(-q.lose)}`);
     }
     $('back').disabled = !begun;
-    $('step').disabled = playing || settled(r) || seen >= AHEAD;
-    text($('play'), playing ? 'Pause' : settled(r) || seen >= AHEAD ? 'Another ending' : begun ? 'Keep playing' : 'Play forward');
+    const spent = settled(r) || seen >= AHEAD;
+    $('step').setAttribute('aria-disabled', playing && !stepping || spent); // not disabled: the keyboard would lose its place after every day
+    text($('play'), playing && !stepping ? 'Pause' : settled(r) || seen >= AHEAD ? 'Another ending' : begun ? 'Keep playing' : 'Play forward');
     $('undo').disabled = !undo.length;
     $('long').setAttribute('aria-pressed', up); $('short').setAttribute('aria-pressed', !up);
     for (const b of $('pct').children) b.setAttribute('aria-pressed', +b.dataset.v === p.risk);
@@ -365,12 +367,14 @@
       if (f < 1) turning = requestAnimationFrame(go);
     })(t0);
   }
+  let turned = null; // the plan before the last flip: near the edge of the chart a mirrored level is cut short, and flipping back must still give the old one
   function flip(dir) {
     if (dir === plan.dir) return;
     save();
-    const { e, s, t } = plan;
-    plan.dir = dir;
-    plan.s = clamp(2 * e - s, LO, HI); plan.t = clamp(2 * e - t, LO, HI);
+    const was = { ...plan }, { e, s, t } = plan;
+    if (turned?.now === JSON.stringify(plan)) plan = { ...turned.was };
+    else { plan.dir = dir; plan.s = clamp(2 * e - s, LO, HI); plan.t = clamp(2 * e - t, LO, HI); }
+    turned = { was, now: JSON.stringify(plan) };
     swing();
     hf.announce(`${dir > 0 ? 'Long' : 'Short'}. Stop ${px(plan.s)}, ${dir > 0 ? 'below' : 'above'} entry. Target ${px(plan.t)}`);
   }
@@ -483,7 +487,7 @@
   });
 
   /* ---- playing the days ahead: each candle is drawn the way the price ran ---- */
-  let playing = false, raf = 0;
+  let playing = false, stepping = false, raf = 0;
   const DAY = 300;
   function halt() { if (!playing && !live) return; playing = false; cancelAnimationFrame(raf); if (live) { live = null; seen++; } ahead(); draw(); }
   function run(once) {
@@ -520,11 +524,12 @@
   }
   function rewind() { playing = false; cancelAnimationFrame(raf); live = null; seen = 0; ahead(); draw(); }
   $('play').addEventListener('click', () => {
-    if (playing) return halt();
+    if (playing && !stepping) return halt();
+    halt(); stepping = false;
     if (settled(result()) || seen >= AHEAD) { rewind(); future = ending(++endingNo); }
     playing = true; draw(); run();
   });
-  $('step').addEventListener('click', () => { if (playing) return; playing = true; run(true); });
+  $('step').addEventListener('click', () => { if (playing || $('step').ariaDisabled === 'true') return; playing = stepping = true; run(true); });
   $('back').addEventListener('click', () => { rewind(); hf.announce('Back to day 0'); if ($('back').disabled) $('play').focus(); });
 
   /* ---- buttons ---- */

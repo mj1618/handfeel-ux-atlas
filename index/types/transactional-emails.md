@@ -3,13 +3,13 @@
 
 Tell one person by email what happened to their thing, and let them act or stop worrying.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 9 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: system emails, notification emails, automated emails, email templates, email notifications, product emails, emails the product sends, password reset email, invitation email, verification email, confirm your email, magic link email, welcome email, receipt email, invoice email, order confirmation email, refund email, OTP email, verification code email, shipping notification, shipping confirmation email, delivery email, dunning email, payment failed email, card expiring email, trial ending email, reminder email, comment notification, reply by email, approval email, digest email, weekly summary email, plain text email, founder email, HTML email.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If the person has to do one thing on a page: **Email with one button** (`email-with-one-button`). One sentence and one button are understood in two seconds, and the page does the rest.
+- If the person has to do one thing on a page: **Email with one button** (`email-with-one-button`). One sentence and one button are understood at a glance, and the page does the rest.
 - If money moved, and there is nothing left to do: **Receipt email** (`receipt-email`). People search for it months later, offline or without an account, so all of it has to be in the email.
 - If they are waiting in another window, perhaps on another device: **Email with a one-time code** (`one-time-code-email`). A code can be read on the phone and typed on the computer. A link opens in the wrong place.
 - If they wait for something that passes through stages: **Order status email** (`order-status-email`). The same layout each time, with the arrival day on top, makes the newest email enough.
@@ -37,51 +37,52 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Email with one button (`email-with-one-button`)
 
-One sentence says what happened, and one button does the next step. Best for: Password resets, invitations, address confirmations, shared files, a report that is ready: one thing to do, on a page. Avoid when: There is nothing to do, or the answer fits in the email itself. Then send the record, the code or the comment.
+One sentence says what happened, and one button does the next step. Best for: Password resets, invitations, address confirmations, shared files, a report that is ready: one thing to do, on a page. Avoid when: There is nothing to do, or the answer fits in the email itself. Then send the record, the code or the comment. In the test: Read in one look, one button to press, and the page finishes the job.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/email-with-one-button.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/email-with-one-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/email-with-one-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/email-with-one-button.html)
 
 ### 2. Receipt email (`receipt-email`)
 
-The whole receipt is in the email: items, total, tax and address. No click needed. Best for: Payments, orders, bookings, refunds and monthly charges: anything a person files, forwards or claims back. Avoid when: The record holds something private, such as medical or salary details. Then say that it is ready and link to it.
+The whole receipt is in the email: items, total, tax and address. No click needed. Best for: Payments, orders, bookings, refunds and monthly charges: anything a person files, forwards or claims back. Avoid when: The record holds something private, such as medical or salary details. Then say that it is ready and link to it. In the test: The amount in the inbox line is often all you need, and the rest is there when you do.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/receipt-email.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/receipt-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/receipt-email-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/receipt-email.html)
 
 ### 3. Email with a one-time code (`one-time-code-email`)
 
-Shows a six-digit code to type in the window you came from. There is no link. Best for: Signing in, confirming an address or approving a payment, above all when the email is read on another device. Avoid when: The person starts from the email and has no window open, as with invitations. Then a button is right.
+Shows a six-digit code to type in the window you came from. There is no link. Best for: Signing in, confirming an address or approving a payment, above all when the email is read on another device. Avoid when: The person starts from the email and has no window open, as with invitations. Then a button is right. In the test: Glance, type, done. Afterwards the email still shows a code that no longer works.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/one-time-code-email.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/one-time-code-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/one-time-code-email-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/one-time-code-email.html)
 
 ### 4. Order status email (`order-status-email`)
 
-The same email comes at each stage, with the arrival day on top and all stages below. Best for: Things that pass through stages while the person waits: deliveries, repairs, applications, refunds, claims. Avoid when: Stages change many times a day, or nobody waits for them. Send only the ones that change somebody’s plans.
+The same email comes at each stage, with the arrival day on top and all stages below. Best for: Things that pass through stages while the person waits: deliveries, repairs, applications, refunds, claims. Avoid when: Stages change many times a day, or nobody waits for them. Send only the ones that change somebody’s plans. In the test: The day comes first, so it is answered at once. The newest email makes the others unimportant.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/order-status-email.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/order-status-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/order-status-email-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/order-status-email.html)
 
 ### 5. Payment failed or expiry warning (`deadline-warning-email`)
 
-Says what stops and on which day, what keeps working, and the one way to fix it. Best for: Declined cards, trials that end, cards, domains and contracts that expire, storage that is full. Avoid when: Nothing stops. A reminder dressed up as a warning teaches people to ignore the real ones.
+Says what stops and on which day, what keeps working, and the one way to fix it. Best for: Declined cards, trials that end, cards, domains and contracts that expire, storage that is full. Avoid when: Nothing stops. A reminder dressed up as a warning teaches people to ignore the real ones. In the test: Serious but calm. You know the day, the loss and the way out before you press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/deadline-warning-email.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/deadline-warning-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/deadline-warning-email-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/deadline-warning-email.html)
 
 ### 6. Comment email you can reply to (`comment-email-with-reply`)
 
-Shows the whole comment. Reply from your inbox, and the answer appears in the product. Best for: Comments, tickets, questions about a booking or an order, above all with people who rarely sign in. Avoid when: The answer needs a file check, a form or a formal yes. Then lead to the page, or use two buttons.
+Shows the whole comment. Reply from your inbox, and the answer appears in the product. Best for: Comments, tickets, questions about a booking or an order, above all with people who rarely sign in. Avoid when: The answer needs a file check, a form or a formal yes. Then lead to the page, or use two buttons. In the test: Like answering a colleague. You never notice that a product is in between.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/comment-email-with-reply.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/comment-email-with-reply.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/comment-email-with-reply-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/comment-email-with-reply.html)
 
 ### 7. Approve or decline by email (`approval-email`)
 
-The facts and two buttons, Approve and Decline. One more press on a page confirms. Best for: Purchases, leave, access and expenses, for managers who approve a few times a month and rarely sign in. Avoid when: The decision needs a drawing, a contract or a comparison. Or one person decides dozens a day: give them a list.
+The facts and two buttons, Approve and Decline. One more press on a page confirms. Best for: Purchases, leave, access and expenses, for managers who approve a few times a month and rarely sign in. Avoid when: The decision needs a drawing, a contract or a comparison. Or one person decides dozens a day: give them a list. In the test: All facts, then a clear yes or no. The second press feels double, but is a good brake.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/approval-email.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/approval-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/approval-email-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/approval-email.html)
 
 ### 8. Daily or weekly digest (`digest-email`)
 
-Many updates in one email: what waits for you on top, the rest grouped by topic. Best for: Products that produce several events a day per person: projects, orders, comments, monitoring, courses. Avoid when: Something is urgent or worth money today. That gets its own email at once and appears here again.
+Many updates in one email: what waits for you on top, the rest grouped by topic. Best for: Products that produce several events a day per person: projects, orders, comments, monitoring, courses. Avoid when: Something is urgent or worth money today. That gets its own email at once and appears here again. In the test: A good overview in one place, but clearing it means going there and back for each thing.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/digest-email.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/digest-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/digest-email-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/digest-email.html)
 
 ### 9. Plain email from a person (`personal-email`)
 
-A few sentences from a named person, with no logo or button. A reply reaches them. Best for: A welcome, a quote, an apology, a question to somebody who stopped using the product. Avoid when: Nobody reads the replies, or the content is a record or a code. A person’s name on a machine’s email is soon seen through.
+A few sentences from a named person, with no logo or button. A reply reaches them. Best for: A welcome, a quote, an apology, a question to somebody who stopped using the product. Avoid when: Nobody reads the replies, or the content is a record or a code. A person’s name on a machine’s email is soon seen through. In the test: Friendly and quick to answer. It reads like a colleague, and is as vague as one.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/personal-email.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/personal-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/personal-email-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/personal-email.html)
 
 ## Pitfalls
 
+- The day at the end of a long subject. A phone shows about 45 characters: put it in the first half.
 - The point stands in the third paragraph. Subject and first line have to be enough.
 - A no-reply sender. People answer, and nobody reads it.
 - Doing something when a link is opened. Mail scanners open links, use up one-time tokens and approve orders.
@@ -94,6 +95,39 @@ A few sentences from a named person, with no logo or button. A reply reaches the
 - Offers inside receipts and security emails. They make people distrust or skip the next one, and may make it advertising in the eyes of the law.
 - The same subject every time, so the inbox shows ten equal lines.
 - Two emails for one event, one from the shop and one from the payment service.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One task on a page, asked for by the person: **Email with one button**. Understood in one look at both widths, done in three presses, and the used link offered a new one.
+- Best for A payment the person may need again later: **Receipt email**. The amount was answered in the inbox line and everything else in the email. It never went out of date.
+- Best for Somebody waiting in another window: **Email with a one-time code**. The code could be read without opening the email. Second best when opened later: the email still looks usable.
+- Best for Something that moves through stages: **Order status email**. Answered in the inbox line, and the easiest to open again: the old email led to a page that said “Delivered since that email”.
+- Best for Something that stops on a certain day: **Payment failed or expiry warning**. Day and loss were in the subject even when cut off on a phone. Paid in three presses, and a second press on the old link did not ask for money again.
+- Best for A question from another person: **Comment email you can reply to**. Read and answered without opening a page. The answer stood on the order without the signature.
+- Best for A yes or no from somebody who rarely signs in: **Approve or decline by email**. All facts above the buttons, answered in three presses, and asking back was as short as answering.
+- Best for Several small things that can wait for the morning: **Daily or weekly digest**. The only one that shows three tasks at once. Clearing them took eight presses, so use it for the overview and not to get things done.
+- Best for Getting an answer from a customer: **Plain email from a person**. The easiest to reply to. It failed when opened later, and its inbox line did not say whether it could wait.
+
+Goals:
+1. Without opening anything, say what this is about and whether it can wait.
+2. Open it. What happened, and do you have to do something?
+3. Deal with it now, so that you can forget about it.
+4. Something about it puzzles you. Get a person to answer you.
+5. Hard case: it is over, and you open the same one again. Find out what is true now.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Email with one button | 5/5 | 1.8 | 5/5 | 6.6 | 5/5 | 1.8 | 5/5 | 6.6 | 0 |
+| Receipt email | 5/5 | 1.4 | 5/5 | 6.2 | 5/5 | 1.4 | 5/5 | 6.2 | 0 |
+| Email with a one-time code | 5/5 | 1.8 | 5/5 | 6 | 5/5 | 1.8 | 5/5 | 6 | 0 |
+| Order status email | 5/5 | 1.4 | 5/5 | 6.6 | 5/5 | 1.4 | 5/5 | 6.6 | 0 |
+| Payment failed or expiry warning | 5/5 | 1.8 | 5/5 | 6.4 | 5/5 | 1.8 | 5/5 | 6.2 | 0 |
+| Comment email you can reply to | 5/5 | 1.8 | 5/5 | 6.2 | 5/5 | 1.8 | 5/5 | 6.2 | 0 |
+| Approve or decline by email | 5/5 | 1.8 | 5/5 | 6.8 | 5/5 | 1.8 | 5/5 | 6.6 | 0 |
+| Daily or weekly digest | 5/5 | 3.6 | 5/5 | 5.2 | 5/5 | 3.6 | 5/5 | 4.8 | 0 |
+| Plain email from a person | 4/5 | 1.6 | 4/5 | 4.8 | 4/5 | 1.6 | 4/5 | 4.8 | 0 |
 
 ## Often used with it
 

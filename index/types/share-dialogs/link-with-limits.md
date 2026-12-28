@@ -3,11 +3,11 @@
 
 One link with an end date and a password. See how often it was opened, or turn it off.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Sending quotes, reports, files and photos to clients and others who have no account.
-- Avoid when: You must prove who read it, or only named people may see it.
+- Avoid when: You must prove who read it, or only named people may see it. Several receivers and you want to know whose link was used: link-per-person.
 - Gains: The receiver needs no account; Ends by itself; Can be switched off at once
 - Costs: Anybody can pass it on, and you cannot shut out just one; You see visits, not names; A password has to travel separately
 - Seen in: Dropbox, Notion (links that end), Figma (password and end date), OneDrive
@@ -92,14 +92,16 @@ A sheet from the bottom with the same rows. After Copy link offer the share shee
 - [General access selector](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/audience-first.md): One sentence says who can open it. Choose a wider or narrower audience below.
 - [Publish to the web](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/publish-to-web.md): Make a public page from a private document, with a preview of what everybody will see.
 - [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
+- [Separate link for each person](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-per-person.md): Everybody gets their own link. See whose was opened and switch off just one.
+- [Share menu](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/share-menu.md): Copy the link, send it by email or text, show a QR code, or get the code to embed it.
 - Alternative to [Albums and collections](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/albums-and-collections.md) in Media library pages: You see named sets with a cover first; open one to see, add and share its pictures.
 - Alternative to [Invite link and domain join](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
-- Alternative to [Share checkout with the payer](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/share-checkout-with-payer.md) in Pricing and plan pickers: Pick the plan, then send a link so the person with the company card can pay.
+- Alternative to [Temporary access](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/temporary-access.md) in Roles and permissions: Give extra access until a set day or hour. It ends by itself.
 
 ## Tested by agents, not by people
 
 - Feel: Safe without thinking. The sentence under the link says exactly what a stranger gets and until when.
-- Reached 6 of 10 goals, 1.2 presses on average, ease 4 of 7
+- Reached 6 of 16 goals, 1.1 presses on average, ease 3.4 of 7
 - Easy: Two presses to reach somebody without an account; Off at once, and on again if it was a mistake; See what they see answers the last doubt
 - Hard: Nobody can say who opened it; One person cannot be shut out without the others
 - Verdict: ship

@@ -4,7 +4,7 @@
 Set where you deliver by distance, by district or by drawing, and test an address.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/maps.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Local delivery, home visits, sales territories and fees that depend on place.
 - Avoid when: The area is whole countries or states: a list of regions with rates is faster and exact.
@@ -29,7 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Drag the slider, type a number or drag the knob on the edge of the circle. Area and count follow at once
 2. Choose Districts: tick them in the list or press them on the map
-3. Choose Draw: it starts from the circle you had, with 12 corners. Drag a corner, or press a small dot between two corners to add one
+3. Choose Draw: it starts from the circle you had, with 12 corners and the same size of area, so an address on the edge stays in. Drag a corner, or press a small dot between two corners to add one
 4. “Draw from scratch”: press the map for each corner, then the first corner to close the shape
 5. Check an address: “Outside. 2.9 km past the edge.” Press “Include it”: the circle grows, the district is ticked, or the nearest edge moves out
 6. Save. New orders use the area from then on, with Undo for 6 seconds
@@ -37,12 +37,14 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Distance goes from 1 to 8 km in steps of 0.1
+- “Include it” is missing in Distance when the address lies beyond 8 km: only a drawn shape reaches it
 - Each way keeps its own values while you look at the others. Only the one in view is saved
 - Every change counts the last 30 days again, within 100 ms
 - The map fits the area when the slider is let go, not while it moves
 - A shape needs three corners. A line that crosses itself turns red and cannot be saved
 - Without dragging: press a corner, then press where it should go
 - Save stays off while nothing changed, while a shape is open, when it crosses itself and when no order is inside
+- After Save the focus goes to the map, because the button is switched off
 
 ## States
 
@@ -91,3 +93,12 @@ The map stays on top at 42% of the height while the settings scroll below, and S
 - [Zones with rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/places-with-rates.md) in Shipping zones and tax rates: Countries are grouped into zones, each with its prices; places in no zone are listed last.
 - [Choropleth map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/areas-by-value.md): Districts are shaded by a figure, and a ranking beside the map says the same.
 - [Map pin picker](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/point-on-the-map.md) in Address and place fields: Drag the map under a pin to show the exact gate or door.
+
+## Tested by agents, not by people
+
+- Feel: Asking about one address explains the whole screen. “Include it” does the rest.
+- Reached 2 of 12 goals, 0.8 presses on average, ease 2.1 of 7
+- Easy: One press grows the area just enough, and the count goes from 228 to 405 orders at once; A shape can be drawn, undone and closed with presses and keys, without dragging
+- Hard: Three ways of setting an area are more than most shops need; A circle far enough for one address takes in most of the town
+- Still open: At 390 px the settings start below the map, and after “Include it” the count is under the toast for six seconds.; The orders per district are other invented figures than in the choropleth map, so do not compare the two demos.
+- Verdict: ship

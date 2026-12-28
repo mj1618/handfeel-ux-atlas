@@ -4,7 +4,7 @@
 Each use of your data has a Yes and a No, with what is stored and for how long.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Any site or product with statistics, adverts, suggestions or marketing emails. It is where the footer link and the cookie banner lead.
 - Avoid when: You only use what is needed to run the service. Then a paragraph in the privacy policy is enough.
@@ -90,3 +90,11 @@ One column: text, then Yes and No side by side, then the date. The two buttons f
 - [Privacy checkup](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/privacy-checkup.md): One question per screen about your settings. Keep each answer or change it.
 - [Notification switch list](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/switch-list.md) in Notification preferences: One switch for each kind of notification, and all go to the same places.
 - [Layered policy page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/layered-policy-page.md) in Legal and policy pages: Six key points that open to more, then to the exact clauses, then the full text.
+
+## Tested by agents, not by people
+
+- Feel: Plain and quick: each line says what a no changes, so you dare to press it. It is about what happens from now on, not about what is already there.
+- Reached 2 of 14 goals, 0.6 presses on average, ease 2.5 of 7
+- Easy: A no took as little effort as a yes; Unsaved choices could not be overlooked: the bar and “Not saved yet. Was yes”
+- Hard: Says nothing about what is already stored about the person; On a phone the third purpose needs scrolling
+- Verdict: ship

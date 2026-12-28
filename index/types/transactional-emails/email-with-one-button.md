@@ -4,11 +4,11 @@
 One sentence says what happened, and one button does the next step.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Password resets, invitations, address confirmations, shared files, a report that is ready: one thing to do, on a page.
 - Avoid when: There is nothing to do, or the answer fits in the email itself. Then send the record, the code or the comment.
-- Gains: Understood in two seconds, also on a phone; One template serves dozens of occasions; A stranger who gets it by mistake learns that nothing happens
+- Gains: Understood at a glance, also on a phone; One template serves dozens of occasions; A stranger who gets it by mistake learns that nothing happens
 - Costs: Useless offline or on a computer where the person is not signed in; Links are what fake emails use too, so careful people hesitate; Mail scanners open links, so the page needs a press of its own
 - Seen in: Postmark templates for reset, invitation and welcome, Stripe reset email, shown in the Postmark guide
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/email-with-one-button.html (add `?state=invitation`, `?state=confirm-address`, `?state=no-account`, `?state=page`, `?state=link-expired`, `?state=inbox`, `?state=plain-text`, `?state=dark-mode`)
@@ -91,3 +91,11 @@ The sheet fills the width with 20 px at the sides, text stays 16 px, and the but
 - [Invitation sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/by-invitation.md) in Sign-up and joining: Shows who invited you and to what. You only choose a password.
 - [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
 - Alternative to [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/deadline-warning-email.md): Says what stops and on which day, what keeps working, and the one way to fix it.
+
+## Tested by agents, not by people
+
+- Feel: Read in one look, one button to press, and the page finishes the job.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.6 of 7
+- Easy: Event, button and what to do if it was not you were in sight without scrolling, also on a phone; The page opens with the cursor in the password field; The old link says that it was used and offers a new one
+- Hard: The email itself does not change: whether the link still works shows only after pressing it
+- Verdict: ship

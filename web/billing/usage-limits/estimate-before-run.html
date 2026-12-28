@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost estimate beside the button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  .ui-page { max-width: 944px; margin-inline: auto; width: 100%; }
+  .ui-pagehead > .ui-pagehead__title { flex: 1 1 260px; }
+  .ui-pagehead__lead { text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  :is(h1, h2, h3, p, div)[tabindex="-1"]:focus { outline: 0; }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } }
+  @media (max-width: 480px) { .top__who { display: none; } }
+  .ui-page { max-width: 760px; }
+  .job { border-color: var(--line-press); overflow: visible; }
+  .job__in { display: grid; gap: var(--sp-5); padding: var(--sp-5) var(--sp-5) var(--sp-6); }
+  .pick { display: grid; gap: 6px; min-width: 0; } .job .ui-choice { align-items: center; } .job .ui-choice > .ui-num { color: var(--text-muted); } .job .ui-choice > span:nth-child(2) { flex: 1; min-width: 0; }
+  .two { display: flex; flex-wrap: wrap; gap: var(--sp-5) var(--sp-10); } .two > div { display: grid; gap: 6px; justify-items: start; }
+  .run { display: flex; align-items: center; gap: var(--sp-4) var(--sp-5); padding: var(--sp-4) var(--sp-5); border-top: 1px solid var(--line); border-radius: 0 0 var(--r-lg) var(--r-lg); background: var(--surface); }
+  .run > div:first-child { flex: 1; min-width: 0; } .run .acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-2); }
+  .est { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; margin: 0 -8px; padding: 2px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-align: left; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .est:hover { background: var(--wash-1); } .est .ui-icon { flex: none; color: var(--text-muted); transition: rotate var(--dur-2) var(--ease-out); } .est[aria-expanded=true] .ui-icon { rotate: 180deg; }
+  .est:focus-visible { outline-offset: -2px; }
+  .after { color: var(--text-muted); font-variant-numeric: tabular-nums; text-wrap: pretty; } .after b { color: var(--text); font-weight: var(--fw-medium); }
+  .why { display: grid; gap: var(--sp-4); padding: var(--sp-4) var(--sp-5) var(--sp-5); border-top: 1px solid var(--line); } .why dl > div { display: flex; justify-content: space-between; gap: var(--sp-4); } .why dt { min-width: 0; } .why dd { flex: none; text-align: right; font-variant-numeric: tabular-nums; } .why .sum dt, .why .sum dd { font-weight: var(--fw-strong); color: var(--text); }
+  .why .less { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .why .less p { flex: 1 1 220px; }
+  .ask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); } .ask .ui-select { width: 104px; }
+  .now { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-5); } .now h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } .now h2 .ui-icon { display: inline-block; vertical-align: -4px; margin-right: 6px; } .now .good { color: var(--good); } .now .warn { color: var(--warn); }
+  .now #so { font-variant-numeric: tabular-nums; }
+  .now .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
+  .bill { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-10); } .bill dt { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bill dd { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; font-variant-numeric: tabular-nums; }
+  .sums { padding: 0; list-style: none; border-top: 1px solid var(--line); } .sums li { padding: var(--sp-3) var(--sp-5); } .sums li + li { border-top: 1px solid var(--line); } .sums b { font-weight: var(--fw-medium); } .sums p { color: var(--text-muted); text-wrap: pretty; }
+  #sure .try { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } #sure .try p { flex: 1 1 200px; }
+  @media (max-width: 640px) {
+    .job__in { padding: var(--sp-4); } .two > div { width: 100%; }
+    .run { position: sticky; bottom: 0; z-index: 2; flex-wrap: wrap; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4) var(--sp-4); } .run > div:first-child { flex-basis: 100%; } .run .acts, .run .acts .ui-btn { flex: 1 1 100%; }
+    .est { min-height: 44px; } .why, .now { padding: var(--sp-4); } .sums li { padding-inline: var(--sp-4); } .now .acts .ui-btn { flex: 1 1 100%; } .why .less .ui-btn, #sure .try .ui-btn { flex: 1 1 100%; } .bill { gap: var(--sp-3) var(--sp-6); }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span>
+  <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" id="me" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
+</header>
+<main class="ui-page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#project">Office move</a></li><li><a href="#tasks">Tasks</a></li><li aria-current="page">Summarise</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Summarise tasks</h1></div>
+    <p class="ui-pagehead__lead">Writes a summary at the top of each task. It is paid from your credit.</p>
+  </header>
+  <form class="ui-card job" id="job" aria-label="Summarise tasks">
+    <div class="job__in">
+      <div class="pick"><span class="ui-label" id="set-l">Which tasks</span><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="set-l" id="scope"></div></div>
+      <div class="two">
+        <div><span class="ui-label" id="len-l">Length of each summary</span><span class="ui-segment" role="group" aria-labelledby="len-l" id="len"><button type="button" data-value="1" aria-pressed="false">Sentence</button><button type="button" data-value="2" aria-pressed="true">Paragraph</button><button type="button" data-value="3" aria-pressed="false">Detailed</button></span></div>
+        <div><span class="ui-label" id="q-l">Quality</span><span class="ui-segment" role="group" aria-labelledby="q-l" id="q"><button type="button" data-value="1" aria-pressed="true">Standard</button><button type="button" data-value="3" aria-pressed="false">Best</button></span></div>
+      </div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="att"><span>Read attached files too</span><span class="ui-num" id="att-n"></span></label>
+    </div>
+    <div class="run"><div><button class="est" type="button" id="est" aria-expanded="false" aria-controls="why"><span id="fig"></span><i data-ui-icon="chevron-down sm"></i></button><p id="tiny" class="ui-strong" hidden></p><p class="after" id="after"></p></div><div class="acts" id="acts"></div></div>
+    <div class="why" id="why" hidden>
+      <dl class="ui-dl ui-dl--rows" id="parts"></dl>
+      <div class="less" id="less"></div>
+      <div class="ask" id="ask"></div>
+    </div>
+  </form>
+  <section class="ui-card job" id="now" aria-labelledby="now-t" hidden><div class="now"><h2 id="now-t" tabindex="-1"></h2><div id="now-b" class="ui-stack"></div></div><ul class="sums" id="sums" hidden></ul></section>
+</main>
+<p class="ui-sr" role="status" id="live"></p>
+<dialog class="ui-dialog ui-dialog--sheet" id="sure" aria-labelledby="sure-t">
+  <button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><dl class="ui-dl" id="sure-d"></dl><div class="try" id="sure-try"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--primary" id="yes"></button></div>
+</dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="add" aria-labelledby="add-t">
+  <button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="add-t">Add $20.00 of credit?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><dl class="ui-dl"><dt>Credit now</dt><dd class="ui-num" id="add-a"></dd><dt>Credit after paying</dt><dd class="ui-num" id="add-b"></dd><dt>Paid with</dt><dd>Visa ending 4471</dd></dl></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="pay">Pay $20.00</button></div>
+</dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const num = (n) => Math.round(n).toLocaleString('en-AU'), some = (n, one, many) => `${num(n)} ${n === 1 ? one : many}`, tasks = (n) => some(n, 'task', 'tasks');
+const cash = (c) => ui.money(c / 100), up = (c, step) => Math.ceil(c / step - 1e-6) * step; // all amounts are whole cents
+const SETS = { open: [240, 1900, 310], week: [62, 540, 95], late: [18, 160, 22], first: [20, 170, 26] }; // tasks, comments, files
+const FILE = .5, COMMENT = .02, WRITE = { 1: .1, 2: .25, 3: .8 }, SMALL = 20; // cents each; no figure in detail below SMALL
+const DONE = [
+  ['Confirm the lift booking with building management', 'Lift 2 is booked for Saturday 16 January, 7 am to noon.', 'Building management still needs the insurance certificate from the removalist.', 'Marco asked for it on 22 December and has had no reply. Without it the booking lapses on 8 January.'],
+  ['Order desks for the second floor', '24 desks are ordered and arrive on 12 January.', 'Two standing desks are out of stock, and Priya is choosing a replacement.', 'The quote is $11,480.00 with delivery. The old desks go to the reuse centre on 18 January.'],
+  ['Move the phone numbers to the new address', 'Both main numbers move on Friday 15 January after 6 pm.', 'Calls go to mobiles until Monday morning.', 'The provider needs the signed form five working days before. Imogen has it.'],
+  ['Tell suppliers and the bank about the new address', '31 of 44 suppliers have been told, and the bank has not.', 'The bank wants the form signed by both directors.', 'The remaining 13 suppliers have no email address on file, so somebody has to call them.'],
+  ['Return the old access cards', '38 of 45 cards are back at reception.', 'The landlord charges $25.00 for each card that is missing.', 'Reminders went to seven people on 21 December. The last day is 29 January.'],
+  ['Book cleaners for the old office', 'Two quotes are in, and nobody has chosen yet.', 'The lease asks for a full clean before the keys go back.', 'The cheaper quote is $1,240.00 and leaves out the windows.'],
+  ['Set up internet at the new address', 'The line is ordered and goes live on 13 January.', 'A technician needs access to the server room for two hours.', 'Priya meets the technician at 10 am. A mobile router is packed in case it is late.'],
+  ['Label the archive boxes', '112 boxes are labelled, and about 30 are left.', 'Boxes older than seven years go to be shredded.', 'Finance has to sign the shredding list first. It was sent on 18 December.']];
+let S, added, seen, tried, bal, limit, sets, set, len, q, att, run, timer, asked, last, real;
+const member = () => S === 'member';
+const size = (key) => sets[key], share = (n, key = set) => { const [t, c, f] = size(key); return t ? [n, c * n / t, Math.round(f * n / t)] : [0, 0, 0]; };
+const mix = (key, n) => [key, n, len, q, att].join();
+function cost(n = size(set)[0], key = set) {
+  const [t, c, f] = share(n, key); if (!t) return { n: 0, parts: [], est: 0, cap: 0 };
+  const parts = [[`Read ${some(c, 'comment', 'comments')}`, up(c * COMMENT * q, 5)], [`Write ${{ 1: some(t, 'sentence', 'sentences'), 2: some(t, 'paragraph', 'paragraphs'), 3: some(t, 'detailed summary', 'detailed summaries') }[len]}`, up(t * WRITE[len] * q, 5)]];
+  if (att && f) parts.push([`Read ${some(f, 'attached file', 'attached files')}`, up(f * FILE * q, 5)]);
+  parts.sort((a, b) => b[1] - a[1]); if (real?.key === mix(key, t)) parts[0][1] += real.est - parts.reduce((s, p) => s + p[1], 0); // a paused run showed what the rest really costs
+  const est = parts.reduce((s, p) => s + p[1], 0); return { n: t, parts, est, cap: up(est * 1.2, 10) };
+}
+// The largest round number of tasks whose upper bound the credit covers
+function fits() { const all = size(set)[0]; let n = all; while (n > 0 && cost(n).cap > bal) n -= n > 10 ? (n % 10 || 10) : 1; return n; }
+
+function start(s) {
+  S = s; clearInterval(timer); run = real = null; asked = tried = added = false; seen = 0; limit = 500; last = [45, 41, '21 December']; bal = { 'too-little': 120, member: 120 }[s] ?? 1840; sets = structuredClone(SETS); set = 'open'; len = 2; q = 1; att = true;
+  if (s === 'small') { set = 'late'; len = 1; att = false; } if (s === 'needs-a-yes') q = 3;
+  const me = $('#me'); me.textContent = member() ? 'PR' : 'IK'; me.className = `ui-avatar ui-avatar--${member() ? 5 : 3}`; me.setAttribute('aria-label', `Signed in as ${member() ? 'Priya Raghunathan' : 'Imogen Kaur'}`);
+  $('#why').hidden = true; $('#est').setAttribute('aria-expanded', 'false'); form(); page('job');
+  if (s === 'running') { begin(240, true); run.done = 96; run.used = 96; bal -= 96; work(); }
+  if (s === 'paused') { begin(240, true); run.done = 214; run.used = run.cap; bal -= run.used; pause(); }
+  if (s === 'done') { begin(240, true); run.done = 240; run.used = Math.round(run.est * .94 * 237 / 240); finish(true); }
+}
+function page(id) { $('#job').hidden = id !== 'job'; $('#now').hidden = id !== 'now'; }
+function form() {
+  const rows = [['open', sets.open[0] === 240 ? 'All open tasks' : 'The other open tasks'], ['week', 'Changed in the last 7 days'], ['late', 'Overdue'], ...(sets.open[0] > 40 ? [['first', 'Only 20 tasks, to try it']] : [])];
+  $('#scope').innerHTML = rows.map(([k, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="set" value="${k}"${k === set ? ' checked' : ''}${sets[k][0] ? '' : ' disabled'}><span>${t}</span><span class="ui-num">${num(sets[k][0])}</span></label>`).join('');
+  for (const [id, v] of [['len', len], ['q', q]]) $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === v)); $('#att').checked = att; draw();
+}
+function draw() {
+  $$('#scope input').forEach((r) => { r.checked = r.value === set; });
+  const c = cost(), small = c.est < SMALL, lack = c.est > bal, n = lack ? fits() : c.n; $('#att-n').textContent = some(size(set)[2], 'file', 'files');
+  $('#est').hidden = small && !lack; $('#tiny').hidden = !small || lack; $('#tiny').textContent = `Uses less than ${cash(SMALL)}`; $('#fig').textContent = `${lack ? 'Needs' : 'Uses'} about ${cash(c.est)}`;
+  $('#after').innerHTML = !c.n ? '' : lack ? `You have <b>${cash(bal)}</b>.${n ? ` That is enough for ${num(n)} of the ${tasks(c.n)}.` : ' Add credit to start.'}` : small ? 'A small amount, so there is nothing to check.' : `${added ? '$20.00 was added. ' : ''}<b>${cash(bal - c.est)}</b> left after this. ${c.est > limit ? `Over ${cash(limit)}, so it asks first.` : c.cap > bal ? 'It stops when your credit is used up.' : `It stops and asks at ${cash(c.cap)}.`}`;
+  const more = member() ? asked ? '<button class="ui-btn ui-btn--done" type="button" aria-disabled="true"><i data-ui-icon="check"></i>Imogen was asked</button>' : `<button class="ui-btn${n ? '' : ' ui-btn--primary'}" type="button" id="beg">Ask Imogen for credit</button>` : `<button class="ui-btn${n ? '' : ' ui-btn--primary'}" type="button" data-ui-dialog="add" id="more">Add credit</button>`;
+  const acts = (lack ? more : '') + (n || !lack ? `<button class="ui-btn ui-btn--primary ui-btn--lg" type="submit" id="go" data-n="${n}">Summarise ${tasks(n)}</button>` : ''); if ($('#acts').dataset.was !== acts) { $('#acts').innerHTML = acts; $('#acts').dataset.was = acts; }
+  if (small && !lack) { $('#why').hidden = true; $('#est').setAttribute('aria-expanded', 'false'); }
+  $('#parts').innerHTML = c.parts.map(([t, v]) => `<div><dt>${t}</dt><dd>${cash(v)}</dd></div>`).join('') + `<div class="sum"><dt>Together, about</dt><dd>${cash(c.est)}</dd></div>`;
+  const alt = cheaper(c); $('#less').hidden = !alt; $('#less').innerHTML = alt ? `<p>${alt.text}: about <b class="ui-num">${cash(alt.est)}</b></p><button class="ui-btn" type="button" id="cheap">${alt.button}</button>` : '';
+  if (!$('#ask').contains(document.activeElement)) $('#ask').innerHTML = `${member() ? `<span>Runs over ${cash(limit)} ask once more. Imogen Kaur sets this.</span>` : `<label for="lim">Ask me once more above</label><span class="ui-select ui-select--sm"><select id="lim">${[200, 500, 1000].map((v) => `<option value="${v}"${v === limit ? ' selected' : ''}>${cash(v)}</option>`).join('')}</select></span>`}<span>Last run, ${last[2]}: estimated ${cash(last[0])}, used ${cash(last[1])}.</span>`;
+}
+// One cheaper choice: a trial of 20 tasks, else the setting that saves most
+function cheaper(c) {
+  const f = (set2, q2) => { const [a, b] = [set, q]; set = set2; q = q2; const e = cost().est; [set, q] = [a, b]; return e; };
+  if (set !== 'first' && c.n > 40 && sets.open[0] > 40) return { text: 'Only 20 tasks, to try it', button: 'Choose 20 tasks', est: f('first', q), set: 'first', q };
+  if (q > 1) return { text: 'Standard quality', button: 'Choose standard', est: f(set, 1), set, q: 1 };
+}
+function go(n) { const c = cost(n); $('#sure').dataset.n = n; if (c.est <= limit) return begin(n); ui.open('sure', $('#go') || $('#on')); }
+function begin(n, still) {
+  const c = cost(n); page('now'); $('#sums').hidden = true; const long = len === 3 && n > 100;
+  run = { set, n, est: c.est, cap: Math.min(c.cap, bal), done: 0, used: 0, fail: long ? 0 : Math.round(n / 80), rate: long ? c.cap / (n * .88) : c.est * .94 / n, ok: false };
+  if (!still) work();
+}
+function work() {
+  $('#now-t').textContent = `Summarising ${tasks(run.n)}`; const base = run.used, from = run.done;
+  $('#now-b').innerHTML = `<progress class="ui-progress" max="${run.n}" value="${run.done}" aria-label="Tasks done"></progress><p class="ui-muted" id="so"></p><div class="acts"><button class="ui-btn" type="button" id="stop">Stop</button></div>`; $('#now-t').focus({ preventScroll: true }); window.scrollTo(0, 0);
+  const show = () => { $('#now-b progress').value = run.done; $('#so').innerHTML = `${num(run.done)} of ${num(run.n)} done. <b>${cash(run.used)}</b> used so far, at most ${cash(run.cap)}.`; }; show();
+  timer = setInterval(() => {
+    run.done = Math.min(run.n, run.done + Math.max(1, Math.round(run.n / 45))); const failed = run.done === run.n ? run.fail : 0; run.used = Math.round(base + run.rate * (run.done - from - failed));
+    if (run.used >= run.cap && run.done < run.n) { run.used = run.cap; clearInterval(timer); bal -= run.used - base; return pause(); } run.used = Math.min(run.used, run.cap);
+    show(); if (run.done >= run.n) { clearInterval(timer); finish(false, base); }
+  }, 110);
+  run.base = base;
+}
+function pause() {
+  const rest = run.n - run.done, more = up(run.used / run.done * rest, 5); run.more = more; const poor = more > bal;
+  $('#now-t').innerHTML = `<span class="warn">${ui.icon('pause')}</span>Paused at ${cash(run.cap)}`;
+  $('#now-b').innerHTML = `<p>${num(run.done)} of ${tasks(run.n)} are done. The files and comments were longer than estimated. ${rest === 1 ? 'The last one needs' : `The other ${num(rest)} need`} about <b class="ui-num">${cash(more)}</b> more.${poor ? ` You have ${cash(bal)} left.` : ''}</p><div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="${poor ? 'end' : 'further'}">${poor ? 'Finish here' : `Go on for about ${cash(more)}`}</button>${poor ? '' : '<button class="ui-btn" type="button" id="end">Finish here</button>'}</div>`; $('#now-t').focus({ preventScroll: true });
+}
+function finish(early, base = 0) {
+  if (!run.paid) bal -= run.used - base; run.paid = false;
+  const whole = run.done === run.n, failed = whole ? run.fail : 0, ok = run.done - failed, key = run.set, left = sets[key]; last = whole ? [run.est, run.used, 'today'] : last; if (ok) tried = true;
+  // What was done leaves the pile. A trial and a part come out of the open tasks
+  const pile = key === 'first' ? 'open' : key; for (const k of new Set([pile, 'open'])) { const [t, cm, fl] = sets[k], keep = Math.max(0, t - ok); if (t) sets[k] = [keep, cm * keep / t, Math.round(fl * keep / t)]; } if (!sets[pile][0] && pile !== 'open') set = sets.open[0] ? 'open' : set; else set = pile;
+  for (const k of ['week', 'late', 'first']) { const [t, cm, fl] = sets[k], most = sets.open[0]; if (t > most) sets[k] = [most, cm * most / t, Math.round(fl * most / t)]; }
+  const rest = sets[pile][0], c = rest ? cost(rest, pile) : null, can = c && c.est <= bal;
+  $('#now-t').innerHTML = `<span class="${whole ? 'good' : 'ui-muted'}">${ui.icon(whole ? 'check-circle' : 'info')}</span>${whole ? `${tasks(ok)} summarised` : `Stopped after ${tasks(run.done)}`}`;
+  const say = failed ? `<p>${failed === 1 ? '1 task could not be read and cost nothing.' : `${failed} tasks could not be read and cost nothing.`}</p>` : '', go = rest && rest === failed ? `Try ${rest === 1 ? 'it' : `these ${rest}`} again` : rest ? `Summarise the other ${num(rest)}${c.est >= SMALL ? ` for about ${cash(c.est)}` : ''}` : '';
+  $('#now-b').innerHTML = `<dl class="bill"><div><dt>Used</dt><dd>${cash(run.used)}</dd></div><div><dt>Estimated${whole ? '' : ` for all ${num(run.n)}`}</dt><dd>about ${cash(run.est)}</dd></div><div><dt>Credit left</dt><dd>${cash(bal)}</dd></div></dl>${say}<div class="acts">${rest && can ? `<button class="ui-btn${rest === failed ? '' : ' ui-btn--primary'}" type="button" id="on" data-n="${rest}">${go}</button>` : ''}<button class="ui-btn" type="button" id="back">${rest && !can ? `Back to the other ${num(rest)}` : rest ? 'Change settings' : 'Write them again'}</button></div>`;
+  $('#sums').hidden = !ok; $('#sums').innerHTML = DONE.slice(seen, seen + Math.min(4, ok)).map(([t, ...l]) => `<li><b>${t}</b><p>${l.slice(0, len).join(' ')}</p></li>`).join(''); if (ok) seen = seen ? 0 : 4; if (!early) $('#now-t').focus({ preventScroll: true });
+}
+const told = () => { const t = `${$('#est').hidden ? $('#tiny').textContent : $('#fig').textContent}. ${$('#after').textContent}`; if ($('#live').textContent !== t) $('#live').textContent = t; };
+document.addEventListener('ui:state', () => start(ui.state));
+$('#job').addEventListener('change', (e) => { if (e.target.name === 'set') set = e.target.value; else if (e.target.id === 'att') att = e.target.checked; else if (e.target.id === 'lim') limit = +e.target.value; else return; draw(); told(); });
+$('#len').addEventListener('ui:change', (e) => { len = +e.detail.value; draw(); told(); });
+$('#q').addEventListener('ui:change', (e) => { q = +e.detail.value; draw(); told(); });
+$('#job').addEventListener('submit', (e) => { e.preventDefault(); const n = +$('#go')?.dataset.n; if (n) go(n); });
+$('#sure').addEventListener('ui:open', () => {
+  const n = +$('#sure').dataset.n, c = cost(n), was = set; set = 'first'; const t = cost(); set = was; const offer = !tried && n > 40 && sets.open[0] > 40;
+  $('#sure-t').textContent = `Use about ${cash(c.est)} for ${tasks(n)}?`; $('#yes').textContent = `Summarise ${tasks(n)}`;
+  $('#sure-d').innerHTML = `<dt>It stops and asks at</dt><dd class="ui-num">${cash(Math.min(c.cap, bal))}</dd><dt>Credit now</dt><dd class="ui-num">${cash(bal)}</dd><dt>Credit after this, about</dt><dd class="ui-num">${cash(bal - c.est)}</dd>`;
+  $('#sure-try').hidden = !offer; $('#sure-try').innerHTML = `<p>Not sure? See 20 of them first, for about ${cash(t.est)}.</p><button class="ui-btn" type="button" id="only">Summarise 20 tasks</button>`;
+});
+$('#add').addEventListener('ui:open', () => { $('#add-a').textContent = cash(bal); $('#add-b').textContent = cash(bal + 2000); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || b.hasAttribute('aria-busy')) return; const id = b.id;
+  if (id === 'est') { const open = $('#why').hidden; $('#why').hidden = !open; b.setAttribute('aria-expanded', open); if (open) $('#why').scrollIntoView({ block: 'nearest' }); }
+  if (id === 'cheap') { const a = cheaper(cost()); set = a.set; q = a.q; form(); told(); $('#est').hidden ? $('#go').focus() : $('#est').focus(); }
+  if (id === 'yes') { ui.close('sure'); begin(+$('#sure').dataset.n); }
+  if (id === 'only') { ui.close('sure'); set = 'first'; begin(20); }
+  if (id === 'beg') { asked = true; draw(); $('#go')?.focus(); ui.say('Imogen was asked for credit'); }
+  if (id === 'pay') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); bal += 2000; ui.close('add'); added = true; draw(); added = false; $('#go').focus(); ui.say('$20.00 of credit was added'); }, 700); }
+  if (id === 'stop') { clearInterval(timer); finish(false, run.base); }
+  if (id === 'further') { run.cap = run.used + up(run.more * 1.2, 10); run.cap = Math.min(run.cap, run.used + bal); run.rate = run.more * .94 / (run.n - run.done); work(); }
+  if (id === 'end') { real = { key: mix(run.set === 'first' ? 'open' : run.set, run.n - run.done), est: run.more }; run.paid = true; finish(false); }
+  if (id === 'on') go(+b.dataset.n);
+  if (id === 'back') { if (!sets.open[0]) { sets = structuredClone(SETS); set = 'open'; } page('job'); form(); $('#scope input:checked').focus(); }
+});
+</script>
+</body>
+</html>

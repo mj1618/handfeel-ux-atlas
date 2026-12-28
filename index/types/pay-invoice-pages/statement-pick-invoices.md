@@ -3,11 +3,11 @@
 
 All open invoices with tick boxes. Pay one, some or all of them in one payment.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Regular customers with several open invoices: wholesale, trades, agencies, schools, property.
-- Avoid when: Customers normally have one invoice. Show that invoice and not a list with one row.
+- Avoid when: Customers normally have one invoice. Show that invoice and not a list with one row. Take billing-pages/several-to-pay when the customer is signed in and also needs the history with a running balance; this one when they open a link from an email and only want to pay.
 - Gains: One payment, one receipt, for many invoices; Pays a part of one invoice and all of another; Shows what is late without opening anything
 - Costs: The person has to decide what to pay; The sender must split one payment over many invoices; Needs a guard: everybody with the link sees all invoices
 - Seen in: Zoho Books customer portal, Versapay
@@ -96,7 +96,7 @@ Each row becomes a card: tick and number, what for, due, what is left, and the a
 ## Tested by agents, not by people
 
 - Feel: Sensible bookkeeping: what is late is ticked, and the sum follows every change.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 5.5 of 7
+- Reached 12 of 12 goals, 2.9 presses on average, ease 5.1 of 7
 - Easy: One payment and one receipt for five invoices; A part of an invoice can be paid, and it says what stays open; A credit is taken off by itself
 - Hard: Six taps on a phone to pay all by card; The person has to decide what to pay
 - Verdict: ship

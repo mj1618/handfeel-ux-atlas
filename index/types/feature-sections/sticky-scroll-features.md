@@ -85,7 +85,7 @@ Under 860 px nothing sticks. Each text is followed by its own picture; from the 
 ## Tested by agents, not by people
 
 - Feel: A clear little story if you go along with it. Slow if you came with a question.
-- Reached 8 of 10 goals, 0.6 presses on average, ease 3.4 of 7
+- Reached 10 of 10 goals, 0.6 presses on average, ease 4.1 of 7
 - Easy: The change from late to paid is easy to follow in one place; The stage names let you jump and go back
-- Hard: The time until the money arrives comes in the last stage only; Never shows what the customer sees; The way to everything else is at the very end
+- Hard: The time until the money arrives comes in the last stage only, and the fee not at all; Never shows what the customer sees; The way to everything else is at the very end
 - Verdict: ship-with-caveats

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Property list with detail</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .todo > li { scroll-margin-top: 72px; } .said { display: flex; gap: 6px; align-items: flex-start; } .said .ui-icon { flex: none; margin-top: 3px; }
+  body { background: var(--surface); } h1, h2, h3, h4, p { margin: 0; } .bad { color: var(--bad); } .muted { color: var(--text-muted); } .s13 { font-size: var(--fs-13); line-height: 20px; } [tabindex='-1']:focus { outline: 0; } .ui-navbar__brand { white-space: nowrap; } a.ui-link:is([href^='tel:'], [href^='mailto:']) { display: inline-block; padding-block: 3px; }
+  .desk { display: grid; grid-template-columns: 432px minmax(0, 1fr); } .desk > * { min-width: 0; }
+  @media (min-width: 861px) { .desk { height: calc(100dvh - 53px); } .list { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); } .rows, .one { overflow-y: auto; } .rows { flex: 1; } }
+  .top { display: grid; gap: var(--sp-3); padding: 20px 20px 14px; border-bottom: 1px solid var(--line); } .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .top .ui-spread { align-items: baseline; }
+  .show { display: flex; gap: 6px; flex-wrap: wrap; } .show button { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 9px; border: 1px solid var(--line-press); border-radius: 99px; background: none; color: inherit; font: inherit; font-size: var(--fs-13); cursor: pointer; } .show button b { font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; } .show button:hover { background: var(--wash-1); } .show button[aria-pressed='true'] { background: var(--strong); color: var(--on-strong); border-color: var(--strong); } .show button[aria-pressed='true'] b { color: inherit; }
+  .rows .ui-list__group { padding-inline: 20px; position: sticky; top: 0; z-index: 1; } .row { padding: 9px 20px; gap: var(--sp-4); align-items: flex-start; font: inherit; } .row .ui-two > span { font-weight: var(--fw-medium); } .row .ui-list__end { display: grid; justify-items: end; gap: 0; } .row .ui-list__end small { font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .row .ui-list__end span { font-size: var(--fs-13); line-height: 20px; } .row .ui-list__end .bad { font-weight: var(--fw-medium); }
+  .note { padding: 10px 20px; border-bottom: 1px solid var(--line); display: flex; gap: 12px; align-items: center; justify-content: space-between; background: color-mix(in oklab, var(--warn) 9%, var(--surface)); }
+  .none { padding: 32px 20px; display: grid; gap: 12px; justify-items: start; } .none p { overflow-wrap: anywhere; }
+  .head { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-start; justify-content: space-between; padding: 20px 32px 18px; border-bottom: 1px solid var(--line); } .head h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .head > div:first-of-type { flex: 1 1 260px; min-width: 0; } .acts { display: flex; gap: 8px; } .back { display: none; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 32px 40px; padding: 24px 32px 56px; max-width: 1120px; } .body > div { display: grid; gap: 28px; align-content: start; min-width: 0; } .body h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .todo { margin: 0; padding: 0; list-style: none; } .todo > li:first-child { padding-top: 0; } .todo > li { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; gap: 12px; } .todo h4 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .todo p { text-wrap: pretty; overflow-wrap: anywhere; } .todo .go { display: flex; flex-wrap: wrap; gap: 8px; } .kind { font-size: var(--fs-13); line-height: 20px; }
+  .form { display: grid; gap: 14px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .form .ui-textarea { min-height: 112px; } .pair { align-items: end; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 14px; }
+  .sect { display: grid; gap: 8px; } .sect .ui-dl { gap: 6px 12px; } .sect .ui-dl dd { overflow-wrap: anywhere; min-width: 0; } .paid { width: 100%; border-collapse: collapse; } .paid th { text-align: left; font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); padding: 4px 12px 6px 0; border-bottom: 1px solid var(--line-press); } .paid td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; } .paid :is(td, th):last-child { text-align: right; padding-right: 0; } .side .lines { display: grid; gap: 2px; } .side a { overflow-wrap: anywhere; }
+  .ticks { margin: 0; padding: 0; list-style: none; } .ticks li { border-bottom: 1px solid var(--line); } .ticks .ui-choice { padding: 9px 0; width: 100%; }
+  @media (min-width: 861px) and (max-width: 1180px) { .desk { grid-template-columns: 340px minmax(0, 1fr); } .body { grid-template-columns: minmax(0, 1fr); padding-inline: 24px; } .head { padding-inline: 24px; } }
+  @media (max-width: 860px) { html { --bar-bottom: 76px; scroll-padding-block: 64px 84px; } .desk { display: block; padding-bottom: 76px; } .top { padding: 16px; } .rows .ui-list__group { top: 0; padding-inline: 16px; } .row { padding: 11px 16px; } .note { padding-inline: 16px; } .one { display: none; } .is-open .one { display: block; } .is-open .list { display: none; } .row[aria-current] { background: none; box-shadow: none; } .show { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; } .show button { min-height: 44px; flex: none; padding-inline: 14px; }
+    .back { display: inline-flex; margin: 0 0 0 -10px; flex: none; } .head { padding: 8px 16px 16px; } .head > div:first-of-type { flex-basis: 100%; } .acts { width: 100%; } .acts > :first-child { flex: 1; } .body { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 32px; } .todo .go > * { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#x"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">F</span>Fallowfield Lettings</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x" aria-current="page">Homes</a><a class="ui-tab" href="#x" data-away>Rent</a><a class="ui-tab" href="#x" data-away>Repairs</a><a class="ui-tab" href="#x" data-away>Leases</a><a class="ui-tab" href="#x" data-away>Owners</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--4">RC</span><span>Renee Castellano</span></span></div></header>
+<div class="ui-topbar"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" style="margin-inline:8px 6px">F</span><span class="ui-truncate">Fallowfield Lettings</span><span class="ui-avatar ui-avatar--sm ui-avatar--4" style="margin-right:8px">RC</span></div>
+<main class="desk" id="desk">
+  <section class="list" aria-label="All homes">
+    <div class="top"><div class="ui-spread"><h1>Homes</h1><span class="muted s13" id="sum"></span></div>
+      <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a home" placeholder="Address, tenant or phone" data-ui-key="/" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+      <div class="show" role="group" aria-label="Show" id="show"></div></div>
+    <div class="rows" id="rows"></div>
+  </section>
+  <section class="one" id="one" aria-label="The chosen home"></section>
+</main>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#x" aria-current="page"><i data-ui-icon="home"></i><span>Homes</span></a><a href="#x" data-away><i data-ui-icon="cash"></i><span>Rent</span></a><a href="#x" data-away><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 5.6a4 4 0 0 1-5.4 4.9l-5.3 5.3a1.6 1.6 0 0 1-2.3-2.3l5.3-5.3A4 4 0 0 1 13.900 2.900L11.600 5.200l.6 2.200 2.200.6z"/></svg><span>Repairs</span></a><a href="#x" data-away><i data-ui-icon="calendar"></i><span>Leases</span></a></nav>
+<script>
+/* ---------- The scenario, the same in every option: Fallowfield Lettings looks after 46 homes. Monday 28 December 2026, 2:14 pm. Rents are per month. ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape, I = (n, sm = 'sm') => ui.icon(n, sm);
+const D = ui.date, TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n)), gap = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5);
+const cash = (n) => ui.money(n).replace(/\.00$/, ''), plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`, Up = (s) => s[0].toUpperCase() + s.slice(1);
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${iso.slice(0, 4) === '2026' ? '' : ` ${iso.slice(0, 4)}`}`; }, wd = (iso) => D.DAYS[D.fromIso(iso).getDay()].slice(0, 3);
+const near = (iso) => `${wd(iso)} ${short(iso).replace(' 2027', '')}`, day = (iso) => (iso === TODAY ? 'today' : iso === plus(TODAY, 1) ? 'tomorrow' : iso === plus(TODAY, -1) ? 'yesterday' : near(iso));
+const initials = (n) => n.split(/[ -]/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join('').slice(0, 2);
+const face = (n, size = '') => `<span class="ui-avatar ${size} ui-avatar--${1 + [...n].reduce((s, c) => s + c.charCodeAt(0), 0) % 6}" aria-hidden="true">${esc(initials(n))}</span>`;
+/* number street | bedrooms | rent | tenant | day rent is due | moved in | lease ends (none: month to month) | owner */
+const HOMES = `1 Weir House|1|1980|Beatriz Moreno|1|2024-03-16|2027-03-15|H
+2 Weir House|2|2180|Oliver Tate|1|2025-06-01|2027-05-31|H
+3 Weir House|2|2180|Connor Walsh|19|2025-08-19|2027-08-18|H
+4 Weir House|1|1960|Mei-Ling Chua|1|2023-11-01||H
+5 Weir House|2|2210|Patrick and Orla Dunne|1|2026-02-01|2028-01-31|H
+6 Weir House|1|1990|Yusuf Demir|1|2026-09-05|2027-09-04|H
+7 Weir House|2|2160|Lena Vogt|14|2025-02-15|2027-02-14|H
+8 Weir House|1|1970|Marcus Bell|1|2024-10-01|2027-09-30|H
+9 Weir House|2|2240|Samira Haddad|1|2025-08-15|2027-08-14|H
+10 Weir House|3|2690|The Ferreira-Montgomery household|1|2025-04-10|2027-04-09|H
+11 Weir House|2|2140|Hamish O’Rourke|15|2026-01-15|2027-07-14|H
+12 Weir House|2|2230|Joy Achterberg|1|2025-12-01|2027-11-30|H
+13 Weir House|1|1985|Rahul Menon|1|2026-05-20|2027-05-19|H
+14 Weir House|3|2720|Claire Beaumont|1|2024-07-01|2027-06-30|H
+1 Station Court|1|1850|Tariq Aziz|1|2025-10-01|2027-09-30|S
+2 Station Court|1|1890|Ruth Vandermeer|1|2025-05-01|2027-04-30|M
+3 Station Court|2|2050|Jonas Lind|1|2026-06-15|2027-06-14|S
+4 Station Court|1|1860|Kiri Parata|1|2024-04-01|2027-11-30|S
+5 Station Court|2|2070|Emma and Leo Fischer|1|2026-07-01|2027-06-30|S
+6 Station Court|1|1845|Desmond Clarke|1|2022-09-01||S
+7 Station Court|2|1950|Dale Prentice|1|2024-08-01|2027-07-31|M
+8 Station Court|1|1870|Anika Rao|1|2026-10-12|2027-10-11|S
+9 Station Court|2|2100||1|||S
+10 Station Court|2|2040|Victor Salgado|1|2025-11-01|2027-10-31|S
+11 Station Court|1|1855|Freya Lindqvist|1|2025-03-01|2027-02-28|S
+12 Station Court|3|2480|Noor Rahimi|1|2026-04-01|2028-03-31|S
+1 Mill Row|2|2360|Gareth Pugh|1|2025-07-20|2027-07-19|E
+2 Mill Row|2|2340|Sophie Nakamura|1|2026-03-01|2028-02-29|E
+3 Mill Row|3|2690|Abena and Kofi Mensah|1|2024-12-01|2027-11-30|E
+4 Mill Row|2|2450||1|||M
+5 Mill Row|2|2380|Theo Marchetti|1|2025-09-12|2027-09-11|E
+6 Mill Row|2|2390|Ines Duarte|25|2025-01-25|2027-07-24|E
+7 Mill Row|3|2710|William Hargreaves|1|2023-05-01||E
+8 Mill Row|2|2365|Zara Whitcombe|1|2026-08-01|2027-07-31|E
+1 Orchard Terrace|3|2850|Ibrahim Kone|1|2025-06-10|2027-06-09|O
+2 Orchard Terrace|3|2790|Hannah Lindell|1|2025-02-01|2027-01-31|O
+3 Orchard Terrace|4|3150|The Novak family|1|2024-01-15|2028-01-14|O
+4 Orchard Terrace|3|2820|Grace Whitlow|1|2026-05-01|2027-04-30|O
+5 Orchard Terrace|3|2780|Aaliyah Brooks|5|2025-10-05|2027-10-04|O
+6 Orchard Terrace|3|2840|Peter Okonkwo|1|2025-12-15|2027-12-14|O
+23 Canal Street|3|2650|Lucia Ferrante|1|2025-03-21|2027-03-20|M
+8 Priory Lane|4|3300||1|||O
+41 Priory Lane|3|2900|Edwin Baxter|1|2024-06-01|2027-05-31|O
+17 Kiln Close|2|2250|Maya Sorensen|1|2026-11-01|2027-10-31|E
+19 Kiln Close|2|2260|Arjun Pillai|1|2026-01-10|2028-01-09|E
+102 Bridge Street|4|3420|Dr Constance Adeyemi|1|2025-08-01|2027-07-31|S`.split('\n').map((r) => { const [id, beds, rent, tenant, due, from, to, own] = r.split('|'), i = id.indexOf(' '); return { id, no: +id.slice(0, i), street: id.slice(i + 1), beds: +beds, rent: +rent, tenant, due: +due, from, to, own }; });
+HOMES.forEach((h, i) => { h.phone = `0491 570 ${String(100 + i)}`; h.mail = h.tenant && `${h.tenant.replace(/^(The|Dr) /, '').split(/ |-/)[0].toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')}@mail.example`; });
+const OWNERS = { H: 'Harrow Street Housing', S: 'Station Court Holdings', M: 'Margaret Ellison', E: 'Ellison Family Trust', O: 'David and Ruth Osei' };
+const home = (id) => HOMES.find((h) => h.id === id);
+/* Rent that has not come in. since: the day the oldest unpaid rent was due */
+const LATE = {
+  '7 Station Court': { owed: 3400, since: '2026-11-01', last: 'Paid $500 on 12 Dec', chased: ['2026-12-14', 'Letter'] },
+  '5 Orchard Terrace': { owed: 2780, since: '2026-12-05', last: 'Nothing for December', chased: ['2026-12-22', 'Phone call'], promise: '2026-12-30' },
+  '11 Weir House': { owed: 120, since: '2026-12-15', last: 'Paid $2,020 of $2,140 on 15 Dec', chased: null },
+  '3 Weir House': { owed: 2180, since: '2026-12-19', last: 'Nothing for this month', chased: ['2026-12-22', 'Text'] },
+  '6 Mill Row': { owed: 2390, since: '2026-12-25', last: 'Nothing for this month', chased: null } };
+const lateDays = (id) => gap(LATE[id].since, TODAY);
+/* Homes nobody lives in */
+const EMPTY = {
+  '4 Mill Row': { since: '2026-12-14', was: 2350, next: 'Advertised at $2,450', views: ['Wed 30 Dec, 11:00 am', 'Wed 30 Dec, 11:30 am'] },
+  '9 Station Court': { since: '2026-12-01', was: 2050, next: 'Let from 9 Jan', letFrom: '2027-01-09', letTo: '2028-01-08', to: 'Malik Osei' },
+  '8 Priory Lane': { since: '2026-11-30', was: 3250, next: 'New bathroom until 22 Jan', until: '2027-01-22' } };
+/* Repairs. stage: new, yes (waiting for a yes), booked, done. how: now, soon, whenever */
+const REPAIRS = [
+  { id: 'R1', home: '9 Weir House', what: 'Water through the ceiling', how: 'now', stage: 'new', on: TODAY, at: '1:52 pm', kind: 'plumber' },
+  { id: 'R2', home: '3 Weir House', what: 'No hot water', how: 'soon', stage: 'booked', on: '2026-12-24', at: '7:40 am', kind: 'heating', who: 'Halloran Heating', when: '2026-12-29', slot: '10 am to 12', cost: 220 },
+  { id: 'R3', home: '2 Station Court', what: 'Oven does not heat', how: 'soon', stage: 'yes', on: '2026-12-21', at: '6:15 pm', kind: 'electrician', cost: 780, asked: '2026-12-23' },
+  { id: 'R4', home: '4 Mill Row', what: 'Paint bedroom and hall', how: 'whenever', stage: 'booked', on: '2026-12-15', at: '9:20 am', kind: 'painter', who: 'Kerr Decorating', when: '2027-01-04', slot: '8 am to 4 pm', cost: 1150 },
+  { id: 'R5', home: '9 Weir House', what: 'Kitchen tap drips', how: 'whenever', stage: 'booked', on: '2026-12-22', at: '8:05 pm', kind: 'plumber', who: 'Tran Plumbing', when: '2026-12-29', slot: '8 to 10 am', cost: 140 },
+  { id: 'R6', home: '2 Orchard Terrace', what: 'Fence panel is down', how: 'whenever', stage: 'new', on: '2026-12-26', at: '10:12 am', kind: 'handyman' },
+  { id: 'R7', home: '23 Canal Street', what: 'Smoke alarm keeps beeping', how: 'soon', stage: 'new', on: '2026-12-27', at: '9:48 pm', kind: 'electrician' },
+  { id: 'R8', home: '10 Station Court', what: 'Bedroom window does not lock', how: 'soon', stage: 'yes', on: '2026-12-23', at: '4:30 pm', kind: 'locksmith', cost: 640, asked: TODAY },
+  { id: 'R9', home: '5 Station Court', what: 'Shower drain is blocked', how: 'soon', stage: 'done', on: '2026-12-19', at: '7:55 am', kind: 'plumber', who: 'Tran Plumbing', when: '2026-12-22', cost: 185 },
+  { id: 'R10', home: '12 Weir House', what: 'Washing machine tap replaced', how: 'soon', stage: 'done', on: '2026-12-16', at: '5:20 pm', kind: 'plumber', who: 'Tran Plumbing', when: '2026-12-18', cost: 165 },
+  { id: 'R11', home: '1 Mill Row', what: 'Gutter overflows', how: 'whenever', stage: 'done', on: '2026-12-08', at: '8:10 am', kind: 'handyman', who: 'Reid Property Care', when: '2026-12-15', cost: 210 }];
+const HOW = { now: 'Emergency', soon: 'Urgent', whenever: 'Can wait' };
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); if (a.dataset.away !== undefined) ui.toast(`${a.textContent.trim()} is not part of this example`, { kind: 'info', replace: 'away' }); });
+/* Trades and the first time each is free */
+const TRADES = [['Tran Plumbing', 'plumber', TODAY, '3 to 4 pm', 140, '03 5550 0142'], ['Blackwood Plumbing', 'plumber', '2026-12-29', '1 to 3 pm', 120, '03 5550 0177'], ['Halloran Heating', 'heating', '2026-12-29', '10 am to 12', 160, '03 5550 0119'], ['Marsden Electrical', 'electrician', '2026-12-29', '3 to 5 pm', 165, '03 5550 0128'], ['Volt and Sons', 'electrician', '2026-12-30', '9 to 11 am', 130, '03 5550 0135'], ['Reid Property Care', 'handyman', '2027-01-04', '9 to 11 am', 95, '03 5550 0163'], ['City Locksmiths', 'locksmith', '2026-12-29', '11 am to 1 pm', 150, '03 5550 0154'], ['Kerr Decorating', 'painter', '2027-01-04', '8 am to 4 pm', 0, '03 5550 0181']].map(([name, kind, on, slot, call, tel]) => ({ name, kind, on, slot, call, tel }));
+
+/* ---------- This option ---------- */
+/* More free times, for changing a visit. A time that is already taken is not offered */
+const MORE = { 'Tran Plumbing': [['2026-12-30', '2 to 4 pm'], ['2026-12-31', '8 to 10 am'], ['2027-01-04', '10 am to 12']], 'Blackwood Plumbing': [['2026-12-31', '1 to 3 pm']], 'Halloran Heating': [['2026-12-30', '8 to 10 am'], ['2026-12-31', '1 to 3 pm'], ['2027-01-04', '8 to 10 am']], 'Marsden Electrical': [['2026-12-30', '3 to 5 pm'], ['2027-01-05', '9 to 11 am']], 'Volt and Sons': [['2027-01-04', '9 to 11 am']], 'Reid Property Care': [['2027-01-05', '1 to 3 pm'], ['2027-01-06', '9 to 11 am']], 'City Locksmiths': [['2026-12-30', '2 to 4 pm']], 'Kerr Decorating': [['2027-01-05', '8 am to 4 pm'], ['2027-01-07', '8 am to 4 pm']] };
+/* A new visit: the first free time of each firm. Another time for a booked one: three times of the same firm, then the first of the others */
+const times = (r) => { const all = TRADES.filter((t) => t.kind === r.kind).map((t) => [[t.on, t.slot], ...(MORE[t.name] ?? [])].map(([on, slot]) => ({ ...t, on, slot })).filter((x) => !REPAIRS.some((o) => o.stage === 'booked' && o.who === x.name && o.when === x.on && o.slot === x.slot))); return r.stage === 'booked' ? [...all.filter((l) => l[0]?.name === r.who).flatMap((l) => l.slice(0, 3)), ...all.filter((l) => l[0] && l[0].name !== r.who).map((l) => l[0])] : all.map((l) => l[0]).filter(Boolean); };
+const S = { show: 'all', q: '', id: '3 Weir House', open: null, said: {}, done: {} }; // open: the form that is unfolded; said: what was just done, per home and matter
+const openRepairs = (h) => REPAIRS.filter((r) => r.home === h.id && r.stage !== 'done');
+const ends = (h) => (h.to && h.tenant ? gap(TODAY, h.to) : 999);
+const visit = (r) => (r.stage === 'booked' ? `${r.who} ${day(r.when)}, ${r.slot}` : r.stage === 'yes' ? 'Waiting for the owner' : 'Nobody booked');
+/* What is going on in a home, worst first. The first is the reason it stands where it stands */
+function matters(h) {
+  const out = [], reps = openRepairs(h);
+  reps.filter((r) => r.how === 'now').forEach((r) => out.push({ k: r.id, kind: 'repair', r, rank: 0, tone: r.stage === 'new' ? 'bad' : '', row: r.stage === 'new' ? 'Emergency repair' : `Repair ${day(r.when)}` }));
+  if (LATE[h.id]) out.push({ k: 'late', kind: 'late', rank: 1000 - lateDays(h.id), tone: 'bad', row: `Rent ${plural(lateDays(h.id), 'day')} late` });
+  if (EMPTY[h.id]) out.push({ k: 'empty', kind: 'empty', rank: 2000, tone: EMPTY[h.id].views ? 'bad' : '', row: `Empty ${plural(gap(EMPTY[h.id].since, TODAY), 'day')}` });
+  reps.filter((r) => r.how !== 'now').forEach((r) => out.push({ k: r.id, kind: 'repair', r, rank: r.stage === 'new' ? 2500 : 4000, tone: '', row: r.stage === 'new' ? 'New repair' : r.stage === 'yes' ? 'Repair waits for owner' : `Repair ${day(r.when)}` }));
+  if (ends(h) <= 90) out.push({ k: 'ends', kind: 'ends', rank: 3000 + ends(h), tone: '', row: S.said[h.id]?.ends ? 'New lease offered' : `Lease ends ${short(h.to).replace(' 2027', '')}` });
+  return out.sort((a, b) => a.rank - b.rank);
+}
+const SHOW = { all: ['All', () => true], late: ['Late', (h) => LATE[h.id]], repairs: ['Repairs', (h) => openRepairs(h).length], empty: ['Empty', (h) => EMPTY[h.id]], ends: ['Ending', (h) => ends(h) <= 90] };
+const who = (h) => h.tenant || (EMPTY[h.id].letFrom ? `${EMPTY[h.id].to} moves in ${short(EMPTY[h.id].letFrom).replace(' 2027', '')}` : EMPTY[h.id].next);
+/* Under a filter the row says what was filtered for first, and that decides the order */
+const KIND = { late: 'late', repairs: 'repair', empty: 'empty', ends: 'ends' }, HEAD = { all: 'Needs something', late: 'Late, longest first', repairs: 'Open repairs, most urgent first', empty: 'Empty homes', ends: 'Lease ends within 90 days' };
+const shown = (h) => { const m = matters(h), k = KIND[S.show]; return k ? [...m.filter((x) => x.kind === k), ...m.filter((x) => x.kind !== k)] : m; };
+const listed = () => HOMES.filter((h) => SHOW[S.show][1](h) && ui.matches(`${h.id} ${h.tenant} ${h.phone} ${h.phone.replace(/ /g, '')}`, S.q));
+const rowOf = (h) => { const m = shown(h), a = m[0], b = m[1]; return `<button type="button" class="ui-list__row row" data-id="${h.id}"${h.id === S.id ? ' aria-current="true"' : ''}><span class="ui-two"><span>${ui.mark(h.id, S.q)}</span><small>${ui.mark(who(h), S.q)}</small></span><span class="ui-list__end">${a ? `<span class="${a.tone}">${esc(a.row)}</span>` : `<small>${cash(h.rent)}</small>`}${b ? `<small>${esc(b.row)}</small>` : ''}</span></button>`; };
+function drawList() {
+  $('#sum').textContent = `${HOMES.length} homes, ${HOMES.filter((h) => h.tenant).length} let`;
+  $('#show').innerHTML = Object.entries(SHOW).map(([k, [name, f]]) => `<button type="button" data-show="${k}" aria-pressed="${S.show === k}">${name} <b>${HOMES.filter(f).length}</b></button>`).join('');
+  const all = listed(), hot = all.filter((h) => S.show !== 'all' || matters(h)[0]?.rank < 3500).sort((a, b) => shown(a)[0].rank - shown(b)[0].rank), calm = all.filter((h) => !hot.includes(h));
+  let html = ui.state === 'rent-not-loaded' ? `<div class="note s13"><span>The bank has not answered since yesterday, 6 pm. Rents that came in after that are not here.</span><button class="ui-btn ui-btn--sm" type="button" data-do="retry">Try again</button></div>` : '';
+  if (hot.length) html += `<h2 class="ui-list__group"><b>${HEAD[S.show]}</b> ${hot.length}</h2>${hot.map(rowOf).join('')}`;
+  const streets = [...new Set(calm.map((h) => h.street))];
+  streets.forEach((s) => { const g = calm.filter((h) => h.street === s); html += `<h2 class="ui-list__group"><b>${s}</b> ${plural(g.length, 'home')}</h2>${g.map(rowOf).join('')}`; });
+  if (!all.length) html += `<div class="none"><p><b>No home matches “${esc(S.q)}”</b>${S.show !== 'all' ? ` under ${SHOW[S.show][0].toLowerCase()}` : ''}</p><button class="ui-btn" type="button" data-do="all">Show all ${HOMES.length} homes</button></div>`;
+  $('#rows').innerHTML = html;
+}
+/* ---------- One home ---------- */
+const first = (h) => (h.tenant.startsWith('The ') ? 'there' : h.tenant.replace('Dr ', '').split(' ')[0]);
+const said = (h, k, text) => { (S.said[h.id] ??= {})[k] = text; };
+function matterHtml(h, m, i) {
+  const main = i === 0 && !S.open ? 'ui-btn--primary' : '', s = S.said[h.id]?.[m.k], open = S.open === m.k, line = s ? `<p class="s13 said" role="status">${I('check')}<span>${esc(s)}</span></p>` : '';
+  if (m.kind === 'late') { const L = LATE[h.id], hot = openRepairs(h).find((r) => r.what === 'No hot water');
+    return `<li><div><h4>${cash(L.owed)} is ${plural(lateDays(h.id), 'day')} late</h4><p class="muted">Due ${near(L.since)}. ${L.last}. ${L.promise ? `${first(h)} promised to pay on ${near(L.promise)}.` : L.chased ? `Last reminder: ${L.chased[1].toLowerCase()} on ${near(L.chased[0])}.` : 'No reminder yet.'}</p></div>${hot && !s && !open ? `<p>No hot water here since ${near(hot.on)}. Mention it when you write.</p>` : ''}${line}
+      ${open ? `<form class="form" data-form="remind"><div class="ui-field"><label class="ui-label" for="msg">Text to ${esc(h.tenant)}, ${h.phone}</label><textarea class="ui-textarea" id="msg">Hello ${first(h)}, the rent of ${cash(L.owed)} from ${near(L.since)} has not reached us yet. ${hot ? `I know the hot water is still out. ${hot.who} comes ${day(hot.when)}, ${hot.slot}. ` : ''}Can you tell me when you can pay? Renee, Fallowfield Lettings, 03 5550 0100</textarea></div><div class="go"><button class="ui-btn ui-btn--primary">Send text</button><button class="ui-btn" type="button" data-do="fold">Cancel</button></div></form>`
+      : S.open === 'paid' ? `<form class="form" data-form="paid"><div class="pair"><div class="ui-field"><label class="ui-label" for="sum1">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="sum1" inputmode="decimal" value="${L.owed.toFixed(2)}" aria-describedby="sumE"></div><p class="ui-error" id="sumE" hidden></p></div><div class="ui-field"><label class="ui-label" for="on1">Received</label><div class="ui-control" data-ui-date><input class="ui-input" id="on1" data-value="${TODAY}" data-max="${TODAY}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div></div></div><div class="go"><button class="ui-btn ui-btn--primary">Record payment</button><button class="ui-btn" type="button" data-do="fold">Cancel</button></div></form>`
+      : `<div class="go"><button class="ui-btn ${s ? '' : main}" type="button" data-do="open" data-k="${m.k}">${s ? 'Write again' : 'Send a reminder'}</button><button class="ui-btn" type="button" data-do="open" data-k="paid">Record a payment</button></div>`}</li>`; }
+  if (m.kind === 'repair') { const r = m.r, t = times(r), move = r.stage === 'booked';
+    return `<li><div><h4>${r.what}</h4><p class="muted">Reported ${day(r.on)}, ${r.at}. ${r.stage === 'booked' ? `<span style="color:var(--text)">${r.who} comes ${day(r.when)}, ${r.slot}.</span>` : r.stage === 'yes' ? `${OWNERS[h.own]} was asked on ${near(r.asked)} to agree to ${cash(r.cost)}.` : r.how === 'now' ? 'Emergency: nobody has answered yet.' : 'Nobody is booked yet.'}</p></div>${line}
+      ${open ? `<form class="form" data-form="trade" data-r="${r.id}"><div class="sect"><p class="ui-label" id="tl">${move ? 'Another time' : 'Who can come'}</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="tl">${t.map((x, n) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="t" value="${n}"${n ? '' : ' checked'}><span class="ui-choice__text"><span>${x.name}, ${day(x.on)}, ${x.slot}</span><span class="ui-small ui-muted">${x.call ? `Call-out ${cash(x.call)}` : 'No call-out fee'}</span></span></label>`).join('')}</div></div><div class="go"><button class="ui-btn ui-btn--primary">${move ? 'Change' : 'Book'} and tell ${h.tenant ? esc(first(h)) : 'the owner'}</button><button class="ui-btn" type="button" data-do="fold">Cancel</button></div></form>`
+      : r.stage === 'new' ? `<div class="go"><button class="ui-btn ${main}" type="button" data-do="open" data-k="${m.k}">Book ${/^[aeiou]/.test(r.kind) ? 'an' : 'a'} ${r.kind}</button>${h.tenant ? `<a class="ui-btn" href="tel:${h.phone.replace(/ /g, '')}">${I('phone')}Ring ${esc(first(h))}</a>` : ''}</div>`
+      : r.stage === 'yes' ? `<div class="go"><button class="ui-btn ${main}" type="button" data-do="nudge" data-r="${r.id}">Ask the owner again</button></div>` : `<div class="go"><button class="ui-btn" type="button" data-do="open" data-k="${m.k}">Change the visit</button></div>`}</li>`; }
+  if (m.kind === 'ends') { const next = plus(h.to, 1);
+    return `<li><div><h4>The lease ends ${near(h.to)}</h4><p class="muted">In ${ends(h)} days. ${esc(h.tenant)} moved in ${D.fromIso(h.from).getDate()} ${D.MONTHS[D.fromIso(h.from).getMonth()].slice(0, 3)} ${h.from.slice(0, 4)} and pays ${cash(h.rent)}.</p></div>${line}
+      ${open ? `<form class="form" data-form="lease"><div class="pair"><div class="ui-field"><label class="ui-label" for="len">New lease from ${short(next)}</label><span class="ui-select"><select id="len"><option value="12">12 months</option><option value="6">6 months</option><option value="24">24 months</option></select></span></div><div class="ui-field"><label class="ui-label" for="rent1">Rent a month</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="rent1" inputmode="numeric" value="${h.rent}"></div></div></div><div class="go"><button class="ui-btn ui-btn--primary">Send offer to ${esc(first(h))}</button><button class="ui-btn" type="button" data-do="fold">Cancel</button></div></form>`
+      : s ? '' : `<div class="go"><button class="ui-btn ${main}" type="button" data-do="open" data-k="ends">Offer a new lease</button></div>`}</li>`; }
+  const E = EMPTY[h.id], n = gap(E.since, TODAY), lost = Math.round(h.rent * 12 / 365 * n), steps = E.letFrom ? ['Lease signed', 'Deposit received', 'Keys cut', 'Meter read'] : E.until ? ['Keys back', 'New bathroom', 'Clean', 'Photos and advert'] : ['Keys back', 'Clean', 'Photos and advert', 'Smoke alarm tested'], done = S.done[h.id] ??= new Set(E.letFrom ? [0, 1] : E.until ? [0] : [0, 1, 2]);
+  return `<li><div><h4>${E.letFrom ? `Let to ${E.to} from ${near(E.letFrom)}` : `Empty for ${n} days`}</h4><p class="muted">${E.letFrom ? `Empty for ${n} days until now.` : `About ${cash(lost)} of rent so far. ${E.next}, was ${cash(E.was)}.`}</p></div>${E.views ? `<div><p><b>${E.views.length} viewings</b></p>${E.views.map((v) => `<p>${v}</p>`).join('')}</div>` : ''}
+    <div><p class="s13 muted">Before ${E.letFrom ? 'the move' : 'it can be let'}</p><ul class="ticks">${steps.map((t, i) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-tick="${i}"${done.has(i) ? ' checked' : ''}><span>${t}</span></label></li>`).join('')}</ul></div></li>`;
+}
+/* The last four rents. What is unpaid comes from LATE, so both places always agree */
+function rents(h) {
+  if (!h.tenant) return '';
+  const L = LATE[h.id], rows = []; let d = D.fromIso(`2026-12-${String(h.due).padStart(2, '0')}`), left = L?.owed ?? 0;
+  for (let i = 0; i < 4; i++) { const iso = D.iso(D.addMonths(d, -i)); if (iso < h.from) break; const miss = Math.min(left, h.rent); left -= miss; const ahead = iso > TODAY; rows.push(`<tr><td>${near(iso)}</td><td class="ui-num">${cash(h.rent)}</td><td>${ahead ? '<span class="muted">Not due yet</span>' : miss === h.rent ? '<span class="bad">Not paid</span>' : miss ? `<span class="bad">${cash(miss)} missing</span>` : `Paid ${near(plus(iso, S.paidToday === h.id && !i ? gap(iso, TODAY) : (h.no + i) % 5 === 4 ? 1 : 0))}`}</td></tr>`); }
+  return `<section class="sect"><h3>Rent</h3><table class="paid"><thead><tr><th scope="col">Due</th><th scope="col">Amount</th><th scope="col">Paid</th></tr></thead><tbody>${rows.join('')}</tbody></table></section>`;
+}
+function drawHome(focus) {
+  const h = home(S.id), m = matters(h), done = REPAIRS.filter((r) => r.home === h.id && r.stage === 'done');
+  $('#one').innerHTML = `<div class="head"><button type="button" class="ui-btn ui-btn--ghost back" data-do="back">${ui.icon('arrow-left')}Homes</button><div><h2 tabindex="-1" id="who">${h.id}</h2><p class="muted">${h.tenant ? `${esc(h.tenant)}, ${cash(h.rent)} a month` : `Nobody lives here, asking ${cash(h.rent)}`}</p></div>
+    ${h.tenant ? `<div class="acts"><a class="ui-btn" href="tel:${h.phone.replace(/ /g, '')}">${I('phone')}Ring ${esc(first(h) === 'there' ? 'tenants' : first(h))}</a><button class="ui-btn ui-btn--icon" type="button" data-ui-menu="more" data-ui-align="end" aria-label="More">${ui.icon('more')}</button></div><div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-away><span>Write an email</span></button><button class="ui-menu__item" data-away><span>Report a repair for them</span></button><button class="ui-menu__item" data-away><span>Tenant is moving out</span></button></div>` : ''}</div>
+  <div class="body"><div>${m.length ? `<ul class="todo" aria-label="What is going on">${m.map((x, i) => matterHtml(h, x, i)).join('')}</ul>` : `<p>${I('check')} Nothing to do here. Rent is paid${h.to ? `, and the lease runs until ${short(h.to)}` : ', and the lease goes on month to month'}.</p>`}${rents(h)}</div>
+  <div class="side">${h.tenant ? `<section class="sect"><h3>Tenant</h3><div class="lines"><p>${esc(h.tenant)}</p><a class="ui-link" href="tel:${h.phone.replace(/ /g, '')}">${h.phone}</a><a class="ui-link" href="mailto:${h.mail}">${h.mail}</a></div></section>
+    <section class="sect"><h3>Lease</h3><dl class="ui-dl"><dt>From</dt><dd>${short(h.from)}${h.from < '2027' && h.from.slice(0, 4) === '2026' ? ' 2026' : ''}</dd><dt>Until</dt><dd>${h.to ? short(h.to) : 'Month to month'}</dd><dt>Deposit</dt><dd class="ui-num">${cash(h.rent)}</dd></dl></section>` : ''}
+    <section class="sect"><h3>Home</h3><dl class="ui-dl"><dt>Bedrooms</dt><dd>${h.beds}</dd><dt>Owner</dt><dd>${OWNERS[h.own]}</dd></dl></section>${done.length ? `<section class="sect"><h3>Repairs done</h3>${done.map((r) => `<p>${r.what}<br><span class="muted s13">${short(r.when)}, ${cash(r.cost)}</span></p>`).join('')}</section>` : ''}</div></div>`;
+  if (focus) $(focus)?.focus({ preventScroll: true });
+}
+function pick(id, enter) { S.id = id; S.open = null; $$('.row').forEach((r) => (r.dataset.id === id ? r.setAttribute('aria-current', 'true') : r.removeAttribute('aria-current'))); drawHome(); $('#one').scrollTop = 0; if (enter) { $('#desk').classList.add('is-open'); if (innerWidth <= 860) { scrollTo(0, 0); $('#who').focus(); } } }
+const both = (focus) => { drawList(); drawHome(focus); };
+const undoable = (text, undo) => ui.toast(text, { action: 'Undo', ms: 10000, onAction: () => { undo(); both('#who'); } });
+document.addEventListener('click', (e) => {
+  const row = e.target.closest('.row'); if (row) return pick(row.dataset.id, true);
+  const show = e.target.closest('[data-show]'); if (show) { S.show = show.dataset.show; drawList(); $(`[data-show="${S.show}"]`).focus(); const l = $$('.row')[0]; if (l && innerWidth > 860) pick(l.dataset.id); return; }
+  const away = e.target.closest('button[data-away]'); if (away) { ui.toast(`${away.textContent.trim()} is not part of this example`, { kind: 'info', replace: 'away' }); return; }
+  const b = e.target.closest('[data-do]'); if (!b) return; const h = home(S.id), k = b.dataset.do;
+  if (k === 'open') { S.open = b.dataset.k; drawHome(); const f = $('.form'); $('textarea, input:checked, select, input', f)?.focus(); innerWidth <= 860 ? f.closest('li').scrollIntoView({ block: 'start' }) : f.scrollIntoView({ block: 'nearest' }); } // on a phone to the top, clear of a message at the bottom
+  if (k === 'fold') { const was = S.open; S.open = null; drawHome(`[data-do="open"][data-k="${was}"]`); }
+  if (k === 'back') { $('#desk').classList.remove('is-open'); $('.row[aria-current]')?.focus(); $('.row[aria-current]')?.scrollIntoView({ block: 'center' }); }
+  if (k === 'all') { S.show = 'all'; S.q = ''; $('#find').value = ''; drawList(); $('#find').focus(); }
+  if (k === 'nudge') { said(h, b.dataset.r, `Asked ${OWNERS[h.own]} again, today 2:14 pm`); both('#who'); }
+  if (k === 'retry') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { ui.setState('default'); ui.toast('The bank answered. No new rents since yesterday.'); }, 900); }
+});
+document.addEventListener('change', (e) => { const t = e.target.dataset.tick; if (t === undefined) return; const set = S.done[S.id]; e.target.checked ? set.add(+t) : set.delete(+t); });
+document.addEventListener('submit', (e) => {
+  e.preventDefault(); const f = e.target, h = home(S.id), kind = f.dataset.form;
+  if (kind === 'remind') { const text = $('#msg').value.trim(); if (!text) return $('#msg').focus(); const L = LATE[h.id]; L.chased = [TODAY, 'Text']; said(h, 'late', `Text sent to ${h.phone}, today 2:14 pm`); S.open = null; both('#who'); }
+  if (kind === 'paid') { const n = +$('#sum1').value.replace(/[,$\s]/g, ''), L = LATE[h.id], err = $('#sumE'), box = $('[data-ui-date]', f); if (!box.uiValue) return $('#on1').focus();
+    if (!(n > 0) || n > L.owed) { err.hidden = false; err.innerHTML = `${I('alert')}<span>${n > L.owed ? `More than the ${cash(L.owed)} that is owed` : 'Write an amount, such as 500'}</span>`; $('#sum1').setAttribute('aria-invalid', 'true'); return $('#sum1').focus(); }
+    const old = { ...L }, was = S.said[h.id]?.late; L.owed = Math.round((L.owed - n) * 100) / 100; if (!L.owed) { delete LATE[h.id]; S.paidToday = h.id; } else said(h, 'late', `${cash(n)} recorded, received ${day(box.uiValue)}`); S.open = null; both('#who');
+    undoable(`${cash(n)} from ${h.tenant} recorded`, () => { LATE[h.id] = old; S.paidToday = null; if (S.said[h.id]) S.said[h.id].late = was; }); }
+  if (kind === 'trade') { const r = REPAIRS.find((x) => x.id === f.dataset.r), t = times(r)[+$('input:checked', f).value], old = { ...r }, moved = r.stage === 'booked'; Object.assign(r, { stage: 'booked', who: t.name, when: t.on, slot: t.slot }); S.open = null; both('#who'); undoable(`${t.name} ${moved ? 'now comes' : 'comes'} to ${h.id} ${day(t.on)}, ${t.slot}`, () => Object.assign(r, old)); }
+  if (kind === 'lease') { const n = +$('#rent1').value.replace(/[,$\s]/g, ''); if (!(n > 0)) return $('#rent1').focus(); said(h, 'ends', `Offered today: ${$('#len').value} months at ${cash(n)}. ${first(h)} has 14 days to answer`); S.open = null; both('#who'); undoable(`Offer sent to ${h.tenant}`, () => delete S.said[h.id].ends); }
+});
+/* Escape folds the form up, unless words were changed in it */
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || !S.open || e.defaultPrevented || $(':popover-open')) return; const t = $('#msg'); if (t && t.value !== t.defaultValue) return; $('[data-do=fold]')?.click(); });
+$('#find').addEventListener('input', () => { S.q = $('#find').value.trim(); drawList(); });
+$('#find').addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); $('.row')?.focus(); } if (e.key === 'Enter' && $('.row')) pick($('.row').dataset.id, true); });
+$('#rows').addEventListener('keydown', (e) => { if (!/^Arrow(Up|Down)$/.test(e.key)) return; const all = $$('.row'), i = all.indexOf(document.activeElement), to = all[i + (e.key === 'ArrowDown' ? 1 : -1)]; if (!to) return; e.preventDefault(); to.focus(); if (innerWidth > 860) pick(to.dataset.id); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; S.show = 'all'; S.q = ''; S.open = null; S.id = { 'empty-home': '4 Mill Row', 'lease-ending': '2 Orchard Terrace' }[s] ?? '3 Weir House';
+  if (s === 'empty-home') S.show = 'empty'; if (s === 'lease-ending') { S.show = 'ends'; S.open = 'ends'; } if (s === 'nothing-found') S.q = 'Birchwood'; $('#find').value = S.q;
+  $('#desk').classList.toggle('is-open', s === 'empty-home' || s === 'lease-ending'); both();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay an invoice: dispute a line and pay the rest</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by the options of this type ---- */
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } p { text-wrap: pretty; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 60px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: var(--fw-strong); }
+  .pg { max-width: 1152px; margin-inline: auto; width: 100%; padding-top: var(--sp-8); gap: var(--sp-6); }
+  .hd { display: grid; gap: var(--sp-1); }
+  .hd h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+  .hd p { color: var(--text-muted); max-width: 78ch; } .hd p b, .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .top .ui-btn { margin-right: -10px; } #no:empty { display: none; }
+  .late.late { color: var(--bad); }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 384px; gap: var(--sp-8); align-items: start; } .split > * { min-width: 0; }
+  .panel { border: 1px solid var(--line-press); border-radius: var(--r-lg); scroll-margin-top: var(--sp-4); }
+  .panel > * { padding: var(--sp-5); display: grid; gap: var(--sp-4); } .panel > * + * { border-top: 1px solid var(--line); } .panel > :empty { display: none; }
+  .panel h2, .sub { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .big { display: block; font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .quiet { display: flex; flex-wrap: wrap; gap: 0 var(--sp-1); margin-left: -10px; }
+  .ok { display: flex; gap: 10px; align-items: flex-start; } .ok > .ui-icon { flex: none; margin-top: 2px; color: var(--good); }
+  .ok > .is-wait { display: contents; } .ok > .is-wait .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+  .ways { border: 1px solid var(--line-press); border-radius: var(--r-md); } .ways > div + div { border-top: 1px solid var(--line); }
+  .ways .ui-choice { padding: 11px 12px; } .ways__b { padding: 4px 12px 16px; } .ways__b .ui-dl--rows > div { padding: 6px 0; align-items: center; } .ways__b .ui-help { margin-top: var(--sp-2); }
+  .copyto .row { display: flex; gap: var(--sp-2); } .copyto .ui-input { flex: 1; min-width: 0; }
+  .bar { display: none; }
+  .stop { max-width: 560px; display: grid; gap: var(--sp-4); padding: var(--sp-6) 0; } .stop h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+  @media (max-width: 860px) {
+    .top { padding: 0 var(--sp-4); } .pg { padding-top: var(--sp-5); padding-bottom: 96px; } .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+    .panel > * { padding: var(--sp-4); }
+    .bar:not([hidden]) { position: fixed; z-index: 5; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); }
+  }
+  /* ---- the invoice itself ---- */
+  .doc { display: grid; gap: var(--sp-6); width: 100%; max-width: none; margin: 0; padding: var(--sp-8) var(--sp-10); } @media (max-width: 860px) { .doc { padding: var(--sp-5) var(--sp-4); } } .doc header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-4) var(--sp-8); }
+  .doc h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .doc small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .doc b { font-weight: var(--fw-medium); } .doc .meta { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-8); } .doc .meta dt { color: var(--text-muted); font-size: var(--fs-13); }
+  .lines { list-style: none; padding: 0; border-top: 1px solid var(--text); } .lines li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .lines li > :last-child { flex: none; }
+  .doc .ui-totals { justify-self: end; width: min(100%, 372px); }
+  /* ---- this option ---- */
+  /* The invoice is worked on here, so it follows the colours of the page and is not a sheet of paper. */ .doc { border: 1px solid var(--line-press); border-radius: 2px; }
+  .panel { position: sticky; top: var(--sp-6); } .panel > * { grid-template-columns: minmax(0, 1fr); }
+  .panel .ui-btn { height: auto; min-height: var(--h-md); max-width: 100%; padding-block: 6px; white-space: normal; } .panel .ui-btn--sm { min-height: var(--h-sm); padding-block: 3px; } .panel .ui-btn--lg { min-height: var(--h-lg); }
+  .lines li { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: var(--sp-2); padding: 10px 0 6px; } .lines li.is-open, .lines li.is-asked { padding-bottom: var(--sp-4); }
+  .lines .r { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); } .r + .r { margin-top: calc(var(--sp-2) * -1); min-height: var(--h-sm); } .r > :last-child:not(:first-child) { flex: none; } .r > .ui-btn { margin-right: -10px; color: var(--text-muted); font-weight: var(--fw-regular); } .r > .ui-btn:hover { color: var(--text); }
+  .q { display: grid; gap: var(--sp-4); padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-md); } .q legend { font-weight: var(--fw-medium); margin-bottom: var(--sp-2); } .q > * { min-width: 0; } .q [hidden] { display: none; }
+  .q .why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-1) var(--sp-3); } .q .why .ui-choice { padding-block: 4px; } .q__more { display: grid; gap: var(--sp-4); } .q .ui-control { max-width: 200px; }
+  .file:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; } .file { position: relative; }
+  .in { display: grid; gap: var(--sp-2); padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); } .in p { overflow-wrap: anywhere; } .in .ui-row { gap: var(--sp-1) var(--sp-2); } .in .quiet { margin-bottom: -4px; } .in .ui-token { gap: 6px; background: var(--surface); }
+  .in .ui-btn--ghost { color: var(--text); }
+  .sum { gap: var(--sp-3) !important; } .sum .ui-dl { padding-top: var(--sp-3); border-top: 1px solid var(--line); } .paid { display: grid; gap: var(--sp-4); }
+  @media (max-width: 860px) { .panel { position: static; } .is-done .split > aside { order: -1; } }
+  @media (max-width: 640px) { .q { padding: var(--sp-3); } .q .acts .ui-btn { scroll-margin-bottom: 96px; } .q .why { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header class="top"><span class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">A</span><span class="ui-truncate">Alder Joinery</span></span><a class="ui-btn ui-btn--ghost" href="tel:+61255500142"><i data-ui-icon="phone"></i><span class="ui-num">(02) 5550 0142</span></a></header>
+<main class="ui-page pg" id="main"></main>
+<div class="bar ui-noprint" id="bar" hidden></div>
+<dialog class="ui-dialog" id="ask" aria-labelledby="ask-t"><form method="dialog" id="ask-f"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t">Ask about this invoice</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="q">Your question to Alder Joinery</label><textarea class="ui-textarea" id="q" rows="4" autofocus aria-describedby="q-e"></textarea><p class="ui-error" id="q-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><p class="ui-help">The answer comes by email. You can still pay in the meantime.</p></div></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send question</button></div></form></dialog>
+<dialog class="ui-dialog" id="wrong" aria-labelledby="wrong-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="wrong-t">Is this invoice not for you?</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p>We tell Alder Joinery that it reached the wrong person. They stop writing to this address, and this page closes. Nothing is paid.</p><hr class="ui-divider"><div class="ui-spread"><p>Does a colleague pay it? Send them this page.</p><button type="button" class="ui-btn ui-btn--sm" data-ui-copy="https://pay.alderjoinery.example/i/7QK4-M2XD">Copy link</button></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Back to the invoice</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Tell Alder Joinery</button></div></dialog>
+<dialog class="ui-dialog" id="reply" aria-labelledby="reply-t"><form id="reply-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="reply-t">What do you see differently?</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="re">Your reply to Alder Joinery</label><textarea class="ui-textarea" id="re" rows="3" autofocus aria-describedby="re-e"></textarea><p class="ui-error" id="re-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><p class="ui-help">This part waits again until they answer. Nothing is paid.</p></div></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send reply</button></div></form></dialog>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon, money = (n) => ui.money(n), today = ui.date.today(), at = ui.date.fromIso;
+const day = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`, away = (d) => Math.round((d - today) / 864e5);
+const when = (d) => { const n = away(d); return n > 1 ? `in ${n} days` : n === 1 ? 'tomorrow' : n === 0 ? 'today' : n === -1 ? 'yesterday' : `${-n} days ago`; };
+const due = (d) => (away(d) < 0 ? `<span class="late">Was due ${day(d)}, ${when(d)}</span>` : `Due ${day(d)}, ${when(d)}`);
+const digits = (v) => v.replace(/\D/g, ''), MAIL = 'accounts@northgatedental.example';
+const BANK = { name: 'Alder Joinery Pty Ltd', bsb: '000-412', no: '1044 7218' };
+// One job at a time: the button turns, nothing around it can change while the money moves, then the answer comes.
+function busy(b, then) { if (b.getAttribute('aria-busy') === 'true') return; const area = b.closest('dialog') || $('main'); b.setAttribute('aria-busy', 'true'); area.inert = true; ui.say('One moment'); setTimeout(() => { b.removeAttribute('aria-busy'); area.inert = false; then(); }, 900); }
+function land(id, words) { const el = $(id); el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest' }); if (words) ui.say(words); }
+/* ---- ways to pay: fields are checked on leaving them and on Pay, and never redrawn while somebody types ---- */
+const RULES = {
+  'c-num': (v) => (!v ? 'Enter the card number' : digits(v).length < 15 ? 'Some digits are missing' : digits(v).length > 19 ? 'There are too many digits' : ''),
+  'c-exp': (v) => { const d = digits(v).padStart(4, '0'), m = +d.slice(0, 2), y = 2000 + +d.slice(2); return !v ? 'Enter the expiry date' : d.length > 4 || m < 1 || m > 12 ? 'Use month and year, such as 04 / 28' : y < today.getFullYear() || (y === today.getFullYear() && m < today.getMonth() + 1) ? 'This card has expired' : ''; },
+  'c-cvc': (v) => (!v ? 'Enter the security code' : digits(v).length < 3 ? 'It has 3 or 4 digits' : ''),
+  'c-mail': (v) => (/^\S+@\S+\.\S+$/.test(v) ? '' : 'Enter an email address, such as name@company.example'),
+};
+const TIDY = { 'c-num': (v) => digits(v).replace(/(.{4})(?=.)/g, '$1 '), 'c-exp': (v) => { const d = digits(v); return d.length > 2 ? `${d.slice(0, -2).padStart(2, '0')} / ${d.slice(-2)}` : v; } };
+const field = (id, label, more, cls = '', val = '') => `<div class="ui-field ${cls}"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" ${more} value="${esc(val)}" aria-describedby="${id}-e"><p class="ui-error" id="${id}-e" hidden>${icon('alert', 'sm')}<span></span></p></div>`;
+const mailField = (label = 'Send the receipt to', val = MAIL) => field('c-mail', label, 'type="email" autocomplete="email"', '', val);
+const cardFields = (v = {}) => `<div class="ui-fields">${field('c-num', 'Card number', 'inputmode="numeric" autocomplete="cc-number" maxlength="23"', '', v.num)}${field('c-exp', 'Expiry', 'inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7"', 'is-half is-keep', v.exp)}${field('c-cvc', 'Security code', 'inputmode="numeric" autocomplete="cc-csc" maxlength="4"', 'is-half is-keep')}</div>`;
+const copyRow = (k, v, c = v.replace(/\s/g, '')) => `<div><dt>${k}</dt><dd class="ui-num">${v}</dd><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="${c}" aria-label="Copy ${k.toLowerCase()}">Copy</button></div>`;
+const bankRows = (sum, ref) => `<dl class="ui-dl ui-dl--rows">${copyRow('Amount', money(sum), sum.toFixed(2))}${copyRow('Name', BANK.name, BANK.name)}${copyRow('BSB', BANK.bsb)}${copyRow('Account', BANK.no)}${copyRow('Reference', ref)}</dl>`;
+const waysToPay = (sum, ref, way = 'card', card) => `<div class="ways" role="radiogroup" aria-label="How to pay">
+    <div><label class="ui-choice"><input class="ui-radio" type="radio" name="way" value="card"${way === 'card' ? ' checked' : ''}><span class="ui-choice__text"><span>Card</span><span class="ui-small ui-muted">Paid at once, no fee</span></span></label><div class="ways__b" data-way="card"${way === 'card' ? '' : ' hidden'}>${cardFields(card)}</div></div>
+    <div><label class="ui-choice"><input class="ui-radio" type="radio" name="way" value="bank"${way === 'bank' ? ' checked' : ''}><span class="ui-choice__text"><span>Bank transfer</span><span class="ui-small ui-muted">Arrives in 1 to 2 working days</span></span></label><div class="ways__b" data-way="bank"${way === 'bank' ? '' : ' hidden'}><div id="bankrows">${bankRows(sum, ref)}</div><p class="ui-help">Use the reference, so your payment finds its invoice.</p></div></div></div>`;
+const REFUSED = `<div class="ui-alert ui-alert--bad" role="alert">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Your bank refused this card</p><p>Nothing was taken. Try another card, or pay by bank transfer.</p></div></div>`;
+const wayNow = () => document.querySelector('[name="way"]:checked')?.value || 'card';
+function setError(id, words) { const e = $(`${id}-e`), f = $(id); if (!e) return; e.hidden = !words; if (words) e.lastElementChild.textContent = words; words ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); }
+function fieldsOk(ids) { let first; for (const id of ids) { const f = $(id); if (!f) continue; if (TIDY[id]) ui.write(f, TIDY[id](f.value)); const w = RULES[id](f.value.trim()); setError(id, w); if (w && !first) first = f; } first?.focus(); return !first; }
+let pressing = null;
+document.addEventListener('pointerdown', (e) => { pressing = e.target.closest('button'); }, true); document.addEventListener('pointerup', () => { pressing = null; }, true);
+document.addEventListener('focusout', (e) => { const f = e.target, id = f.id; if (!RULES[id] || !f.value) return; if (TIDY[id]) ui.write(f, TIDY[id](f.value)); if (!pressing) setError(id, RULES[id](f.value.trim())); });
+document.addEventListener('input', (e) => { const id = e.target.id; if (RULES[id] && e.target.hasAttribute('aria-invalid') && !RULES[id](e.target.value.trim())) setError(id, ''); });
+// A card ending in 0002 is refused, so that this can be tried.
+function charge(b, then) { if (!fieldsOk(['c-num', 'c-exp', 'c-cvc', 'c-mail'])) return; const n = digits($('c-num').value); $('no').innerHTML = ''; busy(b, () => { if (n.endsWith('0002')) { $('no').innerHTML = REFUSED; $('c-cvc').value = ''; land('no'); return; } then(`card ending ${n.slice(-4)}`, $('c-mail').value.trim()); }); }
+/* ---- the receipt can go to the bookkeeper ---- */
+const copyTo = `<form class="copyto" id="copyto" novalidate><div class="ui-field"><label class="ui-label" for="cp">Send a copy to somebody else</label><div class="row"><input class="ui-input" id="cp" type="email" placeholder="name@company.example" aria-describedby="cp-e"><button class="ui-btn">Send</button></div><p class="ui-error" id="cp-e" hidden>${icon('alert', 'sm')}<span></span></p></div></form>`;
+document.addEventListener('submit', (e) => { if (e.target.id !== 'copyto') return; e.preventDefault(); const f = $('cp'), bad = RULES['c-mail'](f.value.trim()); setError('cp', bad); if (bad) return f.focus(); ui.toast(`Receipt sent to ${f.value.trim()}`, { kind: 'good' }); f.value = ''; });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-get]'); if (b) ui.toast(`${b.dataset.get}.pdf downloaded`, { kind: 'good' }); });
+/* ---- the invoice as a document ---- */
+const line = (name, qty, price) => ({ name, qty, price, net: qty * price });
+const DESK = { no: 'INV-2046', what: 'Reception desk and wall shelves', sent: at('2026-12-21'), due: at('2027-01-08'), lines: [line('Reception desk in oak, 2.4 m', 1, 4200), line('Wall shelves in oak, 1.2 m', 4, 320), line('Delivery and fitting', 1, 520)], paid: [['Deposit, paid Wed 2 December', 1980]] };
+const cents = (n) => Math.round(n * 100) / 100, gross = (net) => cents(net * 1.1), add = (list) => cents(list.reduce((a, b) => a + b, 0));
+const totalOf = () => gross(add(v.lines.map((l) => l.net)));
+const paper = () => `<article class="doc" aria-label="Invoice ${v.no}"><header><div><h2>Tax invoice</h2><p>${v.no}</p></div><p><b>Alder Joinery Pty Ltd</b><small>ABN 51 204 618 330</small><small>8 Foundry Lane, Marrickville NSW 2204</small></p></header>
+  <dl class="meta"><div><dt>For</dt><dd><b>Northgate Dental</b></dd></div><div><dt>Sent</dt><dd>${day(v.sent)}</dd></div><div><dt>Due</dt><dd>${day(v.due)}</dd></div></dl>
+  <ul class="lines">${v.lines.map((l, i) => `<li id="l-${i}"></li>`).join('')}</ul><dl class="ui-totals" id="totals"></dl></article>`;
+/* ---- a question, or the wrong person ---- */
+const HELP = '<div class="quiet"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-dialog="ask">Ask a question</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-dialog="wrong">Not for you?</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="https://pay.alderjoinery.example/i/7QK4-M2XD">Copy link for a colleague</button></div>';
+$('ask-f').addEventListener('submit', (e) => { e.preventDefault(); const t = $('q').value.trim(); setError('q', t ? '' : 'Write your question first'); if (!t) return $('q').focus(); $('q').value = ''; ui.close('ask'); document.querySelectorAll('[data-ui-dialog="ask"]').forEach((b) => { b.textContent = 'Question sent. Ask another'; }); ui.toast('Question sent to Alder Joinery', { kind: 'good' }); });
+/* ---- this option: S.qs[line] = { why, x, net, note, photo, state: draft | sent | explained | accepted, talk } ---- */
+let v, S;
+const main = $('main'), bar = $('bar'), SELLER = 'Alder Joinery', one = (l) => l.name.split(/ in |,/)[0].toLowerCase();
+const REASONS = { missing: 'Not received', damaged: 'Damaged', quantity: 'Wrong quantity', price: 'Wrong price', unordered: 'Not ordered', other: 'Something else' };
+// What each reason still needs to know, and the sum before tax that follows from it.
+function need(l, why) {
+  const part = { label: 'How much is in question?', money: 1, val: l.net, min: .01, max: l.net, net: (x) => x, over: `This line is ${money(l.net)}`, help: 'Before GST' }, many = l.qty > 1;
+  return { missing: many && { label: 'How many arrived?', min: 0, max: l.qty - 1, net: (x) => (l.qty - x) * l.price, over: `${l.qty} were billed. Enter how many of them arrived, fewer than ${l.qty}` },
+    damaged: many ? { label: 'How many are damaged?', min: 1, max: l.qty, net: (x) => x * l.price, over: `Between 1 and ${l.qty}` } : part,
+    quantity: { label: 'Right quantity', min: 0, max: l.qty - 1, net: (x) => (l.qty - x) * l.price, over: `It has to be fewer than the ${l.qty} billed` },
+    price: { label: many ? 'Right price for one' : 'Right price', money: 1, min: 0, max: l.price - .01, net: (x) => (l.price - x) * l.qty, over: `It has to be less than ${money(l.price)}`, help: 'Before GST' }, other: part }[why] || null;
+}
+const says = (q, l) => ({ missing: l.qty > 1 ? `${l.qty - q.x} of ${l.qty} not received` : 'Not received', damaged: l.qty > 1 ? `${q.x} of ${l.qty} damaged` : 'Damaged', quantity: `Right quantity is ${q.x}, not ${l.qty}`, price: `Right price is ${money(q.x || 0)}, not ${money(l.price)}`, unordered: 'Not ordered', other: 'Something else' })[q.why];
+const asked = (...states) => S.qs.map((q, i) => ({ q, l: v.lines[i], i })).filter((o) => o.q && states.includes(o.q.state)), sumOf = (list) => add(list.map((o) => gross(o.q.net)));
+// left: owed on paper. held: in question. now: what the button charges.
+function sums() { const credit = sumOf(asked('accepted')), raw = cents(totalOf() - add(v.paid.map((p) => p[1])) - credit), left = Math.max(0, raw), held = sumOf(asked('draft', 'sent')), rest = cents(left - S.pending); return { left, held, now: Math.max(0, cents(rest - held)), wait: Math.min(rest, held), over: held > rest, back: Math.max(0, -raw) }; }
+/* ---- one line of the invoice ---- */
+const formOf = (l, i, q) => `<form class="q" id="q-${i}" data-i="${i}" novalidate><fieldset class="ui-choices" aria-describedby="w-${i}-e"><legend>What is wrong with this line?</legend><div class="why">${Object.entries(REASONS).filter(([k]) => k !== 'quantity' || l.qty > 1).map(([k, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="why-${i}" value="${k}"${q?.why === k ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div></fieldset>
+  <p class="ui-error" id="w-${i}-e" tabindex="-1" hidden>${icon('alert', 'sm')}<span></span></p>
+  <div class="q__more" id="m-${i}"${q ? '' : ' hidden'}><div id="x-${i}">${q ? ask(l, i, q.why, q.x) : ''}</div>
+    <div class="ui-field"><label class="ui-label" for="n-${i}">Note to ${SELLER} <span class="ui-label__hint" id="n-${i}-h">Optional</span></label><textarea class="ui-textarea" id="n-${i}" rows="2" aria-describedby="n-${i}-e">${esc(q?.note || '')}</textarea><p class="ui-error" id="n-${i}-e" hidden>${icon('alert', 'sm')}<span></span></p></div>
+    <div class="ui-row ui-row--wrap" id="p-${i}">${photo(q?.photo)}</div><p id="s-${i}"></p></div>
+  <div class="acts"><button class="ui-btn" id="t-${i}"><span>Take it off for now</span></button><button type="button" class="ui-btn ui-btn--ghost" data-do="cancel" data-i="${i}">Cancel</button></div></form>`;
+const photo = (name) => (name ? `<span class="ui-token">${esc(name)}<button type="button" data-do="nophoto" aria-label="Remove ${esc(name)}">${icon('x', 'sm')}</button></span>` : `<label class="ui-btn ui-btn--sm file">${icon('paperclip', 'sm')}Add a photo<input class="ui-sr" type="file" accept="image/*"></label>`);
+function ask(l, i, why, x) { const n = need(l, why); if (!n) return ''; const id = `v-${i}`, val = x ?? n.val ?? '', about = `aria-describedby="${id}-e"`;
+  return `<div class="ui-field"><label class="ui-label" for="${id}">${n.label}${n.help ? ` <span class="ui-label__hint">${n.help}</span>` : ''}</label>${n.money ? `<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="${id}" inputmode="decimal" value="${val === '' ? '' : ui.money(val, '')}" ${about}></div>`
+    : `<div><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer">${icon('minus', 'sm')}</button><input class="ui-input" id="${id}" type="number" min="${n.min}" max="${n.max}" value="${val}" ${about}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more">${icon('plus', 'sm')}</button></div></div>`}<p class="ui-error" id="${id}-e" hidden>${icon('alert', 'sm')}<span></span></p></div>`; }
+const TALK = (q) => q.talk.map(([who, t]) => `<p><span class="ui-muted">${who === 'You' && S.view === 'seller' ? 'Northgate Dental' : who}:</span> ${esc(t)}</p>`).join('') + (q.photo ? `<div><span class="ui-token">${icon('image', 'sm')}${esc(q.photo)}</span></div>` : '');
+function box(q, l, i) { const g = money(gross(q.net)), s = q.state;
+  const head = { draft: `${g} in question`, sent: `${g} in question`, explained: `${SELLER} answered`, accepted: `${g} taken off` }[s];
+  const badge = { draft: '', sent: '<span class="ui-badge">Sent</span>', explained: S.view === 'seller' ? '<span class="ui-badge">Sent</span>' : '<span class="ui-badge ui-badge--warn">Your turn</span>', accepted: '' }[s];
+  const words = s === 'accepted' ? `<p>${SELLER} agreed: ${says(q, l).toLowerCase()}. Credit note CN-118 covers it.</p>` : `<p>${says(q, l)}. That is ${money(q.net)} plus GST.</p>${s === 'draft' ? (q.note ? `<p class="ui-muted">${esc(q.note)}</p>` : '') + (q.photo ? `<div><span class="ui-token">${icon('image', 'sm')}${esc(q.photo)}</span></div>` : '') : TALK(q)}`;
+  const acts = S.view === 'seller' ? '' : { draft: `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-do="change" data-i="${i}">Change</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-do="fine" data-i="${i}">It is fine after all</button>`, sent: `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-do="fine" data-i="${i}">It is fine after all</button>`, explained: `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-do="reply" data-i="${i}">I do not agree</button>`, accepted: '' }[s];
+  return `<div class="in" id="b-${i}" tabindex="-1" role="group" aria-label="${esc(l.name)}: ${head}"><div class="ui-row ui-row--wrap"><b class="ui-num">${head}</b>${badge}</div>${words}${acts ? `<div class="quiet ui-noprint">${acts}</div>` : ''}</div>`; }
+function drawLine(i, open) { const l = v.lines[i], q = S.qs[i], li = $(`l-${i}`), can = !q && !open && S.view === 'pay';
+  li.className = open ? 'is-open' : q ? 'is-asked' : '';
+  li.innerHTML = `<div class="r"><span>${l.name.replace(/ (?=m$)/, "\u00a0")}</span><span class="ui-num">${money(l.net)}</span></div><div class="r"><small class="ui-num">${l.qty} × ${money(l.price)}</small>${can ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-noprint" id="o-${i}" data-do="open" data-i="${i}" aria-label="Something wrong? ${esc(l.name)}">Something wrong?</button>` : ''}</div>${open ? formOf(l, i, q) : q ? box(q, l, i) : ''}`;
+  if (open) { need1(i); live(i); } }
+function drawTotals() { const t = totalOf(), s = sums(); $('totals').innerHTML = `<dt>Subtotal</dt><dd>${money(add(v.lines.map((l) => l.net)))}</dd><dt>GST 10%</dt><dd>${money(cents(t - add(v.lines.map((l) => l.net))))}</dd><dt>Total</dt><dd>${money(t)}</dd>${v.paid.map((p) => `<dt>${p[0]}</dt><dd>${money(-p[1])}</dd>`).join('')}${asked('accepted').map((o) => `<dt>Credit note, ${one(o.l)}</dt><dd>${money(-gross(o.q.net))}</dd>`).join('')}<div class="ui-totals__sum"><dt>Left to pay</dt><dd>${money(s.left)}</dd></div>`; }
+/* ---- the open question: the sum follows while somebody fills it in ---- */
+const whyOf = (i) => document.querySelector(`[name="why-${i}"]:checked`)?.value;
+const num = (i) => { const t = $(`v-${i}`)?.value.replace(/[$,\s]/g, '') ?? ''; return t === '' ? null : $(`v-${i}`).inputMode === 'decimal' ? cents(Number(t)) : Number(t); };
+function read(i) { const l = v.lines[i], why = whyOf(i), n = why && need(l, why); if (!why) return { bad: ['w', 'Choose what is wrong first'] }; let x = null, net = l.net;
+  if (n) { x = num(i); if (x === null) return { bad: ['v', n.money ? 'Enter an amount' : 'Enter a number'] }; if (Number.isNaN(x)) return { bad: ['v', 'Use only numbers'] }; if (!n.money && x % 1) return { bad: ['v', 'Enter a whole number'] }; if (x < n.min || x > n.max) return { bad: ['v', x < n.min && n.money ? 'Enter more than $0.00' : n.over] }; net = cents(n.net(x)); }
+  return { why, x, net, bad: why === 'other' && !$(`n-${i}`).value.trim() ? ['n', 'Say in a few words what is wrong'] : null }; }
+function live(i) { const r = read(i), ok = r.net !== undefined, b = $(`t-${i}`).firstElementChild; b.textContent = ok ? `Take ${money(gross(r.net))} off for now` : 'Take it off for now';
+  if (ok) { const old = S.qs[i]; S.qs[i] = { ...r, state: 'draft' }; $(`s-${i}`).textContent = `${gross(r.net) === gross(v.lines[i].net) ? 'The whole line' : money(r.net)} plus GST. You would pay ${money(sums().now)} now.`; S.qs[i] = old; } $(`s-${i}`).hidden = !ok; }
+function need1(i) { const o = whyOf(i) === 'other'; $(`n-${i}-h`).hidden = o; }
+/* ---- the payment beside it: only words and figures change, never the card fields ---- */
+const ASKED = () => asked('draft').length;
+function refresh() { const s = sums(), held = asked('draft', 'sent'), none = s.now === 0; drawTotals();
+  $('sum').innerHTML = `<div><h2 class="ui-muted" style="font-size:var(--fs-14);font-weight:var(--fw-regular)">${held.length ? 'To pay now' : 'Left to pay'}</h2><span class="big">${money(s.now)}</span><p>${none ? 'Nothing to pay until they answer' : due(v.due)}</p></div>${held.length ? `<dl class="ui-dl"><dt>Left to pay</dt><dd class="ui-num">${money(s.left)}</dd>${S.pending ? `<dt>On its way by bank</dt><dd class="ui-num">${money(-S.pending)}</dd>` : ''}${held.map((o) => `<dt>In question, ${esc(one(o.l))}</dt><dd class="ui-num">${money(-gross(o.q.net))}</dd>`).join('')}</dl><p>${s.over ? `The lines in question come to more than what is left. ${SELLER} looks at your deposit too.` : `<b class="ui-num">${money(s.wait)}</b> waits for an answer from ${SELLER}.`}</p>` : ''}`;
+  if (!$('pay')) return; $('how').hidden = none; $('payb').firstElementChild.textContent = none ? (ASKED() > 1 ? 'Send the questions' : 'Send the question') : S.way === 'bank' ? 'I have sent the transfer' : `Pay ${money(s.now)}`; $('bankrows').innerHTML = bankRows(s.now, v.no);
+  const n = ASKED(), sent = !n && !S.rec && asked('sent').length; $('with').hidden = !(n || sent) || none; $('with').textContent = sent ? `${sent > 1 ? 'Questions' : 'Question'} sent today. The rest is still due ${day(v.due)}.` : n > 1 ? `Your ${n} questions go with the payment.` : 'Your question goes with the payment.'; $('only').hidden = !n || none; $('only').textContent = n > 1 ? 'Send the questions now, pay later' : 'Send the question now, pay later';
+  bar.innerHTML = `<span class="ui-two"><span class="ui-num ui-strong">${money(s.now)}</span><small>${held.length ? `${money(s.wait)} in question` : `${away(v.due) < 0 ? 'Was due' : 'Due'} ${day(v.due)}`}</small></span><button type="button" class="ui-btn ui-btn--primary" id="go">${none ? 'Go to the question' : 'Go to payment'}</button>`; }
+const paidNote = () => (S.rec ? `<div class="ok">${S.rec.bank ? `<span class="is-wait">${icon('clock')}</span>` : icon('check-circle')}<div><h2 id="pt" tabindex="-1">${S.rec.bank ? `Waiting for ${money(S.pending)}` : `Paid ${money(S.rec.sum)}`}</h2><p class="ui-muted">${S.rec.bank ? 'By bank transfer. It normally arrives by Wed 30 December. Please do not send it again.' : `Today, ${S.rec.how}. The receipt went to ${esc(S.rec.mail)}.`}</p></div></div>` : '');
+const waitNote = () => { const w = asked('sent'), s = sums(); return w.length ? `<div><div class="ok"><span class="is-wait">${icon('clock')}</span><div><h2${S.rec ? '' : ' id="pt" tabindex="-1"'}>${money(s.wait)} waits for an answer</h2><p class="ui-muted">${SELLER} has your question about the ${w.map((o) => esc(one(o.l))).join(' and the ')}. The answer comes by email and to this page.</p><p class="ui-muted">Until then this part is not late, and no reminders come for it.</p></div></div><div><button type="button" class="ui-btn" data-do="seller">See what ${SELLER} gets</button></div></div>` : ''; };
+const doneNote = () => { const a = asked('accepted'), s = sums(); return a.length && !asked('sent').length ? `<div><div class="ok">${icon('check-circle')}<div><h2 id="at" tabindex="-1">${S.pending ? 'Nothing more to pay' : 'Nothing left to pay'}</h2><p class="ui-muted">${SELLER} agreed and took ${money(sumOf(a))} off. ${s.back ? `${money(s.back)} of what you paid comes back to you.` : 'You do not need to do anything.'}</p></div></div></div>` : ''; };
+const papers = () => (S.rec && !S.rec.bank ? `<div class="paid"><div class="acts"><button type="button" class="ui-btn" data-get="Receipt ${v.no}">${icon('download')}Download receipt</button>${asked('accepted').length ? `<button type="button" class="ui-btn" data-get="CN-118">${icon('download')}Credit note</button>` : ''}</div>${copyTo}</div>` : asked('accepted').length ? `<div><div><button type="button" class="ui-btn" data-get="CN-118">${icon('download')}Credit note</button></div></div>` : '');
+function panel() { const p = $('panel'), ex = asked('explained');
+  if (S.view === 'seller') { const open = asked('sent'); p.innerHTML = asked('sent', 'explained', 'accepted').map((o) => `<form class="ans" data-i="${o.i}" novalidate><div><h2>${esc(o.l.name)}</h2><p>${says(o.q, o.l)}</p><p class="ui-muted">Billed ${o.l.qty} × ${money(o.l.price)}</p></div>${TALK(o.q)}${o.q.state === 'sent' ? `<button type="button" class="ui-btn${open[0]?.i === o.i ? ' ui-btn--primary' : ''} ui-btn--block" data-do="accept" data-i="${o.i}">Accept, credit ${money(gross(o.q.net))}</button><div class="ui-field"><label class="ui-label" for="a-${o.i}">Or explain why it is right</label><textarea class="ui-textarea" id="a-${o.i}" rows="3" aria-describedby="a-${o.i}-e"></textarea><p class="ui-error" id="a-${o.i}-e" hidden>${icon('alert', 'sm')}<span></span></p></div><button class="ui-btn ui-btn--block">Send explanation</button>` : `<div class="ok">${icon('check-circle')}<p>${o.q.state === 'accepted' ? `Credit note CN-118 for ${money(gross(o.q.net))} sent` : 'Explanation sent'}</p></div>`}</form>`).join('') + `<div><button type="button" class="ui-btn ui-btn--block${open.length ? '' : ' ui-btn--primary'}" data-do="buyer">See what Northgate Dental sees</button></div>`; return; }
+  if (S.view === 'done') { p.innerHTML = `${doneNote()}${S.rec ? `<div>${paidNote()}</div>` : ''}${waitNote()}${papers()}`; return; }
+  p.innerHTML = `${S.rec ? `<div>${paidNote()}</div>` : ''}${ex.length ? `<div>${ex.map((o) => `<div><h2 id="et-${o.i}" tabindex="-1">${SELLER} answered about the ${esc(one(o.l))}</h2><p>${esc(o.q.talk.at(-1)[1])}</p></div>`).join('')}<div><button type="button" class="ui-btn" data-do="reply" data-i="${ex[0].i}">I do not agree</button></div></div>` : ''}<div class="sum" id="sum" tabindex="-1"></div>
+    <form id="pay" novalidate><div id="no" tabindex="-1">${S.refused ? REFUSED : ''}</div><div id="how" class="paid">${waysToPay(sums().now, v.no, S.way, S.card)}<div id="mailbox"${S.way === 'bank' ? ' hidden' : ''}>${mailField()}</div></div><div class="ui-stack ui-stack--sm"><p class="ui-small ui-muted" id="with" tabindex="-1"></p><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="payb"><span></span></button><button type="button" class="ui-btn ui-btn--block" id="only" data-do="only"></button></div>${HELP}</form>`;
+  refresh(); watch(p); }
+function draw() { if (['pay', 'done'].includes(S.view)) S.view = sums().now > 0 || ASKED() ? 'pay' : 'done'; const s = sums(), sel = S.view === 'seller';
+  main.innerHTML = S.view === 'wrong' ? `<section class="stop"><h1 id="t" tabindex="-1">Thank you, we told Alder Joinery</h1><p>They will not write to this address about this invoice again. You can close this page.</p><div><button class="ui-btn" id="undo">It was for me after all</button></div></section>`
+    : `<header class="hd"><h1 id="t" tabindex="-1">${sel ? `Northgate Dental ${S.rec ? `${S.rec.bank ? 'says it sent' : 'paid'} ${money(S.rec.sum)} and ` : ''}has ${asked('sent', 'explained', 'accepted').length > 1 ? 'questions' : 'a question'}` : `Invoice ${v.no} from ${SELLER}`}</h1><p>${sel ? `${SELLER} sees this page. The question, the reason and the payment arrive together.` : `For Northgate Dental: ${v.what.toLowerCase()}.`}</p></header>
+      <div class="split"><section class="ui-stack">${paper()}<div class="acts ui-noprint"><button type="button" class="ui-btn" data-get="${v.no}">${icon('download')}Download PDF</button></div></section><aside class="panel" id="panel" aria-label="${sel ? 'Questions' : 'Payment'}"></aside></div>`;
+  main.classList.toggle('is-done', S.view !== 'pay' || !!S.rec || asked('explained').length > 0); eye?.disconnect(); bar.hidden = true; if (S.view === 'wrong') return;
+  v.lines.forEach((l, i) => drawLine(i, S.open === i)); drawTotals(); panel(); if (S.view !== 'pay') bar.innerHTML = ''; }
+// The bar on a phone goes away when the payment itself is in view.
+let eye; function watch(p) { eye?.disconnect(); eye = new IntersectionObserver(([e]) => { bar.hidden = S.view !== 'pay' || e.isIntersecting; document.documentElement.style.setProperty('--bar-bottom', bar.hidden || innerWidth > 860 ? '0px' : '76px'); }, { rootMargin: '0px 0px -120px' }); eye.observe(p); }
+const top0 = (id, words) => { draw(); scrollTo(0, 0); land($(id) ? id : 't', words); };
+const send = () => { asked('draft').forEach((o) => { o.q.state = 'sent'; o.q.talk = o.q.note ? [['You', o.q.note]] : []; }); };
+const tell = () => { const s = sums(); ui.say(`To pay now ${money(s.now)}. ${s.wait ? `${money(s.wait)} in question` : ''}`); };
+// A question that was filled in but not taken off would be paid by mistake: Pay stops there.
+function halfDone() { for (const f of main.querySelectorAll('form.q')) { const i = +f.dataset.i; if (!whyOf(i)) { drawLine(i); continue; } setError(`w-${i}`, 'This is not taken off yet. Take it off or cancel, then pay.'); const e = $(`w-${i}-e`); e.scrollIntoView({ block: 'center' }); $(`t-${i}`).scrollIntoView({ block: 'nearest' }); $(`t-${i}`).focus({ preventScroll: true }); ui.say(e.textContent); return true; } return false; }
+const setErr = setError; setError = (id, words) => { if (/^w-/.test(id)) { const e = $(`${id}-e`); if (e) { e.hidden = !words; if (words) e.lastElementChild.textContent = words; } return; } setErr(id, words); };
+main.addEventListener('change', (e) => { const t = e.target, f = t.closest('form.q'), i = f && +f.dataset.i;
+  if (t.name === 'way') { S.way = t.value; main.querySelectorAll('[data-way]').forEach((b) => { b.hidden = b.dataset.way !== S.way; }); $('mailbox').hidden = S.way === 'bank'; $('no').innerHTML = ''; refresh(); }
+  if (!f) return;
+  if (t.type === 'radio') { $(`m-${i}`).hidden = false; $(`x-${i}`).innerHTML = ask(v.lines[i], i, t.value); $(`x-${i}`).hidden = !$(`v-${i}`); setError(`w-${i}`, ''); setError(`n-${i}`, ''); need1(i); live(i); }
+  if (t.type === 'file' && t.files[0]) { f.dataset.photo = t.files[0].name; $(`p-${i}`).innerHTML = photo(f.dataset.photo); $(`p-${i}`).querySelector('button').focus(); }
+  if (t.id === `v-${i}`) { const r = read(i); if (num(i) !== null) setError(t.id, r.bad?.[0] === 'v' ? r.bad[1] : ''); if (t.inputMode === 'decimal' && !Number.isNaN(num(i)) && num(i) !== null) ui.write(t, ui.money(num(i), '')); } });
+main.addEventListener('input', (e) => { const f = e.target.closest('form.q'); if (!f || e.target.type === 'radio' || e.target.type === 'file') return; const i = +f.dataset.i; live(i); if (e.target.hasAttribute('aria-invalid') && read(i).bad?.[0] !== e.target.id[0]) setError(e.target.id, ''); setError(`w-${i}`, ''); });
+main.addEventListener('submit', (e) => { const f = e.target; if (f.id === 'copyto') return; e.preventDefault();
+  if (f.matches('.q')) { const i = +f.dataset.i, r = read(i); if (r.bad) { const [k, w] = r.bad; setError(`${k}-${i}`, w); return k === 'w' ? f.querySelector('input').focus() : $(`${k}-${i}`).focus(); }
+    S.qs[i] = { why: r.why, x: r.x, net: r.net, note: $(`n-${i}`).value.trim(), photo: f.dataset.photo ?? '', state: 'draft', talk: [] }; drawLine(i); refresh(); land(`b-${i}`); ui.settle($(`b-${i}`)); tell(); }
+  if (f.matches('.ans')) { const i = +f.dataset.i, t = $(`a-${i}`).value.trim(); setError(`a-${i}`, t ? '' : 'Write why it is right first'); if (!t) return $(`a-${i}`).focus(); explain(i, t); draw(); land('t', 'Explanation sent'); }
+  if (f.id === 'pay') { if (halfDone()) return; const b = $('payb'), sum = sums().now;
+    if (!sum) return busy(b, () => { send(); top0('pt', 'Question sent'); });
+    if (S.way === 'bank') return busy(b, () => { S.pending = cents(S.pending + sum); S.rec = { sum, bank: true }; send(); top0('pt', 'Waiting for the transfer'); });
+    charge(b, (how, mail) => { pay(sum, how, mail); send(); top0('pt', `Paid ${money(sum)}`); }); } });
+const pay = (sum, how, mail) => { S.rec = { sum, how, mail }; S.refused = false; S.card = undefined; v = { ...v, paid: [...v.paid, ['Paid today', sum]] }; };
+const explain = (i, t) => { S.qs[i].state = 'explained'; S.qs[i].talk.push([SELLER, t]); };
+main.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const i = +b.dataset.i, q = S.qs[i];
+  ({ open() { drawLine(i, true); ui.settle($(`q-${i}`)); $(`q-${i}`).querySelector('input').focus({ preventScroll: true }); $(`q-${i}`).scrollIntoView({ block: 'nearest' }); },
+    change() { drawLine(i, true); $(`q-${i}`).dataset.photo = q.photo; ui.settle($(`q-${i}`)); $(`q-${i}`).querySelector(':checked').focus(); },
+    cancel() { drawLine(i); (q ? $(`b-${i}`) : $(`o-${i}`)).focus(); },
+    nophoto() { const f = b.closest('form.q'); f.dataset.photo = ''; $(`p-${f.dataset.i}`).innerHTML = photo(); $(`p-${f.dataset.i}`).querySelector('input').focus(); },
+    fine() { const was = q.state; S.qs[i] = null; if (S.view === 'pay' && !S.rec) { drawLine(i); refresh(); $(`o-${i}`).focus(); tell(); } else { top0('sum'); tell(); } if (was === 'sent') ui.toast(`${SELLER} knows that the line is fine`); },
+    only() { if (halfDone()) return; busy(b, () => { send(); v.lines.forEach((l, n) => S.qs[n] && drawLine(n)); refresh(); land('with', $('with').textContent); }); },
+    seller() { S.view = 'seller'; top0('t'); }, buyer() { S.view = 'pay'; const ex = asked('explained')[0]; draw(); scrollTo(0, 0); land(ex ? `et-${ex.i}` : $('at') ? 'at' : 't'); },
+    accept() { q.state = 'accepted'; draw(); land('t', 'Credit note sent'); },
+    reply() { S.replying = i; $('re').value = ''; setError('re', ''); ui.open('reply', b); } })[b.dataset.do](); });
+$('reply-f').addEventListener('submit', (e) => { e.preventDefault(); const t = $('re').value.trim(); setError('re', t ? '' : 'Write what you see differently'); if (!t) return $('re').focus(); const q = S.qs[S.replying]; q.talk.push(['You', t]); q.state = 'sent'; ui.close('reply'); top0(S.rec ? 'pt' : 't', 'Sent. This part waits again'); });
+document.addEventListener('click', (e) => { const id = e.target.closest('button')?.id;
+  if (id === 'go') { if (halfDone()) return; $('sum').scrollIntoView({ block: 'start' }); ($('how').hidden ? $('payb') : $('how').querySelector('input:checked')).focus({ preventScroll: true }); }
+  if (id === 'undo') { S.view = 'pay'; draw(); land('t'); } });
+$('wrong').addEventListener('close', () => { if ($('wrong').returnValue !== 'yes') return; S.view = 'wrong'; draw(); land('t', 'Alder Joinery has been told'); });
+document.addEventListener('ui:state', () => { const s = ui.state; v = DESK; S = { view: 'pay', way: 'card', qs: [null, null, null], pending: 0, rec: null, open: s === 'line-open' ? 1 : -1 };
+  const shelf = () => ({ why: 'missing', x: 3, net: 320, note: 'Three shelves came. The fourth was not in the van.', photo: '', state: 'draft', talk: [] });
+  if (!['as-it-opens', 'line-open'].includes(s)) S.qs[1] = shelf();
+  if (s === 'nothing-to-pay-now') S.qs = [{ ...shelf(), why: 'damaged', x: 4200, net: 4200, note: 'The top is split along the front edge. We cannot use it like this.', photo: 'desk-top.jpg' }, null, null];
+  if (s === 'card-refused') { S.refused = true; S.card = { num: '4000 0000 0000 0002', exp: '04 / 28' }; }
+  if (s === 'question-sent') send();
+  if (['rest-paid', 'seller-page', 'accepted', 'explained'].includes(s)) { pay(sums().now, 'card ending 4242', MAIL); send(); }
+  if (s === 'seller-page') S.view = 'seller'; if (s === 'accepted') S.qs[1].state = 'accepted'; if (s === 'explained') explain(1, 'All four came on Thu 17 December. The fourth is in the flat box behind your front desk.');
+  draw(); if (s === 'line-open') { S.open = -1; const r = document.querySelector('[name="why-1"][value="missing"]'); r.checked = true; $('m-1').hidden = false; $('x-1').innerHTML = ask(v.lines[1], 1, 'missing', 3); live(1); }
+  if (s === 'card-refused' && innerWidth <= 860) $('panel').scrollIntoView({ block: 'start' }); });
+</script>
+</body>
+</html>

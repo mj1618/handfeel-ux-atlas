@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job log with folding steps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, p { margin: 0; } .ui-page { gap: 20px; }
+  .h { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: start; justify-content: space-between; } .h > div:first-child { flex: 1 1 340px; min-width: 0; } .h p { margin-top: 4px; } .do { display: flex; flex-wrap: wrap; gap: 8px; }
+  .g { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 32px; align-items: start; } .runs h2 { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-weight: var(--fw-medium); margin-bottom: 8px; } .runs ul { margin: 0; padding: 0; list-style: none; }
+  .run { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 8px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; } .run:hover { background: var(--wash-1); } .run[aria-current] { background: var(--wash-accent); font-weight: var(--fw-strong); } .run small { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); white-space: nowrap; }
+  .ok { color: var(--text-muted); } .no { color: var(--bad); } .run .ui-icon, .s summary .ui-icon { flex: none; } .pickrun { display: none; }
+  #hits { white-space: nowrap; } .find { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; } .find .ui-control { flex: 1 1 220px; min-width: 0; } .find p { min-width: 0; font-variant-numeric: tabular-nums; }
+  .steps { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; } .s + .s { border-top: 1px solid var(--line); }
+  .s > summary, .s.is-skip { display: grid; grid-template-columns: 16px 20px minmax(0, 1fr) auto; gap: 0 10px; align-items: center; min-height: 44px; padding: 8px 16px 8px 12px; } .s > summary { position: sticky; top: 0; z-index: 1; background: var(--surface); list-style: none; cursor: pointer; } .s > summary::-webkit-details-marker { display: none; } .s > summary:hover { background: color-mix(in oklab, var(--text) 4%, var(--surface)); } .s > summary:focus-visible { outline-offset: -2px; } .s[open] > summary { border-bottom: 1px solid var(--line); } .s .tw { transition: transform var(--dur-1); color: var(--text-muted); } .s[open] .tw { transform: rotate(90deg); }
+  .s b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .s[data-r="no"] b { font-weight: var(--fw-strong); } .s .d { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; } .s.is-skip { color: var(--text-muted); grid-template-columns: 16px 20px minmax(0, 1fr) auto; } .s mark { font-size: var(--fs-13); padding: 0 6px; border-radius: 999px; }
+  .o { margin: 0; padding: 8px 0 12px; list-style: none; background: var(--bg); font: 13px/24px var(--font-mono); overflow-wrap: anywhere; } .o li { display: grid; grid-template-columns: 56px minmax(0, 1fr); padding-right: 16px; } .o mark { padding: 0; border-radius: 2px; } .o a { padding-right: 14px; color: var(--text-muted); text-align: right; text-decoration: none; } .o a:hover { color: var(--text); text-decoration: underline; } .o .e { background: color-mix(in oklab, var(--bad) 12%, transparent); } .o .e > span { color: var(--text); font-weight: 600; } .o .w > span::before { content: "Warning: "; font-weight: 600; } .o .is-link { box-shadow: inset 3px 0 var(--accent); background: var(--wash-accent); } .o .fold { grid-template-columns: 56px auto; justify-content: start; } .o .ui-btn { min-height: 28px; font-family: var(--font-ui); } .is-times a::after { content: attr(data-at); } .is-times a span { display: none; } .is-times li { grid-template-columns: 96px minmax(0, 1fr); } .is-cur { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 2px; }
+  @media (max-width: 860px) { .g { grid-template-columns: minmax(0, 1fr); gap: 16px; } .runs { display: none; } .pickrun { display: inline-flex; } }
+  @media (max-width: 640px) { .do { width: 100%; } .do .ui-btn { flex: 1 1 auto; } .find .ui-control { flex-basis: 100%; } .find p { flex: 1; } .o { font-size: 12px; } .o li { grid-template-columns: 40px minmax(0, 1fr); padding-right: 12px; } .o a { padding-right: 10px; } .is-times li { grid-template-columns: 78px minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: no-preference) { .spin { animation: sp 900ms linear infinite; } @keyframes sp { to { transform: rotate(1turn); } } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="h"><div><h1 class="ui-title">Send paid orders to accounting</h1><p id="lead"></p></div><div class="do" id="do"></div></header>
+  <div class="g">
+    <nav class="runs" aria-label="Runs"><h2>Runs, every 30 minutes</h2><ul id="runs"></ul></nav>
+    <section aria-label="Log">
+      <div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Search every step" aria-label="Search every step" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><p class="ui-small ui-muted" id="hits" role="status"></p><button class="ui-btn ui-btn--icon" id="prev" aria-label="Match before" hidden><i data-ui-icon="chevron-up"></i></button><button class="ui-btn ui-btn--icon" id="next" aria-label="Next match" hidden><i data-ui-icon="chevron-down"></i></button><button class="ui-btn ui-btn--toggle" id="times" data-ui-press aria-pressed="false">Times</button><button class="ui-btn" id="dl"><i data-ui-icon="download"></i>Download</button></div>
+      <div class="steps" id="steps"></div>
+    </section>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="runm" popover aria-label="Runs"></div>
+<div class="ui-menu" id="agm" popover aria-label="Run again"><button class="ui-menu__item" data-again="4"><span class="ui-two"><span>From the step that failed</span><small>Keeps what steps 1 to 3 read</small></span></button><button class="ui-menu__item" data-again="1"><span class="ui-two"><span>From the beginning</span><small>Reads the orders again</small></span></button></div>
+
+<script>
+  /* Fernhill Homewares, an online shop. Monday 28 December 2026, 8:06 pm. Since 7:42 pm payments with saved cards time out,
+     and a release changed how the paid amount is written down, so the job that sends orders to accounting stops. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state;
+  const RUNS = [{ n: 1284, at: '8:00 pm', r: 'no', d: '16 s' }, { n: 1283, at: '7:30 pm', r: 'ok', d: '31 s' }, { n: 1282, at: '7:00 pm', r: 'ok', d: '29 s' }, { n: 1281, at: '6:30 pm', r: 'ok', d: '33 s' }, { n: 1280, at: '6:00 pm', r: 'ok', d: '30 s' }, { n: 1279, at: '5:30 pm', r: 'ok', d: '28 s' }];
+  const orders = (n, f) => Array.from({ length: n }, (_, i) => f(17342 + i));
+  function make(good) {
+    return [
+      { t: 'Get ready', d: 2, L: ['Job 1284 started by the schedule', 'Release 4.18 on server web-2', 'Reading settings', 'Accounting key: hidden, ends in 7Q', 'Ready'] },
+      { t: 'Read new orders', d: 6, L: ['Orders since 7:30 pm', ...orders(38, (o) => `Read order #${o}`), '38 orders read, 0 already sent'] },
+      { t: 'Check totals', d: 3, L: ['Adding up products, delivery and tax', ['w', 'Order #17351 has a discount larger than its delivery, kept as it is'], '38 of 38 totals are right'] },
+      { t: 'Match payments', d: good ? 7 : 5, bad: !good, L: ['Asking for payments since 7:30 pm', '38 payments received', ...orders(11, (o) => `Order #${o}: payment found`), ...(good ? ['38 of 38 orders are matched'] : [['e', 'Order #17353: the payment has no field "paid_amount". It has "amount_paid".'], 'Stopped, so that no order is sent without its payment', 'at matchPayment (jobs/accounting/match.js:64)', 'at run (jobs/accounting/index.js:22)', ['e', 'Step failed. 0 of 38 orders were sent.']])] },
+      { t: 'Send to accounting', d: 11, skip: !good, L: ['Sending 38 orders in 1 parcel', 'Accepted, receipt AC-88213'] },
+      { t: 'Write the summary', d: 2, skip: !good, L: ['38 orders, $6,914.20 in all', 'Done'] }];
+  }
+  let run = RUNS[0], steps = make(false), openS = new Set([3]), full = new Set(), q = '', hit = 0, M = [], link = '', live = null;
+  const res = (s) => (s.state || (s.skip ? 'skip' : s.bad ? 'no' : 'ok')), ICON = { ok: () => ui.icon('check').replace('ui-icon', 'ui-icon ok'), no: () => ui.icon('x-circle').replace('ui-icon', 'ui-icon no'), skip: () => ui.icon('minus'), wait: () => ui.icon('circle'), now: () => '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Running"></span>' };
+  const flat = () => { let n = 0; steps.forEach((s, i) => { s.from = n; s.rows = s.L.map((l, j) => ({ c: Array.isArray(l) ? l[0] : '', x: Array.isArray(l) ? l[1] : l, n: ++n, s: i, at: j })); }); };
+  const time = (r) => { let t = 72000 + steps.slice(0, r.s).reduce((n, s) => n + s.d, 0) + Math.floor((r.at / steps[r.s].L.length) * steps[r.s].d); if (run.n !== 1284) t -= 1800 * (1284 - run.n); const z = (v) => String(v).padStart(2, '0'); return `${z(Math.floor(t / 3600))}:${z(Math.floor(t / 60) % 60)}:${z(t % 60)}`; };
+
+  function lines(s, i) {
+    const li = (r) => `<li class="${r.c} ${link === 'L' + r.n ? 'is-link' : ''}" id="L${r.n}"><a href="#L${r.n}" data-at="${time(r)}" aria-label="Line ${r.n}, copy link"><span>${r.n}</span></a><span>${ui.mark(r.x, q)}</span></li>`;
+    /* a long run of quiet lines folds in the middle, never one with a warning, an error or a match */
+    if (s.rows.length <= 24 || full.has(i) || q || res(s) === 'now') return s.rows.map(li).join('');
+    return s.rows.slice(0, 6).map(li).join('') + `<li class="fold"><span></span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-full="${i}">${ui.icon('chevron-down', 'sm')}Show ${s.rows.length - 12} more lines</button></li>` + s.rows.slice(-6).map(li).join('');
+  }
+  function draw() {
+    flat(); M = q ? steps.flatMap((s) => (res(s) === 'skip' || res(s) === 'wait' ? [] : s.rows.filter((r) => ui.matches(r.x, q)))) : [];
+    $('steps').innerHTML = steps.map((s, i) => { const r = res(s), k = M.filter((m) => m.s === i).length, bad = s.L.length && r !== 'skip' && r !== 'wait' && s.L.filter((l) => l[0] === 'w').length; return r === 'skip' || r === 'wait' ? `<div class="s is-skip"><span></span>${ICON[r]()}<span>${i + 1}. ${s.t}</span><span class="d">${r === 'skip' ? 'Not run' : 'Waiting'}</span></div>` : `<details class="s" data-s="${i}" data-r="${r}" ${openS.has(i) ? 'open' : ''}><summary>${ui.icon('chevron-right', 'sm').replace('ui-icon', 'ui-icon tw')}${ICON[r]()}<b>${i + 1}. ${s.t}${k ? ` <mark>${k} ${k === 1 ? 'match' : 'matches'}</mark>` : ''}</b><span class="d">${bad ? '1 warning, ' : ''}${r === 'now' ? 'running' : s.d + ' s'}</span></summary><ol class="o ${$('times').getAttribute('aria-pressed') === 'true' ? 'is-times' : ''}">${lines(s, i)}</ol></details>`; }).join('');
+    $('hits').textContent = q ? (M.length ? `${hit + 1} of ${M.length}` : 'No match in any step') : ''; $('prev').hidden = $('next').hidden = M.length < 2;
+    if (M[hit]) $('L' + M[hit].n)?.querySelector('mark')?.classList.add('is-cur');
+  }
+  function head() {
+    const good = run.r === 'ok', now = !!live, b = `<button class="ui-btn pickrun" data-ui-menu="runm">Run ${run.n}${ui.icon('chevron-down', 'sm')}</button>`;
+    $('lead').innerHTML = now ? `<span class="ui-muted">Run ${run.n}, started just now. Usually takes about 30 seconds.</span>` : good ? `<span class="ui-muted">Run ${run.n}, today at ${run.at}. All 6 steps worked, in ${run.d}.</span>` : `<b>Stopped at step 4, Match payments.</b> <span class="ui-muted">Run ${run.n}, today at ${run.at}, after ${run.d}. No orders were sent, and none are lost.</span>`;
+    $('do').innerHTML = b + (now ? '<button class="ui-btn" data-stop>Stop</button>' : good ? '' : `<button class="ui-btn ui-btn--primary" data-ui-menu="agm" data-ui-align="end">Run again${ui.icon('chevron-down', 'sm')}</button>`);
+    const row = (r, m) => `<button class="${m ? 'ui-menu__item' : 'run'}" data-run="${r.n}" ${r === run ? 'aria-current="true"' : ''}>${r.r === 'now' ? ICON.now() : ICON[r.r]()}<span>${r.at}</span><small class="${m ? 'ui-menu__end' : ''}">${r.r === 'no' ? 'Failed' : r.d}</small></button>`;
+    $('runs').innerHTML = RUNS.map((r) => `<li>${row(r)}</li>`).join(''); $('runm').innerHTML = RUNS.map((r) => row(r, true)).join('');
+  }
+  function seek(i) { hit = (i + M.length) % M.length; const m = M[hit]; openS.add(m.s); draw(); const l = $('L' + m.n), b = l.getBoundingClientRect(); if (b.top < 60 || b.bottom > innerHeight - 40) l.scrollIntoView({ block: 'center' }); }
+  function showRun(n) { clearInterval(live); live = null; run = RUNS.find((r) => r.n === n); steps = make(run.r === 'ok'); if (run.r === 'ok') steps[0].L[0] = `Job ${run.n} started by the schedule`, steps[0].L[1] = 'Release 4.17 on server web-1'; openS = new Set(run.r === 'ok' ? [] : [3]); full.clear(); hit = 0; link = ''; head(); draw(); }
+  /* a run in progress: the step at work is open and follows its last line */
+  function start(from) {
+    const n = RUNS[0].n + 1; steps = make(true); RUNS.unshift({ n, at: 'Now', r: 'now', d: '' }); run = RUNS[0]; const all = steps.map((s) => s.L); all[0][0] = `Job ${n} started by you`; all[0][1] = 'Release 4.18.1 on server web-2'; all[3][1] = '38 payments received, now read from "amount_paid"';
+    steps.forEach((s, i) => { s.state = i < from - 1 ? 'ok' : 'wait'; if (i >= from - 1) s.L = []; else s.kept = true; }); let i = from - 1; steps[i].state = 'now'; openS = new Set([i]); hit = 0; link = '';
+    live = setInterval(() => { if (hf.paused) return; const s = steps[i]; const k = Math.max(1, Math.ceil(all[i].length / 8)); s.L = all[i].slice(0, s.L.length + k); if (s.L.length === all[i].length) { s.state = 'ok'; openS.delete(i); i++; if (i === steps.length) { clearInterval(live); live = null; const had = document.activeElement?.dataset.stop !== undefined; run.r = 'ok'; run.d = '29 s'; run.at = '8:06 pm'; head(); draw(); if (had) document.querySelector('.run[aria-current]').focus({ preventScroll: true }); ui.say('The run worked. 38 orders were sent.'); ui.toast('38 orders were sent to accounting', { kind: 'good' }); return; } steps[i].state = 'now'; openS.add(i); ui.say(`Step ${i + 1}, ${steps[i].t}`); } draw(); const l = $('steps').querySelector('[data-r="now"] li:last-child'); if (l) { const r = l.getBoundingClientRect(); if (r.bottom > innerHeight && r.top < innerHeight + 120) l.scrollIntoView({ block: 'nearest' }); } }, 450);
+    head(); draw(); scrollTo(0, 0); if (state !== 'running' || document.activeElement !== document.body) document.querySelector('[data-stop]').focus();
+  }
+  $('steps').addEventListener('toggle', (e) => { const i = +e.target.dataset.s; if (Number.isNaN(i) || !e.target.isConnected) return; if (e.target.open) openS.add(i); else openS.delete(i); }, true);
+  let wait; $('q').addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => { if (q === $('q').value.trim()) return; q = $('q').value.trim(); hit = 0; draw(); if (M.length) { const bad = M.findIndex((m) => m.c === 'e'); seek(bad < 0 ? 0 : bad); } }, 150); });
+  $('q').addEventListener('keydown', (e) => { if (e.key === 'Enter' && M.length) { e.preventDefault(); seek(hit + (e.shiftKey ? -1 : 1)); } });
+  $('next').onclick = () => seek(hit + 1); $('prev').onclick = () => seek(hit - 1); $('times').addEventListener('click', () => queueMicrotask(draw)); $('dl').onclick = () => ui.toast(`Run ${run.n} is saved as run-${run.n}.txt, all steps in one file`);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('.o a'), b = e.target.closest('button'), d = b?.dataset || {};
+    if (a) { e.preventDefault(); link = a.hash.slice(1); navigator.clipboard?.writeText(`https://admin.fernhill.example/jobs/${run.n}#${link}`).catch(() => {}); draw(); $(link).querySelector('a').focus(); ui.toast(`Link to line ${link.slice(1)} copied`); }
+    else if (d.run) { showRun(+d.run); if (b.classList.contains('run')) document.querySelector(`.run[data-run="${d.run}"]`).focus(); else requestAnimationFrame(() => document.querySelector('[data-ui-menu="runm"]')?.focus({ preventScroll: true })); }
+    else if (d.again) start(+d.again); else if ('stop' in d) { RUNS.shift(); showRun(RUNS[0].n); ui.toast('Stopped. No orders were sent.'); }
+    else if (d.full) { full.add(+d.full); draw(); $('steps').querySelector(`[data-s="${d.full}"] li:nth-child(7) a`).focus({ preventScroll: true }); }
+  });
+  if (state === 'all-worked') showRun(1283); else if (state === 'running') start(4); else { head(); draw(); }
+  if (state === 'searching') { q = 'payment'; $('q').value = q; queueMicrotask(() => { $('q').dispatchEvent(new Event('input')); draw(); seek(0); }); }
+</script>
+</body>
+</html>

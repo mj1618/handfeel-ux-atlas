@@ -29,7 +29,7 @@
   const $ = (id) => document.getElementById(id), box = $('in'), term = $('stt'), esc = (t) => t.replace(/[&<]/g, (c) => ({ '&': '&amp;', '<': '&lt;' })[c]);
   /* One second here is four seconds of a deploy. `usual` is the median of the last ten runs. */
   const SPEED = 4, STEPS = [['Build', 24], ['Tests', 32], ['Upload', 28], ['Start', 20], ['Check', 12]], TOTAL = 116, FILES = 118;
-  const LOGS = [['Installed 214 packages', 'Compiled 38 pages', 'Size 1.2 MB, 4 KB smaller than version 41'], ['cart.test      42 passed', 'checkout.test  61 passed', 'search.test   109 passed'], ['Files changed since version 41: 118', 'images/  71 files', 'pages/   47 files'], ['2 of 2 servers started', 'Waiting until both answer'], ['GET /          200   84 ms', 'GET /search    200  120 ms', 'GET /checkout  200   96 ms']];
+  const LOGS = [['Installed 214 packages', 'Compiled 38 pages', 'Size 1.2 MB, 4 KB smaller than version 41'], ['cart.test      42 passed', 'checkout.test  61 passed', 'search.test   109 passed'], ['Files changed since version 41: 118', 'images/  71 files', 'pages/   47 files'], ['Both servers are starting', 'Waiting until both answer'], ['GET /          200   84 ms', 'GET /search    200  120 ms', 'GET /checkout  200   96 ms']];
   const FAILLOG = ['GET /          200   81 ms', 'GET /search    200  118 ms', 'GET /checkout  500   12 ms', 'Error: PAYMENT_KEY is not set'];
   let run = null, watching = false, version = 41, live = 41, tries = 0, hist = [], at = 0, asking = false, showLog = false, logged = 0, past = [[41, 'live', 'Mon 11:20', '1 min 52 s'], [40, 'done', 'Fri 16:05', '1 min 58 s'], [39, 'failed', 'Fri 15:31', 'at Tests']], base = 14 * 3600 + 46 * 60, sim = 0;
   const dur = (s) => { s = Math.max(1, Math.round(s)); return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} s` : ''}`; }, clock = (s) => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}`, pad = (t, n) => t + ' '.repeat(Math.max(1, n - t.length));
@@ -52,51 +52,51 @@
   }
   function paint() {
     const on = run && watching; $('live').hidden = !on; $('row').hidden = !!on; if (!on) return;
-    const left = TOTAL - run.t, html = lines(run).join('\n') + `\n\n${asking ? `<b>Cancel version ${run.v}?</b> Version ${live} stays live.   <button type="button" data-k="y"><i>y</i> cancel it</button><button type="button" data-k="n"><i>n</i> keep going</button>` : `About <b>${left > 10 ? dur(Math.ceil(left / 5) * 5) : 'a few seconds'}</b> left, done at ${clock(base + sim + left)}. <em>Version ${live} is live until then.</em>\n\n<button type="button" data-k="l"><i>l</i> ${showLog ? 'hide log' : 'log'}</button><button type="button" data-k="q"><i>q</i> leave it running</button><button type="button" data-k="c"><i>c</i> cancel</button>`}`;
+    const left = TOTAL - run.t, html = lines(run).join('\n') + `\n\n${asking ? `<b>Cancel version ${run.v}?</b> Version ${live} stays live.   <button type="button" data-k="y"><i>y</i> cancel it</button><button type="button" data-k="n"><i>n</i> keep going</button>` : `${left > 10 ? `About <b>${dur(Math.ceil(left / 5) * 5)}</b>` : '<b>A few seconds</b>'} left, done at ${clock(base + sim + left)}. <em>Version ${live} is live until then.</em>\n\n<button type="button" data-k="l"><i>l</i> ${showLog ? 'hide log' : 'log'}</button><button type="button" data-k="q"><i>q</i> leave it running</button><button type="button" data-k="c"><i>c</i> cancel</button>`}`;
     /* Buttons are replaced only when their words change, so a click between two frames is never lost. */
-    const m = html.lastIndexOf('\n') + 1, a = html.slice(0, m), b = html.slice(m); let [x, y] = $('live').children; if (!y) { $('live').innerHTML = '<span></span><span></span>'; [x, y] = $('live').children; } if (x.innerHTML !== a) x.innerHTML = a; if (y.dataset.h !== b) { y.innerHTML = b; y.dataset.h = b; }
+    const m = html.lastIndexOf('\n') + 1, a = html.slice(0, m), b = html.slice(m); let [x, y] = $('live').children; if (!y) { $('live').innerHTML = '<span></span><span></span>'; [x, y] = $('live').children; } if (x.innerHTML !== a) x.innerHTML = a; if (y.dataset.h !== b) { const f = y.contains(document.activeElement) && document.activeElement.dataset.k; y.innerHTML = b; y.dataset.h = b; if (f) (y.querySelector(`[data-k="${f}"]`) || $('live')).focus({ preventScroll: true }); }
     bottom();
   }
   function start() {
     if (run) { print(`Version ${run.v} is still on its way. <em>One at a time.</em>`); return watch(); }
-    tries++; run = { v: ++version, t: 0, fail: tries === 2 }; watching = true; asking = false; logged = -1; focus();
+    tries++; run = { v: ++version, t: 0, fail: tries > 1 && !keySet }; watching = true; asking = false; logged = -1; focus();
   }
   function watch() { if (!run) return print(`Nothing is running. Version ${live} is live.`); watching = true; asking = false; focus(); }
   const focus = () => { paint(); if (!hf.preview) (watching && run ? $('live') : box).focus({ preventScroll: true }); };
   function finish(how) {
     const r = run, seen = watching, st = state(r); r.end = how; run = null; asking = false;
     if (seen) { showLog = false; lines(r).forEach(print); print(''); }
-    if (how === 'ok') { past.forEach((p) => { if (p[1] === 'live') p[1] = 'done'; }); live = r.v; past.unshift([r.v, 'live', 'Mon ' + clock(base + sim), dur(TOTAL)]); if (seen) print(`<span class="ok"><b>Version ${r.v} is live.</b></span> It took ${dur(TOTAL)}.\n<em>Something wrong? This puts version ${past.find((p) => p[1] === 'done')[0]} back:</em> ship back`); else print(`<span class="ok">Version ${r.v} is live.</span> <em>${clock(base + sim)}</em>`); }
-    if (how === 'fail') { past.unshift([r.v, 'failed', 'Mon ' + clock(base + sim), 'at Check']); if (seen) { FAILLOG.slice(2).forEach((l) => print(`      ${l}`)); print(''); print(`<span class="bad">Version ${r.v} is not live.</span> Version ${live} still is, so visitors saw nothing.\n<em>Set the key, then try the same version again:</em>\n  ship set PAYMENT_KEY\n  ship again`); } else print(`<span class="bad">Version ${r.v} failed at Check.</span> Version ${live} is still live. <em>See why:</em> ship log`); lastFail = r.v; unread = !seen; }
+    if (how === 'ok') { lastFail = 0; past.forEach((p) => { if (p[1] === 'live') p[1] = 'done'; }); live = r.v; past.unshift([r.v, 'live', 'Mon ' + clock(base + sim), dur(TOTAL)]); if (seen) print(`<span class="ok"><b>Version ${r.v} is live.</b></span> It took ${dur(TOTAL)}.\n<em>Something wrong? This puts version ${past.find((p) => p[1] === 'done')[0]} back:</em> ship back`); else print(`<span class="ok">Version ${r.v} is live.</span> <em>${clock(base + sim)}</em>`); }
+    if (how === 'fail') { past.unshift([r.v, 'failed', 'Mon ' + clock(base + sim), 'at Check']); if (seen) { FAILLOG.slice(2).forEach((l) => print(`      ${l}`)); print(''); print(`<span class="bad">Version ${r.v} is not live.</span> Visitors still get version ${live}.\n<em>Set the key, then try the same version again:</em>\n  ship set PAYMENT_KEY\n  ship again`); } else print(`<span class="bad">Version ${r.v} failed at Check.</span> Version ${live} is still live. <em>See why:</em> ship log`); lastFail = failed = r.v; unread = !seen; }
     if (how === 'stop') { past.unshift([r.v, 'cancelled', 'Mon ' + clock(base + sim), 'at ' + STEPS[st.i][0]]); print(`Version ${r.v} is cancelled. Version ${live} is still live.`); }
     print(''); hf.announce({ ok: `Version ${r.v} is live`, fail: `Version ${r.v} failed at Check. Version ${live} is still live.`, stop: `Version ${r.v} is cancelled` }[how]); watching = false; const had = box.value; focus(); box.value = had; hint();
   }
-  let lastFail = 0, keySet = false, unread = false;
+  let lastFail = 0, failed = 0, keySet = false, unread = false;
   function leave(ctrl) { lines(run).slice(0, 1).forEach(print); print(`Version ${run.v} ${ctrl ? 'is still running. Ctrl+C only closes this view.' : 'goes on without this window.'}\n<em>To come back:</em> ship watch`); print(''); watching = false; showLog = false; focus(); hint(); }
   function key(k) {
     if (!run || !watching) return false;
     if (asking) { if (k === 'y') { finish('stop'); return true; } if (k === 'n' || k === 'Escape') { asking = false; paint(); return true; } return false; }
     if (k === 'l') { showLog = !showLog; paint(); return true; } if (k === 'q' || k === 'Escape') { leave(); return true; } if (k === 'c') { asking = true; paint(); hf.announce(`Cancel version ${run.v}? y or n`); return true; } return false;
   }
-  const CMD = { up: 'send the newest version live', watch: 'come back to a running deploy', status: 'what is live, and the last deploys', log: 'why the last one failed', again: 'try the failed version again', back: 'put the version before live again', cancel: 'stop the running deploy', help: 'this list' };
-  const mark = { live: '<span class="ok">● live     </span>', done: '<em>✓ done     </em>', failed: '<span class="bad">✗ failed   </span>', cancelled: '<span class="warn">- cancelled</span>' };
+  const CMD = { up: 'send the newest version live', watch: 'come back to a running deploy', status: 'what is live, and the last deploys', log: 'why the last one failed', set: 'give the shop a key that is missing', again: 'try the failed version again', back: 'withdraw this version, the one before is live again', cancel: 'stop the running deploy', help: 'this list' };
+  const mark = { live: '<span class="ok">● live     </span>', done: '<em>✓ done     </em>', failed: '<span class="bad">✗ failed   </span>', cancelled: '<span class="warn">- cancelled</span>', withdrawn: '<span class="warn">- withdrawn</span>' };
   function exec(raw) {
     const t = raw.trim().replace(/\s+/g, ' '); print(`<em>~/shop $ </em>${esc(raw)}`); if (!t) return; hist.push(t); at = hist.length; const [a, b, ...r] = t.split(' ');
     if (t === 'clear') { $('log').innerHTML = ''; return; } if (a !== 'ship') return print(`<span class="bad">${esc(a)}: command not found.</span> <em>Here only</em> ship <em>works. Try</em> ship help`);
     if (!b || b === 'status') { if (run) { const s = state(run); print(`  <i>◐ v${run.v}</i>  ${STEPS[s.i][0]}, step ${s.i + 1} of 5     about ${dur(Math.ceil((TOTAL - run.t) / 5) * 5)} left     <em>ship watch</em>`); } past.slice(0, 4).forEach(([v, s, w, d]) => print(`  ${mark[s]} v${v}  <em>${pad(w, 12)}${d}</em>`)); return print(''); }
     if (b === 'up' && !r.length) return start(); if (b === 'watch') return watch();
     if (b === 'log') unread = false;
-    if (b === 'log') return lastFail ? (print(`<b>Version ${lastFail}, Check</b>`), FAILLOG.forEach((l) => print('  ' + (/500|Error/.test(l) ? `<span class="bad">${l}</span>` : l))), print('')) : print('No deploy has failed today.');
-    if (b === 'set') { if (r[0] !== 'PAYMENT_KEY') return print('<em>Which one?</em> ship set PAYMENT_KEY'); keySet = true; return print('PAYMENT_KEY <span class="ok">is set.</span> <em>Copied from the test shop. Next:</em> ship again\n'); }
-    if (b === 'again') { if (run) return start(); if (!lastFail) return print('Nothing to try again. <em>For a new version:</em> ship up'); run = { v: lastFail, t: 0, fail: !keySet }; past = past.filter((p) => p[0] !== lastFail); if (keySet) lastFail = 0; watching = true; return focus(); }
-    if (b === 'back') { const p = past.find((x) => x[1] === 'done'); if (run) return print('A deploy is running. <em>First:</em> ship cancel'); if (!p) return print('There is no version before this one.'); past.forEach((x) => { if (x[1] === 'live') x[1] = 'done'; }); p[1] = 'live'; const was = live; live = p[0]; return print(`<span class="ok">Version ${live} is live again.</span> Version ${was} is kept.\n`); }
+    if (b === 'log') return failed ? (print(`<b>Version ${failed}, Check</b>`), FAILLOG.forEach((l) => print('  ' + (/500|Error/.test(l) ? `<span class="bad">${l}</span>` : l))), print('')) : print('No deploy has failed today.');
+    if (b === 'set') { if (r[0] !== 'PAYMENT_KEY') return print('<em>Which one?</em> ship set PAYMENT_KEY'); keySet = true; return print('PAYMENT_KEY <span class="ok">is set.</span> <em>Read from your key store. Next:</em> ' + (lastFail ? 'ship again' : 'ship up')); }
+    if (b === 'again') { if (run) return start(); if (!lastFail) return print('Nothing to try again. <em>For a new version:</em> ship up'); run = { v: lastFail, t: 0, fail: !keySet }; past = past.filter((p) => p[0] !== lastFail); watching = true; return focus(); }
+    if (b === 'back') { const p = past.find((x) => x[1] === 'done' && x[0] < live); if (run) return print('A deploy is running. <em>First:</em> ship cancel'); if (!p) return print('There is no version before this one.'); past.forEach((x) => { if (x[1] === 'live') x[1] = 'withdrawn'; }); p[1] = 'live'; const was = live; live = p[0]; return print(`<span class="ok">Version ${live} is live again.</span> Version ${was} is withdrawn. <em>For a new one:</em> ship up`); }
     if (b === 'cancel') { if (!run) return print('Nothing is running.'); watching = true; asking = true; return focus(); }
     if (b === 'help') { Object.entries(CMD).forEach(([k, v]) => print(`  ship ${pad(k, 9)}<em>${v}</em>`)); return print(''); }
-    const near = Object.keys(CMD).find((k) => k[0] === b[0]) || 'help'; print(`<span class="bad">ship ${esc(t.slice(5))} is not a command.</span> <em>Did you mean</em> ship ${near}<em>?</em>`);
+    const near = Object.keys(CMD).find((k) => k.slice(0, 2) === b.slice(0, 2)) || Object.keys(CMD).find((k) => k[0] === b[0]) || 'help'; print(`<span class="bad">ship ${esc(t.slice(5))} is not a command.</span> <em>Did you mean</em> ship ${near}<em>?</em>`);
   }
   const hint = () => { box.placeholder = run ? 'ship watch' : lastFail && unread ? 'ship log' : lastFail && !keySet ? 'ship set PAYMENT_KEY' : lastFail ? 'ship again' : 'ship up'; };
   box.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { e.preventDefault(); if (e.repeat) return; const v = box.value; box.value = ''; exec(v); hint(); bottom(); e.stopPropagation(); }
+    if (e.key === 'Enter') { e.preventDefault(); if (e.repeat) return; const v = box.value; box.value = ''; exec(v); if (v.trim() && box.offsetParent && !/^(&nbsp;)?$/.test($('log').lastChild?.innerHTML ?? '')) print(''); hint(); bottom(); e.stopPropagation(); }
     else if (e.key === 'Tab' && !box.value && !e.shiftKey) { e.preventDefault(); box.value = box.placeholder; }
     else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); at = Math.max(0, Math.min(hist.length, at + (e.key === 'ArrowUp' ? -1 : 1))); box.value = hist[at] || ''; }
     else if (e.ctrlKey && e.key === 'c') { print(`<em>~/shop $ </em>${esc(box.value)}^C`); box.value = ''; }

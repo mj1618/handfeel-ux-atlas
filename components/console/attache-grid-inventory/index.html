@@ -63,6 +63,7 @@
   .agi-clash { position: absolute; z-index: 6; width: 56px; height: 56px; background: repeating-linear-gradient(45deg, var(--bad) 0 4px, color-mix(in srgb, var(--surface) 55%, transparent) 4px 9.9px); opacity: .62; pointer-events: none; }
   .agi-cursor { position: absolute; z-index: 7; border-radius: 11px; box-shadow: 0 0 0 3px var(--accent), 0 0 0 5px color-mix(in srgb, var(--bg) 80%, transparent); transition: left 70ms var(--ease-out), top 70ms var(--ease-out), width 70ms var(--ease-out), height 70ms var(--ease-out); pointer-events: none; }
   .agi-cursor.is-quiet { transition: none; opacity: .75; }
+  .agi:has(#agi-keys button:focus-visible) .agi-cursor { opacity: .4; } /* one ring at a time says where the keys go */
 
   .agi-strip { position: absolute; left: 24px; right: 24px; top: 498px; height: 92px; display: grid; grid-template-columns: 1fr 412px; gap: 18px; }
   .agi-info { min-width: 0; padding: 8px 16px; border-radius: 10px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); display: grid; align-content: center; white-space: nowrap; }
@@ -167,6 +168,7 @@
   const FINDS = ['jar', 'feather'];
   let items, history = [], found, held = null, cur = { x: 11, y: 2 }, sorted = false, uid = 0;
   const size = (it, t = it.turn) => { const [w, h] = KIND[it.kind]; return t % 2 ? [h, w] : [w, h]; };
+  const home = (it) => { const [w, h] = size(it, held.home.turn); return { w, h }; };
   const rect = (it) => { const [w, h] = size(it); return { x: it.x, y: it.y, w, h }; };
   const hits = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
   const at = (x, y) => items.find((it) => it !== held?.it && hits(rect(it), { x, y, w: 1, h: 1 }));
@@ -255,7 +257,8 @@
   const wake = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } };
 
   const box = (el, q, grow = 0) => { el.style.left = px(q.x) - grow + 'px'; el.style.top = q.y * C - grow + 'px'; el.style.width = q.w * C + 2 * grow + 'px'; el.style.height = q.h * C + 2 * grow + 'px'; };
-  const names = (list) => [...new Set(list.map((it) => it.kind === 'apple' && list.filter((o) => o.kind === 'apple').length > 1 ? 'both apples' : title(it).toLowerCase()))].reduce((s, n, i, a) => s + (i ? i === a.length - 1 ? ' and ' : ', ' : '') + n, '');
+  const names = (list) => { const all = [...new Set(list.map((it) => it.kind === 'apple' && list.filter((o) => o.kind === 'apple').length > 1 ? 'both apples' : title(it).toLowerCase()))]; return all.length > 3 ? join([...all.slice(0, 2), `${all.length - 2} more`]) : join(all); };
+  const join = (all) => all.reduce((s, n, i, a) => s + (i ? i === a.length - 1 ? ' and ' : ', ' : '') + n, '');
   const ICON = { good: 'M2 8l4 4l7-9', info: 'M3 5h9l-3-3M12 10H3l3 3', bad: 'M3 3l9 9M12 3l-9 9' };
   let message = '', messageTone = '';
 
@@ -268,7 +271,7 @@
       if (v.n !== it.n || !v.svg.firstChild) { v.n = it.n; v.svg.innerHTML = ART[it.kind](it); if (v.tag) v.tag.textContent = `${it.n}/${FULL}`; }
       const hole = document.createElement('div');
       hole.className = 'agi-recess' + (up ? ' is-origin' : '') + (it.x >= CW ? ' is-bench' : '');
-      box(hole, rect(it), -2);
+      box(hole, up ? { ...rect(it), ...home(it) } : rect(it), -2); // the outline shows the place it came from, however it has been turned since
       if (up && held.homeless) continue; // swapped out: its old place is taken
       $('recesses').append(hole);
     }
@@ -347,6 +350,7 @@
     if (j.type === 'off') return putBack();
     if (j.type === 'blocked') { v.shakeAt = performance.now(); wake(); if (!hf.preview) hf.announce(`Does not fit. ${$('verdict').textContent}`); return false; }
     if (j.type === 'merge') return merge(it, j.others[0]);
+    const prior = j.type === 'swap' ? { held, snap: save() } : null; // where a swap can step back to
     it.x = held.q.x; it.y = held.q.y;
     if (held.ptr) { cur.x = clamp(cur.x, it.x, it.x + held.q.w - 1); cur.y = clamp(cur.y, it.y, it.y + held.q.h - 1); }
     thump(it);
@@ -354,7 +358,7 @@
     /* swap: what was here is now in the hand */
     const next = j.others[0], w = view(next), q = rect(next);
     const { before, cell, ptr, px: hx, py: hy } = held;
-    held = { it: next, before, cell, q, home: { x: next.x, y: next.y, turn: next.turn }, ptr, px: hx, py: hy, homeless: true };
+    held = { it: next, before, cell, q, home: { x: next.x, y: next.y, turn: next.turn }, ptr, px: hx, py: hy, homeless: true, prior };
     if (ptr) { const [cx, cy] = middle(q); hang(w, clamp(hx, cx - q.w * C / 2 + 8, cx + q.w * C / 2 - 8), clamp(hy, cy - q.h * C / 2 + 8, cy + q.h * C / 2 - 8)); follow(hx, hy); } else {
       cur.x = clamp(cur.x, q.x, q.x + q.w - 1); cur.y = clamp(cur.y, q.y, q.y + q.h - 1); hang(w, px(cur.x) + C / 2, cur.y * C + C / 2);
     }
@@ -364,9 +368,16 @@
   }
   function putBack() {
     if (!held) return;
-    const it = held.it, name = title(it);
+    const it = held.it, name = title(it), { prior } = held;
+    if (prior) { // one swap back: this goes where it was, and what took its place is in the hand again
+      restore(prior.snap);
+      held = { ...prior.held, it: items.find((o) => o.id === prior.held.it.id), ptr: false };
+      settle(held.q); hang(view(held.it), ...spinPivot());
+      if (!hf.preview) hf.announce(`${name} put back. ${title(held.it)} in hand again.`);
+      return paint();
+    }
     cur = held.cell; // the cursor goes home too
-    restore(held.before); // the whole swap chain goes back, not only the last link
+    restore(held.before);
     tell(`${name} put back`, '', `${name} put back. Nothing changed.`);
     paint();
   }
@@ -376,9 +387,11 @@
     found = s.found; held = null;
     clearTimeout(arriving);
   }
+  const stay = (on) => { const it = on && items.find((o) => o.id === on.id); if (it) cur = { x: it.x, y: it.y }; }; // when things move by themselves the cursor goes with its item
   function undo() {
     if (!history.length) { tell('Nothing to undo'); return paint(); }
-    restore(history.pop()); sorted = false;
+    const on = at(cur.x, cur.y);
+    restore(history.pop()); sorted = false; stay(on);
     tell('Undone'); paint(); if (packed()) arrive();
   }
   function turn(dir) {
@@ -416,7 +429,7 @@
   function sort() {
     if (held) { tell('Put it down first'); return paint(); }
     if (sorted) return undo(); // the same button takes it back
-    const mine = items.filter((it) => it.x < CW), start = save();
+    const mine = items.filter((it) => it.x < CW), start = save(), on = at(cur.x, cur.y);
     const tries = [(a) => { const [w, h] = KIND[a.kind]; return w * h; }, (a) => Math.max(...size(a)), (a) => KIND[a.kind][1] * 20 + KIND[a.kind][0]];
     for (const by of tries) {
       const done = [], ok = [...mine].sort((a, b) => by(b) - by(a) || a.id - b.id).every((it) => {
@@ -428,7 +441,7 @@
       });
       if (!ok) continue;
       for (const d of done) { d.it.x = d.x; d.it.y = d.y; if (Math.abs(d.it.turn) % 2 !== d.t) d.it.turn += d.it.turn > 0 ? -1 : 1; view(d.it).slow = true; }
-      history.push(start); sorted = true;
+      history.push(start); sorted = true; if (on?.x < CW) stay(on);
       const s = space();
       tell(`Sorted, largest gap ${s.best.w} x ${s.best.h}`, 'good'); return paint();
     }

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refund status tracker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: none; }
+.head { display: grid; gap: 4px; } .head p { color: var(--text-muted); text-wrap: pretty; }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .pre { white-space: nowrap; }
+/* pictures of the goods: light-dark() keeps a dark ink and a light paper in both */
+:root { --ink: light-dark(var(--text), var(--bg)); --paper: light-dark(var(--surface), color-mix(in oklab, var(--text) 88%, var(--bg))); --tile: light-dark(var(--bg), color-mix(in oklab, var(--text) 78%, var(--bg))); }
+.pic { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--r-md); background: var(--tile); } .pic svg { width: 80%; height: 80%; display: block; } .pic--s { width: 44px; height: 44px; } .pic--l { width: 72px; height: 72px; }
+.pic .k { fill: color-mix(in oklab, var(--ink) 82%, var(--paper)); } .pic .m { fill: color-mix(in oklab, var(--ink) 52%, var(--paper)); } .pic .g { fill: color-mix(in oklab, var(--ink) 30%, var(--paper)); } .pic .gd { fill: color-mix(in oklab, var(--ink) 42%, var(--paper)); }
+.pic .n { fill: color-mix(in oklab, var(--c1) 55%, var(--ink)); } .pic .nd { fill: color-mix(in oklab, var(--c1) 34%, var(--ink)); } .pic .w { fill: var(--paper); stroke: color-mix(in oklab, var(--ink) 34%, var(--paper)); stroke-width: 1.4; stroke-linejoin: round; }
+.pic .b { fill: color-mix(in oklab, color-mix(in oklab, var(--c4) 55%, var(--c2)) 58%, var(--ink)); } .pic .t { fill: none; stroke: color-mix(in oklab, var(--ink) 34%, var(--paper)); stroke-width: 1.4; stroke-linecap: round; } .pic .tl { fill: none; stroke: color-mix(in oklab, var(--ink) 45%, var(--paper)); stroke-width: 1.4; stroke-linecap: round; } .pic .hit { fill: none; stroke: var(--paper); stroke-width: 1.8; stroke-linecap: round; } .pic .hole { fill: color-mix(in oklab, var(--ink) 88%, var(--paper)); }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+
+/* ==== This option ==== */
+.shop { display: flex; align-items: center; gap: 28px; min-height: 60px; padding: 0 32px; border-bottom: 1px solid var(--line); } .shop b { font: var(--fw-strong) 18px/24px var(--font-display); letter-spacing: -.02em; } .shop nav { display: flex; gap: 20px; } .shop a { color: var(--text-muted); text-decoration: none; padding: 8px 0; } .shop > span { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.staff { border-bottom: 1px solid var(--line); background: var(--surface-2); } .staff > div { max-width: 1040px; margin-inline: auto; padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; } .staff p { flex: 1 1 320px; min-width: 0; }
+.wrap { max-width: 1040px; margin-inline: auto; padding: 28px 32px 72px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 56px; align-items: start; } .main { display: grid; gap: 32px; min-width: 0; } .side { display: grid; gap: 16px; min-width: 0; padding-top: 44px; }
+.head { gap: 6px; } .head .ui-crumbs { margin-bottom: 10px; } .head p { font-size: var(--fs-16); line-height: 24px; } .head p b { white-space: nowrap; color: var(--text); font-weight: var(--fw-strong); }
+.block { display: grid; gap: 14px; min-width: 0; justify-items: start; } .block > :is(ul, table, .slip, .ways, .ask, form, .ui-tablewrap) { width: 100%; }
+/* Three dated steps: across on a desktop, down on a phone. The part that is only expected is dashed */
+.way3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .way3 li { position: relative; padding: 32px 16px 0 0; display: grid; align-content: start; gap: 2px; } .way3 i { position: absolute; z-index: 1; left: 0; top: 0; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line-field); background: var(--surface); } .way3 .is-done i { background: var(--text); border-color: var(--text); color: var(--surface); } .way3 .is-bad i { background: var(--bad); border-color: var(--bad); color: var(--surface); } .way3 i svg { width: 14px; height: 14px; }
+.way3 li:not(:last-child)::after { content: ""; position: absolute; top: 9px; left: 20px; right: 0; border-top: 2px solid var(--text); } .way3 li:has(+ .is-next)::after { border-top: 2px dashed var(--line-field); }
+.way3 b { font-weight: var(--fw-strong); } .way3 small { color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+/* A few lines of a bank statement */
+.slip { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .slip li { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 12px 16px; color: var(--text-muted); } .slip li + li { border-top: 1px solid var(--line); } .slip .is-it { color: var(--text); background: var(--wash-accent); } .slip .is-it b { font-weight: var(--fw-strong); } .slip small { display: block; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); } .slip s { text-decoration-thickness: 1px; }
+.to li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px 12px; padding: 14px 0; border-top: 1px solid var(--line); } .to li:last-child { border-bottom: 1px solid var(--line); } .to small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); } .to b { font-weight: var(--fw-medium); }
+.ask { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; } .ref { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; } .ref .ui-btn { min-width: 84px; } /* room for Copied, so nothing below moves */ .ref > div { min-width: 0; } .ref .no { font: var(--fw-medium) var(--fs-16)/24px var(--font-mono); overflow-wrap: anywhere; } .msg { padding: 14px 16px; border-radius: var(--r-md); background: var(--surface-2); text-wrap: pretty; overflow-wrap: anywhere; } .rule { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 12px; justify-items: start; }
+.ways { display: grid; gap: 10px; } .ways .ui-choice--card { padding: 16px; } .ways .ui-choice__text { width: 100%; } .way { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; } .way b, .way .ui-num { font-size: var(--fs-16); font-weight: var(--fw-strong); } .acct { padding: 8px 0 8px 42px; max-width: 480px; } .acct[hidden] { display: none; }
+.got { display: grid; gap: 12px; } .got li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; } .got small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); } .side .ui-totals { width: 100%; }
+.told { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .told > span { display: flex; gap: 8px; min-width: 0; overflow-wrap: anywhere; } .told svg { flex: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } .side { padding-top: 24px; border-top: 1px solid var(--line); } }
+@media (max-width: 640px) { .shop { min-height: 56px; padding: 0 16px; } .shop nav { display: none; } .staff > div { padding: 12px 16px; } .wrap { padding: 16px 16px 72px; } .main { gap: 28px; } .head .ui-crumbs { margin-bottom: 6px; }
+  .way3 { grid-template-columns: minmax(0, 1fr); } .way3 li { padding: 0 0 20px 32px; } .way3 li:last-child { padding-bottom: 0; } .way3 li:not(:last-child)::after, .way3 li:has(+ .is-next)::after { inset: 20px auto 0 9px; border-top: 0; border-left: 2px solid var(--text); } .way3 li:has(+ .is-next)::after { border-left: 2px dashed var(--line-field); }
+  .slip li { grid-template-columns: minmax(0, 1fr) auto; } .slip li > :first-child { grid-column: 1 / -1; font-size: var(--fs-13); line-height: var(--lh-13); } .ask { padding: 16px; } .acct { padding-left: 0; } .block > .ui-btn, #send, .rule > .ui-btn--primary { width: 100%; } }
+@media (max-width: 480px) { .ref { gap: 8px; } .ref .ui-btn { min-width: 104px; } .ref .no { font-size: 15px; } }
+</style>
+</head>
+<body>
+<div id="top-bar"></div>
+<main class="wrap" id="page"></main>
+<dialog class="ui-dialog" id="trace" data-ui-strict>
+  <form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Tell us what your bank said</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="said">Their answer <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="said" rows="3" placeholder="They see no refund with this reference" autofocus></textarea><p class="ui-help">We add the order, the amount and the bank reference ourselves.</p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" data-ui-close="send">Ask Larkfield to trace it</button></div></form>
+</dialog>
+<script>
+// Larkfield, an online clothing shop, on Monday 28 December 2026. The same order in every option:
+// 6214 by Elena Marsh, placed 14 December, delivered 17 December, 10% code on everything but the scarf.
+const ITEMS = {
+  boots: { name: 'Leather ankle boots', ver: 'Black, size 39', price: 149, paid: 134.10, n: 1, shelf: 'F2' },
+  jumper: { name: 'Merino jumper', ver: 'Navy, size M', price: 89, paid: 80.10, n: 1, shelf: 'B4' },
+  tee: { name: 'Cotton T-shirt', ver: 'White, size M', price: 30, paid: 27, n: 3, shelf: 'A1' },
+  scarf: { name: 'Wool scarf', ver: 'Grey', price: 24, paid: 24, n: 1, shelf: 'C3', final: true } };
+const ART = {
+  boots: '<path class="k" d="M20 8h20l1 24c0 4 3 6 7 7l7 2c4 1 6 4 6 8v3H18z"/><path class="m" d="M27 13h8l-1 15h-6z"/><path class="m" d="M17 52h44v4H33l-2-2-1 5H17z"/>',
+  jumper: '<path class="n" d="M23 11c4 4 14 4 18 0l9 5 8 32-8 3-5-19v23H19V32l-5 19-8-3 8-32z"/><path class="nd" d="M23 11c4 4 14 4 18 0l1 3c-5 5-15 5-20 0zM19 51h26v4H19zM6.700 45l8 3-.7 3-8-3zM57.300 45l-8 3 .7 3 8-3z"/>',
+  tee: '<path class="w" d="M23 11c4 5 14 5 18 0l15 8-6 12-6-3v26H20V28l-6 3-6-12z"/><path class="t" d="M22 13c5 5 15 5 20 0"/>',
+  scarf: '<path class="g" d="M15 12h34a5 5 0 0 1 0 12H15a5 5 0 0 1 0-12z"/><path class="gd" d="M19 22h15v29H19z"/><path class="g" d="M31 22h15v24H31z"/><path class="tl" d="M21 52v5M24.500 52v5M28 52v5M31.500 52v5M34 47v5M37.500 47v5M41 47v5M44 47v5"/>',
+  chelsea: '<path class="b" d="M20 8h20l1 24c0 4 3 6 7 7l7 2c4 1 6 4 6 8v3H18z"/><path class="k" d="M27 13h8l-1 15h-6z"/><path class="k" d="M17 52h44v4H33l-2-2-1 5H17z"/>',
+  trainers: '<path class="w" d="M6 30l12-5c3 6 9 6 12 2l14 12 10 3c4 1 6 4 6 8H6z"/><path class="g" d="M5 49h56v5H5z"/><path class="t" d="M31 32l5-3M35 36l5-3M39 40l5-3"/>' };
+const pic = (id, cls = '', mark = '') => `<span class="pic ${cls}"><svg viewBox="0 0 64 64" aria-hidden="true">${ART[id]}${mark}</svg></span>`;
+const by = (id) => document.getElementById(id), money = (n) => ui.money(Math.round(n * 100) / 100);
+
+// ==== This option ====
+// One refund, followed from the yes of the shop to the last day the bank should need. The shop never sees the money arrive, so the page never says that.
+const MAIL = 'elena.marsh@mail.example', VISA = 'Visa ending 4417', REF = '74568126362471800321450';
+const RETURN = { order: 6214, rows: [['boots', 1, 134.10], ['tee', 1, 27]], fee: 8, sum: 153.10 };
+const ALL = { order: 6214, rows: [['boots', 1, 134.10], ['jumper', 1, 80.10], ['tee', 3, 81], ['scarf', 1, 24]], post: 12, sum: 331.20 };
+const APPROVED = ['Approved', 'Monday 28 December, 11:20 am', 'is-done'], SENT = ['Sent to your bank', 'Monday 28 December, 2:05 pm', 'is-done'], LAST = 'Tuesday 5 January';
+let v, told, traced, bank, way;
+const b = (t) => `<b>${t}</b>`;
+const steps = (list, title = 'Where it is') => `<section class="block"><h2 class="ui-sr">${title}</h2><ol class="way3" style="width:100%">${list.map(([a, d, c]) => `<li class="${c}"><i>${c === 'is-done' ? ui.icon('check', 'sm') : c === 'is-bad' ? ui.icon('x', 'sm') : ''}</i><b>${a}</b><small>${d}</small></li>`).join('')}</ol></section>`;
+const slip = (sum) => `<section class="block"><h2>${v.staff ? 'What Elena sees on her statement' : 'What to look for on your statement'}</h2><ul class="slip"><li class="is-it"><span>28 Dec to 5 Jan</span><span><b>LARKFIELD</b><small>The refund, on a line of its own</small></span><b class="ui-num">+${money(sum)}</b></li><li><span>14 Dec</span><span>LARKFIELD<small>What ${v.staff ? 'she' : 'you'} paid. This line stays</small></span><span class="ui-num">${money(-281.20)}</span></li></ul><p class="small mute">${v.staff ? 'Her bank may word it differently. If her' : 'Your bank may word it differently. If your'} card was replaced since, the refund usually goes to the new one.</p></section>`;
+const tell = (label, what) => `<div class="told" id="told">${told ? `<span>${ui.icon('check')}<span>We will email ${MAIL} ${what}.</span></span><button class="ui-btn ui-btn--link" data-tell>Do not email me</button>` : `<button class="ui-btn" data-tell>${ui.icon('mail')}${label}</button>`}</div>`;
+const CHANGE = ['Email me if it changes', 'if the last day changes'], HERE = ['Email me when it is here', 'when the bank reference is here'];
+const message = (ref) => `Hello, I am looking for a refund of $153.10 from Larkfield to my ${VISA}. It was sent on 28 December 2026${ref ? ` with the reference ${REF}` : ''}. Can you see it, and when will it be on my card?`;
+const ask = (ref) => `<section class="block"><h2>Ask your bank to find it</h2><p class="mute">Look through your statement from 28 December on, also on a new card if you got one. If it is not there, call the number on the back of your card.</p><div class="ask">
+  ${ref ? `<div class="ref"><div><p class="small mute">Bank reference</p><p class="no" id="ref">${REF}</p></div><button class="ui-btn" data-ui-copy="#ref" aria-label="Copy the bank reference">Copy</button></div>` : `<div><p><b>The bank reference is not here yet</b></p><p class="mute" style="margin:2px 0 12px">Banks can take 7 working days to give one. We expect it by Thursday 7 January. You can already ask with the amount and the day.</p>${tell(...HERE)}</div>`}
+  <div class="rule"><p class="small mute">To read out or send</p><p class="msg" id="msg">${message(ref)}</p><button class="ui-btn ui-btn--primary" data-ui-copy="#msg">Copy message</button></div></div>
+  <div id="tracebox">${traced ? `<p class="told"><span>${ui.icon('check')}<span>We have asked the payment service to trace it. You hear from us by Tuesday 12 January.</span></span></p>` : ref ? '<button class="ui-btn ui-btn--link" data-ui-dialog="trace">My bank cannot find it</button>' : ''}</div></section>`;
+const other = () => `<section class="block"><h2 id="wh">Choose another way to get it</h2><form id="other" novalidate><div class="ways" role="radiogroup" aria-labelledby="wh">
+  <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="way" value="bank" ${way === 'bank' ? 'checked' : ''}><span class="ui-choice__text"><span class="way"><b>Bank account</b><span class="ui-num">$153.10</span></span><span class="ui-small ui-muted">There by Friday 8 January. It cannot go to another card.</span></span></label>
+  <div class="acct" id="acct" ${way === 'bank' ? '' : 'hidden'}><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="an">Name on the account</label><input class="ui-input" id="an" autocomplete="name" value="${ui.escape(bank.an ?? 'Elena Marsh')}" aria-describedby="an-e"><p class="ui-error" id="an-e" hidden>${ui.icon('alert', 'sm')}<span>Write the name the bank knows</span></p></div>
+    <div class="ui-field is-half"><label class="ui-label" for="bsb">BSB</label><input class="ui-input" id="bsb" inputmode="numeric" autocomplete="off" placeholder="063-000" value="${ui.escape(bank.bsb ?? '')}" aria-describedby="bsb-e"><p class="ui-error" id="bsb-e" hidden>${ui.icon('alert', 'sm')}<span>A BSB has 6 digits</span></p></div>
+    <div class="ui-field is-half"><label class="ui-label" for="acc">Account number</label><input class="ui-input" id="acc" inputmode="numeric" autocomplete="off" value="${ui.escape(bank.acc ?? '')}" aria-describedby="acc-e"><p class="ui-error" id="acc-e" hidden>${ui.icon('alert', 'sm')}<span>An account number has 6 to 9 digits</span></p></div></div></div>
+  <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="way" value="credit" ${way === 'credit' ? 'checked' : ''}><span class="ui-choice__text"><span class="way"><b>Store credit</b><span class="ui-num">$168.41</span></span><span class="ui-small ui-muted">10% more than the refund. Ready to spend at once.</span></span></label>
+  </div><button class="ui-btn ui-btn--primary ui-btn--lg" id="send" style="margin-top:16px" ${way ? '' : 'hidden'}>${sendWord()}</button></form></section>`;
+const sendWord = () => way === 'credit' ? 'Take $168.41 store credit' : 'Send $153.10 to this account';
+
+const VIEWS = {
+  'default': () => [`$153.10 is on its way to ${v.staff ? 'Elena’s' : 'your'} ${VISA}`, `It should be there by ${b(LAST)}.${v.staff ? '' : ' Until then there is nothing you need to do.'}`, steps([APPROVED, v.staff ? ['Sent to the bank', ...SENT.slice(1)] : SENT, ['Latest arrival', LAST, 'is-next']]) + slip(153.10) + (v.staff ? '' : tell(...CHANGE))],
+  'approved': () => [`$153.10 is approved for your ${VISA}`, `We send it to your bank today. It should be there by ${b(LAST)}.`, steps([APPROVED, ['Goes to your bank', 'Today, by 6 pm', 'is-next'], ['Latest arrival', LAST, 'is-next']]) + slip(153.10) + tell(...CHANGE)],
+  'two-cards': () => ['$331.20 is coming back in two parts', 'It goes back the way you paid: part to your card, part to your gift card.', `<section class="block"><h2 class="ui-sr">Where it goes</h2><ul class="to"><li>${ui.icon('card')}<span><b>${VISA}</b><small>On its way. It should be there by ${LAST}</small></span><b class="ui-num">$281.20</b></li><li>${ui.icon('gift')}<span><b>Gift card ending 8830</b><small>Ready to spend since Monday 28 December</small></span><b class="ui-num">$50.00</b></li></ul></section><h2 style="margin-bottom:-16px">The $281.20 to your card</h2>` + steps([APPROVED, SENT, ['Latest arrival', LAST, 'is-next']]) + slip(281.20) + tell(...CHANGE)],
+  'after-the-last-day': () => [`$153.10 should be on your ${VISA} by now`, `The last day was ${b(LAST)}. We sent it, but only your bank can see where it is.`, steps([APPROVED, SENT, ['Latest arrival', `${LAST}, 3 days ago`, 'is-next']]) + ask(true)],
+  'no-bank-reference': () => [`$153.10 should be on your ${VISA} by now`, `The last day was ${b(LAST)}. We sent it, but only your bank can see where it is.`, steps([APPROVED, SENT, ['Latest arrival', `${LAST}, yesterday`, 'is-next']]) + ask(false)],
+  'sent-back': () => [`$153.10 could not go to your ${VISA}`, 'Your bank sent it back because the card is closed. The money is with us, and you have not got it yet.', other() + steps([['Approved', 'Monday 28 December, 11:20 am', 'is-done'], ['Sent to your bank', 'Monday 28 December, 2:05 pm', 'is-done'], ['Sent back: card closed', 'Monday 4 January, 9:40 am', 'is-bad']], 'What happened')],
+  'to-account': () => [`$153.10 goes to your account ending ${(bank.acc || '10442218').slice(-3)}`, `It should be there by ${b('Friday 8 January')}.`, steps([['You chose a bank account', 'Tuesday 5 January, just now', 'is-done'], ['Goes to your bank', 'Today, by 6 pm', 'is-next'], ['Latest arrival', 'Friday 8 January', 'is-next']]) + `<div class="block"><button class="ui-btn" data-again>Change the account</button><p class="small mute">Possible until 6 pm today. After that the money is with your bank.</p></div>`],
+  'credit': () => ['$168.41 store credit is ready to spend', 'It is on your account at Larkfield and comes off by itself when you pay.', '<div class="block"><a class="ui-btn ui-btn--primary" href="#new">Go to the shop</a><button class="ui-btn ui-btn--link" data-again>Take $153.10 to a bank account instead</button><p class="small mute">You can change your mind until you spend some of it.</p></div>'],
+  'charge-removed': () => [`Your $89.00 payment is being taken off your ${VISA}`, `You cancelled within the hour, so the payment is dropped. It should be gone by ${b(LAST)}.`, steps([['Cancelled', 'Monday 28 December, 10:12 am', 'is-done'], ['Bank told to drop it', 'Monday 28 December, 10:13 am', 'is-done'], ['Gone at the latest', LAST, 'is-next']]) + `<section class="block"><h2>What to look for on your statement</h2><ul class="slip"><li class="is-it"><span>28 Dec</span><span><b>LARKFIELD</b><small>Pending. This line disappears</small></span><s class="ui-num">${money(-89)}</s></li></ul><p>You will not see a refund. The payment goes away, as if it had never been made.</p></section>` + tell(...CHANGE)] };
+
+const OF = { 'two-cards': ALL, 'charge-removed': { order: 6298, rows: [['jumper', 1, 89]], sum: 89, title: 'What you cancelled' } };
+function aside() { const o = OF[v.k] ?? RETURN; return `<aside class="side" aria-label="What the refund is for"><h2>${o.title ?? (v.staff ? 'What Elena gets back' : 'What you get back')}</h2><ul class="got">${o.rows.map(([id, n, sum]) => `<li>${pic(id, 'pic--s')}<span>${n > 1 ? `${n} × ` : ''}${ITEMS[id].name}<small>${ITEMS[id].ver}</small></span><span class="ui-num">${money(sum)}</span></li>`).join('')}</ul><dl class="ui-totals">${o.post ? `<dt>Delivery</dt><dd>${money(o.post)}</dd>` : ''}${o.fee ? `<dt>Return label</dt><dd>${money(-o.fee)}</dd>` : ''}${v.k === 'credit' ? `<dt>10% extra</dt><dd>${money(15.31)}</dd>` : ''}<div class="ui-totals__sum"><dt>${v.k === 'charge-removed' ? 'Payment' : v.k === 'credit' ? 'Store credit' : 'Refund'}</dt><dd>${money(v.k === 'credit' ? 168.41 : o.sum)}</dd></div></dl></aside>`; }
+function bar() { by('top-bar').innerHTML = v.staff ? `<header class="shop"><b>Larkfield admin</b><nav aria-label="Admin"><a href="#orders" aria-current="page">Orders</a><a href="#products">Products</a><a href="#customers">Customers</a></nav><span>${ui.icon('user')}Mia Tran</span></header><div class="staff"><div><p>Elena sees this page too.<span class="mute"> Bank reference: not here yet, by Thursday 7 January.</span></p><button class="ui-btn" data-mail>Email Elena this page</button></div></div>` : `<header class="shop"><b>Larkfield</b><nav aria-label="Shop"><a href="#new">New in</a><a href="#women">Women</a><a href="#men">Men</a><a href="#help">Help</a></nav><span>${ui.icon('user')}Elena Marsh</span></header>`; }
+function draw(focus) {
+  const [title, lead, body] = VIEWS[v.k](), o = OF[v.k] ?? RETURN;
+  by('page').innerHTML = `<div class="two"><div class="main"><header class="head"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#orders">${v.staff ? 'Orders' : 'Your orders'}</a></li><li><a href="#order">Order ${o.order}</a></li></ol></nav><h1 id="h" tabindex="-1">${title}</h1><p>${lead}</p></header>${body}</div>${aside()}</div>`;
+  ui.enhance(by('page')); if (focus) { by('h').focus({ preventScroll: true }); scrollTo(0, 0); }
+}
+function show() { const k = ui.state; v = { k: VIEWS[k] ? k : 'default', staff: k === 'staff-view' }; told = traced = false; bank = {}; way = ''; bar(); draw(); }
+
+const RULES = { an: (t) => t.trim(), bsb: (t) => /^\d{6}$/.test(t.replace(/[\s-]/g, '')), acc: (t) => /^\d{6,9}$/.test(t.replace(/[\s-]/g, '')) };
+const judge = (id) => { const el = by(id), ok = !!RULES[id](el.value); by(`${id}-e`).hidden = ok; if (ok) el.removeAttribute('aria-invalid'); else el.setAttribute('aria-invalid', 'true'); return ok; };
+document.addEventListener('change', (e) => { const t = e.target;
+  if (t.name === 'way') { way = t.value; by('acct').hidden = way !== 'bank'; by('send').hidden = false; by('send').textContent = sendWord(); }
+  if (RULES[t.id] && t.value) { if (t.id === 'bsb' && RULES.bsb(t.value)) ui.write(t, t.value.replace(/[\s-]/g, '').replace(/^(...)/, '$1-')); judge(t.id); } });
+document.addEventListener('input', (e) => { if (!RULES[e.target.id]) return; bank[e.target.id] = e.target.value; if (e.target.hasAttribute('aria-invalid')) judge(e.target.id); });
+document.addEventListener('submit', (e) => { if (e.target.id !== 'other') return; e.preventDefault(); if (!way) return;
+  if (way === 'bank') { const bad = Object.keys(RULES).filter((id) => !judge(id)); if (bad.length) return by(bad[0]).focus(); bank = Object.fromEntries(Object.keys(RULES).map((id) => [id, by(id).value])); }
+  const go = by('send'); if (go.getAttribute('aria-busy') === 'true') return; go.setAttribute('aria-busy', 'true'); setTimeout(() => { if (!go.isConnected) return; v.k = way === 'bank' ? 'to-account' : 'credit'; draw(true); }, 700); });
+document.addEventListener('click', (e) => { const on = (q) => e.target.closest(q);
+  if (on('[data-tell]')) { told = !told; by('told').outerHTML = tell(...(v.k === 'no-bank-reference' ? HERE : CHANGE)); by('told').querySelector('button').focus(); ui.say(told ? 'We will email you' : 'We will not email you'); }
+  if (on('[data-again]')) { v.k = 'sent-back'; way = 'bank'; draw(true); }
+  const m = on('[data-mail]'); if (m && !m.hasAttribute('aria-disabled')) { m.className = 'ui-btn ui-btn--done'; m.setAttribute('aria-disabled', 'true'); m.innerHTML = `${ui.icon('check')}Sent to Elena`; ui.say(`Sent to ${MAIL}`); }
+  if (on('a[href^="#"]')) e.preventDefault(); });
+by('trace').addEventListener('close', () => { if (by('trace').returnValue !== 'send') return; traced = true; by('said').value = ''; by('trace').returnValue = ''; draw(); const t = by('tracebox'); t.tabIndex = -1; t.focus(); ui.say('We have asked the payment service to trace it'); });
+show(); document.addEventListener('ui:state', show);
+</script>
+</body>
+</html>

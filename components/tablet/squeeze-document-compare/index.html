@@ -11,7 +11,7 @@
 <style>
   .sdc {
     --sdc-read: Charter, "Iowan Old Style", "Source Serif 4", Georgia, serif;
-    --sdc-hl: color-mix(in oklab, #ffd21f 28%, var(--surface)); /* a marker pen is yellow in every scheme */
+    --sdc-hl: color-mix(in oklab, #ffd21f 24%, var(--surface)); /* a marker pen is yellow in every scheme */
     position: relative; display: grid; grid-template-columns: 60px 552px minmax(0, 1fr); grid-template-rows: 60px minmax(0, 1fr);
     width: 100%; height: 100%; min-height: 560px; overflow: hidden; background: var(--bg); color: var(--text);
     user-select: none; -webkit-user-select: none;
@@ -58,6 +58,8 @@
   .sdc-sec { position: absolute; left: 0; top: 0; width: 100%; outline: 0; }
   .sdc-sec:focus-visible::after { content: ""; position: absolute; inset: -4px 6px -6px; border: 3px solid var(--accent); border-radius: 6px; pointer-events: none; }
   .sdc-no { position: absolute; left: 0; top: 0; width: 44px; text-align: center; font: 600 13px/27px var(--font-ui); color: var(--text-muted); }
+  .sdc-sec.is-pinned .sdc-no { left: 9px; width: 26px; border-radius: 7px; background: var(--accent); color: var(--on-accent); }
+  .sdc-map i.is-pinned { left: 41px; width: 14px; background: var(--accent); }
   .sdc-row { position: absolute; left: 52px; top: 0; white-space: pre; font: 17px/27px var(--sdc-read); }
   .sdc-row.is-h { font: 650 17px/34px var(--font-ui); letter-spacing: -.005em; }
   .sdc-row.is-t { font: 600 30px/40px var(--sdc-read); letter-spacing: -.015em; }
@@ -65,7 +67,7 @@
   .sdc-s { padding: 2px 0; }
   .sdc-s.is-hl { background: var(--sdc-hl); }
   .sdc-s.is-sel { background: var(--accent); color: var(--on-accent); }
-  .sdc-s.is-flash { background: var(--accent-2); color: var(--on-accent-2); }
+  .sdc-s.is-flash { background: var(--accent); color: var(--on-accent); }
   .sdc-row mark { background: none; color: inherit; font-weight: 700; text-decoration: underline 2px var(--accent); text-underline-offset: 3px; }
   .is-lights .sdc-s:not(.is-hl, .is-sel, .is-flash) { color: var(--text-muted); }
   .sdc-measure { position: absolute; visibility: hidden; left: 52px; width: 466px; white-space: normal; }
@@ -640,12 +642,11 @@
       if (pinHeld?.id !== e.pointerId) return;
       let n = (e.clientY + pinHeld.off) / map.clientHeight * DH;
       const near = bounds.reduce((m, b) => (Math.abs(b - n) < Math.abs(m - n) ? b : m), bounds[0]);
-      if (Math.abs(railY(near) - railY(n)) < 11) n = near; // section starts are sticky
-      pinHeld.want = clamp(n, bounds[0], bounds[bounds.length - 1]);
+      pinHeld.want = near; // whole sections only: half a section under its number would hide the lines people came for
     });
     const drop = (e) => {
       if (pinHeld?.id !== e.pointerId) return;
-      const f = folds[0], end = snapEdge(pinHeld.want, 90);
+      const f = folds[0], end = pinHeld.want;
       pinHeld = null; el.classList.remove('is-held'); stopMotion();
       const goal = which === 'b' ? { a: f.a, b: Math.max(f.a, end) } : { a: Math.min(f.b, end), b: f.b };
       const keep = which === 'b' ? goal.a : goal.b;
@@ -726,7 +727,15 @@
   $('form').addEventListener('submit', (e) => { e.preventDefault(); $('q').blur(); });
   $('clear').addEventListener('click', () => { $('q').value = ''; setMode('read'); $('q').focus(); });
   $('q').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Escape') { $('q').value = ''; setMode('read'); $('q').blur(); } });
-  $('open').addEventListener('click', () => { const f = mainFold(); morph([], { keep: f?.a, s1: f ? Math.min(Y(f.a), VH * .6) : undefined, done: sayFold }); $('b').focus({ preventScroll: true, focusVisible: false }); });
+  function unfoldAll() {
+    const f = mainFold(), el = document.activeElement, sec = secs.find((s) => s.el === el);
+    const lost = el === $('open') || el?.classList.contains('sdc-band');
+    // The section with the focus stays where it is, otherwise the place above the fold does.
+    const keep = sec?.shown && sec.y0 >= 0 && sec.y0 < VH ? { keep: sec.top + 1, s1: Y(sec.top + 1) } : { keep: f?.a, s1: f ? Math.min(Y(f.a), VH * .6) : undefined };
+    morph([], { ...keep, done: sayFold });
+    if (lost) $('b').focus({ preventScroll: true, focusVisible: false });
+  }
+  $('open').addEventListener('click', unfoldAll);
 
   /* ================= one sentence ================= */
   let picked = null;
@@ -748,7 +757,7 @@
     const above = y - 54 > 0;
     el.style.transform = `translate(${clamp(left - el.offsetWidth / 2, 66, 606 - el.offsetWidth)}px, ${60 + (above ? y - 52 : Math.min(y2 + 8, VH - 50))}px)`;
   }
-  function mark(s) { s.hl = !s.hl; hf.announce(s.hl ? 'Highlighted.' : 'Highlight removed.'); pick(null); dressAll(); if (mode === 'lights') setMode('lights'); draw(); }
+  function mark(s, stay) { s.hl = !s.hl; hf.announce(s.hl ? 'Highlighted.' : 'Highlight removed.'); if (stay) $('hl').textContent = s.hl ? 'Remove highlight' : 'Highlight'; else pick(null); dressAll(); if (mode === 'lights') setMode('lights'); draw(); }
   $('hl').addEventListener('click', () => picked && mark(picked));
   $('ex').addEventListener('click', () => { if (picked) { const s = picked; pick(null); addCard(s); } });
 
@@ -816,7 +825,7 @@
   /* Go to where a quote came from. A fold gives up only as much as it takes to show it. */
   function source(s) {
     const a = s.rows[0].top - 6, b = s.rows[s.rows.length - 1].top + LINE + 6;
-    const show = () => { s.flash = true; dressSent(s); setTimeout(() => { s.flash = false; dressSent(s); }, 900); hf.announce(`Section ${s.sec.i + 1}: ${s.text}`); };
+    const show = () => { sents.forEach((o) => { if (o.flash && o !== s) { o.flash = false; dressSent(o); } }); s.flash = true; dressSent(s); setTimeout(() => { s.flash = false; dressSent(s); }, 900); hf.announce(`Section ${s.sec.i + 1}: ${s.text}`); };
     if (mode !== 'read') { if (!hidden((a + b) / 2, folds)) { const y = Y(a); if (y < 0 || y > VH - 90) morph(folds, { keep: a, s1: VH * .35, done: show }); else show(); return; } return setMode('read', { keep: a, s1: VH * .35, done: show }); }
     const f = folds.find((x) => x.a < b && x.b > a);
     if (!f) {
@@ -875,25 +884,29 @@
 
   /* ================= keyboard ================= */
   let pinned = null;
+  function setPin(s) { // the first of two sections shows that it is waiting, on the page and on the rail
+    pinned = s;
+    secs.forEach((x, i) => { x.el.classList.toggle('is-pinned', x === s); bars[i].classList.toggle('is-pinned', x === s); });
+  }
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
     const sec = secs.find((s) => s.el === document.activeElement), key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     const move = { ArrowDown: 60, ArrowUp: -60, PageDown: VH * .7, PageUp: -VH * .7, Home: -1e5, End: 1e5 }[key];
     if (key === ' ' && !e.target.closest('button')) { e.preventDefault(); scroll(VH * .7, 'all'); return draw(); }
     if (move) { e.preventDefault(); stopMotion(); scroll(move, folds.length && sec ? passageAt((sec.y0 + sec.y1) / 2) : 'all'); return draw(); }
-    if (key === 'Escape') { if (picked) return pick(null); if (mode !== 'read') return setMode('read'); if (folds.length) return $('open').click(); return; }
+    if (key === 'Escape') { if (picked) return pick(null); if (mode !== 'read') return setMode('read'); if (pinned) { setPin(null); return hf.announce('Pin removed.'); } if (folds.length) unfoldAll(); return; }
     if (key === '+' || key === '=') { const f = folds.find((x) => sec && Math.abs(x.a - sec.end) < 60) || folds.find((x) => sec && Math.abs(x.b - sec.top) < 60) || mainFold(); if (f && mode === 'read') openFold(f); return; }
     if (!sec) return;
     if (key === 'ArrowRight' || key === 'ArrowLeft') {
       const i = picked?.sec === sec ? sec.sents.indexOf(picked) : key === 'ArrowRight' ? -1 : sec.sents.length;
       e.preventDefault(); return pick(sec.sents[clamp(i + (key === 'ArrowRight' ? 1 : -1), 0, sec.sents.length - 1)], true);
     }
-    if (key === 'h' && picked) return mark(picked);
+    if (key === 'h' && picked) return mark(picked, true); // still chosen, so E can follow
     if (key === 'e' && picked) { const s = picked; pick(null); return addCard(s); }
     if (mode !== 'read') return;
     if (key === 'p') {
-      if (!pinned || pinned === sec) { pinned = pinned === sec ? null : sec; return hf.announce(pinned ? `Section ${sec.i + 1} pinned. Press P on another section to bring them together.` : 'Pin removed.'); }
-      const [u, l] = pinned.i < sec.i ? [pinned, sec] : [sec, pinned]; pinned = null;
+      if (!pinned || pinned === sec) { setPin(pinned === sec ? null : sec); return hf.announce(pinned ? `Section ${sec.i + 1} pinned. Press P on another section to bring them together.` : 'Pin removed.'); }
+      const [u, l] = pinned.i < sec.i ? [pinned, sec] : [sec, pinned]; setPin(null);
       if (l.i - u.i < 2) return hf.announce('These sections are already next to each other.');
       return morph([{ a: u.end, b: l.top }], { keep: u.end, s1: VH * .46, done: sayFold });
     }
@@ -902,8 +915,9 @@
       let nf = { a: sec.i ? sec.top : 60, b: sec.end };
       const rest = folds.filter((f) => { if (f.a <= nf.b + 1 && f.b >= nf.a - 1) { nf = { a: Math.min(f.a, nf.a), b: Math.max(f.b, nf.b) }; return false; } return true; });
       const next = secs.find((s) => s.i > sec.i && s.shown) || secs.slice(0, sec.i).reverse().find((s) => s.shown);
+      const s1 = clamp(Y(nf.a), 60, VH * .55); // read before the focus moves: focusing the next section may scroll
       next?.el.focus({ preventScroll: true });
-      return morph([...rest, nf].sort((a, b) => a.a - b.a), { keep: nf.a, done: sayFold });
+      return morph([...rest, nf].sort((a, b) => a.a - b.a), { keep: nf.a, s1, done: sayFold });
     }
   });
   // Tabbing through sections keeps the focused one on screen.

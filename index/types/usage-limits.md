@@ -3,18 +3,19 @@
 
 See how much of a plan is used, and act before a limit or a high bill hits.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: usage meter, quota, plan limits, credits, upgrade prompt, spend limit, budget alert, auto-recharge, paywall, feature gating, storage full, rate limit, overage.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+7 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: usage meter, quota, plan limits, credits, upgrade prompt, spend limit, budget alert, auto-recharge, paywall, feature gating, storage full, rate limit, overage, metered usage, feature gate, storage limit, top-up, cost estimate, credit estimate, price before running.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If your plans include an amount of something: runs, storage, seats: **Usage meters with reset date** (`meters-with-a-date`). It answers how much is left and whether it lasts until the reset. Build it first.
 - If one action can go past the limit: an upload, an import, a send, an invitation: **Limit warning in context** (`told-in-time`). People do not read a usage page first. Warn where they act, with ways to finish.
+- If one press spends credit, and its settings change how much: AI, bulk enrichment, sends: **Cost estimate before you run it** (`estimate-before-run`). The figure beside the button follows every setting, so nobody has to press to find out.
 - If a higher plan has a feature this person could use: **Locked feature with upgrade** (`locked-but-visible`). A preview with their own data shows the value. A lock icon alone shows nothing.
 - If the bill grows with use and has no natural end: **Spending limit** (`your-own-ceiling`). The customer picks the worst case. That takes the fear out of paying by use.
 - If customers pay for use before they have it: AI, messages, calls: **Prepaid credit with auto top-up** (`prepaid-credits`). Nobody gets a surprise bill, and auto top-up keeps work from stopping.
-- If many jobs share one allowance and only some of them matter: **Priority order at the limit** (`priority-at-the-limit`). The important ones keep their share when the rest has to wait.
+- If many jobs share one allowance and only some of them matter: **Priority order at the limit** (`priority-at-the-limit`). The important ones keep their share when the rest has to wait, and it costs nothing.
 
 ## Compare
 
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Usage meters with reset date | How much is left? | On a settings page | Add more, or pause something | Everything of that kind stops | Admin buys, members ask | Medium: counting, forecast |
 | Limit warning in context | Does this fit? | In the middle of a task | Leave out, make room or add | This one action is held back | Everybody has a way on | Medium: check before the action |
+| Cost estimate before you run it | What will this run cost? | Before every larger run | Change a setting, or run | It offers the part that fits | Everybody who may run it | High: estimate, cap, partial runs |
 | Locked feature with upgrade | What would I get? | Where the feature lives | Try it, or ask | Does not apply | Admin starts, members ask | High: preview from own data |
 | Spending limit | What is the most I pay? | Set once, then by alert | Choose an amount | Paid extras stop, or only tell | Whoever pays the bill | High: near-live cost, clean stop |
 | Prepaid credit with auto top-up | How long does it last? | On topping up | Add credit | Stops at zero, unless topped up | Whoever has the card | High: ledger, failed charges |
@@ -31,32 +33,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Usage meters with reset date (`meters-with-a-date`)
 
-One bar per resource: how much is left, when it resets, and whether it lasts until then. Best for: Plans with several limits, such as runs, storage and seats, shared by a team. Avoid when: Nothing is limited, or nearly nobody ever gets near a limit. Then a warning at the action is enough.
+One bar per resource: how much is left, when it resets, and whether it lasts until then. Best for: Plans with several limits, such as runs, storage and seats, shared by a team. Avoid when: Nothing is limited, or nearly nobody ever gets near a limit. Then a warning at the action is enough. In the test: Calm. The one coloured row says what is wrong and until when, and the free way out is one press away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/meters-with-a-date.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/meters-with-a-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/meters-with-a-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/meters-with-a-date.html)
 
 ### 2. Limit warning in context (`told-in-time`)
 
-When an upload will not fit, it says so before it starts and offers ways to finish. Best for: Uploads, imports, sends and invitations: anything where one action can use a lot at once. Avoid when: Each action uses very little. Then warn once, in a banner or on the usage page.
+When an upload will not fit, it says so before it starts and offers ways to finish. Best for: Uploads, imports, sends and invitations: anything where one action can use a lot at once. Avoid when: Each action uses very little. Then warn once, in a banner or on the usage page. In the test: Helpful at the right moment: it names the file to leave out, and money is the last of three ways.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/told-in-time.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/told-in-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/told-in-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/told-in-time.html)
 
-### 3. Locked feature with upgrade (`locked-but-visible`)
+### 3. Cost estimate before you run it (`estimate-before-run`)
 
-A paid feature stays in its place and shows part of your own data, with a trial or a request. Best for: Features of a higher plan that work on data the customer already has: reports, workload, history. Avoid when: The person can never get it, or the feature is a safety basic that should not be sold separately.
+Beside the button stands what this run will cost, and it changes with every setting. Best for: AI jobs, enrichment, exports and bulk sends that are paid by use, where settings change the price a lot. Avoid when: Every run costs about the same, or next to nothing. Then say the price once, on the plan page. In the test: Like a taxi with a fixed top price: you see the amount, play with the settings and press without worry.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/estimate-before-run.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/estimate-before-run.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/estimate-before-run-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/estimate-before-run.html)
+
+### 4. Locked feature with upgrade (`locked-but-visible`)
+
+A paid feature stays in its place and shows part of your own data, with a trial or a request. Best for: Features of a higher plan that work on data the customer already has: reports, workload, history. Avoid when: The person can never get it, or the feature is a safety basic that should not be sold separately. In the test: Persuasive without being pushy, because the headline and the rows are the team's own.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/locked-but-visible.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/locked-but-visible.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/locked-but-visible-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/locked-but-visible.html)
 
-### 4. Spending limit (`your-own-ceiling`)
+### 5. Spending limit (`your-own-ceiling`)
 
-You type the most you want to spend a month, when to be told, and what stops at the limit. Best for: Prices by use where the bill can grow without anybody pressing a button. Avoid when: The price is flat, or stopping would do more harm than the cost, such as a shop that goes offline.
+You type the most you want to spend a month, when to be told, and what stops at the limit. Best for: Prices by use where the bill can grow without anybody pressing a button. Avoid when: The price is flat, or stopping would do more harm than the cost, such as a shop that goes offline. In the test: Reassuring: the worst case is a number you typed, and what stops is written next to it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/your-own-ceiling.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/your-own-ceiling.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/your-own-ceiling-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/your-own-ceiling.html)
 
-### 5. Prepaid credit with auto top-up (`prepaid-credits`)
+### 6. Prepaid credit with auto top-up (`prepaid-credits`)
 
-You pay in advance, see how long the credit lasts, and let your card refill it below a set amount. Best for: AI, text messages, calls, postage and other things with a real cost for each use. Avoid when: Use is small and steady, or customers pay by invoice. Then a bill at the end is less work.
+You pay in advance, see how long the credit lasts, and let your card refill it below a set amount. Best for: AI, text messages, calls, postage and other things with a real cost for each use. Avoid when: Use is small and steady, or customers pay by invoice. Then a bill at the end is less work. In the test: Clear as a bus card: one amount, one date, one button.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/prepaid-credits.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/prepaid-credits.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/prepaid-credits-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/prepaid-credits.html)
 
-### 6. Priority order at the limit (`priority-at-the-limit`)
+### 7. Priority order at the limit (`priority-at-the-limit`)
 
-New idea, not seen in a product yet. Put your automations in order. A line shows which ones the remaining runs are enough for. Best for: Many automations, agents or sends that share one allowance, when some matter far more than others. Avoid when: There are only one or two things that use the allowance, or adding more is cheap and nobody minds.
+New idea, not seen in a product yet. Put your automations in order. A line shows which ones the remaining runs are enough for. Best for: Many automations, agents or sends that share one allowance, when some matter far more than others. Avoid when: There are only one or two things that use the allowance, or adding more is cheap and nobody minds. In the test: Makes a hard decision early and calmly. Moving a row shows straight away who loses out.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/priority-at-the-limit.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/priority-at-the-limit.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/priority-at-the-limit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/priority-at-the-limit.html)
 
 ## Pitfalls
@@ -66,6 +73,7 @@ New idea, not seen in a product yet. Put your automations in order. A line shows
 - Going ahead and failing halfway, so nobody knows which files or messages went out
 - "Limit reached" with an upgrade button as the only way on. Leaving something out is often enough
 - An upgrade button for somebody who cannot buy. Give them a request with a name on it
+- A switch or a single button that charges a card or deletes files without saying so first
 - Not saying what still works. People fear that their data is gone
 - A budget that only sends an email, but looks like a limit that stops things
 - Exact figures from a count that runs a day behind. Say until when it was counted
@@ -73,9 +81,41 @@ New idea, not seen in a product yet. Put your automations in order. A line shows
 - Things that never reset, such as storage, listed as if the 1st of the month would help
 - Auto top-up without a maximum a month
 - Checking the limit only in the browser. Somebody else may use the rest in the meantime, so check again on the server when the action starts
+- An estimate that is too low. Round up, name the most it can cost, and stop there
+- A price on every tiny action. Below a small amount say nothing, or people stop trying things
+
+## Test results
+
+agent-driven browser session, same goals on every option "Cost estimate before you run it" was added and tested later, with the prepaid credit and the upload warning beside it. Goal 5 came with it and was tried on these three only. Its goal 4 starts with $1.20 left, because it has no state at zero., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A plan with several allowances, and people asking whether it lasts: **Usage meters with reset date**. The day it runs out is there without a press, with a free way (3 presses) and a paid way (2) on the same page.
+- Best for One action that can go over the limit, such as an upload or an import: **Limit warning in context**. One press finished the job for free, because it names what to leave out. It says nothing about the month, so pair it with the meters.
+- Best for One press that spends credit, where the settings change the price: AI, enrichment, bulk sends: **Cost estimate before you run it**. The only one of the three tried that gave the price of a job beforehand. Two settings took it from $2.55 to $0.65, a third press ran it. It says nothing about the month.
+- Best for A feature that belongs to a higher plan: **Locked feature with upgrade**. One press starts it for free, and members can ask. It answers none of the questions about amounts, so it never replaces a meter.
+- Best for Fear of a high bill: **Spending limit**. Two presses and an amount give a stop and two warnings. Only this one and prepaid credit reached the goal of never being caught out.
+- Best for Pay before use, with work that must not stop: **Prepaid credit with auto top-up**. Auto top-up was on in two presses, with a maximum a month. After zero, two presses sent everything that waited.
+- Best for Many automations on one allowance, and no money to add: **Priority order at the limit**. The important ones were safe without a press. On the usage meters the same took three, and two automations had to be paused completely.
+
+Goals:
+1. Are we going to be all right until the new period starts, or will something dry up before then?
+2. Get on with things without paying a cent more.
+3. Throw money at it, but tell me the price first.
+4. See to it that we are never caught out again, by a big bill or by things going quiet without a word.
+5. It hit zero this morning. What is dead, what is still fine, and get it going again. (hard case)
+6. A big job. Find out beforehand what it will set you back, bring that down, and only then let it go.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Usage meters with reset date | 4/5 | 1.4 | 4/5 | 5.8 | 4/5 | 1.4 | 4/5 | 5.8 | 0 |
+| Limit warning in context | 3/6 | 0.8 | 3/6 | 4.5 | 3/6 | 0.8 | 3/6 | 4.5 | 0 |
+| Cost estimate before you run it | 4/6 | 1.7 | 4/6 | 4.8 | 4/6 | 1.7 | 4/6 | 4.8 | 0 |
+| Locked feature with upgrade | 2/5 | 0.6 | 2/5 | 3.2 | 2/5 | 0.6 | 2/5 | 3.2 | 0 |
+| Spending limit | 4/5 | 1.2 | 4/5 | 5.6 | 4/5 | 1.2 | 4/5 | 5.4 | 0 |
+| Prepaid credit with auto top-up | 4/6 | 1 | 4/6 | 4.8 | 4/6 | 1 | 4/6 | 4.8 | 0 |
+| Priority order at the limit | 4/5 | 0.4 | 4/5 | 5.6 | 4/5 | 0.4 | 4/5 | 5.6 | 0 |
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Automation overviews and runs](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs.md), [Analytics screens](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md), [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md)
+[Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Automation overviews and runs](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs.md), [Analytics screens](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md), [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md), [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=usage-limits. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.json

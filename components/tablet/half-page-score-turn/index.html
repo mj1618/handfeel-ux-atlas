@@ -17,7 +17,7 @@
   }
   .hps [hidden] { display: none !important; }
   .hps-stage { position: absolute; inset: 0; touch-action: none; cursor: pointer; }
-  .hps-stage:focus-visible { outline-offset: -4px; }
+  .hps-stage:focus { outline: 0; }
 
   /* A sheet is what is on the stand: a new top half over what is left of the old page. */
   .hps-sheet { position: absolute; inset: 0; background: var(--new); isolation: isolate; }
@@ -88,14 +88,14 @@
   .hps-say { flex: 1; font-size: 14px; line-height: 18px; color: var(--text-muted); } .hps-say b { color: var(--text); font-weight: 650; }
 
   .hps button.hps-out { position: absolute; right: 0; top: 0; width: 60px; height: 60px; padding: 0; color: var(--text-muted); border-radius: 0 0 0 14px; }
-  .hps-toast { position: absolute; left: 50%; bottom: 7px; z-index: 3; translate: -50% 0; padding: 11px 18px; border-radius: 22px; background: var(--text); color: var(--bg); font-weight: 600; pointer-events: none; }
+  .hps-toast { position: absolute; left: 426px; bottom: 7px; z-index: 3; translate: -50% 0; padding: 11px 18px; border-radius: 22px; background: var(--text); color: var(--bg); font-weight: 600; pointer-events: none; }
   .hps-list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
   @media (prefers-reduced-motion: reduce) { .hps * { transition: none !important; } }
 </style>
 
 <main class="hps" id="hps">
   <svg class="hps-defs" id="hps-defs" aria-hidden="true"></svg>
-  <div class="hps-stage" id="hps-stage">
+  <div class="hps-stage" id="hps-stage" tabindex="-1" role="group" aria-label="Music">
     <div class="hps-sheet"></div><div class="hps-sheet" hidden></div>
     <div class="hps-edge" id="hps-edge" hidden></div>
     <div class="hps-now" id="hps-now" hidden><i></i><span class="hps-count" id="hps-count"></span></div>
@@ -167,7 +167,7 @@
     });
   }
   /* Where the systems sit on each page. Page 2 has five, so its gaps differ from its neighbours, as in print. */
-  const TOPS = [[128, 268, 408, 548, 688, 828], [84, 246, 404, 588, 770], [76, 216, 392, 560, 712, 850], [76, 222, 368, 520, 684, 836]];
+  const TOPS = [[128, 260, 408, 558, 694, 828], [84, 246, 407, 588, 770], [84, 234, 400, 560, 712, 850], [84, 234, 406, 558, 698, 840]];
   const TALL = 94, LEFT = 58, RIGHT = 716, PER = 4, PAGES = TOPS.length, LAST = (PAGES - 1) * 2;
   const systems = []; let first = 0;
   TOPS.forEach((tops, page) => tops.forEach((y) => { systems.push({ page, y, first }); first += PER; }));
@@ -223,19 +223,22 @@
       g += `<g transform="translate(${LEFT + 5} 0)">${clefG}</g><g transform="translate(${LEFT + 5} 66)">${clefF}</g><g transform="translate(${LEFT + 32} 0)">${sharp}</g><g transform="translate(${LEFT + 32} 73)">${sharp}</g>`;
       if (!si) for (const y of [0, 66]) g += `<text class="hps-t" x="${LEFT + 46}" y="${y + 13.5}" font-size="19" font-weight="700">3</text><text class="hps-t" x="${LEFT + 46}" y="${y + 27.5}" font-size="19" font-weight="700">4</text>`;
       g += `<text class="hps-t" x="${LEFT - 3}" y="-7" font-size="13" text-anchor="end">${s.first + 1}</text>`;
-      let arc = null;
+      let arc = null, inkTop = -18, inkLow = TALL;
       for (let k = 0; k < PER; k++) {
         const bar = bars[s.first + k], { x, w } = place(s.first + k), X = (at) => x + 15 + at / 6 * (w - 20);
         const [r, high, low] = voice(bar.right, X, (st) => 28 - (st - 2) * 3.5, [0, 28], 6);
-        const [l] = voice(bar.left, X, (st) => 94 - (st + 10) * 3.5, [66, 94], -6);
+        const [l, , deep] = voice(bar.left, X, (st) => 94 - (st + 10) * 3.5, [66, 94], -6);
+        inkLow = Math.max(inkLow, deep + 3);
         g += r + l + (s.first + k === TOTAL - 1 ? `<path class="hps-line" stroke-width="1.2" d="M${RIGHT - 7} 0V${TALL}"/><path class="hps-line" stroke-width="4" stroke-linecap="butt" d="M${RIGHT - 1.5} 0V${TALL}"/>` : `<path class="hps-line" stroke-width="1.2" d="M${n1(x + w)} 0V28M${n1(x + w)} 66V94"/>`);
         if (bar.dyn) g += `<text class="hps-t" x="${n1(X(0) - 6)}" y="${n1(clamp(low + 16, 50, 64))}" font-size="19" font-weight="700" font-style="italic">${bar.dyn}</text>`;
         if (s.first + k === TOTAL - 4) g += `<text class="hps-t" x="${n1(X(0) + 26)}" y="49" font-size="15" font-style="italic">rit.</text>`;
         if (k % 2 === 0) arc = [X(0), high]; else {
           const x2 = X(bar.right.at(-1).at), y = Math.min(arc[1], high, 0) - 6;
+          inkTop = Math.min(inkTop, y - 7);
           g += `<path class="hps-ink" d="M${n1(arc[0])} ${n1(y)}Q${n1((arc[0] + x2) / 2)} ${n1(y - 13)} ${n1(x2)} ${n1(y)}Q${n1((arc[0] + x2) / 2)} ${n1(y - 10)} ${n1(arc[0])} ${n1(y)}z"/>`;
         }
       }
+      s.ink = [s.y + inkTop, s.y + inkLow]; // stems, beams and slurs reach past the staves
       pages[s.page] += `<g transform="translate(0 ${s.y})">${g}</g>`;
     });
     pages[0] += `<text class="hps-t" x="384" y="88" font-size="27" font-weight="700" text-anchor="middle">Ferry at First Light</text><text class="hps-t" x="${LEFT}" y="107" font-size="14" font-style="italic">Gently rocking</text><text class="hps-t" x="${RIGHT}" y="100" font-size="14" text-anchor="end">Odile Marren</text>`;
@@ -246,13 +249,14 @@
 
   /* ================= The split =================
      One line cuts two different pages, so a clean place is a gap that both pages share. */
-  const gapsOf = (page) => { const t = TOPS[page]; return t.slice(0, -1).map((y, i) => [y + TALL + 4, t[i + 1] - 16]); };
+  const inkOf = (page) => systems.filter((s) => s.page === page).map((s) => s.ink);
+  const gapsOf = (page) => { const t = inkOf(page); return t.slice(0, -1).map((s, i) => [s[1], t[i + 1][0]]); };
   const JOINS = Array.from({ length: PAGES - 1 }, (_, j) => {
     const clean = [];
-    for (const [a, b] of gapsOf(j)) for (const [c, d] of gapsOf(j + 1)) { const lo = Math.max(a, c), hi = Math.min(b, d); if (hi - lo >= 8) clean.push(Math.round((lo + hi) / 2)); }
+    for (const [a, b] of gapsOf(j)) for (const [c, d] of gapsOf(j + 1)) { const lo = Math.max(a, c), hi = Math.min(b, d); if (hi - lo >= 4) clean.push(Math.round((lo + hi) / 2)); }
     return { clean, y: clean.reduce((m, y) => Math.abs(y - H / 2) < Math.abs(m - H / 2) ? y : m) };
   });
-  const slices = (page, y) => TOPS[page].findIndex((t) => y > t - 10 && y < t + TALL + 4) + 1; // 0 is clean, else the system it cuts
+  const slices = (page, y) => inkOf(page).findIndex(([a, b]) => y > a && y < b) + 1; // 0 is clean, else the system it cuts
 
   /* ================= On the stand =================
      k counts half turns. Even: page k/2 alone. Odd: the top of the next page over the bottom of this one. */
@@ -335,7 +339,7 @@
     const to = clamp(k + dir * size(), 0, LAST);
     turnedAt = now;
     if (to === k) return bump(dir);
-    $('say').innerHTML = '';
+    $('say').innerHTML = ''; $('toast').hidden = true;
     if (hf.reducedMotion || perform) return land(to);
     pending = to;
     const ms = 150 * (1 - p0), t0 = performance.now();
@@ -358,7 +362,7 @@
     if (anim) land(pending);
     const box = root.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
     const near = mixed(k) && !perform && Math.abs(y - joinOf(k).y) <= 22;
-    press = { id: e.pointerId, x: e.clientX, y: e.clientY, at: x, near, grip: near && Math.abs(x - W / 2) < 60, kind: '', from: near ? joinOf(k).y : 0, t: e.timeStamp, px: e.clientX, v: 0 };
+    press = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: e.timeStamp, at: x, near, grip: near && Math.abs(x - W / 2) < 60, kind: '', from: near ? joinOf(k).y : 0, t: e.timeStamp, px: e.clientX, v: 0 };
     stage.setPointerCapture(e.pointerId);
     if (press.grip) cut.classList.add('is-held');
   });
@@ -387,8 +391,10 @@
     cut.classList.remove('is-held');
     if (p.kind === 'split') { marks(false); return e.type === 'pointerup' ? drop(joinOf(k).y) : (joinOf(k).y = p.from, paint()); }
     if (e.type !== 'pointerup') return paint();
+    // A hand in a hurry smears. Short and quick is still a tap, whichever way it slid.
+    if (p.kind && !p.grip && e.timeStamp - p.t0 < 250 && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < 40) { paint(); return turn(p.at < W / 3 ? -1 : 1); }
     if (p.kind === 'swipe') {
-      const dir = dx < 0 ? 1 : -1, flick = Math.sign(-p.v) === dir && Math.abs(p.v) > 0.3;
+      const dir = dx < 0 ? 1 : -1, flick = Math.sign(-p.v) === dir && Math.abs(e.clientX - p.x0) >= 40 && Math.max(Math.abs(p.v), Math.abs(e.clientX - p.x0) / (e.timeStamp - p.t0)) > 0.2;
       if (Math.abs(dx) > W * 0.12 || flick) { stage.style.transform = ''; return turn(dir, clamp(Math.abs(dx) / (W * 0.55), 0.01, 0.95)); }
       return paint();
     }
@@ -400,7 +406,7 @@
   const marks = (on) => { $('gaps').innerHTML = on ? joinOf(k).clean.map((y) => `<div class="hps-gap" style="top:${y}px"></div>`).join('') : ''; };
   function drop(y) {
     const j = joinOf(k), near = j.clean.reduce((m, c) => Math.abs(c - y) < Math.abs(m - y) ? c : m);
-    j.y = Math.abs(near - y) <= 45 ? near : Math.round(y);
+    j.y = Math.abs(near - y) <= 45 || y <= 150 || y >= 880 ? near : Math.round(y);
     paint();
     toast(cut.classList.contains('is-bad') ? 'Split saved, but it cuts through a system' : `Split saved for pages ${lowPage(k) + 1} and ${topPage(k) + 1}`);
   }
@@ -496,8 +502,9 @@
     $('sound').setAttribute('aria-label', `Sound: ${$('sound').textContent}`);
     $('whole').setAttribute('aria-pressed', mode === 'whole'); $('halfm').setAttribute('aria-pressed', mode === 'half');
   }
-  // Pedals send Space or Enter. After a tap on Play those must turn the page, not press Play again.
-  $('play').addEventListener('click', (e) => { playing ? stop() : play(); if (e.detail) $('play').blur(); });
+  $('play').addEventListener('click', () => { playing ? stop() : play(); });
+  // Pedals send Space or Enter. After a tap on any button those must turn the page, not press the button again.
+  root.addEventListener('click', (e) => { if (e.detail) e.target.closest('button')?.blur(); });
   const tempo = (d) => { bpm = clamp(bpm + d, 48, 240); label(); hf.announce(`${bpm} beats a minute`); };
   $('slower').addEventListener('click', () => tempo(-12));
   $('faster').addEventListener('click', () => tempo(12));
@@ -510,22 +517,25 @@
   }
   $('whole').addEventListener('click', () => setMode('whole'));
   $('halfm').addEventListener('click', () => setMode('half'));
-  function setPerform(on) {
+  let byKey = false;
+  function setPerform(on, keyed) {
     perform = on;
     root.classList.toggle('is-perform', on);
     $('up').hidden = $('down').hidden = on; $('out').hidden = !on; cut.tabIndex = on ? -1 : 0;
-    (on ? $('out') : $('perform')).focus({ preventScroll: true });
+    // Focus rests on the music, never on the cross: a pedal's Space or Enter would leave the mode in mid-piece.
+    if (on) { byKey = keyed; stage.focus({ preventScroll: true }); } else if (byKey) $('perform').focus({ preventScroll: true });
     hf.announce(on ? 'Performance mode. Only page turns work' : 'Controls are back');
   }
-  $('perform').addEventListener('click', () => setPerform(true));
+  $('perform').addEventListener('click', (e) => setPerform(true, !e.detail));
   $('out').addEventListener('click', () => setPerform(false));
 
   /* ---- sound: off until asked for ---- */
   let heard = 'off', ac = null;
   $('sound').addEventListener('click', () => {
     heard = { off: 'click', click: 'piano', piano: 'off' }[heard];
-    if (heard !== 'off') { ac ??= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); }
-    label(); hf.announce($('sound').getAttribute('aria-label'));
+    label(); // first the answer: opening the sound device can take a while
+    if (heard !== 'off') setTimeout(() => { ac ??= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); }, 40);
+    hf.announce($('sound').getAttribute('aria-label'));
   });
   function tone(freq, len, vol, type) {
     if (!ac || ac.state !== 'running') return;

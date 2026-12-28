@@ -44,6 +44,8 @@
   .mrm .mrm-round { height: 46px; padding: 0 16px 0 12px; display: flex; align-items: center; gap: 7px; border-radius: 23px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 15px; font-weight: 600; }
   .mrm .mrm-round:active { background: var(--surface-2); }
   .mrm-side { left: 16px; bottom: 8px; }
+  .mrm-side small { display: block; font-size: 13px; line-height: 15px; font-weight: 500; color: var(--accent); }
+  .mrm-side span { line-height: 17px; }
   .mrm-view { right: 16px; bottom: 8px; }
   .mrm-undo { left: 16px; top: 6px; animation: mrm-in 260ms var(--ease-out); }
   @keyframes mrm-in { from { transform: translateX(-30px); opacity: 0; } }
@@ -72,7 +74,7 @@
   .mrm-days span { position: absolute; top: 62px; transform: translateX(-50%); font-size: 13px; line-height: 18px; color: var(--text-muted); white-space: nowrap; }
 
   /* ---- the card ---- */
-  .mrm-card { flex: none; position: relative; height: 218px; margin: 0 12px 14px; padding: 12px 16px; border-radius: calc(var(--radius) * 1.8); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+  .mrm-card { flex: none; position: relative; height: 226px; margin: 0 12px 12px; padding: 12px 16px; border-radius: calc(var(--radius) * 1.8); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
   .mrm-in { height: 100%; display: flex; flex-direction: column; }
   .mrm-in.is-new { animation: mrm-swap 200ms var(--ease-out); }
   @keyframes mrm-swap { from { opacity: 0; transform: translateY(6px); } }
@@ -82,9 +84,10 @@
   .mrm-name b small { font-size: 14px; font-weight: 500; color: var(--text-muted); }
   .mrm .mrm-jump { min-height: 44px; margin: 0 -8px; padding: 0 8px; display: flex; align-items: center; gap: 6px; border-radius: 10px; font-size: 16px; font-weight: 650; color: var(--accent); }
   .mrm .mrm-jump:disabled { color: var(--text); cursor: default; }
+  .mrm .mrm-jump:focus-visible { outline-offset: -3px; }
   .mrm-why { flex: 1; font-size: 14px; line-height: 18px; color: var(--text-muted); }
   .mrm-why li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mrm-cap { padding: 0 0 6px !important; font-size: 14px; line-height: 18px; font-weight: 600; }
+  .mrm-cap { padding: 5px 0 6px !important; font-size: 14px; line-height: 18px; font-weight: 600; }
   .mrm-cap.is-weak { color: var(--warn); }
   .mrm-lifts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .mrm .mrm-lifts button { min-height: 48px; padding: 4px 6px; border-radius: 14px; background: var(--surface-2); font-size: 14px; line-height: 17px; font-weight: 650; text-align: center; transition: transform var(--dur-1); }
@@ -95,6 +98,7 @@
   .mrm-groups small { font-size: 14px; font-weight: 400; color: var(--text-muted); }
   .mrm .mrm-groups button:not(:disabled) small { color: var(--accent); font-weight: 650; }
   .mrm-groups button:disabled { cursor: default; }
+  .mrm .mrm-groups button.is-far small { color: var(--text); font-weight: 650; }
 
   .mrm-ghost { position: absolute; z-index: 9; left: 0; top: 0; width: 50px; height: 50px; margin: -25px; border-radius: 50%; background: color-mix(in srgb, var(--text) 26%, transparent); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--surface) 70%, transparent); pointer-events: none; }
 
@@ -257,7 +261,7 @@
       shades[m.id] = f;
     }
     for (const p of parts) {
-      const f = shades[p.m.id], col = `color-mix(in srgb, var(--accent) ${(f * 112).toFixed(1)}%, var(--surface))`, h = clamp((f - .47) / .06, 0, 1);
+      const f = shades[p.m.id], col = `color-mix(in srgb, var(--accent) ${Math.min(100, f * 112).toFixed(1)}%, var(--surface))`, h = clamp((f - .47) / .06, 0, 1);
       for (const el of p.fills) el.style.fill = col;
       for (const el of p.hatch) { el.style.opacity = h * .8; el.style.display = h ? '' : 'none'; }
     }
@@ -300,7 +304,7 @@
     el.setAttribute('aria-valuenow', Math.round(T));
     el.setAttribute('aria-valuetext', `${T < .5 ? 'Now' : stamp(T)}, ${muscles.filter((m) => rec(m, T) >= READY).length} of ${muscles.length} muscles ready`);
   }
-  root.querySelector('.mrm-days').innerHTML = [['Now', 0], ['Tonight', 13], ['Fri', 24], ['Sat', 48], ['Sun', 72]].map(([d, h]) => `<span style="left:${h / SPAN * 100}%">${d}</span>`).join('');
+  root.querySelector('.mrm-days').innerHTML = [['Now', 0], ['Fri 7 am', 24], ['Sat 7 am', 48], ['Sun 7 am', 72]].map(([d, h]) => `<span style="left:${h / SPAN * 100}%">${d}</span>`).join('');
   function paintMarks() {
     $('marks').innerHTML = muscles.map((m) => [m.id, readyAt(m, 0)]).filter(([, h]) => h > 0 && h <= SPAN).map(([id, h]) => `<i class="mrm-mark ${id === sel ? 'is-on' : ''}" style="left:${h / SPAN * 100}%"></i>`).join('')
       + added.map((l) => `<i class="mrm-mark is-lift" style="left:${l.at / SPAN * 100}%"></i>`).join('');
@@ -368,12 +372,12 @@
       const put = (el, html) => { if (el._h !== html) { el._h = html; el.innerHTML = html; } };
       put(name.lastElementChild, `${pc}% <small>recovered</small>`);
       const ready = pc >= READY;
-      jump.disabled = ready;
+      jump.disabled = ready || at > SPAN; // past the end of the slider there is nowhere to glide to
       put(jump, ready ? 'Ready to train' : `Ready ${stamp(at)}<span style="font-weight:400;color:var(--text-muted)">in ${ahead(at - T)}</span>`);
       jump.dataset.t = at;
       const from = lifts.filter((l) => l.at <= T && load(l, sel) * fade(T - l.at, m.hours) > .02).sort((a, b) => load(b, sel) * fade(T - b.at, m.hours) - load(a, sel) * fade(T - a.at, m.hours)).slice(0, 2);
       put(why, from.length ? from.map((l) => `<li>${L[l.k][0]} ${l.sets}\u00d7${l.reps}, ${l.at < 0 ? stamp(l.at) : l.at < .5 ? 'just added' : 'planned ' + stamp(l.at)}</li>`).join('') : '<li>Nothing recent in the way</li>');
-      put(cap, weak ? 'Still recovering, expect weaker sets' : `Add exercise ${T < .5 ? 'this morning' : 'for ' + stamp(T)}`);
+      put(cap, weak ? 'Add exercise? Still tired, expect weaker sets' : `Add exercise ${T < .5 ? 'this morning' : 'for ' + stamp(T)}`);
       cap.classList.toggle('is-weak', weak);
     } else {
       const key = `all|${lifts.length}`;
@@ -385,7 +389,7 @@
       card.querySelector('b').innerHTML = `${muscles.filter((m) => rec(m, T) >= READY).length}<small> of ${muscles.length} ready</small>`;
       for (const b of card.querySelectorAll('[data-g]')) {
         const at = Math.max(...inGroup(b.dataset.g).map((m) => readyAt(m, T))), ok = at <= T;
-        b.disabled = ok; b.dataset.t = at; b.lastElementChild.textContent = ok ? 'ready' : stamp(at);
+        b.disabled = ok || at > SPAN; b.classList.toggle('is-far', !ok && at > SPAN); b.dataset.t = at; b.lastElementChild.textContent = ok ? 'ready' : stamp(at);
       }
     }
   }
@@ -404,24 +408,29 @@
     $('undo').hidden = !added.length;
     if (added.length) $('undo').innerHTML = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h8.500a4 4 0 0 1 0 8H8M4 8l4-4M4 8l4 4"/></svg>Undo ${L[added.at(-1).k][0]}`;
   }
+  /* Muscles that changed on the side you cannot see: the turn button says how many, and they flash once you get there. */
+  let unseen = [];
+  const only = (ids) => ids.filter((id) => !shownOn(M[id], goal()));
   const chain = (k) => Object.entries(L[k][1]).sort((a, b) => b[1] - a[1]).map(([id]) => id);
   function addLift(k) {
     const [sets, reps] = setsOf(k), l = { k, sets, reps, at: T };
     cancelAnimationFrame(glide);
-    shift(() => { lifts.push(l); added.push(l); }, chain(k));
+    unseen = only(chain(k));
+    shift(() => { lifts.push(l); added.push(l); }, chain(k)); paintSide();
     hf.announce(`${L[k][0]} added. ${and(chain(k).map((id) => `${M[id].name} ${rec(M[id], T)} percent`))}`);
   }
   $('undo').addEventListener('click', () => {
     const l = added.pop(); if (!l) return;
-    shift(() => lifts.splice(lifts.indexOf(l), 1), chain(l.k));
+    unseen = [];
+    shift(() => lifts.splice(lifts.indexOf(l), 1), chain(l.k)); paintSide();
     hf.announce(`${L[l.k][0]} removed`);
-    if (!added.length) $('side').focus({ preventScroll: true });
+    if (!added.length) $(listing ? 'view' : 'side').focus({ preventScroll: true });
   });
   const hint = (k) => { for (const p of parts) p.el.classList.toggle('is-hint', !!k && p.m.id in L[k][1]); };
   $('card').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.lift) { const k = b.dataset.lift; hint(); addLift(k); if (!e.detail) $('card').querySelector(`[data-lift=${k}]`)?.focus({ preventScroll: true }); }
-    else if (b.dataset.t) glideTo(Math.min(SPAN, +b.dataset.t));
+    else if (b.dataset.t) { if (!e.detail) timeEl.focus({ preventScroll: true }); glideTo(+b.dataset.t); } // the button is about to go: the slider is where you are now
   });
   // Before it is pressed, a lift shows which muscles it will use.
   for (const [on, off] of [['pointerover', 'pointerout'], ['focusin', 'focusout']]) {
@@ -452,8 +461,8 @@
   function paintSide() {
     const s = goal(), away = sel && !shownOn(M[sel], s);
     $('side').hidden = listing;
-    $('side').innerHTML = `<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11c0-2.500 3.500-4.500 8-4.500s8 2 8 4.500-3.500 4.500-8 4.500M13.500 12.500l-3 3 3 3"/></svg>${s === 'front' ? 'Back' : 'Front'}${away ? '<i></i>' : ''}`;
-    $('side').setAttribute('aria-label', `Turn to the ${s === 'front' ? 'back' : 'front'}${away ? `, where ${M[sel].name} is` : ''}`);
+    $('side').innerHTML = `<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11c0-2.500 3.500-4.500 8-4.500s8 2 8 4.500-3.500 4.500-8 4.500M13.500 12.500l-3 3 3 3"/></svg><span>${s === 'front' ? 'Back' : 'Front'}${unseen.length ? `<small>${unseen.length} changed</small>` : ''}</span>${away ? '<i></i>' : ''}`;
+    $('side').setAttribute('aria-label', `Turn to the ${s === 'front' ? 'back' : 'front'}${away ? `, where ${M[sel].name} is` : ''}${unseen.length ? `, ${unseen.length} changed there` : ''}`);
   }
 
   /* ---- turning the figure: it follows the finger, then swings to the nearer side ---- */
@@ -474,10 +483,14 @@
       if (!rest) spin = requestAnimationFrame(step);
     });
   }
+  function arrive() {
+    const ids = unseen; unseen = [];
+    setTimeout(() => { for (const p of parts) if (ids.includes(p.m.id)) flash(p.el, 'is-hit', 900); }, 260);
+  }
   function turnTo(s, dir = 1) {
     if (goal() === s) return;
     toAngle += Math.PI * dir;
-    paintSel(); swing();
+    arrive(); paintSel(); swing();
   }
   const flip = (dir) => { turnTo(goal() === 'front' ? 'back' : 'front', dir); hf.announce(`${goal() === 'front' ? 'Front' : 'Back'} view`); };
 
@@ -516,6 +529,7 @@
     const dx = e.clientX - h.x, base = Math.round(h.from / Math.PI), n = dx / PX, go = Math.abs(h.v) > .25 ? Math.sign(h.v) : Math.abs(n) > .3 ? Math.sign(n) : 0; // past a third, or flicked
     toAngle = (base + clamp(go, -1, 1)) * Math.PI;
     spinV = clamp(h.v * 1000 / PX * Math.PI, -14, 14);
+    if (go) arrive();
     paintSel(); swing();
   };
   fig.addEventListener('pointerup', release);

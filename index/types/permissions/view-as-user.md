@@ -3,13 +3,13 @@
 
 See the product with somebody else’s access, and ask why something is hidden.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md
-Rebuild it with the product's own components. Not tested yet.
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md
+Rebuild it with the product's own components. 
 
 - Best for: Checking a new role before giving it out, and answering “I cannot find Reports”.
 - Avoid when: Screens hold private messages, health or pay data that an admin must not see.
 - Gains: Shows the real result, not a list of rights; Answers why in one press, and can fix it there; Finds what is missing by mistake, and what is visible by mistake
-- Costs: An admin sees what the person sees, so it needs limits and a log; Every screen has to be able to say what it left out; Shows one person at a time
+- Costs: An admin sees what the person sees, so it needs limits and a log; It adds a missing right but cannot take one away; Every screen has to be able to say what it left out
 - Seen in: WordPress, Atlassian Jira
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/view-as-user.html (add `?state=choose`, `?state=hidden-shown`, `?state=why-not`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/view-as-user.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/view-as-user-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. In the bar: “Show 4 hidden”, Switch, Stop
 3. Below it the product exactly as that person has it: menu, pages, buttons, columns
 4. With hidden things shown: dashed outlines with a lock where a menu item, button or column is missing
-5. A small panel at each: the permission it needs, who has it, and “Allow it for Customer service”
+5. A small panel at each: the permission it needs, which roles have it, and “Allow it for Customer service”
 6. The dialog “View as”: what will happen, a search field, and people with their role
 
 ## Flow
@@ -34,7 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Look only: nothing can be sent, saved or deleted
+- Look only: nothing can be sent, saved or deleted. A press says that the person can do it, with the limit if there is one
 - The number in the bar counts what is missing in the menu and on the present page
 - Allowing changes the role, so the panel says how many people have it. Undo is in the message
 - Permissions only owners can have are explained but cannot be allowed
@@ -73,7 +73,7 @@ The bar takes two lines, with the three buttons in a row. Hidden menu items show
 - Always say the name and the role
 - “It needs the permission “See sales reports”. The role Customer service does not have it.”
 - Before starting: “You cannot change anything, and private messages stay hidden.”
-- After a press: “Fatima can do this. You are only looking, so nothing happened.”
+- After a press, with the limit: “Fatima can do this, up to $200. You are only looking, so nothing happened.”
 
 ## The same job elsewhere
 
@@ -87,3 +87,11 @@ The bar takes two lines, with the three buttons in a row. Hidden menu items show
 - [Predefined roles](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/ready-roles.md): Pick a role by reading what it can and cannot do, then give it to someone.
 - [No-access page with request](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
 - Alternative to [Rate tester](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/try-one-case.md) in Shipping zones and tax rates: Type one order and see what it costs, which rule decided, and why the others did not.
+
+## Tested by agents, not by people
+
+- Feel: The surest check there is: you look at the real screen, and each gap explains itself and can be filled on the spot.
+- Reached 8 of 10 goals, 2.1 presses on average, ease 5.9 of 7
+- Easy: Shows what one person really has; Why, who has it and Allow are in one small panel
+- Hard: Can add a right, not take one away; One person and one page at a time
+- Verdict: ship

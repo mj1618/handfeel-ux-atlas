@@ -39,7 +39,7 @@ Rebuild it with the product's own components.
 - Allowance leaves out days with a meal claimed on its own, and days that are in the report already
 - Driving: kilometres, doubled for there and back, times the rate, which is shown
 - Lines are sorted by date
-- Removing a line can be undone. A sent report is locked and can be taken back until it is approved
+- Removing a line can be undone, and the focus returns to it. A sent report is locked and can be taken back until it is approved
 - Pressing send with open points: the heading turns red, "Not sent yet. Sort out these 2 first", and the focus goes to the first button
 
 ## States

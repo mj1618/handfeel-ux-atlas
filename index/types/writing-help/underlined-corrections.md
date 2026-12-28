@@ -4,7 +4,7 @@
 Mistakes are underlined as you write; press one to see the fix and change or ignore it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Text that customers will read, written by people who know what they want to say.
 - Avoid when: Codes, names and lists, where most words are not in a dictionary, or fields of one or two words.
@@ -24,7 +24,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Write. Half a second after you stop, marks appear
 2. Press a marked word to open its card, or press Next to go through all of them
-3. Change puts the fix in, closes the card and says what is left
+3. Change puts the fix in, closes the card, says what is left and offers Undo
 4. Ignore takes the mark away and leaves the word
 
 ## Behaviour
@@ -33,6 +33,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Marks show the exact words the fix would replace
 - Facts are compared with the record: year, floor, rent, viewing day. The card names the source and offers Keep mine
 - Ignoring counts for the same words everywhere in this text. Add to dictionary counts for good
+- After Change, Ignore or Fix all spelling the foot line offers Undo until the next key. It brings back the old word, or the mark that was ignored
+- While you type in front of a mark, the mark moves along with its word
 - Fix all spelling appears from two mistakes on. It never touches wording or facts, and it is one undo step
 - Capital letters at the start are kept in the fix
 - The next card does not open by itself, so a second press cannot change something unread
@@ -51,6 +53,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - F7: next suggestion, with the focus on Change
 - Enter: change
+- Tab after a change: Undo in the foot line
 - Tab: Ignore and Add to dictionary
 - Escape: close the card, cursor after the word
 - Cmd or Ctrl + Z: bring the old word back
@@ -82,3 +85,11 @@ The card stands at the bottom edge and the page scrolls so that the word stays i
 - [Rewrite selected text](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/change-what-you-marked.md): Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
 - [Reply with pre-send checks](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
 - [Suggested corrections list](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/suggested-corrections-list.md) in Versions and suggested changes: A list beside the text gives each mistake, the reason and better wordings to choose from.
+
+## Tested by agents, not by people
+
+- Feel: It finds the mistakes and waits. Each one is a single small decision with its reason.
+- Reached 8 of 10 goals, 1.4 presses on average, ease 5.6 of 7
+- Easy: The wrong year was marked without asking, and one press showed the right one and its source; Fix all spelling did two words in one press and left wording and facts alone; Next saves aiming at small words with a finger
+- Hard: It writes nothing, so an empty field stays empty; One decision per mark: a long text with many marks takes many presses; It does not say whether a correct paragraph reads well
+- Verdict: ship

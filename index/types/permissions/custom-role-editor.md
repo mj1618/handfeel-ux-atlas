@@ -3,13 +3,13 @@
 
 Copy a role, tick and untick permissions by area, and see what differs.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md
-Rebuild it with the product's own components. Not tested yet.
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md
+Rebuild it with the product's own components. 
 
 - Best for: Products with more than about 20 permissions, sold to teams whose jobs do not match your roles.
 - Avoid when: A handful of permissions, or teams under ten people: predefined roles do.
 - Gains: Fits any job, down to a person’s own records; Starting from a role leaves only a few ticks to think about; One change reaches everybody in the role
-- Costs: Fifty ticks are a lot to read and to test; Teams end up with many roles that are nearly the same; Every new permission has to be explained to every customer
+- Costs: Fifty ticks are a lot to read and to test; Shows one role, not who else can do something or who has it; Teams end up with many roles that are nearly the same
 - Seen in: Shopify, Stripe, Intuit QuickBooks
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/custom-role-editor.html (add `?state=empty`, `?state=searching`, `?state=review`, `?state=own-role`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/custom-role-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/custom-role-editor-phone.jpg)
@@ -35,8 +35,10 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - The new role is a copy. Later changes to the starting role do not reach it
-- Changing “Start from” replaces all ticks
-- Search looks in permission and area names, and opens every group with a match
+- Changing “Start from” replaces all ticks. If there were changes, the message says how many and offers Undo
+- Pressing the same box again right away also takes back what came along with it
+- Undo changes returns to the starting role, with “Bring back” in the message
+- Search looks in permission and area names and in other common words that are not shown, such as money back, client or inventory. It opens every group with a match
 - Own only means records the person is the owner of. It appears once the box is ticked
 - Permissions only owners can have are shown switched off, never left out
 - Nobody can give a permission they do not have
@@ -59,6 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Tab: search, then each checkbox and its choice
 - Space: tick or untick. Focus stays on the row
 - Enter on an area heading: fold or unfold
+- Escape in the search field: empty it
 
 ## On a phone
 
@@ -89,3 +92,11 @@ One column. All areas are folded except one, with the number on beside each. The
 - [Predefined roles](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/ready-roles.md): Pick a role by reading what it can and cannot do, then give it to someone.
 - [Permission matrix](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/grid-of-rights.md): Permissions down, roles across. Press a cell to change it.
 - [Access level per area](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/access-levels-by-area.md): Set None, View, Edit or Full for each area of the product.
+
+## Tested by agents, not by people
+
+- Feel: Exact and calm for one role: you tick one thing and the side column says what that did. Silent about everybody else.
+- Reached 6 of 10 goals, 1.3 presses on average, ease 3.5 of 7
+- Easy: Starting from a role leaves one or two ticks; Search finds “money back” and “client list”; A line under the row says what came along
+- Hard: Does not answer who has it; On a phone the comparison is below eight areas
+- Verdict: ship

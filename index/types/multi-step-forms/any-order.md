@@ -3,7 +3,7 @@
 
 A list of tasks with a status each; do them in any order and come back later.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
 Rebuild it with the product's own components. 
 
 - Best for: Long applications that need papers or other people: business accounts, loans, tenancies, supplier and staff onboarding, grants.
@@ -98,7 +98,7 @@ The state goes under the name in its own line, and the main button takes the ful
 ## Tested by agents, not by people
 
 - Feel: Like a good to-do list: a press in and a press out each time, but what is left and who you wait for is clear.
-- Reached 10 of 10 goals, 6 presses on average, ease 5.8 of 7
+- Reached 10 of 12 goals, 5 presses on average, ease 5.3 of 7
 - Easy: The main button always knows a sensible next task; Waiting for somebody has its own state, with name and what happens next; You can stop at any place without a thought
 - Hard: Every task costs a press in and a press back; Long for something that could be done in one go; A task that waits for another cannot be opened, so somebody can end up with nothing to do; With all done, Send is at the very end of the list, out of sight at first
 - Still open: The demo keeps answers in memory only: reloading the page starts it again. A product has to store them.

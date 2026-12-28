@@ -102,6 +102,7 @@ The block is the last item of the list and as wide as the screen, with lines 48 
 - [Quick filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/one-press-chips.md): Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
 - [No results here, found elsewhere](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/found-elsewhere.md) in Empty states: Nothing in this list, but it says where matches are: archive, trash, another account.
 - [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md): Come back to the same way of looking at a list, with only the columns you need.
+- Alternative to [Near matches below exact results](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/near-matches-below-exact-results.md) in Search results pages: After the exact results come those that miss by one thing, grouped by what you give up.
 
 ## Tested by agents, not by people
 

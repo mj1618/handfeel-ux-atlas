@@ -230,7 +230,7 @@
 
   /* ---- the sweep. Position is a plain function of time: constant speed, no easing, so an arrival can be predicted ---- */
   const SPEEDS = [2.500, 3.500, 4.500, 6, 8, 11];   // seconds for the first band to cross the screen
-  const FREEZE = 120, LEAD = 400, DEBOUNCE = 250, PASSES = 3, FINE_PASSES = 4, LAPS = 3;
+  const FREEZE = 120, LEAD = 400, DEBOUNCE = 250, MENU_GUARD = 600, LATE = 180, PASSES = 3, FINE_PASSES = 4, LAPS = 3;
   let speed = 2;
   const slow = () => SPEEDS[speed] / 4.5;
   const bandX = () => Math.max(56, W * .144), bandY = () => bandX() * 1.5;  // the down band is taller and faster: every spot gets the same time inside it
@@ -243,7 +243,7 @@
   let stage = '', since = 0, gone = 0;           // gone: distance covered in this stage before `since`
   let restOf = 'xBand';                           // the stage a press resumes after a rest
   const fix = { xBand: 0, x: 0, yBand: 0, y: 0 };
-  let hit = null, skew = 0, stopped = 0, lit = -1, resultMs = 1500;
+  let menuAt = 0, hit = null, skew = 0, stopped = 0, lit = -1, resultMs = 1500;
 
   const now = (t = performance.now()) => t - skew;
   const axisOf = (s) => AXIS[s[0]];
@@ -334,7 +334,7 @@
     m.style.top = clamp(below ? fix.y + 40 : fix.y - 40 - tall, 8, H - tall - 8) + 'px';
     m.style.left = clamp(fix.x - m.offsetWidth / 2, 12, W - m.offsetWidth - 12) + 'px';
     m.style.transformOrigin = `${fix.x - parseFloat(m.style.left)}px ${below ? -40 : tall + 40}px`;
-    enter('menu', t); since = t + 250;
+    enter('menu', t); menuAt = t; since = t + 400;
     $('hl').style.transform = `translateY(${fix.y}px)`; $('ring').style.transform = `translate(${fix.x}px, ${fix.y}px)`;
     m.classList.add('is-on');
     $('stage').textContent = hit.name; paintMenu(0);
@@ -345,6 +345,7 @@
     lit = i;
     itemEls.forEach((e, k) => e.classList.toggle('is-lit', k === i));
     $('menu').classList.toggle('is-dim', i === 5);
+    $('sub').textContent = i === 5 ? 'Press now to close' : hit.sub;
     $('tip').textContent = i === 5 ? 'Press now to close the menu' : `Press for: ${itemEls[i].children[1].textContent}`;
   }
   function menuFrame(t) {
@@ -381,12 +382,12 @@
   let last = -1e9;
   function press(stamp) {
     const real = performance.now(), t = now(clamp(stamp || real, real - 120, real)); // stop where it was when the switch closed, not when the script got round to it
-    if (t - last < DEBOUNCE) return;                          // a tremor is one press
-    last = t;
+    const bounce = t - last < DEBOUNCE; last = t;             // a tremor is one press, however many times it bounces
+    if (bounce || (stage === 'menu' && t - menuAt < MENU_GUARD)) return; // nor may it fire the first action before the menu could be read
     const lamp = $('lamp'); lamp.classList.add('is-lit'); void lamp.offsetWidth; setTimeout(() => lamp.classList.remove('is-lit'), 130);
     if (stage === 'paused') return enter(restOf, t);
     if (stage === 'result') return enter('xBand', t);
-    if (stage === 'menu') return choose(itemAt(t).i, t);
+    if (stage === 'menu') { const i = itemAt(t - LATE).i; if (i !== lit) paintMenu(i); return choose(i, t); } // a press just after the light moved on was meant for the one before
     const k = stage[0];
     if (stage.endsWith('Band')) { fix[stage] = bandAt(t).p; const id = k === 'x' ? 'vb' : 'hb'; enter(k + 'Fine', t); flash(id); return; }
     fix[k] = lineAt(t).p;

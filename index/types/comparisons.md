@@ -9,7 +9,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If people have two to four candidates and care about many facts: **Comparison table** (`all-facts-side-by-side`). Every fact has one line, and one switch hides what is the same. Start here when in doubt.
+- If people have two to four candidates and care about many facts: **Comparison table** (`all-facts-side-by-side`). Every fact has one line, so an unusual need such as a very tall person is met in one press. One switch hides what is the same. Start here when in doubt.
 - If you know who your readers are and what they should buy: **Verdict-first comparison page** (`verdict-first-comparison-page`). Most people want the answer. They read the table only when they doubt it.
 - If most people compare on a phone, or two at a time: **Two-item comparison** (`two-with-a-swipe`). Two columns fit on every phone, and either side can be changed without losing the place.
 - If two records disagree and one value has to win: **Conflicting record comparison** (`which-one-is-right`). It asks one question for each fact that differs and saves an answer. The others only show.
@@ -88,16 +88,16 @@ A numbered list with scores on top, then a short review of each. Best for: Revie
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, in two rounds by different agents. Goals 1 to 5 were measured in the first round and looked at again on every option that changed. Goals 6 to 8 come from the second round and were done on the final version. Goal 9 is only for records that disagree, tried on that option and its two nearest neighbours. Presses are clicks, taps and swipes; typing is not counted., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Checking two to four things on many facts: **Comparison table**. One press left the 12 lines of 19 that differ, and names, prices and buttons stayed in view. It gave no answer by itself.
-- Best for Giving an answer fast: **Verdict-first comparison page**. Answer, reason and price without a press at both widths, and the catch of any other pick after one press.
-- Best for The last two candidates, and phones: **Two-item comparison**. The only product comparison that writes how far apart two values are. Every goal took the same presses at 390 px as at 1280 px, with nothing off to the side.
-- Best for Two records that disagree: **Conflicting record comparison**. The only one that saves a value for each fact. Three presses to choose, save and undo, and the answers were kept.
+- Best for Checking two to four things on many facts: **Comparison table**. Every product goal but the ten-second answer. A need nobody planned for took one press at 1280 px and two at 390 px, against six when only two are on screen. It gives no advice by itself.
+- Best for Giving an answer fast: **Verdict-first comparison page**. Answer, reason and price without a press at both widths, and the catch of any other pick after one press. A need outside its four took a look in the table.
+- Best for The last two candidates, and phones: **Two-item comparison**. It reached all eight product goals, at the same presses on both widths, and is the only product comparison that writes how far apart two values are. Its weak spot: finding one among seven took six presses.
+- Best for Two records that disagree: **Conflicting record comparison**. The only one that saves a value for each fact. Settling three and correcting one took five presses, and Undo kept the answers.
 - Best for Showing what a change did: **Before and after comparison**. The change was clear without a press, and the list held only differences. It reached no goal that asks for a decision.
 - Best for Visitors who already know the rival: **Us versus them page**. Both sides get their own reasons, and the price with a trade-in is worked out on the page.
-- Best for A choice that has to be explained later: **Weighted scoring comparison**. Names a winner, shows the sum behind it and says when it is close. Watch for facts that are not rated: a desk without a motor came first when price counted most.
-- Best for Finding candidates among many: **Ranked roundup page**. Seven in order on one screen, and one press to the bad points of any. Two of them could not be put side by side.
+- Best for A choice that has to be explained later: **Weighted scoring comparison**. Names a winner, shows the sum behind it and says when it is close. A limit on the price names what it takes out. Put every fact that can rule something out among the weights: load was missing.
+- Best for Finding candidates among many: **Ranked roundup page**. Seven in order on one screen, and one press to the bad points of any. Two of them could not be put side by side, and a fact outside the review was not to be found.
 
 Goals:
 1. I have ten seconds. Which one do I go with, and what is the reason?
@@ -105,17 +105,21 @@ Goals:
 3. Skip everything that is identical and look only at what sets them apart.
 4. Commit to one, then take it back.
 5. Hard: one of them has a gap or a catch. Find it before committing.
+6. I am 2.06 m. Find the one I can work at on my feet without stooping, and get it.
+7. Hard: at most 800, a heavy printer has to stand on it, and two people of very different build use it. Pick one I can justify to my boss.
+8. Drop the one I do not care for and look at another in its place.
+9. Our numbers and somebody else's do not agree. Settle some, and correct one where neither is right.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Comparison table | 4/5 | 0.6 | 5/5 | 5.2 | 4/5 | 0.8 | 5/5 | 4.8 | 0 |
-| Verdict-first comparison page | 4/5 | 0.6 | 5/5 | 5.6 | 4/5 | 0.6 | 5/5 | 5 | 0 |
-| Two-item comparison | 5/5 | 0.4 | 5/5 | 6.2 | 5/5 | 0.4 | 5/5 | 6.2 | 0 |
-| Conflicting record comparison | 5/5 | 0.8 | 5/5 | 6 | 5/5 | 0.8 | 5/5 | 6 | 0 |
-| Before and after comparison | 2/5 | 0 | 5/5 | 3.6 | 2/5 | 0 | 5/5 | 3.6 | 0 |
-| Us versus them page | 5/5 | 0.4 | 5/5 | 5.4 | 5/5 | 0.4 | 5/5 | 5.2 | 0 |
-| Weighted scoring comparison | 4/5 | 0.6 | 5/5 | 4.8 | 4/5 | 0.6 | 5/5 | 4.6 | 0 |
-| Ranked roundup page | 3/5 | 0.4 | 4/5 | 4.6 | 3/5 | 0.4 | 4/5 | 4.6 | 0 |
+| Comparison table | 7/9 | 0.8 | 9/9 | 5.2 | 7/9 | 1 | 9/9 | 4.6 | 0 |
+| Verdict-first comparison page | 6/8 | 0.8 | 8/8 | 5.1 | 6/8 | 0.9 | 8/8 | 4.8 | 0 |
+| Two-item comparison | 8/8 | 1.3 | 8/8 | 5.9 | 8/8 | 1.3 | 8/8 | 5.9 | 0 |
+| Conflicting record comparison | 6/9 | 1 | 9/9 | 4.3 | 6/9 | 1 | 9/9 | 4.3 | 0 |
+| Before and after comparison | 2/9 | 0 | 9/9 | 2.4 | 2/9 | 0 | 9/9 | 2.4 | 0 |
+| Us versus them page | 6/8 | 0.4 | 8/8 | 4.5 | 6/8 | 0.4 | 8/8 | 4.4 | 0 |
+| Weighted scoring comparison | 5/8 | 1 | 8/8 | 4.3 | 5/8 | 1 | 8/8 | 4.1 | 0 |
+| Ranked roundup page | 3/8 | 0.4 | 6/8 | 3.8 | 3/8 | 0.4 | 6/8 | 3.8 | 0 |
 
 ## Often used with it
 

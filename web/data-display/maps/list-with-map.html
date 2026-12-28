@@ -11,7 +11,7 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   /* the map */
-  .map { --sea: color-mix(in oklab, var(--c1) 24%, var(--surface)); --land: color-mix(in oklab, var(--text) 3.5%, var(--surface)); --town: color-mix(in oklab, var(--text) 8%, var(--surface)); --park: color-mix(in oklab, var(--c6) 26%, var(--surface));
+  .map { --sea: color-mix(in oklab, oklch(from var(--c1) l .1 235) 24%, var(--surface)); --land: color-mix(in oklab, var(--text) 3.5%, var(--surface)); --town: color-mix(in oklab, var(--text) 8%, var(--surface)); --park: color-mix(in oklab, oklch(from var(--c6) l .14 145) 26%, var(--surface));
     --road: light-dark(var(--surface), color-mix(in oklab, var(--text) 20%, var(--surface))); --edge: color-mix(in oklab, var(--text) 22%, var(--surface));
     position: relative; overflow: hidden; isolation: isolate; background: var(--land); cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
   .map:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; } .map.is-held { cursor: grabbing; } .map.is-page { touch-action: pan-y; } .map.is-draw { cursor: crosshair; }
@@ -33,7 +33,7 @@
   .side { display: flex; flex-direction: column; min-height: 0; min-width: 0; border-right: 1px solid var(--line); } .side__top { padding: var(--sp-5) var(--sp-5) var(--sp-3); display: grid; gap: var(--sp-3); } .side__top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
   .chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .side__n { display: flex; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-2) var(--sp-5); border-bottom: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); } .side__n b { color: var(--text); font-weight: var(--fw-strong); }
   .list { flex: 1; min-height: 0; overflow: auto; padding: 0; list-style: none; scroll-padding: 8px; } .it { border-bottom: 1px solid var(--line); } .it__b { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); width: 100%; padding: var(--sp-3) var(--sp-5); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .it__b:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
-  .it__b b { font-weight: var(--fw-medium); } .it__b small { grid-column: 1; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .it__b .ui-num { grid-column: 2; grid-row: 1; } .it.is-hot { background: var(--wash-1); } .it.is-on { background: var(--wash-accent); } .it.is-on .it__b b { font-weight: var(--fw-strong); }
+  .it__b b { font-weight: var(--fw-medium); } .it__b small { grid-column: 1; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .it__b .ui-num { grid-column: 2; grid-row: 1; } .it__b .is-mine { color: var(--good); font-weight: var(--fw-medium); } .it.is-hot { background: var(--wash-1); } .it.is-on { background: var(--wash-accent); } .it.is-on .it__b b { font-weight: var(--fw-strong); }
   .it__more { padding: 0 var(--sp-5) var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-2); } .it__more p { width: 100%; font-size: var(--fs-13); color: var(--text-muted); margin-bottom: var(--sp-1) !important; }
   .side__n[hidden] { display: none; } .none { border-top: 1px solid var(--line); padding: var(--sp-6) var(--sp-5); display: grid; gap: var(--sp-2); justify-items: start; } .none[hidden] { display: none; } .none h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .none .ui-btn { margin-top: var(--sp-2); }
   .where { position: relative; min-width: 0; min-height: 0; } .where .map { position: absolute; inset: 0; } .again { position: absolute; z-index: 6; top: var(--sp-4); left: 50%; translate: -50% 0; box-shadow: var(--shadow); background: var(--surface-float); } .nomap { position: absolute; inset: 0; z-index: 7; display: grid; place-content: center; justify-items: center; gap: var(--sp-2); padding: var(--sp-6); text-align: center; background: var(--surface-2); }
@@ -152,8 +152,8 @@ function find() {
   const b = area; rows = all.filter((p) => (!reach || kmOf(p) <= reach) && (!kind || p.kind === kind) && ($('#open').getAttribute('aria-pressed') !== 'true' || isOpen(p)) && (!b || (p.p[0] > b[0] && p.p[0] < b[2] && p.p[1] > b[1] && p.p[1] < b[3]))).sort((x, y) => kmOf(x) - kmOf(y));
   if (on && !rows.includes(on)) on = null; shown = PAGE; level = null; list(); pins();
 }
-const words = (p) => `<b>${esc(p.name)}</b><span class="ui-num">${km(kmOf(p))}</span><small>${esc(p.addr)}${p.d && !p.addr.includes(p.d + ',') ? ', ' + p.d : ''}</small><small>${KIND[p.kind][0] === 'Harrow shop' ? '' : KIND[p.kind][0] + '. '}${when(p)}</small>`;
-const more = (p) => `<div class="it__more">${isOpen(p) ? '' : ''}<button class="ui-btn ui-btn--primary" type="button" data-take="${p.id}">Collect here</button><button class="ui-btn" type="button" data-way="${p.id}">Directions</button></div>`;
+const words = (p) => `<b>${esc(p.name)}</b><span class="ui-num">${km(kmOf(p))}</span><small>${esc(p.addr)}${p.d && !p.addr.includes(p.d + ',') ? ', ' + p.d : ''}</small><small>${KIND[p.kind][0] === 'Harrow shop' ? '' : KIND[p.kind][0] + '. '}${when(p)}</small>${p.id === taken ? '<small class="is-mine">Your order goes here</small>' : ''}`; let taken = null;
+const more = (p) => `<div class="it__more"><button class="ui-btn ${p.id === taken ? 'ui-btn--done' : 'ui-btn--primary'}" type="button" data-take="${p.id}" ${p.id === taken ? 'aria-disabled="true"' : ''}>${p.id === taken ? `${ic('check', 'sm')}Chosen` : 'Collect here'}</button><button class="ui-btn" type="button" data-way="${p.id}">Directions</button></div>`;
 const item = (p) => `<li class="it ${p === on ? 'is-on' : ''}" data-id="${p.id}"><button class="it__b" type="button" aria-expanded="${p === on}">${words(p)}</button>${p === on ? more(p) : ''}</li>`;
 function list() {
   const n = rows.length; $('#n').innerHTML = `<b>${n.toLocaleString('en-AU')}</b> ${n === 1 ? 'place' : 'places'} ${area ? 'in this part of the map' : reach ? `within ${reach} km` : `near ${esc(HOMES[home].name.split(',')[0])}`}`; $('.side__n').hidden = !n;
@@ -186,7 +186,7 @@ function near(i, quiet) { home = i; area = null; reach = +reach; off(); find(); 
   const best = rows.slice(0, 12).map((p) => p.p); map.fit([HOMES[i].p, ...best], { pad: 60, max: 3.2, quiet }); if (reach) circle(); }
 function circle() { map.under.innerHTML = reach ? `<circle class="ring" cx="${HOMES[home].p[0]}" cy="${HOMES[home].p[1]}" r="${reach * 100}"/>` : ''; }
 /* fields and filters */
-$('#homes').innerHTML = HOMES.map((h, i) => `<div class="ui-option" role="option" data-value="${i}" aria-selected="${i === 0}"><span class="ui-option__text">${esc(h.name)}</span></div>`).join('');
+$('#homes').innerHTML = HOMES.map((h, i) => `<div class="ui-option" role="option" data-value="${i}" aria-selected="${i === 0}"><span class="ui-option__text">${esc(h.name)}</span></div>`).join('') + '<p class="ui-listbox__none">No such address. Check the spelling.</p>';
 $('#near').addEventListener('ui:change', (e) => { if (e.detail.value !== '' && e.detail.value != null) { $('#denied').hidden = true; near(+e.detail.value); } });
 $('#gps').onclick = (e) => { e.stopPropagation(); $('#denied').hidden = false; ui.say('Location not shared'); $('#q').focus(); };
 const radio = (id, opts) => { $(id).innerHTML = opts.map(([v, t], i) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${!i}" data-v="${v}">${ic('check')}<span>${t}</span></button>`).join(''); };
@@ -197,7 +197,7 @@ $('#again').onclick = () => { const a = map.world([0, 0]), b = map.world([map.w,
 /* list and map, in step */
 $('#find').addEventListener('click', (e) => {
   const t = e.target, id = (s) => all.find((p) => p.id === +s);
-  if (t.closest('[data-take]')) { const p = id(t.closest('[data-take]').dataset.take); ui.toast(`Your order goes to ${p.name}`, { action: 'Undo', onAction() {} }); return; }
+  if (t.closest('[data-take]')) { const p = id(t.closest('[data-take]').dataset.take), was = taken; if (p.id === taken) return; const low = !!t.closest('#low'), set = (v) => { taken = v; const top = $('#list').scrollTop; list(); $('#list').scrollTop = top; const q = $('#low .it'); if (q) { const r = id(q.dataset.id); q.innerHTML = `<div class="it__b">${words(r)}</div>${more(r)}`; } $(`${low ? '#low' : '#list'} [data-take]`)?.focus({ preventScroll: true }); }; set(p.id); ui.toast(`Your order goes to ${p.name}`, { kind: 'good', action: 'Undo', onAction() { set(was); } }); return; }
   if (t.closest('[data-way]')) { ui.toast('Directions open in your maps app'); return; }
   if (t.closest('[data-show]')) { reach = 0; area = null; circle(); $$('#m-far [data-v]').forEach((x, i) => x.setAttribute('aria-checked', !i)); $('[data-ui-menu="m-far"] [data-ui-label]').textContent = 'Any distance'; $('#open').setAttribute('aria-pressed', 'false'); find(); const p = id(t.closest('[data-show]').dataset.show); choose(p); map.fit([p.p, HOMES[home].p], { pad: 90, max: 3 }); $('#again').hidden = true; return; }
   if (t.closest('#morerows')) { const at = shown; shown += PAGE; list(); $$('.it__b', $('#list'))[at]?.focus(); return; }

@@ -4,12 +4,12 @@
 Who waits too long, what everybody writes about, and who has too much, with a button for each.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Leads of teams over five who look in several times a day and share out the work
 - Avoid when: One to four people: they see it all in the queue. For monthly figures use a report page. Take support-inboxes/ticket-table-for-managers when you go through single tickets and pass many on at once; this one when you first want to know what is wrong and why
 - Gains: The title is the answer: "9 people wait longer than promised"; Late work moves to people with room in two presses; 20 of 22 people with the same trouble get one answer
-- Costs: Worthless if times or absences are not kept up to date; Can feel like being watched: show load, not speed; Says nothing about how good the answers are
+- Costs: No single ticket can be read or answered here: you see who waits and pass it on; Worthless if times or absences are not kept up to date; Can feel like being watched: show load, not speed; Says nothing about how good the answers are
 - Seen in: Intercom
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/support-manager-dashboard.html (add `?state=share-out`, `?state=one-answer`, `?state=answered-together`, `?state=all-in-time`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/previews/support-manager-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/previews/support-manager-dashboard-phone.jpg)
@@ -36,17 +36,17 @@ Rebuild it with the product's own components. Not tested yet.
 - Topics, people and total always add up to the same number
 - The title follows the figures: late first, else "Everybody gets an answer in time"
 - A topic stands out when it has more than twice its normal number
-- After sharing out, the main button becomes "Change who has them"
+- After sharing out, the main button becomes "Change who has them", and stays so after a shared answer
 - The proposal keeps a ticket with its person if that person is here and has fewer than 9. The rest goes to whoever has the most room. Absent people get nothing
 - Over 12 is allowed, but marked "too many"
-- People who asked for something else as well are not ticked for the shared answer, with the reason
+- People who asked for something else as well, or whom a colleague is answering at this moment, are not ticked for the shared answer, with the reason. An empty answer cannot be sent
 - Figures refresh every minute, and never while a drawer is open
 
 ## States
 
 - 9 late: title, reason, button
 - Share out: the proposal and what everybody has afterwards
-- One answer: text, preview, who gets it
+- One answer: text, preview, who gets it. Left out: Peter, because Tom is writing to him, and Beatrix, who wants her money back
 - Answered together: smaller figures, and a line that says what was sent when
 - All in time: no button, no table of late ones
 
@@ -89,3 +89,12 @@ One column. The button is full width under the title, figures are two by two, th
 - [Swimlane board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
 - [Team workload by week](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/team-workload-by-week.md) in Project management pages: People down, weeks across: planned hours against the hours each person has.
 - Alternative to [AI answer review](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/ai-answer-review.md) in AI product pages: What the chatbot could not answer last week, by topic; write the answer once and try it on those questions.
+
+## Tested by agents, not by people
+
+- Feel: The headline is the answer, and the button under it does the obvious thing.
+- Reached 6 of 10 goals, 0.4 presses on average, ease 4 of 7
+- Easy: Sharing out all late tickets in two presses; Seeing the one topic that is far above normal; Leaving people out of a shared answer, with the reason
+- Hard: You cannot read or answer a single ticket from here
+- Still open: Names in the late table do not open the ticket. A real product should link them.
+- Verdict: ship

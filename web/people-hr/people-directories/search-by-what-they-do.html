@@ -201,7 +201,10 @@ const score = (p, text) => { if (!text) return [1]; const n = plain(p.name), t =
   if (n === t) return [6]; if (n.startsWith(t)) return [5]; if (every(`${p.name} ${p.nick || ''}`, text)) return [4]; if (every(`${p.name} ${p.nick || ''} ${p.job}`, text)) return [3]; const topic = asks(p).find((x) => topicHit(x, text)); if (topic) return [every(p.job, stem(text)) ? 3 : 2.5, topic];
   if (every(`${p.name} ${p.job} ${p.team} ${dept(p).team} ${city(p)} ${p.ext}`, text)) return [2]; return [0]; };
 const working = (p) => p.now === 'in' || p.now === 'home';
-const found = (loose) => ALL.map((p) => [p, ...score(p, q.trim())]).filter(([p, s]) => s && (loose || ((!lead || p.boss === lead) && (!team || dept(p).id === team) && (!office || p.office === office) && (!inToday || working(p))))).sort((a, b) => b[1] - a[1]);
+/* every word has to match; if that finds nobody at all, one word about a topic is enough: “laptop died” */
+const oneWord = (p, text) => { const ws = wordy(text).split(/\s+/).filter((w) => w.length > 3), topic = asks(p).find((x) => ws.some((w) => topicHit(x, w))); return topic ? [1, topic] : [0]; };
+const rate = (text) => { const all = ALL.map((p) => [p, ...score(p, text)]); return !text || all.some(([, s]) => s) || LEFT.some((p) => every(p.name, text)) ? all : ALL.map((p) => [p, ...oneWord(p, text)]); };
+const found = (loose) => rate(q.trim()).filter(([p, s]) => s && (loose || ((!lead || p.boss === lead) && (!team || dept(p).id === team) && (!office || p.office === office) && (!inToday || working(p))))).sort((a, b) => b[1] - a[1]);
 const twice = (p) => PEOPLE.filter((x) => x.name === p.name).length > 1;
 
 function row([p, , topic]) {

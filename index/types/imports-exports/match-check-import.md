@@ -3,7 +3,7 @@
 
 Each column of the file gets a dropdown for its field; then you fix the bad rows.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
 Rebuild it with the product's own components. 
 
 - Best for: Files from other systems with their own headings, codes and leftovers, up to 100,000 rows.
@@ -97,10 +97,11 @@ Each column becomes a block: heading and samples, below them the dropdown and th
 ## Also consider
 
 - [Import preview](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/see-the-result-first.md): See the finished list before saving, with new, changed and troubled rows marked.
+- [Review changes by kind](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/changes-by-kind.md): Changes to records you already have are grouped by kind; tick the kinds to save.
 - [Sample record mapping](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/sample-record-mapping.md): Check three finished records and fix what is wrong; all rows follow.
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md) in File uploads: Drop files on one area or press it; each file gets its own row below.
 - Alternative to [Empty state with starting options](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/pick-a-way-to-start.md) in Empty states: Offers three cards: import a file, use a template, or start from scratch.
-- Alternative to [Paste from spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/paste-it.md): Copy cells, paste them into a box, and see them as rows right below.
+- Alternative to [Bulk upload sorted into a checklist](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/bulk-upload-sorted-into-checklist.md) in File uploads: Drop all papers at once; each goes to its place on the list, and a doubtful one asks.
 
 ## Tested by agents, not by people
 

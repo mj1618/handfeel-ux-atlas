@@ -84,6 +84,7 @@ The inputs come first and the result below them. A bar with the price and the bu
 - [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
 - Alternative to [Hero with product screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/see-it-at-work.md): Headline and button on top, a large picture of the product below that plays on request.
+- Alternative to [Calculator with live result](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
 
 ## Tested by agents, not by people
 

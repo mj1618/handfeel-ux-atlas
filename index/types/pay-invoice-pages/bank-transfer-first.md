@@ -3,7 +3,7 @@
 
 Amount, account and reference, each with a Copy button, and a code for the bank app.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Businesses that never pay by card, large sums where card fees hurt, and countries where transfer is the habit.

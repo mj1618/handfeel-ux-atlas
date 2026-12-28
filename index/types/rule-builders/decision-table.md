@@ -36,8 +36,8 @@ Rebuild it with the product's own components.
 - Cells in a row are joined by and. Any takes everything
 - Each order is counted once, for the rule that decides, so the numbers add up to all orders
 - A rule that an earlier rule covers completely gets a line below it: "Never used: rule 2 already takes all of these orders", with a button that moves it above
-- Changes work only after Save changes, because one move can change many outcomes
-- New rules are added at the bottom with the first cell open
+- Changes work only after Save changes, because one move can change many outcomes. Until then the badge says "On, not saved", and Discard, with Undo, stands beside it
+- New rules are added at the bottom with the first cell open. A rule without any condition takes no orders, and a line below it says "Not used yet: set at least one condition for rule 6."
 - Duplicate puts the copy directly below
 - Remove and move have Undo
 - An order that is not found: "No order like this in the last 30 days"
@@ -59,7 +59,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Each rule is a block: number, what happens and the count in the first line, then only the conditions it has. More has Show all conditions to fill an empty one, and Move up and Move down. The editor is a sheet.
+Each rule is a block: number, what happens and the count in the first line, then only the conditions it has. + Condition shows the empty ones, and More has Move up and Move down. The editor is a sheet. While changes wait, Discard and Save changes stand in a bar at the bottom edge.
 
 ## Accessibility
 
@@ -92,8 +92,7 @@ Each rule is a block: number, what happens and the count in the first line, then
 ## Tested by agents, not by people
 
 - Feel: The hard wish was just one more row. It feels like too much for a single rule and right for five.
-- Reached 10 of 10 goals, 3.2 presses on average, ease 5.6 of 7
-- Easy: Either-or needs no new idea: add a row; Trying an order marks the rule that decides and each cell that does not fit; It marks a rule that can never apply and offers to move it
-- Hard: Order matters, and you have to know that; There is no not: tick everything else; On a phone an empty condition is behind More
-- Still open: Columns shift by a few pixels when an order is tried, because marks are added
+- Reached 10 of 10 goals, 3.1 presses on average, ease 5.7 of 7
+- Easy: Either-or needs no new idea: add a row; Trying an order marks the rule that decides and each cell that does not fit; It marks a rule that can never apply, and one that has no condition yet
+- Hard: Order matters, and you have to know that; There is no not: tick everything else; On a phone the empty cells are behind + Condition
 - Verdict: ship

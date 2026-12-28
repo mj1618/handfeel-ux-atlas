@@ -3,8 +3,8 @@
 
 Requests that fit your rules are approved together; the rest you decide one by one.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds.md
-Rebuild it with the product's own components. Not tested yet.
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds.md
+Rebuild it with the product's own components. 
 
 - Best for: Shops where customers may ask for exceptions: late, final sale, faulty, or many returns.
 - Avoid when: Every return inside the rules is accepted without a look. Then approve them by rule and skip the screen.
@@ -36,7 +36,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Oldest first in each group. From two days on the age is coloured
 - A fault is checked against no other rule: neither final sale nor the 30 days
 - Every answer can be undone for 10 seconds. The email leaves after that
-- Decline writes the message from the reason, and it can be changed before sending. "Need more photos first" asks and does not decline
+- After an answer the three buttons ignore presses for 0.7 seconds. The next request is under the same button, and a double press would answer it unread
+- Decline writes the message from the reason, and it can be changed before sending. Once somebody has typed in it, another reason or percentage does not replace their words. "Need more photos first" asks and does not decline
 - Declining something faulty shows a warning about the law
 - An offer is only an offer: the customer can take it or still send the item back
 - A request comes back to the list when the customer answers
@@ -69,7 +70,7 @@ First the list, then one request on the full screen with "All requests" on top. 
 
 - Row: "5 days late", "Final sale": what is against it, in two or three words
 - Button for a fault: "Approve with a free label"
-- A decline names the reason and leaves a door open: "reply with a photo and we look at it again"
+- A decline names the reason and leaves a door open: "reply with a photo and we will look at it again"
 
 ## The same job elsewhere
 
@@ -83,3 +84,12 @@ First the list, then one request on the full screen with "All requests" on top. 
 - [Approvals inbox](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
 - [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
 - [Self-service return request](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/self-service-return-request.md): The customer picks items, a reason and what they want, and gets a return code at once.
+
+## Tested by agents, not by people
+
+- Feel: A short pile that gets shorter: read, answer, and the next one is there.
+- Reached 4 of 10 goals, 0.8 presses on average, ease 3.2 of 7
+- Easy: The broken rule, the photo and the history stand beside the three answers.; Clear cases go in one press.
+- Hard: It moves so fast to the next request that the first one is easy to forget.; Undo is there for ten seconds.
+- Still open: Asking for more photos leaves the list like an answer. The demo cannot show the request coming back
+- Verdict: ship

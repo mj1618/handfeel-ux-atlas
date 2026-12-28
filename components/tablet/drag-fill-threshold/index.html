@@ -123,6 +123,7 @@
 
   const HOLD_MS = 450, HOLD_SLOP = 8;   // how long to rest, and how still, before the drop becomes a slider
   const PX_PER_PCT = 5;                 // slider travel. Shrinks when the screen edge is close
+  const PULL_PX = 90;                   // how far up or down lifts a pinned drop off the page again
   const STICK_PX = 26;                  // extra travel needed to push paint through a line
   const STEPS_BACK = 30;
 
@@ -391,12 +392,26 @@
     level = threshold;
     render(true);
     bloom(true);
-    if (hand) { hand.startX = hand.x; hand.base = threshold; hand.creep = 0; }
+    if (hand) { hand.startX = hand.x; hand.startY = hand.y; hand.base = threshold; hand.creep = 0; }
     $('leaks').innerHTML = breaks.map((b) => `<i class="dft-leak" style="left:${b}%"></i>`).join('');
     meter.classList.add('is-on');
     $('cross').hidden = false; setCross(seedX, seedY);
     paintMeter();
     navigator.userActivation?.hasBeenActive && navigator.vibrate?.(8);
+  }
+  /* Pinned in the wrong place? Pull up or down, or back onto the bar, and the drop comes off the page again. */
+  function pulledAway() {
+    const dy = Math.abs(hand.y - hand.startY), dx = Math.abs(hand.x - hand.startX);
+    return dy > dx * 0.6 && dy > (hand.y < topY ? 30 : PULL_PX);
+  }
+  function unpin() {
+    finishBloom(); liveCtx.clearRect(0, 0, W, H);
+    pouring = false; threshold = level;
+    meter.classList.remove('is-on'); $('cross').hidden = true;
+    mode = 'carry'; drop.hidden = false; lastX = hand.x;
+    hand.restX = hand.x; hand.restY = hand.y; hand.restT = performance.now();
+    navigator.userActivation?.hasBeenActive && navigator.vibrate?.(8);
+    wake();
   }
   function slideTo() {
     const wide = room.clientWidth, dx = hand.x - hand.startX + hand.creep, t0 = hand.base;
@@ -469,7 +484,7 @@
   function letGo() {
     const { px, py } = hand, inside = overPage();
     if (mode === 'slide') { drop.hidden = true; finishBloom(); commit(); refill(); return endGesture(); }
-    if (!inside) return goHome();
+    if (!inside) { goHome(); return say('Cancelled'); }
     drop.hidden = true; refill();
     if (same(px, py)) { shake(); return endGesture(); }
     flood(px, py); render(true); endGesture();
@@ -497,8 +512,8 @@
   let raf = 0, before = 0;
   const wake = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } };
   function frame(now) {
-    const dt = Math.min(40, now - before || 16);
-    before = now; raf = 0;
+    const dt = clamp(now - before, 0, 40) || 16; // a frame's own time can lie before the wake() that asked for it
+    before = now; // raf stays set until the end, so a wake() from in here cannot start a second clock
     let busy = false;
     if (mode === 'carry') {
       busy = true;
@@ -533,7 +548,7 @@
       loupe();
     }
     $('lean').style.transform = `rotate(${lean}deg) scale(${size})`;
-    if (busy && !hf.paused) raf = requestAnimationFrame(frame);
+    raf = busy && !hf.paused ? requestAnimationFrame(frame) : 0;
   }
   hf.on('resume', wake);
 
@@ -550,7 +565,7 @@
     if (!hand || e.pointerId !== hand.id) return;
     moveHand(e.clientX, e.clientY);
     if (mode === 'press' && Math.hypot(hand.x - hand.x0, hand.y - hand.y0) > 6) { clearTimeout(swapTimer); lift(hand.x, hand.y); wake(); }
-    if (mode === 'slide') slideTo();
+    if (mode === 'slide') { if (pulledAway()) unpin(); else slideTo(); }
   }
   function onUp(e) {
     if (!hand || e.pointerId !== hand.id) return;
@@ -629,7 +644,7 @@
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && cancel()) return e.preventDefault();
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); if (mode === 'idle') e.shiftKey ? redo() : undo(); }
-    else if (e.key.toLowerCase() === 'x' && !e.ctrlKey && !e.metaKey && mode === 'idle') choose(previous);
+    else if (e.key.toLowerCase() === 'x' && !e.ctrlKey && !e.metaKey && mode === 'idle') { choose(previous); say(PAINTS[paint][0]); }
   });
 
   /* ---- paints, undo, keep filling ---- */

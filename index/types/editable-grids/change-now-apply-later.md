@@ -3,7 +3,7 @@
 
 Changes are collected and marked, reviewed as old and new, then applied together.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Price lists, pay rates, tax and budgets: many changes that must be right and go live together.
@@ -94,11 +94,13 @@ Rows are blocks with two boxes, price and reorder level; a changed box has an ac
 - [Bulk edit form](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
 - [Inline cell editing](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/cell-by-cell.md): Looks like a normal table. Click a value to change it, and it saves itself.
 - Alternative to [Import preview](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
+- Alternative to [Paste and match by SKU or name](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/paste-and-match.md): Paste codes and new values in any order, and each value finds its own row.
+- Alternative to [Review changes by kind](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/changes-by-kind.md) in Imports and exports: Changes to records you already have are grouped by kind; tick the kinds to save.
 
 ## Tested by agents, not by people
 
 - Feel: Calm for a big price change, because old and new stand together before anything is live.
-- Reached 10 of 10 goals, 5.1 presses on average, ease 5.7 of 7
+- Reached 12 of 12 goals, 7.9 presses on average, ease 5.3 of 7
 - Easy: Every waiting change shows old and new; The review puts the odd ones first and says why; Undo all brings the whole set back as waiting changes
 - Hard: One small change needs two more presses to go live; Odd values start with a tick, so a hurried Apply sends them
 - Still open: A price below cost is still ticked in the review

@@ -3,7 +3,7 @@
 
 Let someone say yes, no or ask a question, and know what happens next.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 8 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: approval workflow, request approval, sign-off, approval inbox, review request, approve or reject, approval chain, approval matrix, proofing, deemed approval, delegation of authority, recurring approvals, approve by exception, variance review, access review.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -26,8 +26,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Approvals inbox | Many mixed requests | The approver | Seconds | Quick yes without reading | Good, one at a time | Medium |
 | Review with pinned comments | Drawings, pages, documents | Several reviewers | Several minutes | Endless rounds of changes | Fair, small targets | High: pins and versions |
 | Changes since last approval | Repeats: bills, subscriptions, access | The approver | Seconds; longer if something changed | Slow rise over many months | Good, one card at a time | High: keeps and compares every yes |
-| Approval thresholds | Rules by amount | An administrator, rarely | None below the limit | Purchases split to stay under | Works, better on desktop | Medium |
-| Approve with conditions | Open price or date | The approver, once | A minute, no second round | Conditions nobody can check | Good | High: checks facts by itself |
+| Approval thresholds | Rules by amount | An administrator, rarely | None below the limit | Purchases split to stay under | Works, example below the fold | Medium |
+| Approve with conditions | Open price or date | The approver, once | A minute, no second round | Conditions nobody can check | Good, button below the fold | High: checks facts by itself |
 | Default on no response | Small, reversible choices | The asker sets the default | None if the default is right | Something unwanted happens quietly | Very good | Medium: deadlines and reminders |
 | Approve a whole plan | Many linked steps | One approver | A minute for all | A final step slips through | Good, long list | High: running, stopping, undoing |
 
@@ -35,42 +35,42 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Approve, reject or ask (`yes-no-or-ask`)
 
-One request on one page, with the proof beside three buttons: Approve, Ask, Reject. Best for: Most requests: purchases, leave, discounts, access. Also as the page an email or chat message links to. Avoid when: Somebody answers dozens of alike requests a day, or every request is a pure formality: raise the limit instead.
+One request on one page, with the proof beside three buttons: Approve, Ask, Reject. Best for: Most requests: purchases, leave, discounts, access. Also as the page an email or chat message links to. Avoid when: Somebody answers dozens of alike requests a day, or every request is a pure formality: raise the limit instead. In the test: Calm and complete. The amount is in the button, the consequence above it, and every answer can be taken back.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/yes-no-or-ask.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/yes-no-or-ask-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/yes-no-or-ask.html)
 
 ### 2. Approvals inbox (`approvals-inbox`)
 
-All requests in a list, the open one beside it. Answer, and the next one opens. Best for: Managers and finance people who answer several requests a day, of different kinds: money, leave, access, documents. Avoid when: People get one request a week: a link to the request page is enough. For hundreds of alike ones use grouped approval.
+All requests in a list, the open one beside it. Answer, and the next one opens. Best for: Managers and finance people who answer several requests a day, of different kinds: money, leave, access, documents. Avoid when: People get one request a week: a link to the request page is enough. For hundreds of alike ones use grouped approval. In the test: Quick and steady: answer, and the next request is there. The speed invites a yes without reading.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approvals-inbox.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/approvals-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/approvals-inbox-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/approvals-inbox.html)
 
 ### 3. Review with pinned comments (`review-with-pinned-comments`)
 
-Press a place on the drawing to comment there, then approve that version or request changes. Best for: Designs, plans, web pages, adverts, contracts and reports that go through two or more versions. Avoid when: The question is about money or dates and there is nothing to look at.
+Press a place on the drawing to comment there, then approve that version or request changes. Best for: Designs, plans, web pages, adverts, contracts and reports that go through two or more versions. Avoid when: The question is about money or dates and there is nothing to look at. In the test: The comment sits where the problem is, so few words are needed. Heavier than a form for a simple yes.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/review-with-pinned-comments.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/review-with-pinned-comments.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/review-with-pinned-comments-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/review-with-pinned-comments.html)
 
 ### 4. Changes since last approval (`changes-since-last-approval`)
 
-A repeat request shows only what differs from the last yes. If nothing does, it is one line. Best for: Requests that come back: supplier bills, subscriptions, rent, payroll, access that is checked every quarter. Avoid when: Most requests happen once, or earlier answers are not stored line by line.
+A repeat request shows only what differs from the last yes. If nothing does, it is one line. Best for: Requests that come back: supplier bills, subscriptions, rent, payroll, access that is checked every quarter. Avoid when: Most requests happen once, or earlier answers are not stored line by line. In the test: The one line that changed is the largest thing on the card, and routine requests shrink to one line.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/changes-since-last-approval.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/changes-since-last-approval.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/changes-since-last-approval-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/changes-since-last-approval.html)
 
 ### 5. Approval thresholds (`limits-decide-who`)
 
-Set who must approve up to which amount, and try the limits on an example. Best for: Companies where purchases, bills, discounts or refunds need different people at different amounts. Avoid when: One person approves everything, or the approver depends on department and supplier as well: use a decision table.
+Set who must approve up to which amount, and try the limits on an example. Best for: Companies where purchases, bills, discounts or refunds need different people at different amounts. Avoid when: You need the page where somebody answers: this one only sets the rules. Also not if the approver depends on department and supplier: use a decision table. In the test: Clear for a page of rules: an example shows at once who would be asked. It needs an answer page beside it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/limits-decide-who.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/limits-decide-who.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/limits-decide-who-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/limits-decide-who.html)
 
 ### 6. Approve with conditions (`approve-with-conditions`)
 
-New idea, not seen in a product yet. Say “Yes, if”: tick what must be true, and the order goes out by itself once it is. Best for: Requests where the price, a date or a second yes is still open when the approver looks at them. Avoid when: All facts are known, so a plain yes will do, or nothing can be checked by the product.
+New idea, not seen in a product yet. Say “Yes, if”: tick what must be true, and the order goes out by itself once it is. Best for: Requests where the price, a date or a second yes is still open when the approver looks at them. Avoid when: All facts are known, so a plain yes will do, or nothing can be checked by the product. In the test: It says what people mean by "fine, as long as". Afterwards each condition shows whether it is true.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approve-with-conditions.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/approve-with-conditions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/approve-with-conditions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/approve-with-conditions.html)
 
 ### 7. Default on no response (`silence-means`)
 
-The question says what happens, and when, if nobody answers in time. Best for: Small choices that must not hold up work and can still be changed afterwards: dates, rooms, versions, wording. Avoid when: Money above a small limit, anything final, access rights, or where law wants a person’s yes.
+The question says what happens, and when, if nobody answers in time. Best for: Small choices that must not hold up work and can still be changed afterwards: dates, rooms, versions, wording. Avoid when: Money above a small limit, anything final, access rights, or where law wants a person’s yes. In the test: Relaxed for small choices: doing nothing is fine, and the page says exactly what that means.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/silence-means.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/silence-means.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/silence-means-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/silence-means.html)
 
 ### 8. Approve a whole plan (`yes-to-the-whole-plan`)
 
-A list of steps gets one yes. Untick what you do not want; final steps are marked. Best for: Work of many linked steps that a person or an assistant prepares: moves, onboarding, campaigns, clean-ups, AI agents. Avoid when: Later steps depend on what earlier ones find out, or a single step needs real thought.
+A list of steps gets one yes. Untick what you do not want; final steps are marked. Best for: Work of many linked steps that a person or an assistant prepares: moves, onboarding, campaigns, clean-ups, AI agents. Avoid when: Later steps depend on what earlier ones find out, or a single step needs real thought. In the test: One look, one yes, and the two steps that are final still ask again. Long on a phone, but easy to follow.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-to-the-whole-plan.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/yes-to-the-whole-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/yes-to-the-whole-plan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/yes-to-the-whole-plan.html)
 
 ## Pitfalls
@@ -86,6 +86,39 @@ A list of steps gets one yes. Untick what you do not want; final steps are marke
 - Moving the next request under the pointer, so a double-click approves it as well.
 - Approving many different things at once. Group only what is alike.
 - Comparing a repeat with the last request instead of the last yes: a rejected price then looks normal.
+
+## Test results
+
+agent-driven browser session, same goals on every option, on the final version. Presses count clicks, taps and keys that act; typing one text counts as one press, scrolling is not counted., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One request that needs a careful answer: **Approve, reject or ask**. Consequence, question and reason took no more than three presses, on a phone too
+- Best for Several different requests a day: **Approvals inbox**. One press per request, and the next one opens by itself
+- Best for The same bill or access request every month: **Changes since last approval**. The difference is shown first, and the unchanged ones take one press together
+- Best for A drawing, page or document: **Review with pinned comments**. The only one where a remark sits on the exact place
+- Best for Rules on who approves which amount: **Approval thresholds**. The example names the people for $6,000 in two presses
+- Best for Yes, but only within a price or date: **Approve with conditions**. The only one that reached the hard goal with a limit
+- Best for Small choices nobody should wait for: **Default on no response**. It says what happens without an answer before anything else
+- Best for Many linked steps, perhaps without one: **Approve a whole plan**. Leaving out a step took two presses, and what depends on it follows
+
+Goals:
+1. Find out what will follow, and when, if I agree
+2. Let it go ahead, then notice I was too quick and take it back
+3. Something is unclear: put it to the person who sent it before I decide
+4. Turn it down and leave a word on the reason
+5. Hard: agree, but not as it stands: only part of it, or only within a limit I set
+6. A purchase of $6,000: who has to agree? (tried on the option made for it)
+7. Get through several requests in one go (tried on the options that hold several)
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Approve, reject or ask | 4/5 | 1.6 | 4/5 | 6 | 4/5 | 1.6 | 4/5 | 5.8 | 0 |
+| Approvals inbox | 5/6 | 1.8 | 5/6 | 5.5 | 5/6 | 2.7 | 5/6 | 5.3 | 0 |
+| Review with pinned comments | 3/5 | 2.8 | 5/5 | 5.2 | 3/5 | 2.8 | 5/5 | 5.2 | 0 |
+| Changes since last approval | 5/6 | 1.8 | 4/6 | 5.8 | 5/6 | 1.8 | 4/6 | 5.8 | 2 |
+| Approval thresholds | 1/6 | 0.8 | 3/6 | 3.2 | 1/6 | 0.8 | 3/6 | 2.8 | 0 |
+| Approve with conditions | 4/5 | 2.2 | 4/5 | 5.2 | 4/5 | 2.2 | 4/5 | 5 | 0 |
+| Default on no response | 4/5 | 1.6 | 4/5 | 5.2 | 4/5 | 1.6 | 4/5 | 5 | 0 |
+| Approve a whole plan | 4/5 | 1.6 | 4/5 | 5.4 | 4/5 | 1.6 | 4/5 | 5.4 | 0 |
 
 ## Often used with it
 

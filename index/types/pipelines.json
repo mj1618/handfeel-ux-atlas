@@ -102,7 +102,7 @@
     "What does this deal lack?",
     "One, beside a list",
     "Fill in, then move",
-    "No, only says so in the deal",
+    "Marks them in the list",
     "Good, a form on one page",
     "Medium: rules for each stage"
    ],
@@ -144,6 +144,7 @@
   "Dragging as the only way to move a deal. Give every card a menu and keys too.",
   "Asking for ten fields at a stage change. People type a full stop to get past. Ask for two or three that somebody uses.",
   "Counting deals whose close date has passed. They have to get a new date before they count.",
+  "Reading 29 Mar as last March when somebody types a close date in December. Without a year, take the next one.",
   "Free text as the only answer to why a deal was lost. Nobody can count it.",
   "A forecast that mixes signed deals and hopes in one number."
  ],
@@ -333,7 +334,8 @@
      "20 cards per column, then a button for 20 more",
      "A mouse drags after 4 px. A finger holds for 0.3 s first, so scrolling never moves a deal",
      "A folded column keeps its name, number and total, and still takes cards",
-     "Sorted by close date, every card also shows that date, in red with the word passed when it is over"
+     "Sorted by close date, every card also shows that date, in red with the word passed when it is over",
+     "In the opened deal every field saves by itself, also a next activity whose day was chosen before the panel was closed. A close date without a year is the next one"
     ],
     "states": [
      "Many: 200 deals, 20 per column shown",
@@ -479,7 +481,8 @@
      "Shift-click ticks everything in between",
      "Grouping can be by stage, by owner or off",
      "25 rows per group, then a button for more. Search opens folded groups",
-     "Deals ticked and then filtered away are no longer ticked"
+     "Deals ticked and then filtered away are no longer ticked",
+     "A close date typed without a year is the next one, never one that has passed"
     ],
     "states": [
      "Editing: the value stands in a box with its text selected",
@@ -588,7 +591,7 @@
    "spec": {
     "anatomy": [
      "Head: What to do next, the date, how many are left, how many are done, how many have nothing planned",
-     "Filter: All, Calls, Nothing planned. Whose deals, mine first",
+     "Search, then the filter: All, Calls, Nothing planned. Whose deals, mine first",
      "Groups in this order: Overdue, Today, Nothing planned, Tomorrow, This week, Later. Empty groups are left out",
      "Row: round tick, time or date, who and how (Call Rosa Lindgren, with the number), the deal, value and stage, and a Call or Email button if it is due",
      "The form opens inside the row, in a frame, with the last contact on top"
@@ -607,20 +610,25 @@
      "Within a day: by time, then without a time, then by value",
      "Nothing planned stands before tomorrow and says how long there was no contact: 16 days, no contact",
      "Several rows never open at the same time",
-     "Undo puts back the activity, the note and the count of done ones"
+     "Undo puts back the activity, the note and the count of done ones",
+     "Search looks at company, contact and what they want, among your own deals first. When none matches, a button searches everyone’s",
+     "A half-filled form is kept when it is closed with Escape or another row is opened. Cancel throws it away"
     ],
     "states": [
      "Logging: form open in the row",
      "Nothing planned: only those deals, with a Plan button",
      "Day done: Done for today, and what comes first next",
      "Save without a day: Choose a day, under the field",
-     "No calls: No calls planned, choose All to see the rest"
+     "No calls: No calls planned, choose All to see the rest",
+     "Nothing found: repeats the words, with Search everyone’s deals and Clear search"
     ],
     "keyboard": [
      "Tab: tick, deal, Call",
      "Enter on the tick: open or close the form",
      "Arrow keys: inside kind, time and calendar",
-     "Enter in a field: save"
+     "Enter in a field: save",
+     "Escape: close the form, keep what was typed",
+     "/: search"
     ],
     "phone": "One column. Who and how on the first line with the time at the right, then the deal and its value, then a Call button that dials. The form fills the row, and its main button is full width.",
     "a11y": [
@@ -631,7 +639,7 @@
     ],
     "copy": [
      "Rows start with the verb: Call, Email, Meet",
-     "6 to do, 2 deals with nothing planned",
+     "6 to do, 2 with nothing planned",
      "Call logged. Next for Bellbird Primary School: call tomorrow",
      "Done for today. Every deal has a next activity."
     ]
@@ -717,7 +725,7 @@
     "costs": [
      "Slows down every move",
      "Somebody has to keep the rules short",
-     "Strict rules invite made-up answers, and the list does not say which deals were forgotten"
+     "Strict rules invite made-up answers"
     ]
    },
    "seenIn": [
@@ -727,12 +735,12 @@
    "origin": "sourced",
    "spec": {
     "anatomy": [
-     "List of deals at the left, by stage. Each says 2 details missing for Proposal sent, or Ready for Negotiation",
+     "List of deals at the left, by stage. Each says 2 details missing for Proposal sent, or Ready for Negotiation, and below it No next activity or Call overdue when that is so",
      "Deal at the right: company, what they want, Mark as lost",
      "The stages as a path: done with a tick, the current one dark, the chosen one tinted, Won at the end",
      "Panel under the path, headed Move to Proposal sent: how many details are needed, the known ones with a tick and their value, the missing ones as fields",
      "Buttons: Move to Proposal sent (filled), Save without moving",
-     "All details of the deal below, with Edit"
+     "All details of the deal below, with Edit. Without a next activity there is a Plan one button"
     ],
     "flow": [
      "Open a deal. The panel already shows what the next stage needs",
@@ -746,7 +754,7 @@
      "Moving back asks for nothing and loses nothing",
      "A close date that has passed counts as missing, and says what it was",
      "The Move button is never switched off. Pressing it too early marks the missing fields and goes to the first",
-     "Answers typed so far stay when another stage is chosen",
+     "Answers typed so far stay when another stage or another deal is chosen",
      "An error goes away while the field is being filled, not on leaving it, so nothing shifts under the pointer",
      "The stage cannot be changed anywhere that avoids the rules: from a board or by import the same panel opens as a dialog",
      "The message about the last move goes away when another deal or stage is opened, so it never covers the next form"
@@ -1103,13 +1111,15 @@
  "review": {
   "method": "agent-driven browser session, same goals on every option",
   "date": "2026-12-28",
-  "tester": "web test agent, not the builder",
+  "tester": "Claude Opus 5.6, agents that did not build the options: a first one, a fresh second one, and one that finished the second round. Results of goals that later changes touched were measured again on the final demos",
   "goals": [
    "Some customers have been forgotten: nobody has arranged to contact them. Find them and arrange to ring one on Thursday.",
    "The dentists at Harbour View are serious now. Put them one step further along.",
    "Tamar Cycles went to a cheaper rival. Close it off so we can learn from it later.",
    "The city library will sign in March, not January. Write that down, then say what January is now worth to us.",
-   "Is there more on the books than a week ago, and what made the difference?"
+   "Is there more on the books than a week ago, and what made the difference?",
+   "The architects signed. Write that down. Then it turns out to be the wrong one: take it back.",
+   "The vets now want to spend 30,000. Put that right."
   ],
   "options": {
    "board-by-stage": {
@@ -1126,28 +1136,28 @@
     "verdict": "ship",
     "openIssues": [],
     "tested": {
-     "goals": 10,
-     "reached": 6,
+     "goals": 14,
+     "reached": 10,
      "presses": 3,
      "wrongTurns": 0,
-     "firstPressRight": 8,
-     "ease": 4.3,
+     "firstPressRight": 12,
+     "ease": 4.9,
      "byWidth": {
       "390": {
-       "goals": 5,
-       "reached": 3,
-       "presses": 3.2,
+       "goals": 7,
+       "reached": 5,
+       "presses": 3.1,
        "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 4
+       "firstPressRight": 6,
+       "ease": 4.6
       },
       "1280": {
-       "goals": 5,
-       "reached": 3,
-       "presses": 2.8,
+       "goals": 7,
+       "reached": 5,
+       "presses": 2.9,
        "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 4.6
+       "firstPressRight": 6,
+       "ease": 5.1
       }
      }
     }
@@ -1167,69 +1177,68 @@
      "Ticking a range with one press needs Shift and a mouse. On a phone every deal is ticked one by one."
     ],
     "tested": {
-     "goals": 10,
-     "reached": 8,
-     "presses": 4.2,
+     "goals": 14,
+     "reached": 12,
+     "presses": 3.7,
      "wrongTurns": 0,
-     "firstPressRight": 8,
-     "ease": 4.7,
+     "firstPressRight": 12,
+     "ease": 5.3,
      "byWidth": {
       "390": {
-       "goals": 5,
-       "reached": 4,
-       "presses": 4.8,
+       "goals": 7,
+       "reached": 6,
+       "presses": 4.1,
        "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 4.4
+       "firstPressRight": 6,
+       "ease": 5
       },
       "1280": {
-       "goals": 5,
-       "reached": 4,
-       "presses": 3.6,
+       "goals": 7,
+       "reached": 6,
+       "presses": 3.3,
        "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 5
+       "firstPressRight": 6,
+       "ease": 5.6
       }
      }
     }
    },
    "list-by-next-step": {
-    "feel": "The best at forgotten customers, equally good on a phone. Anything else about a deal goes through the opened deal.",
+    "feel": "The best at forgotten customers, equally good on a phone. A colleague's deal is one search away. Every other change goes through the opened deal.",
     "easy": [
      "A filter named Nothing planned, with a Plan button on each row",
-     "After saving, the focus is on the next deal to plan"
+     "After saving, the focus is on the next deal to plan",
+     "A half-filled form is still there after closing it with Escape"
     ],
     "hard": [
-     "Starts with your own deals, so a colleague's deal seems to be missing",
+     "Starts with your own deals; a colleague's deal takes a search and one more press",
      "No totals anywhere"
     ],
     "verdict": "ship",
-    "openIssues": [
-     "Escape does not close the form in a row; Cancel does."
-    ],
+    "openIssues": [],
     "tested": {
-     "goals": 10,
-     "reached": 6,
+     "goals": 14,
+     "reached": 10,
      "presses": 4,
-     "wrongTurns": 4,
-     "firstPressRight": 4,
-     "ease": 3.8,
+     "wrongTurns": 0,
+     "firstPressRight": 12,
+     "ease": 4.3,
      "byWidth": {
       "390": {
-       "goals": 5,
-       "reached": 3,
+       "goals": 7,
+       "reached": 5,
        "presses": 4,
-       "wrongTurns": 2,
-       "firstPressRight": 2,
-       "ease": 3.8
+       "wrongTurns": 0,
+       "firstPressRight": 6,
+       "ease": 4.3
       },
       "1280": {
-       "goals": 5,
-       "reached": 3,
+       "goals": 7,
+       "reached": 5,
        "presses": 4,
-       "wrongTurns": 2,
-       "firstPressRight": 2,
-       "ease": 3.8
+       "wrongTurns": 0,
+       "firstPressRight": 6,
+       "ease": 4.3
       }
      }
     }
@@ -1238,39 +1247,41 @@
     "feel": "Calm and clear for one deal: it says what is missing and moves on. For questions about all deals it is the wrong place.",
     "easy": [
      "The next stage and what it needs are open as soon as the deal is",
-     "Losing a deal asks one question, and which supplier won"
+     "Losing a deal asks one question, and which supplier won",
+     "Answers typed for one deal are still there after looking at another"
     ],
     "hard": [
-     "Finding deals nobody follows up means opening them one by one",
-     "The close date is behind Edit"
+     "Forgotten deals are marked, but stand between all the others",
+     "Value and close date are behind Edit",
+     "Recording a signed deal takes two dates"
     ],
     "verdict": "ship-with-caveats",
     "openIssues": [
-     "The list of deals does not mark deals without a next activity. Pair it with a board or a list by next activity."
+     "No filter for deals without a next activity. Pair it with a board or a list by next activity."
     ],
     "tested": {
-     "goals": 10,
-     "reached": 4,
-     "presses": 3.8,
+     "goals": 14,
+     "reached": 10,
+     "presses": 3.7,
      "wrongTurns": 0,
-     "firstPressRight": 6,
-     "ease": 3.7,
+     "firstPressRight": 12,
+     "ease": 4.6,
      "byWidth": {
       "390": {
-       "goals": 5,
-       "reached": 2,
-       "presses": 4.2,
+       "goals": 7,
+       "reached": 5,
+       "presses": 4.1,
        "wrongTurns": 0,
-       "firstPressRight": 3,
-       "ease": 3.4
+       "firstPressRight": 6,
+       "ease": 4.3
       },
       "1280": {
-       "goals": 5,
-       "reached": 2,
-       "presses": 3.4,
+       "goals": 7,
+       "reached": 5,
+       "presses": 3.3,
        "wrongTurns": 0,
-       "firstPressRight": 3,
-       "ease": 4
+       "firstPressRight": 6,
+       "ease": 4.9
       }
      }
     }
@@ -1282,7 +1293,7 @@
      "Works the same from the menu, the keys and by dragging"
     ],
     "hard": [
-     "Forgotten deals look like all others",
+     "Forgotten deals look like all others on the cards",
      "On a phone you have to know in which month a deal closes to find it"
     ],
     "verdict": "ship",
@@ -1290,28 +1301,28 @@
      "Dragging keeps the day of the month (29 Jan becomes 29 Mar). Another day is set in the opened deal."
     ],
     "tested": {
-     "goals": 10,
-     "reached": 6,
-     "presses": 2.8,
+     "goals": 14,
+     "reached": 10,
+     "presses": 2.9,
      "wrongTurns": 0,
-     "firstPressRight": 6,
-     "ease": 4,
+     "firstPressRight": 10,
+     "ease": 4.6,
      "byWidth": {
       "390": {
-       "goals": 5,
-       "reached": 3,
-       "presses": 3.2,
+       "goals": 7,
+       "reached": 5,
+       "presses": 3.3,
        "wrongTurns": 0,
-       "firstPressRight": 3,
-       "ease": 3.8
+       "firstPressRight": 5,
+       "ease": 4.4
       },
       "1280": {
-       "goals": 5,
-       "reached": 3,
-       "presses": 2.4,
+       "goals": 7,
+       "reached": 5,
+       "presses": 2.6,
        "wrongTurns": 0,
-       "firstPressRight": 3,
-       "ease": 4.2
+       "firstPressRight": 5,
+       "ease": 4.9
       }
      }
     }
@@ -1329,28 +1340,28 @@
     "verdict": "ship",
     "openIssues": [],
     "tested": {
-     "goals": 10,
-     "reached": 8,
-     "presses": 3.8,
+     "goals": 14,
+     "reached": 12,
+     "presses": 3.7,
      "wrongTurns": 0,
-     "firstPressRight": 10,
-     "ease": 4.8,
+     "firstPressRight": 14,
+     "ease": 5,
      "byWidth": {
       "390": {
-       "goals": 5,
-       "reached": 4,
-       "presses": 3.8,
+       "goals": 7,
+       "reached": 6,
+       "presses": 3.7,
        "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 4.8
+       "firstPressRight": 7,
+       "ease": 5
       },
       "1280": {
-       "goals": 5,
-       "reached": 4,
-       "presses": 3.8,
+       "goals": 7,
+       "reached": 6,
+       "presses": 3.7,
        "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 4.8
+       "firstPressRight": 7,
+       "ease": 5
       }
      }
     }
@@ -1360,7 +1371,7 @@
    {
     "option": "board-by-stage",
     "for": "One view for a sales team",
-    "why": "Three of five goals reached at both widths in one to five presses, and moving a deal was one drag."
+    "why": "Five of seven goals reached at both widths in one to five presses, and moving a deal was one drag."
    },
    {
     "option": "list-by-next-step",
@@ -1370,7 +1381,7 @@
    {
     "option": "table-by-stage",
     "for": "Correcting many deals",
-    "why": "Four of five goals reached; next activity took three presses and stage two, in the row."
+    "why": "Six of seven goals reached. A value took two presses, the stage two, the next activity three, all in the row."
    },
    {
     "option": "what-will-come-in",
@@ -1385,7 +1396,7 @@
    {
     "option": "asks-at-the-door",
     "for": "Complete details at every stage",
-    "why": "Closing a lost deal scored 7 of 7 and also asked which supplier won. It needs another view beside it to find deals."
+    "why": "Closing a lost deal scored 7 of 7 and also asked which supplier won. A signed deal cannot be saved without its dates. It needs another view beside it for totals."
    }
   ],
   "fixed": [
@@ -1490,6 +1501,168 @@
     "severity": "minor",
     "what": "On a phone the date in the No change list had no meaning, and amounts did not line up with the names.",
     "fix": "It says Since 4 Dec, and amounts stand on the line of the name."
+   },
+   {
+    "option": "board-by-stage",
+    "severity": "major",
+    "what": "In the opened deal, 29 mar typed as the close date became last March, and the deal then counted as overdue",
+    "fix": "A date without a year is the next one, and the calendar offers no days that have passed"
+   },
+   {
+    "option": "table-by-stage",
+    "severity": "major",
+    "what": "In the opened deal, 29 mar typed as the close date became last March, and the deal then counted as overdue",
+    "fix": "A date without a year is the next one, and the calendar offers no days that have passed"
+   },
+   {
+    "option": "list-by-next-step",
+    "severity": "major",
+    "what": "In the opened deal, 29 mar typed as the close date became last March, and the deal then counted as overdue",
+    "fix": "A date without a year is the next one, and the calendar offers no days that have passed"
+   },
+   {
+    "option": "asks-at-the-door",
+    "severity": "major",
+    "what": "In the opened deal, 29 mar typed as the close date became last March, and the deal then counted as overdue",
+    "fix": "A date without a year is the next one, and the calendar offers no days that have passed"
+   },
+   {
+    "option": "what-will-come-in",
+    "severity": "major",
+    "what": "In the opened deal, 29 mar typed as the close date became last March, and the deal then counted as overdue",
+    "fix": "A date without a year is the next one, and the calendar offers no days that have passed"
+   },
+   {
+    "option": "what-changed",
+    "severity": "major",
+    "what": "In the opened deal, 29 mar typed as the close date became last March, and the deal then counted as overdue",
+    "fix": "A date without a year is the next one, and the calendar offers no days that have passed"
+   },
+   {
+    "option": "board-by-stage",
+    "severity": "major",
+    "what": "Closing the opened deal silently threw away a next activity whose day was already chosen",
+    "fix": "A chosen day is saved on closing, like every other field there, with Undo"
+   },
+   {
+    "option": "table-by-stage",
+    "severity": "major",
+    "what": "Closing the opened deal silently threw away a next activity whose day was already chosen",
+    "fix": "A chosen day is saved on closing, like every other field there, with Undo"
+   },
+   {
+    "option": "list-by-next-step",
+    "severity": "major",
+    "what": "Closing the opened deal silently threw away a next activity whose day was already chosen",
+    "fix": "A chosen day is saved on closing, like every other field there, with Undo"
+   },
+   {
+    "option": "asks-at-the-door",
+    "severity": "major",
+    "what": "Closing the opened deal silently threw away a next activity whose day was already chosen",
+    "fix": "A chosen day is saved on closing, like every other field there, with Undo"
+   },
+   {
+    "option": "what-will-come-in",
+    "severity": "major",
+    "what": "Closing the opened deal silently threw away a next activity whose day was already chosen",
+    "fix": "A chosen day is saved on closing, like every other field there, with Undo"
+   },
+   {
+    "option": "what-changed",
+    "severity": "major",
+    "what": "Closing the opened deal silently threw away a next activity whose day was already chosen",
+    "fix": "A chosen day is saved on closing, like every other field there, with Undo"
+   },
+   {
+    "option": "asks-at-the-door",
+    "severity": "major",
+    "what": "After the last date was typed, the press on Mark as won did nothing: the error above went away and the button moved from under the pointer",
+    "fix": "The error goes away while the date is typed"
+   },
+   {
+    "option": "asks-at-the-door",
+    "severity": "major",
+    "what": "The list did not say which deals nobody follows up",
+    "fix": "It says No next activity or Call overdue, and the deal has a Plan one button"
+   },
+   {
+    "option": "asks-at-the-door",
+    "severity": "minor",
+    "what": "Answers typed for a deal were gone after looking at another one",
+    "fix": "They wait until you come back"
+   },
+   {
+    "option": "asks-at-the-door",
+    "severity": "minor",
+    "what": "Long company names were cut off in the list",
+    "fix": "They wrap"
+   },
+   {
+    "option": "asks-at-the-door",
+    "severity": "minor",
+    "what": "Opened by its address, a deal further down was not in view in the list",
+    "fix": "The list scrolls to it"
+   },
+   {
+    "option": "list-by-next-step",
+    "severity": "major",
+    "what": "There was no search, and a colleague’s deal seemed to be missing",
+    "fix": "Find a deal, and when nothing of yours matches, one press searches everyone’s deals"
+   },
+   {
+    "option": "list-by-next-step",
+    "severity": "minor",
+    "what": "A half-filled form was lost when another row was opened, and Escape did not close it",
+    "fix": "Both keep what was typed, and Escape closes the form"
+   },
+   {
+    "option": "what-will-come-in",
+    "severity": "minor",
+    "what": "Undo all lost the keyboard focus",
+    "fix": "It goes to the first deal that came back"
+   },
+   {
+    "option": "table-by-stage",
+    "severity": "minor",
+    "what": "After a deal left the table, the focus went to the name of the next one",
+    "fix": "It stays in the same column"
+   },
+   {
+    "option": "board-by-stage",
+    "severity": "minor",
+    "what": "The message after a new value only said that it changed",
+    "fix": "It says $27,600 changed to $30,000"
+   },
+   {
+    "option": "table-by-stage",
+    "severity": "minor",
+    "what": "The message after a new value only said that it changed",
+    "fix": "It says $27,600 changed to $30,000"
+   },
+   {
+    "option": "list-by-next-step",
+    "severity": "minor",
+    "what": "The message after a new value only said that it changed",
+    "fix": "It says $27,600 changed to $30,000"
+   },
+   {
+    "option": "asks-at-the-door",
+    "severity": "minor",
+    "what": "The message after a new value only said that it changed",
+    "fix": "It says $27,600 changed to $30,000"
+   },
+   {
+    "option": "what-will-come-in",
+    "severity": "minor",
+    "what": "The message after a new value only said that it changed",
+    "fix": "It says $27,600 changed to $30,000"
+   },
+   {
+    "option": "what-changed",
+    "severity": "minor",
+    "what": "The message after a new value only said that it changed",
+    "fix": "It says $27,600 changed to $30,000"
    }
   ]
  }

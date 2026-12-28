@@ -84,6 +84,7 @@ Strip with Pause, 'Live', '3 out of order' and 'Sort again'. While paused it say
 
 - [Simple table with clickable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md): A plain table with few columns. Click anywhere in a row to open that record.
 - [Alerts and monitoring](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch.md): Hear about real problems early, and about nothing else.
+- [Logs, errors and traces](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
 - [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 
 ## Tested by agents, not by people

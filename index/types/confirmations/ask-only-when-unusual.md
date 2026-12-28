@@ -3,7 +3,7 @@
 
 Ordinary deletions go at once. It asks only when something is unusual, and shows what.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md
 Rebuild it with the product's own components. 
 
 - Best for: Acts people do often that are nearly always harmless: deleting, paying regular bills, sending to a list, changing prices.
@@ -102,6 +102,7 @@ The table becomes a two-line list with a 40 px bin. The question is a sheet from
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md): A dialog lists what will be lost and who is affected before you confirm.
 - [Non-blocking warning](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
 - [Partial submit with held rows](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/hold-only-the-doubtful.md) in Validation and errors: Good rows are sent; the few that look wrong wait in a list for your answer.
+- [Interruption page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/interruption-page.md): A full page in another colour says one thing. One button goes on, a link goes back.
 
 ## Tested by agents, not by people
 

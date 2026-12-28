@@ -3,13 +3,13 @@
 
 Permissions down, roles across. Press a cell to change it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md
-Rebuild it with the product's own components. Not tested yet.
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md
+Rebuild it with the product's own components. 
 
 - Best for: Admins, auditors and support staff who check and compare roles.
 - Avoid when: Owners of small firms who only want to know what to give one person, or more than about ten roles.
 - Gains: Shows who else can do this, which no other form does; Two roles can be compared down to the few rows that differ; Quick for somebody who changes many roles
-- Costs: Dense, and frightening to newcomers; A press on the wrong cell is easy to miss; Does not fit on a phone as a whole
+- Costs: Dense: 44 rows and seven columns at first sight; Shows roles and head counts, not the names of the people; A press on the wrong cell is easy to miss, and reaches the whole role
 - Seen in: Slack, Intuit QuickBooks
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/grid-of-rights.html (add `?state=differences`, `?state=changed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/grid-of-rights.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/grid-of-rights-phone.jpg)
@@ -31,15 +31,17 @@ Rebuild it with the product's own components. Not tested yet.
 3. A cell for records with an owner opens a menu: Yes, all records. Only their own. No
 4. A permission that needs another turns that on in the same column, and the bar says so
 5. Compare two shows only the rows where two roles differ, with “6 of 44 differ”
-6. Review and save lists the changes under each role with its number of people. Save changes, with Undo
+6. Review and save lists the changes under each role with its number of people: Can now, Can only do for their own, Can no longer. Save changes, with Undo
 
 ## Behaviour
 
 - Roles go from most to least powerful, areas in the order of the main menu
 - The owner column is fixed: always yes, in grey
 - Permissions only owners can have are fixed for all roles
+- Pressing the same cell again right away also takes back what came along with it
+- The second press of a double press on Save changes is ignored, so it cannot change a cell behind the dialog
 - Nothing changes for anybody before Save
-- Search keeps the group rows of areas with a match
+- Search keeps the group rows of areas with a match. It also knows other common words, such as client or money back
 - Pointing at a cell marks its row and its column head
 - Above about ten roles, start with Compare two or let people choose the columns
 
@@ -49,7 +51,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Differences: two roles, only the rows that differ
 - Changed: outlined cells and the bar
 - Same: “These two roles have exactly the same permissions.”
-- Nothing found: repeats the words
+- Nothing found: repeats the words and suggests what to type
 
 ## Keyboard
 
@@ -60,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One role at a time, chosen at the top, with its value at the right of each permission. Compare two shows two narrow columns. Cells are 48 px high.
+One role at a time, chosen at the top, with its value at the right of each permission. While searching, each row also says who has it: “Owner and Manager”. Compare two shows two narrow columns. Cells are 48 px high.
 
 ## Accessibility
 
@@ -90,3 +92,12 @@ One role at a time, chosen at the top, with its value at the right of each permi
 - Alternative to [Checkbox group with select all](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
 - Alternative to [API key manager](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.
 - Alternative to [View as another user](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/view-as-user.md): See the product with somebody else’s access, and ask why something is hidden.
+
+## Tested by agents, not by people
+
+- Feel: Dense at first sight, then the fastest answer to every question about roles. A change reaches the whole role.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 5.3 of 7
+- Easy: One row shows every role that can do a thing; The dialog before saving says who gains and loses what
+- Hard: Names of the people are missing; 44 rows to scroll without a search
+- Still open: The names of the people in a role are not shown, only how many
+- Verdict: ship

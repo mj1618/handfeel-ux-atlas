@@ -3,7 +3,7 @@
 
 While you type, it lists what it will use, marks what it assumed, and lets you change it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Other boxes fill gaps in silence or ask back after sending, and an answer for the wrong quarter looks right. Here every setting the answer depends on is listed before sending, with where it came from: your words, your usual choice, or an assumption. Closest: Power BI Q&A restates the question while you type but does not single out what you left open; a research tool lists editable assumptions after sending. It could fail if people stop reading the lines, or the reading is often wrong.
@@ -85,9 +85,9 @@ Rows below the text with the origin under each value. Choices open as a sheet. T
 - [Search with filter tokens](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/words-become-filters.md) in Search and results: Type status:unpaid and it turns into a filter chip inside the search field.
 - [Prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
 - [Interrupt and redirect](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/steer-while-it-works.md): Type while it works to change what comes next, or stop it and keep what is done.
+- Alternative to [Clarifying questions before it starts](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/asks-before-it-starts.md): After you send a job, it asks two or three short questions with answers to press.
 - Alternative to [Agent plan you can edit](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/plan-first.md) in Agents at work: It shows its steps before it starts. You change, add or remove steps, then press Start.
 - Alternative to [Natural-language report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/ask-and-check.md) in Report builders: Ask in your own words; next to the answer you see how each word was understood.
-- Alternative to [Agent assumptions log](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/it-guesses-and-notes.md) in Agents at work: A list of what it assumed instead of asking. Correct one, and all records based on it change.
 
 ## Tested by agents, not by people
 

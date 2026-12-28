@@ -163,7 +163,8 @@ document.querySelectorAll('.js-side').forEach((n) => n.addEventListener('click',
   if (b.dataset.del) { const was = plans, l = plans[b.dataset.del]; plans = plans.filter((x) => x !== l); draw(); ui.toast(`${l.asked ? 'Took back' : 'Removed'} ${shortRange(l.from, l.to)}`, { action: 'Undo', onAction() { plans = was; draw(); } }); (n.querySelector('[data-del]') || n.querySelector('button'))?.focus({ preventScroll: true }); }
   if ('ask' in b.dataset) { plans = plans.map((l) => ({ ...l, asked: true })); draw(); n.querySelector('[data-sent]').focus({ preventScroll: true }); } }));
 const EASTER = { from: '2027-03-22', to: '2027-04-01' }, LATE = { from: '2027-08-23', to: '2027-09-02' };
-function state(n) { anchor = hover = null; plans = n === 'nothing-planned' ? [] : n === 'not-enough-leave' ? [EASTER, { from: '2027-05-10', to: '2027-05-20' }] : n === 'too-few-people' ? [EASTER, { from: '2027-05-24', to: '2027-05-27' }] : [EASTER, LATE]; if (n === 'requested') plans = plans.map((l) => ({ ...l, asked: true })); if (n === 'choosing-last-day') { anchor = '2027-10-04'; hover = '2027-10-13'; } draw(); }
+function state(n) { anchor = hover = null; plans = n === 'nothing-planned' ? [] : n === 'not-enough-leave' ? [EASTER, { from: '2027-05-10', to: '2027-05-20' }] : n === 'too-few-people' ? [EASTER, { from: '2027-05-24', to: '2027-05-27' }] : [EASTER, LATE]; if (n === 'requested') plans = plans.map((l) => ({ ...l, asked: true })); if (n === 'choosing-last-day') { anchor = '2027-10-04'; hover = '2027-10-13'; } draw();
+  const at = { 'choosing-last-day': '2027-10-04', 'not-enough-leave': '2027-05-19', 'too-few-people': '2027-05-25', requested: '2027-03-24' }[n]; if (at && innerWidth < 700) Y.querySelector(`[data-d="${at}"]`)?.scrollIntoView({ block: 'center' }); }
 document.addEventListener('ui:state', () => queueMicrotask(() => state(ui.state)));
 </script>
 </body>

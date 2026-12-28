@@ -3,7 +3,7 @@
 
 A panel beside the record lists each save: who, when, and every old and new value.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Customers, staff, products, orders and invoices that several people edit.
@@ -85,13 +85,13 @@ History becomes a second tab beside Details, using the full width. The filter sp
 - [Timeline with type tabs](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/several-kinds-in-tabs.md) in Activity and timelines: Tabs show only messages, orders, money or files, and keep your place in time.
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
 - Alternative to [Restore previous version](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/restore-previous-version.md): Pick a version from a list, see the record as it was, and restore all or some fields.
+- Alternative to [What I changed today](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/what-i-changed-today.md): A list of your own changes today on every record, with "Put back" in each row.
 - Alternative to [Changes since your last visit](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/changes-since-last-visit.md): Fields that changed since you last opened the record are highlighted, with the old value.
-- Alternative to [Automation history on a record](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/record-activity.md) in Automation overviews and runs: On the order itself: what automations will send, what they sent, and why some did not run.
 
 ## Tested by agents, not by people
 
 - Feel: The question and the answer are side by side. Nothing to learn.
-- Reached 8 of 12 goals, 0.5 presses on average, ease 4.2 of 7
+- Reached 8 of 14 goals, 0.4 presses on average, ease 3.9 of 7
 - Easy: Who, when, old value and reason without a press; One wrong value goes back with one press, and Undo follows
 - Hard: The put-back arrow is only an icon, so on a phone nothing explains it before the press; A value on a certain day has to be worked out from the entries
 - Verdict: ship

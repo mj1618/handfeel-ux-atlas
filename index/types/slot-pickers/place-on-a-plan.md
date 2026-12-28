@@ -3,7 +3,7 @@
 
 Pick a numbered seat, table or desk on a plan of the room, or from a list.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Places that differ: classes, theatres, restaurants, desks, trains.
@@ -40,7 +40,7 @@ Rebuild it with the product's own components.
 - If a place is taken by somebody else before Continue, a message names it and names the nearest free ones. The page never swaps places by itself.
 - With different prices the price stands on the place or in the key, and beside each chosen place.
 - A time is held for 10 minutes from the press. The page gives the end as a clock time and shows no countdown. If the 10 minutes run out while the form is open, what was typed stays, and the line says whether the time is still free.
-- Move opens the picker again with a grey bar: "Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another." Name and mobile are not asked again.
+- "Change places" opens the plan again with a grey bar: "Changing places 3 and 4. Nothing changes until you confirm." The places of the booking are chosen already, and a line says they are yours now. Name and mobile are not asked again.
 - Cancel works at once and offers Undo in the same place. The time is kept for 5 minutes for that.
 
 ## States

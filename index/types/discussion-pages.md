@@ -10,7 +10,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ## Choose
 
 - If people ask questions that have an answer: how-to, support, courses: **Best answer first (Q&A)** (`best-answer-first`). The advice and what came of it stood together at the top. Nobody had to press anything to find them.
-- If it is a talk, news or a project update, and the same people come back: **Chronological thread** (`chronological-thread`). One press showed all nine new posts together. Three other layouts spread them over the page and took nine.
+- If it is a talk, news or a project update, and the same people come back: **Chronological thread** (`chronological-thread`). One press showed all nine new posts together. The others spread them over the page and took two to five.
 - If many strangers comment and side talks are normal: **Nested replies** (`nested-replies`). The objection stands right under the advice, so both sides are read together. New posts are harder to collect.
 - If threads pass 50 posts and people come late or have to decide: **Summary on top** (`summarised-discussion`). One screen named the advice, who it failed for and what is new. Every line needs its posts, a date and a way to object.
 - If several long answers have to be compared or marked at a desk: **Split view** (`split-view-discussion`). The list of answers stays while you read or write. On a phone it is only a list and a page.
@@ -20,9 +20,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | Finding the answer that counts | Seeing what is new | Following who answers whom | Does this advice suit me? | Extra work for the team | On a phone |
 |---|---|---|---|---|---|---|
-| Chronological thread | Link to it, result comes later | Best: one press, all together | Link to the post before | Read everything | None | Same page, jump bar below |
-| Best answer first (Q&A) | Best: advice and result on top | Spread out: step through them | Comments under one answer | Open the comments of three answers | Someone has to accept | Same page |
-| Nested replies | By votes, among side talks | Spread out and partly folded | Best: you see it | Objections right below, long read | Watch quarrels in branches | Three levels, then own page |
+| Chronological thread | Links to it and to the result | Best: one press, all together | Link to the post before | Read everything | None | Same page, jump bar below |
+| Best answer first (Q&A) | Best: advice and result on top | Spread out: three or four presses | Comments under one answer | Open the comments of three answers | Someone has to accept | Same page |
+| Nested replies | By votes, among side talks | Spread out, partly folded: four or five | Best: you see it | Objections right below, long read | Watch quarrels in branches | Three levels, then own page |
 | Summary on top | Two sentences with sources | Short: gist of the new posts | Only in the talk below | One screen names the exceptions | Check reports of mistakes | Same page |
 | Split view | Top of the list | Count on each answer | One answer at a time | Press through the answers | None | List, then page |
 | Grouped by solution | By how often it worked | Count on each suggestion | Kept inside a suggestion | Best: good if, not if | Sort posts now and then | Rows, each opens in place |
@@ -64,6 +64,8 @@ New idea, not seen in a product yet. Each suggestion once, with how many tried i
 - Pinning the accepted answer for ever. Prices, laws and menus change: let people report it as out of date, and let votes win.
 - Opening a thread at the top for somebody who has read 29 of 38 posts, with no way to the first new one.
 - Jumping to another post with no way back to where one was.
+- A button for the next new post that counts posts one by one, although five of them are already on the screen.
+- On a phone, an answer or a branch opens as a page, and the browser's back button then leaves the whole discussion.
 - Losing the half-written reply when the page is drawn again, the field is closed or the connection drops.
 - Deleting without a trace. The answers to it then make no sense.
 - Early posts collect all votes and stay on top. Offer Newest, and mark new answers.
@@ -76,30 +78,30 @@ New idea, not seen in a product yet. Each suggestion once, with how many tried i
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option; after the last fixes the paths were replayed on the finished demos and the presses counted again. Typing is not counted as a press., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for A visitor from a search who wants the answer and to know that it works: **Best answer first (Q&A)**. Advice and result were on the first screen, without a press, at both widths.
-- Best for People who come back to the same talk: **Chronological thread**. One press for all nine new posts. Best answer first, nested, split and grouped took nine presses each.
+- Best for A visitor from a search who wants the answer and to know that it works: **Best answer first (Q&A)**. Advice and result stood together, without a press, at both widths. In time order, nested, split and grouped it took one or two.
+- Best for People who come back to the same talk: **Chronological thread**. One press for all nine new posts, one below the other. Best answer first, nested, split and grouped took two to five.
 - Best for Joining a long discussion late: **Summary on top**. The only one that was quick at both: result without a press, news with one press. It was also easy to see who the advice failed for.
-- Best for Seeing objections beside the advice: **Nested replies**. At a desk the failed attempt and the talk after it stood right under the advice, without a press.
-- Best for Choosing between a few fixes that depend on your situation: **Grouped by solution**. Good if and Not if ruled out what does not suit without a press. The other layouts needed reading, or up to four presses.
-- Best for Working through long answers at a desk: **Split view**. The list stayed while an answer was read and a reply written. It won no goal outright, and on a phone the advantage is gone.
+- Best for Seeing objections beside the advice: **Nested replies**. The failed attempt and the talk after it stood right under the advice, and answering it took two presses.
+- Best for Choosing between a few fixes that depend on your situation: **Grouped by solution**. Good if and Not if ruled out what does not suit without a press. The other layouts needed reading or opening.
+- Best for Working through long answers at a desk: **Split view**. The list stayed while an answer was read and a reply written. It was first in no goal, and on a phone the advantage is gone.
 
 Goals:
 1. You asked nothing yourself, but have the same trouble: what did the person who wrote in end up doing, and did it pay off?
 2. You looked in last week. Catch up on what has been said in the meantime.
-3. Somebody did as they were told and it went badly. Who was it, and how did that talk go on?
-4. Tell the shop that charges everybody the same amount that you did that too. Then correct a word in it.
-5. Hard case: your things are light and cheap and people buy one at a time. Which advice suits you, and which does not?
+3. Somebody did as they were told and it went badly. Find them and write to them.
+4. Hard case: your things are light and cheap and people buy one at a time. What did somebody like you do?
+5. Say how you do it, get called away half way, come back later and finish it. Then correct a word.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Chronological thread | 5/5 | 1.6 | 4/5 | 4.8 | 5/5 | 1.4 | 5/5 | 4.6 | 1 |
-| Best answer first (Q&A) | 5/5 | 3.6 | 5/5 | 5.2 | 5/5 | 3.6 | 5/5 | 5 | 0 |
-| Nested replies | 5/5 | 2.8 | 5/5 | 5.4 | 5/5 | 3 | 5/5 | 4.4 | 0 |
-| Summary on top | 5/5 | 2.2 | 5/5 | 6.2 | 5/5 | 1.8 | 5/5 | 6.2 | 0 |
-| Split view | 5/5 | 3.6 | 5/5 | 5.2 | 5/5 | 4.2 | 5/5 | 4.8 | 0 |
-| Grouped by solution | 5/5 | 3.6 | 5/5 | 5.4 | 5/5 | 3.6 | 5/5 | 5.2 | 0 |
+| Chronological thread | 5/5 | 2.2 | 5/5 | 5 | 5/5 | 2.2 | 5/5 | 4.8 | 0 |
+| Best answer first (Q&A) | 5/5 | 2.8 | 5/5 | 5.8 | 5/5 | 3 | 5/5 | 5.6 | 0 |
+| Nested replies | 5/5 | 2.8 | 5/5 | 5.4 | 5/5 | 3 | 5/5 | 5 | 0 |
+| Summary on top | 5/5 | 2.6 | 5/5 | 6.4 | 5/5 | 2.6 | 5/5 | 6.2 | 0 |
+| Split view | 5/5 | 3 | 5/5 | 5.6 | 5/5 | 3.6 | 5/5 | 4.8 | 0 |
+| Grouped by solution | 5/5 | 3.4 | 5/5 | 5.8 | 5/5 | 3.8 | 5/5 | 5.4 | 2 |
 
 ## Often used with it
 

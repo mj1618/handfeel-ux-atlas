@@ -10,6 +10,7 @@
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
+  #odd { font-weight: var(--fw-strong); min-height: 24px; } @media (max-width: 760px) { #odd { min-height: 44px; } }
   body { background: var(--surface); }
   h1, h2, h3, p { margin: 0; }
   h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
@@ -79,7 +80,7 @@
     const l = LOG.filter((x) => !kind || x.kind === kind), odd = LOG.filter((x) => !x.why && !x.answer).length, n = new Set(l.map((x) => x.who)).size;
     $$('.top, .head, #list').forEach((e) => { e.hidden = false; });
     if (!LOG.length) { $('.top').hidden = $('.head').hidden = true; id('list').innerHTML = `<div class="ui-empty nobody">${ui.art('people')}<h3>Nobody has opened your record</h3><p>When a pharmacist, customer care or an app does, you see it here within a minute.</p></div>`; return; }
-    id('count').innerHTML = `${n} ${kind === 'app' ? (n === 1 ? 'app' : 'apps') : n === 1 ? 'person or company' : kind === 'staff' ? 'people' : 'people, companies and apps'}${odd && kind !== 'app' && kind !== 'out' ? `, <b class="ui-strong">${odd} without a reason</b>` : ''}`;
+    id('count').innerHTML = `${n} ${kind === 'app' ? (n === 1 ? 'app' : 'apps') : n === 1 ? 'person or company' : kind === 'staff' ? 'people' : 'people, companies and apps'}${odd && kind !== 'app' && kind !== 'out' ? `, <button class="ui-link" id="odd">${odd} without a reason</button>` : ''}`;
     id('list').innerHTML = [...new Set(l.map((x) => x.m))].map((m) => `<h2 class="mon">${m}</h2><ul class="rows">${l.filter((x) => x.m === m).map((x) => `<li class="row" data-id="${x.id}">
       <div class="who"><span class="ui-avatar${x.c ? ` ui-avatar--${x.c}` : ' ui-avatar--square'}" aria-hidden="true">${x.av || I(x.icon, 'sm')}</span><div><b>${esc(x.who)}</b><small>${esc(x.role)}</small></div></div>
       <p class="what"><span class="t">Opened: </span><span class="ui-sr">Opened: </span>${x.what}</p>
@@ -89,6 +90,7 @@
       ${x.answer ? `<p class="ans">${I('chat', 'sm')}<span><b class="ui-strong">Answer of 27 December:</b> Dana was looking for another customer called Bennett and opened your record by mistake. She closed it after 20 seconds and changed nothing. We have spoken with the store.${x.asked ? '' : ' <button class="ui-link" data-ask>Ask again</button>'}</span></p>` : ''}${x.asked ? `<p class="ans">${I('clock', 'sm')}<span>Our privacy team answers by <b class="ui-strong">${BY}</b>, by email and here.${x.asked.shut ? ` The ${x.shop} store cannot open your record meanwhile. <button class="ui-link" data-open>Open it again</button>` : x.asked.back ? ` The ${x.shop} store can open your record again.` : ''}</span></p>` : ''}${x.stopped ? `<p class="ans">${I('info', 'sm')}<span>${x.after}</span></p>` : ''}</li>`).join('')}</ul>`).join('');
   }
   id('seg').addEventListener('ui:change', (e) => { kind = e.detail.value === 'all' ? '' : e.detail.value; draw(); });
+  id('count').addEventListener('click', (e) => { if (!e.target.closest('#odd')) return; const r = $('.odd').closest('.row'); r.scrollIntoView({ block: 'center', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); ($('button', r) || $('.ui-badge', r)).focus({ preventScroll: true, focusVisible: true }); });
   id('list').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return; cur = get(b.closest('[data-id]').dataset.id);
     if (b.matches('[data-ask]')) { id('ask-h').textContent = `Ask about ${cur.who}`; id('ask-p').textContent = `${cur.role}. Opened ${cur.what.toLowerCase()}, ${cur.when === 'Today' || cur.when === 'Yesterday' ? cur.when.toLowerCase() : cur.when} at ${cur.time}. Your question goes to our privacy team, not to ${cur.who.split(' ')[0]}.`; id('shut-l').hidden = !cur.shop; id('shut-t').textContent = `Close my record to the ${cur.shop} store until I have an answer`; id('shut').checked = false; id('more').value = ''; $('[name="qn"]').checked = true; ui.open('ask', b); }

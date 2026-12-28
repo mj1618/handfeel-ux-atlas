@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Separate link for each person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Just enough of a page to have something behind the window */
+  body { background: var(--surface); }
+  html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
+  .back { max-width: 860px; margin-inline: auto; padding: var(--sp-6); }
+  .back > header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); }
+  .back h1 { margin: 2px 0 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .doc { max-width: 640px; padding-top: var(--sp-5); } .doc h2 { margin: var(--sp-6) 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; } .doc p { margin: 0 0 var(--sp-3); }
+  .ui-dialog .ui-dialog__body { padding-top: var(--sp-3); } .ui-dialog__title:focus { outline: 0; }
+  @media (max-width: 640px) { .back { padding: var(--sp-4); } .ui-dialog .ui-dialog__head { padding-top: var(--sp-4); } .ui-dialog__head > .ui-btn--icon { margin: -8px 0; } }
+
+  #share { width: min(660px, calc(100vw - 32px)); }
+  /* The top edge stays where it is when the window grows or shrinks, so nothing moves away from the pointer */
+  @media (min-width: 641px) { #share { --top: clamp(24px, 8dvh, 64px); margin-top: var(--top); max-height: calc(100dvh - var(--top) - 24px); } }
+  #share .ui-dialog__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } #share .ui-dialog__body p { margin: 0; }
+  .add { display: flex; gap: var(--sp-2); } .add > .ui-input { flex: 1; min-width: 0; } .add > .ui-btn { flex: none; }
+  .add + .ui-error, .add + .ui-help { margin-top: 6px !important; }
+
+  .all { border-block: 1px solid var(--line); } .all > div:first-child { display: flex; align-items: center; gap: var(--sp-3); padding: 8px 0; } .all > div > p { flex: 1; min-width: 0; text-wrap: pretty; } .all .ui-btn { flex: none; }
+  .set { display: grid; gap: var(--sp-3); padding: 4px 0 var(--sp-4); } .set > * { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 36px; } .set .ui-select { flex: none; width: 172px; } .set .ui-switch { flex: none; } .set label { cursor: pointer; }
+
+  #list { margin: 0; padding: 0; list-style: none; } #list.is-long { max-height: 372px; overflow-y: auto; margin-inline: calc(var(--sp-2) * -1); padding-inline: var(--sp-2); overscroll-behavior: contain; }
+  .row { display: grid; grid-template-columns: 32px minmax(0, 1fr) minmax(0, 150px) auto auto 32px; grid-template-areas: "pic name seen copy flip more"; align-items: center; gap: 0 12px; min-height: 60px; padding: 8px 0; } #list > li + li { border-top: 1px solid var(--line); }
+  .pic { grid-area: pic; } .name { grid-area: name; } .seen { grid-area: seen; font-size: var(--fs-13); line-height: 18px; } .seen small { display: block; font-size: inherit; color: var(--text-muted); } .copy { grid-area: copy; min-width: 104px; } .flip { grid-area: flip; display: grid; place-items: center; min-width: 40px; min-height: 40px; cursor: pointer; } .more { grid-area: more; } .more .ui-icon { transition: rotate var(--dur-2); } .more[aria-expanded="true"] .ui-icon { rotate: 180deg; }
+  .name > span { white-space: normal; overflow-wrap: anywhere; }
+  .row.is-off .name > span { color: var(--text-muted); }
+  .row .quiet { grid-area: copy / copy / more / more; justify-self: end; }
+  .open { display: grid; gap: var(--sp-3); margin: 0 0 var(--sp-3) 44px; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); }
+  .open .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); } .open ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: var(--fs-13); } .open li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); } .open li > span { overflow-wrap: anywhere; min-width: 0; } .open .url { overflow-wrap: anywhere; font-size: var(--fs-13); } .open .ends { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2); } .open ul + p { margin-top: 8px !important; } .open p .ui-btn { margin-top: 6px; } .open h3 { margin: 0 0 4px; font-size: var(--fs-13); line-height: 20px; }
+  .none { padding: var(--sp-4) 0; color: var(--text-muted); }
+  #note { margin: 0 auto 0 0; }
+
+  /* What the other person gets */
+  .gate { display: grid; place-items: center; min-height: 100dvh; padding: 72px var(--sp-4) var(--sp-4); background: var(--bg); } .gate form, .gate .ended { display: grid; gap: var(--sp-4); width: min(360px, 100%); } .gate h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .gate p { margin: 0; text-wrap: pretty; }
+  .strip { position: fixed; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 8px var(--sp-4); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); z-index: 1; } .strip .ui-btn { flex: none; }
+  body.is-visitor > .back { padding-top: 80px; } body.is-visitor #open { display: none; } #told { margin-top: var(--sp-6); }
+  @media (max-width: 640px) {
+    #share { width: 100vw; } #list.is-long { max-height: none; overflow: visible; margin-inline: 0; padding-inline: 0; }
+    .row { grid-template-columns: 32px minmax(0, 1fr) auto 40px; grid-template-areas: "pic name flip more" "pic seen copy copy"; gap: 6px 12px; padding: 12px 0; } .pic { align-self: start; margin-top: 4px; } .row .quiet { grid-area: name / flip / name / more; } .copy { justify-self: end; }
+    .open { margin-left: 0; padding: var(--sp-3); } .open .pair { grid-template-columns: minmax(0, 1fr); } .open .ends .ui-btn { min-height: 44px; }
+    .set .ui-select { width: 148px; } .set > * { min-height: 44px; } #foot { flex-wrap: wrap; } #note { flex: 1 0 100%; order: -1; } #note:empty { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="back" id="page">
+  <header><div><span class="ui-small ui-muted">Bellbird website</span><h1>Website proposal</h1></div><button class="ui-btn ui-btn--primary" type="button" id="open"><i data-ui-icon="users"></i>Share</button></header>
+  <article class="doc">
+    <p>A new website for Bellbird Foods, with online ordering for shops and cafes, ready before the winter season.</p>
+    <h2>What we will do</h2>
+    <p>We plan the pages with your team in January, design them in February and build them in March. You get a working version to try from week six.</p>
+    <h2>Price</h2>
+    <table class="ui-table"><tbody><tr><td>Planning and design</td><td class="is-num">$14,200.00</td></tr><tr><td>Building and testing</td><td class="is-num">$21,600.00</td></tr><tr><td>Moving the old content</td><td class="is-num">$3,400.00</td></tr></tbody></table>
+    <p class="ui-small ui-muted" id="told" hidden></p>
+  </article>
+</main>
+<div class="strip" id="strip" hidden><span id="strip-t"></span><button class="ui-btn ui-btn--sm" type="button" id="back">Back to the links</button></div>
+<main class="gate" id="gate" hidden>
+  <form id="who" novalidate><div class="ui-two ui-two--wrap"><h1>Website proposal</h1><small id="from"></small></div>
+    <div class="ui-field" id="f-mail"><label class="ui-label" for="mail">Your email address</label><input class="ui-input" id="mail" type="email" autocomplete="email" aria-describedby="mail-e mail-h"><p class="ui-help" id="mail-h">We send a code to it. Imogen Kerr sees the address and when you open this.</p><p class="ui-error" id="mail-e" hidden></p></div>
+    <div class="ui-field" id="f-code" hidden><label class="ui-label" for="code">Code</label><input class="ui-input ui-input--code" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="code-e code-h"><p class="ui-help" id="code-h"></p><p class="ui-error" id="code-e" hidden></p></div>
+    <button class="ui-btn ui-btn--primary ui-btn--block" id="next">Send code</button><button class="ui-btn ui-btn--link" type="button" id="other" hidden>Use another address</button></form>
+  <div class="ended" id="ended" hidden><h1 id="ended-h"></h1><p>Ask Imogen Kerr at Northfield Studio for a new one: <a class="ui-link" href="mailto:imogen@northfield.example">imogen@northfield.example</a></p></div>
+</main>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="share" aria-labelledby="share-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="share-t" tabindex="-1">Links to “Website proposal”</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="x" aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <form id="add" novalidate><div class="add"><input class="ui-input" id="names" placeholder="Names or email addresses" aria-label="Who gets a link" aria-describedby="names-e" autocapitalize="words" autocomplete="off"><button class="ui-btn ui-btn--lg" id="make"><span>Create link</span></button></div><p class="ui-error" id="names-e" hidden></p></form>
+    <section class="all" id="all"><div><p class="ui-small" id="rule" role="status"></p><button class="ui-btn ui-btn--sm" type="button" id="change" aria-expanded="false" aria-controls="set">Change</button></div>
+      <div class="set" id="set" hidden>
+        <div><label for="ends">Links end</label><span class="ui-select"><select id="ends"><option value="ended" hidden disabled>Ended</option><option value="7">In 7 days</option><option value="30">In 30 days</option><option value="90">In 90 days</option><option value="never">Never</option></select></span></div>
+        <label><span>Visitors can download it</span><input class="ui-switch" type="checkbox" role="switch" id="down"></label>
+        <label><span class="ui-choice__text"><span>Confirm the email address</span><span class="ui-small ui-muted">Visitors type a code we send them. Then you know who opened it</span></span><input class="ui-switch" type="checkbox" role="switch" id="check"></label>
+      </div></section>
+    <div class="ui-control ui-control--sm" id="findbox" hidden><i data-ui-icon="search sm"></i><input class="ui-input" id="find" type="search" placeholder="Find a person" aria-label="Find a person"></div>
+    <ul id="list" aria-label="Links"></ul>
+  </div>
+  <div class="ui-dialog__foot" id="foot"><button class="ui-btn is-start" type="button" id="copy-all"><i data-ui-icon="copy"></i><span></span></button><p class="ui-small ui-muted" id="note" role="status"></p><button class="ui-btn ui-btn--primary" type="button" id="done">Done</button></div>
+</dialog>
+
+<script>
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const initials = (n) => n.replace(/[^\p{L} @-]/gu, '').split(/[ @]/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+  const tint = (n) => ([...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 6) + 1;
+  /** Opens the window. The cursor goes to the first field, except on a phone, where the keyboard would cover the list. */
+  const openOn = (dlg, by, field) => { ui.open(dlg, by); (innerWidth > 640 && field ? field : dlg.querySelector('.ui-dialog__title')).focus(); };
+  const { date } = ui, today = date.today(), nice = (d) => date.text(d), okMail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  const rule = { ends: '30', day: date.addDays(today, 30), down: false, check: false };
+  let people = [], opened = null, noteT;
+  const CODES = ['g4Xt9mKe', 'h8Rb2wQz', 's5Lc7pVd', 'n3Jf6yTa', 'b9Wd4kHs', 'r2Mq8zGc', 't6Pv5xNj', 'c7Zk3hRf'];
+  const code = (i) => (CODES[i] ?? `${CODES[i % 8].slice(0, 5)}${(100 + i).toString(36)}`), first = (p) => p.name.split(/[ @]/)[0], who = (p) => (p.name === p.mail ? p.mail : first(p));
+  const url = (p) => `northfield.example/s/${p.code}`, dayOf = (p) => (p.ends === undefined ? rule.day : p.day), over = (p) => { const d = dayOf(p); return !!d && d < today; }, works = (p) => p.on && !over(p) && !p.gone;
+  const others = (p) => [...new Set(p.visits.map((v) => v[2]).filter((m) => m && m !== p.mail))];
+  const say = (t) => { $('note').textContent = t; clearTimeout(noteT); noteT = setTimeout(() => { $('note').textContent = ''; }, 4000); };
+  const low = (t) => t.replace(/^[TY]/, (c) => c.toLowerCase());
+
+  /* ---- one row for each person ---- */
+  function seen(p) {
+    const n = p.visits.length, strange = others(p);
+    if (over(p)) return `<span>Ended ${nice(dayOf(p))}</span>`; if (!p.on && !n) return '<span>Switched off</span><small>Never opened</small>';
+    if (!n) return `<span>Not opened yet</span>${p.fresh ? '<small>Created just now</small>' : ''}`;
+    return `<span>${p.on ? '' : 'Off. '}Opened ${n === 1 ? 'once' : `${n} times`}</span><small>${strange.length ? '<span class="ui-badge ui-badge--warn">Somebody else too</span>' : `last ${low(p.visits[0][0])}`}</small>`;
+  }
+  const pick = (id, label, now, all) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><span class="ui-select ui-select--sm"><select id="${id}">${all.map(([v, t]) => `<option value="${v}"${v === now ? ' selected' : ''}>${t}</option>`).join('')}</select></span></div>`;
+  function details(p, i) {
+    const strange = others(p), checked = p.visits.some((v) => v[2]);
+    return `<div class="open" id="open-${i}"><p class="url"><span class="ui-muted">Link: </span>${url(p)}</p>
+      <div><h3>${p.visits.length ? `Opened with ${esc(who(p))}’s link` : `Nobody has opened ${esc(who(p))}’s link`}</h3>${p.visits.length ? `<ul>${p.visits.map(([t, w, m]) => `<li><span class="ui-num">${t}</span><span class="ui-muted">${m ? esc(m) : w}</span></li>`).join('')}</ul>` : ''}
+      ${strange.length ? `<p class="ui-small">The link was passed on to ${esc(strange.join(' and '))}. Switch it off, or give them a link of their own. <button class="ui-btn ui-btn--sm" type="button" data-give="${i}">Create a link for ${esc(strange[0])}</button></p>` : p.visits.length && !checked ? '<p class="ui-small ui-muted">We know which link was used, not who used it.</p>' : ''}</div>
+      ${rule.check && !p.mail ? `<div class="ui-field"><label class="ui-label" for="m-${i}">Email address of ${esc(who(p))}</label><input class="ui-input ui-input--sm" type="email" id="m-${i}" data-mail="${i}"><p class="ui-help">Without it we cannot tell ${esc(who(p))} from somebody else.</p></div>` : ''}
+      <div class="pair">${pick(`e-${i}`, 'Ends', p.ends ?? '', [['', `Like the others${rule.day ? `, ${nice(rule.day)}` : ', never'}`], ['7', 'In 7 days'], ['90', 'In 90 days'], ['never', 'Never']])}${pick(`d-${i}`, 'Download', p.down === undefined ? '' : p.down ? 'yes' : 'no', [['', `Like the others, ${rule.down ? 'yes' : 'no'}`], ['yes', 'Yes'], ['no', 'No']])}</div>
+      <div class="ends"><button class="ui-btn ui-btn--sm" type="button" data-see="${i}">See what ${esc(who(p))} sees</button><button class="ui-btn ui-btn--sm ui-btn--danger-quiet" type="button" data-remove="${i}">Remove</button></div></div>`;
+  }
+  function row(p, i) {
+    const face = `<span class="pic ui-avatar ui-avatar--${tint(p.name)}" aria-hidden="true">${initials(p.name)}</span>`;
+    if (p.gone) return `<li><div class="row is-off">${face}<span class="ui-two name"><span>${esc(p.name)}</span><small>Removed. The link opens nothing</small></span><button class="ui-btn ui-btn--sm quiet" type="button" data-undo="${i}" aria-label="Undo for ${esc(p.name)}">Undo</button></div></li>`;
+    const sub = p.mail && p.mail !== p.name ? p.mail : p.mail ? '' : rule.check ? 'No email, not checked' : '';
+    return `<li><div class="row${works(p) ? '' : ' is-off'}">${face}<span class="ui-two name"><span title="${esc(p.name)}">${esc(p.name)}</span>${sub ? `<small title="${esc(sub)}">${esc(sub)}</small>` : ''}</span><span class="seen">${seen(p)}</span>
+      <button class="ui-btn copy" type="button" data-copy="${i}" aria-label="Copy link for ${esc(p.name)}"${works(p) ? '' : ' disabled'}>${ui.icon('copy', 'sm')}<span>Copy link</span></button>
+      <label class="flip"><input class="ui-switch" type="checkbox" role="switch" data-on="${i}" aria-label="Link for ${esc(p.name)} works"${p.on ? ' checked' : ''}></label>
+      <button class="ui-btn ui-btn--ghost ui-btn--icon more" type="button" data-more="${i}" aria-expanded="${opened === p}" aria-label="Details for ${esc(p.name)}">${ui.icon('chevron-down', 'sm')}</button></div>${opened === p ? details(p, i) : ''}</li>`;
+  }
+  /** Draws the list. The focus stays on the control that was pressed, or goes to the one that took its place. */
+  function draw(focus) {
+    const at = document.activeElement, key = focus ?? (at?.closest('#list') && ['copy', 'on', 'more', 'see', 'mail'].filter((k) => at.dataset[k]).map((k) => `[data-${k}="${at.dataset[k]}"]`)[0]) ?? (at?.closest('#list') && at.id ? `#${at.id}` : '');
+    const q = $('find').value.trim(), n = people.filter((p) => !p.gone).length, live = people.filter(works).length;
+    $('list').innerHTML = people.map((p, i) => (ui.matches(`${p.name} ${p.mail ?? ''}`, q) ? row(p, i) : '')).join('') || `<li class="none">${q ? `Nobody called “${esc(q)}” has a link` : 'Nobody has a link yet. Each person you add gets one of their own, so you see whose was opened and can switch off just that one.'}</li>`;
+    $('findbox').hidden = people.length < 12; $('list').classList.toggle('is-long', people.length > 7); $('copy-all').hidden = !n; $('copy-all').disabled = !live; $('copy-all').lastElementChild.textContent = live === 1 ? 'Copy as a list' : live ? `Copy all ${live} links` : 'Copy all links';
+    $('rule').textContent = rule.day && rule.day < today ? `Every link ended on ${nice(rule.day)}. Choose a later end to use them again.` : `Every link ${rule.day ? `ends on ${nice(rule.day)}` : 'has no end date'}. Visitors can ${rule.down ? 'view and download' : 'only view'} it${rule.check ? ', after confirming their email address' : ''}.`;
+    $('ends').value = rule.ends; $('down').checked = rule.down; $('check').checked = rule.check;
+    if (key) $('list').querySelector(key)?.focus({ preventScroll: !focus });
+  }
+  $('find').oninput = () => draw();
+  $('list').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset, i = d.copy ?? d.more ?? d.see ?? d.remove ?? d.undo ?? d.give, p = people[i]; if (!p) return;
+    if (d.copy) return copy(b, `https://${url(p)}`, `Link for ${who(p)} copied`);
+    if (d.more) { opened = opened === p ? null : p; draw(); if (opened) $(`open-${i}`).scrollIntoView({ block: 'nearest' }); }
+    if (d.see) visit(p);
+    if (d.remove) { p.gone = true; opened = null; draw(`[data-undo="${i}"]`); ui.say(`${p.name} removed. The link opens nothing.`); }
+    if (d.undo) { p.gone = false; draw(`[data-more="${i}"]`); }
+    if (d.give) { create([{ name: others(p)[0], mail: others(p)[0] }]); }
+  });
+  $('list').addEventListener('change', (e) => {
+    const t = e.target, i = t.dataset.on ?? t.dataset.mail ?? t.id.slice(2), p = people[i]; if (!p) return;
+    if (t.dataset.on) { p.on = t.checked; draw(); say(p.on ? `${who(p)}’s link works again` : `${who(p)}’s link is off. The others still work`); return; }
+    if (t.dataset.mail) { const v = t.value.trim().toLowerCase(); if (!okMail(v)) { t.setAttribute('aria-invalid', true); say('Type the full address, such as lena@shop.example'); return; } p.mail = v; draw(`[data-more="${i}"]`); say('Address saved'); return; }
+    if (t.id[0] === 'e') { if (t.value) { p.ends = t.value; p.day = t.value === 'never' ? null : date.addDays(today, +t.value); } else { delete p.ends; delete p.day; } }
+    if (t.id[0] === 'd') { if (t.value) p.down = t.value === 'yes'; else delete p.down; }
+    draw(); say('Saved');
+  });
+
+  /* ---- adding people ---- */
+  const parse = (text) => text.split(/[,;\n]+/).flatMap((x) => (/^\s*\S+@\S+(\s+\S+@\S+)+\s*$/.test(x) ? x.trim().split(/\s+/) : [x])).map((x) => x.trim()).filter(Boolean).map((x) => { const m = /^(.*?)\s*<([^>]+)>$/.exec(x); return m ? { name: m[1].replace(/^"|"$/g, '') || m[2], mail: m[2].toLowerCase() } : x.includes('@') ? { name: x, mail: x.toLowerCase() } : { name: x }; });
+  const fault = (t) => { $('names-e').hidden = !t; $('names-e').innerHTML = t ? `${ui.icon('alert', 'sm')}<span>${esc(t)}</span>` : ''; if (t) $('names').setAttribute('aria-invalid', true); else $('names').removeAttribute('aria-invalid'); };
+  $('names').oninput = () => { const n = parse($('names').value).length; $('make').firstElementChild.textContent = n > 1 ? `Create ${n} links` : 'Create link'; if (!$('names-e').hidden) fault(''); };
+  // A one-line field would run the lines of a pasted list together
+  $('names').addEventListener('paste', (e) => { const t = e.clipboardData.getData('text'); if (!/\n/.test(t.trim())) return; e.preventDefault(); const f = $('names'); const cut = (x) => x.trim().replace(/^,|,$/g, '').trim(); ui.write(f, [cut(f.value.slice(0, f.selectionStart)), ...t.trim().split(/\s*\n\s*/).map((x) => x.replace(/[,;]$/, '')), cut(f.value.slice(f.selectionEnd))].filter(Boolean).join(', ')); f.oninput(); });
+  function create(list) { const fresh = list.map((p, k) => ({ ...p, code: code(people.length + k), on: true, visits: [], fresh: true })); people.unshift(...fresh); opened = null; $('find').value = ''; draw('[data-copy="0"]'); $('list').scrollTop = 0; say(fresh.length > 1 ? `${fresh.length} links created. Nothing has been sent yet` : 'Link created. Nothing has been sent yet'); }
+  $('add').onsubmit = (e) => {
+    e.preventDefault(); const list = parse($('names').value); if (!list.length) { fault('Type a name or an email address'); return $('names').focus(); }
+    const bad = list.find((p) => p.mail && !okMail(p.mail)), twice = list.find((p, i) => people.some((x) => !x.gone && (p.mail ? x.mail === p.mail : x.name.toLowerCase() === p.name.toLowerCase())) || list.findIndex((x) => x.name.toLowerCase() === p.name.toLowerCase()) < i);
+    if (bad) fault(`“${bad.mail}” is not a full email address`); else if (twice) fault(`${twice.name} has a link already`); if (bad || twice) return $('names').focus();
+    $('names').value = ''; $('names').oninput(); create(list);
+  };
+
+  /* ---- for every link ---- */
+  $('change').onclick = () => { const on = $('set').hidden; $('set').hidden = !on; $('change').setAttribute('aria-expanded', on); $('change').textContent = on ? 'Hide' : 'Change'; };
+  $('ends').onchange = (e) => { rule.ends = e.target.value; rule.day = rule.ends === 'never' ? null : date.addDays(today, +rule.ends); draw(); say('Saved for all links'); };
+  $('down').onchange = (e) => { rule.down = e.target.checked; draw(); say('Saved for all links'); };
+  $('check').onchange = (e) => { rule.check = e.target.checked; draw(); say(rule.check ? 'From now on you see who opened it' : 'Saved for all links'); };
+  async function copy(b, text, done) {
+    let ok = true; try { await navigator.clipboard.writeText(text); } catch { const a = Object.assign(document.createElement('textarea'), { value: text }); $('share').append(a); a.select(); ok = document.execCommand('copy'); a.remove(); b.focus(); }
+    if (!ok) return say('This browser did not let us copy. Open the details and copy the link by hand');
+    const s = b.lastElementChild, was = b.dataset.was ??= s.textContent; b.classList.add('ui-btn--done'); s.textContent = 'Copied'; say(done); clearTimeout(b.timer); b.timer = setTimeout(() => { b.classList.remove('ui-btn--done'); s.textContent = was; delete b.dataset.was; }, 1800);
+  }
+  $('copy-all').onclick = () => { const live = people.filter(works), left = people.filter((p) => !p.gone).length - live.length; copy($('copy-all'), live.map((p) => `${p.name}\thttps://${url(p)}`).join('\n'), `One line for each person: name and link${left ? `. Left out: ${left} that ${left === 1 ? 'does' : 'do'} not work` : ''}`); };
+
+  /* ---- the other side ---- */
+  let seeing = null;
+  function visit(p) {
+    seeing = p; ui.close($('share')); document.body.classList.add('is-visitor'); $('strip').hidden = false; $('strip-t').textContent = `This is what ${who(p)} sees`;
+    const shut = !works(p), ask = !shut && rule.check; $('gate').hidden = !shut && !ask; $('page').hidden = shut || ask; $('ended').hidden = !shut; $('who').hidden = !ask;
+    $('ended-h').textContent = over(p) ? `This link ended on ${nice(dayOf(p))}` : 'This link is switched off'; $('from').textContent = `Imogen Kerr at Northfield Studio shared this with ${p.name === p.mail ? 'you' : p.name}.`;
+    $('told').hidden = false; $('told').textContent = `Imogen Kerr sees when this link is opened.${(p.down ?? rule.down) ? ' You can download this page.' : ''}`;
+    step(false); $('mail').value = p.mail ?? ''; wrong('mail', ''); if (ask) $('mail').focus(); else $('back').focus();
+  }
+  const wrong = (f, t) => { $(`${f}-e`).hidden = !t; $(`${f}-e`).innerHTML = t ? `${ui.icon('alert', 'sm')}<span>${t}</span>` : ''; if (t) $(f).setAttribute('aria-invalid', true); else $(f).removeAttribute('aria-invalid'); };
+  function step(second) { $('f-mail').hidden = second; $('f-code').hidden = $('other').hidden = !second; $('next').textContent = second ? 'Open' : 'Send code'; $('code').value = ''; wrong('code', ''); if (second) { $('code-h').textContent = `Sent to ${$('mail').value.trim()}. It works for 10 minutes. In this demo any six numbers do.`; $('code').focus(); } }
+  $('who').onsubmit = (e) => { e.preventDefault(); if ($('f-code').hidden) { if (!okMail($('mail').value.trim())) { wrong('mail', 'Type your full email address'); return $('mail').focus(); } wrong('mail', ''); return step(true); } if (!/^\d{6}$/.test($('code').value.trim())) { wrong('code', 'Type the six numbers from the email'); return $('code').focus(); } $('gate').hidden = true; $('page').hidden = false; $('back').focus(); ui.say('Website proposal is open'); };
+  $('other').onclick = () => { step(false); $('mail').select(); };
+  $('back').onclick = () => { document.body.classList.remove('is-visitor'); $('strip').hidden = $('gate').hidden = $('told').hidden = true; $('page').hidden = false; ui.open($('share'), $('open')); draw(seeing && `[data-see="${people.indexOf(seeing)}"]`); if (!$('share').contains(document.activeElement)) $('share-t').focus(); seeing = null; };
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('strip').hidden) { e.preventDefault(); $('back').click(); } });
+
+  $('open').onclick = (e) => { people = people.filter((p) => !p.gone); people.forEach((p) => { p.fresh = false; }); draw(); openOn($('share'), e.currentTarget, $('names')); };
+  $('x').onclick = $('done').onclick = () => ui.close($('share'));
+
+  addEventListener('DOMContentLoaded', () => {
+    const s = ui.state, M = 'Melbourne, on a computer', G = 'Geelong, on a phone';
+    if (s !== 'nobody-yet') people = [
+      { name: 'Grace Whitlock', mail: 'grace@bellbird.example', on: true, visits: [['Today, 9:12 am', M], ['Yesterday, 6:40 pm', 'Melbourne, on a phone'], ['24 Dec, 11:03 am', M], ['23 Dec, 4:27 pm', M]] },
+      { name: 'Oliver Tran', mail: 'oliver@bellbird.example', on: true, visits: [['23 Dec, 5:15 pm', G]] },
+      { name: 'Samuel Adeyemi', mail: 'samuel@quayside.example', on: true, visits: [] },
+      { name: 'Maximiliana Featherstone-Papadopoulos', mail: 'maximiliana@bellbird.example', on: false, visits: [['19 Dec, 2:40 pm', M], ['18 Dec, 10:22 am', M]] }].map((p, i) => ({ ...p, code: code(i) }));
+    if (s === 'many') 'Ada Abara,Ben Brandt,Carmen Castillo,Dev Dunne,Elif Eriksen,Farid Fontaine,Greta Garcia,Hugo Holm,Ines Ito,Jonas Jansen,Keiko Keller,Leon Laurent,Mara Moreau,Noor Novak,Otto Okafor,Paula Petit,Rana Rossi,Sven Sato,Tara Tran,Umar Usman'.split(',').forEach((n, i) => people.push({ name: n, mail: `${n.toLowerCase().replace(' ', '.')}@bellbird.example`, on: true, visits: i % 3 ? [] : [['22 Dec, 1:08 pm', M]], code: code(i + 4) }));
+    if (s === 'somebody-else') { rule.check = true; const g = people[0]; g.visits = [['Today, 9:12 am', M, 'lena.cole@harbourweb.example'], ['Yesterday, 6:40 pm', M, g.mail], ['24 Dec, 11:03 am', M, g.mail]]; people[1].visits[0][2] = people[1].mail; people[3].visits.forEach((v) => { v[2] = people[3].mail; }); opened = g; }
+    if (s === 'confirm-email') rule.check = true;
+    if (s === 'ended') { rule.day = date.addDays(today, -8); rule.ends = 'ended'; }
+    $('open').click();
+    if (s === 'details') { opened = people[0]; draw(); }
+    if (s === 'adding') { $('names').value = 'Lena Cole <lena.cole@harbourweb.example>, Peter Lindqvist, ana@bellbird.example'; $('names').oninput(); }
+    if (s === 'wrong-address') { $('names').value = 'Peter Lindqvist, ana@bellbird'; $('names').oninput(); $('add').requestSubmit(); }
+    if (s === 'for-every-link' || s === 'ended') $('change').click();
+    if (s === 'confirm-email') visit(people[0]); if (s === 'switched-off') visit(people[3]);
+  });
+</script>
+</body>
+</html>

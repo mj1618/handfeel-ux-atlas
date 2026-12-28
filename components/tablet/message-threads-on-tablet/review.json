@@ -1,0 +1,156 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "agent as a dispatcher who marks a place on a photo for a driver",
+      "tasks": [
+        {
+          "task": "Draw on the photo where the truck should stop, and send it",
+          "completed": true,
+          "steps": 3,
+          "note": "Draw on it, one stroke, Send."
+        },
+        {
+          "task": "Take back the last stroke",
+          "completed": true,
+          "steps": 1,
+          "note": "Undo."
+        },
+        {
+          "task": "Mark the place with a circle",
+          "completed": true,
+          "steps": 2,
+          "note": "Add a circle, then drag it."
+        },
+        {
+          "task": "Close the photo and go on with the drawing later",
+          "completed": true,
+          "steps": 2,
+          "note": "The strokes were still there."
+        },
+        {
+          "task": "Draw, write a few words, close the photo and send",
+          "completed": false,
+          "steps": 6,
+          "note": "Only the words went out. The drawing stayed behind without a sign."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "After closing the photo, Send sent only the words. The drawing stayed behind silently, and the driver answered as if he had seen it.",
+          "fixed": true,
+          "fix": "The closed drawing stays above the text field and goes out with the words. A cross leaves it out. Repeated: the drawing arrived."
+        },
+        {
+          "severity": "minor",
+          "what": "After undoing a move of a circle by keyboard the focus was lost, and Delete did nothing.",
+          "fixed": true,
+          "fix": "The focus stays on the circle."
+        },
+        {
+          "severity": "minor",
+          "what": "By touch, an older circle could only be removed by undoing everything after it.",
+          "fixed": true,
+          "fix": "“Remove circle” shows while a circle is chosen, and Undo brings it back."
+        },
+        {
+          "severity": "minor",
+          "what": "Grey text in the chosen row of the list had a contrast of 4.48 in a dark theme.",
+          "fixed": true,
+          "fix": "A stronger tone. The lowest contrast measured now is 4.73."
+        },
+        {
+          "severity": "minor",
+          "what": "The preview kept moving when less motion was asked for.",
+          "fixed": true,
+          "fix": "It stands still. Measured again: honoured."
+        },
+        {
+          "severity": "minor",
+          "what": "A photo that failed to send looked sent in the list of chats.",
+          "fixed": true,
+          "fix": "The row says “Not sent”."
+        },
+        {
+          "severity": "minor",
+          "what": "Pen events without in-between points left only a dot.",
+          "fixed": true,
+          "fix": "The event itself is used then. Repeated: a full line."
+        },
+        {
+          "severity": "minor",
+          "what": "After Try again on messages that did not load, the focus was lost.",
+          "fixed": true,
+          "fix": "It stays on the name of the chat."
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "dispatcher who shows a driver where to stop; had already seen the round 1 findings",
+    "feel": "Pointing beat explaining: one stroke, Send, and Tom knew where to stop. The chat stayed in view all the time.",
+    "easy": [
+      "The photo opens large and drawing works at once, with the chat and Send still beside it.",
+      "“Add a circle” gives a clean mark without a steady hand. It can be dragged, pulled smaller, removed and brought back.",
+      "A closed drawing waits above the text field, and the photo says “Go on drawing”. It was still there after a visit to another chat.",
+      "The first photo stays as it is; the marked one is sent as a new picture."
+    ],
+    "hard": [
+      "Taking away an older stroke: only the last change can be undone, so everything after it goes too. There is no eraser and no redo.",
+      "Undo after coming back to a drawing: it moved the circle back to the middle, because moving it was the last change. The button does not say what it will undo.",
+      "Without a pointer there are only circles. A line or an arrow cannot be drawn with the keyboard."
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 4,
+      "comfort": 4,
+      "feedback": 4,
+      "forgiveness": 4,
+      "delight": 4
+    },
+    "tasks": [
+      {
+        "task": "Show Tom where to stop with a drawing",
+        "completed": true,
+        "steps": 3,
+        "note": "Open the photo, one stroke, Send. By keyboard with a circle instead of a stroke."
+      },
+      {
+        "task": "Take back a stroke that went wrong",
+        "completed": true,
+        "steps": 1,
+        "note": "Undo, once."
+      },
+      {
+        "task": "Mark one chair without drawing by hand",
+        "completed": true,
+        "steps": 5,
+        "note": "The photo had to be loaded again first. Then open, Add a circle, drag, and pull the white dot to make it smaller."
+      },
+      {
+        "task": "Close a drawing and find it again",
+        "completed": true,
+        "steps": 2,
+        "note": "Close, then “Go on drawing” on the photo. Also after looking into another chat."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 48,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 4.73
+    },
+    "openIssues": [
+      "Minor: focus is lost after Try again on a photo that did not load. The next Tab finds the photo.",
+      "Minor: the photo button shows “Go on drawing”, but its name for assistive technology still ends with “Draw on it”, so saying the visible words will not press it.",
+      "Minor: no redo, and no way to remove one older stroke.",
+      "Demo only: Tom answers “Clear, I stop there” even when no drawing was sent.",
+      "Not testable in a browser: pen pressure, the delay between pen and ink, and a resting palm."
+    ],
+    "verdict": "ship"
+  }
+}

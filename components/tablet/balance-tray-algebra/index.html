@@ -49,9 +49,10 @@
   .bta-beam::after { content: ""; position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: var(--wood); border: 4px solid var(--plank); }
   .bta-tray { position: relative; min-width: 0; border-radius: calc(var(--radius) + 12px); background: var(--wood); padding: 10px; transform: translateY(var(--tip, 0px)); transition: transform 700ms var(--ease-spring); }
   .bta-tray::before { content: ""; position: absolute; left: 12%; right: 12%; bottom: 100%; height: 44px; background: linear-gradient(to bottom right, transparent calc(50% - 1.5px), var(--plank) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)) left / 50% 100% no-repeat, linear-gradient(to top right, transparent calc(50% - 1.5px), var(--plank) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)) right / 50% 100% no-repeat; }
-  .bta-felt {
+  .bta-felt { /* a crowded tray gets smaller cards, so nothing ends up under the shelf */
+    --c: max(44px, calc(clamp(72px, 11vw, 112px) * var(--fit, 1)));
     height: 100%; border-radius: calc(var(--radius) + 4px); background: var(--bg); box-shadow: inset 0 4px 14px rgb(0 0 0 / .22), inset 0 0 0 2px transparent;
-    display: flex; flex-wrap: wrap; align-content: center; justify-content: center; align-items: center; gap: clamp(6px, 1.6vw, 18px); padding: 6px; transition: box-shadow var(--dur-2);
+    display: flex; flex-wrap: wrap; align-content: center; justify-content: center; align-items: center; gap: calc(clamp(6px, 1.6vw, 18px) * var(--fit, 1)); padding: 6px; transition: box-shadow var(--dur-2);
   }
   .bta-tray.is-over .bta-felt { box-shadow: inset 0 4px 14px rgb(0 0 0 / .22), inset 0 0 0 4px var(--accent); }
 
@@ -195,7 +196,7 @@
     return `<svg viewBox="0 ${y ? 0 : -3} 64 72" aria-hidden="true" style="--art:var(${ART[t.k]?.[0] || '--c1'})">${corner}${ART[t.k] ? `<g class="art">${ART[t.k][1]}</g>` : `<text x="${night(t) ? 29 : 32}" y="49">${night(t) ? '\u2212' : ''}${mag(t)}</text>`}</svg>`;
   };
   const BOX = (x) => `<svg viewBox="0 0 100 100" aria-hidden="true"><path class="wood" d="M14 42h72v50H14z"/><path class="grain" d="M14 58h20M66 58h20M14 75h72"/>
-    ${x ? '' : '<rect class="dark" x="31" y="53" width="38" height="18" rx="5"/>'}${x ? '<text x="50" y="82">x</text>' : ''}<g class="eyes" ${x ? 'style="display:none"' : ''}><circle class="eye" cx="43" cy="62" r="4.500"/><circle class="eye" cx="57" cy="62" r="4.500"/></g>
+    ${x ? '' : '<rect class="dark" x="31" y="53" width="38" height="18" rx="5"/>'}${x ? '<text x="50" y="76">x</text>' : ''}<g class="eyes" ${x ? 'style="display:none"' : ''}><circle class="eye" cx="43" cy="62" r="4.500"/><circle class="eye" cx="57" cy="62" r="4.500"/></g>
     <g class="lid"><path class="wood" d="M9 28h82v14H9z"/><path class="grain" d="M15 35h70"/></g></svg>`;
   const SWIRL = '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path stroke-width="9" d="M50 50c0-9 14-9 14 2S47 70 37 61s-8-30 11-36 38 9 37 28-19 36-41 34"/><path stroke-width="5" opacity=".55" d="M12 58C8 36 20 16 40 10"/></svg>';
 
@@ -249,7 +250,8 @@
   /* from: { id: rect } says where a new card is coming from, for instance the finger that dropped it. */
   function render(from = {}) {
     const old = new Map([...els].map(([id, el]) => [id, el.isConnected ? rectOf(el) : null]));
-    const alive = new Set();
+    const alive = new Set(), most = Math.max(L.length, R.length);
+    board.style.setProperty('--fit', most < 7 ? 1 : most < 12 ? .78 : most < 19 ? .62 : .5);
     for (const s of ['L', 'R']) {
       const want = side(s).map((t) => {
         if (!els.has(t.id)) els.set(t.id, make(t));
@@ -410,7 +412,12 @@
   let finish = null;
   function check() {
     boxMood();
-    if (won || !alone() || !tidy(L) || !tidy(R)) return;
+    if (won || !alone()) return;
+    if (!tidy(L) || !tidy(R)) { // the lid is ajar: show which cards still hold it shut
+      const s = other[boxSide()], list = side(s);
+      for (const t of list) if (t.k === 'swirl' || list.some((u) => u !== t && joins(t, u))) wiggle(els.get(t.id), 6);
+      return hf.announce(`The box is alone, but the ${s === 'L' ? 'left' : 'right'} tray is not tidy yet.`);
+    }
     won = true; solved.add(level);
     const lamp = $('cord').querySelectorAll('.bta-lamp')[level], box = els.get(side(boxSide())[0].id);
     boxMood();
@@ -508,13 +515,10 @@
     touched = true;
     if (id === 'socket' || id.startsWith('slot')) {
       if (held?.from !== 'hand') { if (pending) { unfinished(); wiggle(shelf.children[LEVELS[level].hand.findIndex((h) => same(h, pending.t))], 6); } return; }
-      const t = held.t, at = rectOf(held.el);
-      if (pending) return same(t, pending.t) ? (fill(at), byKey && focusNear()) : unfinished();
-      add(id.at(-1), t, at);
-      if (byKey) shelf.children[LEVELS[level].hand.findIndex((h) => same(h, t))].focus();
-      return;
+      return place(id === 'socket' ? other[pending.side] : id.at(-1), null, byKey);
     }
     const me = infoOf(el);
+    if (held?.from === 'hand' && me.from !== 'hand' && id !== pending?.id) return place(me.from, id, byKey); // the whole tray takes the card, as it does in a drag
     if (me.t.k === 'swirl') { if (pending) return unfinished(); pop(id); if (byKey) focusNear(); return; }
     if (me.t.k === 'x') { drop(); return wiggle(el, 4); }
     if (held && held.id !== id && held.from !== 'hand' && me.from === held.from) { // second tap: try the two together
@@ -527,7 +531,13 @@
     held = held?.id === id ? null : me;
     render();
     hf.announce(held ? `${nameOf(me.t)} picked up.` : 'Put down.');
-    if (held && pending && byKey) els.get('socket').focus();
+    if (held?.from === 'hand' && byKey) els.get(pending ? 'socket' : 'slotL').focus();
+  }
+  function place(s, beside, byKey) {
+    const t = held.t, at = rectOf(held.el);
+    if (pending) return same(t, pending.t) && s !== pending.side ? (fill(at), byKey && focusNear()) : unfinished();
+    add(s, t, at, beside);
+    if (byKey) shelf.children[LEVELS[level].hand.findIndex((h) => same(h, t))].focus();
   }
   function drop() { if (held) { held = null; render(); } }
   const focusNear = () => { if (!won) (root.querySelector('.bta-swirl') || els.get(side(boxSide())[0].id)).focus(); };
@@ -621,7 +631,11 @@
     if (e.button || press || drag) return;
     if (finish) return finish();
     const el = e.target.closest('[data-id]');
-    if (!el) { if (!e.target.closest('button')) drop(); return; }
+    if (!el) {
+      const tray = held?.from === 'hand' && e.target.closest('.bta-tray');
+      if (tray) { lastUp = performance.now(); place(tray.dataset.side); } else if (!e.target.closest('button')) drop();
+      return;
+    }
     if (won) return;
     if (el.classList.contains('bta-swirl') && !pending) { lastUp = performance.now(); return pop(el.dataset.id); } // on touch-down: a bubble should not wait
     press = { el, id: e.pointerId, x: e.clientX, y: e.clientY };
@@ -652,7 +666,7 @@
 
   /* ---------- keyboard ---------- */
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { if (!$('replay').hidden) closeReplay(); else if (held) drop(); else if (pending) cancel(); return; }
+    if (e.key === 'Escape') { if (!$('replay').hidden) closeReplay(); else if (held) { const back = document.activeElement?.closest('.bta-tray') && held.from === 'hand' && held.el; drop(); if (back) back.focus(); } else if (pending) cancel(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); return undo(); }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key.toLowerCase();

@@ -3,7 +3,7 @@
 
 Ask a question: a short written answer with its sources stands above the list.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Help centres, handbooks and policies, where people ask full questions and the text holds the answer
@@ -83,6 +83,7 @@ The sources go under the answer. The box fills the first screen, so its text is 
 - [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
 - [Answer with citations](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
 - [Simple results list](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/simple-results-list.md): One list, best match first, with three small menus to narrow it.
+- Alternative to [Matching passages inside each document](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/matching-passages-inside-documents.md): Each document lists the places where your words stand. Press one to open it there.
 - Alternative to [Ask the wiki, with sources](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/ask-the-wiki-page.md) in Team wiki pages: Ask a question. The answer is on the left, the page it comes from is marked on the right.
 - Alternative to [Summary on top](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/summarised-discussion.md) in Discussion and question pages: A short summary with links to the posts comes first, the discussion follows.
 

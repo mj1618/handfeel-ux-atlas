@@ -3,8 +3,8 @@
 
 Take something back and return the right amount of money.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: refund form, refund dialog, partial refund, return request, returns portal, RMA, exchange, store credit, return label, returns processing, credit note.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+7 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: refund form, refund dialog, partial refund, return request, returns portal, RMA, exchange, store credit, return label, returns processing, credit note, refund status, refund tracker, where is my refund.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,9 +12,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If staff refund orders with several items, discounts or stock: **Item-by-item refund** (`item-by-item-refund`). The form works out the sum, so nobody does it by hand.
 - If you sell services or bookings, or the refund is goodwill: **Refund by amount** (`refund-by-amount`). There is nothing to send back, so an amount and a reason are enough.
 - If customers email you more than a few returns a week: **Self-service return request** (`self-service-return-request`). They get the answer, the price and the label without waiting for you.
-- If someone from your team is talking to the customer: **Refund, exchange or store credit** (`refund-exchange-or-store-credit`). All three ways out are on the screen with amount and date, ready to read aloud.
+- If someone from your team is talking to the customer: **Refund, exchange or store credit** (`refund-exchange-or-store-credit`). All three ways out are on the screen with amount and date, ready to read aloud, for one item.
 - If some requests need a person to say yes or no: **Return request review** (`return-request-review`). Clear cases go through in one press, and only the exceptions are read.
 - If goods must be looked at before the money goes back: **Return inspection** (`return-inspection`). What was found decides the refund and the shelf, with a photo as proof.
+- If customers write to ask where their refund is: **Refund status tracker** (`refund-status-tracker`). The last day, the card and the next step are on one page, and after that day the bank reference.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Item-by-item refund | Shop staff | The items of one order | Yes, per item | Goods with quantities and discounts | Good, long page | Medium: tax and discounts |
 | Self-service return request | The customer | Their own order | Reserves the new item | Many ordinary returns | Made for it | High: rules, labels, tracking |
 | Refund by amount | Staff, finance | A sum of money | No | Goodwill, services, bookings | Very good, one screen | Low |
+| Refund status tracker | The customer, and support | A refund that was decided | No | The wait for the money | Very good, steps stack | Medium: payment service events |
 | Refund, exchange or store credit | Staff with the customer | One item that goes back | Reserves the new item | Keeping the sale | Good, cards stack | Medium: live stock |
 | Return request review | One person, daily | A list of requests | No | Exceptions to the rules | Good, one at a time | Medium: rules and emails |
 | Return inspection | Returns desk | The parcel on the table | Yes: shelf, outlet, bin | Goods that can be worn or broken | Good, with the camera | Medium: photos, stock |
@@ -31,38 +33,43 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Item-by-item refund (`item-by-item-refund`)
 
-Set how many of each item come back, and the refund adds itself up beside them. Best for: Shop staff refunding orders with several items, discounts, delivery and stock. Avoid when: Nothing comes back, or there are no items: a price correction or a goodwill payment needs only an amount.
+Set how many of each item come back, and the refund adds itself up beside them. Best for: Shop staff refunding orders with several items, discounts, delivery and stock. Avoid when: Nothing comes back, or there are no items: a price correction or a goodwill payment needs only an amount. In the test: Like a till that does the sum: raise a number, and the money beside it follows at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/item-by-item-refund.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/item-by-item-refund.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/item-by-item-refund-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/item-by-item-refund.html)
 
 ### 2. Self-service return request (`self-service-return-request`)
 
-The customer picks items, a reason and what they want, and gets a return code at once. Best for: Online shops with more than a few returns a week, above all for clothes, shoes and gifts. Avoid when: Few returns, or goods that need a talk first, such as furniture, custom work or machines.
+The customer picks items, a reason and what they want, and gets a return code at once. Best for: Online shops with more than a few returns a week, above all for clothes, shoes and gifts. Avoid when: Few returns, or goods that need a talk first, such as furniture, custom work or machines. In the test: Like being helped by somebody patient: one plain question at a time, and the price of each answer next to it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/self-service-return-request.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/self-service-return-request.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/self-service-return-request-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/self-service-return-request.html)
 
 ### 3. Refund by amount (`refund-by-amount`)
 
-Type an amount or pick a common one, give a reason, and see what you keep. Best for: Goodwill, price corrections, services, bookings and subscriptions: money goes back, goods do not. Avoid when: Goods come back. Then stock, tax and discounts have to be right per item.
+Type an amount or pick a common one, give a reason, and see what you keep. Best for: Goodwill, price corrections, services, bookings and subscriptions: money goes back, goods do not. Avoid when: Goods come back. Then stock, tax and discounts have to be right per item. In the test: One calm box: a large number, what she gets and what you keep, and nothing else to read.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/refund-by-amount.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/refund-by-amount.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/refund-by-amount-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/refund-by-amount.html)
 
-### 4. Refund, exchange or store credit (`refund-exchange-or-store-credit`)
+### 4. Refund status tracker (`refund-status-tracker`)
 
-Three cards side by side show what each way out gives, when, and what it costs. Best for: Staff on the phone, in chat or at a counter, who want to keep the sale without pushing. Avoid when: Only money is allowed, by law or by your terms, or nothing similar is in stock.
+Shows the amount, the card it goes to, the step it is at and the last day it should arrive. Best for: Shops, travel and bookings that refund to cards, where the money takes days and people write to ask. Avoid when: The money is there at once, such as store credit or a gift card. A receipt says enough. In the test: Calm. The first two lines answer the question, and a date says how long to wait.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/refund-status-tracker.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/refund-status-tracker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/refund-status-tracker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/refund-status-tracker.html)
+
+### 5. Refund, exchange or store credit (`refund-exchange-or-store-credit`)
+
+Three cards side by side show what each way out gives, when, and what it costs. Best for: Staff on the phone, in chat or at a counter, who want to keep the sale without pushing. Avoid when: Only money is allowed, by law or by your terms, or nothing similar is in stock. In the test: Three fair offers on one table, and a sentence you can read aloud while you look at them.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/refund-exchange-or-store-credit.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/refund-exchange-or-store-credit.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/refund-exchange-or-store-credit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/refund-exchange-or-store-credit.html)
 
-### 5. Return request review (`return-request-review`)
+### 6. Return request review (`return-request-review`)
 
-Requests that fit your rules are approved together; the rest you decide one by one. Best for: Shops where customers may ask for exceptions: late, final sale, faulty, or many returns. Avoid when: Every return inside the rules is accepted without a look. Then approve them by rule and skip the screen.
+Requests that fit your rules are approved together; the rest you decide one by one. Best for: Shops where customers may ask for exceptions: late, final sale, faulty, or many returns. Avoid when: Every return inside the rules is accepted without a look. Then approve them by rule and skip the screen. In the test: A short pile that gets shorter: read, answer, and the next one is there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/return-request-review.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/return-request-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/return-request-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/return-request-review.html)
 
-### 6. Return inspection (`return-inspection`)
+### 7. Return inspection (`return-inspection`)
 
-Compare each item with what was announced; its condition sets refund and shelf. Best for: A returns desk or stock room where parcels are opened and somebody decides what they are worth. Avoid when: The money goes back before the goods, or things are too cheap to be worth a look.
+Check each item as it arrives. Its condition sets the refund and the shelf. Best for: A returns desk or stock room where parcels are opened and somebody decides what they are worth. Avoid when: The money goes back before the goods, or things are too cheap to be worth a look. In the test: Quick work at a bench: look at the thing, press one word, and the next one is waiting.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/return-inspection.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/return-inspection.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/return-inspection-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/return-inspection.html)
 
 ## Pitfalls
 
 - A refund of the full price when a discount code was used. Refund what was paid for that item, not what it costs.
-- No upper limit, so a second refund goes past what was paid. Count earlier refunds and say what is left.
+- No upper limit, so a second refund goes past what was paid. Count earlier refunds and say what is left, also right after refunding.
 - "3 to 5 working days" without saying from when. Name the date.
 - A button that says "Submit". Put the amount in it: "Refund $153.10".
 - Treating a fault like a change of mind: the label fee, the 30 days and "final sale" must not apply to it.
@@ -71,6 +78,39 @@ Compare each item with what was announced; its condition sets refund and shelf. 
 - Promising that the money is there when the shop has only sent it. Say "refunded" and "on the card by".
 - Putting worn or broken goods back on sale because the restock box was ticked by default.
 - A refund to a closed card that fails silently. Say that no money has arrived and offer another way.
+- An empty field where the bank reference should be. It can come 7 working days later, so say when, and what to do until then.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Refunding goods from an order: **Item-by-item refund**. Two items took three presses and one faulty item four, with the right sum each time.
+- Best for A small sum with nothing coming back: **Refund by amount**. The only one that pays such a sum itself. Four presses, with the reason.
+- Best for Customers who do it themselves: **Self-service return request**. Four of five goals were finished, the most of all, without anybody from the shop.
+- Best for Customers who ask where their money is: **Refund status tracker**. Sum, card and last day without a press, and one press for a message the bank can use. The two nearest pages reached none of these three goals.
+- Best for Another size while the customer is on the line: **Refund, exchange or store credit**. One press, because size 40 was chosen from the reason. The customer page took five.
+- Best for Exceptions to the rules: **Return request review**. The final sale scarf with a hole was approved in one press on a desktop and two on a phone.
+- Best for Goods that must be looked at: **Return inspection**. One press per item set refund, shelf and email. Three items and the refund took four.
+
+Goals:
+1. She is handing back the footwear and one of the three tees. Give her exactly what she is owed for those two.
+2. One tee came apart along a stitch. That is down to us, so she should not lose a cent on it.
+3. The footwear pinches. She wants the next one up, not her cash.
+4. The neck warmer nobody may normally hand back turned up with a hole. Make it right.
+5. She is happy to hang on to it, but deserves a small sum for the bother.
+6. She rings: when is my money there, and where does it go?
+7. It is three days late, and the people behind her card know nothing. Give her something they can search for.
+8. Her card is gone and the money bounced. Get it to her all the same.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Item-by-item refund | 3/8 | 1.4 | 3/8 | 3.3 | 3/8 | 1.4 | 3/8 | 3.3 | 0 |
+| Self-service return request | 4/8 | 3.6 | 4/8 | 3.8 | 4/8 | 3.5 | 4/8 | 3.8 | 0 |
+| Refund by amount | 1/5 | 0.8 | 1/5 | 2.2 | 1/5 | 0.8 | 1/5 | 2.2 | 0 |
+| Refund status tracker | 3/8 | 0.6 | 3/8 | 3.1 | 3/8 | 0.6 | 3/8 | 3 | 0 |
+| Refund, exchange or store credit | 1/5 | 0.2 | 1/5 | 2.2 | 1/5 | 0.2 | 1/5 | 2.2 | 0 |
+| Return request review | 2/5 | 0.6 | 2/5 | 3.2 | 2/5 | 1 | 2/5 | 3.2 | 0 |
+| Return inspection | 2/5 | 1.6 | 2/5 | 3 | 2/5 | 1.6 | 2/5 | 3 | 0 |
 
 ## Often used with it
 

@@ -3,7 +3,7 @@
 
 Pictures in a grid. Tick filters at the side and the grid narrows at once.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
 Rebuild it with the product's own components. 
 
 - Best for: Most shops: anything that is chosen by eye, from 20 products to thousands.
@@ -94,7 +94,7 @@ Two columns. Filters and Sort are two equal buttons in a bar that stays at the t
 ## Tested by agents, not by people
 
 - Feel: Nothing to learn: tick, look, open. Counts beside every filter mean it never leads into a dead end by surprise.
-- Reached 10 of 10 goals, 3.8 presses on average, ease 4.5 of 7
+- Reached 10 of 12 goals, 3.3 presses on average, ease 3.9 of 7
 - Easy: One tick for Bedside took 48 lamps to 24, with all other counts following at once; After looking at a product, Back returned to the same card with the filters still on; When nothing fits, one press on "Without Desk: Show 1 product" gets going again
 - Hard: Which of two is brighter: the light is only on the product page, so 3 presses and a good memory; A gap of 32 cm falls inside the band "30 to 45 cm", so the heights on 28 cards still have to be read; Three of one product means pressing Add three times on its page
 - Verdict: ship

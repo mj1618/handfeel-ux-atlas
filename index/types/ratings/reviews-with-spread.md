@@ -40,7 +40,7 @@ Rebuild it with the product's own components.
 - A level with no reviews is shown with 0 and cannot be pressed
 - Bar length is the share of all reviews, not of the largest bar
 - Sort: Most helpful (default), Newest, Lowest rating, Highest rating. Equal ones: newest first
-- Six reviews first, then ten more at each press. Focus goes to the first new review
+- Six reviews first, then ten more at each press. When only one or two would be left, they are shown at once. Focus goes to the first new review
 - Helpful counts at once and can be taken back. Report says “Reported. A person will read this review.” with Undo
 - An abusive review: the words are removed and the reason is given, but its stars still count
 - The reply of the shop belongs to its review and has a date
@@ -99,8 +99,8 @@ One column: average, bars with rows of 44 px, qualities, photo strip that scroll
 
 ## Tested by agents, not by people
 
-- Feel: The bar for one star is the first thing you press, and it answers with exactly those reviews.
-- Reached 4 of 10 goals, 0.2 presses on average, ease 3.4 of 7
-- Easy: One press to the bad reviews; The page scrolls to the list on a phone; The reply of the shop stands with the complaint
-- Hard: Two filters together can leave nothing, and only one button clears both; On a phone the list starts almost a screen down
+- Feel: You go straight to the 1 star bar, and it answers with exactly those three reviews.
+- Reached 2 of 10 goals, 0.2 presses on average, ease 2.2 of 7
+- Easy: One press to the worst reviews at both widths; The shop’s reply stands with the complaint; Photos open with the review they belong to
+- Hard: 1 and 2 stars cannot be chosen together; sorting by lowest rating does it; On a phone the list starts almost a screen down, and going back to the bars means scrolling up
 - Verdict: ship

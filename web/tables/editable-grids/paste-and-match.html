@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products, with pasted values matched by SKU or name</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .cells { table-layout: fixed; }
+  .cells td[role=gridcell] { position: relative; padding: 0; outline: 0; }
+  .v { display: flex; align-items: center; gap: 8px; height: 43px; padding: 0 12px; border-radius: var(--r-sm); min-width: 0; }
+  .is-num > .v { justify-content: flex-end; }
+  .v > span:not(.ui-status) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .can > .v { cursor: text; } .can:hover > .v { box-shadow: inset 0 0 0 1px var(--line-field); background: var(--surface); }
+  td:focus-visible > .v, td[role=gridcell]:focus > .v { box-shadow: inset 0 0 0 2px var(--accent); }
+  .lock > .v { color: var(--text-muted); }
+  .cellin { display: block; width: 100%; height: 43px; margin: 0; padding: 0 12px; border: 0; border-radius: var(--r-sm); background: var(--surface); color: var(--text); font: inherit; outline: 2px solid var(--accent); outline-offset: -2px; box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 16%, transparent); position: relative; z-index: 1; }
+  .cellin.is-num { text-align: right; font-variant-numeric: tabular-nums; }
+  .cellin[aria-invalid="true"] { outline-color: var(--bad); box-shadow: 0 0 0 4px color-mix(in oklab, var(--bad) 14%, transparent); }
+  .is-bad > .v { box-shadow: inset 0 0 0 1px var(--bad); color: var(--bad); }
+  td.is-bad:focus > .v { box-shadow: inset 0 0 0 2px var(--bad); }
+  .note { position: fixed; inset: auto; margin: 0; border: 0; max-width: min(320px, calc(100vw - 16px)); padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-float); color: var(--text); box-shadow: var(--shadow); font-size: var(--fs-13); line-height: 18px; }
+  .note p { margin: 0; } .note.is-bad p:first-child { color: var(--bad); font-weight: var(--fw-medium); } .note .ui-row { margin-top: 8px; }
+  @media (max-width: 640px) { .cellin { font-size: 16px; } }
+  .top { display: flex; align-items: center; gap: var(--sp-2) var(--sp-3); min-height: 36px; } .top h1 { margin-right: auto; }
+  .hand { display: none; }
+  .c-chk { width: 44px; } .c-sku { width: 116px; } .c-n { width: 112px; } .c-to { width: 216px; }
+  .cells .is-sel > .v { background: var(--wash-accent); border-radius: 0; } .cells .is-new > .v { background: var(--wash-accent); border-radius: 0; }
+  .how { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .how h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); outline: 0; } .how p { margin: 2px 0 0; }
+  .maps { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-5); } .maps label { display: flex; align-items: center; gap: var(--sp-2); } .maps b { font-weight: var(--fw-strong); }
+  #m { table-layout: fixed; } #m td { vertical-align: middle; } #m .lock { color: var(--text-muted); }
+  .on { display: grid; grid-template-columns: 1fr auto 46px; gap: 8px; align-items: baseline; white-space: nowrap; font-variant-numeric: tabular-nums; } .on s { color: var(--text-muted); font-size: var(--fs-13); } .on b { font-weight: var(--fw-strong); } .on i { font-style: normal; color: var(--text-muted); font-size: var(--fs-13); }
+  .is-off :is(b, .nm) { color: var(--text-muted); font-weight: var(--fw-regular); } .is-off .on b { text-decoration: line-through; }
+  .ask td { background: color-mix(in oklab, var(--warn) 7%, var(--surface)); } .ask .why { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; } .ask .nm { font-weight: var(--fw-medium); } .ask td { padding-block: 8px; }
+  .ask .mark { color: var(--warn); display: inline-flex; vertical-align: middle; } .acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; } .acts .ui-combo { flex: 1 1 200px; text-align: left; } .acts > .ui-control { flex: 0 1 160px; }
+  .tick { display: inline-flex; align-items: center; min-width: 28px; min-height: 28px; vertical-align: middle; cursor: pointer; }
+  .nm { overflow-wrap: anywhere; } .you { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .ui-savebar { min-height: 64px; } .ui-savebar p b { font-weight: var(--fw-strong); } .ui-savebar small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  html { scroll-padding-bottom: 88px; }
+  .ui-alert__acts { display: flex; flex-wrap: wrap; gap: 8px; align-self: center; }
+  #box { min-height: 176px; font-family: var(--font-mono); font-size: var(--fs-13); white-space: pre; overflow-x: auto; }
+  @media (max-width: 1000px) { #t :is(.c-low, [data-k=low], .c-stock, [data-k=stock]) { display: none; } }
+  @media (max-width: 860px) {
+    #t :is(.c-sku, [data-k=sku]) { display: none; }
+    #m, #m tbody { display: block; } #m thead, #m colgroup { display: none; }
+    #m tbody tr { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } #m tbody tr:hover { background: none; } #m td { display: none; border: 0; padding: 0; height: auto; background: none; text-align: left; }
+    #m tr.ui-table__group { display: block; } #m tr.ui-table__group td { display: block; } #m td:is(.chk, .who) { display: block; } #m td.is-to { display: block !important; grid-column: 2 / -1; } #m td.chk { grid-row: 1; } #m .who { grid-column: 2 / -1; }
+    .on { display: flex; justify-content: flex-start; } .on :empty { display: none; }
+    #m tr.ask { margin-inline: -16px; padding: 12px 16px; background: color-mix(in oklab, var(--warn) 7%, var(--surface)); } #m .ask .val { display: block; grid-column: 2 / -1; } #m .ask .do { display: block; grid-column: 1 / -1; margin-top: 6px; } .acts { justify-content: flex-start; }
+  }
+  @media (max-width: 640px) {
+    #box { font-size: 16px; } .desk { display: none; } .hand { display: inline; } .top { flex-wrap: wrap; } .top .ui-small { order: 3; flex-basis: 100%; }
+    .cells, .cells tbody { display: block; } .cells thead, .cells colgroup { display: none; }
+    .cells tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; padding: 10px 0 14px; border-bottom: 1px solid var(--line); } .cells tbody tr:hover { background: none; }
+    .cells td[role=gridcell] { display: block; height: auto; border: 0; } .cells td:is([data-k=sku], [data-k=margin], [data-k=stock], [data-k=low]) { display: none !important; }
+    .cells [data-k=name] { grid-column: 1 / -1; } .cells [data-k=name] .v { padding: 0; height: auto; min-height: 24px; box-shadow: none !important; } .cells [data-k=name] .v > span { white-space: normal; }
+    .cells td[data-label]::before { content: attr(data-label); display: block; text-align: left; margin-bottom: 2px; font-size: var(--fs-12); color: var(--text-muted); }
+    .cells .can .v { box-shadow: inset 0 0 0 1px var(--line-field); border-radius: var(--r-sm); } .cells .is-new .v { box-shadow: inset 0 0 0 1px var(--accent); } .cells .is-bad .v { box-shadow: inset 0 0 0 1px var(--bad) !important; } .cells td:focus .v { box-shadow: inset 0 0 0 2px var(--accent) !important; }
+    .acts > .ui-btn { flex: 1 1 auto; }
+    .maps, .maps label { width: 100%; } .maps label > span:first-child { flex: 1; }
+    .ui-savebar { flex-wrap: wrap; } .ui-savebar p { flex: 1 0 100%; } .ui-savebar .ui-btn { flex: 1; } html { scroll-padding-bottom: 150px; }
+    .ui-alert { flex-wrap: wrap; } .ui-alert__acts { width: 100%; } .ui-alert__acts .ui-btn { flex: 1; }
+    #ask .ui-dialog__foot .ui-btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <div class="ui-stack">
+    <div class="top"><h1 class="ui-title">Products</h1><span class="ui-small ui-muted" id="hint"><span class="desk">Copy SKUs and new values, then press <kbd class="ui-kbd" data-ui-kbd="mod+v"></kbd> anywhere in the table</span><span class="hand">Paste SKUs and new values, in any order</span></span>
+      <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z" disabled><i data-ui-icon="undo"></i></button><button class="ui-btn" id="give"><i data-ui-icon="copy"></i>Paste a list</button></div>
+    <div class="ui-alert" id="after" hidden><i data-ui-icon="check-circle"></i><div class="ui-alert__body" role="status"><p class="ui-alert__title" id="aft"></p><p id="aft2"></p></div><div class="ui-alert__acts" id="afta"></div></div>
+    <section id="match" aria-labelledby="mh" hidden>
+      <div class="ui-stack">
+        <div class="how"><div><h2 id="mh" tabindex="-1"></h2><p class="ui-small ui-muted" id="mp"></p></div><div class="maps" id="maps"></div></div>
+        <div class="ui-tablewrap"><table class="ui-table" id="m" aria-labelledby="mh"><colgroup id="mc"></colgroup><thead id="mt"></thead><tbody id="mb"></tbody></table></div>
+        <div class="ui-savebar"><p id="sum" role="status"></p><button class="ui-btn" id="stop">Cancel</button><button class="ui-btn ui-btn--primary" id="go"></button></div>
+      </div>
+    </section>
+    <div class="ui-tablewrap" id="rest">
+      <table class="ui-table cells" id="t" role="grid" aria-label="Products" aria-multiselectable="true">
+        <colgroup><col><col class="c-sku"><col class="c-n"><col class="c-n"><col class="c-n"><col class="c-n c-stock"><col class="c-n c-low"></colgroup>
+        <thead><tr role="row"><th role="columnheader">Product</th><th role="columnheader" data-k="sku">SKU</th><th role="columnheader" class="is-num">Cost</th><th role="columnheader" class="is-num">Price</th><th role="columnheader" class="is-num">Margin</th><th role="columnheader" class="is-num" data-k="stock">In stock</th><th role="columnheader" class="is-num" data-k="low">Reorder at</th></tr></thead>
+        <tbody role="rowgroup" id="body"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<div class="note" id="note" popover="manual" role="status"></div>
+<div class="ui-menu" id="fits" popover></div>
+<dialog class="ui-dialog" id="ask">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Paste a list</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="box">SKUs or product names, with the new values</label>
+    <textarea class="ui-textarea" id="box" spellcheck="false" autocomplete="off" aria-describedby="boxh boxe" placeholder="MUG-WHT   6.60"></textarea>
+    <p class="ui-help" id="boxh">One product on each line, in any order. You see every change before it is made. <button class="ui-link" type="button" id="sample">Try a sample list</button></p>
+    <p class="ui-error" id="boxe" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="find">Find the rows</button></div>
+</dialog>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const RAW = [
+    ['Stoneware mug', 'White', 'MUG-WHT', 'Clayworks Studio', 6.2, 18, 46, 20], ['Stoneware mug', 'Slate', 'MUG-SLT', 'Clayworks Studio', 6.2, 18, 31, 20],
+    ['Stoneware mug', 'Sage', 'MUG-SGE', 'Clayworks Studio', 6.2, 18, 8, 20], ['Stoneware mug', 'Clay', 'MUG-CLY', 'Clayworks Studio', 6.2, 18, 24, 20],
+    ['Small bowl', 'White', 'BWL-WHT', 'Clayworks Studio', 7.4, 24, 52, 15], ['Small bowl', 'Slate', 'BWL-SLT', 'Clayworks Studio', 7.4, 24, 19, 15],
+    ['Dinner plate, 27 cm', 'White', 'PLT-WHT', 'Clayworks Studio', 9.8, 32, 64, 24], ['Dinner plate, 27 cm', 'Slate', 'PLT-SLT', 'Clayworks Studio', 9.8, 32, 40, 24],
+    ['Linen apron', 'Oat', 'APR-OAT', 'Harbour Textiles', 14.5, 49, 17, 10], ['Linen apron', 'Navy', 'APR-NVY', 'Harbour Textiles', 14.5, 49, 22, 10],
+    ['Linen apron', 'Charcoal', 'APR-CHR', 'Harbour Textiles', 14.5, 49, 0, 10], ['Linen napkins, set of 4', 'Oat', 'NAP-OAT', 'Harbour Textiles', 11, 38, 28, 12],
+    ['Linen napkins, set of 4', 'Navy', 'NAP-NVY', 'Harbour Textiles', 11, 38, 14, 12], ['Tea towel', 'Striped', 'TWL-STR', 'Harbour Textiles', 3.1, 12, 90, 40],
+    ['Tea towel', 'Checked', 'TWL-CHK', 'Harbour Textiles', 3.1, 12, 73, 40], ['Oak serving board', 'Small', 'BRD-SML', 'Oak and Iron', 12, 42, 21, 8],
+    ['Oak serving board', 'Medium', 'BRD-MED', 'Oak and Iron', 16, 56, 13, 8], ['Oak serving board', 'Large', 'BRD-LRG', 'Oak and Iron', 22.5, 79, 6, 8],
+    ['Cast iron pan, 26 cm', '', 'PAN-026', 'Oak and Iron', 31, 95, 11, 6], ['Glass tumbler, 300 ml', '', 'TMB-300', 'Northgate Trading', 2.9, 9.5, 144, 60],
+    ['Water carafe, 1 litre', '', 'CRF-100', 'Northgate Trading', 8.7, 34, 26, 12], ['Soy candle', 'Fig', 'CND-FIG', 'Northgate Trading', 5.6, 22, 35, 18],
+    ['Soy candle', 'Cedar', 'CND-CDR', 'Northgate Trading', 5.6, 22, 41, 18], ['Enamel roasting tin with lid and removable rack, extra large', 'Cream', 'TIN-XLC', 'Oak and Iron', 27, 88, 9, 4]];
+  const rows = RAW.map((r, i) => ({ id: i + 1, name: r[0], opt: r[1], sku: r[2], supplier: r[3], cost: r[4], price: r[5], stock: r[6], low: r[7], status: i === 10 ? 'Draft' : 'Active', online: i !== 10 }));
+  const byId = (id) => rows.find((r) => r.id === +id), full = (r) => (r.opt ? `${r.name}, ${r.opt}` : r.name);
+  const money = (n) => ui.money(n), cents = (n) => Math.round(n * 100) / 100, esc = ui.escape;
+  const margin = (price, cost) => (price < cost ? 'Loss' : `${Math.round((1 - cost / price) * 100)}%`);
+  const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  /* What was typed, as a value or as a reason. "19.50" and "$19.50" set; "+5%", "+1.50" and "-2" count from the value there now. */
+  const readPrice = (text, now) => {
+    const t = text.replace(/[$,\s]/g, '').replace('−', '-'), m = t.match(/^([+-]?)(\d*\.?\d+)(%?)$/);
+    if (!t) return { why: 'A price is needed. Type one, or press Esc to put it back.' };
+    if (!m || (m[3] && !m[1])) return { why: `“${text.trim()}” is not a price. Type it like 19.50.` };
+    const n = +m[2], v = cents(!m[1] ? n : now + (m[1] === '-' ? -1 : 1) * (m[3] ? now * n / 100 : n));
+    if (v > 99999) return { why: 'That is more than $99,999. Check the number.' };
+    return v > 0 ? { value: v } : { why: 'A price has to be more than zero.' };
+  };
+  const readCount = (text, now) => {
+    const t = text.replace(/[,\s]/g, '').replace('−', '-'), m = t.match(/^([+-]?)(\d+)$/);
+    if (!t) return { why: 'Type a number. If there are none, type 0.' };
+    if (/^\d+\.\d+$/.test(t)) return { why: `Whole items only. Type ${Math.floor(+t)} or ${Math.ceil(+t)}.` };
+    if (!m) return { why: `“${text.trim()}” is not a number.` };
+    const v = !m[1] ? +m[2] : now + (m[1] === '-' ? -1 : 1) * +m[2];
+    if (v > 99999) return { why: 'That is more than 99,999. Check the number.' };
+    return v >= 0 ? { value: v } : { why: `There are only ${now}, so ${m[2]} cannot come off.` };
+  };
+  const KS = ['name', 'sku', 'cost', 'price', 'margin', 'stock', 'low'], NAMES = { cost: 'Cost', price: 'Price', stock: 'In stock', low: 'Reorder at' }, NOUN = { cost: 'cost', price: 'price', stock: 'stock count', low: 'reorder level' };
+  const cash = (k) => k === 'cost' || k === 'price', say = (k, v) => (cash(k) ? money(v) : String(v)), read = (k, text, now) => { const x = cash(k) ? readPrice(text, now) : readCount(text.replace(/\.0+$/, ''), now); return x.why && k === 'cost' ? { why: x.why.replace('a price.', 'a cost.').replace('A price', 'A cost') } : x; };
+  const bad = new Map(), key = (r, k) => `${r.id}.${k}`, cellOf = (r, k) => $(`#body tr[data-id="${r.id}"] [data-k="${k}"]`), rowOf = (td) => byId(td.closest('tr').dataset.id);
+  const undo = [], marked = new Set(); let cur = null, ed = null, blk = null, job = null;
+
+  /* ================= the table as it always is: click, type, Enter ================= */
+  $('#body').innerHTML = rows.map((r) => `<tr role="row" data-id="${r.id}">${KS.map((k) => `<td role="gridcell" tabindex="-1" data-k="${k}" class="${/name|sku/.test(k) ? '' : 'is-num '}${NAMES[k] ? 'can' : k === 'name' ? '' : 'lock'}"${NAMES[k] ? ` data-label="${NAMES[k]}"` : ' aria-readonly="true"'}></td>`).join('')}</tr>`).join('');
+  function paint(td) {
+    if (!td || td.classList.contains('is-open')) return; const r = rowOf(td), k = td.dataset.k, b = bad.get(key(r, k));
+    td.classList.toggle('is-bad', !!b); td.classList.toggle('is-new', marked.has(key(r, k)));
+    td.innerHTML = k === 'name' ? `<div class="v"><span title="${esc(full(r))}">${esc(full(r))}</span></div>` : `<div class="v">${k === 'sku' ? r.sku : k === 'margin' ? margin(r.price, r.cost) : b ? esc(b.text) : say(k, r[k])}</div>`;
+  }
+  const all = () => $$('#body td').forEach(paint);
+  /* one step = one Undo, however many values it holds: [{ r, k, to }] */
+  function write(list) { const step = list.filter((x) => x.r[x.k] !== x.to).map((x) => ({ ...x, from: x.r[x.k] })); step.forEach((x) => { x.r[x.k] = x.to; bad.delete(key(x.r, x.k)); }); if (step.length) undo.push(step); marked.clear(); all(); $('#undo').disabled = !undo.length; return step; }
+  function back(step = undo.at(-1)) { if (!step) return null; undo.splice(undo.indexOf(step), 1); step.forEach((x) => { x.r[x.k] = x.from; }); marked.clear(); all(); $('#undo').disabled = !undo.length; return step; }
+  function goBack() {
+    if (job) return; if (bad.size) { const id = [...bad.keys()].at(-1), [i, k] = id.split('.'); bad.delete(id); hush(); all(); aim(cellOf(byId(i), k)); return ui.say('Refused value taken out'); }
+    const s = back(); if (!s) return; news(); aim(cellOf(s[0].r, s[0].k)); ui.toast(s.length === 1 ? `${NAMES[s[0].k]} put back to ${say(s[0].k, s[0].from)}` : `${count(s)} put back`, { ...(s.again && { action: 'Show the list again', onAction: () => resume(s.again) }) });
+  }
+  const count = (l) => { const k = new Set(l.map((x) => x.k)); return k.size === 1 ? plural(l.length, NOUN[[...k][0]]) : plural(l.length, 'value'); };
+  const note = $('#note'), hush = () => ui.hide(note);
+  const tell = (td, html) => { ui.hide(note); note.className = 'note is-bad'; note.innerHTML = html; ui.show(note, td, innerWidth > 860 ? { manual: true, side: true } : { manual: true, align: 'end' }); };
+  const peek = (td) => { const b = bad.get(key(rowOf(td), td.dataset.k)); if (b) tell(td, `<p>${esc(b.why)}</p>`); else hush(); };
+  const tds = (tr) => [...tr.children].filter((c) => c.getClientRects().length), trs = () => $$('#body tr');
+  const step = (td, dy, dx) => { const tr = td.closest('tr'); if (dy) { const t = trs()[trs().indexOf(tr) + dy]; return t ? $(`[data-k="${td.dataset.k}"]`, t) : null; } const l = tds(tr); return l[l.indexOf(td) + dx] ?? null; };
+  const unblock = () => { blk = null; $$('#body .is-sel').forEach((c) => { c.classList.remove('is-sel'); c.removeAttribute('aria-selected'); }); };
+  function aim(td, keep) { if (!td) return; if (cur) cur.tabIndex = -1; cur = td; td.tabIndex = 0; td.focus(); if (!keep) unblock(); }
+  function reach(td) { // from the first cell of the block to this one
+    if (!cur || !td) return; const from = blk?.from ?? cur, R = trs(), a = [R.indexOf(from.closest('tr')), KS.indexOf(from.dataset.k)], b = [R.indexOf(td.closest('tr')), KS.indexOf(td.dataset.k)]; unblock();
+    blk = { from, r1: Math.min(a[0], b[0]), r2: Math.max(a[0], b[0]), c1: Math.min(a[1], b[1]), c2: Math.max(a[1], b[1]) };
+    for (let r = blk.r1; r <= blk.r2; r++) for (let c = blk.c1; c <= blk.c2; c++) { const x = R[r].children[c]; x.classList.add('is-sel'); x.setAttribute('aria-selected', 'true'); } aim(td, true); ui.say(`${(blk.r2 - blk.r1 + 1) * (blk.c2 - blk.c1 + 1)} cells selected`);
+  }
+  function open(td, text) {
+    if (ed?.td === td) return; if (ed) finish('away'); aim(td); const r = rowOf(td), k = td.dataset.k, i = document.createElement('input'), start = bad.get(key(r, k))?.text ?? (cash(k) ? r[k].toFixed(2) : String(r[k]));
+    i.className = 'cellin is-num'; i.value = text ?? start; i.autocomplete = 'off'; i.spellcheck = false; i.inputMode = cash(k) ? 'decimal' : 'numeric'; i.setAttribute('aria-label', `${NAMES[k]}, ${full(r)}`);
+    td.classList.add('is-open'); td.replaceChildren(i); ed = { td, i, start }; peek(td); i.oninput = hush; i.onblur = () => { if (ed?.i === i && document.hasFocus()) finish('away'); };
+    i.onkeydown = (e) => { e.stopPropagation(); if (e.isComposing) return;
+      if (e.key === 'Enter') { e.preventDefault(); if (finish('key')) aim(step(td, e.shiftKey ? -1 : 1, 0) ?? td); }
+      else if (e.key === 'Tab') { e.preventDefault(); if (finish('key')) { let n = step(td, 0, e.shiftKey ? -1 : 1); while (n && !NAMES[n.dataset.k]) n = step(n, 0, e.shiftKey ? -1 : 1); if (n) open(n); else aim(td); } }
+      else if (e.key === 'Escape') { e.preventDefault(); shut(); bad.delete(key(r, k)); hush(); paint(td); aim(td); } };
+    i.focus(); if (text == null) i.select();
+  }
+  const shut = () => { const { td } = ed; ed = null; td.classList.remove('is-open'); return td; };
+  function finish(how) {
+    const { td, i, start } = ed, r = rowOf(td), k = td.dataset.k; if (i.value === start) { if (bad.has(key(r, k)) && how === 'key') { i.select(); return false; } shut(); paint(td); hush(); return true; }
+    let x = read(k, i.value, r[k]); if (!x.why && k === 'price' && x.value < r.cost) x = { why: `Below cost, which is ${money(r.cost)}.` };
+    if (x.why) { bad.set(key(r, k), { text: i.value, why: x.why }); tell(td, `<p>${esc(x.why)} Not saved.</p>`); ui.say(x.why); if (how === 'key') { i.setAttribute('aria-invalid', 'true'); i.select(); return false; } shut(); paint(td); return true; }
+    shut(); bad.delete(key(r, k)); hush(); news(); write([{ r, k, to: x.value }]); all(); ui.say(`${NAMES[k]} saved`); return true;
+  }
+  const T = $('#t');
+  T.addEventListener('mousedown', (e) => { if (e.shiftKey || e.timeStamp < calm) e.preventDefault(); });
+  let calm = 0; // the second half of a double press on Change must not open the cell that is now under it
+  T.addEventListener('click', (e) => { if (e.timeStamp < calm) return; const td = e.target.closest('[role=gridcell]'); if (!td || e.target.closest('input')) return; if (ed) finish('away'); if (e.shiftKey && cur) return reach(td); if (NAMES[td.dataset.k]) open(td); else aim(td); });
+  T.addEventListener('focusin', (e) => { if (e.target.matches('[role=gridcell]')) { if (cur && cur !== e.target) cur.tabIndex = -1; cur = e.target; cur.tabIndex = 0; peek(cur); } });
+  T.addEventListener('keydown', (e) => {
+    const td = e.target, mod = e.metaKey || e.ctrlKey; if (!td.matches('[role=gridcell]')) return; const go = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+    if (go && !mod) { e.preventDefault(); const n = step(td, ...go); return e.shiftKey ? reach(n) : aim(n ?? td); }
+    if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); const l = tds(mod ? trs().at(e.key === 'Home' ? 0 : -1) : td.closest('tr')); return aim(l.at(e.key === 'Home' ? 0 : -1)); }
+    if (mod || e.altKey) return; if (e.key === 'Escape') return unblock(); if (!NAMES[td.dataset.k]) return;
+    if (e.key === 'Enter' || e.key === 'F2') { e.preventDefault(); open(td); } else if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); open(td, ''); } else if (e.key.length === 1 && e.key !== ' ') { e.preventDefault(); open(td, e.key); }
+  });
+  document.addEventListener('focusin', (e) => { if (!e.target.closest('#t, #note')) hush(); });
+  document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && !e.target.closest('input, textarea, dialog')) { e.preventDefault(); goBack(); } });
+  $('#undo').onclick = goBack;
+  /* the line above the table: what just happened, and the way back */
+  function news(o) { const b = $('#after'); b.hidden = !o; if (!o) return; b.className = `ui-alert ui-alert--${o.kind}`; b.firstElementChild.outerHTML = ui.icon(o.kind === 'good' ? 'check-circle' : 'alert'); $('#aft').textContent = o.title; $('#aft2').textContent = o.text ?? ''; $('#aft2').hidden = !o.text; $('#afta').replaceChildren(...o.acts.map(([t, fn]) => { const x = document.createElement('button'); x.className = 'ui-btn ui-btn--sm'; x.textContent = t; x.onclick = fn; return x; })); }
+
+  /* ================= reading what was pasted ================= */
+  const norm = (t) => String(t ?? '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''), numeric = (t) => /^[+-]?\s?(A?\$)?\s?\d[\d,]*(\.\d+)?%?$/.test(t.trim());
+  const SKUS = new Map(rows.map((r) => [norm(r.sku), [r]])), FULLS = new Map(rows.map((r) => [norm(full(r)), [r]])), PLAIN = new Map();
+  rows.forEach((r) => { if (r.opt) PLAIN.set(norm(r.name), [...(PLAIN.get(norm(r.name)) ?? []), r]); });
+  const FIND = { sku: (t) => SKUS.get(norm(t)), name: (t) => FULLS.get(norm(t)) ?? PLAIN.get(norm(t)) };
+  function cut(text) {
+    const lines = text.replace(/\r/g, '').split('\n').filter((l) => l.trim()); const loose = (l) => { const x = l.trim().match(/^(.*?\S)[\s,;:=]+((?:A?\$)?[+-]?\d[\d.,]*%?)$/); return x && !FIND.sku(l) && !FIND.name(l) ? [x[1], x[2]] : [l.trim()]; };
+    if (lines.some((l) => l.includes('\t'))) return [lines.map((l) => (l.includes('\t') ? l.split('\t').map((c) => c.trim()) : loose(l)))];
+    const by = (d) => lines.map((l) => l.split(d).map((c) => c.trim())), out = [',', ';'].map(by).filter((m) => m[0].length > 1 && m.every((l) => l.length === m[0].length));
+    return [...out, lines.map(loose)];
+  }
+  function know(text) { // which column says which product, and which ones hold values
+    let best = null;
+    for (const m of cut(text)) { const w = Math.max(...m.map((l) => l.length)); for (let c = 0; c < w; c++) for (const by of ['sku', 'name']) { const hits = m.filter((l) => FIND[by](l[c])).length; if (!best || hits > best.hits) best = { m, w, c, by, hits }; } }
+    const { m, w, c, by } = best, head = m.length > 1 && !FIND[by](m[0][c]) && !m[0].some(numeric) ? m[0] : null, body = head ? m.slice(1) : m, vals = [];
+    for (let i = 0; i < w; i++) { const f = body.map((l) => l[i] ?? '').filter(Boolean); if (i !== c && f.length && f.filter(numeric).length * 2 >= f.length) vals.push(i); }
+    return { ...best, head, body, vals, good: best.hits > 0 && best.hits * 2 >= body.length };
+  }
+  const WORDS = { cost: /cost|buy|wholesale|einkauf/i, price: /price|rrp|retail|sell/i, stock: /stock|qty|quantity|count|on hand/i, low: /reorder|minimum|min\b/i };
+  function guess(k) { // the heading decides; without one, the column whose values are closest
+    const used = new Set(), out = k.vals.map((i) => { const h = k.head?.[i] ?? '', t = ['cost', 'low', 'stock', 'price'].find((x) => WORDS[x].test(h) && !used.has(x)); if (t) used.add(t); return { i, name: h || `Column ${i + 1}`, to: t ?? '' }; });
+    if (out.length && !out.some((x) => x.to)) { const x = out[0], far = (f) => { const d = k.body.flatMap((l) => { const r = FIND[k.by](l[k.c])?.[0], v = parseFloat((l[x.i] ?? '').replace(/[^\d.]/g, '')); return r && v > 0 && r[f] ? [Math.abs(Math.log(v / r[f]))] : []; }).sort((a, b) => a - b); return d[d.length >> 1] ?? 9; }; x.to = far('cost') <= far('price') ? 'cost' : 'price'; }
+    return out;
+  }
+  const slip = (a, b) => { if (a === b || Math.abs(a.length - b.length) > 1) return false; let i = 0; while (a[i] === b[i] && i < a.length) i++; const x = a.slice(i), y = b.slice(i); return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2)); };
+  function near(line, k, taken) { // one product only, or nothing: a guess between two is no help
+    const code = norm(line[k.c]), free = rows.filter((r) => !taken.has(r)), a = free.filter((r) => slip(code, norm(k.by === 'sku' ? r.sku : full(r)))), b = line.flatMap((t, i) => (i === k.c ? [] : FULLS.get(norm(t)) ?? [])).filter((r) => !taken.has(r));
+    return a.length === 1 ? a[0] : b.length === 1 ? b[0] : null;
+  }
+
+  /* ================= the pasted list, laid over the table ================= */
+  function begin(k, cell) {
+    job = { k, cell, maps: guess(k), lines: k.body.map((l, i) => ({ i, l, no: i + 1 + (k.head ? 1 : 0), who: null, state: '', typed: {}, ok: false })), off: new Set() }; ui.toast.clear(); news(); hush(); unblock(); sort(); view(true);
+  }
+  const maps = () => job.maps.filter((m) => m.to);
+  function changes(x, r) { return maps().map((m) => { const t = x.typed[m.to] ?? x.l[m.i] ?? '', v = t === '' ? null : read(m.to, t, r[m.to]); return { r, k: m.to, text: t, from: r[m.to], to: v?.value, why: v?.why }; }).filter((c) => c.text !== ''); }
+  const pct = (c) => (c.from ? (c.to / c.from - 1) * 100 : 100), size = (l) => Math.max(0, ...l.map((c) => Math.abs(pct(c))));
+  function doubt(l) { // worth a question before it is written
+    for (const c of l) {
+      if (/^[+\-−]\s?\$?[\d.,]+$/.test(c.text.trim())) return `Read as ${say(c.k, Math.abs(cents(c.to - c.from)))} ${c.to < c.from ? 'less' : 'more'} than now. Is that right?`;
+      if (!cash(c.k)) { if (c.to > 30 && c.to > c.from * 4) return `${c.from ? `${Math.round(c.to / c.from)} times the old number` : `${c.to}, and it was 0`}. Is that right?`; continue; }
+      const cost = l.find((x) => x.k === 'cost')?.to ?? c.r.cost, price = l.find((x) => x.k === 'price')?.to ?? c.r.price, p = pct(c), n = c.to / c.from;
+      if (n >= 3) return `${Math.round(n)} times the old ${c.k}. Is that right?`; if (price < cost) return c.k === 'cost' ? `More than its price, ${money(price)}. Is that right?` : `Below cost, which is ${money(cost)}. Is that right?`; if (p >= 50 || p <= -40) return `${p > 0 ? 'Up' : 'Down'} ${Math.round(Math.abs(p))}%. Is that right?`;
+    } return '';
+  }
+  /* Exact and beyond doubt goes in by itself. Everything else becomes a question on top. */
+  function sort() {
+    const { k } = job, seen = new Map(), taken = new Set(); job.ask = []; job.fine = []; job.same = [];
+    job.lines.forEach((x) => { x.who = x.pick ?? FIND[k.by](x.l[k.c]) ?? null; x.dup = null; });
+    job.lines.forEach((x) => { if (x.who && x.who.length === 1) { const r = x.who[0], first = seen.get(r); if (first && !x.pick) { x.gone = true; if (maps().some((m) => x.l[m.i] !== first.l[m.i])) (first.dup ??= [first]).push(x); } else { seen.set(r, x); taken.add(r); } } });
+    job.taken = taken;
+    job.lines.forEach((x) => {
+      if (x.gone) return; const sku = x.l[k.c], c = x.who?.length === 1 ? changes(x, x.who[0]) : [], bads = c.find((z) => z.why);
+      if (!x.who) x.q = { kind: 'unknown', near: near(x.l, k, taken) };
+      else if (x.who.length > 1 && !x.pick) x.q = { kind: 'many' };
+      else if (x.dup && !x.one) x.q = { kind: 'twice' };
+      else if (bads) x.q = { kind: 'value', c: bads };
+      else if (doubt(c) && !x.ok) x.q = { kind: 'odd', why: doubt(c), c };
+      else x.q = null;
+      if (x.q || x.asked) { x.asked = true; job.ask.push(x); } else if (c.some((z) => z.to !== z.from)) job.fine.push(x); else job.same.push(x);
+    });
+    job.fine.sort((a, b) => size(changes(b, b.who[0])) - size(changes(a, a.who[0])) || a.i - b.i);
+  }
+  const list = () => [...job.ask.filter((x) => !x.q && !x.out), ...job.fine].flatMap((x) => (x.who ?? []).filter((r) => !job.off.has(r)).flatMap((r) => changes(x, r).filter((c) => !c.why && c.to !== c.from)));
+  const shown = (c) => { const p = Math.round(pct(c)); return `<span class="on"><s><span class="ui-sr">was </span>${say(c.k, c.from)}</s><b><span class="ui-sr">now </span>${say(c.k, c.to)}</b><i>${c.to === c.from ? 'same' : cash(c.k) ? `${p < 0 ? '−' : '+'}${Math.abs(p)}%` : `${c.to < c.from ? '−' : '+'}${Math.abs(c.to - c.from)}`}</i></span>`; };
+  const isTo = (k) => maps().some((m) => m.to === k), room = () => (innerWidth > 1000 ? 2 : innerWidth > 860 ? 1 : 0), after = () => KS.slice(1).filter((k) => room() !== 1 || isTo(k) || !/stock|low/.test(k)); // the columns beside the name
+  function line(x, r) {
+    const c = changes(x, r), get = (k) => c.find((z) => z.k === k), off = job.off.has(r), now = (k) => (off ? r[k] : get(k)?.to ?? r[k]);
+    return `<tr data-i="${x.i}" data-r="${r.id}"${off ? ' class="is-off"' : ''}><td class="is-check chk"><label class="tick"><input class="ui-check" type="checkbox" data-tick="${r.id}"${off ? '' : ' checked'} aria-label="Change ${esc(full(r))}"></label></td><td class="who"><span class="nm">${esc(full(r))}</span>${x.asked ? `<span class="you">Your choice for ${esc(x.l[job.k.c])} <button class="ui-link" type="button" data-again>Change</button></span>` : ''}</td>${after().map((k) => { const z = get(k); return `<td data-k="${k}" class="${k === 'sku' ? 'lock' : 'is-num'}${isTo(k) ? ' is-to' : k === 'sku' ? '' : ' lock'}">${z ? shown(z) : k === 'sku' ? r.sku : k === 'margin' ? margin(now('price'), now('cost')) : say(k, r[k])}</td>`; }).join('')}</tr>`;
+  }
+  function question(x) {
+    const { k } = job, code = x.l[k.c], other = x.l.filter((t, i) => i !== k.c && !k.vals.includes(i) && t).join(', '), first = maps()[0], raw = first ? x.l[first.i] ?? '' : '', q = x.q, B = (t, d, more = '') => `<button class="ui-btn ui-btn--sm" type="button" ${d}${more}>${t}</button>`;
+    let name = esc(x.who?.length === 1 ? full(x.who[0]) : other || code), why = '', act = '';
+    if (q.kind === 'unknown') { why = q.near ? `No product has the ${k.by === 'sku' ? 'SKU' : 'name'} ${esc(code)}. Closest: ${esc(full(q.near))}` : `No product has the ${k.by === 'sku' ? 'SKU' : 'name'} ${esc(code)}, and none is close`; act = (q.near ? B(k.by === 'sku' ? `Use ${q.near.sku}` : `Use ${esc(full(q.near))}`, `data-use="${q.near.id}"`) : '') + B('Find product', 'data-find'); }
+    if (q.kind === 'many') { why = `Fits ${x.who.length} products. Which one is it?`; act = B(`Choose${ui.icon('chevron-down', 'sm')}`, 'data-fits', ' aria-haspopup="menu"'); }
+    if (q.kind === 'twice') { why = `Twice in your list, with different values`; act = [...new Map(x.dup.map((d) => [d.l[first.i], d])).values()].map((d) => { const v = read(first.to, d.l[first.i] ?? '', x.who[0][first.to]); return B(v.why ? esc(d.l[first.i] || 'Empty') : `Use ${say(first.to, v.value)}`, `data-line="${d.i}"`); }).join(''); }
+    if (q.kind === 'value') { why = esc(q.c.why); act = `<div class="ui-control ui-control--sm"><input class="ui-input ui-input--num" data-type="${q.c.k}" inputmode="decimal" autocomplete="off" aria-label="${NAMES[q.c.k]}, ${name}" placeholder="${say(q.c.k, q.c.from).replace('$', '')}"></div>`; }
+    if (q.kind === 'odd') { why = esc(q.why); act = B(`Yes, ${q.c.map((c) => say(c.k, c.to)).join(' and ')}`, 'data-yes'); }
+    const val = q.kind === 'odd' ? q.c.map(shown).join('') : q.kind === 'twice' ? '' : `<span class="on"><s></s><b>${numeric(raw) && first && cash(first.to) && !/[+%-]/.test(raw) ? (read(first.to, raw, 0).value ? say(first.to, read(first.to, raw, 0).value) : esc(raw)) : esc(raw)}</b><i></i></span>`, V = after(), at = V.indexOf(first?.to ?? 'cost'), rest = V.length - 1 - at;
+    // the answers stand to the right of the value, or to its left when there is no room on the right
+    const row = (who, v, act, to = '') => { const W = `<td class="who" colspan="${rest > 1 ? at + 1 : 1}">${who}</td>`, X = `<td class="is-num val${to}">${v}</td>`, D = (n) => `<td class="do" colspan="${n}"><div class="acts">${act}</div></td>`; return rest > 1 ? W + X + D(rest) : W + D(at) + X + (rest ? '<td></td>' : ''); };
+    return x.out ? `<tr class="is-off" data-i="${x.i}"><td class="is-check chk"></td>${row(`<span class="nm">${name}</span>`, `<span class="on"><s></s><b>${esc(raw)}</b><i></i></span>`, '<span class="ui-muted">Left out</span><button class="ui-link" type="button" data-in>Bring back</button>', ' is-to')}</tr>`
+      : `<tr class="ask" data-i="${x.i}"><td class="is-check chk"><span class="mark" title="Needs you">${ui.icon('alert', 'sm')}</span></td>${row(`<span class="nm">${name}</span><span class="why">${why}</span>`, val, `${act}${B('Leave out', 'data-out')}`)}</tr>`;
+  }
+  const open2 = () => job.ask.filter((x) => x.q && !x.out);
+  function rowsNow() {
+    const n = open2().length, group = (a, b) => `<tr class="ui-table__group"><td colspan="${after().length + 2}"><b>${a}</b> ${b}</td></tr>`;
+    $('#mb').innerHTML = (job.ask.length ? group(n ? `${plural(n, 'row')} ${n === 1 ? 'needs' : 'need'} you` : 'Nothing left to decide', n ? 'left out until you choose' : '') + job.ask.map((x) => (x.q || x.out ? question(x) : x.who.map((r) => line(x, r)).join(''))).join('') : '') + (job.fine.length ? group(plural(job.fine.length, 'exact match', 'exact matches'), 'largest change first') + job.fine.map((x) => line(x, x.who[0])).join('') : '');
+    foot();
+  }
+  function foot() {
+    const l = list(), n = open2().length, touched = new Set([...job.fine, ...job.same, ...job.ask].flatMap((x) => (x.who?.length === 1 || x.pick ? x.who : []))), rest = rows.length - touched.size, money1 = l.filter((c) => cash(c.k)), avg = money1.length ? money1.reduce((s, c) => s + pct(c), 0) / money1.length : 0;
+    const bits = []; if (n) bits.push(`${plural(n, 'row')} left out until you choose`); if (job.same.length) bits.push(`${job.same.length} already ${job.same.length === 1 ? 'has its' : 'have their'} new value`); if (rest) bits.push(`${plural(rest, 'product')} not in your list ${rest === 1 ? 'stays' : 'stay'} as ${rest === 1 ? 'it is' : 'they are'}`);
+    $('#sum').innerHTML = `<b>${l.length ? `${count(l)} will change${money1.length ? `, ${avg < 0 ? 'down' : 'up'} ${Math.abs(avg).toFixed(1)}% on average` : ''}` : maps().length ? 'Nothing to change' : 'Choose a column for the values'}</b>${bits.length ? `<span class="ui-sr">. </span><small>${bits.join('. ')}</small>` : ''}`;
+    $('#go').textContent = l.length ? `Change ${count(l)}` : 'Change'; $('#go').disabled = !l.length;
+  }
+  let wide = room(); addEventListener('resize', () => { if (room() !== wide) { wide = room(); if (job) view(); } });
+  function view(first) {
+    const { k } = job, by = k.by === 'sku' ? 'SKU' : 'name', unused = k.head ? k.head.filter((h, i) => i !== k.c && !k.vals.includes(i) && h) : [];
+    $('#rest').hidden = $('#hint').hidden = $('#give').hidden = $('#undo').hidden = true; $('#match').hidden = false;
+    $('#mh').textContent = `${k.hits} of ${k.body.length} rows recognised by ${by}`;
+    $('#mp').innerHTML = `Nothing has changed yet.${unused.length ? ` ${unused.map((u) => `“${esc(u)}”`).join(' and ')} ${unused.length > 1 ? 'are' : 'is'} not used.` : ''}${job.cell ? ' <button class="ui-link" type="button" id="pos">Paste by position instead</button>' : ''}`;
+    if (first) $('#maps').innerHTML = job.maps.map((m, i) => `<label><span>Put <b>${esc(m.name)}</b> in</span><span class="ui-select ui-select--sm"><select data-map="${i}">${Object.entries(NAMES).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}<option value="">Do not use</option></select></span></label>`).join('');
+    $$('#maps select').forEach((s, i) => { s.value = job.maps[i].to; });
+    $('#mc').innerHTML = `<col class="c-chk"><col>${after().map((c) => `<col class="${c === 'sku' ? 'c-sku' : isTo(c) ? 'c-to is-to' : `c-n c-${c}`}">`).join('')}`;
+    $('#mt').innerHTML = `<tr><th class="is-check"><span class="ui-sr">Change</span></th><th>Product</th>${after().map((c) => `<th data-k="${c}" class="${c === 'sku' ? '' : 'is-num'}${isTo(c) ? ' is-to' : ''}">${c === 'sku' ? 'SKU' : c === 'margin' ? 'Margin' : NAMES[c]}</th>`).join('')}</tr>`;
+    rowsNow();
+  }
+  const home = () => { job = null; $('#match').hidden = true; $('#rest').hidden = $('#hint').hidden = $('#give').hidden = $('#undo').hidden = false; };
+  function resume(j) { job = j; news(); sort(); view(true); $('#mh').focus(); scrollTo(0, 0); }
+  $('#maps').addEventListener('change', (e) => { const m = job.maps[+e.target.dataset.map]; job.maps.forEach((x) => { if (x !== m && x.to && x.to === e.target.value) x.to = ''; }); m.to = e.target.value; job.lines.forEach((x) => { x.asked = x.ok = x.one = x.gone = x.out = false; x.typed = {}; }); sort(); view(); });
+  /* after an answer the row stays where it is, and the focus goes to the next open question. An odd value never gets the focus on Yes: a second Enter would accept it */
+  function answered(x) { sort(); rowsNow(); const n = open2(), next = n.find((y) => y.i > x.i) ?? n[0]; ($(next ? `#mb tr.ask[data-i="${next.i}"] ${next.q.kind === 'odd' ? '[data-out]' : ':is(button, input)'}` : '#go:not(:disabled)') ?? $('#stop')).focus({ preventScroll: true }); ui.say($('#sum b').textContent); }
+  let fitsFor = null;
+  $('#mb').addEventListener('click', (e) => {
+    const b = e.target.closest('button'), tr = e.target.closest('tr[data-i]'); if (!b || !tr) return; const x = job.lines[+tr.dataset.i], d = b.dataset;
+    if ('use' in d) { x.pick = [byId(d.use)]; answered(x); }
+    else if ('yes' in d) { x.ok = true; answered(x); }
+    else if ('out' in d) { x.out = true; answered(x); }
+    else if ('in' in d) { x.out = false; sort(); rowsNow(); $(`#mb tr[data-i="${x.i}"] ${x.q?.kind === 'odd' ? '[data-out]' : 'button'}`)?.focus(); }
+    else if ('line' in d) { const y = job.lines[+d.line]; x.one = true; x.l = y.l; answered(x); }
+    else if ('again' in d) { x.pick = null; x.ok = x.one = false; x.typed = {}; x.l = job.k.body[x.i]; (x.who ?? []).forEach((r) => job.off.delete(r)); job.lines.forEach((y) => { y.gone = false; }); sort(); rowsNow(); $(`#mb tr[data-i="${x.i}"] button`)?.focus(); }
+    else if ('fits' in d) { fitsFor = x; const w = x.who.filter((r) => !job.taken.has(r)); $('#fits').innerHTML = `${w.map((r) => `<button class="ui-menu__item" data-id="${r.id}"><span>${esc(full(r))}</span></button>`).join('')}${w.length > 1 ? `<button class="ui-menu__item" data-id="all"><span>All ${w.length}</span></button>` : ''}`; ui.show($('#fits'), b, { align: 'end' }); $('#fits button')?.focus(); }
+    else if ('find' in d) {
+      $('.acts', tr).innerHTML = `<div class="ui-combo" data-ui-combo><div class="ui-control ui-control--sm"><input class="ui-input" aria-label="Product for ${esc(x.l[job.k.c])}" placeholder="Name or SKU"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show products"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Products">${rows.filter((r) => !job.taken.has(r)).map((r) => `<div class="ui-option" role="option" data-value="${r.id}" data-label="${esc(full(r))}"><span class="ui-two"><span>${esc(full(r))}</span><small>${r.sku}</small></span></div>`).join('')}</div></div><button class="ui-btn ui-btn--sm" type="button" data-out>Leave out</button>`;
+      setTimeout(() => $('.acts input', tr)?.focus(), 30);
+    }
+  });
+  $('#fits').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; const x = fitsFor; ui.hide($('#fits')); x.pick = b.dataset.id === 'all' ? x.who.filter((r) => !job.taken.has(r)) : [byId(b.dataset.id)]; answered(x); });
+  $('#mb').addEventListener('ui:change', (e) => { const r = byId(e.detail?.value); if (!r) return; const x = job.lines[+e.target.closest('tr').dataset.i]; x.pick = [r]; setTimeout(() => answered(x)); });
+  function typed(i) { const x = job.lines[+i.closest('tr').dataset.i], k = i.dataset.type, v = read(k, i.value, x.who[0][k]); if (!i.value.trim()) return; if (v.why) { $('.why', i.closest('tr')).textContent = v.why; i.setAttribute('aria-invalid', 'true'); ui.say(v.why); return; } x.typed[k] = i.value; answered(x); }
+  $('#mb').addEventListener('change', (e) => { const t = e.target; if (t.dataset.tick) { const r = byId(t.dataset.tick); if (t.checked) job.off.delete(r); else job.off.add(r); const tr = t.closest('tr'), x = job.lines[+tr.dataset.i]; tr.classList.toggle('is-off', !t.checked); $('[data-k=margin]', tr).textContent = margin(t.checked ? changes(x, r).find((c) => c.k === 'price')?.to ?? r.price : r.price, t.checked ? changes(x, r).find((c) => c.k === 'cost')?.to ?? r.cost : r.cost); foot(); } else if (t.dataset.type) typed(t); });
+  $('#mb').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset.type) { e.preventDefault(); typed(e.target); } });
+  $('#mp').addEventListener('click', (e) => { if (e.target.id !== 'pos') return; const { k, cell } = job; home(); byPlace(k, cell); });
+  function cancel() { const j = job; home(); (cur ?? $('#t td.can')).focus(); ui.toast('Nothing was changed', { action: 'Show the list again', onAction: () => resume(j) }); }
+  $('#stop').onclick = cancel;
+  $('#match').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented && !e.target.closest('.ui-combo') && !$('#fits').matches(':popover-open')) cancel(); });
+  function apply() {
+    const l = list(), j = job, left = [...open2(), ...job.ask.filter((x) => x.out)].map((x) => x.l), names = left.map((x) => x[j.k.c]), s = write(l); s.again = j; home(); s.forEach((x) => marked.add(key(x.r, x.k))); all();
+    const acts = [['Undo', () => { back(s); news({ kind: 'good', title: `${count(s)} put back`, text: 'Your list is still here.', acts: [['Show the list again', () => resume(j)]] }); $('#afta button').focus(); }]]; if (left.length) acts.unshift(['Copy what was left out', (e) => { const b = e.currentTarget; navigator.clipboard?.writeText(left.map((x) => x.join('\t')).join('\n')).catch(() => {}); b.textContent = 'Copied'; ui.say('Copied'); }]);
+    news({ kind: 'good', title: `${count(s)} changed at 2:41 pm`, text: left.length ? `Left out: ${names.slice(0, 4).join(', ')}${names.length > 4 ? ` and ${names.length - 4} more` : ''}` : '', acts });
+  }
+  $('#go').onclick = (e) => { apply(); calm = e.timeStamp + 500; $('#afta button:last-child').focus({ preventScroll: true }); scrollTo(0, 0); };
+
+  /* ================= by position, as every grid does it ================= */
+  function byPlace(k, at) {
+    const R = trs(), r0 = at.r, c0 = at.c, l = []; let no = 0, locked = 0, over = 0, wrong = 0; const m = k.head && !k.hits ? k.m : k.body;
+    m.forEach((ln, i) => ln.forEach((t, j) => { const tr = R[r0 + i], f = KS[c0 + j]; if (!tr || !f) { over++; return; } const r = byId(tr.dataset.id), who = j === k.c && FIND[k.by](t); if (who && !who.includes(r)) wrong++; if (!NAMES[f]) { locked++; return; } const x = read(f, t, r[f]); if (x.why || (f === 'price' && x.value < r.cost)) no++; else l.push({ r, k: f, to: x.value }); }));
+    const s = write(l); s.forEach((x) => marked.add(key(x.r, x.k))); all(); const bits = [wrong ? `The ${k.by === 'sku' ? 'SKUs' : 'names'} in your list belong to other rows.` : '', no ? `${plural(no, 'value')} not accepted, the old ${no === 1 ? 'one stays' : 'ones stay'}.` : '', over ? `${plural(over, 'value')} did not fit.` : '', locked && !wrong ? `${plural(locked, 'locked cell')} left as ${locked === 1 ? 'it was' : 'they were'}.` : ''].filter(Boolean).join(' ');
+    news({ kind: wrong || !s.length || no ? 'warn' : 'good', title: s.length ? `Pasted by position: ${count(s)} changed, from ${full(byId(R[r0].dataset.id))} down` : 'Pasted by position: nothing changed', text: bits, acts: [...(k.hits && k.vals.length ? [[`Match by ${k.by === 'sku' ? 'SKU' : 'name'} instead`, () => { if (s.length && undo.includes(s)) back(s); begin(k, at); $('#mh').focus(); }]] : []), ...(s.length ? [['Undo', () => { if (undo.includes(s)) back(s); news(); aim(R[r0].children[c0]); ui.toast('Put back'); }]] : [])] }); ui.say($('#aft').textContent);
+  }
+  function paste(text, box) { // true when it was used
+    const k = know(text), R = trs(), at = job ? job.cell : blk ? { r: blk.r1, c: blk.c1 } : cur ? { r: R.indexOf(cur.closest('tr')), c: KS.indexOf(cur.dataset.k) } : null;
+    if (k.body.length > 500) { const t = `${k.body.length.toLocaleString('en-AU')} rows. Above 500, use a file import.`; if (box) return t; ui.toast(t, { kind: 'warn' }); return true; }
+    if (k.good && !k.vals.length) { const t = `Only ${k.by === 'sku' ? 'SKUs' : 'names'}, no values. Copy the column with the new values too.`; if (box) return t; ui.toast(t, { kind: 'warn' }); return true; }
+    if (k.good && (!blk || job)) { if (job) home(); begin(k, box ? null : at); $('#mh').focus({ preventScroll: true }); scrollTo(0, 0); return true; }
+    if (box) return k.hits ? `Only ${k.hits} of ${k.body.length} rows ${k.hits === 1 ? 'has' : 'have'} a SKU or name from this table. Check which columns you copied.` : 'No SKU or product name from this table is in the list.';
+    if (!at || job) { ui.toast('No SKU or product name here is in this table. To paste by position, click a cell first.', { kind: 'warn' }); return true; }
+    if (blk && k.m.length === 1 && k.m[0].length === 1) k.body = Array.from({ length: blk.r2 - blk.r1 + 1 }, () => Array(blk.c2 - blk.c1 + 1).fill(k.m[0][0])); // one value fills the block
+    byPlace(k, at); return true;
+  }
+  document.addEventListener('paste', (e) => {
+    const t = e.clipboardData?.getData('text/plain') ?? ''; if (!t.trim()) return; const inCell = ed && e.target === ed.i;
+    if (!inCell && e.target.closest?.('input, textarea, dialog')) return; if (inCell && !/[\t\n]/.test(t.trim())) return; // one value in an open cell is just typing
+    e.preventDefault(); if (inCell) { const td = shut(); paint(td); hush(); aim(td); } paste(t);
+  });
+  document.addEventListener('copy', (e) => { if (!cur || document.activeElement !== cur) return; const R = trs(), b = blk ?? { r1: R.indexOf(cur.closest('tr')), r2: R.indexOf(cur.closest('tr')), c1: KS.indexOf(cur.dataset.k), c2: KS.indexOf(cur.dataset.k) }; e.preventDefault(); e.clipboardData.setData('text/plain', R.slice(b.r1, b.r2 + 1).map((tr) => KS.slice(b.c1, b.c2 + 1).map((k) => { const r = byId(tr.dataset.id); return k === 'name' ? full(r) : k === 'margin' ? margin(r.price, r.cost) : cash(k) ? r[k].toFixed(2) : r[k]; }).join('\t')).join('\n')); ui.say('Copied'); });
+
+  /* the button, for phones and for people who do not know that it can be pasted anywhere */
+  const box = $('#box'), fail = (t) => { $('#boxe').hidden = !t; $('#boxe span').textContent = t || ''; box.toggleAttribute('aria-invalid', false); if (t) box.setAttribute('aria-invalid', 'true'); };
+  const take = () => { if (!box.value.trim()) { fail('Paste or type a list first.'); return box.focus(); } const x = paste(box.value, true); if (x !== true) { fail(x); return box.focus(); } fail(''); ui.close('ask'); setTimeout(() => $('#mh').focus({ preventScroll: true }), 30); };
+  $('#give').onclick = (e) => { if (ed) finish('away'); fail(''); box.value = ''; ui.open('ask', e.currentTarget); box.focus(); };
+  $('#find').onclick = take; box.addEventListener('input', () => { fail(''); }); box.addEventListener('paste', () => setTimeout(take, 20)); // the result comes at once
+  $('#sample').onclick = () => { box.value = COSTS; fail(''); box.focus(); };
+
+  const COSTS = `Item code\tDescription\tNew cost
+BRD-LRG\tServing board, oak, L\t24.80
+BRD-MED\tServing board, oak, M\t17.20
+BRD-SML\tServing board, oak, S\t12.60
+PAN-026\tCast iron frypan 26 cm\t36.50
+CND-FIG\tSoy candle fig\t5.95
+CND-CDR\tSoy candle cedar\t5.95
+MUG-CLY\tMug stoneware clay\t6.90
+MUG-SEG\tMug stoneware sage\t6.90
+MUG-SLT\tMug stoneware slate\t6.90
+MUG-WHT\tMug stoneware white\t6.90
+BWL-SLT\tBowl small slate\t7.10
+BWL-WHT\tBowl small white\t7.10
+VAS-TAL\tTall vase, white\t18.40
+PLT-SLT\tPlate dinner slate\t10.95
+PLT-WHT\tPlate dinner white\t10.95
+TWL-CHK\tTea towel check\t3.30
+TWL-STR\tTea towel stripe\t3.30
+NAP-NVY\tNapkins linen 4 pk navy\t13.40
+NAP-OAT\tNapkins linen 4 pk oat\t13.40
+TMB-300\tTumbler glass 300 ml\t3.15`;
+  const PRICES = `Product\tNew price
+Dinner plate, 27 cm, Slate\t34.00
+Dinner plate, 27 cm, White\t34.00
+Linen apron\t52.00
+Small bowl, White\t26.00
+Small bowl, Slate\t26.00
+Small bowl, Slate\t27.50
+Stoneware mug, Clay\t19.50
+Stoneware mug, Sage\t19.50
+Stoneware mug, Slate\t19.50
+Stoneware mug, White\t19.50
+Soy candle, Cedar\t24.00
+Soy candle, Fig\tTBC
+Tea towel, Checked\t13.00
+Tea towel, Striped\t130.00
+Water carafe, 1 litre\t36.00
+Oak serving board, Large\t85.00`;
+  all(); $('#t td.can').tabIndex = 0;
+  if (ui.state === 'by-name') begin(know(PRICES));
+  else if (ui.state === 'by-position') byPlace(know('BRD-LRG\t24.80\nBRD-MED\t17.20\nBRD-SML\t12.60\nPAN-026\t36.50\nCND-FIG\t5.95\nCND-CDR\t5.95'), { r: 0, c: 1 });
+  else if (ui.state !== 'untouched') { begin(know(COSTS)); if (ui.state === 'changed') apply(); }
+}
+</script>
+</body>
+</html>

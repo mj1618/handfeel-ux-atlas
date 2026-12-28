@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare two home loans side by side</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1120px; margin-inline: auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); }
+  .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } }
+  /* ---------- This option ---------- */
+  .wrap { max-width: 1040px; }
+  .say { margin-top: var(--sp-5); font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; text-wrap: pretty; min-height: 28px; max-width: 48ch; } .say b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-5); } .try > span { font-size: var(--fs-13); color: var(--text-muted); margin-right: 4px; }
+  .cmp { width: 100%; margin-top: var(--sp-5); border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+  .cmp col.a, .cmp col.b { width: 25%; } .cmp col.d { width: 23%; }
+  .cmp th, .cmp td { padding: 0 var(--sp-4); height: 52px; border-bottom: 1px solid var(--line); text-align: right; font-weight: var(--fw-regular); }
+  .cmp th:first-child { text-align: left; padding-left: 0; color: var(--text); }
+  .cmp thead th { height: auto; padding-block: 0 var(--sp-3); vertical-align: bottom; border-bottom-color: var(--line-press); } .cmp thead b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .cmp thead small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .cmp .group th { height: auto; padding: var(--sp-5) 0 var(--sp-2); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); border-bottom-color: var(--line); }
+  .cmp .dif { color: var(--text-muted); background: var(--surface-2); font-size: var(--fs-13); } .cmp .is-dif .dif { color: var(--text); font-weight: var(--fw-medium); }
+  .cmp thead .dif { background: none; } .cmp .group + tr .dif { border-top: 0; }
+  .cmp .main td, .cmp .main th { height: 64px; } .cmp .main .v { font-size: var(--fs-20); font-weight: var(--fw-strong); }
+  .cmp .ui-control, .cmp .ui-select { width: 100%; max-width: 168px; margin-left: auto; } .cmp .ui-select select { text-align: right; text-align-last: right; } .cmp .is-dif .side-b .ui-control:not(:has([aria-invalid="true"])), .cmp .is-dif .side-b select { border-color: var(--accent); }
+  .cmp .ui-error { justify-content: flex-end; text-align: left; margin: 4px 0 8px; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-6); }
+  .note { margin-top: var(--sp-4); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .one .cmp tr .side-b, .one .cmp tr .dif, .one .try { display: none; } .one .cmp { max-width: 560px; } .one col.b, .one col.d { width: 0; } .one col.a { width: 50%; }
+  @media (max-width: 760px) {
+    .say { font-size: var(--fs-16); line-height: 24px; margin-top: var(--sp-4); } .try { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--sp-4)); padding: 2px var(--sp-4) 6px; scrollbar-width: none; } .try > * { flex: none; }
+    .cmp, .cmp tbody, .cmp thead { display: block; } .cmp colgroup { display: none; }
+    .cmp tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+    .cmp :is(th, td), .cmp .main :is(th, td) { display: block; height: auto; padding: 0; border: 0; background: none; text-align: left; } .cmp tr > th:first-child { grid-column: 1 / -1; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin-bottom: 4px; }
+    .cmp td.dif, .cmp .main td.dif { grid-column: 1 / -1; order: 3; margin-top: 4px; background: none; } .cmp td.dif:not(:empty)::before { content: "B: "; } .cmp tr:not(.is-dif) .dif { display: none; } .cmp .side-b { order: 2; } .wrap.one .cmp .main .side-b { display: none; }
+    .cmp thead { position: sticky; top: 0; z-index: 3; background: var(--surface); } .cmp thead tr { border-bottom-color: var(--line-press); padding: var(--sp-2) 0; } .cmp thead tr > th:first-child, .cmp thead .dif { display: none; }
+    .cmp .group { padding: 0; border: 0; } .cmp .group > th { padding: var(--sp-5) 0 0; margin: 0; color: var(--text) !important; font-size: var(--fs-16) !important; font-weight: var(--fw-strong); }
+    .cmp .ui-control, .cmp .ui-select { max-width: none; } .cmp .ui-select select { text-align: left; text-align-last: left; } .cmp .ui-error { justify-content: flex-start; }
+    .cmp .v { font-weight: var(--fw-medium); } .acts .ui-btn { flex: 1 1 auto; }
+    .one .cmp { max-width: none; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap" id="wrap">
+  <header><h1>Compare two home loans</h1><p class="lead" id="lead">Keep the first as it is, change something in the second, and read the difference between them.</p></header>
+  <p class="say" id="say" role="status"></p>
+  <div class="try" role="group" aria-label="Try a change in the second loan"><span>Try</span><button class="ui-btn ui-btn--sm" data-try="years">5 years shorter</button><button class="ui-btn ui-btn--sm" data-try="deposit">$40,000 more deposit</button><button class="ui-btn ui-btn--sm" data-try="rate">Rate 1 point higher</button><button class="ui-btn ui-btn--sm" data-try="price">$50,000 cheaper home</button></div>
+  <table class="cmp" role="table"><colgroup><col><col class="a"><col class="d"><col class="b"></colgroup>
+    <thead role="rowgroup"><tr role="row"><th role="columnheader"><span class="ui-sr">Figure</span></th><th role="columnheader" scope="col"><b>Loan A</b><small>As you have it now</small></th><th role="columnheader" scope="col" class="dif"><small>B against A</small></th><th role="columnheader" scope="col" class="side-b"><b>Loan B</b><small id="name-b"></small></th></tr></thead>
+    <tbody id="rows" role="rowgroup"></tbody></table>
+  <div class="acts" id="acts"></div>
+  <p class="note">The first payment is in January 2027, and the rate stays the same to the end. Council rates and home insurance, $315 a month, are left out.</p>
+</main>
+<script>
+/* The same home, loan and rules in every option of this type. An invented lender. */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], by = (id) => document.getElementById(id);
+const US = { price: 680000, deposit: 120000, rate: 6.1, years: 30, council: 2100, cover: 1680 };
+const LEAST = 0.05, FREE = 0.2; // the smallest deposit we lend on, and the deposit from which there is no loan insurance
+const dollars = (n) => (Math.round(n) < 0 ? '\u2212' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-AU');
+const plain = (n) => Math.round(n).toLocaleString('en-AU');
+const part = (n) => `${+(n * 100).toFixed(1)}%`;
+const rateText = (n) => `${n.toFixed(2)}%`;
+const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+/* 680000, $680,000, 680k and 1.2m are all read. Anything else is no number. */
+const readMoney = (t) => { const m = /^(\d*\.?\d+)(k|m)?$/.exec(String(t).toLowerCase().replace(/[$,\s]/g, '')); return m ? m[1] * ({ k: 1e3, m: 1e6 }[m[2]] || 1) : NaN; };
+const readRate = (t) => { const s = String(t).replace(/[%\s]/g, '').replace(',', '.'); return /^\d*\.?\d+$/.test(s) ? +s : NaN; };
+const insuranceShare = (d) => (d >= FREE ? 0 : d >= 0.15 ? 0.01 : d >= 0.1 ? 0.018 : 0.03);
+const repayment = (loan, rate, years) => { const n = years * 12, r = rate / 1200; return r ? (loan * r) / (1 - (1 + r) ** -n) : loan / n; };
+function work(f) {
+  const base = Math.max(0, f.price - f.deposit), share = f.deposit / f.price, fee = Math.round(base * insuranceShare(share)), loan = base + fee;
+  const pay = repayment(loan, f.rate, f.years), council = (f.council || 0) / 12, cover = (f.cover || 0) / 12;
+  return { base, share, fee, loan, pay, council, cover, total: pay + council + cover, interest: pay * f.years * 12 - loan };
+}
+/* The first payment is in January 2027. */
+const monthAt = (n, short) => { const m = ui.date.MONTHS[(n - 1) % 12]; return `${short ? m.slice(0, 3) : m} ${2027 + Math.floor((n - 1) / 12)}`; };
+function faults(f) {
+  const e = {};
+  if (!(f.price >= 50000)) e.price = Number.isNaN(f.price) ? 'Enter the price of the home, such as 680,000' : 'Enter the whole price, such as 680,000';
+  else if (f.price > 10e6) e.price = 'We lend on homes up to $10,000,000';
+  if (Number.isNaN(f.deposit)) e.deposit = 'Enter your deposit, such as 120,000';
+  else if (!e.price && f.deposit >= f.price) e.deposit = 'This pays for the whole home, so you need no loan';
+  else if (!e.price && f.deposit < f.price * LEAST) e.deposit = `We lend from a deposit of 5%, which is ${dollars(f.price * LEAST)} here`;
+  if (!(f.rate > 0 && f.rate <= 20)) e.rate = 'Enter a rate between 0.1 and 20, such as 6.10';
+  for (const k of ['council', 'cover']) if (k in f && Number.isNaN(f[k])) e[k] = 'Enter an amount, or 0';
+  return e;
+}
+/* Shows or clears the message under a field without drawing the field again. */
+function mark(input, msg) {
+  const box = input.closest('.ui-field'), p = $('.ui-error', box);
+  p.hidden = !msg; if (msg) $('span', p).textContent = msg;
+  msg ? input.setAttribute('aria-invalid', 'true') : input.removeAttribute('aria-invalid');
+}
+let sayAt; const sayLater = (t) => { clearTimeout(sayAt); sayAt = setTimeout(() => ui.say(t), 900); };
+
+/* A press beside the digits of a field that already has the focus would put the cursor in front of them, and the new figure would run into the old one. */
+document.addEventListener('click', (e) => { const i = e.target; if (i.matches?.('.ui-input--num')) setTimeout(() => { if (i === document.activeElement && i.value && i.selectionStart === 0 && i.selectionEnd === 0) i.select(); }); });
+
+/* ---------- This option ---------- */
+const IN = [['price', 'Home price'], ['deposit', 'Deposit'], ['rate', 'Interest rate a year'], ['years', 'Years to pay it off']];
+const OUT = [['pay', 'Repayment a month', 1], ['loan', 'You borrow, with loan insurance'], ['interest', 'Interest in total'], ['end', 'Paid off']];
+const start = () => ({ price: US.price, deposit: US.deposit, rate: US.rate, years: US.years });
+let L = { a: start(), b: { ...start(), years: 25 } }, good = { a: { ...L.a }, b: { ...L.b } }, one = false;
+let settled = { ...good }; // what counted before this field was typed in: a half-typed figure is not an "earlier figure"
+const fmt = (k, v) => (k === 'rate' ? v.toFixed(2) : plain(v));
+const cell = (k, s, t) => `<td role="cell" class="side-${s}"><div class="ui-field">${k === 'years'
+  ? `<span class="ui-select"><select id="${k}-${s}" data-k="${k}" data-s="${s}" aria-label="${t}, loan ${s.toUpperCase()}">${[10, 15, 20, 25, 30].map((y) => `<option value="${y}">${y} years</option>`).join('')}</select></span>`
+  : `<div class="ui-control">${k === 'rate' ? '' : '<span class="ui-control__affix">$</span>'}<input class="ui-input ui-input--num" id="${k}-${s}" data-k="${k}" data-s="${s}" inputmode="decimal" autocomplete="off" aria-label="${t}, loan ${s.toUpperCase()}" aria-describedby="e-${k}-${s}">${k === 'rate' ? '<span class="ui-control__affix">%</span>' : ''}</div>`}<p class="ui-error" id="e-${k}-${s}" hidden>${ui.icon('alert', 'sm')}<span></span></p></div></td>`;
+/* The rows are drawn once; after that only words change, so a field keeps its cursor and its undo. */
+by('rows').innerHTML = '<tr class="group" role="row"><th role="rowheader" colspan="4">What you put in</th></tr>' + IN.map(([k, t]) => `<tr role="row" id="r-${k}"><th role="rowheader" scope="row">${t}</th>${cell(k, 'a', t)}<td role="cell" class="dif"></td>${cell(k, 'b', t)}</tr>`).join('')
+  + '<tr class="group" role="row"><th role="rowheader" colspan="4">What you get</th></tr>' + OUT.map(([k, t, m]) => `<tr role="row" id="r-${k}"${m ? ' class="main"' : ''}><th role="rowheader" scope="row">${t}</th><td role="cell" class="v side-a"></td><td role="cell" class="dif"></td><td role="cell" class="v side-b"></td></tr>`).join('');
+
+/* As long as a row says Same, loan B follows what is typed in loan A. A figure changed in B stays as it is. */
+const follows = (k) => Object.is(L.a[k], L.b[k]); let follow = false;
+const more = (n, unit = '') => `${unit === '%' ? `${Math.abs(n).toFixed(2)} points` : dollars(Math.abs(n))} ${n > 0 ? 'more' : 'less'}`;
+const span = (m) => { const y = Math.floor(Math.abs(m) / 12); return count(y, 'year'); };
+function draw(typed) {
+  const bad = { a: faults(L.a), b: faults(L.b) }, sum = {};
+  for (const s of ['a', 'b']) { if (Object.keys(bad[s]).length) good[s] = settled[s]; else { good[s] = { ...L[s] }; if (!typed || typed.tagName === 'SELECT') settled[s] = good[s]; } sum[s] = { ...work(good[s]), end: good[s].years * 12 }; }
+  for (const [k] of IN) {
+    for (const s of ['a', 'b']) { const el = by(`${k}-${s}`); if (k !== 'years') mark(el, (typed === el && !el.dataset.left) || (s === 'b' && follows(k)) ? '' : bad[s][k] || ''); }
+    const d = L.b[k] - L.a[k], row = by(`r-${k}`); row.classList.toggle('is-dif', !!d);
+    $('.dif', row).textContent = Number.isNaN(d) || (!follows(k) && (bad.a[k] || bad.b[k])) ? '' : !d ? 'Same' : k === 'years' ? `${count(Math.abs(d), 'year')} ${d < 0 ? 'shorter' : 'longer'}` : more(d, k === 'rate' ? '%' : '');
+  }
+  const { a, b } = sum;
+  for (const [k] of OUT) {
+    const row = by(`r-${k}`), show = (v) => (k === 'end' ? monthAt(v, innerWidth < 1000) : dollars(v)); $('.side-a', row).textContent = show(a[k]); $('.side-b', row).textContent = show(b[k]);
+    const d = Math.round(b[k]) - Math.round(a[k]); row.classList.toggle('is-dif', !!d); $('.dif', row).textContent = !d ? 'Same' : k === 'end' ? `${span(d)} ${d < 0 ? 'sooner' : 'later'}` : more(d);
+  }
+  const ch = IN.filter(([k]) => L.b[k] !== L.a[k] && !Number.isNaN(L.b[k])).map(([k]) => { const d = L.b[k] - L.a[k]; return k === 'years' ? `${L.b.years} years` : k === 'rate' ? `${rateText(L.b.rate)}` : `${dollars(Math.abs(d))} ${k === 'price' ? (d < 0 ? 'cheaper' : 'dearer') : `${d > 0 ? 'more' : 'less'} deposit`}`; });
+  by('name-b').textContent = !ch.length ? 'The same as A so far' : ch.length < 3 ? ch.join(', ') : `${ch.length} things changed`;
+  const p = Math.round(b.pay) - Math.round(a.pay), i = Math.round(b.interest) - Math.round(a.interest), cash = L.b.deposit - L.a.deposit, B = (t) => `<b>${t}</b>`;
+  const stop = Object.keys({ ...bad.a, ...bad.b }).length;
+  by('say').innerHTML = one ? `This loan costs ${B(dollars(a.pay))} a month.` : stop ? 'The results still show your earlier figures.' : !ch.length ? 'Both loans are the same. Change something in loan B.'
+    : !p && !i ? 'The change makes no difference to what you pay.'
+    : `Loan B costs ${p ? `${B(more(p))} a month` : 'the same a month'} ${Math.sign(p) === Math.sign(i) || !p || !i ? 'and' : 'but'} ${i ? `${B(more(i))} in interest` : 'the same in interest'}${cash > 0 ? `. You need ${B(dollars(cash))} more now` : ''}.`;
+  by('wrap').classList.toggle('one', one); by('lead').textContent = one ? 'This is your loan now. Compare it with another to see what a change does.' : 'Keep the first as it is, change something in the second, and read the difference between them.';
+  const acts = one ? 'one' : 'two'; if (by('acts').dataset.is !== acts) { by('acts').dataset.is = acts; by('acts').innerHTML = one ? '<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="add">Compare with another</button>' : '<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="keep">Keep loan B</button><button class="ui-btn ui-btn--lg" data-do="reset">Make B the same as A</button><button class="ui-btn ui-btn--lg" data-do="copy">Copy the comparison</button>'; }
+}
+const fill = () => { for (const [k] of IN) for (const s of ['a', 'b']) { by(`${k}-${s}`).value = k === 'years' ? L[s][k] : fmt(k, L[s][k]); } };
+by('rows').addEventListener('focusin', (e) => { const { k, s } = e.target.dataset; follow = !!k && s === 'a' && follows(k); });
+by('rows').addEventListener('input', (e) => {
+  const { k, s } = e.target.dataset; if (!k) return; delete e.target.dataset.left; L[s][k] = k === 'years' ? +e.target.value : (k === 'rate' ? readRate : readMoney)(e.target.value);
+  if (follow && s === 'a') { L.b[k] = L.a[k]; by(`${k}-b`).value = e.target.value; }
+  draw(e.target);
+});
+by('rows').addEventListener('change', (e) => { const { k, s } = e.target.dataset; if (!k || k === 'years') return; if (!Number.isNaN(L[s][k])) { const t = fmt(k, L[s][k]); if (t !== e.target.value) ui.write(e.target, t); if (follow && s === 'a') by(`${k}-b`).value = t; } e.target.dataset.left = 1; draw(); });
+$('.try').addEventListener('click', (e) => {
+  const k = e.target.dataset?.try; if (!k) return; const old = { ...L.b }, b = L.b;
+  const to = { years: Math.max(10, b.years - 5), deposit: b.deposit + 40000, rate: +(b.rate + 1).toFixed(2), price: b.price - 50000 }[k];
+  b[k] = to; if (faults(b)[k] || to === old[k]) { b[k] = old[k]; return ui.toast(k === 'years' ? '10 years is the shortest loan' : 'That is as far as this one goes'); }
+  fill(); draw(); ui.toast(`Loan B: ${e.target.textContent}`, { action: 'Undo', onAction() { L.b = old; fill(); draw(); } });
+});
+by('acts').addEventListener('click', (e) => {
+  const d = e.target.closest('button')?.dataset.do; if (!d) return; const old = structuredClone(L), was = one, undo = { action: 'Undo', onAction() { L = old; one = was; fill(); draw(); } };
+  if (d === 'add') { one = false; L.b = { ...L.a }; fill(); draw(); by('price-b').focus(); }
+  if (d === 'reset') { L.b = { ...L.a }; fill(); draw(); ui.toast('Loan B is the same as A again', undo); }
+  if (d === 'keep') { if (Object.keys(faults(L.b)).length) return ui.toast('Correct the marked figure in loan B first', { kind: 'bad' }); L.a = { ...L.b }; one = true; fill(); draw(); ui.toast('Loan B is now your loan', undo); $('[data-do="add"]').focus(); }
+  if (d === 'copy') { const t = $$('#rows tr:not(.group)').map((r) => { const v = (c) => { const x = $(`.side-${c}`, r), i = $('input, select', x); return i ? (i.tagName === 'SELECT' ? `${i.value} years` : i.dataset.k === 'rate' ? `${i.value}%` : `$${i.value}`) : x.textContent; }; return [$('th', r).textContent, v('a'), v('b'), $('.dif', r).textContent].join('\t'); }).join('\n'); navigator.clipboard?.writeText(`\tLoan A\tLoan B\tDifference\n${t}`).catch(() => {}); ui.toast('Copied. Paste it into an email or a spreadsheet.', { kind: 'good' }); }
+});
+document.addEventListener('ui:state', () => {
+  one = ui.state === 'one-loan'; L = { a: start(), b: { ...start(), years: 25 } };
+  if (ui.state === 'same' || one) L.b = start();
+  if (ui.state === 'several-changes') Object.assign(L.b, { price: 630000, deposit: 160000, years: 25 });
+  if (ui.state === 'wrong-figure') L.b.deposit = 20000;
+  good = { a: { ...L.a }, b: Object.keys(faults(L.b)).length ? { ...start(), years: 25 } : { ...L.b } }; settled = { ...good }; fill(); draw();
+});
+</script>
+</body>
+</html>

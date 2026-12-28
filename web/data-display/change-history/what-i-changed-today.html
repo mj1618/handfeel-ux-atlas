@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What I changed today</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ol, ul { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  .bar { display: flex; align-items: center; gap: var(--sp-5); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .bar b { font-weight: var(--fw-strong); } #to-staff { padding: 6px 0; } .bar .me { margin-left: auto; border-radius: 50%; padding: 0; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); margin-bottom: var(--sp-4); }
+  .top > div:first-child { flex: 1 1 260px; min-width: 0; } .top .ui-control { flex: 0 1 300px; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .top p { color: var(--text-muted); }
+  /* time, whose record and which field, before, after, the button: the same five columns in every line */
+  .line, .cols { display: grid; grid-template-columns: 76px minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.15fr) 116px; gap: 0 var(--sp-3); }
+  .cols { padding: var(--sp-2) 0; border-bottom: 1px solid var(--line-press); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .part { padding: var(--sp-5) 0 6px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); border-bottom: 1px solid var(--line); }
+  .save { border-bottom: 1px solid var(--line); }
+  .line { align-items: start; padding: 10px 0; line-height: 20px; border-radius: var(--r-sm); } .line + .line { padding-top: 0; }
+  .line time { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .who, .was, .now { min-width: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .who a { display: inline-block; min-height: 24px; margin-block: -2px; padding-block: 2px; font-weight: var(--fw-strong); color: inherit; text-decoration: none; } .who a:hover { text-decoration: underline; } .who b { font-weight: var(--fw-strong); }
+  .who small, .now small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  del { color: var(--text-muted); text-decoration-thickness: 1px; } ins { text-decoration: none; font-weight: var(--fw-medium); } .old, .none { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .later { color: var(--text) !important; } .later b { font-weight: var(--fw-strong); }
+  .act { justify-self: end; } .act .ui-btn { white-space: nowrap; }
+  .did { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-2); min-height: 28px; font-size: var(--fs-13); } .did .ui-icon { width: 16px; height: 16px; color: var(--good); }
+  .text { grid-column: 3 / -1; color: var(--text-muted); min-width: 0; }
+  .text--act { grid-column: 3 / 5; }
+  .fold { justify-self: start; margin: 2px 0 0 -8px; }
+  .ask { grid-column: 3 / -1; margin: var(--sp-2) 0 var(--sp-1); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); } .ask b { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .ask div { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+  .inner { margin-left: 88px; border-top: 1px solid var(--line); } .inner .line { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.15fr) 116px; padding: 8px 0; } .inner .line + .line { border-top: 1px solid var(--line); border-radius: 0; } .inner time { display: none; } .inner .did { grid-column: 1 / -1; } .inner .ask { grid-column: 2 / -1; }
+  .end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); margin-top: var(--sp-5); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .end p { flex: 1 1 240px; }
+  .is-here > * { background: var(--wash-accent); }
+  @media (max-width: 760px) {
+    .bar { padding: 0 var(--sp-4); gap: var(--sp-3); } .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-16); } .cols { display: none; } .top .ui-control { flex: 1 1 100%; }
+    .list { border-top: 1px solid var(--line-press); } .list.is-bare { border: 0; }
+    .line, .inner .line { grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); padding: 12px 0; } .line + .line { padding-top: 0; }
+    .line time { grid-column: 1 / -1; font-size: var(--fs-13); } .line time:empty { display: none; }
+    .who, .was, .now { grid-column: 1; } .text, .did, .ask, .inner .did, .inner .ask { grid-column: 1 / -1; }
+    .text.text--act { grid-column: 1; } .act { grid-column: 2; grid-row: 2 / span 3; } .line + .line .act, .inner .act { grid-row: 1 / span 3; }
+    .was, .now { display: grid; grid-template-columns: 52px minmax(0, 1fr); } .was::before, .now::before { content: "Before"; color: var(--text-muted); font-size: var(--fs-13); } .now::before { content: "After"; } .now small { grid-column: 2; } .was .ui-sr, .now .ui-sr { display: none; }
+    .inner .line + .line { padding-top: 12px; } .is-here { background: var(--wash-accent); } .is-here > * { background: none; }
+    .inner { margin-left: 0; padding-left: var(--sp-4); } .did, .fold { min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="bar"><b class="ui-truncate">Northgate Payroll</b><a class="ui-link ui-link--quiet" href="#staff" id="to-staff">Staff</a>
+  <button class="ui-btn ui-btn--ghost ui-btn--icon me" id="me" data-ui-menu="mine" data-ui-align="end" aria-label="Owen Baptiste, your menu"><span class="ui-avatar ui-avatar--2" aria-hidden="true">OB</span></button></header>
+<div class="ui-menu" id="mine" popover aria-label="Your menu"><div class="ui-menu__label">Owen Baptiste</div>
+  <button class="ui-menu__item" type="button" id="open"><i data-ui-icon="history"></i><span>What I changed today</span><span class="ui-menu__end ui-num" id="count"></span></button>
+  <button class="ui-menu__item" type="button"><i data-ui-icon="user"></i><span>Your profile</span></button><button class="ui-menu__item" type="button"><i data-ui-icon="bell"></i><span>Notifications</span></button>
+  <div class="ui-menu__sep"></div><button class="ui-menu__item" type="button"><i data-ui-icon="logout"></i><span>Sign out</span></button></div>
+<main>
+  <section class="wrap" id="changes" aria-labelledby="t1">
+    <header class="top"><div><h1 id="t1" tabindex="-1">What I changed today</h1><p>Your own changes on every record, newest first</p></div>
+      <div class="ui-control" id="find" hidden><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find in your changes" placeholder="Name, field, value or time"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></header>
+    <div class="cols" id="cols" aria-hidden="true"><span>Time</span><span>Record</span><span>Before</span><span>After</span></div>
+    <div class="list" id="list"></div>
+    <div class="end" id="end"></div>
+  </section>
+  <section class="wrap" id="staff" aria-labelledby="t2" hidden><header class="top"><div><h1 id="t2" tabindex="-1">Staff</h1><p id="n-staff"></p></div></header>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Name</th><th>Team</th><th>Phone</th><th class="is-num">Hours</th><th class="is-num">Hourly rate</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon } = ui, h = ui.escape, NOW = '14:52';
+  const clock = (t) => { const H = +t.slice(0, 2); return `${H % 12 || 12}:${t.slice(3)} ${H < 12 ? 'am' : 'pm'}`; };
+  const T = 'Tamsin Ferreira', L = 'Luca Moretti';
+  /* one save is one entry. An item is one field of one person; "later" is what somebody else did to it after you */
+  const DAYS = [
+    { day: '2026-12-28', saves: [
+      { at: '14:31', items: [['Sofia Lindgren', 'Phone', '0491 570 118', '0491 570 181']] },
+      { at: '13:20', items: [['Chloe Papadakis', 'Team', 'Night shift', 'Day shift'], ['Chloe Papadakis', 'Manager', L, 'Imogen Clarke']] },
+      { at: '11:52', items: ['Ravi Deshmukh', 'Ben Carmody', 'Mei Huang', 'Dimitri Kostas', 'Noah Abara', 'Ella Fitzpatrick'].map((n) => [n, 'Team', 'Day shift', 'Night shift', n === 'Ben Carmody' && { to: 'Weekend shift', by: L, at: '12:40' }]) },
+      { at: '11:08', items: [['Tomasz Wieczorek', 'Hourly rate', '$29.40', '$24.90']] },
+      { at: '11:03', who: 'Noah Abara', what: 'New contract', note: 'Sent by email. It has left, so it cannot be put back.' },
+      { at: '10:58', items: [['Aisha Rahimi', 'Home address', 'Unit 12, 240 Carlisle Street, Preston 3072', '']] },
+      { at: '10:51', items: [['Ella Fitzpatrick', 'Annual leave', '20 days a year', '25 days a year', { to: '20 days a year', by: T, at: '11:30' }]] },
+      { at: '10:42', items: [['Hannah Whitlock', 'Hours per week', '38', '36']] },
+      { at: '10:39', items: [['Maria-Alejandra Villanueva Castellanos', 'Hours per week', '20', '24', { to: '30', by: T, at: '13:15', why: 'Covers Saturdays too' }]] }] },
+    { day: '2026-12-24', saves: [
+      { at: '15:10', who: 'Jun Takeda', what: 'New staff member', note: 'You added this person. Open the record to remove it.' },
+      { at: '09:12', items: [['Jun Takeda', 'Hourly rate', '$28.40', '$29.10', null, 'Locked, because the pay run of 24 December is approved. Tamsin Ferreira can open it again.']] }] },
+    { day: '2026-12-22', saves: [
+      { at: '14:09', items: [['Chloe Papadakis', 'Phone', '491570110', '0491 570 110']] },
+      { at: '14:02', who: '212 staff', what: 'Import of staff-update.csv', note: '254 values changed. Undo it as a whole under Imports and bulk changes.' }] },
+  ];
+  const STAFF = [['Aisha Rahimi', 'Day shift', '0491 570 114', '38', '$30.20'], ['Ben Carmody', 'Day shift', '0491 570 117', '38', '$29.40'], ['Chloe Papadakis', 'Night shift', '0491 570 110', '30', '$28.40'], ['Dimitri Kostas', 'Day shift', '0491 570 121', '38', '$31.20'], ['Ella Fitzpatrick', 'Day shift', '0491 570 120', '24', '$28.40'], ['Hannah Whitlock', 'Day shift', '491570156', '38', '$32.80'], ['Jun Takeda', 'Night shift', '0491 570 116', '38', '$28.40'], ['Maria-Alejandra Villanueva Castellanos', 'Weekend shift', '0491 570 115', '20', '$28.40'], ['Mei Huang', 'Day shift', '0491 570 122', '32', '$29.40'], ['Noah Abara', 'Day shift', '0491 570 119', '38', '$28.40'], ['Ravi Deshmukh', 'Day shift', '0491 570 111', '38', '$33.10'], ['Sofia Lindgren', 'Night shift', '0491 570 118', '30', '$28.40'], ['Tomasz Wieczorek', 'Day shift', '0491 570 113', '38', '$29.40']];
+  /* a busy day: 40 more saves, on people who are not in the list above */
+  const MORE = ['Priya Raghunathan', 'Oskar Nyberg', 'Leila Haddad', 'Callum Drummond', 'Yasmin Okoro', 'Peter Vasquez', 'Ingrid Solheim', 'Tariq Mansour', 'Beatrice Lam', 'Joao Ferraz', 'Nina Petrova', 'Samuel Adeyemi'];
+  const busy = () => { let r = 11; const rnd = (n) => (r = (r * 1103515245 + 12345) % 2147483648) % n, out = [], val = {};
+    for (let i = 0; i < 40; i++) { const m = 636 + i * 6 + rnd(5), at = `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`, n = MORE[rnd(MORE.length)], f = ['Hourly rate', 'Hours per week', 'Phone'][rnd(3)], k = `${n}|${f}`;
+      const make = () => f === 'Phone' ? `0491 571 ${200 + rnd(600)}` : f === 'Hourly rate' ? `$${26 + rnd(9)}.${rnd(9)}0` : String(20 + rnd(19));
+      const from = val[k] || make(); let to = make(); if (to === from) to = f === 'Phone' ? '0491 571 999' : f === 'Hourly rate' ? '$36.50' : '39'; val[k] = to; out.push({ at, items: [[n, f, from, to]] }); }
+    out.push({ at: '13:41', items: [['Beatrice Lam', 'Job title', 'Warehouse assistant', 'Team leader'], ['Beatrice Lam', 'Team', 'Night shift', 'Day shift'], ['Beatrice Lam', 'Manager', L, 'Imogen Clarke'], ['Beatrice Lam', 'Annual leave', '20 days a year', '25 days a year']] });
+    return out; };
+
+  /* the value now, for each person and field: who set it, when, and by which item */
+  let days, held, items, ask, unfolded, here, failed, more;
+  const load = (many) => { held = {}; items = {}; ask = ''; unfolded = new Set(); more = 1; let n = 0;
+    days = DAYS.map((d, i) => ({ day: d.day, saves: [...d.saves, ...(many && !i ? busy() : [])].sort((a, b) => a.at < b.at ? 1 : -1).map((s) => ({ ...s, id: `s${n++}` })) }));
+    [...days].reverse().forEach((d) => [...d.saves].reverse().forEach((s) => { s.items = (s.items || []).map(([who, field, from, to, later, lock], j) => { const it = { id: `${s.id}-${j}`, key: `${who}|${field}`, who, field, from, to, lock, at: s.at, why: later?.why }; items[it.id] = it; held[it.key] = later ? { ...later } : { to, by: 'You', at: s.at, item: it.id }; return it; }); })); };
+  const put = (it) => { it.back = held[it.key]; held[it.key] = { to: it.from, by: 'You', at: NOW, item: `back-${it.id}` }; };
+  const unput = (it) => { held[it.key] = it.back; it.back = null; };
+  /* mine: still as I left it. back: I put it back. again: somebody else has put it back. later: changed after me */
+  const how = (it) => { const v = held[it.key]; return it.lock ? 'lock' : v.item === it.id || v.to === it.to ? 'mine' : it.back && v.item === `back-${it.id}` ? 'back' : v.to === it.from ? 'again' : 'later'; };
+
+  const v = (t) => t ? h(t) : '<span class="none">Empty</span>';
+  const said = (t) => t || 'empty';
+  const link = (n) => STAFF.some((s) => s[0] === n) ? `<a href="#staff" data-go="${h(n)}">${h(n)}</a>` : `<b>${h(n)}</b>`;
+  const values = (from, to, st, now = '') => `<span class="was"><span class="ui-sr">before </span>${st === 'back' || st === 'again' ? `<ins>${v(from)}</ins>` : from ? `<span class="old">${v(from)}</span>` : v(from)}</span><span class="now"><span class="ui-sr">after </span>${st === 'mine' || st === 'lock' ? `<ins>${v(to)}</ins>` : to ? `<del>${v(to)}</del>` : v(to)}${now}</span>`;
+  const later = (it) => { const x = held[it.key]; return `${it.why ? `<b>${h(x.by)}</b> changed it to <b>${v(x.to)}</b> at ${clock(x.at)}: “${h(it.why)}”` : `<b>${h(x.by)}</b> changed ${x.by === 'You' ? 'it again' : 'it'} to <b>${v(x.to)}</b> at ${clock(x.at)}`}`; };
+  const line = (it, { time = '', name = true } = {}) => { const st = how(it), x = held[it.key];
+    const now = st === 'later' ? `<small class="later">Now <b>${v(x.to)}</b>. ${h(x.by)}, ${clock(x.at)}</small>` : st === 'again' ? `<small class="later">${h(x.by)} put it back, ${clock(x.at)}</small>` : st === 'lock' ? `<small>${h(it.lock)}</small>` : '';
+    return `<div class="line" data-line="${it.id}" tabindex="-1"><time>${time}</time><span class="who">${name ? link(it.who) : ''}<small>${h(it.field)}</small></span>${values(it.from, it.to, st, now)}<span class="act">${(st === 'mine' || st === 'later') && ask !== it.id ? `<button class="ui-btn ui-btn--sm" type="button" data-put="${it.id}" aria-label="Put back ${h(said(it.from))}, ${h(it.field.toLowerCase())} of ${h(it.who)}">Put back</button>` : ''}</span>
+      ${st === 'back' ? `<span class="did">${icon('check')}<span>${it.from ? `${h(it.field)} is ${h(it.from)} again` : `${h(it.field)} is empty again`}</span><button class="ui-link" type="button" data-undo="${it.id}">Undo</button></span>` : ''}
+      ${ask === it.id ? `<div class="ask" role="group" tabindex="-1" aria-labelledby="ask-t"><p id="ask-t">${later(it)}${it.why ? '' : '.'}</p><div><button class="ui-btn ui-btn--sm" type="button" data-leave="${it.id}">Leave it at ${h(said(x.to))}</button><button class="ui-btn ui-btn--sm" type="button" data-sure="${it.id}">Put back ${h(said(it.from))}</button></div></div>` : ''}</div>`; };
+  /* many people, or more than three fields: one line for all, and the names or fields behind it */
+  const folded = (s) => { const one = s.items.every((i) => i.who === s.items[0].who), n = s.items.length, f = s.items[0], st = s.items.map(how), back = st.filter((x) => x === 'back').length, mine = st.filter((x) => x === 'mine').length, late = s.items.filter((i) => how(i) === 'later'), open = unfolded.has(s.id);
+    const words = one ? `${n} fields` : f.field;
+    return `<div class="line" data-line="${s.id}" tabindex="-1"><time>${clock(s.at)}</time><span class="who">${one ? link(f.who) : `<b>${n} staff</b>`}<small>${words}</small><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--fold fold" type="button" data-fold="${s.id}" aria-expanded="${open}">${open ? 'Hide' : 'Show'} ${one ? 'fields' : 'names'}${icon(open ? 'chevron-up' : 'chevron-down', 'sm')}</button></span>
+      ${one ? `<span class="text text--act">${s.items.map((i) => h(i.field)).join(', ')}</span>` : values(f.from, f.to, back === n ? 'back' : 'mine', late.length ? `<small class="later">${late.length === 1 ? `${h(late[0].who)} is now <b>${v(held[late[0].key].to)}</b>. ${h(held[late[0].key].by)}, ${clock(held[late[0].key].at)}` : `${late.length} were changed after you`}</small>` : '')}
+      <span class="act">${mine && ask !== s.id ? `<button class="ui-btn ui-btn--sm" type="button" data-putall="${s.id}">Put back ${mine + (back ? 0 : late.length)}</button>` : ''}</span>
+      ${back ? `<span class="did">${icon('check')}<span>${back === n ? `All ${n} put back` : `${back} of ${n} put back`}</span><button class="ui-link" type="button" data-undoall="${s.id}">Undo</button></span>` : ''}
+      ${ask === s.id ? `<div class="ask" role="group" tabindex="-1" aria-labelledby="ask-t"><p id="ask-t">${late.map((i) => `<b>${h(held[i.key].by)}</b> changed <b>${h(i.who)}</b> to <b>${v(held[i.key].to)}</b> at ${clock(held[i.key].at)}.`).join(' ')}</p><div><button class="ui-btn ui-btn--sm" type="button" data-rest="${s.id}">Put back the other ${mine}</button><button class="ui-btn ui-btn--sm" type="button" data-every="${s.id}">Put back all ${mine + late.length}</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-leave="${s.id}">Cancel</button></div></div>` : ''}</div>
+      ${open ? `<div class="inner">${s.items.map((i) => line(i, { name: !one })).join('')}</div>` : ''}`; };
+  const save = (s) => `<li class="save">${s.note ? `<div class="line"><time>${clock(s.at)}</time><span class="who">${link(s.who)}<small>${h(s.what)}</small></span><span class="text">${h(s.note)}</span></div>` : s.items.length > 3 ? folded(s) : s.items.map((i, j) => line(i, { time: j ? '' : clock(s.at), name: !j })).join('')}</li>`;
+
+  const text = (s) => `${clock(s.at)} ${s.who || ''} ${s.what || ''} ${s.items.map((i) => `${i.who} ${i.field} ${i.from} ${i.to}`).join(' ')}`;
+  const title = (iso) => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()]} ${d.getDate()} December`; };
+  const draw = () => { const many = days[0].saves.length > 12, q = many ? $('#q').value.trim() : ''; $('#find').hidden = !many || failed; $('#count').textContent = days[0].saves.length || '';
+    $('#cols').hidden = failed || (!days[0].saves.length && more === 1); $('#end').hidden = failed || (!days[0].saves.length && more === 1); $('#list').classList.toggle('is-bare', $('#end').hidden);
+    if (failed) { $('#list').innerHTML = `<div class="ui-alert ui-alert--bad" role="alert">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Your changes did not load</p><p>They are saved on the records. Only this list is missing.</p></div><button class="ui-btn ui-btn--sm" type="button" id="again">Try again</button></div>`; return; }
+    const shown = days.slice(0, more).map((d, i) => { const hit = d.saves.filter((s) => ui.matches(text(s), q)); if (!hit.length) return '';
+      const parts = i ? [[title(d.day), hit]] : [['This afternoon', hit.filter((s) => s.at >= '12')], ['This morning', hit.filter((s) => s.at < '12')]];
+      return parts.filter((p) => p[1].length).map(([t, l]) => `<h2 class="part">${t}</h2><ol>${l.map(save).join('')}</ol>`).join(''); }).join('');
+    $('#list').innerHTML = `${days[0].saves.length ? '' : `<div class="ui-empty"><h3>You have not changed anything today</h3><p>Your last changes were on ${title(days[1].day)}.</p>${more === 1 ? `<div class="ui-empty__actions"><button class="ui-btn" type="button" data-older>Show them</button></div>` : ''}</div>`}${shown || (q ? `<div class="ui-empty"><h3>None of your changes match</h3><p>“${h(q)}”</p><div class="ui-empty__actions"><button class="ui-btn" type="button" id="clear">Show all</button></div></div>` : '')}`;
+    $('#end').innerHTML = `<p>${more < days.length ? 'Putting something back is written to the history of the record.' : 'You see 30 days here. For anything older, ask a manager to look in the audit log.'}</p>${more < days.length ? `<button class="ui-btn" type="button" data-older>Show ${title(days[more].day)}</button>` : ''}`; };
+  const cur = (n, f, d) => held[`${n}|${f}`]?.to ?? d;
+  const drawStaff = () => { $('#n-staff').textContent = `${STAFF.length} people`; $('#rows').innerHTML = STAFF.map(([n, t, p, hr, r]) => `<tr data-n="${h(n)}" tabindex="-1" class="${here === n ? 'is-here' : ''}"><td data-m="title"><b class="ui-strong">${h(n)}</b></td><td data-m="meta">${h(cur(n, 'Team', t))}</td><td data-m="status" class="ui-num">${h(cur(n, 'Phone', p))}</td><td class="is-num" data-m="meta-end">${h(cur(n, 'Hours per week', hr))} hours</td><td class="is-num" data-m="end">${h(cur(n, 'Hourly rate', r))}</td></tr>`).join(''); };
+  const view = (which) => { $('#changes').hidden = which !== 'changes'; $('#staff').hidden = which !== 'staff'; if (which === 'staff') { drawStaff(); $('#count').textContent = days[0].saves.length || ''; } else draw(); $('#to-staff').toggleAttribute('aria-current', which === 'staff'); };
+  const lineOf = (id) => $(`[data-line="${id}"]`);
+  const settle = (id, words) => { draw(); (lineOf(id) || $('#t1')).focus({ preventScroll: true }); if (words) ui.say(words); };
+  const question = (id) => { ask = id; draw(); const a = $('.ask'); a.focus({ preventScroll: true }); a.scrollIntoView({ block: 'nearest' }); };
+  const saveOf = (id) => days.flatMap((d) => d.saves).find((s) => s.id === id);
+
+  document.addEventListener('click', (e) => { const go = e.target.closest('[data-go]');
+    if (go) { e.preventDefault(); here = go.dataset.go; view('staff'); const r = $('.is-here'); r.focus({ preventScroll: true }); r.scrollIntoView({ block: 'center' }); return; }
+    if (e.target.closest('#to-staff')) { e.preventDefault(); here = ''; view('staff'); $('#t2').focus(); return; }
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (b.id === 'open') { ui.hide($('#mine')); view('changes'); scrollTo(0, 0); $('#t1').focus(); }
+    if (b.id === 'again') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { failed = false; draw(); $('#t1').focus(); }, 700); }
+    if (b.id === 'clear') { $('#q').value = ''; draw(); $('#q').focus(); }
+    if (d.older !== undefined) { const n = $$('.part').length; more++; draw(); const p = $$('.part')[n]; if (p) { p.tabIndex = -1; p.focus(); } }
+    if (d.put) { const it = items[d.put]; if (how(it) === 'later') question(it.id); else { ask = ''; put(it); settle(it.id, `${it.field} of ${it.who} is ${said(it.from)} again. Undo is in this line.`); } }
+    if (d.sure) { const it = items[d.sure]; ask = ''; put(it); settle(it.id, `${it.field} of ${it.who} is ${said(it.from)} again. Undo is in this line.`); }
+    if (d.leave) { ask = ''; draw(); $(`[data-put="${d.leave}"], [data-putall="${d.leave}"]`)?.focus(); }
+    if (d.undo) { const it = items[d.undo]; unput(it); settle(it.id, `${it.field} of ${it.who} is ${said(held[it.key].to)}, as before`); }
+    if (d.fold) { unfolded.has(d.fold) ? unfolded.delete(d.fold) : unfolded.add(d.fold); draw(); $(`[data-fold="${d.fold}"]`).focus(); }
+    if (d.putall || d.rest || d.every) { const s = saveOf(d.putall || d.rest || d.every), late = s.items.filter((i) => how(i) === 'later');
+      if (d.putall && late.length && !s.items.some((i) => how(i) === 'back')) return question(s.id);
+      const l = s.items.filter((i) => how(i) === 'mine' || (d.every && how(i) === 'later')); ask = ''; l.forEach(put); settle(s.id, `${l.length} values put back. Undo is in this line.`); }
+    if (d.undoall) { const s = saveOf(d.undoall), l = s.items.filter((i) => how(i) === 'back'); l.forEach(unput); settle(s.id, `${l.length} values are as they were before`); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ask && !$('#mine').matches(':popover-open')) { const id = ask; ask = ''; draw(); $(`[data-put="${id}"], [data-putall="${id}"]`)?.focus(); } });
+  let t; $('#q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { ask = ''; draw(); ui.say(`${$$('.save').length} changes`); }, 200); });
+
+  const start = () => { const s = ui.state; $('#q').value = ''; here = ''; failed = s === 'loading-failed'; load(s === 'busy-day');
+    if (s === 'nothing-today') days[0].saves = [];
+    const by = (n) => Object.values(items).find((i) => i.who.startsWith(n) && i.field !== 'Phone');
+    if (s === 'changed-by-someone') ask = by('Maria').id;
+    if (s === 'put-back') put(by('Tomasz'));
+    view(s === 'menu-open' ? 'staff' : 'changes');
+    if (ask) requestAnimationFrame(() => $('.ask').scrollIntoView({ block: 'nearest' }));
+    if (s === 'menu-open') queueMicrotask(() => setTimeout(() => { if (!$('#mine').matches(':popover-open')) $('#me').click(); }, 30)); };
+  document.addEventListener('ui:state', start); start();
+}
+</script>
+</body>
+</html>

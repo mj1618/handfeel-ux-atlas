@@ -4,7 +4,7 @@
 Move around the product and still have room for the work.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 94 of 100, which is how likely a normal product needs this. Also called: layout, app layout, dashboard layout, application frame, page shell, admin layout, sidebar layout, top navigation layout, stacked layout, editor layout, focus mode, responsive navigation.
+8 options, most useful first. Usefulness 94 of 100, which is how likely a normal product needs this. Also called: layout, app layout, dashboard layout, application frame, page shell, admin layout, sidebar layout, top navigation layout, stacked layout, editor layout, focus mode, responsive navigation, quick exit, exit this page, hide this page, safe exit, panic button.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people talk about, or look things up for, the record on the page: **Layout with right side panel** (`with-a-side-helper`). Switching between a record and its notes loses the thread. Add it to a sidebar layout, with the left side kept slim.
 - If one task has a clear start and end, such as a checkout or a stocktake: **Focus mode layout** (`one-task-no-distraction`). With nothing else to press, people finish. Use it for that task only.
 - If people spend long sessions on one document: an editor, a page builder, a planner or a map: **Full-screen editor layout** (`full-screen-tool`). One press leaves only the document, 1232 px wide in the test. Keep it for the desk: on a phone the tools could not be hidden and the text was very small.
+- If being seen on the page could put somebody in danger: violence at home, health, reporting wrongdoing: **Quick exit button** (`quick-exit`). One press or three taps of Shift clear the screen before anything else happens. Explain it first, and say what it cannot hide. Leave it out everywhere else: it worries people who are safe.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Layout with right side panel | 6 to 9 | 792 px, 1132 closed | Panel becomes a sheet | One press, two on a phone | With Back, draft note kept |
 | Focus mode layout | None, only a way out | 560 px column | Same column, works very well | Leave first, then one press | Carry on, at the same step |
 | Full-screen editor layout | None, only a way back | 712 px, 1232 tools hidden | Fair, for small corrections | Leave first, then one press | Reopen it, same spot |
+| Quick exit button | None, only an exit | 560 px column | Exit button across the top | One press, to another website | Start again, nothing is kept |
 
 ## Options
 
@@ -43,12 +45,12 @@ Up to five links on top, the page in a centred column below. Best for: Small pro
 
 ### 3. Header and sidebar layout (`sections-on-top-pages-at-side`)
 
-The top bar picks an area, the sidebar shows the pages of that area. Best for: Large suites whose areas are used by different people: selling, stock, money. Avoid when: There are fewer than about twelve pages, or people cross between areas for every task. In the test: Short lists and a good memory: an area is as you left it. You first have to know which area a page is in.
+The top bar picks an area, the sidebar shows the pages of that area. Best for: Large suites whose areas are used by different people: selling, stock, money. Avoid when: There are fewer than about twelve pages, or people cross between areas for every task. Take navbars/two-rows when each area has up to about seven pages and tables need the full width; this one when an area has more pages than fit in a row. In the test: Short lists and a good memory: an area is as you left it. You first have to know which area a page is in.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sections-on-top-pages-at-side.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sections-on-top-pages-at-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sections-on-top-pages-at-side-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/sections-on-top-pages-at-side.html)
 
 ### 4. Responsive sidebar and bottom bar (`tabs-below-on-phone`)
 
-A sidebar on a computer, a bar with four places at the bottom of a phone. Best for: Tools used at a desk and while moving: warehouses, field work, shops, care. Avoid when: The product is only used at a desk, or no four places clearly lead on the phone. In the test: On the phone it feels like an app. A thumb goes back and forth and each place waits as it was.
+A sidebar on a computer, a bar with four places at the bottom of a phone. Best for: Tools used at a desk and while moving: warehouses, field work, shops, care. Avoid when: The product is only used at a desk, or no four places clearly lead on the phone. Take phone-navigation/bottom-bar when you only need the bar on the phone; this one when you need one frame for computer, tablet and phone. In the test: On the phone it feels like an app. A thumb goes back and forth and each place waits as it was.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/tabs-below-on-phone.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/tabs-below-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/tabs-below-on-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/tabs-below-on-phone.html)
 
 ### 5. Layout with right side panel (`with-a-side-helper`)
@@ -65,6 +67,11 @@ The menu disappears until one task is finished or left. Best for: Checkouts, app
 
 The document fills the screen, with tools around it that you can hide. Best for: Editors, page and form builders, planners, maps: long sessions on one document. Avoid when: People stay less than a few minutes, or fill in a form that needs no picture of the result. In the test: A desk with everything around the document. Changes show as you type. On a phone the page is a small picture.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/full-screen-tool.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/full-screen-tool.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/full-screen-tool-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/full-screen-tool.html)
+
+### 8. Quick exit button (`quick-exit`)
+
+A button that stays on top clears the screen at once and opens a harmless website. Best for: Services about violence, health, or reporting wrongdoing, where being seen on the page is a danger. Avoid when: Nobody is at risk. The button then worries people and is ignored where it matters. For pausing a task use Focus mode layout. In the test: Calm and blunt. One press and the screen is empty. What you typed is gone as well, and it says so before you start.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/quick-exit.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/quick-exit.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/quick-exit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/quick-exit.html)
 
 ## Pitfalls
 
@@ -83,6 +90,7 @@ The document fills the screen, with tools around it that you can hide. Best for:
 - Back that throws people out of the page while a menu or search is open. On a phone Back is how people close things.
 - A fold button that jumps to another spot when the sidebar folds. A second press in the same place then hits something else.
 - Hiding navigation in a task without saying how to leave and what happens to the work.
+- A quick exit that a cookie notice, a chat bubble or a dialog can cover, or that asks if you are sure.
 
 ## Test results
 
@@ -95,6 +103,7 @@ agent-driven browser session, same goals on every option, 2026-12-28. Tests were
 - Best for Records with notes, history or an assistant: **Layout with right side panel**. A half-written note survived leaving at both widths, and one press gave 340 px back to the page.
 - Best for One task with a clear end, often interrupted: **Focus mode layout**. The unfinished task was easy to find again and nothing was lost. Do not use it when people must look things up: that took four presses, six on a phone.
 - Best for Making one document, at a desk: **Full-screen editor layout**. The most room of all with one press, 1232 px. On a phone the tools could not be hidden and the text was very small.
+- Best for Pages where being seen is a danger: **Quick exit button**. One press, or Shift three times while typing, left an empty screen and then a weather page, and Back did not return. The two other layouts with only a way out opened a list that names the work, and Back showed all of it again. It is the worst choice for anything else: five ordinary goals, one reached.
 
 Goals:
 1. Get from here to a different side of the business.
@@ -102,6 +111,9 @@ Goals:
 3. Give what I am working on as much of the screen as possible.
 4. Track down one company when I only know how its name starts.
 5. Called away halfway through: do another job, then pick this one up with nothing lost.
+6. Somebody is walking in: get what I am writing off the display at once, with nothing left that shows what it was.
+7. The same in the middle of a sentence, without reaching for the mouse.
+8. Make sure the next person at this computer cannot get back to what I wrote.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
@@ -110,8 +122,9 @@ Goals:
 | Header and sidebar layout | 4/5 | 1.4 | 4/5 | 5.8 | 5/5 | 2.6 | 5/5 | 5 | 0 |
 | Responsive sidebar and bottom bar | 4/5 | 1.6 | 4/5 | 5.4 | 4/5 | 1.4 | 4/5 | 6.4 | 0 |
 | Layout with right side panel | 5/5 | 1.6 | 5/5 | 6.2 | 5/5 | 2 | 5/5 | 6 | 0 |
-| Focus mode layout | 5/5 | 2.6 | 5/5 | 5 | 5/5 | 3.6 | 5/5 | 4.8 | 0 |
-| Full-screen editor layout | 5/5 | 2.8 | 5/5 | 5.2 | 4/5 | 3.6 | 4/5 | 4.2 | 0 |
+| Focus mode layout | 5/8 | 2.5 | 5/8 | 3.8 | 5/7 | 2.9 | 5/7 | 3.9 | 0 |
+| Full-screen editor layout | 5/8 | 4.1 | 5/8 | 3.8 | 4/7 | 2.9 | 4/7 | 3.4 | 0 |
+| Quick exit button | 4/8 | 0.9 | 4/8 | 3.6 | 3/7 | 0.6 | 3/7 | 3.3 | 0 |
 
 ## On other devices
 

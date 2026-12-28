@@ -103,7 +103,7 @@ let LOOK = [
 if (ui.state === 'nothing-flagged') LOOK = [];
 byName('Hannah Brooks').both = 'Sales and Customer service';
 const CALM = PEOPLE.filter((p) => p !== me && !LOOK.some((l) => l.p === p));
-const LAST = ['Today', 'Today', 'Yesterday', '24 Dec', 'Today', '23 Dec'];
+const LAST = ['today', 'today', 'yesterday', '24 Dec', 'today', '23 Dec'];
 let said = {}, calm = false, open = false, over = false, which = null;
 const left = () => LOOK.filter((l) => !said[l.p.id]).length + (calm ? 0 : CALM.length);
 function answer(l, text, short, kind) { said[l.p.id] = { text, short, kind }; draw(); const i = LOOK.indexOf(l), next = [...LOOK.slice(i + 1), ...LOOK.slice(0, i)].find((x) => !said[x.p.id]); (next ? document.querySelector(`[data-keep="${next.p.id}"]`) : $('calm') ?? $('fin'))?.focus({ preventScroll: true }); ui.say(`${l.p.name}: ${text}. ${many(left(), 'person', 'people')} left`); }
@@ -126,7 +126,7 @@ function draw() {
   $('body').innerHTML = `<div class="prog"><progress class="ui-progress" max="${total}" value="${total - n}" aria-label="People checked"></progress><p><b>${total - n} of ${total}</b> checked</p></div>
   ${LOOK.length ? '' : '<p style="margin:0">Nobody has access that looks out of place. Read through the list, then keep all.</p>'}<section class="sec"${LOOK.length ? '' : ' hidden'}><header><h2>Worth a look</h2><p>${flagged ? `${many(flagged, 'person', 'people')} with something to check` : 'All answered'}</p></header>${LOOK.map(rowOf).join('')}</section>
   <section class="sec calm"><header><h2>Nothing unusual</h2><p>${CALM.length} people used their role in the last 30 days</p>${calm ? `<span class="ui-muted ui-small">Kept</span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="uncalm">Undo</button>` : `<button class="ui-btn" id="calm">Keep all ${CALM.length}</button>`}</header>
-  <ul class="ui-list">${(open || !LOOK.length ? CALM : CALM.slice(0, 3)).map((p, i) => `<li><div class="ui-list__row">${avatar(p.name)}<span class="ui-two"><span>${esc(p.name)}</span><small>${role(p.role).name}</small></span><span class="ui-list__end">Last active ${LAST[i % 6].toLowerCase()}</span></div></li>`).join('')}</ul><div class="foldrow"${LOOK.length ? '' : ' hidden'}><button class="ui-btn ui-btn--ghost ui-btn--sm" id="fold" aria-expanded="${open}">${open ? 'Show fewer' : `Show all ${CALM.length}`}</button></div></section>
+  <ul class="ui-list">${(open || !LOOK.length ? CALM : CALM.slice(0, 3)).map((p, i) => `<li><div class="ui-list__row">${avatar(p.name)}<span class="ui-two"><span>${esc(p.name)}</span><small>${role(p.role).name}</small></span><span class="ui-list__end">Last active ${LAST[i % 6]}</span></div></li>`).join('')}</ul><div class="foldrow"${LOOK.length ? '' : ' hidden'}><button class="ui-btn ui-btn--ghost ui-btn--sm" id="fold" aria-expanded="${open}">${open ? 'Show fewer' : `Show all ${CALM.length}`}</button></div></section>
   <p class="ui-small ui-muted" style="margin:0">Your own access is checked by Marcus Webb.</p>`;
   $('sb-t').innerHTML = `${n ? `${many(n, 'person', 'people')} left` : 'Everybody is checked'}<small>${out ? `${many(out, 'change')} waiting. Nothing changes until you finish` : 'Nothing changes until you finish'}</small>`;
   $('fin').disabled = n > 0;
@@ -134,6 +134,7 @@ function draw() {
 const of = (id) => LOOK.find((l) => l.p.id === +id), keep = (l) => answer(l, 'Keeps the same access', 'No change', 'keep');
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; const s = b.dataset;
+  if (e.detail > 1 && (s.keep || s.fix || s.out || s.back || s.more)) return;        // the rows move up, so a double press must not answer for the next person
   if (s.keep) keep(of(s.keep));
   if (s.fix) { const l = of(s.fix); answer(l, l.fix[1], l.fix[2], 'change'); }
   if (s.out) answer(of(s.out), 'Access will be removed', 'Access removed', 'change');

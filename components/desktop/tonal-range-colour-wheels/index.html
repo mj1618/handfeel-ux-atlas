@@ -22,7 +22,7 @@
   .trw-shot { color: var(--text-muted); margin-right: auto; }
   .trw-bar button { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 10px; border-radius: calc(var(--radius) * .5); font-weight: 550; }
   .trw-bar button:hover { background: var(--surface-2); }
-  .trw-bar button:disabled { color: var(--text-muted); background: none; cursor: default; opacity: .75; }
+  .trw-bar button[aria-disabled="true"] { color: var(--text-muted); background: none; cursor: default; opacity: .75; }
   .trw .trw-compare { margin-left: 8px; background: var(--surface-2); touch-action: none; }
   .trw .trw-compare.is-on { background: var(--accent); color: var(--on-accent); }
   .trw kbd { font: 12px/18px var(--font-mono); opacity: .85; }
@@ -80,8 +80,8 @@
 <main class="trw" id="trw">
   <header class="trw-bar">
     <b>Tallow</b><span class="trw-shot">The Night Ferry, shot 14</span>
-    <button type="button" id="trw-undo" disabled></button>
-    <button type="button" id="trw-redo" disabled aria-label="Redo"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5 13.5 5.5l-3 3M13 5.5H6.2a3.7 3.7 0 0 0 0 7.5H10"/></svg></button>
+    <button type="button" id="trw-undo" aria-disabled="true"></button>
+    <button type="button" id="trw-redo" aria-disabled="true" aria-label="Redo"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5 13.5 5.5l-3 3M13 5.5H6.2a3.7 3.7 0 0 0 0 7.5H10"/></svg></button>
     <button type="button" id="trw-compare" class="trw-compare" aria-pressed="false">Hold for original <kbd aria-hidden="true">\</kbd></button>
   </header>
 
@@ -316,9 +316,10 @@
       g.sw.style.background = `rgb(${v.map(Math.round)})`;
       g.dots.forEach((d, c) => { d.style.transform = `translateX(${clamp((v[c] - mean) * 3, -68, 68)}px)`; });
       let x = 0, y = 0; v.forEach((s, c) => { x += (s - mean) * Math.cos(AXIS[c]); y += (s - mean) * Math.sin(AXIS[c]); });
-      g.state = off <= 3 ? 'Neutral' : `${hueName(hueOf(x, y))} by ${Math.round(off)}`;
-      g.off.textContent = off <= 3 ? 'Neutral' : 'Too ' + g.state;
-      g.off.classList.toggle('is-good', off <= 3);
+      const flat = Math.min(...v) >= 254 ? 'Clipped to white' : Math.max(...v) <= 1 ? 'Clipped to black' : ''; // no colour left to judge
+      g.state = flat || (off <= 3 ? 'Neutral' : `${hueName(hueOf(x, y))} by ${Math.round(off)}`);
+      g.off.textContent = flat || off <= 3 ? g.state : 'Too ' + g.state;
+      g.off.classList.toggle('is-good', !flat && off <= 3);
     }
   }
 
@@ -458,7 +459,7 @@
   }
   function bar() {
     const u = past.at(-1), r = future.at(-1);
-    $('undo').disabled = !u; $('redo').disabled = !r;
+    $('undo').setAttribute('aria-disabled', !u); $('redo').setAttribute('aria-disabled', !r); // not disabled: the focus would drop after the last step
     $('undo').innerHTML = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 2.5 5.5l3 3M3 5.5h6.8a3.7 3.7 0 0 1 0 7.5H6"/></svg>Undo${u ? ' ' + u.label : ''}`;
     $('redo').setAttribute('aria-label', r ? `Redo ${r.label}` : 'Redo'); $('redo').title = r ? `Redo ${r.label}` : 'Redo';
   }
@@ -497,7 +498,7 @@
         lastTap = again ? 0 : now; tapX = e.clientX; tapY = e.clientY;
         if (again) { clearColour(i); return; } // the second tap of a pair never starts a drag
         el.setPointerCapture(e.pointerId);
-        grab = { id: e.pointerId, x: e.clientX, y: e.clientY, before: grade, moved: false };
+        grab = { id: e.pointerId, x: e.clientX, y: e.clientY, before: grade, moved: false, end: () => { w.strip.classList.remove('is-end'); if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId); } };
         if (kind === 'colour' && e.shiftKey) jump(e);
       });
       const jump = (e) => { const r = w.ring.getBoundingClientRect(); grab.moved = true; set(i, (e.clientX - r.left - r.width / 2) / REACH, -(e.clientY - r.top - r.height / 2) / REACH); };
@@ -570,6 +571,7 @@
       inp.addEventListener('blur', commit);
       inp.addEventListener('keydown', (e) => {
         e.stopPropagation();
+        if (e.key === '\\') { e.preventDefault(); if (!e.repeat) { keyHeld = true; compare(true); } return; } // never part of a number
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && !inp.dirty) { e.preventDefault(); e.shiftKey ? redo() : undo(); }
         else if (e.key === 'Enter') { e.preventDefault(); commit(); inp.select(); }
         else if (e.key === 'Escape') { inp.dirty = false; dirty.add(i); flush(); inp.select(); }
@@ -601,6 +603,7 @@
   let keyHeld = false;
   addEventListener('keydown', (e) => {
     const k = e.key.toLowerCase();
+    if (e.key === 'Escape' && grab) { const g = grab; grab = null; g.end(); travel(g.before); return; } // take the drag back
     if ((e.metaKey || e.ctrlKey) && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
     else if ((e.metaKey || e.ctrlKey) && k === 'y') { e.preventDefault(); redo(); }
     else if (e.key === '\\' || ((e.key === ' ' || e.key === 'Enter') && document.activeElement === $('compare'))) { e.preventDefault(); if (!e.repeat) { keyHeld = true; compare(true); } }

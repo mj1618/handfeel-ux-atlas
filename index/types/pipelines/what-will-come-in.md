@@ -94,8 +94,8 @@ Months stand below each other, each with its figure, bar and gap. A press opens 
 ## Tested by agents, not by people
 
 - Feel: One move answers what a later signature costs the month. Stages and next activities are not on the cards.
-- Reached 6 of 10 goals, 2.8 presses on average, ease 4 of 7
+- Reached 10 of 14 goals, 2.9 presses on average, ease 4.6 of 7
 - Easy: The effect of a new date is written out for both months; Works the same from the menu, the keys and by dragging
-- Hard: Forgotten deals look like all others; On a phone you have to know in which month a deal closes to find it
+- Hard: Forgotten deals look like all others on the cards; On a phone you have to know in which month a deal closes to find it
 - Still open: Dragging keeps the day of the month (29 Jan becomes 29 Mar). Another day is set in the opened deal.
 - Verdict: ship

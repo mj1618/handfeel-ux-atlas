@@ -3,7 +3,7 @@
 
 A list of deleted files with the days left, and Put back on every row.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
 Rebuild it with the product's own components. 
 
 - Best for: Every product where people delete files, records or pages that others may miss later
@@ -93,11 +93,12 @@ Each file is a card: name and old folder, then the days left with Put back at th
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
 - [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and put it back if needed.
 - [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
+- [Storage cleanup](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/storage-cleanup.md): What fills your storage, largest first. Tick files and see how much space you win.
 
 ## Tested by agents, not by people
 
 - Feel: Calm. Every file says where it was and how long it stays, and one press brings it back.
-- Reached 2 of 10 goals, 0.2 presses on average, ease 2.2 of 7
+- Reached 2 of 12 goals, 0.3 presses on average, ease 2.2 of 7
 - Easy: Putting a file back in one press, with Undo in the same place; Seeing what will be gone within a week; Hard cases come with a safe choice already made
 - Hard: Knowing what a deleted document says: it cannot be opened here
 - Still open: A deleted file cannot be opened to look at it.

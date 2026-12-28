@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Software and accounts people use often, to learn how one task or the whole product feels
 - Avoid when: People come once, or the page is a payment, an emergency or an error
 - Gains: Asks while the memory is fresh; You know who answered and what they had just done; Work goes on: nothing is blocked
-- Costs: An interruption all the same, so it must be rare; Covers a corner, and buttons of the last rows until you scroll. On a phone it takes two fifths of the screen once a number is pressed; Only reaches people who still use the product; A low score gets no reply unless you add a way to ask for one
+- Costs: An interruption all the same, so it must be rare; Covers a corner, and buttons of the last rows until you scroll. On a phone it takes two fifths of the screen once a number is pressed; Only reaches people who still use the product; A saved score can be changed but not taken back
 - Seen in: Vitally, Customer.io
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/in-app-survey.html (add `?state=waiting`, `?state=score-given`, `?state=sent`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/in-app-survey.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/in-app-survey-phone.jpg)
@@ -26,7 +26,7 @@ Rebuild it with the product's own components.
 
 1. Finish a task, here a reorder: the card slides up 1.5 seconds later
 2. Press 2: saved, and the card grows upwards with “What made it hard?”
-3. Type and send, or press No comment: “Thank you”, and the card leaves after 6 seconds
+3. Type and send, or press No comment. After sending: “Thank you”. After 1 to 3 it also offers Contact support and stays until closed; after 4 and 5 it leaves by itself after 6 seconds
 4. Close at any time with the cross or Escape
 
 ## Behaviour
@@ -40,7 +40,7 @@ Rebuild it with the product's own components.
 - Closing counts as “not now”. Closing after a score keeps the score
 - One survey at a time. Show it to a part of the users, not to all
 - 1 to 3 asks “What made it hard?”, 4 and 5 “What worked well?”. Changing the score keeps the words
-- The thank-you stays while the pointer is on it
+- A thank-you that leaves by itself stays while the pointer is on it. One with a link never leaves by itself
 - “Give feedback” opens the same card on request, whatever the limits say
 - Send comment with no words says “Your score is saved.” and closes like No comment
 
@@ -49,7 +49,7 @@ Rebuild it with the product's own components.
 - Waiting: nothing to see until a task is done
 - Asked: question and five numbers
 - Score given: marked number, question about why
-- Sent: thank you, then gone
+- Sent: thank you, and after a low score “Need a reply? Contact support”
 
 ## Keyboard
 
@@ -65,7 +65,7 @@ A strip at the bottom edge, full width, with the same content, not a full sheet.
 
 - A region named by its question, not a dialog
 - Announced once, politely, when it appears
-- No time limit on the question; only the thank-you leaves by itself
+- No time limit on the question, or on the thank-you with a link in it
 - Numbers have full names: “2, hard”
 
 ## Wording
@@ -91,9 +91,9 @@ A strip at the bottom edge, full width, with the same content, not a full sheet.
 
 ## Tested by agents, not by people
 
-- Feel: It turns up when you are done, takes one press, and leaves when told to.
-- Reached 6 of 10 goals, 0.8 presses on average, ease 4.8 of 7
-- Easy: Score and change with one press; The page behind keeps working
-- Hard: The open card covers the buttons of the last rows until you scroll; A bad score ends without a reply
-- Still open: No route from a low score to a person
+- Feel: It turns up when the task is done, takes one press, and leaves when told to.
+- Reached 6 of 10 goals, 1.4 presses on average, ease 3.8 of 7
+- Easy: Score and change with one press; The page behind keeps working; After a low score the thank-you leads to support
+- Hard: The card grows upwards after the first press, so the numbers move; The open card covers buttons of the last rows until you scroll
+- Still open: A saved score can be changed but not removed
 - Verdict: ship-with-caveats

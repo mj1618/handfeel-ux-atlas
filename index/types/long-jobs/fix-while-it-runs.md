@@ -3,7 +3,7 @@
 
 Failed ones show under the bar at once. Fix one and it goes back into the queue.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Import and bulk tools report failures at the end, and some block retrying until then. Here the minutes of waiting are used for fixing, so there is no second round. The closest things found are a mailing library that can take failed emails back into a running queue, but has no screen, and upload lists with a retry per file. It fails if new rows push the one being edited, if the job is too short, or if nobody is watching: then it must turn into the partial success result.
@@ -88,11 +88,12 @@ The bar stays at the top while the list scrolls. Each row has the name with Skip
 - [Inline progress bar with count](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/count-in-place.md): A bar where you pressed the button, with "340 of 1,250" and the time left.
 - [Background upload queue](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/background-upload-queue.md) in File uploads: Uploads run in a small corner panel while you keep working on other pages.
 - [Alert on the row](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/on-the-thing-itself.md) in Alerts and inline messages: Each row with a problem shows its own warning and fix. A line on top counts them.
+- Alternative to [Progress on each table row](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/state-on-each-row.md): Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once.
 
 ## Tested by agents, not by people
 
 - Feel: The wait becomes useful. When the bar is full, the job really is finished.
-- Reached 8 of 10 goals, 0.6 presses on average, ease 5.7 of 7
+- Reached 8 of 12 goals, 0.5 presses on average, ease 4.9 of 7
 - Easy: Fixing from the keyboard, one after the other; Typing while new rows arrive: nothing moves; Ending with all 1,250 sent
 - Hard: Two things to watch; Of little use to somebody who has left
 - Still open: Grouping when many fail for the same cause is described, not shown.

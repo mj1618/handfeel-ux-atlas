@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Trained people with real either-or logic: segments, fraud rules, permissions, report filters.
 - Avoid when: Three simple conditions do. Then the boxes only frighten people.
 - Gains: Any mix of and and or, without brackets; Count per group shows which part does the work; Groups can be moved as one
-- Costs: Newcomers must first see which box a condition belongs in; Takes much room, most of all on a phone; Easy to build something nobody can check: there is a count, and no reason for one record
+- Costs: Newcomers must first see which box a condition belongs in; Takes much room, most of all on a phone; A list of matches, but no reason why one record is left out
 - Seen in: Front, HubSpot
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/nested-groups.html (add `?state=three-levels`, `?state=one-group`, `?state=empty-group`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/nested-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/nested-groups-phone.jpg)
@@ -19,27 +19,28 @@ Rebuild it with the product's own components.
 1. Outer box: All or Any of these
 2. In it conditions and more boxes, each with If, and, or in front
 3. Condition: handle, field, comparison, value, More
-4. Box: All or Any, its number of matches, More, and at the bottom + Condition and + Group
+4. Box: All or Any, its number of matches, More, and at the bottom two buttons that say how they join: + And condition and + And group in an All box, + Or condition and + Or group in an Any box
 5. Then: the action
-6. Number of matches and the rule in words, one line per part when the outer box is Any
+6. Number of matches with See them, which opens the list of orders, and the rule in words, one line per part when the outer box is Any
 
 ## Flow
 
 1. Add conditions to the outer box
 2. From plain rows, press + Or group: the conditions there become one box and an open box joined by or stands below it, with Undo
-3. Press + Group for conditions that belong together. The new box starts with the other word (any inside all) and one open condition
+3. Press + And group for conditions that belong together. The new box starts with the other word (any inside all) and one open condition
 4. Drag a condition by its handle to another box, or choose the box in the More menu
 5. Read the rule in words and compare the counts of the boxes
 
 ## Behaviour
 
-- Three levels at most. + Group is missing on the third, and moves that would go deeper are not offered
-- + Or group is offered only while the outer box says All. It turns the outer box to Any and keeps the meaning of what was there
+- Three levels at most. The button for a group is missing on the third, and moves that would go deeper are not offered
+- + Or group in the outer box turns All to Any and keeps the meaning of what was there
 - One word joins everything in a box, so and and or never mix in one box
 - More on a condition: Move up, Move down, Move to a named group, Put in a new group, Remove
 - More on a group: the same moves, Ungroup, Remove group
 - While dragging, a line shows the place and the target box has an accent border. A box that would become too deep takes nothing. Escape cancels
 - Every move and removal has Undo in a toast
+- While the rule is on, a change waits: the badge says "On, not saved" and Discard and Save changes take the place of Turn off rule. Discard has Undo
 - An empty box and an incomplete condition are left out of the rule
 - The first press in a number selects it, so typing replaces it
 
@@ -60,7 +61,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-No handles: moving goes through More. The words and, or stand between the conditions instead of in front of them, and the indent is 10 px per level.
+No handles: moving goes through More. The words and, or stand between the conditions instead of in front of them, and the indent is 10 px per level. While changes wait, Discard and Save changes stand in a bar at the bottom edge.
 
 ## Accessibility
 
@@ -90,9 +91,9 @@ No handles: moving goes through More. The words and, or stand between the condit
 
 ## Tested by agents, not by people
 
-- Feel: The only single rule that held the hard wish. You pay by reading boxes and looking for the right plus.
-- Reached 8 of 10 goals, 4.4 presses on average, ease 4.3 of 7
-- Easy: Or group turns plain rows into two boxes in one press, with Undo; The number in each box shows which half does the work; The sentence below says the whole thing, one line per half
-- Hard: Which + Condition belongs to which box takes a second look; No list of orders, so a wrong rule shows only as a number; On a phone the action and the count are well below the first screen
-- Still open: Shows how many match and not which: put the list or the look-up of condition rows beside it in a real product; Turn on rule is at the top and the action far below on a phone
+- Feel: The only single rule that held the hard wish. You pay by reading boxes and by a long page.
+- Reached 8 of 10 goals, 4.6 presses on average, ease 4.5 of 7
+- Easy: Or group turns plain rows into two boxes in one press, with Undo; The number in each box shows which half does the work; And condition or Or condition on the button says what a press will do; The sentence below says the whole thing, one line per half
+- Hard: 10 presses for the either-or wish, against 4 in a decision table; See them lists what matches, and gives no reason for the one that is missing; On a phone the action and the count are well below the first screen
+- Still open: No look-up of one order: put the one of condition rows beside it in a real product; On a phone the action, the count and the sentence are far below the first screen
 - Verdict: ship-with-caveats

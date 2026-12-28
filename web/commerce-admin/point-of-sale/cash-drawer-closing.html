@@ -28,7 +28,7 @@
   .bar #exit { margin-left: -12px; } .bar h1 { font-size: var(--fs-14); }
   .dock { display: none; }
   @media (max-width: 1080px) { .page { grid-template-columns: minmax(0, 1fr); } .tally { padding: 20px 16px 24px; } .result { border-left: 0; border-top: 1px solid var(--line); padding: 20px 16px 32px; } .result > .in { position: static; max-width: 560px; }
-    .page.is-counting .result { display: none; } .page.is-counting ~ .dock { position: sticky; bottom: 0; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px; align-items: center; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .dock b { display: block; font-size: 24px; line-height: 28px; font-variant-numeric: tabular-nums; } .dock .go { --_h: 56px; white-space: normal; line-height: 20px; } html { scroll-padding-bottom: 96px; }
+    .page.is-counting .result { display: none; } .page.is-counting ~ .dock, .page:has(.tally input:focus) ~ .dock { position: sticky; bottom: 0; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px; align-items: center; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .dock b { display: block; font-size: 24px; line-height: 28px; font-variant-numeric: tabular-nums; } .dock .go { --_h: 56px; white-space: normal; line-height: 20px; } html { scroll-padding-bottom: 96px; }
     .page:not(.is-counting) .result { order: -1; border-top: 0; border-bottom: 1px solid var(--line); } .page:not(.is-counting) .tally header { display: none; } }
   @media (max-width: 640px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; } .den { min-height: 60px; } }
 </style>
@@ -40,7 +40,7 @@
     <section class="tally" aria-labelledby="ttl"><header><h1 id="ttl">Count the cash drawer</h1><p>Monday 28 December, 5:32 pm. How many of each are in the drawer?</p></header><div class="cols" id="cols"></div></section>
     <aside class="result" id="result" aria-label="Result"><div class="in" id="panel"></div></aside>
   </main>
-  <div class="dock" data-ui-foot><div><span class="ui-muted">Counted</span><b id="docksum"></b></div><button class="ui-btn ui-btn--primary go" type="button" id="dockgo">Compare</button></div>
+  <div class="dock" data-ui-foot><div><span class="ui-muted" id="dockwhat">Counted</span><b id="docksum"></b></div><button class="ui-btn ui-btn--primary go" type="button" id="dockgo">Compare</button></div>
   <main class="closedpage" id="closed" hidden></main>
 </div>
 <script>
@@ -73,8 +73,8 @@
   /** Draw a part again and leave the focus where it was. */
   const redraw = (el, html) => { const f = el.contains(document.activeElement) ? document.activeElement.dataset.f : ''; el.innerHTML = html; if (f) (el.querySelector(`[data-f="${f}"]`) || el.querySelector('[data-f]'))?.focus({ preventScroll: true }); };
   const NOTES = [10000, 5000, 2000, 1000, 500], COINS = [200, 100, 50, 20, 10, 5], coinName = (d) => (d < 100 ? `${d}c` : `$${d / 100}`);
-  /** What people are likely to hand over: each amount rounded up to a note, never more than four with the exact one. */
-  const likely = (c) => { const e = to5(c); return [e, ...[...new Set([500, 1000, 2000, 5000, 10000].map((d) => Math.ceil(e / d) * d))].filter((x) => x > e).sort((a, b) => a - b).slice(0, 3)]; };
+  /** What people are likely to hand over: the next round amount, the sum in $20 notes, the sum in $50 notes. Never more than four with the exact one. */
+  const likely = (c) => { const e = to5(c), up = (d) => Math.ceil(e / d) * d, all = [500, 1000, 2000, 5000, 10000].map(up).filter((x) => x > e).sort((a, b) => a - b); return [e, ...[...new Set([all[0], up(2000), up(5000), ...all])].filter((x) => x > e).slice(0, 3).sort((a, b) => a - b)]; };
   const breakUp = (c) => { const out = []; for (const d of [...NOTES, ...COINS]) while (c >= d) { out.push(d); c -= d; } return out; };
   const handOver = (c) => `<ul class="hand" aria-label="Hand over">${breakUp(c).map((d) => `<li class="${d >= 500 ? 'note' : 'coin'}">${coinName(d)}</li>`).join('')}</ul>`;
   /** "50", "50.5", "$1,250.00" to cents; null when it is not an amount */
@@ -89,7 +89,9 @@
   // ---- The count. The fields are drawn once; typing changes only the sums beside them.
   const col = (name, list, id) => `<fieldset><legend>${name}<span id="${id}"></span></legend>${list.map((d) => `<div class="den" id="row${d}"><label for="n${d}"><span class="face ${d >= 500 ? 'note' : 'coin'}">${coinName(d)}</span><span class="ui-sr">${many(d)}, how many</span></label><span class="x" aria-hidden="true">×</span><input class="ui-input" id="n${d}" data-d="${d}" inputmode="numeric" maxlength="4" autocomplete="off"><output for="n${d}" id="o${d}"></output></div>`).join('')}</fieldset>`;
   $('#cols').innerHTML = col('Notes', NOTES, 'notesum') + col('Coins', COINS, 'coinsum');
-  const sums = () => { DENS.forEach((d) => { const o = $(`#o${d}`), none = S.n[d] === ''; o.textContent = none ? 'not counted' : usd(num(d) * d); o.className = none ? 'is-none' : ''; }); $('#notesum').textContent = usd(sum(NOTES, (d) => num(d) * d)); $('#coinsum').textContent = usd(sum(COINS, (d) => num(d) * d)); $('#docksum').textContent = usd(counted()); const b = $('#sofar'); if (b) b.textContent = usd(counted()); const l = $('#leftover'); if (l) l.innerHTML = leftover(); };
+  // On a phone the result is above the count: while a number is corrected, the bar at the bottom shows how the difference changes.
+  const dock = () => { const count = S.step === 'count', x = diff(); $('#dockwhat').textContent = count ? 'Counted' : x ? 'The drawer is' : 'The drawer'; $('#docksum').textContent = count ? usd(counted()) : x ? `${usd(Math.abs(x))} ${x < 0 ? 'short' : 'over'}` : 'matches'; $('#dockgo').textContent = count ? 'Compare' : 'See the result'; };
+  const sums = () => { DENS.forEach((d) => { const o = $(`#o${d}`), none = S.n[d] === ''; o.textContent = none ? 'not counted' : usd(num(d) * d); o.className = none ? 'is-none' : ''; }); $('#notesum').textContent = usd(sum(NOTES, (d) => num(d) * d)); $('#coinsum').textContent = usd(sum(COINS, (d) => num(d) * d)); dock(); const b = $('#sofar'); if (b) b.textContent = usd(counted()); const l = $('#leftover'); if (l) l.innerHTML = leftover(); };
   $('#cols').oninput = (e) => { const i = e.target, v = i.value.replace(/\D/g, ''); if (v !== i.value) i.value = v; S.n[i.dataset.d] = v; S.blank = false; sums(); if (S.step !== 'count') { S.step = 'compare'; panel(true); } };
   $('#cols').onkeydown = (e) => { const all = $$('#cols input'), at = all.indexOf(e.target); if (at < 0) return; if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); if (all[at + 1]) { all[at + 1].focus(); all[at + 1].select(); } else if (e.key === 'Enter' && S.step === 'count') compare(); } else if (e.key === 'ArrowUp' && at) { e.preventDefault(); all[at - 1].focus(); all[at - 1].select(); } };
   $('#cols').addEventListener('focusin', (e) => e.target.select?.());
@@ -108,7 +110,7 @@
   const leftover = () => (empty().length ? `Not counted yet: ${empty().map(coinName).join(', ')}` : 'Everything is counted.');
 
   const panel = (quiet) => {
-    const p = $('#panel'), x = diff(), a = usd(Math.abs(x)); $('#page').classList.toggle('is-counting', S.step === 'count'); $('#page').hidden = S.step === 'closed'; $('#closed').hidden = S.step !== 'closed'; $('.dock').hidden = S.step !== 'count'; $('#exit').hidden = S.step === 'closed';
+    const p = $('#panel'), x = diff(), a = usd(Math.abs(x)); $('#page').classList.toggle('is-counting', S.step === 'count'); $('#page').hidden = S.step === 'closed'; $('#closed').hidden = S.step !== 'closed'; $('.dock').hidden = S.step === 'closed'; $('#exit').hidden = S.step === 'closed';
     if (S.step === 'count') p.innerHTML = `<p class="big"><span>Counted so far</span><b id="sofar">${usd(counted())}</b></p><p class="ui-muted" id="leftover">${leftover()}</p><button class="ui-btn ui-btn--primary go" type="button" data-go="compare">Compare with the till</button><p class="ui-small ui-muted">The till shows what should be there after you have counted, so nobody counts towards a number.</p>`;
     else if (S.step === 'compare') {
       if (quiet && $('#cmp')) { $('#cmp').outerHTML = cmp(x, a); return; }
@@ -122,7 +124,7 @@
     <dl class="sums"><dt>Float this morning</dt><dd>${usd(DAY.float)}</dd><dt>Cash sales, ${DAY.count}</dt><dd>${usd(DAY.sales)}</dd><dt>Refund, sale 1019</dt><dd>${usd(-DAY.refund)}</dd><dt>Paid out, milk</dt><dd>${usd(-DAY.out)}</dd><dt class="t">Should be there</dt><dd class="t">${usd(EXPECT)}</dd><dt class="t">Counted${S.first !== null && S.first !== counted() ? `<small>First count ${usd(S.first)}, kept in the report</small>` : ''}</dt><dd class="t">${usd(counted())}</dd></dl>
     ${x ? `<div><h2 id="whyh">What happened?</h2><div class="why" role="group" aria-labelledby="whyh" style="margin-bottom:0">${['Wrong change given', 'Not rung up', 'Unknown'].map((w) => `<button type="button" data-why aria-pressed="${S.why === w}">${w}</button>`).join('')}</div></div>` : ''}</div>`; };
   const compare = () => { const e = empty(); if (e.length && !S.blank) { S.blank = true; $(`#n${e[0]}`).focus(); return void ui.toast(e.length === 1 ? `The ${many(e[0])} are not counted yet` : `${e.length} kinds are not counted yet: ${e.map(coinName).join(', ')}`, { kind: 'warn', action: e.length === 1 ? 'There are none' : 'There are none', onAction: () => { e.forEach((d) => { S.n[d] = '0'; $(`#n${d}`).value = '0'; }); sums(); compare(); } }); } if (S.first === null) S.first = counted(); S.step = 'compare'; panel(); scrollTo(0, 0); ui.say(diff() ? `The drawer is ${usd(Math.abs(diff()))} ${diff() < 0 ? 'short' : 'over'}` : 'The drawer matches'); $('[data-go="bank"]').focus({ preventScroll: true }); };
-  $('#dockgo').onclick = compare;
+  $('#dockgo').onmousedown = (e) => e.preventDefault(); $('#dockgo').onclick = () => { if (S.step === 'count') return compare(); $('#panel .go').focus({ preventScroll: true }); scrollTo(0, 0); };
   $('#panel').onclick = (e) => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.go === 'compare' && S.step === 'count') compare(); else if (d.go) { S.step = d.go; panel(); scrollTo(0, 0); $(d.go === 'closed' ? '#closed button' : '#panel .go').focus({ preventScroll: true }); if (d.go === 'closed') ui.say('Till 1 is closed'); }

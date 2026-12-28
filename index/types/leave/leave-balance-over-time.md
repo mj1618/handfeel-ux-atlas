@@ -4,7 +4,7 @@
 A line shows the balance day by day: earned, taken, and what ends with the leave year.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/leave.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Leave that is earned month by month, limits on what moves into the next year, and anybody saving up for a long trip.
 - Avoid when: Everybody gets a flat 25 days on 1 January. Then "18 left" is enough.
@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - On the last day of the leave year anything above the limit goes. The warning names the amount and the date
 - Tried leaves are not saved and not requested. They count only days the person works
 - Under zero: the area turns red and one sentence says from when until when
-- Trying a leave moves the chosen day to its last day
+- Trying a leave moves the chosen day to its last day. After "Try 6 days in March" the focus is on the request button
 - The table shows nine changes, then all until December. A leave of several days is one line
 - The line of the chosen day is marked in the table
 
@@ -85,3 +85,12 @@ The answer, the field, the line at full width with every third month named, then
 - [Leave request with balance](https://mj1618.github.io/handfeel-ui-library/index/types/leave/leave-request-with-balance.md): A short form; beside it the days it costs, what is left, and who else is away.
 - [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
 - [Suggested leave dates](https://mj1618.github.io/handfeel-ui-library/index/types/leave/suggested-leave-dates.md): Say how long you want to be away; get dates that use the fewest leave days and fit the team.
+
+## Tested by agents, not by people
+
+- Feel: One clear answer to one question. The red drop in March is what makes people act.
+- Reached 2 of 10 goals, 0.6 presses on average, ease 2.6 of 7
+- Easy: The balance in July took one date; "5.2 days end on 31 March" is seen without looking for it, with a way out beside it; Every step of the line is explained in the table
+- Hard: Only one of the five goals ends here; On the phone a finger lands days away from the one meant; the field is needed
+- Still open: Only pays off when leave is earned monthly or ends with the leave year
+- Verdict: ship-with-caveats

@@ -114,6 +114,14 @@ const small = () => innerWidth <= 640;
 const BUSY = [ // what the others have on the days people try here
   ev('Patients', '2027-01-05', '9:00', '12:30', ['marcus']), ev('Patients', '2027-01-05', '14:30', '15:30', ['priya']), ev('Back care class', '2027-01-05', '10:00', '11:00', ['priya'], 'Studio'), ev('Payroll', '2027-01-05', '11:00', '12:00', ['tim']), ev('Pilates class', '2027-01-05', '14:00', '15:00', [], 'Studio'),
   ev('Patients', '2027-01-06', '9:00', '13:00', ['marcus', 'priya']), ev('Dentist', '2027-01-06', '15:00', '16:00', ['jo']),
+  ...[ // the same calendars as in the meeting time finder
+    ['2026-12-29', 'marcus 9:00 12:30', 'marcus 15:00 17:00', 'priya 10:00 13:00', 'priya 13:30 14:30', 'jo 12:00 12:30', 'tim 9:00 11:00'],
+    ['2026-12-30', 'marcus 9:00 12:00', 'priya 9:00 12:00', 'jo 9:00 10:30', 'jo 12:00 13:00'],
+    ['2026-12-31', 'marcus 9:00 11:00', 'priya 13:00 14:30', 'jo 9:00 12:00', 'tim 9:00 12:00'],
+    ['2027-01-04', 'marcus 9:00 13:00', 'priya 9:00 12:00', 'priya 14:00 15:30', 'jo 16:30 17:00', 'tim 10:00 11:00'],
+    ['2027-01-07', 'priya 9:00 12:00', 'jo 13:00 14:00'], ['2027-01-08', 'marcus 9:00 11:00', 'priya 9:00 12:00', 'tim 15:00 16:00'],
+  ].flatMap(([day, ...l]) => l.map((x) => { const [who, s, e] = x.split(' '); return ev('Busy', day, s, e, [who]); })),
+  ...[['tim', '2026-12-30', 'Not working'], ['tim', '2027-01-06', 'Not working'], ['marcus', '2027-01-07', 'On leave']].map(([who, day, off]) => ({ ...ev(off, day, '8:00', '18:00', [who]), off })),
 ];
 const ROOMS = ['Meeting room', 'Studio', 'Treatment room 2'];
 const REP = { '': 'Does not repeat', day: 'Every weekday', week: 'week', fort: 'fort', month: 'month' };
@@ -183,11 +191,11 @@ function check() {
   $('#untilf').hidden = !v.rep; const ds = dates(), hit = ds.filter((d) => HOLIDAYS[d]); $('#dates').hidden = !v.rep; if (v.rep) $('#dates').textContent = ds.length ? `${many(ds.length, 'date')}, the last on ${longDay(fromIso(ds.at(-1)), true)}.${hit.length ? ` ${many(hit.length, 'falls', 'fall')} on a public holiday: ${list(hit.map((d) => shortDay(fromIso(d))))}.` : ''}` : 'No dates: “until” is before the first one.';
   roomRows();
   const known = v.people.filter((p) => PEOPLE[p.id]), clash = [];
-  for (const p of v.people) { const s = $(`[data-p="${CSS.escape(p.id)}"] small`), b = PEOPLE[p.id] && !v.all && !wrong && busyAt(p.id, v.day, v.start, v.end); if (b) clash.push([p, b]); s.classList.toggle('is-busy', !!b); s.textContent = !PEOPLE[p.id] ? 'Calendar not visible' : v.all || wrong ? PEOPLE[p.id][1] : b ? `Busy ${span(b.start, b.end)}` : 'Free'; }
+  for (const p of v.people) { const s = $(`[data-p="${CSS.escape(p.id)}"] small`), b = PEOPLE[p.id] && !v.all && !wrong && busyAt(p.id, v.day, v.start, v.end); if (b) clash.push([p, b]); s.classList.toggle('is-busy', !!b); s.textContent = !PEOPLE[p.id] ? 'Calendar not visible' : v.all || wrong ? PEOPLE[p.id][1] : b ? b.off ?? `Busy ${span(b.start, b.end)}` : 'Free'; }
   const mine = !v.all && busyAt('dana', v.day, v.start, v.end), taken = !v.all && !wrong && v.where && roomTaken(v.where, v.day, v.start, v.end), fit = $('#fit'), btn = $('button', fit);
   const text = [!v.people.length ? 'Add people to send them an invitation and see if they are free.' : v.all || wrong ? '' : clash.length ? `${list(clash.map(([p]) => label(p).split(' ')[0]))} ${clash.length > 1 ? 'are' : 'is'} busy then.` : known.length ? (known.length === v.people.length ? 'Everybody is free then.' : 'Everybody whose calendar you can see is free then.') : '', taken ? `${v.where} is taken ${span(taken.start, taken.end)}.` : ''].filter(Boolean).join(' ');
   if ($('p', fit).textContent !== text) $('p', fit).textContent = text; $('p', fit).className = clash.length || taken ? '' : 'ui-small ui-muted'; fit.hidden = !text;
-  btn.hidden = !(clash.length || taken); if (!btn.hidden) { const n = nextFree(); btn.hidden = !n; if (n) { btn.textContent = `Use ${n.day === v.day ? '' : `${shortDay(fromIso(n.day))}, `}${span(n.start, n.end)}, all free`; btn.onclick = () => { Object.assign(v, n); $('#dayb').uiSet(v.day); $('#fromb').uiSet(boxTime(v.start)); ends(); repeats(); check(); ui.say(`Moved to ${$('#long').textContent}`); $('#from').focus(); }; } }
+  btn.hidden = !(clash.length || taken); if (!btn.hidden) { const n = nextFree(); btn.hidden = !n; if (n) { btn.textContent = `Use ${n.day === v.day ? '' : `${shortDay(fromIso(n.day))}, `}${span(n.start, n.end)}, all free`; btn.onclick = () => { Object.assign(v, n); $('#dayb').uiSet(v.day); $('#fromb').uiSet(boxTime(v.start)); ends(); repeats(); check(); ui.say(`Moved to ${longDay(fromIso(v.day))}, ${span(v.start, v.end)}`); $('#from').focus(); }; } }
   const go = old ? tells().button : v.people.length ? `Save and invite ${v.people.length}` : 'Save'; $$('[data-save]').forEach((b) => { b.textContent = go; });
 }
 /* changing an event: those who had it are told, new ones are invited, those taken off are told too */

@@ -4,7 +4,7 @@
 Let shoppers get from many products to the few worth opening or buying.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: product listing page, PLP, category page, collection page, product grid, catalogue, catalog page, shop filters, faceted navigation, product finder, quick order, shop the look, online menu, guided selling, bulk order form, lookbook, quick shop.
+9 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: product listing page, PLP, category page, collection page, product grid, catalogue, catalog page, shop filters, faceted navigation, product finder, quick order, shop the look, online menu, guided selling, bulk order form, lookbook, quick shop, shop by vehicle, year make model search, fitment finder, parts finder, my garage, find ink for my printer, compatible products.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you run a normal shop and people choose by eye: **Product grid with filters** (`grid-with-filters`). It is what everybody knows. Pictures lead, and filters do the narrowing.
 - If people choose by numbers: size, power, capacity: **Product list with specs** (`rows-with-facts`). The same fact stands in the same column, so nobody opens ten tabs to compare.
 - If people know the product and buy several at once: **Quick add from the list** (`buy-from-the-list`). Version, pack and quantity are chosen on the card. Nobody has to come back from a product page.
+- If what you sell must fit a thing people own: a car, printer, phone or lamp: **Shop by what you own** (`shop-by-what-you-own`). They name the thing once, and lists, product pages and the basket all check it. Only with reliable data on what fits.
 - If you sell under about 60 things, or food: **Menu with sticky categories** (`menu-with-sticky-categories`). Everything is on one page, so no filters are needed.
 - If buyers do not know the words your filters use: **Product finder quiz** (`help-me-choose`). It asks about their life, not your specs. Offer it beside a list, never in place of one.
 - If trade customers arrive with a list of codes: **Quick order form** (`by-code-and-amount`). Typing or pasting forty lines is faster than any page with pictures.
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Product grid with filters | Look, then filters | 4 to 8 | No, product page first | 20 to thousands | Two columns, filters in a sheet | Clean product attributes |
 | Quick add from the list | Name and type | 6 to 9 | Yes, on the card | 10 to 200 | Rows, choices open below | Low |
 | Product list with specs | Numbers, side by side | 7 to 9 | From the comparison | 20 to thousands | Rows with three facts | Every fact, for every product |
+| Shop by what you own | The thing you own | 4 to 8, only what fits | Yes, on the card | 50 to thousands | Rows, each says it fits | High: what fits what |
 | Menu with sticky categories | Scrolling and jumping | 6 | Yes, in a sheet | 10 to 60 | Made for it | Good group names |
 | Product finder quiz | Answers to questions | 3 suggestions | Yes, from the result | 20 to 500 | Very good, big answers | High: rules per answer |
 | Quick order form | Code or name | None until typed | Yes, many lines | Any, if codes are known | Works, better at a desk | Low |
@@ -48,27 +50,32 @@ Choose version, pack and quantity on the card. The basket stays open beside it. 
 One product per row, the same facts in columns. Tick a few to compare them. Best for: Technical goods, tools, appliances, flats and hotels: anything decided by figures. Avoid when: Fashion, gifts and food, where the picture decides. In the test: Made for deciding by figures: sort once, tick two, and the answer is in words.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/rows-with-facts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/rows-with-facts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/rows-with-facts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/rows-with-facts.html)
 
-### 4. Menu with sticky categories (`menu-with-sticky-categories`)
+### 4. Shop by what you own (`shop-by-what-you-own`)
+
+Say once which lamp, car or printer you have. Every list then shows what fits it. Best for: Car and bike parts, ink, phone cases, filters, batteries, bulbs: anything that has to fit something else. Avoid when: Your goods fit anything, or nobody keeps the list of what fits what up to date. In the test: Like a parts counter that knows your lamp: every card says yes, no or not known, and why.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/shop-by-what-you-own.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/shop-by-what-you-own.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/shop-by-what-you-own-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/shop-by-what-you-own.html)
+
+### 5. Menu with sticky categories (`menu-with-sticky-categories`)
 
 Everything on one page in groups. A bar of group names stays on top and jumps. Best for: Restaurants, cafes, services and small shops with up to about 60 things. Avoid when: There are hundreds of products, or more than about nine groups. In the test: One page and nothing hidden. The number on the plus says at once what is in the basket.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/menu-with-sticky-categories.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/menu-with-sticky-categories.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/menu-with-sticky-categories-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/menu-with-sticky-categories.html)
 
-### 5. Product finder quiz (`help-me-choose`)
+### 6. Product finder quiz (`help-me-choose`)
 
 Three questions in plain words, then three products, each with its reasons. Best for: Buyers who do not know the terms: lighting, mattresses, skin care, laptops, plans, insurance. Avoid when: Most visitors are regulars, or your products hardly differ. In the test: Like a good shop assistant: three questions, then three lamps with the reason and the catch of each.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/help-me-choose.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/help-me-choose-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/help-me-choose.html)
 
-### 6. Quick order form (`by-code-and-amount`)
+### 7. Quick order form (`by-code-and-amount`)
 
 Type a code and a quantity per line, paste a list, or load an earlier order. Best for: Wholesale and trade customers who order often and know the codes. Avoid when: Private shoppers, or a range without codes that people use. In the test: Hands stay on the keys: type, Enter, number, Enter. Errors are found per line and say what to do.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/by-code-and-amount.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/by-code-and-amount.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/by-code-and-amount-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/by-code-and-amount.html)
 
-### 7. Shop the look page (`shop-the-look-page`)
+### 8. Shop the look page (`shop-the-look-page`)
 
 A furnished room with numbers on it. Buy one thing in it, or all of them. Best for: Furniture, lighting, clothes and gifts: things that sell better together. Avoid when: Spare parts and other goods bought for a purpose, or when you cannot keep pictures current. In the test: Pleasant to look at and quick to buy from, as long as one of the rooms is yours.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/shop-the-look-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/shop-the-look-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/shop-the-look-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/shop-the-look-page.html)
 
-### 8. Size line-up (`size-line-up`)
+### 9. Size line-up (`size-line-up`)
 
 New idea, not seen in a product yet. All products at one scale on a ruled shelf. Set your space to see what fits. Best for: Lamps, furniture, plants, luggage, screens and bags, where size decides and pictures mislead. Avoid when: Size does not matter, sizes differ a hundredfold, or you have no cut-out pictures and exact measurements. In the test: The only one that answers "what fits in 32 cm?" exactly, and you see how much room is left.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/size-line-up.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/size-line-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/size-line-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/size-line-up.html)
@@ -86,6 +93,8 @@ New idea, not seen in a product yet. All products at one scale on a ruled shelf.
 - Filters with the names of your database in place of the words of your customers.
 - "Add all 3" that still says so after it worked: one press too many buys the set twice. Show what is in the basket, and only top up.
 - A quiz or a full-screen filter sheet that ignores the browser's Back button. One press and all answers are gone.
+- "Fits" on a product nobody has checked. Keep three answers: fits, does not fit, not known, and say what to measure for the third.
+- A saved car or printer that silently hides products months later. Name it above the list, with one press to show everything.
 
 ## Test results
 
@@ -94,6 +103,7 @@ agent-driven browser session, same goals on every option, 2026-12-28. Tests were
 - Best for An ordinary shop where people choose by eye: **Product grid with filters**. Reached all five goals, and it is what people know. Weak only where figures have to be compared.
 - Best for Choosing by figures: **Product list with specs**. Also reached all five. Sorting by height took 1 press, and the comparison names the brightest and the cheapest.
 - Best for Buying several known things at once: **Quick add from the list**. Four pieces in 5 presses with the total in view, against 8 in the grid and 9 in the list with specs.
+- Best for Things that must fit something people already own: **Shop by what you own**. The only one of the three tried that found the right bulb for a lamp, in 3 presses from a first visit, or 4 on a phone. In the plain list the same goal ended in a guess.
 - Best for A small range or a food menu: **Menu with sticky categories**. First goal in 2 presses with no filter at all, and at its best on a phone.
 - Best for People who do not know the terms: **Product finder quiz**. From nothing to a reasoned choice in the basket in 5 presses, with the drawback said before buying.
 - Best for Trade customers with codes: **Quick order form**. 4 presses for two lines, hands on the keys, and a wrong code is put right with 1 press.
@@ -106,12 +116,14 @@ Goals:
 3. Of two that I like: which is brighter, and which costs less?
 4. Buy three of one thing and one of another, and know what I owe.
 5. Hard case: what I ask for is not to be had. Learn why, and get going again. (Counted from that point on. A typed word is not counted as a press.)
+6. The light beside the bed has gone out. Get a new one that goes into that lamp; I do not know what it takes. (First visit, nothing saved.)
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Product grid with filters | 5/5 | 3.4 | 4/5 | 4.6 | 5/5 | 4.2 | 4/5 | 4.4 | 2 |
-| Quick add from the list | 4/5 | 1.6 | 4/5 | 5.2 | 4/5 | 1.6 | 4/5 | 4.8 | 0 |
+| Product grid with filters | 5/6 | 3 | 4/6 | 4 | 5/6 | 3.7 | 4/6 | 3.8 | 4 |
+| Quick add from the list | 4/6 | 1.5 | 4/6 | 4.7 | 4/6 | 1.5 | 4/6 | 4.3 | 2 |
 | Product list with specs | 5/5 | 3.4 | 4/5 | 5.8 | 5/5 | 3.6 | 4/5 | 5.2 | 0 |
+| Shop by what you own | 5/6 | 1.7 | 5/6 | 5.5 | 5/6 | 1.8 | 5/6 | 5.2 | 0 |
 | Menu with sticky categories | 3/5 | 2.8 | 3/5 | 4.2 | 3/5 | 2.8 | 3/5 | 4.4 | 4 |
 | Product finder quiz | 4/5 | 4.4 | 3/5 | 4.6 | 4/5 | 4.4 | 3/5 | 4.6 | 2 |
 | Quick order form | 3/5 | 2 | 3/5 | 4.4 | 3/5 | 2 | 3/5 | 4 | 2 |

@@ -55,18 +55,25 @@
     .item .cond { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 40px; border: 0; padding: 4px 0; } .item .grip { display: none; } .item .cond__f { grid-column: 1 / 3; grid-row: 1; } .item .cond__o { grid-column: 1; grid-row: 2; } .item .cond__v { grid-column: 2 / 4; grid-row: 2; } .item .cond__x { grid-column: 3; grid-row: 1; }
     .item .cond:is(.is-wide, :has(.pickv)) .cond__o { grid-column: 1 / 4; } .item .cond:is(.is-wide, :has(.pickv)) .cond__v { grid-column: 1 / 4; grid-row: 3; } .group__foot { padding-left: 0; } .none { padding-left: 0; } .group__head > .cond__left > span { display: none; } .then .ui-select { flex: 1; }
   }
+  /* changes that wait for Save: on a phone the two buttons stand at the bottom, near the thumb */
+  @media (max-width: 640px) {
+    html:has(#drop:not([hidden])) { --bar-bottom: 72px; } html:has(#drop:not([hidden])) .ui-page { padding-bottom: 96px; }
+    .ui-pagehead__actions:has(#drop:not([hidden])) { position: fixed; inset: auto 0 0; z-index: 5; display: flex; gap: 8px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line-press); }
+    .ui-pagehead__actions:has(#drop:not([hidden])) > * { flex: 1; } .ui-pagehead__actions:has(#drop:not([hidden])) > span > #save { width: 100%; } .ui-pagehead__actions:has(#drop:not([hidden])) > [data-ui-menu] { display: none; }
+  }
 </style>
 </head>
 <body>
 <main class="ui-main">
   <div class="ui-page" style="max-width:1040px;margin-inline:auto">
-    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Check risky orders</h1><span class="ui-badge" id="on">Off</span></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="save">Turn on rule</button></div></header>
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Check risky orders</h1><span class="ui-badge" id="on">Off</span></div><div class="ui-pagehead__actions"><button class="ui-btn" id="drop" hidden>Discard</button><button class="ui-btn ui-btn--primary" id="save">Turn on rule</button></div></header>
     <div id="tree"></div>
     <div class="then"><span class="ui-muted">Then</span><span class="ui-select"><select id="act" aria-label="What happens"><option value="hold it for a check">Hold the order for a check</option><option value="ask the customer to confirm it">Ask the customer to confirm</option><option value="add the tag “Check”">Add the tag “Check”</option></select></span></div>
-    <section class="plain" aria-label="The rule in words"><p class="top"><b id="n"></b><span id="of"></span></p><div id="words"></div></section>
+    <section class="plain" aria-label="The rule in words"><p class="top"><b id="n"></b><span id="of"></span><button class="ui-btn ui-btn--link" id="see">See them</button></p><div id="words"></div></section>
   </div>
 </main>
 <div class="ui-menu ui-menu--sheet" id="menu" popover aria-label="Move or remove"></div>
+<dialog class="ui-dialog" id="who"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="who-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="orders" id="list"></ul></div></dialog>
 <script>
 (() => {
   /* ================================================================ the orders: made up from one seed, so every option has the same 1,900 */
@@ -147,6 +154,19 @@
         : `<input class="ui-input" ${at('v')} autocomplete="off" aria-label="${f.name}, text" placeholder="${c.f === 'code' ? 'Such as SUMMER15' : 'Such as @company.com'}" value="${esc(c.v)}">`;
     return `${field}${op}<span class="cond__v">${value}</span>`;
   }
+  /* Typing ahead in a select works only while it stays in the page. So a redraw swaps everything around the one in use, never that one. */
+  function redraw(holder, html, focus) {
+    const used = document.activeElement, box = document.createElement('div'); box.innerHTML = html;
+    const twin = used?.tagName === 'SELECT' && used.id === focus && holder.contains(used) && [...box.querySelectorAll('select')].find((s) => s.id === focus);
+    if (!twin) { holder.replaceChildren(...box.childNodes); if (focus) document.getElementById(focus)?.focus({ focusVisible: false }); return; }
+    const swap = (now, next) => {
+      if (now === used) { $('option[value=""]', used)?.remove(); return; }
+      if (now !== holder) for (const a of next.attributes) now.setAttribute(a.name, a.value);
+      const mine = [...now.childNodes].find((n) => n.contains(used)), its = [...next.childNodes], at = its.findIndex((n) => n.contains(twin));
+      [...now.childNodes].forEach((n) => { if (n !== mine) n.remove(); }); mine.before(...its.slice(0, at)); mine.after(...its.slice(at + 1)); swap(mine, its[at]);
+    };
+    swap(holder, box);
+  }
   /** Listens on root. get(key) gives the condition; changed(key, whole) is called after each change; whole: other controls are needed now. */
   function listen(root, get, changed) {
     const vals = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'ui-popover ui-popover--flush', id: 'vals' })); vals.setAttribute('popover', 'auto'); vals.setAttribute('role', 'dialog'); vals.setAttribute('aria-label', 'Choose values');
@@ -199,7 +219,7 @@
     if (!isG(x)) return `<div class="item" data-key="${x.key}">${lead}<div class="cond${x.op === 'between' ? ' is-wide' : ''}" data-cond="${x.key}"><button class="grip" tabindex="-1" data-grip aria-hidden="true">${icon('grip', 'sm')}</button>${parts(x, x.key)}<button class="ui-btn ui-btn--ghost ui-btn--icon cond__x" data-more="${x.key}" data-ui-menu="menu" data-ui-align="end" id="${x.key}-more" aria-haspopup="menu" aria-label="Move or remove: ${esc(say(x))}">${icon('more', 'sm')}</button></div></div>`;
     const box = `<div class="group" role="group" aria-label="${x.all ? 'All' : 'Any'} of ${plural(x.items.length, 'condition')}" data-group="${x.key}"><div class="group__head"><span class="ui-segment" role="group" aria-label="How this group combines"><button data-all="${x.key}" value="all" aria-pressed="${x.all}">All</button><button data-all="${x.key}" value="any" aria-pressed="${!x.all}">Any</button></span><span class="ui-muted">of these</span><span class="cond__left" data-n="${x.key}"></span>${parent ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-more="${x.key}" data-ui-menu="menu" data-ui-align="end" id="${x.key}-more" aria-haspopup="menu" aria-label="Group: move or remove">${icon('more', 'sm')}</button>` : ''}</div>
       <div data-items="${x.key}">${x.items.map((y, k) => html(y, depth + 1, x, k)).join('') || '<p class="none">Empty. An empty group is left out of the rule.</p>'}</div>
-      <div class="group__foot"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-add="${x.key}">${icon('plus', 'sm')}Condition</button>${depth < NEST ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-group-add="${x.key}">${icon('plus', 'sm')}Group</button>` : ''}${!parent && x.all && ready(x) && height(x) < NEST ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" id="or">${icon('plus', 'sm')}Or group</button>` : ''}</div></div>`;
+      <div class="group__foot"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-add="${x.key}">${icon('plus', 'sm')}${x.items.length ? (x.all ? 'And condition' : 'Or condition') : 'Condition'}</button>${depth < NEST ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-group-add="${x.key}">${icon('plus', 'sm')}${x.items.length ? (x.all ? 'And group' : 'Or group') : 'Group'}</button>` : ''}${!parent && x.all && ready(x) && height(x) < NEST ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" id="or">${icon('plus', 'sm')}Or group</button>` : ''}</div></div>`;
     return parent ? `<div class="item" data-key="${x.key}">${lead}${box}</div>` : box;
   }
   const words = (x, top) => { if (!isG(x)) return esc(say(x)); const l = x.items.filter(ready); const t = l.map((y) => words(y)).join(` <b>${x.all ? 'and' : 'or'}</b> `); return top || l.length < 2 ? t : `<i>(</i>${t}<i>)</i>`; };
@@ -209,9 +229,16 @@
     const n = hits(root).length; id('n').textContent = n ? plural(n, 'order') : 'No orders'; id('of').textContent = `match, of ${whole(RECENT.length)} in the last 30 days`;
     // When the outer group is "any", each of its parts gets its own line: easier to check than brackets.
     const l = root.items.filter(ready); id('words').innerHTML = !l.length ? '<p>No conditions yet, so the rule never applies.</p>' : !root.all && l.length > 1 ? l.map((y, i) => `<p>${i ? '<b>or</b> when' : 'When'} ${words(y, true)}${i === l.length - 1 ? `, <b>${esc(id('act').value)}</b>.` : ','}</p>`).join('') : `<p>When ${words(l.length === 1 ? l[0] : root, true)}, <b>${esc(id('act').value)}</b>.</p>`;
-    clearTimeout(speak); speak = setTimeout(() => ui.say(`${n ? plural(n, 'order') : 'No orders'} match`), 700);
+    id('see').hidden = !n; head(); clearTimeout(speak); speak = setTimeout(() => ui.say(`${n ? plural(n, 'order') : 'No orders'} match`), 700);
   }
-  function draw(focus) { id('tree').innerHTML = html(root, 1); count(); if (focus) id(focus)?.focus({ focusVisible: false }); }
+  const snapped = () => JSON.stringify([root, id('act').value], (k, v) => (k === 'key' ? undefined : k === 'items' ? v.filter(ready) : v)); let kept = '', keptAll;
+  const dirty = () => on && snapped() !== kept;
+  /* a rule that is on changes only when it is saved: nobody wants half an amount to be live */
+  function head() {
+    const d = dirty(); id('on').textContent = !on ? 'Off' : d ? 'On, not saved' : 'On'; id('save').textContent = d ? 'Save changes' : on ? 'Turn off rule' : 'Turn on rule';
+    id('save').classList.toggle('ui-btn--primary', !on || d); id('drop').hidden = !d;
+  }
+  function draw(focus) { redraw(id('tree'), html(root, 1), focus); count(); }
   listen(id('tree'), (k) => find(k).x, (k, redraw) => { if (redraw) draw(document.activeElement.id); else count(); });
   const snap = () => JSON.stringify(root), back = (was, focus) => () => { root = JSON.parse(was); draw(focus); };
   function move(key, to, at) {
@@ -234,7 +261,7 @@
     if (b.dataset.all) { find(b.dataset.all).x.all = b.value === 'all'; const k = b.dataset.all, v = b.value; draw(); $(`[data-all="${k}"][value="${v}"]`).focus({ focusVisible: false }); }
     if (b.dataset.add) { const c = { f: '', op: '', v: null, key: `c${++ids}` }; find(b.dataset.add).x.items.push(c); draw(`${c.key}-f`); }
     // "or": what is there becomes the first group, and a new one stands beside it
-    if (b.id === 'or') { const was = snap(), c = { f: '', op: '', v: null, key: `c${++ids}` }; root = G(false, G(true, ...root.items), G(true, c)); draw(`${c.key}-f`); ui.toast('Conditions put in a group', { kind: 'info', action: 'Undo', onAction: back(was, 'or') }); }
+    if (b.id === 'or') { const was = snap(), c = { f: '', op: '', v: null, key: `c${++ids}` }; root = G(false, G(true, ...root.items), G(true, c)); draw(`${c.key}-f`); ui.toast('Conditions put in a group', { kind: 'info', action: 'Undo', onAction: back(was, 'or') }); id(`${c.key}-f`).scrollIntoView({ block: 'center' }); }
     if (b.dataset.groupAdd) { const c = { f: '', op: '', v: null, key: `c${++ids}` }, p = find(b.dataset.groupAdd).x; p.items.push(G(!p.all, c)); draw(`${c.key}-f`); }
   });
   id('menu').addEventListener('click', (e) => {
@@ -260,12 +287,15 @@
   const drop = (keep) => { if (!drag) return; const d = drag; drag = null; clear(); document.body.classList.remove('is-drag'); $$('.is-moving').forEach((x) => x.classList.remove('is-moving')); if (keep && d.live && d.to) move(d.key, ...d.to); };
   addEventListener('pointerup', () => drop(true)); addEventListener('pointercancel', () => drop(false)); addEventListener('keydown', (e) => { if (e.key === 'Escape' && drag) drop(false); });
   id('act').onchange = count;
+  id('see').onclick = () => { const l = hits(root); id('who-t').textContent = l.length > 40 ? `The latest 40 of ${l.length} orders` : plural(l.length, 'order'); id('list').innerHTML = l.slice(0, 40).map((o) => orderRow(o)).join(''); ui.open('who', id('see')); };
   id('save').onclick = (e) => {
     if (e.detail > 1) return; // the second half of a double press
-    let bad; walk(root, (x) => { if (!isG(x) && blank(x)) bad ??= x; }); if (!on && !ready(root)) { ui.toast('Add a condition first', { kind: 'warn' }); return; }
-    if (!on && bad) { const el = id(`${bad.key}-v`) ?? id(`${bad.key}-list`) ?? id(`${bad.key}-f`); el.setAttribute('aria-invalid', true); el.focus(); ui.toast('Fill in the marked condition first', { kind: 'warn', replace: 'on' }); return; }
-    on = !on; id('on').textContent = on ? 'On' : 'Off'; id('save').textContent = on ? 'Turn off rule' : 'Turn on rule'; id('save').classList.toggle('ui-btn--primary', !on); ui.toast(on ? 'Rule is on for new orders' : 'Rule is off', { kind: on ? 'good' : 'info', replace: 'on' });
+    if (on && !dirty()) { on = false; head(); ui.toast('Rule is off', { kind: 'info', replace: 'on' }); return; }
+    let bad; walk(root, (x) => { if (!isG(x) && blank(x)) bad ??= x; }); if (!ready(root)) { ui.toast('Add a condition first', { kind: 'warn' }); return; }
+    if (bad) { const el = id(`${bad.key}-v`) ?? id(`${bad.key}-list`) ?? id(`${bad.key}-f`); el.setAttribute('aria-invalid', true); el.focus(); el.scrollIntoView({ block: 'center' }); ui.toast('Fill in the marked condition first', { kind: 'warn', replace: 'on' }); return; }
+    const was = on; on = true; kept = snapped(); keptAll = [snap(), id('act').value]; head(); ui.toast(was ? 'Changes saved' : 'Rule is on for new orders', { kind: 'good', replace: 'on' });
   };
+  id('drop').onclick = () => { const was = [snap(), id('act').value], to = ([r, a]) => { root = JSON.parse(r); id('act').value = a; draw('save'); }; to(keptAll); ui.toast('Changes discarded', { kind: 'info', replace: 'on', action: 'Undo', onAction() { to(was); } }); };
   draw();
 })();
 </script>

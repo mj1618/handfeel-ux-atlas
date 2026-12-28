@@ -91,7 +91,7 @@ No strip. A bar holds a list button and the name of the open ticket with the num
 ## Tested by agents, not by people
 
 - Feel: Like browser tabs. Going back and forth between two people is the calmest here, and nothing gets lost.
-- Reached 10 of 12 goals, 3.6 presses on average, ease 5.3 of 7
+- Reached 10 of 12 goals, 3.3 presses on average, ease 5.3 of 7
 - Easy: The words stand where they were, and the tab says Draft; A new message shows on its tab without pulling you away; Alt with a number switches tabs while you write
 - Hard: You do not see who waits longest unless you go to All tickets; On a phone the tabs become a menu, so each change costs two presses
 - Still open: In a chat, the message "Sent" covers the text that was just sent for a few seconds

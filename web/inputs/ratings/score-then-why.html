@@ -32,7 +32,7 @@
   .stars label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
   .rate > legend { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
   .about { margin: 0 0 8px; }
-  .line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: 24px; margin: 4px 0 0; }
+  .line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: var(--h-sm); margin: 4px 0 0; }
   .line > .ui-icon { color: var(--good); }
   .why { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 16px; }
   .why fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } .why legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-medium); }
@@ -89,7 +89,19 @@
     let shown = '', timer = 0; const picked = {};
     const value = () => +(el.querySelector('.stars :checked')?.value || 0);
     const idle = () => { line.className = 'line ui-small ui-muted'; line.textContent = '1 is poor, 5 is excellent'; };
-    const saved = () => { line.className = 'line ui-small'; line.innerHTML = `${ui.icon('check', 'sm')}<span>${value()} out of 5 saved</span>`; };
+    const saved = () => { line.className = 'line ui-small'; line.innerHTML = `${ui.icon('check', 'sm')}<span>${value()} out of 5 saved</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" aria-label="Remove rating">Remove</button>`; line.querySelector('button').onclick = remove; };
+    /* A press saves at once, so a slip must be easy to take back. Undo brings everything back as it was. */
+    const remove = () => {
+      const call = $('[data-call]'), was = { star: el.querySelector('.stars :checked'), text: text.value, call: call.checked, reasons: [...el.querySelectorAll('.reasons :checked')].map((c) => c.value), sent: !sent.hidden };
+      clearTimeout(timer); was.star.checked = false; text.value = ''; call.checked = false; $('[data-where]').hidden = why.hidden = sent.hidden = true; shown = ''; Object.keys(picked).forEach((k) => delete picked[k]);
+      const said = was.sent ? 'Rating and comment removed' : 'Rating removed';
+      line.className = 'line ui-small'; line.innerHTML = `<span>${said}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button">Undo</button>`;
+      line.querySelector('button').onclick = () => {
+        was.star.checked = true; ask(); el.querySelectorAll('.reasons input').forEach((c) => { c.checked = was.reasons.includes(c.value); }); text.value = was.text; call.checked = was.call; $('[data-where]').hidden = !was.call;
+        if (was.sent) { why.hidden = true; sent.hidden = false; } saved(); was.star.focus(); ui.say('Rating is back');
+      };
+      line.querySelector('button').focus(); ui.say(said);
+    };
     const save = () => {
       clearTimeout(timer); line.className = 'line ui-small ui-muted'; line.textContent = 'Saving';
       timer = setTimeout(() => {
@@ -108,7 +120,7 @@
       $('.call').hidden = g !== 'low';
     };
     const finish = () => {
-      const g = group(value()), call = g === 'low' && $('[data-call]').checked, where = $(`#${id}-m`), bad = call && !where.value.trim();
+      const g = group(value()), call = g === 'low' && $('[data-call]').checked, where = $(`#${id}-m`), bad = call && !/\S@\S+\.\S|(\d[ ()\-]*){8}/.test(where.value);
       $(`#${id}-e`).hidden = !bad; where.setAttribute('aria-invalid', bad); if (bad) { where.focus(); return; }
       why.hidden = true; sent.hidden = false;
       const said = [...el.querySelectorAll('.reasons :checked')].map((c) => c.value).join(', ');

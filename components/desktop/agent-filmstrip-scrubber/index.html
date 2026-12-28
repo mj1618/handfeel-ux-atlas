@@ -95,6 +95,7 @@
   .afs-ask-box button:hover { background: var(--surface-2); }
   .afs-ask-box .afs-yes, .afs-ask-box .afs-yes:hover { background: var(--accent); color: var(--on-accent); }
   .afs-toast { position: absolute; z-index: 6; left: 50%; bottom: 226px; display: flex; align-items: center; min-height: 46px; padding: 0 4px 0 18px; border-radius: 8px; background: var(--text); color: var(--bg); transform: translateX(-50%); animation: afs-up var(--dur-2) var(--ease-out); font-variant-numeric: tabular-nums; }
+  .afs.is-asking .afs-toast { visibility: hidden; } /* the question comes first: the offer waits behind it and is back on Cancel */
   .afs-toast button { height: 44px; padding: 0 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .afs-toast button:focus-visible { outline-color: var(--bg); outline-offset: -5px; }
   @keyframes afs-up { from { opacity: 0; transform: translate(-50%, 12px); } }
@@ -515,8 +516,8 @@
   function hover(x) {
     const end = pieces.at(-1).x1, inside = x != null && x >= 0 && x <= end;
     hoverX = inside ? x : null;
-    $('ghost').hidden = $('tip').hidden = !inside;
-    if (!inside) return;
+    $('ghost').hidden = $('tip').hidden = !inside || (p != null && Math.abs(xOf(p) - x) < 6); // on the playhead the big screen already shows this frame
+    if ($('tip').hidden) return;
     const t = tOf(x), m = M[indexAt(t)], q = pieces.find((k) => x <= k.x1), idle = q[2] ? Math.round((M[q[3] + 1]?.t ?? now) - M[q[3]].t) : 0;
     $('ghost').style.transform = `translateX(${x}px)`;
     $('tip').style.transform = `translateX(${clamp(x - 125, 0, W - 250)}px)`;
@@ -567,9 +568,9 @@
     $('yes').textContent = `Restore to ${clock(t)}`;
   }
   function shutBox(back) { if ($('box').hidden) return; $('box').hidden = true; root.classList.remove('is-asking'); $('restore').setAttribute('aria-expanded', 'false'); if (back) $('restore').focus({ preventScroll: true }); }
-  $('restore').onclick = () => {
+  $('restore').onclick = (e) => {
     if (target() == null) { hf.announce(p == null ? 'Nothing to restore at live. Scrub back first.' : 'There is no checkpoint this early.'); return; }
-    if (!$('box').hidden) return shutBox();
+    if (!$('box').hidden) { if (e.detail < 2) shutBox(); else $('hint').focus({ preventScroll: true }); return; } // the second half of a double click must not shut what the first one opened
     play(false); $('box').hidden = false; root.classList.add('is-asking'); $('restore').setAttribute('aria-expanded', 'true');
     fillBox(); $('hint').focus({ preventScroll: true });
   };

@@ -83,6 +83,15 @@
   .htd-spot.is-on:not(.is-tab) > span { color: var(--on-accent); }
   .htd-spot[aria-disabled="true"] > span { color: var(--text-muted); opacity: .45; }
   .htd-spot.is-none > span { opacity: 1; border: 2px dashed var(--border); box-shadow: none; }
+  /* Held open, there is no thumb to read out names: the actions carry their own. */
+  .htd-spot em { position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); font: 600 12px/14px var(--font-ui); white-space: nowrap; opacity: 0; transition: opacity 120ms; pointer-events: none; }
+  .htd-spot.htd-all em { bottom: 7px; }
+  .is-open.is-cross .htd-spot em { opacity: 1; }
+  .is-open.is-cross .htd-spot.is-act svg { translate: 0 -8px; }
+  .is-open.is-cross .htd-all .htd-count { translate: 0 -7px; }
+  .is-open.is-cross .htd-fan:has(.is-on) .htd-spot:not(.is-on) em { opacity: 0; } /* the drop would run over them */
+  .htd-spot[aria-disabled="true"] em { color: var(--text-muted); }
+  .htd-spot.is-on em { color: var(--on-accent); }
   .htd-count { display: grid; place-items: center; width: 40px; height: 40px; border: 2.5px solid currentColor; border-radius: 11px; font-size: 17px; font-weight: 700; }
   .htd-all > span { background: var(--surface-2); }
   .htd-all.is-on > span { background: none; }
@@ -276,7 +285,7 @@
     const put = (o, angle, dist, r, d, inner, cls) => {
       const a = angle * Math.PI / 180, el = document.createElement('button');
       el.type = 'button'; el.tabIndex = -1; el.setAttribute('role', 'menuitem'); el.className = 'htd-spot ' + cls;
-      el.innerHTML = `<span>${inner}</span>`;
+      el.innerHTML = `<span>${inner}</span>` + (o.kind === 'act' || o.kind === 'all' ? `<em aria-hidden="true">${o.title}</em>` : '');
       el.setAttribute('aria-label', o.label);
       if (o.off) el.setAttribute('aria-disabled', 'true');
       Object.assign(o, { el, x: Math.cos(a) * dist * side, y: -Math.sin(a) * dist, r });
@@ -372,8 +381,8 @@
     root.classList.toggle('is-cross', latched);
     fan.inert = !on; fan.toggleAttribute('aria-hidden', false); if (!on) fan.setAttribute('aria-hidden', 'true');
     btn.setAttribute('aria-expanded', on);
-    if (on) { hideToast(); mode = 'home'; select(null); if (navigator.userActivation?.hasBeenActive && how === 'hold') navigator.vibrate?.(12); } else { const text = [nameBox.firstChild.textContent, nameBox.lastChild.textContent, nameBox.classList.contains('is-quiet')]; select(null); say(...text); finger = null; }
-    for (const el of [view, $('bar')]) if (el) el.inert = on;
+    if (on) { mode = 'home'; select(null); if (navigator.userActivation?.hasBeenActive && how === 'hold') navigator.vibrate?.(12); } else { const text = [nameBox.firstChild.textContent, nameBox.lastChild.textContent, nameBox.classList.contains('is-quiet')]; select(null); say(...text); finger = null; }
+    for (const el of [view, $('bar'), $('toast')]) if (el) el.inert = on; // an Undo on offer waits behind the fan
     wake();
   }
 

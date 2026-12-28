@@ -138,7 +138,8 @@
     for (const el of [$('sky'), $('sky').querySelector('.ui-range2')]) { el.style.setProperty('--a', pct(now.lo)); el.style.setProperty('--b', pct(now.hi)); }
     $('lo').style.zIndex = now.lo > (MIN + MAX) / 2 ? 1 : 0;
     $('lo').setAttribute('aria-valuetext', `${cash(now.lo)}`); $('hi').setAttribute('aria-valuetext', `${cash(now.hi)}`);
-    $('from').value = now.lo % 1 ? fmt(now.lo) : now.lo; $('to').value = now.hi % 1 ? fmt(now.hi) : now.hi;
+    const put2 = document.activeElement?.type === 'range' ? (i, t) => { i.value = t; } : ui.write; // a drag is not something typed
+    put2($('from'), now.lo % 1 ? fmt(now.lo) : now.lo); put2($('to'), now.hi % 1 ? fmt(now.hi) : now.hi);
     $('reset').hidden = all(now);
     $('go').textContent = !found.length ? 'No products at this price' : same ? `Showing ${many(found.length)}` : all(now) ? `Show all ${products.length} products` : `Show ${many(found.length)}`;
     if (!found.length || same) $('go').setAttribute('aria-disabled', 'true'); else $('go').removeAttribute('aria-disabled');

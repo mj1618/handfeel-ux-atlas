@@ -3,7 +3,7 @@
 
 Show where things are, and let someone choose, plan or compare by place.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 53 of 100, which is how likely a normal product needs this. Also called: store locator, map view, location card, directions, pins, marker clustering, delivery zones, route planner, fleet map, choropleth, geographic map, geofence.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Location card with directions (`one-place`)
 
-Address, opening hours and the way in as text, with one place on a map beside it. Best for: Contact pages, booking confirmations, event pages, branch pages and pick-up emails. Avoid when: People still have to choose among places: then start with a list and a map.
+Address, opening hours and the way in as text, with one place on a map beside it. Best for: Contact pages, booking confirmations, event pages, branch pages and pick-up emails. Avoid when: People still have to choose among places: then start with a list and a map. In the test: Everything is said in words before the map is needed. The map only confirms it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/maps/one-place.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/one-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/one-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/one-place.html)
 
 ### 2. Split list and map (`list-with-map`)
 
-The same places as a list and as pins. Point at one and it lights up in the other. Best for: Shops, pick-up points, branches, customers or jobs near an address. Avoid when: There is one place, or place does not matter for the choice: then a card or a plain list does. Take map-search-pages/split-map-and-list when people compare homes or stays by price and facts and need the whole search page, and contact-pages/office-locations-page when a few branches belong on the contact page; this one when they look for the nearest branch, pick-up point or job.
+The same places as a list and as pins. Point at one and it lights up in the other. Best for: Shops, pick-up points, branches, customers or jobs near an address. Avoid when: There is one place, or place does not matter for the choice: then a card or a plain list does. Take map-search-pages/split-map-and-list when people compare homes or stays by price and facts and need the whole search page, and contact-pages/office-locations-page when a few branches belong on the contact page; this one when they look for the nearest branch, pick-up point or job. In the test: Quick and calm. The list answers, and the map shows whether the answer suits you.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/maps/list-with-map.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/list-with-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/list-with-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/list-with-map.html)
 
 ### 3. Service area editor (`service-area`)
 
-Set where you deliver by distance, by district or by drawing, and test an address. Best for: Local delivery, home visits, sales territories and fees that depend on place. Avoid when: The area is whole countries or states: a list of regions with rates is faster and exact.
+Set where you deliver by distance, by district or by drawing, and test an address. Best for: Local delivery, home visits, sales territories and fees that depend on place. Avoid when: The area is whole countries or states: a list of regions with rates is faster and exact. In the test: Asking about one address explains the whole screen. “Include it” does the rest.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/maps/service-area.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/service-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/service-area-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/service-area.html)
 
 ### 4. Route planner with stops (`stops-in-order`)
 
-Stops are a numbered list. Move one, and the line on the map and every time follow. Best for: Deliveries, home visits, repairs, inspections and sales rounds of 3 to about 40 stops. Avoid when: There is a single trip from A to B: then a link to a maps app is enough. Take team-schedulers/map-and-rounds when several drivers share the work and new jobs need a van; this one when one driver's stops only need the best order.
+Stops are a numbered list. Move one, and the line on the map and every time follow. Best for: Deliveries, home visits, repairs, inspections and sales rounds of 3 to about 40 stops. Avoid when: There is a single trip from A to B: then a link to a maps app is enough. Take team-schedulers/map-and-rounds when several drivers share the work and new jobs need a van; this one when one driver's stops only need the best order. In the test: You see what a move costs while you still hold the stop. That makes it safe to try.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/maps/stops-in-order.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/stops-in-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/stops-in-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/stops-in-order.html)
 
 ### 5. Live team map (`live-fleet`)
 
-Vans move on the map as they drive. Type an address to see who is closest in minutes. Best for: Dispatching repairs, deliveries, care visits and security rounds during the day. Avoid when: A customer waits for one delivery: show them one van and the minutes left. Or nobody acts on the positions.
+Vans move on the map as they drive. Type an address to see who is closest in minutes. Best for: Dispatching repairs, deliveries, care visits and security rounds during the day. Avoid when: A customer waits for one delivery: show them one van and the minutes left. Or nobody acts on the positions. In the test: Type where, read minutes, press a name. The map moves without getting in the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/maps/live-fleet.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/live-fleet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/live-fleet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/live-fleet.html)
 
 ### 6. Choropleth map (`areas-by-value`)
 
-Districts are shaded by a figure, and a ranking beside the map says the same. Best for: Sales, customers, prices or cases by district, state or country, for 5 to about 60 regions. Avoid when: The place has nothing to do with the answer: a sorted bar chart is read faster and more exactly.
+Districts are shaded by a figure, and a ranking beside the map says the same. Best for: Sales, customers, prices or cases by district, state or country, for 5 to about 60 regions. Avoid when: The place has nothing to do with the answer: a sorted bar chart is read faster and more exactly. In the test: The answer is there before you ask, and the ranking gives it exactly.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/maps/areas-by-value.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/areas-by-value.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/areas-by-value-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/areas-by-value.html)
 
 ## Pitfalls
@@ -73,8 +73,36 @@ Districts are shaded by a figure, and a ranking beside the map says the same. Be
 - Shading totals by region: large or crowded regions always win. Shade rates, and draw totals as circles.
 - Dragging as the only way to move a stop, a corner or an edge.
 
+## Test results
+
+agent-driven browser session, same goals on every option; each option was built for one of the goals, and the others were judged from its first screen or tried where something looked promising; scrolling and typing are not counted as presses, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One address that people have to reach: **Location card with directions**. The way from the train and the right door were found without a press at both widths. The list with a map took four presses and then left it to another app.
+- Best for Choosing the nearest of many places: **Split list and map**. Four presses from an address to a chosen place at both widths, with distance and closing time in each row.
+- Best for Deciding where you deliver: **Service area editor**. The only one that could say “outside” for an address and change it: four presses, with the effect on last month's orders in sight.
+- Best for Changing the order of one round of stops: **Route planner with stops**. One drag and one press. It said 16 minutes longer, nobody late, 11 customers with a new time before anything was sent.
+- Best for Sending somebody now: **Live team map**. Four presses from an address to a job given. Two vans tied at 8 minutes, and the second figure showed which one is free sooner.
+- Best for Comparing regions: **Choropleth map**. The hard question was answered without a press at 1280 px, including the district with too few orders. Counts per district in the service area editor pointed to the wrong one.
+
+Goals:
+1. You come in by rail: how do you walk to the shop, and which door is it?
+2. You work beside the university and finish after seven: pick the handiest spot that still hands over your parcel then.
+3. Somebody far out on Granary Avenue wants something brought: do we go there? If not, make it so.
+4. The cafe wants its boxes later in the morning: change the plan, see who that upsets, and tell everyone.
+5. Something broke at the main rail stop: who can be there soonest? Put them on it.
+6. Hard: in which part of town do we sell least for the number of people who live there, and where is there too little to tell?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Location card with directions | 1/6 | 0 | 1/6 | 2.2 | 1/6 | 0 | 1/6 | 2.2 | 0 |
+| Split list and map | 1/6 | 1.3 | 1/6 | 2.3 | 1/6 | 1.3 | 1/6 | 2.3 | 2 |
+| Service area editor | 1/6 | 0.8 | 1/6 | 2.2 | 1/6 | 0.8 | 1/6 | 2 | 2 |
+| Route planner with stops | 1/6 | 0.3 | 1/6 | 2 | 1/6 | 0.3 | 1/6 | 2 | 0 |
+| Live team map | 1/6 | 0.7 | 1/6 | 2.2 | 1/6 | 0.7 | 1/6 | 2.2 | 0 |
+| Choropleth map | 1/6 | 0 | 1/6 | 2 | 1/6 | 0 | 1/6 | 1.8 | 0 |
+
 ## Often used with it
 
-[Map and list search pages](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md), [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md), [Property and rental listing pages](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md), [Event pages](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md), [Bar and share charts](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md), [Shipping zones and tax rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones.md), [Device permission prompts](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts.md), [Team and resource planners](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md)
+[Map and list search pages](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md), [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md), [Property and rental listing pages](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md), [Event pages](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md), [Bar and share charts](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md), [Shipping zones and tax rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones.md), [Device permission prompts](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts.md), [Team and resource planners](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=maps. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/maps.json

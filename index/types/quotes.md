@@ -3,7 +3,7 @@
 
 Price a job for a customer, and let them ask, choose, accept and sign.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 59 of 100, which is how likely a normal product needs this. Also called: proposal, estimate, quotation, e-signature, contract signing, quote builder, quote approval page, online quote, CPQ, sign and accept, request changes, instant estimate, pricing options.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -33,37 +33,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Quote with e-signature (`read-and-sign`)
 
-One page with the work and the price, and a box beside it to type or draw a signature. Best for: Any offer with one price: trades, agencies, consultants, B2B orders. Avoid when: The customer still has to choose between versions, or a long contract needs initials in several places.
+One page with the work and the price, and a box beside it to type or draw a signature. Best for: Any offer with one price: trades, agencies, consultants, B2B orders. Avoid when: The customer still has to choose between versions, or a long contract needs initials in several places. In the test: Plain and quick: read, type your name, tick, sign. It has no answer for "a bit too expensive" except a message.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/read-and-sign.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/read-and-sign.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/read-and-sign-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/read-and-sign.html)
 
 ### 2. Quote builder with margin (`lines-and-margin`)
 
-Type the lines of a quote and see beside them what you earn. The customer never does. Best for: Teams who price each job: trades, agencies, wholesale, B2B sales. Avoid when: Prices are fixed, or you do not know your costs. Then a plain line editor is enough.
+Type the lines of a quote and see beside them what you earn. The customer never does. Best for: Teams who price each job: trades, agencies, wholesale, B2B sales. Avoid when: Prices are fixed, or you do not know your costs. Then a plain line editor is enough. In the test: Works like a good spreadsheet with a conscience: every change says at once what is left for you. It is half of the job, the seller's half.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/lines-and-margin.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/lines-and-margin.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/lines-and-margin-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/lines-and-margin.html)
 
 ### 3. Guided contract signing (`guided-contract-signing`)
 
-Next takes you through a contract, from one place to initial or sign to the following one. Best for: Contracts, leases, employment papers and agreements with several places to fill in. Avoid when: One signature under one price is enough. Then a guided tour is only in the way.
+Next takes you through a contract, from one place to initial or sign to the following one. Best for: Contracts, leases, employment papers and agreements with several places to fill in. Avoid when: One signature under one price is enough. Then a guided tour is only in the way. In the test: Safe and slow. Next leads to every place, and the signature is made only once. Far too much for one signature.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/guided-contract-signing.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/guided-contract-signing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/guided-contract-signing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/guided-contract-signing.html)
 
 ### 4. Good, better, best packages (`good-better-best`)
 
-Three versions side by side, extras to tick, and a total that follows. Best for: Jobs with room for choice: repairs, renovation, events, websites, service plans. Avoid when: There is one right solution, or the three versions would only differ in price.
+Three versions side by side, extras to tick, and a total that follows. Best for: Jobs with room for choice: repairs, renovation, events, websites, service plans. Avoid when: There is one right solution, or the three versions would only differ in price. In the test: The choice is easy, because each card says only what it adds. The steps in price are big, so it does not fit an exact sum.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/good-better-best.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/good-better-best.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/good-better-best-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/good-better-best.html)
 
 ### 5. Instant quote form (`instant-quote-form`)
 
-Answer a few questions and watch a price range get narrower beside them. Best for: Websites of trades, movers, cleaners, printers and insurers, before anybody has talked. Avoid when: Every job is so different that the range would be useless, or you have no past jobs to base it on.
+Answer a few questions and watch a price range get narrower beside them. Best for: Websites of trades, movers, cleaners, printers and insurers, before anybody has talked. Avoid when: Every job is so different that the range would be useless, or you have no past jobs to base it on. In the test: Pleasant to play with: each answer moves the price. It is a step before the quote and cannot be accepted.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/instant-quote-form.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/instant-quote-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/instant-quote-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/instant-quote-form.html)
 
 ### 6. Quote with change requests (`ask-for-a-change`)
 
-Press a line to say what should differ. The next version shows only what changed. Best for: Offers that go back and forth: renovation, design, events, software projects. Avoid when: The answer is yes or no, or the wish is so big that a call is quicker.
+Say on each line what should differ. The next version shows only what changed. Best for: Offers that go back and forth: renovation, design, events, software projects. Avoid when: The answer is yes or no, or the wish is so big that a call is quicker. In the test: Good for a talk about details: each wish has its line and gets its answer. But every round means waiting for the seller.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/ask-for-a-change.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/ask-for-a-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/ask-for-a-change-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/ask-for-a-change.html)
 
 ### 7. Quote that fits a budget (`fit-to-budget`)
 
-New idea, not seen in a product yet. Type what you can spend, and see which lines change and what you give up. Best for: Jobs over a few thousand dollars where parts can be simpler or done by the customer. Avoid when: Nothing can be left out, or the seller would rather talk about money in person.
+New idea, not seen in a product yet. Type what you can spend, and see which lines change and what you give up. Best for: Jobs over a few thousand dollars where parts can be simpler or done by the customer. Avoid when: Nothing can be left out, or the seller would rather talk about money in person. In the test: The only page that answers "two thousand too much" by itself, with a firm price and what it costs you. Keeping one thing can change many others.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/fit-to-budget.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/fit-to-budget.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/fit-to-budget-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/fit-to-budget.html)
 
 ## Pitfalls
@@ -78,8 +78,37 @@ New idea, not seen in a product yet. Type what you can spend, and see which line
 - Drawing is the only way to sign. Typing must always work, for keyboards and for shaky hands.
 - Silence after sending. Tell the seller when it was opened, and never write "delivered" or "read" when you only know "sent".
 
+## Test results
+
+agent-driven browser session, same goals on every option. Presses count clicks and taps, and Enter where it takes an answer; typed letters, the press into a field that is already chosen, and scrolling are not counted. Goals changed by a repair were done again by the same agent, who knew the way by then. Every page was also used by keyboard alone, seen in a dark and a loud colour scheme, and opened at 360 px. The quote builder is the seller's screen, so goals of the customer end there early., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One price, and you want a yes today: **Quote with e-signature**. Total and end date in view at once, signed with three presses, and the page becomes the record.
+- Best for The customer says it is about $2,000 too much: **Quote that fits a budget**. The only page where the customer got to the sum alone: one entry, a firm $14,949, and what each saving costs them.
+- Best for Your own people writing the quote and giving discounts: **Quote builder with margin**. Taking $2,000 off showed at once what is left to earn and how far that is below the goal.
+- Best for The customer has doubts about single lines: **Quote with change requests**. The question stands under its line, and version 2 shows only what changed. Expect to wait for the answer.
+- Best for The work can be done simpler or better: **Good, better, best packages**. One press moved the price by $5,038 and it was clear what for. Too coarse for an exact sum.
+- Best for A contract with several places to initial and sign: **Guided contract signing**. No place can be missed. It took 11 presses against 3, so not for a single signature.
+- Best for People who only want to know roughly, before a first call: **Instant quote form**. The first range shows without any answer, and five answers narrow it to about $3,000. It cannot be accepted.
+
+Goals:
+1. Find out what the whole job costs with tax, and how long that figure holds.
+2. Hard: the bill is about two thousand dollars too high. Get it down, and know what that does.
+3. You have a doubt about the tiling. Get it to the right person before you agree.
+4. Say yes to the job in a way that counts.
+5. Afterwards, be sure what was agreed and what happens next.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Quote with e-signature | 4/5 | 1.4 | 4/5 | 6 | 4/5 | 1.8 | 3/5 | 5.2 | 0 |
+| Quote builder with margin | 2/5 | 0.8 | 4/5 | 4 | 2/5 | 0.6 | 4/5 | 3.6 | 0 |
+| Guided contract signing | 4/5 | 2.8 | 3/5 | 4.4 | 4/5 | 2.8 | 3/5 | 4.2 | 0 |
+| Good, better, best packages | 5/5 | 1.2 | 5/5 | 6.2 | 5/5 | 1.2 | 5/5 | 5.4 | 0 |
+| Instant quote form | 4/5 | 2.4 | 5/5 | 4.2 | 4/5 | 2.4 | 5/5 | 4.2 | 0 |
+| Quote with change requests | 5/5 | 1.6 | 5/5 | 6.2 | 5/5 | 1.6 | 5/5 | 5.8 | 0 |
+| Quote that fits a budget | 5/5 | 1 | 5/5 | 6.8 | 5/5 | 1 | 5/5 | 6 | 0 |
+
 ## Often used with it
 
-[CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [Sales pipelines](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md)
+[CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [Sales pipelines](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=quotes. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/quotes.json

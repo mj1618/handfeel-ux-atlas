@@ -79,6 +79,7 @@ Same order, left-aligned. 42 px headline, or 31 px with a very long word. The bu
 - [Hero with common questions](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/answers-beside-the-button.md): Beside the offer and its button, five common questions that open their answer in place.
 - [Service start page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/service-start-page.md) in Landing pages: Plain text says what it does, time, cost and what you need, then one Start button.
 - Alternative to [CTA banner](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/closing-band.md) in Calls to action, newsletter and contact: A band at the end of the page with one sentence, one line and one button.
+- Alternative to [Big type landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
 - Alternative to [Audience split hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/which-one-are-you.md): Asks what brings you here; your choice changes the headline, facts and button.
 
 ## Tested by agents, not by people

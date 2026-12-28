@@ -65,17 +65,19 @@
   .fgz-foot { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 176px); align-items: center; gap: 22px; height: 66px; padding: 0 16px; border-top: 1px solid var(--border); background: var(--surface); }
   .fgz-name { min-width: 0; }
   .fgz-name b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 15px/20px var(--font-mono); }
+  .fgz-name span { overflow: hidden; text-overflow: ellipsis; } .fgz-name button { flex: none; }
   .fgz-name div { display: flex; align-items: center; gap: 8px; height: 24px; color: var(--text-muted); white-space: nowrap; }
   .fgz-name button { height: 24px; padding: 0 9px; border: 1px solid var(--border); border-radius: min(6px, var(--radius)); background: var(--surface-2); color: var(--text); font-size: 12px; }
+  .fgz-name kbd { margin: 0 -4px 0 3px; } @media (hover: none) { .fgz-name kbd { display: none; } }
   .fgz-name button:hover { border-color: var(--text-muted); }
   .fgz-fact { color: var(--text-muted); font-size: 12px; line-height: 16px; }
-  .fgz-fact div { display: flex; justify-content: space-between; align-items: baseline; }
+  .fgz-fact div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; white-space: nowrap; }
   .fgz-fact b { color: var(--text); font-size: 15px; line-height: 20px; font-variant-numeric: tabular-nums; }
   .fgz-fact u { display: block; height: 4px; margin-top: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; text-decoration: none; }
   .fgz-fact u i { display: block; height: 100%; border-radius: 2px; background: var(--text); transform-origin: 0 0; transition: transform var(--dur-1) var(--ease-out); }
   .fgz-fact.is-off { opacity: .001; }
 
-  @media (max-width: 1080px) { .fgz-key p { display: none; } .fgz-foot { grid-template-columns: minmax(0, 1fr) repeat(3, 140px); gap: 14px; } }
+  @media (max-width: 1080px) { .fgz-key p { display: none; } .fgz-foot { grid-template-columns: minmax(0, 1fr) repeat(3, 152px); gap: 14px; } }
   @media (max-width: 820px) {
     .fgz-title span { display: none; } .fgz-find { flex: 1 1 200px; width: auto; } .fgz-key { overflow-x: auto; } .fgz-top { gap: 8px; }
     .fgz-foot { grid-template-columns: repeat(3, 1fr); height: auto; padding: 8px 16px; } .fgz-name { grid-column: 1 / -1; }
@@ -404,6 +406,7 @@
   const byName = new Map();
   for (const n of nodes) byName.set(n.name, [...(byName.get(n.name) || []), n]);
   const outer = (list) => { const set = new Set(list); return list.filter((n) => { for (let p = n.up; p; p = p.up) if (set.has(p)) return false; return true; }); };
+  const own = (list) => list.reduce((t, n) => t + n.self, 0);
   const sum = (list) => list.reduce((t, n) => t + n.n, 0);
   const title = (n) => n === root ? 'whole profile' : n.name;
 
@@ -439,7 +442,7 @@
   let zoom = root, trail = [];          // zoomed frame, and where Escape goes back to
   let cur = root, hover = null, pressed = null, dwell = null;
   let query = '', matches = [], hits = new Set(), under = new Set(), nth = -1;
-  let flip = 0, flipped = false, dim = 0, gather = 0, shown = 0, pieces = [];
+  let flip = 0, flipped = false, dim = 0, gather = 0, pieces = [];
   const came = new Map();               // which callee you came down from
 
   /* ---- tweens: one loop, each restartable from wherever it is ---- */
@@ -578,8 +581,7 @@
       totalW = el.offsetWidth; el.style.transform = `translateX(${(W - totalW) / 2}px)`; return;
     }
     const all = sum(matches), here = matches.reduce((t, n) => t + Math.max(0, Math.min(n.s + n.n, zoom.s + zoom.n) - Math.max(n.s, zoom.s)), 0);
-    const live = shown === all ? pct(all) : (shown / TOTAL * 100).toFixed(1) + '%';
-    el.innerHTML = `<b>Matched ${all ? live : '0%'}</b> <span>of all samples${matches.length ? `, in ${matches.length} ${matches.length === 1 ? 'place' : 'places'}` : ', no function has that name'}${zoom !== root && all ? `. Of this view: ${pct(here, zoom.n)}` : ''}</span>`;
+    el.innerHTML = `<b>Matched ${pct(all)}</b> <span>of all samples${matches.length ? `, in ${matches.length} ${matches.length === 1 ? 'place' : 'places'}` : ', no function has that name'}${all ? `, ${pct(own([...hits]))} in its own code` : ''}${zoom !== root && all ? `. Of this view: ${pct(here, zoom.n)}` : ''}</span>`;
     const end = lerp(0, all / TOTAL * W, clamp(gather * 1.2, 0, 1));
     totalW = el.offsetWidth;
     el.style.transform = `translateX(${clamp(end - totalW, 0, W - totalW)}px)`;
@@ -590,9 +592,9 @@
     const n = hover || cur, twins = byName.get(n.name), places = outer(twins);
     $('fn').textContent = title(n);
     const same = $('same');
-    $('twins').textContent = n === root ? `${count(n.n)} samples in ${nodes.length - 1} frames` : `${count(n.n)} samples${twins.length > 1 ? `, and in ${twins.length - 1} other ${twins.length === 2 ? 'place' : 'places'}` : ''}`;
+    $('twins').textContent = n === root ? `${count(n.n)} samples in ${nodes.length - 1} frames` : `${count(n.n)} samples${twins.length > 1 ? ` here. In all ${twins.length} places, own code is ${pct(own(twins))}` : ''}`;
     same.hidden = twins.length < 2;
-    if (!same.hidden) { same.textContent = `Add up all ${twins.length}`; same.dataset.fn = n.name; }
+    if (!same.hidden) { same.innerHTML = `Add up all ${twins.length} <kbd aria-hidden="true">S</kbd>`; same.dataset.fn = n.name; }
     $('self').textContent = pct(n.self); $('selfbar').style.transform = `scaleX(${n.self / TOTAL})`;
     $('all').textContent = pct(n.n); $('allbar').style.transform = `scaleX(${n.n / TOTAL})`;
     const inside = zoom !== root && n.d >= zoom.d;
@@ -604,7 +606,7 @@
     el.setAttribute('aria-level', cur.d + 1);
     el.setAttribute('aria-setsize', sibs.length); el.setAttribute('aria-posinset', sibs.indexOf(cur) + 1);
     if (cur.kids.length) el.setAttribute('aria-expanded', 'true'); else el.removeAttribute('aria-expanded');
-    el.ariaLabel = `${title(cur)}, ${count(cur.n)} samples, ${pct(cur.n)} of whole profile${zoom !== root && cur.d >= zoom.d ? `, ${pct(cur.n, zoom.n)} of this view` : ''}${cur.self ? `, ${pct(cur.self)} in its own code` : ''}${hits.has(cur) ? ', matched' : ''}`;
+    el.ariaLabel = `${title(cur)}, ${count(cur.n)} samples, ${pct(cur.n)} of whole profile${zoom !== root && cur.d >= zoom.d ? `, ${pct(cur.n, zoom.n)} of this view` : ''}${cur.self ? `, ${pct(cur.self)} in its own code` : ''}${byName.get(cur.name).length > 1 ? `, ${pct(own(byName.get(cur.name)))} over all ${byName.get(cur.name).length} places` : ''}${hits.has(cur) ? ', matched' : ''}`;
     if (document.activeElement === stage) hf.announce(el.ariaLabel);
   }
   function select(n) {
@@ -663,20 +665,21 @@
     hits = new Set(all); matches = outer(all).sort((x, y) => x.s - y.s);
     under = new Set(); for (const m of matches) for (let p = m.up; p; p = p.up) under.add(p);
     let run = 0; pieces = matches.map((n) => { const p = { n, at: run }; run += n.n; return p; });
-    const d0 = dim, d1 = q ? 1 : 0, s0 = shown, s1 = run;
+    const d0 = dim, d1 = q ? 1 : 0;
     tween('dim', 160, (t) => { dim = lerp(d0, d1, t); });
     clearTimeout(gatherTimer);
     if (q) {
       if (gather > .5 && matches.length === 1) gather = 1; else gather = 0;
       const g0 = gather;
-      tween('gather', matches.length > 1 ? 720 : 260, (t) => { gather = lerp(g0, 1, t); shown = Math.round(lerp(g0 ? s0 : 0, s1, clamp(t * 1.15, 0, 1))); writeTotal(); }, (t) => t, settle);
-    } else { tweens.delete('gather'); gather = 0; shown = 0; }
+      tween('gather', matches.length > 1 ? 720 : 260, (t) => { gather = lerp(g0, 1, t); writeTotal(); }, (t) => t, settle);
+    } else { tweens.delete('gather'); gather = 0; }
     writeTotal(); steps();
     for (const k of $('key').querySelectorAll('button')) k.setAttribute('aria-pressed', k.dataset.q === q);
-    gatherTimer = setTimeout(() => { if (query === q && q && !hf.preview) hf.announce(run ? `Matched ${pct(run)} of all samples in ${matches.length} places` : 'No function has that name'); }, 700);
+    gatherTimer = setTimeout(() => { if (query === q && q && !hf.preview) hf.announce(run ? `Matched ${pct(run)} of all samples in ${matches.length} ${matches.length === 1 ? 'place' : 'places'}, ${pct(own([...hits]))} in its own code` : 'No function has that name'); }, 700);
     draw();
   }
-  function setSearch(q, settle) { $('q').value = q; search(q, settle); steps(); }
+  let written = false; // by a button, so nobody means to edit it
+  function setSearch(q, settle) { written = !!q; $('q').value = q; search(q, settle); steps(); }
   function steps() {
     const typed = !!$('q').value, many = matches.length > 0;
     $('clear').hidden = !typed; $('slash').hidden = typed;
@@ -788,7 +791,8 @@
   });
   const sameName = (name) => setSearch(`^${name}$`, 0);
 
-  $('q').addEventListener('input', () => { search($('q').value.trim()); steps(); });
+  $('q').addEventListener('click', () => { if (written) $('q').select(); written = false; });
+  $('q').addEventListener('input', () => { written = false; search($('q').value.trim()); steps(); });
   $('clear').addEventListener('click', () => { setSearch(''); $('q').focus(); });
   $('next').addEventListener('click', () => step(1));
   $('prev').addEventListener('click', () => step(-1));

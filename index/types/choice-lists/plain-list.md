@@ -3,7 +3,7 @@
 
 Labels under a question, one line each. Click a line to select it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to seven options with labels that need no explaining
@@ -99,7 +99,7 @@ The same list in one column. Rows grow from 34 to 44 px and marks from 16 to 20 
 ## Tested by agents, not by people
 
 - Feel: Two presses and done. The bare labels left me guessing what each one costs, and Other let me say something that was not listed.
-- Reached 8 of 10 goals, 1.6 presses on average, ease 6 of 7
+- Reached 8 of 14 goals, 1.4 presses on average, ease 4.9 of 7
 - Easy: The whole row can be pressed, not only the circle; Pressing Other puts the cursor in its field; Arrow keys go round the ends and skip the option that is off
 - Hard: No price or date without hint text; After an error is solved an empty line stays under the question until the next submit
 - Verdict: ship

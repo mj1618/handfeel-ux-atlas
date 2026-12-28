@@ -358,7 +358,7 @@
     if (!turn) return;
     if (Math.sign(turn) !== Math.sign(rate)) rate = 0;   // changing direction is always precise
     rate += (turn / dt - rate) * (1 - Math.exp(-dt / 0.07));
-    const f = clamp((Math.abs(rate) - 12) / 24, 0, 1), gain = 1 + 3 * f * f * (3 - 2 * f); // 5 minutes a click, up to 20
+    const f = clamp((Math.abs(rate) - 8) / 20, 0, 1), gain = 1 + 3 * f * f * (3 - 2 * f); // 5 minutes a click, up to 20
     budget = Math.min(4, budget + TOP_SPEED * dt);
     const step = Math.min(Math.abs(turn) * gain, budget);
     budget -= step;
@@ -378,6 +378,7 @@
   }, { passive: false });
 
   /* ---- finger on the sun, or anywhere else on the face ---- */
+  const FLICK = 160; // px a second
   let grab = null, dragged = false;
   root.addEventListener('pointerdown', (e) => {
     if (e.button || grab) return;
@@ -407,7 +408,8 @@
     if (e.pointerId !== grab?.id) return;
     const { v, live, at } = grab;
     grab = null; root.classList.remove('is-held');
-    if (live) release(e.type === 'pointerup' && e.timeStamp - at < 60 ? v / W * DAY / STEP : 0);
+    // Only a real flick rolls on. A calm drag stays where it was let go, on the event it has reached.
+    if (live) release(e.type === 'pointerup' && e.timeStamp - at < 60 && Math.abs(v) > FLICK ? v / W * DAY / STEP : 0);
     else if (away) later();
   };
   addEventListener('pointerup', drop);

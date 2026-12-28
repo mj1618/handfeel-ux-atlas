@@ -82,7 +82,7 @@ Two tiles per row. The preview comes below the tiles, and the count and the butt
 ## Also consider
 
 - [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.
-- [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md): Let someone choose one of a few options, with all of them in view.
+- [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
 - [Feed pages](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
 - [Shop home pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md): Get visitors quickly to a product they want, or show new ones what the shop sells.
 

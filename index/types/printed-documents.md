@@ -3,7 +3,7 @@
 
 Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 61 of 100, which is how likely a normal product needs this. Also called: print layout, print view, print stylesheet, print preview, save as PDF, PDF export, PDF template, invoice PDF, packing slip, delivery note, pick list, customer statement, label printing, barcode labels, certificate, print at home ticket, document template, page breaks, paged media, A4 and Letter.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -33,37 +33,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Invoice PDF (`invoice-pdf`)
 
-Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes. Best for: Anything with lines and a sum that goes to somebody outside: invoice, quote, order confirmation, credit note, receipt. Avoid when: The reader only needs one figure and a button. Then an email or a payment page does it, with this as the attachment.
+Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes. Best for: Anything with lines and a sum that goes to somebody outside: invoice, quote, order confirmation, credit note, receipt. Avoid when: The reader only needs one figure and a button. Then an email or a payment page does it, with this as the attachment. In the test: What you see is what prints. The only decision is the paper, and a bad page end is pointed out with a button that repairs it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/invoice-pdf.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/invoice-pdf.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/invoice-pdf-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/invoice-pdf.html)
 
 ### 2. Account statement (`account-statement`)
 
-Opening balance, every invoice and payment, closing balance, and a slip to cut off and pay with. Best for: Customers with several invoices a month, tenants, members, patients and suppliers who settle once a month. Avoid when: There is one unpaid invoice. Send that invoice again, with a reminder.
+Opening balance, every invoice and payment, closing balance, and a slip to cut off and pay with. Best for: Customers with several invoices a month, tenants, members, patients and suppliers who settle once a month. Avoid when: There is one unpaid invoice. Send that invoice again, with a reminder. In the test: Answers "what do we owe" on one page. The period can be typed in ordinary words, and the slip appears only when the balance is current.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/account-statement.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/account-statement.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/account-statement-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/account-statement.html)
 
 ### 3. Print template editor (`template-editor`)
 
-Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones. Best for: Products where each business sends its own invoices, quotes or slips and wants its own words and columns. Avoid when: Only logo and address differ. Then two fields in the settings are enough.
+Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones. Best for: Products where each business sends its own invoices, quotes or slips and wants its own words and columns. Avoid when: Only logo and address differ. Then two fields in the settings are enough. In the test: Change a column and see four real invoices checked at once. Trouble shows before saving. On a phone, settings and page are far apart.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/template-editor.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/template-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/template-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/template-editor.html)
 
 ### 4. Batch print (`batch-print`)
 
-Tick orders and documents, see every page in the order it leaves the printer, then print all at once. Best for: Packing tables, month-end invoices, school reports: more than about five documents at a time. Avoid when: One document at a time is the normal case. A print button on the record is quicker.
+Tick orders and documents, see every page in the order it leaves the printer, then print all at once. Best for: Packing tables, month-end invoices, school reports: more than about five documents at a time. Avoid when: One document at a time is the normal case. A print button on the record is quicker. In the test: The strongest for a pile of papers: it names the few odd ones first and picks up after a jam. Finding one customer among the pages is slower.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/batch-print.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/batch-print.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/batch-print-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/batch-print.html)
 
 ### 5. Pick list to tick off (`pick-list`)
 
-Place first, large quantities, a box to tick and room to write, in the order you walk. Best for: Work done standing up with full hands: picking, packing, stock counts, cleaning rounds, equipment checks. Avoid when: Everybody carries a scanner or phone and the list changes by the minute. Then use a screen.
+Place first, large quantities, a box to tick and room to write, in the order you walk. Best for: Work done standing up with full hands: picking, packing, stock counts, cleaning rounds, equipment checks. Avoid when: Everybody carries a scanner or phone and the list changes by the minute. Then use a screen. In the test: Reads like a tool: place, large quantity, box to tick. A late change gives one small page instead of a second full list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/pick-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/pick-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/pick-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/pick-list.html)
 
 ### 6. Label sheet (`label-sheet`)
 
-Set how many of each, press the first free label on the sheet, and see where every label lands. Best for: Shelf and price labels, address labels, name badges and asset tags on ready-made sticker sheets. Avoid when: There is a label printer with a roll. Then print one label per page, with no sheet to fill.
+Set how many of each, press the first free label on the sheet, and see where every label lands. Best for: Shelf and price labels, address labels, name badges and asset tags on ready-made sticker sheets. Avoid when: There is a label printer with a roll. Then print one label per page, with no sheet to fill. In the test: You see where every sticker lands before you waste one. Pressing the first free label is quicker than counting.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/label-sheet.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/label-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/label-sheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/label-sheet.html)
 
 ### 7. Certificate with a check code (`certificate-with-code`)
 
-One page with a name, a date and a code. Anybody can scan it and see if it is real. Best for: Course certificates, tickets, permits, vouchers and warranties that are shown to somebody who does not know you. Avoid when: Nobody will ever check it, or a pass on the phone does the job. A thank-you needs no code.
+One page with a name, a date and a code. Anybody can scan it and see if it is real. Best for: Course certificates, tickets, permits, vouchers and warranties that are shown to somebody who does not know you. Avoid when: Nobody will ever check it, or a pass on the phone does the job. A thank-you needs no code. In the test: The paper and what a stranger sees when checking it stand side by side, so it is clear what the code is for.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/certificate-with-code.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/certificate-with-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/certificate-with-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/certificate-with-code.html)
 
 ## Pitfalls
@@ -81,6 +81,37 @@ One page with a name, a date and a code. Anybody can scan it and see if it is re
 - Writing "Printed" when the dialog closes. The browser does not know if paper came out, so ask.
 - Changing documents that were already sent when the template changes. Keep the file that went out.
 - A file called document.pdf. Name it by number and customer.
+- A preview that cannot be enlarged. On a phone a whole page is under half its size: a press should open that spot at real size.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A document with lines and a total for one customer: **Invoice PDF**. One press to print with nothing to set, and it held the longest customer and a slipping total without cutting anything.
+- Best for A customer who asks what is still open: **Account statement**. "jan to dec" typed in the period gave 3 pages with carried balances. The slip only appears when the balance is current.
+- Best for Checking that a layout survives your worst documents: **Print template editor**. The longest names were one press away, and a column that was too narrow was named, blocked and repaired with one press.
+- Best for Many papers at once, with a few odd ones between them: **Batch print**. It named the missing street before printing, repaired it in two presses, and went on at page 12 after a stop.
+- Best for Work done on your feet with paper in hand: **Pick list to tick off**. Place and quantity are the largest things on the page, and a late change printed as one page instead of three.
+- Best for Stickers, above all on half-used sheets: **Label sheet**. One press on the first free label moved everything, and the longest address still fitted.
+- Best for Paper that a stranger must be able to trust: **Certificate with a check code**. Valid, ended, withdrawn, used and unknown codes each gave a clear answer with the reason.
+- Best for Correcting something from a phone: **Batch print**. Problems stand first on the screen. The template editor works there too, but its page starts about 1,250 px down, below all settings.
+
+Goals:
+1. I need this in my hand, now.
+2. It goes to our American office, so it has to suit what they load.
+3. Let me read the tiny bits properly before it leaves.
+4. Take the most awkward one we have, very long or very wordy. Is anything lost or chopped off?
+5. Something about this one is off. What is it, and what can I do?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Invoice PDF | 5/5 | 1.6 | 5/5 | 6.2 | 5/5 | 1.6 | 5/5 | 5.8 | 0 |
+| Account statement | 5/5 | 1.2 | 5/5 | 6.2 | 5/5 | 1.2 | 5/5 | 5.8 | 0 |
+| Print template editor | 5/5 | 0.8 | 5/5 | 6.6 | 5/5 | 1 | 5/5 | 5.2 | 0 |
+| Batch print | 5/5 | 1.2 | 5/5 | 6 | 5/5 | 1.4 | 5/5 | 5.2 | 0 |
+| Pick list to tick off | 5/5 | 0.8 | 5/5 | 6.6 | 5/5 | 0.8 | 5/5 | 5.8 | 0 |
+| Label sheet | 5/5 | 1.6 | 5/5 | 6.2 | 5/5 | 1.6 | 5/5 | 5.6 | 0 |
+| Certificate with a check code | 5/5 | 1.4 | 5/5 | 6 | 5/5 | 1.4 | 5/5 | 5.8 | 0 |
 
 ## Often used with it
 

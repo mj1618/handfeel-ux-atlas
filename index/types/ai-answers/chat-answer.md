@@ -3,7 +3,7 @@
 
 Your question, then a written answer you can stop, retry, copy or ask differently.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
 Rebuild it with the product's own components. 
 
 - Best for: General questions, and as the base for every other option here
@@ -97,7 +97,7 @@ The chat fills the screen, the box sits at the bottom. Enter makes a new line an
 - [Prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.
 - Alternative to [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
 - Alternative to [Was this helpful](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/helpful-or-not.md) in Ratings and reviews: Yes and No under the content. Only No opens a short question.
-- Alternative to [Answer that shows what changed](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/what-changed-since-last-time.md): Ask the same question again and see then, now and the difference.
+- Alternative to [Ask about selected text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-about-selected-text.md): Select words in an answer and ask about them beside it. The main chat stays as it is.
 
 ## Tested by agents, not by people
 

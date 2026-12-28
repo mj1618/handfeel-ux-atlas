@@ -4,7 +4,7 @@
 Marks which passages you typed, AI wrote or you pasted, and which nobody has checked.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Text somebody answers for: articles, reports, course work, health and legal notes.
 - Avoid when: Private notes and quick messages, or when people would feel watched.
@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Changing a passage does not count as checking it, and a checked one has to be checked again after a change
 - The share counts words by who wrote them, rounded so that the three make 100
 - Undo and redo bring back the origin with the words
-- Deleting a passage takes it off the list. Remove passage can be undone
+- Deleting a passage takes it off the list. Remove passage can be undone from a short message, which goes away as soon as you type
 - Pasted text of one letter counts as typed. Something pasted into the middle of a passage cuts it in two
 - Hiding the marks changes only the view. The record goes on
 
@@ -84,3 +84,11 @@ Shares and list stand under the text. The card stands at the bottom edge, and th
 - [Version history](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
 - [Answer with citations](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
 - Alternative to [AI visit note review](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/ai-visit-note-review.md) in Health app screens: An AI drafts the note from the recording; press a sentence to see the words it came from.
+
+## Tested by agents, not by people
+
+- Feel: A quiet record beside the text. It does little for the words themselves, but nothing unread can hide.
+- Reached 8 of 10 goals, 1.2 presses on average, ease 4.6 of 7
+- Easy: One press on a passage tells where it came from, when, and that nobody checked it; The list gives the same way in as the colours, with the keyboard too; Undo brought back a removed passage with its origin and its place in the list
+- Hard: It says who wrote a passage, not whether it is true; It cannot improve a paragraph, only remove it; On a phone the list is below the text, so you scroll between the two
+- Verdict: ship

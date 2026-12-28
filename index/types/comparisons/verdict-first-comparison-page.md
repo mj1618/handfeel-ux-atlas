@@ -55,7 +55,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The needs become a list. The chosen one opens right below its own line, and the line that was pressed stays where it is, unless the page is already at its top. The filled button has the full width. The table keeps the names of the facts pinned and slides sideways.
+The needs become a list. The chosen one opens right below its own line, and the line that was pressed stays where it is, unless the page is already at its top. The picture is small and stands beside the sentence, so all four needs fit on the first screen. The filled button has the full width. The table keeps the names of the facts pinned, and slides by itself to the column of the chosen need.
 
 ## Accessibility
 
@@ -89,7 +89,7 @@ The needs become a list. The chosen one opens right below its own line, and the 
 ## Tested by agents, not by people
 
 - Feel: Like asking somebody who knows. The line "Not for you if" makes it believable.
-- Reached 8 of 10 goals, 0.6 presses on average, ease 5.3 of 7
+- Reached 12 of 16 goals, 0.8 presses on average, ease 4.9 of 7
 - Easy: The answer needs no press; Your own need is one press away; The catch of each one is written down
-- Hard: Needs outside the four on offer find nothing; On a phone the table shows two of four columns
+- Hard: A need outside the four on offer sends you to the table; On a phone the table shows two of four columns, though it slides to the chosen one; Nothing else can be put in
 - Verdict: ship

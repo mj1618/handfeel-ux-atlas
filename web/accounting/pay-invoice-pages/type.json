@@ -17,7 +17,12 @@
     "payment page",
     "payment request",
     "pay a bill online",
-    "customer payment portal"
+    "customer payment portal",
+    "short payment",
+    "short pay",
+    "invoice dispute",
+    "dispute a charge",
+    "pay the undisputed amount"
   ],
   "tags": [
     "payment",
@@ -28,7 +33,9 @@
     "deposit",
     "instalments",
     "statement",
-    "approval"
+    "approval",
+    "dispute",
+    "credit note"
   ],
   "decide": [
     {
@@ -45,6 +52,11 @@
       "if": "The same customers have several open invoices",
       "use": "statement-pick-invoices",
       "because": "They tick what they pay and make one payment."
+    },
+    {
+      "if": "Customers hold back an invoice over one wrong line",
+      "use": "dispute-line-pay-rest",
+      "because": "They mark that line, pay the rest at once, and you get the reason with the money."
     },
     {
       "if": "The price is paid in steps as the work goes on",
@@ -119,6 +131,14 @@
         "Good, two bars to press",
         "After the second person",
         "High: two pages, messages"
+      ],
+      "dispute-line-pay-rest": [
+        "The invoice",
+        "Best: question a line in place",
+        "Two, and four for a question",
+        "Good, form opens under the line",
+        "At once, except the questioned part",
+        "High: tax split, credit notes"
       ]
     }
   },
@@ -143,7 +163,8 @@
     "Red banners, countdowns or threats on an invoice that is a few days late.",
     "New bank details in an email. Say on the page that the account never changes by email, and how to check.",
     "A second press that charges twice, or that charges at all. Pay stops at the first press, and Pay in a sheet ignores the double tap that opened it.",
-    "A receipt that goes only to the person who paid. The bookkeeper needs it, with tax and invoice number."
+    "A receipt that goes only to the person who paid. The bookkeeper needs it, with tax and invoice number.",
+    "Pay all or nothing when one line is wrong. People put the whole invoice aside, or pay an odd amount that nobody can explain."
   ],
   "usedIn": [
     "accounting-screen",
@@ -293,6 +314,78 @@
       "howUsed": "Customers comment on invoices, dispute them, bring in colleagues and pay in full or in part on one page. Used for the question and \"Something is wrong\" in approve-then-pay.",
       "accessed": "2026-12-28",
       "verified": true
+    },
+    {
+      "title": "Short paid invoices: how to handle",
+      "url": "https://www.versapay.com/resources/short-paid-invoice-how-to-handle",
+      "product": "Versapay",
+      "publisher": "Versapay",
+      "howUsed": "Customers can make a short payment in the portal, must give a reason, and can leave a note on the invoice. Lists missing items, broken items and billing errors as usual reasons. Used for the required reason in dispute-line-pay-rest.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Create and monitor disputes in the 8x8 billing portal",
+      "url": "https://help.8x8.com/docs/create-and-monitor-disputes-in-the-8x8-billing-portal",
+      "product": "8x8 billing portal",
+      "publisher": "8x8",
+      "howUsed": "A dispute per invoice with an amount and a subject, its status, comments, documents and the amount approved in the end. Used for following a question until it is settled.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Understanding payments in PeopleSoft Classic eBill Payment",
+      "url": "https://docs.oracle.com/cd/G47724_01/fscm92pbr55/eng/fscm/sebp/UnderstandingPaymentsInPeopleSoftClassicEBillPayment.html",
+      "product": "PeopleSoft eBill Payment",
+      "publisher": "Oracle",
+      "howUsed": "To pay less than an invoice, the customer gives a reason and comments, which start a conversation. The invoice stays open for the rest. Used for sending reason and payment together.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Invoice disputes",
+      "url": "https://help.ilab.agilent.com/37451-billing/291725-invoice-disputes.html",
+      "product": "iLab",
+      "publisher": "Agilent",
+      "howUsed": "A flag on one line of the invoice, a reason from a list, and an answer on the same line. Used for questioning a line in place.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "How do I dispute a charge on my Bandwidth invoice?",
+      "url": "https://www.bandwidth.com/support/en/articles/12823812-how-do-i-dispute-a-charge-on-my-bandwidth-invoice",
+      "product": "Bandwidth",
+      "publisher": "Bandwidth",
+      "howUsed": "The customer names the line, the amount and the reason, and still pays the rest by the due day. Used for the rule that only the questioned part waits.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Invoice disputes",
+      "url": "https://docs.upflow.io/en-us/core-entities/invoices/invoice-disputes.md",
+      "product": "Upflow",
+      "publisher": "Upflow",
+      "howUsed": "A dispute with a reason, raised by the customer in the portal, takes the invoice out of the reminders while it stays visible. Used for pausing reminders.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Invoice disputes: how to handle them",
+      "url": "https://www.xero.com/us/guides/invoice-dispute/",
+      "product": "Xero",
+      "publisher": "Xero",
+      "howUsed": "Advice to sellers to get the part that is not in dispute paid while they sort out the rest. Used for the purpose of dispute-line-pay-rest.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Issue credit notes",
+      "url": "https://docs.stripe.com/invoicing/dashboard/credit-notes.md",
+      "product": "Stripe Invoicing",
+      "publisher": "Stripe",
+      "howUsed": "A credit note for a quantity or an amount of one invoice line, with its tax, and discounts split over the lines. Used for the sum in question and for Accept.",
+      "accessed": "2026-12-28",
+      "verified": true
     }
   ],
   "variants": [
@@ -307,7 +400,7 @@
       "usefulness": 67,
       "idea": "The whole invoice on the left, the amount and the ways to pay on the right.",
       "bestFor": "Most invoices to businesses. The person can check every line and pay without leaving the page.",
-      "avoidWhen": "The sum is small and known, or nearly everybody opens it on a phone. Then the amount and one button do it.",
+      "avoidWhen": "The sum is small and known, or nearly everybody opens it on a phone. Then the amount and one button do it. Take client-portal-pages/approve-and-pay-portal when a client has quotes and invoices in one place; this one when an email leads to a single invoice.",
       "tradeoffs": {
         "gains": [
           "The proof is beside the decision",
@@ -317,7 +410,8 @@
         "costs": [
           "On a phone the payment is below the invoice, so it needs a bar at the bottom",
           "More to read than a known sum needs",
-          "Card fields are in view before anybody decided to use a card"
+          "Card fields are in view before anybody decided to use a card",
+          "One wrong line holds up the whole sum: there is only a general question"
         ]
       },
       "seenIn": [
@@ -418,7 +512,8 @@
         "amount-first-payment-link",
         "approve-then-pay",
         "client-portal-pages/approve-and-pay-portal",
-        "checkouts/on-account"
+        "checkouts/on-account",
+        "dispute-line-pay-rest"
       ],
       "states": [
         "default",
@@ -581,7 +676,7 @@
       "usefulness": 56,
       "idea": "All open invoices with tick boxes. Pay one, some or all of them in one payment.",
       "bestFor": "Regular customers with several open invoices: wholesale, trades, agencies, schools, property.",
-      "avoidWhen": "Customers normally have one invoice. Show that invoice and not a list with one row.",
+      "avoidWhen": "Customers normally have one invoice. Show that invoice and not a list with one row. Take billing-pages/several-to-pay when the customer is signed in and also needs the history with a running balance; this one when they open a link from an email and only want to pay.",
       "tradeoffs": {
         "gains": [
           "One payment, one receipt, for many invoices",
@@ -699,6 +794,157 @@
       "apps": [
         "any"
       ],
+      "id": "dispute-line-pay-rest",
+      "name": "Dispute a line and pay the rest",
+      "usefulness": 52,
+      "idea": "Mark the line that is wrong, say why, and pay the rest now.",
+      "bestFor": "Wholesale, trades and services with several lines on an invoice, where a missing item or a wrong price holds up the whole payment.",
+      "avoidWhen": "The invoice has one line, it is paid before delivery, or your terms ask for the full sum. Then the general question on invoice-with-pay-panel is enough.",
+      "tradeoffs": {
+        "gains": [
+          "The part nobody disagrees about is paid at once",
+          "The seller gets line, reason and money together, so no odd amount to explain",
+          "Only the questioned part waits, and reminders pause for that part alone"
+        ],
+        "costs": [
+          "Somebody has to answer each question, and quickly",
+          "May invite questions about lines that would have been paid",
+          "Tax, discounts and credit notes must be right for a part of a line"
+        ]
+      },
+      "seenIn": [
+        "Versapay short payments with a reason",
+        "PeopleSoft eBill Payment",
+        "iLab invoice line disputes"
+      ],
+      "spec": {
+        "anatomy": [
+          "Top bar: name and mark of the sender, and a phone number that can be pressed",
+          "Title: \"Invoice INV-2046 from Alder Joinery\". Under it who it is for and what it is about",
+          "Left: the invoice with all its lines and totals. Under the price of each line a quiet grey \"Something wrong?\"",
+          "The form that opens under a line: six reasons, then what that reason needs, a note, \"Add a photo\", a sentence with the result, \"Take $352.00 off for now\" and Cancel",
+          "A line in question keeps its price. Under it a grey box: \"$352.00 in question\", \"1 of 4 not received\", the note, Change and \"It is fine after all\"",
+          "Right, 384 px, stays in view: \"To pay now\" with the amount in 32 px and the due day. Under it what is left to pay, less each line in question, and \"$352.00 waits for an answer from Alder Joinery\"",
+          "Card or bank transfer, where the receipt goes, \"Your question goes with the payment\", the button with the new amount, and \"Send the question now, pay later\"",
+          "The page the seller gets: who paid what, then each question with line, reason, note and photo, and two answers: \"Accept, credit $352.00\" or \"Send explanation\""
+        ],
+        "flow": [
+          "Open the link. It looks like a normal invoice with the full amount",
+          "Press \"Something wrong?\" under the shelves. The form opens under that line, nothing covers the invoice",
+          "Choose Not received and enter that 3 arrived. The sentence says \"$320.00 plus GST. You would pay $4,268.00 now.\"",
+          "Press Take $352.00 off for now. The line is marked, the panel and the button change to $4,268.00",
+          "Pay. The question goes with the payment",
+          "The panel says what was paid and what waits. Nothing more to do",
+          "The seller accepts, which makes a credit note, or explains why the line is right",
+          "The same link shows the answer. After Accept nothing is left. After an explanation the $352.00 is open again: pay it, or press I do not agree"
+        ],
+        "behaviour": [
+          "Nothing is taken off without a reason. No reason is chosen at the start",
+          "Not received asks how many arrived. Damaged asks how many are damaged. Wrong quantity and Wrong price ask for the right one. Not ordered takes the whole line. Something else asks for an amount and needs a note",
+          "For a line with a quantity of one, Wrong quantity is left out, Not received takes the whole line, and Damaged asks for an amount",
+          "The sum in question is the difference before tax, plus the tax of that line, rounded to the cent. A discount on the whole invoice is split over the lines by price first",
+          "The person never types the sum to pay. It is always what is left, less what is in question, less a transfer on its way",
+          "Earlier payments stay counted. When the lines in question come to as much as what is left, there is nothing to pay now, the ways to pay go away and the button is \"Send the question\"",
+          "Several lines can be in question at once, each with its own reason and its own answer",
+          "Card details that were typed stay when a line is taken off or put back",
+          "Pay stops when a form has a reason chosen but was not taken off. It leads there and says so. A form with nothing chosen just closes",
+          "A refused card sends nothing: the question stays a draft",
+          "The invoice itself never changes. Accept adds a credit note under the total, with its own number",
+          "The questioned part is not late while it waits, and gets no reminders. The rest keeps its due day and its reminders",
+          "After an explanation that part is due on the old day, or seven days after the answer if that is later",
+          "\"It is fine after all\" takes a question back at any time and tells the seller if it was sent",
+          "With a transfer, the amount to copy is the new one and the reference stays the invoice number"
+        ],
+        "states": [
+          "default: one of four shelves is in question, not sent yet",
+          "as-it-opens: the invoice before anybody pressed anything",
+          "line-open: the form under the shelves, filled in",
+          "nothing-to-pay-now: the desk is damaged, and its price is all that was left",
+          "card-refused: the question is kept",
+          "question-sent: sent without paying. \"Question sent today. The rest is still due Fri 8 January.\"",
+          "rest-paid: receipt for $4,268.00, and $352.00 waits",
+          "seller-page: what the seller gets",
+          "accepted: credit note, nothing left to pay",
+          "explained: the answer, and $352.00 to pay or to disagree with"
+        ],
+        "keyboard": [
+          "Tab: from line to line through \"Something wrong?\", then the payment",
+          "Enter on \"Something wrong?\": open the form, focus on the first reason",
+          "Arrow keys: change the reason",
+          "Arrow up, arrow down in the number: one more, one fewer",
+          "Enter in the number or the amount: take it off",
+          "Escape: close the reply or the general question"
+        ],
+        "phone": "One column: the invoice, then the payment. The form opens under its line at full width, with the reasons in two columns. The bar at the bottom shows the new amount and \"$352.00 in question\", and leads to the payment. After paying, the receipt and the waiting part come before the invoice.",
+        "a11y": [
+          "Each button is named with its line: \"Something wrong? Wall shelves in oak, 1.2 m\"",
+          "The reasons are a radio group named \"What is wrong with this line?\"",
+          "After taking a line off, focus goes to its box and the new sum is read out once, not on every key",
+          "Cancel returns the focus to the button that opened the form",
+          "After paying, focus goes to \"Paid $4,268.00\"",
+          "In question, waiting and answered are said in words, not only by colour"
+        ],
+        "copy": [
+          "\"Something wrong?\", not \"Dispute\". It is a question, not a case",
+          "\"Take $352.00 off for now\". \"For now\" says that it is not decided",
+          "\"$352.00 waits for an answer from Alder Joinery\", never \"Balance outstanding\"",
+          "\"Until then this part is not late, and no reminders come for it.\"",
+          "The seller's buttons: \"Accept, credit $352.00\" and \"Send explanation\", never \"Reject\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page in one column. A photo of the damaged item comes straight from the camera"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "To the seller: \"Northgate Dental paid $4,268.00 and has a question about $352.00\", with the reason and one link to answer"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "At the delivery door: mark what is missing while the driver is still there"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "For the seller only a notice that a question came. For the customer that it was answered"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "A line struck out by hand with the reason beside it, returned with the payment slip"
+        }
+      ],
+      "alternatives": [
+        "invoice-with-pay-panel",
+        "part-payment-schedule",
+        "quotes/ask-for-a-change",
+        "returns-refunds/self-service-return-request"
+      ],
+      "states": [
+        "default",
+        "as-it-opens",
+        "line-open",
+        "nothing-to-pay-now",
+        "card-refused",
+        "question-sent",
+        "rest-paid",
+        "seller-page",
+        "accepted",
+        "explained"
+      ],
+      "height": 930
+    },
+    {
+      "origin": "sourced",
+      "width": "full",
+      "apps": [
+        "any"
+      ],
       "id": "part-payment-schedule",
       "name": "Deposit and instalments",
       "usefulness": 51,
@@ -801,7 +1047,8 @@
       "alternatives": [
         "invoice-with-pay-panel",
         "client-portal-pages/project-timeline-portal",
-        "timelines/next-above-past"
+        "timelines/next-above-past",
+        "dispute-line-pay-rest"
       ],
       "states": [
         "default",
@@ -1050,7 +1297,8 @@
         "invoice-with-pay-panel",
         "plan-pickers/share-checkout-with-payer",
         "client-portal-pages/approve-and-pay-portal",
-        "checkouts/on-account"
+        "checkouts/on-account",
+        "dispute-line-pay-rest"
       ],
       "states": [
         "default",

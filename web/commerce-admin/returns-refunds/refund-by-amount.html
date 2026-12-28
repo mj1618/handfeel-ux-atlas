@@ -64,13 +64,14 @@ const land = (id) => { const h = by(id); if (h) { h.focus({ preventScroll: true 
 // ==== This option ====
 // Mia may refund up to $100.00 alone. Her manager Ruth Bell gets everything above that.
 const WHY = ['Goodwill, customer keeps the goods', 'Arrived late', 'Price was wrong', 'Paid twice', 'Order cancelled', 'Other'], ROLE_LIMIT = 100;
-let past, text, why, limit, note;
-const rest = () => r2(PAID - past), val = () => { const s = text.replace(/[\s,$]/g, ''); return /^\d*\.?\d*$/.test(s) && s !== '' && s !== '.' ? parseFloat(s) : NaN; };
+let past, text, why, limit, note, day, asked, pressing = false, waits;
+const rest = () => r2(PAID - past - waits), val = () => { const s = text.replace(/[\s$]/g, '').replace(/^(\d+),(\d\d?)$/, '$1.$2').replace(/,/g, ''); return /^\d*\.?\d*$/.test(s) && s !== '' && s !== '.' ? parseFloat(s) : NaN; };
 const quick = () => [['All of it', rest()], ['Delivery', POSTAGE], ['10%', r2(PAID * .1)], ['20%', r2(PAID * .2)]].filter(([, n], i) => !i || n < rest());
-function make(k) { past = 0; text = '33.12'; why = WHY[0]; limit = Infinity; note = '';
+function make(k) { past = 0; day = 'on 22 December'; asked = false; waits = 0; text = '33.12'; why = WHY[0]; limit = Infinity; note = '';
   if (k === 'nothing-typed') { text = ''; why = ''; } if (k === 'too-much') text = '350.00'; if (k === 'everything') { text = '331.20'; why = WHY[4]; } if (k === 'part-refunded') { past = 134.10; text = '27.00'; } if (k === 'needs-approval') { limit = ROLE_LIMIT; text = '161.10'; why = WHY[2]; } }
 function draw() {
-  by('page').innerHTML = `<form class="box" id="f" novalidate><header class="head"><h1 id="h" tabindex="-1">Refund order 6214</h1><p>Elena Marsh paid $331.20 on 14 December.${past ? ` $134.10 was refunded on 22 December.` : ''}</p></header><div class="body">
+  if (!rest()) { by('page').innerHTML = `<section class="box"><header class="head"><h1 id="h" tabindex="-1">Nothing left to refund</h1><p>Order 6214. Elena Marsh has all ${money(PAID)} back.</p></header><div class="body"></div></section>`; return; }
+  by('page').innerHTML = `<form class="box" id="f" novalidate><header class="head"><h1 id="h" tabindex="-1">Refund order 6214</h1><p>Elena Marsh paid $331.20 on 14 December.${past ? ` ${money(past)} was refunded ${day}.` : ''}${waits ? ` ${money(waits)} is waiting for Ruth to approve.` : ''}</p></header><div class="body">
     <div class="big"><label class="ui-label" for="amt">Amount <span class="ui-label__hint">Up to ${money(rest())}</span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input" id="amt" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${esc(text)}" aria-describedby="amte"><span class="ui-control__affix mute" style="font-size:var(--fs-14);font-weight:400">AUD</span></div><p class="ui-error" id="amte" hidden></p>
       <div class="quick" role="group" aria-label="Common amounts">${quick().map(([a, n]) => `<button class="ui-btn" type="button" data-amt="${n.toFixed(2)}" aria-pressed="false"><b>${a}</b> <span>${money(n)}</span></button>`).join('')}</div></div>
     <div><div class="bar" aria-hidden="true"><i class="past" style="width:${past / PAID * 100}%"></i><i id="b" style="width:0%"></i></div><p class="keys" id="keys" aria-live="polite"></p></div>
@@ -81,28 +82,33 @@ function draw() {
   ui.enhance(by('page')); update(ui.state === 'too-much');
 }
 function update(judge) {
+  if (judge === 'send') asked = true; if (text) asked = false;
   const n = val(), over = n > rest(), ok = n > 0 && !over, err = by('amte'), amt = by('amt');
   // Too much is said while typing: more digits cannot repair it. Everything else waits until the field is left.
-  const bad = over ? `<span>Only ${money(rest())} can still be refunded. <button class="fix" type="button" data-amt="${rest().toFixed(2)}">Use ${money(rest())}</button></span>` : judge && text && !(n > 0) ? '<span>Type an amount, such as 33.12</span>' : judge === 'send' && !text ? '<span>Type how much to refund</span>' : '';
+  const bad = over ? `<span>Only ${money(rest())} can still be refunded. <button class="fix" type="button" data-amt="${rest().toFixed(2)}">Use ${money(rest())}</button></span>` : judge && text && !(n > 0) ? '<span>Type an amount, such as 33.12</span>' : asked ? '<span>Type how much to refund</span>' : '';
   if (err.dataset.t !== bad) { err.dataset.t = bad; err.innerHTML = bad ? ui.icon('alert', 'sm') + bad : ''; } err.hidden = !bad; amt.toggleAttribute('aria-invalid', !!bad); if (bad) amt.setAttribute('aria-invalid', 'true');
   document.querySelectorAll('.quick button').forEach((b) => b.setAttribute('aria-pressed', String(ok && +b.dataset.amt === n)));
   by('b').style.width = `${ok ? n / PAID * 100 : 0}%`; by('keys').innerHTML = ok ? `<span>Elena gets <b>${money(n)}</b></span><span>You keep <b>${money(rest() - n)}</b></span>` : `<span>You keep <b>${money(rest())}</b></span>`;
   const boss = ok && n > limit; by('to').hidden = !ok;
-  if (ok) by('to').innerHTML = `${split(n, r2(CARD - past)).map(([a, b]) => `<div><span>To ${a.replace('Gift', 'gift')}</span><span class="ui-num">${money(b)}</span></div>`).join('')}<p class="small mute">${boss ? 'You can refund up to $100.00 yourself. Ruth Bell has to approve this one first.' : `On the card by Tuesday 5 January. Elena gets an email. Stock does not change, and a refund cannot be taken back.`}</p>`;
+  if (ok) by('to').innerHTML = `${split(n, Math.max(0, r2(CARD - past))).map(([a, b]) => `<div><span>To ${a.replace('Gift', 'gift')}</span><span class="ui-num">${money(b)}</span></div>`).join('')}<p class="small mute">${boss ? 'You can refund up to $100.00 yourself. Ruth Bell has to approve this one first.' : `On the card by Tuesday 5 January. Elena gets an email. Stock does not change, and a refund cannot be taken back.`}</p>`;
   const word = !ok ? 'Refund' : boss ? `Ask Ruth to approve ${money(n)}` : `Refund ${money(n)}`; if (by('go').textContent !== word) by('go').textContent = word; // a press in progress is lost when its words are replaced
 }
 function done(n, boss) {
-  by('page').innerHTML = `<section class="box"><header class="head"><h1 id="h" tabindex="-1">${boss ? `Ruth has been asked to approve ${money(n)}` : `${money(n)} refunded to Elena`}</h1><p>${boss ? 'Nothing is refunded yet. You get a message when she has decided.' : 'Order 6214, today at 11:20 am.'}</p></header><div class="body"><dl class="ui-dl ui-dl--rows">${split(n, r2(CARD - past)).map(([a, b]) => `<div><dt>${a}</dt><dd class="ui-num">${money(b)}</dd></div>`).join('')}${boss ? '' : '<div><dt>On the card by</dt><dd>Tuesday 5 January</dd></div>'}<div><dt>Reason</dt><dd>${esc(why === 'Other' ? note : why)}</dd></div><div><dt>${boss ? 'You keep if approved' : 'You keep'}</dt><dd class="ui-num">${money(rest() - n)}</dd></div></dl></div><footer><button class="ui-btn" data-back>Back to order 6214</button></footer></section>`;
+  by('page').innerHTML = `<section class="box"><header class="head"><h1 id="h" tabindex="-1">${boss ? `Ruth has been asked to approve ${money(n)}` : `${money(n)} refunded to Elena`}</h1><p>${boss ? 'Nothing is refunded yet. You get a message when she has decided.' : 'Order 6214, today at 11:20 am.'}</p></header><div class="body"><dl class="ui-dl ui-dl--rows">${split(n, Math.max(0, r2(CARD - past))).map(([a, b]) => `<div><dt>${a}</dt><dd class="ui-num">${money(b)}</dd></div>`).join('')}${boss ? '' : '<div><dt>On the card by</dt><dd>Tuesday 5 January</dd></div>'}<div><dt>Reason</dt><dd>${esc(why === 'Other' ? note : why)}</dd></div><div><dt>${boss ? 'You keep if approved' : 'You keep'}</dt><dd class="ui-num">${money(rest() - n)}</dd></div></dl></div><footer><button class="ui-btn" data-back>Back to order 6214</button></footer></section>`;
 }
 function show() { make(ui.state); if (ui.state === 'done') done(33.12); else draw(); }
 document.addEventListener('input', (e) => { if (e.target.id === 'amt') { text = e.target.value; update(); } if (e.target.id === 'other') { note = e.target.value.trim(); by('othere').hidden = true; } });
-document.addEventListener('focusout', (e) => { if (e.target.id === 'amt') { if (val() > 0) { text = val().toFixed(2); if (e.target.value !== text) e.target.value = text; } update(true); } });
+// Leaving the field checks it. Not in the middle of a press: a message that comes or goes moves the buttons, and the press misses
+function leave() { const a = by('amt'); if (!a || a === document.activeElement) return; if (val() > 0) { text = val().toFixed(2); ui.write(a, text); } update(true); }
+document.addEventListener('pointerdown', (e) => { pressing = !!e.target.closest('button'); }, true);
+['pointerup', 'pointercancel'].forEach((t) => document.addEventListener(t, () => { if (pressing) setTimeout(() => { pressing = false; leave(); }, 30); }, true));
+document.addEventListener('focusout', (e) => { if (e.target.id === 'amt' && !pressing) setTimeout(leave); });
 document.addEventListener('change', (e) => { if (e.target.id === 'why') { why = e.target.value; by('whye').hidden = true; e.target.removeAttribute('aria-invalid'); by('otherbox').hidden = why !== 'Other'; if (why === 'Other') by('other').focus(); } });
 document.addEventListener('submit', (e) => { e.preventDefault(); const n = val(); if (text) text = Number.isNaN(n) ? text : n.toFixed(2); update('send');
   if (!(n > 0) || n > rest()) return by('amt').focus(); if (!why) { by('whye').hidden = false; by('why').setAttribute('aria-invalid', 'true'); return by('why').focus(); } if (why === 'Other' && !note) { by('othere').hidden = false; return by('other').focus(); }
-  const go = by('go'); if (go.getAttribute('aria-busy') === 'true') return; go.setAttribute('aria-busy', 'true'); setTimeout(() => { if (!go.isConnected) return; done(n, n > limit); land('h'); }, 700); });
+  const go = by('go'); if (go.getAttribute('aria-busy') === 'true') return; go.setAttribute('aria-busy', 'true'); setTimeout(() => { if (!go.isConnected) return; const boss = n > limit; done(n, boss); land('h'); if (boss) waits = n; else { past = r2(past + n); day = 'today'; } }, 700); });
 document.addEventListener('click', (e) => { const a = e.target.closest('[data-amt]'); if (a) { text = a.dataset.amt; by('amt').value = text; update(); if (a.className === 'fix' || !a.isConnected) by('amt').focus(); }
-  if (e.target.closest('[data-back], [data-cancel]')) { make(e.target.closest('[data-cancel]') ? 'nothing-typed' : 'default'); draw(); land('h'); } });
+  if (e.target.closest('[data-back], [data-cancel]')) { if (ui.state === 'done' && !past) { past = 33.12; day = 'today'; } text = ''; why = ''; note = ''; asked = false; draw(); land('h'); } });
 show(); document.addEventListener('ui:state', show);
 </script>
 </body>

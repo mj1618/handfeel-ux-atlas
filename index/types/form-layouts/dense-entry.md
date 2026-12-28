@@ -3,7 +3,7 @@
 
 The whole record on one screen, filled with the keyboard only. Enter moves on.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Back offices that key in dozens of records a day from paper or by phone
@@ -90,6 +90,7 @@ The blocks stand one below the other and the fields grow to finger size. The foo
 - [Spreadsheet grid](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 - [Edit form in side panel](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/beside-the-list.md): The form opens in a panel on the right while the list stays in view.
 - [Paste from spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
+- [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
 
 ## Tested by agents, not by people
 

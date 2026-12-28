@@ -4,12 +4,12 @@
 Press a button in an empty field, give a few words, and get a draft to use or discard.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Descriptions, job ads, posts and emails that many people have to write and few like to start.
 - Avoid when: The text is one short line, or its value is that a person wrote it, such as a reference or an apology.
 - Gains: Nobody stares at an empty field; Facts come from the record, so they are not retyped; The field stays untouched until you choose
-- Costs: Texts start to sound alike; The whole draft has to be read; Weak words in, weak draft out
+- Costs: Texts start to sound alike; The whole draft has to be read; Cannot repair text you already have
 - Seen in: Shopify, Gmail, Google Docs
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/write-with-ai-button.html (add `?state=writing`, `?state=draft`, `?state=over-your-own-text`, `?state=used`, `?state=failed`, `?state=closed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/write-with-ai-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/write-with-ai-button-phone.jpg)
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Type a few words, untick facts that should stay out, press Write draft or Enter
 3. The draft appears word by word. Stop keeps what is there so far
 4. Press Use this draft. It goes into the field, the form closes and the cursor is in the text
-5. The foot line names what is still open: 1 question left: Pets allowed? Press it to select that gap and type the answer
+5. The foot line says Draft is in, with Undo, and names what is still open: 1 question left: Pets allowed? Press it to select that gap and type the answer
 
 ## Behaviour
 
@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Words that end with a question mark, and anything the record does not know, become a gap in square brackets. The AI does not guess
 - Write another adds a version. The arrows go through all versions of this round. Changing the words starts a new round
 - The words, ticks, tone and length stay when you go back with Change my words
-- Using a draft is one undo step, also when it replaced your own text
+- Using a draft is one undo step, also when it replaced your own text. Undo stands in the foot line until the next key, because a phone has no undo keys
 - A gap counts as open until its brackets are gone
 - The words for the AI are limited to 300 characters
 
@@ -88,3 +88,11 @@ The same form in one column inside the field's box, not a dialog, so the field s
 - [Saved replies](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
 - [Guided template editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/guided-template.md) in Text and block editors: The headings are there; each asks a question, and your answer becomes the text.
 - Alternative to [Inline autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/it-goes-on-for-you.md): Grey words finish your sentence; Tab takes them, typing on ignores them.
+
+## Tested by agents, not by people
+
+- Feel: Three presses and a few words give a draft that stays outside your text until you say so.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 5 of 7
+- Easy: The field stays empty until Use this draft, and Undo stands beside it afterwards; What it does not know becomes a marked gap that one press selects; Double presses and an empty line did no harm
+- Hard: It can only add below your text or replace all of it, not repair a paragraph; Once the draft is in the text, its facts carry no source. You have to open the form again to see the list; The whole draft has to be read
+- Verdict: ship

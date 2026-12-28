@@ -3,13 +3,13 @@
 
 All fields stand one below the other, with the button at the end.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Most forms of up to about 15 fields, for new records and for changes
 - Avoid when: Trained people type in dozens of records a day, or the form has 30 fields or more
 - Gains: One order for eyes, Tab key and screen reader; Hardly changes on a phone; New and change are the same page
-- Costs: Empty space on a wide screen; Longer page than any two-column version; Nothing explains why an answer is needed, except one line under a field
+- Costs: Empty space on a wide screen; Longer page than any two-column version; Nothing explains why an answer is needed, except one line under a field; Records of different types get questions that do not fit
 - Seen in: Carbon Design System (recommended default), Baymard Institute (recommended after testing)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/one-column.html (add `?state=filled`, `?state=errors`, `?state=editing`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/one-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/one-column-phone.jpg)
@@ -92,13 +92,13 @@ The same column at full width. Fields are 44 px high with 16 px text. Start and 
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md): A small dialog asks for two things. The full form is one press away.
 - Alternative to [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md) in Address and place fields: One field per part. The country decides which fields there are and what they are called.
+- Alternative to [Choose the type, then its own form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/pick-the-kind-first.md): First choose a type from a short page. The next page asks only what that type needs.
 - Alternative to [Form with live summary](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md): A summary beside the form shows price and date changing as you answer.
-- Alternative to [Accordion form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
 
 ## Tested by agents, not by people
 
 - Feel: Nothing to work out. Read down, press the one button, and see on the next page what was saved.
-- Reached 10 of 10 goals, 5.4 presses on average, ease 6 of 7
+- Reached 12 of 14 goals, 5.9 presses on average, ease 5.6 of 7
 - Easy: The same order for eyes, Tab and thumb at both widths; A press with gaps marks them all, counts them beside the button and puts the cursor in the first; The answer page shows the record and can be changed from there
 - Hard: The button is below the edge of the screen at both widths until you scroll; The most typing for a quick note: six answers are needed
 - Verdict: ship

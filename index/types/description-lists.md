@@ -4,7 +4,7 @@
 Show the details of one record, and let people correct them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 84 of 100, which is how likely a normal product needs this. Also called: description list, definition list, summary list, property list, key value list, details panel, metadata panel, field list, inline edit, click to edit, edit in place, copy to clipboard, reveal secret, masked field, show more fields.
+7 options, most useful first. Usefulness 84 of 100, which is how likely a normal product needs this. Also called: description list, definition list, summary list, property list, key value list, details panel, metadata panel, field list, inline edit, click to edit, edit in place, copy to clipboard, reveal secret, masked field, show more fields, last verified, data freshness, confirm contact details, stale data.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a change costs money or affects other people: **Change link on each row** (`change-each-row`). The dialog has room to say what will happen, and from which day.
 - If people paste the values somewhere else, or some must stay hidden: **Copy and reveal fields** (`copy-and-reveal`). Copying by hand loses digits. A button copies exactly, even a hidden key.
 - If the record has more than about 25 details: **Key details with show all** (`few-then-all`). Five answer most visits. For the rest, search is faster than scrolling.
+- If a phone number or address is often out of date when somebody uses it: **Last confirmed dates** (`last-confirmed`). The date shows what not to trust. The question comes when the answer is at hand.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Change link on each row | Good up to about 15 | Two presses, but a dialog | Weak: one dialog each | Best: price, people, start date | Dialog becomes a bottom sheet |
 | Copy and reveal fields | Fair, a button per row | Not possible | Not needed | One line under the value | Copy is an icon button |
 | Key details with show all | Best above 25 | Add click-to-edit to the rows | Not needed | No | Search stays at the top |
+| Last confirmed dates | Fair, two lines each | Two presses, or one Yes | Not needed | Says when and how confirmed | Question full width, large buttons |
 
 ## Options
 
@@ -59,6 +61,11 @@ Each value has a Copy button. Secrets stay hidden until you press Show. Best for
 Five key details first, a button to show all 41, and a search box. Best for: Records with 25 to several hundred details: CRM customers, patients, properties, product specifications. Avoid when: There are fewer than about 15 details. Show them all. In the test: Five large answers, and any other detail is one typed word away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/few-then-all.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/few-then-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/few-then-all-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/few-then-all.html)
 
+### 7. Last confirmed dates (`last-confirmed`)
+
+New idea, not seen in a product yet. Details show when they were last confirmed. Use an old one and it asks if it is still right. Best for: Phone numbers, addresses and contacts of customers, suppliers and patients, where a wrong one costs a call, a parcel or an unpaid bill. Avoid when: Customers keep their own details up to date in an account, or the values do not age: tax number, plan, contract dates. In the test: I saw at once which details had gone stale. The question came when I had the answer, and one press was enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/last-confirmed.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/last-confirmed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/last-confirmed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/last-confirmed.html)
+
 ## Pitfalls
 
 - The pencil appears only on hover, so nobody on a phone or keyboard finds it. Keep it visible, in grey.
@@ -73,6 +80,7 @@ Five key details first, a button to show all 41, and a search box. Best for: Rec
 - The number of dots gives away the length of a secret. Always show the same number.
 - A copied account number brings its spaces along and the bank form refuses it.
 - Values are cut off with dots. In a record the value is the point: let it wrap.
+- An old value looks exactly like a fresh one. Where a wrong phone number or address costs something, show when it was last right.
 
 ## Test results
 
@@ -84,6 +92,7 @@ agent-driven browser session, same goals on every option, 2026-12-28. Tests were
 - Best for Changes with a price or a start date: **Change link on each row**. The only one that showed the effect before saving: $21.60 more a month for three seats.
 - Best for Taking values to another program: **Copy and reveal fields**. 1 press, ease 7 at both sizes. The others needed a drag and a shortcut, or opening the field.
 - Best for Records with dozens of details: **Key details with show all**. The asked date was among the five on top, and one typed word found a detail out of 41.
+- Best for Phone numbers and addresses that go out of date: **Last confirmed dates**. The only one of the three tried on it that showed which values are old, with no press, and that noted a working number, with 2 presses. A plain change was as fast as click-to-edit.
 
 Goals:
 1. When does their subscription run out, and is that soon?
@@ -91,15 +100,18 @@ Goals:
 3. Hard: they grow to 60 people. That is more than their present package allows.
 4. You corrected the wrong fact and it is already stored. Put it back.
 5. Take the address for writing to them into another program, letter for letter.
+6. Which of these would you not bet on any more?
+7. You reach her on the stored number. Leave a sign for the next colleague that it works.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
 | Grouped description list | 5/5 | 2.2 | 5/5 | 5.6 | 4/4 | 2.5 | 4/4 | 5.3 | 2 |
-| Click-to-edit values | 5/5 | 2.2 | 4/5 | 6.2 | 4/4 | 2 | 3/4 | 6.3 | 2 |
+| Click-to-edit values | 5/7 | 1.9 | 4/7 | 4.7 | 4/6 | 1.7 | 3/6 | 4.5 | 2 |
 | Section edit mode | 5/5 | 2.2 | 5/5 | 6.2 | 4/4 | 2.5 | 4/4 | 6 | 2 |
 | Change link on each row | 5/5 | 2.4 | 4/5 | 5.6 | 4/4 | 2.8 | 3/4 | 5.8 | 2 |
 | Copy and reveal fields | 1/5 | 0.2 | 1/5 | 2.2 | 1/1 | 1 | 1/1 | 7 | 0 |
-| Key details with show all | 2/5 | 0.2 | 2/5 | 3 | 1/1 | 0 | 1/1 | 7 | 0 |
+| Key details with show all | 2/7 | 0.4 | 2/7 | 2.4 | 1/3 | 0.7 | 1/3 | 3 | 0 |
+| Last confirmed dates | 7/7 | 1.9 | 6/7 | 6.4 | 6/6 | 1.7 | 5/6 | 6.3 | 2 |
 
 ## Often used with it
 

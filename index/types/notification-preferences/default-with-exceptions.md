@@ -3,7 +3,7 @@
 
 One level for all projects, and a different one for the few that need it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 - Best for: Project tools, chat and code hosts, where people are in ten or more spaces and care about three
@@ -81,11 +81,12 @@ Project and customer on top, its level as a full-width button below. The menu co
 - [Notification level presets](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/three-levels.md): Pick one of three levels, and see which of last week’s news it lets through.
 - [Inherited settings with overrides](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
 - [Grouped notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
+- Alternative to [Team notification recipients](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/team-recipients.md): Each work event with the people who are really told about it, and a warning when it is nobody.
 
 ## Tested by agents, not by people
 
 - Feel: Easy once you see that a project either follows the general level or has its own.
-- Reached 2 of 10 goals, 1.2 presses on average, ease 1.8 of 7
+- Reached 2 of 12 goals, 1 presses on average, ease 1.7 of 7
 - Easy: Finding one of 24 projects by typing; The menu says what “Same as all projects” means now
 - Hard: Changing the general level leaves the exceptions as they are: people have to notice the line that says so
 - Verdict: ship

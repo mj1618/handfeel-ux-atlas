@@ -4,7 +4,7 @@
 The same email comes at each stage, with the arrival day on top and all stages below.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Things that pass through stages while the person waits: deliveries, repairs, applications, refunds, claims.
 - Avoid when: Stages change many times a day, or nobody waits for them. Send only the ones that change somebody’s plans.
@@ -94,3 +94,12 @@ Same order. The stages stay a table with three columns: Done or Now, the stage, 
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
 - [Delay notice with choices](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
 - [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
+- Alternative to [Refund status tracker](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/refund-status-tracker.md) in Returns and refunds: Shows the amount, the card it goes to, the step it is at and the last day it should arrive.
+
+## Tested by agents, not by people
+
+- Feel: The day comes first, so it is answered at once. The newest email makes the others unimportant.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 6.6 of 7
+- Easy: Arrival and delivery could be read in the inbox line; The old email led to a page that said it had been delivered since; Done, Now and Next in words
+- Hard: The older email itself still promises an arrival between 1 and 5 pm; Four emails in the inbox for two orders
+- Verdict: ship

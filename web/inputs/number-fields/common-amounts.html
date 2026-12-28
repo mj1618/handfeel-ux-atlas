@@ -107,9 +107,9 @@
   }
   const help = () => put('amt', 'help', `From ${cash(LEAST)} to ${cash(MOST)}`);
   function read(done) {
-    const text = $('amt').value.replace(/[\s$]/g, '').replace(/,(?=\d{3}(\D|$))/g, ''), n = Number(text), use = (v) => [`Use ${cash(v)}`, () => { own = v; wrong = false; $('amt').value = fmt(v); help(); draw(); }];
+    const text = $('amt').value.replace(/[\s$]/g, '').replace(/,(?=\d{3}(\D|$))/g, ''), n = Number(text), use = (v) => [`Use ${cash(v)}`, () => { own = v; wrong = false; ui.write($('amt'), fmt(v)); help(); draw(); }];
     const say = !text ? ['Enter an amount.'] : !/^-?(\d+\.?\d*|\.\d+)$/.test(text) ? ['Enter an amount, such as 75.'] : n < LEAST ? [`${cash(LEAST)} is the least.`, [use(LEAST)]] : n > MOST ? [`${cash(MOST)} is the most at one time.`, [use(MOST)]] : round(n) !== round(n, 8) ? ['Cents have two places.', [use(round(n))]] : null;
-    wrong = !!say; if (!say) { own = n; if (done) $('amt').value = fmt(n); help(); } else { own = null; if (done) put('amt', 'bad', ...say); else help(); }
+    wrong = !!say; if (!say) { own = n; if (done) ui.write($('amt'), fmt(n)); help(); } else { own = null; if (done) put('amt', 'bad', ...say); else help(); }
     draw();
   }
   let pressed = false; // Arrow keys may only pass over "Other"; a press means it

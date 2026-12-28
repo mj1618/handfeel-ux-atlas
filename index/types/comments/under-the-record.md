@@ -4,7 +4,7 @@
 A list of comments under the page, oldest first, with one level of replies.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comments.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Any record people talk about: orders, customers, tasks, invoices, articles.
 - Avoid when: Most comments are about one spot in a picture or a text. People then write "the second line on the left".
@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Threads that were resolved before you came are hidden behind "Show 2 resolved". One you resolve now stays as a line until you leave.
 - More than 5 comments in a thread: the first, "Show 4 more replies", the last two.
 - More than about 10 threads: only the newest show, with "Show 75 earlier comments" on top. Opening them keeps what you read at the same place on the screen.
-- Text written but not sent is kept for each thread, also after Cancel or Escape.
+- A reply you did not send is kept for its thread, also after Cancel or Escape. In the box at the end Escape keeps the text, Cancel clears it.
 - Delete works at once, with Undo for 10 seconds. If others have replied, "Comment deleted" stays in its place and the replies remain.
 - An edited comment says "edited" after its time.
 - Told: people who are named, people who wrote in the thread, the owner of the page.
@@ -61,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Ctrl or Cmd and Enter: send
 - Enter: new line, or takes the person chosen in the list
 - Up and down: move in the list of people
-- Escape: closes the list, then the box
+- Escape: closes the list, then leaves the box. It never throws words away
 
 ## On a phone
 
@@ -99,3 +99,11 @@ The same list, edge to edge with 16 px at the sides. Buttons are 44 px high. Thr
 - [Thread side panel](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/thread-side-panel.md) in Conversations and threads: Replies to one message open beside the channel, not in it.
 - Alternative to [Task detail page](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/a-page-for-a-task.md) in Task lists and task pages: One page for one task: description, subtasks, files, comments and history.
 - Alternative to [Reactions and quick poll](https://mj1618.github.io/handfeel-ui-library/index/types/comments/quick-voices.md): One press answers: a thumb under a comment, or a vote in a small poll.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn: read down, reply, resolve. The only effort is writing which part of the page you mean.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.3 of 7
+- Easy: Reply and Resolve stand under each talk, so the first press was right in every goal; A resolved talk becomes one line in its place, with who resolved it and Reopen; Works the same at 390 px
+- Hard: You have to describe the place in words; The box to write in is at the very end, a scroll away on a phone
+- Verdict: ship

@@ -3,11 +3,11 @@
 
 Pick a version from a list, see the record as it was, and restore all or some fields.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Pages, documents, products, templates and set-ups that are edited often.
-- Avoid when: Only one value is wrong, or the same mistake is in hundreds of records.
+- Avoid when: Only one value is wrong, or the same mistake is in hundreds of records. Take versions-suggestions/version-history when it is a document of running text; this one when it is a record with fields, such as a product or a set-up.
 - Gains: Shows the whole thing as it was on a day; Good later edits survive, because you choose the fields; Takes away the fear of editing
 - Costs: People must work out the right version from a list of dates; Looking at the past can be mistaken for the present; A full copy or replay of every version must be kept
 - Seen in: Google Docs version history, Contentful versions, Figma version history
@@ -82,7 +82,7 @@ The versions open in a sheet from "Other versions". The restore button is fixed 
 - [Record history panel](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/record-history-panel.md): A panel beside the record lists each save: who, when, and every old and new value.
 - [Draft and publish](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
 - [Undo an import or bulk change](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/undo-bulk-change.md): Choose a past import, see what each record goes back to, and put hundreds back at once.
-- Alternative to [Version history](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
+- [Version history](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
 
 ## Tested by agents, not by people
 

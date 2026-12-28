@@ -4,7 +4,7 @@
 Staff side: requests sorted by legal date, each with identity check, search and reply.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams that get more than a few requests a month, or whose data lies in several systems and on paper.
 - Avoid when: There is one system and one request a year. A checklist and a calendar entry do it.
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Left: “Data requests”, Add request, tabs Open and Closed, and rows with name, what they want, the step it is at, days left and the date
 2. Right: the title as a sentence, “Olivia Bennett wants a copy of their data”, received when and how, who handles it, and More
 3. A strip with the legal date and the days left
-4. Three steps below each other: identity, collect, check and send. Done ones are short, the present one is open, later ones say what will come
+4. Three steps below each other: identity, collect, check and send. Done ones fold to one line with “Show the places”, the present one is open, later ones say what will come
 5. Collect: a row per system with who answers, what was found, and “Found” or “Nothing there” where an answer is missing
 6. Check: each place where another person is named, with “Black out name and number”
 7. The log “What was done”, folded
@@ -28,9 +28,9 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Open the top request
 2. Identity: a request made while signed in is done already. Otherwise send a code by email, or confirm it yourself
-3. Collect: connected systems answer by themselves, people get a task. Remind whoever is missing. “All data is in” opens the next step when every row has an answer
+3. Collect: connected systems answer by themselves, people get a task. Remind whoever is missing. An answer typed in by hand can be undone. “All data is in” opens the next step when every row has an answer, and “Something is missing” goes back
 4. Check: read the file, black out other people, then “Send to Olivia”. The customer gets a link that needs a sign-in
-5. For a deletion the last step lists what goes and what the law keeps, and the button says “Delete and tell Hassan”
+5. For a deletion the last step lists what goes and what the law keeps, and the button says “Delete and tell Hassan”. It asks once more, because nobody can bring it back. For a correction it shows what they wrote and the places that hold it
 6. More: take more time (once, with a reason and a message to the customer), or refuse (with a reason, and how to complain)
 7. It moves to Closed, and the next one can be opened
 
@@ -63,13 +63,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The list first. A request opens over the whole screen with “All requests” to go back. Good for a look and a reminder; blacking out is easier on a large screen.
+The list first. A request opens over the whole screen with “All requests” to go back. A message at the foot goes away at the next press, so it never covers the button of the next step. Good for a look and a reminder; blacking out is easier on a large screen.
 
 ## Accessibility
 
 - The present step has aria-current, and the focus goes to it when a step is done
 - A button that is not ready stays reachable and says why
-- Blacked-out words are read as “blacked out”, not as the name
+- Blacked-out words are read as “blacked out”. The name is taken out of the page, not only covered, so it cannot be copied
 - Late is written: “2 days late”
 
 ## Wording
@@ -89,3 +89,12 @@ The list first. A request opens over the whole screen with “All requests” to
 - [Approvals inbox](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
 - [Queue with a stop line](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/safe-to-stop.md) in Work queues and triage: Say when you are back. A line in the list shows how far you must get before you can stop.
 - [Searchable audit log](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
+
+## Tested by agents, not by people
+
+- Feel: A checklist that knows the date. The next button is the only one that is lit, and it will not send while somebody else’s name is still in it.
+- Reached 2 of 12 goals, 0.8 presses on average, ease 1.8 of 7
+- Easy: Knowing what is due first and what is still missing; Not forgetting the other person in the file
+- Hard: Finding every mention of other people still means reading the file; A lot to look after for a handful of requests
+- Still open: The file itself does not open in the demo
+- Verdict: ship

@@ -70,13 +70,13 @@
   by('try').onclick = read; by('drop').addEventListener('ui:files', () => (stage === 'default' ? read() : ui.toast('No purchase fits these receipts yet')));
   const next = () => ($('.ask .ui-btn') ?? by('h')).focus();
   document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
-    if (d.yes) { const a = asks.shift(); match(+d.yes, 'You confirmed it'); get(+d.yes).was = a; next(); ui.toast(`Receipt added to ${get(+d.yes).who}, ${day(get(+d.yes).d)}`, { action: 'Undo', onAction: () => off(+d.yes) }); }
+    if (d.yes) { const a = asks.shift(); match(+d.yes, 'You confirmed it'); get(+d.yes).was = a; next(); ui.toast(`Receipt added to ${get(+d.yes).who}, ${day(get(+d.yes).d)}`, { action: 'Undo', onAction: () => { off(+d.yes); next(); } }); }
     if (t.id === 'no') { const a = asks.shift(); tray.push({ ...a, no: true }); draw(); next(); }
-    if (d.off) { ui.toast.clear(); off(+d.off); } if (d.for) target = +d.for; if (d.add) { target = +d.add; by('one').click(); }
+    if (d.off) { ui.toast.clear(); off(+d.off); next(); } if (d.for) target = +d.for; if (d.add) { target = +d.add; by('one').click(); }
     if (d.own) { const [r] = tray.splice(+d.own, 1); draw(); ui.toast(`An expense claim for ${cash(r.c)} is started`, { action: 'Undo', onAction() { tray.push(r); draw(); } }); }
     if (d.choose) { const i = +d.choose; by('pick-in').innerHTML = need().map((p) => `<button class="ui-btn" type="button" data-put="${p.id}" data-r="${i}"><span>${esc(p.who)}, ${day(p.d)}</span><span class="ui-num">${cash(p.c)}</span></button>`).join('') || '<p>Every purchase has a receipt already.</p>'; ui.open('pick', t); }
     if (d.put) { const [r] = tray.splice(+d.r, 1); ui.close('pick'); asks = asks.filter((a) => a.to !== +d.put); match(+d.put, 'You chose it'); get(+d.put).was = { ...r, tray: true }; }
-    if (d.do === 'priv') { const p = get(target); match(target, 'Private, taken off your wages'); ui.toast(`${cash(p.c)} is taken off your wages on Thu 31 Dec`, { action: 'Undo', onAction: () => off(p.id) }); }
+    if (d.do === 'priv') { const p = get(target); match(target, 'Private, taken off your wages'); ui.toast(`${cash(p.c)} is taken off your wages on Thu 31 Dec`, { action: 'Undo', onAction: () => { off(p.id); next(); } }); }
     if (d.do === 'lost') { const p = get(target); by('lost-p').innerHTML = `${esc(p.who)}, ${day(p.d)}, <b class="ui-num">${cash(p.c)}</b>`; by('l-what').value = ''; by('l-e').hidden = true; ui.open('lost'); } });
   function off(id) { const p = get(id), w = p.was; delete p.ok; delete p.at; delete p.was; if (w) (w.tray ? tray : asks).unshift(w); hot = null; draw(); }
   by('one').onchange = () => { if (!target) return; asks = asks.filter((a) => ![a.to].flat().includes(target)); match(target, 'Your photo'); by('one').value = ''; };

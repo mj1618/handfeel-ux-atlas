@@ -26,7 +26,7 @@ Rebuild it with the product's own components.
 1. Type "Send the price list to Grace friday". "friday" is marked in the field and shown below as Fri 1 Jan
 2. Enter adds the task on top. The field is empty again and keeps the focus
 3. Tick a row. It is struck through and stays for 4 seconds, then goes to Done. The toast offers Undo
-4. Click the title to change the words in place. Click the date for today, tomorrow, Friday, next Monday or a calendar
+4. Click the title to change the words in place; a day or @name added there counts too, with Undo. Click the date for today, tomorrow, Friday, next Monday or a calendar, and the person for the list of people
 
 ## Behaviour
 
@@ -91,7 +91,7 @@ Rows are at least 48 px high with the date under the title. The Add button stays
 ## Tested by agents, not by people
 
 - Feel: The fastest way from head to list. It writes down very well and says little about what comes first.
-- Reached 8 of 10 goals, 2 presses on average, ease 4.6 of 7
+- Reached 10 of 12 goals, 1.7 presses on average, ease 5.3 of 7
 - Easy: One line and Enter, and the day is understood; Undo names the task, and the tick itself also takes it back; It shows what it understood before saving
-- Hard: What to do first has to be read out of the list; Giving a task away takes three presses
+- Hard: What to do first has to be read out of the list; Nowhere to write what a task waits for
 - Verdict: ship

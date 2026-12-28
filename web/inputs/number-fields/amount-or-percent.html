@@ -103,7 +103,7 @@
     document.querySelectorAll('[data-unit]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.unit === v.unit));
     $('total').textContent = error ? 'No total yet' : `$${fmt(SUB - d)}`;
   }
-  const use = (label, n, unit = v.unit) => [label, () => { v = { unit, n }; other = null; error = ''; $('off').value = show(v); draw(); say(); }];
+  const use = (label, n, unit = v.unit) => [label, () => { v = { unit, n }; other = null; error = ''; ui.write($('off'), show(v)); draw(); say(); }];
   /** The line under the field always gives the other way of saying it. */
   function say() {
     if (error) return;
@@ -128,7 +128,7 @@
     if (error) v = { unit, n: was.n };
     if (error && !done) { put('off', 'help', unit === '%' ? 'Up to 100%.' : `Up to $${fmt(SUB)}.`); draw(); return; } // the old line would belong to another number
     if (error) { put('off', 'bad', error, acts); draw(); return; }
-    if (done) $('off').value = show(v);
+    if (done) ui.write($('off'), show(v));
     draw(); say();
   }
   /** Switching says the same discount the other way. Going straight back gives exactly what was typed. */

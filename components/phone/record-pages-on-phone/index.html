@@ -25,6 +25,7 @@
   .rph-h { margin: 24px 2px 4px !important; font-size: 20px; line-height: 28px; font-weight: 700; }
   .rph-log { list-style: none; } .rph-log li { padding: 11px 2px 12px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; } .rph-log time { display: block; font-size: 14px; line-height: 19px; color: var(--text-muted); } .rph-log li.new { animation: rph-new 1.8s var(--ease-out); } @keyframes rph-new { from { background: color-mix(in oklab, var(--accent) 22%, var(--bg)); } }
   .rph .rph-link { min-height: 46px; padding: 0 2px; color: var(--accent); font-weight: 600; }
+  .rph-page:has(.rph-said) .rph-undo { visibility: hidden; }
   .rph-shot { width: 132px; height: 88px; margin-top: 8px; border-radius: 10px; background: var(--surface-2); }
   .rph-bar { flex: none; display: grid; grid-template-columns: 1fr 72px 72px; gap: 10px; padding: 10px 16px 28px; background: var(--surface); border-top: 1px solid var(--border); }
   .rph .rph-main { height: 56px; border-radius: 28px; padding: 0 14px; display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--accent); color: var(--on-accent); font-size: 18px; font-weight: 650; } .rph .rph-main:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
@@ -59,7 +60,7 @@
     2203: { t: 'Label printer', org: 'Oakwood Hotel', who: 'Daniel Osei', state: 'Being repaired', tone: 'plain', next: 'Fit the new roller', why: 'The part came this morning.', main: 'call', due: 'Mon 16 March', left: '$120.00', leftNote: '', by: 'Dev Raman', parts: 'All here', log: [['Today, 8:15 am', 'The roller arrived.']], fails: 1 }
   };
   const FACTS = [['due', 'Due back'], ['left', 'To pay'], ['by', 'Assigned to'], ['parts', 'Parts']];
-  let id = 2207, all = false, undo = null, timer, ticker, guard = 0, draft = '', opener = null, fresh = false, listTop = 0;
+  let id = 2207, all = false, undo = null, timer, ticker, guard = 0, drafts = {}, asking = false, opener = null, fresh = false, listTop = 0;
   const first = () => J[id].who.split(' ')[0], later = (f, ms) => { clearTimeout(timer); timer = setTimeout(f, ms); };
   const hold = () => { guard = performance.now(); };
 
@@ -69,7 +70,7 @@
       <div class="rph-scroll" id="scroll"><h1 tabindex="-1">${esc(r.t)}</h1><p class="rph-sub">Repair ${id}, ${esc(r.org)}</p>
       <section class="rph-next" aria-label="Next"><small class="${r.tone}">${r.state}</small><h2>${r.next}</h2><p>${r.why}</p></section>
       <div class="rph-facts">${FACTS.map(([k, n]) => `<button class="rph-fact" data-f="${k}"><span>${n}</span><b>${esc(r[k])}${k === 'left' && r.leftNote ? ` <em>${r.leftNote}</em>` : ''}</b>${svg('go', 18)}</button>`).join('')}</div>
-      <h2 class="rph-h">What happened</h2>${log.length ? `<ul class="rph-log">${log.map((l, i) => `<li class="${!i && fresh ? 'new' : ''}"><time>${l[0]}</time>${esc(l[1])}${l[2] ? `<svg class="rph-shot" viewBox="0 0 300 200" role="img" aria-label="Photo of the laptop">${LAPTOP}</svg>` : ''}</li>`).join('')}</ul>` : '<p class="rph-sub" style="padding:8px 2px">Nothing yet. Calls, notes and photos appear here.</p>'}${r.log.length > 3 && !all ? `<button class="rph-link" data-d="all">Show ${r.log.length - 3} older</button>` : ''}</div>
+      <h2 class="rph-h">What happened</h2>${log.length ? `<ul class="rph-log">${log.map((l, i) => `<li class="${!i && fresh ? 'new' : ''}"><time>${l[0]}</time>${esc(l[1])}${!i && undo ? '<br><button class="rph-link rph-undo" data-d="undo">Take this back</button>' : ''}${l[2] ? `<svg class="rph-shot" viewBox="0 0 300 200" role="img" aria-label="Photo of the laptop">${LAPTOP}</svg>` : ''}</li>`).join('')}</ul>` : '<p class="rph-sub" style="padding:8px 2px">Nothing yet. Calls, notes and photos appear here.</p>'}${r.log.length > 3 && !all ? `<button class="rph-link" data-d="all">Show ${r.log.length - 3} older</button>` : ''}</div>
       <div class="rph-bar">${r.main === 'order' ? `<button class="rph-main" data-d="order">${svg('box')}Order the part</button>` : `<button class="rph-main" data-d="call">${svg('call')}Call ${esc(first().slice(0, 12))}</button>`}<button class="rph-tool" data-d="note">${svg('note')}Note</button><button class="rph-tool" data-d="photo">${svg('cam')}Photo</button></div></section>`;
     const s = $('#scroll'); s.scrollTop = top; const up = () => $('.rph-nav').classList.toggle('is-up', s.scrollTop > 40); s.addEventListener('scroll', up); up(); fresh = false;
   }
@@ -87,27 +88,28 @@
   /* Change the record, write it into the history, and keep the way back. */
   function change(set, line, said, photo) {
     const r = J[id], old = { ...r, log: [...r.log] }, now = id, wasTop = $('#scroll')?.scrollTop || 0; Object.assign(r, set); if (line) r.log.unshift(['Just now', line, photo]); fresh = !!line;
-    close(false); record(wasTop); undo = () => { J[now] = old; record($('#scroll').scrollTop); toast('Taken back. The job is as it was.'); focus('.rph-main'); }; toast(said, true); focus('.rph-main');
+    undo = () => { J[now] = old; record($('#scroll').scrollTop); toast('Taken back. The job is as it was.'); focus('.rph-main'); };
+    close(false); record(wasTop); toast(said, 'undo'); focus('.rph-main'); hold(); /* The main button has just changed: a second tap of the same finger must not press the new one. */
   }
-  function toast(t, u) { $('.rph-said')?.remove(); const d = document.createElement('div'); d.className = 'rph-said'; d.innerHTML = `<span>${esc(t)}</span>${u ? '<button data-d="undo">Undo</button>' : ''}`; $('#page').append(d); if (!hf.preview) hf.announce(t); later(() => d.remove(), u ? 9000 : 3500); }
+  function toast(t, u) { $('.rph-said')?.remove(); const d = document.createElement('div'); d.className = 'rph-said'; d.innerHTML = `<span>${esc(t)}</span>${u ? `<button data-d="${u}">${u === 'undo' ? 'Undo' : 'Save it'}</button>` : ''}`; $('#page').append(d); if (!hf.preview) hf.announce(t); later(() => d.remove(), u ? 9000 : 3500); }
   function sheet(html, label) {
     close(false); $('.rph-said')?.remove(); $('#page').inert = true; hold();
     root.insertAdjacentHTML('beforeend', `<div class="rph-dim" data-d="close"></div><section class="rph-sheet" role="dialog" aria-modal="true" aria-label="${esc(label)}"><div class="rph-grab"></div><h2 tabindex="-1">${esc(label)}</h2>${html}</section>`); focus('.rph-sheet h2');
     const s = $('.rph-sheet'), g = $('.rph-grab'); let y = null; g.onpointerdown = (e) => { y = e.clientY; g.setPointerCapture(e.pointerId); }; g.onpointermove = (e) => { if (y !== null) s.style.transform = `translateY(${Math.max(0, e.clientY - y)}px)`; };
     g.onpointerup = (e) => { if (y === null) return; const d = e.clientY - y; y = null; d > 90 ? close() : s.style.transform = ''; }; g.onpointercancel = () => { y = null; s.style.transform = ''; };
   }
-  function close(back = true) { const t = $('.rph-sheet textarea'); if (t) draft = t.value; root.querySelectorAll('.rph-dim, .rph-sheet, .rph-call, .rph-cam').forEach((n) => n.remove()); if ($('#page')) $('#page').inert = false; clearInterval(ticker); if (back) focus(opener || '.rph-main'); }
+  function close(back = true, sure = false) { const t = $('.rph-sheet textarea'), lost = asking && back && !sure; asking = false; if (t) drafts[id] = t.value; root.querySelectorAll('.rph-dim, .rph-sheet, .rph-call, .rph-cam').forEach((n) => n.remove()); if ($('#page')) $('#page').inert = false; clearInterval(ticker); if (back) focus(opener || '.rph-main'); if (lost) toast('This call is not saved.', 'hang'); }
   const opts = (l) => `<div class="rph-opts">${l.map(([d, a, b, on]) => `<button class="rph-opt" data-o="${d}" ${on !== undefined ? `aria-pressed="${on}"` : ''}><span>${a}${b ? `<small>${b}</small>` : ''}</span>${on ? svg('tick') : ''}</button>`).join('')}</div>`;
 
   function call() {
     close(false); $('#page').inert = true; let s = -2; root.insertAdjacentHTML('beforeend', `<section class="rph-call" role="dialog" aria-modal="true" aria-label="Call"><h2 tabindex="-1">${esc(J[id].who)}</h2><p id="secs">Calling…</p><button data-d="hang">End call</button></section>`); hold(); focus('[data-d=hang]');
     ticker = setInterval(() => { if (!hf.paused) $('#secs').textContent = ++s < 1 ? 'Calling…' : `0:${String(s).padStart(2, '0')}`; }, 1000);
   }
-  function after() { const l = id === 2207 && J[id].main === 'call' && J[id].tone === '' ? [['yes', 'Yes, go ahead', 'Work can start for $486.00'], ['no', 'No, too expensive', 'The laptop goes back as it is'], ['wait', 'Not decided yet', 'Choose when to call again'], ['none', 'Nobody answered']] : [['talk', 'We spoke'], ['none', 'Nobody answered']]; sheet(`<p>Pick one and the job is up to date.</p>${opts(l)}<button class="rph-quiet" data-d="close">Do not save this call</button>`, l.length > 2 ? `What did ${first()} say?` : 'How did the call go?'); }
+  function after() { const l = id === 2207 && J[id].main === 'call' && J[id].tone === '' ? [['yes', 'Yes, go ahead', 'Work can start for $486.00'], ['no', 'No, too expensive', 'The laptop goes back as it is'], ['wait', 'Not decided yet', 'Choose when to call again'], ['none', 'Nobody answered']] : [['talk', 'We spoke'], ['none', 'Nobody answered']]; sheet(`<p>Pick one and the job is up to date.</p>${opts(l)}<button class="rph-quiet" data-d="drop">Do not save this call</button>`, l.length > 2 ? `What did ${first()} say?` : 'How did the call go?'); asking = true; }
   const PICK = {
-    yes: () => change({ state: 'Approved', tone: 'good', next: 'Order the memory module', why: 'It takes 6 days and would be here on Wed 18 March.', main: 'order', leftNote: '' }, 'You called Tomas. He said yes to $486.00.', 'Saved: Tomas said yes to $486.00.'),
-    no: () => change({ state: 'Declined', tone: 'plain', next: 'Give the laptop back', why: 'Tomas said no to $486.00. The $85.00 for the check is paid.', left: '$0.00', leftNote: '', parts: 'None' }, 'You called Tomas. He said no to $486.00.', 'Saved: Tomas said no.'),
-    wait: () => sheet(opts([['w1', 'Today at 4 pm'], ['w2', 'Tomorrow at 9 am'], ['w3', 'Monday at 9 am']]), 'When do you call again?'),
+    yes: () => change(J[id].parts === '1 on its way' ? { state: 'Waiting for a part', tone: 'plain', next: 'Fit the module on Wed 18 March', why: 'It is ordered. The laptop is back in time for the 20th.', leftNote: '' } : { state: 'Approved', tone: 'good', next: 'Order the memory module', why: 'It takes 6 days and would be here on Wed 18 March.', main: 'order', leftNote: '' }, 'You called Tomas. He said yes to $486.00.', 'Saved: Tomas said yes to $486.00.'),
+    no: () => change({ state: 'Declined', tone: 'plain', next: 'Give the laptop back', why: 'Tomas said no to $486.00. The $85.00 for the check is paid.', left: '$0.00', leftNote: '', parts: J[id].parts === '1 on its way' ? '1 on its way' : 'None' }, 'You called Tomas. He said no to $486.00.', 'Saved: Tomas said no.'),
+    wait: () => { sheet(opts([['w1', 'Today at 4 pm'], ['w2', 'Tomorrow at 9 am'], ['w3', 'Monday at 9 am']]), 'When do you call again?'); asking = true; },
     none: () => change({ why: 'Nobody answered just now. Try again later today.' }, `You called ${first()}. Nobody answered.`, 'Saved: nobody answered.'),
     talk: () => change({}, `You spoke with ${first()}.`, 'Saved: you spoke.')
   };
@@ -116,19 +118,19 @@
     const r = J[id]; opener = `[data-f="${k}"]`;
     if (k === 'due') return sheet(opts(['Fri 20 March', 'Mon 23 March', 'Wed 25 March', 'Fri 27 March'].map((d) => ['due:' + d, d, '', d === r.due])) + `<p style="margin-top:12px">${esc(first())} is not told by itself.</p>`, 'Due back');
     if (k === 'by') return sheet(opts([['Mirela Kos', '3 open jobs'], ['Dev Raman', '6 open jobs'], ['Ottilie Brandt', '1 open job']].map(([d, n]) => ['by:' + d, d, n, d === r.by])), 'Assigned to');
-    if (k === 'left') return sheet(`<div class="rph-facts" style="margin-top:14px">${(id === 2207 ? [['Price', '$486.00'], ['Paid', '$85.00'], ['To pay', r.left]] : [['To pay', r.left]]).map(([a, b]) => `<div class="rph-fact" style="cursor:default"><span>${a}</span><b>${b}</b></div>`).join('')}</div><button class="rph-quiet" data-d="close">Close</button>`, 'Money');
+    if (k === 'left') return sheet(`<div class="rph-facts" style="margin-top:14px">${(id === 2207 ? [r.state === 'Declined' ? ['The check', '$85.00'] : ['Price', '$486.00'], ['Paid', '$85.00'], ['To pay', r.left]] : [['To pay', r.left]]).map(([a, b]) => `<div class="rph-fact" style="cursor:default"><span>${a}</span><b>${b}</b></div>`).join('')}</div><button class="rph-quiet" data-d="close">Close</button>`, 'Money');
     sheet(`<div class="rph-facts" style="margin-top:14px">${(id === 2207 && r.parts !== 'None' ? [['Memory', r.parts === '1 to order' ? '1 to order' : 'Here on Wed 18 March'], ['Fan cable', 'In stock'], ['F7 key', 'In stock']] : [['Parts', r.parts]]).map(([a, b]) => `<div class="rph-fact" style="cursor:default"><span>${a}</span><b>${b}</b></div>`).join('')}</div>${id === 2207 && r.parts === '1 to order' ? opts([['order', 'Order the memory module', r.main === 'order' ? '$189.00, 6 days' : '$189.00, 6 days. Not approved yet']]) : ''}<button class="rph-quiet" data-d="close">Close</button>`, 'Parts');
   }
   const order = () => change({ parts: '1 on its way', main: 'call', ...(J[id].main === 'order' ? { state: 'Waiting for a part', tone: 'plain', next: 'Fit the module on Wed 18 March', why: 'It is ordered. The laptop is back in time for the 20th.' } : {}) }, 'You ordered the memory module, $189.00.', 'Ordered. Here on Wed 18 March.');
   function photo() { close(false); $('#page').inert = true; opener = '[data-d=photo]'; root.insertAdjacentHTML('beforeend', `<section class="rph-cam" role="dialog" aria-modal="true" aria-label="Camera"><svg viewBox="0 0 300 200" aria-hidden="true">${LAPTOP}</svg><div><button data-d="close">Cancel</button><button class="snap" data-d="snap" aria-label="Take the photo"></button></div></section>`); hold(); focus('.snap'); }
-  function note() { opener = '[data-d=note]'; sheet(`<textarea aria-label="Note" placeholder="What should the others know?">${esc(draft)}</textarea><button class="rph-main" style="width:100%" data-d="save">Save the note</button>`, 'Note'); focus('textarea'); }
+  function note() { opener = '[data-d=note]'; sheet(`<textarea aria-label="Note" placeholder="What should the others know?">${esc(drafts[id] || '')}</textarea><button class="rph-main" style="width:100%" data-d="save">Save the note</button>`, 'Note'); focus('textarea'); }
 
   root.addEventListener('click', (e) => {
     const b = e.target.closest('button, .rph-dim'); if (!b || performance.now() - guard < 500) return; const { d, f, o, j } = b.dataset;
     if (j) { hold(); return open(j); } if (f) return fact(f);
     if (o) { if (o.startsWith('due:')) { const v = o.slice(4); return v === J[id].due ? close() : change({ due: v }, `You moved the day from ${J[id].due} to ${v}.`, `Due back ${v}.`); } if (o.startsWith('by:')) { const v = o.slice(3); return v === J[id].by ? close() : change({ by: v }, `You gave the job to ${v}.`, `${v} has the job now.`); } return o === 'order' ? order() : PICK[o](); }
-    if (d === 'save') { const t = $('textarea').value.trim(); if (!t) return $('textarea').focus(); $('textarea').value = ''; draft = ''; return change({}, `Your note: ${t}`, 'Note saved.'); }
-    ({ jobs, call: () => { opener = '[data-d=call]'; call(); }, hang: after, close, order, note, photo, undo: () => { const u = undo; undo = null; u?.(); }, all: () => { all = true; record($('#scroll').scrollTop); focus('.rph-log'); }, snap: () => change({}, 'You added a photo.', 'Photo added to the job.', true) })[d]?.();
+    if (d === 'save') { const t = $('textarea').value.trim(); if (!t) { $('textarea').placeholder = 'Write the note first'; hf.announce('Write the note first'); return $('textarea').focus(); } $('textarea').value = ''; return change({}, `Your note: ${t}`, 'Note saved.'); }
+    ({ jobs, call: () => { opener = '[data-d=call]'; call(); }, hang: after, close, drop: () => close(true, true), order, note, photo, undo: () => { const u = undo; undo = null; u?.(); }, all: () => { all = true; record($('#scroll').scrollTop); focus('.rph-log'); }, snap: () => change({}, 'You added a photo.', 'Photo added to the job.', true) })[d]?.();
   });
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') return $('.rph-call') ? after() : $('.rph-sheet, .rph-cam') ? close() : $('.rph-back') && jobs();

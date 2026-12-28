@@ -39,10 +39,13 @@ Rebuild it with the product's own components.
 - Ideas and talk are left out of the main list. In their own corner the box shows "58 want it" instead of answers.
 - Matching for "looks the same": ignore small words, treat words with one meaning as one (wages, salary, pay), count a hit in the title three times, and show nothing unless at least half of the words fit and one of them is in the title.
 - New means: started or answered since the last visit. A topic stops being new when it is opened, not when it is scrolled past. "Mark everything as read" is in the person menu, with Undo.
+- "1 new answer" under the title of a topic goes to the line "New since yesterday". The last new question ends with "That was the last new question."
+- "1 new answer" under the title of a topic goes to the line "New since yesterday". The last new question ends with "That was the last new question."
 - A closed board keeps its name, a lock and the number of members in sight. Opening it shows why it is closed and one question to answer, then "Ask to join". Afterwards it says who will read the request, with a way to take it back.
 - Every topic and reply has a menu with Copy link and Report. Report asks for one of four reasons. The reply folds to "You reported this reply. It is hidden for you. Show it again". A reply a moderator took away leaves the line "Removed by a moderator: advertising."
 - Leaving the ask page keeps the draft: "Draft kept" with "Discard". "Ask a question" brings it back until it is posted.
-- There is no filter for new things here. New answers are marked in the row, but an old question with a new answer stays where it was asked.
+- There is no filter for new things here, but "Next new question" at the end of a page leads through all of them. New answers are marked in the row, but an old question with a new answer stays where it was asked.
+- A subject whose name or description fits comes up below the questions as a result of its own.
 
 ## States
 
@@ -90,8 +93,8 @@ The right column becomes a "Subject" select under the tabs. The box shrinks to 5
 ## Tested by agents, not by people
 
 - Feel: Strict and clear. Good for solving, poor for following what goes on.
-- Reached 8 of 10 goals, 2.5 presses on average, ease 5.6 of 7
+- Reached 10 of 10 goals, 3.1 presses on average, ease 6.3 of 7
 - Easy: The answer can be read in the list; Repeated questions are stopped before the form
-- Hard: No way to see only what is new; Asking takes two steps
-- Still open: What is new since the last visit cannot be listed. That is the price of sorting by when a question was asked; add a tab New if members come back daily.
+- Hard: No way to see at once what is new; Asking takes two steps
+- Still open: What is new since the last visit cannot be listed, only stepped through. That is the price of sorting by when a question was asked; add a tab New if members come back daily.
 - Verdict: ship-with-caveats

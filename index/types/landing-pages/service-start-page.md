@@ -100,6 +100,7 @@ One column. The four facts stand two by two above "What you need". The button ta
 - [Maintenance page with return time](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
 - Alternative to [Text-only hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/words-first.md) in Hero sections: One very large sentence, a line under it and one button. No picture at all.
 - Alternative to [How it works steps](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/how-it-works-steps.md) in Feature sections: Three or four numbered steps from start to result, each with its time.
+- Alternative to [Eligibility checker](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/eligibility-checker.md) in Checkers and calculators: Answer one question per page, then read yes or no, why, and what to do now.
 
 ## Tested by agents, not by people
 

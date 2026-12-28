@@ -4,12 +4,12 @@
 Older emails fold to one line each; the newest is open to read.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Email with customers and suppliers: long texts, files, copies to others, days between answers.
 - Avoid when: People answer within minutes in one line.
 - Gains: The newest email is what you see; The whole history is one press for each email; Room for long texts, files and signatures
-- Costs: Reading everything takes a press each, or "Open all"; Folded lines hide decisions in the middle; Slower than a chat for short answers
+- Costs: Reading everything takes a press each, or "Open all"; Folded lines hide decisions in the middle; Slower than a chat for short answers; A slip can be put right only in the 10 seconds of Undo
 - Seen in: Gmail (conversation view), Front (shared conversations)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/collapsed-email-thread.html (add `?state=all-open`, `?state=quote-shown`, `?state=long`, `?state=arrived-while-writing`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/collapsed-email-thread.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/collapsed-email-thread-phone.jpg)
@@ -30,7 +30,8 @@ Rebuild it with the product's own components. Not tested yet.
 3. Three dots: signature and quoted text appear, the quotes with a line at the left, two levels deep.
 4. Press "to you, copy to Priya": all addresses and the full date.
 5. Reply all: the box opens below the newest email, so you can still read it. The people stand on top and copies can be taken off.
-6. Send: older ones fold, yours is open at the end, Undo for 10 seconds puts the text back into the box.
+6. Open an earlier email from somebody else: "Reply to this email" stands below it. The box then starts with "About the email of 22 December:" and its first words.
+7. Send: older ones fold, yours is open at the end, Undo for 10 seconds puts the text back into the box.
 
 ## Behaviour
 
@@ -38,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - With more than 10 emails, the middle ones become one line: "19 more emails, Tue 15 Dec to Wed 23 Dec". The first and the last three stay as lines.
 - If the newest starts below the upper 60% of the window, the page opens scrolled to it.
 - Reply all is the main button when more than one other person is on the email, otherwise Reply.
-- An email that arrives while you write does not move your text. A bar shows its first lines with "Add to the thread"; your reply then answers that one.
+- An email that arrives while you write does not move the box. A bar above it shows its first lines with "Add to the thread". Send without pressing it, and that email is put in before yours.
 - The draft is saved while you type. Discard has Undo.
 - A changed subject starts a new thread.
 - An empty reply or a missing address is said below the text, not in a dialog.
@@ -85,4 +86,13 @@ One column to the edges. A folded email has two lines: sender with date, then th
 
 - [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md): Your messages on the right, theirs on the left, like on a phone.
 - [Three-pane inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/three-pane.md) in Inbox pages: Folders, message list and the open message sit side by side.
+- [Three-pane support inbox](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/three-pane-support-inbox.md) in Support inboxes and tickets: Waiting tickets at the left, the conversation in the middle, customer and order at the right.
 - Alternative to [Comment email you can reply to](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/comment-email-with-reply.md) in Transactional emails: Shows the whole comment. Reply from your inbox, and the answer appears in the product.
+
+## Tested by agents, not by people
+
+- Feel: Calm. The newest email is open, the rest is one line each, and the draft stays put.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.2 of 7
+- Easy: The settled date was in the open email; An earlier email can be answered by itself, and the reply says which one; A new email that arrives while you write does not move the box
+- Hard: After the 10 seconds of Undo a slip needs a second email
+- Verdict: ship

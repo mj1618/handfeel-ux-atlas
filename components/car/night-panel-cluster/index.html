@@ -20,6 +20,7 @@
     --n-bad: light-dark(color-mix(in oklab, var(--bad) 45%, #ffd6d0), var(--bad));
     --ink: var(--text); --mute: var(--text-muted); --needle: var(--accent); --alert: var(--warn); --alarm: var(--bad);
     --key: var(--surface-2); --key-edge: color-mix(in srgb, var(--surface-2) 74%, var(--text)); --fade: 250ms;
+    --swap: cubic-bezier(.6, 0, 0, 1); /* ink changes sides at the moment the panel does, so the speed never drowns in between */
     position: absolute; left: 50%; top: 50%; width: 960px; height: 540px; margin: -270px 0 0 -480px; overflow: hidden;
     background: var(--dark); color: var(--ink); user-select: none; -webkit-user-select: none;
   }
@@ -29,8 +30,8 @@
   }
   .npc canvas { position: absolute; left: 0; top: 0; width: 960px; height: 130px; }
   .npc-svg { position: absolute; inset: 0; width: 960px; height: 540px; pointer-events: none; }
-  .npc-svg text { font-family: var(--font-ui); font-variant-numeric: tabular-nums; text-anchor: middle; fill: var(--ink); transition: fill var(--fade); }
-  .npc-svg .npc-t { stroke: var(--ink); transition: stroke var(--fade); }
+  .npc-svg text { font-family: var(--font-ui); font-variant-numeric: tabular-nums; text-anchor: middle; fill: var(--ink); transition: fill var(--fade) var(--swap); }
+  .npc-svg .npc-t { stroke: var(--ink); transition: stroke var(--fade) var(--swap); }
   .npc-svg .npc-n { fill: var(--needle); transition: fill var(--fade); }
   .npc.is-set, .npc.is-set * { transition: none !important; }
   .npc-day { transition: opacity var(--fade) ease; }
@@ -38,7 +39,7 @@
   .npc-hoodline { stroke: var(--n-ink); opacity: .16; }
 
   .npc button, .npc input { font: inherit; }
-  .npc button { border: 0; padding: 0; color: var(--ink); cursor: pointer; transition: color var(--fade), background var(--fade), box-shadow var(--fade); }
+  .npc button { border: 0; padding: 0; color: var(--ink); cursor: pointer; transition: color var(--fade) var(--swap), background var(--fade), box-shadow var(--fade); }
   .npc :focus-visible { outline: 3px solid var(--needle); outline-offset: 3px; }
   .npc-peek { position: absolute; background: none; touch-action: manipulation; }
 
@@ -57,7 +58,7 @@
   .npc-night {
     left: 136px; top: 2px; width: 172px; height: 78px; border-radius: 14px; font-weight: 650 !important; font-size: 19px !important; touch-action: manipulation;
     background: var(--key); box-shadow: 0 10px 0 var(--key-edge), 0 14px 18px rgb(0 0 0 / .32), inset 0 1px 0 rgb(255 255 255 / .12);
-    display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 90ms, box-shadow 90ms, color var(--fade), background var(--fade) !important;
+    display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 90ms, box-shadow 90ms, color var(--fade) var(--swap), background var(--fade) !important;
   }
   .npc-night[aria-pressed="true"] { transform: translateY(6px); box-shadow: 0 4px 0 var(--key-edge), 0 6px 8px rgb(0 0 0 / .4), inset 0 1px 0 rgb(255 255 255 / .06); }
   .npc-night:active { transform: translateY(9px); box-shadow: 0 1px 0 var(--key-edge), inset 0 2px 8px rgb(0 0 0 / .3); }
@@ -136,7 +137,8 @@
     temp: { on: (v) => v > 105, off: (v) => v < 98, hold: 0.6 },
     fast: { on: (v) => v > 135, off: (v) => v < 128, hold: 0.8 }
   };
-  const PEEK = 3, RADIO = 10, HEAD_START = 0.12;
+  const PEEK = 3, RADIO = 10, HINT = 6, HEAD_START = 0.12;
+  const COLD = 70, TOO_HOT = 118, NEARLY_EMPTY = 6;
 
   let night = false, clock = 0, adapt = 0;
   const car = { v: 88, rpm: 2250, gear: 5, shift: 0, fuel: 38, temp: 90, gas: 0, brake: 0, trip: 214.2 };
@@ -154,7 +156,7 @@
     const pilot = make('circle', { cx: o.px ?? o.cx, cy: o.py ?? o.cy, r: 3, fill: 'var(--n-needle)', opacity: 0 }, dials);
     const g = make('g', {}, dials);
     const glow = o.side ? make('path', { d: `M790 154A112 112 0 0 ${o.side > 0 ? 1 : 0} 790 378Z`, fill: 'url(#npc-g4)', opacity: 0 }, g) : make('circle', { cx: o.cx, cy: o.cy, r: o.r + 6, fill: 'url(#npc-g3)', opacity: 0 }, g);
-    G[key] = { ...o, g, glow, pilot, light: 1, wait: 0, reasons: new Set(), calm: 0, spoken: '', x: o.at(o.min), v: 0 };
+    G[key] = { ...o, g, glow, pilot, light: 1, wait: 0, reasons: new Set(), calm: 0, told: false, x: o.at(o.min), v: 0 };
     return G[key];
   }
   // Revs, thousands
@@ -164,7 +166,8 @@
     for (let i = 0; i <= 70; i += 5) tick(d.g, 170, 266, i % 10 ? 97 : 93, 103, d.at(i * 100), i % 10 ? 1.6 : 3);
     for (let i = 0; i <= 7; i++) { const [x, y] = polar(170, 266, 77, d.at(i * 1000)); make('text', { x, y: y + 7, 'font-size': 20, 'font-weight': 600 }, d.g, i); }
     make('text', { x: 170, y: 232, 'font-size': 18, style: 'fill:var(--mute)' }, d.g, 'x1000');
-    d.gear = make('text', { x: 170, y: 344, 'font-size': 30, 'font-weight': 700 }, d.g, '5');
+    d.gear = make('text', { x: 170, y: 338, 'font-size': 30, 'font-weight': 700 }, d.g, '5');
+    make('text', { x: 170, y: 361, 'font-size': 18, style: 'fill:var(--mute)' }, d.g, 'gear');
     d.hand = make('path', { d: needleShape(90, 5), class: 'npc-n' }, d.g); d.hub = 11;
     make('circle', { cx: 170, cy: 266, r: 11, fill: 'var(--key-edge)' }, d.g);
   }
@@ -205,15 +208,19 @@
   const words = {
     rev: () => `${Math.round(car.rpm / 100) * 100} rpm`.replace(/(\d)(\d{3})/, '$1,$2'),
     fuel: () => car.fuel < 15 ? `Fuel low, ${Math.round(car.fuel)} L` : `${Math.round(car.fuel)} L`,
-    temp: () => car.temp > 105 ? `Engine hot, ${Math.round(car.temp)}\u00B0` : `${Math.round(car.temp)}\u00B0, normal`
+    temp: () => `${car.temp > TOO_HOT ? 'Too hot, ' : car.temp > 105 ? 'Engine hot, ' : ''}${Math.round(car.temp)}\u00B0${car.temp > 105 ? '' : car.temp < COLD ? ', cold' : ', normal'}`
   };
+  const severe = (k) => k === 'temp' ? car.temp > TOO_HOT : k === 'fuel' && car.fuel < NEARLY_EMPTY;
+  const NAME = { rev: 'Engine speed', temp: 'Engine heat', fuel: 'Fuel' };
+  const aloud = (k) => { const w = words[k](); return /^(Fuel|Engine)/.test(w) ? w : `${NAME[k]} ${w[0].toLowerCase()}${w.slice(1)}`; };
   function reasons(dt) {
     const now = real();
     for (const k in RULES) {
       const d = G[k], r = RULES[k];
       if (r.on(now[k])) {
         d.calm = 0;
-        if (!d.reasons.has('limit')) { d.reasons.add('limit'); woke(k); }
+        if (!d.reasons.has('limit')) { d.reasons.add('limit'); d.told = severe(k); woke(k); }
+        else if (severe(k) && !d.told) { d.told = true; woke(k); } // it got worse: say so once more
       } else if (d.reasons.has('limit')) {
         d.calm = r.off(now[k]) ? d.calm + dt : 0;
         if (d.calm > r.hold) d.reasons.delete('limit');
@@ -223,13 +230,14 @@
   }
   function woke(k) {
     if (hf.preview || !clock) return;
-    if (k === 'temp' || k === 'fuel') $('live').textContent = words[k]();
+    if (k === 'temp' || k === 'fuel') $('live').textContent = aloud(k);
     else if (night) hf.announce(k === 'rev' ? 'Rev counter lit, high revs' : 'Full speed scale lit');
   }
   function peek(k) {
     peekUntil[k] = clock + PEEK;
     G[k].reasons.add('peek');
-    if (!hf.preview) hf.announce({ rev: 'Engine speed ', fuel: 'Fuel ', temp: 'Engine heat ' }[k] + words[k]());
+    hintUntil = 0; hintDone = true;
+    if (!hf.preview) hf.announce(aloud(k));
   }
 
   /* ---- the engine and gearbox ---- */
@@ -281,7 +289,7 @@
       const why = $('why-' + k);
       why.classList.toggle('is-on', !!say);
       if (say) put(why, k === 'rev' && d.reasons.has('limit') ? 'High revs' : words[k]());
-      why.style.color = !d.reasons.has('limit') ? 'var(--ink)' : k === 'temp' && now.temp > 118 || k === 'fuel' && now.fuel < 6 ? 'var(--alarm)' : k === 'rev' ? 'var(--ink)' : 'var(--alert)';
+      why.style.color = !d.reasons.has('limit') ? 'var(--ink)' : severe(k) ? 'var(--alarm)' : k === 'rev' ? 'var(--ink)' : 'var(--alert)';
     }
     swing(spd, spd.at(car.v), dt);
     spd.hand.setAttribute('transform', `translate(480 256) rotate(${spd.x.toFixed(2)})`);
@@ -295,12 +303,14 @@
   }
 
   /* ---- message line and radio ---- */
-  const STATIONS = [['Kystkanalen', '88.2'], ['Skarvik FM', '91.6'], ['Fjelljazz', '94.9'], ['Nattradio', '97.4'], ['Stille Timer', '101.3'], ['Havn 104', '104.0'], ['Lang Vei', '106.7']];
-  let station = 3, knobTurn = 0, knobShown = 0, radioUntil = 0;
+  const STATIONS = [['Kystkanalen', '88.2'], ['Skarvik', '91.6'], ['Fjelljazz', '94.9'], ['Nattradio', '97.4'], ['Stille Timer', '101.3'], ['Havn', '104.0'], ['Lang Vei', '106.7']];
+  let station = 3, knobTurn = 0, knobShown = 0, radioUntil = 0, hintUntil = 0, hintDone = false, lineShows = '';
   const line = $('line');
+  const lineMode = () => clock < radioUntil ? 'radio' : clock < hintUntil ? 'hint' : 'time';
   function lineText(slide = 0) {
     const [n, f] = STATIONS[station];
-    line.innerHTML = clock < radioUntil ? `<span><b>${n}</b> &nbsp;${f} FM</span>` : `<span>23:47<i></i>4\u00B0 outside<i></i>${n} ${f}</span>`;
+    lineShows = lineMode();
+    line.innerHTML = lineShows === 'hint' ? '<span>Tap a dark gauge to see it</span>' : lineShows === 'radio' ? `<span><b>${n}</b> &nbsp;${f} FM</span>` : `<span>23:47<i></i>4\u00B0 outside<i></i>${n} ${f}</span>`;
     if (slide && !hf.reducedMotion) line.firstChild.animate([{ transform: `translateX(${slide * 60}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
   }
   function tune(dir) {
@@ -313,11 +323,10 @@
     if (!hf.preview && document.activeElement !== k) hf.announce(STATIONS[station].join(' '));
   }
   const lineLamp = { light: 1, wait: 0 };
-  let radioWas = false;
   function paintLine(dt) {
-    const radio = clock < radioUntil;
-    lamp(lineLamp, !night || radio, dt);
-    if (radio !== radioWas && lineLamp.light < 0.05 || radio !== radioWas && !night) { radioWas = radio; lineText(); }
+    const mode = lineMode();
+    lamp(lineLamp, !night || mode !== 'time', dt);
+    if (mode !== lineShows && (!night || lineLamp.light < 0.05)) lineText();
     line.style.opacity = glowOf(lineLamp.light).toFixed(3);
     line.style.visibility = lineLamp.light < 0.01 ? 'hidden' : 'visible';
     knobShown += (knobTurn - knobShown) * (hf.reducedMotion ? 1 : 1 - Math.exp(-dt * 22));
@@ -392,14 +401,15 @@
     root.classList.toggle('is-night', on);
     $('night').setAttribute('aria-pressed', on);
     if (!hf.preview) hf.announce(on ? 'Night panel on. Speed only. Other gauges wake if they need you.' : 'Night panel off. All gauges lit.');
+    hintUntil = on && !hintDone && !hf.preview ? clock + HINT : 0; // until somebody has peeked once
     lineText();
   }
   $('night').addEventListener('click', () => setNight(!night));
 
   function names() { // what assistive tech hears for each gauge, sleeping or not
     put($('said'), `Speed ${Math.round(car.v / 5) * 5} kilometres per hour`);
-    for (const [k, n] of [['rev', 'Revs'], ['temp', 'Engine heat'], ['fuel', 'Fuel']]) {
-      const d = G[k], s = `${n}, ${night && !d.reasons.size ? 'asleep, normal. Peek' : words[k]()}`, b = $('peek-' + k);
+    for (const [k, n] of Object.entries(NAME)) {
+      const d = G[k], s = night && !d.reasons.size ? `${n}, asleep, normal. Peek` : aloud(k), b = $('peek-' + k);
       if (b.getAttribute('aria-label') !== s) b.setAttribute('aria-label', s);
     }
   }
@@ -427,15 +437,19 @@
   }
 
   /* ---- fuel and heat ---- */
+  // A slider or knob that was moved by hand gives the keys back, or the next Up would refuel instead of accelerate
+  let held = null;
+  const handOver = (el) => el.addEventListener('pointerdown', () => { held = el; });
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { held?.blur(); held = null; });
   for (const [id, key] of [['fuel', 'fuel'], ['temp', 'temp']]) {
     const el = $(id);
     const read = () => { car[key] = Number(el.value); el.setAttribute('aria-valuetext', key === 'fuel' ? `${el.value} litres` : `${el.value} degrees`); };
-    el.addEventListener('input', read); read();
+    el.addEventListener('input', read); read(); handOver(el);
   }
 
   /* ---- radio knob ---- */
   let spin = null, wheelSum = 0, wheelAt = 0, scale = 1, keyAt = 0;
-  const knob = $('knob');
+  const knob = $('knob'); handOver(knob);
   const angle = (e) => { const b = knob.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2) * 180 / Math.PI; };
   knob.addEventListener('pointerdown', (e) => { if (e.button || spin) return; knob.setPointerCapture(e.pointerId); spin = { id: e.pointerId, a: angle(e), over: 0, moved: false }; });
   knob.addEventListener('pointermove', (e) => {
@@ -461,7 +475,8 @@
     if (el?.type === 'range' && (arrow || k === 'home' || k === 'end')) { // on a slider the arrows belong to the slider
       el.value = k === 'home' ? el.min : k === 'end' ? el.max : Number(el.value) + arrow * (e.repeat ? 2 : 1);
       el.dispatchEvent(new Event('input'));
-    } else if (k === 'arrowup' || (push && el === $('gas'))) { keys.gas = true; keyAt = performance.now(); }
+    } else if (el === knob && arrow) tune(arrow); // same for the knob
+    else if (k === 'arrowup' || (push && el === $('gas'))) { keys.gas = true; keyAt = performance.now(); }
     else if (k === 'arrowdown' || (push && el === $('brake'))) { keys.brake = true; keyAt = performance.now(); }
     else if (k === 'arrowleft' || k === 'arrowright') tune(arrow);
     else if (e.repeat && push) { /* a held Enter must not flicker the panel */ }

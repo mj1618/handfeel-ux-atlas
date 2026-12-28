@@ -41,7 +41,8 @@ Rebuild it with the product's own components.
 - One post is open at a time.
 - Under 15 replies there is no summary and the question is shown in full.
 - People can report a line, and the person quoted can say that it is not what they meant. The line stays, with that remark.
-- What is half written is kept for each post, a change to your own post too. After Escape the button says "Go on writing".
+- What is half written is kept for each post, a change to your own post too. After Escape the button says "Go on writing", for an answer to the question also the main one at the top.
+- "Reply" in an opened post opens the field under that post in the discussion; "Back to the summary" returns to the line. With "Only the 9 new ones" the heading says "9 new of 37 replies".
 - After posting: the page goes to the new post, and a message offers Undo for 6 seconds. Undo brings the text back into the field.
 - Deleted by you: one line in its place with Undo. Deleted by others or removed by a moderator: one line that says which of the two, and the reason. The numbers of the others never change.
 - While you write, everything that floats at the bottom goes away: messages, the way back, the steps through new posts. A second press on Post, or Escape while it is sending, does nothing.
@@ -98,8 +99,7 @@ The summary runs from edge to edge. The numbers are 28 px high with a 44 px targ
 ## Tested by agents, not by people
 
 - Feel: The fastest way in. Trust comes from pressing a number and seeing the marked words.
-- Reached 10 of 10 goals, 2 presses on average, ease 6.2 of 7
-- Easy: Two sentences give the advice and the result; What is new since the last visit is five lines; A number opens the post in place, so nothing is lost
-- Hard: The opened post has no Reply: first Show in the discussion; Answering is far from the summary; A new post makes the summary old at once
-- Still open: The source card has no Reply button of its own
+- Reached 10 of 10 goals, 2.6 presses on average, ease 6.3 of 7
+- Easy: Two sentences give the advice and the result; What is new since the last visit is five lines; A number opens the post in place, with its own Reply
+- Hard: After answering you are far from the summary; a button leads back; A new post makes the summary old at once; 8 screens at a desk, 12 on a phone when all posts are open
 - Verdict: ship

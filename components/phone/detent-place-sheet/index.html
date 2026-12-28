@@ -120,7 +120,7 @@
   .dps-more > span::before { content: ""; display: block; height: 6px; }
   .dps-row.is-on .dps-more { grid-template-rows: 1fr; }
 
-  .dps-none { padding: 28px 32px; text-align: center; }
+  .dps-none { padding: 22px 32px 0; text-align: center; }
   .dps-none strong { display: block; font-size: 18px; }
   .dps-none p { margin: 6px 0 18px; color: var(--text-muted); font-size: 15px; }
   .dps-none button { height: 46px; padding: 0 22px; border-radius: 23px; background: var(--accent); color: var(--on-accent); font-weight: 600; }
@@ -289,7 +289,7 @@
     grab.setAttribute('aria-label', `Resize list, now at ${NAMES[stop]}`);
   }
   // The list box runs on below the screen when the sheet is low. Pad it so the last row can still be reached.
-  const pad = () => { $('rows').style.paddingBottom = STOPS[stop === 0 ? 0 : 1] - STOPS[0] + 34 + 'px'; };
+  const pad = () => { list.style.paddingBottom = STOPS[stop === 0 ? 0 : 1] - STOPS[0] + 34 + 'px'; };
 
   function settle(i, v = 0, say = false) {
     stop = clamp(i, 0, 2);
@@ -341,7 +341,13 @@
   }
   function wake() { if (!raf) { before = performance.now() - 8; raf = requestAnimationFrame(frame); } }
 
-  const edge = (x, yy) => ({ x: clamp(x, 170, 700), y: clamp(yy, 40, 1080) });
+  // The spots lie on the coast, so a line through them says how far out to sea the map may go before nothing is left to steer by.
+  const COAST = [...SPOTS].sort((a, b) => a.y - b.y);
+  const shore = (yy) => {
+    const i = COAST.findIndex((s) => s.y > yy), a = COAST[i - 1], b = COAST[i];
+    return !a ? COAST.at(i < 0 ? -1 : 0).x : a.x + (b.x - a.x) * (yy - a.y) / (b.y - a.y);
+  };
+  const edge = (x, yy) => { const to = clamp(yy, 40, 1080); return { x: clamp(x, shore(to) - 110, 700), y: to }; };
   function fly(x, yy) { cam.tx = x; cam.ty = yy; cam.mode = 'fly'; wake(); }
 
   /* ---- choosing a place ---- */
@@ -501,7 +507,12 @@
   q.addEventListener('input', () => { makeRoom(); filtered(); }); // not on focus: tabbing past the field must not shut off the map
   q.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); const hit = matches()[0]; if (hit && q.value.trim()) { q.blur(); choose(hit.id, 'row'); grab.focus({ preventScroll: true }); } }
-    if (e.key === 'Escape') { e.stopPropagation(); q.value = ''; filtered(); grab.focus({ preventScroll: true }); settle(returnTo, 0, true); }
+    if (e.key === 'Escape' && (q.value || stop === 0)) { // otherwise Escape means what it means everywhere else: one stop lower
+      e.stopPropagation();
+      if (q.value) { q.value = ''; filtered(); }
+      grab.focus({ preventScroll: true });
+      if (stop === 0) settle(returnTo, 0, true);
+    }
   });
   $('x').addEventListener('click', () => { q.value = ''; filtered(); q.focus({ preventScroll: true }); });
 

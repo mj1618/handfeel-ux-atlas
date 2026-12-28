@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. Three columns with 40 px between columns and 48 px between rows, no boxes
 3. Each item: icon of 24 px, title of 18 px, one line of 16 px in a quieter colour
 4. A small arrow after the title when it is a link, and a word mark after it when the feature costs extra: "Plus plan"
-5. Under the grid, only with more than six: "Show 6 more features"
+5. Under the grid, only with more than six: "Show 6 more features". When no more can be opened here, a quiet link instead: "All 26 features"
 
 ## Flow
 
@@ -39,8 +39,8 @@ Rebuild it with the product's own components.
 ## States
 
 - Six (default)
-- Three (?state=three): one row, no button
-- Twelve (?state=twelve): opened, four rows
+- Three (?state=three): one row, no button, the link to all features
+- Twelve (?state=twelve): opened, four rows, then the link to all features
 - Uneven texts (?state=uneven): a title over three lines beside one of two words; tops stay aligned
 - No icons: leave them out for all items, never for some
 
@@ -85,8 +85,7 @@ One column. The icon stands left of the title and the line, 24 px between items,
 ## Tested by agents, not by people
 
 - Feel: Everything is read in one glance. You believe it a little less, because nothing is shown.
-- Reached 10 of 10 goals, 0.4 presses on average, ease 6.4 of 7
-- Easy: Three of five answers without a press or a scroll; Tops of titles stay level even when texts are uneven; Back returns to the same title
-- Hard: Claims stand without proof until you open one; Twelve features is where scanning turns into searching
-- Still open: The state with three features has no way on to the others
+- Reached 10 of 10 goals, 0.6 presses on average, ease 6.2 of 7
+- Easy: The rough picture in one glance, also on a phone: six features in 852 px; Tops of titles stay level even when texts are uneven; Back returns to the same title
+- Hard: What it costs and what it looks like are a press away; Twelve features is where scanning turns into searching
 - Verdict: ship

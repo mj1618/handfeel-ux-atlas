@@ -101,10 +101,11 @@ function writer({ label, placeholder = '', send = 'Comment', value = '', draft =
     if (out.length && warn.dataset.for !== out.join()) warn.innerHTML = `<span>${icon('alert', 'sm')}${out.map(first).join(' and ')} cannot open this page and will not be told.</span><button type="button" class="linky" data-let>Let ${out.length > 1 ? 'them' : first(out[0])} view and comment</button>`;
     warn.dataset.for = out.join(); onType?.(input.value, form);
   };
-  input.addEventListener('input', () => { form.classList.remove('is-idle'); check(); people(); requestAnimationFrame(() => form.scrollIntoView({ block: 'nearest' })); }); // a long text must not push its buttons out of the window input.addEventListener('focus', () => form.classList.remove('is-idle')); input.addEventListener('blur', () => ui.hide(list));
+  input.addEventListener('input', () => { form.classList.remove('is-idle'); check(); people(); /* long text must not push the buttons out of the window */ requestAnimationFrame(() => form.scrollIntoView({ block: 'nearest' })); });
+  input.addEventListener('focus', () => form.classList.remove('is-idle')); input.addEventListener('blur', () => ui.hide(list));
   const stop = () => { if (idle) { input.value = ''; check(); form.classList.add('is-idle'); input.blur(); } onCancel?.(); };
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (list.matches(':popover-open')) { refused = true; ui.hide(list); } else if (input.value.trim() && input.value !== value && (!draft || draft === 'new' || draft === 'pin')) input.blur(); else stop(); } // Escape never throws words away, Cancel does
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (list.matches(':popover-open')) { refused = true; ui.hide(list); } else if (input.value.trim() && input.value !== value && (idle || !draft || draft === 'new' || draft === 'pin')) input.blur(); else stop(); } // Escape never throws words away, Cancel does
     else if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); form.requestSubmit(); }
   });
   form.addEventListener('click', (e) => {

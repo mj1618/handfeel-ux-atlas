@@ -216,14 +216,21 @@
   function build() {
     const out = [], heads = new Map(), used = new Set();
     const head = (h) => { if (heads.has(h)) return; heads.set(h, 1); out.push({ id: 'h' + h, head: true, text: h, was: h, ai: 'h' + h }); };
-    const add = (t) => t.ai.forEach(([id]) => { const text = AI[id].texts[take % 2]; out.push({ id, ai: id, text, was: text }); });
+    const add = (t, at = out.length) => out.splice(at, 0, ...t.ai.map(([id]) => { const text = AI[id].texts[take % 2]; return { id, ai: id, text, was: text }; }));
     rough.filter((l) => l.text.trim()).forEach((l) => {
       const t = TOPICS.find((x) => x.key.test(l.text) && !used.has(x));
       if (t) { used.add(t); head(t.head); }
       out.push({ id: l.id, text: tidy(l.text), src: l.text });
       if (t) add(t);
     });
-    TOPICS.forEach((t) => { if (!used.has(t)) { head(t.head); add(t); } });
+    // What you wrote nothing about. Under a heading that is there already it goes first, so it never reads as part of one of your notes.
+    const late = {};
+    TOPICS.forEach((t) => {
+      if (used.has(t)) return;
+      if (!heads.has(t.head)) { head(t.head); late[t.head] = out.length; }
+      late[t.head] ??= out.findIndex((l) => l.id === 'h' + t.head) + 1;
+      add(t, late[t.head]); late[t.head] += t.ai.length;
+    });
     return out;
   }
   const edited = () => (full || []).filter((l) => l.ai && !isAi(l));
@@ -330,7 +337,8 @@
       next = next.filter((l) => !l.ai || has.has(l.id) || !JSON.parse(madeFrom).length)
         .map((l) => { const o = has.get(l.id); return o && (l.ai ? !isAi(o) : o.src === l.src) ? o : l; });
       old.forEach((l, i) => { // lines you added yourself go back after the line they followed
-        if (l.ai || l.src != null) return;
+        if (l.src != null || (l.ai && !l.part)) return;
+        if (l.part && isAi(l) && next.some((x) => x.id === l.ai && !old.includes(x))) return; // the other half of a line that is written again
         const at = next.findIndex((x) => x.id === old[i - 1]?.id);
         next.splice(at < 0 ? next.length : at + 1, 0, l);
       });
@@ -367,7 +375,7 @@
   $('switch').addEventListener('keydown', (e) => { if (/^Arrow/.test(e.key)) { e.preventDefault(); e.stopPropagation(); choose(view === 'full' ? 'rough' : 'full', true); } });
 
   /* ---- typing ---- */
-  function caret(t, end) { t.focus({ preventScroll: true }); const r = document.createRange(); r.selectNodeContents(t); r.collapse(!end); const s = getSelection(); s.removeAllRanges(); s.addRange(r); t.scrollIntoView({ block: 'nearest' }); }
+  function caret(t, end, at) { t.focus({ preventScroll: true }); const r = document.createRange(); r.selectNodeContents(t); if (at && t.firstChild) r.setStart(t.firstChild, at); r.collapse(!end); const s = getSelection(); s.removeAllRanges(); s.addRange(r); t.scrollIntoView({ block: 'nearest' }); }
   list.addEventListener('input', (e) => {
     const li = e.target.closest('.ian-line'), l = of(li); if (!l) return;
     l.text = li.firstChild.textContent.replace(/[\n\u00a0]/g, ' ');
@@ -376,12 +384,29 @@
     if (popFor === li) shutPop();
     if (li.dataset.ink !== before) hf.announce(li.dataset.ink === 'me' ? 'This line is yours now' : 'Back to the AI\'s wording');
   });
-  function insert(after, text) {
-    const arr = lines(), at = after ? arr.findIndex((l) => l.id === after.dataset.id) + 1 : arr.length, l = line(text);
+  function insert(after, text, more, before) { // before: above that line instead of below it
+    const arr = lines(), at = after ? arr.findIndex((l) => l.id === after.dataset.id) + !before : arr.length, l = line(text, more);
     let li;
-    flip(() => { arr.splice(at, 0, l); li = make(l); if (after) after.after(li); else list.append(li); }, 160);
+    flip(() => { arr.splice(at, 0, l); li = make(l); if (!after) list.append(li); else if (before) after.before(li); else after.after(li); }, 160);
     caret(li.firstChild);
     return li;
+  }
+  // Backspace at the start of a line undoes an Enter. Two untouched halves of one AI line are the AI's line again.
+  function join(li) {
+    const arr = lines(), i = arr.findIndex((l) => l.id === li.dataset.id), l = arr[i], p = arr[i - 1], up = li.previousElementSibling;
+    if (!p) return;
+    if (!p.text) { shutPop(); flip(() => { arr.splice(i - 1, 1); up.remove(); }, 160); return caret(li.firstChild); }
+    // A heading stays a heading, and an untouched AI line never slips into another line's ink: just move up.
+    if (!!p.head !== !!l.head || (isAi(l) && p.ai !== l.ai)) return caret(up.firstChild, true);
+    const at = p.text.length, text = p.text + l.text, whole = p.ai && p.ai === l.ai && p.text === p.was && l.text === l.was;
+    if (whole) { p.was = text; p.kept = p.kept && l.kept; }
+    else if (l.ai && !p.ai) { p.ai = l.ai; p.was = l.was; p.part = true; } // your line now holds the AI's words: say so, and keep the way to the source
+    p.text = text;
+    shutPop(); if (linked?.id === l.id || linked?.id === p.id) unlink();
+    let now;
+    flip(() => { arr.splice(i, 1); li.remove(); now = make(p); up.replaceWith(now); }, 160);
+    caret(now.firstChild, false, at);
+    hf.announce('Joined with the line above');
   }
   function remove(li, focusBack) {
     const arr = lines(), i = arr.findIndex((l) => l.id === li.dataset.id), l = arr[i], v = view;
@@ -402,9 +427,17 @@
       e.preventDefault();
       const r = s.getRangeAt(0).cloneRange(); r.setEndAfter(t.lastChild || t);
       const tail = r.toString();
-      if (tail) { r.deleteContents(); l.text = t.textContent; ink(li, l); }
-      insert(li, tail);
+      if (tail && tail === t.textContent) return void insert(li, '', null, true);
+      if (!tail) return void insert(li, '');
+      // Both halves keep their author: splitting the AI's line does not make its words yours.
+      const pure = l.ai && l.text === l.was;
+      r.deleteContents(); l.text = t.textContent; if (pure) l.was = l.text; ink(li, l);
+      insert(li, tail, l.ai && { ai: l.ai, head: l.head, kept: l.kept, part: true, was: pure ? tail : l.was });
     } else if (e.key === 'Backspace' && !t.textContent) { e.preventDefault(); if (lines().length > 1 || view === 'full') remove(li, true); }
+    else if (e.key === 'Backspace' && s.isCollapsed && !e.metaKey && !e.altKey && !e.ctrlKey) {
+      const r = s.getRangeAt(0).cloneRange(); r.setStart(t, 0);
+      if (!r.toString()) { e.preventDefault(); join(li); }
+    }
     else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && s.isCollapsed) {
       const up = e.key === 'ArrowUp', to = up ? li.previousElementSibling : li.nextElementSibling;
       const at = s.getRangeAt(0).getClientRects()[0], box = t.getBoundingClientRect();
@@ -413,7 +446,7 @@
   });
   list.addEventListener('focusout', (e) => { // an emptied line cleans up after itself
     const li = e.target.closest?.('.ian-line');
-    if (li && e.target.matches('.ian-txt') && !e.target.textContent.trim() && li.isConnected) setTimeout(() => { if (li.isConnected && !li.contains(document.activeElement) && document.hasFocus() && of(li)) remove(li); });
+    if (li && e.target.matches('.ian-txt') && !e.target.textContent.trim() && li.isConnected) setTimeout(() => { if (li.isConnected && !li.contains(document.activeElement) && document.hasFocus() && of(li) && (view === 'full' || lines().length > 1)) remove(li); }); // the last one stays, so there is always a place to write
   });
   $('sheet').addEventListener('click', (e) => { // the empty paper below the notes takes a new line
     if (e.target !== $('sheet') || e.clientY < list.getBoundingClientRect().bottom || popFor) return;

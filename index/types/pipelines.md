@@ -23,7 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Pipeline board | How much is in each stage? | About 18 | Drag, menu or keys | Marks them on the card | Works, one column plus an edge | Medium: dragging, sums, long columns |
 | Deal table by stage | Which deals need correcting? | About 13, grouped | Type or choose in the cell | Marks them in a column | Works, sort is in a menu | Medium to high: editing in cells |
 | Deal list by next activity | What do I do now? | About 10, by day | Log it, plan the next | Yes, a next step is required | Made for it | Medium: grouping and logging |
-| Required fields per stage | What does this deal lack? | One, beside a list | Fill in, then move | No, only says so in the deal | Good, a form on one page | Medium: rules for each stage |
+| Required fields per stage | What does this deal lack? | One, beside a list | Fill in, then move | Marks them in the list | Good, a form on one page | Medium: rules for each stage |
 | Forecast by close date | What comes in, and when? | About 25, small cards | Drag to another month | Only close dates that passed | Good, months fold open | High: sums, goals, dates |
 | Pipeline changes this week | What moved since last week? | Only those that changed | Open the deal | Lists deals that stood still | Good, bars lie flat | High: needs a history |
 
@@ -41,7 +41,7 @@ Deals as rows under each stage. Change stage, value or date in the row. Best for
 
 ### 3. Deal list by next activity (`list-by-next-step`)
 
-Deals listed by what to do next and when: overdue, today, nothing planned, later. Best for: Sellers with 10 to 80 deals of their own who call, write and meet people all day. Avoid when: Managers want totals, or the team does not write down its next steps. Take crm-screen/task-list-with-contact-panel when people need the customer's history beside each task; this one when the list is about deals and a short form in the row is enough. In the test: The best at forgotten customers, equally good on a phone. Anything else about a deal goes through the opened deal.
+Deals listed by what to do next and when: overdue, today, nothing planned, later. Best for: Sellers with 10 to 80 deals of their own who call, write and meet people all day. Avoid when: Managers want totals, or the team does not write down its next steps. Take crm-screen/task-list-with-contact-panel when people need the customer's history beside each task; this one when the list is about deals and a short form in the row is enough. In the test: The best at forgotten customers, equally good on a phone. A colleague's deal is one search away. Every other change goes through the opened deal.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/list-by-next-step.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/list-by-next-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/list-by-next-step-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/list-by-next-step.html)
 
 ### 4. Required fields per stage (`asks-at-the-door`)
@@ -69,6 +69,7 @@ A chart from last week's total to today's. Press a step to see its deals. Best f
 - Dragging as the only way to move a deal. Give every card a menu and keys too.
 - Asking for ten fields at a stage change. People type a full stop to get past. Ask for two or three that somebody uses.
 - Counting deals whose close date has passed. They have to get a new date before they count.
+- Reading 29 Mar as last March when somebody types a close date in December. Without a year, take the next one.
 - Free text as the only answer to why a deal was lost. Nobody can count it.
 - A forecast that mixes signed deals and hopes in one number.
 
@@ -76,12 +77,12 @@ A chart from last week's total to today's. Press a step to see its deals. Best f
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for One view for a sales team: **Pipeline board**. Three of five goals reached at both widths in one to five presses, and moving a deal was one drag.
+- Best for One view for a sales team: **Pipeline board**. Five of seven goals reached at both widths in one to five presses, and moving a deal was one drag.
 - Best for Never forgetting a customer: **Deal list by next activity**. Four presses at both widths, and the filter names exactly those deals. Ease 7 of 7.
-- Best for Correcting many deals: **Deal table by stage**. Four of five goals reached; next activity took three presses and stage two, in the row.
+- Best for Correcting many deals: **Deal table by stage**. Six of seven goals reached. A value took two presses, the stage two, the next activity three, all in the row.
 - Best for What a month will bring: **Forecast by close date**. The late signature took one drag, and the page wrote out what both months lost and gained. The table needed nine presses.
 - Best for A weekly look at what moved: **Pipeline changes this week**. The only one that could compare with a week ago, without a press for the totals.
-- Best for Complete details at every stage: **Required fields per stage**. Closing a lost deal scored 7 of 7 and also asked which supplier won. It needs another view beside it to find deals.
+- Best for Complete details at every stage: **Required fields per stage**. Closing a lost deal scored 7 of 7 and also asked which supplier won. A signed deal cannot be saved without its dates. It needs another view beside it for totals.
 
 Goals:
 1. Some customers have been forgotten: nobody has arranged to contact them. Find them and arrange to ring one on Thursday.
@@ -89,15 +90,17 @@ Goals:
 3. Tamar Cycles went to a cheaper rival. Close it off so we can learn from it later.
 4. The city library will sign in March, not January. Write that down, then say what January is now worth to us.
 5. Is there more on the books than a week ago, and what made the difference?
+6. The architects signed. Write that down. Then it turns out to be the wrong one: take it back.
+7. The vets now want to spend 30,000. Put that right.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Pipeline board | 3/5 | 2.8 | 4/5 | 4.6 | 3/5 | 3.2 | 4/5 | 4 | 0 |
-| Deal table by stage | 4/5 | 3.6 | 4/5 | 5 | 4/5 | 4.8 | 4/5 | 4.4 | 0 |
-| Deal list by next activity | 3/5 | 4 | 2/5 | 3.8 | 3/5 | 4 | 2/5 | 3.8 | 4 |
-| Required fields per stage | 2/5 | 3.4 | 3/5 | 4 | 2/5 | 4.2 | 3/5 | 3.4 | 0 |
-| Forecast by close date | 3/5 | 2.4 | 3/5 | 4.2 | 3/5 | 3.2 | 3/5 | 3.8 | 0 |
-| Pipeline changes this week | 4/5 | 3.8 | 5/5 | 4.8 | 4/5 | 3.8 | 5/5 | 4.8 | 0 |
+| Pipeline board | 5/7 | 2.9 | 6/7 | 5.1 | 5/7 | 3.1 | 6/7 | 4.6 | 0 |
+| Deal table by stage | 6/7 | 3.3 | 6/7 | 5.6 | 6/7 | 4.1 | 6/7 | 5 | 0 |
+| Deal list by next activity | 5/7 | 4 | 6/7 | 4.3 | 5/7 | 4 | 6/7 | 4.3 | 0 |
+| Required fields per stage | 5/7 | 3.3 | 6/7 | 4.9 | 5/7 | 4.1 | 6/7 | 4.3 | 0 |
+| Forecast by close date | 5/7 | 2.6 | 5/7 | 4.9 | 5/7 | 3.3 | 5/7 | 4.4 | 0 |
+| Pipeline changes this week | 6/7 | 3.7 | 7/7 | 5 | 6/7 | 3.7 | 7/7 | 5 | 0 |
 
 ## Often used with it
 

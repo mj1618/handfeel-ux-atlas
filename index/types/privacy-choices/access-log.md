@@ -4,7 +4,7 @@
 A list of people and apps that opened your record, when and why. Ask, or stop them.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Health, schools, banks, insurance, HR and government: records that many people may open and few should.
 - Avoid when: Only software reads the data, or names would put staff at risk. Then show roles, or answer on request.
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Title “Who has opened your record”, what is counted and how far back
-2. How many people, companies and apps, and how many without a reason. At the right a filter: all, staff, others, apps
+2. How many people, companies and apps, and a link “1 without a reason” that goes to that row. At the right a filter: all, staff, others, apps
 3. Rows under months, newest first: who with role and place, what they opened, why, when, and one button
 4. A row without a reason has a mark and “No reason given” where the reason would stand
 5. The button: “Ask” for staff and companies, “Ask why” when no reason is given, “Stop access” for apps and family
@@ -59,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-A block per opening: name and role with the time at the right, then “Opened: …” and “Why: …”, then the button.
+A block per opening: name and role with the time at the right, then “Opened: …” and “Why: …”, then the button. The link above the list saves scrolling to the row without a reason.
 
 ## Accessibility
 
@@ -87,3 +87,12 @@ A block per opening: name and role with the time at the right, then “Opened: �
 - [Active sessions list](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
 - [Access review](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/access-review.md) in Roles and permissions: Every few months, keep or remove access, with the odd cases listed first.
 - [Connection status list](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
+
+## Tested by agents, not by people
+
+- Feel: Calm until one row has no reason. Then the question is already written, and it goes to somebody other than the person you ask about.
+- Reached 2 of 12 goals, 0.8 presses on average, ease 2.3 of 7
+- Easy: Finding the one opening that does not fit; Who, what, why and when in one line
+- Hard: You learn the reason only days later; On a phone each opening takes a whole block
+- Still open: “Ask” on ordinary rows is plain text and hardly looks like a button
+- Verdict: ship

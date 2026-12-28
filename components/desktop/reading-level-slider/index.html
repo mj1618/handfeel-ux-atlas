@@ -406,7 +406,7 @@
     note('');
     corner();
   }
-  const nameOf = (v) => [KIND.level.names[v.level], v.length !== 2 && KIND.length.names[v.length].toLowerCase(), !v.draft && v.level === 2 && v.length === 2 && 'polished', v.emoji && 'emojis'].filter(Boolean).join(', ');
+  const nameOf = (v) => [KIND.level.names[v.level], v.length !== 2 && KIND.length.names[v.length].toLowerCase(), !v.draft && v.level === 2 && 'polished', v.emoji && 'emojis'].filter(Boolean).join(', ');
   function land() {
     const { next, say } = job;
     job = null;
@@ -422,15 +422,19 @@
     note(`${say.replace(/^Rewritten at (.)/, (_, c) => c.toUpperCase())}${branched ? `, made from version ${from + 1}` : ''}`, true);
     hf.announce(`${say}, version ${cur + 1}${branched}`);
   }
-  function finishNow() { // a second rewrite never waits for the first
+  function abandon() { // choosing another stop drops the rewrite that is still running: nobody asked to keep it
+    if (!job) return false;
+    clearTimeout(job.timer); playing++; anims.forEach((a) => a.cancel()); anims = []; job = null;
+    $('thumb').classList.remove('is-busy');
+    render(); syncSlider(); corner();
+    return true;
+  }
+  function finishNow() { // a different kind of rewrite builds on the first, and never waits for it
     if (!job) return;
     clearTimeout(job.timer); playing++; anims.forEach((a) => a.cancel()); anims = []; land();
   }
   function stop() {
-    if (!job) return;
-    clearTimeout(job.timer); playing++; anims.forEach((a) => a.cancel()); anims = []; job = null;
-    $('thumb').classList.remove('is-busy');
-    render(); syncSlider(); corner();
+    if (!abandon()) return;
     note('Stopped. Nothing changed');
     hf.announce('Stopped. Nothing changed.');
   }
@@ -495,6 +499,7 @@
     if (byHover) { byHover = false; return; } // it only just opened under the pointer: this click means "yes, open"
     dock('closed', key);
   });
+  $('corner').addEventListener('keydown', (e) => { if (/^Arrow(Up|Down)$/.test(e.key) && !job && mode !== 'slider') { e.preventDefault(); dock('stack', true); } }); // also after a mouse opened it
   $('dock').addEventListener('pointerenter', (e) => {
     clearTimeout(slidTimer);
     if (e.pointerType !== 'mouse' || mode !== 'closed' || job || e.buttons) return;
@@ -592,10 +597,10 @@
   }
   sl.addEventListener('pointerdown', (e) => {
     if (e.button || grab) return;
-    finishNow();
+    const dropped = abandon();
     sl.setPointerCapture(e.pointerId);
     const r = sl.getBoundingClientRect(), y = e.clientY - r.top, onThumb = Math.abs(y - yOf(pos)) < 26 && e.clientX > r.right - 60;
-    grab = { id: e.pointerId, off: onThumb ? y - yOf(pos) : 0, x: e.clientX, y: e.clientY, moved: false, away: false };
+    grab = { id: e.pointerId, off: onThumb ? y - yOf(pos) : 0, x: e.clientX, y: e.clientY, moved: false, away: false, dropped };
     keyed = false; note('');
     sl.classList.add('is-held');
     if (!onThumb) { goal = clamp(Math.round((H - PAD - y) / GAP), 0, 4); grab.jump = true; grab.away = false; follow(e, true); }
@@ -617,17 +622,17 @@
   }
   sl.addEventListener('pointerup', (e) => {
     if (e.pointerId !== grab?.id) return;
-    const { away, moved, jump } = grab;
+    const { away, moved, jump, dropped } = grab;
     grab = null; sl.classList.remove('is-held');
     if (away) { goal = now()[kind]; wake(); paint(); note('Nothing changed'); hf.announce('Nothing changed.'); return; }
     goal = clamp(Math.round(pos), 0, 4);
     wake();
-    if (moved || jump) commit(); else paint();
+    if (moved || jump) commit(); else { if (dropped) goal = now()[kind]; paint(); if (dropped) { note('Stopped. Nothing changed'); hf.announce('Stopped. Nothing changed.'); } }
   });
   sl.addEventListener('pointercancel', (e) => { if (e.pointerId === grab?.id) cancelGrab(); });
   sl.addEventListener('keydown', (e) => {
     const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 2, PageDown: -2, Home: -9, End: 9 }[e.key];
-    if (d) { e.preventDefault(); if (job) finishNow(); goal = clamp(goal + d, 0, 4); keyed = goal !== now()[kind]; wake(); paint(); }
+    if (d) { e.preventDefault(); const from = goal; abandon(); goal = clamp(from + d, 0, 4); keyed = goal !== now()[kind]; wake(); paint(); }
     else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat && !job) commit(); }
   });
   sl.addEventListener('blur', () => { if (keyed && !job) reset(); });

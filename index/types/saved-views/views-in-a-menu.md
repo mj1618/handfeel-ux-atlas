@@ -3,7 +3,7 @@
 
 The page title is a button that opens all views, with search and who made each.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md
 Rebuild it with the product's own components. 
 
 - Best for: Many views made by many people, and products where every list needs views but space is short.
@@ -93,12 +93,13 @@ The menu comes up from the bottom with the same search and groups. Rows are at l
 - [Recent views history](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/recent-views.md): Every filter and layout you use is kept by itself. Pick one to go back, or pin it.
 - [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 - Alternative to [Table with saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-saved-view-tabs.md) in List pages (index pages): Tabs over the table hold the filters people use every day, each with its count.
+- Alternative to [Changes since you last opened the view](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/changes-since-last-opened.md): A line says what is new, changed or gone since your last visit, and marks each row.
 - Alternative to [Relative date range](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/moving-window.md) in Date ranges and periods: A rule, such as the last 14 days, that moves forward by itself every day.
 
 ## Tested by agents, not by people
 
 - Feel: Quiet page, and twenty views are as easy to reach as three once you know the title opens.
-- Reached 8 of 10 goals, 2 presses on average, ease 5.6 of 7
+- Reached 8 of 12 goals, 1.8 presses on average, ease 4.8 of 7
 - Easy: Typing a few letters left one view of 21; Typing a person's name found what that person made; The line under each name says what it filters and how it is sorted; The menu, V and the arrow keys worked without a mouse; The same two presses on a phone as on a wide screen
 - Hard: Always two presses, also for the view used all day; Nothing on the page shows that other views exist, except the arrow beside the title; Columns can be shown and hidden, but not put in order
 - Still open: Demo: views are forgotten when the page is loaded again

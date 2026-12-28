@@ -4,12 +4,12 @@
 Four questions on one page; each folds to one line when it is answered.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Clinics, salons, garages, tutors and studios whose customers book by themselves, often on a phone
 - Avoid when: Staff book for others all day, or the price needs a visit or a quote first. Take slot-pickers/what-who-when when you only need the choice of service, person and time inside your own page, and local-business-pages/booking-first-page when booking belongs on the home page of the site; this one for a whole page that also takes details and a deposit
 - Gains: Everything already answered stays in sight and can be changed without going back; No account and no page loads: about two minutes; The same page moves or cancels the booking later
-- Costs: One question is open at a time, so nobody sees all of it before starting; Free times must be checked again at the last press; With 30 services the first question needs groups and search
+- Costs: One question is open at a time, so nobody sees all of it before starting; Free times must be checked again at the last press; With 30 services the first question needs groups and search; Staff who book for a caller have to ask for email and card number as well
 - Seen in: Fresha (service, person, time, review, card), Cliniko online bookings (deposit per kind of appointment), Jobber online booking (area check, services, time)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/public-booking-page.html (add `?state=time`, `?state=details`, `?state=pay`, `?state=time-taken`, `?state=nothing-free`, `?state=booked`, `?state=moving`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/public-booking-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/public-booking-page-phone.jpg)
@@ -33,7 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Fill in three fields, press Continue.
 4. Press “Pay $30 and book”, or “Book this visit” when nothing is due now.
 5. Read “You are booked” with everything needed on the day.
-6. Change the time: the same page with only When and Check. The old time stays until “Move to Thu 31 Dec, 9:30 am” is pressed.
+6. Change the time: the same page with only When and Check. The old time stays until “Move to Thu 31 Dec, 2:00 pm” is pressed, and “Keep the time I have” goes back without a change.
 
 ## Behaviour
 
@@ -43,10 +43,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Changing the service clears the time, because length and people differ. Name, phone and email are kept.
 - Changing an earlier answer goes back to the first question that is now open, not through all of them.
 - Times closer than one hour are not offered.
-- The time is checked again at the last press. If it is gone: nothing is charged, When opens with “10:00 am has just been taken”, the three closest times as buttons, and all details kept.
+- The time is checked again at the last press. If it is gone: nothing is charged, When opens with “10:00 am has just been taken”, the three closest times as buttons, and all details kept. If that day is now full, the next free day is open instead.
 - Fields are checked when somebody leaves them and at the button. The first wrong one gets the focus.
 - The rule names the last free moment: “Free to move or cancel until Tue 29 Dec, 5:00 pm. After that we keep the $30.”
 - Cancelling asks once and says what happens to the money.
+- The promise of a text two days before is only made when the visit is more than two days away.
 
 ## States
 
@@ -99,3 +100,12 @@ The same page in one column. The box at the side becomes a bar at the bottom wit
 - [Event details with ticket box](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
 - [Book a call page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/book-a-call-page.md) in Contact pages: Pick a free time with a named person, and they call you.
 - [Booking calendar on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
+- Alternative to [Video call](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/video-call.md) in Conversations and threads: Check sound and picture, join, then keep the call in a small window.
+
+## Tested by agents, not by people
+
+- Feel: Calm: one question at a time, and the old answers stay in sight. Losing a time costs two presses, not the form.
+- Reached 4 of 10 goals, 2 presses on average, ease 2.4 of 7
+- Easy: Finding the first free time: the right day was already open; Moving a visit: the old time is kept until the last press; Empty and wrong fields: each says what is missing, and the first one gets the focus
+- Hard: Booking for a caller, because of email and card number; Anything about other people
+- Verdict: ship

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request log with detail panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .app { display: flex; flex-direction: column; height: 100dvh; min-height: 520px; }
+  .top { display: grid; gap: 12px; padding: 20px 24px 12px; border-bottom: 1px solid var(--line-press); }
+  .top h1 { margin: 0; } .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .bar .ui-control { flex: 1 1 260px; min-width: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; } .chips[hidden] { display: none; }
+  .body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; } .body.is-open { grid-template-columns: minmax(0, 1fr) minmax(380px, 38%); }
+  .left { position: relative; overflow-y: auto; container-type: inline-size; } .left:focus { outline: 0; }
+  .r { display: grid; grid-template-columns: 96px minmax(0, 1fr) 176px 64px 168px; gap: 0 16px; align-items: center; width: 100%; min-height: 36px; padding: 4px 24px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; font-size: var(--fs-13); line-height: 20px; text-align: left; cursor: pointer; }
+  .r:hover { background: var(--wash-1); } .r[aria-current] { background: var(--wash-accent); box-shadow: inset 2px 0 var(--accent); } .r:focus-visible { outline-offset: -2px; }
+  .r > * { min-width: 0; } .r time, .r .ms { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; } .r .ms { text-align: right; } .r .ms.is-slow { color: var(--text); font-weight: var(--fw-strong); }
+  .r .p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .r .p span { color: var(--text-muted); } .r .p, .path { font-family: var(--font-mono); font-size: var(--fs-13); }
+  .res { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); } .res.is-4 { color: var(--text); } .res.is-5 { color: var(--bad); font-weight: var(--fw-medium); } .r .c { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .headrow { position: sticky; top: 0; z-index: 2; min-height: 36px; background: var(--surface); color: var(--text-muted); cursor: default; } .headrow:hover { background: var(--surface); } .headrow span:nth-child(4) { text-align: right; } .headrow .p { font-family: inherit; }
+  @container (max-width: 860px) { .r { grid-template-columns: 92px minmax(0, 1fr) 176px 56px; } .r .c { display: none; } }
+  .more { padding: 16px 24px 32px; } .fresh { position: sticky; top: 44px; z-index: 3; display: grid; justify-items: center; height: 0; } .fresh .ui-btn { box-shadow: var(--shadow); }
+  .note { padding: 24px; } .left .ui-empty { padding-block: 64px; }
+  .side { overflow-y: auto; border-left: 1px solid var(--line-press); } .side:focus { outline: 0; } .side[hidden] { display: none; }
+  .sh { position: sticky; top: 0; z-index: 2; display: flex; gap: 4px; align-items: center; padding: 8px 12px 8px 24px; background: var(--surface); border-bottom: 1px solid var(--line); } .sh p { flex: 1; margin: 0; } .sh .back { display: none; }
+  .sb { display: grid; gap: 20px; padding: 20px 24px 32px; } .sb h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .sb h2 + p { margin: 4px 0 0; }
+  .facts { margin: 0; } .facts > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 32px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; min-width: 0; }
+  .v { max-width: 100%; margin-left: -8px; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; } .v:hover { background: var(--wash-1); }
+  .ln { margin: 0; padding: 0; list-style: none; font: 12px/18px var(--font-mono); } .ln li { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .ln span { color: var(--text-muted); } .ln .is-error b { color: var(--bad); } .ln b { font-weight: var(--fw-regular); }
+  .ui-code pre { max-height: 300px; font-size: 12px; } .hid { padding: 0 4px; border-radius: 3px; background: var(--wash-2); } .tp:not([hidden]) { display: grid; gap: 12px; padding-top: 12px; } .tp p { margin: 0; }
+  @media (max-width: 860px) {
+    .top { padding: 16px 16px 12px; } .body.is-open { grid-template-columns: minmax(0, 1fr); } .body.is-open .left, .app.is-reading .top { display: none; } .side { border: 0; } .sh { padding: 4px 8px; } .sh .back { display: inline-flex; } .sh .shut { display: none; } .sb { padding: 16px 16px 40px; }
+    .headrow { display: none; } .r { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 16px; gap: 2px 12px; } .r .p { grid-area: 1 / 1; } .r .ms { grid-area: 1 / 2; } .r .res { grid-area: 2 / 1; } .r time { grid-area: 2 / 2; } .more { padding-inline: 16px; } .v { min-height: 40px; } .fresh { top: 8px; }
+  }
+  @media (max-width: 640px) { .bar .ui-control { flex-basis: 100%; } .bar .ui-segment { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <header class="top">
+    <h1 class="ui-title">Requests</h1>
+    <div class="bar">
+      <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Address, customer, error or request number" aria-label="Search requests" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+      <span class="ui-segment" role="group" aria-label="Which requests" id="kind"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="failed">Failed</button><button aria-pressed="false" data-value="slow">Slow</button></span>
+      <button class="ui-btn" data-ui-menu="spans"><i data-ui-icon="clock"></i><span data-ui-label>7:00 to 8:06 pm</span><i data-ui-icon="chevron-down sm"></i></button>
+    </div>
+    <div class="chips" id="chips" hidden></div>
+  </header>
+  <div class="body" id="body">
+    <section class="left" id="left" aria-label="Requests, newest first" tabindex="-1"></section>
+    <aside class="side" id="side" aria-label="One request" tabindex="-1" hidden></aside>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="spans" popover aria-label="Time span">
+  <button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-from="68400"><i data-ui-icon="check"></i><span>7:00 to 8:06 pm</span></button>
+  <button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-from="70560"><i data-ui-icon="check"></i><span>Last 30 minutes</span></button>
+  <button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-from="71760"><i data-ui-icon="check"></i><span>Last 10 minutes</span></button>
+</div>
+<div class="ui-menu ui-menu--sheet" id="val" popover aria-label="This value"><div class="ui-menu__label" id="val-l"></div><button class="ui-menu__item" data-v="only"><i data-ui-icon="filter"></i><span>Show only these</span><span class="ui-menu__end" id="val-n"></span></button><button class="ui-menu__item" data-v="not"><i data-ui-icon="eye-off"></i><span>Hide these</span></button><button class="ui-menu__item" data-v="copy"><i data-ui-icon="copy"></i><span>Copy</span></button></div>
+
+<script>
+  /* Fernhill Homewares, an online shop. Monday 28 December 2026, 7:00 to 8:06 pm.
+     7:41 pm: release 4.18 goes to half of the visitors. From 7:42 pm, saved cards on 4.18 time out. All made up, always the same. */
+  const LOG = (() => {
+    let s = 41813; const r = () => (s = (s * 48271) % 2147483647) / 2147483647, pick = (a) => a[Math.floor(r() * a.length)], some = (w) => { let x = r() * w.reduce((n, i) => n + i[1], 0); for (const i of w) if ((x -= i[1]) < 0) return i[0]; return w[0][0]; };
+    const who = ['Hannah Ofori', 'Marcus Lindqvist', 'Priya Raghunathan', 'Tom Whitfield', 'Aroha Ngata', 'Jun Watanabe', 'Beatriz Carvalho', 'Oliver Brandt', 'Siobhan Keane', 'Daniel Mwangi', 'Leila Haddad', 'Grace Pemberton', 'Ivan Petrov', 'Chloe Marchetti', 'Samuel Adeyemi', 'Ingrid Solberg', 'Alexandria Featherstonehaugh-Montgomery', 'Rohan Desai', 'Mei Tran', 'Kirsty Douglas'];
+    const items = ['linen-duvet-cover', 'oak-side-table', 'stoneware-bowl-set', 'wool-throw', 'glass-carafe', 'brass-desk-lamp'], words = ['lamp', 'duvet+cover', 'oak+table', 'gift+card', 'towels'];
+    const all = [];
+    const add = (t, fail) => {
+      const kind = fail ? 'pay' : some([['item', 38], ['search', 15], ['basket', 16], ['pay', 14], ['stock', 9], ['login', 5], ['address', 3]]);
+      const x = { t, who: pick(who), release: t > 70860 && r() < .5 ? '4.18' : '4.17', country: some([['Australia', 74], ['New Zealand', 18], ['Singapore', 8]]), browser: some([['Chrome', 46], ['Safari', 38], ['Firefox', 9], ['Edge', 7]]), device: some([['Phone', 62], ['Computer', 38]]), server: pick(['web-1', 'web-2', 'web-3']), status: 200, method: 'GET', id: 'req_' + Math.floor(r() * 2e9 + 4e8).toString(36), basket: 48000 + Math.floor(r() * 900), total: Math.round((r() * 340 + 24) * 20) / 20, card: 1000 + Math.floor(r() * 8999) };
+      x.ms = Math.round(40 + r() * r() * 380);
+      if (kind === 'item') { x.path = '/products/' + pick(items); if (r() < .025) { x.path = '/products/rattan-mirror'; x.status = 404; x.err = 'Page not found'; } }
+      if (kind === 'search') x.path = '/search?q=' + pick(words);
+      if (kind === 'basket') { x.method = 'POST'; x.path = '/basket/items'; if (r() < .012) { x.status = 500; x.err = 'Gift card has no amount'; } }
+      if (kind === 'stock') { x.path = '/api/stock/' + pick(items); x.who = ''; if (r() < .03) { x.status = 503; x.err = 'Stock service is busy'; x.ms += 900; } }
+      if (kind === 'login') { x.method = 'POST'; x.path = '/sign-in'; if (r() < .12) { x.status = 401; x.err = 'Wrong password'; } }
+      if (kind === 'address') x.path = '/checkout/address';
+      if (kind === 'pay') {
+        x.method = 'POST'; x.path = '/checkout/pay'; x.pay = some([['Saved card', 34], ['New card', 48], ['Bank transfer', 18]]); x.ms = Math.round(420 + r() * 700);
+        if (fail) { x.pay = 'Saved card'; x.release = '4.18'; }
+        else if (t > 70920 && x.pay === 'Saved card') x.release = '4.17';
+        if (fail) { x.status = 504; x.err = 'Card provider timed out'; x.ms = 3020 + Math.round(r() * 160); }
+        else if (r() < .07) { x.status = 402; x.err = 'Card declined'; }
+      }
+      all.push(x);
+    };
+    for (let m = 0; m < 66; m++) {
+      const base = 68400 + m * 60; for (let i = 0, n = 18 + Math.round(r() * 9); i < n; i++) add(base + r() * 60);
+      if (m >= 42) for (let i = 0, n = [5, 9, 12, 11, 13, 10][m - 42] || 8 + Math.round(r() * 4); i < n; i++) add(base + (m === 42 ? 7 : 0) + r() * 52, true);
+    }
+    return all.sort((a, b) => a.t - b.t);
+  })();
+  /* what one request wrote down */
+  const linesOf = (x) => {
+    const L = [], put = (at, level, from, text) => L.push({ t: x.t + at / 1000, level, from, text, x, n: L.length });
+    if (x.pay) {
+      put(4, 'info', 'checkout', `Basket ${x.basket} is ready to pay, total $${x.total.toFixed(2)}`);
+      if (x.pay !== 'Bank transfer') put(12, 'info', 'payments', `Charging ${x.pay.toLowerCase()} ending ${x.card}, $${x.total.toFixed(2)}`);
+      if (x.status === 504) { put(3014, 'error', 'payments', 'Card provider timed out: no answer within 3000 ms'); put(3017, 'warn', 'checkout', `Payment not taken, basket ${x.basket} kept`); }
+      else if (x.status === 402) put(x.ms - 9, 'warn', 'payments', 'Card declined by the bank: insufficient funds');
+      else put(x.ms - 9, 'info', 'payments', `Payment accepted, $${x.total.toFixed(2)}`);
+    } else if (x.status >= 500) put(x.ms - 5, 'error', x.path.startsWith('/api') ? 'stock' : 'basket', x.err);
+    put(x.ms, x.status >= 500 ? 'error' : x.status >= 400 ? 'warn' : 'info', 'web', `${x.method} ${x.path} ${x.status} in ${x.ms} ms`);
+    return L;
+  };
+  const clock = (t, sec = true) => { const h = Math.floor(t / 3600) % 24, m = Math.floor(t / 60) % 60, z = (n) => String(n).padStart(2, '0'); return `${h % 12 || 12}:${z(m)}${sec ? ':' + z(Math.floor(t % 60)) : ''} ${h < 12 ? 'am' : 'pm'}`; };
+  const took = (ms) => (ms < 1000 ? ms + ' ms' : (ms / 1000).toFixed(1) + ' s');
+  const num = (n) => n.toLocaleString('en-AU');
+
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state;
+  const FIELD = { path: 'Address', who: 'Customer', pay: 'Paid with', release: 'Release', country: 'Country', browser: 'Browser', device: 'Device', server: 'Server' };
+  const WHY = { 504: ['Card provider timed out', 'The card provider did not answer within 3 seconds. No money was taken and the basket was kept.'], 500: ['Something broke', 'A gift card was added without an amount, and the basket could not work with it.'], 503: ['Stock service busy', 'The stock service had too much to do. The page showed the last known stock.'], 404: ['Page not found', 'This product was removed on 14 December. Something still links to it.'], 402: ['Card declined', 'The customer\'s bank said no. They were asked for another card.'], 401: ['Wrong password', 'The customer typed a wrong password.'], 200: ['OK', 'Answered as it should.'] };
+  const rows = [...LOG].reverse(); let fresh = 12, shown = 60, open = null, q = '', kind = 'all', from = 68400, facets = [], tab = 'lines';
+
+  const fits = (x) => x.t >= from && (kind === 'all' || (kind === 'failed' ? x.status >= 500 : x.ms >= 1000)) && facets.every((f) => (x[f.k] === f.v) !== f.not) && (!q || ui.matches(`${x.method} ${x.path} ${x.status} ${x.who} ${x.err || ''} ${x.id} ${x.pay || ''} ${x.release}`, q));
+  const list = () => rows.slice(fresh).filter(fits);
+  const row = (x) => `<button class="r" data-id="${x.id}" ${open === x ? 'aria-current="true"' : ''}><time>${clock(x.t)}</time><span class="p"><span>${x.method}</span> ${ui.mark(x.path, q)}</span><span class="res is-${String(x.status)[0]}">${x.status}${x.err ? ' ' + ui.mark(WHY[x.status][0], q) : ''}</span><span class="ms ${x.ms >= 1000 ? 'is-slow' : ''}">${took(x.ms)}</span><span class="c">${x.who ? ui.mark(x.who, q) : '<span class="ui-muted">Our own system</span>'}</span></button>`;
+
+  function draw() {
+    const L = state === 'load-failed' && !draw.ok ? null : list(), box = $('left');
+    $('chips').hidden = !facets.length; $('chips').innerHTML = facets.map((f, i) => `<span class="ui-chip"><button type="button" data-flip="${i}" aria-label="${FIELD[f.k]} ${f.not ? 'is not' : 'is'} ${esc(f.v)}. Press to turn around">${FIELD[f.k]} ${f.not ? 'is not' : 'is'} <b>${esc(f.v)}</b></button><button type="button" data-off="${i}" aria-label="Remove filter ${FIELD[f.k]}">${ui.icon('x', 'sm')}</button></span>`).join('') + (facets.length > 1 ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" data-clear>Clear all</button>' : '');
+    if (!L) { box.innerHTML = `<div class="note"><div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The requests could not be loaded</p><p>The log did not answer. Your shop is not affected, and nothing in the log is lost.</p></div><button class="ui-btn ui-btn--sm" data-again>Try again</button></div></div>`; return; }
+    if (!L.length) { box.innerHTML = `<div class="ui-empty">${ui.icon('search')}<h3>No requests fit</h3><p>${q ? `Nothing for “${esc(q)}”` : 'Nothing with these filters'} between ${clock(from, false)} and 8:06 pm.</p><div class="ui-empty__actions"><button class="ui-btn" data-clear>Clear search and filters</button></div></div>`; ui.say('No requests fit'); return; }
+    box.innerHTML = (fresh ? '<div class="fresh"></div>' : '') + `<div class="r headrow" aria-hidden="true"><span>Time</span><span class="p">Request</span><span>Result</span><span>Took</span><span class="c">Customer</span></div>` + L.slice(0, shown).map(row).join('') + `<div class="more ui-spread"><span class="ui-small ui-muted">${num(Math.min(shown, L.length))} of ${num(L.length)}, newest first</span>${L.length > shown ? '<button class="ui-btn ui-btn--sm" data-more>Show ' + Math.min(60, L.length - shown) + ' earlier</button>' : ''}</div>`;
+    news();
+  }
+  /* new ones wait behind a button, so the list never moves under the pointer */
+  function news() { const f = document.querySelector('.fresh'), n = draw.waiting ? rows.slice(0, fresh).filter(fits).length : 0; if (f) f.innerHTML = n ? `<button class="ui-btn ui-btn--sm" data-fresh>${ui.icon('arrow-up', 'sm')}Show ${n} new</button>` : ''; }
+  setTimeout(() => { draw.waiting = true; news(); }, 5000);
+
+  const json = (o) => esc(JSON.stringify(o, null, 2)).replace(/&quot;\[hidden\]&quot;/g, '<span class="hid">hidden</span>');
+  function body(x) {
+    if (state === 'content-deleted') return `<div class="ui-alert">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">The content is no longer kept</p><p>What was sent and what came back is deleted after 7 days. Result, times and log lines stay for 90.</p></div></div>`;
+    const sent = x.pay ? { basket: x.basket, total: x.total, currency: 'AUD', pay_with: x.pay.toLowerCase().replace(' ', '_'), card_token: '[hidden]', email: '[hidden]' } : x.method === 'POST' ? (x.path === '/sign-in' ? { email: '[hidden]', password: '[hidden]' } : { product: 'linen-duvet-cover', size: 'queen', quantity: 1 }) : null;
+    const got = x.status >= 400 ? { error: x.err.toLowerCase().replace(/ /g, '_'), message: x.err, ...(x.pay ? { basket: x.basket, charged: false } : {}) } : x.pay ? { paid: true, order: x.basket - 31000 } : { ok: true };
+    const block = (t, id, o) => `<div class="ui-code"><div class="ui-code__head">${t}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#${id}">Copy</button></div><pre id="${id}" tabindex="0"><code>${json(o)}</code></pre></div>`;
+    return `${sent ? block('Sent', 'b1', sent) : '<p class="ui-small ui-muted">Nothing was sent along with this request.</p>'}${block(`Came back, ${x.status}`, 'b2', got)}<p class="ui-small ui-muted">Card numbers, passwords and email addresses are never written to the log.</p>`;
+  }
+  function panel() {
+    const x = open, s = $('side'), L = list(), i = L.indexOf(x); $('body').classList.toggle('is-open', !!x); $('app').classList.toggle('is-reading', !!x); s.hidden = !x; if (!x) return;
+    const w = WHY[x.status];
+    s.innerHTML = `<div class="sh"><button class="ui-btn ui-btn--ghost back" data-shut>${ui.icon('arrow-left')}Requests</button><p class="ui-small ui-muted ui-num">${i < 0 ? 'Not in this list' : `${num(i + 1)} of ${num(L.length)}`}</p><button class="ui-btn ui-btn--ghost ui-btn--icon" data-step="-1" aria-label="Newer request" ${i <= 0 ? 'disabled' : ''}>${ui.icon('chevron-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-step="1" aria-label="Earlier request" ${i < 0 || i === L.length - 1 ? 'disabled' : ''}>${ui.icon('chevron-down')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-copy="https://admin.fernhill.example/requests/${x.id}" aria-label="Copy link to this request">${ui.icon('link')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon shut" data-shut aria-label="Close">${ui.icon('x')}</button></div>
+      <div class="sb"><div><h2>${x.status >= 500 ? `<span class="ui-badge ui-badge--bad">${x.status}</span> ` : `<span class="ui-badge">${x.status}</span> `}${w[0]}</h2><p class="ui-muted">${w[1]}</p></div>
+      <dl class="facts"><div><dt>Time</dt><dd class="ui-num">${clock(x.t)}, Melbourne</dd></div><div><dt>Took</dt><dd class="ui-num">${took(x.ms)}</dd></div>${Object.keys(FIELD).filter((k) => x[k]).map((k) => `<div><dt>${FIELD[k]}</dt><dd><button class="v ${k === 'path' ? 'path' : ''}" data-ui-menu="val" data-k="${k}">${esc(x[k])}</button></dd></div>`).join('')}<div><dt>Request number</dt><dd class="path">${x.id}</dd></div></dl>
+      <div><div class="ui-tabs" role="tablist" aria-label="More about this request"><button class="ui-tab" role="tab" aria-controls="t-lines" aria-selected="${tab === 'lines'}" data-value="lines">Log lines <span class="ui-tab__n">${linesOf(x).length}</span></button><button class="ui-tab" role="tab" aria-controls="t-body" aria-selected="${tab === 'body'}" data-value="body">Sent and received</button></div>
+      <div class="tp" id="t-lines" ${tab === 'lines' ? '' : 'hidden'}><ol class="ln">${linesOf(x).map((l) => `<li class="is-${l.level}"><span>+${Math.round((l.t - x.t) * 1000)} ms</span><b>${l.level === 'error' ? 'Error: ' : l.level === 'warn' ? 'Warning: ' : ''}${esc(l.text)}</b></li>`).join('')}</ol></div><div class="tp" id="t-body" ${tab === 'body' ? '' : 'hidden'}>${body(x)}</div></div></div>`;
+  }
+  function choose(x, focus) { open = x; panel(); document.querySelectorAll('.r[aria-current]').forEach((r) => r.removeAttribute('aria-current')); const r = x && document.querySelector(`.r[data-id="${x.id}"]`); if (r) { r.setAttribute('aria-current', 'true'); r.scrollIntoView({ block: 'nearest' }); if (focus) r.focus(); } $('side').scrollTop = 0; if (x && innerWidth <= 860) $('side').focus(); }
+  function shut() { const was = open; choose(null); const r = was && document.querySelector(`.r[data-id="${was.id}"]`); (r || $('left')).focus(); if (r) r.scrollIntoView({ block: 'center' }); }
+  function refilter() { shown = 60; draw(); $('left').scrollTop = 0; if (open) panel(); }
+  function reset() { facets = []; kind = 'all'; q = ''; $('q').value = ''; $('q').dispatchEvent(new Event('input')); document.querySelectorAll('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'all')); refilter(); }
+
+  let wait; $('q').addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => { if (q === $('q').value.trim()) return; q = $('q').value.trim(); refilter(); const n = list().length; ui.say(`${n} requests`); }, 150); });
+  $('kind').addEventListener('ui:change', (e) => { kind = e.detail.value; refilter(); });
+  $('spans').addEventListener('click', (e) => { const b = e.target.closest('[data-from]'); if (b) { from = +b.dataset.from; refilter(); } });
+  document.addEventListener('ui:change', (e) => { if (e.target.closest('.side')) tab = e.detail.value; });
+  let pressed; document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.k) { pressed = { k: d.k, v: open[d.k] }; $('val-l').textContent = `${FIELD[d.k]}: ${pressed.v}`; $('val-n').textContent = num(rows.slice(fresh).filter((x) => x.t >= from && x[d.k] === pressed.v).length); }
+    else if (d.v === 'copy') { navigator.clipboard?.writeText(pressed.v).catch(() => {}); ui.toast(`Copied “${pressed.v}”`); }
+    else if (d.v) { facets = facets.filter((f) => f.k !== pressed.k || f.not !== (d.v === 'not') || (f.not && f.v !== pressed.v)); facets.push({ ...pressed, not: d.v === 'not' }); refilter(); if (innerWidth <= 860) shut(); else [...$('chips').querySelectorAll('[data-flip]')].pop().focus(); }
+    else if (d.id) choose(rows.find((x) => x.id === d.id));
+    else if ('shut' in d) shut();
+    else if (d.step) { const L = list(), x = L[L.indexOf(open) + +d.step]; if (x) { if (L.indexOf(x) >= shown) { shown += 60; draw(); } choose(x); document.querySelector(`[data-step="${d.step}"]:not(:disabled)`)?.focus(); } }
+    else if ('more' in d) { const n = shown; shown += 60; draw(); document.querySelectorAll('.r[data-id]')[n]?.focus(); }
+    else if (d.flip) { facets[d.flip].not = !facets[d.flip].not; refilter(); $('chips').querySelectorAll('[data-flip]')[d.flip].focus(); }
+    else if (d.off) { facets.splice(d.off, 1); refilter(); $('q').focus(); }
+    else if ('clear' in d) { reset(); $('q').focus(); }
+    else if ('fresh' in d) { fresh = 0; draw(); $('left').scrollTop = 0; document.querySelector('.r[data-id]').focus(); }
+    else if ('again' in d) { b.setAttribute('aria-busy', 'true'); setTimeout(() => { draw.ok = true; draw(); $('left').focus(); }, 900); }
+  });
+  document.addEventListener('keydown', (e) => {
+    const r = e.target.closest?.('.r[data-id]');
+    if (r && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); const n = e.key === 'ArrowDown' ? r.nextElementSibling : r.previousElementSibling; if (n?.dataset.id) { if (open && innerWidth > 860) choose(rows.find((x) => x.id === n.dataset.id), true); else { n.focus(); n.scrollIntoView({ block: 'nearest' }); } } }
+    if (e.key === 'Escape' && open && !document.querySelector('.ui-menu:popover-open') && e.target !== $('q')) shut();
+  });
+
+  const press = (k) => { kind = k; document.querySelectorAll('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === k)); };
+  if (state === 'failed-only') { press('failed'); facets = [{ k: 'browser', v: 'Safari', not: false }]; }
+  if (state === 'nothing-found') { q = 'refund'; $('q').value = q; queueMicrotask(() => $('q').dispatchEvent(new Event('input'))); }
+  draw();
+  if (state === 'content-deleted') tab = 'body';
+  if (['default', 'content-deleted'].includes(state) && innerWidth > 860 || state === 'content-deleted') choose(list().find((x) => x.status === 504));
+</script>
+</body>
+</html>

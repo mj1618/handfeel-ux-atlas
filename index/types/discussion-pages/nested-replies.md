@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Large open discussions among strangers, comments on articles and posts.
 - Avoid when: Few replies, or people who come back daily and want to see what is new.
 - Gains: You always see who answers whom; A side talk or a quarrel is folded with one press; Several talks can run at once
-- Costs: New replies are spread over the tree: 9 presses for 9 posts; Early branches keep the top places; Deep levels get narrow, above all on a phone
+- Costs: New replies are spread over the tree: 4 presses for 9 posts, 5 on a phone; Early branches keep the top places; Deep levels get narrow, above all on a phone
 - Seen in: Reddit, Hacker News
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/nested-replies.html (add `?state=folded`, `?state=one-branch`, `?state=closed`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/nested-replies.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/nested-replies-phone.jpg)
@@ -26,17 +26,21 @@ Rebuild it with the product's own components.
 ## Flow
 
 1. Read down. Press the line at the left, or "Hide 11 replies", to skip a branch.
-2. "9 new" goes from one new reply to the next, unfolds the way to it and counts.
+2. "9 new" goes to the first new reply and unfolds the way to it. Next goes on to the first one you have not seen.
 3. Reply opens the field right under the post.
 4. "Show only this branch" in the menu gives a branch its own page. "Show the whole discussion" goes back to the same place.
 
 ## Behaviour
 
 - Every post has a number and an address. The number works as a link when somebody writes #20.
-- What is half written is kept for each post, a change to your own post too. After Escape the button says "Go on writing".
+- The accepted answer ends with "Priya tried it. How it went: #30". The number goes to that post.
+- What is half written is kept for each post, a change to your own post too. After Escape the button says "Go on writing", for an answer to the question also the main one at the top.
 - After posting: the page goes to the new post, and a message offers Undo for 6 seconds. Undo brings the text back into the field.
 - Deleted by you: one line in its place with Undo. Deleted by others or removed by a moderator: one line that says which of the two, and the reason. The numbers of the others never change.
 - A reply that arrives while you read waits behind "Show 1 new reply". The page does not move by itself.
+- The steps through new posts: "New 1 to 5 of 9" names those on the screen. Next skips what you have seen, opens what is folded, and is off when nothing is left. A post counts as seen once its whole text was on the screen.
+- After the last branch: "Reply to the question". The field opens there, so nobody is thrown back to the top.
+- A branch opened as its own page is a step in the browser's history: back returns to the whole discussion, at the same post.
 - Two levels are open. From the third level on, two or more replies start folded.
 - Order works inside every branch. Newest sorts a branch by its latest reply.
 - Your own reply opens its branch and stays on top of it until the next visit.
@@ -94,8 +98,8 @@ Indent of 16 px, and the text uses the full width of its level under the avatar.
 ## Tested by agents, not by people
 
 - Feel: Reads like overhearing talks. Good for sides and objections, poor for catching up.
-- Reached 10 of 10 goals, 2.9 presses on average, ease 4.9 of 7
-- Easy: The failed attempt stands right under the advice, with the talk that followed; No press needed to see who answers whom
-- Hard: Nine presses for nine new posts, and on a phone some open a branch as its own page; Deep branches on a phone need another press; 4 screens at a desk, 7 on a phone
+- Reached 10 of 10 goals, 2.9 presses on average, ease 5.2 of 7
+- Easy: The failed attempt stands right under the advice, with the talk that followed; No press needed to see who answers whom; A branch on its own page can be left with the back button
+- Hard: Slow for what is new: 4 presses, like the split view, and 5 on a phone, the most of all; Deep branches on a phone need another press; 4 screens at a desk, 7 on a phone
 - Still open: On a phone, stepping through new posts changes between the whole tree and single branches
 - Verdict: ship

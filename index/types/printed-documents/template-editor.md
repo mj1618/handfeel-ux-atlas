@@ -4,12 +4,12 @@
 Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products where each business sends its own invoices, quotes or slips and wants its own words and columns.
 - Avoid when: Only logo and address differ. Then two fields in the settings are enough.
 - Gains: A template that breaks on long invoices is noticed before it is saved; Real names and amounts instead of sample text; No code, and nothing the law needs can be switched off
-- Costs: Only what you offer can be changed: some will ask for free layout; Every option multiplies what has to be tested; Needs a wide screen to be pleasant
+- Costs: Only what you offer can be changed: some will ask for free layout; Every option multiplies what has to be tested; On a phone, the setting and its effect are never on screen together
 - Seen in: QuickBooks Online, Stripe, Shopify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/template-editor.html (add `?state=one-page-more`, `?state=does-not-fit`, `?state=longest-names`, `?state=view-only`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/template-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/template-editor-phone.jpg)
@@ -42,7 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A new name that is too long for its column wraps inside the column head
 - Black and white changes only the view, not the template
 - Saving applies to documents made from then on. Drafts follow the new template, sent files do not
-- Another person saves while you edit: say who and when, and offer to compare
+- Not in the demo: another person saves while you edit. Then say who and when, and offer to compare
 
 ## States
 
@@ -51,7 +51,7 @@ Rebuild it with the product's own components. Not tested yet.
 - does-not-fit: the price column is too narrow, Save is off, one button repairs it
 - longest-names: the second invoice is open
 - view-only: fields are off, with who can change it. Print a test still works
-- A new business without invoices: use four made-up ones and say so
+- Not in the demo, a new business without invoices: use four made-up ones and say so
 
 ## Keyboard
 
@@ -62,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Settings first, then the four invoices, which scroll sideways, then the page. A warning sticks to the top of the screen, so that it is seen beside the setting that caused it. Save is a bar at the bottom. It works for a small correction; for real work say that a computer is easier.
+Settings first, then the four invoices, which scroll sideways, then the page, whole or at real size. A warning sticks to the top of the screen, so that it is seen beside the setting that caused it. Save is a bar at the bottom. It works for a small correction; for real work say that a computer is easier.
 
 ## Accessibility
 
@@ -89,3 +89,12 @@ Settings first, then the four invoices, which scroll sideways, then the page. A 
 - [Invoice PDF](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/invoice-pdf.md): Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
 - [Invoice form with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/form-beside-the-paper.md) in Invoice editors: Fill in a short form on the left and watch the finished invoice on the right.
 - [Page builders and publishing](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.md): Make a web page without code, and put it online.
+
+## Tested by agents, not by people
+
+- Feel: Change a column and see four real invoices checked at once. Trouble shows before saving. On a phone, settings and page are far apart.
+- Reached 10 of 10 goals, 0.9 presses on average, ease 5.9 of 7
+- Easy: The worst case is on screen from the start; The setting, the warning and the repair are all in view on a wide screen; A very long column name wraps, and undo in the field works
+- Hard: On a phone you change a setting without seeing the page
+- Still open: At 390 px the page starts about 1,250 px down, below all settings, so a change and its effect are never on screen together.
+- Verdict: ship-with-caveats

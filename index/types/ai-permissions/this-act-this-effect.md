@@ -4,12 +4,12 @@
 You see the finished email or change, edit it in place, then send it or not.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Emails, quotes, posts, refunds and changes to records that somebody else will notice.
 - Avoid when: The assistant only reads, or there are more than about five at once.
 - Gains: You approve what the customer will read, not a description of it; A wrong word is fixed in place, without a new request; The reasons stand beside it, so nothing must be looked up
-- Costs: Takes half a minute per action; Every kind of action needs its own preview; Easy to skim a text that sounds right
+- Costs: A full page per action, and the question can never be switched off; Every kind of action needs its own preview; Easy to skim a text that sounds right
 - Seen in: QuickBooks (AI-written invoice reminders), Zapier Human in the Loop, LangChain
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/this-act-this-effect.html (add `?state=edited`, `?state=sending`, `?state=done`, `?state=too-late`, `?state=record`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/this-act-this-effect.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/this-act-this-effect-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Title as a question: “Send this email to Fernhill Dental?” Below: “The assistant wrote it. Nothing has been sent.”
 2. Left, two thirds: the email as it will arrive, with To, Subject and text. Subject and text can be typed into
-3. Line under the text: “Click the text to change it”, and Another version with Shorter, Friendlier, Firmer
+3. Line under the text: “Click the text to change it” (“Tap” on a touch screen), and Another version with Shorter, Friendlier, Firmer
 4. Right, one third: why it suggests this. Invoice and amount, due date, reminders so far, the last email from the customer, your own rule
 5. Bar at the bottom: Send email (filled), Don’t send
 6. For a change to a record: a table with Now and After, one row per thing that changes, and also what stays the same
@@ -36,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - The text is ready to edit. There is no Edit button
 - If an amount in the text differs from the invoice, a line says so: “Your text says $1,420.00. The invoice is for $1,240.00.” It does not block
+- An empty text or subject is not sent. A line says so and the cursor goes there
 - Another version replaces the text and offers Undo, also when you had changed it yourself
 - Ctrl or Cmd+Z works across typing and new versions
 - Every fact is checked again on opening and on Send. If the invoice was paid in the meantime, Send is gone and the page says when it was paid
@@ -92,3 +93,12 @@ One column: email, then the reasons. Send email and Don’t send stay at the bot
 - [AI-drafted reply](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/draft-to-check.md) in Message composers: The reply is already written. You read it, say what to change, and send it.
 - [Track changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- Alternative to [Cost estimate before you run it](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/estimate-before-run.md) in Usage and limits: Beside the button stands what this run will cost, and it changes with every setting.
+
+## Tested by agents, not by people
+
+- Feel: The calmest one to judge: you read what the customer will read, and the reasons stand beside it.
+- Reached 8 of 10 goals, 1 presses on average, ease 5.1 of 7
+- Easy: Nothing to open before you decide; A wrong word is changed where it stands; Undo is under the pointer right after Send
+- Hard: One full page per action; No end to the questions
+- Verdict: ship

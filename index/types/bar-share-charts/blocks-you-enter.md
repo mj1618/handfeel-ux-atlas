@@ -34,9 +34,9 @@ Rebuild it with the product's own components.
 
 - Shares are always of the level you are in; the trail and the line under the title give its total
 - Blocks are laid out as close to squares as possible, and keep that place until the level or the width changes
-- A label is shown only if it fits whole, measured after it is drawn: name with amount and share, name and share in small type, name, share alone, or nothing. Never cut off
-- Two or more blocks too small to read or press become one grey block, 16 smaller products, which opens like any other. It always comes last. On a phone the limit is lower, or the grey block would swallow most of the map
-- Products are not buttons, because nothing is inside them
+- Labels are measured after drawing and step down until they fit: name with amount and share, name and share in small type, name, the first words of the name with an ellipsis, share alone, or nothing. Letters are never cut through
+- Two or more blocks too small to read or press become one grey block, 16 smaller products, which opens like any other. It lies as a band along the bottom when it is tall enough, so it never squeezes its neighbours. On a phone the size limit is lower, or the grey block would swallow most of the map
+- Products are not buttons, because nothing is inside them. A level with only one thing in it is skipped: Outdoor dining opens straight on its two products
 - One colour. A second meaning, such as growth, can be given to the colour if there is a key
 - The list scrolls by itself when it is longer than the map
 
@@ -56,7 +56,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The map is 340 px high with the list below it at full length. Small blocks have no names there, and with all products most show only a percentage, so the list is the easier way in; both open the same thing.
+The map is 340 px high with the list below it at full length. Small blocks have a short name or only a percentage there: with all products about half show no name. So the list is the easier way in; both open the same thing.
 
 ## Accessibility
 
@@ -92,6 +92,6 @@ The map is 340 px high with the list below it at full length. Small blocks have 
 - Feel: Pleasant to walk through. Map and list light up together, and the way back is always clear.
 - Reached 4 of 10 goals, 0.4 presses on average, ease 3.3 of 7
 - Easy: The same press goes down each level, Escape goes up; Focus returns to the block you left
-- Hard: Similar blocks need the list to be ranked; On a phone, most blocks of the product view have no name
-- Still open: On a phone the map of all products shows mostly percentages; the list below carries it
+- Hard: Similar blocks need the list to be ranked; On a phone about half the blocks of the product view have no name
+- Still open: On a phone the map of all products still has many blocks with only a percentage; the list below carries it
 - Verdict: ship-with-caveats

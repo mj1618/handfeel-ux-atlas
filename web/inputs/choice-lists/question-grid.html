@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 912px; margin-inline: auto; padding: 32px 24px; }
+  main h1 { margin: 0 0 20px; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); text-wrap: balance; }
+  .heads, .row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 92px) 100px; align-items: stretch; }
+  .heads { position: sticky; top: 0; z-index: 1; padding-block: 8px; background: var(--surface); border-bottom: 1px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: center; }
+  .row { border-bottom: 1px solid var(--line); }
+  .ask { min-width: 0; padding: 14px 20px 14px 0; align-self: center; }
+  .ask > span { display: block; text-wrap: pretty; }
+  .ask .ui-error { margin: 4px 0 0; }
+  /* The whole cell answers, not only the mark. The word is there for a screen reader, and for the narrow form. */
+  .ans { position: relative; display: grid; place-items: center; min-height: 52px; cursor: pointer; }
+  .ans > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ans:last-child, .heads > :last-child { border-left: 1px solid var(--line); }
+  @media (hover: hover) { .row:hover { background: var(--wash-1); } .ans:hover { background: var(--wash-2); } }
+  .ans:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+  .ans > .ui-radio:focus-visible { outline: 0; }
+  .is-bad .ui-radio { border-color: var(--bad); }
+  .fold { display: none; }
+  .go { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 20px; } .go p { margin: 0; }
+  @media (max-width: 760px) {
+    /* Every row is a question of its own. One is open, the others show their answer. */
+    main { padding: 16px 16px 32px; } main h1 { margin-bottom: 12px; }
+    .heads, .ask > span { display: none; }
+    .rows { border-top: 1px solid var(--line); }
+    .row { display: block; }
+    @media (hover: hover) { .row:hover { background: none; } }
+    .ask { padding: 0; }
+    .fold { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; width: 100%; min-height: 52px; padding: 10px 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+    .fold b { font-weight: var(--fw-medium); text-wrap: pretty; } .fold small { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+    .fold .ui-icon { grid-column: 2; grid-row: 1 / span 2; color: var(--text-muted); transition: rotate var(--dur-2) var(--ease-out); } .is-open .fold .ui-icon { rotate: 180deg; }
+    .is-open .fold small { display: none; }
+    .fold:focus-visible { outline-offset: -2px; }
+    .ask .ui-error { margin: -6px 0 10px; } .ask .ui-error.is-solved { display: none; }
+    .ans { display: none; }
+    .is-open .ans { display: flex; align-items: center; gap: 12px; min-height: 44px; margin-inline: -8px; padding: 8px; border: 0; border-radius: var(--r-md); }
+    .is-open .ans:last-child { margin-bottom: 10px; }
+    .ans > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+    .ans:has(:checked) { background: var(--wash-accent); }
+    .go > .ui-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main><form id="form" novalidate>
+  <h1 id="title">How often is this true of your deliveries?</h1>
+  <div class="heads" aria-hidden="true" id="heads"></div>
+  <div class="rows" id="rows" role="group" aria-labelledby="title"></div>
+  <div class="go"><button class="ui-btn ui-btn--primary">Save answers</button><p class="ui-muted ui-num" id="count" role="status"></p></div>
+</form></main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (s) => document.getElementById(s);
+  const ANSWERS = ['Never', 'Sometimes', 'Usually', 'Always', 'Not sure'];
+  const ASKS = ['It arrives on the promised day', 'You get a message before the driver comes', 'The driver leaves it where you asked', 'You hear early enough when a delivery is going to be late', 'The box arrives undamaged'];
+  $('heads').innerHTML = `<span></span>${ANSWERS.map((a) => `<span>${a}</span>`).join('')}`;
+  $('rows').innerHTML = ASKS.map((q, i) => `<div class="row" role="radiogroup" aria-labelledby="q${i}" aria-describedby="e${i}">
+    <div class="ask"><span id="q${i}">${q}</span><button class="fold" type="button" aria-expanded="false"><b>${q}</b><small></small>${ui.icon('chevron-down')}</button>
+    <p class="ui-error" id="e${i}" hidden>${ui.icon('alert', 'sm')}<span>Choose an answer</span></p></div>
+    ${ANSWERS.map((a) => `<label class="ans"><input class="ui-radio" type="radio" name="a${i}" value="${a}"><span>${a}</span></label>`).join('')}</div>`).join('');
+
+  const rows = [...document.querySelectorAll('.row')], narrow = matchMedia('(max-width: 760px)');
+  const given = (r) => r.querySelector(':checked')?.value || '';
+  const error = (r) => r.querySelector('.ui-error');
+  let deaf = false, turn;
+
+  function tell(saved) {
+    rows.forEach((r) => { r.querySelector('.fold small').textContent = given(r) || 'No answer yet'; });
+    const n = rows.filter(given).length;
+    $('count').textContent = saved ? 'Saved' : `${n} of ${rows.length} answered`;
+  }
+  /* A solved error keeps its room in the grid until the next save, or the rows below would jump under the pointer */
+  const bad = (r, on) => { r.classList.toggle('is-bad', on); error(r).hidden = !on; error(r).style.visibility = ''; error(r).classList.remove('is-solved'); };
+  const solved = (r) => { r.classList.remove('is-bad'); error(r).style.visibility = 'hidden'; error(r).classList.add('is-solved'); };
+  const open = (row) => rows.forEach((r) => { const on = r === row; r.classList.toggle('is-open', on); r.querySelector('.fold').setAttribute('aria-expanded', on); });
+  /* The next one without an answer, going round once */
+  const after = (r) => { const i = rows.indexOf(r); return [...rows.slice(i + 1), ...rows.slice(0, i)].find((x) => !given(x)); };
+
+  function moveOn(r) {
+    const next = after(r); open(next);
+    const to = next ? next.querySelector('.fold') : document.querySelector('.go .ui-btn');
+    to.focus({ preventScroll: true }); (next || to).scrollIntoView({ block: 'nearest' });
+  }
+  $('rows').addEventListener('change', (e) => { solved(e.target.closest('.row')); tell(); });
+  $('rows').addEventListener('click', (e) => {
+    const r = e.target.closest('.row');
+    if (e.target.closest('.fold')) { if (!deaf) open(r.classList.contains('is-open') ? null : r); return; }
+    if (!narrow.matches || !e.target.closest('.ans')) return;
+    if (deaf) { e.preventDefault(); return; }
+    /* Only a press goes on. The arrow keys also choose, and must not throw anybody forward. */
+    if (!e.target.matches('input') || !e.detail) return;
+    clearTimeout(turn); deaf = true; turn = setTimeout(() => { moveOn(r); setTimeout(() => { deaf = false; }, 350); }, 180);
+  });
+  $('rows').addEventListener('keydown', (e) => {
+    if (!e.target.matches('input') || e.metaKey || e.ctrlKey || e.altKey) return;
+    const r = e.target.closest('.row'), n = +e.key;
+    if (n >= 1 && n <= ANSWERS.length) {
+      e.preventDefault();
+      const box = r.querySelectorAll('input')[n - 1]; box.checked = true; box.focus(); box.dispatchEvent(new Event('change', { bubbles: true }));
+      if (narrow.matches) { moveOn(r); return; }
+      const next = rows[rows.indexOf(r) + 1];
+      (next ? next.querySelector(':checked') || next.querySelector('input') : document.querySelector('.go .ui-btn')).focus();
+    } else if (e.key === 'Enter' && narrow.matches) { e.preventDefault(); if (given(r)) moveOn(r); }
+  });
+  $('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const miss = rows.filter((r) => !given(r));
+    rows.forEach((r) => bad(r, miss.includes(r)));
+    if (!miss.length) { open(null); tell(true); return; }
+    tell(); if (narrow.matches) open(miss[0]);
+    miss[0].querySelector('input').focus();
+    ui.say(`${miss.length} still to answer`);
+  });
+
+  const put = (...v) => v.forEach((n, i) => { rows[i].querySelectorAll('input')[n].checked = true; });
+  if (ui.state === 'answered' || ui.state === 'saved') put(2, 3, 2, 4, 3);
+  else if (ui.state !== 'empty') put(2, 3);
+  if (ui.state === 'missing') rows.slice(2).forEach((r) => bad(r, true));
+  tell(ui.state === 'saved');
+  open(rows.find((r) => !given(r)));
+</script>
+</body>
+</html>

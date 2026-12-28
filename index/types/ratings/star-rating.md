@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. Label above: Your rating
 2. Five outlined stars in a row, each in a 44 px target, the drawn star 30 px
 3. One line below: first “1 is poor, 5 is excellent”, later “4 out of 5: Good”, with a small Clear button after it when the rating is optional
-4. Error line below the stars when a rating is required and missing
+4. Error line, in place of the line about 1 and 5, when a rating is required and missing
 5. Read-only form: the average as a number, stars filled to the exact fraction, and the number of reviews as a link
 6. Small read-only form for lists: 16 px stars, 4.4, (48)
 
@@ -35,7 +35,7 @@ Rebuild it with the product's own components.
 - Never start with a score filled in
 - Words: 1 Poor, 2 Fair, 3 OK, 4 Good, 5 Excellent. Use the same five everywhere
 - Leaving the stars with the pointer shows the chosen score again
-- Pressing the chosen star again changes nothing. Only Clear takes a rating away, and the “Saved” line with it, so a double press does no harm
+- Pressing the chosen star again changes nothing. Only Clear takes a rating away, so a double press does no harm. If the rating was already submitted, Clear removes it at once and says “Rating removed”
 - Your own stars have the accent colour. The average of others is in the text colour, so the two are not mixed up
 - Average: one decimal, stars filled to that fraction. Below 5 reviews show “2 reviews, too few for an average”
 - Half stars are a slider laid over the stars: press, drag, or arrow keys, in steps of 0.5
@@ -95,8 +95,8 @@ The same row: five targets of 44 px fit in 220 px. There is no hover, so the wor
 
 ## Tested by agents, not by people
 
-- Feel: Nothing to learn. The word beside the number settles what 4 means, and changing it is one press.
-- Reached 6 of 10 goals, 1 presses on average, ease 4.8 of 7
-- Easy: Score and change with one press each; The word appears with the number
+- Feel: Nothing to learn: press, read the word beside the number, submit.
+- Reached 6 of 10 goals, 1.2 presses on average, ease 4.6 of 7
+- Easy: Score and change with one press each; Clear also takes back a rating that was already submitted
 - Hard: No place for a reason; On a phone the words for 2, 3 and 4 show only after a press
 - Verdict: ship

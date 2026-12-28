@@ -3,7 +3,7 @@
 
 Folders on the left, the files of the open folder in a table on the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
 Rebuild it with the product's own components. 
 
 - Best for: A team that files things together: shared folders, many kinds of files, work such as moving, renaming and sharing
@@ -110,7 +110,7 @@ The tree goes; the path and the folder rows do its work, and Trash becomes a but
 ## Tested by agents, not by people
 
 - Feel: Like the files on a computer. Heavy jobs are quick; finding one file depends on how well it was filed.
-- Reached 10 of 10 goals, 2.9 presses on average, ease 5.8 of 7
+- Reached 10 of 12 goals, 2.5 presses on average, ease 5.1 of 7
 - Easy: Moving three files at once, with Undo; Seeing where a file is used before deleting it; Trash is always in the tree, or one button on a phone
 - Hard: Finding a file when you do not know its folder: the search starts in the open folder; The picture in the details panel is small
 - Still open: On a wide screen a picture can only be seen about 280 px wide.

@@ -37,7 +37,8 @@
   .draft mark { padding: 3px 0; border-radius: 3px; color: var(--text); box-shadow: none; text-decoration: none; font-weight: inherit; background: color-mix(in oklab, var(--warn) 24%, var(--surface)); }
   .draft__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 32px; margin: -4px 0 -8px; } .draft__head b { font-weight: var(--fw-strong); } .draft__head span { color: var(--text-muted); font-size: var(--fs-13); } .draft__head .steps { margin-left: auto; }
   .open { display: flex; gap: 8px; margin: 0; line-height: 20px; } .open .ui-icon { flex: none; color: var(--warn); }
-  @media (max-width: 640px) { .ask__part { padding: 16px; } .acts > .ui-btn { flex: 1 1 auto; } }
+  #undo { margin-right: 10px; }
+  @media (max-width: 640px) { .wf__foot p { padding-left: 12px; } .ask__part { padding: 16px; } .acts > .ui-btn { flex: 1 1 auto; } }
 </style>
 </head>
 <body>
@@ -128,15 +129,23 @@ function write(quick) {
 }
 function left() { const open = gaps(text.value); marks = open.map((m, i) => ({ from: m.index, to: m.index + m[0].length, cls: 'is-gap', id: `g${i}` })); paint(); return open; }
 function tell(say = '') { const open = left(); tip.innerHTML = open.length ? `${say}${open.length === 1 ? '1 question' : `${open.length} questions`} left: <button class="ui-btn ui-btn--link" type="button" id="gap">${esc(open[0][0].slice(1, -1))}</button>` : say; }
-function use(add) { const t = tries[at], v = text.value.trimEnd(); setOpen(false, true); add ? put(v.length, text.value.length, `\n\n${t}`) : put(0, text.value.length, t); tell('Draft is in. '); tries = []; }
-form.addEventListener('submit', (e) => { e.preventDefault(); const none = !points.value.trim(); $('#points-e').hidden = !none; $('#points-h').hidden = none; points.toggleAttribute('aria-invalid', none); if (none) points.setAttribute('aria-invalid', 'true'); points.setAttribute('aria-describedby', none ? 'points-e' : 'points-h'); if (none) return points.focus(); tries = []; write(); });
+const UNDO = 'Draft is in. <button class="ui-btn ui-btn--link" type="button" id="undo">Undo</button> ';
+/* Undo stands there until the next key, so it always takes out the draft and nothing else. */
+let before = '';
+function use(add) { const t = tries[at], v = text.value.trimEnd(); before = text.value; setOpen(false, true); add ? put(v.length, text.value.length, `\n\n${t}`) : put(0, text.value.length, t); tell(UNDO); tries = []; }
+form.addEventListener('submit', (e) => { e.preventDefault(); const none = !points.value.trim(); fault(none); if (none) return points.focus(); tries = []; write(); });
 ask.addEventListener('click', (e) => {
   const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return;
   if (d === 'close') setOpen(false); if (d === 'words') setOpen(true); if (d === 'more') write(); if (d === 'stop') busy(); if (d === 'use') use(false); if (d === 'add') use(true);
   if (d === 'prev' || d === 'next') { at += d === 'next' ? 1 : -1; show('', tries[at], d); }
 });
-tip.addEventListener('click', (e) => { if (e.target.id !== 'gap') return; const [m] = gaps(text.value); text.focus({ preventScroll: true }); text.setSelectionRange(m.index, m.index + m[0].length); });
-openBtn.onclick = () => setOpen(ask.hidden);
+tip.addEventListener('click', (e) => {
+  if (e.target.id === 'undo') { text.focus({ preventScroll: true }); document.execCommand('undo'); if (text.value !== before) put(0, text.value.length, before); return tell('Draft taken out again'); }
+  if (e.target.id !== 'gap') return; const [m] = gaps(text.value); text.focus({ preventScroll: true }); text.setSelectionRange(m.index, m.index + m[0].length);
+});
+openBtn.onclick = () => { tell(); setOpen(ask.hidden); };
+function fault(none) { $('#points-e').hidden = !none; $('#points-h').hidden = none; none ? points.setAttribute('aria-invalid', 'true') : points.removeAttribute('aria-invalid'); points.setAttribute('aria-describedby', none ? 'points-e' : 'points-h'); }
+points.addEventListener('input', () => { if (points.value.trim() && points.hasAttribute('aria-invalid')) fault(false); });
 ask.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; e.preventDefault(); if (busy) busy(); else setOpen(false); });
 text.addEventListener('input', () => { if (!byMe) tell(); });
 
@@ -145,7 +154,7 @@ document.addEventListener('ui:state', () => {
   if (s === 'closed') { points.value = ''; return setOpen(false, true); } setOpen(true, true);
   if (s === 'writing') { const t = compose(0).split(' ').slice(0, 14).join(' '); busy = () => { tries = [t]; at = 0; busy = false; show('', t, true); }; show('busy', t); }
   if (s === 'draft' || s === 'over-your-own-text') write(true); if (s === 'failed') show('failed');
-  if (s === 'used') { write(true); const t = tries[at]; setOpen(false, true); text.value = t; tell('Draft is in. '); tries = []; }
+  if (s === 'used') { write(true); const t = tries[at]; setOpen(false, true); before = ''; text.value = t; tell(UNDO); tries = []; }
 });
 </script>
 </body>

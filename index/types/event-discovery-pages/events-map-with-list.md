@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 1. The page opens on this weekend with every place in view
 2. Drag or zoom: the list and its number follow when the movement ends
 3. Point at a row: its pin turns dark. Press a pin: the list shows only that place, with a chip to take it off
-4. Pins that would overlap are one pin with the sum; pressing it zooms in until they come apart
+4. Pins that would overlap are one pin with the sum; pressing it takes a chosen place off and zooms in until they come apart
 5. Press the title in the list: window with everything and a button
 6. “Show all 32” brings the whole region back
 
@@ -46,6 +46,9 @@ Rebuild it with the product's own components.
 - Place, day and filters are in the address; the exact map position is not
 - A search or filter with nothing in the chosen days names the next match and offers its day
 - The list says once where distances start: “Distances are from Millbrook station.”
+- Places left belong to one date of a weekly event, never to the whole series
+- The window of an event that repeats has buttons for up to six dates with places left or “Sold out”; save and tickets follow the chosen date
+- While the map moves to new results the list does not say “Nothing in this part of the map”
 
 ## States
 
@@ -99,9 +102,8 @@ Map on top, 320 px high, list below on the same page. A press on a pin filters t
 
 ## Tested by agents, not by people
 
-- Feel: Opens on this weekend with every place in view, and shows at once what is in the same town. For “which day” it is slower.
-- Reached 10 of 10 goals, 2 presses on average, ease 5.5 of 7
-- Easy: One pin left in Alderton for music on the 9th: no address to read; The distance is in every row; Moving the map changes the list and its number
-- Hard: Another day than the weekend takes three presses; On a phone the map takes the first 320 px and the list starts low
-- Still open: On a phone the pins are 43 px high, one short of 44
+- Feel: Shows at once what is in your own town and what is far. Finding a day further away is slower than in the list or the month.
+- Reached 10 of 10 goals, 3 presses on average, ease 4.8 of 7
+- Easy: This weekend is already chosen: Family left three pins, one in each town; Tonight: the pins in Millbrook are clear without reading addresses; The distance is in every row
+- Hard: Another day than the weekend takes three presses; The search keeps to the chosen days: pottery showed only this weekend’s sold-out class, and the other dates came after opening it; On a phone the map takes the first 320 px and the list starts low
 - Verdict: ship

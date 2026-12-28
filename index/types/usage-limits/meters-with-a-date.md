@@ -3,13 +3,13 @@
 
 One bar per resource: how much is left, when it resets, and whether it lasts until then.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md
-Rebuild it with the product's own components. Not tested yet.
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md
+Rebuild it with the product's own components. 
 
 - Best for: Plans with several limits, such as runs, storage and seats, shared by a team.
 - Avoid when: Nothing is limited, or nearly nobody ever gets near a limit. Then a warning at the action is enough.
 - Gains: All limits in one place, the one that needs attention stands out; A date is easier to act on than a percentage; Shows what uses it up, so there is a free way out
-- Costs: People have to come and look, so it needs an email or a warning at the action too; A forecast is wrong when use is uneven; Counting has to be close to live
+- Costs: People have to come and look. Nothing on the page warns them, so add an email or a warning at the action; A forecast is wrong when use is uneven; Counting has to be close to live
 - Seen in: Notion storage meter, Atlassian automation usage, Sentry usage stats
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/meters-with-a-date.html (add `?state=low`, `?state=over`, `?state=member`, `?state=behind`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/meters-with-a-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/meters-with-a-date-phone.jpg)
@@ -66,6 +66,7 @@ Same order. The sentence and the buttons go under the bar. In the breakdown the 
 - The state is in the words, not only in the colour
 - After a pause the new forecast is read out, and focus stays on the button
 - After buying, focus goes to the notice
+- The dialog opens with the focus on the chosen amount, so the arrow keys change it at once
 
 ## Wording
 
@@ -88,4 +89,14 @@ Same order. The sentence and the buttons go under the bar. In the breakdown the 
 - [Itemised usage bill](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/bill-so-far.md) in Billing, payment methods and cancelling: The bill of the running month, item by item, with an estimate of where it will end.
 - [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
 - Alternative to [Spending limit](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/your-own-ceiling.md): You type the most you want to spend a month, when to be told, and what stops at the limit.
+- Alternative to [Storage cleanup](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/storage-cleanup.md) in File managers: What fills your storage, largest first. Tick files and see how much space you win.
 - Alternative to [Prepaid credit with auto top-up](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/prepaid-credits.md): You pay in advance, see how long the credit lasts, and let your card refill it below a set amount.
+
+## Tested by agents, not by people
+
+- Feel: Calm. The one coloured row says what is wrong and until when, and the free way out is one press away.
+- Reached 8 of 10 goals, 1.4 presses on average, ease 5.8 of 7
+- Easy: The day it runs out, without a press; Pausing something changes the date at once; The chosen pack is the smallest that lasts
+- Hard: Two pauses are needed before it is enough, and the page does not suggest which; Nothing here warns people who do not visit
+- Still open: The forecast is an average. The demo cannot show a week with a sudden peak
+- Verdict: ship

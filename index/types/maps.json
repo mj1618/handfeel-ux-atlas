@@ -344,6 +344,7 @@
     "behaviour": [
      "The map opens showing the start, the whole way and the door, with 58 to 84 px around them",
      "Train is chosen at first, or the way most visitors come",
+     "The label at the door stands on the side the way does not come from, so it never covers the dotted line",
      "Scrolling the page over the map scrolls the page. Ctrl or Cmd with the wheel zooms, and the wheel alone shows that hint for 1.4 seconds",
      "On a touch screen one finger scrolls the page and two fingers move the map",
      "Steps name what a person sees: a street, an exit, a door colour. The last one has the minutes on foot",
@@ -476,6 +477,7 @@
      "Point at a row: its pin, or the circle it is in, turns dark. Point at a pin: its row is tinted",
      "Press a row or a pin: the row opens, the pin grows and gets its name. If the pin is out of sight, the map moves to show it and your address",
      "Press a circle: the map zooms until its places separate",
+     "Press “Collect here”: the button says “Chosen”, the row keeps the line “Your order goes here” when it is closed, and a toast offers Undo",
      "Move the map: the list stays as it is, and “Search this area” appears. Press it, and the list holds what is in the picture"
     ],
     "behaviour": [
@@ -496,7 +498,8 @@
      "Nothing near: “Nothing within 2 km. The nearest is Baker Lane Lockers, 3.4 km from 3 Reservoir Road”, with “Show the nearest”",
      "2,000 places: circles with numbers, 50 rows at a time",
      "Location refused: one line under the field asks for an address, and nothing else changes",
-     "No map: the list keeps working, the map area says so and offers Try again"
+     "No map: the list keeps working, the map area says so and offers Try again",
+     "Unknown address: “No such address. Check the spelling.” in the open field. Leaving the field puts the last address back"
     ],
     "keyboard": [
      "Tab goes through the field, filters and rows, then “Search this area” and the pins in sight",
@@ -632,19 +635,21 @@
     "flow": [
      "Drag the slider, type a number or drag the knob on the edge of the circle. Area and count follow at once",
      "Choose Districts: tick them in the list or press them on the map",
-     "Choose Draw: it starts from the circle you had, with 12 corners. Drag a corner, or press a small dot between two corners to add one",
+     "Choose Draw: it starts from the circle you had, with 12 corners and the same size of area, so an address on the edge stays in. Drag a corner, or press a small dot between two corners to add one",
      "“Draw from scratch”: press the map for each corner, then the first corner to close the shape",
      "Check an address: “Outside. 2.9 km past the edge.” Press “Include it”: the circle grows, the district is ticked, or the nearest edge moves out",
      "Save. New orders use the area from then on, with Undo for 6 seconds"
     ],
     "behaviour": [
      "Distance goes from 1 to 8 km in steps of 0.1",
+     "“Include it” is missing in Distance when the address lies beyond 8 km: only a drawn shape reaches it",
      "Each way keeps its own values while you look at the others. Only the one in view is saved",
      "Every change counts the last 30 days again, within 100 ms",
      "The map fits the area when the slider is let go, not while it moves",
      "A shape needs three corners. A line that crosses itself turns red and cannot be saved",
      "Without dragging: press a corner, then press where it should go",
-     "Save stays off while nothing changed, while a shape is open, when it crosses itself and when no order is inside"
+     "Save stays off while nothing changed, while a shape is open, when it crosses itself and when no order is inside",
+     "After Save the focus goes to the map, because the button is switched off"
     ],
     "states": [
      "Distance: circle with a knob on its edge",
@@ -744,7 +749,8 @@
     "costs": [
      "Needs travel times between all stops",
      "One route at a time, not a plan for ten vans",
-     "Long lists are tiring to drag"
+     "Long lists are tiring to drag",
+     "Moving one early stop shifts nearly every customer after it"
     ]
    },
    "seenIn": [
@@ -794,7 +800,7 @@
      "Escape while dragging: put it back",
      "On the map: arrows move it, + and - zoom"
     ],
-    "phone": "Heading, a map 240 px high, the strip that sticks to the top while you scroll, then the list. Send is fixed at the bottom. Rows are dragged by a 40 by 44 px handle, or moved from the menu.",
+    "phone": "Heading, a map 240 px high, the strip that sticks to the top while you scroll, then the list. Send is fixed at the bottom. Rows are dragged by a 44 by 44 px handle, or moved from the menu.",
     "a11y": [
      "An ordered list. The handle is a button that says what the arrow keys do",
      "After each move the new place, the extra minutes and the new times are read out",
@@ -856,7 +862,20 @@
     "health",
     "property"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "logistics-screen/dispatch-board-with-map",
+     "as": "alternative"
+    },
+    {
+     "ref": "logistics-screen/driver-stop-by-stop",
+     "as": "alternative"
+    },
+    {
+     "ref": "logistics-screen/load-planning-by-vehicle",
+     "as": "alternative"
+    }
+   ],
    "path": "web/data-display/maps/stops-in-order.html",
    "preview": "web/data-display/maps/previews/stops-in-order.jpg",
    "previewSize": [
@@ -881,7 +900,8 @@
     "costs": [
      "Needs a position from every van",
      "Watching people: they must know, and it must stop after work",
-     "Movement draws the eye all day"
+     "Movement draws the eye all day",
+     "Two times per van, now and after this stop, have to be read together"
     ]
    },
    "seenIn": [
@@ -904,13 +924,15 @@
      "Type an address: vans sort by minutes, the first three show their minutes on the map, the map fits them",
      "Each row has two figures: minutes if they leave now, and minutes if they finish this stop first",
      "Press a van: its way ahead and numbered stops appear, and the map keeps it in sight until you move the map yourself",
-     "Press “Give Malik this job”: it is his, with Undo"
+     "Press “Give Malik this job”: the search closes, the map shows all vans, and his row says “then Central Station”. Undo takes it back and opens the search again"
     ],
     "behaviour": [
      "A new position every 5 seconds. The circle glides to it, and jumps when reduced motion is on",
      "No position for 2 minutes: the van counts as No signal, stays where it was last seen, and shows that time",
      "The order of the list never changes by itself. It is sorted once, when an address is chosen",
      "Minutes are by road from the place of the van. A van without a signal shows “Unknown” and comes last, one on a break comes before it",
+     "Closing a van puts the map back where it was before, unless you moved it yourself",
+     "A filter moves the map only when one of its vans is out of sight",
      "A van without a signal or on a break cannot be given the job. The reason stands beside the button, Call stays",
      "Positions are kept and shown during working hours only"
     ],
@@ -992,6 +1014,10 @@
     {
      "ref": "team-schedulers/map-and-rounds",
      "as": "equivalent"
+    },
+    {
+     "ref": "logistics-screen/dispatch-board-with-map",
+     "as": "alternative"
     }
    ],
    "path": "web/data-display/maps/live-fleet.html",
@@ -1063,7 +1089,7 @@
     "keyboard": [
      "Tab through the ranking: each region lights up on the map",
      "Enter: open the region. Escape: back",
-     "Legend steps are buttons with a pressed state",
+     "Legend steps are buttons, with a pressed state. Escape shows all regions again",
      "Regions on the map are for the pointer only. The ranking has the same ones"
     ],
     "phone": "Map at full width with figures and no names, legend under it, then the ranking with 44 px rows. Pressing a region scrolls to its details. The table becomes one card per region.",
@@ -1137,10 +1163,399 @@
  "created": "2026-12-28",
  "linkedFrom": [
   "device-permission-prompts",
-  "team-schedulers"
+  "team-schedulers",
+  "property-screen",
+  "logistics-screen"
  ],
  "path": "web/data-display/maps",
  "doc": "index/types/maps.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "agent-driven browser session, same goals on every option; each option was built for one of the goals, and the others were judged from its first screen or tried where something looked promising; scrolling and typing are not counted as presses",
+  "date": "2026-12-28",
+  "tester": "fresh agent, not the builder",
+  "goals": [
+   "You come in by rail: how do you walk to the shop, and which door is it?",
+   "You work beside the university and finish after seven: pick the handiest spot that still hands over your parcel then.",
+   "Somebody far out on Granary Avenue wants something brought: do we go there? If not, make it so.",
+   "The cafe wants its boxes later in the morning: change the plan, see who that upsets, and tell everyone.",
+   "Something broke at the main rail stop: who can be there soonest? Put them on it.",
+   "Hard: in which part of town do we sell least for the number of people who live there, and where is there too little to tell?"
+  ],
+  "options": {
+   "one-place": {
+    "feel": "Everything is said in words before the map is needed. The map only confirms it.",
+    "easy": [
+     "The way in, the door and the minutes are on the first screen at both widths, without a press",
+     "Copy takes the address and the entrance together"
+    ],
+    "hard": [
+     "It knows one place, so it cannot compare",
+     "Turn-by-turn directions happen in another app"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 12,
+     "reached": 2,
+     "presses": 0,
+     "wrongTurns": 0,
+     "firstPressRight": 2,
+     "ease": 2.2,
+     "byWidth": {
+      "390": {
+       "goals": 6,
+       "reached": 1,
+       "presses": 0,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 2.2
+      },
+      "1280": {
+       "goals": 6,
+       "reached": 1,
+       "presses": 0,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 2.2
+      }
+     }
+    }
+   },
+   "list-with-map": {
+    "feel": "Quick and calm. The list answers, and the map shows whether the answer suits you.",
+    "easy": [
+     "Distance, kind and closing time are in the row, so nothing has to be opened to compare",
+     "What you chose stays marked in the list"
+    ],
+    "hard": [
+     "On a phone the list and the map are never in sight together",
+     "The door and the way in are missing: that is the job of the location card"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "The demo knows five addresses. Anything else says “No such address”."
+    ],
+    "tested": {
+     "goals": 12,
+     "reached": 2,
+     "presses": 1.3,
+     "wrongTurns": 2,
+     "firstPressRight": 2,
+     "ease": 2.3,
+     "byWidth": {
+      "390": {
+       "goals": 6,
+       "reached": 1,
+       "presses": 1.3,
+       "wrongTurns": 1,
+       "firstPressRight": 1,
+       "ease": 2.3
+      },
+      "1280": {
+       "goals": 6,
+       "reached": 1,
+       "presses": 1.3,
+       "wrongTurns": 1,
+       "firstPressRight": 1,
+       "ease": 2.3
+      }
+     }
+    }
+   },
+   "service-area": {
+    "feel": "Asking about one address explains the whole screen. “Include it” does the rest.",
+    "easy": [
+     "One press grows the area just enough, and the count goes from 228 to 405 orders at once",
+     "A shape can be drawn, undone and closed with presses and keys, without dragging"
+    ],
+    "hard": [
+     "Three ways of setting an area are more than most shops need",
+     "A circle far enough for one address takes in most of the town"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "At 390 px the settings start below the map, and after “Include it” the count is under the toast for six seconds.",
+     "The orders per district are other invented figures than in the choropleth map, so do not compare the two demos."
+    ],
+    "tested": {
+     "goals": 12,
+     "reached": 2,
+     "presses": 0.8,
+     "wrongTurns": 2,
+     "firstPressRight": 2,
+     "ease": 2.1,
+     "byWidth": {
+      "390": {
+       "goals": 6,
+       "reached": 1,
+       "presses": 0.8,
+       "wrongTurns": 1,
+       "firstPressRight": 1,
+       "ease": 2
+      },
+      "1280": {
+       "goals": 6,
+       "reached": 1,
+       "presses": 0.8,
+       "wrongTurns": 1,
+       "firstPressRight": 1,
+       "ease": 2.2
+      }
+     }
+    }
+   },
+   "stops-in-order": {
+    "feel": "You see what a move costs while you still hold the stop. That makes it safe to try.",
+    "easy": [
+     "Extra minutes, late stops and new times appear before anything is sent",
+     "The arrow keys on the handle do the same as dragging"
+    ],
+    "hard": [
+     "Moving the first stop gave all 11 customers a new time, and the strip only says how many",
+     "The end of a long list is out of sight while you drag"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "At 1280 px a long customer name is cut off in the list. The phone shows it on two lines."
+    ],
+    "tested": {
+     "goals": 12,
+     "reached": 2,
+     "presses": 0.3,
+     "wrongTurns": 0,
+     "firstPressRight": 2,
+     "ease": 2,
+     "byWidth": {
+      "390": {
+       "goals": 6,
+       "reached": 1,
+       "presses": 0.3,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 2
+      },
+      "1280": {
+       "goals": 6,
+       "reached": 1,
+       "presses": 0.3,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 2
+      }
+     }
+    }
+   },
+   "live-fleet": {
+    "feel": "Type where, read minutes, press a name. The map moves without getting in the way.",
+    "easy": [
+     "Sorted by driving time, with the first three marked on the map",
+     "A van without a signal looks old, says since when, and cannot be given a job"
+    ],
+    "hard": [
+     "The van at the top is soonest only if it drops what it is doing",
+     "The row says which job was added, but the drawn way does not go there"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "A job that was given is not drawn on the van's route."
+    ],
+    "tested": {
+     "goals": 12,
+     "reached": 2,
+     "presses": 0.7,
+     "wrongTurns": 0,
+     "firstPressRight": 2,
+     "ease": 2.2,
+     "byWidth": {
+      "390": {
+       "goals": 6,
+       "reached": 1,
+       "presses": 0.7,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 2.2
+      },
+      "1280": {
+       "goals": 6,
+       "reached": 1,
+       "presses": 0.7,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 2.2
+      }
+     }
+    }
+   },
+   "areas-by-value": {
+    "feel": "The answer is there before you ask, and the ranking gives it exactly.",
+    "easy": [
+     "Lowest and unknown are both clear without a press: palest shade, and a hatch with words",
+     "The switch to totals changes to circles, so large districts do not win by size"
+    ],
+    "hard": [
+     "At 390 px the map has figures but no names",
+     "Shades alone would not separate 16.2 from 17.7: the figures do"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 12,
+     "reached": 2,
+     "presses": 0,
+     "wrongTurns": 0,
+     "firstPressRight": 2,
+     "ease": 1.9,
+     "byWidth": {
+      "390": {
+       "goals": 6,
+       "reached": 1,
+       "presses": 0,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 1.8
+      },
+      "1280": {
+       "goals": 6,
+       "reached": 1,
+       "presses": 0,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 2
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "One address that people have to reach",
+    "option": "one-place",
+    "why": "The way from the train and the right door were found without a press at both widths. The list with a map took four presses and then left it to another app."
+   },
+   {
+    "for": "Choosing the nearest of many places",
+    "option": "list-with-map",
+    "why": "Four presses from an address to a chosen place at both widths, with distance and closing time in each row."
+   },
+   {
+    "for": "Deciding where you deliver",
+    "option": "service-area",
+    "why": "The only one that could say “outside” for an address and change it: four presses, with the effect on last month's orders in sight."
+   },
+   {
+    "for": "Changing the order of one round of stops",
+    "option": "stops-in-order",
+    "why": "One drag and one press. It said 16 minutes longer, nobody late, 11 customers with a new time before anything was sent."
+   },
+   {
+    "for": "Sending somebody now",
+    "option": "live-fleet",
+    "why": "Four presses from an address to a job given. Two vans tied at 8 minutes, and the second figure showed which one is free sooner."
+   },
+   {
+    "for": "Comparing regions",
+    "option": "areas-by-value",
+    "why": "The hard question was answered without a press at 1280 px, including the district with too few orders. Counts per district in the service area editor pointed to the wrong one."
+   }
+  ],
+  "fixed": [
+   {
+    "option": "stops-in-order",
+    "severity": "major",
+    "what": "Pointing at a stop threw its pin to another part of the map, because the enlargement also enlarged its position",
+    "fix": "The pin grows by its own size and stays on its address"
+   },
+   {
+    "option": "live-fleet",
+    "severity": "major",
+    "what": "With the map zoomed in on one van, the filter “No signal” showed a list with one van and an empty map",
+    "fix": "The filter moves the map when one of its vans is out of sight, and closing a van returns to the view from before"
+   },
+   {
+    "option": "live-fleet",
+    "severity": "major",
+    "what": "Giving a job left no trace after the toast, and Undo did nothing",
+    "fix": "The row says “then Central Station”, the map shows all vans, and Undo takes the job back and reopens the search"
+   },
+   {
+    "option": "list-with-map",
+    "severity": "major",
+    "what": "“Collect here” left no trace after the toast, and Undo did nothing",
+    "fix": "The button says “Chosen”, the row keeps “Your order goes here”, and Undo works"
+   },
+   {
+    "option": "service-area",
+    "severity": "major",
+    "what": "At 390 px the circle and the label of the address were cut off after “Include it”",
+    "fix": "The map may zoom out further and keeps room for the label"
+   },
+   {
+    "option": "service-area",
+    "severity": "minor",
+    "what": "Changing from Distance to Draw made the area smaller, so an address on the edge fell out",
+    "fix": "The drawn shape starts with the same size of area as the circle"
+   },
+   {
+    "option": "service-area",
+    "severity": "minor",
+    "what": "The focus was lost after Save",
+    "fix": "It goes to the map"
+   },
+   {
+    "option": "live-fleet",
+    "severity": "minor",
+    "what": "Pressing the empty map closed every van except the first one",
+    "fix": "The first van closes too"
+   },
+   {
+    "option": "live-fleet",
+    "severity": "minor",
+    "what": "A van stood in Bayview “At Westbrook Community Hall”",
+    "fix": "The hall is called Bayview Community Hall"
+   },
+   {
+    "option": "one-place",
+    "severity": "minor",
+    "what": "By car, the label at the door covered the start of the way",
+    "fix": "The label stands on the other side"
+   },
+   {
+    "option": "one-place",
+    "severity": "minor",
+    "what": "“Copied” stuck out over the edge of the column, and the zoom buttons were 40 px high on a phone",
+    "fix": "It keeps to the margin, and the buttons are 44 px high"
+   },
+   {
+    "option": "stops-in-order",
+    "severity": "minor",
+    "what": "The handle on a phone was 40 px wide",
+    "fix": "It is 44 px wide"
+   },
+   {
+    "option": "areas-by-value",
+    "severity": "minor",
+    "what": "Escape on a legend step lost the focus, and one district was read out as “1 districts”",
+    "fix": "The focus stays on the step, and the word follows the number"
+   },
+   {
+    "option": "areas-by-value",
+    "severity": "minor",
+    "what": "On a phone the first figure of each card in the table had no unit",
+    "fix": "It says “per 1,000”"
+   },
+   {
+    "option": "list-with-map",
+    "severity": "minor",
+    "what": "An unknown address only said “No matches”, here, in the service area and in the live map",
+    "fix": "It says “No such address. Check the spelling.”"
+   },
+   {
+    "option": "one-place",
+    "severity": "minor",
+    "what": "Water was brown in themes with an orange accent, on all six maps",
+    "fix": "Water is always blue and parks are always green, in the lightness of the theme"
+   }
+  ]
+ }
 }

@@ -3,7 +3,7 @@
 
 Say what you need in a sentence, get three drafts, with close templates under them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Work that differs every time, and people who know their goal but not what the product calls it
@@ -21,27 +21,32 @@ Rebuild it with the product's own components.
 3. Three real examples to press
 4. Under it: Blank project and the three most used templates
 5. After sending: the field on top with the sentence in it, a line with what was understood, three drafts side by side (Short, Standard, Thorough), a field to change them, and up to four templates close to the sentence
-6. Draft: name, what sets it apart, number of tasks, length, from and to, Use this draft, then every task under its step
+6. Draft: name, what sets it apart, number of tasks, length, from and to, Use this draft, then every task under its step with the day it is due
 
 ## Flow
 
 1. Type or press an example, then Enter.
 2. Grey shapes of three drafts, with Stop in place of the button. The words stay in the field.
 3. Read what was understood: "like office move, 18 people, done by Fri 12 Mar".
-4. Use this draft: the dialog has the name from the sentence and the start worked back from the end date. Create project.
+4. Use this draft: the dialog has a short name from the sentence, or that of the template when the sentence would make a poor name, such as "Somebody joins us". The start is worked back from the end date. Create project.
 5. None fits: write what to change. It is added to the sentence and three new drafts come: "Fewer steps" makes all three smaller, anything else becomes a task under "You added". Or take one of the close templates.
 
 ## Behaviour
 
 - Three drafts that differ in size: Short holds what cannot be left out, Standard follows the closest template and names it, Thorough adds checks and a look back.
-- A date after "starting" or "from" is the start; any other date is the end. A month alone means its last day: "in March" is 31 March. With an end the start is worked back from it. If a draft would begin in the past, it starts next Monday and says "Ends after Fri 12 Mar" under its button.
+- A date after "starting" or "from" is the start; any other date is the end. A month alone means its last day: "in March" is 31 March. With an end the start is worked back from it, and an end on a weekend counts as the Friday before. If a draft would begin in the past, it starts next Monday and says "Ends after Fri 12 Mar" under its button.
 - Without any date it starts next Monday, and says so.
+- Some templates are built around one day: New starter asks for the First day, Office move for the Moving day, a trade show for the day it opens, a tender for the Closing date. Their tasks count back and forward from that day, so "Send the contract" falls ten working days before somebody starts. The day suggested is the earliest one that leaves the usual time.
+- If a task would fall before today it is due today, and the sum says so: "3 are due today, because there is less time than usual."
+- A day that is missing or cannot be read stops Create project, and its field says what to write. It is never swapped for another day.
+- In a sentence about somebody joining, a move, a trade show or a tender, the date is that day itself, and the line says so: "Understood: like new starter, first day Mon 1 Feb".
 - The line with what was understood names the template the drafts really follow. If the closest one is to be filled in, such as a sales pipeline, a note sends people to it and the drafts are a plain order of work.
 - The suggested name is the first part of the sentence without its date, or the name of the template when that is too long.
 - Fewer than one telling word: no drafts, but a question at the field: "Say a little more: what has to be finished, and by when?"
 - Nothing is created until Create project. The drafts are gone when the page is left.
 - If writing fails or takes over 15 seconds, show the close templates, which need no AI, and keep the sentence.
 - A template above the plan stays in the list, with a lock and "Business plan" in its facts. It can be previewed. Instead of Use it offers "See the Business plan" and the closest template on the present plan.
+- Start with a blank project under the drafts takes the short form of the sentence as its name.
 
 ## States
 
@@ -91,9 +96,9 @@ Drafts are stacked and show only their steps with the number of tasks; Show the 
 
 ## Tested by agents, not by people
 
-- Feel: Feels like asking a colleague. Good when it understands, but every draft wants checking.
-- Reached 10 of 10 goals, 3.2 presses on average, ease 5.4 of 7
-- Easy: Starting without knowing any names; Dates taken from the sentence
-- Hard: Comparing different kinds of template; Seeing what the product can do
-- Still open: The drafts are put together by rules in this demo. A real service adds waiting time and mistakes that were not tested.
+- Feel: Like asking a colleague. It is quick to agree with, and has to be checked every time.
+- Reached 10 of 10 goals, 4 presses on average, ease 5.4 of 7
+- Easy: Starting without knowing any name; A date in the sentence lands on the right task; Work that no template covers
+- Hard: Something you do every month: four presses and a sentence; On a phone, comparing three stacked drafts
+- Still open: The drafts are put together by rules in this demo. A real service adds waiting and mistakes that were not tested.
 - Verdict: ship-with-caveats

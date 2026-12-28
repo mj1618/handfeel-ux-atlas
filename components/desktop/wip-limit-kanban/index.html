@@ -26,7 +26,7 @@
   }
   .wk .wk-undo { height: 32px; padding: 0 14px; border-radius: calc(var(--radius) * .6); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-weight: 550; }
   .wk .wk-undo:hover { background: var(--surface-2); }
-  .wk .wk-undo[aria-disabled="true"] { background: none; color: var(--text-muted); cursor: default; }
+  .wk .wk-undo[aria-disabled="true"] { background: none; box-shadow: none; color: var(--text-muted); cursor: default; }
 
   .wk-board { display: grid; grid-template-columns: 1fr 2fr 2fr 2fr 1fr; gap: 14px; min-height: 0; }
   .wk-stage { position: relative; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; }
@@ -102,13 +102,18 @@
   .wk-list:empty::before { content: attr(data-empty); padding: 10px 5px; font-size: 12px; color: var(--text); opacity: .82; }
 
   /* ---- cards ---- */
-  .wk-card { position: relative; flex: none; list-style: none; border-radius: calc(var(--radius) * .65); background: color-mix(in srgb, var(--warn) var(--wk-age, 0%), var(--surface)); box-shadow: 0 0 0 1px var(--border); }
+  .wk-card { container-type: inline-size; position: relative; flex: none; list-style: none; border-radius: calc(var(--radius) * .65); background: color-mix(in srgb, var(--warn) var(--wk-age, 0%), var(--surface)); box-shadow: 0 0 0 1px var(--border); }
   .wk .wk-face { display: grid; grid-template: 1fr auto / minmax(0, 1fr); gap: 7px; width: 100%; min-height: 74px; padding: 9px 9px 8px; border-radius: inherit; cursor: grab; touch-action: pan-y; }
   .wk-face:focus-visible { outline-offset: 0; }
   .wk-title { font-size: 13.5px; font-weight: 600; line-height: 1.25; text-wrap: balance; }
   .wk-meta { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--text-muted); white-space: nowrap; }
-  .wk-who { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--wk-hue) 15%, var(--surface)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--wk-hue) 60%, var(--surface)); color: var(--text); font-size: 11px; font-weight: 650; letter-spacing: -.02em; }
+  .wk-who { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--wk-hue) 15%, var(--surface)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--wk-hue) 60%, var(--surface)); color: var(--text); font-size: 11px; font-weight: 650; letter-spacing: -.02em; }
   .wk-days { margin-left: auto; font-variant-numeric: tabular-nums; }
+  /* The age matters more than the act: when the arrow or a narrow lane takes the room, the act goes. */
+  @container (max-width: 120px) { .wk-meta span:nth-child(2) { display: none; } }
+  .wk-board:not(.is-dragging) .wk-card:hover:has(.wk-next:not([hidden])) .wk-meta span:nth-child(2) { display: none; }
+  @container (max-width: 120px) { .wk-board:not(.is-dragging) .wk-card:hover:has(.wk-next:not([hidden])) .wk-who { display: none; } }
+  .wk-board:not(.is-dragging) .wk-card:hover:has(.wk-next:not([hidden])) .wk-days { margin: 0; }
   .is-old .wk-meta { color: var(--text); } .is-old .wk-days { font-weight: 700; }
   .wk .wk-next { position: absolute; right: 4px; bottom: 5px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); opacity: 0; transform: translateX(-5px); transition: opacity var(--dur-1), transform var(--dur-1) var(--ease-out); }
   .wk-next svg { display: block; margin: auto; }
@@ -497,7 +502,14 @@
 
   board.addEventListener('pointerover', (e) => { const n = e.target.closest('.wk-next'); if (n && e.pointerType === 'mouse' && !press) preview(n.parentElement.dataset.card); });
   board.addEventListener('pointerout', (e) => { if (e.target.closest('.wk-next') && !held && !press) preview(null); });
-  board.addEventListener('click', (e) => { const n = e.target.closest('.wk-next'); if (n) handOn(n.parentElement.dataset.card); });
+  // The next card slides under the pointer as the first one leaves, so the second half of a double click must not send it too.
+  let sent = { t: -1e4, x: 0, y: 0 };
+  board.addEventListener('click', (e) => {
+    const n = e.target.closest('.wk-next'); if (!n) return;
+    if (e.timeStamp - sent.t < 450 && Math.hypot(e.clientX - sent.x, e.clientY - sent.y) < 8) return n.previousElementSibling.focus({ preventScroll: true });
+    sent = { t: e.timeStamp, x: e.clientX, y: e.clientY };
+    handOn(n.parentElement.dataset.card);
+  });
 
   /* ---- keyboard ---- */
   let rover = 'owl';
@@ -520,7 +532,7 @@
     if (held) {
       if (e.key === 'Escape') { e.preventDefault(); const id = held.id; letGo(); drop(false); say(''); hf.announce(`Cancelled. ${CARDS[id][0]} is back in ${spot(id)}.`); return; }
       if (held.mode !== 'key') return;
-      if (e.key === 'Tab') return; // focus leaves, and the card goes home
+      if (e.key === 'Tab') { const id = held.id; drop(false); hf.announce(`Cancelled. ${CARDS[id][0]} is back in ${spot(id)}.`); return; } // home first, then focus moves on from there
       e.preventDefault();
       if (pick) { if (!e.repeat) drop(true); return; }
       if (!arrows) return;
@@ -547,7 +559,7 @@
   board.addEventListener('keyup', (e) => { if (e.key === ' ' && e.target.closest('.wk-face')) e.preventDefault(); });
 
   /* ---- limit editor and definition of done ---- */
-  let editing = null;
+  let editing = null, typed = false; // typed: a number was just entered, so Enter means done and not another press of +
   function closeEdit(refocus) {
     if (!editing) return;
     const head = heads[editing]; editing = null;
@@ -580,13 +592,15 @@
       const open = editing === s.id;
       closeEdit(open);
       if (open) return;
-      editing = s.id; edit.hidden = false; count.setAttribute('aria-expanded', 'true');
+      editing = s.id; typed = false; edit.hidden = false; count.setAttribute('aria-expanded', 'true');
       edit.querySelector('[data-by="1"]').focus({ preventScroll: true });
     });
-    edit.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { b.focus({ preventScroll: true }); bump(b.dataset.by); } }); // Safari does not focus a clicked button
+    edit.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { typed = false; b.focus({ preventScroll: true }); bump(b.dataset.by); } }); // Safari does not focus a clicked button
     edit.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); bump(e.key === 'ArrowUp' ? 1 : -1); }
-      else if (/^[1-9]$/.test(e.key)) setLimit(s.id, +e.key);
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); typed = true; bump(e.key === 'ArrowUp' ? 1 : -1); }
+      else if (/^[1-9]$/.test(e.key)) { typed = true; setLimit(s.id, +e.key); }
+      else if (e.key === 'Enter' && typed) { e.preventDefault(); closeEdit(true); }
+      else if (e.key === 'Tab') typed = false;
       else if (e.key === 'Escape') { e.stopPropagation(); closeEdit(true); }
     });
     edit.addEventListener('focusout', (e) => { if (e.relatedTarget && !head.contains(e.relatedTarget)) closeEdit(); });

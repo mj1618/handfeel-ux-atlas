@@ -29,21 +29,29 @@
   tr.is-hit > td { background: var(--wash-accent); } tr.is-fail .cell.is-no { color: var(--text); } .cell .ui-icon { color: var(--text-muted); } tr.is-hit .cell .ui-icon { color: var(--accent); } tr.is-moving > td { background: var(--wash-2); } tr.is-line > td { box-shadow: inset 0 2px 0 var(--accent); }
   .dead td { padding: 0 10px 10px 74px; } .dead p { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: var(--fs-13); } .dead .ui-icon { color: var(--warn); } tr:has(+ .dead) > td { border-bottom: 0; } .rest td { height: 48px; } .rest td:nth-child(2) { padding-left: 11px; } .rest .is-then { padding-left: 11px; }
   .edit { width: 288px; gap: 12px; } .edit:popover-open { display: grid; } .edit .ui-segment { justify-self: start; } .edit .ui-choices { gap: 0; } .edit .ui-choice { padding: 6px 0; } .edit__foot { display: flex; justify-content: flex-end; }
-  .foot { display: flex; flex-wrap: wrap; gap: 8px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px; } .more-c { display: none; }
+  /* fixed columns: an edit must not move the other cells */
+  @media (min-width: 761px) { .tbl { table-layout: fixed; } .tbl th:nth-child(2) { width: 15%; } .tbl th:nth-child(3) { width: 14%; } .tbl th:nth-child(4) { width: 17%; } .tbl th:nth-child(5) { width: 18%; } }
   @media (max-width: 760px) {
     .tbl, .tbl tbody { display: block; } .tbl thead { display: none; } .tbl tr:not(.dead) { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto 44px; padding: 10px 0; border-bottom: 1px solid var(--line-press); } .tbl td { border: 0; padding: 0; } .tbl .is-then { border: 0; }
     .n { grid-column: 1; grid-row: 1; padding-top: 11px !important; width: auto !important; } .n .grip { display: none; } .c { grid-column: 3; grid-row: 1; width: auto !important; padding: 11px 4px 0 !important; } .c::after { content: " orders"; } .m { grid-column: 4; grid-row: 1; } .tbl td.is-then { grid-column: 2; grid-row: 1; font-weight: var(--fw-strong); }
     .tbl td.v { grid-column: 2 / 5; } .cell { min-height: 44px; } .cell small { display: block; flex: 0 0 112px; color: var(--text-muted); font-size: var(--fs-13); } .tbl td.v:has(.is-any) { display: none; } .tbl tr.is-open td.v { display: block; } .rest td:nth-child(2) { grid-column: 2 / 5; grid-row: 2; height: auto; } .rest .is-then { padding-top: 11px !important; } .rest td { height: auto !important; }
     .tbl tr.is-hit:not(.dead) { background: var(--wash-accent); } tr.is-hit > td { background: none; }
-    .dead { display: block; } .dead td { display: block; padding: 8px 0 12px; border-bottom: 1px solid var(--line-press); } .tbl tr:has(+ .dead) { border-bottom: 0; } .more-conds { display: inline-flex !important; } .try .ui-field { flex: 1 1 100%; } .try p { padding-bottom: 0; }
+    .dead { display: block; } .dead td { display: block; padding: 8px 0 12px; border-bottom: 1px solid var(--line-press); } .tbl tr:has(+ .dead) { border-bottom: 0; } .more-c:not([hidden]) { display: block; grid-column: 2 / 5; } .try .ui-field { flex: 1 1 100%; } .try p { padding-bottom: 0; }
     .edit[popover] { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: 100vw; max-width: none; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; padding: 20px 16px calc(16px + env(safe-area-inset-bottom)); } .edit::backdrop { background: color-mix(in srgb, var(--bg) 20%, transparent); backdrop-filter: brightness(.6); } .edit .ui-segment { justify-self: stretch; } .edit .ui-segment > button { flex: 1; } .edit .ui-choice { min-height: 44px; align-items: center; }
+  }
+  /* changes that wait for Save: on a phone the two buttons stand at the bottom, near the thumb */
+  @media (max-width: 640px) {
+    html:has(#drop:not([hidden])) { --bar-bottom: 72px; } html:has(#drop:not([hidden])) .ui-page { padding-bottom: 96px; }
+    .ui-pagehead__actions:has(#drop:not([hidden])) { position: fixed; inset: auto 0 0; z-index: 5; display: flex; gap: 8px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line-press); }
+    .ui-pagehead__actions:has(#drop:not([hidden])) > * { flex: 1; } .ui-pagehead__actions:has(#drop:not([hidden])) > span > #save { width: 100%; } .ui-pagehead__actions:has(#drop:not([hidden])) > [data-ui-menu] { display: none; }
   }
 </style>
 </head>
 <body>
 <main class="ui-main">
   <div class="ui-page ui-page--wide">
-    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>What happens to a new order</h1><span class="ui-badge" id="on">On</span></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="save" disabled>Save changes</button></div><p class="ui-pagehead__lead">The first rule that fits decides. Rules below it are not looked at.</p></header>
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>What happens to a new order</h1><span class="ui-badge" id="on">On</span></div><div class="ui-pagehead__actions"><button class="ui-btn" id="drop" hidden>Discard</button><button class="ui-btn ui-btn--primary" id="save" disabled>Save changes</button></div><p class="ui-pagehead__lead">The first rule that fits decides. Rules below it are not looked at.</p></header>
     <div class="try"><div class="ui-field"><label class="ui-label" for="find">Try an order</label><div class="ui-combo" data-ui-combo data-ui-remote id="combo"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" placeholder="Order number or name"></div><div class="ui-listbox" role="listbox" aria-label="Orders"></div></div></div><p id="told" aria-live="polite"></p></div>
     <table class="tbl" id="tbl"><thead><tr><th scope="col" class="n">Rule</th><th scope="col">Order total</th><th scope="col">Customer</th><th scope="col">Delivery</th><th scope="col">Billing address</th><th scope="col" class="is-then">Then</th><th scope="col" class="c" title="Orders in the last 30 days">Orders</th><th class="m"><span class="ui-sr">Actions</span></th></tr></thead><tbody id="rows"></tbody></table>
     <div class="foot"><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add rule</button><p class="ui-small ui-muted" style="margin:0;align-self:center">Orders: how many each rule decided in the last 30 days, ${n} in all.</p></div>
@@ -127,7 +135,7 @@
   if (ui.state === 'one-rule') rows = [Row('hold', C('total', 'more', 500), first)];
   let asked = null, saved = JSON.stringify(rows), open = new Set();
   const conds = (r) => COLS.map((f) => r[f]).filter((c) => c && !blank(c));
-  const fits = (o, r) => !COLS.some((f) => r[f] && blank(r[f])) && conds(r).every((c) => test(o, c)), decide = (o) => rows.find((r) => fits(o, r));
+  const none = (r) => !conds(r).length, fits = (o, r) => !none(r) && !COLS.some((f) => r[f] && blank(r[f])) && conds(r).every((c) => test(o, c)), decide = (o) => rows.find((r) => fits(o, r));
   /* rule a takes everything rule b could take, when each of a's conditions is implied by b's */
   const implies = (b, a) => { if (!b) return false; if (Array.isArray(a.v)) { const set = (c) => FIELDS[c.f].values.filter((v) => c.v.includes(v) === (c.op === 'is')); return set(b).every((v) => set(a).includes(v)); } const lo = (c) => (c.op === 'more' ? c.v : c.op === 'is' ? c.v - .5 : -Infinity), hi = (c) => (c.op === 'less' ? c.v : c.op === 'is' ? c.v + .5 : Infinity); return lo(b) >= lo(a) && hi(b) <= hi(a); };
   const covers = (a, b) => conds(a).every((c) => implies(b[c.f], c));
@@ -136,12 +144,12 @@
   function draw(focus) {
     const hit = asked && decide(asked), at = rows.indexOf(hit), n = new Map(rows.map((r) => [r, 0])); let rest = 0; for (const o of RECENT) { const r = decide(o); if (r) n.set(r, n.get(r) + 1); else rest++; }
     id('rows').innerHTML = rows.map((r, i) => {
-      const by = COLS.some((f) => r[f] && blank(r[f])) ? -1 : rows.slice(0, i).findIndex((a) => covers(a, r)), tried = asked && (at < 0 || i <= at);
+      const by = COLS.some((f) => r[f] && blank(r[f])) ? -1 : rows.slice(0, i).findIndex((a) => !none(a) && covers(a, r)), tried = asked && (at < 0 || i <= at);
       const cell = (f) => { const c = r[f], none = !c || blank(c), ok = tried && !none ? test(asked, c) : null; return `<td class="v"><button class="cell${none ? ' is-any' : ''}${ok === false ? ' is-no' : ''}" id="${r.key}-${f}" data-cell="${f}" data-ui-popover="edit" aria-haspopup="dialog" aria-expanded="false" aria-label="Rule ${i + 1}, ${NAME[f]}: ${esc(text(c))}${ok == null ? '' : ok ? ', fits' : ', does not fit'}"><small>${NAME[f]}</small>${ok == null ? '' : icon(ok ? 'check' : 'x', 'sm')}<span>${esc(text(c))}</span></button></td>`; };
-      return `<tr data-row="${r.key}" class="${r === hit ? 'is-hit' : tried ? 'is-fail' : ''}${open.has(r.key) ? ' is-open' : ''}"><td class="n"><span><button class="grip" data-grip tabindex="-1" aria-hidden="true">${icon('grip', 'sm')}</button>${i + 1}</span></td>${COLS.map(cell).join('')}<td class="is-then"><button class="cell" id="${r.key}-act" data-cell="act" data-ui-popover="edit" aria-haspopup="dialog" aria-expanded="false" aria-label="Rule ${i + 1}, then: ${ACTS[r.act]}"><span>${ACTS[r.act]}</span></button></td><td class="c">${n.get(r)}</td><td class="m"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="${r.key}-more" data-more data-ui-menu="menu" data-ui-align="end" aria-haspopup="menu" aria-label="Rule ${i + 1}: move or remove">${icon('more', 'sm')}</button></td></tr>${by >= 0 ? `<tr class="dead"><td colspan="8"><p>${icon('alert', 'sm')}<span>Never used: rule ${by + 1} already takes all of these orders.</span><button class="ui-btn ui-btn--sm" data-above="${by}" data-from="${i}">Move above rule ${by + 1}</button></p></td></tr>` : ''}`;
+      return `<tr data-row="${r.key}" class="${r === hit ? 'is-hit' : tried ? 'is-fail' : ''}${open.has(r.key) ? ' is-open' : ''}"><td class="n"><span><button class="grip" data-grip tabindex="-1" aria-hidden="true">${icon('grip', 'sm')}</button>${i + 1}</span></td>${COLS.map(cell).join('')}<td class="is-then"><button class="cell" id="${r.key}-act" data-cell="act" data-ui-popover="edit" aria-haspopup="dialog" aria-expanded="false" aria-label="Rule ${i + 1}, then: ${ACTS[r.act]}"><span>${ACTS[r.act]}</span></button></td><td class="c">${n.get(r)}</td><td class="m"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="${r.key}-more" data-more data-ui-menu="menu" data-ui-align="end" aria-haspopup="menu" aria-label="Rule ${i + 1}: move or remove">${icon('more', 'sm')}</button></td><td class="more-c"${open.has(r.key) || conds(r).length === COLS.length ? ' hidden' : ''}><button class="ui-btn ui-btn--ghost ui-btn--sm" data-conds>${icon('plus', 'sm')}Condition</button></td></tr>${by >= 0 ? `<tr class="dead"><td colspan="8"><p>${icon('alert', 'sm')}<span>Never used: rule ${by + 1} already takes all of these orders.</span><button class="ui-btn ui-btn--sm" data-above="${by}" data-from="${i}">Move above rule ${by + 1}</button></p></td></tr>` : none(r) && !(r.total && blank(r.total)) ? `<tr class="dead"><td colspan="8"><p>${icon('alert', 'sm')}<span>Not used yet: set at least one condition for rule ${i + 1}.</span></p></td></tr>` : ''}`;
     }).join('') + `<tr class="rest${asked && !hit ? ' is-hit' : ''}"><td class="n"></td><td colspan="4" class="ui-muted">Everything else</td><td class="is-then">Pack as usual</td><td class="c">${rest}</td><td class="m"></td></tr>`;
     id('told').innerHTML = !asked ? '' : `<b>#${asked.no}, ${ui.money(asked.total)}, ${nth(asked).toLowerCase()}:</b> ${hit ? `rule ${at + 1} decides. ${ACTS[hit.act]}.` : 'no rule fits. Pack as usual.'}`;
-    id('save').disabled = JSON.stringify(rows) === saved; if (focus) id(focus)?.focus({ focusVisible: false });
+    id('save').disabled = JSON.stringify(rows) === saved; id('drop').hidden = id('save').disabled; id('on').textContent = id('save').disabled ? 'On' : 'On, not saved'; if (focus) id(focus)?.focus({ focusVisible: false });
   }
   /* ---- editing one cell ---- */
   let cur, stale = false, picked = false;
@@ -161,8 +169,9 @@
   id('rows').addEventListener('click', (e) => {
     const r = rows.find((x) => x.key === e.target.closest('[data-row]')?.dataset.row), cell = e.target.closest('[data-cell]'), up = e.target.closest('[data-above]');
     if (up) { const i = +up.dataset.from; place(rows[i], +up.dataset.above); return; }
+    if (e.target.closest('[data-conds]')) { open.add(r.key); draw(`${r.key}-${COLS.find((f) => !r[f])}`); return; }
     if (cell) { cur = { r, f: cell.dataset.cell }; fill(); }
-    if (e.target.closest('[data-more]')) { const i = rows.indexOf(r); id('menu').dataset.key = r.key; id('menu').innerHTML = `<button class="ui-menu__item" data-do="up"${i ? '' : ' disabled'}>${icon('arrow-up')}<span>Move up</span></button><button class="ui-menu__item" data-do="down"${i < rows.length - 1 ? '' : ' disabled'}>${icon('arrow-down')}<span>Move down</span></button><button class="ui-menu__item" data-do="copy">${icon('copy')}<span>Duplicate</span></button><button class="ui-menu__item more-conds" data-do="open" style="display:none">${icon('list')}<span>${open.has(r.key) ? 'Hide empty conditions' : 'Show all conditions'}</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="del">${icon('trash')}<span>Remove rule</span></button>`; }
+    if (e.target.closest('[data-more]')) { const i = rows.indexOf(r); id('menu').dataset.key = r.key; id('menu').innerHTML = `<button class="ui-menu__item" data-do="up"${i ? '' : ' disabled'}>${icon('arrow-up')}<span>Move up</span></button><button class="ui-menu__item" data-do="down"${i < rows.length - 1 ? '' : ' disabled'}>${icon('arrow-down')}<span>Move down</span></button><button class="ui-menu__item" data-do="copy">${icon('copy')}<span>Duplicate</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="del">${icon('trash')}<span>Remove rule</span></button>`; }
   });
   const E = id('edit');
   E.addEventListener('pointerdown', () => { picked = true; }); E.addEventListener('keydown', (e) => { picked = false; if (e.key === 'Enter' && !e.target.closest('button')) { e.preventDefault(); shut(); } });
@@ -175,14 +184,13 @@
   E.addEventListener('input', (e) => { if (e.target.id === 'amt') { const n = parseFloat(e.target.value.replace(/[^\d.]/g, '')); cur.r.total.v = Number.isNaN(n) ? null : n; show(); } });
   E.addEventListener('ui:change', (e) => { const v = e.target.value; if (v === 'any') cur.r.total = null; else cur.r.total = C('total', v, cur.r.total?.v ?? 500); id('amt-f').hidden = v === 'any'; if (v !== 'any') { id('amt').value = whole(cur.r.total.v ?? 500); id('amt').focus(); } show(); });
   E.addEventListener('click', (e) => { if (e.target.closest('#ok')) shut(); });
-  E.addEventListener('toggle', (e) => { if (e.newState === 'closed' && stale) { stale = false; if (cur.r.total && blank(cur.r.total)) cur.r.total = null; const k = `${cur.r.key}-${cur.f}`; setTimeout(() => draw(k)); } });
+  E.addEventListener('toggle', (e) => { if (e.newState === 'closed' && (stale || (cur.r.total && blank(cur.r.total)))) { stale = false; if (cur.r.total && blank(cur.r.total)) cur.r.total = null; const k = `${cur.r.key}-${cur.f}`; setTimeout(() => draw(k)); } });
   /* ---- order ---- */
   function place(r, to) { const from = rows.indexOf(r); if (to < 0 || to >= rows.length || to === from) return; const was = [...rows]; rows.splice(from, 1); rows.splice(to, 0, r); draw(`${r.key}-more`); ui.say(`Now rule ${to + 1} of ${rows.length}`); ui.toast(`Now rule ${to + 1}`, { kind: 'info', action: 'Undo', onAction() { rows = was; draw(`${r.key}-more`); } }); }
   id('menu').addEventListener('click', (e) => {
     const b = e.target.closest('[data-do]'); if (!b || b.disabled) return; const r = rows.find((x) => x.key === id('menu').dataset.key), i = rows.indexOf(r), act = b.dataset.do, was = [...rows];
     setTimeout(() => {
       if (act === 'up') place(r, i - 1); if (act === 'down') place(r, i + 1); if (act === 'copy') { const c = { ...structuredClone(r), key: `r${++ids}` }; rows.splice(i + 1, 0, c); draw(`${c.key}-total`); }
-      if (act === 'open') { if (!open.delete(r.key)) open.add(r.key); draw(`${r.key}-more`); }
       if (act === 'del') { rows.splice(i, 1); draw('add'); ui.toast('Rule removed', { kind: 'info', action: 'Undo', onAction() { rows = was; draw(`${r.key}-more`); } }); }
     });
   });
@@ -194,6 +202,7 @@
   addEventListener('pointercancel', () => { drag = null; lines(); });
   id('add').onclick = () => { const r = Row('hold'); r.total = C('total', 'more', null); rows.push(r); open.add(r.key); draw(); id(`${r.key}-total`).click(); };
   id('save').onclick = () => { saved = JSON.stringify(rows); draw(); ui.toast('Saved. New orders follow these rules', { replace: 'saved' }); };
+  id('drop').onclick = () => { const was = JSON.stringify(rows), to = (s) => { rows = JSON.parse(s); draw(); }; to(saved); id('add').focus({ focusVisible: false }); ui.toast('Changes discarded', { kind: 'info', replace: 'saved', action: 'Undo', onAction() { to(was); } }); };
   const combo = id('combo');
   const offer = (q) => { const l = RECENT.filter((o) => ui.matches(`${o.no} #${o.no} ${o.name}`, q)).slice(0, 6); $('.ui-listbox', combo).innerHTML = l.map((o) => `<div class="ui-option" role="option" data-value="${o.no}" data-label="#${o.no} ${esc(o.name)}"><span class="ui-two"><span>${esc(o.name)}</span><small>#${o.no}, ${when(o)}</small></span><span class="ui-option__end">${ui.money(o.total)}</span></div>`).join('') || `<p class="ui-listbox__none">No order like this in the last 30 days</p>`; combo.uiRefresh?.(); };
   offer(''); combo.addEventListener('ui:query', (e) => offer(e.detail.text)); combo.addEventListener('ui:change', (e) => { asked = RECENT.find((o) => String(o.no) === e.detail.value) ?? null; draw(); });

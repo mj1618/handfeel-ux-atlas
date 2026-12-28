@@ -22,7 +22,7 @@ body { background: var(--surface); }
 .lv label:has(:checked) { background: var(--primary); color: var(--on-primary); } .lv label.zero:has(:checked) { background: var(--surface-raised, var(--surface)); color: var(--text); box-shadow: 0 0 0 1px var(--line-press); }
 .lv label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .lv label:has(:disabled) { cursor: not-allowed; } .lv label:has(:checked:disabled) { background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--line-press); }
 .scope { grid-column: 2; display: flex; align-items: center; gap: 10px; font-size: var(--fs-13); color: var(--text-muted); } .scope label { flex: none; } .scope .ui-select { flex: 1; }
-.owner { margin: 0; color: var(--text-muted); font-size: var(--fs-13); display: flex; gap: 8px; align-items: center; } .gap { height: 8px; }
+.owner { margin: 0; color: var(--text-muted); font-size: var(--fs-13); display: flex; gap: 8px; align-items: center; } .gap { height: 8px; } .from { display: flex; justify-content: space-between; align-items: center; min-height: 24px; }
 .ui-savebar p small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
 @media (max-width: 760px) { .row { grid-template-columns: minmax(0, 1fr); gap: 10px; } .scope { grid-column: 1; } .lv label { height: 42px; font-size: var(--fs-14); } .who .ui-field { flex: 1 0 100%; } .scope .ui-select > select { height: 44px; } }
 @media (max-width: 480px) { .ui-savebar { flex-wrap: wrap; } .ui-savebar > p { flex-basis: 100%; } .ui-savebar .ui-btn { flex: 1; } }
@@ -123,27 +123,34 @@ function put(a, v, seen = new Set()) {
   else for (const [x, from, need, least, why] of RULES) { if (need === a && v < least && d.lv[x] >= from) { let to = from - 1; while (to && MEANS[x][to] === null) to--; put(x, to, seen); notes[x] = `Lowered to ${NAMES[to]}, because ${why}.`; } }
 }
 const diff = (one, two) => IDS.filter((a) => one.lv[a] !== two.lv[a] || a in one.own && one.lv[a] && two.lv[a] && one.own[a] !== two.own[a]);
+let last = null;                                                   // the press before this one, so pressing back takes back what came along
+function press(a, v) {
+  notes = {};
+  if (last?.a === a && last.was === v) { d = last.d; last = null; return; }
+  last = { a, was: d.lv[a], d: structuredClone(d) }; put(a, v);
+}
+const undoTo = (was, text) => ui.toast(text, { action: 'Undo', onAction() { d = was; notes = {}; last = null; draw(); } });
 function draw() {
   const pre = { ...preset(d.base) }, off = diff(d, pre), n = diff(d, saved).length;
-  $('who').innerHTML = `${avatar(p.name, 'xl')}<div><h1>${esc(p.name)}</h1><p>${p.job}</p></div>${locked ? '' : `<div class="ui-field"><label class="ui-label" for="pre">Start from${off.length && d.base !== 'none' ? `<button class="ui-btn ui-btn--link ui-btn--sm" id="again" style="float:right">Reset</button>` : ''}</label><span class="ui-select"><select id="pre">${d.base === 'none' ? '<option value="none">Choose a role</option>' : ''}${ROLES.filter((r) => r.id !== 'owner').map((r) => `<option value="${r.id}"${r.id === d.base ? ' selected' : ''}>${r.name}${r.id === d.base && off.length ? `, ${many(off.length, 'change')}` : ''}</option>`).join('')}</select></span></div>`}`;
+  $('who').innerHTML = `${avatar(p.name, 'xl')}<div><h1>${esc(p.name)}</h1><p>${p.job}</p></div>${locked ? '' : `<div class="ui-field"><div class="from"><label class="ui-label" for="pre">Start from</label>${off.length && d.base !== 'none' ? `<button class="ui-btn ui-btn--link ui-btn--sm" type="button" id="again" aria-label="Reset to ${role(d.base).name}">Reset</button>` : ''}</div><span class="ui-select"><select id="pre">${d.base === 'none' ? '<option value="none">Choose a role</option>' : ''}${ROLES.filter((r) => r.id !== 'owner').map((r) => `<option value="${r.id}"${r.id === d.base ? ' selected' : ''}>${r.name}${r.id === d.base && off.length ? `, ${many(off.length, 'change')}` : ''}</option>`).join('')}</select></span></div>`}`;
   $('rows').innerHTML = IDS.map((a) => { const v = d.lv[a], differs = d.base !== 'none' && !locked && off.includes(a);
     return `<div class="row"><div><h2 id="h-${a}">${area(a)}${differs ? `<small>${role(d.base).name} has ${NAMES[pre.lv[a]]}${pre.lv[a] === v ? pre.own[a] ? ', own only' : ', all' : ''}</small>` : ''}</h2><p id="p-${a}">${MEANS[a][v]}</p>${notes[a] ? `<p class="note">${notes[a]}</p>` : ''}</div>
     <div class="lv" role="radiogroup" aria-labelledby="h-${a}" aria-describedby="p-${a}">${NAMES.map((t, i) => MEANS[a][i] === null ? '<span></span>' : `<label${i ? '' : ' class="zero"'}><input type="radio" name="${a}" value="${i}"${i === v ? ' checked' : ''}${locked ? ' disabled' : ''}><span>${t}</span></label>`).join('')}</div>
     ${a in d.own && v && !locked ? `<div class="scope"><label for="s-${a}">Which ${a}</label><span class="ui-select ui-select--sm"><select id="s-${a}" data-own="${a}"><option value="">All ${a}</option><option value="1"${d.own[a] ? ' selected' : ''}>${v > 1 ? 'Changes only their own' : 'Sees only their own'}</option></select></span></div>` : ''}</div>`; }).join('');
-  $('sb').hidden = !n; $('sb-t').innerHTML = `${many(n, 'change')} for ${esc(p.first)}<small>Works from the next page ${esc(p.first)} opens</small>`;
+  $('sb').hidden = !n; $('sb-t').innerHTML = !n ? '' : `${many(n, 'change')} not saved<small>Works from the next page ${esc(p.first)} opens</small>`;
   const m = $('msg'); m.hidden = !(locked || IDS.every((a) => !d.lv[a]));
   m.innerHTML = locked ? `<div class="ui-alert ui-alert--info">${ui.icon('lock')}<div class="ui-alert__body"><p>Owners have full access everywhere. To limit ${esc(p.first)}, another owner has to take the owner role away first.</p></div></div>` : `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p>${esc(p.first)} can sign in, but sees an empty product. Start from a role, or set at least one area.</p></div></div>`;
 }
 document.addEventListener('change', (e) => {
   const t = e.target;
-  if (t.type === 'radio') { notes = {}; put(t.name, +t.value); draw(); document.querySelector(`[name="${t.name}"]:checked`).focus({ preventScroll: true }); const s = Object.entries(notes).map(([a, x]) => `${area(a)}: ${x}`).join(' '); if (s) ui.say(s); }
-  if (t.dataset.own) { d.own[t.dataset.own] = !!t.value; draw(); $(t.id).focus(); }
-  if (t.id === 'pre') { const was = structuredClone(d); d = { base: t.value, ...preset(t.value) }; notes = {}; draw(); $('pre').focus(); ui.toast(`Set to ${role(d.base).name}. Not saved yet`, { action: 'Undo', onAction() { d = was; draw(); } }); }
+  if (t.type === 'radio') { press(t.name, +t.value); draw(); document.querySelector(`[name="${t.name}"]:checked`).focus({ preventScroll: true }); const s = Object.entries(notes).map(([a, x]) => `${area(a)}: ${x}`).join(' '); if (s) ui.say(s); }
+  if (t.dataset.own) { last = null; d.own[t.dataset.own] = !!t.value; draw(); $(t.id).focus(); }
+  if (t.id === 'pre') { const was = structuredClone(d); d = { base: t.value, ...preset(t.value) }; notes = {}; last = null; draw(); $('pre').focus(); undoTo(was, `Set to ${role(d.base).name}. Not saved yet`); }
 });
 document.addEventListener('click', (e) => {
-  if (e.target.id === 'again') { d = { base: d.base, ...preset(d.base) }; notes = {}; draw(); $('pre').focus(); }
-  if (e.target.id === 'drop') { d = structuredClone(saved); notes = {}; draw(); $('pre').focus({ preventScroll: true }); }
-  if (e.target.id === 'save') { const was = saved; saved = structuredClone(d); notes = {}; draw(); $('pre').focus({ preventScroll: true }); ui.toast(`Access saved for ${p.name}`, { kind: 'good', action: 'Undo', onAction() { saved = was; d = structuredClone(was); draw(); } }); }
+  if (e.target.id === 'again') { const was = d; d = { base: d.base, ...preset(d.base) }; notes = {}; last = null; draw(); $('pre').focus(); undoTo(was, `Back to what ${role(d.base).name} has. Not saved yet`); }
+  if (e.target.id === 'drop') { const was = d; d = structuredClone(saved); notes = {}; last = null; draw(); $('pre').focus({ preventScroll: true }); undoTo(was, 'Changes discarded'); }
+  if (e.target.id === 'save') { const was = saved; saved = structuredClone(d); notes = {}; last = null; draw(); $('pre').focus({ preventScroll: true }); ui.toast(`Access saved for ${p.name}`, { kind: 'good', action: 'Undo', onAction() { saved = was; d = structuredClone(was); draw(); } }); }
 });
 if (ui.state === 'raised') put('stock', 3);
 draw();

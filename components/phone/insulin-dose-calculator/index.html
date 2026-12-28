@@ -10,7 +10,7 @@
 <!-- handfeel:component:start -->
 <style>
   .idc {
-    --meal: var(--c1); --corr: var(--c4); --trend: var(--c5); --act: var(--c6); --mine: var(--c2);
+    --meal: var(--c1); --corr: var(--c4); --trend: var(--c5); --act: var(--c6); --mine: var(--c2); --rh: 72px;
     position: relative; height: 100%; min-height: 700px; overflow: hidden; background: var(--bg); color: var(--text);
     user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums;
   }
@@ -46,6 +46,7 @@
   .idc-log { margin-top: 12px !important; padding: 4px 18px !important; }
   .idc-log li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; font-size: 16px; line-height: 20px; }
   .idc-log li + li { border-top: 1px solid var(--border); }
+  .idc-log b { white-space: nowrap; }
   .idc-log small { display: block; font-size: 14px; line-height: 18px; color: var(--text-muted); }
   .idc .idc-main { flex: none; width: 100%; height: 56px; border-radius: 28px; background: var(--accent); color: var(--on-accent); font-size: 18px; font-weight: 700; text-align: center; transition: transform var(--dur-1), background var(--dur-2); }
   .idc .idc-main:active { transform: scale(.98); }
@@ -73,11 +74,12 @@
   .idc-dose { display: grid; grid-template-columns: 50px 1fr 50px; align-items: center; width: 100%; }
   .idc .idc-step { width: 50px; height: 50px; border-radius: 25px; background: var(--surface-2); font-size: 26px; font-weight: 500; display: grid; place-items: center; }
   .idc .idc-step:active { background: var(--border); }
-  .idc .idc-total { justify-self: center; min-width: 190px; height: 72px; padding: 0 14px; border-radius: 18px; display: flex; align-items: baseline; justify-content: center; gap: 6px; }
+  .idc .idc-total { justify-self: center; min-width: 190px; height: var(--rh); padding: 0 14px; border-radius: 18px; display: flex; align-items: baseline; justify-content: center; gap: 6px; }
+  .idc .idc-total.is-set { box-shadow: inset 0 0 0 1.5px var(--border); }
   .idc .idc-total.is-on { box-shadow: inset 0 0 0 2.5px var(--accent); }
   .idc-total small { font-size: 22px; font-weight: 600; color: var(--text-muted); }
-  .idc-roll { display: inline-flex; font-size: 58px; line-height: 72px; font-weight: 700; }
-  .idc-roll > span { position: relative; width: .64em; height: 72px; overflow: hidden; transition: width 200ms var(--ease-out); }
+  .idc-roll { display: inline-flex; font-size: 58px; line-height: var(--rh); font-weight: 700; }
+  .idc-roll > span { position: relative; width: .64em; height: var(--rh); overflow: hidden; transition: width 200ms var(--ease-out); }
   .idc-roll > span::before { content: "0"; visibility: hidden; }
   .idc-roll > span { overflow: clip; }
   .idc-roll > span.is-gone { width: 0; }
@@ -86,7 +88,7 @@
   .idc-dose.is-no { animation: idc-no 260ms; }
   @keyframes idc-no { 25% { transform: translateX(-7px); } 60% { transform: translateX(5px); } }
   .idc-say { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; font-size: 15px; line-height: 19px; text-align: center; }
-  .idc-say b { color: var(--mine); }
+  .idc-say b { color: color-mix(in srgb, var(--mine) 62%, var(--text)); }
   .idc .idc-link { min-height: 44px; padding: 0 10px; color: var(--accent); font-size: 15px; font-weight: 650; }
 
   /* The dose bar: the same ruler everywhere. It is built here, explained in the sheet, and filled during delivery. */
@@ -164,6 +166,32 @@
   @keyframes idc-up { from { transform: translateY(24px); opacity: 0; } }
 
   .idc-ghost { position: absolute; z-index: 20; left: 0; top: 0; width: 50px; height: 50px; margin: -25px; border-radius: 50%; background: color-mix(in srgb, var(--text) 26%, transparent); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--surface) 70%, transparent); pointer-events: none; opacity: 0; transition: opacity 200ms, transform 340ms var(--ease-out); }
+
+  @media (max-width: 380px) { .idc .idc-sensor { left: 92px; padding: 0 9px; font-size: 14px; } }
+
+  /* Short phones: everything gives a little, so that nothing overlaps. */
+  @media (max-height: 770px) {
+    .idc { --rh: 54px; min-height: 636px; }
+    .idc-page { padding-top: 40px; padding-bottom: 10px; }
+    .idc-status { height: 40px; }
+    .idc-roll { font-size: 46px; }
+    .idc-field { height: 52px; }
+    .idc-sum h2 { margin-bottom: 0; }
+    .idc-say { min-height: 40px; }
+    .idc .idc-link { min-height: 40px; }
+    .idc .idc-why { padding-top: 2px; }
+    .idc-why > span { min-height: 28px; }
+    .idc .idc-main { height: 50px; }
+    .idc-age { height: 22px; padding-top: 3px !important; }
+    .idc-pad { gap: 5px; margin-top: 2px; }
+    .idc-pad button { height: 44px; }
+    .idc-title { padding: 0 4px 8px; }
+    .idc-glu { padding: 8px 18px; } .idc-now b { font-size: 56px; line-height: 58px; } .idc-glu svg.idc-trace { height: 104px; margin-top: 4px; }
+    .idc-on { margin-top: 8px; padding: 8px 18px; } .idc-log { margin-top: 8px !important; padding: 0 18px !important; } .idc-log li { padding: 7px 0; }
+    .idc-foot { padding-top: 6px !important; }
+    .idc-give { padding: 10px 0 12px; } .idc-give strong { font-size: 60px; line-height: 66px; } .idc-facts div { padding: 9px 0; } .idc-once { padding: 10px 12px !important; }
+    .idc-run { padding-top: 48px; } .idc-tube { margin-top: 16px; } .idc-end { margin-top: 16px !important; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .idc *, .idc *::before, .idc *::after { animation: none !important; transition: none !important; }
@@ -253,7 +281,7 @@
   const log = [{ what: 'Breakfast', when: '10:14', u: '4.80 U' }, { what: 'Correction', when: '6:52', u: '0.60 U' }];
 
   const entry = { carbs: null, glu: null, sensor: false, dose: null };
-  let field = 'carbs', typed = '', fresh = true, touched = 0, page = 'home', note = '', settledGlu = true;
+  let field = 'carbs', typed = '', fresh = true, touched = 0, page = 'home', note = '', dropped = '', settledGlu = true;
 
   const u = (n) => (Math.abs(n) / 100).toFixed(2);
   const sign = (n) => (n < 0 ? '\u2212' : n > 0 ? '+' : '') + u(n);
@@ -297,7 +325,7 @@
     const s = String(n).padStart(4, '0');
     cols.forEach((c, i) => {
       if (i === 0) c.classList.toggle('is-gone', s[0] === '0');
-      for (const d of c.children) d.style.transform = `translateY(${-s[i] * 72}px)`;
+      for (const d of c.children) d.style.transform = `translateY(calc(var(--rh) * ${-s[i]}))`;
     });
   }
 
@@ -330,14 +358,17 @@
     rollTo(w.total);
     const editing = field === 'dose' && !stale;
     $('total').classList.toggle('is-on', editing);
+    $('total').classList.toggle('is-set', !w.empty && !stale);
     $('total').setAttribute('aria-label', `${changed ? 'Your dose' : 'Suggested dose'} ${u(w.total)} units. Change it`);
     $('total').setAttribute('aria-pressed', editing);
-    for (const b of root.querySelectorAll('.idc-step')) b.style.visibility = editing ? '' : 'hidden';
+    for (const b of root.querySelectorAll('.idc-step')) b.style.visibility = editing || (!w.empty && !stale) ? '' : 'hidden';
 
     const say = $('say');
     let html = '';
     if (note) html = note;
     else if (changed) html = `<b>Changed by you</b><button type="button" class="idc-link" id="idc-revert">Use ${u(w.suggested)}</button>`;
+    else if (dropped) html = dropped;
+    else if (!settledGlu) html = '<span style="color:var(--text-muted)">Waiting for the whole glucose reading</span>';
     else if (w.before > LIMIT) html = `Worked out at ${u(w.before)}. Your limit is ${LIMIT / 100} U a dose.`;
     else if (w.empty) html = '<span style="color:var(--text-muted)">Type your carbs to begin</span>';
     else if (entry.glu === null && entry.carbs) html = 'For carbs only. Add glucose to count active insulin.';
@@ -351,7 +382,7 @@
     $('why').style.visibility = w.empty ? 'hidden' : '';
 
     const go = $('confirm');
-    go.textContent = stale ? 'Values expired. Continue' : blocked ? 'Calculator is off' : w.total ? `Confirm ${u(w.total)} U` : 'Confirm';
+    go.textContent = stale ? 'Values expired. Start again' : blocked ? 'Calculator is off' : w.total && settledGlu ? `Confirm ${u(w.total)} U` : 'Confirm';
     go.setAttribute('aria-disabled', !stale && (blocked || !w.total));
     $('pad').classList.toggle('is-dead', !!stale);
     $('label').parentElement.classList.toggle('is-old', !!stale);
@@ -369,7 +400,7 @@
     for (const id of ['age1', 'age2']) { const el = $(id); if (el.textContent !== text) el.textContent = text; el.classList.toggle('is-soon', !!soon); }
     const s = $('start'), stale = left <= 0;
     s.classList.toggle('is-stale', stale);
-    s.textContent = stale ? 'Values expired. Continue' : 'Start';
+    s.textContent = stale ? 'Values expired. Start again' : 'Start';
   }
   let wasStale = false;
   if (!hf.preview) setInterval(() => {
@@ -380,7 +411,7 @@
 
   function reset() {
     Object.assign(entry, { carbs: null, glu: null, sensor: false, dose: null });
-    field = 'carbs'; typed = ''; fresh = true; touched = 0; note = ''; settledGlu = true; wasStale = false; saidTotal = -1;
+    field = 'carbs'; typed = ''; fresh = true; touched = 0; note = dropped = ''; settledGlu = true; wasStale = false; saidTotal = -1;
   }
   let noteTimer;
   function say(text, ms = 4200) { note = text; hf.announce(text); clearTimeout(noteTimer); noteTimer = setTimeout(() => { note = ''; paint(); }, ms); }
@@ -390,7 +421,7 @@
     if (expired()) return;
     settle();
     field = f; fresh = true; typed = '';
-    if (f === 'dose') note = '';
+    if (f === 'dose') note = dropped = '';
     paint();
   }
   // A glucose of 1, then 18, is only 186 on its way. Judge it when typing rests.
@@ -409,22 +440,27 @@
     if (next.length > 3) return;
     entry[field] = next === '' ? null : +next;
     touched = performance.now();
-    if (field === 'glu') { entry.sensor = false; settledGlu = false; clearTimeout(gluTimer); gluTimer = setTimeout(settle, 1000); if (next.length === 3) settledGlu = true; }
+    if (field === 'glu') { entry.sensor = false; settledGlu = false; clearTimeout(gluTimer); gluTimer = setTimeout(settle, 1000); if (next === '' || next.length === 3 || +next > 60) settledGlu = true; }
     dropChange(field === 'carbs' ? 'carbs' : 'glucose');
     paint();
   }
   function dropChange(what) {
     if (entry.dose === null) return;
+    dropped = `New ${what}, so your ${u(entry.dose)} U was cleared`;
     entry.dose = null;
-    say(`The ${what} changed, so your change was cleared`);
+    hf.announce(dropped);
   }
   function pressDose(k) {
-    if (k === 'del') typed = (fresh ? u(work().total) : typed).slice(0, -1);
+    let next;
+    if (k === 'del') next = (fresh ? u(work().total) : typed).slice(0, -1);
     else if (k === '.' && !fresh && typed.includes('.')) return;
     else if (!fresh && /\.\d\d$/.test(typed)) return;
-    else typed = (fresh ? '' : typed) + k;
-    fresh = false;
-    setDose(Math.round((parseFloat(typed) || 0) * 100));
+    else next = (fresh ? '' : typed) + k;
+    const n = Math.round((parseFloat(next) || 0) * 100);
+    // 3 then 5 is a missed decimal point. Refuse the digit: jumping to the largest dose would be the worst guess.
+    if (n > LIMIT) { say(`${LIMIT / 100} U is the most this patch gives in one dose`); shake(); return paint(); }
+    typed = next; fresh = false;
+    setDose(n);
   }
   function setDose(n) {
     const v = clamp(Math.floor(n / STEP) * STEP, 0, LIMIT);
@@ -451,7 +487,7 @@
   $('say').addEventListener('click', (e) => { if (e.target.id === 'idc-revert') { entry.dose = null; if (field === 'dose') { fresh = true; typed = ''; } paint(); $('total').focus({ preventScroll: true }); } });
   for (const b of root.querySelectorAll('.idc-step')) {
     let timer;
-    const by = () => { note = ''; fresh = true; const now = work().total, to = now + +b.dataset.by; if (to < 0) return; setDose(to); };
+    const by = () => { settle(); if (work().off || expired()) return stop(); if (field !== 'dose') pick('dose'); note = ''; fresh = true; const now = work().total, to = now + +b.dataset.by; if (to < 0) return; setDose(to); };
     const stop = () => clearTimeout(timer);
     b.addEventListener('pointerdown', (e) => { if (e.button) return; by(); const again = () => { by(); timer = setTimeout(again, 90); }; timer = setTimeout(again, 400); });
     for (const t of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(t, stop);
@@ -505,6 +541,7 @@
     if (expired()) return startOver();
     settle();
     const w = work();
+    dropped = '';
     if ($('confirm').getAttribute('aria-disabled') === 'true' || w.off) return;
     $('amount').innerHTML = `${u(w.total)}<small> U</small>`;
     const facts = [];
@@ -558,7 +595,8 @@
         : '<button type="button" class="idc-main" data-a="done">Done</button>';
   }
   const focusAct = (a) => $('act').querySelector(`[data-a=${a}]`)?.focus({ preventScroll: true });
-  function ask() { run.asking = true; actions('ask'); focusAct('yes'); }
+  let askedAt = 0;
+  function ask() { run.asking = true; askedAt = performance.now(); actions('ask'); focusAct('yes'); }
   function finish(full) {
     const r = run;
     clearInterval(r.timer);
@@ -579,7 +617,8 @@
   $('act').addEventListener('click', (e) => {
     const a = e.target.closest('[data-a]')?.dataset.a;
     if (a === 'ask' && run) ask();
-    if (a === 'keep' && run) { run.asking = false; actions('stop'); focusAct('ask'); }
+    if (a === 'keep' && run && performance.now() - askedAt > 700) { // Keep going lands where Cancel was: a panicked second tap must not take the question away
+      run.asking = false; actions('stop'); focusAct('ask'); }
     if (a === 'yes' && run) { beat(); if (run) finish(false); doneAt = performance.now() + 400; }
     if (a === 'done' && performance.now() > doneAt) { go('home'); $('open').focus({ preventScroll: true }); }
   });

@@ -23,18 +23,21 @@
   .chip:hover, .chip[aria-expanded="true"] { background: var(--wash-1); } .chip b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .chip span { color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .chip.is-new { border-color: var(--accent); background: var(--wash-accent); }
   .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  /* The room for the tick is always there, so a picked tag keeps its width and nothing moves under the pointer. */
+  .chip i.box { flex: none; width: 16px; height: 16px; border: 1px solid var(--line-field); border-radius: 4px; } .chip .ui-icon { flex: none; width: 16px; height: 16px; }
   .chip--quiet { border-color: transparent; color: var(--text-muted); } .chip--quiet:hover { color: var(--text); }
-  .adder { display: grid; gap: 6px; width: 100%; max-width: 420px; } .adder > div { display: flex; gap: var(--sp-2); flex-wrap: wrap; } .adder .ui-input { flex: 1 1 160px; min-width: 0; width: auto; } .adder p { margin: 0; }
+  .adder { display: grid; gap: 6px; width: 100%; max-width: 420px; } .adder > div { display: flex; gap: var(--sp-2); flex-wrap: wrap; } .adder .ui-input { flex: 1 1 160px; min-width: 0; width: auto; } .adder p { margin: 0; } .adder p.ui-error { display: block; }
   .two { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-3); padding: var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); } .two span { flex: 1 1 220px; }
-  .tray { margin-top: var(--sp-2); padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); } .tray h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .tray > p { margin: 2px 0 var(--sp-3); color: var(--text-muted); }
-  .send { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: var(--sp-3) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .send b { margin-right: var(--sp-2); }
+  .tray { margin-top: var(--sp-2); padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); } .tray h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .send b { font-weight: var(--fw-medium); }
+  /* Always there, above the tags: a bar that came up over them would catch the next press. */
+  .send { position: sticky; top: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: var(--sp-2) 0 var(--sp-3); background: var(--surface-2); } .send b { margin-right: var(--sp-2); } .send .ui-btn--danger-quiet { margin-left: auto; }
   .prod { position: sticky; top: var(--sp-4); } .prod h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: var(--lh-16); }
   .prod .ui-card { display: grid; gap: var(--sp-4); padding: var(--sp-5); } .prod__name { margin: 0; font-weight: var(--fw-strong); }
-  .prod .ui-field { min-width: 0; } .picks { display: flex; flex-wrap: wrap; gap: 4px; min-height: var(--h-lg); padding: 4px; border: 1px solid var(--line-field); border-radius: var(--r-md); }
+  .prod .ui-field { min-width: 0; } .picks { align-items: center; display: flex; flex-wrap: wrap; gap: 4px; min-height: var(--h-lg); padding: 4px; border: 1px solid var(--line-field); border-radius: var(--r-md); }
   .prod .ui-token { height: 26px; }
   #dn form, #dc .ui-dialog__body { display: grid; gap: var(--sp-5); } #dc p { margin: 0; }
   @media (max-width: 640px) { .group__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; } .group__head [data-rule-of] { grid-area: 2 / 1; justify-self: start; margin-left: -10px; } }
-  @media (max-width: 860px) { .both { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .prod { position: static; } .chip { min-height: 44px; } .tray { padding: var(--sp-4); } .send { flex-wrap: nowrap; overflow-x: auto; padding-bottom: calc(var(--sp-3) + env(safe-area-inset-bottom)); } .send > * { flex: none; } }
+  @media (max-width: 860px) { .both { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .prod { position: static; } .chip { min-height: 44px; } .tray { padding: var(--sp-4); } .send b { flex: 1 1 100%; } .send .ui-btn--danger-quiet { margin-left: 0; } }
 </style>
 </head>
 <body>
@@ -45,8 +48,7 @@
     <p class="ui-pagehead__lead">Each group is one question about a product, and its tags are the answers.</p>
   </header>
   <div class="both" id="both">
-    <div><div id="groups"></div><section class="tray" id="tray" aria-labelledby="tray-t"><h2 id="tray-t"></h2><p>Pick some, then choose their group.</p><div class="chips" id="loose"></div></section>
-      <div class="send" id="send" role="group" aria-label="Move the picked tags" data-ui-foot hidden></div></div>
+    <div><div id="groups"></div><section class="tray" id="tray" aria-labelledby="tray-t"><h2 id="tray-t"></h2><div class="send" id="send" role="group" aria-label="Move the picked tags"></div><div class="chips" id="loose"></div></section></div>
     <aside class="prod" aria-labelledby="prod-t"><h2 id="prod-t">How it looks on a product</h2><div class="ui-card"><p class="prod__name">Linen cushion cover, sage</p><div class="ui-stack" id="fields"></div></div></aside>
   </div>
   <div class="ui-empty" id="empty" hidden><i data-ui-art="box"></i><h3>No groups yet</h3><p>Start with one question that every product can answer, such as Material or Room.</p><div class="ui-empty__actions"><button class="ui-btn" id="first">Make the first group</button></div></div>
@@ -101,8 +103,8 @@ const G = (name) => data.groups.find((g) => g.name === name);
 const homeOf = (name) => data.groups.find((g) => g.tags.some((t) => t.name.toLowerCase() === name.toLowerCase())) || (data.loose.some((t) => t.name.toLowerCase() === name.toLowerCase()) ? { name: '', tags: data.loose } : null);
 const ruleText = (g) => `${g.one ? 'One' : 'Several'} per product${g.must ? ', must be filled in' : ''}`;
 
-const chip = (t, g) => `<button class="chip ${fresh.has(t.name) ? 'is-new' : ''}" type="button" ${g ? `data-ui-menu="tm" data-g-name="${esc(g.name)}"` : `aria-pressed="${picked.has(t.name)}"`} data-tag="${esc(t.name)}">${!g && picked.has(t.name) ? ui.icon('check', 'sm') : ''}<b>${esc(t.name)}</b><span>${t.n.toLocaleString('en-AU')}</span></button>`;
-const box = (kind, value, label, go) => `<form class="adder" data-kind="${kind}" novalidate><div><input class="ui-input" id="word" value="${esc(value)}" aria-label="${esc(label)}" aria-describedby="word-h" autocomplete="off" maxlength="40"><button class="ui-btn ui-btn--lg" id="word-go">${go}</button><button class="ui-btn ui-btn--lg ui-btn--ghost" type="button" data-stop>${kind === 'add' ? 'Done' : 'Cancel'}</button></div><p class="ui-help" id="word-h" role="status"></p></form>`;
+const chip = (t, g) => `<button class="chip ${fresh.has(t.name) ? 'is-new' : ''}" type="button" ${g ? `data-ui-menu="tm" data-g-name="${esc(g.name)}"` : `aria-pressed="${picked.has(t.name)}"`} data-tag="${esc(t.name)}">${g ? '' : picked.has(t.name) ? ui.icon('check', 'sm') : '<i class="box" aria-hidden="true"></i>'}<b>${esc(t.name)}</b><span>${t.n.toLocaleString('en-AU')}</span></button>`;
+const box = (kind, value, label, go) => `<form class="adder" data-kind="${kind}" novalidate><div><input class="ui-input" id="word" value="${esc(value)}" aria-label="${esc(label)}" aria-describedby="word-h" autocomplete="off"><button class="ui-btn ui-btn--lg" id="word-go">${go}</button><button class="ui-btn ui-btn--lg ui-btn--ghost" type="button" data-stop>${kind === 'add' ? 'Done' : 'Cancel'}</button></div><p class="ui-help" id="word-h" role="status"></p></form>`;
 function draw() {
   const none = !data.groups.length && !data.loose.length; $('empty').hidden = !none; $('both').hidden = none;
   $('groups').innerHTML = data.groups.map((g) => {
@@ -116,8 +118,8 @@ function draw() {
 function tray() {
   $('tray').hidden = !data.loose.length; $('tray-t').textContent = `${words(data.loose.length)} in no group`;
   $('loose').innerHTML = [...data.loose].sort((a, b) => b.n - a.n).map((t) => chip(t)).join('');
-  $('send').hidden = !picked.size;
-  $('send').innerHTML = picked.size ? `<b role="status">${picked.size} picked. Move to</b>${data.groups.map((g) => `<button class="ui-btn ui-btn--sm" data-send="${esc(g.name)}">${esc(g.name)}</button>`).join('')}<button class="ui-btn ui-btn--sm" data-send-new>${ui.icon('plus', 'sm')}New group</button>` : '';
+  const no = picked.size ? '' : 'disabled';
+  $('send').innerHTML = `<b role="status">${picked.size ? `${picked.size} picked. Move to` : 'Pick some, then move them to'}</b>${data.groups.map((g) => `<button class="ui-btn ui-btn--sm" ${no} data-send="${esc(g.name)}">${esc(g.name)}</button>`).join('')}<button class="ui-btn ui-btn--sm" ${no} data-send-new>${ui.icon('plus', 'sm')}New group</button><button class="ui-btn ui-btn--sm ui-btn--danger-quiet" ${no} data-send-off>Delete</button>`;
 }
 function product() {
   $('fields').innerHTML = data.groups.map((g, i) => {
@@ -132,12 +134,31 @@ function told(text, was) { ui.toast(text, { action: 'Undo', ms: 10000, onAction(
 const chipOf = (name) => [...document.querySelectorAll('[data-tag]')].find((c) => c.dataset.tag === name);
 function type(g, kind, tag = '') { typing = { g, kind, tag }; draw(); $('word').focus(); $('word').select(); }
 function stop() { if (!typing) return; const { g, kind, tag } = typing; typing = null; draw(); const s = [...document.querySelectorAll('[data-group]')].find((x) => x.dataset.group === g); (kind === 'add' ? s?.querySelector('[data-add]') : kind === 'rename' ? chipOf(tag) : s?.querySelector('[data-more]'))?.focus(); }
+/* Two tags into one. Where a product can have both, those that do count once. */
+function joined(from, to) {
+  const a = homeOf(from), b = homeOf(to), gone = a.tags.find((t) => t.name === from), keep = b.tags.find((t) => t.name.toLowerCase() === to.toLowerCase());
+  return { a, gone, keep, total: gone.n + keep.n - (a === b && a.one ? 0 : Math.floor(Math.min(gone.n, keep.n) / 6)) };
+}
+function join(from, to) {
+  const was = snap(), { a, gone, keep, total } = joined(from, to); a.tags.splice(a.tags.indexOf(gone), 1); keep.n = total; typing = null; fresh = new Set([keep.name]); draw(); chipOf(keep.name)?.focus();
+  told(`${gone.name} merged into ${keep.name}, on ${products(total)}`, was);
+}
+/* The focus stays where the deleted tag was. */
+function drop(names) {
+  const was = snap(), chips = [...document.querySelectorAll('[data-tag]')], at = chips.findIndex((c) => c.dataset.tag === names[0]), lost = names.length === 1 ? homeOf(names[0]).tags.find((t) => t.name === names[0]).n : 0;
+  for (const list of [data.loose, ...data.groups.map((g) => g.tags)]) for (let i = list.length - 1; i >= 0; i--) if (names.includes(list[i].name)) list.splice(i, 1);
+  picked.clear(); draw(); const left = document.querySelectorAll('[data-tag]'); (left[Math.min(at, left.length - 1)] || $('new')).focus({ preventScroll: true });
+  told(names.length === 1 ? `${names[0]} deleted${lost ? ` from ${products(lost)}` : ''}` : `${words(names.length)} deleted. The products stay`, was);
+}
 function submit(name) {
-  const { g, kind, tag } = typing, group = G(g), say = (text) => { $('word-h').innerHTML = text; $('word').setAttribute('aria-invalid', 'true'); $('word').focus(); };
+  const { g, kind, tag } = typing, group = G(g), say = (text) => { $('word-h').innerHTML = text; $('word-h').className = 'ui-error'; $('word').setAttribute('aria-invalid', 'true'); $('word').focus(); };
   if (!name) return say('Type a name first.');
+  if (name.length > 40) return say(`Use at most 40 characters. This has ${name.length}.`);
   if (kind === 'group') { if (name !== g && data.groups.some((x) => x !== group && x.name.toLowerCase() === name.toLowerCase())) return say(`There is already a group called ${esc(name)}.`); const was = snap(); if (MINE[g]) MINE[name] = MINE[g]; group.name = name; typing = null; draw(); if (name !== g) told(`${g} is now ${name}`, was); return; }
   const home = homeOf(name);
-  if (home && !(kind === 'rename' && name.toLowerCase() === tag.toLowerCase())) return say(home.name === g ? `${esc(name)} is already in this group.` : `${esc(name)} is ${home.name ? `in ${esc(home.name)}` : 'in no group yet'}. ${kind === 'add' ? '<button class="ui-link" type="button" data-bring>Move it here</button>' : 'Choose another name.'}`);
+  if (kind === 'rename' && name === tag) return stop();
+  if (home && kind === 'rename' && name.toLowerCase() !== tag.toLowerCase()) { const { keep, total } = joined(tag, name); return say(`${esc(keep.name)} already exists${home.name === g ? '' : home.name ? ` in ${esc(home.name)}` : ', in no group yet'}, on ${products(keep.n)}. <button class="ui-link" type="button" data-join>Merge the two: ${products(total)}</button>`); }
+  if (home && kind !== 'rename') return say(home.name === g ? `${esc(name)} is already in this group.` : `${esc(name)} is ${home.name ? `in ${esc(home.name)}` : 'in no group yet'}. <button class="ui-link" type="button" data-bring>Move it here</button>`);
   const was = snap();
   if (kind === 'add') { group.tags.push({ name, n: 0 }); fresh = new Set([name]); draw(); $('word').focus(); told(`${name} added to ${g}`, was); }
   else { const t = group.tags.find((x) => x.name === tag); t.name = name; typing = null; fresh = new Set([name]); draw(); chipOf(name)?.focus(); told(`${tag} is now ${name} on ${products(t.n)}`, was); }
@@ -158,11 +179,12 @@ $('groups').addEventListener('click', (e) => {
   else if (d.tag) { about = d.tag; const g = homeOf(about), n = g.tags.find((t) => t.name === about).n; $('tm-t').textContent = `${about}, on ${products(n)}`; $('tm-del').textContent = n ? `Delete from ${products(n)}` : 'Delete'; $('to').innerHTML = [...data.groups.filter((x) => x.name !== g.name).map((x) => x.name), ''].map((x) => `<button class="ui-menu__item" data-to="${esc(x)}"><span>${esc(x) || 'No group'}</span></button>`).join(''); }
   else if (d.all) { if (!all.delete(d.all)) all.add(d.all); draw(); [...document.querySelectorAll('[data-all]')].find((x) => x.dataset.all === d.all).focus(); }
   else if (d.add) type(d.add, 'add'); else if ('stop' in d) stop();
+  else if ('join' in d) join(typing.tag, clean($('word').value));
   else if ('bring' in d) { const name = clean($('word').value), g = typing.g, real = homeOf(name).tags.find((t) => t.name.toLowerCase() === name.toLowerCase()).name; typing = null; send([real], g); }
   else if (d.first) { const was = snap(), g = G(d.first), n = g.wait; g.wait = 0; g.both = 0; draw(); told(`${products(n)} now have one ${g.name.toLowerCase()}`, was); }
 });
 $('groups').addEventListener('submit', (e) => { e.preventDefault(); submit(clean($('word').value)); });
-$('groups').addEventListener('input', () => { $('word').removeAttribute('aria-invalid'); $('word-h').textContent = ''; });
+$('groups').addEventListener('input', () => { $('word').removeAttribute('aria-invalid'); $('word-h').textContent = ''; $('word-h').className = 'ui-help'; });
 $('groups').addEventListener('keydown', (e) => { if (e.key === 'Escape' && typing) { e.preventDefault(); stop(); } });
 $('rule').addEventListener('click', (e) => {
   const what = e.target.closest('[data-rule]')?.dataset.rule, g = G(about); if (!what) return; const was = snap();
@@ -170,16 +192,17 @@ $('rule').addEventListener('click', (e) => {
   if (what === 'must') g.must = !g.must; else g.one = what === 'one'; if (!g.one) g.wait = 0; if (JSON.stringify(was) === JSON.stringify(data)) return; draw(); told(`${g.name}: ${ruleText(g).toLowerCase()}`, was);
 });
 function askOne(g) { about = g.name; $('dc-t').textContent = `Only one ${g.name.toLowerCase()} per product?`; $('dc-b').textContent = `${products(g.both)} have more than one ${g.name.toLowerCase()} now.`; $('dc-how').querySelector('[value="later"]').checked = true; ui.open('dc'); }
+$('dc-how').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ui.close('dc', 'one'); } });
 $('dc').addEventListener('close', () => { if ($('dc').returnValue !== 'one') return; const was = snap(), g = G(about), now = $('dc-how').querySelector(':checked').value === 'first'; g.one = true; g.wait = now ? 0 : g.both; if (now) g.both = 0; draw(); told(`${g.name}: one per product`, was); });
 $('gm').addEventListener('click', (e) => {
   const act = e.target.closest('[data-g]')?.dataset.g, g = G(about), i = data.groups.indexOf(g); if (!act) return; if (act === 'rename') { requestAnimationFrame(() => type(about, 'group')); return; }
   const was = snap(); data.groups.splice(i, 1);
   if (act === 'delete') { data.loose.push(...g.tags); draw(); ($('groups').children[Math.min(i, data.groups.length - 1)]?.querySelector('h2') || $('new')).focus({ preventScroll: true }); told(`${g.name} deleted. Its ${words(g.tags.length)} are in no group`, was); } else { data.groups.splice(i + (act === 'up' ? -1 : 1), 0, g); freshGroup = g.name; draw(); freshGroup = null; told(`${g.name} moved ${act}`, was); }
 });
-$('tm').addEventListener('click', (e) => { const act = e.target.closest('[data-t]')?.dataset.t; if (!act) return; const g = homeOf(about); if (act === 'rename') { requestAnimationFrame(() => type(g.name, 'rename', about)); return; } const was = snap(), i = g.tags.findIndex((t) => t.name === about), [t] = g.tags.splice(i, 1); draw(); told(`${t.name} deleted${t.n ? ` from ${products(t.n)}` : ''}`, was); });
+$('tm').addEventListener('click', (e) => { const act = e.target.closest('[data-t]')?.dataset.t; if (!act) return; const g = homeOf(about); if (act === 'rename') { requestAnimationFrame(() => type(g.name, 'rename', about)); return; } drop([about]); });
 $('to').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (b) send([about], b.dataset.to); });
 $('loose').addEventListener('click', (e) => { const name = e.target.closest('[data-tag]')?.dataset.tag; if (!name) return; if (!picked.delete(name)) picked.add(name); tray(); chipOf(name).focus({ preventScroll: true }); });
-$('send').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if ('sendNew' in b.dataset) openNew([...picked]); else send([...picked], b.dataset.send); });
+$('send').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if ('sendNew' in b.dataset) openNew([...picked]); else if ('sendOff' in b.dataset) drop([...picked]); else send([...picked], b.dataset.send); });
 $('new').addEventListener('click', () => openNew()); $('first').addEventListener('click', () => openNew());
 $('g-name').addEventListener('input', () => { $('g-err').hidden = true; $('g-name').removeAttribute('aria-invalid'); });
 $('make').addEventListener('submit', (e) => {

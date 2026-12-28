@@ -1,0 +1,129 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "parent at a diner drinks machine, tray in one hand, reduced motion switched on for part of the session",
+      "tasks": [
+        {
+          "task": "Pour a Blood Orange Fizz with ginger to just under the rim, by hand",
+          "completed": false,
+          "steps": 6,
+          "note": "Not managed in the first tries: 73%, then 42% and 51%, and the next pour ran over. The machine recovered by itself: \"That is a full cup. Tray emptied.\" Later, a single hold of 8.6 seconds stopped at the large line."
+        },
+        {
+          "task": "Let the machine fill a medium cup automatically, then stop it early",
+          "completed": true,
+          "steps": 3,
+          "note": "Pour turns into a large red Stop."
+        },
+        {
+          "task": "Try to order the drink that is unavailable and choose an alternative",
+          "completed": true,
+          "steps": 2,
+          "note": "Black Cherry offers Cola with raspberry, and one tap takes it."
+        },
+        {
+          "task": "Switch drink halfway through a cup to make a two-layer mix",
+          "completed": true,
+          "steps": 4,
+          "note": "Works when the pour is stopped first. Switching during a pour gave a layer nobody had poured."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "blocker",
+          "what": "With reduced motion, choosing a drink did not lay out the next screen: all six flavours sat in a pile in the top left corner until something was poured, so none could be picked.",
+          "fixed": true,
+          "fix": "Every change of state asks for a redraw, not only the ones that animate."
+        },
+        {
+          "severity": "major",
+          "what": "Tapping another drink or flavour during a pour turned the liquid still falling into the new one: the cup reported 3% Iced Hibiscus, or 2% with mint, that was never poured.",
+          "fixed": true,
+          "fix": "The stream keeps the drink it started with until the valve is shut, and the flavour stock is counted for that drink."
+        },
+        {
+          "severity": "major",
+          "what": "Tapping Medium while a large was pouring stopped the pour at 27% instead of going to medium.",
+          "fixed": true,
+          "fix": "A size still ahead becomes the new target. Pour, or the same size again, stops it."
+        },
+        {
+          "severity": "minor",
+          "what": "Filling to the rim by hand is hard to judge: drops and foam keep coming after Stop. The only hint is one line under the cup.",
+          "fixed": false,
+          "fix": "Left as it is: it is the point of the hand pour, and the size buttons are the safe way."
+        },
+        {
+          "severity": "minor",
+          "what": "In low reach the nozzle hangs alone at the top of the screen, without the drink it belongs to.",
+          "fixed": false,
+          "fix": "Open."
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "thirsty diner at a drinks machine, touch, then keyboard",
+    "feel": "Foam and last drops keep rising after Stop, so I poured to the rim in short sips. The size buttons need no such care.",
+    "easy": [
+      "A size button fills to its line, waits for the foam and tops up. Pressing it again stops the pour.",
+      "The drink that is out offers a close match, and one tap sets both base and flavour.",
+      "A second drink lies on the first as a visible layer, with the shares in words."
+    ],
+    "hard": [
+      "Pouring by hand to the rim: the first try overflowed within about eight seconds, and the only warning is a line under the cup.",
+      "A cup poured too full cannot be lowered. The only way back is New cup and starting again.",
+      "Arrow Down from the chosen drink goes to a flavour, not to Pour. Space pours from anywhere, but nothing on the screen says so."
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 4,
+      "comfort": 4,
+      "feedback": 4,
+      "forgiveness": 3,
+      "delight": 5
+    },
+    "tasks": [
+      {
+        "task": "Pour a Blood Orange Fizz with ginger to just under the rim, by hand",
+        "completed": true,
+        "steps": 7,
+        "note": "Drink, flavour, Pour, Stop at 72%, then three short holds until 'Right under the rim. Steady hand.' An earlier try spilled into the tray. Watching the foam settle is the reason for the 5 in delight."
+      },
+      {
+        "task": "Let the machine fill a medium cup automatically, then stop it early",
+        "completed": true,
+        "steps": 2,
+        "note": "Medium, and Medium again. It stopped at 20%."
+      },
+      {
+        "task": "Try to order the drink that is unavailable and choose an alternative",
+        "completed": true,
+        "steps": 2,
+        "note": "Black Cherry, then Cola with raspberry."
+      },
+      {
+        "task": "Switch drink halfway through a cup to make a two-layer mix",
+        "completed": true,
+        "steps": 4,
+        "note": "Lemon, Small, Hibiscus, Large: 38% and 62%, with a clear edge between them."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 72,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 4.76
+    },
+    "openIssues": [
+      "Choosing the sold-out drink while a measured pour is settling: once, 'One small. Enjoy it.' took the place of the alternative, so the tap seemed to do nothing.",
+      "In low reach the nozzle hangs alone at the top of the screen, without the drink it belongs to.",
+      "Glare, wet fingers and reach on a real machine were not tested."
+    ],
+    "verdict": "ship"
+  }
+}

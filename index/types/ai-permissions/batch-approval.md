@@ -4,12 +4,12 @@
 All planned actions in one list. Odd cases are unticked on top, then one button runs the rest.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Regular jobs with 5 to 200 similar actions: reminders, price changes, replies, clean-ups.
 - Avoid when: The actions depend on each other, or each one needs real thought.
 - Gains: One interruption for the whole job; The few cases that need a person stand on top; Wrong rows are left out in one press
-- Costs: The routine rows are rarely opened; The assistant must know what makes a case odd; Part of it can fail, and that needs its own screen
+- Costs: The routine rows are rarely opened; The assistant must know what makes a case odd; Part of it can fail, and that needs its own screen; A regular job asks again every day
 - Seen in: LangChain (several actions answered together), Invoiced (reminder programme reviewed before it runs)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/batch-approval.html (add `?state=opened`, `?state=sent`, `?state=one-failed`, `?state=changed`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/batch-approval.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/batch-approval-phone.jpg)
@@ -39,7 +39,8 @@ Rebuild it with the product's own components. Not tested yet.
 - What cannot be done, such as an email without an address, has a locked box and the next best thing: the phone number
 - The list is checked again before every single action. Paid invoices leave the list, with a note naming them
 - Changes to a text are kept while other rows are ticked
-- Undo works until the first one leaves. After that, Stop ends after the running one
+- A press anywhere on a row opens its email. If the text is emptied, the first text comes back, with a message
+- Undo works until the first one leaves. The emails leave in the order of the list. Stop ends at once and shows two lists: sent and not sent
 - A failure does not stop the rest. The failed row moves to the top with the field to correct and Send again
 - Send again checks that the address was really changed
 - You can leave the page. It goes on, and the result comes as one message
@@ -94,3 +95,12 @@ Each row is a card: box and name, amount at the right, reason below. Number, sum
 - [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - Alternative to [AI draft approval queue](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/ai-draft-approval-queue.md) in Help desk pages: The AI has written the answers; you check each one beside its message and sources, then send.
 - Alternative to [Autonomy proposal with track record](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/judged-by-past-cases.md): It asks to take over a task, and shows what it would have done with your last 23 cases.
+
+## Tested by agents, not by people
+
+- Feel: One look at three odd cases, one press for eleven emails. The routine rows invite you not to open them.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 5.4 of 7
+- Easy: The odd cases are on top with a reason; The count in the button follows each tick; Stopping half way leaves a clear record
+- Hard: Nothing makes you open the routine rows; It comes back every day
+- Still open: A row does not show that its text was changed until you open it.
+- Verdict: ship

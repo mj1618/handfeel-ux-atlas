@@ -3,11 +3,11 @@
 
 Somebody without access asks for it. The owner lets them in or says no.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Every product where links to private things get passed around.
-- Avoid when: Things that are public, or so secret that even their existence must not show.
+- Avoid when: Things that are public, or so secret that even their existence must not show. Take error-pages/not-allowed-ask when a whole area of the product is closed to somebody; this one when it is one shared item, and its owner answers in the share dialog.
 - Gains: Nobody has to find out whom to write to; The owner answers in one press; The right role is decided when it is needed
 - Costs: The person has to wait; Owners get interrupted; It repairs a wrong share, it does not prevent it
 - Seen in: Google Drive, Notion, Slack (notices for Google Drive requests)
@@ -90,6 +90,7 @@ One column. The owner answers from the notification: Let in, Say no. Opening it 
 - [Access check in a message](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/check-before-you-send.md): Put a link in a message and see who cannot open it, before you send it.
 - [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
 - Alternative to [Invite link and domain join](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
+- Alternative to [Access that pauses when unused](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/pauses-when-unused.md): Shows when each person last opened it. After 90 days without use, access pauses.
 - Alternative to [Message requests](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/message-requests.md) in Conversations and threads: A new person waits until you accept, decline or block them.
 
 ## Tested by agents, not by people

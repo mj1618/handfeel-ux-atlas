@@ -38,11 +38,11 @@ Rebuild it with the product's own components.
 - All bars have one colour. No bar is highlighted by colour alone
 - A negative figure grows left from the zero line, which only shows when there is one
 - A value above zero but too small to see is drawn 2 px wide
-- Shares are whole percents; anything smaller says under 1%, and a negative has a dash
+- Shares are whole percents; anything smaller says under 1%, and a negative has a dash. A line under the chart says that rounded shares may not add up to exactly 100%
 - Something without last year says New, not a percentage. A figure that dropped below zero says Below zero
 - Going from products to categories starts at the first ten again. Turning the comparison off returns Grew most and Fell most to Largest first
 - Never cut a very long bar. If one giant flattens the rest, the figures carry the comparison, or show it on its own
-- The title follows the order: with products sorted by Fell most it names the one that fell the most
+- The title follows what is shown: when comparing it says how many categories fell, and with products sorted by Fell most it names the one that fell the most
 
 ## States
 

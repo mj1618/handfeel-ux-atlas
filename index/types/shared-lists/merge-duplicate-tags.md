@@ -4,12 +4,12 @@
 Tags that look alike are put side by side: choose the name to keep, then merge or say they differ.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Lists that many people typed into for years, after an import, or before tags become filters
 - Avoid when: The list is new or short: a warning while typing is enough
 - Gains: Finds doubles nobody would look for; All the sure ones go in one press; Old names lead to the new one, so doubles do not return
-- Costs: Finds spellings, not every meaning; A page people need a few times a year; A wrong merge is hard to see later, so it needs a long Undo
+- Costs: Finds spellings, not every meaning: two different words for one thing stay unseen; Nothing can be added, and only what is in a set can be renamed; A page people need a few times a year; A wrong merge is hard to see later, so it needs a long Undo
 - Seen in: OpenRefine (clusters), Discourse (synonyms, unused tags)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/merge-duplicate-tags.html (add `?state=decided`, `?state=comparing`, `?state=never-used`, `?state=merged`, `?state=all-done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/merge-duplicate-tags.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/merge-duplicate-tags-phone.jpg)
@@ -29,14 +29,14 @@ Rebuild it with the product's own components. Not tested yet.
 2. Press Merge all 9
 3. Go through the others: Compare products shows three products of each
 4. Press Merge or Not the same. The row says what happened, with Undo
-5. Open Never used, untick what should stay, and delete the rest
+5. Open Never used, untick what should stay (one box unticks all), and delete the rest
 
 ## Behaviour
 
 - Sure means: the same after removing capitals, accents, spaces, punctuation and the plural, or a known spelling (grey, gray). Everything else goes to the second group
-- The most used name is chosen, and any other can be typed under Other name
+- The most used name is chosen, and any other can be typed under Other name. A name that is a tag of its own is refused, with its number of products, and Merge all leaves that set out
 - The result counts products that had both tags once
-- A decided row keeps its height and place until the tab is opened again, so nothing jumps under the pointer
+- A decided row keeps its height and place until the tab is opened again. Undo stands where Merge was, so it ignores presses for half a second: a double press does not take the merge back
 - Not the same is remembered and never suggested again
 - Rules and collections follow the kept name
 - An old name still works: whoever types it gets the new one
@@ -55,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Arrow keys: choose the name to keep
 - Tab: Other name, Not the same, Merge
-- Enter in Other name: merge
+- Enter in Other name: merge. Escape: back to the most used name
 - After a decision the focus is on Undo in the same row
 
 ## On a phone
@@ -74,6 +74,7 @@ Each set is a block: names, result, two buttons side by side. Merge all is a wid
 - "Same word, written differently" and "Might mean the same", not "95% match"
 - "steel and stainless steel stay apart. We will not ask again."
 - "Whoever types an old name gets the new one."
+- "living room is a tag of its own, on 142 products. Use another word."
 
 ## The same job elsewhere
 
@@ -86,3 +87,12 @@ Each set is a block: names, result, two buttons side by side. Merge all is a wid
 - [Tag table with bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/tag-table-bulk-actions.md): All tags in one table with their use. Tick several to merge or delete, press a name to rename it.
 - [Duplicate review list](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/duplicate-review-list.md) in Customer profiles and duplicates: All suspected duplicates in one list: merge the certain ones together, check the rest.
 - [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+
+## Tested by agents, not by people
+
+- Feel: Satisfying: the work is laid out, each set takes one press and the number goes down.
+- Reached 6 of 10 goals, 1.6 presses on average, ease 3.8 of 7
+- Easy: Doubles you would not have looked for: 14 sets in 218 tags; All sure ones in one press, with Undo, and each one again for 30 days; Checking a doubtful pair: Compare products shows why steel and stainless steel are not the same
+- Hard: Two different words for one thing are not found, and there is no way to put them together by hand; Never used starts with everything ticked, so to delete just one you untick all first; It is no place to manage tags: no adding, no search
+- Still open: Needs a full tag list beside it, such as the tag table
+- Verdict: ship-with-caveats

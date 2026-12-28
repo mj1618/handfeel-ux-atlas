@@ -32,7 +32,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 
 - settings-pages (preferences; configuration page): saving-changes, team-members, permissions, checkboxes-switches, search-boxes
 - profile-security (account page; personal info): extra-checks, avatars, saving-changes, confirmations
-- notification-preferences (alert settings; preference centre): checkboxes-switches, saving-changes, date-time-fields, campaigns, working-hours
+- notification-preferences (alert settings; preference centre): checkboxes-switches, saving-changes, date-time-fields, campaigns, working-hours, alert-watch
 - privacy-choices (Privacy settings and data requests; consent management): imports-exports, integrations, change-history, banners, footers, confirmations
 
 ## Dashboards
@@ -66,6 +66,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - approvals (approval workflow; sign-off): status-trackers, bulk-actions, triage-queues, rule-builders, permissions, change-history, status-labels
 - projects-screen (Project management; team workspace): list-and-detail, kanban, task-lists, gantt, project-home-pages, comments, avatars, saved-views
 - automation-runs (run history; execution log): automation-builders, integrations, table-filters, change-history, bulk-actions, long-jobs
+- property-screen (Property: homes, rents and repairs; rental management): list-and-detail, kanban, triage-queues, getting-paid, status-trackers, record-pages, maps, payment-fields
 
 ## Plans and billing
 
@@ -125,6 +126,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - order-handling (Orders and dispatch; OMS): data-tables, bulk-actions, status-labels, status-trackers, timelines, returns-refunds, stock-control, drawers
 - shop-orders-screen (Shop admin order; fulfilment screen): list-and-detail, order-handling, returns-refunds, stock-control, data-tables, bulk-actions, status-labels, index-pages
 - point-of-sale (POS; till): returns-refunds, stock-control, discounts, payment-fields, number-fields
+- logistics-screen (dispatch screen; delivery management): maps, team-schedulers, status-trackers, order-handling, stock-control, triage-queues, alert-watch, sync-presence
 
 ## Accounting
 

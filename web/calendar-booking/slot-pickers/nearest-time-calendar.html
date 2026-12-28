@@ -92,11 +92,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const dice = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; return (h >>> 0) % 100; };
   /* Why nobody can come that day, or '' */
   const shut = (d) => (gap(today, d) < 0 ? 'Past' : gap(LAST, d) > 0 ? 'Not open for booking yet' : iso(d) === '2027-01-01' ? 'Closed for New Year’s Day' : iso(d) === '2027-01-26' ? 'Closed for Australia Day' : d.getDay() === 0 ? 'Closed on Sundays' : '');
+  /* While a booking is being moved, its own time is not offered: moving it to where it is would change nothing */
+  let mine = null;
   /* Free start times of a day: [{ d, m, who }] */
   function free(d, who = 'any', len = 45) {
     const n = gap(today, d), k = d.getDay(); if (shut(d) || n === 0 || iso(d) === '2026-12-31') return [];
     const [a, b] = k === 6 ? [540, 780] : k === 2 || k === 4 ? [480, 1200] : [480, 1050], chance = n < 4 ? 9 : n < 9 ? 15 : n < 16 ? 24 : 36, out = [];
-    for (let m = a; m + len <= b; m += 30) { if (m >= 720 && m < 780) continue; const w = Object.keys(STAFF).filter((s) => (who === 'any' || who === s) && STAFF[s].days.includes(k) && dice(`${s}${iso(d)}/${m}`) < chance); if (w[0]) out.push({ d, m, who: w[0] }); }
+    for (let m = a; m + len <= b; m += 30) { if ((m >= 720 && m < 780) || (mine && mine.m === m && iso(mine.d) === iso(d))) continue; const w = Object.keys(STAFF).filter((s) => (who === 'any' || who === s) && STAFF[s].days.includes(k) && dice(`${s}${iso(d)}/${m}`) < chance); if (w[0]) out.push({ d, m, who: w[0] }); }
     return out;
   }
   const days = (from, n) => Array.from({ length: n }, (_, i) => D.addDays(from, i));
@@ -130,17 +132,17 @@ document.addEventListener('DOMContentLoaded', () => {
       f.onsubmit = (e) => { e.preventDefault(); const go = $('#go'); if (go.getAttribute('aria-busy')) return; const bad = moving ? [] : ['name', 'mobile', 'other'].filter((id) => !check(id)); if (bad.length) return document.getElementById(bad[0]).focus(); go.setAttribute('aria-busy', true); setTimeout(() => finish(), 600); };
     }
     function finish(quiet) {
-      const was = moving; moving = false; clearTimeout(timer); booked = held; held = null; const s = booked, w = what(s);
+      const was = moving; moving = false; mine = null; clearTimeout(timer); booked = held; held = null; const s = booked, w = what(s);
       done.innerHTML = `<div class="done__t">${icon('check-circle')}<div><h2 tabindex="-1">${was ? 'Moved to' : 'Booked for'} ${low(text(s))}</h2><p>We are texting the details to ${esc(you.mobile)}.${you.early ? ' If something earlier comes free, we text you that too.' : ''}</p></div></div>
         <dl class="ui-dl ui-dl--start"><dt>What</dt><dd>${esc(w.title)}, ${w.len}</dd>${facts(s).map(([, k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}<dt>Name</dt><dd>${esc(you.forOther ? `${you.other}, booked by ${you.name}` : you.name)}</dd><dt>Price</dt><dd>${w.price}${w.paid ? '' : ', paid on the day'}</dd><dt>Reference</dt><dd class="ui-num">EL-40718</dd></dl>${typeof after === 'function' ? after(s) : after}
         <div class="acts"><a class="ui-btn" id="ics" download="visit.ics">${icon('calendar')}Add to calendar</a><button class="ui-btn" id="move">Move</button><button class="ui-btn ui-btn--danger-quiet" id="cancel">Cancel booking</button></div>`;
       const at = (m) => `${iso(s.d).replace(/-/g, '')}T${String(Math.floor(m / 60)).padStart(2, '0')}${String(m % 60).padStart(2, '0')}00`;
       $('#ics').href = URL.createObjectURL(new Blob([`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:EL-40718\r\nSUMMARY:${w.title}\r\nDTSTART;TZID=Australia/Melbourne:${at(s.m)}\r\nDTEND;TZID=Australia/Melbourne:${at(s.end ?? s.m + parseInt(w.len))}\r\nEND:VEVENT\r\nEND:VCALENDAR`], { type: 'text/calendar' }));
-      $('#move').onclick = () => { moving = true; bar.innerHTML = `<p>Moving <b>${low(text(booked))}</b>. You keep it until you confirm another.</p><button class="ui-btn ui-btn--sm" type="button">Keep it as it is</button>`; $('button', bar).onclick = () => { moving = false; show(done, true); }; back?.(booked); show(pick, true); };
+      $('#move').onclick = () => { moving = true; mine = booked; bar.innerHTML = `<p>Moving <b>${low(text(booked))}</b>. You keep it until you confirm another.</p><button class="ui-btn ui-btn--sm" type="button">Keep it as it is</button>`; $('button', bar).onclick = () => { moving = false; mine = null; show(done, true); }; back?.(booked); show(pick, true); };
       $('#cancel').onclick = () => { done.innerHTML = `<div class="done__t is-off">${icon('x-circle')}<div><h2 tabindex="-1">Cancelled: ${low(text(s))}</h2><p>Nothing to pay. We keep the time for you until ${nowText(5)}, in case you change your mind.</p></div></div><div class="acts"><button class="ui-btn" id="undo">Undo, keep my booking</button><button class="ui-btn" id="again">Book another time</button></div>`; $('#undo').onclick = () => { held = s; finish(); }; $('#again').onclick = () => { booked = null; back?.(s); show(pick, true); }; $('h2', done).focus(); };
       show(done, !quiet);
     }
-    return { hold(s) { held = s; draw(); show(box, true); }, reset() { moving = false; held = booked = null; clearTimeout(timer); show(pick); },
+    return { hold(s) { held = s; draw(); show(box, true); }, reset() { moving = false; mine = null; held = booked = null; clearTimeout(timer); show(pick); },
       sample(s) { Object.assign(you, { name: 'Imogen Karlsson', mobile: '0491 570 156' }); held = s; }, booked(s) { this.sample(s); finish(true); }, details(s) { this.sample(s); draw(); show(box); }, get moving() { return moving && booked; } };
   }
   /* The waiting list: one field, and a clear promise */
@@ -172,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ---- This option ---- */
-  const B = booking({ what: () => ({ title: 'First physio visit', len: '45 minutes', price: '$120' }), back: (s) => { value = s.d; cal.set(value); panel(); } });
+  const B = booking({ what: () => ({ title: 'First physio visit', len: '45 minutes', price: '$120' }), back: (s) => { value = s.d; draw(); } });
   let value = null, cal, mode = 'around', want = 1050, whole = null;
   const off = (s) => (mode === 'around' ? Math.abs(s.m - want) : mode === 'from' ? s.m - want : want - s.m - 45), WORDS = { around: 'around', from: 'not before', by: 'done by' }, NONE = { around: 'around', from: 'from', by: 'that ends by' };
   /* The one time of that day which is closest to the wish. A tie goes to the later one after noon, to the earlier one before. */

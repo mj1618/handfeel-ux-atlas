@@ -30,7 +30,7 @@ Rebuild it with the product's own components.
 2. Answer a question on the page: it stays, with "You answered: ...".
 3. Press a title to read the whole post in a window. Close it: you are where you were.
 4. Reach the end: the day gets its tick.
-5. If you cannot wait: "See them now" lists what came in since 7:00 am, under the end.
+5. If you cannot wait: "See them now" lists what came in since 7:00 am, under the end. Questions without an answer say so.
 
 ## Behaviour
 
@@ -41,6 +41,7 @@ Rebuild it with the product's own components.
 - After more than one missed day: one page for all of them with the five best, the rest as titles by day, and "Read them day by day".
 - The person sets the time, the days, and whether it also comes by email. With no days left it is off.
 - Reading time: 180 words a minute plus a few seconds for each post, rounded, never under one minute.
+- The menu of an opened post: Copy link, Hide this post, Mute the person, Report post. Each leaves one line with Undo in the place of the post, in the questions, the best three and the titles alike.
 - A post opened in a window is a step in the browser's history: Back closes it and does not leave the feed. What was typed is still in the field.
 
 ## States
@@ -86,8 +87,8 @@ The list of days becomes two buttons on top, "Day before" and "Day after". The l
 ## Tested by agents, not by people
 
 - Feel: Calm. You are told how long it takes and when it is over, but what is urgent is at the very bottom.
-- Reached 8 of 10 goals, 3.6 presses on average, ease 3.8 of 7
-- Easy: The end is clear and says when the next one comes.; Open questions come first, with a field.
-- Hard: One group alone cannot be read.; A fresh cry for help is not in the digest, only under its end.
+- Reached 8 of 10 goals, 3.2 presses on average, ease 4 of 7
+- Easy: The end is clear and says when the next one comes.; Yesterday's open questions come first, with a field.
+- Hard: One group alone cannot be read.; A fresh question is not in the digest, only in the later list under its end.; Save and mute need the post opened first.
 - Still open: No filter by group.; On a phone the message after saving covers the bottom rows for a few seconds.
 - Verdict: ship-with-caveats

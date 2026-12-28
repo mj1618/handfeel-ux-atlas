@@ -3,7 +3,7 @@
 
 Choose the service, then the person, then a time that fits both.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Businesses with several services and staff: salons, clinics, garages, tutors.
@@ -42,7 +42,7 @@ Rebuild it with the product's own components.
 - Days when the person does not work say "Not in". Days when all is taken say "Full". Holidays say "Closed".
 - The week arrows choose the first free day of the new week, so the times below always belong to a day in view.
 - A time is held for 10 minutes from the press. The page gives the end as a clock time and shows no countdown. If the 10 minutes run out while the form is open, what was typed stays, and the line says whether the time is still free.
-- Move opens the picker again with a grey bar: "Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another." Name and mobile are not asked again.
+- Move opens the picker again with a grey bar: "Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another." Name and mobile are not asked again. The present time is not in the list, because moving to it would change nothing.
 - Cancel works at once and offers Undo in the same place. The time is kept for 5 minutes for that.
 - The time zone is always written. For a place people travel to it is the zone of that place. For a call it is the zone of the visitor, and can be changed.
 

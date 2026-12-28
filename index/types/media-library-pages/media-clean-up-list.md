@@ -94,12 +94,13 @@ The four numbers scroll sideways. Licences: picture and name, then what is wrong
 - [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md): Pictures on the left; press one and the panel on the right says all about it.
 - [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
 - [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
+- Alternative to [Storage cleanup](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/storage-cleanup.md) in File managers: What fills your storage, largest first. Tick files and see how much space you win.
 
 ## Tested by agents, not by people
 
 - Feel: Satisfying: short rows, one press each, and the number at the top goes down.
-- Reached 4 of 10 goals, 0.8 presses on average, ease 3.4 of 7
-- Easy: Fixing ended licences without opening a file; Undoing any row later, not only while a message shows; Writing descriptions one after the other with Enter
+- Reached 4 of 10 goals, 0.8 presses on average, ease 3.1 of 7
+- Easy: Fixing ended licences without choosing or opening anything; Undoing any row later, not only while a message shows; Writing descriptions one after the other with Enter
 - Hard: Everything else: it cannot find a picture
 - Still open: Works only as a second page beside one of the other layouts
 - Verdict: ship-with-caveats

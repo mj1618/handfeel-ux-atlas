@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenant portal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, h4, p { margin: 0; } .muted { color: var(--text-muted); } .bad { color: var(--bad); } .s13 { font-size: var(--fs-13); line-height: 20px; } [tabindex='-1']:focus { outline: 0; } .ui-navbar__brand { white-space: nowrap; } a.ui-link:is([href^='tel:'], [href^='mailto:']) { display: inline-block; padding-block: 3px; } .plain { margin: 0; padding: 0; list-style: none; }
+  .page { max-width: 1080px; margin: 0 auto; padding: 32px 32px 64px; display: grid; gap: 28px; } .page > * { min-width: 0; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .page h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: 40px 56px; } .cols > * { display: grid; gap: 36px; align-content: start; min-width: 0; } section { display: grid; gap: 14px; min-width: 0; }
+  .rent { grid-template-columns: minmax(0, 1fr) auto; align-items: end; padding: 24px; background: var(--bg); border-radius: var(--r-lg); gap: 16px 24px; } .rent > .form { grid-column: 1 / -1; } .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .rent .go { display: flex; gap: 8px; flex-wrap: wrap; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line-press); }
+  .job { display: grid; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--line); } .job h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .job .when { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; } .job .go { display: flex; flex-wrap: wrap; gap: 8px; }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; } .steps li { position: relative; padding: 18px 8px 0 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .steps li::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 2px; background: var(--line-press); } .steps li:last-child::before { right: auto; width: 0; } .steps li::after { content: ''; position: absolute; left: 0; top: 0; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--line-field); background: var(--surface); } .steps .is-done::before { background: var(--accent); } .steps .is-done::after { background: var(--accent); border-color: var(--accent); } .steps .is-now::after { border-color: var(--accent); border-width: 4px; } .steps b { display: block; font-weight: var(--fw-medium); color: var(--text); } .steps span { overflow-wrap: anywhere; }
+  .papers li { border-bottom: 1px solid var(--line); } .papers button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 0; min-height: 44px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .papers button:hover .ui-two > span { text-decoration: underline; text-underline-offset: 3px; } .papers .ui-icon { color: var(--text-muted); } .papers .ui-two { flex: 1; min-width: 0; }
+  .sos { padding: 16px; border: 1px solid color-mix(in oklab, var(--bad) 45%, var(--line)); border-radius: var(--r-lg); gap: 6px; } .sos a.tel { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); color: inherit; font-variant-numeric: tabular-nums; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .form { display: grid; gap: 16px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .form .go, .send .go { display: flex; gap: 8px; flex-wrap: wrap; }
+  /* reporting */
+  .report { max-width: 680px; display: grid; gap: 32px; } .report > * { min-width: 0; } .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .tile { display: grid; gap: 10px; justify-items: start; align-content: space-between; padding: 14px; min-height: 96px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; overflow-wrap: anywhere; } .tile svg { width: 28px; height: 28px; color: var(--accent); } .tile:hover { background: var(--wash-1); } .tile[aria-pressed='true'] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+  .now { gap: 16px; padding: 20px 24px 24px; border: 2px solid var(--bad); border-radius: var(--r-lg); } .now h2 { font-size: var(--fs-20); line-height: 28px; } .now ol { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 14px; } .now li { counter-increment: n; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 12px; } .now li::before { content: counter(n); width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .now li > div { padding-top: 4px; } .now li b { display: block; } .now .ui-btn { justify-self: start; }
+  .tip { padding: 14px 16px; background: var(--bg); border-radius: var(--r-lg); display: grid; gap: 10px; justify-items: start; } .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; } .shots[hidden] { display: none; } .shots figure { margin: 0; display: grid; gap: 4px; font-size: var(--fs-13); } .shots .pic { aspect-ratio: 4 / 3; border-radius: var(--r-md); background: var(--surface-2); display: grid; place-items: center; color: var(--text-muted); overflow: hidden; } .shots img { width: 100%; height: 100%; object-fit: cover; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; } .send { display: grid; gap: 24px; } .send > * { min-width: 0; }
+  .sosline { display: flex; align-items: center; gap: 8px; justify-self: start; min-height: 44px; padding: 8px 14px; border: 1px solid color-mix(in oklab, var(--bad) 45%, var(--line)); border-radius: var(--r-md); color: inherit; text-decoration: none; font-variant-numeric: tabular-nums; } .sosline .ui-icon { flex: none; color: var(--bad); } .sosline:hover { background: var(--wash-1); } .sosline b { font-weight: var(--fw-strong); white-space: nowrap; } .sosline.is-narrow { display: none; }
+  @media (max-width: 860px) { .sosline, .sosline.is-narrow { display: flex; justify-self: stretch; } .cols { grid-template-columns: minmax(0, 1fr); } .page { padding: 20px 16px 48px; gap: 20px; } h1 { font-size: 22px; line-height: 28px; } }
+  @media (max-width: 560px) { .rent { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; } .rent .go > *, .job .go > *, .form .go > *, .send .go > * { flex: 1 1 auto; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .now { padding: 16px; } .now .ui-btn { width: 100%; }
+    .steps { grid-template-columns: minmax(0, 1fr); gap: 0; } .steps li { padding: 0 0 14px 26px; } .steps li:last-child { padding-bottom: 0; } .steps li::before { left: 5px; right: auto; top: 6px; bottom: -6px; width: 2px; height: auto; } .steps li::after { top: 4px; } .steps b { display: inline; margin-right: 8px; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#x" data-home><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">F</span>Fallowfield Lettings</a><div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--2">SH</span><span>Samira Haddad</span></span></div></header>
+<div class="ui-topbar"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" style="margin-inline:8px 6px">F</span><span class="ui-truncate">Fallowfield Lettings</span><span class="ui-avatar ui-avatar--sm ui-avatar--2" style="margin-right:8px">SH</span></div>
+<main class="page" id="page"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="pay" aria-labelledby="payT"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="payT">Pay rent</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="payF"><div class="ui-dialog__body ui-stack"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Pay from"><label class="ui-choice"><input class="ui-radio" type="radio" name="from" value="0" checked><span class="ui-choice__text"><span>Bank account ending 4471</span><span class="ui-small ui-muted">No fee, arrives tomorrow</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="from" value="0.012"><span class="ui-choice__text"><span>Card ending 9016</span><span class="ui-small ui-muted">1.2% fee, arrives today</span></span></label></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="auto"><span class="ui-choice__text"><span>Pay like this every month</span><span class="ui-small ui-muted">On the 1st. You can stop it here at any time.</span></span></label></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="payGo"></button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="time" aria-labelledby="timeT"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="timeT">Another time for Tran Plumbing</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="timeF"><div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Free times"></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Keep the time</button><button class="ui-btn ui-btn--primary">Change time</button></div></form></dialog>
+<script>
+/* ---------- The scenario, the same in every option: Fallowfield Lettings looks after 46 homes. Monday 28 December 2026, 2:14 pm. Rents are per month. ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape, I = (n, sm = 'sm') => ui.icon(n, sm);
+const D = ui.date, TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n)), gap = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5);
+const cash = (n) => ui.money(n).replace(/\.00$/, ''), plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`, Up = (s) => s[0].toUpperCase() + s.slice(1);
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${iso.slice(0, 4) === '2026' ? '' : ` ${iso.slice(0, 4)}`}`; }, wd = (iso) => D.DAYS[D.fromIso(iso).getDay()].slice(0, 3);
+const near = (iso) => `${wd(iso)} ${short(iso).replace(' 2027', '')}`, day = (iso) => (iso === TODAY ? 'today' : iso === plus(TODAY, 1) ? 'tomorrow' : iso === plus(TODAY, -1) ? 'yesterday' : near(iso));
+const initials = (n) => n.split(/[ -]/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join('').slice(0, 2);
+const face = (n, size = '') => `<span class="ui-avatar ${size} ui-avatar--${1 + [...n].reduce((s, c) => s + c.charCodeAt(0), 0) % 6}" aria-hidden="true">${esc(initials(n))}</span>`;
+/* number street | bedrooms | rent | tenant | day rent is due | moved in | lease ends (none: month to month) | owner */
+const HOMES = `1 Weir House|1|1980|Beatriz Moreno|1|2024-03-16|2027-03-15|H
+2 Weir House|2|2180|Oliver Tate|1|2025-06-01|2027-05-31|H
+3 Weir House|2|2180|Connor Walsh|19|2025-08-19|2027-08-18|H
+4 Weir House|1|1960|Mei-Ling Chua|1|2023-11-01||H
+5 Weir House|2|2210|Patrick and Orla Dunne|1|2026-02-01|2028-01-31|H
+6 Weir House|1|1990|Yusuf Demir|1|2026-09-05|2027-09-04|H
+7 Weir House|2|2160|Lena Vogt|14|2025-02-15|2027-02-14|H
+8 Weir House|1|1970|Marcus Bell|1|2024-10-01|2027-09-30|H
+9 Weir House|2|2240|Samira Haddad|1|2025-08-15|2027-08-14|H
+10 Weir House|3|2690|The Ferreira-Montgomery household|1|2025-04-10|2027-04-09|H
+11 Weir House|2|2140|Hamish O’Rourke|15|2026-01-15|2027-07-14|H
+12 Weir House|2|2230|Joy Achterberg|1|2025-12-01|2027-11-30|H
+13 Weir House|1|1985|Rahul Menon|1|2026-05-20|2027-05-19|H
+14 Weir House|3|2720|Claire Beaumont|1|2024-07-01|2027-06-30|H
+1 Station Court|1|1850|Tariq Aziz|1|2025-10-01|2027-09-30|S
+2 Station Court|1|1890|Ruth Vandermeer|1|2025-05-01|2027-04-30|M
+3 Station Court|2|2050|Jonas Lind|1|2026-06-15|2027-06-14|S
+4 Station Court|1|1860|Kiri Parata|1|2024-04-01|2027-11-30|S
+5 Station Court|2|2070|Emma and Leo Fischer|1|2026-07-01|2027-06-30|S
+6 Station Court|1|1845|Desmond Clarke|1|2022-09-01||S
+7 Station Court|2|1950|Dale Prentice|1|2024-08-01|2027-07-31|M
+8 Station Court|1|1870|Anika Rao|1|2026-10-12|2027-10-11|S
+9 Station Court|2|2100||1|||S
+10 Station Court|2|2040|Victor Salgado|1|2025-11-01|2027-10-31|S
+11 Station Court|1|1855|Freya Lindqvist|1|2025-03-01|2027-02-28|S
+12 Station Court|3|2480|Noor Rahimi|1|2026-04-01|2028-03-31|S
+1 Mill Row|2|2360|Gareth Pugh|1|2025-07-20|2027-07-19|E
+2 Mill Row|2|2340|Sophie Nakamura|1|2026-03-01|2028-02-29|E
+3 Mill Row|3|2690|Abena and Kofi Mensah|1|2024-12-01|2027-11-30|E
+4 Mill Row|2|2450||1|||M
+5 Mill Row|2|2380|Theo Marchetti|1|2025-09-12|2027-09-11|E
+6 Mill Row|2|2390|Ines Duarte|25|2025-01-25|2027-07-24|E
+7 Mill Row|3|2710|William Hargreaves|1|2023-05-01||E
+8 Mill Row|2|2365|Zara Whitcombe|1|2026-08-01|2027-07-31|E
+1 Orchard Terrace|3|2850|Ibrahim Kone|1|2025-06-10|2027-06-09|O
+2 Orchard Terrace|3|2790|Hannah Lindell|1|2025-02-01|2027-01-31|O
+3 Orchard Terrace|4|3150|The Novak family|1|2024-01-15|2028-01-14|O
+4 Orchard Terrace|3|2820|Grace Whitlow|1|2026-05-01|2027-04-30|O
+5 Orchard Terrace|3|2780|Aaliyah Brooks|5|2025-10-05|2027-10-04|O
+6 Orchard Terrace|3|2840|Peter Okonkwo|1|2025-12-15|2027-12-14|O
+23 Canal Street|3|2650|Lucia Ferrante|1|2025-03-21|2027-03-20|M
+8 Priory Lane|4|3300||1|||O
+41 Priory Lane|3|2900|Edwin Baxter|1|2024-06-01|2027-05-31|O
+17 Kiln Close|2|2250|Maya Sorensen|1|2026-11-01|2027-10-31|E
+19 Kiln Close|2|2260|Arjun Pillai|1|2026-01-10|2028-01-09|E
+102 Bridge Street|4|3420|Dr Constance Adeyemi|1|2025-08-01|2027-07-31|S`.split('\n').map((r) => { const [id, beds, rent, tenant, due, from, to, own] = r.split('|'), i = id.indexOf(' '); return { id, no: +id.slice(0, i), street: id.slice(i + 1), beds: +beds, rent: +rent, tenant, due: +due, from, to, own }; });
+HOMES.forEach((h, i) => { h.phone = `0491 570 ${String(100 + i)}`; h.mail = h.tenant && `${h.tenant.replace(/^(The|Dr) /, '').split(/ |-/)[0].toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')}@mail.example`; });
+const OWNERS = { H: 'Harrow Street Housing', S: 'Station Court Holdings', M: 'Margaret Ellison', E: 'Ellison Family Trust', O: 'David and Ruth Osei' };
+const home = (id) => HOMES.find((h) => h.id === id);
+/* Rent that has not come in. since: the day the oldest unpaid rent was due */
+const LATE = {
+  '7 Station Court': { owed: 3400, since: '2026-11-01', last: 'Paid $500 on 12 Dec', chased: ['2026-12-14', 'Letter'] },
+  '5 Orchard Terrace': { owed: 2780, since: '2026-12-05', last: 'Nothing for December', chased: ['2026-12-22', 'Phone call'], promise: '2026-12-30' },
+  '11 Weir House': { owed: 120, since: '2026-12-15', last: 'Paid $2,020 of $2,140 on 15 Dec', chased: null },
+  '3 Weir House': { owed: 2180, since: '2026-12-19', last: 'Nothing for this month', chased: ['2026-12-22', 'Text'] },
+  '6 Mill Row': { owed: 2390, since: '2026-12-25', last: 'Nothing for this month', chased: null } };
+const lateDays = (id) => gap(LATE[id].since, TODAY);
+/* Homes nobody lives in */
+const EMPTY = {
+  '4 Mill Row': { since: '2026-12-14', was: 2350, next: 'Advertised at $2,450', views: ['Wed 30 Dec, 11:00 am', 'Wed 30 Dec, 11:30 am'] },
+  '9 Station Court': { since: '2026-12-01', was: 2050, next: 'Let from 9 Jan', letFrom: '2027-01-09', letTo: '2028-01-08', to: 'Malik Osei' },
+  '8 Priory Lane': { since: '2026-11-30', was: 3250, next: 'New bathroom until 22 Jan', until: '2027-01-22' } };
+/* Repairs. stage: new, yes (waiting for a yes), booked, done. how: now, soon, whenever */
+const REPAIRS = [
+  { id: 'R1', home: '9 Weir House', what: 'Water through the ceiling', how: 'now', stage: 'new', on: TODAY, at: '1:52 pm', kind: 'plumber' },
+  { id: 'R2', home: '3 Weir House', what: 'No hot water', how: 'soon', stage: 'booked', on: '2026-12-24', at: '7:40 am', kind: 'heating', who: 'Halloran Heating', when: '2026-12-29', slot: '10 am to 12', cost: 220 },
+  { id: 'R3', home: '2 Station Court', what: 'Oven does not heat', how: 'soon', stage: 'yes', on: '2026-12-21', at: '6:15 pm', kind: 'electrician', cost: 780, asked: '2026-12-23' },
+  { id: 'R4', home: '4 Mill Row', what: 'Paint bedroom and hall', how: 'whenever', stage: 'booked', on: '2026-12-15', at: '9:20 am', kind: 'painter', who: 'Kerr Decorating', when: '2027-01-04', slot: '8 am to 4 pm', cost: 1150 },
+  { id: 'R5', home: '9 Weir House', what: 'Kitchen tap drips', how: 'whenever', stage: 'booked', on: '2026-12-22', at: '8:05 pm', kind: 'plumber', who: 'Tran Plumbing', when: '2026-12-29', slot: '8 to 10 am', cost: 140 },
+  { id: 'R6', home: '2 Orchard Terrace', what: 'Fence panel is down', how: 'whenever', stage: 'new', on: '2026-12-26', at: '10:12 am', kind: 'handyman' },
+  { id: 'R7', home: '23 Canal Street', what: 'Smoke alarm keeps beeping', how: 'soon', stage: 'new', on: '2026-12-27', at: '9:48 pm', kind: 'electrician' },
+  { id: 'R8', home: '10 Station Court', what: 'Bedroom window does not lock', how: 'soon', stage: 'yes', on: '2026-12-23', at: '4:30 pm', kind: 'locksmith', cost: 640, asked: TODAY },
+  { id: 'R9', home: '5 Station Court', what: 'Shower drain is blocked', how: 'soon', stage: 'done', on: '2026-12-19', at: '7:55 am', kind: 'plumber', who: 'Tran Plumbing', when: '2026-12-22', cost: 185 },
+  { id: 'R10', home: '12 Weir House', what: 'Washing machine tap replaced', how: 'soon', stage: 'done', on: '2026-12-16', at: '5:20 pm', kind: 'plumber', who: 'Tran Plumbing', when: '2026-12-18', cost: 165 },
+  { id: 'R11', home: '1 Mill Row', what: 'Gutter overflows', how: 'whenever', stage: 'done', on: '2026-12-08', at: '8:10 am', kind: 'handyman', who: 'Reid Property Care', when: '2026-12-15', cost: 210 }];
+const HOW = { now: 'Emergency', soon: 'Urgent', whenever: 'Can wait' };
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); if (a.dataset.away !== undefined) ui.toast(`${a.textContent.trim()} is not part of this example`, { kind: 'info', replace: 'away' }); });
+/* Trades and the first time each is free */
+const TRADES = [['Tran Plumbing', 'plumber', TODAY, '3 to 4 pm', 140, '03 5550 0142'], ['Blackwood Plumbing', 'plumber', '2026-12-29', '1 to 3 pm', 120, '03 5550 0177'], ['Halloran Heating', 'heating', '2026-12-29', '10 am to 12', 160, '03 5550 0119'], ['Marsden Electrical', 'electrician', '2026-12-29', '3 to 5 pm', 165, '03 5550 0128'], ['Volt and Sons', 'electrician', '2026-12-30', '9 to 11 am', 130, '03 5550 0135'], ['Reid Property Care', 'handyman', '2027-01-04', '9 to 11 am', 95, '03 5550 0163'], ['City Locksmiths', 'locksmith', '2026-12-29', '11 am to 1 pm', 150, '03 5550 0154'], ['Kerr Decorating', 'painter', '2027-01-04', '8 am to 4 pm', 0, '03 5550 0181']].map(([name, kind, on, slot, call, tel]) => ({ name, kind, on, slot, call, tel }));
+
+/* ---------- This option: the page of Samira Haddad, 9 Weir House ---------- */
+const ME = home('9 Weir House'), SOS = '03 5550 0199', P = (d) => `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+/* [problem, urgent | try | '', what to do] */
+const KINDS = {
+  water: ['Water and drains', P('<path d="M14 4c4 5 7 8.500 7 12.500a7 7 0 0 1-14 0C7 12.500 10 9 14 4Z"/><path d="M10.500 17a3.500 3.500 0 0 0 3 3.300"/>'), [['A tap drips or leaks'], ['The toilet or a drain is blocked', 'try', 'A plunger clears most blockages. Do not pour in drain cleaner: it damages the pipes here.'], ['Water comes through the ceiling', 'now', [['Keep away from wet lights and sockets', 'If water runs near them, switch the power off. Your switchboard is behind the front door.'], ['Put a bucket under it', 'Move what must not get wet.']]], ['A pipe has burst or water does not stop', 'now', [['Turn the water off', 'Your tap is in the cupboard under the kitchen sink. Turn it to the right until it stops.'], ['Keep away from wet lights and sockets', 'If water runs near them, switch the power off. Your switchboard is behind the front door.']]], ['There is no water', 'try', 'Ask a neighbour first. If the whole house has none, the water company is already on it.']]],
+  heat: ['Heating and hot water', P('<path d="M14 24c4.500 0 7-3 7-6.500 0-4-3-5.500-3.500-9.500-2 1-3 2.500-3 4.500C13 11 12.500 8 13 4.500 9 7 7 11.500 7 17c0 4 2.500 7 7 7Z"/>'), [['No hot water', 'try', 'Look at your switchboard, behind the front door. If the switch marked Hot water is down, push it up and wait one hour.'], ['The heater does not heat'], ['I smell gas', 'now', [['Go outside, all of you', 'Leave doors open. Do not touch any switch, not even a light.'], ['Ring 000 from outside', 'They come at any hour, and it costs nothing.']]]]],
+  power: ['Power and lights', P('<path d="M15.500 4 7 16h6.500L12 24l9-12.500h-6.500L15.500 4Z"/>'), [['No power in the whole home', 'try', 'Look at your switchboard, behind the front door. If the main switch is down, push it up once. If it falls again, leave it and send this report.'], ['One light or socket does not work'], ['The smoke alarm keeps beeping', 'try', 'One short beep a minute means the battery is empty. We change it for you: just send this report.'], ['Sparks or a burnt smell', 'now', [['Switch the power off', 'Your switchboard is behind the front door. Push the main switch down.'], ['If you see fire, leave and ring 000', 'Then ring us from outside.']]]]],
+  kitchen: ['Oven, cooktop, fan', P('<rect x="5" y="4" width="18" height="20" rx="2"/><path d="M5 10h18M9 7h.01M13 7h.01M9.500 14h9v6h-9z"/>'), [['The oven does not heat'], ['A cooktop plate does not work'], ['The fan does not work or is loud'], ['The dishwasher does not drain', 'try', 'Clean the filter at the bottom: lift out the lower basket and turn the filter to the left.']]],
+  doors: ['Doors, windows, locks', P('<path d="M7 24V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v18M4 24h20M17 14.500v1"/>'), [['A door or window does not lock'], ['A door sticks or does not close'], ['I am locked out', 'now', [['Ring us and stay near the door', 'We have a key here until 6 pm. After that a locksmith comes, which costs you $150.']]], ['A pane is broken']]],
+  other: ['Something else', P('<circle cx="14" cy="14" r="10"/><path d="M9.500 14h.01M14 14h.01M18.500 14h.01"/>'), []] };
+const TIMES = [['2026-12-30', '2 to 4 pm'], ['2026-12-31', '8 to 10 am'], ['2027-01-04', '10 am to 12']];
+let S;
+const fresh = () => ({ view: 'home', kind: null, prob: null, tried: false, files: [], draft: {}, tap: { ...REPAIRS.find((r) => r.id === 'R5') }, sent: null, seen: false, owes: 0, paid: null, auto: false, plan: null, planOpen: false, key: true, done: false });
+const steps = (list, at) => `<ol class="steps">${list.map(([a, b], i) => `<li class="${i < at ? 'is-done' : i === at ? 'is-now' : ''}"${i === at ? ' aria-current="step"' : ''}><b>${a}</b><span>${b}</span></li>`).join('')}</ol>`;
+const PAPERS = [['Lease', 'Signed 2 Aug 2025, 14 pages'], ['Condition report', 'With photos, 15 Aug 2025'], ['Deposit receipt', '$2,240, held by the bond authority'], ['House rules and bins', 'Bins go out on Tuesday night']];
+function rentHtml() {
+  const amt = S.owes || ME.rent;
+  if (S.paid) return `<section class="rent"><div><h2>Rent</h2><p class="big">${cash(S.paid.sum)} paid</p><p class="muted">Sent today from ${S.paid.from}. ${S.auto ? 'From now on it is paid by itself on the 1st.' : `Next: ${cash(ME.rent)} on ${near(S.owes ? '2027-01-01' : '2027-02-01')}.`}</p></div><div class="go"><button class="ui-btn" type="button" data-do="receipt">${I('download')}Receipt</button></div></section>`;
+  return `<section class="rent"><div><h2>${S.owes ? 'Rent for December' : 'Next rent'}</h2><p class="big">${cash(amt)}</p><p class="${S.owes ? 'bad' : 'muted'}">${S.owes ? `Still open since ${near('2026-12-01')}. You paid ${cash(ME.rent - S.owes)}.` : `Due ${near('2027-01-01')}, in 4 days. December was paid on ${near('2026-12-02')}.`}</p>${S.plan ? `<p role="status">${I('check')} You asked to pay in two parts: ${S.plan}. Renee answers by tomorrow evening.</p>` : ''}</div>
+    ${S.planOpen ? '' : `<div class="go">${S.owes && !S.plan ? '<button class="ui-btn" type="button" data-do="plan">I need more time</button>' : ''}<button class="ui-btn ui-btn--primary" type="button" data-do="pay">Pay ${cash(amt)}</button></div>`}
+    ${S.planOpen ? `<form class="form" data-form="plan"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="When can you pay"><label class="ui-choice"><input class="ui-radio" type="radio" name="p" value="${cash(amt / 2)} on ${near('2027-01-08')} and ${cash(amt / 2)} on ${near('2027-01-22')}" checked><span class="ui-choice__text"><span>${cash(amt / 2)} on ${near('2027-01-08')} and ${cash(amt / 2)} on ${near('2027-01-22')}</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="p" value="${cash(amt / 2)} on ${near('2027-01-15')} and ${cash(amt / 2)} on ${near('2027-02-12')}"><span class="ui-choice__text"><span>${cash(amt / 2)} on ${near('2027-01-15')} and ${cash(amt / 2)} on ${near('2027-02-12')}</span></span></label></div><p class="muted">January’s ${cash(ME.rent)} is still due on Fri 1 Jan.</p><div class="go"><button class="ui-btn ui-btn--primary">Ask Renee</button><button class="ui-btn" type="button" data-do="noplan">Cancel</button></div></form>` : ''}</section>`;
+}
+function jobsHtml() {
+  const t = S.tap, out = [];
+  if (S.sent) { const s = S.sent; out.push(`<div class="job"><div><h3>${esc(s.what)}</h3><p class="when">${S.seen ? 'Tran Plumbing comes today, 3 to 4 pm' : s.now ? 'Sent. Have you rung us as well?' : 'Sent. We answer by tomorrow evening'}</p></div>${steps([['Reported', `Today, ${S.seen ? '1:52' : '2:14'} pm`], ['Read by Renee', S.seen ? 'Today, 1:58 pm' : s.now ? 'Within 30 minutes' : 'Next working day'], ['Visit', S.seen ? 'Today, 3 to 4 pm' : 'We tell you here'], ['Fixed', S.seen ? 'You confirm it' : 'You confirm it']], S.seen ? 2 : 1)}
+    ${S.seen ? `<p>Renee, 1:58 pm: “The leak comes from the home above you. Joy has turned her water off. Tran will look at your ceiling first.”</p><div class="go"><a class="ui-btn" href="tel:0355500142">${I('phone')}Ring Tran Plumbing</a><button class="ui-btn" type="button" data-do="more">Add a photo or a note</button></div>` : s.now ? `<div class="go"><a class="ui-btn ui-btn--danger" href="tel:${SOS.replace(/ /g, '')}">${I('phone')}Ring ${SOS}</a></div>` : `<div class="go"><button class="ui-btn" type="button" data-do="undoSend">Take it back</button></div>`}</div>`); }
+  if (!S.quiet) out.push(`<div class="job"><div><h3>Kitchen tap drips</h3><p class="when">Tran Plumbing ${t.moved ? 'now comes' : 'comes'} ${day(t.when)}, ${t.slot}</p></div>${steps([['Reported', near(t.on)], ['Booked', near('2026-12-23')], ['Visit', Up(day(t.when))], ['Fixed', 'You confirm it']], 2)}
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="key"${S.key ? ' checked' : ''}><span class="ui-choice__text"><span>They may use our key if I am out</span><span class="ui-small ui-muted" id="keyH">${S.key ? 'You do not have to be home.' : 'Somebody has to be home for the visit.'}</span></span></label><div class="go"><button class="ui-btn" type="button" data-do="time">Change the time</button></div></div>`);
+  return out.join('') || `<p class="muted">Nothing is being repaired. The last one was the bathroom fan, on 9 September.</p>`;
+}
+const sosLine = (always) => `<a class="sosline${always ? '' : ' is-narrow'}" href="tel:${SOS.replace(/ /g, '')}">${I('phone')}<span>Emergency? Ring <b>${SOS}</b></span></a>`;
+const side = () => `<div><section class="sos"><h2>Emergency</h2><p>Water, power, locked out. Day and night:</p><a class="tel" href="tel:${SOS.replace(/ /g, '')}">${SOS}</a><p class="s13 muted">Fire or gas: get out and ring 000.</p></section>
+  <section><div class="top"><h2>Documents</h2></div><ul class="plain papers" style="margin-top:-14px">${PAPERS.map(([a, b]) => `<li><button type="button" data-do="paper">${ui.icon('file')}<span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span></button></li>`).join('')}</ul></section>
+  <section><div class="top"><h2>Your property manager</h2></div><div><p>Renee Castellano</p><p class="muted">Mon to Fri, 8:30 am to 5:30 pm</p><p><a class="ui-link" href="tel:0355500100">03 5550 0100</a></p><p><a class="ui-link" href="mailto:renee@fallowfield.example">renee@fallowfield.example</a></p></div></section></div>`;
+function drawHome() {
+  $('#page').innerHTML = `<div><h1 tabindex="-1" id="h">${ME.id}</h1><p class="muted">Your lease runs until ${short(ME.to)}.</p></div>${sosLine()}<div class="cols"><div>${S.sent ? '' : rentHtml()}<section><div class="top"><h2>Repairs</h2><button class="ui-btn" type="button" data-do="report">Report a repair</button></div>${jobsHtml()}</section>${S.sent ? rentHtml() : ''}</div>${side()}</div>`;
+}
+/* Reporting is one page that grows: what, which problem, then what to do or what to send. Only the part below the last answer is drawn again */
+function drawReport() {
+  $('#page').innerHTML = `<div class="report"><div><button type="button" class="ui-btn ui-btn--ghost" style="margin:0 0 8px -10px" data-do="home">${ui.icon('arrow-left')}${ME.id}</button><h1 tabindex="-1" id="h">Report a repair</h1></div>${sosLine(true)}
+    <section><h2 id="q1">What is it about?</h2><div class="tiles" role="group" aria-labelledby="q1">${Object.entries(KINDS).map(([k, [n, pic]]) => `<button type="button" class="tile" data-kind="${k}" aria-pressed="${S.kind === k}">${pic}<span>${n}</span></button>`).join('')}</div></section><div id="which"></div><div id="rest"></div></div>`;
+  drawWhich();
+}
+const prob = () => KINDS[S.kind]?.[2][S.prob];
+function drawWhich() {
+  const list = S.kind ? KINDS[S.kind][2] : [];
+  $('#which').innerHTML = list.length ? `<section><h2 id="q2">What is wrong?</h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="q2">${list.map(([t], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="prob" value="${i}"${S.prob === i ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div></section>` : '';
+  drawRest();
+}
+function drawRest() {
+  const p = prob(), other = S.kind === 'other', out = [];
+  if (!p && !other) return void ($('#rest').innerHTML = '');
+  if (p?.[1] === 'now') out.push(`<section class="now" aria-labelledby="nowT"><h2 id="nowT" tabindex="-1">Do this now</h2><ol>${p[2].map(([a, b]) => `<li><div><b>${a}</b>${b}</div></li>`).join('')}<li><div><b>Ring us: ${SOS}</b>Somebody answers day and night.</div></li></ol>${p[0] === 'I smell gas' ? `<a class="ui-btn ui-btn--xl ui-btn--danger" href="tel:000">${ui.icon('phone')}Ring 000</a>` : `<a class="ui-btn ui-btn--xl ui-btn--danger" href="tel:${SOS.replace(/ /g, '')}">${ui.icon('phone')}Ring ${SOS}</a>`}</section>`);
+  if (p?.[1] === 'try' && !S.tried) out.push(`<div class="tip"><div><h2>Try this first</h2><p>${p[2]}</p></div><div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" data-do="worked">That fixed it</button><button class="ui-btn ui-btn--primary" type="button" data-do="tried">It did not help</button></div></div>`);
+  else out.push(`<form class="send" data-form="send"><h2>${p?.[1] === 'now' ? 'When you have rung, send this too' : 'Tell us more'}</h2>
+    <div class="ui-field"><label class="ui-label" for="say">${other ? 'What is wrong, and where?' : `Where is it, and since when?${p?.[1] === 'now' ? ' <span class="ui-label__hint">Optional</span>' : ''}`}</label><textarea class="ui-textarea" id="say" aria-describedby="sayE" placeholder="Bathroom, since this morning">${esc(S.draft.say ?? '')}</textarea><p class="ui-error" id="sayE" hidden>${I('alert')}<span>Write a few words, so that we send the right person</span></p></div>
+    <div class="ui-field"><span class="ui-label">Photos <span class="ui-label__hint">Optional</span></span><label class="ui-drop ui-drop--sm">${ui.icon('camera' in ui.icons ? 'camera' : 'image')}<b>Add photos</b><span>up to 5</span><input type="file" id="files" accept="image/*" multiple aria-label="Add photos"></label><div class="shots" id="shots" hidden></div></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="may" checked><span class="ui-choice__text"><span>You may use the key if I am out</span><span class="ui-small ui-muted">We ring first. It is usually faster.</span></span></label>
+    <div class="go"><button class="ui-btn ${p?.[1] === 'now' ? '' : 'ui-btn--primary'}">Send report</button><button class="ui-btn ui-btn--ghost" type="button" data-do="home">Cancel</button></div></form>`);
+  $('#rest').innerHTML = `<div style="display:grid;gap:32px">${out.join('')}</div>`; drawShots();
+}
+function drawShots() { const s = $('#shots'); if (!s) return; s.hidden = !S.files.length; s.innerHTML = S.files.map((f, i) => `<figure><div class="pic">${f.url ? `<img src="${f.url}" alt="">` : ui.icon('image')}</div><figcaption class="ui-truncate">${esc(f.name)}</figcaption><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-drop="${i}" aria-label="Remove ${esc(f.name)}">Remove</button></figure>`).join(''); }
+const go = (view) => { S.view = view; view === 'home' ? drawHome() : drawReport(); scrollTo(0, 0); $('#h').focus({ preventScroll: true }); };
+const amount = () => S.owes || ME.rent, fee = () => amount() * +$('input[name=from]:checked').value, paint = () => { $('#payGo').textContent = `Pay ${fee() ? ui.money(amount() + fee()) : cash(amount())}`; };
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-home]')) return go('home');
+  const k = e.target.closest('[data-kind]'); if (k) { S.kind = k.dataset.kind; S.prob = null; S.tried = false; $$('.tile').forEach((t) => t.setAttribute('aria-pressed', String(t === k))); drawWhich(); ($('#which section') ?? $('#rest')).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+  const dr = e.target.closest('[data-drop]'); if (dr) { S.files.splice(+dr.dataset.drop, 1); drawShots(); $('#files').focus(); return; }
+  const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return;
+  if (d === 'report') { Object.assign(S, { kind: null, prob: null, tried: false, files: [], draft: {} }); go('report'); }
+  if (d === 'home') go('home');
+  if (d === 'tried') { S.tried = true; drawRest(); $('#say').focus(); }
+  if (d === 'worked') { go('home'); ui.toast('Good. Nothing was sent.'); }
+  if (d === 'pay') { paint(); ui.open('pay'); }
+  if (d === 'plan') { S.planOpen = true; drawHome(); $('.rent input').focus(); }
+  if (d === 'noplan') { S.planOpen = false; drawHome(); $('[data-do=plan]').focus(); }
+  if (d === 'undoSend') { S.sent = null; drawHome(); $('[data-do=report]').focus(); ui.toast('Report taken back'); }
+  if (d === 'time') { $('#time .ui-choices').innerHTML = TIMES.map(([a, b], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="tm" value="${i}"${i ? '' : ' checked'}><span>${near(a)}, ${b}</span></label>`).join(''); ui.open('time'); }
+  if (d === 'paper' || d === 'receipt' || d === 'more') ui.toast(d === 'more' ? 'Adding to a report is not part of this example' : 'Opening papers is not part of this example', { kind: 'info', replace: 'away' });
+});
+document.addEventListener('change', (e) => {
+  if (e.target.name === 'prob') { S.prob = +e.target.value; S.tried = false; drawRest(); const n = $('.now, .tip, .send'); n?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); if (prob()[1] === 'now') ui.say('This is an emergency. Do this now: ' + prob()[2].map((x) => x[0]).join('. ') + `. Ring ${SOS}.`); }
+  if (e.target.name === 'from') paint();
+  if (e.target.id === 'key') { S.key = e.target.checked; $('#keyH').textContent = S.key ? 'You do not have to be home.' : 'Somebody has to be home for the visit.'; }
+});
+document.addEventListener('input', (e) => { if (e.target.id === 'say') { S.draft.say = e.target.value; e.target.removeAttribute('aria-invalid'); $('#sayE').hidden = true; } });
+document.addEventListener('ui:files', (e) => { S.files.push(...e.detail.files.map((f) => ({ name: f.name, url: URL.createObjectURL(f) }))); if (S.files.length > 5) { S.files.length = 5; ui.toast('Only the first 5 photos were added', { kind: 'warn' }); } drawShots(); });
+document.addEventListener('submit', (e) => {
+  e.preventDefault(); const f = e.target;
+  if (f.id === 'payF') { const from = $('input[name=from]:checked').closest('label').querySelector('.ui-choice__text > span').textContent; S.paid = { sum: Math.round((amount() + fee()) * 100) / 100, from: from[0].toLowerCase() + from.slice(1) }; S.auto = $('#auto').checked; ui.close('pay'); drawHome(); $('#h').focus({ preventScroll: true }); ui.say('Paid'); }
+  if (f.id === 'timeF') { const [a, b] = TIMES[+$('input[name=tm]:checked').value], old = { ...S.tap }; Object.assign(S.tap, { when: a, slot: b, moved: true }); ui.close('time'); drawHome(); ui.toast('Time changed. Tran Plumbing knows.', { action: 'Undo', onAction() { S.tap = old; drawHome(); } }); }
+  if (f.dataset.form === 'plan') { S.plan = $('input[name=p]:checked', f).value; S.planOpen = false; drawHome(); $('#h').focus({ preventScroll: true }); }
+  if (f.dataset.form === 'send') { const p = prob(), text = $('#say').value.trim(); if (!text && p?.[1] !== 'now') { $('#sayE').hidden = false; $('#say').setAttribute('aria-invalid', 'true'); return $('#say').focus(); } S.sent = { what: p?.[0] ?? text.slice(0, 60), now: p?.[1] === 'now' }; go('home'); ui.toast(S.files.length ? `Report sent with ${plural(S.files.length, 'photo')}` : 'Report sent'); }
+});
+document.addEventListener('ui:state', () => {
+  S = fresh(); const s = ui.state;
+  if (s === 'reporting') Object.assign(S, { view: 'report', kind: 'heat', prob: 0 });
+  if (s === 'urgent') Object.assign(S, { view: 'report', kind: 'water', prob: 2 });
+  if (s === 'tracked') Object.assign(S, { sent: { what: 'Water comes through the ceiling', now: true }, seen: true });
+  if (s === 'rent-late') S.owes = 740; if (s === 'nothing-open') S.quiet = true;
+  S.view === 'home' ? drawHome() : drawReport(); if (s === 'urgent') setTimeout(() => $('.now').scrollIntoView({ block: 'end' }), 60);
+});
+</script>
+</body>
+</html>

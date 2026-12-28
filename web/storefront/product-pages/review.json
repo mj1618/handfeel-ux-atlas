@@ -1,5 +1,5 @@
 {
-  "method": "agent-driven browser session, same goals on every option",
+  "method": "agent-driven browser session, same goals on every option. The quantity calculator came later and sells floor tiles, not desks: goal 1 does not apply to it, goals 2 to 4 were asked with floor colours and boxes, and goal 5 was only possible there, because no other page turns a room into a number. Goal 4 was done again beside it on the gallery and the order table, and goal 2 on the gallery, with the same numbers as before",
   "date": "2026-12-28",
   "tester": "Claude (Opus 5.6), fresh agent that did not build it",
   "goals": [
@@ -7,7 +7,8 @@
     "I am 195 cm tall and there are 130 cm between the window and the door. Will it suit me?",
     "I want the dark wood with pale legs, not the one shown first.",
     "The light wood with pale legs has run out. What now?",
-    "Five for the office: three in one colour, two in another."
+    "Five for the office: three in one colour, two in another.",
+    "My floor is 6.2 by 4.1 metres with a cupboard 1.5 by 0.8 that stays. Get me enough, and not much too much."
   ],
   "options": {
     "gallery-with-sticky-buy-box": {
@@ -677,6 +678,113 @@
       ],
       "verdict": "ship",
       "openIssues": []
+    },
+    "quantity-calculator": {
+      "results": [
+        {
+          "goal": 0,
+          "width": 1280,
+          "reached": true,
+          "presses": 0,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 7
+        },
+        {
+          "goal": 2,
+          "width": 1280,
+          "reached": true,
+          "presses": 3,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 7
+        },
+        {
+          "goal": 3,
+          "width": 1280,
+          "reached": true,
+          "presses": 3,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 6
+        },
+        {
+          "goal": 4,
+          "width": 1280,
+          "reached": true,
+          "presses": 7,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 4
+        },
+        {
+          "goal": 5,
+          "width": 1280,
+          "reached": true,
+          "presses": 5,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 7
+        },
+        {
+          "goal": 0,
+          "width": 390,
+          "reached": true,
+          "presses": 0,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 6
+        },
+        {
+          "goal": 2,
+          "width": 390,
+          "reached": true,
+          "presses": 3,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 7
+        },
+        {
+          "goal": 3,
+          "width": 390,
+          "reached": true,
+          "presses": 3,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 5
+        },
+        {
+          "goal": 4,
+          "width": 390,
+          "reached": true,
+          "presses": 7,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 4
+        },
+        {
+          "goal": 5,
+          "width": 390,
+          "reached": true,
+          "presses": 5,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 6
+        }
+      ],
+      "feel": "Like a shop assistant who does the sum with you: number, reason and price change at every key.",
+      "easy": [
+        "Two measurements in, and boxes, price and leftovers are there",
+        "A cupboard or a second room is one link away, and the sum says what it counted",
+        "Too few boxes: it says how much floor stays bare, with the right number as a button"
+      ],
+      "hard": [
+        "Two colours take one round each, and it still counts the whole floor for both",
+        "Too little in stock is split over two days. No other colour is offered instead",
+        "On a phone the answer is below the measurements, out of sight at first. The bar at the bottom repeats it"
+      ],
+      "verdict": "ship",
+      "openIssues": []
     }
   },
   "best": [
@@ -694,6 +802,11 @@
       "for": "It has to fit, carry or meet a standard",
       "option": "specification-first-product-page",
       "why": "The only one that answered \"will it suit me\" directly: what is too wide, by how much, and the size that fits, in one press."
+    },
+    {
+      "for": "Sold in packs, bought for an area",
+      "option": "quantity-calculator",
+      "why": "From two measurements and a cupboard to the right number of boxes in the basket in 5 presses, at both widths. No other page here does that sum."
     },
     {
       "for": "Made to order from parts",
@@ -813,6 +926,36 @@
       "severity": "minor",
       "what": "On a narrow phone the delivery line ran into the picture",
       "fix": "More room above the picture"
+    },
+    {
+      "option": "quantity-calculator",
+      "severity": "major",
+      "what": "After a measurement that could not be read, the next press did nothing: the message opened while the mouse was down and pushed the link away.",
+      "fix": "The message waits until the press is over."
+    },
+    {
+      "option": "quantity-calculator",
+      "severity": "major",
+      "what": "A press on a filled field put the cursor behind the old number, so 6.2 became 5.46.2.",
+      "fix": "The first press on a field selects what is in it."
+    },
+    {
+      "option": "quantity-calculator",
+      "severity": "major",
+      "what": "With a measurement that could not be read, the answer still showed the old number of boxes and asked for a length and a width that were both there.",
+      "fix": "It says that the number is not worked out for this floor, and why."
+    },
+    {
+      "option": "quantity-calculator",
+      "severity": "major",
+      "what": "On a phone the bar at the bottom could be pressed without seeing the arrival day, a second delivery, or that floor stays bare.",
+      "fix": "The bar says all three in a few words."
+    },
+    {
+      "option": "quantity-calculator",
+      "severity": "minor",
+      "what": "On a phone plus and minus moved down by 12 px when the answer grew by a line.",
+      "fix": "The answer keeps room for the third line."
     }
   ]
 }

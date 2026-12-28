@@ -3,7 +3,7 @@
 
 Every size and colour is a row. Type how many of each, then add all at once.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Wholesale, uniforms, office fit-outs and restaurants: buyers who order several versions and know the product.

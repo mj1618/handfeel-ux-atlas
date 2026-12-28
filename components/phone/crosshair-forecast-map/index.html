@@ -16,6 +16,7 @@
   .chf-map:active { cursor: grabbing; }
   .chf-map:focus-visible { outline: 0; }
   .chf-map:focus-visible ~ .chf-aim .chf-ring { stroke-width: 5; }
+  .chf-map:focus-visible ~ .chf-focus { position: absolute; inset: 0 0 auto; height: var(--low); border: 4px solid var(--accent); box-shadow: inset 0 0 0 2px var(--bg); pointer-events: none; }
   .chf-glass { background: color-mix(in srgb, var(--surface) 84%, transparent); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); border: 1px solid color-mix(in srgb, var(--text) 14%, transparent); box-shadow: var(--shadow); }
 
   .chf-read { position: absolute; left: 10px; right: 10px; top: 12px; padding: 10px 14px 9px; border-radius: calc(var(--radius) * 1.4); pointer-events: none; }
@@ -49,9 +50,12 @@
   @keyframes chf-plant { from { transform: translateY(-46px) rotate(-12deg); opacity: 0; } }
   .chf button.chf-edge { position: absolute; display: flex; align-items: center; justify-content: center; gap: 6px; width: 92px; height: 44px; left: -46px; top: -22px; padding: 0 8px; border-radius: 22px; background: var(--accent-2); color: var(--on-accent-2); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
 
-  .chf-tools { position: absolute; right: 10px; display: grid; gap: 8px; justify-items: end; }
+  .chf-tools { position: absolute; right: 10px; display: grid; gap: 8px; justify-items: end; pointer-events: none; } /* the gap beside the zoom buttons is map: a drag may start there */
+  .chf-tools > * { pointer-events: auto; }
   .chf-zoom { display: grid; border-radius: calc(var(--radius) * 1.4); overflow: hidden; }
   .chf-zoom button + button { border-top: 1px solid color-mix(in srgb, var(--text) 16%, transparent); }
+  .chf-zoom button:focus-visible { outline-offset: -4px; }
+  .chf-zoom [aria-disabled="true"] svg { opacity: .35; }
   .chf-zoom svg, .chf-play svg { display: block; margin: auto; }
   .chf button.chf-drop { height: 48px; padding: 0 18px 0 14px; display: flex; align-items: center; gap: 8px; border-radius: 24px; background: var(--accent); color: var(--on-accent); font-size: 16px; font-weight: 650; box-shadow: var(--shadow); }
   .chf button:active { filter: brightness(.9); }
@@ -76,6 +80,8 @@
 <main class="chf" id="chf">
   <canvas class="chf-map" id="chf-map" tabindex="0" role="application" aria-roledescription="map" aria-label="Kestrel Sound wind map. Arrow keys move the map under the crosshair, plus and minus zoom, N goes to the next place, P pins"></canvas>
 
+  <div class="chf-focus" aria-hidden="true"></div>
+
   <div class="chf-aim" id="chf-aim" aria-hidden="true">
     <div class="chf-lead" id="chf-lead"></div>
     <svg width="120" height="120" viewBox="-60 -60 120 120" fill="none">
@@ -89,7 +95,7 @@
 
   <div class="chf-pin" id="chf-pin" hidden>
     <button type="button" class="chf-flag" id="chf-flag"><svg width="44" height="50" viewBox="0 0 44 50" aria-hidden="true"><ellipse cx="10" cy="46" rx="6" ry="2.500" fill="var(--text)" opacity=".4"/><path d="M10 46V6" stroke="var(--bg)" stroke-width="6" stroke-linecap="round"/><path d="M10 6h27l-6 8.500 6 8.500H10z" fill="var(--accent-2)" stroke="var(--bg)" stroke-width="2"/><path d="M10 46V6" stroke="var(--text)" stroke-width="3" stroke-linecap="round"/></svg></button>
-    <button type="button" class="chf-edge" id="chf-edge" hidden><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><path id="chf-tip" d="M6 0-4-5.500V5.500z" fill="currentColor"/></svg><span></span></button>
+    <button type="button" class="chf-edge" id="chf-edge" hidden><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><path id="chf-tip" d="M7 0-5-5.500-2 0-5 5.500z" fill="currentColor"/></svg><span></span></button>
   </div>
 
   <section class="chf-read chf-glass" id="chf-read" aria-label="Wind at the crosshair">
@@ -245,7 +251,7 @@
       sg.font = `${on ? 750 : 600} 12px ${f}`; sg.fillStyle = css(on ? C.text : C['text-muted']);
       if (!small) { sg.fillText(String(Math.round(b.s)), x, base + 11); if (b.s >= 1) { sg.save(); sg.translate(x, base + 28); sg.rotate((b.d + 180) * Math.PI / 180); sg.beginPath(); sg.moveTo(0, 6); sg.lineTo(0, -6); sg.moveTo(-4, -1.5); sg.lineTo(0, -6); sg.lineTo(4, -1.5); sg.lineWidth = 1.9; sg.lineCap = sg.lineJoin = 'round'; sg.strokeStyle = sg.fillStyle; sg.stroke(); sg.restore(); } }
       if (hh % 3 === 0 || on) sg.fillText(String(hh).padStart(2, '0'), x, small ? base + 12 : base + 46);
-      const turnBy = t ? Math.abs((bars[t].d - bars[t - 1].d + 540) % 360 - 180) : 0; if (turnBy > 32 && t < HOURS && b.s > 12) { sg.font = '700 11px ' + f; sg.fillStyle = css(C.text); sg.textAlign = 'right'; sg.fillText('Front', x - COL / 2 - 4, small ? 16 : 22); sg.textAlign = 'center'; sg.fillRect(x - COL / 2 - 1, small ? 9 : 15, 2, base - (small ? 9 : 15)); }
+      const turnAt = (i) => i > 0 ? Math.abs((bars[i].d - bars[i - 1].d + 540) % 360 - 180) : 0, turnBy = turnAt(t); if (turnBy > 32 && !(turnAt(t - 1) > 32) && /* a turn over two hours is one front, marked where it starts */ t < HOURS && b.s > 12) { sg.font = '700 11px ' + f; sg.fillStyle = css(C.text); sg.textAlign = 'right'; sg.fillText('Front', x - COL / 2 - 4, small ? 16 : 22); sg.textAlign = 'center'; sg.fillRect(x - COL / 2 - 1, small ? 9 : 15, 2, base - (small ? 9 : 15)); }
     }
     if (pin) { sg.beginPath(); for (let t = 0; t <= HOURS; t++) { const y = base - Math.max(1, pinBars[t] / 34 * tall); t ? sg.lineTo(X(t), y) : sg.moveTo(X(t), y); } sg.lineJoin = 'round'; sg.lineWidth = 6; sg.strokeStyle = css(C.surface, .85); sg.stroke(); sg.lineWidth = 3; sg.strokeStyle = css(C['accent-2']); sg.stroke(); }
     sg.font = '600 12px ' + f; sg.fillStyle = css(C['text-muted']); sg.textAlign = 'left'; sg.fillText('Forecast ends', X(HOURS) + COL / 2 + 10, base - 12); sg.textAlign = 'right'; sg.fillText('Now', X(0) - COL / 2 - 10, base - 12);
@@ -273,9 +279,14 @@
   }
   function place() { // the flag, or the way back to it
     $('pin').hidden = !pin; if (!pin) return; const x = sx(pin.x), y = sy(pin.y); if ($('drop').dataset.undo && Math.hypot(x - ax, y - ay) > 60) { clearTimeout(undoT); delete $('drop').dataset.undo; oldPin = null; label(); } // moved on: the button is for the next spot
-    const inside = x > 4 && x < w - 24 && y > topEdge + 34 && y < lowEdge - 4;
+    const under = x > w - (y > lowEdge - 60 ? 170 : 92) && y > lowEdge - 158; // the zoom and pin buttons are there, and a flag on top would take their taps
+    const inside = x > 4 && x < w - 24 && y > topEdge + 34 && y < lowEdge - 4 && !under;
     $('flag').hidden = !inside; $('edge').hidden = inside; let ox = x, oy = y;
-    if (!inside) { ox = clamp(x, 54, w - 54); oy = clamp(y, topEdge + 30, lowEdge - 70); if (ox > w - 120 && oy > lowEdge - 215) { if (y > lowEdge - 215 && x < w) ox = w - 170; else oy = lowEdge - 225; } const a = Math.atan2(y - oy, x - ox); $('tip').setAttribute('transform', `rotate(${a * 180 / Math.PI})`); const d = Math.hypot(pin.x - cam.x, pin.y - cam.y).toFixed(1); put($('edge').lastChild, d + ' nm'); $('edge').setAttribute('aria-label', `Go back to the pin, ${d} nautical miles`); }
+    if (!inside) { ox = clamp(x, 54, w - 54); oy = clamp(y, topEdge + 30, lowEdge - 70); if (ox > w - 120 && oy > lowEdge - 215) { if (y > lowEdge - 215 && x < w) ox = w - 170; else oy = lowEdge - 225; }
+      if (lowEdge - topEdge < 255) { // a short map: keep off the crosshair, the reading and the buttons
+        if (oy > ay - 60 && ox < ax - 10) ox = Math.min(ox, ax - 94); else { ox = Math.min(ox, w - 116); oy = topEdge + 26; }
+      }
+      const a = Math.atan2(y - oy, x - ox); $('tip').setAttribute('transform', `rotate(${a * 180 / Math.PI})`); const d = Math.hypot(pin.x - cam.x, pin.y - cam.y).toFixed(1); put($('edge').lastChild, d + ' nm'); $('edge').setAttribute('aria-label', `Go back to the pin, ${d} nautical miles`); }
     $('pin').style.transform = `translate(${ox}px, ${oy}px)`;
   }
   function chip() { const n = nearest(), px2 = n.d * cam.z, show = idle && !drag && !glide && px2 > 3 && px2 < 30 && !playing; if (show) put($('chip'), `Centre on ${n.p.name}`); if ($('chip').hidden === show) $('chip').hidden = !show; chip.p = n.p; }
@@ -319,7 +330,7 @@
   const gap = () => { const [a, b] = [...fingers.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
   cv.addEventListener('pointermove', (e) => {
     if (!fingers.has(e.pointerId) || !drag) return; const was = fingers.get(e.pointerId), n = fingers.size, dx = (e.clientX - was[0]) / n, dy = (e.clientY - was[1]) / n; fingers.set(e.pointerId, [e.clientX, e.clientY]);
-    if (n === 2) { const s = gap(); if (span > 10) zTo = cam.z = clamp(cam.z * s / span, 14, 90); span = s; }
+    if (n === 2) { const s = gap(); if (span > 10) zTo = cam.z = clamp(cam.z * s / span, 14, 90); limits(); span = s; }
     drag.far = Math.max(drag.far, Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy)); drag.cx -= dx / cam.z; drag.cy -= dy / cam.z; cam.x = soft(drag.cx, BOX.x0, BOX.x1); cam.y = soft(drag.cy, BOX.y0, BOX.y1);
     const dt = (e.timeStamp - drag.t) / 1000; if (dt > 0) { const f = Math.min(1, dt / .04); drag.vx += (-dx / cam.z / dt - drag.vx) * f; drag.vy += (-dy / cam.z / dt - drag.vy) * f; drag.t = e.timeStamp; } busyNow();
   });
@@ -330,7 +341,8 @@
     busyNow(); say();
   };
   cv.addEventListener('pointerup', lift); cv.addEventListener('pointercancel', lift);
-  const zoom = (f) => { zTo = clamp(zTo * f, 14, 90); $('in').setAttribute('aria-disabled', zTo >= 90); $('out').setAttribute('aria-disabled', zTo <= 14); busyNow(); };
+  const limits = () => { $('in').setAttribute('aria-disabled', zTo >= 90); $('out').setAttribute('aria-disabled', zTo <= 14); };
+  const zoom = (f) => { zTo = clamp(zTo * f, 14, 90); limits(); busyNow(); };
   root.addEventListener('wheel', (e) => { e.preventDefault(); if (e.target.closest?.('.chf-panel')) { const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; play(false); tTo = null; tVel = 0; time = clamp(time + d / COL * .6, 0, HOURS); busyNow(); return; } zoom(Math.exp(-clamp(e.deltaY, -120, 120) * (e.ctrlKey ? .01 : .0025))); }, { passive: false });
   $('in').addEventListener('click', () => zoom(1.5)); $('out').addEventListener('click', () => zoom(1 / 1.5));
 
@@ -341,7 +353,7 @@
     if (d && onMap) { e.preventDefault(); const s = (e.shiftKey ? 130 : 26) / cam.z, fx = glide ? glide.x : cam.x, fy = glide ? glide.y : cam.y; return flyTo(fx + d[0] * s, fy + d[1] * s); }
     if (d && (d[0] || document.activeElement === $('strip'))) { e.preventDefault(); return step((d[0] || -d[1]) * (e.shiftKey ? 6 : 1)); }
     if (document.activeElement === $('strip')) { const j = { PageUp: 6, PageDown: -6, Home: -99, End: 99 }[e.key]; if (j) { e.preventDefault(); return step(j); } }
-    if (e.key === '+' || e.key === '=') zoom(1.3); else if (e.key === '-' || e.key === '_') zoom(1 / 1.3); else if (e.key === 'p' || e.key === 'P') drop();
+    if (e.key === '+' || e.key === '=') zoom(1.3); else if (e.key === '-' || e.key === '_') zoom(1 / 1.3); else if (e.key === 'p' || e.key === 'P') { if (!e.repeat) drop(); }
     else if (e.key === 'n' || e.key === 'N') { hop = (hop + (e.shiftKey ? PLACES.length - 1 : 1)) % PLACES.length; flyTo(PLACES[hop].x, PLACES[hop].y); } else if (e.key === 'Escape' && playing) play(false);
   });
   function step(n) { play(false); tVel = 0; tTo = clamp((tTo ?? Math.round(time)) + n, 0, HOURS); if (hf.reducedMotion) { time = tTo; tTo = null; } busyNow(); say(); }
@@ -353,7 +365,7 @@
   const letGo = (e) => { if (e.pointerId !== scrub?.id) return; const s = scrub; scrub = null; if (e.type === 'pointerup' && s.far < 6) { tTo = clamp(Math.round(time + (e.clientX - strip.getBoundingClientRect().left - w / 2) / COL), 0, HOURS); } else if (e.type === 'pointerup' && e.timeStamp - s.t < 70 && !hf.reducedMotion) tVel = clamp(s.v, -70, 70); busyNow(); say(); };
   strip.addEventListener('pointerup', letGo); strip.addEventListener('pointercancel', letGo);
   function play(on) { if (on === playing) return; playing = on; tTo = null; tVel = 0; if (on && time >= HOURS - .5) time = 0; $('playicon').setAttribute('d', on ? 'M5 4h4v14H5zM13 4h4v14h-4z' : 'M6 3.500v15L18.500 11z'); $('play').setAttribute('aria-label', on ? 'Pause forecast' : 'Play forecast'); busyNow(); }
-  $('play').addEventListener('click', () => { play(!playing); if (!playing) say(); }); $('nowb').addEventListener('click', () => { play(false); tVel = 0; tTo = 0; busyNow(); say(); });
+  $('play').addEventListener('click', () => { play(!playing); if (!playing) say(); }); $('nowb').addEventListener('click', () => { strip.focus({ preventScroll: true }); /* this button is about to hide */ play(false); tVel = 0; tTo = 0; busyNow(); say(); });
   $('fold').addEventListener('click', () => { const low2 = root.classList.toggle('is-low'); $('fold').setAttribute('aria-expanded', !low2); busyNow(); });
 
   /* ================= The pin ================= */
@@ -362,13 +374,14 @@
     const n = nearest(); oldPin = { p: pin }; pin = { x: cam.x, y: cam.y, name: n.d < .75 ? n.p.name : 'the pin' }; $('flag').classList.remove('is-new'); void $('flag').offsetWidth; $('flag').classList.add('is-new');
     clearTimeout(undoT); $('drop').dataset.undo = 1; undoT = setTimeout(() => { delete $('drop').dataset.undo; oldPin = null; label(); }, 5000); hf.announce(`Pinned ${pin.name === 'the pin' ? 'this spot' : pin.name}, ${Math.round(here.s)} knots. Move the map to compare.`); clearTimeout(sayT); label(); busyNow();
   }
-  function label() { put($('droptext'), $('drop').dataset.undo ? 'Undo pin' : pin ? 'Pin here' : 'Pin'); $('vs').hidden = !pin; $('flag').setAttribute('aria-label', pin ? `Pin at ${pin.name}. Go there` : 'Pin'); measure(); }
-  $('drop').addEventListener('click', drop); $('unpin').addEventListener('click', () => { pin = null; oldPin = null; clearTimeout(undoT); delete $('drop').dataset.undo; label(); $('drop').focus({ preventScroll: true }); hf.announce('Pin removed'); busyNow(); });
+  function label() { put($('droptext'), $('drop').dataset.undo ? 'Undo pin' : pin ? 'Pin here' : 'Pin'); $('vs').hidden = !pin; $('flag').setAttribute('aria-label', pin && pin.name !== 'the pin' ? `Pin at ${pin.name}. Go there` : 'Go to the pin'); measure(); }
+  let dropped = 0; // the second half of a double tap must not take the new pin away again
+  $('drop').addEventListener('click', (e) => { if (e.timeStamp - dropped < 600) return; dropped = e.timeStamp; drop(); }); $('unpin').addEventListener('click', () => { pin = null; oldPin = null; clearTimeout(undoT); delete $('drop').dataset.undo; label(); $('drop').focus({ preventScroll: true }); hf.announce('Pin removed'); busyNow(); });
   for (const id of ['flag', 'edge']) $(id).addEventListener('click', () => { if (pin) { flyTo(pin.x, pin.y); cv.focus({ preventScroll: true }); } }); $('chip').addEventListener('click', () => { flyTo(chip.p.x, chip.p.y); cv.focus({ preventScroll: true }); });
 
   /* ================= Layout: the aim point is the middle of the map you can see ================= */
   function measure() {
-    const r = root.getBoundingClientRect(), rd = $('read').getBoundingClientRect(), pn = $('panel').getBoundingClientRect(); topEdge = rd.bottom - r.top; lowEdge = pn.top - r.top; const wide = r.width >= 700;
+    const r = root.getBoundingClientRect(), rd = $('read').getBoundingClientRect(), pn = $('panel').getBoundingClientRect(); topEdge = rd.bottom - r.top; lowEdge = pn.top - r.top; root.style.setProperty('--low', lowEdge + 'px'); const wide = r.width >= 700;
     const nw = r.width, nh = r.height, nd = Math.min(2, devicePixelRatio || 1); if (nw !== w || nh !== h || nd !== dpr || !px) { w = nw; h = nh; dpr = nd; cv.width = w * dpr; cv.height = h * dpr; sc.width = w * dpr; sc.height = 154 * dpr; low.width = Math.ceil(w / CELL) + 2; low.height = Math.ceil(h / CELL) + 2; px = lg.createImageData(low.width, low.height); }
     ax = w / 2; ay = Math.round(((wide ? 0 : topEdge) + lowEdge) / 2); // the camera is stored as the place under the aim, so it stays there
     $('aim').style.transform = `translate(${ax}px, ${ay}px)`; $('lead').style.height = Math.max(0, ay - topEdge - 50) + 'px'; $('lead').hidden = wide; $('tools').style.top = `${lowEdge - 154}px`; $('snap').style.top = `${lowEdge - 98}px`; wake();

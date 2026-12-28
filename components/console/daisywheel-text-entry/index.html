@@ -37,7 +37,7 @@
   .dwt.is-aimed .dwt-petal:not(.is-on) path { fill: var(--surface-2); }
   .dwt-petal.is-on { z-index: 2; transform: scale(1.1); transition-duration: .07s; }
   .dwt-petal.is-on path { fill: var(--accent); stroke: var(--accent); }
-  .dwt-petal.is-warm path { fill: color-mix(in srgb, var(--accent) 45%, var(--surface-2)); }
+  .dwt-petal.is-warm path { animation: dwt-cool 1.2s linear forwards; } @keyframes dwt-cool { to { fill-opacity: .25; } } /* the colour runs out with the time that is left */
   .dwt.is-shut .dwt-petal { transform: scale(.12) rotate(-40deg); opacity: 0; transition: transform .2s ease-in, opacity .2s; }
   .dwt.is-open .dwt-petal { transition: transform .34s var(--ease-spring), opacity .12s; }
   .dwt-key {
@@ -51,6 +51,7 @@
   .dwt.is-shut .dwt-key { pointer-events: none; }
 
   .dwt-hub { position: absolute; z-index: 3; left: 50%; top: 50%; width: 114px; height: 114px; margin: -57px; border-radius: 50%; background: var(--surface); box-shadow: 0 2px 10px #0003, inset 0 3px 8px #0003, 0 0 0 1px var(--border); }
+  .dwt-text:focus { outline: 0 !important; } .dwt-line:has(.dwt-text:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
   .dwt-hub b { position: absolute; width: 30px; height: 30px; margin: -15px; display: grid; place-items: center; border-radius: 50%; color: var(--text); transition: opacity .08s; }
   .dwt-hub b svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   .dwt-hub b.is-lit { background: var(--accent); color: var(--on-accent); }
@@ -149,9 +150,9 @@
     hints();
   }
   function hints() { // the pad and the hub always tell the truth about the next press
-    const say = petal >= 0 ? null : open ? { a: 'Send', b: 'Close', x: page ? 'abc' : '123', y: shift === 2 ? 'LOCK' : 'Shift' } : { a: 'Reply', b: '', x: '', y: '' };
+    const p = petal >= 0 ? petal : warm ? warm.p : -1, say = p >= 0 ? null : open ? { a: 'Send', b: 'Close', x: page ? 'abc' : '123', y: shift === 2 ? 'LOCK' : 'Shift' } : { a: 'Reply', b: '', x: '', y: '' };
     for (const b of ORDER) {
-      const el = face(b), t = say ? say[b] : token(petal, b);
+      const el = face(b), t = say ? say[b] : token(p, b);
       el.firstChild.textContent = t;
       el.classList.toggle('is-wide', !say && t.length > 1);
       el.setAttribute('aria-label', say ? t || 'Nothing' : `Type ${SPOKEN[t] || t}`);
@@ -191,11 +192,11 @@
     const deg = Math.atan2(x, -y) * 180 / Math.PI, off = petal < 0 ? 180 : Math.abs(((deg - petal * 45) % 360 + 540) % 360 - 180);
     if (off > 22.5 + 6) aim((Math.round(deg / 45) + 8) % 8);
   }
-  const cool = () => { if (warm) { petals[warm.p].classList.remove('is-warm'); clearTimeout(warm.timer); warm = null; } };
+  const cool = () => { if (warm) { petals[warm.p].classList.remove('is-warm', 'is-on'); clearTimeout(warm.timer); warm = null; root.classList.toggle('is-aimed', petal >= 0); hints(); } };
   // Which petal does this press belong to? Thumbs are never perfectly in step, so a petal stays live just after it is left.
   function live(b) {
     if (petal >= 0) return petal;
-    if (warm) return warm.b === b ? warm.p : -1;  // after a tap-tap letter: the same button again doubles it, as in "hello"
+    if (warm) return warm.p; // after a tapped letter the petal stays a moment: "ll", "ad" and "no" need no second push, and A does not send by accident
     return performance.now() - leftAt < 130 && !typedOnThisPush ? last : -1;
   }
 
@@ -223,22 +224,25 @@
   function hit(el) { el.classList.add('is-hit'); setTimeout(() => el.classList.remove('is-hit'), 85); }
   function space() {
     if (!open) return;
+    cool();
     if (length() >= LIMIT) return warn(`${LIMIT} characters is the limit`);
     if (!buf.length) return shake($('line'));
     buf.push(' '); write(); if (!hf.preview) hf.announce('space');
   }
   function erase(again) {
     if (!open) return;
+    cool();
     if (buf.length) { const t = buf.pop(); write(); if (!again && !hf.preview) hf.announce(`deleted ${SPOKEN[t] || t}`); return; }
     if (sent && !again) { // just sent, not answered yet: pull it back
       clearTimeout(reply); sent.el.remove(); buf = sent.buf; startedAt = performance.now() - sent.took; sent = null; $('log').querySelector('.dwt-dots')?.parentNode.remove();
-      write(); hf.announce('Taken back. ' + buf.join('')); return;
+      write(); hf.announce('Taken back. ' + buf.join('')); return 'back';
     }
     if (!again) shake($('line'));
   }
 
   /* ---- the four things the middle can do ---- */
   function centre(b) {
+    cool();
     if (b === 'a') send();
     else if (b === 'b') close();
     else if (b === 'x') { page = 1 - page; letters(); if (!hf.preview) hf.announce(page ? 'Numbers and signs' : 'Letters'); }
@@ -291,12 +295,12 @@
     if (b === 'l') return erase(); if (b === 'r') return space();
     if (!open) return b === 'a' || b === 'y' ? bloom() : undefined;
     const p = live(b);
-    if (p < 0) { if (!warm || b === 'x' || b === 'y') centre(b); return; } // no sending or closing by accident
+    if (p < 0) return centre(b);
     type(p, b);
-    if (latch.x || latch.y || warm) { // nobody is holding the stick: go home, but stay warm for a double letter
+    if (latch.x || latch.y || warm) { // nobody is holding the stick: go home, but keep the petal a moment for another letter of it
       latch = { x: 0, y: 0 }; stick(0, 0); cool();
-      petals[p].classList.add('is-warm');
-      warm = { p, b, timer: setTimeout(cool, 320) };
+      void petals[p].offsetWidth; petals[p].classList.add('is-on', 'is-warm'); root.classList.add('is-aimed');
+      warm = { p, timer: setTimeout(cool, 1200) }; hints();
     }
   }
 
@@ -308,7 +312,7 @@
   const sum = () => [...held.keys()].reduce((v, k) => ({ x: one(v.x + DIR[k][0]), y: one(v.y + DIR[k][1]) }), { x: 0, y: 0 });
   function lean(v) { push = v; stick(v.x, v.y); }
   function stopErase() { clearTimeout(repeat); deleting = ''; }
-  function startErase(by) { stopErase(); deleting = by; press('l'); const again = () => { erase(true); repeat = setTimeout(again, 65); }; repeat = setTimeout(again, 400); }
+  function startErase(by) { stopErase(); deleting = by; if (press('l') === 'back') return; /* a held button must not eat what it just brought back */ const again = () => { erase(true); repeat = setTimeout(again, 65); }; repeat = setTimeout(again, 400); }
 
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.key === 'Tab') return;

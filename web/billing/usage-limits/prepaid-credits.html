@@ -53,12 +53,12 @@
   <div id="note" tabindex="-1" hidden></div>
   <section class="bal" id="bal" aria-label="Credit left"><div><p class="lab">Credit left</p><b id="sum"></b><p class="say" id="say"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-dialog="add" id="more">Add credit</button></section>
   <section class="auto" aria-labelledby="auto-t">
-    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="auto"><span class="ui-choice__text"><h2 id="auto-t">Auto top-up</h2><span class="ui-small ui-muted">Adds credit from your card before it runs out</span></span></label>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="auto" aria-labelledby="auto-t" aria-describedby="auto-d"><span class="ui-choice__text"><h2 id="auto-t">Auto top-up</h2><span class="ui-small ui-muted" id="auto-d">Adds credit from your card before it runs out</span></span></label>
     <form class="ui-stack" id="rules" novalidate>
       <div class="rule"><label><span>When credit is below</span><span class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" id="low" autocomplete="off"></span></label><label><span>add</span><span class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" id="plus" autocomplete="off"></span></label><label><span><span class="wide">but at most</span><span class="mo">each month at most</span></span><span class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" id="max" autocomplete="off"></span></label><span class="wide">a month</span></div>
       <p class="ui-error" id="err" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>
       <p class="next" id="next"></p>
-      <div class="ui-row" id="acts" hidden><button class="ui-btn ui-btn--primary">Save top-up</button><button class="ui-btn" type="button" id="undo">Discard</button></div>
+      <div class="ui-row" id="acts" hidden><button class="ui-btn ui-btn--primary" id="save">Save top-up</button><button class="ui-btn" type="button" id="undo">Discard</button></div>
     </form>
   </section>
   <section aria-labelledby="h-t"><div class="ui-heading ui-heading--rule"><h2 id="h-t">In and out</h2></div>
@@ -78,14 +78,14 @@ const { today, addDays, MONTHS } = ui.date, day = (n) => { const d = addDays(tod
 const num = (n) => Math.round(n).toLocaleString('en-AU'), money = (n) => ui.money(n), some = (n, one, many) => `${num(n)} ${n === 1 ? one : many}`;
 const RESET = 12; // 9 January, counted from today, 28 December
 const TEXT = .08, r2 = (n) => Math.round(n * 100) / 100;
-let S, pace, bal, on, rule, card, topped, waiting, hist;
+let ask, S, pace, bal, on, rule, card, topped, waiting, hist;
 // pace: text reminders a day. Extra runs start when the 5,000 in the plan are used, about 31 December
 const spend = (n) => pace * TEXT * n + 2.2 * Math.max(0, n - 820 / 220), until = (sum) => { for (let n = 0; n < 60; n++) if (spend(n + 1) > sum) return n; return 60; };
 const lasts = (sum) => { const n = until(sum); return n >= 60 ? 'for more than two months' : n ? `until about ${day(n)}` : 'only for today'; };
 const parse = (t) => { const s = String(t).replace(/[$,\s]/g, ''); return /^\d+\.?\d{0,2}$/.test(s) ? +s : NaN; };
 const short = (n) => money(n).replace('.00', '');
 function start(s) {
-  S = s; pace = ({ low: 530, empty: 550, declined: 510, 'monthly-max': 1506 }[s] ?? 386) / 19; bal = { low: 4.16, empty: 0, declined: 8.32, 'monthly-max': 7.2, first: 0 }[s] ?? 18.4; on = !['low', 'empty', 'first'].includes(s); rule = { low: 10, plus: 40, max: 120 }; card = 'Visa ending 4471'; topped = s === 'monthly-max' ? 120 : 0; waiting = s === 'empty' ? 14 : 0;
+  S = s; ask = false; pace = ({ low: 530, empty: 550, declined: 510, 'monthly-max': 1506 }[s] ?? 386) / 19; bal = { low: 4.16, empty: 0, declined: 8.32, 'monthly-max': 7.2, first: 0 }[s] ?? 18.4; on = !['low', 'empty', 'first'].includes(s); rule = { low: 10, plus: 40, max: 120 }; card = 'Visa ending 4471'; topped = s === 'monthly-max' ? 120 : 0; waiting = s === 'empty' ? 14 : 0;
   hist = []; if (s !== 'first') {
     const line = (d, n) => [d, `${num(n)} text reminders`, -n * TEXT]; let l;
     if (s === 'monthly-max') l = [line('27 December', 96), line('22 to 26 December', 420), ['21 December', 'Auto top-up, Visa ending 4471', 40], line('16 to 20 December', 500), ['15 December', 'Auto top-up, Visa ending 4471', 40], line('11 to 14 December', 490), ['10 December', 'Auto top-up, Visa ending 4471', 40]];
@@ -105,13 +105,13 @@ const typed = () => ({ low: parse($('#low').value), plus: parse($('#plus').value
 function draw() {
   $('#sum').textContent = money(bal); $('#bal').className = `bal${bal <= 0 && S !== 'first' ? ' is-bad' : bal < 10 && S !== 'first' ? ' is-warn' : ''}`;
   $('#say').textContent = S === 'first' && !bal ? 'Text reminders start when you add credit.' : bal <= 0 ? 'Nothing that costs credit is running.' : `About ${num(bal / TEXT)} text reminders. At this pace it lasts ${lasts(bal)}${on && S !== 'declined' && topped + rule.plus <= rule.max ? ' without a top-up' : ''}.`;
-  $('#auto').checked = on; $('#rules').hidden = !on; next();
+  $('#auto').checked = on || ask; $('#rules').hidden = !on && !ask; next();
   $('#hist').innerHTML = hist.map(([d, w, a, b]) => `<tr><td data-m="meta" class="ui-num">${d}</td><td data-m="title">${w}</td><td class="is-num${a > 0 ? ' in' : ''}" data-m="end">${a ? (a > 0 ? '+' : '') + money(a) : 'Not charged'}</td><td class="is-num" data-m="meta-end">${money(b)}</td></tr>`).join(''); $('#wrap').hidden = !hist.length; $('#none').hidden = !!hist.length;
 }
 function next() {
-  const t = typed(), ok = t.low >= 0 && t.plus >= 10 && t.max >= t.plus, room = t.max - topped, changed = on && ['low', 'plus', 'max'].some((k) => t[k] !== rule[k]); $('#acts').hidden = !changed;
+  const t = typed(), ok = t.low >= 0 && t.plus >= 10 && t.max >= t.plus, room = t.max - topped, changed = on && ['low', 'plus', 'max'].some((k) => t[k] !== rule[k]); $('#acts').hidden = !changed && !ask; const now = bal < t.low; $('#save').textContent = now && ok && room >= t.plus && S !== 'declined' ? `${ask ? 'Turn on' : 'Save'} and pay ${money(t.plus)}` : ask ? 'Turn on' : 'Save top-up'; $('#undo').textContent = ask ? 'Not now' : 'Discard';
   const n = until(Math.max(0, bal - t.low)); $('#next').hidden = !ok;
-  $('#next').textContent = room < t.plus ? `${short(topped)} was added this month, so there is no top-up before 9 January.` : `${S === 'declined' ? 'We try again when you change the card or press the button above.' : bal < t.low ? `${changed ? 'As soon as you save' : 'Now'}, ${money(t.plus)} is added.` : `Next one ${n < 60 ? `about ${day(n)}` : 'in more than two months'}, ${money(t.plus)} from ${card}.`} ${topped ? `${short(topped)} was added this month.` : ''}`;
+  $('#next').textContent = room < t.plus ? `${short(topped)} was added this month, so there is no top-up before 9 January.` : `${S === 'declined' ? 'We try again when you change the card or press the button above.' : bal < t.low ? `Your credit is already below ${short(t.low)}, so ${money(t.plus)} is charged to ${card} as soon as you ${ask ? 'turn it on' : 'save'}.` : `Next one ${n < 60 ? `about ${day(n)}` : 'in more than two months'}, ${money(t.plus)} from ${card}.`} ${topped ? `${short(topped)} was added this month.` : ''}`;
 }
 function check() { const t = typed(), bad = !(t.low >= 0) ? ['low', 'Enter an amount like 10'] : !(t.plus >= 10) ? ['plus', 'Add at least $10 each time'] : !(t.max >= t.plus) ? ['max', `The most for a month must be ${short(t.plus)} or more`] : null; for (const k of ['low', 'plus', 'max']) bad?.[0] === k ? $(`#${k}`).setAttribute('aria-invalid', 'true') : $(`#${k}`).removeAttribute('aria-invalid'); $('#err').hidden = !bad; if (bad) $('#err span').textContent = bad[1]; return bad; }
 function put(sum, what) { const sent = waiting; bal = r2(bal + sum); hist.unshift(['Today', what, sum, bal]); if (sent) { bal = r2(bal - sent * TEXT); hist.unshift(['Today', `${sent} text reminders that were waiting`, -sent * TEXT, bal]); waiting = 0; } return sent; }
@@ -120,11 +120,14 @@ function amount() { const v = $('[name=sum]:checked')?.value; return v === 'own'
 function label() { const a = amount(), own = $('[name=sum]:checked').value === 'own'; $('#own-f').hidden = !own; $('#pay').textContent = a >= 10 && a <= 500 ? `Pay ${money(a)}` : 'Pay'; }
 
 document.addEventListener('ui:state', () => start(ui.state));
-$('#auto').addEventListener('change', (e) => { on = e.target.checked; fields(); if (on) { ui.toast(`Auto top-up is on: ${short(rule.plus)} below ${short(rule.low)}, at most ${short(rule.max)} a month`, { kind: 'good', action: 'Undo', onAction() { on = false; draw(); } }); } else ui.toast('Auto top-up is off', { action: 'Undo', onAction() { on = true; draw(); } }); draw(); });
+$('#auto').addEventListener('change', (e) => { ask = e.target.checked && bal < rule.low; on = e.target.checked && !ask; fields(); if (ask) { draw(); return ui.say($('#next').textContent); } if (on) { ui.toast(`Auto top-up is on: ${short(rule.plus)} below ${short(rule.low)}, at most ${short(rule.max)} a month`, { kind: 'good', action: 'Undo', onAction() { on = false; draw(); } }); } else ui.toast('Auto top-up is off', { action: 'Undo', onAction() { on = true; draw(); } }); draw(); });
 $('#rules').addEventListener('input', () => { if (!$('#err').hidden) check(); next(); });
-$('#rules').addEventListener('submit', (e) => { e.preventDefault(); const bad = check(); if (bad) return $(`#${bad[0]}`).focus(); rule = typed(); if (S === 'monthly-max' && topped + rule.plus <= rule.max) note(); refill(); fields(); draw(); $('#plus').focus({ preventScroll: true }); ui.toast('Auto top-up saved', { kind: 'good' }); });
-$('#undo').addEventListener('click', () => { fields(); next(); $('#low').focus(); });
-$('#add').addEventListener('ui:open', () => { $('#packs').innerHTML = [20, 50, 100].map((n) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="sum" value="${n}"${n === 50 ? ' checked' : ''}><span class="ui-num">${short(n)}</span><span class="ui-small">Lasts ${lasts(bal + n - waiting * TEXT)}</span></label>`).join('') + '<label class="ui-choice"><input class="ui-radio" type="radio" name="sum" value="own"><span>Other amount</span></label>'; $('#fine').textContent = `Charged now to ${card}. Credit stays valid for 12 months.${waiting ? ` ${waiting} waiting reminders go out straight away, for ${money(waiting * TEXT)}.` : ''}`; $('#own').value = ''; $('#own').removeAttribute('aria-invalid'); label(); });
+$('#rules').addEventListener('submit', (e) => { e.preventDefault(); const bad = check(); if (bad) return $(`#${bad[0]}`).focus(); rule = typed(); const first = ask; if (ask) { ask = false; on = true; if (S === 'first' || S === 'empty' || S === 'low') S = 'enough'; } if (S === 'monthly-max' && topped + rule.plus <= rule.max) note(); refill(); fields(); draw(); (first ? $('#note') : $('#plus')).focus({ preventScroll: true }); ui.toast(first ? 'Auto top-up is on' : 'Auto top-up saved', { kind: 'good' }); });
+// Entering an amount selects it, so typing 90 gives 90 and not 6090
+$('#rules').addEventListener('focusin', (e) => { if (e.target.matches('input')) setTimeout(() => e.target.select(), 0); });
+$('#rules').addEventListener('change', check);
+$('#undo').addEventListener('click', () => { if (ask) { ask = false; draw(); return $('#auto').focus(); } fields(); next(); $('#low').focus(); });
+$('#add').addEventListener('ui:open', () => { $('#packs').innerHTML = [20, 50, 100].map((n) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="sum" value="${n}"${n === 50 ? ' checked' : ''}><span class="ui-num">${short(n)}</span><span class="ui-small">Lasts ${lasts(bal + n - waiting * TEXT)}</span></label>`).join('') + '<label class="ui-choice"><input class="ui-radio" type="radio" name="sum" value="own"><span>Other amount</span></label>'; $('#fine').textContent = `Charged now to ${card}. Credit stays valid for 12 months.${waiting ? ` ${waiting} waiting reminders go out straight away, for ${money(waiting * TEXT)}.` : ''}`; $('#own').value = ''; $('#own').removeAttribute('aria-invalid'); label(); $('[name=sum]:checked').focus(); });
 $('#add').addEventListener('input', (e) => { label(); if (e.target.value === 'own' && e.target.name === 'sum') $('#own').focus(); });
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b || b.hasAttribute('aria-busy')) return;

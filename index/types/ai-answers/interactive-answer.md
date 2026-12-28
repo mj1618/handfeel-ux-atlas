@@ -3,7 +3,7 @@
 
 The answer is one sentence and a live table you can filter, sort and act on.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
 Rebuild it with the product's own components. 
 
 - Best for: Assistants inside a product: orders, invoices, tickets, stock, bookings
@@ -97,7 +97,7 @@ Each row becomes a card: name and number on top, main reason and percent below. 
 
 ## Tested by agents, not by people
 
-- Feel: Quickest of the five for the next question about figures: press, and sentence and rows change together.
+- Feel: Quickest of the six for the next question about figures: press, and sentence and rows change together.
 - Reached 10 of 10 goals, 1.7 presses on average, ease 4.9 of 7
 - Easy: Period and reason change the sentence as well; “Only the wrong size” changes the table, with Undo; Pause sales stands under the chosen row
 - Hard: The table is out of sight after two more questions; What customers wrote is not in it

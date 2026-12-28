@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your home loan year by year</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1120px; margin-inline: auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); }
+  .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } }
+  /* ---------- This option ---------- */
+  .in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-5); margin-top: var(--sp-6); align-items: start; }
+  .once { margin-top: var(--sp-3); } .once__row { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); align-items: end; } .once__row .ui-field { width: 176px; } .once > .ui-btn { margin-left: -10px; }
+  .ends { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-10); margin-top: var(--sp-6); padding: var(--sp-4) 0; border-block: 1px solid var(--line); font-variant-numeric: tabular-nums; } .ends dt { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .ends dd { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .ends small { font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .see { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: var(--sp-5) var(--sp-8); margin-top: var(--sp-6); align-items: start; }
+  .see__head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); } .see__head h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .plot { position: relative; min-width: 0; } .plot svg { display: block; width: 100%; height: 280px; touch-action: pan-y; cursor: crosshair; } .plot .pick { stroke: var(--text); stroke-width: 1; } .plot .turn { stroke: var(--text-muted); stroke-dasharray: 3 3; } .plot .mark { fill: var(--text); font: 500 12px var(--font-ui); } .plot .owed { opacity: .16; }
+  .plot .plain { stroke: var(--text-muted); stroke-dasharray: 5 4; stroke-width: 1.5; fill: none; }
+  .plot .ui-range { width: calc(100% - 40px); margin: 2px 0 0 39px; } @media (pointer: coarse), (max-width: 640px) { .plot .ui-range { width: calc(100% - 34px); margin-left: 36px; } }
+  .at { padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); font-variant-numeric: tabular-nums; } .at h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .at > p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .at dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px var(--sp-3); margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--line); } .at dt { color: var(--text-muted); } .at dd { text-align: right; }
+  .at dt[class]::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 2px; background: var(--_s); }
+  .years { margin-top: var(--sp-8); } .years .ui-table td, .years .ui-table th { padding-block: 0; } .years .ui-btn--ghost { margin-left: -10px; } .years tr.is-at > td { background: var(--wash-accent); } .years tr.mo td { color: var(--text-muted); font-size: var(--fs-13); } .years tr.mo td:first-child { padding-left: 42px; } .years h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); margin-bottom: var(--sp-2); } .years > .ui-btn { margin-top: var(--sp-3); }
+  .old { margin-top: var(--sp-6); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .old:not([hidden]) + .ends { margin-top: var(--sp-2); } .is-old dd { color: var(--text-muted); }
+  .note { margin-top: var(--sp-5); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 860px) { .in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-3); margin-top: var(--sp-5); } .see { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .plot svg { height: 220px; } .ends { gap: var(--sp-3) var(--sp-6); margin-top: var(--sp-5); } }
+  @media (max-width: 640px) { .see__head .ui-segment { width: 100%; } .see__head .ui-segment > button { flex: 1; min-height: 44px; } .once__row .ui-field { width: auto; flex: 1 1 130px; } #once-off { margin: -8px 0 0 -14px; } .years .ui-table :is(th, td) { padding-inline: 4px; } .years .ui-table :is(th, td).paid { display: none; } .years tr.mo td:first-child { padding-left: 26px; } .ends > div { flex: 1 1 130px; } .ends small { display: block; line-height: 20px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1>Your home loan, year by year</h1><p class="lead">See what you still owe at any point, and what paying a little extra does to it.</p></header>
+  <form class="in" id="in" novalidate>
+    <div class="ui-field"><label class="ui-label" for="loan">You borrow</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="loan" inputmode="decimal" autocomplete="off" aria-describedby="e-loan"></div><p class="ui-error" id="e-loan" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="rate">Interest rate</label><div class="ui-control"><input class="ui-input ui-input--num" id="rate" inputmode="decimal" autocomplete="off" aria-describedby="e-rate"><span class="ui-control__affix">%</span></div><p class="ui-error" id="e-rate" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="years">Paid off over</label><span class="ui-select"><select id="years"><option value="10">10 years</option><option value="15">15 years</option><option value="20">20 years</option><option value="25">25 years</option><option value="30">30 years</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="extra">Extra a month</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="extra" inputmode="decimal" autocomplete="off" aria-describedby="e-extra"></div><p class="ui-error" id="e-extra" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+  </form>
+  <div class="once"><button class="ui-btn ui-btn--ghost" type="button" id="once-add"><i data-ui-icon="plus sm"></i>Add a one-off payment</button>
+    <div class="once__row" id="once" hidden><div class="ui-field"><label class="ui-label" for="lump">One-off payment</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="lump" inputmode="decimal" autocomplete="off" aria-describedby="e-lump"></div><p class="ui-error" id="e-lump" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="lump-y">In</label><span class="ui-select"><select id="lump-y"></select></span></div><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" id="once-off">Remove</button></div></div>
+  <p class="old" id="old" hidden>Still for your earlier figures</p>
+  <dl class="ends" id="ends"><div><dt>Paid off</dt><dd id="s-end"></dd></div><div><dt>You pay a month</dt><dd id="s-pay"></dd></div><div><dt>Interest in total</dt><dd id="s-int"></dd></div><div id="s-save-box"><dt>Paying extra saves</dt><dd id="s-save"></dd></div></dl>
+  <section class="see"><div class="see__head"><h2 id="c-title"></h2><span class="ui-segment" role="group" aria-label="Chart shows" id="view"><button type="button" value="owed" aria-pressed="true">What you owe</button><button type="button" value="split" aria-pressed="false">Where payments go</button></span></div>
+    <div class="plot" id="plot"><svg id="svg" role="img"></svg><input class="ui-range" type="range" id="pick" min="0" step="1" aria-label="Year"><ul class="ui-legend" id="legend"></ul></div>
+    <aside class="at" id="at" aria-live="off"></aside></section>
+  <section class="years"><h2>Every year</h2><table class="ui-table ui-table--compact"><thead><tr><th>Year</th><th class="is-num paid">Paid</th><th class="is-num">Interest</th><th class="is-num">Off the loan</th><th class="is-num">Still owed</th></tr></thead><tbody id="tb"></tbody></table><button class="ui-btn" type="button" id="all"></button></section>
+  <p class="note">The rate stays the same to the end. You pay once a month from January 2027. Extra payments are allowed at any time, without a fee.</p>
+</main>
+<script>
+/* The same home, loan and rules in every option of this type. An invented lender. */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], by = (id) => document.getElementById(id);
+const US = { price: 680000, deposit: 120000, rate: 6.1, years: 30, council: 2100, cover: 1680 };
+const LEAST = 0.05, FREE = 0.2; // the smallest deposit we lend on, and the deposit from which there is no loan insurance
+const dollars = (n) => (Math.round(n) < 0 ? '\u2212' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-AU');
+const plain = (n) => Math.round(n).toLocaleString('en-AU');
+const part = (n) => `${+(n * 100).toFixed(1)}%`;
+const rateText = (n) => `${n.toFixed(2)}%`;
+const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+/* 680000, $680,000, 680k and 1.2m are all read. Anything else is no number. */
+const readMoney = (t) => { const m = /^(\d*\.?\d+)(k|m)?$/.exec(String(t).toLowerCase().replace(/[$,\s]/g, '')); return m ? m[1] * ({ k: 1e3, m: 1e6 }[m[2]] || 1) : NaN; };
+const readRate = (t) => { const s = String(t).replace(/[%\s]/g, '').replace(',', '.'); return /^\d*\.?\d+$/.test(s) ? +s : NaN; };
+const insuranceShare = (d) => (d >= FREE ? 0 : d >= 0.15 ? 0.01 : d >= 0.1 ? 0.018 : 0.03);
+const repayment = (loan, rate, years) => { const n = years * 12, r = rate / 1200; return r ? (loan * r) / (1 - (1 + r) ** -n) : loan / n; };
+function work(f) {
+  const base = Math.max(0, f.price - f.deposit), share = f.deposit / f.price, fee = Math.round(base * insuranceShare(share)), loan = base + fee;
+  const pay = repayment(loan, f.rate, f.years), council = (f.council || 0) / 12, cover = (f.cover || 0) / 12;
+  return { base, share, fee, loan, pay, council, cover, total: pay + council + cover, interest: pay * f.years * 12 - loan };
+}
+/* The first payment is in January 2027. */
+const monthAt = (n, short) => { const m = ui.date.MONTHS[(n - 1) % 12]; return `${short ? m.slice(0, 3) : m} ${2027 + Math.floor((n - 1) / 12)}`; };
+function faults(f) {
+  const e = {};
+  if (!(f.price >= 50000)) e.price = Number.isNaN(f.price) ? 'Enter the price of the home, such as 680,000' : 'Enter the whole price, such as 680,000';
+  else if (f.price > 10e6) e.price = 'We lend on homes up to $10,000,000';
+  if (Number.isNaN(f.deposit)) e.deposit = 'Enter your deposit, such as 120,000';
+  else if (!e.price && f.deposit >= f.price) e.deposit = 'This pays for the whole home, so you need no loan';
+  else if (!e.price && f.deposit < f.price * LEAST) e.deposit = `We lend from a deposit of 5%, which is ${dollars(f.price * LEAST)} here`;
+  if (!(f.rate > 0 && f.rate <= 20)) e.rate = 'Enter a rate between 0.1 and 20, such as 6.10';
+  for (const k of ['council', 'cover']) if (k in f && Number.isNaN(f[k])) e[k] = 'Enter an amount, or 0';
+  return e;
+}
+/* Shows or clears the message under a field without drawing the field again. */
+function mark(input, msg) {
+  const box = input.closest('.ui-field'), p = $('.ui-error', box);
+  p.hidden = !msg; if (msg) $('span', p).textContent = msg;
+  msg ? input.setAttribute('aria-invalid', 'true') : input.removeAttribute('aria-invalid');
+}
+let sayAt; const sayLater = (t) => { clearTimeout(sayAt); sayAt = setTimeout(() => ui.say(t), 900); };
+
+/* A press beside the digits of a field that already has the focus would put the cursor in front of them, and the new figure would run into the old one. */
+document.addEventListener('click', (e) => { const i = e.target; if (i.matches?.('.ui-input--num')) setTimeout(() => { if (i === document.activeElement && i.value && i.selectionStart === 0 && i.selectionEnd === 0) i.select(); }); });
+
+/* ---------- This option ---------- */
+const FIRST = 2027, HOME = US.price;
+const start = () => ({ loan: work(US).loan, rate: US.rate, years: US.years, extra: 300, lump: 0, lumpY: 2030 });
+let settled = start(); // what counted before this field was typed in: a half-typed figure is not an "earlier figure"
+let f = start(), good = { ...f }, at = 10, kept = 10, // `kept` is the year somebody chose; `at` is the one on show
+   view = 'owed', all = false, opened = new Set(), P, N;
+/* Month by month, then added up by calendar year. */
+function run(o, plainOnly) {
+  const pay = repayment(o.loan, o.rate, o.years), r = o.rate / 1200, months = []; let left = o.loan;
+  for (let m = 1; left > 0.005 && m <= o.years * 12; m++) {
+    const i = left * r, y = FIRST + Math.floor((m - 1) / 12); let off = pay - i; if (!plainOnly) { off += o.extra; if (o.lump && y === o.lumpY && (m - 1) % 12 === 0) off += o.lump; }
+    off = Math.min(off, left); left -= off; months.push({ m, y, i, off, left });
+  }
+  const ys = []; for (const x of months) { let y = ys.at(-1); if (!y || y.y !== x.y) ys.push(y = { y: x.y, i: 0, off: 0, months: [] }); y.i += x.i; y.off += x.off; y.left = x.left; y.months.push(x); }
+  const turn = months.find((x) => x.off > x.i && !(o.lump && !plainOnly && x.y === o.lumpY && (x.m - 1) % 12 === 0));
+  return { pay, months, ys, n: months.length, interest: months.reduce((s, x) => s + x.i, 0), turn };
+}
+function problems() { const e = {}; if (!(f.loan >= 1000)) e.loan = 'Enter what you borrow, such as 565,600'; else if (f.loan > 10e6) e.loan = 'We lend up to $10,000,000'; if (!(f.rate > 0 && f.rate <= 20)) e.rate = 'Enter a rate between 0.1 and 20'; if (Number.isNaN(f.extra)) e.extra = 'Enter an amount, or 0'; if (Number.isNaN(f.lump)) e.lump = 'Enter an amount, or 0'; return e; }
+const extraOn = () => good.extra > 0 || good.lump > 0;
+function draw(typed) {
+  const bad = problems(); for (const k of ['loan', 'rate', 'extra', 'lump']) if (typed !== k || !bad[k]) mark(by(k), bad[k] || '');
+  const old = Object.keys(bad).length > 0; if (old) good = { ...settled }; else { good = { ...f }; if (!typed) settled = good; } by('old').hidden = !old; for (const id of ['ends', 'at']) by(id).classList.toggle('is-old', old);
+  P = run(good); N = run(good, true); at = Math.min(kept, P.ys.length);
+  const set = (id, h) => { by(id).innerHTML = h; };
+  set('s-end', monthAt(P.n)); set('s-pay', `${dollars(P.pay + good.extra)}${good.extra ? ` <small class="ui-muted">with ${dollars(good.extra)} extra</small>` : ''}`); set('s-int', dollars(P.interest));
+  const cut = N.n - P.n, y = Math.floor(cut / 12), m = cut % 12; by('s-save-box').hidden = !extraOn();
+  set('s-save', `${dollars(N.interest - P.interest)} <small class="ui-muted">and ${[y && count(y, 'year'), m && count(m, 'month')].filter(Boolean).join(' ') || 'no time'}</small>`);
+  by('pick').max = good.years; chart(); point(); table();
+}
+const X0 = 48, H = 280; let W = 700, h = 280, bottom, top0 = 24, xOf, yOf;
+function chart() {
+  const svg = by('svg'); W = svg.clientWidth || 700; h = svg.clientHeight || H; bottom = h - 24; svg.setAttribute('viewBox', `0 0 ${W} ${h}`);
+  const n = good.years; xOf = (y) => X0 + ((W - X0 - 10) * y) / n; const g = [], line = (a) => a.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
+  const nice = (v) => { const p = 10 ** Math.floor(Math.log10(v)); return [1, 2, 2.5, 5, 10].map((k) => k * p).find((k) => k >= v); };
+  const max = view === 'owed' ? good.loan : Math.max(...P.ys.map((y) => y.i + y.off), 1), stepV = nice(max / 4), hi = Math.ceil(max / stepV) * stepV;
+  yOf = (v) => bottom - ((bottom - top0) * Math.min(v, hi)) / hi;
+  for (let v = 0; v <= hi; v += stepV) g.push(`<line class="${v ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${X0}" x2="${W - 10}" y1="${yOf(v)}" y2="${yOf(v)}"/><text class="ui-chart__tick" x="${X0 - 8}" y="${yOf(v) + 4}" text-anchor="end">${v ? `$${hi >= 2e6 ? `${+(v / 1e6).toFixed(2)}m` : v >= 1000 ? `${+(v / 1000).toFixed(1)}k` : v}` : '0'}</text>`);
+  for (let y = 0; y <= n; y += n > 15 ? (W < 500 ? 10 : 5) : W < 500 ? 5 : 2) g.push(`<text class="ui-chart__tick" x="${xOf(y)}" y="${h - 6}" text-anchor="${y ? (y === n ? 'end' : 'middle') : 'start'}">${FIRST + y}</text>`);
+  if (view === 'owed') {
+    const pts = (r) => [[xOf(0), yOf(good.loan)], ...r.ys.map((y, i) => [xOf(i === r.ys.length - 1 ? r.n / 12 : i + 1), yOf(y.left)])], p = pts(P);
+    g.push(`<path class="ui-chart__bar ui-s1 owed" d="${line(p)}L${p.at(-1)[0]} ${bottom}L${X0} ${bottom}Z"/>`); if (extraOn()) g.push(`<path class="plain" d="${line(pts(N))}"/>`); g.push(`<path class="ui-chart__line ui-s1" d="${line(p)}"/>`);
+    if (P.n < good.years * 12) { const x = p.at(-1)[0]; g.push(`<circle class="ui-chart__dot ui-s1" cx="${x}" cy="${bottom}" r="5"/><text class="mark" x="${W - x > 70 ? x + 9 : x - 34}" y="${bottom - 7}" text-anchor="${W - x > 70 ? 'start' : 'end'}">Paid off</text>`); }
+  } else P.ys.forEach((y, i) => { const w = Math.max(2, xOf(1) - xOf(0) - 3), x = xOf(i) + 1.5, a = yOf(y.i), b = yOf(y.i + y.off); g.push(`<rect class="ui-chart__bar ui-s2" x="${x}" width="${w}" y="${a}" height="${bottom - a}"/><rect class="ui-chart__bar ui-s1" x="${x}" width="${w}" y="${b}" height="${Math.max(0, a - b - 1)}"/>`); });
+  if (P.turn && P.turn.m > 1 && view === 'split') { const x = xOf((P.turn.m - 1) / 12), end = x > W - 230; g.push(`<line class="turn" x1="${x}" x2="${x}" y1="14" y2="${bottom}"/><text class="mark" x="${x + (end ? -6 : 6)}" y="12" text-anchor="${end ? 'end' : 'start'}">${W < 500 ? `${P.turn.y}: half and half` : `From ${monthAt(P.turn.m, 1)} more than half pays off the loan`}</text>`); }
+  g.push('<g id="now"></g>'); svg.innerHTML = g.join('');
+  by('c-title').textContent = view === 'owed' ? 'What you still owe' : 'What each year of payments goes to';
+  by('legend').innerHTML = view === 'owed' ? `<li class="ui-s1">${extraOn() ? 'With the extra payments' : 'Still owed'}</li>${extraOn() ? '<li class="ui-s0">Without them</li>' : ''}` : '<li class="ui-s2">Interest</li><li class="ui-s1">Off the loan</li>';
+  svg.setAttribute('aria-label', view === 'owed' ? `What you owe falls from ${dollars(good.loan)} to zero in ${monthAt(P.n)}` : `Interest falls from ${dollars(P.ys[0].i)} in the first year`);
+}
+function point() {
+  const done = at >= P.ys.length, y = P.ys[at - 1], left = at ? y.left : good.loan, sofar = P.months.slice(0, at * 12), paid = sofar.reduce((s, x) => s + x.i, 0), other = at ? N.ys[Math.min(at, N.ys.length) - 1].left : good.loan;
+  const x = view === 'owed' ? xOf(done ? P.n / 12 : at) : xOf(Math.max(0, at - 0.5));
+  by('now').innerHTML = `<line class="pick" x1="${x}" x2="${x}" y1="${top0}" y2="${bottom}"/>${view === 'owed' ? `<circle class="ui-chart__dot ui-s1" cx="${x}" cy="${yOf(left)}" r="5"/>` : ''}`;
+  const p = by('pick'); p.value = at; p.style.setProperty('--v', `${(at / p.max) * 100}%`); p.setAttribute('aria-valuetext', at ? `End of ${FIRST + at - 1}: ${dollars(left)} still owed` : `Start: ${dollars(left)} owed`);
+  by('at').innerHTML = `<h3>${at ? (done ? `${monthAt(P.n)}` : `End of ${FIRST + at - 1}`) : 'On the first day'}</h3><p>${at ? (done ? 'The loan is paid off' : `After ${count(at, 'year')}`) : 'Before the first payment'}</p><dl><dt class="${view === 'owed' ? 'ui-s1' : ''}">Still owed</dt><dd><b>${dollars(left)}</b></dd>${extraOn() && at ? `<dt>Without extra</dt><dd>${dollars(other)}</dd>` : ''}<dt class="${view === 'split' ? 'ui-s1' : ''}">Paid off the loan</dt><dd>${dollars(good.loan - left)}</dd><dt class="${view === 'split' ? 'ui-s2' : ''}">Interest so far</dt><dd>${dollars(paid)}</dd></dl>`;
+  $$('#at dt[class=""]').forEach((d) => d.removeAttribute('class'));
+  $$('#tb tr.is-at').forEach((r) => r.classList.remove('is-at')); $(`#tb tr[data-y="${FIRST + at - 1}"]`)?.classList.add('is-at');
+}
+function table() {
+  const n = P.ys.length, shown = all ? P.ys : P.ys.slice(0, 5);
+  by('tb').innerHTML = shown.map((y) => `<tr data-y="${y.y}"><td><button class="ui-btn ui-btn--ghost ui-btn--sm ui-num" type="button" aria-expanded="${opened.has(y.y)}" data-open="${y.y}" aria-label="${y.y}, months">${ui.icon(opened.has(y.y) ? 'chevron-down' : 'chevron-right', 'sm')}${y.y}</button></td><td class="is-num paid">${dollars(y.i + y.off)}</td><td class="is-num">${dollars(y.i)}</td><td class="is-num">${dollars(y.off)}</td><td class="is-num">${dollars(y.left)}</td></tr>${opened.has(y.y) ? y.months.map((m) => `<tr class="mo"><td>${ui.date.MONTHS[(m.m - 1) % 12].slice(0, 3)}</td><td class="is-num paid">${dollars(m.i + m.off)}</td><td class="is-num">${dollars(m.i)}</td><td class="is-num">${dollars(m.off)}</td><td class="is-num">${dollars(m.left)}</td></tr>`).join('') : ''}`).join('');
+  by('all').hidden = n <= 5; by('all').textContent = all ? 'Show the first 5 years' : `Show all ${n} years`;
+  $(`#tb tr[data-y="${FIRST + at - 1}"]`)?.classList.add('is-at');
+}
+const tell = () => { if (!Object.keys(problems()).length) sayLater(`Paid off ${monthAt(P.n)}, ${dollars(P.interest)} interest`); };
+for (const k of ['loan', 'rate', 'extra', 'lump']) {
+  by(k).addEventListener('input', () => { f[k] = by(k).value.trim() === '' && (k === 'extra' || k === 'lump') ? 0 : (k === 'rate' ? readRate : readMoney)(by(k).value); draw(k); tell(); });
+  by(k).addEventListener('change', () => { if (!Number.isNaN(f[k])) { const t = k === 'rate' ? f[k].toFixed(2) : plain(f[k]); if (t !== by(k).value) ui.write(by(k), t); } draw(); });
+}
+by('years').addEventListener('change', (e) => { f.years = +e.target.value; lumpYears(); draw(); tell(); });
+by('in').addEventListener('submit', (e) => e.preventDefault());
+/* Only years in which there is still a loan. */
+const lumpYears = () => { by('lump-y').innerHTML = Array.from({ length: f.years }, (_, i) => `<option>${FIRST + i}</option>`).join(''); f.lumpY = Math.min(f.lumpY, FIRST + f.years - 1); by('lump-y').value = f.lumpY; };
+by('lump-y').addEventListener('change', (e) => { f.lumpY = +e.target.value; draw(); tell(); });
+const once = (on) => { by('once').hidden = !on; by('once-add').hidden = on; };
+by('once-add').addEventListener('click', () => { once(true); f.lump = 10000; by('lump').value = plain(10000); by('lump-y').value = f.lumpY; draw(); by('lump').focus(); by('lump').select(); });
+by('once-off').addEventListener('click', () => { once(false); f.lump = 0; draw(); by('once-add').focus(); });
+by('view').addEventListener('ui:change', (e) => { view = e.detail.value; if (!at && view === 'split') at = kept = 1; chart(); point(); });
+by('pick').addEventListener('input', (e) => { kept = at = Math.min(+e.target.value, P.ys.length); point(); });
+const near = (e) => { const b = by('svg').getBoundingClientRect(), v = ((e.clientX - b.left - X0) / (W - X0 - 10)) * good.years; at = Math.max(view === 'split' ? 1 : 0, Math.min(P.ys.length, view === 'split' ? Math.ceil(v) : Math.round(v))); point(); };
+/* A press keeps the year. Pointing only looks: on the way out the kept year comes back. */
+by('svg').addEventListener('pointerdown', (e) => { near(e); kept = at; });
+by('svg').addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' && !e.buttons) return; near(e); if (e.buttons) kept = at; });
+by('svg').addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && at !== kept) { at = Math.min(kept, P.ys.length); point(); } });
+by('tb').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (!b) return; const y = +b.dataset.open; opened.has(y) ? opened.delete(y) : opened.add(y); table(); $(`[data-open="${y}"]`).focus({ preventScroll: true }); });
+by('all').addEventListener('click', () => { all = !all; table(); });
+let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; chart(); point(); } });
+document.addEventListener('ui:state', () => {
+  f = start(); at = kept = 10; view = 'owed'; all = false; opened.clear(); const s = ui.state;
+  if (s === 'no-extra') f.extra = 0; if (s === 'where-payments-go') view = 'split'; if (s === 'one-off') f.lump = 40000; if (s === 'months-open') { opened.add(2027); at = kept = 1; } if (s === 'wrong-figure') f.rate = NaN;
+  good = settled = s === 'wrong-figure' ? start() : { ...f }; once(f.lump > 0);
+  $$('#view button').forEach((b) => b.setAttribute('aria-pressed', b.value === view)); by('loan').value = plain(f.loan); by('rate').value = f.rate ? f.rate.toFixed(2) : ''; by('years').value = f.years; by('extra').value = plain(f.extra); by('lump').value = plain(f.lump); lumpYears(); draw();
+});
+</script>
+</body>
+</html>

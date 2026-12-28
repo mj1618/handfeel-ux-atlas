@@ -263,9 +263,12 @@
   const step = () => STEPS.indexOf(at.page), foot = $('#next');
   const words = () => { const k = step(); $('#far').value = done(); $('#far').setAttribute('aria-valuetext', `${done()} of 19 items counted`); $('#before').hidden = k === 0; foot.textContent = k < 4 ? 'Next shelf' : k === 4 ? 'Check the count' : 'Finish the count'; foot.disabled = k === 5 && done() < 19; };
   onPlace = () => { const k = step(); document.body.classList.toggle('is-task', k > -1); document.body.classList.toggle('is-done', k === 6 || finished); $('#leave span').textContent = finished ? 'Close' : 'Save and leave'; $('#saved').textContent = finished ? '' : offline ? 'Kept on this device' : $('#saved').textContent; if (k > -1) { words(); $$('.ui-toast [data-ui-dismiss]').forEach((b) => b.click()); } };
+  /* A field that is put in order at every key: the text goes in the way typing does, so Ctrl+Z keeps working. */
+  let tidying = false; const undoing = (e) => !!e?.inputType?.startsWith('history');
+  const retype = (el, text) => { if (el.value === text) return; if (document.activeElement !== el) { el.value = text; return; } tidying = true; el.select(); if (!document.execCommand(text ? 'insertText' : 'delete', false, text)) el.value = text; tidying = false; };
   const time = () => new Date().toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' });
   document.addEventListener('input', (e) => {
-    const f = e.target.closest('[data-count-of]'); if (!f) return; f.value = f.value.replace(/\D/g, '').slice(0, 5);
+    if (tidying) return; const f = e.target.closest('[data-count-of]'); if (!f) return; if (!undoing(e)) retype(f, f.value.replace(/\D/g, '').slice(0, 5));
     const i = every.find((x) => x.id === f.dataset.countOf); i.count = f.value === '' ? null : +f.value; words(); $('#saved').textContent = offline ? 'Kept on this device' : `Saved ${time()}`;
     f.parentElement.querySelector('output').replaceChildren(); f.parentElement.querySelector('output').className = '';
   });

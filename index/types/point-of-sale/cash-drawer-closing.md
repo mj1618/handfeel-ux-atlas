@@ -4,7 +4,7 @@
 Count notes and coins, then see if the drawer is short or over, and what goes to the bank.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The end of a shift or a day at any till that takes cash.
 - Avoid when: Nobody pays in cash. Then a daily list of card payments is enough.
@@ -61,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column: notes, then coins, with the sum and Compare fixed at the bottom. The result then stands on top, and the count stays below for corrections. The number keypad opens for each field.
+One column: notes, then coins, with the sum and Compare fixed at the bottom. The result then stands on top, and the count stays below for corrections. While a number is corrected, the bar at the bottom shows the new difference and "See the result". The number keypad opens for each field.
 
 ## Accessibility
 
@@ -90,3 +90,11 @@ One column: notes, then coins, with the sum and Compare fixed at the bottom. The
 - [Stock difference finder](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/find-the-difference.md) in Stock and receiving: For each count that differs it names the likely cause, and one press repairs it.
 - [Statement tick-off](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/statement-tick-off.md) in Bank reconciliation: Tick every entry that is on the statement until the difference is 0.00, then close.
 - [Stock by location](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/counts-by-place.md) in Stock and receiving: Every product shows what can be sold; open it to see where it is and what is promised.
+
+## Tested by agents, not by people
+
+- Feel: Honest and unhurried. It asks for the count first, then says short or over in words.
+- Reached 4 of 10 goals, 1 presses on average, ease 3 of 7
+- Easy: Enter walks through the fields and compares after the last one; A $2 difference points at one $2 coin and goes to its field; It works out what to put in the bank bag
+- Hard: The expected sum is hidden until the end, so the first Compare can come too early; When no single coin or sale explains the gap, it can only say so
+- Verdict: ship

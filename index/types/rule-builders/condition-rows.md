@@ -45,6 +45,8 @@ Rebuild it with the product's own components.
 - Turn on rule stops at the first incomplete condition, marks it and puts the focus there
 - The first press in a number selects it, so typing replaces it
 - Turn on rule takes a double press as one
+- While the rule is on, a change waits: the badge says "On, not saved" and Discard and Save changes take the place of Turn off rule. Discard has Undo
+- Typing the first letters in a select goes to the field with that name, "deliv" to Delivery method
 
 ## States
 
@@ -65,7 +67,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Each condition takes two lines: field and remove, then comparison and value (three lines for a list of values). "33 orders left" stands under it. Count and matches come after the rule.
+Each condition takes two lines: field and remove, then comparison and value (three lines for a list of values). "33 orders left" stands under it. Count, matches and the search come after the rule. While changes wait, Discard and Save changes stand in a bar at the bottom edge.
 
 ## Accessibility
 
@@ -101,8 +103,8 @@ Each condition takes two lines: field and remove, then comparison and value (thr
 ## Tested by agents, not by people
 
 - Feel: The safe choice: every press moves the count, and a missing order tells you which condition kept it out.
-- Reached 8 of 10 goals, 3.2 presses on average, ease 5.2 of 7
+- Reached 8 of 10 goals, 3.2 presses on average, ease 5.3 of 7
 - Easy: The count, the list and the sentence follow every key; Looking up one order gives a yes or no for each condition, with the value of that order; When nothing matches, it names the condition to take out
-- Hard: A new condition costs 8 presses: field, comparison, value list; A second case with or does not fit in the same rule; On a phone the count is below the rows, out of sight while you change them
+- Hard: A new condition costs 8 presses: field, comparison, value list; A second case with or does not fit in the same rule; On a phone the count and the search are below the rows, out of sight while you change them
 - Still open: On a phone the count is not in view while a condition is changed
 - Verdict: ship

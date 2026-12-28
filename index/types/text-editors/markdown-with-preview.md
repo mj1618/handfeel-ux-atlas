@@ -3,7 +3,7 @@
 
 Type plain text with symbols such as ## on the left, and see the page on the right.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Developers and technical writers, and text that is stored in files and compared line by line.

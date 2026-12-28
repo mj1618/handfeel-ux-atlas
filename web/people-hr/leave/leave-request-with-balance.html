@@ -23,7 +23,7 @@
 
   /* ---- this option ---- */
   .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr); gap: 0 var(--sp-12); margin-top: var(--sp-6); align-items: start; }
-  .form { display: grid; gap: var(--sp-5); } .when { display: grid; grid-template-columns: minmax(0, 1fr) 148px; gap: var(--sp-2) var(--sp-3); align-items: end; }
+  .form { display: grid; gap: var(--sp-5); } .when { display: grid; grid-template-columns: minmax(0, 1fr) 148px; gap: var(--sp-2) var(--sp-3); align-items: start; } .when > .ui-select { margin-top: 26px; }
   .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .acts__sum { display: none; }
   .sum { display: grid; gap: var(--sp-6); padding-left: var(--sp-8); border-left: 1px solid var(--line); min-width: 0; }
   .big { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .big + .quiet { margin-top: 2px; }
@@ -132,7 +132,7 @@ const PRESET = {
 const KIND = { annual: 'annual leave', sick: 'sick leave', care: 'family or carer’s leave', unpaid: 'unpaid leave' };
 
 function parts() { // one day: morning or afternoon; several days: from midday, until midday
-  const one = form.from && form.from === form.to, want = one ? [['', 'Whole day'], ['am', 'Morning only'], ['pm', 'Afternoon only']] : [['', 'Whole day'], ['pm', 'From midday']], sel = $('from-part');
+  const one = form.from && form.from === form.to, want = one ? [['', 'Whole day'], ['am', 'Morning'], ['pm', 'Afternoon']] : [['', 'Whole day'], ['pm', 'From midday']], sel = $('from-part');
   if (sel.dataset.one !== String(!!one)) { sel.dataset.one = !!one; sel.innerHTML = want.map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); if (!want.some(([v]) => v === form.fromPart)) form.fromPart = ''; }
   sel.value = form.fromPart; $('to-part').value = form.toPart; $('to-part-box').hidden = !!one;
 }
@@ -186,16 +186,19 @@ function draw(speak) {
   $('to').setAttribute('aria-invalid', !!bad && !past); $('from').setAttribute('aria-invalid', !!past);
   c = form.from && form.to && !bad ? costOf() : null;
   const long = c && c.rows.length > 14, isShort = c && form.kind === 'annual' && !form.unpaid && lowest(form) < 0, left = c && form.kind === 'annual' ? r1(balance(form.to, [plan()]) + form.unpaid) : null;
+  const thin = c && !isShort && form.kind !== 'sick' && c.rows.some((r) => r.n && inOn(r.s, AWAY.concat(plan())) < NEEDED), few = thin ? 'too few people in' : ''; // also in the phone bar, where the team part is below the fold
   $('goes').textContent = form.kind === 'sick' ? 'Goes to Grace Nakamura, to know, not to decide.' : `Goes to Grace Nakamura${long ? ', then to Owen Lindqvist in HR, because it is longer than two weeks' : ''}. You get an email when it is answered.`;
   $('send').textContent = !c || !c.days ? (form.kind === 'sick' && c ? 'Report sick leave' : 'Send request') : form.kind === 'sick' ? 'Report sick leave' : `Request ${days(c.days)}`;
-  $('bar').innerHTML = !c ? '<small>Choose the days</small>' : `<b>${cap(days(c.days))}</b>${left === null ? '' : `<small class="${left < 0 ? 'is-bad' : ''}">${left < 0 ? `${r1(-left)} too many` : `${left} left after`}</small>`}`;
+  $('bar').innerHTML = !c ? '<small>Choose the days</small>' : `<b>${cap(days(c.days))}</b>${left === null ? (few ? `<small>${cap(few)}</small>` : '') : `<small class="${left < 0 ? 'is-bad' : ''}">${left < 0 ? `${r1(-left)} too many` : `${left} left after${few ? `, ${few}` : ''}`}</small>`}`;
   $('sum').innerHTML = !c ? `<div class="none"><p class="big">You have ${days(START)} today</p><p class="quiet">Choose the first and last day. You see here how many days it takes, what is left, and who else is away. You earn ${EARN} days a month, so later leave has more to draw on.</p></div>`
     : `<div><p class="big">${c.days || form.kind === 'annual' ? `${cap(days(c.days))} of ${KIND[form.kind]}` : cap(KIND[form.kind])}</p><p class="quiet">${sayRange(form.from, form.to, 1)}${form.from === form.to && form.fromPart ? (form.fromPart === 'pm' ? ', afternoon' : ', morning') : c.rows.length > c.days ? `, ${c.rows.length} days in a row` : ''}</p>${weeksTable(c)}${notCounted(c)}</div>${short(c)}${calc(c)}${isShort ? '' : team(c)}`;
-  if (speak && c) ui.say(`${days(c.days)} of ${KIND[form.kind]}${left === null ? '' : left < 0 ? `, ${r1(-left)} too many` : `, ${left} left after`}`);
+  if (speak && c) ui.say(`${days(c.days)} of ${KIND[form.kind]}${left === null ? '' : left < 0 ? `, ${r1(-left)} too many` : `, ${left} left after`}${few ? `, ${few}` : ''}`);
 }
 function setDates(from, to, quiet) { form.from = from; form.to = to; form.unpaid = 0; $('from-box').uiSet?.(from); $('to-box').uiSet?.(to); draw(!quiet); }
 $('from-box').addEventListener('ui:change', (e) => { form.from = e.detail.value || ''; form.unpaid = 0; if (form.from && (!form.to || form.to < form.from)) { form.to = form.from; $('to-box').uiSet(form.to); } draw(true); });
 $('to-box').addEventListener('ui:change', (e) => { form.to = e.detail.value || ''; form.unpaid = 0; draw(true); });
+for (const [i, next] of [['from', 'to'], ['to', 'send']]) $(i).addEventListener('keydown', (e) => { // Enter takes the date and goes on; it never sends a leave with only one date set
+  if (e.key !== 'Enter') return; e.preventDefault(); const typed = $(i).value.trim(); $(next).focus(); if (typed && !$(`${i}-box`).uiValue) $(i).focus(); else $(next).select?.(); });
 $('kind').onchange = (e) => { form.kind = e.target.value; form.unpaid = 0; draw(true); };
 $('from-part').onchange = (e) => { form.fromPart = e.target.value; form.unpaid = 0; draw(true); }; $('to-part').onchange = (e) => { form.toPart = e.target.value; form.unpaid = 0; draw(true); };
 $('sum').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;

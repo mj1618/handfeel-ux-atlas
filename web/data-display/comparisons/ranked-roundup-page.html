@@ -45,7 +45,7 @@
     .intro { padding: var(--sp-5) 0 var(--sp-4); } .intro .lead { font-size: var(--fs-14); line-height: 21px; } .chips .f { min-height: 44px; padding: 0 14px; } .chips p { flex: 1 1 100%; margin: 0; }
     .all thead, .all .pic { display: none; } .all, .all tbody { display: block; } .all tbody tr { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 8px; padding: 9px 0; border-bottom: 1px solid var(--line); } .all tbody tr[hidden] { display: none; } .all :is(th, td) { height: auto; padding: 0; border: 0; } .all .rank { grid-row: 1 / span 2; width: auto; } .all th.name { grid-column: 2; } .all .score { grid-column: 3; grid-row: 1; } .all .for { grid-column: 2; grid-row: 2; font-size: var(--fs-13); } .all .price { grid-column: 3; grid-row: 2; font-size: var(--fs-13); color: var(--text-muted); }
     .one { scroll-margin-top: 68px; padding-bottom: var(--sp-8); margin-bottom: var(--sp-8); } .one__in { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .one h2 { font-size: 20px; line-height: 27px; } .one__top p { font-size: var(--fs-14); line-height: 20px; } .gb { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .one__do .ui-btn { flex: 1 1 100%; } .one__in > div > p { line-height: 25px; }
-    .jump { position: fixed; inset: 0 0 auto; z-index: 5; display: block; background: var(--surface); border-bottom: 1px solid var(--line-press); } .jump[hidden] { display: none; } .jump button { display: flex; align-items: center; gap: 8px; width: 100%; height: 52px; padding: 0 var(--sp-4); border: 0; background: none; color: var(--text); font: inherit; text-align: left; } .jump button b { flex: 1; min-width: 0; font-weight: var(--fw-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .jump button span { color: var(--text-muted); font-size: var(--fs-13); }
+    .jump { position: fixed; inset: 0 0 auto; z-index: 5; display: block; background: var(--surface); border-bottom: 1px solid var(--line-press); } .jump[hidden] { display: none; } #jump-m [aria-current] { background: var(--wash-accent); font-weight: var(--fw-strong); } .jump button { display: flex; align-items: center; gap: 8px; width: 100%; height: 52px; padding: 0 var(--sp-4); border: 0; background: none; color: var(--text); font: inherit; text-align: left; } .jump button b { flex: 1; min-width: 0; font-weight: var(--fw-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .jump button span { color: var(--text-muted); font-size: var(--fs-13); }
   }
 </style>
 </head>
@@ -151,8 +151,10 @@ function spy() {
   const on = list(), y = 140; let now = null; for (const d of on) if ($(`#d-${d.id}`).getBoundingClientRect().top < y) now = d;
   if (pinned) now = RANK[here]; else if (on.length && innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && now) now = on.at(-1);
   $$('[data-side]').forEach((a) => { if (now && a.dataset.side === now.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-  $('#jump').hidden = !now; if (now) { $('#jump-n').textContent = `${now.rank} of 7`; $('#jump-t').textContent = now.name; }
+  $('#jump').hidden = !now; if (now) { $('#jump-n').textContent = `${now.rank} of 7`; $('#jump-t').textContent = now.name; $$('#jump-m [data-go]').forEach((b) => { if (b.dataset.go === now.id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
 }
+/* The list of names opens on the review you are at. */
+$('#jump-m').addEventListener('toggle', (e) => { if (e.newState === 'open') setTimeout(() => $('#jump-m [aria-current]')?.focus({ focusVisible: false })); });
 /* A jump moves the focus too, so Tab goes on from the review and not from the table. */
 function go(id, how) { here = RANK.findIndex((d) => d.id === id); pinned = true; $(`#d-${id}`).scrollIntoView({ block: 'start', ...(how && { behavior: how }) }); $(`#h-${id}`).focus({ preventScroll: true }); history.replaceState(null, '', `#d-${id}`); spy(); }
 /* After a jump the one you asked for stays marked until you scroll yourself, also when the page is too short to bring it to the top. */

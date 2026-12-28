@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What failures have in common</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; } .ui-page { gap: 20px; } h2 { font-size: var(--fs-20); line-height: 28px; } h3 { font-size: var(--fs-14); line-height: 20px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .bar .ui-tab { min-height: 36px; } .chips { display: flex; flex-wrap: wrap; gap: 8px; } .chips[hidden] { display: none; }
+  .plot { position: relative; height: 220px; margin-left: 40px; border-bottom: 1px solid var(--line-press); border-left: 1px solid var(--line-press); cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; } .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; } .plot circle { fill: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); } .plot .in { fill: var(--accent); } .gl { stroke: var(--line); }
+  .box { position: absolute; border: 2px solid var(--accent); background: color-mix(in oklab, var(--accent) 8%, transparent); pointer-events: none; border-radius: 3px; } .box[hidden] { display: none; }
+  .y, .x { position: absolute; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; } .y { right: calc(100% + 6px); transform: translateY(50%); } .x { top: calc(100% + 6px); transform: translateX(-50%); } .x:first-of-type { transform: none; }
+  .hint { margin: 28px 0 0 40px; }
+  .ans { display: grid; gap: 6px; padding-top: 20px; border-top: 1px solid var(--line-press); } .ans p { max-width: 76ch; }
+  .errs { display: grid; gap: 2px; margin: 8px 0 0; padding: 0; list-style: none; font-size: var(--fs-13); line-height: 20px; } .errs li { display: flex; flex-wrap: wrap; gap: 0 10px; } .errs b { font-weight: var(--fw-medium); color: var(--bad); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: var(--fs-13); } .key span { display: inline-flex; gap: 8px; align-items: center; } .key i { width: 12px; height: 12px; border-radius: 3px; } .a { background: var(--accent); } .o { background: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); }
+  .fs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 28px 40px; } .f h3 { display: flex; gap: 8px; justify-content: space-between; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-weight: var(--fw-strong); } .f h3 span { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); }
+  .v { display: grid; grid-template-columns: 112px minmax(0, 1fr) 44px; gap: 2px 10px; align-items: center; width: 100%; padding: 8px 6px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; font-size: var(--fs-13); line-height: 16px; text-align: left; cursor: pointer; } .v:hover { background: var(--wash-1); } .v > b { grid-row: 1 / 3; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .v.is-top > b { font-weight: var(--fw-strong); } .v i { height: 10px; min-width: 2px; border-radius: 2px; } .v em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; } .v em.q { color: var(--text-muted); }
+  .same summary { cursor: pointer; min-height: 32px; display: flex; gap: 6px; align-items: center; } .same .fs { margin-top: 12px; } .same summary .ui-icon { transition: transform var(--dur-1); } .same[open] summary .ui-icon { transform: rotate(90deg); }
+  @media (max-width: 640px) { .plot { height: 200px; margin-left: 34px; } .hint { margin-left: 0; } .v { grid-template-columns: 92px minmax(0, 1fr) 42px; } .same summary { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <div class="ui-spread"><h1 class="ui-title">What failures have in common</h1><button class="ui-btn" data-ui-menu="base" data-ui-align="end"><span data-ui-label>Compare with the same addresses</span><i data-ui-icon="chevron-down sm"></i></button></div>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="Look at" id="pre"><button aria-pressed="true" data-value="failed">Failed</button><button aria-pressed="false" data-value="slow">Slower than 2 s</button><button aria-pressed="false" data-value="refused">Refused</button></span><div class="chips" id="chips" hidden></div></div>
+  <section aria-label="Every request, by time and by how long it took"><div class="plot" id="plot"><svg id="svg" role="img"></svg><div class="box" id="box" hidden></div><div id="lab"></div></div><p class="ui-small ui-muted hint">Each dot is a request, 7:00 to 8:06 pm. Draw a box around the ones you wonder about.</p></section>
+  <section class="ans" id="ans" aria-live="polite"></section>
+  <div class="key" id="key"></div>
+  <section class="fs" id="fs" aria-label="Differences, largest first"></section>
+  <details class="same" id="same"><summary><i data-ui-icon="chevron-right sm"></i><span id="same-t"></span></summary><div class="fs" id="same-b"></div></details>
+</main>
+<div class="ui-menu ui-menu--sheet" id="base" popover aria-label="Compare with"><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-base="same"><i data-ui-icon="check"></i><span>Compare with the same addresses</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-base="all"><i data-ui-icon="check"></i><span>Compare with everything else</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="val" popover aria-label="This value"><div class="ui-menu__label" id="val-l"></div><button class="ui-menu__item" data-v="only"><i data-ui-icon="filter"></i><span>Look only at these</span></button><button class="ui-menu__item" data-v="not"><i data-ui-icon="eye-off"></i><span>Leave these out</span></button></div>
+
+<script>
+  /* Fernhill Homewares, an online shop. Monday 28 December 2026, 7:00 to 8:06 pm.
+     7:41 pm: release 4.18 goes to half of the visitors. From 7:42 pm, saved cards on 4.18 time out. All made up, always the same. */
+  const LOG = (() => {
+    let s = 41813; const r = () => (s = (s * 48271) % 2147483647) / 2147483647, pick = (a) => a[Math.floor(r() * a.length)], some = (w) => { let x = r() * w.reduce((n, i) => n + i[1], 0); for (const i of w) if ((x -= i[1]) < 0) return i[0]; return w[0][0]; };
+    const who = ['Hannah Ofori', 'Marcus Lindqvist', 'Priya Raghunathan', 'Tom Whitfield', 'Aroha Ngata', 'Jun Watanabe', 'Beatriz Carvalho', 'Oliver Brandt', 'Siobhan Keane', 'Daniel Mwangi', 'Leila Haddad', 'Grace Pemberton', 'Ivan Petrov', 'Chloe Marchetti', 'Samuel Adeyemi', 'Ingrid Solberg', 'Alexandria Featherstonehaugh-Montgomery', 'Rohan Desai', 'Mei Tran', 'Kirsty Douglas'];
+    const items = ['linen-duvet-cover', 'oak-side-table', 'stoneware-bowl-set', 'wool-throw', 'glass-carafe', 'brass-desk-lamp'], words = ['lamp', 'duvet+cover', 'oak+table', 'gift+card', 'towels'];
+    const all = [];
+    const add = (t, fail) => {
+      const kind = fail ? 'pay' : some([['item', 38], ['search', 15], ['basket', 16], ['pay', 14], ['stock', 9], ['login', 5], ['address', 3]]);
+      const x = { t, who: pick(who), release: t > 70860 && r() < .5 ? '4.18' : '4.17', country: some([['Australia', 74], ['New Zealand', 18], ['Singapore', 8]]), browser: some([['Chrome', 46], ['Safari', 38], ['Firefox', 9], ['Edge', 7]]), device: some([['Phone', 62], ['Computer', 38]]), server: pick(['web-1', 'web-2', 'web-3']), status: 200, method: 'GET', id: 'req_' + Math.floor(r() * 2e9 + 4e8).toString(36), basket: 48000 + Math.floor(r() * 900), total: Math.round((r() * 340 + 24) * 20) / 20, card: 1000 + Math.floor(r() * 8999) };
+      x.ms = Math.round(40 + r() * r() * 380);
+      if (kind === 'item') { x.path = '/products/' + pick(items); if (r() < .025) { x.path = '/products/rattan-mirror'; x.status = 404; x.err = 'Page not found'; } }
+      if (kind === 'search') x.path = '/search?q=' + pick(words);
+      if (kind === 'basket') { x.method = 'POST'; x.path = '/basket/items'; if (r() < .012) { x.status = 500; x.err = 'Gift card has no amount'; } }
+      if (kind === 'stock') { x.path = '/api/stock/' + pick(items); x.who = ''; if (r() < .03) { x.status = 503; x.err = 'Stock service is busy'; x.ms += 900; } }
+      if (kind === 'login') { x.method = 'POST'; x.path = '/sign-in'; if (r() < .12) { x.status = 401; x.err = 'Wrong password'; } }
+      if (kind === 'address') x.path = '/checkout/address';
+      if (kind === 'pay') {
+        x.method = 'POST'; x.path = '/checkout/pay'; x.pay = some([['Saved card', 34], ['New card', 48], ['Bank transfer', 18]]); x.ms = Math.round(420 + r() * 700);
+        if (fail) { x.pay = 'Saved card'; x.release = '4.18'; }
+        else if (t > 70920 && x.pay === 'Saved card') x.release = '4.17';
+        if (fail) { x.status = 504; x.err = 'Card provider timed out'; x.ms = 3020 + Math.round(r() * 160); }
+        else if (r() < .07) { x.status = 402; x.err = 'Card declined'; }
+      }
+      all.push(x);
+    };
+    for (let m = 0; m < 66; m++) {
+      const base = 68400 + m * 60; for (let i = 0, n = 18 + Math.round(r() * 9); i < n; i++) add(base + r() * 60);
+      if (m >= 42) for (let i = 0, n = [5, 9, 12, 11, 13, 10][m - 42] || 8 + Math.round(r() * 4); i < n; i++) add(base + (m === 42 ? 7 : 0) + r() * 52, true);
+    }
+    return all.sort((a, b) => a.t - b.t);
+  })();
+  /* what one request wrote down */
+  const linesOf = (x) => {
+    const L = [], put = (at, level, from, text) => L.push({ t: x.t + at / 1000, level, from, text, x, n: L.length });
+    if (x.pay) {
+      put(4, 'info', 'checkout', `Basket ${x.basket} is ready to pay, total $${x.total.toFixed(2)}`);
+      if (x.pay !== 'Bank transfer') put(12, 'info', 'payments', `Charging ${x.pay.toLowerCase()} ending ${x.card}, $${x.total.toFixed(2)}`);
+      if (x.status === 504) { put(3014, 'error', 'payments', 'Card provider timed out: no answer within 3000 ms'); put(3017, 'warn', 'checkout', `Payment not taken, basket ${x.basket} kept`); }
+      else if (x.status === 402) put(x.ms - 9, 'warn', 'payments', 'Card declined by the bank: insufficient funds');
+      else put(x.ms - 9, 'info', 'payments', `Payment accepted, $${x.total.toFixed(2)}`);
+    } else if (x.status >= 500) put(x.ms - 5, 'error', x.path.startsWith('/api') ? 'stock' : 'basket', x.err);
+    put(x.ms, x.status >= 500 ? 'error' : x.status >= 400 ? 'warn' : 'info', 'web', `${x.method} ${x.path} ${x.status} in ${x.ms} ms`);
+    return L;
+  };
+  const clock = (t, sec = true) => { const h = Math.floor(t / 3600) % 24, m = Math.floor(t / 60) % 60, z = (n) => String(n).padStart(2, '0'); return `${h % 12 || 12}:${z(m)}${sec ? ':' + z(Math.floor(t % 60)) : ''} ${h < 12 ? 'am' : 'pm'}`; };
+  const took = (ms) => (ms < 1000 ? ms + ' ms' : (ms / 1000).toFixed(1) + ' s');
+  const num = (n) => n.toLocaleString('en-AU');
+
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state;
+  const FIELD = { pay: 'Paid with', release: 'Release', path: 'Address', country: 'Country', browser: 'Browser', device: 'Device', server: 'Server' }, T = [68400, 72360], TOP = 3400;
+  const PRE = { failed: [(x) => x.status >= 500, 'failed'], slow: [(x) => x.ms > 2000, 'slower than 2 s'], refused: [(x) => x.status >= 400 && x.status < 500, 'refused'] };
+  const place = (x) => x.path.replace(/\/products\/.*/, '/products').replace(/\/api\/stock\/.*/, '/api/stock').replace(/\?.*/, ''), val = (x, k) => (k === 'path' ? place(x) : x[k] || 'No payment');
+  let pre = 'failed', box = null, facets = [], base = 'same', openSame = false;
+  const pool = () => LOG.filter((x) => facets.every((f) => (val(x, f.k) === f.v) !== f.not)), inBox = (x) => x.t >= box.t0 && x.t <= box.t1 && x.ms >= box.m0 && x.ms <= box.m1, mine = (x) => (box ? inBox(x) : PRE[pre][0](x));
+
+  function dots(P) {
+    const W = $('plot').clientWidth, H = $('plot').clientHeight, X = (t) => ((t - T[0]) / (T[1] - T[0])) * W, Y = (m) => H - (m / TOP) * H, S = P.map((x) => [x, mine(x)]).sort((a, b) => a[1] - b[1]);
+    $('svg').setAttribute('viewBox', `0 0 ${W} ${H}`); $('svg').setAttribute('aria-label', `${num(P.length)} requests, ${num(S.filter((s) => s[1]).length)} of them chosen`);
+    $('svg').innerHTML = [1000, 2000, 3000].map((m) => `<line class="gl" x1="0" x2="${W}" y1="${Y(m)}" y2="${Y(m)}"/>`).join('') + S.map(([x, c]) => `<circle cx="${X(x.t).toFixed(1)}" cy="${Y(x.ms).toFixed(1)}" r="${c ? 3 : 2.2}" ${c ? 'class="in"' : ''}/>`).join('');
+    $('lab').innerHTML = (W < 500 ? [0, 30, 60] : [0, 15, 30, 45, 60]).map((m) => `<span class="x" style="left:${(m / 66) * 100}%">${clock(T[0] + m * 60, false)}</span>`).join('') + [0, 1, 2, 3].map((s_) => `<span class="y" style="bottom:${((s_ * 1000) / TOP) * 100}%">${s_ ? s_ + ' s' : '0'}</span>`).join('');
+  }
+  const frame = (b) => { $('box').hidden = !b; if (b) { const l = ((b.t0 - T[0]) / (T[1] - T[0])) * 100, r = ((b.t1 - T[0]) / (T[1] - T[0])) * 100; $('box').style.cssText = `left:${l}%;width:${r - l}%;bottom:${(b.m0 / TOP) * 100}%;height:${((b.m1 - b.m0) / TOP) * 100}%`; } };
+
+  function draw() {
+    const P = pool(), A = P.filter(mine), where = new Set(A.map(place)), O = P.filter((x) => !mine(x) && (base === 'all' || where.has(place(x)))); dots(P); frame(box);
+    $('chips').hidden = !facets.length && !box; $('chips').innerHTML = (box ? `<span class="ui-chip"><button type="button" tabindex="-1">Box <b>${clock(box.t0, false)} to ${clock(box.t1, false)}, ${took(Math.round(box.m0))} to ${took(Math.round(box.m1))}</b></button><button type="button" data-unbox aria-label="Remove the box">${ui.icon('x', 'sm')}</button></span>` : '') + facets.map((f, i) => `<span class="ui-chip"><button type="button" data-flip="${i}" aria-label="${FIELD[f.k]} ${f.not ? 'is not' : 'is'} ${esc(f.v)}. Press to turn around">${FIELD[f.k]} ${f.not ? 'is not' : 'is'} <b>${esc(f.v)}</b></button><button type="button" data-off="${i}" aria-label="Remove filter ${FIELD[f.k]}">${ui.icon('x', 'sm')}</button></span>`).join('');
+    const word = box ? 'in the box' : PRE[pre][1], show = (h) => { ['key', 'fs', 'same'].forEach((i) => { $(i).hidden = !h; }); $('key').style.display = h ? '' : 'none'; };
+    if (!A.length || !O.length) { show(false); $('ans').innerHTML = !A.length ? `<h2>No requests ${box ? 'in the box' : 'like that'}</h2><p class="ui-muted">${box ? 'Draw a box that has dots in it.' : facets.length ? 'With these filters nothing ' + { slow: 'was slow', failed: 'failed', refused: 'was refused' }[pre] + '. That is an answer too: it only happens without them.' : 'Nothing in this hour.'}</p>` : '<h2>Nothing to compare with</h2><p class="ui-muted">Every request to these addresses is chosen. Compare with everything else, or choose fewer.</p>'; return; }
+    const share = (L, k, v) => L.filter((x) => val(x, k) === v).length / L.length, F = Object.keys(FIELD).filter((k) => !facets.some((f) => f.k === k && !f.not)).map((k) => { const vs = [...new Set([...A, ...O].map((x) => val(x, k)))].map((v) => ({ v, a: share(A, k, v), o: share(O, k, v) })).sort((p, q_) => q_.a - p.a || q_.o - p.o); return { k, vs, d: Math.max(...vs.map((v) => Math.abs(v.a - v.o))) }; }).filter((f) => f.vs.length > 1).sort((p, q_) => q_.d - p.d);
+    const limit = Math.max(.2, 1.6 / Math.sqrt(A.length)), big = F.filter((f) => f.d >= limit), small = F.filter((f) => f.d < limit), both = big.map((f) => ({ k: f.k, ...f.vs.find((v) => v.a >= .85 && v.a - v.o >= limit && v.a >= v.o * 1.5) })).filter((f) => f.v).slice(0, 3), n = num(A.length), few = A.length < 10, name = (f) => (f.k === 'pay' ? (f.v === 'No payment' ? 'no payment' : `paid ${f.v === 'Bank transfer' ? 'by' : 'with a'} ${f.v.toLowerCase()}`) : f.k === 'device' ? `on a ${f.v.toLowerCase()}` : `${FIELD[f.k].toLowerCase()} ${f.v}`), and = (L) => (L.length < 2 ? L[0] : `${L.slice(0, -1).join(', ')} and ${L.at(-1)}`);
+    show(true);
+    if (both.length) { const all = [...A, ...O].filter((x) => both.every((f) => val(x, f.k) === f.v)), hit = all.filter(mine).length; $('ans').innerHTML = `<h2>${both.every((f) => f.a === 1) ? `All ${n}` : `Nearly all ${n}`} share ${both.length === 1 ? 'one thing' : both.length === 2 ? 'two things' : 'three things'}: ${and(both.map(name))}</h2><p>${num(all.length)} requests had ${both.length === 1 ? 'that' : both.length === 2 ? 'both' : 'all three'}, and ${hit === all.length ? 'every one of them' : `${num(hit)} of them`} ${hit === all.length || hit === 1 ? (box ? 'is in the box' : pre === 'slow' ? 'was slow' : pre === 'refused' ? 'was refused' : 'failed') : box ? 'are in the box' : pre === 'slow' ? 'were slow' : pre === 'refused' ? 'were refused' : 'failed'}. <span class="ui-muted">It happens together. That is a strong hint, not proof.</span></p>`; }
+    else $('ans').innerHTML = big.length ? `<h2>${n} requests lean one way</h2><p class="ui-muted">No single thing explains them, but ${and(big.map((f) => FIELD[f.k].toLowerCase()))} ${big.length > 1 ? 'differ' : 'differs'} from the rest.</p>` : `<h2>Nothing stands out</h2><p class="ui-muted">The ${n} chosen requests look like the others in every field we record. The cause may be something that is not written down.</p>`;
+    if (few) $('ans').innerHTML += `<p class="ui-small">Only ${n} ${A.length === 1 ? 'request' : 'requests'}: a difference this small in number can be chance.</p>`;
+    /* what the chosen ones reported: the comparison says who, this says what */
+    const E = new Map(); A.filter((x) => x.err).forEach((x) => { const o = E.get(x.err) || { n: 0, t: x.t }; o.n++; o.t = Math.min(o.t, x.t); E.set(x.err, o); });
+    if (E.size) $('ans').innerHTML += `<ul class="errs" aria-label="Errors they reported">${[...E].sort((p, q_) => q_[1].n - p[1].n).slice(0, 4).map(([k, o]) => `<li><b>${esc(k)}</b><span class="ui-muted ui-num">${o.n === 1 ? `once, at ${clock(o.t, false)}` : `${num(o.n)} times, first at ${clock(o.t, false)}`}</span></li>`).join('')}</ul>`;
+    $('key').innerHTML = `<span><i class="a"></i>${n} ${box ? 'in the box' : word}</span><span><i class="o"></i>${num(O.length)} others ${base === 'same' ? `to the same ${where.size === 1 ? 'address' : 'addresses'}` : ''}</span>`;
+    const p = (v) => (v > 0 && v < .01 ? '<1' : Math.round(v * 100)) + '%', field = (f) => `<div class="f"><h3>${FIELD[f.k]}<span>${Math.round(f.d * 100)} points apart</span></h3>${f.vs.slice(0, 4).map((v) => `<button class="v ${v.a - v.o >= limit ? 'is-top' : ''}" data-ui-menu="val" data-k="${f.k}" data-x="${esc(v.v)}" aria-label="${FIELD[f.k]} ${esc(v.v)}: ${p(v.a)} of the chosen, ${p(v.o)} of the others"><b>${esc(v.v)}</b><i class="a" style="width:${v.a * 100}%"></i><em>${p(v.a)}</em><i class="o" style="width:${v.o * 100}%"></i><em class="q">${p(v.o)}</em></button>`).join('')}${f.vs.length > 4 ? `<p class="ui-small ui-muted" style="padding:8px 6px">and ${f.vs.length - 4} more</p>` : ''}</div>`;
+    $('fs').innerHTML = big.map(field).join(''); $('fs').hidden = !big.length; $('fs').style.display = big.length ? '' : 'none'; $('same').hidden = !small.length; $('same-t').textContent = `About the same in both: ${small.map((f) => FIELD[f.k].toLowerCase()).join(', ')}`; $('same-b').innerHTML = small.map(field).join('');
+  }
+
+  const at = (e) => { const r = $('plot').getBoundingClientRect(), c = (v) => Math.max(0, Math.min(1, v)); return { t: T[0] + c((e.clientX - r.left) / r.width) * (T[1] - T[0]), m: c((r.bottom - e.clientY) / r.height) * TOP }; };
+  let d0 = null, now = null; const make = (a, b) => ({ t0: Math.min(a.t, b.t), t1: Math.max(a.t, b.t), m0: Math.min(a.m, b.m), m1: Math.max(a.m, b.m) });
+  $('plot').addEventListener('pointerdown', (e) => { if (e.button) return; d0 = { ...at(e), x: e.clientX, y: e.clientY }; now = null; $('plot').setPointerCapture(e.pointerId); });
+  $('plot').addEventListener('pointermove', (e) => { if (!d0 || Math.hypot(e.clientX - d0.x, e.clientY - d0.y) < 6) return; now = make(d0, at(e)); frame(now); });
+  $('plot').addEventListener('pointerup', () => { if (now) { box = now; press(null); draw(); } d0 = now = null; }); $('plot').addEventListener('pointercancel', () => { d0 = now = null; frame(box); });
+  const press = (v) => { document.querySelectorAll('#pre button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+  $('pre').addEventListener('ui:change', (e) => { pre = e.detail.value; box = null; draw(); });
+  let pick; document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.k) { pick = { k: d.k, v: d.x }; $('val-l').textContent = `${FIELD[d.k]}: ${d.x}`; }
+    else if (d.v) { facets = facets.filter((f) => f.k !== pick.k || (f.not && d.v === 'not' && f.v !== pick.v)); facets.push({ ...pick, not: d.v === 'not' }); draw(); const c = [...$('chips').querySelectorAll('[data-flip]')].pop(); c.focus(); }
+    else if (d.base) { base = d.base; draw(); } else if (d.flip) { facets[d.flip].not = !facets[d.flip].not; draw(); $('chips').querySelectorAll('[data-flip]')[d.flip].focus(); }
+    else if (d.off) { facets.splice(d.off, 1); draw(); $('pre').querySelector('button').focus(); } else if ('unbox' in d) { box = null; press(pre); draw(); $('pre').querySelector('[aria-pressed="true"]').focus(); }
+  });
+  let w = innerWidth; addEventListener('resize', () => { if (w !== innerWidth) { w = innerWidth; draw(); } });
+  if (state === 'box-drawn') { box = { t0: 71100, t1: 71700, m0: 2900, m1: 3300 }; press(null); }
+  if (state === 'nothing-stands-out') { box = { t0: 69600, t1: 72000, m0: 60, m1: 330 }; press(null); }
+  if (state === 'one-left-out') facets = [{ k: 'pay', v: 'Saved card', not: true }];
+  if (state === 'too-few') { box = { t0: 68400, t1: 70800, m0: 900, m1: 1300 }; facets = [{ k: 'path', v: '/api/stock', not: false }]; press(null); }
+  draw();
+</script>
+</body>
+</html>

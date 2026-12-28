@@ -38,7 +38,7 @@
 
   /* what is being typed */
   .fkk-box {
-    margin: 4px 12px 8px; min-height: 44px; padding: 7px 14px; border: 1px solid var(--border); border-radius: 22px; background: var(--surface);
+    margin: 5px 13px 9px; min-height: 44px; padding: 0 14px; border: solid var(--surface); border-width: 8px 0; box-shadow: 0 0 0 1px var(--border); border-radius: 22px; background: var(--surface); /* the border is the padding: long text scrolls away under a whole line, not half of one */
     font-size: 20px; line-height: 28px; overflow-wrap: anywhere; max-height: 72px; overflow-y: auto; scrollbar-width: none;
   }
   .fkk-comp { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
@@ -514,6 +514,7 @@
     if (keyEl[id]) { if (!e.detail) { roam(id, false); down(id, 0, 0); up(); } return; }   // a screen reader's click is a tap
     if (!e.detail || id === 'enter' || id === 'hint' || id === 'undo') UTIL[id][2]();
   });
+  for (const el of [keysEl, strip]) el.addEventListener('mousedown', (e) => e.preventDefault());   // a finger or mouse leaves the focus where it is, so Space and Enter on a hardware keyboard still convert and confirm
   keysEl.addEventListener('contextmenu', (e) => e.preventDefault());
   addEventListener('blur', () => { clearTimeout(repeat); if (finger !== null) { finger = null; up(false); } });
 
@@ -582,7 +583,11 @@
       return;
     }
     if (e.key === 'Backspace') { e.preventDefault(); return erase(e.repeat); }
-    if (/^[a-z,.?!-]$/i.test(e.key)) { e.preventDefault(); romaji(e.key.toLowerCase()); }
+    if (/^[a-z0-9,.?!-]$/i.test(e.key)) {
+      e.preventDefault();
+      if (at !== box && root.contains(at)) box.focus({ preventScroll: true });   // typing now: Space and Enter belong to the text, not to the key that had focus
+      romaji(e.key.toLowerCase());
+    }
   });
 
   const SOUND = {};
@@ -592,6 +597,7 @@
     const small = { a: 'ゃ', u: 'ゅ', o: 'ょ' };
     for (const [c, k] of Object.entries({ ky: 'き', sh: 'し', sy: 'し', ch: 'ち', ty: 'ち', ny: 'に', hy: 'ひ', my: 'み', ry: 'り', gy: 'ぎ', j: 'じ', zy: 'じ', by: 'び', py: 'ぴ' })) for (const v in small) SOUND[c + v] = k + small[v];
     Object.assign(SOUND, { shi: 'し', chi: 'ち', tsu: 'つ', fu: 'ふ', ji: 'じ', ya: 'や', yu: 'ゆ', yo: 'よ', wa: 'わ', wo: 'を', '-': 'ー', ',': '、', '.': '。', '?': '？', '!': '！' });
+    for (const n of '0123456789') SOUND[n] = n;
   }
   function emit(text) {
     if ((done + comp).length >= 60) return refuse(util.del, 'Message is full');

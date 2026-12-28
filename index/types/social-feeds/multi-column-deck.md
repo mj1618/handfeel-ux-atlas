@@ -26,7 +26,7 @@ Rebuild it with the product's own components.
 
 1. Look across the columns.
 2. A new post arrives: a button "1 new" appears in the heading of every column it belongs to. No column moves and no post is covered.
-3. Press it: only that column goes to its top.
+3. Press it: that column goes to its top. Another column with the same post shows it too if it stood at its top; one you scrolled down stays put and keeps its button.
 4. Press answers: they open inside the column. Press the title: the post opens in a window.
 5. Add column: choose from groups, open questions, most helpful, saved. It goes to the right end and is scrolled into view.
 
@@ -36,7 +36,7 @@ Rebuild it with the product's own components.
 - Remember the order and choice of columns for each person. This demo starts with the first set each time.
 - Move left, Move right and Remove are in the menu of the column. Remove has Undo.
 - The same post may be in two columns. Helpful and answers change in both, open answers only where they were opened.
-- When a post was shown in one column, it is no longer counted as new in the others.
+- A column scrolled down never moves by itself, not even when the same post was shown in the column beside it.
 - Show a post in Your posts and answers as soon as you answered it.
 - A post opened in a window is a step in the browser's history: Back closes it and does not leave the feed. What was typed is still in the field.
 
@@ -81,9 +81,9 @@ One column at a time, as wide as the screen. A row of names with icons on top sc
 
 ## Tested by agents, not by people
 
-- Feel: Everything is there at once. Good for work, tiring for reading.
-- Reached 10 of 10 goals, 2.5 presses on average, ease 5.7 of 7
-- Easy: One group needs no press at a desk if it has a column.; A thread stays open while you look elsewhere.; Each heading says how many posts are new.
-- Hard: The same post stands in two columns.; The fourth column is cut off at 1280 px.; Small text and small pictures.; With Tab you go through a whole column before the next one; the keys 1 to 9 jump, but nothing on the page says so.
-- Still open: The demo does not remember the chosen columns.; The keys 1 to 9 are not shown anywhere on the page.
+- Feel: Quick once the columns fit your work, and a wall of posts before that.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6 of 7
+- Easy: Open questions and one group are in view without a press.; New posts wait in the heading of each column and nothing moves.; A hidden or muted post leaves its Undo line in every column that had it.
+- Hard: Four moving lists at once ask for attention.; The same post stands in two or three columns.; On a phone it is one column with a row of names, so the gain is gone.
+- Still open: The demo does not remember the columns.; The keys 1 to 9 are not shown anywhere.
 - Verdict: ship-with-caveats

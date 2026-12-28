@@ -95,6 +95,7 @@ The text is left-aligned and the button takes the full width. The three moments 
 - [Hero with product screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/see-it-at-work.md) in Hero sections: Headline and button on top, a large picture of the product below that plays on request.
 - [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-tabs-with-screenshot.md) in Feature sections: Press a feature on the left and the large picture on the right changes.
 - Alternative to [Alternating feature rows](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/alternating-feature-rows.md) in Feature sections: Text and picture side by side, one feature per row, changing sides.
+- Alternative to [Dark product landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
 
 ## Tested by agents, not by people
 

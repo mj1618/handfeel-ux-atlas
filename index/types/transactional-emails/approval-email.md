@@ -4,11 +4,11 @@
 The facts and two buttons, Approve and Decline. One more press on a page confirms.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Purchases, leave, access and expenses, for managers who approve a few times a month and rarely sign in.
 - Avoid when: The decision needs a drawing, a contract or a comparison. Or one person decides dozens a day: give them a list.
-- Gains: Decided from the phone in under a minute; All facts for the decision in one place, also as proof later; The question to the requester is one press away
+- Gains: Decided from the phone in three presses: open, Approve, confirm; All facts for the decision in one place, also as proof later; The question to the requester is one press away
 - Costs: Facts can change after sending, so the page has to check again; A forwarded email carries the buttons along; Two buttons that only open pages disappoint people who expect it to be done
 - Seen in: Microsoft Power Automate: approve in the email, comment, confirm, Precoro: approve or reject a purchase order from the notification
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/approval-email.html (add `?state=access-request`, `?state=last-day`, `?state=confirm-yes`, `?state=confirm-no`, `?state=already-answered`, `?state=inbox`, `?state=plain-text`, `?state=dark-mode`)
@@ -93,3 +93,11 @@ The two buttons stand below each other across the width, Approve on top, 12 px a
 - [Default on no response](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/silence-means.md) in Approvals: The question says what happens, and when, if nobody answers in time.
 - [Approvals inbox](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
 - [Comment email you can reply to](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/comment-email-with-reply.md): Shows the whole comment. Reply from your inbox, and the answer appears in the product.
+
+## Tested by agents, not by people
+
+- Feel: All facts, then a clear yes or no. The second press feels double, but is a good brake.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.7 of 7
+- Easy: The amount, the reason and the budget afterwards stood above the buttons; The question to the person who asked is one press away; Opened again, the page says what was answered, when, and that it can be taken back
+- Hard: Approve has to be pressed twice; The deadline is only in the preview and the table, not in the subject
+- Verdict: ship

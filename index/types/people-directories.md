@@ -3,7 +3,7 @@
 
 Find out who somebody is, what they do, who they report to and how to reach them.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 54 of 100, which is how likely a normal product needs this. Also called: employee directory, staff directory, company directory, people directory, staff list, people page, team page, org chart, organisation chart, organization chart, reporting lines, employee profile, employee record, colleague page, who is who, who does what, staff photos, phone list.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -20,36 +20,36 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | You start from | Comfortable size | Shows who leads whom | When somebody is away | On a phone | Work to keep right |
 |---|---|---|---|---|---|---|
 | Searchable staff directory | A name, job or topic | 30 to thousands | One step up and down | Return day and stand-in | Very good: search, then call | Low: comes from HR data |
-| Employee profile | One person you already found | One person at a time | Manager and direct team | Shows today’s status | Good: one column | High: many facts, access rules |
-| Org chart | The top, or one person | Any, one team at a time | Everything: its whole purpose | In the person’s card | Good as an indented list | Medium: managers and vacancies |
+| Employee profile | One person you already found | One person at a time | Two steps up, team below | Shows today’s status | Good: one column | High: many facts, access rules |
+| Org chart | The top, or one person | Any, one team at a time | Everything: its whole purpose | Status and stand-in in the card | Good as an indented list | Medium: managers and vacancies |
 | Who to ask, by topic | A question or a task | 15 to 60 topics | No | Stand-in takes the place | Very good: question, name, button | High: someone must own it |
-| Staff photo grid by team | A face or a team | Up to about 200 | Lead stands first, no more | Under the photo | Fair: long scrolling | Medium: people must add photos |
+| Staff photo grid by team | A face or a team | Up to about 200 | One step up, in the dialog | Under the photo | Fair: long scrolling | Medium: people must add photos |
 
 ## Options
 
 ### 1. Searchable staff directory (`search-by-what-they-do`)
 
-One search over all staff by name, job or topic, with who is working today in each row. Best for: Any company or school with more than about thirty people, as the main people page. Avoid when: Ten people who all know each other, or people who do not know what to type at all.
+One search over all staff by name, job or topic, with who is working today in each row. Best for: Any company or school with more than about thirty people, as the main people page. Avoid when: Ten people who all know each other, or people who do not know what to type at all. In the test: One field answers nearly everything. The row already says who is in, who is not, and who stands in.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/search-by-what-they-do.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/previews/search-by-what-they-do.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/previews/search-by-what-they-do-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/search-by-what-they-do.html)
 
 ### 2. Employee profile (`everything-about-one`)
 
-One page per person; every group of facts says who can see it. Best for: HR products, and any company tool where the person, the manager and HR open the same record. Avoid when: People only want a number or an email: the panel in the directory is enough.
+One page per person; every group of facts says who can see it. Best for: HR products, and any company tool where the person, the manager and HR open the same record. Avoid when: People only want a number or an email: the panel in the directory is enough. In the test: Quiet and complete for one person, and of no use for finding one. A raise with a start day is three presses.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/everything-about-one.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/previews/everything-about-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/previews/everything-about-one-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/everything-about-one.html)
 
 ### 3. Org chart (`tree-of-teams`)
 
-Boxes joined by lines from the top down; press a number to open one team at a time. Best for: Understanding who leads what, finding the right manager, and planning teams with empty places. Avoid when: Looking up a number, or a company of fifteen people with one manager.
+Boxes joined by lines from the top down; press a number to open one team at a time. Best for: Understanding who leads what, finding the right manager, and planning teams with empty places. Avoid when: Looking up a number, or a company of fifteen people with one manager. In the test: The clearest picture of who is above whom. For a phone number or today’s status you open people one by one.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/tree-of-teams.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/previews/tree-of-teams.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/previews/tree-of-teams-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/tree-of-teams.html)
 
 ### 4. Who to ask, by topic (`who-to-ask-by-topic`)
 
-A list of everyday questions; each shows the one person to ask today and how. Best for: Newcomers, several offices, and teams that keep getting messages meant for somebody else. Avoid when: Nobody will keep the list right, or all requests go into one help desk.
+A list of everyday questions; each shows the one person to ask today and how. Best for: Newcomers, several offices, and teams that keep getting messages meant for somebody else. Avoid when: Nobody will keep the list right, or all requests go into one help desk. In the test: The fastest way from a problem to one person who is there, with what to write. Weak as soon as you start from a person.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/who-to-ask-by-topic.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/previews/who-to-ask-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/previews/who-to-ask-by-topic-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/who-to-ask-by-topic.html)
 
 ### 5. Staff photo grid by team (`staff-photo-grid-by-team`)
 
-Large photos with name and job, grouped by team, your own team first. Best for: Up to about two hundred people, newcomers, schools, clinics and offices where people meet in the corridor. Avoid when: Thousands of people, many without a photo, or people who mostly want to call or write. Take about-pages/team-page when customers look at it on the public site; this one when only colleagues use it.
+Large photos with name and job, grouped by team, your own team first. Best for: Up to about two hundred people, newcomers, schools, clinics and offices where people meet in the corridor. Avoid when: Thousands of people, many without a photo, or people who mostly want to call or write. Take about-pages/team-page when customers look at it on the public site; this one when only colleagues use it. In the test: Friendly and quick when you remember a face. Everything else costs one press more than in the list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/staff-photo-grid-by-team.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/previews/staff-photo-grid-by-team.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/previews/staff-photo-grid-by-team-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/staff-photo-grid-by-team.html)
 
 ## Pitfalls
@@ -66,6 +66,33 @@ Large photos with name and job, grouped by team, your own team first. Best for: 
 - “Away” with the reason. Colleagues need the return day, not the illness.
 - A green dot that claims somebody is at the desk, when it only comes from the calendar.
 - Changing pay or job without a start date, so the old value is lost and payroll is wrong.
+
+## Test results
+
+agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, not typing, Enter or scrolling. Goals 5 and 6 are about one record and were tried on the profile and on its nearest neighbour, the directory. A goal that cannot start on an option has 0 presses and is not reached, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One people page for the whole company: **Searchable staff directory**. The only option that reached all five search goals with three presses at most, four of them with an ease of 6 or 7
+- Best for Changing somebody’s pay or job, and controlling who sees what: **Employee profile**. A raise with its start day took three presses, and one press showed what everyone else sees. The panel in the directory offers neither
+- Best for Who is above or below somebody: **Org chart**. Two levels up were readable without a press because her team was open at the start, and with two presses by search; the directory took three and the photo grid four
+- Best for A problem, and no idea whom to ask: **Who to ask, by topic**. One press and two words gave the person, the button, and what to write. The org chart took two presses and a guess at the department
+- Best for You remember a face, not a name: **Staff photo grid by team**. Found after one screen of scrolling and one press; in the directory it took three presses and about 80 rows
+
+Goals:
+1. The machine I work on died. Reach somebody who can fix it and is at work right now.
+2. Somebody called Okafor rang me. There may be more than one: what does each do and how do I ring back?
+3. Who does Grace Okonkwo answer to, and who is above that person?
+4. I talked to a woman with grey curls and round glasses in the corridor in Chicago. What is her name and what does she do?
+5. Hard: I need a decision from Claire Fontaine today. Can I get her, and if not, who decides instead?
+6. Grace earns 82,000 from the first of February. Put it in.
+7. Can the others in the company read where Grace lives?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Searchable staff directory | 5/7 | 1.9 | 5/7 | 4.4 | 5/7 | 2 | 5/7 | 4.3 | 0 |
+| Employee profile | 3/7 | 0.6 | 3/7 | 3.6 | 3/7 | 0.6 | 3/7 | 3.1 | 0 |
+| Org chart | 5/5 | 1.8 | 5/5 | 5.4 | 5/5 | 1.8 | 5/5 | 5.4 | 0 |
+| Who to ask, by topic | 3/5 | 0.8 | 3/5 | 4 | 3/5 | 0.8 | 3/5 | 4 | 0 |
+| Staff photo grid by team | 5/5 | 2.2 | 5/5 | 5.8 | 5/5 | 2.6 | 5/5 | 5.6 | 0 |
 
 ## Often used with it
 

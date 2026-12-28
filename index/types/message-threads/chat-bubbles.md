@@ -4,7 +4,7 @@
 Your messages on the right, theirs on the left, like on a phone.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Short messages between two to about five people: colleagues, a customer and a shop, a guest and a host.
 - Avoid when: More than about six people write, or texts are often longer than a few lines.
@@ -40,9 +40,10 @@ Rebuild it with the product's own components. Not tested yet.
 - A text over 420 characters shows 4 lines and "Show all". Another language has "Show in English" below it. A deleted message leaves "Tom deleted this message" in its place.
 - "Read" stands only below the last message they have read, not below each one.
 - Not sent: the bubble gets a red line and below it "Not sent", Try again, Delete. It stays in its place until you decide.
-- Offline: messages wait with "Waiting for a connection" and go out in order when the connection is back.
+- Offline: messages wait with "Waiting for a connection" and go out in order when the connection is back. The header stops saying "online".
 - Delete works at once and offers Undo.
 - In a group the name stands above the first bubble of a run and the small face beside the last one. Somebody who left keeps their name, and a line says so.
+- An edit changes the quote of that message too. The button says "Save" while you edit. Text you had half written when you press Edit comes back after Save or cancel.
 
 ## States
 
@@ -61,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The same screen. Bubbles up to 88% wide. A press on a bubble opens its menu as a sheet from the bottom; the last bubble of each run also shows the three dots.
+The same screen. Bubbles up to 88% wide. Three dots beside every bubble open its menu as a sheet from the bottom.
 
 ## Accessibility
 
@@ -90,3 +91,12 @@ The same screen. Bubbles up to 88% wide. A press on a bubble opens its menu as a
 - Alternative to [Collapsed email thread](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/collapsed-email-thread.md): Older emails fold to one line each; the newest is open to read.
 - Alternative to [Live chat console](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/live-chat-console.md) in Help desk pages: Up to four chats side by side, each with its own reply box and a clock for who waits.
 - Alternative to [Video call](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/video-call.md): Check sound and picture, join, then keep the call in a small window.
+
+## Tested by agents, not by people
+
+- Feel: Like the chat on any phone. New messages, reply and edit are where the hand goes first.
+- Reached 10 of 14 goals, 1.6 presses on average, ease 4.9 of 7
+- Easy: All three new messages were in view on opening, with the settled date; Reply, Edit and a half-written text worked the same at both widths
+- Hard: The menu has no way to block a person; Call only shows a notice: no call screen, no microphone choice
+- Still open: No search in a long talk
+- Verdict: ship

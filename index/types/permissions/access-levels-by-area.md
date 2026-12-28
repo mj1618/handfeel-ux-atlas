@@ -3,13 +3,13 @@
 
 Set None, View, Edit or Full for each area of the product.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md
-Rebuild it with the product's own components. Not tested yet.
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md
+Rebuild it with the product's own components. 
 
 - Best for: Small and medium teams where access differs from person to person, and products with 5 to 12 clear areas.
-- Avoid when: One area holds rights that must be split finely, or hundreds of people need the same access.
+- Avoid when: One area holds rights that must be split finely, or hundreds of people need the same access. Take team-members/member-page when access differs by location or client; this one when it differs by part of the product, such as orders or reports.
 - Gains: Eight decisions in place of fifty; The same four words everywhere, so it is learned once; Works well on a phone
-- Costs: A level hides details: Edit may include something you did not want to give; Set per person, it has to be repeated and drifts apart; Some areas do not have all four levels
+- Costs: A level brings more than you asked for: Full on Stock also gave cost prices and price changes; Set per person, it has to be repeated and drifts apart; Shows one person, never who else has the same access
 - Seen in: Jobber, HubSpot
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/access-levels-by-area.html (add `?state=raised`, `?state=new-person`, `?state=owner`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/access-levels-by-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/access-levels-by-area-phone.jpg)
@@ -22,7 +22,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. Under orders and customers: a second choice, all records or only their own
 5. Beside the name, when it differs: “Sales has View”
 6. A closing line on what stays with owners
-7. Bar with the number of changes, Discard and Save access
+7. Bar with “2 changes not saved”, Discard and Save access
 
 ## Flow
 
@@ -37,10 +37,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Levels always mean the same: None hides the area, View only reads, Edit creates and changes, Full adds the sensitive acts
 - Each level includes the ones to its left
 - A level an area does not have is left empty, so the columns stay in line
-- Choosing a role sets all areas at once, with Undo. Nothing counts until it is saved
+- Choosing a role sets all areas at once. That, Reset and Discard each offer Undo. Nothing counts until it is saved
 - The own-records choice appears only from View upwards. Going down to View sets it back to all
 - Bank details, billing and closing the account are not in any level
 - Owners are shown with Full everywhere, switched off
+- Pressing the earlier level again right away also takes back what was raised or lowered with it
 
 ## States
 
@@ -53,7 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: one stop per area, then the choice of records
 - Arrow left, arrow right: change the level
-- Escape does nothing. Discard takes all changes back
+- Escape does nothing. Discard takes all changes back, with Undo
 
 ## On a phone
 
@@ -84,3 +85,11 @@ Each row stacks: name, sentence, then four choices across the full width, 42 px 
 - [Member page with access by location](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/member-page.md) in Team members and invitations: Open one person, set what they may do in each location, then save.
 - [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
 - Alternative to [Autonomy level per task](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/autonomy-per-task.md): Choose per task whether the assistant acts alone, tells you, asks first or never does it.
+
+## Tested by agents, not by people
+
+- Feel: The quickest page to read and to set. The four words are learned on the first row, but each is a big step.
+- Reached 6 of 12 goals, 0.7 presses on average, ease 3.6 of 7
+- Easy: One screen says what a person can do; The reason is given when another area is raised
+- Hard: A level gives more than the one thing you wanted; No way to see who else has it
+- Verdict: ship

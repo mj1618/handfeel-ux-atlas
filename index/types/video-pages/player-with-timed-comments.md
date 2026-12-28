@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. Site header, then two panes that fill the window
 2. Left: player, title and facts, Save and Share, two sentences, the next session as a link
-3. Player, the same in all six layouts: 16:9 picture with a large play button in the middle until the first play. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
+3. Player, the same in all six layouts: 16:9 picture with a large play button in the middle until the first play or the first move along the time line. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
 4. Between picture and time line a row of faces, 24 px, each with a small line down to its second
 5. Right, 400 px: "Comments 8" and a filter (All, Not answered, Mine)
 6. Comments in the order of the film: face, name, time at the right as a button, text, answers indented under it, Answer. Delete only on your own
@@ -100,9 +100,9 @@ The player with its faces stays at the top, the list scrolls below, and the comm
 
 ## Tested by agents, not by people
 
-- Feel: Good for talking about a video, weak for looking something up in it.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 5.3 of 7
-- Easy: The moment is already in the label of the field; Writing pauses the film and sending lets it go on; Undo after sending and after deleting
-- Hard: Finding a moment that nobody commented on; Faces cover each other on a phone
-- Still open: Faces closer than about 40 seconds overlap on a phone. Joining them is described but not built
+- Feel: Good for talking about a video. For looking something up you hope that somebody commented there.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.3 of 7
+- Easy: The moment is already in the label of the field; Writing pauses the film, and sending lets it go on; A comment leads straight to the second it is about
+- Hard: Finding a moment that nobody commented on; Faces cover each other on a phone; The message after sending can cover the link to the next session for six seconds
+- Still open: Faces closer than about 40 seconds overlap on a phone. Joining them is described but not built; No list of parts and no transcript to look something up in
 - Verdict: ship-with-caveats

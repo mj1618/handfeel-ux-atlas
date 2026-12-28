@@ -4,12 +4,12 @@
 Large photos with name and job, grouped by team, your own team first.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/people-directories.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Up to about two hundred people, newcomers, schools, clinics and offices where people meet in the corridor
 - Avoid when: Thousands of people, many without a photo, or people who mostly want to call or write. Take about-pages/team-page when customers look at it on the public site; this one when only colleagues use it
 - Gains: Finds somebody whose name you forgot; Shows a newcomer the whole team in one look; Going from face to face helps to learn names
-- Costs: Few facts per screen, slow to compare; Photos are personal: some people do not want one; Half the photos missing makes it useless
+- Costs: No phone numbers in the grid: each is one press deeper; Photos are personal: some people do not want one; Half the photos missing makes it useless
 - Seen in: Pingboard
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/staff-photo-grid-by-team.html (add `?state=person`, `?state=narrowed`, `?state=new`, `?state=none`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/previews/staff-photo-grid-by-team.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/previews/staff-photo-grid-by-team-phone.jpg)
@@ -21,15 +21,16 @@ Rebuild it with the product's own components. Not tested yet.
 3. At the left the teams with their size, staying in view
 4. Teams as groups: name, size, then square photos about 132 to 150 px wide with name and job below
 5. Under the job only when it applies: New, Started today, or Away until
-6. Dialog: the photo large, name, job, how to say the name, today, manager, what to ask about, phone; Before, Next, Message
+6. Dialog: the photo large, name, job, how to say the name, today, manager, what to ask about, phone; Previous, Next, Message
 
 ## Flow
 
 1. It opens at your office with your own team first
 2. Scroll, or press a team at the left
-3. Press a face: the dialog opens. Before and Next go through everybody in the order of the page
-4. Close: you are back at the face you looked at last
-5. Type a job or a first letter: only matching faces stay, in their teams
+3. Press a face: the dialog opens. Previous and Next go through everybody in the order of the page
+4. Press the manager or the stand-in in the dialog: that person opens in the same dialog. If the grid was narrowed, it widens so that Close still leads to a face
+5. Close: you are back at the face you looked at last
+6. Type a job or a first letter: only matching faces stay, in their teams
 
 ## Behaviour
 
@@ -63,7 +64,7 @@ Three faces side by side with name and job below. The teams at the left become a
 
 - Each tile is one button; its name is the person, the job and the note. The photo is decoration
 - Teams are headings, so a screen reader can jump between them
-- Before and Next read out the new name and job
+- Previous and Next read out the new name and job
 
 ## Wording
 
@@ -83,3 +84,12 @@ Three faces side by side with name and job below. The teams at the left become a
 - [Searchable staff directory](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/search-by-what-they-do.md): One search over all staff by name, job or topic, with who is working today in each row.
 - [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
 - [Avatar with name and detail](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/person-line.md) in People and avatars: A picture or initials, the name beside it, and one detail under it.
+
+## Tested by agents, not by people
+
+- Feel: Friendly and quick when you remember a face. Everything else costs one press more than in the list.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 5.7 of 7
+- Easy: The woman with grey curls stood out after one screen of scrolling; Previous and Next, or the arrow keys, go from face to face; The manager and the stand-in in the dialog can be pressed
+- Hard: Grace sits in another office, so the first search finds nobody and offers to widen; No numbers in the grid: each needs the dialog; It searches names, jobs and teams, not problems: “computer broken” finds nobody
+- Still open: On a phone the full page is about ten screens long for 93 people
+- Verdict: ship

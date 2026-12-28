@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a visit: waitlist for an earlier time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { --w: 720px; }
+  /* ---- Shared by every option of this type: the card, the times, the details, the confirmation ---- */
+  h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } p { text-wrap: pretty; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--w, 880px)); padding: 32px 24px; }
+  .book__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 4px 24px; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+  .book__head p { color: var(--text-muted); } .zone { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); line-height: 28px; }
+  .group { margin-bottom: 8px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .slot { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; transition: border-color var(--dur-1), background var(--dur-1); }
+  .slot:hover { border-color: var(--accent); background: linear-gradient(var(--wash-accent), var(--wash-accent)) var(--surface); }
+  .slot:active { background: var(--wash-3); }
+  .slot.is-gone, .slot.is-gone:hover { border-style: dashed; border-color: var(--line); background: none; color: var(--text-muted); font-weight: var(--fw-regular); text-decoration: line-through; cursor: default; }
+  .moving { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 24px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+  /* the time is held while the details are filled in */
+  .details { display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+  .held { display: grid; gap: 16px; align-content: start; justify-items: start; padding: 24px; border-right: 1px solid var(--line); }
+  .held h2, .done h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .facts { display: grid; gap: 4px; padding: 0; list-style: none; } .facts li { display: flex; gap: 8px; } .facts .ui-icon { flex: none; margin-top: 0; color: var(--text-muted); }
+  .hold { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .you { display: grid; gap: 20px; align-content: start; padding: 24px; max-width: 480px; } .you .ui-btn--primary { justify-self: start; } .you .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin-top: -8px; }
+  .done { display: grid; gap: 20px; justify-items: start; padding: 32px 24px; } .done__t { display: flex; gap: 12px; align-items: flex-start; } .done__t > .ui-icon { flex: none; width: 28px; height: 28px; color: var(--good); } .done__t.is-off > .ui-icon { color: var(--text-muted); }
+  .done__t p { margin-top: 4px; color: var(--text-muted); } .done .ui-dl { width: min(440px, 100%); } .acts { display: flex; flex-wrap: wrap; gap: 8px; } #forBox { margin-top: 8px; }
+  @media (max-width: 760px) {
+    .details { grid-template-columns: minmax(0, 1fr); } .held { border-right: 0; border-bottom: 1px solid var(--line); gap: 12px; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0; } .book.ui-card { border-width: 0 0 1px; border-radius: 0; box-shadow: none; min-height: 100vh; }
+    .book__head { padding: 16px; } .moving { padding: 10px 16px; } .held, .you, .done { padding: 20px 16px; } .slot { min-height: 44px; }
+    .you { max-width: none; } .you .ui-btn--primary { width: 100%; justify-self: stretch; } .zone { line-height: 20px; }
+  }
+
+  /* ---- This option ---- */
+  .pickbox { display: grid; gap: 16px; padding: 20px 24px 24px; } .pickbox h2, .offer h2, .wl h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .note { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; } #rows { display: grid; gap: 16px; }
+  .soon { display: grid; gap: 8px; padding: 0; list-style: none; } .soon button { display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; align-items: center; gap: 0 16px; width: 100%; min-height: 60px; padding: 8px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .soon button:hover { border-color: var(--accent); background: linear-gradient(var(--wash-accent), var(--wash-accent)) var(--surface); }
+  .soon b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .soon small { grid-column: 1; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .soon .when { grid-row: 1 / 3; grid-column: 2; font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; } .soon .ui-icon { grid-row: 1 / 3; grid-column: 3; color: var(--text-muted); }
+  .want { padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); }
+  .q { display: grid; gap: 16px; } .q fieldset { min-width: 0; padding: 0; border: 0; } .q legend { margin-bottom: 6px; padding: 0; font-weight: var(--fw-medium); } .wk6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; } .wk6 .ui-btn { padding: 0; min-width: 0; } .q .ui-segment { display: flex; } .q .ui-segment button { flex: 1; min-width: 0; padding: 0 4px; }
+  .sum { padding-left: 12px; border-left: 2px solid var(--line-press); }
+  .wl { display: grid; gap: 8px; width: 100%; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .wl .acts { margin-top: 4px; }
+  .offer { display: grid; gap: 16px; padding: 24px; } .offer h2 { font-size: var(--fs-20); line-height: 28px; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .duo > div { display: grid; align-content: start; gap: 2px; padding: 16px; min-width: 0; } .duo > div + div { border-left: 1px solid var(--line-press); } .duo .is-new { background: linear-gradient(var(--wash-accent), var(--wash-accent)) var(--surface); }
+  .duo dt { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .duo dd { margin: 0; } .duo .big { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .duo--one { grid-template-columns: 1fr; }
+  .demo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: center; padding: 16px 0 0; font-size: var(--fs-13); color: var(--text-muted); } .demo[hidden] { display: none; }
+  .lone { max-width: 480px; }
+  @media (max-width: 640px) { .pickbox, .offer { padding: 16px; } .ask .ui-segment { width: 100%; } .ask .ui-segment button { flex: 1; } .duo > div { padding: 12px; } .duo .big { font-size: var(--fs-16); line-height: 24px; } .offer .acts { display: grid; } .demo { padding: 16px; } .book.ui-card { min-height: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div><div class="ui-card book">
+  <header class="book__head"><div><h1 class="ui-title">First physio visit</h1><p>45 minutes, $120, Elm Street Physio</p></div><p class="zone"><i data-ui-icon="clock sm"></i>Melbourne time</p></header>
+  <div class="moving" id="moving" hidden></div>
+  <section id="pick" aria-label="Choose a time" tabindex="-1"><div class="pickbox" id="picker"></div></section>
+  <section class="details" id="details" aria-label="Your details" hidden></section>
+  <section class="done" id="done" aria-label="Your booking" hidden></section>
+  <section class="offer" id="offer" aria-label="An earlier time" hidden></section>
+</div><p class="demo" id="demo" hidden><span>Demo:</span><button type="button" class="ui-btn ui-btn--sm" id="opens">Somebody cancels</button></p></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="suits"><form style="display:contents" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">What would suit you?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="changeQ"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form></dialog>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  /* ---- Shared by every option of this type: dates, who is free when, holding, details, confirmation ---- */
+  const { icon, say, escape: esc } = ui, D = ui.date, iso = D.iso, today = D.today();
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const low = (t) => t.replace(/^To(day|morrow)/, 'to$1');
+  const NB = '\u00a0', one = (n, a, b = `${a}s`) => `${n} ${n === 1 ? a : b}`;
+  const gap = (a, b) => Math.round((b - a) / 864e5), LAST = D.addDays(today, 62);
+  const mon = (d) => D.MONTHS[d.getMonth()].slice(0, 3), wd = (d) => D.DAYS[d.getDay()].slice(0, 3);
+  const short = (d) => `${wd(d)} ${d.getDate()} ${mon(d)}`, long = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`;
+  const near = (d) => ({ 0: 'Today', 1: 'Tomorrow' })[gap(today, d)] ?? short(d);
+  const hm = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')}`, clock = (m) => `${hm(m)}${NB}${m < 720 ? 'am' : 'pm'}`;
+  const STAFF = {
+    hana: { name: 'Hana Sato', ini: 'HS', c: 1, days: [1, 2, 4, 6] },
+    marcus: { name: 'Marcus Webb', ini: 'MW', c: 4, days: [2, 3, 5, 6] },
+    alex: { name: 'Alexandra Papadopoulos', ini: 'AP', c: 5, days: [1, 3, 4, 5] } };
+  const dice = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; return (h >>> 0) % 100; };
+  /* Why nobody can come that day, or '' */
+  const shut = (d) => (gap(today, d) < 0 ? 'Past' : gap(LAST, d) > 0 ? 'Not open for booking yet' : iso(d) === '2027-01-01' ? 'Closed for New Year’s Day' : iso(d) === '2027-01-26' ? 'Closed for Australia Day' : d.getDay() === 0 ? 'Closed on Sundays' : '');
+  /* While a booking is being moved, its own time is not offered: moving it to where it is would change nothing */
+  let mine = null;
+  /* Free start times of a day: [{ d, m, who }] */
+  function free(d, who = 'any', len = 45) {
+    const n = gap(today, d), k = d.getDay(); if (shut(d) || n === 0 || iso(d) === '2026-12-31') return [];
+    const [a, b] = k === 6 ? [540, 780] : k === 2 || k === 4 ? [480, 1200] : [480, 1050], chance = n < 4 ? 9 : n < 9 ? 15 : n < 16 ? 24 : 36, out = [];
+    for (let m = a; m + len <= b; m += 30) { if ((m >= 720 && m < 780) || (mine && mine.m === m && iso(mine.d) === iso(d))) continue; const w = Object.keys(STAFF).filter((s) => (who === 'any' || who === s) && STAFF[s].days.includes(k) && dice(`${s}${iso(d)}/${m}`) < chance); if (w[0]) out.push({ d, m, who: w[0] }); }
+    return out;
+  }
+  const days = (from, n) => Array.from({ length: n }, (_, i) => D.addDays(from, i));
+  const parts = (list) => [['Morning', (m) => m < 720], ['Afternoon', (m) => m >= 720 && m < 1020], ['Evening', (m) => m >= 1020]].map(([t, f]) => [t, list.filter((x) => f(x.m))]).filter(([, l]) => l.length);
+
+  const loaded = Date.now(), nowText = (plus = 0) => clock(581 + plus + Math.floor((Date.now() - loaded) / 6e4));
+  /* One booking from the press on a time to the confirmation. Every option hands over what it calls a time. */
+  function booking({ what, text = (s) => `${near(s.d)}, ${clock(s.m)}`, verb = (s) => `${short(s.d)}, ${clock(s.m)}`, facts, change = 'Change time', back, after = '', extra = () => '', wire, valid = () => true, booked: told }) {
+    const you = { name: '', mobile: '', other: '', note: '', forOther: false }; let held = null, booked = null, timer, moving = false;
+    facts ??= (s) => [['user', 'With', STAFF[s.who].name], ['map-pin', 'Where', '14 Elm Street, Fitzroy']];
+    const pick = $('#pick'), box = $('#details'), done = $('#done'), bar = $('#moving'), offered = $('#offer');
+    const show = (el, focus) => { for (const x of [pick, box, done, offered]) x.hidden = x !== el; bar.hidden = !(moving && el === pick); if (focus) { ($('h2', el) ?? el).focus({ preventScroll: true }); scrollTo(0, 0); } };
+    const field = (id, label, extra, err) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" value="${esc(you[id])}" ${extra}><p class="ui-error" id="${id}-e" hidden>${icon('alert', 'sm')}<span>${err}</span></p></div>`;
+    const good = { name: () => you.name.trim().length > 1, mobile: () => you.mobile.replace(/\D/g, '').length >= 8, other: () => !you.forOther || you.other.trim().length > 1 };
+    const check = (id) => { const i = document.getElementById(id), e = document.getElementById(`${id}-e`); if (!i) return true; const ok = good[id](); e.hidden = ok; ok ? i.removeAttribute('aria-invalid') : i.setAttribute('aria-invalid', true); i.toggleAttribute('aria-describedby', false); if (!ok) i.setAttribute('aria-describedby', `${id}-e`); return ok; };
+    function draw() {
+      const s = held, w = what(s);
+      box.innerHTML = `<div class="held"><div><h2 tabindex="-1">${text(s)}</h2><p class="hold" role="status">Held for you until ${nowText(10)}</p></div>
+        <ul class="facts">${facts(s).map(([i, , v]) => `<li>${icon(i)}<span>${esc(v)}</span></li>`).join('')}</ul><button class="ui-btn" type="button" id="change">${change}</button></div>
+        <form class="you" novalidate>${moving ? `<p>You have <b>${low(text(booked))}</b>. It stays yours until you press the button below.</p>` : `${field('name', 'Name', 'autocomplete="name"', 'Enter your name')}${field('mobile', 'Mobile', 'type="tel" inputmode="tel" autocomplete="tel" placeholder="0491 570 156"', 'Enter a mobile number, such as 0491 570 156')}
+        <div class="ui-stack ui-stack--sm"><label class="ui-choice"><input class="ui-check" type="checkbox" id="forOther"${you.forOther ? ' checked' : ''}><span>This is for someone else</span></label><div id="forBox"${you.forOther ? '' : ' hidden'}>${field('other', 'Their name', '', 'Enter their name')}</div>
+        </div>${extra()}`}
+        <button class="ui-btn ui-btn--primary ui-btn--lg" id="go"><span>${moving ? 'Move to' : 'Book'} ${verb(s)}</span></button><p class="fine">${w.pay ?? `Pay ${w.price} on the day.`} Move or cancel for free until the day before.</p></form>`;
+      /* only this line changes when the ten minutes are over: redrawing the form would take the cursor away */
+      clearTimeout(timer); timer = setTimeout(() => { if (!box.hidden) $('.hold', box).textContent = 'We held it for 10 minutes. It is still free.'; }, 6e5);
+      $('#change').onclick = () => { held = null; back?.(s); show(pick, true); };
+      const f = $('form', box); if (!moving) wire?.(f);
+      f.oninput = (e) => { const id = e.target.id; you[id] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if (id === 'forOther') { $('#forBox').hidden = !you.forOther; if (you.forOther) $('#other').focus(); } if (e.target.getAttribute('aria-invalid')) check(id); };
+      f.onfocusout = (e) => { if (e.target.id in good && e.target.value) check(e.target.id); };
+      f.onsubmit = (e) => { e.preventDefault(); const go = $('#go'); if (go.getAttribute('aria-busy')) return; const bad = moving ? [] : ['name', 'mobile', 'other'].filter((id) => !check(id)); if (bad.length) return document.getElementById(bad[0]).focus(); if (!moving && !valid()) return; go.setAttribute('aria-busy', true); setTimeout(() => finish(), 600); };
+    }
+    function finish(quiet) {
+      const was = moving; moving = false; mine = null; clearTimeout(timer); booked = held; held = null; const s = booked, w = what(s);
+      done.innerHTML = `<div class="done__t">${icon('check-circle')}<div><h2 tabindex="-1">${was ? 'Moved to' : 'Booked for'} ${low(text(s))}</h2><p>We are texting the details to ${esc(you.mobile)}.</p></div></div>
+        <dl class="ui-dl ui-dl--start"><dt>What</dt><dd>${esc(w.title)}, ${w.len}</dd>${facts(s).map(([, k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}<dt>Name</dt><dd>${esc(you.forOther ? `${you.other}, booked by ${you.name}` : you.name)}</dd><dt>Price</dt><dd>${w.price}${w.paid ? '' : ', paid on the day'}</dd><dt>Reference</dt><dd class="ui-num">EL-40718</dd></dl>${typeof after === 'function' ? after(s) : after}
+        <div class="acts"><a class="ui-btn" id="ics" download="visit.ics">${icon('calendar')}Add to calendar</a><button class="ui-btn" id="move">Move</button><button class="ui-btn ui-btn--danger-quiet" id="cancel">Cancel booking</button></div>`;
+      const at = (m) => `${iso(s.d).replace(/-/g, '')}T${String(Math.floor(m / 60)).padStart(2, '0')}${String(m % 60).padStart(2, '0')}00`;
+      $('#ics').href = URL.createObjectURL(new Blob([`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:EL-40718\r\nSUMMARY:${w.title}\r\nDTSTART;TZID=Australia/Melbourne:${at(s.m)}\r\nDTEND;TZID=Australia/Melbourne:${at(s.end ?? s.m + parseInt(w.len))}\r\nEND:VEVENT\r\nEND:VCALENDAR`], { type: 'text/calendar' }));
+      $('#move').onclick = () => { moving = true; mine = booked; bar.innerHTML = `<p>Moving <b>${low(text(booked))}</b>. You keep it until you confirm another.</p><button class="ui-btn ui-btn--sm" type="button">Keep it as it is</button>`; $('button', bar).onclick = () => { moving = false; mine = null; show(done, true); }; back?.(booked); show(pick, true); };
+      $('#cancel').onclick = () => { done.innerHTML = `<div class="done__t is-off">${icon('x-circle')}<div><h2 tabindex="-1">Cancelled: ${low(text(s))}</h2><p>Nothing to pay. We keep the time for you until ${nowText(5)}, in case you change your mind.</p></div></div><div class="acts"><button class="ui-btn" id="undo">Undo, keep my booking</button><button class="ui-btn" id="again">Book another time</button></div>`; $('#undo').onclick = () => { held = s; finish(); }; $('#again').onclick = () => { booked = null; back?.(s); show(pick, true); }; $('h2', done).focus(); };
+      show(done, !quiet); told?.(s, was);
+    }
+    return { hold(s) { held = s; draw(); show(box, true); }, reset() { moving = false; mine = null; held = booked = null; clearTimeout(timer); show(pick); },
+      sample(s) { Object.assign(you, { name: 'Imogen Karlsson', mobile: '0491 570 156' }); held = s; }, booked(s) { this.sample(s); finish(true); }, details(s) { this.sample(s); draw(); show(box); }, you, show, get now() { return booked; }, take(s) { moving = true; held = s; finish(); }, get moving() { return moving && booked; } };
+  }
+  const start = (fn) => { fn(ui.state ?? 'default'); document.addEventListener('ui:state', () => fn(ui.state)); };
+
+  /* ---- This option ---- */
+  /* The clinic is booked out for three weeks here: only then does a list for an earlier time earn its place */
+  const OPEN = D.addDays(today, 21), soonest = () => days(OPEN, 42).flatMap((d) => { const l = free(d).filter((s) => FIT[part](s.m)); return l.length ? [l[0], l.find((s) => s.m >= 720 && l[0].m < 720) ?? l.find((s) => s.m - l[0].m >= 120)].filter(Boolean) : []; });
+  const WEEK = [1, 2, 3, 4, 5, 6], WORD = { any: 'at any time', am: 'in the morning', pm: 'in the afternoon', eve: 'after 5' }, FIT = { any: () => true, am: (m) => m < 720, pm: (m) => m >= 720 && m < 1020, eve: (m) => m >= 1020 }, NOTICE = [['0', '2 hours'], ['1', 'A day'], ['3', '3 days']];
+  let W, part = 'any', later = [], shown = 4, full = false, offer = null, seen = [];
+  const plain = () => ({ on: false, days: new Set(WEEK), part: 'any', notice: '1' });
+  const own = (s) => `${short(s.d)}, ${clock(s.m)}`, dayOf = (w) => { const l = WEEK.filter((k) => w.days.has(k)).map((k) => D.DAYS[k].slice(0, 3)); return l.length === 6 ? 'any day' : l.length > 2 && WEEK.findIndex((k) => w.days.has(k)) + l.length - 1 === WEEK.findLastIndex((k) => w.days.has(k)) ? `${l[0]} to ${l.at(-1)}` : l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} or ${l.at(-1)}`; };
+  const lead = (w) => ({ 0: 'at least 2 hours before', 1: 'at least a day before', 3: 'at least 3 days before' })[w.notice], phrase = (w) => `${dayOf(w)} ${WORD[w.part]}`, cap = (t) => t[0].toUpperCase() + t.slice(1);
+
+  /* The two questions, the same in the form, in the dialog and on a fully booked page. Only the sentence below them is written again. */
+  function questions(el, w, before) {
+    el.innerHTML = `<div class="q"><fieldset><legend>Which days would suit you?</legend><div class="wk6">${WEEK.map((k) => `<button type="button" class="ui-btn ui-btn--toggle" data-ui-press data-k="${k}" aria-pressed="${w.days.has(k)}" aria-label="${D.DAYS[k]}">${D.DAYS[k].slice(0, 3)}</button>`).join('')}</div><p class="ui-error" hidden style="margin-top: 6px">${icon('alert', 'sm')}<span>Choose at least one day</span></p></fieldset>
+      <fieldset><legend>At what time?</legend><span class="ui-segment" data-q="part" role="group" aria-label="Time of day">${[['any', 'Any'], ['am', 'Morning'], ['pm', 'Afternoon'], ['eve', 'After 5']].map(([v, t]) => `<button type="button" data-value="${v}" aria-pressed="${w.part === v}">${t}</button>`).join('')}</span></fieldset>
+      <fieldset><legend>How much notice do you need?</legend><span class="ui-segment" data-q="notice" role="group" aria-label="Notice">${NOTICE.map(([v, t]) => `<button type="button" data-value="${v}" aria-pressed="${w.notice === v}">${t}</button>`).join('')}</span></fieldset>
+      <p class="note sum" role="status"></p></div>`;
+    const tell = () => { $('.sum', el).textContent = w.days.size ? `We text you about ${phrase(w)}${before() ? `, before ${short(before().d)}` : ''}, ${lead(w)}.` : ''; $('.ui-error', el).hidden = !!w.days.size; };
+    el.onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) setTimeout(() => { b.getAttribute('aria-pressed') === 'true' ? w.days.add(+b.dataset.k) : w.days.delete(+b.dataset.k); tell(); }); };
+    el.addEventListener('ui:change', (e) => { const q = e.target.closest('[data-q]')?.dataset.q; if (q) { w[q] = e.detail.value; tell(); } });
+    tell();
+  }
+  const okay = (el, w) => { if (w.days.size) return true; $('[data-k]', el).focus(); return false; };
+
+  let held = null;
+  const B = booking({ what: () => ({ title: 'First physio visit', len: '45 minutes', price: '$120' }), back: () => list(), after: '<div class="wl" id="wl"></div>',
+    extra: () => `<div><label class="ui-choice"><input class="ui-check" type="checkbox" id="wOn"${W.on ? ' checked' : ''}><span class="ui-choice__text"><span>Tell me if something earlier opens</span><span class="ui-small ui-muted">You keep this time until you say yes to another.</span></span></label><div id="wQ" style="margin-top: 16px"${W.on ? '' : ' hidden'}></div></div>`,
+    wire(f) { questions($('#wQ'), W, () => held); $('#wOn').onchange = (e) => { W.on = e.target.checked; $('#wQ').hidden = !W.on; }; }, valid: () => !W.on || okay($('#wQ'), W),
+    booked(s, was) { if (was === 'offer') W.on = false; waiting(); } });
+  const hold = (s) => { held = s; B.hold(s); };
+
+  function list() {
+    const el = $('#picker');
+    if (full) {
+      el.innerHTML = `<div><h2 tabindex="-1">Every time until ${long(LAST)} is taken</h2><p class="note">Somebody may still cancel. Say what suits you, and we text you when it opens.</p></div><form class="ui-stack lone" novalidate><div id="fullQ"></div><div class="ui-field"><label class="ui-label" for="fm">Mobile</label><input class="ui-input" id="fm" type="tel" inputmode="tel" autocomplete="tel" placeholder="0491 570 156" value="${esc(B.you.mobile)}"><p class="ui-error" id="fm-e" hidden>${icon('alert', 'sm')}<span>Enter a mobile number, such as 0491 570 156</span></p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Join the waiting list</button></div></form>`;
+      questions($('#fullQ'), W, () => null); const i = $('#fm');
+      $('form', el).onsubmit = (e) => { e.preventDefault(); const ok = i.value.replace(/\D/g, '').length >= 8; $('#fm-e').hidden = ok; ok ? i.removeAttribute('aria-invalid') : (i.setAttribute('aria-invalid', true), i.setAttribute('aria-describedby', 'fm-e')); if (!okay($('#fullQ'), W)) return; if (!ok) return i.focus(); B.you.mobile = i.value; W.on = true; alone(); };
+      return;
+    }
+    el.innerHTML = `<div class="ask"><div><h2 tabindex="-1">First free times</h2><p class="note">Everything before ${short(OPEN)} is taken.</p></div><span class="ui-segment" role="group" aria-label="Time of day" id="part">${[['any', 'Any time'], ['am', 'Morning'], ['pm', 'Afternoon'], ['eve', 'After 5']].map(([v, t]) => `<button type="button" data-value="${v}" aria-pressed="${part === v}">${t}</button>`).join('')}</span></div><div id="rows"></div>
+      ${B.moving ? '' : `<div class="want"><label class="ui-choice"><input class="ui-check" type="checkbox" id="early"${W.on ? ' checked' : ''}><span class="ui-choice__text"><span>Tell me if something earlier opens</span><span class="ui-small ui-muted">Book one of these now. When somebody cancels, you choose: move, or keep what you have.</span></span></label></div>`}`;
+    if ($('#early')) $('#early').onchange = (e) => { W.on = e.target.checked; };
+    rows();
+  }
+  function rows(from) {
+    later = soonest(); const cut = later.slice(0, shown);
+    $('#rows').innerHTML = `<ul class="soon">${cut.map((s, i) => `<li><button type="button" data-i="${i}"><b>${own(s)}</b><small>with ${STAFF[s.who].name}</small><span class="when">in ${gap(today, s.d)} days</span>${icon('chevron-right')}</button></li>`).join('')}</ul>${shown < later.length ? '<div><button type="button" class="ui-btn" id="more">Show later times</button></div>' : ''}`;
+    if ($('#more')) $('#more').onclick = () => { const n = shown; shown += 4; rows(n); };
+    if (from) $(`[data-i="${from}"]`).focus();
+  }
+  /* The time of day asked for here is also the first answer for the earlier time */
+  $('#picker').addEventListener('ui:change', (e) => { if (!e.target.closest('#part')) return; part = e.detail.value; if (!B.moving) W.part = part; shown = 4; rows(); ui.say(`First: ${own(later[0])}`); });
+  $('#picker').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) hold(later[b.dataset.i]); });
+
+  /* What stands under the booking: waiting, stopped, or the offer to start */
+  function waiting(line = '', focus) {
+    const el = $('#wl'); if (!el) return; $('#offer').hidden = true;
+    el.innerHTML = W.on ? `${line ? `<p role="status">${line}</p>` : ''}<h3 tabindex="-1">Looking for ${B.now ? 'an earlier' : 'a'} time</h3><p>${cap(phrase(W))}, ${lead(W)}.</p><p class="note">We text ${esc(B.you.mobile)} when one opens.${B.now ? ` ${short(B.now.d)} stays yours until you say yes.` : ''}</p><div class="acts"><button type="button" class="ui-btn" id="wCh">Change</button><button type="button" class="ui-btn" id="wStop">Stop looking</button></div>`
+      : `<h3 tabindex="-1">${line || 'Would you like to come earlier?'}</h3><p class="note">We can text you when something before ${B.now ? short(B.now.d) : 'then'} opens. You keep your time until you say yes.</p><div class="acts"><button type="button" class="ui-btn" id="wCh">${icon('bell')}Tell me about earlier times</button></div>`;
+    $('#wCh').onclick = () => { const w = { ...W, days: new Set(W.days) }; questions($('#changeQ'), w, () => B.now); $('#suits form').onsubmit = (e) => { e.preventDefault(); if (!okay($('#changeQ'), w)) return; W = { ...w, on: true }; ui.close('suits'); waiting('', true); }; ui.open('suits'); };
+    if ($('#wStop')) $('#wStop').onclick = () => { W.on = false; if (!B.now) return alone('Stopped. We will not text you.'); waiting('Stopped. We will not text you about earlier times', true); };
+    if (focus) $('h3', el).focus();
+  }
+  /* On the list without a booking */
+  function alone(off, line) {
+    const el = $('#done'); el.innerHTML = off ? `<div class="done__t is-off">${icon('x-circle')}<div><h2 tabindex="-1">You are off the waiting list</h2><p>${off}</p></div></div><div class="acts"><button type="button" class="ui-btn" id="backOn">Join again</button></div>` : `<div class="done__t">${icon('check-circle')}<div><h2 tabindex="-1">You are on the waiting list</h2><p>You have no booking yet. The first to say yes to an offer gets the time.</p></div></div><div class="wl" id="wl"></div>`;
+    B.show(el, true); if (off) $('#backOn').onclick = () => { W.on = true; alone(); }; else waiting(line);
+  }
+
+  /* An offer: what you have beside what is free now. No answer changes nothing. */
+  const match = () => days(D.addDays(today, Math.max(1, +W.notice)), 60).filter((d) => d < (B.now?.d ?? OPEN) && W.days.has(d.getDay())).flatMap((d) => free(d)).filter((s) => FIT[W.part](s.m) && !seen.includes(own(s)));
+  function cancels(kind = 'open') {
+    const all = match(), s = all.find((x) => gap(today, x.d) >= 5 && x.d.getDay() !== B.now?.d.getDay() && x.m !== B.now?.m) ?? all[0]; if (!s) return ui.toast(`Something opened, but not on ${phrase(W)}. We did not text you.`);
+    offer = s; seen.push(own(s)); view(kind); B.show($('#offer'), true); }
+  function view(kind) {
+    const s = offer, h = B.now, el = $('#offer'), diff = h && gap(s.d, h.d), done = kind !== 'open';
+    const side = (t, x, cls, more) => `<div class="${cls}"><dt>${t}</dt><dd class="big">${short(x.d)}<br>${clock(x.m)}</dd><dd class="note">with ${STAFF[x.who].name}</dd><dd class="note">${more}</dd></div>`;
+    const title = { open: h ? 'An earlier time is free' : 'A time is free', gone: 'Somebody else was faster', ended: 'This offer has ended' }[kind];
+    el.innerHTML = `<div><h2 tabindex="-1">${title}</h2><p class="note">${{ open: `Open until 3:00${NB}pm today. We asked three people, and the first to say yes gets it.`, gone: `${own(s)} was taken a moment ago. ${h ? 'Nothing changed for you.' : ''}`, ended: `${own(s)} was open until 3:00${NB}pm yesterday. ${h ? 'You did not answer, so nothing changed.' : ''}` }[kind]}</p></div>
+      ${done ? `${h ? `<dl class="duo duo--one">${side('You still have', h, '', `in ${gap(today, h.d)} days`)}</dl>` : ''}<p>You are still on the list. We text you when the next one opens.</p><div class="acts"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" id="ok">${h ? 'See my booking' : 'Back to the list'}</button><button type="button" class="ui-btn ui-btn--lg" id="off">Stop looking</button></div>`
+      : `<dl class="duo${h ? '' : ' duo--one'}">${h ? side('You have', h, '', `in ${gap(today, h.d)} days`) : ''}${side('Free now', s, 'is-new', `in ${gap(today, s.d)} days${h ? `, ${one(diff, 'day')} earlier` : ''}`)}</dl>${h && h.who !== s.who ? `<p>This one is with ${STAFF[s.who].name}, not ${STAFF[h.who].name}.</p>` : ''}
+        <div class="acts"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" id="yes">${h ? 'Move to' : 'Take'} ${short(s.d)}</button><button type="button" class="ui-btn ui-btn--lg" id="no">${h ? `Keep ${short(h.d)}` : 'Not this one'}</button></div><p class="note">${h ? 'If you do not answer, nothing changes.' : 'If you do not answer, you stay on the list.'}</p>`}`;
+    const home = (line) => { if (B.now) { B.show($('#done')); waiting(line, true); $('#wl').scrollIntoView({ block: 'nearest' }); } else alone('', line); };
+    if (done) { $('#ok').onclick = () => home(); $('#off').onclick = () => { W.on = false; if (!B.now) return alone('Stopped. We will not text you.'); B.show($('#done')); waiting('Stopped. We will not text you about earlier times', true); }; return; }
+    $('#no').onclick = () => home(`${B.now ? `You kept ${own(B.now)}. ` : ''}We will not offer ${own(s)} again.`);
+    $('#yes').onclick = (e) => { const b = e.currentTarget; if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', true); setTimeout(() => (lost ? (lost = false, view('gone'), $('h2', el).focus()) : moved(s, h)), 600); };
+  }
+  let lost = false;
+  function moved(s, h) {
+    if (!h) { W.on = false; hold(s); return; }
+    B.take(s); W.on = false; $('#done .done__t p').textContent = `We are texting the change to ${B.you.mobile}. We keep ${own(h)} for you until ${nowText(5)}, in case you change your mind.`;
+    waiting('You are off the list'); $('#done .done__t').insertAdjacentHTML('afterend', `<button type="button" class="ui-btn" id="undo">Undo, go back to ${short(h.d)}</button>`);
+    $('#undo').onclick = () => { B.take(h); W.on = true; $('#done h2').textContent = `Back to ${own(h)}`; waiting(); $('#done h2').focus(); };
+  }
+  $('#opens').onclick = () => { if (!$('#offer').hidden) { lost = true; $('#yes').click(); return; } lost = false; cancels(); };
+  /* The demo line follows what is on the page */
+  const sync = () => { const o = !$('#offer').hidden; $('#demo').hidden = hf.preview || (o ? !$('#yes') : $('#done').hidden || !$('#wStop')); $('#opens').textContent = o ? 'Somebody else says yes first' : 'Somebody cancels'; };
+  for (const el of [$('#offer'), $('#done')]) new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ['hidden'], childList: true, subtree: true });
+  start((state) => {
+    if (hf.preview && state === 'default') state = 'offer';
+    W = plain(); part = 'any'; shown = 4; seen = []; offer = null; lost = false; full = state === 'fully-booked'; $('#offer').hidden = true; B.reset(); list();
+    if (state === 'default' || full) return; const s = soonest()[0]; held = s; W.on = true; if (state !== 'details') { W.days = new Set([1, 2, 3, 4, 5]); W.part = 'am'; }
+    if (state === 'details') return B.details(s); if (state === 'stopped') W.on = false; B.booked(s); if (state === 'stopped') return waiting('Stopped. We will not text you about earlier times');
+    if (state === 'offer') cancels(); if (state === 'offer-gone') cancels('gone'); if (state === 'offer-ended') cancels('ended'); if (state === 'moved') { cancels(); moved(offer, s); }
+  });
+});
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 Let a customer see what they owe, trust it, and pay it from a link.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: pay now page, invoice payment page, payment link, hosted invoice, hosted invoice page, online invoice, bill payment, pay by link, payment page, payment request, pay a bill online, customer payment portal.
+7 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: pay now page, invoice payment page, payment link, hosted invoice, hosted invoice page, online invoice, bill payment, pay by link, payment page, payment request, pay a bill online, customer payment portal, short payment, short pay, invoice dispute, dispute a charge, pay the undisputed amount.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you invoice businesses and want one page for all: **Invoice with payment panel** (`invoice-with-pay-panel`). The lines are beside the amount, so checking and paying happen in one place.
 - If customers are consumers, or open it on a phone: **Payment link page** (`amount-first-payment-link`). Who, how much and Pay fit on one screen, and a saved card takes two presses.
 - If the same customers have several open invoices: **Statement with several invoices** (`statement-pick-invoices`). They tick what they pay and make one payment.
+- If customers hold back an invoice over one wrong line: **Dispute a line and pay the rest** (`dispute-line-pay-rest`). They mark that line, pay the rest at once, and you get the reason with the money.
 - If the price is paid in steps as the work goes on: **Deposit and instalments** (`part-payment-schedule`). Only the payment due now is open, and the rest stays in view.
 - If customers pay from their bank, not by card: **Bank transfer with details to copy** (`bank-transfer-first`). Every detail is in view at once with its own Copy, and the page explains the days of waiting.
 - If one person checks the invoice and another pays: **Forward to the person who pays** (`approve-then-pay`). One press sends it on, and the approval and the note travel with it.
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Invoice with payment panel | The invoice | Best: always in view | Two, and three card fields | One more press to reach payment | At once by card | Medium |
 | Payment link page | The amount | Folded, one press | Two with a saved card | Best: made for it | At once | Low |
 | Statement with several invoices | All open invoices | Each invoice opens on top | Two, or three for all | Good, rows become cards | At once by card | High: split one payment |
+| Dispute a line and pay the rest | The invoice | Best: question a line in place | Two, and four for a question | Good, form opens under the line | At once, except the questioned part | High: tax split, credit notes |
 | Deposit and instalments | The payment due now | Beside the schedule | Two, or three for everything | Good, but long | In parts, over weeks | Medium: dates that move |
 | Bank transfer with details to copy | Account details | One press, over the page | Two, in a dialog | Good, without the code | In 1 to 2 days | Medium: match by reference |
 | Forward to the person who pays | The invoice, and who pays | Best: it is the first step | Four if you pay yourself | Good, two bars to press | After the second person | High: two pages, messages |
@@ -31,7 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Invoice with payment panel (`invoice-with-pay-panel`)
 
-The whole invoice on the left, the amount and the ways to pay on the right. Best for: Most invoices to businesses. The person can check every line and pay without leaving the page. Avoid when: The sum is small and known, or nearly everybody opens it on a phone. Then the amount and one button do it. In the test: Calm and complete. The bill and the payment sit side by side, so there is nothing to look for.
+The whole invoice on the left, the amount and the ways to pay on the right. Best for: Most invoices to businesses. The person can check every line and pay without leaving the page. Avoid when: The sum is small and known, or nearly everybody opens it on a phone. Then the amount and one button do it. Take client-portal-pages/approve-and-pay-portal when a client has quotes and invoices in one place; this one when an email leads to a single invoice. In the test: Calm and complete. The bill and the payment sit side by side, so there is nothing to look for.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/invoice-with-pay-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/invoice-with-pay-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/invoice-with-pay-panel.html)
 
 ### 2. Payment link page (`amount-first-payment-link`)
@@ -41,20 +43,25 @@ The amount in large figures, who asks for it, and one button to pay. Details are
 
 ### 3. Statement with several invoices (`statement-pick-invoices`)
 
-All open invoices with tick boxes. Pay one, some or all of them in one payment. Best for: Regular customers with several open invoices: wholesale, trades, agencies, schools, property. Avoid when: Customers normally have one invoice. Show that invoice and not a list with one row. In the test: Sensible bookkeeping: what is late is ticked, and the sum follows every change.
+All open invoices with tick boxes. Pay one, some or all of them in one payment. Best for: Regular customers with several open invoices: wholesale, trades, agencies, schools, property. Avoid when: Customers normally have one invoice. Show that invoice and not a list with one row. Take billing-pages/several-to-pay when the customer is signed in and also needs the history with a running balance; this one when they open a link from an email and only want to pay. In the test: Sensible bookkeeping: what is late is ticked, and the sum follows every change.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/statement-pick-invoices.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/statement-pick-invoices.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/statement-pick-invoices-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/statement-pick-invoices.html)
 
-### 4. Deposit and instalments (`part-payment-schedule`)
+### 4. Dispute a line and pay the rest (`dispute-line-pay-rest`)
+
+Mark the line that is wrong, say why, and pay the rest now. Best for: Wholesale, trades and services with several lines on an invoice, where a missing item or a wrong price holds up the whole payment. Avoid when: The invoice has one line, it is paid before delivery, or your terms ask for the full sum. Then the general question on invoice-with-pay-panel is enough. In the test: An ordinary invoice until a line is wrong. Then you say so in place, and the amount to pay follows.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/dispute-line-pay-rest.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/dispute-line-pay-rest.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/dispute-line-pay-rest-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/dispute-line-pay-rest.html)
+
+### 5. Deposit and instalments (`part-payment-schedule`)
 
 The price as a list of dated payments. The one due now is open, ready to pay. Best for: Large jobs paid in steps: building, joinery, events, travel, treatment plans, custom orders. Avoid when: There is one payment. If only a deposit was taken, one line on a normal invoice says it. In the test: Clear about where you are in a long job. The open payment is long, but nothing in it is a riddle.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/part-payment-schedule.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/part-payment-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/part-payment-schedule-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/part-payment-schedule.html)
 
-### 5. Bank transfer with details to copy (`bank-transfer-first`)
+### 6. Bank transfer with details to copy (`bank-transfer-first`)
 
 Amount, account and reference, each with a Copy button, and a code for the bank app. Best for: Businesses that never pay by card, large sums where card fees hurt, and countries where transfer is the habit. Avoid when: Money must arrive at once, or the customers are consumers on a phone who expect a wallet. In the test: Made for sitting beside a bank page. Copy, paste, next, and the page keeps the place.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/bank-transfer-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/bank-transfer-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/bank-transfer-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/bank-transfer-first.html)
 
-### 6. Forward to the person who pays (`approve-then-pay`)
+### 7. Forward to the person who pays (`approve-then-pay`)
 
 New idea, not seen in a product yet. Check the invoice, add a note, and send it to a colleague who pays. Best for: Companies where the person who ordered checks the invoice and somebody in accounts pays it. Avoid when: Consumers and one-person businesses, or companies whose own accounting tool already handles approval. In the test: The best way to hand a bill on, and a detour for somebody who just wants to pay.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/approve-then-pay.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/approve-then-pay.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/approve-then-pay-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/approve-then-pay.html)
@@ -71,14 +78,16 @@ New idea, not seen in a product yet. Check the invoice, add a note, and send it 
 - New bank details in an email. Say on the page that the account never changes by email, and how to check.
 - A second press that charges twice, or that charges at all. Pay stops at the first press, and Pay in a sheet ignores the double tap that opened it.
 - A receipt that goes only to the person who paid. The bookkeeper needs it, with tax and invoice number.
+- Pay all or nothing when one line is wrong. People put the whole invoice aside, or pay an odd amount that nobody can explain.
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Second, fresh round: all options first, then goals 1, 3 and 4 again on the final version. Presses count clicks and taps, not typed letters or Tab. On the phone each card field is tapped. Goal 4 counts from the refusal., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Second, fresh round: all options first, then goals 1, 3 and 4 again on the final version. Presses count clicks and taps, not typed letters or Tab. On the phone each card field is tapped. Goal 4 counts from the refusal. Goal 6 came with the dispute option, which was tested later by another agent: all six goals on it, goal 6 also on the two nearest options., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for One page for most business invoices: **Invoice with payment panel**. Lines, tax number, what is left and the way to pay were in view with no press, and a card payment took two. The forward page shows the same but needed four.
+- Best for One page for most business invoices: **Invoice with payment panel**. Lines, tax number, what is left and the way to pay were in view with no press, and a card payment took two. The dispute page was as quick, but it needs somebody to answer questions. The forward page needed four.
 - Best for Consumers, phones and returning customers: **Payment link page**. Two taps on a phone with a saved card. The others took four to eight, with card fields to fill in.
 - Best for Several open invoices for one customer: **Statement with several invoices**. Five invoices and a credit went in one payment with three presses, six on a phone.
+- Best for Customers hold back an invoice because one line is wrong: **Dispute a line and pay the rest**. The missing shelf was taken off and the rest paid in six presses. The plain invoice could only take the full sum, and on the statement the lower sum had to be worked out by hand.
 - Best for A job paid in steps: **Deposit and instalments**. The only one that shows what is paid, due now and due later. Paying everything left took one press more, on purpose.
 - Best for Customers who pay from their bank, or fear a fraud: **Bank transfer with details to copy**. All five details have a Copy button, and it is the only page that says the account is the one used last time.
 - Best for One person checks, another pays: **Forward to the person who pays**. The new idea held up: it sent the invoice to a colleague by itself, with approval and note. The others only copy a link. For paying yourself it is the slowest.
@@ -89,12 +98,14 @@ Goals:
 3. Could this be a scam? Find out who is behind it and how to check.
 4. My colleague Hannah handles the money. Get it to her.
 5. Hard: the plastic is turned down. Settle it another way without doing it twice.
+6. One of the four shelves never came. Settle everything else today, and let them know why.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Invoice with payment panel | 5/5 | 1 | 5/5 | 6.2 | 5/5 | 1.8 | 5/5 | 5.6 | 0 |
+| Invoice with payment panel | 5/6 | 1.2 | 5/6 | 5.5 | 5/6 | 2 | 5/6 | 5 | 0 |
 | Payment link page | 5/5 | 1.2 | 5/5 | 6.2 | 5/5 | 1.2 | 5/5 | 6.2 | 0 |
-| Statement with several invoices | 5/5 | 1.4 | 5/5 | 5.8 | 5/5 | 2.2 | 5/5 | 5.2 | 0 |
+| Statement with several invoices | 6/6 | 2.3 | 6/6 | 5.3 | 6/6 | 3.5 | 6/6 | 4.8 | 0 |
+| Dispute a line and pay the rest | 6/6 | 1.8 | 6/6 | 6.2 | 6/6 | 2.8 | 6/6 | 5.5 | 0 |
 | Deposit and instalments | 5/5 | 1.4 | 5/5 | 5.6 | 5/5 | 1.8 | 5/5 | 5.6 | 0 |
 | Bank transfer with details to copy | 5/5 | 1.2 | 5/5 | 5.8 | 5/5 | 1.6 | 5/5 | 5.6 | 0 |
 | Forward to the person who pays | 5/5 | 1.6 | 5/5 | 6 | 5/5 | 2.8 | 5/5 | 5.4 | 0 |

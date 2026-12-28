@@ -55,6 +55,7 @@
   .phn-icon.is-held > svg { opacity: 0; }
   .phn-icon.is-held > span { background: var(--lit); color: #000; box-shadow: none; }
   .phn.is-peek .phn-icon:not(.is-held) { opacity: .15; pointer-events: none; }
+  .phn.is-pinned .phn-icon:not(.is-held) { opacity: .6; pointer-events: auto; } /* one tap reads the next one */
   .phn-kick { position: absolute; left: 0; top: 0; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 2px solid var(--lit); opacity: 0; pointer-events: none; }
 
   /* Four places to let go. They never move, so the thumb can learn them. */
@@ -77,10 +78,10 @@
   .phn-lock { position: absolute; left: 50%; bottom: 58px; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%; touch-action: none; transition: opacity 120ms; }
   .phn-lock > span { position: absolute; inset: 4px; display: grid; place-items: center; border-radius: 50%; color: var(--dim); }
   .phn-lock.is-down > span { background: var(--lit); color: #000; }
-  .phn-slot { position: absolute; left: 50%; bottom: 0; width: 180px; margin-left: -90px; height: 40px; text-align: center; font-size: 14px; line-height: 20px; color: var(--dim); opacity: 0; transition: opacity 160ms; pointer-events: none; }
+  .phn-slot { position: absolute; left: 50%; bottom: 126px; width: 180px; margin-left: -90px; height: 20px; text-align: center; font-size: 14px; line-height: 20px; color: var(--dim); opacity: 0; transition: opacity 160ms; pointer-events: none; }
   .phn-slot.is-on { opacity: 1; }
 
-  .phn-undo { position: absolute; left: 32px; right: 20px; bottom: 138px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; line-height: 22px; color: var(--dim); }
+  .phn-undo { position: absolute; left: 32px; right: 20px; bottom: 150px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; line-height: 22px; color: var(--dim); }
   .phn .phn-undo button { min-width: 80px; height: 48px; border-radius: 24px; box-shadow: inset 0 0 0 1.5px #83878c; color: var(--lit); font-weight: 600; }
   .phn-quiet { position: absolute; left: 50%; bottom: 210px; transform: translateX(-50%); text-align: center; }
   .phn .phn-quiet button { height: 48px; padding: 0 20px; color: var(--dim); font-size: 15px; white-space: nowrap; }
@@ -176,6 +177,7 @@
     W = root.clientWidth; H = root.clientHeight; rowY = Math.round(H * .715);
     for (const g of GOALS) { g.px = W / 2 + g.x; g.py = rowY + g.y; g.el.style.left = g.px + 'px'; g.el.style.top = g.py + 'px'; }
     list.forEach((n, i) => { const o = icons.get(n.id); o.hx = W / 2 + (i - (list.length - 1) / 2) * 84; o.hy = rowY; if (snap) { o.x = o.hx; o.y = o.hy; } });
+    $('undo').style.bottom = rowY + 40 > H - 198 ? Math.max(264, H - rowY + 46) + 'px' : ''; // a short screen has no room under the icons
     $('quiet').hidden = list.length > 0;
     if (!list.length && document.activeElement === document.body && !hf.preview && kbd) $('again').focus();
     wake();
@@ -266,7 +268,7 @@
     peek = null; root.classList.remove('is-peek', 'is-pinned');
     for (const g of GOALS) g.el.tabIndex = -1;
     $('text').textContent = $('from').textContent = $('will').textContent = '';
-    breathe(); wake(); arrive();
+    breathe(); wake();
   }
   function commit() {
     const { o, goal } = peek, n = o.n, byKey = kbd;
@@ -336,8 +338,9 @@
     el.addEventListener('pointerdown', (e) => {
       if (e.button || press || peek && !peek.pinned) return;
       kbd = false;
-      if (peek) { if (peek.o === o) { shut(); press = { id: -1 }; setTimeout(() => { press = null; }); } return; }
+      if (peek?.o === o) { shut(); press = { id: -1 }; setTimeout(() => { press = null; }); return; }
       el.setPointerCapture(e.pointerId); grab(o, e.pointerId, ...local(e));
+      if (peek) shut(); // from one pinned message straight to the next
     });
     el.addEventListener('pointermove', (e) => { if (e.pointerId === press?.id) pull(...local(e)); });
     el.addEventListener('pointerup', (e) => { if (e.pointerId === press?.id) drop(); });
@@ -365,6 +368,7 @@
     if (peek.goal) commit(); else shut();
   }
 
+  root.addEventListener('pointerdown', () => { kbd = false; }, true);
   /* Anywhere else: put a pinned message away, or wake the screen. */
   root.addEventListener('pointerdown', (e) => {
     if (e.target.closest('button, .phn-app, .phn-chips')) return;
@@ -422,7 +426,7 @@
   function breathe() {
     clearTimeout(breath);
     if (hf.paused || hf.preview) return;
-    const steady = () => peek || press || !$('app').hidden || !$('undo').hidden || sleep.contains(document.activeElement);
+    const steady = () => peek || press || !$('app').hidden || !$('undo').hidden || kbd && sleep.contains(document.activeElement); // focus left behind by a finger must not keep it lit
     const down = () => {
       if (steady()) { cycles = 0; breath = setTimeout(down, 3000); return; }
       if (cycles >= 4) { sleep.className = 'phn-sleep is-off'; return; }
@@ -432,7 +436,7 @@
     };
     breath = setTimeout(down, 3000);
   }
-  /* One late message. It joins only when nobody is touching the screen. */
+  /* One late message. It joins only after the screen has rested, so the icons never move under a finger. */
   let late = false;
   function arrive() {
     if (!waiting || late || peek || press || !$('app').hidden || !list.length || performance.now() - seen < 6000) return;

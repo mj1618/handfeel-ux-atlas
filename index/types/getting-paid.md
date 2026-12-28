@@ -3,7 +3,7 @@
 
 Let a business see who owes it money, record what came in, and ask for the rest.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: accounts receivable, aged debtors, aged receivables, AR aging, debtors, record payment, receive payment, mark as paid, payment allocation, cash application, apply payment, dunning, invoice reminders, payment reminders, credit control, collections, overdue invoices, promise to pay.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -22,7 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Record a payment on an invoice | One invoice | Is this one paid | A minute per payment | Low once recorded | Good, short form | Low |
 | Aged receivables table | All customers | Who owes, how late | One look | Sends only statements | Good, rows become cards | Medium |
-| Payment reminder schedule | The due date | When we ask, with which words | None after set-up | High if matching lags | Set up on a desktop | Medium |
+| Payment reminder schedule | The due date | When we ask, with which words | None after set-up | High if matching lags | Good, one long column | Medium |
 | Allocate a payment to invoices | One payment | What did they pay | A minute per payment | Low once saved | Works, much scrolling | High: credits, other payers |
 | Reminder check before sending | The emails due today | Is it right to ask them | A minute a day | Lowest: checks the bank | Good | High: needs bank lines |
 | Collections call list | The next customer | Whom to call, what they said | Five minutes per call | Low: a person decides | Good, call with one tap | Medium |
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Record a payment on an invoice (`record-payment-on-invoice`)
 
-A short form beside the invoice. The amount left is filled in; change it if they paid less or more. Best for: Every product with invoices: money that came by transfer, cash, cheque or a card terminal. Avoid when: One payment covers several invoices, or all payments come through your own checkout and are recorded by themselves.
+A short form beside the invoice. The amount left is filled in; change it if they paid less or more. Best for: Every product with invoices: money that came by transfer, cash, cheque or a card terminal. Avoid when: One payment covers several invoices, or all payments come through your own checkout and are recorded by themselves. In the test: The quickest way to say that money has come. The answer to a wrong sum sits right under the sum.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/record-payment-on-invoice.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/previews/record-payment-on-invoice.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/previews/record-payment-on-invoice-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/record-payment-on-invoice.html)
 
 ### 2. Aged receivables table (`who-owes-by-age`)
 
-One row per customer, one column per age of the debt. Press a figure to see its invoices. Best for: The weekly look at money, and the report a bookkeeper or a bank asks for. Avoid when: Customers pay at once by card, or there are fewer than ten open invoices: a filtered invoice list is enough.
+One row per customer, one column per age of the debt. Press a figure to see its invoices. Best for: The weekly look at money, and the report a bookkeeper or a bank asks for. Avoid when: Customers pay at once by card, or there are fewer than ten open invoices: a filtered invoice list is enough. In the test: A calm overview. The oldest debt stands out, and every figure opens its invoices in place.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/who-owes-by-age.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/previews/who-owes-by-age.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/previews/who-owes-by-age-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/who-owes-by-age.html)
 
 ### 3. Payment reminder schedule (`payment-reminder-schedule`)
 
-Reminders stand on a line around the due date. Press one to change its day and words. Best for: Anybody with more than about twenty invoices a month. Avoid when: A handful of customers you know well: a "Send reminder" button on the invoice is kinder.
+Reminders stand on a line around the due date. Press one to change its day and words. Best for: Anybody with more than about twenty invoices a month. Avoid when: A handful of customers you know well: a "Send reminder" button on the invoice is kinder. In the test: The whole sequence reads at a glance, and the same line tells the story of one invoice.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/payment-reminder-schedule.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/previews/payment-reminder-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/previews/payment-reminder-schedule-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/payment-reminder-schedule.html)
 
 ### 4. Allocate a payment to invoices (`allocate-payment-to-invoices`)
 
-One payment is spread over open invoices, oldest first. You correct the amounts. Best for: Business customers who pay a round sum, a statement, or several invoices at once. Avoid when: Payments carry one invoice number and the exact amount: match them by themselves.
+One payment is spread over open invoices, oldest first. You correct the amounts. Best for: Business customers who pay a round sum, a statement, or several invoices at once. Avoid when: Payments carry one invoice number and the exact amount: match them by themselves. In the test: It has done the sums before you look. Every change says what is still open.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/allocate-payment-to-invoices.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/previews/allocate-payment-to-invoices.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/previews/allocate-payment-to-invoices-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/allocate-payment-to-invoices.html)
 
 ### 5. Reminder check before sending (`reminder-check-before-sending`)
 
-New idea, not seen in a product yet. Today's reminders in one list. Those to people who seem to have paid are held back, with the proof. Best for: Small teams who match payments every few days and care about not annoying good customers. Avoid when: There is no bank feed, or payments come by card and are recorded at once.
+New idea, not seen in a product yet. Today's reminders in one list. Those to people who seem to have paid are held back, with the proof. Best for: Small teams who match payments every few days and care about not annoying good customers. Avoid when: There is no bank feed, or payments come by card and are recorded at once. In the test: Reassuring. The proof stands beside each decision, so pressing Send feels safe.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/reminder-check-before-sending.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/previews/reminder-check-before-sending.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/previews/reminder-check-before-sending-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/reminder-check-before-sending.html)
 
 ### 6. Collections call list (`collections-call-list`)
 
-Whom to call today and why. Note what they said, and they come back on the promised day. Best for: Somebody who spends an hour a week, or a whole job, on late payers. Avoid when: Emails bring the money in. Then the schedule alone is enough.
+Whom to call today and why. Note what they said, and they come back on the promised day. Best for: Somebody who spends an hour a week, or a whole job, on late payers. Avoid when: Emails bring the money in. Then the schedule alone is enough. In the test: Like a good colleague: it says whom to call, why, and when to come back to it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/collections-call-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/previews/collections-call-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/previews/collections-call-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/collections-call-list.html)
 
 ## Pitfalls
@@ -73,8 +73,35 @@ Whom to call today and why. Note what they said, and they come back on the promi
 - Leaving unused credit out of the ages, so a customer seems to owe more than they do.
 - Dates that fall on a weekend: move them, and show the real day.
 
+## Test results
+
+agent-driven browser session, same goals on every option. Presses count clicks and taps, not typed letters. An option is marked as not reached when its screen has nothing for the goal: the options cover different parts of the job., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Every product with invoices, as the first thing to build: **Record a payment on an invoice**. One press for the full amount, and three for a sum that was 20.00 short. Allocating took four for the same kind of case.
+- Best for Seeing who is late, and how badly: **Aged receivables table**. The oldest debt was in view with no press on a desktop and one on a phone. The call list shows it too, but not in order.
+- Best for Asking everybody on time without daily work: **Payment reminder schedule**. It asks with no press at all. It also asks people whose money is in the bank but not recorded, so add the check if you record payments late.
+- Best for One payment for several invoices: **Allocate a payment to invoices**. The only one that splits a payment: two invoices in one press, and the rest paid back after two changed amounts in four.
+- Best for Not asking customers who have just paid: **Reminder check before sending**. The new idea held up: the only option that asked those who are late and left out those who had paid, in three presses.
+- Best for Late payers who do not answer emails: **Collections call list**. A promise took three presses with nothing typed. The schedule needed four and a typed day.
+
+Goals:
+1. Who is furthest behind, and how much is it?
+2. Some money has landed. Get it into the books.
+3. Nudge those who are behind, but nobody whose money has arrived.
+4. One of them says the money comes next week. Keep quiet until then, then carry on.
+5. Hard: the sum that came is not what we asked for. Settle the difference.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Record a payment on an invoice | 2/5 | 0.8 | 2/5 | 3.4 | 2/5 | 0.8 | 2/5 | 3.4 | 0 |
+| Aged receivables table | 1/5 | 0.6 | 2/5 | 2.8 | 1/5 | 0.8 | 2/5 | 2.6 | 0 |
+| Payment reminder schedule | 1/5 | 0.8 | 2/5 | 2.6 | 1/5 | 0.8 | 2/5 | 2.4 | 0 |
+| Allocate a payment to invoices | 2/5 | 1 | 2/5 | 3.4 | 2/5 | 1 | 2/5 | 3 | 0 |
+| Reminder check before sending | 2/5 | 1 | 3/5 | 4 | 2/5 | 1 | 3/5 | 3.8 | 0 |
+| Collections call list | 2/5 | 0.8 | 3/5 | 3.6 | 2/5 | 0.8 | 3/5 | 3.4 | 0 |
+
 ## Often used with it
 
-[Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md), [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts.md)
+[Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md), [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=getting-paid. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.json

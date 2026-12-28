@@ -43,7 +43,7 @@
   @media (max-width: 640px) {
     .bar { gap: 8px; padding: 10px 16px; } .bar h1 { order: -1; flex: 1 1 0; margin: 0; } .bar .end { order: -1; } .bar #by { display: none; } .bar .nav { width: 100%; } .bar .nav .ui-btn-group { margin-left: auto; order: 2; }
     .who { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-press); } .who button { display: grid; justify-items: center; gap: 2px; min-width: 0; padding: 8px 2px 6px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); line-height: 18px; cursor: pointer; } .who button[aria-pressed="true"] { border-color: var(--text); color: var(--text); font-weight: var(--fw-medium); } .who small { font-size: var(--fs-12); font-weight: var(--fw-regular); color: var(--text-muted); }
-    .plan { grid-template-rows: auto auto minmax(0, 1fr); } .heads { display: none; } .b { font-size: var(--fs-14); }
+    .plan { --h: 92px; grid-template-rows: auto auto minmax(0, 1fr); } .bar .nav .ui-btn--icon { min-width: 44px; } .heads { display: none; } .b { font-size: var(--fs-14); }
   }
 </style>
 </head>
@@ -130,7 +130,7 @@
   };
   /* ---- the day ---- */
   document.documentElement.dataset.uiToasts = 'left';
-  const FROM = 480, TO = 1050, wide = () => innerWidth > 1000, one = () => innerWidth <= 640, H = () => 88 / 60;
+  const FROM = 480, TO = 1050, wide = () => innerWidth > 1000, one = () => innerWidth <= 640, H = () => (one() ? 92 : 88) / 60;
   const y = (m) => `calc(${(m - FROM) / 60} * var(--h))`;
   let days = {}, waiting = [], offers = [], off = 0, cols = 'staff', mine = 'tom', sel = null, gone = null, timers = [];
   // sel: { mode: 'booking' | 'gap' | 'move' | 'new' | 'edit', ... }; nothing chosen shows the waiting list
@@ -212,10 +212,11 @@
     },
     edit(b) {
       const list = starts(b, sel.staff).filter((t) => t !== b.start || sel.staff !== b.staff), pre = list.toSorted((a, c) => Math.abs(a - b.start) - Math.abs(c - b.start))[0];
+      const else_ = list.length ? [] : Object.keys(STAFF).filter((k) => k !== sel.staff && STAFF[k].does.includes(b.service)).flatMap((k) => near(b, k, b.start).slice(0, 2).map((t) => [k, t]));
       return `<div class="p">${head(`Move ${esc(firstName(b.name))}`, `Now ${span(b.start, b.end)} with ${first(b.staff)}.${wide() ? ' You can also drag the booking.' : ''}`)}
         <div class="ui-field"><label class="ui-label" for="mv-s">With</label><span class="ui-select"><select id="mv-s">${Object.keys(STAFF).filter((k) => STAFF[k].does.includes(b.service)).map((k) => `<option value="${k}"${k === sel.staff ? ' selected' : ''}>${STAFF[k].name}</option>`).join('')}</select></span></div>
-        <div class="ui-field"><label class="ui-label" for="mv-t">Starts</label><span class="ui-select"><select id="mv-t"${list.length ? '' : ' disabled'}>${list.map((t) => `<option value="${t}"${t === (sel.start ?? pre) ? ' selected' : ''}>${clock(t)}</option>`).join('') || '<option>Nothing free</option>'}</select></span><p class="ui-help">Only times when ${first(sel.staff)} and a room are free.</p></div>
-        <div class="btns"><button class="ui-btn ui-btn--primary" data-act="try"${list.length ? '' : ' disabled'}>See the change</button></div></div>`;
+        <div class="ui-field"><label class="ui-label" for="mv-t">Starts</label><span class="ui-select"><select id="mv-t"${list.length ? '' : ' disabled'}>${list.map((t) => `<option value="${t}"${t === (sel.start ?? pre) ? ' selected' : ''}>${clock(t)}</option>`).join('') || '<option>Nothing free</option>'}</select></span><p class="ui-help">${list.length ? `Only times when ${first(sel.staff)} and a room are free.` : `${first(sel.staff)} has no other free time on this day.`}</p></div>
+        <div class="btns">${list.length ? '<button class="ui-btn ui-btn--primary" data-act="try">See the change</button>' : else_.length ? `<h2>Free instead</h2>${else_.map(([k, t]) => `<button class="ui-btn" data-act="use" data-k="${k}" data-t="${t}">${clock(t)} with ${first(k)}</button>`).join('')}` : ''}</div></div>`;
     },
     move(b) {
       const f = firstName(b.name), no = sel.no, other = no ? near(b, STAFF[sel.staff].does.includes(b.service) ? sel.staff : b.staff, sel.start) : [], k = STAFF[sel.staff].does.includes(b.service) ? sel.staff : b.staff, end = sel.start + b.end - b.start;
@@ -257,7 +258,7 @@
   const choose = (s) => { sel = s; if (s) { sheetList = false; backTo = s.id ? `.grid [data-id="${s.id}"]` : s.g ? `.grid [data-gap="${s.g.staff}/${s.g.a}/${s.g.b}"]` : '#new'; } draw(); };
   let backTo = '';
   const keepNew = () => { if (sel?.mode === 'new' && by('nb-n')) { sel.name = by('nb-n').value; sel.tel = by('nb-p').value; } };
-  by('sheet').addEventListener('close', () => { if (by('sheet').open) return; sheetList = false; if (sel) { sel = null; draw(); } if (backTo) $(backTo)?.focus({ preventScroll: true, focusVisible: false }); backTo = ''; });
+  by('sheet').addEventListener('close', () => { if (by('sheet').open) return; sheetList = false; if (sel) { sel = null; draw(); } if (backTo) ($(backTo) ?? by('new')).focus({ preventScroll: true, focusVisible: false }); backTo = ''; });
 
   /* ---- changes ---- */
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
@@ -266,7 +267,7 @@
     ui.toast(text, { action: 'Undo', ms: 10000, onAction() { [days, waiting, offers] = JSON.parse(before); off = at; sel = null; gone = null; draw(); ui.say('Undone'); } });
   }
   const propose = (id, staff, room, start, extra = {}) => { const b = get(id); if (staff === b.staff && room === b.room && start === b.start) return choose({ mode: 'booking', id }); if (one()) mine = staff; choose({ mode: 'move', id, staff, room, start, no: trouble(b, staff, room, start), ...extra }); };
-  function put(w, staff, a, how) { const s = SERVICE[w.service], b = { ...row(staff, '0:0', w.service, w.name), start: a, end: a + s.min, phone: w.phone, deposit: 0, form: w.service === 'first' ? 'missing' : 'none' }; b.room = roomFor(b, staff, a); change(how, () => { book().push(b); waiting = waiting.filter((x) => x.id !== w.id); offers = offers.filter((o) => o.w !== w.id); }, { mode: 'booking', id: b.id }); }
+  function put(w, staff, a, how) { const s = SERVICE[w.service], b = { ...row(staff, '0:0', w.service, w.name), start: a, end: a + s.min, phone: w.phone, deposit: 0, form: w.service === 'first' ? 'missing' : 'none' }; b.room = roomFor(b, staff, a); const held = document.activeElement?.closest('[data-offer]'); change(how, () => { book().push(b); waiting = waiting.filter((x) => x.id !== w.id); offers = offers.filter((o) => o.w !== w.id); }, { mode: 'booking', id: b.id }); backTo = `.grid [data-id="${b.id}"]`; if (held) $(backTo)?.focus({ preventScroll: true }); }
   document.addEventListener('click', (e) => {
     if (e.target.closest('.is-dragging')) return;
     const g = e.target.closest('[data-gap]'), o = e.target.closest('[data-offer]'), c = e.target.closest('.grid [data-id]'), x = e.target.closest('[data-act]');
@@ -281,10 +282,10 @@
     if (act === 'use') { const t = +x.dataset.t, k = x.dataset.k; propose(b.id, k, roomFor(b, k, t), t); }
     if (act === 'anyway') { sel.no = null; draw(); }
     if (act === 'move') { const { staff, room, start: a, quiet } = sel, room1 = a === b.start && staff === b.staff; change(room1 ? `${b.name} is now in ${room}` : `${b.name} is now at ${clock(a)} with ${first(staff)}.${quiet ? '' : ' The text goes in 10 seconds.'}`, () => { const len = b.end - b.start; Object.assign(b, { staff, room, start: a, end: a + len }); }, { mode: 'booking', id: b.id }); }
-    if (act === 'state') change(`${b.name}: ${{ here: 'here', in: `with ${first(b.staff)}`, pay: 'finished' }[x.dataset.to]}`, () => { b.state = x.dataset.to; b.at ??= NOW; }, { mode: 'booking', id: b.id });
+    if (act === 'state') change(`${b.name} is ${{ here: `here. ${first(b.staff)} has a message`, in: `with ${first(b.staff)}`, pay: 'finished' }[x.dataset.to]}`, () => { b.state = x.dataset.to; b.at ??= NOW; }, { mode: 'booking', id: b.id });
     if (act === 'cancel') { const miss = x.hasAttribute('data-miss'); gone = { name: b.name, staff: b.staff, start: b.start, end: b.end, how: miss ? 'did not come' : 'cancelled just now' }; change(miss ? `${b.name} did not come` : `Booking of ${b.name} cancelled`, () => { days[off] = book().filter((v) => v !== b); }); const G = gaps().find((v) => v.staff === b.staff && v.a < b.end + 15 && v.b > b.start); if (G) choose({ mode: 'gap', g: G }); }
     if (act === 'put') { const a = Math.max(sel.g.a, w.from); put(w, sel.g.staff, a, `${w.name} is booked at ${clock(a)} with ${first(sel.g.staff)}`); }
-    if (act === 'offer') { const a = Math.max(sel.g.a, w.from), id = `o${w.id}`, k = sel.g.staff, at = off; change(`Text sent to ${w.name}`, () => { w.held = true; offers.push({ id, w: w.id, off, name: w.name, service: w.service, staff: k, room: roomFor({ id: 0, service: w.service, room: STAFF[k].room, start: a, end: a + SERVICE[w.service].min }, k, a), start: a, end: a + SERVICE[w.service].min, until: NOW + 15 }); }, { mode: 'offer', offer: id }); later(() => { if (offers.some((v) => v.id === id) && off === at && !hf.paused) put(waiting.find((v) => v.id === w.id), k, a, `${w.name} said yes. Booked at ${clock(a)} with ${first(k)}.`); }, 9000); }
+    if (act === 'offer') { const a = Math.max(sel.g.a, w.from), id = `o${w.id}`, k = sel.g.staff, at = off; change(`Text sent to ${w.name}`, () => { w.held = true; offers.push({ id, w: w.id, off, name: w.name, service: w.service, staff: k, room: roomFor({ id: 0, service: w.service, room: STAFF[k].room, start: a, end: a + SERVICE[w.service].min }, k, a), start: a, end: a + SERVICE[w.service].min, until: NOW + 15 }); }, { mode: 'offer', offer: id }); backTo = `[data-offer="${id}"]`; later(() => { if (offers.some((v) => v.id === id) && off === at && !hf.paused) put(waiting.find((v) => v.id === w.id), k, a, `${w.name} said yes. Booked at ${clock(a)} with ${first(k)}.`); }, 9000); }
     if (act === 'yes') { const f = offers.find((v) => v.id === sel.offer); put(waiting.find((v) => v.id === f.w), f.staff, f.start, `${f.name} is booked at ${clock(f.start)} with ${first(f.staff)}`); }
     if (act === 'unoffer') { const f = offers.find((v) => v.id === sel.offer); change(`Offer to ${f.name} taken back`, () => { offers = offers.filter((v) => v !== f); waiting.find((v) => v.id === f.w).held = false; }); }
     if (act === 'new') choose({ mode: 'new', g: sel.g, service: STAFF[sel.g.staff].does.filter((k) => SERVICE[k].min <= sel.g.b - sel.g.a).at(-1) ?? 'follow' });

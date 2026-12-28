@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Products with many fields, where people know what they want and not what it is called. A start for any other builder.
-- Avoid when: Rules are few and simple, or nobody will check the reading.
+- Avoid when: Rules are few and simple, or nobody will check the reading. Take automation-builders/describe-and-check when the result is several steps over time, such as wait, then send; this one when it is one rule with conditions.
 - Gains: Quickest start, no fields to look up; Guesses are visible and can be changed with one press; Can be dictated
 - Costs: Needs a model, and can be wrong with confidence; What is possible stays unclear, and unusual wording ends up as Not used; Checking takes as long as filling in two rows
 - Seen in: Jira, Shopify, monday.com
@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. Button Write the rule. Before the first rule: three examples to press
 3. The rule: one line per phrase, with the words of the person at the left and the condition at the right
 4. A vague word shows three readings with their counts, and Other, which opens the amount with its number selected
-5. A phrase without a field: a badge Not used, the reason, Choose a condition
+5. A phrase it cannot read: a badge Not used, "This was not understood, so the rule leaves it out.", Choose a condition
 6. Beside it: number of matches, the rule as a sentence, four orders
 
 ## Flow
@@ -37,9 +37,11 @@ Rebuild it with the product's own components.
 - One rule at a time. "Also ..." or "or anything ..." is one line, Not used: "This is a second rule. One is written at a time, so leave it out here and write it next."
 - Lines are in the order of the words, the action first
 - A guess is said to be one: "You gave no amount, so $500 is a guess."
-- Write it again keeps what was changed by hand, as long as that phrase is still in the text
+- The button then says Update rule. It keeps what was changed by hand, as long as that phrase is still in the text
 - Leaving out a line has Undo
 - Turn on rule stops while a phrase is neither solved nor left out
+- While the rule is on, a change waits: the badge says "On, not saved" and Discard and Save changes take the place of Turn off rule. Discard has Undo
+- Exceptions are read as such: "but not if they collect it themselves" becomes delivery is not pick up in store
 - The text is saved with the rule, so the next person can see what was meant
 - If the model does not answer in 10 s, keep the text and offer plain condition rows
 
@@ -61,7 +63,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The words of the person stand above each condition instead of at the left. The button is as wide as the page, and the counts of the three readings are left out.
+The words of the person stand above each condition instead of at the left. The button is as wide as the page, and the counts of the three readings are left out. While changes wait, Discard and Save changes stand in a bar at the bottom edge.
 
 ## Accessibility
 
@@ -88,15 +90,16 @@ The words of the person stand above each condition instead of at the left. The b
 - [Condition rows with live count](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
 - [Natural-language filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/ask-in-words.md) in Filters: Type what you want in plain words; it becomes filters you can see and correct.
 - [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- [AI automation builder](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/describe-and-check.md) in Automation builders: Write what should happen in your own words, then answer questions about the drafted steps.
 - Alternative to [Create rule from example](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/from-example.md): Start from one record and tick which of its facts make the rule.
 - Alternative to [Form from pasted text or AI prompt](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/paste-or-describe.md) in Form and field builders: Paste your questions, or describe the form, and check the form it makes beside it.
 - Alternative to [Natural language quick add](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/type-a-sentence.md) in Event forms and repeats: Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below.
 
 ## Tested by agents, not by people
 
-- Feel: The quickest start, and honest about what it did not get. Odd wording comes back as work to do.
+- Feel: The quickest start: one sentence held three wishes at once. Checking the lines is the real work.
 - Reached 6 of 10 goals, 2.2 presses on average, ease 4.6 of 7
-- Easy: Your own words stand beside each condition, so a wrong reading is easy to see; A guess is called a guess, with other amounts one press away; It does not turn on while a phrase is open
-- Hard: A long polite sentence came back with three phrases not used, one of which has a field; Nothing says which fields exist until you press Choose a condition; One rule per text
-- Still open: The demo understands a fixed set of words. In a real product the model does this, and it must also answer in conditions that exist
+- Easy: One sentence gave the amount, first order, the exception and the tag; Your own words stand beside each condition, so a wrong reading is easy to see; A guess is called a guess, with other amounts one press away; It does not turn on while a phrase is open
+- Hard: Nothing says which fields exist until you press Choose a condition; Every line has to be read before the rule goes on; One rule per text
+- Still open: The demo understands a fixed set of words. In a real product the model does this. Test exceptions first: the demo itself once read "but not if they collect it" the wrong way round
 - Verdict: ship-with-caveats

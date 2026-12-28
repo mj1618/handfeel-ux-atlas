@@ -37,12 +37,14 @@ Rebuild it with the product's own components.
 - Write the description as what people ask there: "Pay runs, leave, casuals, public holidays."
 - "New" in a row counts topics, not replies.
 - New means: started or answered since the last visit. A topic stops being new when it is opened, not when it is scrolled past. "Mark everything as read" is in the person menu, with Undo.
+- "1 new reply" under the title of a topic goes to the line "New since yesterday". The last new topic ends with "That was the last new topic."
 - At most 12 boards. More: fold groups, or put boards inside boards.
 - A quiet board says so without apology: "A small board. 28 people get an email about every new topic, so a question here is read."
 - A closed board keeps its name, a lock and the number of members in sight. Opening it shows why it is closed and one question to answer, then "Ask to join". Afterwards it says who will read the request, with a way to take it back.
 - "New topic" opens a dialog: title, board, details. While the title is typed, up to three topics that look the same are listed under it with their state (Solved, 4 replies, No reply yet). Pressing one opens it instead. The board is filled in from the page the person is on; otherwise it starts empty and must be chosen. On the page of a board, that board is already chosen. Closing the dialog keeps what was written: a message says "Draft kept" with "Discard", and "New topic" brings it back until it is posted. Title and board are checked together.
 - Every topic and reply has a menu with Copy link and Report. Report asks for one of four reasons. The reply folds to "You reported this reply. It is hidden for you. Show it again". A reply a moderator took away leaves the line "Removed by a moderator: advertising."
 - Search looks in titles, texts, replies and board names. All words come first. When nothing has them all, it says "Nothing has all these words. Closest:" and lists up to five topics that share the most words. "Ask" with the typed words stands below in both cases.
+- A board whose name or description fits comes up below the topics as a result of its own.
 
 ## States
 
@@ -87,7 +89,7 @@ Each board is a block: name and number, description, latest topic. About five fi
 ## Tested by agents, not by people
 
 - Feel: Orderly. You see what the place is about, but only one topic for each subject.
-- Reached 10 of 10 goals, 2.4 presses on average, ease 6 of 7
-- Easy: Quiet subjects keep their place; The latest topic can be opened directly
-- Hard: Does not show who still waits for a reply; Twelve boards fill two screens on a phone
+- Reached 10 of 10 goals, 3.6 presses on average, ease 6.4 of 7
+- Easy: Quiet subjects keep their place; The right board is found by reading, one press
+- Hard: Does not show on the front page who still waits for a reply; Twelve boards fill more than two screens on a phone
 - Verdict: ship

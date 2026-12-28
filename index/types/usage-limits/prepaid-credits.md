@@ -3,8 +3,8 @@
 
 You pay in advance, see how long the credit lasts, and let your card refill it below a set amount.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md
-Rebuild it with the product's own components. Not tested yet.
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md
+Rebuild it with the product's own components. 
 
 - Best for: AI, text messages, calls, postage and other things with a real cost for each use.
 - Avoid when: Use is small and steady, or customers pay by invoice. Then a bill at the end is less work.
@@ -27,19 +27,20 @@ Rebuild it with the product's own components. Not tested yet.
 1. Read the amount and the date
 2. Press "Add credit", choose $20, $50, $100 or another amount. Each says how long it lasts
 3. Pay. The amount grows, the notice says how long it lasts now, the list has a new line
-4. Turn on auto top-up: it works at once with the amounts in the sentence
+4. Turn on auto top-up: it works at once with the amounts in the sentence. When credit is already below the amount, the switch only opens the sentence, and "Turn on and pay $40.00" does it
 5. Change an amount in the sentence: the next date follows, and Save appears
 
 ## Behaviour
 
 - Lasts until: credit ÷ use a day, with runs above the plan from the day they start
-- The switch works at once and can be undone. Amounts need Save, because they move money
-- If credit is already below the new amount, the page says before saving that the card is charged at once
+- The switch works at once and can be undone, but it never charges the card. Amounts need Save, because they move money
+- If credit is already below the amount, the line says that the card is charged at once, and the button names the sum
 - The maximum a month counts automatic top-ups only, not what somebody adds by hand
 - A top-up that would go over the maximum does not happen
 - A declined card: no charge, one notice, the credit goes on until zero, "Try the card again"
 - At zero only what costs credit stops. Reminders wait and go out with the next payment, and their price is shown first
 - Smallest amount $10, largest $500. Credit is valid for 12 months, and that is said before paying
+- A maximum below one top-up is refused as soon as the field is left
 
 ## States
 
@@ -88,3 +89,12 @@ The amount with a full-width button. The sentence becomes three lines, words lef
 - [Usage meters with reset date](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/meters-with-a-date.md): One bar per resource: how much is left, when it resets, and whether it lasts until then.
 - [Payment method manager](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/cards-on-file.md) in Billing, payment methods and cancelling: A list of saved cards that says which one is charged next and which one is the backup.
 - [Failed payment recovery](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
+- Alternative to [Cost estimate before you run it](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/estimate-before-run.md): Beside the button stands what this run will cost, and it changes with every setting.
+
+## Tested by agents, not by people
+
+- Feel: Clear as a bus card: one amount, one date, one button.
+- Reached 8 of 12 goals, 1 presses on average, ease 4.8 of 7
+- Easy: How long each amount lasts, before paying; A failed card says that nothing was charged
+- Hard: The sentence with three amounts takes a second reading; No way on without paying
+- Verdict: ship

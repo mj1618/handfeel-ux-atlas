@@ -3,7 +3,7 @@
 
 Pick a day in a calendar; that day’s free times appear beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Most booking pages: one service, and people who have a day in mind.
@@ -38,7 +38,7 @@ Rebuild it with the product's own components.
 - Morning is before 12, evening starts at 5 pm. An empty part of the day has no heading.
 - If somebody else took a time while the page was open, the press shows it above the times that are left, and the list is new.
 - A time is held for 10 minutes from the press. The page gives the end as a clock time and shows no countdown. If the 10 minutes run out while the form is open, what was typed stays, and the line says whether the time is still free.
-- Move opens the picker again with a grey bar: "Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another." Name and mobile are not asked again.
+- Move opens the picker again with a grey bar: "Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another." Name and mobile are not asked again. The present time is not in the list, because moving to it would change nothing.
 - Cancel works at once and offers Undo in the same place. The time is kept for 5 minutes for that.
 - The time zone is always written. For a place people travel to it is the zone of that place. For a call it is the zone of the visitor, and can be changed.
 
@@ -100,5 +100,5 @@ Calendar on top with 48 px days, times below in three columns. After a press on 
 - Reached 10 of 12 goals, 2.7 presses on average, ease 4.5 of 7
 - Easy: A day three weeks away is two presses; Full and closed days are visible before a press, and say why when pressed; On a phone the times scroll into view after a press on a day
 - Hard: Nothing in the calendar hints at which days have evenings: four or five days had to be opened
-- Still open: While moving a booking, its present time is still offered as if it were a new one. The same in every option.; "Just taken" can only be seen through its state. The demo never takes a time away during normal use.
+- Still open: "Just taken" can only be seen through its state. The demo never takes a time away during normal use.
 - Verdict: ship

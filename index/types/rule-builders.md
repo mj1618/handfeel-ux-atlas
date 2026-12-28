@@ -13,7 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people set up a rule once or twice a year: **Sentence rule builder** (`sentence`). It reads as what it does and a change is two or three presses. It says how many it caught, not why one was left out.
 - If the wish for a rule comes up while looking at one record: **Create rule from example** (`from-example`). The values are already there: tick, and loosen the ones that are too exact.
 - If a wrong rule costs money or holds up customers: **Rule test on past records** (`test-on-past`). It shows good and bad outcomes, not only how many match. Add it to any builder.
-- If one rule truly needs both and and or: **Nested AND/OR groups** (`nested-groups`). Boxes show what belongs together. If the two halves can be two rules, a decision table is easier to read and quicker to extend.
+- If one rule truly needs both and and or: **Nested AND/OR groups** (`nested-groups`). Boxes show what belongs together. If the two halves can be two rules, a decision table did it in 4 presses against 10, and says why an order is left out.
 - If many similar rules differ only in their values, and order matters: **Decision table** (`decision-table`). Either-or is one more row, rules that never apply are marked, and one order can be tried to see which rule decides.
 - If there are many fields and people do not know their names: **AI rule builder** (`describe-in-words`). Writing it is quickest, as long as the reading is shown phrase by phrase. Keep condition rows below it to correct it.
 
@@ -24,7 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Condition rows with live count | Fill in rows | All or any, one level | Good | Live count, reason for one record | Good, rows stack | Medium |
 | Sentence rule builder | Change words in a sentence | And only, few conditions | Very good | Count and list on request | Very good | Medium: every phrase is written |
 | Create rule from example | Tick facts of one record | And only, facts it has | Very good | Similar records, how common | Good, one long list | Medium: needs sensible steps |
-| Nested AND/OR groups | Rows inside boxes | And, or, three levels | Low | Count per group, plain words | Works, long | High |
+| Nested AND/OR groups | Rows inside boxes | And, or, three levels | Low | Count per group, list | Works, long | High |
 | Rule test on past records | Any builder, then a test | Same as its builder | Good | Caught, held needlessly, missed | Good | High: needs history and outcomes |
 | AI rule builder | Write a sentence, check the reading | And only, one rule at once | Very good to start | Phrase by phrase, with count | Good, also dictated | High: AI and checks |
 | Decision table | Fill in cells | Many rules, first fit decides | Medium | Try a record, count per rule | Fair, rules become cards | High |
@@ -38,7 +38,7 @@ Field, comparison and value in rows, with the number and names that match beside
 
 ### 2. Sentence rule builder (`sentence`)
 
-The rule is one readable sentence; press an underlined word to change it. Best for: People who set up a rule now and then: reminders, alerts, simple order and booking rules. Avoid when: Rules need or, more than about four conditions, or fields that customers define themselves. In the test: You read what it does and change the word that is wrong. It stops being enough at the first or.
+The rule is one readable sentence; press an underlined word to change it. Best for: People who set up a rule now and then: reminders, alerts, simple order and booking rules. Avoid when: Rules need or, more than about four conditions, or fields that customers define themselves. Take table-filters/a-sentence when the sentence only narrows the list on the page; this one when it is a rule that acts by itself later. In the test: You read what it does and change the word that is wrong. It stops being enough at the first or.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/sentence.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/sentence-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/sentence.html)
 
 ### 3. Create rule from example (`from-example`)
@@ -48,17 +48,17 @@ Start from one record and tick which of its facts make the rule. Best for: Bank 
 
 ### 4. Nested AND/OR groups (`nested-groups`)
 
-Conditions sit in boxes; each box says all or any, and boxes can hold boxes. Best for: Trained people with real either-or logic: segments, fraud rules, permissions, report filters. Avoid when: Three simple conditions do. Then the boxes only frighten people. In the test: The only single rule that held the hard wish. You pay by reading boxes and looking for the right plus.
+Conditions sit in boxes; each box says all or any, and boxes can hold boxes. Best for: Trained people with real either-or logic: segments, fraud rules, permissions, report filters. Avoid when: Three simple conditions do. Then the boxes only frighten people. In the test: The only single rule that held the hard wish. You pay by reading boxes and by a long page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/nested-groups.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/nested-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/nested-groups-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/nested-groups.html)
 
 ### 5. Rule test on past records (`test-on-past`)
 
-Before it goes live, see which past records the rule would have caught, held or missed. Best for: Rules that touch money or customers and where the outcome is known later: fraud, approvals, routing. Avoid when: There is no history, or nobody knows afterwards whether a case was good or bad. Then a count is enough. In the test: It answers what the others leave open: is this rule worth it? $400 catches one more bad order and holds 14 good ones.
+Before it goes live, see which past records the rule would have caught, held or missed. Best for: Rules that touch money or customers and where the outcome is known later: fraud, approvals, routing. Avoid when: There is no history, or nobody knows afterwards whether a case was good or bad. Then a count is enough. In the test: It answers what the others leave open: is this rule worth it? At $800 it caught 3 bad orders of 23 and tagged 7 good ones.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/test-on-past.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/test-on-past.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/test-on-past-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/test-on-past.html)
 
 ### 6. AI rule builder (`describe-in-words`)
 
-Type the rule in your own words and check how each phrase was understood. Best for: Products with many fields, where people know what they want and not what it is called. A start for any other builder. Avoid when: Rules are few and simple, or nobody will check the reading. In the test: The quickest start, and honest about what it did not get. Odd wording comes back as work to do.
+Type the rule in your own words and check how each phrase was understood. Best for: Products with many fields, where people know what they want and not what it is called. A start for any other builder. Avoid when: Rules are few and simple, or nobody will check the reading. Take automation-builders/describe-and-check when the result is several steps over time, such as wait, then send; this one when it is one rule with conditions. In the test: The quickest start: one sentence held three wishes at once. Checking the lines is the real work.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/describe-in-words.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/describe-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/describe-in-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/describe-in-words.html)
 
 ### 7. Decision table (`decision-table`)
@@ -80,35 +80,39 @@ Every rule is a table row; the first row that fits decides what happens. Best fo
 - Calling a guess of the AI a rule. Show how each phrase was read, what was not understood, and what belongs in a second rule.
 - A number box where typing adds to the old number: $500 becomes $400,500. The first press selects what is there.
 - A double press on Turn on that turns the rule on and off again. Take the second press as the same press.
+- A rule that is on and changes with every key: half an amount is live for a moment. Hold changes until Save, and offer Discard.
+- Redrawing a row while somebody types in its select. The browser then starts the search again, and "Deliv" picks Earlier orders. Leave the control in use in the page.
+- Two buttons with the same words, one inside the group and one outside. Say how it joins: And condition, Or condition.
+- Reading "but not if they collect it" as its opposite. Try the exceptions first when a model or a parser writes the rule.
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Goals were done one after the other on the final version, at both widths. Presses are clicks, taps and command keys; a choice from a list counts as two, one to open it and one to choose. Typed text is not counted. The decision table was measured from one rule, the AI builder from an empty page., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Two rounds by two agents; the numbers are from the second, on the final version, at both widths. Presses are clicks, taps and command keys; a choice from a list counts as two, one to open it and one to choose. Typed text is not counted. Leaving out was measured by adding the condition. The decision table was measured from one rule, nested groups for the either-or wish from plain rows, the AI builder from an empty page., 2026-12-28. Tests were done by agents, not by people.
 
 - Best for No special reason to do otherwise: **Condition rows with live count**. Four of five goals at both widths. The count follows each key, and looking up one order says which condition keeps it out. Only a second case with or needs something else.
-- Best for People who set up a rule once or twice a year: **Sentence rule builder**. Another amount took 2 presses and another action 2. It never says why an order is left out, so show the list.
+- Best for People who set up a rule once or twice a year: **Sentence rule builder**. Another amount took 2 presses, another action and turning it on 3, and leaving something out 5 against 8 in rows. It never says why an order is left out.
 - Best for The wish comes up while looking at one record: **Create rule from example**. An own amount took 2 presses and leaving something out 3, against 8 in rows. A case the record does not have is out of reach.
-- Best for A wrong rule costs money or annoys good customers: **Rule test on past records**. The only one that shows the price: at $400, 7 bad orders caught and 41 good ones held. Put it after any builder.
+- Best for A wrong rule costs money or annoys good customers: **Rule test on past records**. The only one that shows the price: at $400, 7 bad orders caught and 41 good ones held. It also says why a bad order got through. Put it after any builder.
 - Best for Several rules over the same fields, or two cases joined by or: **Decision table**. The only option that reached all five goals. The hard one took 4 presses, against 10 with boxes.
-- Best for One rule that must hold and and or together, for trained people: **Nested AND/OR groups**. It held both cases in one rule and explains it in one sentence. Add a list of matches, which it lacks.
-- Best for Many fields whose names people do not know: **AI rule builder**. A rule from an empty page in 2 presses. Show each phrase as it was read, and keep condition rows to correct it.
+- Best for One rule that must hold and and or together, for trained people: **Nested AND/OR groups**. It held both cases in one rule and says it in one sentence. It lists what matches, but give people a way to look up the one that is missing.
+- Best for Many fields whose names people do not know: **AI rule builder**. One sentence and one press gave a rule with the amount, the exception and the tag. Show each phrase as it was read, and keep condition rows to correct it.
 
 Goals:
-1. Stop and look before packing anything over four hundred dollars from someone who has never bought before
-2. Leave out the people who come and collect it themselves
-3. Omar Green's purchase from 18 December: is it caught or not, and why?
-4. Also anything over three hundred where the card belongs to another address, even from regulars
-5. Only label them instead of pausing them, and start it working
+1. Only bother me with first-time buyers who spend over 800 dollars
+2. Leave out the people who collect it themselves
+3. Rather than stopping the parcel, just put a label on it, and set it going
+4. Hard: also catch anyone over 300 dollars whose card is registered somewhere other than where the parcel goes
+5. A colleague asks about one particular purchase (Grace Green, 11 December): would it be picked up, and why or why not?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Condition rows with live count | 4/5 | 3.2 | 4/5 | 5.4 | 4/5 | 3.2 | 4/5 | 5 | 2 |
+| Condition rows with live count | 4/5 | 3.2 | 4/5 | 5.6 | 4/5 | 3.2 | 4/5 | 5 | 2 |
 | Sentence rule builder | 3/5 | 2.4 | 3/5 | 5 | 3/5 | 2.4 | 3/5 | 5 | 4 |
 | Create rule from example | 3/5 | 2 | 3/5 | 4.4 | 3/5 | 2 | 3/5 | 4.4 | 4 |
-| Nested AND/OR groups | 4/5 | 4.4 | 4/5 | 4.6 | 4/5 | 4.4 | 4/5 | 4 | 0 |
-| Rule test on past records | 3/5 | 3.2 | 3/5 | 4.8 | 3/5 | 3.2 | 3/5 | 4.6 | 4 |
+| Nested AND/OR groups | 4/5 | 4.6 | 4/5 | 4.8 | 4/5 | 4.6 | 4/5 | 4.2 | 2 |
+| Rule test on past records | 4/5 | 3.2 | 4/5 | 5.2 | 4/5 | 3.2 | 4/5 | 5 | 2 |
 | AI rule builder | 3/5 | 2.2 | 4/5 | 4.6 | 3/5 | 2.2 | 4/5 | 4.6 | 4 |
-| Decision table | 5/5 | 3 | 5/5 | 5.8 | 5/5 | 3.4 | 5/5 | 5.4 | 0 |
+| Decision table | 5/5 | 3 | 5/5 | 5.8 | 5/5 | 3.2 | 5/5 | 5.6 | 0 |
 
 ## Often used with it
 

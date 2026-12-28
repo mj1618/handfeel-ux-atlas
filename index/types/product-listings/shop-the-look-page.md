@@ -3,7 +3,7 @@
 
 A furnished room with numbers on it. Buy one thing in it, or all of them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
 Rebuild it with the product's own components. 
 
 - Best for: Furniture, lighting, clothes and gifts: things that sell better together.

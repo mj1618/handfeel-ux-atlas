@@ -4,7 +4,7 @@
 One page with the work and the price, and a box beside it to type or draw a signature.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Any offer with one price: trades, agencies, consultants, B2B orders.
 - Avoid when: The customer still has to choose between versions, or a long contract needs initials in several places.
@@ -32,14 +32,14 @@ Rebuild it with the product's own components. Not tested yet.
 3. Type the full name. It appears as a signature in script at once. Or choose Draw and sign with a finger or the mouse.
 4. Tick the box and press "Sign and accept". The amount stands right above.
 5. The form turns into the record: signature, name, time, quote number and amount. What happens next opens the page, with dates.
-6. Ask a question opens a small window. The question then shows at the side, and the quote stays open.
-7. Decline asks for one reason out of four. The page keeps a button to open the quote again.
+6. Ask a question opens a small window. The question then shows at the side as sent, and the quote stays open.
+7. Decline offers four reasons. None is chosen beforehand and none is required. The page keeps a button to open the quote again.
 
 ## Behaviour
 
 - One filled button. On a phone the bar with "Accept and sign" goes away while the form is in view
 - Name needs at least two words. Errors show on pressing the button, under the field, and the cursor goes to the first one
-- Typed and drawn count the same. Typing is chosen at the start, because it works for everybody
+- Typed and drawn count the same. A long name gets smaller until it fits the box, it is never cut. Typing is chosen at the start, because it works for everybody
 - A half-filled form survives asking a question, a drawn signature too
 - The time and the exact version are kept with the signature
 - If the quote is changed while it is open, signing stops at once and a bar links to the new version
@@ -94,6 +94,14 @@ One column, with the place to sign after the terms. Total and "Accept and sign" 
 ## Also consider
 
 - [Guided contract signing](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/guided-contract-signing.md): Next takes you through a contract, from one place to initial or sign to the following one.
-- [Quote with change requests](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/ask-for-a-change.md): Press a line to say what should differ. The next version shows only what changed.
+- [Quote with change requests](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/ask-for-a-change.md): Say on each line what should differ. The next version shows only what changed.
 - [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
 - Alternative to [Invoice PDF](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
+
+## Tested by agents, not by people
+
+- Feel: Plain and quick: read, type your name, tick, sign. It has no answer for "a bit too expensive" except a message.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 5.6 of 7
+- Easy: Price, end date and the place to sign were in view at once at 1280; Typing the name makes the signature, so signing took three presses; The page itself turns into the record, with dates of what comes next
+- Hard: Getting the price down is not possible here; On a phone the question button is at the very end
+- Verdict: ship

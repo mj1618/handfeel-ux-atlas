@@ -3,7 +3,7 @@
 
 The menu disappears until one task is finished or left.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
 Rebuild it with the product's own components. 
 
 - Best for: Checkouts, applications, set-ups, counts and other tasks with a clear end
@@ -92,11 +92,12 @@ Save and leave, the time of saving and help stay in the top bar. The name of the
 - [Full-screen editor layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/full-screen-tool.md): The document fills the screen, with tools around it that you can hide.
 - [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
 - Alternative to [Distraction-free editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/distraction-free-editor.md) in Text and block editors: All buttons fade away while you type, and only the current paragraph stays dark.
+- Alternative to [Quick exit button](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/quick-exit.md): A button that stays on top clears the screen at once and opens a harmless website.
 
 ## Tested by agents, not by people
 
 - Feel: Calm. One column, one next button, and a way out that says your work is safe. Looking something up is a detour.
-- Reached 10 of 10 goals, 3.1 presses on average, ease 4.9 of 7
+- Reached 10 of 15 goals, 2.7 presses on average, ease 3.8 of 7
 - Easy: Knowing how far along you are; Filling fields with only the number keys and Enter; Finding the unfinished task again: it says how much is done
 - Hard: Any look elsewhere means leaving, four presses, six on a phone
 - Verdict: ship

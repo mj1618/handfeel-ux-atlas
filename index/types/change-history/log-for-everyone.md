@@ -3,7 +3,7 @@
 
 One list of everything everybody did, narrowed by name, kind of change and date.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Security, support and audits: questions about people, access and records you cannot name yet.
@@ -84,6 +84,7 @@ Search over the full width, the menus below it. Each entry has name and time on 
 - [Record history panel](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/record-history-panel.md): A panel beside the record lists each save: who, when, and every old and new value.
 - [Timeline with collapsed repeats](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/repeats-folded.md) in Activity and timelines: The same event many times in a row becomes one line with a count.
 - [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- [What I changed today](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/what-i-changed-today.md): A list of your own changes today on every record, with "Put back" in each row.
 - Alternative to [Activity history with delete](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/activity-history.md) in Privacy settings and data requests: What was recorded, day by day. Delete one entry, a day or a period, or pause it.
 - Alternative to [Automation run history](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
 - Alternative to [Run log with filters](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
@@ -91,7 +92,7 @@ Search over the full width, the menus below it. Each entry has name and time on 
 ## Tested by agents, not by people
 
 - Feel: Strong for asking, useless for repairing. Typing a name does nearly all the work.
-- Reached 6 of 10 goals, 1.4 presses on average, ease 4.2 of 7
+- Reached 6 of 12 goals, 1.5 presses on average, ease 4 of 7
 - Easy: A name in the search box brings up everything about that person; An import with 254 values stays one entry and still shows the values of the person searched for
 - Hard: Nothing can be put back, and no link leads to the record; Sign-ins and leave stand between the changes until you filter
 - Still open: An entry has no link to the record it is about. Add one in a product, so that people can go and repair it.

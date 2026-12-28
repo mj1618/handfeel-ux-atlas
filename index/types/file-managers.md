@@ -4,7 +4,7 @@
 Let people find, look at, sort out and get back the files of a team.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: file browser, file explorer, documents page, files page, document library, folder view, shared drive, file picker, asset picker, trash, recycle bin, recently deleted, Miller columns, column view, photo grid, attachments page.
+7 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: file browser, file explorer, documents page, files page, document library, folder view, shared drive, file picker, asset picker, trash, recycle bin, recently deleted, Miller columns, column view, photo grid, attachments page, free up space, storage manager, large files.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the files are mostly pictures: **Image grid library** (`pictures-first`). People choose by eye, and names say little.
 - If a field in a form needs a file: **File picker dialog** (`pick-one-for-here`). It keeps the form open, and files that would be refused are set apart.
 - If people can delete files: **Trash with restore** (`bin-with-days`). Add it to any of the others. It makes deleting safe without a question first.
+- If storage is limited, and people hit the limit: **Storage cleanup** (`storage-cleanup`). It shows what deleting would gain. Link to it from the storage warning, and keep a trash beside it.
 - If folders are deep, screens are wide and people browse all day: **Column browser** (`column-browser`). Every level stays in view. Offer it as a second view beside the table.
 
 ## Compare
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Image grid library | The newest pictures | Choosing by eye | Yes: tick | No | Very good | Medium: small versions |
 | File picker dialog | A field in a form | Using a file here | No: one | A little | Good, full screen | Medium: rules per field |
 | Trash with restore | What was deleted | Getting a file back | Yes: tick | No | Good, as cards | Medium: the hard cases |
+| Storage cleanup | What takes the most space | Making room | Yes: tick | No | Good | High: finding copies |
 | Column browser | The top folder | Looking through deep folders | No | Yes | Weak: one column | Medium |
 
 ## Options
@@ -54,7 +56,12 @@ A dialog over your form that puts the files that fit this field first. Best for:
 A list of deleted files with the days left, and Put back on every row. Best for: Every product where people delete files, records or pages that others may miss later. Avoid when: Something may not be kept after deleting, such as personal data somebody asked to have removed. In the test: Calm. Every file says where it was and how long it stays, and one press brings it back.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/bin-with-days.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/bin-with-days.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/bin-with-days-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/bin-with-days.html)
 
-### 6. Column browser (`column-browser`)
+### 6. Storage cleanup (`storage-cleanup`)
+
+What fills your storage, largest first. Tick files and see how much space you win. Best for: Products with a storage limit that people reach: shared drives, media libraries, mail, design and video tools. Avoid when: Storage is cheap or without a limit, or files must be kept by law. To repair descriptions and licences of pictures, take media-library-pages/media-clean-up-list. In the test: You see at once what fills the storage and what each tick wins. The safe part is ticked already.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/storage-cleanup.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/storage-cleanup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/storage-cleanup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/storage-cleanup.html)
+
+### 7. Column browser (`column-browser`)
 
 Each folder opens as a new column to the right, so the whole way stays in view. Best for: Deep folders on a wide screen, by people who look through them all day and like the keyboard. Avoid when: People compare dates and sizes, work on many files at once, or are mostly on small screens. In the test: You always see the way you came, and the arrow keys fly through it. On a phone it is a plain list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/column-browser.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/column-browser.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/column-browser-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/column-browser.html)
@@ -72,16 +79,18 @@ Each folder opens as a new column to the right, so the whole way stays in view. 
 - A picker that lets you choose a file the form then refuses.
 - A search that needs the exact word: "couch" finds nothing when the file says sofa. Add synonyms, and search the trash too.
 - Trash that can only be reached from the folder tree, which a phone does not show.
+- Saying space is free when the files have only gone to the trash. Say when it comes back, and offer to empty them.
 
 ## Test results
 
-agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Goal 6 came with storage cleanup, which was tested later by another agent: all six goals on it, goal 6 also on the two nearest options., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Keeping the files of a team in order: **Folder tree with file table**. The only option that reached all five goals. Three files were moved with five presses and could be put back.
+- Best for Keeping the files of a team in order: **Folder tree with file table**. The only option that could find, open, move and put back files and warn before deleting one in use. Three files were moved with five presses and could be put back.
 - Best for Fetching one file: **Recent files with search**. The contract was one press away here, and four or five presses away through folders.
 - Best for Choosing a picture by eye: **Image grid library**. One press to a very large picture, with the pages that use it beside it.
 - Best for Filling a field in a form: **File picker dialog**. Files that fit come first, a wrong shape can be cut there and then, and the form stays as it was.
 - Best for Getting something back: **Trash with restore**. One press, and it knows what to do when the folder is gone or the name is taken. Add it to any of the others.
+- Best for Making room when the storage is nearly full: **Storage cleanup**. 4.0 GB in three presses, only from exact copies. With folders or the trash alone, nobody could see what takes the space.
 - Best for Browsing deep folders with the keyboard: **Column browser**. Every level stays in view. Offer it as a second view, since it handles one file at a time and has no search.
 
 Goals:
@@ -90,18 +99,20 @@ Goals:
 3. Shift three things to a better place in one go
 4. Something was thrown out by mistake a while ago: get it back to where it was
 5. Get rid of the blue couch shot, but not if customers would notice. Find that out first
+6. We are almost at the limit and nobody pays for more: make a good bit of room now, and lose nothing that matters
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Folder tree with file table | 5/5 | 2.8 | 4/5 | 6 | 5/5 | 3 | 5/5 | 5.6 | 1 |
+| Folder tree with file table | 5/6 | 2.5 | 4/6 | 5.3 | 5/6 | 2.5 | 5/6 | 4.8 | 1 |
 | Recent files with search | 4/5 | 1.2 | 4/5 | 5.2 | 4/5 | 1.2 | 4/5 | 5 | 0 |
 | Image grid library | 2/5 | 0.6 | 2/5 | 3.4 | 2/5 | 0.6 | 2/5 | 3.2 | 0 |
 | File picker dialog | 1/5 | 0.8 | 2/5 | 2 | 1/5 | 0.8 | 2/5 | 2 | 0 |
-| Trash with restore | 1/5 | 0.2 | 1/5 | 2.2 | 1/5 | 0.2 | 1/5 | 2.2 | 0 |
+| Trash with restore | 1/6 | 0.3 | 1/6 | 2.2 | 1/6 | 0.3 | 1/6 | 2.2 | 0 |
+| Storage cleanup | 2/6 | 0.8 | 2/6 | 2.8 | 2/6 | 0.8 | 2/6 | 2.5 | 0 |
 | Column browser | 3/5 | 2.2 | 3/5 | 3.8 | 3/5 | 2.2 | 3/5 | 3.4 | 0 |
 
 ## Often used with it
 
-[Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md), [AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md), [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Media library pages](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md)
+[Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md), [AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md), [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Media library pages](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Usage and limits](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=file-managers. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.json

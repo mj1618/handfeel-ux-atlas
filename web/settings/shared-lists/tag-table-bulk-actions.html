@@ -12,8 +12,11 @@
 <style>
   body { background: var(--surface); }
   .ui-page { max-width: 1120px; margin-inline: auto; }
-  .bar { min-height: 60px; display: grid; align-items: center; position: sticky; top: 0; z-index: 3; background: var(--surface); padding-block: var(--sp-2); margin-bottom: calc(-1 * var(--sp-4)); }
-  .bar .ui-control { max-width: 320px; }
+  .bar { min-height: 60px; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; position: sticky; top: 0; z-index: 3; background: var(--surface); padding-block: var(--sp-2); margin-bottom: calc(-1 * var(--sp-4)); }
+  .bar .ui-control { flex: 0 1 320px; } .bar .ui-bulk { flex: 1 1 420px; min-width: 0; } .bar .ui-bulk b { white-space: nowrap; }
+  .bar .ui-bulk .ui-btn:disabled { background: transparent; color: color-mix(in srgb, var(--on-strong) 60%, transparent); }
+  .tight { display: none; }
+  .bulkfoot { display: contents; }
   .hint { margin-left: var(--sp-2); font-size: var(--fs-13); }
   .tag { display: inline-flex; max-width: 100%; align-items: center; gap: 6px; margin-left: -8px; padding: 3px 8px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: text; }
   .tag span { overflow-wrap: anywhere; } .tag:hover { background: var(--wash-2); }
@@ -33,10 +36,14 @@
   .dlg { display: grid; gap: var(--sp-4); } .dlg p, .dlg ul { margin: 0; }
   .sum { padding: var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); overflow-wrap: anywhere; }
   .keepers { display: grid; gap: var(--sp-2); padding: 0; list-style: none; } .keepers li { display: grid; overflow-wrap: anywhere; } .keepers small { color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) {
+    .tight { display: inline; } .wide { display: none; }
+    tr[data-edit] { background: var(--wash-accent); } tr[data-edit] > td { background: none; padding-block: 0; } .edit { max-width: none; } .edit__row .ui-input { flex-basis: 100%; }
+  }
   @media (max-width: 860px) {
-    tr.is-new > td { animation: none; } tr.is-new { animation: arrive 2.4s var(--ease-out); } tr[data-edit] { background: var(--wash-accent); } tr[data-edit] > td { background: none; padding-block: 0; } .edit { max-width: none; } .edit__row .ui-input { flex-basis: 100%; }
-    .bar .ui-control { max-width: none; }
-    .bar:has(.ui-bulk:not([hidden])) { position: fixed; inset: auto 0 0; padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); margin: 0; }
+    tr.is-new > td { animation: none; } tr.is-new { animation: arrive 2.4s var(--ease-out); } 
+    .bar .ui-control { flex: 1 1 100%; } .away .wide { display: none; } .away { display: block; font-size: var(--fs-12); line-height: 14px; font-weight: var(--fw-normal, 400); }
+    .bulkfoot:has(.ui-bulk:not([hidden])) { display: block; position: fixed; z-index: 4; inset: auto 0 0; padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); }
     .bar .ui-bulk { height: 52px; } .hint { display: none; }
     body:has(.ui-bulk:not([hidden])) .ui-page { padding-bottom: 96px; }
   }
@@ -50,9 +57,9 @@
   </header>
   <div class="ui-figs" role="tablist" aria-label="Show" id="figs"></div>
   <div class="ui-stack" id="panel">
-    <div class="bar" data-ui-foot>
+    <div class="bar">
       <div class="ui-control" id="find-box"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find a tag" aria-label="Find a tag" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear the search"><i data-ui-icon="x sm"></i></button></div>
-      <div class="ui-bulk" id="bulk" role="group" aria-label="Selected tags" hidden><button class="ui-btn ui-btn--icon ui-btn--sm" id="none-btn" aria-label="Clear the selection"><i data-ui-icon="x"></i></button><b id="picked" role="status"></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="merge">Merge</button><button class="ui-btn ui-btn--sm" id="delete">Delete</button><span class="hint" id="hint">Tick another one to merge</span></div>
+      <div class="bulkfoot" id="foot" data-ui-foot><div class="ui-bulk" id="bulk" role="group" aria-label="Selected tags" hidden><button class="ui-btn ui-btn--icon ui-btn--sm" id="none-btn" aria-label="Clear the selection"><i data-ui-icon="x"></i></button><b id="picked" role="status"></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="merge">Merge</button><button class="ui-btn ui-btn--sm" id="delete">Delete</button><span class="hint" id="hint">Tick another one to merge</span></div></div>
     </div>
     <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow" id="table">
       <thead><tr><th class="is-check"><input class="ui-check" type="checkbox" id="all" aria-label="Select all shown"></th>
@@ -87,6 +94,7 @@ const $ = (id) => document.getElementById(id), esc = ui.escape;
 const products = (n) => `${n.toLocaleString('en-AU')} ${n === 1 ? 'product' : 'products'}`, tagsWord = (n) => `${n} ${n === 1 ? 'tag' : 'tags'}`;
 const lastly = (d) => (d === null ? 'Never' : d === 0 ? 'Today' : d === 1 ? 'Yesterday' : ui.date.text(ui.date.addDays(ui.date.today(), -d)));
 const VIEWS = [['all', 'All tags', () => true], ['never', 'Not on any product', (t) => !t.n], ['few', 'On 1 to 3 products', (t) => t.n > 0 && t.n < 4], ['rule', 'Used by a rule', (t) => t.rule]];
+let typed = null, changed = 0;
 let tags, view = 'all', sort = 'n', down = true, query = '', limit = 50, picked = new Set(), edit = null, fresh = null, above = null, next = 1000;
 
 const clean = (t) => t.trim().replace(/\s+/g, ' ');
@@ -104,21 +112,22 @@ function rowOf(t) {
   if (edit === t.id) return editRow(t);
   return `<tr data-id="${t.id}" class="${fresh === t.id ? 'is-new' : ''}" aria-selected="${picked.has(t.id)}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ${esc(t.name)}" ${picked.has(t.id) ? 'checked' : ''}></td>
     <td data-m="title"><button class="tag" type="button" data-do="edit" title="Rename"><span>${ui.mark(t.name, query)}</span></button></td>
-    <td class="is-num" data-m="end">${t.n ? t.n.toLocaleString('en-AU') : '<span class="ui-muted">0</span>'}</td><td class="when" data-m="meta">${lastly(t.ago)}</td><td data-m="meta-end"><span class="rule">${esc(t.rule)}</span></td>
+    <td class="is-num" data-m="end">${t.n ? t.n.toLocaleString('en-AU') : '<span class="ui-muted">0</span>'}</td><td class="when" data-m="meta">${t.ago === null ? '<span class="tight">Never used</span><span class="wide">Never</span>' : `<span class="tight">Last added </span>${lastly(t.ago)}`}</td><td data-m="meta-end"><span class="rule">${esc(t.rule)}</span></td>
     <td class="do">${pencil(t)}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-do="delete" aria-label="Delete ${esc(t.name)}"><i data-ui-icon="trash"></i></button></td></tr>`;
 }
 const editRow = (t) => `<tr data-edit data-id="${t.id}"><td class="is-check"></td><td data-m="title" colspan="5"><form class="edit" novalidate>
-  <div class="edit__row"><input class="ui-input" id="word" value="${esc(t.name)}" aria-label="${t.name ? 'New name for ' + esc(t.name) : 'Name of the new tag'}" aria-describedby="word-h" autocomplete="off" maxlength="40"><button class="ui-btn ui-btn--lg" id="word-go">${t.name ? 'Rename' : 'Add tag'}</button><button class="ui-btn ui-btn--lg ui-btn--ghost" type="button" data-do="stop">Cancel</button></div>
+  <div class="edit__row"><input class="ui-input" id="word" value="${esc(typed ?? t.name)}" aria-label="${t.name ? 'New name for ' + esc(t.name) : 'Name of the new tag'}" aria-describedby="word-h" autocomplete="off"><button class="ui-btn ui-btn--lg" id="word-go">${t.name ? 'Rename' : 'Add tag'}</button><button class="ui-btn ui-btn--lg ui-btn--ghost" type="button" data-do="stop">Cancel</button></div>
   <p class="ui-help" id="word-h" role="status"></p></form></td></tr>`;
 
 function draw() {
-  const list = found(), page = list.slice(0, limit);
-  for (const id of picked) if (!list.some((t) => t.id === id)) picked.delete(id);
+  const list = found(), page = list.slice(0, limit), busy = tags.find((t) => t.id === edit);
+  if (busy && !page.includes(busy)) page.unshift(busy);
+  for (const id of picked) if (!tags.some((t) => t.id === id)) picked.delete(id);
   $('rows').innerHTML = (edit === 'new' ? editRow({ id: 'new', name: '', n: 0, rule: '' }) : '') + page.map(rowOf).join('');
   document.querySelectorAll('[data-h]').forEach((th) => th.setAttribute('aria-sort', th.dataset.h === sort ? (down ? 'descending' : 'ascending') : 'none'));
   VIEWS.forEach(([id, , test]) => { const b = $('figs').querySelector(`[data-value="${id}"] b`); if (b) b.textContent = tags.filter(test).length; });
   $('more').innerHTML = list.length > page.length ? `<span>${page.length} of ${list.length} tags</span><button class="ui-btn" id="next">Show ${Math.min(50, list.length - page.length)} more</button>` : '';
-  const none = !list.length && edit !== 'new';
+  const none = !page.length && edit !== 'new';
   $('wrap').hidden = none; $('empty').hidden = !none; $('find-box').hidden = !tags.length;
   if (none) $('empty').innerHTML = !tags.length ? '<i data-ui-art="box"></i><h3>No tags yet</h3><p>Tags turn up here when somebody types one on a product. You can also add them first.</p>'
     : query ? `<h3>No tag matches “${esc(query)}”</h3><div class="ui-empty__actions"><button class="ui-btn" data-act="clear">Clear search</button><button class="ui-btn" data-act="add">Add “${esc(query)}”</button></div>` : '<h3>Nothing left here</h3><p>Every tag in this group has been dealt with.</p>';
@@ -126,22 +135,28 @@ function draw() {
 }
 function bar() {
   const list = found(), shown = list.slice(0, limit), n = picked.size;
-  $('all').checked = n > 0 && shown.every((t) => picked.has(t.id)); $('all').indeterminate = n > 0 && !$('all').checked;
-  $('bulk').hidden = !n; $('find-box').hidden = !!n || !tags.length;
-  $('picked').textContent = n ? `${n} selected` : ''; $('hint').hidden = n !== 1; $('merge').hidden = n < 2;
+  const away = [...picked].filter((id) => !shown.some((t) => t.id === id)).length;
+  $('all').checked = shown.length > 0 && shown.every((t) => picked.has(t.id)); $('all').indeterminate = n > away && !$('all').checked;
+  $('bulk').hidden = !n; $('find-box').hidden = !tags.length;
+  $('picked').innerHTML = n ? `${n} selected${away ? `<span class="away"><span class="wide">, </span>${away} not in view</span>` : ''}` : ''; $('hint').hidden = n !== 1; $('merge').disabled = n < 2;
 }
 /* Says what the new name will do, while it is typed. An existing name turns the rename into a merge. */
 function tell() {
   const t = tags.find((x) => x.id === edit) || { name: '', n: 0 }, name = $('word').value, other = twin(name, edit), changed = clean(name) !== t.name;
   $('word-h').textContent = other ? (t.name ? `“${other.name}” already exists, on ${products(other.n)}. This puts the two together: ${products(together([t, other]).total)}.` : `“${other.name}” already exists, on ${products(other.n)}.`)
     : !t.name ? 'Lower case, one word for one thing: cushions, not Cushion.' : changed ? `Changes it on ${products(t.n)}${t.rule ? ` and in ${t.rule}` : ''}.` : `On ${products(t.n)}${t.rule ? `, and used by ${t.rule}` : ''}.`;
-  $('word-go').textContent = !t.name ? 'Add tag' : other ? 'Merge' : 'Rename'; $('word-go').disabled = !t.name && !!other;
+  if (clean(name).length > 40) $('word-h').textContent = `Use at most 40 characters. This has ${clean(name).length}.`;
+  $('word-go').textContent = !t.name ? 'Add tag' : other ? 'Merge' : 'Rename'; $('word-go').disabled = (!t.name && !!other) || clean(name).length > 40;
 }
-function start(id) { edit = id; fresh = null; draw(); $('word').focus(); $('word').select(); }
-function stop() { const id = edit; edit = null; draw(); ($('rows').querySelector(`[data-id="${id}"] .tag`) || $('new')).focus(); }
-function toast(text, was) { ui.toast(text, { action: 'Undo', ms: 10000, onAction() { tags = was; picked.clear(); edit = null; fresh = null; draw(); ui.say('Undone'); } }); }
+function start(id) {
+  const now = tags.find((t) => t.id === edit);
+  if (edit && edit !== id && typed !== null && clean(typed) && clean(typed) !== (now?.name || '')) { $('word-h').textContent = `${now ? 'Rename' : 'Add'} or cancel this one first.`; $('word').focus(); $('word').scrollIntoView({ block: 'nearest' }); return; }
+  edit = id; typed = null; fresh = null; draw(); $('word').focus(); $('word').select();
+}
+function stop() { const id = edit; edit = typed = null; draw(); ($('rows').querySelector(`[data-id="${id}"] .tag`) || $('new')).focus(); }
+function toast(text, was) { ui.toast(text, { action: 'Undo', ms: 10000, onAction() { tags = was; picked.clear(); edit = typed = null; fresh = null; draw(); ui.say('Undone'); } }); }
 /* A tag that would land out of sight stands on top until the list is sorted, searched or changed. */
-function show(t) { fresh = t.id; edit = null; if (!found().slice(0, limit).includes(t)) { if (!found().includes(t)) { query = $('find').value = ''; if (view !== 'all') $('figs').querySelector('[data-value="all"]').click(); } fresh = above = t.id; } draw(); const row = document.querySelector('.is-new'); row?.scrollIntoView({ block: 'nearest' }); row?.querySelector('.tag').focus({ preventScroll: true }); }
+function show(t) { fresh = t.id; edit = typed = null; if (!ui.matches(t.name, query)) query = $('find').value = ''; if (!found().slice(0, limit).includes(t)) { if (!found().includes(t)) { query = $('find').value = ''; if (view !== 'all') $('figs').querySelector('[data-value="all"]').click(); } fresh = above = t.id; } draw(); const row = document.querySelector('.is-new'); row?.scrollIntoView({ block: 'nearest' }); row?.querySelector('.tag').focus({ preventScroll: true }); }
 
 function join(list, keep, name = keep.name) {
   const was = structuredClone(tags), { total } = together(list), rest = list.filter((t) => t !== keep);
@@ -167,20 +182,27 @@ function askDelete(list) {
   const held = list.filter((t) => t.rule); doomed = list.filter((t) => !t.rule); const n = doomed.reduce((s, t) => s + t.n, 0);
   if (doomed.length && !n && !held.length) { drop(); return; }
   $('dd-t').textContent = !doomed.length ? (held.length === 1 ? `${held[0].name} is still needed` : 'These tags are still needed') : doomed.length === 1 ? `Delete ${doomed[0].name}?` : `Delete ${tagsWord(doomed.length)}?`;
-  $('dd-b').innerHTML = (doomed.length ? `<p>${n ? `${doomed.length === 1 ? 'It comes' : 'They come'} off ${products(n)}. The products stay.` : 'No product has them.'}</p>` : '')
+  const which = doomed.length > 1 ? `<p class="ui-strong" style="overflow-wrap:anywhere">${doomed.slice(0, 6).map((t) => esc(t.name)).join(', ')}${doomed.length > 6 ? ` and ${doomed.length - 6} more` : ''}</p>` : '';
+  $('dd-b').innerHTML = which + (doomed.length ? `<p>${n ? `${doomed.length === 1 ? 'It comes' : 'They come'} off ${products(n)}. The products stay.` : 'No product has them.'}</p>` : '')
     + (held.length ? `<div class="sum"><p style="margin-bottom:8px">${doomed.length ? `${tagsWord(held.length)} will stay, because a rule looks for ${held.length === 1 ? 'it' : 'them'}:` : `Rules look for ${held.length === 1 ? 'it' : 'them'} by name. Change the rule first, or merge the tag into another: the rule then follows.`}</p><ul class="keepers">${held.map((t) => `<li><b>${esc(t.name)}</b><small>${esc(t.rule)}</small></li>`).join('')}</ul></div>` : '');
   $('dd-go').hidden = !doomed.length; $('dd-go').textContent = doomed.length === 1 ? 'Delete tag' : `Delete ${tagsWord(doomed.length)}`; $('dd-no').textContent = doomed.length ? 'Cancel' : 'Close';
   ui.open('dd');
 }
-function drop() { const was = structuredClone(tags), names = doomed; tags = tags.filter((t) => !doomed.includes(t)); picked.clear(); draw(); toast(names.length === 1 ? `${names[0].name} deleted` : `${tagsWord(names.length)} deleted`, was); $('find').focus({ preventScroll: true }); }
+function drop() {
+  const was = structuredClone(tags), names = doomed, rows = [...$('rows').children], at = Math.max(0, rows.findIndex((r) => r.dataset.id === names[0].id));
+  tags = tags.filter((t) => !doomed.includes(t)); picked.clear(); changed = Date.now(); draw(); toast(names.length === 1 ? `${names[0].name} deleted` : `${tagsWord(names.length)} deleted`, was);
+  ($('rows').children[Math.min(at, $('rows').children.length - 1)]?.querySelector('.tag') || $('new')).focus({ preventScroll: true });
+}
 
 $('figs').innerHTML = VIEWS.map(([id, name], i) => `<button class="ui-fig" role="tab" data-value="${id}" aria-controls="panel" aria-selected="${!i}"><b></b><span>${name}</span></button>`).join('');
-$('figs').addEventListener('ui:change', (e) => { view = e.detail.value; limit = 50; edit = above = null; query = $('find').value = ''; picked.clear(); draw(); });
+$('figs').addEventListener('ui:change', (e) => { view = e.detail.value; limit = 50; edit = typed = above = null; query = $('find').value = ''; picked.clear(); draw(); });
 $('find').addEventListener('input', () => { query = $('find').value.trim(); limit = 50; above = null; draw(); });
 document.querySelector('thead').addEventListener('click', (e) => { const by = e.target.closest('[data-by]')?.dataset.by; if (!by) return; above = null; if (sort === by) down = !down; else { sort = by; down = by !== 'name'; } draw(); });
 $('all').addEventListener('change', () => { found().slice(0, limit).forEach((t) => ($('all').checked ? picked.add(t.id) : picked.delete(t.id))); draw(); });
 let last = null;
 $('rows').addEventListener('click', (e) => {
+  /* The second half of a double press lands on the row that moved up: leave that one alone. */
+  if (Date.now() - changed < 500) { if (e.target.matches('.ui-check')) e.preventDefault(); return; }
   const tr = e.target.closest('tr'), t = tags.find((x) => x.id === tr?.dataset.id), what = e.target.closest('[data-do]')?.dataset.do;
   if (what === 'stop') stop(); else if (what === 'edit' && t) start(t.id); else if (what === 'delete') askDelete([t]);
   else if (e.target.matches('.ui-check')) {
@@ -189,10 +211,11 @@ $('rows').addEventListener('click', (e) => {
     last = at; bar();
   }
 });
-$('rows').addEventListener('input', (e) => { if (e.target.id === 'word') { e.target.removeAttribute('aria-invalid'); tell(); } });
+$('rows').addEventListener('input', (e) => { if (e.target.id === 'word') { typed = e.target.value; e.target.removeAttribute('aria-invalid'); tell(); } });
 $('rows').addEventListener('keydown', (e) => { if (e.key === 'Escape' && edit) { e.preventDefault(); stop(); } });
 $('rows').addEventListener('submit', (e) => {
   e.preventDefault(); const name = clean($('word').value), t = tags.find((x) => x.id === edit), other = twin(name, edit);
+  if (name.length > 40) return;
   if (!name) { $('word').setAttribute('aria-invalid', 'true'); $('word-h').textContent = 'Type a name first.'; $('word').focus(); return; }
   if (!t) { if (other) return; const was = structuredClone(tags), made = { id: 't' + next++, name, n: 0, ago: null, rule: '' }; tags.push(made); show(made); toast(`${name} added`, was); return; }
   if (other) { join([t, other], other); return; }
@@ -200,22 +223,22 @@ $('rows').addEventListener('submit', (e) => {
   const was = structuredClone(tags), old = t.name; t.name = name; show(t); toast(`${old} is now ${name} on ${products(t.n)}`, was);
 });
 $('new').addEventListener('click', () => { picked.clear(); start('new'); scrollTo(0, 0); });
-$('none-btn').addEventListener('click', () => { picked.clear(); draw(); $('find').focus({ preventScroll: true }); });
+$('none-btn').addEventListener('click', () => { const id = [...picked].at(-1); picked.clear(); draw(); ($('rows').querySelector(`[data-id="${id}"] .ui-check`) || $('new')).focus({ preventScroll: true }); });
 $('merge').addEventListener('click', askMerge); $('delete').addEventListener('click', () => askDelete(tags.filter((t) => picked.has(t.id))));
 $('names').addEventListener('change', sum);
 $('dm').addEventListener('close', () => { if ($('dm').returnValue === 'merge') join(mine, keeper()); });
 $('dd').addEventListener('close', () => { if ($('dd').returnValue === 'delete') drop(); });
 $('more').addEventListener('click', (e) => { if (e.target.id !== 'next') return; const at = limit; limit += 50; draw(); $('rows').querySelectorAll('.tag')[at]?.focus(); });
-$('empty').addEventListener('click', (e) => { const act = e.target.dataset.act; if (!act) return; const text = query; query = $('find').value = ''; if (act === 'add') { start('new'); $('word').value = text; tell(); } else { draw(); $('find').focus(); } });
+$('empty').addEventListener('click', (e) => { const act = e.target.dataset.act; if (!act) return; const text = query; query = $('find').value = ''; if (act === 'add') { start('new'); $('word').value = typed = text; tell(); } else { draw(); $('find').focus(); } });
 
 document.addEventListener('ui:state', () => {
-  const s = ui.state; tags = s === 'empty' ? [] : structuredClone(START); picked.clear(); edit = fresh = above = null; query = $('find').value = ''; view = s === 'never-used' ? 'never' : 'all';
+  const s = ui.state; tags = s === 'empty' ? [] : structuredClone(START); picked.clear(); edit = typed = fresh = above = null; query = $('find').value = ''; view = s === 'never-used' ? 'never' : 'all';
   const ids = (...names) => names.map((n) => tags.find((t) => t.name === n).id);
   if (s === 'never-used') sort = 'name', down = false; else sort = 'n', down = true;
   if (s === 'selected' || s === 'merging') { query = $('find').value = 'cush'; ids('cushions', 'cushion', 'Cushions').forEach((id) => picked.add(id)); }
   $('figs').querySelectorAll('[role="tab"]').forEach((b) => b.setAttribute('aria-selected', b.dataset.value === view));
   $('figs').hidden = !tags.length; draw();
-  queueMicrotask(() => requestAnimationFrame(() => { if (s === 'renaming') { start(ids('living room')[0]); $('word').value = 'lounge room'; tell(); } if (s === 'merging') askMerge(); }));
+  queueMicrotask(() => requestAnimationFrame(() => { if (s === 'renaming') { start(ids('living room')[0]); $('word').value = typed = 'lounge room'; tell(); } if (s === 'merging') askMerge(); }));
 });
 </script>
 </body>

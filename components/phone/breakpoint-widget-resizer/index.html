@@ -17,7 +17,7 @@
   }
   .bwr-wall { position: absolute; inset: 0; width: 100%; height: 100%; }
   .bwr-status { position: absolute; inset: 0 0 auto; height: 48px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600; transition: opacity var(--dur-2); }
-  .is-editing .bwr-status { opacity: 0; }
+  .is-editing .bwr-status, .is-hinting .bwr-status { opacity: 0; }
 
   .bwr-grid { position: absolute; left: 14px; right: 14px; top: 60px; bottom: 164px; margin: 0; padding: 0; list-style: none; }
   .bwr-icon { position: absolute; left: 0; top: 0; display: grid; place-content: center; justify-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; transition: transform 380ms var(--ease-spring); }
@@ -69,7 +69,6 @@
   .bwr-line { position: absolute; inset: 0; border: 2.5px solid var(--e, var(--accent)); border-radius: 31px; }
   .is-limit { --e: var(--warn); }
   .bwr-dot { position: absolute; width: 44px; height: 44px; margin: -22px; border: 0; padding: 0; background: none; border-radius: 50%; pointer-events: auto; touch-action: none; }
-  .is-hinting:not(.is-editing) .bwr-dot { pointer-events: none; }
   .bwr-dot::before { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: var(--e, var(--accent)); border: 2px solid var(--surface); transition: transform 260ms var(--ease-spring); box-shadow: 0 1px 4px rgb(0 0 0 / .35); }
   .bwr-dot:hover::before { transform: scale(1.25); }
   .bwr-dot.is-held::before { transform: scale(1.7); }
@@ -80,10 +79,11 @@
 
   .bwr-pill { position: absolute; left: 0; top: 0; height: 30px; padding: 0 13px; border-radius: 15px; display: flex; align-items: center; gap: 7px; background: var(--text); color: var(--bg); font-size: 13.5px; font-weight: 500; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--dur-1); }
   .bwr-pill b { font-variant-numeric: tabular-nums; font-weight: 700; }
-  .is-editing .bwr-pill { opacity: 1; }
+  .is-editing .bwr-pill, .is-hinting .bwr-pill { opacity: 1; }
   .is-moving .bwr-pill { opacity: 0; }
 
   .bwr-chip { position: absolute; left: 50%; bottom: 114px; z-index: 5; display: flex; align-items: center; height: 48px; padding: 0 4px 0 18px; border-radius: 24px; background: var(--text); color: var(--bg); font-size: 14.5px; white-space: nowrap; transform: translate(-50%, 0); transition: transform 320ms var(--ease-spring), opacity var(--dur-1), visibility 0s; }
+  .bwr-chip.is-low { transform: translate(-50%, 20px); } /* leaves the lowest dot free */
   .bwr-chip[data-off] { opacity: 0; visibility: hidden; transform: translate(-50%, 24px) scale(.92); transition: transform var(--dur-1), opacity var(--dur-1), visibility 0s var(--dur-1); }
   .bwr-chip button { height: 44px; padding: 0 16px; margin-left: 4px; border: 0; border-radius: 22px; background: none; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
   .bwr-chip button:hover { background: color-mix(in oklab, var(--bg) 16%, transparent); }
@@ -317,6 +317,7 @@
     interactive();
     placeIcons(R);
     const s = box(R);
+    chip.classList.toggle('is-low', R.r + R.h === ROWS);
     $('slot').style.cssText = `width:${s.w}px;height:${s.h}px;transform:translate(${s.x}px,${s.y}px)`;
     wEl.setAttribute('aria-label', `Sunroof solar, ${R.w} by ${R.h}. 3.4 kilowatts now, ${isGood ? 'good time to use power' : 'better to wait'}`);
     for (const d of root.querySelectorAll('.bwr-dot')) {
@@ -469,7 +470,7 @@
     const edge = dot.dataset.e, across = edge === 'l' || edge === 'r';
     let s = null;
     dot.addEventListener('pointerdown', (e) => {
-      if (e.button || drag) return; stopTour();
+      if (e.button || drag) return; stopTour(); edit(true); // a dot that shows can be dragged, also during the hint
       dot.setPointerCapture(e.pointerId); s = { id: e.pointerId, at: across ? e.clientX : e.clientY }; beginSize(edge);
     });
     dot.addEventListener('pointermove', (e) => { if (s?.id === e.pointerId && drag) sizeBy((across ? e.clientX : e.clientY) - s.at); });
@@ -545,8 +546,8 @@
   let swallow = -1e4;
   wEl.addEventListener('pointerup', letGo); wEl.addEventListener('pointercancel', letGo);
   wEl.addEventListener('contextmenu', (e) => e.preventDefault());
-  // A short tap shows for a moment that there is an outline to be had.
-  function hint() { root.classList.add('is-hinting'); tick = 1; vLift = -.6; wake(); clearTimeout(hintTimer); hintTimer = setTimeout(() => root.classList.remove('is-hinting'), 900); hf.announce('Hold to resize'); }
+  // A short tap shows for a moment that there is an outline to be had, and says how to get it.
+  function hint() { root.classList.add('is-hinting'); pill.innerHTML = '<b>Hold to resize</b>'; tick = 1; vLift = -.6; wake(); clearTimeout(hintTimer); hintTimer = setTimeout(() => root.classList.remove('is-hinting'), 1800); hf.announce('Hold to resize'); }
   part.wash.el.addEventListener('click', (e) => {
     if (editing || performance.now() - swallow < 400) return e.preventDefault();
     washing = !washing; part.wash.el.setAttribute('aria-checked', washing); relayout();

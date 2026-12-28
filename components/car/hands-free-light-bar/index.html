@@ -56,6 +56,7 @@
   .hfb-assist:active { transform: translateY(4px); box-shadow: 0 1px 0 color-mix(in srgb, var(--surface-2) 72%, var(--text) 28%); }
   .hfb-assist svg { display: block; width: 44px; height: 44px; margin: 0 auto 2px; }
   .hfb-assist[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 70%, #000), var(--shadow); }
+  .hfb-assist.is-waiting[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 4px var(--accent), 0 5px 0 color-mix(in srgb, var(--surface-2) 72%, var(--text) 28%), var(--shadow); }
   .hfb-assist[aria-disabled="true"] { background: var(--surface); color: var(--text-muted); cursor: default; }
   .hfb-assist .hfb-fill { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
 
@@ -149,7 +150,7 @@
   /* phase: ready | yours (assist on, a person steers) | active | attention | takeover | voice | stopping | locked | boot */
   let phase = 'ready', since = 0, away = false, lapse = 0;
   let hold = false, grab = null, keyDir = 0, turn = 0;         // turn: degrees added by a person
-  let offset = 0.42, drift = 1, speed = CRUISE, settle = 0, restart = 0, restarting = false;
+  let offset = 0.42, drift = 1, speed = CRUISE, settle = 0, nudge = 0, restart = 0, restarting = false;
   let dist = 0, clock = 0, bend = 0, rumble = 0, note = null, handsOn = 1, easeBack = 1;
   let bike = { z: 210, done: false };
   const lead = { z: 46 };
@@ -171,12 +172,19 @@
   };
   function tip(steady) { // steady: without passing remarks, for the spoken version
     if (phase === 'yours') {
+      if (away) return 'Look at the road to hand over';
+      if (bikeNear() && !steady) { // never send anybody back towards the cyclist
+        if (room() > 1.35) return 'Good gap. Hold it past the cyclist';
+        if (offset > CENTRED) return '\u25C0  Cyclist ahead. Steer left';
+        if (steering() || offset < -CENTRED) return '\u25C0  Cyclist ahead. A little more left';
+      }
       if (Math.abs(offset) > CENTRED) return offset > 0 ? '\u25C0  Steer left to the lane centre' : 'Steer right to the lane centre  \u25B6';
       return steering() ? 'Centred. Let go to hand back' : 'Handing over\u2026';
     }
+    if (red() && nudge > clock) return 'Not the button. Put your hands on the wheel';
     if (phase === 'takeover' || phase === 'voice') return 'Hands-free has let go. Grab it anywhere';
     if (phase === 'stopping') return 'Grab the wheel to keep driving';
-    if (phase === 'locked') return 'Help is called. Hands-free stays off until you restart the car';
+    if (phase === 'locked') return 'Help is called. Hold to restart, then hands\u2011free works again';
     if (phase === 'boot') return 'Back up to speed';
     if (note && note.until > clock) return note.text;
     if (phase === 'attention') return 'That is all it needs';
@@ -208,7 +216,8 @@
     const on = ['yours', 'active', 'attention'].includes(phase), locked = phase === 'locked';
     $('assist').setAttribute('aria-pressed', on);
     $('assist').setAttribute('aria-disabled', phase === 'boot');
-    put($('alabel'), locked ? 'Hold to restart' : on ? 'Hands-free on' : 'Hands-free');
+    put($('alabel'), locked ? 'Hold to restart' : phase === 'yours' ? 'Hands-free waiting' : on ? 'Hands-free on' : 'Hands-free');
+    $('assist').classList.toggle('is-waiting', phase === 'yours'); // filled only while the car steers
     $('aico').innerHTML = locked ? '<path d="M22 11v11M15 15a10 10 0 1 0 14 0"/>' : '<circle cx="22" cy="22" r="13"/><circle cx="22" cy="22" r="3"/><path d="M9.500 20H18M26 20h8.500M22 26v8.500"/>';
   }
 
@@ -251,6 +260,7 @@
 
   /* ---- the world, one step ---- */
   const bikeNear = () => bike.z < 125 && bike.z > 4;
+  const room = () => 1 - offset * 1.1;                          // metres between the car and the cyclist
   const wheelAngle = () => (phase === 'locked' ? 0 : bend * 5500 + Math.sin(clock * 1.7) * (phase === 'active' || phase === 'attention' ? 1.6 : 0.3)) + turn;
 
   function step(dt) {
@@ -288,7 +298,7 @@
       }
     }
     rumble = Math.max(0, rumble - dt);
-    if (phase === 'yours' && !steering() && Math.abs(offset) <= CENTRED) {
+    if (phase === 'yours' && !steering() && !away && Math.abs(offset) <= CENTRED) { // never to somebody who is not looking
       settle += dt / T.settle;
       if (settle >= 1) to('active');
     } else settle = Math.max(0, settle - dt * 4);
@@ -306,7 +316,7 @@
     if (!red() && phase !== 'locked') bike.z -= v * 0.78 * dt; else if (bike.z > 5) bike.z = Math.max(bike.z, 60);
     if (bike.z < 3 && !bike.done) {
       bike.done = true;
-      const gap = 1.95 - (offset * 1.1 + 0.95);
+      const gap = room();
       note = { text: gap > 1.35 ? `You gave the cyclist ${gap.toFixed(1)} m. Thank you` : `Only ${gap.toFixed(1)} m to that cyclist`, until: clock + 3 };
       if (!hf.preview && !red()) hf.announce(note.text);
     }
@@ -518,7 +528,7 @@
   const wheel = $('wheel');
   wheel.addEventListener('pointerdown', (e) => {
     if (e.button || grab) return;
-    if (phase === 'locked') return;
+    if (phase === 'locked') { if (!hf.reducedMotion) btn.animate([{ scale: 1 }, { scale: 1.1 }, { scale: 1 }], { duration: 380 }); return; } // point at what does work
     wheel.setPointerCapture(e.pointerId);
     grab = { id: e.pointerId, a: angleAt(e), from: turn };
     hold = true; wheel.classList.add('is-held');
@@ -544,6 +554,7 @@
   btn.addEventListener('click', (e) => {
     if (held) { held = false; return; }
     if (phase === 'locked') { if (!e.detail && performance.now() - keyClick > 400) to('boot'); return; }
+    if (red() && e.detail) { nudge = clock + 2; return; }        // a finger on a button is not a hand on the wheel
     assist();
   });
 

@@ -117,6 +117,7 @@
   let secret = [0, 3, 6, 7, 8], isDemoSecret = true, first = null;
   let screen = 'lock', why = 'open';      // lock, pin, draw, again, open. why: what a correct pattern leads to
   let path = [], past = [], state = '';   // state: '', good, bad, demo
+  let swept = -1, cameFrom = 'lock';      // swept: a dot that joined because it was on the way
   let press = null, tapping = false, taught = false, hidden = false, clearTimer;
   const guard = { lock: { fails: 0, until: 0 }, pin: { fails: 0, until: 0 } };
   const setting = () => screen === 'draw' || screen === 'again';
@@ -210,10 +211,11 @@
       dots[k].ringAt = performance.now();
     }
     if (press?.touch && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(8);
+    if (add.length > 1) swept = mid;
     return add.length > 1 ? mid : true;
   }
   function unjoin() { if (!path.length) return; remember(); path.pop(); }
-  function wipe() { clearTimeout(clearTimer); state = ''; path = []; tapping = false; plucks = []; }
+  function wipe() { swept = -1; clearTimeout(clearTimer); state = ''; path = []; tapping = false; plucks = []; }
   function told(extra = '') { // reading positions aloud gives the pattern away, so not while it is hidden
     const n = path.length;
     hf.announce(`${extra}${n && !hidden ? NAMES[path.at(-1)] + ', ' : ''}${n} ${n === 1 ? 'dot' : 'dots'}`);
@@ -241,7 +243,7 @@
     if (!press) return;
     const now = performance.now(), moved = Math.hypot(x - press.x, y - press.y), speed = Math.hypot(x - press.px, y - press.py) / Math.max(1, now - press.t);
     if (moved > 22) press.moved = true;
-    if (press.mode === 'tap' && press.moved) { remember(); path = [press.n]; plucks = []; tapping = false; press.mode = 'start'; refresh(); } // a stroke that starts elsewhere is a new pattern
+    if (press.mode === 'tap' && press.moved) { remember(); path = [press.n]; swept = -1; plucks = []; tapping = false; press.mode = 'start'; refresh(); } // a stroke that starts elsewhere is a new pattern
     finger = { x, y };
     if (press.mode !== 'tap') {
       // Test the whole way from the last sample, so that no swipe is too fast for a dot.
@@ -308,22 +310,24 @@
     }, hf.reducedMotion ? 60 : 190);
   }
   let ticker;
+  const otherShut = () => guard[screen === 'pin' ? 'lock' : 'pin'].until > Date.now();
   function lockOut(g, other) {
     wipe(); g.fails = 0; g.until = Date.now() + WAIT * 1000; pin = '';
-    hf.announce(`Too many tries. Wait ${WAIT} seconds, or ${other}`);
+    hf.announce(`Too many tries. Wait ${WAIT} seconds${otherShut() ? '' : `, or ${other}`}`);
     refresh(); tick();
   }
   function tick() { // the countdown belongs to the screen that is showing
     clearTimeout(ticker);
     const g = guard[screen]; if (!g?.until) return;
     const left = Math.ceil((g.until - Date.now()) / 1000);
-    if (left > 0) { note(`Too many tries. Wait ${left} s, or use your ${screen === 'pin' ? 'pattern' : 'PIN'}`, 'bad'); ticker = setTimeout(tick, 200); }
+    if (left > 0) { note(`Too many tries. Wait ${left} s${otherShut() ? '' : `, or use your ${screen === 'pin' ? 'pattern' : 'PIN'}`}`, 'bad'); ticker = setTimeout(tick, 200); }
     else { g.until = 0; note('You can try again'); hf.announce('You can try again'); refresh(); }
   }
   const LETTERS = { L: ['03678', '0367'], Z: ['0124678', '01246', '02468'], S: ['2103456', '2105876', '210345876'], C: ['2103678', '210345678'], N: ['6304852', '630485'], U: ['0367852', '036785'], O: ['01258763', '0125876'], M: ['6304258'], V: ['0375', '03752'], T: ['01247'] };
   function judge() {
     const n = path.length;
     if (!n) return note('Start on any dot');
+    if (swept >= 0) { const m = swept; swept = -1; return note(`${NAMES[m]} was on the way, so it joined. To jump over a dot, use it earlier`); }
     if (n < MIN) return note(`Connect at least 4 dots. ${n} so far`);
     const key = path.join(''), back = [...key].reverse().join('');
     const letter = Object.keys(LETTERS).find((k) => LETTERS[k].some((s) => s === key || s === back));
@@ -385,10 +389,10 @@
     pinHint: () => ['Hint: straight down the middle', () => note('Two, five, eight, zero')],
     usePin: () => ['Use PIN instead', () => go('pin')],
     usePattern: () => ['Use pattern instead', () => go('lock')],
-    change: () => ['Change pattern', () => { why = 'change'; go(screen === 'open' ? 'draw' : 'lock'); }],
-    clear: () => ['Clear', () => { if (screen === 'draw' && path.length) { const was = path.slice(); wipe(); past.push(was); } else wipe(); note(''); refresh(); hf.announce('Cleared'); }],
+    change: () => ['Change pattern', () => { why = 'change'; cameFrom = screen; go(screen === 'open' ? 'draw' : 'lock'); }],
+    clear: () => ['Clear', () => { if (screen === 'draw' && !path.length) return; if (screen === 'draw') { const was = path.slice(); wipe(); past.push(was); } else wipe(); note(''); refresh(); hf.announce('Cleared'); }, screen === 'draw' && !path.length ? 'off' : ''],
     done: () => ['Done', submit, 'main'],
-    undo: () => ['Undo', () => { if (!past.length) return; clearTimeout(clearTimer); path = past.pop(); plucks = []; state = ''; refresh(); judge(); told('Undone. '); }, past.length ? '' : 'off'],
+    undo: () => ['Undo', () => { if (!past.length) return; swept = -1; clearTimeout(clearTimer); path = past.pop(); plucks = []; state = ''; refresh(); judge(); told('Undone. '); }, past.length ? '' : 'off'],
     next: () => ['Next', () => {
       if (path.length < MIN) { note(`Connect at least 4 dots. ${path.length} so far`); return hf.announce(`Connect at least 4 dots. ${path.length} so far`); }
       first = path.slice(); go('again'); hf.announce('Now draw it again');
@@ -432,7 +436,7 @@
     refresh(); tick();
     if (lost && was !== to) focusTitle();
   }
-  $('x').addEventListener('click', () => { const back = first || screen === 'draw'; first = null; why = 'open'; go('lock'); hf.announce(back ? 'Cancelled. The old pattern stays' : 'Cancelled'); });
+  $('x').addEventListener('click', () => { const back = first || screen === 'draw'; first = null; why = 'open'; go(cameFrom); note(back ? 'Your old pattern stays' : ''); tick(); hf.announce(back ? 'Cancelled. The old pattern stays' : 'Cancelled'); });
   $('eye').addEventListener('click', () => {
     hidden = !hidden; $('eye').setAttribute('aria-pressed', hidden); refresh();
     note(hidden ? 'The line is hidden while you draw' : 'The line shows while you draw'); hf.announce(say.textContent);
@@ -449,7 +453,7 @@
     ['Under the pear tree, 1992', bgd(mix('c4', 24)) + P('M0 78h100v22H0z', mix('c3', 60)) + P('M46 46h8v36h-8z', mix('text', 50)) + C(36, 34, 20, mix('c3')) + C(62, 32, 22, mix('c3', 88)) + C(50, 20, 17, mix('c3', 92)) + C(34, 40, 3, mix('c4')) + C(66, 38, 3, mix('c4')) + person(76, 60, mix('c2'), .9)],
     ['The blue door, 1979', bgd(mix('c2', 30)) + P('M28 24q22-20 44 0v76H28z', mix('c1')) + P('M35 36h12v20H35zM53 36h12v20H53zM35 64h12v24H35zM53 64h12v24H53z', mix('c1', 66)) + C(66, 60, 2.500, mix('c4')) + P('M6 74h16l-3 26H9z', mix('c2')) + C(14, 66, 11, mix('c3'))],
     ['Biscuit asleep, 2008', bgd(mix('c5', 26)) + P('M0 66h100v34H0z', mix('c5', 55)) + `<ellipse cx="50" cy="66" rx="34" ry="18" fill="${mix('c4')}"/>` + C(26, 60, 13, mix('c4', 84)) + P('M16 52l2-12 9 8zM36 50l1-12-10 9z', mix('c4', 84)) + `<path d="M20 61q3 3 6 0m4 0q3 3 6 0M82 70q12-10 4-22" fill="none" stroke="${mix('text', 70)}" stroke-width="2" stroke-linecap="round"/>`],
-    ['First snow, 1985', bgd(mix('c1', 48)) + P('M0 70q50-16 100 0v30H0z', mix('c1', 14)) + C(54, 70, 14, mix('surface-2', 60)) + C(54, 48, 9, mix('surface-2', 60)) + P('M62 48l12 2-12 3z', mix('c2')) + P('M45 40h18v-3h-4v-8h-10v8h-4z', mix('text', 80)) + [[12, 14], [30, 30], [78, 18], [90, 44], [16, 50], [56, 14]].map(([x, y]) => C(x, y, 2, 'var(--surface)')).join('')],
+    ['First snow, 1985', bgd(mix('c1', 48)) + P('M0 70q50-16 100 0v30H0z', mix('c1', 14, '#fff')) + C(54, 70, 14, '#f3f5f7') + C(54, 48, 9, '#f3f5f7') + P('M62 48l12 2-12 3z', mix('c2')) + P('M45 40h18v-3h-4v-8h-10v8h-4z', '#33363b') + [[12, 14], [30, 30], [78, 18], [90, 44], [16, 50], [56, 14]].map(([x, y]) => C(x, y, 2, '#fff')).join('')],
     ['Whitby, a windy day, 1999', bgd(mix('c6', 18)) + P('M0 44h100v24H0z', mix('c6', 80)) + P('M0 66q50-8 100 0v34H0z', mix('c4', 44)) + P('M20 60a28 28 0 0 1 56 0z', mix('c2')) + P('M38 60a10 28 0 0 1 20 0z', 'var(--surface)') + P('M47 58h2v32h-2z', mix('text', 60)) + person(78, 66, mix('c1'), .8)],
     ['The band, 1974', bgd(mix('c4', 44)) + P('M0 80h100v20H0z', mix('c2', 60)) + person(22, 46, mix('c1'), 1.300) + person(50, 40, mix('c5'), 1.400) + person(78, 46, mix('c3'), 1.300) + P('M36 66l26-10 2 4-26 10z', mix('text', 66)) + C(38, 68, 7, mix('c2'))],
   ];

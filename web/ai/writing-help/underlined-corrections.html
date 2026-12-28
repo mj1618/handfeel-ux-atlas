@@ -30,6 +30,7 @@
     .float { position: fixed; inset: auto 8px 8px !important; width: auto !important; max-height: 60vh; overflow: auto; }
     .stage:has(.float:not([hidden])) { padding-bottom: 60vh; }
   }
+  #undo { margin-right: 6px; }
   @media (pointer: coarse), (max-width: 640px) { .wf__foot .ui-kbd { display: none; } }
   @media (max-width: 640px) { .stage { padding: 20px 16px; } .wf__text > textarea, .wf__back { padding: 14px 16px; line-height: 26px; } }
   /* ---- this option ---- */
@@ -94,7 +95,7 @@ const WORDING = [[/\bdue to the fact that\b/gi, 'because', 'Shorter, with the sa
 const RECORD = [[/\brenovated in ((?:19|20)\d\d)\b/gi, '2021', 'The listing says 2021, from the owner’s form.'], [/\b(first|third|fourth|fifth) floor\b/gi, 'second', 'The listing says second floor, from the floor plan.'], [/\$(\d[\d,]*) a week\b/gi, '560', 'The listing says $560 a week.'], [/\bviewings are on (mon|tues|wednes|fri|satur|sun)days?\b/gi, 'Thurs', 'The viewing times in the listing are on Thursdays.']];
 const KIND = { spelling: 'Spelling', grammar: 'Grammar', wording: 'Wording', fact: 'Does not match the listing' };
 const card = $('#card'), count = $('#count'), nextBtn = $('#next'), allBtn = $('#all'), on = $('#on');
-let found = [], now = null, timer = 0; const skip = new Set();
+let found = [], now = null, timer = 0, was = '', said = '', back_ = null; const skip = new Set();
 const like = (a, b) => (/^[A-Z]/.test(a) ? b[0].toUpperCase() + b.slice(1) : b);
 function check() {
   const t = text.value, hits = [], add = (from, was, fix, kind, why) => { const key = `${kind}:${was.toLowerCase()}`; if (fix && was !== fix && !skip.has(key) && !hits.some((h) => from < h.to && from + was.length > h.from)) hits.push({ from, to: from + was.length, was, fix, kind, why, key }); };
@@ -107,12 +108,13 @@ function check() {
 }
 const cls = (k) => (k === 'grammar' ? 'is-spelling' : `is-${k}`);
 function draw() { marks = found.map((f) => ({ from: f.from, to: f.to, cls: `${cls(f.kind)}${now && now.from === f.from ? ' is-on' : ''}`, id: f.from })); paint(); }
-function tell(done = '') {
-  const n = found.length, sp = found.filter((f) => f.kind === 'spelling').length; count.textContent = !on.checked ? 'Nothing is checked' : `${done}${n ? `${n} ${n === 1 ? 'suggestion' : 'suggestions'}` : text.value.trim() ? 'No suggestions' : 'Suggestions appear as you write'}`;
+function tell(done = '', undo) {
+  const n = found.length, sp = found.filter((f) => f.kind === 'spelling').length; back_ = undo ?? null; said = done; const h = !on.checked ? 'Nothing is checked' : `${esc(done)}${undo ? '<button class="ui-btn ui-btn--link" type="button" id="undo">Undo</button> ' : ''}${n ? `${n} ${n === 1 ? 'suggestion' : 'suggestions'}` : text.value.trim() ? 'No suggestions' : 'Suggestions appear as you write'}`;
+  if (count.dataset.h !== h) { count.innerHTML = h; count.dataset.h = h; } // the same line is not drawn again: a press or a Tab may be on its way to Undo
   nextBtn.hidden = !n; allBtn.hidden = sp < 2;
 }
 /* The word you are still typing is left alone until you go on. */
-function look(typing) { found = on.checked ? check().filter((f) => !typing || text.selectionStart !== f.to) : []; draw(); tell(); }
+function look(typing) { was = text.value; found = on.checked ? check().filter((f) => !typing || text.selectionStart !== f.to) : []; draw(); tell(); }
 function show(f, focus) {
   now = f; draw(); card.innerHTML = `<h3 id="card-t">${KIND[f.kind]}<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-do="close" aria-label="Close">${icon('x', 'sm')}</button></h3><p class="card__fix"><del>${esc(f.was)}</del>${icon('arrow-right', 'sm')}<b>${esc(f.fix)}</b></p><p class="card__why">${esc(f.why)}</p><div><button class="ui-btn ui-btn--primary" type="button" data-do="take">Change</button><button class="ui-btn" type="button" data-do="skip">${f.kind === 'fact' ? 'Keep mine' : 'Ignore'}</button>${f.kind === 'spelling' ? '<button class="ui-btn" type="button" data-do="learn">Add to dictionary</button>' : ''}</div>`;
   card.hidden = false; seat(card, f.from); if (focus) $('[data-do="take"]', card).focus({ preventScroll: true });
@@ -122,14 +124,22 @@ function next() { if (!found.length) return; const at = now ? now.from : text.se
 card.addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
 card.addEventListener('click', (e) => {
   const d = e.target.closest('[data-do]')?.dataset.do, f = now; if (!d) return; shut();
-  if (d === 'take') { put(f.from, f.to, f.fix); look(); tell(`Changed to “${f.fix}”. `); } else { if (d !== 'close') { skip.add(f.key); look(); tell(d === 'learn' ? `“${f.was}” is in the dictionary. ` : 'Kept yours. '); } text.focus({ preventScroll: true }); text.setSelectionRange(f.to, f.to); }
+  if (d === 'take') { put(f.from, f.to, f.fix); look(); tell(`Changed to “${f.fix}”. `, 'words'); } else { if (d !== 'close') { skip.add(f.key); look(); tell(d === 'learn' ? `“${f.was}” is in the dictionary. ` : 'Kept yours. ', f.key); } text.focus({ preventScroll: true }); text.setSelectionRange(f.to, f.to); }
 });
+/* Undo stands there until the next key. It brings back the old word, or the mark that was ignored. */
+count.addEventListener('click', (e) => { if (e.target.id !== 'undo') return; text.focus({ preventScroll: true }); if (back_ === 'words') document.execCommand('undo'); else skip.delete(back_); clearTimeout(timer); look(); });
+/* Marks behind the place you type at move along with their words. */
+function move() {
+  const a = was, b = text.value, most = Math.min(a.length, b.length); let start = 0, end = 0; while (start < most && a[start] === b[start]) start++; while (end < most - start && a.at(-1 - end) === b.at(-1 - end)) end++;
+  const by = b.length - a.length; was = b; found = found.map((f) => (f.to <= start ? f : f.from >= a.length - end ? { ...f, from: f.from + by, to: f.to + by } : null)).filter((f) => f && b.slice(f.from, f.to) === f.was);
+}
 /* a press on a marked word opens its card */
 text.addEventListener('click', () => { const { selectionStart: a, selectionEnd: b } = text; if (a !== b) return shut(); const f = found.find((x) => a >= x.from && a <= x.to); f ? show(f) : shut(); });
-text.addEventListener('input', () => { if (byMe) return; shut(); clearTimeout(timer); const t = text.value; found = found.filter((f) => t.slice(f.from, f.to) === f.was); draw(); timer = setTimeout(() => look(true), 500); });
-text.addEventListener('blur', () => { clearTimeout(timer); look(); });
+text.addEventListener('input', () => { if (byMe) return; shut(); clearTimeout(timer); move(); draw(); if (back_) tell(); timer = setTimeout(() => look(true), 500); });
+text.addEventListener('blur', () => { clearTimeout(timer); const s = said, u = back_; found = on.checked ? check() : []; was = text.value; draw(); tell(s, u ?? undefined); });
+count.addEventListener('mousedown', (e) => { if (e.target.id === 'undo') e.preventDefault(); });
 nextBtn.addEventListener('mousedown', (e) => e.preventDefault()); nextBtn.onclick = next;
-allBtn.onclick = () => { shut(); const list = found.filter((f) => f.kind === 'spelling'), a = list[0].from, b = list.at(-1).to; let out = '', at = a; for (const f of list) { out += text.value.slice(at, f.from) + f.fix; at = f.to; } put(a, b, out); look(); tell(`Fixed ${list.length} spelling mistakes. `); };
+allBtn.onclick = () => { shut(); const list = found.filter((f) => f.kind === 'spelling'), a = list[0].from, b = list.at(-1).to; let out = '', at = a; for (const f of list) { out += text.value.slice(at, f.from) + f.fix; at = f.to; } put(a, b, out); look(); tell(`Fixed ${list.length} spelling mistakes. `, 'words'); };
 on.onchange = () => { shut(); look(); };
 document.addEventListener('keydown', (e) => { if (e.key === 'F7') { e.preventDefault(); next(); } if (e.key === 'Escape' && !card.hidden) { e.preventDefault(); const f = now; shut(); text.focus({ preventScroll: true }); text.setSelectionRange(f.to, f.to); } });
 document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.wf')) shut(); });

@@ -162,8 +162,7 @@
  "usedIn": [
   "crm-screen",
   "client-portal-pages",
-  "accounting-screen",
-  "property-screen"
+  "accounting-screen"
  ],
  "goesWith": [
   "line-items",
@@ -366,13 +365,13 @@
      "Type the full name. It appears as a signature in script at once. Or choose Draw and sign with a finger or the mouse.",
      "Tick the box and press \"Sign and accept\". The amount stands right above.",
      "The form turns into the record: signature, name, time, quote number and amount. What happens next opens the page, with dates.",
-     "Ask a question opens a small window. The question then shows at the side, and the quote stays open.",
-     "Decline asks for one reason out of four. The page keeps a button to open the quote again."
+     "Ask a question opens a small window. The question then shows at the side as sent, and the quote stays open.",
+     "Decline offers four reasons. None is chosen beforehand and none is required. The page keeps a button to open the quote again."
     ],
     "behaviour": [
      "One filled button. On a phone the bar with \"Accept and sign\" goes away while the form is in view",
      "Name needs at least two words. Errors show on pressing the button, under the field, and the cursor goes to the first one",
-     "Typed and drawn count the same. Typing is chosen at the start, because it works for everybody",
+     "Typed and drawn count the same. A long name gets smaller until it fits the box, it is never cut. Typing is chosen at the start, because it works for everybody",
      "A half-filled form survives asking a question, a drawn signature too",
      "The time and the exact version are kept with the signature",
      "If the quote is changed while it is open, signing stops at once and a bar links to the new version",
@@ -530,7 +529,8 @@
      "Removing a line offers Undo and moves the focus to the next line",
      "Changing between % and $ keeps the same discount",
      "A sent quote is read-only. \"Edit as version 2\" starts a copy, and the customer sees version 1 until it is sent",
-     "Prices are typed without tax here and shown with tax to a private customer"
+     "Prices are typed without tax here and shown with tax to a private customer",
+     "Text that is not a number changes nothing: the field goes back to the figure it had. A discount stops at 100%, or at the subtotal"
     ],
     "states": [
      "Draft with lines: above the goal",
@@ -616,6 +616,10 @@
     {
      "ref": "line-items/sections-and-extras",
      "as": "alternative"
+    },
+    {
+     "ref": "checkers-calculators/calculation-with-working",
+     "as": "alternative"
     }
    ],
    "path": "web/crm-support/quotes/lines-and-margin.html",
@@ -668,10 +672,10 @@
      "Then: signed, with who signed when, and what happens next."
     ],
     "behaviour": [
-     "Next goes to the first required place that is empty, also when somebody jumped ahead",
-     "Only required places count. Optional ones are marked and never stop Finish",
+     "Next goes to the next required place that is empty, and round to the start after the last one. Pressing it again without filling moves on, so it never seems dead",
+     "When one place is left and it is already in view, Next makes it flash. Only required places count. Optional ones are marked and never stop Finish",
      "Pressing a filled place takes it away and offers Undo",
-     "The date is added by itself on signing",
+     "The date is added by itself on signing. A long name gets smaller until it fits",
      "Finish later keeps everything. The same link opens it on any device",
      "The company signs first, so the last customer signature completes the contract",
      "With several signers each sees only their own places. The others show who is meant"
@@ -800,7 +804,7 @@
     "anatomy": [
      "Title that says what to do: choose one of three",
      "Three cards, cheapest first: name, price with tax, how much more than the one before, one sentence, then what it adds",
-     "One card may say who recommends it. The reason stands under the cards in one line",
+     "One card may say who recommends it. The reason stands under the cards in one line, and below it \"Ask Marco a question\"",
      "Extras: tick box, name, detail, price with a plus",
      "Compare line by line, with a switch \"Only what differs\"",
      "Not included and how you pay",
@@ -810,11 +814,11 @@
      "Press a card. It gets a strong border, its column in the table is tinted, and the bar shows the total.",
      "Tick extras. The total follows at once.",
      "Change the package at any time. Extras stay where they make sense.",
-     "Press \"Accept Complete\". A window lists package, extras and total and asks for the full name.",
+     "In doubt, ask in writing. The question shows as sent, and the choice stays. Press \"Accept Complete\". A window lists package, extras and total and asks for the full name.",
      "After accepting the page shows what was chosen, the total and what happens next."
     ],
     "behaviour": [
-     "Nothing is chosen at the start, also not the recommended one. Accept then says to pick a package first and goes there",
+     "Nothing is chosen at the start, also not the recommended one. Accept then says \"Choose a package first\" in the bar, until one is chosen, and goes there",
      "The second and third card list only what they add to the one before",
      "An extra that is part of the chosen package shows \"Included\" and costs nothing. If it was ticked before, a message says how much came off",
      "An extra that cannot go with a package is off and says why",
@@ -952,7 +956,7 @@
     "flow": [
      "Before any answer the widest range shows, $11,700 to $35,800.",
      "Press an answer. The range and the bar change at once, and the list says what this answer adds.",
-     "Answer in any order. \"Next question\" goes to the first one still open.",
+     "Answer in any order. \"Next question\" goes to the first one still open and draws a frame round it.",
      "After five answers the button says \"Get a fixed price\" and opens the visit form under the questions.",
      "Book. The page repeats the range, the time, the answers and what the visit can still change."
     ],
@@ -968,7 +972,7 @@
     "states": [
      "Start: widest range, nothing chosen",
      "Answered: range and what makes it",
-     "Cannot be priced online: why, and the visit",
+     "Cannot be priced online: no figure, why, and the visit",
      "Visit: the form is open",
      "Booked: time, range, answers, what can change"
     ],
@@ -1039,7 +1043,12 @@
     "logistics",
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "checkers-calculators/calculator-with-live-result",
+     "as": "alternative"
+    }
+   ],
    "path": "web/crm-support/quotes/instant-quote-form.html",
    "preview": "web/crm-support/quotes/previews/instant-quote-form.jpg",
    "previewSize": [
@@ -1053,7 +1062,7 @@
    "name": "Quote with change requests",
    "usefulness": 47,
    "origin": "sourced",
-   "idea": "Press a line to say what should differ. The next version shows only what changed.",
+   "idea": "Say on each line what should differ. The next version shows only what changed.",
    "bestFor": "Offers that go back and forth: renovation, design, events, software projects.",
    "avoidWhen": "The answer is yes or no, or the wish is so big that a call is quicker.",
    "tradeoffs": {
@@ -1076,9 +1085,9 @@
    "spec": {
     "anatomy": [
      "The quote, with \"Change this\" at the end of each line and one button for the whole quote",
-     "Form under the line: Something else, Leave it out, Different amount, and one text field",
+     "Form under the line: Change it, Leave it out, Other amount, and one text field",
      "A written request stands under its line, with edit and remove",
-     "Side column: total, valid until, \"Your 2 requests, not sent yet\", one button to send them all",
+     "Side column: total, valid until, \"2 requests, not sent yet\", one button to send them all",
      "Seller: only the lines asked about, each with the wish, an answer, a new price, the new wording, and the new total at the side",
      "Next version: title with the number of changes and the difference in money, then per changed line old price, new price, difference, the wish and the answer. The rest is one line"
     ],
@@ -1096,9 +1105,10 @@
      "Leave it out needs no text. The other two do",
      "Opening another line keeps what was typed",
      "Sending does not close the offer: the present version can still be accepted, which takes the requests back",
-     "Lines nobody asked about keep their price. If the seller must change one, it is marked as his change",
+     "The seller cannot send a version with a request left open: each one needs words, a new price or a new line. No answer is made up for him",
      "Only the newest version can be accepted. Older ones stay readable",
-     "Each version has the number of the quote and its own number"
+     "Each version has the number of the quote and its own number",
+     "Lines nobody asked about keep their price. If the seller must change one, it is marked as his change"
     ],
     "states": [
      "Open: no requests, the main button accepts",
@@ -1122,7 +1132,7 @@
      "More and less are written with + and −, never only by colour"
     ],
     "copy": [
-     "\"Your 2 requests, not sent yet\"",
+     "\"2 requests, not sent yet\"",
      "\"Marco has your 2 requests. Until version 2 is ready, version 1 stays valid.\"",
      "\"8 other lines did not change: $12,155.00\"",
      "A no needs a reason: \"We cannot get this one before March\""
@@ -1178,6 +1188,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "pay-invoice-pages/dispute-line-pay-rest",
+     "as": "alternative"
+    },
+    {
      "ref": "versions-suggestions/track-changes",
      "as": "alternative"
     },
@@ -1220,16 +1234,16 @@
     "anatomy": [
      "Title, number, customer, end date",
      "Box on top: \"What would you like to spend?\" with a field, a slider from the least to the full price, one sentence with the result, and a short list of what changes and by how much",
-     "The lines of the quote. A changed line has a tint, old and new price, what you get instead, what you give up, and \"Keep as quoted\"",
+     "The lines of the quote, and \"Ask Marco a question\" under them. A changed line has a tint, old and new price, what you get instead, what you give up, and \"Keep as quoted\"",
      "Unchanged lines that could change say how much they would save, with \"Use this too\"",
      "Total, payments worked out for this total",
      "Side column: total, how much less, Accept this version, Back to the full quote, and that each total is a firm offer"
     ],
     "flow": [
-     "The full quote shows first, without any savings on it.",
+     "The full quote shows first, without any savings on it. (The demo opens one step later, with 15,000 typed.)",
      "Type 15,000 or move the slider. \"3 changes bring it to $14,949.\"",
      "Read what each changed line gives up.",
-     "Press \"Keep as quoted\" on one that matters. Other lines change instead, if they can.",
+     "Press \"Keep as quoted\" on one that matters. Other lines change instead, if they can. A message names them and offers Undo.",
      "Accept this version. The window lists the changes and asks for the full name."
     ],
     "behaviour": [
@@ -1310,7 +1324,12 @@
     "property",
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "checkers-calculators/reverse-calculator",
+     "as": "alternative"
+    }
+   ],
    "path": "web/crm-support/quotes/fit-to-budget.html",
    "preview": "web/crm-support/quotes/previews/fit-to-budget.jpg",
    "previewSize": [
@@ -1323,10 +1342,454 @@
  "created": "2026-12-28",
  "linkedFrom": [
   "printed-documents",
+  "checkers-calculators",
   "versions-suggestions"
  ],
  "path": "web/crm-support/quotes",
  "doc": "index/types/quotes.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "agent-driven browser session, same goals on every option. Presses count clicks and taps, and Enter where it takes an answer; typed letters, the press into a field that is already chosen, and scrolling are not counted. Goals changed by a repair were done again by the same agent, who knew the way by then. Every page was also used by keyboard alone, seen in a dark and a loud colour scheme, and opened at 360 px. The quote builder is the seller's screen, so goals of the customer end there early.",
+  "date": "2026-12-28",
+  "tester": "Claude agent, did not build the demos",
+  "goals": [
+   "Find out what the whole job costs with tax, and how long that figure holds.",
+   "Hard: the bill is about two thousand dollars too high. Get it down, and know what that does.",
+   "You have a doubt about the tiling. Get it to the right person before you agree.",
+   "Say yes to the job in a way that counts.",
+   "Afterwards, be sure what was agreed and what happens next."
+  ],
+  "options": {
+   "read-and-sign": {
+    "feel": "Plain and quick: read, type your name, tick, sign. It has no answer for \"a bit too expensive\" except a message.",
+    "easy": [
+     "Price, end date and the place to sign were in view at once at 1280",
+     "Typing the name makes the signature, so signing took three presses",
+     "The page itself turns into the record, with dates of what comes next"
+    ],
+    "hard": [
+     "Getting the price down is not possible here",
+     "On a phone the question button is at the very end"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 1.6,
+     "wrongTurns": 0,
+     "firstPressRight": 7,
+     "ease": 5.6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1.8,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 5.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1.4,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 6
+      }
+     }
+    }
+   },
+   "lines-and-margin": {
+    "feel": "Works like a good spreadsheet with a conscience: every change says at once what is left for you. It is half of the job, the seller's half.",
+    "easy": [
+     "A discount of $2,000 changed total, earnings and margin while typing",
+     "Adding an item, its quantity and the next item went without the mouse",
+     "It is always clear which figures the customer does not see"
+    ],
+    "hard": [
+     "The customer's side is missing: pair it with one of the other pages",
+     "On a phone each line opens in a sheet, so comparing lines is slow"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 4,
+     "presses": 0.7,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 3.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.6,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 3.6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 4
+      }
+     }
+    }
+   },
+   "good-better-best": {
+    "feel": "The choice is easy, because each card says only what it adds. The steps in price are big, so it does not fit an exact sum.",
+    "easy": [
+     "What more money buys can be read in a few seconds",
+     "Extras that are included, or do not fit, say so by themselves",
+     "The bar always names the choice in words"
+    ],
+    "hard": [
+     "Nothing between two packages, unless extras fill the gap",
+     "Long on a phone: the three cards do not fit on one screen"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 1.2,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.2
+      }
+     }
+    }
+   },
+   "ask-for-a-change": {
+    "feel": "Good for a talk about details: each wish has its line and gets its answer. But every round means waiting for the seller.",
+    "easy": [
+     "Asking on the tiling line needed no explanation of what it was about",
+     "Version 2 opened with \"1 change, $2,000.00 less\" and only that line",
+     "A third version worked the same way as the second"
+    ],
+    "hard": [
+     "No price until the seller has answered",
+     "The seller has to answer every request before the next version can go out"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 1.6,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.2
+      }
+     }
+    }
+   },
+   "guided-contract-signing": {
+    "feel": "Safe and slow. Next leads to every place, and the signature is made only once. Far too much for one signature.",
+    "easy": [
+     "No place could be missed: Finish comes only when all four are done",
+     "After the first one, initials and signature take one press each",
+     "By keyboard it runs from place to place with Tab and Enter"
+    ],
+    "hard": [
+     "11 presses, against 3 on the page with one signature",
+     "One can press through without reading",
+     "A question can only be asked by phone"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 2.8,
+     "wrongTurns": 0,
+     "firstPressRight": 6,
+     "ease": 4.3,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 2.8,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 4.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 2.8,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 4.4
+      }
+     }
+    }
+   },
+   "instant-quote-form": {
+    "feel": "Pleasant to play with: each answer moves the price. It is a step before the quote and cannot be accepted.",
+    "easy": [
+     "The first range shows before any question is answered",
+     "Changing one answer shows at once what it does to the price",
+     "It says \"After a visit\" when it cannot know, and gives the reason"
+    ],
+    "hard": [
+     "Only an estimate, so the real quote still has to follow",
+     "Nothing to agree to at the end, except a visit"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 2.4,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 4.2,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 2.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 4.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 2.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 4.2
+      }
+     }
+    }
+   },
+   "fit-to-budget": {
+    "feel": "The only page that answers \"two thousand too much\" by itself, with a firm price and what it costs you. Keeping one thing can change many others.",
+    "easy": [
+     "Typing a sum gave a price just under it at once, with nothing to wait for",
+     "Every saving says what you give up",
+     "The lowest price is said plainly, with the reason"
+    ],
+    "hard": [
+     "Keeping the tiles brought in four other changes. It says which, but that is a lot to take in",
+     "The seller has to price a cheaper choice for each line first"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "It only works when the seller has priced cheaper choices beforehand. With one or two of them, packages or a change request do as well."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 1,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.4,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.8
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "One price, and you want a yes today",
+    "option": "read-and-sign",
+    "why": "Total and end date in view at once, signed with three presses, and the page becomes the record."
+   },
+   {
+    "for": "The customer says it is about $2,000 too much",
+    "option": "fit-to-budget",
+    "why": "The only page where the customer got to the sum alone: one entry, a firm $14,949, and what each saving costs them."
+   },
+   {
+    "for": "Your own people writing the quote and giving discounts",
+    "option": "lines-and-margin",
+    "why": "Taking $2,000 off showed at once what is left to earn and how far that is below the goal."
+   },
+   {
+    "for": "The customer has doubts about single lines",
+    "option": "ask-for-a-change",
+    "why": "The question stands under its line, and version 2 shows only what changed. Expect to wait for the answer."
+   },
+   {
+    "for": "The work can be done simpler or better",
+    "option": "good-better-best",
+    "why": "One press moved the price by $5,038 and it was clear what for. Too coarse for an exact sum."
+   },
+   {
+    "for": "A contract with several places to initial and sign",
+    "option": "guided-contract-signing",
+    "why": "No place can be missed. It took 11 presses against 3, so not for a single signature."
+   },
+   {
+    "for": "People who only want to know roughly, before a first call",
+    "option": "instant-quote-form",
+    "why": "The first range shows without any answer, and five answers narrow it to about $3,000. It cannot be accepted."
+   }
+  ],
+  "fixed": [
+   {
+    "option": "guided-contract-signing",
+    "severity": "major",
+    "what": "Next did nothing that could be seen while the present place was empty",
+    "fix": "Next goes on to the next empty place and round to the start. When only one is left it flashes"
+   },
+   {
+    "option": "ask-for-a-change",
+    "severity": "major",
+    "what": "The seller could send version 2 without answering, and the page then wrote \"Done, at the same price.\" in his name",
+    "fix": "Each request needs words, a new price or a new line. A message stands at the field, and no answer is made up"
+   },
+   {
+    "option": "instant-quote-form",
+    "severity": "major",
+    "what": "The main button \"Start\" and \"Next question\" seemed dead when the question was already in view",
+    "fix": "The question it goes to gets a frame until it is answered"
+   },
+   {
+    "option": "lines-and-margin",
+    "severity": "major",
+    "what": "Letters in the discount stayed there without effect or message, and letters in a price made it 0",
+    "fix": "A field without a number goes back to the figure it had. A discount stops at 100%"
+   },
+   {
+    "option": "good-better-best",
+    "severity": "minor",
+    "what": "No way to ask in writing, only a phone number",
+    "fix": "\"Ask Marco a question\" under the cards. What was sent stays visible"
+   },
+   {
+    "option": "fit-to-budget",
+    "severity": "minor",
+    "what": "No way to ask in writing, only a phone number",
+    "fix": "\"Ask Marco a question\" under the lines. What was sent stays visible"
+   },
+   {
+    "option": "fit-to-budget",
+    "severity": "minor",
+    "what": "\"Keep as quoted\" brought in other changes without a word",
+    "fix": "A message names them and offers Undo. It goes away when you accept"
+   },
+   {
+    "option": "fit-to-budget",
+    "severity": "minor",
+    "what": "By keyboard, the links to a changed line scrolled there but lost the focus. The lock stood above its text",
+    "fix": "The line takes the focus, and the lock stands beside the text"
+   },
+   {
+    "option": "good-better-best",
+    "severity": "minor",
+    "what": "\"Pick one first\" came as a green success message that stayed after choosing",
+    "fix": "The bar itself says \"Choose a package first\" until one is chosen"
+   },
+   {
+    "option": "good-better-best",
+    "severity": "minor",
+    "what": "After the end date the text still said the prices hold",
+    "fix": "It now says until when they held"
+   },
+   {
+    "option": "good-better-best",
+    "severity": "minor",
+    "what": "Tick boxes of the extras were small",
+    "fix": "Larger boxes"
+   },
+   {
+    "option": "read-and-sign",
+    "severity": "minor",
+    "what": "On a phone the message \"Question sent\" covered \"Sign and accept\"",
+    "fix": "The question itself shows as sent, without a message over the page"
+   },
+   {
+    "option": "read-and-sign",
+    "severity": "minor",
+    "what": "Sending an empty question did nothing, and declining had a reason chosen beforehand",
+    "fix": "A message at the field, and a free choice of reason that can be left out"
+   },
+   {
+    "option": "read-and-sign",
+    "severity": "minor",
+    "what": "A long name was cut off in the signature, here and in the contract",
+    "fix": "The signature gets smaller until it fits"
+   },
+   {
+    "option": "lines-and-margin",
+    "severity": "minor",
+    "what": "After sending, the panel still said \"You can still send it\", and the goal was not written under its mark",
+    "fix": "The advice follows the status, and the goal stands under its mark"
+   },
+   {
+    "option": "ask-for-a-change",
+    "severity": "minor",
+    "what": "The page said to press a line, which does nothing",
+    "fix": "It now says to press \"Change this\""
+   },
+   {
+    "option": "ask-for-a-change",
+    "severity": "minor",
+    "what": "After choosing the kind of change, or opening the seller's page, typing went nowhere",
+    "fix": "The cursor is in the text field"
+   },
+   {
+    "option": "instant-quote-form",
+    "severity": "minor",
+    "what": "\"An estimate, not an offer\" also stood under \"After a visit\", where there is no estimate",
+    "fix": "It is hidden there"
+   }
+  ]
+ }
 }

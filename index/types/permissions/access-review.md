@@ -3,13 +3,13 @@
 
 Every few months, keep or remove access, with the odd cases listed first.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md
-Rebuild it with the product's own components. Not tested yet.
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md
+Rebuild it with the product's own components. 
 
 - Best for: Teams above about 20 people, and firms that must prove who had access.
 - Avoid when: Small teams where one person knows everybody.
 - Gains: Takes away access that nobody would think of; Asks only about the odd cases, so it takes minutes; Leaves a record for an auditor
-- Costs: Needs a log of what people use; Turns into a habit of pressing Keep when nothing is flagged well; Finds problems late, up to three months after they start
+- Costs: Needs a log of what people use; Lists the odd cases, not everybody who can do a thing; Finds problems late, up to three months after they start
 - Seen in: Microsoft Entra, Okta
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/access-review.html (add `?state=almost`, `?state=finished`, `?state=nothing-flagged`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/access-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/access-review-phone.jpg)
@@ -36,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Reasons to flag: temporary role still on, not signed in for 60 days, two roles after a move, a sensitive permission not used for 90 days, somebody outside the company
 - Evidence is a date or a count, never a score
 - Strongest reasons first
+- Rows move up after an answer, so the second press of a double press is ignored
 - Nothing changes before Finish, so all answers can be taken back
 - Finish stays off until everybody is answered
 - Nobody reviews themselves. A second owner does it
@@ -84,5 +85,13 @@ Reason and evidence stack under the name, with the buttons below across the widt
 - [Permission matrix](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/grid-of-rights.md): Permissions down, roles across. Press a cell to change it.
 - [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - Alternative to [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- Alternative to [Temporary access](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/temporary-access.md): Give extra access until a set day or hour. It ends by itself.
 - Alternative to [Privacy checkup](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/privacy-checkup.md) in Privacy settings and data requests: One question per screen about your settings. Keep each answer or change it.
-- Alternative to [Who viewed my record](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/access-log.md) in Privacy settings and data requests: A list of people and apps that opened your record, when and why. Ask, or stop them.
+
+## Tested by agents, not by people
+
+- Feel: Somebody has done the detective work: a reason, a date and two buttons. The whole team was finished in eight presses.
+- Reached 6 of 14 goals, 2.6 presses on average, ease 3.6 of 7
+- Easy: The odd cases come first with a reason and a date; Ends in a record of who lost what
+- Hard: Not a place to look anything up; One removal has to wait for the whole review
+- Verdict: ship

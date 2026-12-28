@@ -3,7 +3,7 @@
 
 A link in the email opens a page to stop that kind, or get it less often.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 - Best for: Newsletters, tips, offers and digests sent by email, also to people without an account
@@ -83,9 +83,10 @@ Most people open it here. One column, both buttons full width and at least 44 px
 
 - [Notification switch list](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/switch-list.md): One switch for each kind of notification, and all go to the same places.
 - [Notification volume review](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/volume-review.md): See which kinds sent the most last week, how many you opened, and turn those down.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete something without losing the wrong thing.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
 - [Grouped notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
 - Alternative to [Daily or weekly digest](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/digest-email.md) in Transactional emails: Many updates in one email: what waits for you on top, the rest grouped by topic.
+- Alternative to [Manage subscriptions by sender](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/manage-by-sender.md) in Inbox pages: One row per sender with how much they send. Unsubscribe or clear all their mail in one press.
 
 ## Tested by agents, not by people
 

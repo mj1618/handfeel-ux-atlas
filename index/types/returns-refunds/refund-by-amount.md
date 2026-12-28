@@ -3,8 +3,8 @@
 
 Type an amount or pick a common one, give a reason, and see what you keep.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds.md
-Rebuild it with the product's own components. Not tested yet.
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds.md
+Rebuild it with the product's own components. 
 
 - Best for: Goodwill, price corrections, services, bookings and subscriptions: money goes back, goods do not.
 - Avoid when: Goods come back. Then stock, tax and discounts have to be right per item.
@@ -34,8 +34,10 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - The most that can be refunded is what was paid less earlier refunds
+- After a refund the order opens with that sum already taken off, and the field empty. A sum that waits for approval is taken off too
 - Too much is said at once while typing, because more digits cannot repair it, with a link that puts in the highest amount. Every other mistake waits until the field is left
-- Leaving the field writes the amount with two decimals. Commas and a dollar sign are accepted
+- Leaving the field writes the amount with two decimals. Dollar signs and thousands commas are accepted, and "1,50" is read as $1.50, not $150
+- A message never appears or goes away while a button is being pressed, because the buttons would move and the press would miss
 - Percentages are taken from the whole order
 - A reason is required, and Other needs a few words
 - Money goes back to the card first, then to the gift card. Both are listed when both are used
@@ -84,3 +86,13 @@ Fills the screen. Common amounts stand two by two, the number keypad opens, and 
 - [Item-by-item refund](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/item-by-item-refund.md): Set how many of each item come back, and the refund adds itself up beside them.
 - [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- Alternative to [Cancel dialog with reason and refund](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/cancel-and-settle.md) in Confirmations and undo: One dialog asks why, and what happens to the money, the booked time and the customer.
+
+## Tested by agents, not by people
+
+- Feel: One calm box: a large number, what she gets and what you keep, and nothing else to read.
+- Reached 2 of 10 goals, 0.8 presses on average, ease 2.2 of 7
+- Easy: A common amount is one press.; The two sums under the bar show what a mistake would cost.
+- Hard: It cannot say what an item is worth, so a refund for goods needs another page or a calculator.; Wrong as the only refund page for a shop that sells goods.
+- Still open: The delivery button stays after the delivery was refunded once
+- Verdict: ship

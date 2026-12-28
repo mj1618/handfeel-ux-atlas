@@ -4,7 +4,7 @@
 What was recorded, day by day. Delete one entry, a day or a period, or pause it.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Search, video, music, shopping, maps, assistants: products that remember what people do and use it for suggestions.
 - Avoid when: The record must stay as it is, such as an audit log or a patient file.
@@ -27,8 +27,8 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Scroll the days, or type to search. The list narrows with each letter
-2. Press the cross: the entry goes at once, with Undo for 10 seconds, and the focus is on the next cross. Undo brings back this entry only, not others deleted before it
-3. Press Delete day or “Delete these 3”: the same, for all that you see
+2. Press the cross: the entry goes at once, with Undo for 10 seconds, and the focus is on the next cross. What is deleted while the message stands joins it (“2 entries deleted”), and one Undo brings all of it back
+3. Press Delete day or “Delete these 3”: the same, for all that you see. After a day the focus is on the next day
 4. “Delete by time”: today, the last 7 days, the last 30 days, other dates, all of it. A question gives the number before it happens
 5. “Other dates” has a from and to field, and the number changes with the dates
 6. Pause: for 24 hours, or until turned on again. The strip then says so, with “Turn on again”
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Pausing stops new entries. Nothing is deleted by it
 - Opening this page is not recorded
 - About 15 to 50 entries at a time, then “Show older”
+- A second press within about a third of a second, or a held Enter, does not delete the next entry, which has just moved under the pointer
 - The heading of the day stays at the top while you scroll through it
 
 ## States
@@ -61,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The time goes to the second line of the entry, and the cross stays at the right with a 44 px target. Filter and Delete by time share a row. The menus come up from the bottom.
+The time goes to the second line of the entry, and the cross stays at the right with a 44 px target. Filter and Delete by time share a row. “Delete by time” comes up from the bottom. The message with Undo stands at the top, where it does not cover the next cross.
 
 ## Accessibility
 
@@ -89,3 +90,11 @@ The time goes to the second line of the entry, and the cross stays at the right 
 - [Transactions grouped by day](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transactions-grouped-by-day.md) in Transaction history pages: Payments listed under their day, newest first, with what came in and went out that day.
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
 - Alternative to [Personal data overview](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/personal-data-overview.md): Every fact kept about you in a row: why, who sees it, and Correct or Delete.
+
+## Tested by agents, not by people
+
+- Feel: Like tidying a drawer: you see each thing, press the cross and it is gone, with one way back if the finger slipped.
+- Reached 2 of 12 goals, 0.5 presses on average, ease 2.4 of 7
+- Easy: Taking out two entries and keeping the rest; Search, then “Delete these 3” for a whole subject
+- Hard: Three years cannot be tidied by hand; Whoever looks over your shoulder sees the list too
+- Verdict: ship

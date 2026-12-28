@@ -4,12 +4,12 @@
 Dated steps to the start, in two columns: what we do and what the customer does.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Sales over weeks with several steps on both sides: services, software, building, contracts
-- Avoid when: Deals close in one or two calls, or nobody will keep the dates
+- Avoid when: Deals close in one or two calls, or nobody will keep the dates. Sellers who log calls all day need the account page or the task list beside it
 - Gains: At a glance: who holds it up, and since when; Move the start and every open date moves with it; The customer can see the same plan
-- Costs: Needs a plan that suits your sale; Dates have to be ticked and kept; Contacts and history are only at the side
+- Costs: Needs a plan that suits your sale; Dates have to be ticked and kept; Shows the last contacts at the side, but a talk cannot be written down here
 - Seen in: GetAccept, Dock
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/deal-page-with-closing-plan.html (add `?state=nothing-planned`, `?state=customer-view`, `?state=signed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/deal-page-with-closing-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/deal-page-with-closing-plan-phone.jpg)
@@ -17,8 +17,8 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Breadcrumb, then company and what they buy as the title. One line: value, date of the start, and whom we wait for
-2. The five stages as a path. A menu with add a step, copy the customer’s link, mark as lost
-3. Head of the plan: “See it as the customer” and “Start 1 Feb”
+2. The five stages as a path. A menu with copy the customer’s link and mark as lost
+3. Head of the plan: “Customer view”, “Start 1 Feb” and “Add step”
 4. The plan: date at the left, then a column for us and a column for them. Each step has a tick, what, and who
 5. A line “Today” between past and future. Late steps above it in red, the next one below it tinted, the start as the last line
 6. Side column, 280 px: people with what they want, the quote, the last contacts
@@ -30,6 +30,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Tick a step when it is done. Ticking “Sign the quote” wins the deal and moves the stage
 4. Change the start: choose a day, read whether it still fits, press “Move the plan”
 5. No plan yet: take the usual six steps, or plan only one call
+6. Something new to do: “Add step”, then what, who and by when. It takes its place in the plan by date
 
 ## Behaviour
 
@@ -40,7 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Stages follow the steps: quote sent, signed. Nobody sets them by hand
 - Internal steps are marked “Only we see this” and are left out for the customer, with value, notes and contacts
 - The customer may tick their own steps, not ours
-- Undo for 10 seconds after ticking, moving and adding
+- Undo for 10 seconds after ticking, moving and adding. The words of a step that was taken back are there when “Add step” opens again
 
 ## States
 
@@ -91,3 +92,12 @@ One column of steps with the date at the left. Whose turn it is stands in front 
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
 - [Project timeline with dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/project-timeline-with-dependencies.md) in Project management pages: Tasks as bars on a calendar; move one and see what else moves before you save.
 - [Account record page](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/account-record-page.md): One company on one page: what is open, everyone involved and what each of them said.
+
+## Tested by agents, not by people
+
+- Feel: One look tells whose turn it is and how late. It is a plan, not a diary.
+- Reached 6 of 10 goals, 1 presses on average, ease 3.8 of 7
+- Easy: Who is late, by how many days, with a button to remind them; Moving the start: it warns when a day is too early; Seeing what the customer sees
+- Hard: Writing down a conversation is not possible; On a phone people and contacts come after the whole plan
+- Still open: No note about a talk: it needs the account page or a link to it.
+- Verdict: ship-with-caveats

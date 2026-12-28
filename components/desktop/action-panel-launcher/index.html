@@ -31,7 +31,7 @@
   .apl-bar span { display: flex; align-items: center; gap: 6px; }
   .apl-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
   .apl-doc {
-    position: absolute; left: 50%; top: 116px; width: 620px; height: 400px; margin-left: -310px; border-radius: var(--radius); overflow: hidden;
+    position: absolute; left: max(8px, calc(50% - 310px)); top: 116px; width: min(620px, calc(100% - 16px)); height: 400px; border-radius: var(--radius); overflow: hidden;
     background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); animation: apl-up var(--dur-2) var(--ease-out);
   }
   .apl-doc header { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 6px 0 14px; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; }
@@ -47,7 +47,7 @@
   }
 
   .apl-win {
-    position: absolute; left: 50%; top: 48px; width: 740px; height: 476px; margin-left: -370px; display: grid; grid-template-rows: 58px 1fr 46px;
+    position: absolute; left: max(8px, calc(50% - 370px)); top: 48px; width: min(740px, calc(100% - 16px)); height: 476px; display: grid; grid-template-rows: 58px 1fr 46px;
     border-radius: calc(var(--radius) + 2px); background: var(--glass); border: 1px solid var(--line); overflow: hidden;
     -webkit-backdrop-filter: blur(26px) saturate(1.6); backdrop-filter: blur(26px) saturate(1.6);
     box-shadow: 0 0 0 .5px var(--line), 0 30px 70px rgb(0 0 0 / .28), var(--shadow); transform-origin: 50% 24px;
@@ -71,6 +71,7 @@
   .apl-row mark { background: none; color: var(--accent); font-weight: 750; }
   .apl-row small { font-size: 13px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .apl-row .apl-side { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .apl-row.is-on small, .apl-row.is-on .apl-side { color: color-mix(in srgb, var(--text) 75%, var(--text-muted)); } /* muted text is only safe on the plain surface */
   /* While the panel is open everything steps back except the thing being acted on. */
   .apl-win.is-back .apl-list .apl-row:not(.is-on) { color: var(--text-muted); }
   .apl-win.is-back .apl-list .apl-row:not(.is-on) .apl-tile { opacity: .55; }
@@ -140,7 +141,7 @@
   .apl .apl-rbtn button[aria-disabled=true] { background: transparent; color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--border); cursor: default; }
 
   .apl-toast {
-    position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); height: 44px; max-width: 740px; padding: 0 8px 0 16px; border-radius: 22px; display: flex; align-items: center; gap: 12px;
+    position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); height: 44px; max-width: min(740px, calc(100% - 16px)); padding: 0 8px 0 16px; border-radius: 22px; display: flex; align-items: center; gap: 12px;
     background: var(--text); color: var(--bg); font-size: 13.5px; font-weight: 550; white-space: nowrap; box-shadow: var(--shadow); animation: apl-toast 160ms var(--ease-out);
   }
   .apl-toast > span:last-of-type { padding-right: 8px; }
@@ -301,8 +302,8 @@
       ...(it.hotkey ? [{ id: 'unhot', title: 'Clear Hotkey', icon: 'x', run: () => setHotkey(it, '') }] : []),
       { id: 'hide', title: recent.includes(it.id) ? 'Hide from Suggested' : 'Show in Suggested', icon: 'eye', run: () => { const on = recent.includes(it.id); recent = on ? recent.filter((r) => r !== it.id) : [it.id, ...recent]; toast(on ? 'No longer suggested' : 'Added to Suggested'); } },
     ] });
-    if (it.type === 'file') add('Manage', { id: 'trash', title: 'Move to Trash', icon: 'bin', shortcut: 'alt+x', bad: true, words: 'delete remove', run: () => remove(it, 'Moved to Trash') });
-    if (it.type === 'event') add('Manage', { id: 'trash', title: 'Decline Event', icon: 'bin', shortcut: 'alt+x', bad: true, words: 'delete cancel remove', run: () => remove(it, 'Event declined') });
+    if (it.type === 'file') add('Manage', { id: 'trash', title: 'Move to Trash', icon: 'bin', shortcut: 'alt+x', bad: true, words: 'delete remove', run: () => remove(it, `${it.name} moved to Trash`) });
+    if (it.type === 'event') add('Manage', { id: 'trash', title: 'Decline Event', icon: 'bin', shortcut: 'alt+x', bad: true, words: 'delete cancel remove', run: () => remove(it, `${it.name} declined`) });
     return out;
   }
   const flat = (acts) => acts.flatMap((a) => a.children ? [a, ...a.children().map((c) => ({ ...c, under: a.title.replace('\u2026', '') }))] : [a]);
@@ -423,26 +424,26 @@
   function setAlt(on) { clearTimeout(altTimer); if (on) altTimer = setTimeout(() => { alt = true; root.classList.add('is-alt'); hints(); }, 160); else if (alt) { alt = false; root.classList.remove('is-alt'); hints(); } }
 
   /* ---- doing things ---- */
-  let undo = null, toastTimer;
+  // Removed things wait here, newest last. Another toast may cover the offer to undo for a moment, but never cancels it.
+  let gone = [], toastTimer;
   function toast(text, opts = {}) {
-    const t = $('toast'); clearTimeout(toastTimer);
-    undo = opts.undo || null;
+    const t = $('toast'), { undo } = opts; clearTimeout(toastTimer); clearTimeout(countTimer);
     t.hidden = true; void t.offsetWidth; t.hidden = false;
     t.innerHTML = `<span>${esc(text)}</span>` + (undo ? `<button type="button">Undo ${caps('mod+z')}</button>` : '') + (hint ? `<em>Next time ${caps(hint)}</em>` : '');
     if (undo) t.querySelector('button').onclick = takeBack;
-    hf.announce(text + (undo ? `. ${say('mod+z')} to undo` : '') + (hint ? `. Next time, ${say(hint)}` : ''));
-    const bye = () => { if (t.contains(document.activeElement)) { toastTimer = setTimeout(bye, 2000); return; } t.hidden = true; undo = null; };
+    if (!opts.again) hf.announce(text + (undo ? `. ${say('mod+z')} to undo` : '') + (hint ? `. Next time, ${say(hint)}` : ''));
+    const bye = () => { if (t.contains(document.activeElement)) { toastTimer = setTimeout(bye, 2000); return; } t.hidden = true; if (undo) gone = []; else if (gone.length) toast(gone.at(-1).text, { undo: true, again: true }); };
     toastTimer = setTimeout(bye, undo ? 10000 : 3600);
   }
   let hint = '';                                          // the shortcut that would have been quicker
-  function takeBack() { const u = undo; if (!u) return; undo = null; u(); hint = ''; toast('Put back'); if (open && !hf.preview) q.focus(); }
+  function takeBack() { const g = gone.pop(); if (!g) return; items.splice(g.at, 0, g.it); refresh(g.it.id); hint = ''; toast(`${g.it.name} is back`); if (open && !hf.preview) q.focus(); }
   function copy(text) { if (!hf.preview) navigator.clipboard?.writeText(text).catch(() => {}); toast('Copied ' + text); }
   function remove(it, text) {
     const at = items.indexOf(it), was = sel; if (at < 0) return;
     items.splice(at, 1);
     if (panelItem === it) closePanel();
     sel = was; refresh('-');                              // the next thing slides under the selection
-    toast(text, { undo: () => { items.splice(at, 0, it); refresh(it.id); } });
+    gone.push({ it, at, text }); toast(text, { undo: true });
   }
   function setHotkey(it, keys) { it.hotkey = keys; toast(keys ? `Hotkey set for ${it.name}` : `Hotkey cleared for ${it.name}`); }
 
@@ -511,6 +512,7 @@
     drawPanel(fresh ? '' : 'is-fwd');
   }
   function closePanel() {
+    clearTimeout(countTimer);
     panelItem = null; stack = []; recorder = null; panel.hidden = true; panel.innerHTML = '';
     win.classList.remove('is-back'); $('more').setAttribute('aria-expanded', 'false'); hints();
     if (!hf.preview && open) q.focus({ preventScroll: true });
@@ -522,6 +524,7 @@
     else closePanel();
   }
   function drawPanel(cls) {
+    clearTimeout(countTimer);                             // a count for the list we just left would only confuse
     const v = view(), deep = stack.length > 1 || recorder, title = recorder ? `Hotkey for ${panelItem.name}` : v.title;
     panel.setAttribute('aria-label', recorder ? title : stack.length > 1 ? `${title}, ${panelItem.name}` : `Actions for ${title}`);
     panel.innerHTML = `<div class="apl-ptop">${deep ? `<button type="button" id="apl-back" aria-label="Back">${icon('left')}</button>` : ''}<span>${esc(title)}</span></div>` +
@@ -542,7 +545,7 @@
     let html = rows[0].none ? `<div class="apl-none">No action matches <b>${esc(text.slice(0, 24))}</b></div>` : '', sec = null;
     rows.forEach(({ a, r }, i) => {
       if (!text && a.section !== sec) { html += (sec === null ? '' : '</div>') + `<div role="group" aria-label="${esc(a.section || 'Main')}">`; sec = a.section; }
-      const side = (a.note ? esc(a.note) : '') + (a.under && text ? esc(a.under) : '') + caps(a.shortcut) + (a.children ? icon('right') : '');
+      const side = esc((text && a.under) || a.note || '') + caps(a.shortcut) + (a.children ? icon('right') : '');
       html += rowHtml('apl-a' + i, i === v.sel, a.icon, '', marked(a.title, r?.hits), '', side, a.title + (a.shortcut ? ', ' + say(a.shortcut) : '') + (a.children ? ', opens a sub-menu' : ''), a.bad ? 'is-bad' : '');
     });
     box.innerHTML = html + (sec === null ? '' : '</div>');
@@ -620,7 +623,7 @@
     const keys = combo(e), loose = keys.replace(/^ctrl/, 'mod');
     const owner = keys && items.find((i) => i.hotkey === keys);
     if (owner) { e.preventDefault(); if (!e.repeat) { setAlt(false); run(actions(owner)[0], owner); } return; }
-    if (loose === 'mod+z' && undo) { e.preventDefault(); return takeBack(); }
+    if (loose === 'mod+z' && gone.length) { e.preventDefault(); return takeBack(); }
     const el = document.activeElement, onButton = el?.tagName === 'BUTTON';
 
     if (!open) {
@@ -680,6 +683,11 @@
     else if (e.target.closest('#apl-more')) openPanel(current());
   });
   win.addEventListener('contextmenu', (e) => { const i = rowAt(e, list); if (i < 0) return; e.preventDefault(); if (panelItem) closePanel(); choose(i); openPanel(current()); });
+  // A click beside the launcher puts it away. Not the end of a text selection that ran out of the field.
+  let outside = false;
+  const beside = (e) => open && !win.contains(e.target) && !$('toast').contains(e.target);
+  root.addEventListener('pointerdown', (e) => { outside = beside(e); });
+  root.addEventListener('click', (e) => { if (outside && beside(e)) hide(); outside = false; });
   $('pill').innerHTML = `${icon('find')}<span>Dockhand</span>${caps('mod+k')}`;
   $('pill').setAttribute('aria-label', 'Open Dockhand');
   $('pill').onclick = () => show();

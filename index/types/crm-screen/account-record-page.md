@@ -4,7 +4,7 @@
 One company on one page: what is open, everyone involved and what each of them said.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Customers of many years, several contacts, and colleagues who stand in for each other
 - Avoid when: People buy once and alone, or the page is only opened to log a call
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Breadcrumb, company name, one line: what they are, since when, who looks after them. Call and Email at the right
-2. A strip of four facts: worth a year, last spoke, next step, and one that matters here (complaints, renewal)
+2. A strip of four facts: worth a year, last spoke, next step with “Change”, and one that matters here (complaints, renewal)
 3. Open now: up to four matters in one frame. A disagreement comes first: two columns with who, the date they want, their words and the source
 4. What was said: filter by person, a box for a new note, then the entries, newest first
 5. Side column, 320 px: people with their part (Decides, Runs the clinics, Pays), contracts that run now with their sum, details
@@ -29,7 +29,8 @@ Rebuild it with the product's own components. Not tested yet.
 3. Choose, keep “Email the same proposal to Rosa and Hugo” ticked, press the button
 4. The disagreement turns into one line, the next step and the history follow
 5. Press a person to see how to reach them, or “What Hugo said” to filter the history
-6. After a talk: write in the box, choose call, visit or note and with whom, save
+6. After a talk: write in the box, check call, visit or note and with whom, choose the day of the next call or leave the next step as it is, save
+7. Only the next step: “Change” beside it asks what, with whom and on which day. It starts with a call in three days
 
 ## Behaviour
 
@@ -37,9 +38,9 @@ Rebuild it with the product's own components. Not tested yet.
 - “Last spoke” counts calls, visits and answered emails, never newsletters or changed fields
 - Quiet: when the last talk is more than twice the usual gap ago, Open now says so and offers “Plan a call” with the best time of that person
 - The filter by person also finds what we wrote to them
-- Adding a note takes the filter off, so that it can be seen
+- A new note starts with the person in the filter, else with the one the next step is about. Saving takes the filter off, so that the note can be seen
 - Proposing a date is not agreeing: it says “No answer yet” until both have answered
-- Undo for 10 seconds after each change
+- Undo for 10 seconds after each change. After a note it puts the words, the person and the day back into the box
 - The contract sum counts only what runs now. An open quote is shown apart: “$38,400 more if they accept the quote”
 
 ## States
@@ -52,7 +53,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Tab: header, open matters, filter, note, people
+- Tab: header, next step, open matters, filter, note, people
 - Arrow keys: inside the choice of the date
 - Ctrl or Command Enter in the note: save
 - /: search
@@ -91,3 +92,12 @@ One column: name, the four facts two by two, open matters, people, what was said
 - [Deal page with closing plan](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/deal-page-with-closing-plan.md): Dated steps to the start, in two columns: what we do and what the customer does.
 - [Activity timeline with notes](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
 - Alternative to [Clinical visit workspace](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/clinical-visit-workspace.md) in Health app screens: Patient facts on the left, today’s note in the middle, tests and next visits on the right.
+
+## Tested by agents, not by people
+
+- Feel: A clear briefing. The disagreement between two contacts is the first thing you read.
+- Reached 8 of 10 goals, 1 presses on average, ease 5.7 of 7
+- Easy: Seeing that two contacts want different things; A note in 2 presses; Filtering the history by person
+- Hard: Does not say which customer to turn to; After a note the next step stays as it was unless you change it; On a phone the note box is about one and a half screens down
+- Still open: Saving a call leaves an old “Call Hugo today” in place unless another day is chosen; it does not ask.
+- Verdict: ship

@@ -23,7 +23,7 @@
   @media (max-width: 640px) { .page { padding: 16px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } }
   .page { max-width: 632px; padding-top: 24px; }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .bar .ui-btn { margin-right: -10px; }
-  .prog { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 10px 0 32px; } .prog i { height: 4px; border-radius: 2px; background: var(--surface-2); } .prog i.is-on { background: var(--primary); }
+  .prog { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 10px 0 32px; } .prog i { height: 4px; border-radius: 2px; background: var(--surface-2); } .prog i.is-on { background: var(--primary); }
   .opts { display: grid; gap: 10px; margin-top: 24px; } .opts .ui-choice--card { width: 100%; } .opts b { font-weight: var(--fw-medium); } .opts .ui-choice__text { flex: 1; min-width: 0; } .opts .now { align-self: start; flex: none; }
   .who { margin: 24px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .who li { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; } .who li > .ui-avatar { align-self: start; } .who b { font-weight: var(--fw-medium); } .who .hint { color: var(--warn); font-size: var(--fs-13); line-height: 20px; }
   .acts { display: flex; align-items: center; gap: 8px; margin-top: 28px; } .acts .go { margin-left: auto; min-width: 148px; }
@@ -42,25 +42,26 @@
 
   const Q = [
     { id: 'tips', short: 'Product suggestions', ask: 'What may we use for your product suggestions?', text: 'Suggestions show on the home page and beside your basket.', opts: [['all', 'My orders and what I look at', 'Example: you looked at sleep masks, so we show you more of them.'], ['orders', 'Only my orders', 'Example: you buy vitamin D, so we remind you when it runs low.'], ['none', 'Nothing', 'You see our best sellers, the same as everybody.']] },
+    { id: 'ads', short: 'Ads on other websites', ask: 'May advertisers know which pages you visited here?', text: 'We never share prescriptions.', opts: [['yes', 'Yes, 2 companies may', 'Example: you looked at sleep masks here, so you see ads for them elsewhere.'], ['no', 'No', 'You still see ads elsewhere, but not because of your visits here.']] },
     { id: 'mail', short: 'Emails', ask: 'Which emails do you want?', text: 'They go to olivia.bennett@example.com.', opts: [['need', 'Only about my orders and prescriptions', 'Ready to collect, sent, paid back.'], ['offers', 'Those, and offers', 'About two more emails a month.']] },
     { id: 'keep', short: 'Searches and products viewed', ask: 'How long should we keep what you search for and look at?', text: 'We have 487 entries, back to December 2023.', opts: [['3', '3 months', '441 older entries are deleted tonight.'], ['18', '18 months', '203 older entries are deleted tonight.'], ['36', '3 years', 'Nothing is deleted today.']] },
     { id: 'who', short: 'Who else can see your data', ask: 'Who else may see your prescriptions?', text: 'You gave them access. You can stop it here.', list: [['steady', 'Steady Health', 'App, connected on 4 November. Reads new prescriptions every night', '', 'mobile'], ['dose', 'Dose Diary', 'App, connected on 18 September 2024', 'It has not read anything for 14 months', 'mobile'], ['daniel', 'Daniel Bennett', 'Your partner. Last collected for you on 12 December', '', 'DB']] },
   ];
-  const START = { tips: 'all', mail: 'need', keep: '36', who: { steady: 'keep', dose: 'keep', daniel: 'keep' } }, clone = (o) => JSON.parse(JSON.stringify(o));
+  const START = { tips: 'all', ads: 'yes', mail: 'need', keep: '36', who: { steady: 'keep', dose: 'keep', daniel: 'keep' } }, clone = (o) => JSON.parse(JSON.stringify(o)), END = Q.length;
   let saved = clone(START), now = clone(START), step = 0, from = '', fail = ui.state === 'error';
-  if (ui.state === 'who') { step = 3; now.tips = saved.tips = 'orders'; }
-  if (ui.state === 'finished' || ui.state === 'nothing-changed') step = 4;
-  if (ui.state === 'finished') { saved = { tips: 'orders', mail: 'need', keep: '18', who: { steady: 'keep', dose: 'stop', daniel: 'keep' } }; now = clone(saved); }
+  if (ui.state === 'who') { step = END - 1; now.tips = saved.tips = 'orders'; }
+  if (ui.state === 'finished' || ui.state === 'nothing-changed') step = END;
+  if (ui.state === 'finished') { saved = { tips: 'orders', ads: 'no', mail: 'need', keep: '18', who: { steady: 'keep', dose: 'stop', daniel: 'keep' } }; now = clone(saved); }
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), words = (q) => q.opts ? q.opts.find((o) => o[0] === saved[q.id])[1] : [['keep', 'May see it: '], ['stop', 'Stopped: ']].map(([w, t]) => [t, q.list.filter(([k]) => saved.who[k] === w).map((x) => x[1]).join(', ')]).filter((x) => x[1]).map((x) => x.join('')).join('. ');
-  function label() { const q = Q[step], ch = !same(now[q.id], saved[q.id]); $('.go span').textContent = ch ? (from ? 'Save' : step === 3 ? 'Save and finish' : 'Save and go on') : from ? 'Keep as it is' : step === 3 ? 'Keep and finish' : 'Keep and go on'; }
+  function label() { const q = Q[step], ch = !same(now[q.id], saved[q.id]); $('.go span').textContent = ch ? (from ? 'Save' : step === END - 1 ? 'Save and finish' : 'Save and go on') : from ? 'Keep as it is' : step === END - 1 ? 'Keep and finish' : 'Keep and go on'; }
   function draw(focus = true) {
     const v = id('view');
-    if (step === 4) {
+    if (step === END) {
       const n = Q.filter((q) => !same(saved[q.id], START[q.id])).length;
-      v.innerHTML = `<span class="big">${I('check')}</span><h1 tabindex="-1">${n ? `Done. You changed ${n} of 4 settings` : 'Done. Everything stays as it was'}</h1><p class="lead">We ask again in a year, or when something new needs your answer. Until then all of it is under Privacy.</p><ul class="res">${Q.map((q, i) => `<li><div><p class="sub">${q.short}${same(saved[q.id], START[q.id]) ? '' : '<span class="ui-badge">Changed</span>'}</p><p><b>${words(q)}</b></p></div><button class="ui-btn ui-btn--sm" data-back="${i}">Change<span class="ui-sr">: ${q.short}</span></button></li>`).join('')}</ul><div class="acts"><button class="ui-btn ui-btn--primary go" id="end"><span>Back to my account</span></button></div>`;
+      v.innerHTML = `<span class="big">${I('check')}</span><h1 tabindex="-1">${n ? `Done. You changed ${n} of ${END} settings` : 'Done. Everything stays as it was'}</h1><p class="lead">We ask again in a year, or when something new needs your answer. Until then all of it is under Privacy.</p><ul class="res">${Q.map((q, i) => `<li><div><p class="sub">${q.short}${same(saved[q.id], START[q.id]) ? '' : '<span class="ui-badge">Changed</span>'}</p><p><b>${words(q)}</b></p></div><button class="ui-btn ui-btn--sm" data-back="${i}">Change<span class="ui-sr">: ${q.short}</span></button></li>`).join('')}</ul><div class="acts"><button class="ui-btn ui-btn--primary go" id="end"><span>Back to my account</span></button></div>`;
     } else {
       const q = Q[step];
-      v.innerHTML = `<div class="bar"><p class="sub">Privacy checkup, question ${step + 1} of 4</p><button class="ui-btn ui-btn--sm ui-btn--ghost" id="later">Finish later</button></div><div class="prog" aria-hidden="true">${Q.map((_, i) => `<i class="${i <= step ? 'is-on' : ''}"></i>`).join('')}</div>
+      v.innerHTML = `<div class="bar"><p class="sub">Privacy checkup, question ${step + 1} of ${END}</p><button class="ui-btn ui-btn--sm ui-btn--ghost" id="later">Finish later</button></div><div class="prog" aria-hidden="true">${Q.map((_, i) => `<i class="${i <= step ? 'is-on' : ''}"></i>`).join('')}</div>
         <h1 id="q" tabindex="-1">${q.ask}</h1><p class="lead">${q.text}</p><div id="err"></div><form id="f">${q.opts ? `<div class="opts" role="radiogroup" aria-labelledby="q">${q.opts.map(([k, t, d]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="a" value="${k}"${now[q.id] === k ? ' checked' : ''}><span class="ui-choice__text"><b>${t}</b><span class="ui-small ui-muted">${d}</span></span>${saved[q.id] === k ? '<span class="ui-badge now">Now</span>' : ''}</label>`).join('')}</div>`
         : `<ul class="who">${q.list.map(([k, n, d, h, a]) => `<li><span class="ui-avatar${a.length > 2 ? ' ui-avatar--square' : ' ui-avatar--4'}" aria-hidden="true">${a.length > 2 ? I(a, 'sm') : a}</span><div><b>${n}</b><p class="sub">${d}</p>${h ? `<p class="hint">${h}</p>` : ''}</div><span class="ui-segment" role="group" aria-label="${n}" data-who="${k}"><button type="button" aria-pressed="${now.who[k] === 'keep'}" data-value="keep">May see it</button><button type="button" aria-pressed="${now.who[k] === 'stop'}" data-value="stop">Stop</button></span></li>`).join('')}</ul>`}
         <div class="acts">${step && !from ? '<button class="ui-btn" type="button" id="prev">Back</button>' : from ? '<button class="ui-btn" type="button" id="cancel">Cancel</button>' : ''}<button class="ui-btn ui-btn--primary go"><span></span></button></div></form>`;
@@ -73,12 +74,12 @@
   id('view').addEventListener('submit', async (e) => {
     e.preventDefault(); const q = Q[step];
     if (!same(now[q.id], saved[q.id])) { await busy($('.go')); if (fail) { fail = false; id('err').innerHTML = `<div class="ui-alert ui-alert--bad why">${I('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Not saved yet</p><p>We could not reach the server. Your answer is still marked here: try again.</p></div></div>`; ui.say('Not saved yet. Try again.'); return; } saved[q.id] = clone(now[q.id]); }
-    step = from ? 4 : step + 1; from = ''; draw();
+    step = from ? END : step + 1; from = ''; draw();
   });
   id('view').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.id === 'prev') { now = clone(saved); step--; draw(); }
-    if (b.id === 'cancel') { now = clone(saved); from = ''; step = 4; draw(); }
+    if (b.id === 'cancel') { now = clone(saved); from = ''; step = END; draw(); }
     if (b.dataset.back) { from = 'end'; step = +b.dataset.back; draw(); }
     if (b.id === 'later' || b.id === 'end') ui.toast(b.id === 'end' ? 'Opens your account' : step ? `Your first ${step === 1 ? 'answer is' : `${step} answers are`} saved. We start at question ${step + 1} next time.` : 'Nothing changed. You find this under Privacy.');
   });

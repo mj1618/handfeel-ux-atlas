@@ -108,6 +108,7 @@ Rebuild it with the product's own components.
 - [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
 - [Barcode and code lookup field](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
 - [Paste a list of emails](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/paste-a-messy-list.md) in Multi-selects and tag inputs: Paste names and emails in any format; each becomes a chip, and bad ones are listed.
+- Alternative to [Paste and match by SKU or name](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/paste-and-match.md) in Editable tables: Paste codes and new values in any order, and each value finds its own row.
 
 ## Tested by agents, not by people
 

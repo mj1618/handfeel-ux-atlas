@@ -4,7 +4,7 @@
 Who is calling, why they probably call, what to say, and notes to type while you talk.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops, clinics, utilities and trades where customers ring and expect an answer in the call
 - Avoid when: A call or two a day: a note in the ticket will do. For calling people yourself use a call queue
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Left, first: "The number belongs to Elena. To be sure, ask for her postcode: 4700" with It matches and Someone else
 3. Left, then: "She probably calls about" with the finding as title, the goods, a sentence to say, and up to three things to do
 4. Left, last: other orders and earlier contacts
-5. Right: Notes, and "What did you promise?" with nothing, to call back or to write, and by when
+5. Right: Notes, and "What did you promise?" with nothing, to call back or to write, with a day and a time
 
 ## Flow
 
@@ -38,9 +38,10 @@ Rebuild it with the product's own components. Not tested yet.
 - What was done can be taken back in the call
 - Notes are saved while you type and stay when the view changes
 - Pass on sends the notes along, and shows who is free and what they may do
-- After End there are 60 seconds before the next call. "I need longer" stops the clock
-- Unknown number: search by name, email or order while you type notes. Nobody found: notes are kept with the number
+- After End there are 60 seconds before the next call. "I need longer" stops the clock. When it runs out, nothing you typed is touched
+- Unknown number, or somebody else on a known one: search by name, email or order while you type notes. Pick a person, and their last order takes the place of the search. Nobody found: notes are kept with the number
 - A call not answered in 30 seconds goes to the next person
+- The day and time of a promise go along to the page after the call, the email and the list of people to call back
 
 ## States
 
@@ -49,7 +50,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Unknown number: a search field instead of the reason
 - On hold: Hold is filled, and the bar says so
 - After the call: what was done, notes, promise, email
-- Waiting: people to call back, with the reason
+- Waiting: people to call back, longest wait first, with the reason
 
 ## Keyboard
 
@@ -88,3 +89,12 @@ Name and length stay on top, Mute, Hold, Pass on and End at the bottom in reach 
 - [Call queue, one contact at a time](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/call-queue.md) in CRM screens: One person fills the screen; press a number for the result and the next call starts.
 - [Front desk check-in list](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/front-desk.md) in Appointment booking pages: A large list of who comes next, with Here, Form and Paid as buttons in each row.
 - [Customer context panel](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-context-panel.md) in Customer profiles and duplicates: A narrow panel beside the message shows who is writing and what is open.
+
+## Tested by agents, not by people
+
+- Feel: Reassuring in a live call: the reason, a sentence to say and three things to do.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.3 of 7
+- Easy: Refunding during the call, after one check; Passing a call on to somebody who is free; Notes and email are nearly written at the end
+- Hard: Seeing who else waits while you talk
+- Still open: People waiting for a call back are hidden during a call.; For a caller found by search only the last order is shown, without actions.
+- Verdict: ship

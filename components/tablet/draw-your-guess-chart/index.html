@@ -151,14 +151,14 @@
 
   const QS = [
     {
-      q: 'You put away $200 a month from age 25, earning 6% a year. <em>Draw your balance up to age 65.</em>', unit: 'Balance',
+      q: 'You put away $200 a month from age 25, earning 6% a year. <em></em>', ask: 'Draw your balance up to age 65.', told: 'This is how it really grows.', unit: 'Balance',
       steps: 40, per: 4, from: 25, max: 500000, truth: saved, at: (k) => `Age ${k}`, say: (k) => `At ${k}`, upto: 'age 65', span: 'ages', real: 'Real balance',
       fact: `Over 40 years you pay in ${full(200 * 480)} yourself. The rest of the line is interest.`,
       learn: `${full(saved(360))} at 55, ${full(saved(480))} at 65: about half of the money arrives in the last ten years.`,
       small: 'Assumes a steady 6% a year, added monthly, with no fees, tax or inflation.',
     },
     {
-      q: 'You borrow $400,000 for a home, at 6% over 30 years. <em>Draw what you still owe each year.</em>', unit: 'Still owed',
+      q: 'You borrow $400,000 for a home, at 6% over 30 years. <em></em>', ask: 'Draw what you still owe each year.', told: 'This is what you really owe each year.', unit: 'Still owed',
       steps: 30, per: 5, from: 0, max: 450000, truth: owed, at: (k) => `Year ${k}`, say: (k) => `In year ${k}`, upto: 'year 30', span: 'years', real: 'Really owed',
       fact: `The payment is the same every month: $${Math.round(payment).toLocaleString('en-US')}.`,
       learn: `Early payments are mostly interest. It takes ${Math.round(half / 12)} of the 30 years to clear the first half.`,
@@ -241,6 +241,7 @@
     $('ghosts').innerHTML = q.ghosts.slice(-2).map((v) => `<path class="dyg-ghost" d="${path(v)}"/>`).join('');
 
     show($('pulse'), empty && !stroke); show($('cue'), empty && !stroke);
+    show($('known'), (empty && !stroke) || q.real_[0] > 0); // a line that climbs away from here would run through the words
     attr(clip, { width: reveal ? X(reveal * q.n) : 0 });
     root.classList.toggle('is-shown', reveal > 0);
     plot.classList.toggle('is-done', q.shown);
@@ -305,6 +306,7 @@
     $('again').hidden = !q.shown;
     $('undo').setAttribute('aria-disabled', !q.undo.length);
     $('clear').setAttribute('aria-disabled', gaps.length === 1 && a === 1 && b === q.n);
+    $('q').querySelector('em').textContent = q.shown || reveal ? q.told : q.ask;
     const say = $('say');
     if (q.shown) { const [h, p] = verdict(); say.innerHTML = `<strong>${h}</strong>${p}`; } else say.textContent = q.fact;
     say.classList.toggle('is-new', !!fresh);
@@ -377,7 +379,7 @@
   });
   function lift(e) {
     delete plot.dataset.probe;
-    if (stroke?.id !== e.pointerId) { if (q.shown && e.pointerType !== 'mouse') look(-1); return; }
+    if (stroke?.id !== e.pointerId) { return; } // after a finger the reading stays: nobody can read it under a hand
     const s = stroke; stroke = null;
     if (s.far < 5 && s.i > 0) { q.vals = q.undo.at(-1).slice(); tap(s); } else if (s.hi > 0) settle(s, q.undo.at(-1));
     q.cur = Math.round(s.i / q.per);
@@ -387,7 +389,8 @@
   }
   plot.addEventListener('pointerup', lift);
   plot.addEventListener('pointercancel', lift);
-  plot.addEventListener('pointerleave', () => { if (!plot.dataset.probe) look(-1); });
+  plot.addEventListener('pointerleave', (e) => { if (!plot.dataset.probe && e.pointerType === 'mouse') look(-1); });
+  addEventListener('pointerdown', (e) => { if (probe >= 0 && !plot.contains(e.target)) look(-1); });
 
   /* Pen up: take the tremble out, never by more than 3 px, and join a correction to the old line. */
   function settle(s, old) {
@@ -428,6 +431,7 @@
     if (e.ctrlKey || e.metaKey) return;
     const side = { ArrowLeft: -1, ArrowRight: 1 }[e.key], up = { ArrowUp: 1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key];
     if (e.key === 'Enter' && !e.repeat) { e.preventDefault(); if (!q.shown) $('go').click(); return; }
+    if (e.key === 'Escape' && probe >= 0) return look(-1);
     if (!side && !up && e.key !== 'Home' && e.key !== 'End') return;
     e.preventDefault();
     if (q.shown) { if (side || !up) look(clamp(side ? q.cur + side : e.key === 'Home' ? 0 : q.steps, 0, q.steps) * q.per); return; }
@@ -435,7 +439,7 @@
       usingKeys = true; const g = holes()[0];
       if (isNaN(q.vals[q.cur * q.per]) || (g && q.cur === 0)) q.cur = g ? Math.floor((g[0] - 1) / q.per) : q.cur;
     }
-    if (performance.now() - keyAt > 900) save(); // one burst of keys is one undo step
+    if (performance.now() - keyAt > 600) save(); // one burst of keys is one undo step
     keyAt = performance.now();
     if (side) {
       const from = value(q.cur); q.cur = clamp(q.cur + side, 0, q.steps);
@@ -461,7 +465,7 @@
   function stop() { cancelAnimationFrame(running); running = 0; }
   let asked = -1e9; // Show me and Next share a place: a nervous second click must not skip the answer
   function finish() {
-    stop(); reveal = 1; q.shown = true; q.scores.push(score().avg);
+    stop(); reveal = 1; q.shown = true; q.scores.push(score().avg); asked = performance.now();
     tag(''); draw(); words(true);
     hf.announce(verdict().join(' '));
   }
@@ -480,7 +484,7 @@
   }
 
   $('go').addEventListener('click', () => {
-    if (running || performance.now() - asked < 600) return;
+    if (running || performance.now() - asked < 900) return;
     if (q.shown) { open(q === QS[0] ? QS[1] : QS[0]); return; }
     if (whole()) return run();
     root.classList.remove('dyg-nag'); void root.offsetWidth; root.classList.add('dyg-nag'); draw();

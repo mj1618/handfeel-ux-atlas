@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New project: choose the type, then its own form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-crumbs a { padding-block: 2px; }
+  html { scroll-padding-block: 16px 88px; } @media (max-width: 860px) { html { scroll-padding-block: 72px 96px; } }
+  .col { width: min(560px, 100%); margin-inline: auto; display: grid; gap: var(--sp-6); }
+  .col > * { min-width: 0; }
+  h1:focus { outline: none; } #top-back[hidden] + span { padding-left: var(--sp-2); }
+  /* the page of types */
+  .kinds { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; }
+  .kinds .ui-list__row { min-height: 68px; padding-block: 10px; gap: var(--sp-4); }
+  .kinds .ui-two > :first-child { font-weight: var(--fw-strong); }
+  .kinds .ui-list__end { color: var(--text-muted); font-size: var(--fs-13); }
+  .lead { margin: 4px 0 0; color: var(--text-muted); }
+  /* the form of one type */
+  .kind { display: flex; align-items: center; gap: var(--sp-3); padding: 10px var(--sp-2) 10px var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .kind > .ui-icon { color: var(--text-muted); } .kind > .ui-two { flex: 1; min-width: 0; }
+  .group { display: grid; gap: var(--sp-5); margin: 0; padding: 0; border: 0; min-width: 0; }
+  .group > legend { padding: 0; margin-bottom: var(--sp-4); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .group + .group { margin-top: var(--sp-10); }
+  .hint { margin: calc(-1 * var(--sp-3)) 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); align-items: start; } .pair > * { min-width: 0; }
+  .short { max-width: 272px; }
+  .end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-8); }
+  .end .ui-error { flex-basis: 100%; order: -1; margin: 0; }
+  #next { border: 0; background: none; padding: 0; cursor: pointer; color: inherit; min-height: 24px; }
+  .done__say { display: flex; gap: 10px; align-items: flex-start; } .done__say > .ui-icon { color: var(--good); margin-top: 6px; }
+  .done h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; }
+  .done { display: grid; gap: var(--sp-6); } .done dd { overflow-wrap: anywhere; }
+  .open { all: unset; cursor: pointer; font-weight: var(--fw-medium); } .open:hover { text-decoration: underline; } .open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  @media (max-width: 860px) { .col { gap: var(--sp-5); } .topped nav { display: none; } .only-wide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .topped .ui-pagehead { gap: 0; } }
+  @media (max-width: 480px) { .short { max-width: none; } .end .ui-btn { flex: 1; } .kinds .ui-list__row { gap: var(--sp-3); padding-inline: var(--sp-3); } .done .ui-row .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#projects"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">L</span>Lakeside Studio</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#projects" aria-current="page">Projects</a><a class="ui-tab" href="#quotes">Quotes</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#team">Team</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--5" role="img" aria-label="Signed in as Priya Nair">PN</span></div></header>
+<header class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" id="top-back" href="#projects" aria-label="Back"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate" id="top-title">New project</span></header>
+
+<main class="ui-page" id="view-kinds"><div class="col">
+  <div class="topped"><div class="ui-pagehead"><nav aria-label="Breadcrumb" style="flex-basis:100%"><ol class="ui-crumbs"><li><a href="#projects">Projects</a></li><li aria-current="page" id="kinds-crumb">New project</li></ol></nav><div class="ui-pagehead__title"><h1 id="kinds-h" tabindex="-1">What type of project is it?</h1></div></div><p class="lead" id="kinds-say"></p></div>
+  <ul class="ui-list kinds" id="kinds" aria-labelledby="kinds-h"></ul>
+</div></main>
+
+<main class="ui-page" id="view-form" hidden><div class="col">
+  <div class="topped only-wide"><div class="ui-pagehead"><nav aria-label="Breadcrumb" style="flex-basis:100%"><ol class="ui-crumbs" id="form-crumbs"></ol></nav><div class="ui-pagehead__title"><h1 id="form-h" tabindex="-1"></h1></div></div></div>
+  <div class="ui-stack">
+    <div class="kind"><span id="kind-icon" style="display:contents"></span><span class="ui-two ui-two--wrap"><span><span class="ui-sr">Type: </span><b id="kind-name"></b></span><small id="kind-say"></small></span><a class="ui-btn ui-btn--ghost" id="kind-change">Change type</a></div>
+    <div class="ui-alert ui-alert--info" id="moved" role="status" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title" id="moved-h"></p><p id="moved-p"></p></div><button class="ui-btn ui-btn--sm" type="button" id="moved-back"></button></div>
+  </div>
+  <form id="form" novalidate aria-labelledby="form-h"><div id="fields"></div>
+    <div class="end"><p class="ui-error" id="left" hidden><i data-ui-icon="alert sm"></i><button type="button" class="ui-link" id="next"></button></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Create project</button><a class="ui-btn ui-btn--ghost ui-btn--lg" id="cancel" href="#projects">Cancel</a></div>
+  </form>
+</div></main>
+
+<main class="ui-page" id="view-done" hidden><div class="col"><section class="done" aria-labelledby="done-h">
+  <div class="done__say"><i data-ui-icon="check-circle"></i><div><h1 id="done-h" tabindex="-1"></h1><p class="ui-muted" style="margin:4px 0 0" id="done-p"></p></div></div>
+  <dl class="ui-dl ui-dl--rows" id="done-list"></dl>
+  <div class="ui-row ui-row--wrap"><a class="ui-btn ui-btn--primary ui-btn--lg" href="#new">New project</a><a class="ui-btn ui-btn--lg" id="same"></a><a class="ui-btn ui-btn--ghost ui-btn--lg" id="change">Change this one</a></div>
+</section></div></main>
+
+<main class="ui-page" id="view-projects" hidden>
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="projects-h" tabindex="-1">Projects</h1><span class="ui-count" id="count"></span></div><div class="ui-pagehead__actions"><a class="ui-btn ui-btn--primary" href="#new" id="new"><i data-ui-icon="plus"></i>New project</a></div></header>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Project</th><th>Customer</th><th>Type</th><th>Due</th><th class="is-num">Price</th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = (s) => ui.escape(String(s));
+
+  /* ---- Every question there is. A type only names the ones it asks. ---- */
+  const CUSTOMERS = [['MD', 1, 'Maple Street Dental', 'Customer since 2024'], ['OA', 2, 'Okafor Accounting', '6 projects'], ['BP', 3, 'Bellbird Primary School', '3 projects'], ['JC', 5, 'Juniper Café', '2 projects'], ['FN', 4, 'Fitzgerald-Nakamura Property Management Group', 'New in December'], ['HG', 6, 'Harrow Street Gym', '1 project']];
+  const Q = {
+    who: { label: 'Customer', as: 'who', need: 'Choose the customer, or type a new name' },
+    name: { label: 'Project name', as: 'text', need: 'Give the project a name' },
+    note: { label: 'Note for the team', as: 'area' },
+    start: { label: 'Start', as: 'date', need: 'Say when work starts' },
+    due: { label: 'Due', as: 'date', need: 'Say when it is due' },
+    price: { label: 'Price before tax', as: 'money', tax: 'Tax is added on the invoice.', need: 'Enter the price you agreed' },
+    owner: { label: 'Owner', as: 'pick', first: 'Decide later', of: ['Tomas Reyna', 'Ada Lindqvist', 'Joel Marsh'] },
+    pages: { label: 'Number of pages', as: 'number', unit: 'pages', help: 'A rough number is fine.', need: 'Say roughly how many pages' },
+    site: { label: 'Present web address', as: 'text', help: 'Leave it empty if they have no website yet.' },
+    texts: { label: 'Who writes the texts?', as: 'one', of: ['The customer', 'We do'], need: 'Say who writes the texts' },
+    products: { label: 'Products at the start', as: 'number', unit: 'products', need: 'Say roughly how many products' },
+    sells: { label: 'Where do they sell online now?', as: 'pick', first: 'Choose one', of: ['Nowhere yet', 'In another online store', 'On a marketplace', 'By email or phone'], need: 'Choose where they sell now' },
+    ships: { label: 'Delivery', as: 'one', of: ['Australia only', 'Other countries too', 'Pick-up only'], need: 'Choose where they deliver' },
+    runs: { label: 'Runs on', as: 'many', of: ['iPhone', 'Android'], need: 'Tick at least one' },
+    accounts: { label: 'Do people sign in?', as: 'one', of: ['Yes, everybody has an account', 'No, it opens straight away'], need: 'Say if people sign in' },
+    items: { label: 'What they need', as: 'many', of: ['Logo', 'Colours and lettering', 'Business cards and letterhead', 'Signs'], need: 'Tick at least one' },
+    goal: { label: 'What should it bring?', as: 'pick', first: 'Choose one', of: ['More enquiries', 'More visitors to the website', 'Attention for something new', 'Customers who come back'], need: 'Choose what it should bring' },
+    where: { label: 'Where it runs', as: 'many', of: ['Email', 'Search ads', 'Social media', 'Print'], need: 'Tick at least one' },
+    ads: { label: 'Ad budget a month', as: 'money', help: 'What the customer pays for the ads. Not part of our price.' },
+    cares: { label: 'Website to look after', as: 'text', need: 'Enter the address of the website' },
+    hours: { label: 'Hours included', as: 'number', unit: 'a month', need: 'Say how many hours are included' },
+    monthly: { label: 'Price a month before tax', as: 'money', tax: 'Invoiced on the first of each month.', need: 'Enter the price for a month' }
+  };
+  /* ---- The types, most used first. The order never changes by itself. ---- */
+  const KINDS = {
+    website: { icon: 'globe', again: 'website', name: 'Website', say: 'A new site, or a rebuild of the one they have', like: 'Website redesign', own: ['pages', 'site', 'texts'], when: ['start', 'due', 'price', 'owner'], hint: 'Most websites take 4 to 8 weeks.' },
+    store: { icon: 'cart', again: 'online store', name: 'Online store', say: 'A website that takes orders and payments', like: 'Online gift cards', own: ['products', 'sells', 'ships'], when: ['start', 'due', 'price', 'owner'], hint: 'Allow two weeks at the end for loading products and test orders.' },
+    app: { icon: 'mobile', again: 'mobile app', name: 'Mobile app', say: 'An app for iPhone, Android or both', like: 'Appointment reminders', own: ['runs', 'accounts'], when: ['start', 'due', 'price', 'owner'], hint: 'The app stores need up to a week to approve an app before it is out.' },
+    branding: { icon: 'edit', again: 'branding project', name: 'Branding', say: 'A logo, colours, stationery or signs', like: 'New logo and signs', own: ['items'], when: ['due', 'price', 'owner'], hint: 'Printing and signs need two more weeks after we are done.' },
+    marketing: { icon: 'trend-up', again: 'campaign', name: 'Marketing campaign', say: 'Ads, emails or posts over a set time', like: 'Membership campaign', own: ['goal', 'where', 'ads'], when: ['start', 'due', 'price', 'owner'], labels: { start: 'Runs from', due: 'Runs until', price: 'Our price before tax' }, need: { start: 'Say when it begins', due: 'Say when it ends' } },
+    care: { icon: 'refresh', again: 'care plan', name: 'Website care', say: 'Updates and small changes, every month', like: 'Website care 2027', own: ['cares', 'hours'], when: ['start', 'monthly', 'owner'], hint: 'It has no end date. It runs until somebody stops it.' },
+    other: { icon: 'more', name: 'Something else', say: 'Or not decided yet. You can change it later', like: 'Ideas for the open day', own: [], when: ['due', 'price', 'owner'], loose: ['due', 'price'], about: true }
+  };
+  const asks = (k) => ['who', 'name', ...KINDS[k].own, 'note', ...KINDS[k].when];
+  const labelOf = (k, id) => KINDS[k].labels?.[id] ?? Q[id].label;
+  const needOf = (k, id) => KINDS[k].loose?.includes(id) ? null : KINDS[k].about && id === 'note' ? 'Say in a few words what it is about' : KINDS[k].need?.[id] ?? Q[id].need;
+
+  /* ---- Drawing one question ---- */
+  const err = (id) => '<p class="ui-error" id="' + id + '-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>';
+  function draw(k, id) {
+    const q = Q[id], label = labelOf(k, id), opt = needOf(k, id) ? '' : ' <span class="ui-label__hint">Optional</span>', help = id === 'name' ? 'Such as “' + KINDS[k].like + '”. Shown on invoices.' : q.tax ?? q.help, d = 'aria-describedby="' + (help ? id + '-h ' : '') + id + '-e"';
+    const tail = (help ? '<p class="ui-help" id="' + id + '-h">' + help + '</p>' : '') + err(id), wrap = (inner, short) => '<div class="ui-field' + (short ? ' short' : '') + '"><label class="ui-label" for="' + id + '">' + label + opt + '</label>' + inner + tail + '</div>';
+    if (q.as === 'who') return wrap('<div class="ui-combo" data-ui-combo data-ui-create="Add “{}” as a new customer"><div class="ui-control"><input class="ui-input" id="who" ' + d + '><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show customers"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Customers">' + CUSTOMERS.map(([a, c, n, s]) => '<div class="ui-option" role="option"><span class="ui-avatar ui-avatar--sm ui-avatar--' + c + '">' + a + '</span><span class="ui-two"><span>' + n + '</span><small>' + s + '</small></span></div>').join('') + '</div></div>');
+    if (q.as === 'text') return wrap('<input class="ui-input" id="' + id + '" autocomplete="off" ' + d + '>');
+    if (q.as === 'area') return wrap('<textarea class="ui-textarea" id="' + id + '" ' + d + '></textarea>');
+    if (q.as === 'date') return wrap('<div class="ui-control" data-ui-date><input class="ui-input" id="' + id + '" autocomplete="off" ' + d + '><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for ' + label.toLowerCase() + '"><i data-ui-icon="calendar"></i></button></div>');
+    if (q.as === 'money') return wrap('<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="' + id + '" inputmode="decimal" data-money autocomplete="off" ' + d + '></div>', true);
+    if (q.as === 'number') return wrap('<div class="ui-control"><input class="ui-input ui-input--num" id="' + id + '" inputmode="numeric" autocomplete="off" ' + d + '><span class="ui-control__affix">' + q.unit + '</span></div>', true);
+    if (q.as === 'pick') return wrap('<span class="ui-select"><select id="' + id + '" ' + d + '><option value="">' + q.first + '</option>' + q.of.map((o) => '<option>' + o + '</option>').join('') + '</select></span>', true);
+    const many = q.as === 'many';
+    return '<fieldset class="ui-choices ui-field" id="' + id + '" aria-describedby="' + id + '-e"><legend>' + label + '</legend>' + q.of.map((o) => '<label class="ui-choice"><input class="' + (many ? 'ui-check' : 'ui-radio') + '" type="' + (many ? 'checkbox' : 'radio') + '" name="q-' + id + '" value="' + o + '"><span>' + o + '</span></label>').join('') + err(id) + '</fieldset>';
+  }
+  function drawForm(k) {
+    const K = KINDS[k], d = (id) => draw(k, id), dates = K.when.filter((id) => Q[id].as === 'date'), rest = K.when.filter((id) => Q[id].as !== 'date');
+    by('fields').innerHTML = '<fieldset class="group"><legend>About the project</legend>' + d('who') + d('name') + (K.own.length ? '' : d('note')) + '</fieldset>'
+      + (K.own.length ? '<fieldset class="group"><legend>' + ({ store: 'The store', app: 'The app', branding: 'The branding', marketing: 'The campaign' }[k] ?? 'The website') + '</legend>' + K.own.map(d).join('') + d('note') + '</fieldset>' : '')
+      + '<fieldset class="group"><legend>Dates and price</legend>' + (K.hint ? '<p class="hint">' + K.hint + '</p>' : '') + '<div class="pair">' + dates.map(d).join('') + '</div>' + rest.map(d).join('') + '</fieldset>';
+    ui.enhance(by('fields'));
+  }
+
+  /* ---- Reading and filling, whatever the question is made of ---- */
+  const holder = (id) => by(id).closest('[data-ui-date], [data-ui-combo]'), num = (s) => parseFloat(String(s).replace(/[$,\s]/g, '')) || 0, set = (id) => ['one', 'many'].includes(Q[id].as);
+  const read = (id) => { if (set(id)) return $$('input:checked', by(id)).map((x) => x.value).join(', '); if (Q[id].as === 'date') return holder(id).uiValue || by(id).value.trim(); return by(id).value.trim(); };
+  const fill = (id, v = '') => { if (set(id)) return $$('input', by(id)).forEach((x) => { x.checked = v.split(', ').includes(x.value) || v === x.value; }); const h = holder(id); if (!h) by(id).value = v; else if (Q[id].as === 'who') h.uiSet(v || null); else if (!v || ui.date.fromIso(v)) h.uiSet(v); else by(id).value = v; };
+  const strayDate = (id) => { const h = holder(id), d = ui.date.fromIso(h.uiValue); return by(id).value.trim() !== (d ? ui.date.text(d) : ''); };
+  const dateWords = (v) => { const d = ui.date.fromIso(v); return d ? ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + ui.date.text(d) : v; };
+  function fault(id, message) {
+    const p = by(id + '-e'), f = by(id).closest('.ui-field'), inputs = set(id) ? $$('input', f) : [by(id)];
+    if (message) { $('span', p).textContent = message; $$('.ui-error', f).forEach((x) => { if (x !== p) x.hidden = true; }); }
+    inputs.forEach((i) => message ? i.setAttribute('aria-invalid', true) : i.removeAttribute('aria-invalid')); p.hidden = !message;
+  }
+  /* A day typed without its year is the next one coming. This runs before the date box reads it. */
+  document.addEventListener('change', (e) => { const t = e.target, d = t.closest?.('[data-ui-date]') && ui.date.parse(t.value), y = d?.getFullYear(); if (d && !new RegExp('\\b(' + y + '|' + y % 100 + ')$').test(t.value.trim()) && /^\d{1,2}\D/.test(t.value.trim()) && ui.date.addDays(d, 31) < ui.date.today()) t.value = ui.date.text(d, false) + ' ' + (y + 1); }, true);
+  /* A name typed and left without pressing it in the list: the only match is taken, and a name nobody has becomes a new one. */
+  document.addEventListener('blur', (e) => {
+    const c = e.target.closest?.('[data-ui-create]'), q = e.target.value?.trim(); if (!c || !q || e.target.getAttribute('aria-expanded') !== 'true' || q === c.uiValue) return;
+    const o = [...c.querySelectorAll('[role="option"]:not([hidden], [data-create])')], v = o.length ? o.length === 1 && $('.ui-two > :first-child', o[0]).textContent.trim() : q;
+    if (v) { c.uiSet(v); c.dispatchEvent(new CustomEvent('ui:change', { bubbles: true, detail: { value: v } })); }
+  }, true);
+  /* Only a number is tidied. Words stay as typed, so the message can point at them. */
+  const isNumber = (s) => /^\$?\s*\d[\d,\s]*(\.\d*)?$/.test(s);
+  document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && isNumber(e.target.value.trim())) ui.write(e.target, num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })); });
+  /* The field is left only once the press on the button is complete, so a line that comes or goes above it cannot swallow the press. */
+  document.addEventListener('mousedown', (e) => { if (e.target.closest('button')?.type === 'submit') e.preventDefault(); });
+  document.addEventListener('click', (e) => { if (e.detail && e.target.closest('button')?.type === 'submit') document.activeElement?.blur(); }, true);
+
+  /* The second press of a double press on a type or on Create would land on the page that has just opened, or tick a box after the jump to the first error. It is ignored. */
+  let opened = 0;
+  for (const t of ['mousedown', 'click']) addEventListener(t, (e) => { if (e.detail > 1 && e.timeStamp - opened < 600) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+  /* ---- The draft. It holds every answer given, also those the present type does not ask. ---- */
+  const saved = {
+    'P-1063': { kind: 'website', who: 'Okafor Accounting', name: 'Online booking page', pages: '4', site: 'okaforaccounting.example', texts: 'The customer', start: '2027-01-04', due: '2027-01-29', price: '2,940.00', owner: 'Tomas Reyna' },
+    'P-1062': { kind: 'app', who: 'Fitzgerald-Nakamura Property Management Group', name: 'Tenant portal with maintenance requests and rent receipts', runs: 'iPhone, Android', accounts: 'Yes, everybody has an account', start: '2027-01-05', due: '2027-02-05', price: '3,480.00', owner: 'Joel Marsh' },
+    'P-1060': { kind: 'branding', who: 'Juniper Café', name: 'New menu and price list', items: 'Colours and lettering', due: '2027-01-20', price: '1,260.00' },
+    'P-1058': { kind: 'marketing', who: 'Harrow Street Gym', name: 'Membership campaign', goal: 'More enquiries', where: 'Email, Social media', ads: '600.00', start: '2027-01-04', due: '2027-01-22', price: '2,100.00', owner: 'Ada Lindqvist' },
+    'P-1055': { kind: 'store', who: 'Juniper Café', name: 'Online gift cards', products: '6', sells: 'Nowhere yet', ships: 'Pick-up only', start: '2026-12-14', due: '2027-02-12', price: '5,640.00', owner: 'Ada Lindqvist' },
+    'P-1053': { kind: 'care', who: 'Bellbird Primary School', name: 'Website care 2027', cares: 'bellbirdprimary.example', hours: '3', start: '2027-01-01', monthly: '360.00', owner: 'Tomas Reyna' }
+  };
+  let nextNo = 1064, draft = null, drawn = null, tried = false, view = null;
+  const given = (k, v) => asks(k).filter((id) => v[id]);
+  const capture = () => { if (draft && drawn?.draft === draft) asks(drawn.kind).forEach((id) => { draft.v[id] = read(id); }); };
+  const mark = (d) => JSON.stringify([d.no && d.kind, ...Object.entries(d.v).filter(([, v]) => v).sort()]);
+  const begin = (no) => { const { kind = null, ...v } = no ? saved[no] : {}; draft = { no, kind, v }; draft.before = mark(draft); };
+  const list = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+
+  function choose(k) {
+    const was = draft.kind; draft.kind = k; if (was === k) return;
+    const has = was ? given(was, draft.v) : []; draft.moved = has.length ? { was, keep: has.filter((id) => asks(k).includes(id)), aside: has.filter((id) => !asks(k).includes(id)) } : null;
+  }
+  const problems = () => {
+    const k = draft.kind, out = {}, v = {};
+    for (const id of asks(k)) {
+      v[id] = read(id); const as = Q[id].as;
+      if (as === 'date' && strayDate(id)) out[id] = 'Write it like 28 Dec 2026';
+      else if (!v[id]) { if (needOf(k, id)) out[id] = needOf(k, id); }
+      else if ((as === 'money' || as === 'number') && !isNumber(v[id])) out[id] = 'Use numbers only, such as ' + (as === 'money' ? (id === 'price' ? '4850' : '360') : '12');
+    }
+    if (v.start && v.due && !out.start && !out.due && v.due < v.start) out.due = 'This is before the start, ' + dateWords(v.start);
+    return Object.fromEntries(asks(k).filter((id) => out[id]).map((id) => [id, out[id]])); // in the order of the page
+  };
+  const paint = (out) => { asks(drawn.kind).forEach((id) => fault(id, out[id])); const n = Object.keys(out).length; by('left').hidden = !n; by('next').textContent = n === 1 ? '1 thing to fix' : n + ' things to fix'; return n; };
+  const jump = () => { const id = Object.keys(problems())[0]; if (!id) return; by(id).closest('.ui-field').scrollIntoView({ block: 'center' }); (set(id) ? $('input', by(id)) : by(id)).focus({ preventScroll: true }); };
+  const addTax = () => { const p = by('price'); if (p) by('price-h').textContent = isNumber(p.value.trim()) ? 'With tax, ' + ui.money(num(p.value) * 1.1) + '.' : Q.price.tax; };
+  const recheck = () => { if (!draft || view !== 'form') return; addTax(); if (tried) paint(problems()); };
+  by('form').addEventListener('input', recheck); by('form').addEventListener('change', () => setTimeout(recheck)); by('form').addEventListener('ui:change', recheck);
+  by('next').onclick = jump;
+
+  /* ---- Pages. Each has its own address, so Back in the browser works and a type can be linked to. ---- */
+  const VIEWS = ['kinds', 'form', 'done', 'projects'];
+  function show(to, focus = true) {
+    const [head, tail] = to.split('/'), isNew = head === 'new', no = saved[head] ? head : null, page = isNew ? (KINDS[tail] ? 'form' : 'kinds') : no ? (tail === 'edit' ? 'form' : tail === 'type' ? 'kinds' : 'done') : 'projects';
+    capture();
+    const inDraft = page === 'kinds' || page === 'form', mine = draft && inDraft && draft.no === no;
+    if (draft && !mine) { const d = draft; draft = null; if (mark(d) !== d.before) ui.toast(d.no ? 'Your changes were not saved' : 'This project was not created', { kind: 'info', action: 'Bring it back', ms: 30000, onAction: () => { draft = d; go(d.no ? d.no + '/edit' : 'new/' + d.kind); } }); }
+    if (inDraft && !draft) begin(no);
+    VIEWS.forEach((v) => { by('view-' + v).hidden = v !== page; }); view = page;
+    if (page === 'kinds') drawKinds(); if (page === 'form') { if (isNew) choose(tail); drawPage(); } if (page === 'done') drawDone(head); if (page === 'projects') drawList();
+    by('top-back').hidden = page === 'projects'; by('top-back').setAttribute('href', page === 'form' ? '#' + (no ? no : 'new') : '#' + (no && page === 'kinds' ? no + '/edit' : 'projects'));
+    scrollTo(0, 0); if (!focus) return;
+    if (page === 'form' && innerWidth > 860 && !draft.moved) { const id = no ? 'name' : asks(draft.kind).find((x) => !read(x)); if (id && !set(id) && Q[id].as !== 'who') return by(id).focus(); if (id === 'who') return by('who').focus(); }
+    by(page + '-h').focus({ focusVisible: false, preventScroll: true });
+  }
+  const go = (to, how = 'pushState') => { try { history[how](null, '', '#' + to); } catch { /* a frame without an address of its own */ } show(to); };
+  addEventListener('popstate', () => show(location.hash.slice(1) || 'new'));
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault();
+    const to = a.getAttribute('href').slice(1); if (/^(quotes|customers|team)$/.test(to)) return;
+    if (a.dataset.kind) { opened = e.timeStamp; capture(); choose(a.dataset.kind); }
+    go(to);
+  });
+
+  function drawKinds() {
+    const no = draft.no, now = draft.kind, any = now && given(now, draft.v).length;
+    by('kinds-crumb').textContent = by('top-title').textContent = no ? 'Change type of ' + no : 'New project';
+    by('kinds-say').textContent = any ? 'Answers that both types ask for come along.' : 'The next page asks only what that type needs.';
+    by('kinds').innerHTML = Object.entries(KINDS).map(([k, K]) => '<li><a class="ui-list__row" href="#' + (no ? no + '/edit' : 'new/' + k) + '" data-kind="' + k + '"' + (k === now ? ' aria-current="true"' : '') + '><i data-ui-icon="' + K.icon + '"></i><span class="ui-two ui-two--wrap"><span>' + K.name + '</span><small>' + K.say + '</small></span><span class="ui-list__end">' + (k === now ? 'Chosen now' : '') + '<i data-ui-icon="chevron-right sm"></i></span></a></li>').join('');
+  }
+  /* Up and Down go through the types as well as Tab. */
+  by('kinds').addEventListener('keydown', (e) => { const l = $$('a', by('kinds')), i = l.indexOf(document.activeElement), to = { ArrowDown: l[i + 1], ArrowUp: l[i - 1], Home: l[0], End: l.at(-1) }[e.key]; if (to) { e.preventDefault(); to.focus(); } });
+
+  function drawPage() {
+    const k = draft.kind, K = KINDS[k], no = draft.no, m = draft.moved; tried = false;
+    drawForm(k); drawn = { draft, kind: k }; asks(k).forEach((id) => fill(id, draft.v[id])); paint({}); addTax();
+    by('form-h').textContent = no ? 'Change ' + no : 'New project'; by('top-title').textContent = no ? 'Change ' + no : 'New project'; by('save').textContent = no ? 'Save changes' : 'Create project'; by('cancel').setAttribute('href', '#' + (no ?? 'projects'));
+    by('form-crumbs').innerHTML = '<li><a href="#projects">Projects</a></li>' + (no ? '<li><a href="#' + no + '">' + no + '</a></li><li aria-current="page">Change</li>' : '<li><a href="#new">New project</a></li><li aria-current="page">' + K.name + '</li>');
+    by('kind-icon').innerHTML = ui.icon(K.icon); by('kind-name').textContent = K.name; by('kind-say').textContent = K.say; by('kind-change').setAttribute('href', '#' + (no ? no + '/type' : 'new'));
+    by('moved').hidden = !m; if (!m) return;
+    const names = (from, ids) => list(ids.map((id) => ({ start: 'start date', due: 'due date', price: 'price', monthly: 'price a month', goal: 'aim', where: 'places', sells: 'where they sell now', accounts: 'sign-in' }[id] ?? labelOf(from, id).replace(/\?$/, '').replace(/^./, (c) => c.toLowerCase()))));
+    by('moved-h').textContent = 'Type changed from ' + KINDS[m.was].name + ' to ' + K.name;
+    by('moved-p').textContent = (m.keep.length ? 'Kept: ' + names(k, m.keep) + '. ' : '') + (m.aside.length ? 'Not needed here, so not saved: ' + names(m.was, m.aside) + '.' : '');
+    by('moved-back').textContent = 'Back to ' + KINDS[m.was].name;
+  }
+  by('moved-back').onclick = () => { const was = draft.moved.was; capture(); draft.kind = was; draft.moved = null; if (draft.no) show(draft.no + '/edit'); else go('new/' + was, 'replaceState'); };
+
+  by('form').addEventListener('submit', (e) => {
+    e.preventDefault(); tried = true; opened = e.timeStamp; if (paint(problems())) return jump();
+    capture(); const no = draft.no ?? 'P-' + nextNo++, isNew = !draft.no, rec = { kind: draft.kind }; asks(draft.kind).forEach((id) => { if (draft.v[id]) rec[id] = draft.v[id]; });
+    saved[no] = rec; draft = null; said = isNew ? ' is on the project list' : ' is saved'; go(no, 'replaceState');
+  });
+  let said = '';
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && view === 'form') { e.preventDefault(); by('form').requestSubmit(); } });
+
+  const worded = (id, v) => !v ? '<span class="ui-muted">' + (id === 'owner' ? 'Not decided' : 'Not given') + '</span>' : esc(Q[id].as === 'date' ? dateWords(v) : Q[id].as === 'money' ? ui.money(num(v)) : Q[id].as === 'number' ? v + ' ' + Q[id].unit : v);
+  function drawDone(no) {
+    const r = saved[no], K = KINDS[r.kind]; by('top-title').textContent = no; by('done-h').textContent = no + said; said = '';
+    by('done-p').textContent = r.name + ' for ' + r.who + '.';
+    by('done-list').innerHTML = '<div><dt>Type</dt><dd>' + K.name + '</dd></div>' + asks(r.kind).slice(2).map((id) => '<div><dt>' + labelOf(r.kind, id) + '</dt><dd>' + worded(id, r[id]) + '</dd></div>').join('');
+    by('same').hidden = !K.again; by('same').textContent = 'Another ' + K.again; by('same').setAttribute('href', '#new/' + r.kind); by('change').setAttribute('href', '#' + no + '/edit');
+    by('view-done').querySelector('.ui-icon').style.display = by('done-h').textContent === no ? 'none' : '';
+  }
+  function drawList() {
+    const all = Object.entries(saved).sort(([a], [b]) => a < b ? 1 : -1); by('count').textContent = all.length; by('top-title').textContent = 'Projects';
+    by('rows').innerHTML = all.map(([no, r]) => '<tr><td data-m="title"><span class="ui-two"><a class="open" href="#' + no + '">' + esc(r.name) + '</a><small>' + no + '</small></span></td><td data-m="meta">' + esc(r.who) + '</td><td data-m="status">' + KINDS[r.kind].name + '</td><td class="ui-num" data-m="meta-end">' + (r.due ? ui.date.text(ui.date.fromIso(r.due), false) : r.kind === 'care' ? 'Ongoing' : '–') + '</td><td class="is-num" data-m="end">' + (r.price ? '$' + r.price : r.monthly ? '$' + r.monthly + ' a month' : '–') + '</td></tr>').join('');
+  }
+
+  /* ---- Demo states ---- */
+  const EX = { who: 'Maple Street Dental', name: 'Website redesign', pages: '12', site: 'maplestreetdental.example', texts: 'The customer', note: 'They have a new logo. The old pages stay online until the new ones are ready.', start: '2027-01-11', due: '2027-02-12', price: '4,850.00', owner: 'Ada Lindqvist' }, s = ui.state;
+  const load = (kind, v) => { begin(null); draft.kind = kind; draft.v = { ...v }; };
+  if (s === 'website') { load('website', EX); show('new/website', false); }
+  else if (s === 'website-care') show('new/care', false);
+  else if (s === 'type-changed') { load('website', { ...EX, owner: '', note: '' }); show('new/branding', false); }
+  else if (s === 'errors') { load('website', { ...EX, name: '', texts: '', due: '2027-01-08' }); show('new/website', false); tried = true; paint(problems()); }
+  else if (s === 'created') { saved['P-1064'] = { kind: 'website', ...EX }; nextNo++; said = ' is on the project list'; show('P-1064', false); }
+  else show(location.hash.slice(1) || 'new', false);
+});
+</script>
+</body>
+</html>

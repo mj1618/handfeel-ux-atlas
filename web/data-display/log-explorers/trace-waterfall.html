@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace waterfall</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; } .ui-page { gap: 20px; }
+  .h { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: start; justify-content: space-between; } .h > div:first-child { flex: 1 1 420px; min-width: 0; } .h h1 { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font: 600 20px/28px var(--font-mono); overflow-wrap: anywhere; } .h p { margin-top: 6px; max-width: 72ch; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .bar .ui-control { flex: 0 1 280px; min-width: 0; } .bar .ui-choice { display: flex; align-items: center; min-height: 36px; margin: 0; } .key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-left: auto; font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-flex; gap: 6px; align-items: center; } .key i { width: 16px; height: 10px; border-radius: 2px; background: var(--bar); } .key .u { width: 2px; height: 14px; background: var(--text); border-radius: 0; }
+  .g { --bar: color-mix(in oklab, var(--text-muted) 55%, var(--surface)); display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 0 32px; align-items: start; } .key { --bar: color-mix(in oklab, var(--text-muted) 55%, var(--surface)); }
+  .ax { position: relative; height: 24px; margin-left: 300px; margin-right: 64px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-12); color: var(--text-muted); font-variant-numeric: tabular-nums; } .ax span { position: absolute; bottom: 4px; transform: translateX(-50%); white-space: nowrap; } .ax span:first-child { transform: none; } .ax span:last-child { transform: translateX(-100%); }
+  .t { display: grid; grid-template-columns: 300px minmax(0, 1fr) 64px; align-items: center; min-height: 40px; border-bottom: 1px solid var(--line); cursor: pointer; } .t:hover { background: var(--wash-1); } .t[aria-selected="true"] { background: var(--wash-accent); box-shadow: inset 2px 0 var(--accent); } .t:focus { outline: 0; } .t:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .t > * { min-width: 0; }
+  .n { display: flex; gap: 4px; align-items: center; padding: 6px 12px 6px calc(6px + var(--l) * 16px); } .n .ui-icon { flex: none; width: 16px; height: 16px; color: var(--text-muted); } .t[aria-expanded="true"] .tw { transform: rotate(90deg); } .n .no { width: 16px; flex: none; } .n div { min-width: 0; } .n b, .n small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .n b { font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); } .n small { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); } .is-slow .n b, .is-bad .n b { font-weight: var(--fw-strong); }
+  .w { position: relative; height: 40px; overflow: hidden; } .w i { position: absolute; top: 13px; height: 14px; min-width: 3px; border-radius: 2px; background: var(--bar); } .is-slow .w i { background: var(--text); } .is-bad .w i { background: var(--bad); } .is-hole .w i { background: repeating-linear-gradient(135deg, var(--line-field) 0 1px, transparent 1px 6px); border: 1px dashed var(--line-field); } .t .w .many { background: repeating-linear-gradient(90deg, var(--text) 0 7px, var(--surface) 7px 9px); } .w u { position: absolute; top: 8px; height: 24px; width: 2px; background: var(--text); } .is-slow .w u, .is-bad .w u { box-shadow: 0 0 0 1px var(--surface); }
+  .off { position: absolute; top: 50%; left: 4px; transform: translateY(-50%); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); } .off.is-r { left: auto; right: 4px; }
+  .d { padding-right: 8px; text-align: right; font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; } .is-slow .d, .is-bad .d { font-weight: var(--fw-strong); } .t.is-dim .n b, .t.is-dim .d { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .side { position: sticky; top: 16px; display: grid; gap: 16px; padding: 4px 0 0; } .side h2 { font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .side .say { font-size: var(--fs-14); } .side dl { margin: 0; } .side .ui-dl dd { overflow-wrap: anywhere; } .side pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; } .side .ui-alert { padding: 12px; }
+  .none { padding: 40px 16px; text-align: center; }
+  @media (max-width: 1080px) { .g { grid-template-columns: minmax(0, 1fr) 280px; gap: 0 20px; } .t { grid-template-columns: 220px minmax(0, 1fr) 64px; } .ax { margin-left: 220px; } }
+  @media (max-width: 860px) {
+    .g { grid-template-columns: minmax(0, 1fr); } .ax { margin: 0; } .t { grid-template-columns: minmax(0, 1fr) auto; padding: 4px 0; min-height: 52px; } .t .w { grid-row: 2; grid-column: 1 / -1; height: 18px; } .w i { top: 2px; } .w u { top: 0; height: 18px; } .n { padding-block: 4px 2px; } .n b { white-space: normal; } .side { position: static; padding: 16px 0 24px 12px; border-bottom: 1px solid var(--line-press); } .bar .ui-control { flex: 1 1 100%; } .key { margin: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="h"><div><h1 id="h1"></h1><p id="say"></p></div><button class="ui-btn" data-ui-menu="others" data-ui-align="end">Another request<i data-ui-icon="chevron-down sm"></i></button></header>
+  <div class="bar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Find a step" aria-label="Find a step" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="long"><span>Only steps over 1%</span></label><span id="zoomed"></span><div class="key"><span><i class="u"></i>Usual time</span></div></div>
+  <div class="g" id="g"><div><div class="ax" id="ax" aria-hidden="true"></div><div id="tree" role="tree" aria-label="Steps of this request, in the order they started"></div></div><aside class="side" id="side" aria-label="The chosen step"></aside></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="others" popover aria-label="Another request"></div>
+
+<script>
+  /* Fernhill Homewares, an online shop. Monday 28 December 2026. Times in milliseconds: [start, how long, usual]. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state;
+  const s = (id, l, name, by, at, d, usual, more = {}) => ({ id, l, name, by, at, d, usual, ...more });
+  const T = {
+    failed: { path: 'POST /checkout/pay', code: 504, all: 3078, usual: 612, when: '8:05:34 pm', who: 'Marcus Lindqvist', first: 'ask', say: '<b>3.1 s in all, usually 0.6 s.</b> 3.0 s went to waiting for the card provider, which never answered. Everything else took 78 ms.',
+      S: [s('root', 0, 'Pay for the basket', 'web', 0, 3078, 612), s('sign', 1, 'Check the sign-in', 'web', 4, 10, 11), s('load', 1, 'Load the basket', 'checkout', 14, 20, 22), s('db1', 2, 'Read basket 48710', 'database', 16, 6, 6, { sql: 'select * from baskets where id = 48710' }), s('db2', 2, 'Read 3 products', 'database', 24, 8, 8, { sql: 'select * from products where id in (…3)' }), s('stock', 1, 'Check stock', 'stock', 34, 12, 14), s('pay', 1, 'Take the payment', 'payments', 48, 3014, 540, { bad: 'A step inside it failed' }), s('card', 2, 'Find the saved card', 'database', 50, 6, 5, { sql: 'select token from saved_cards where customer = …' }), s('ask', 2, 'Ask the card provider', 'card provider', 58, 3000, 521, { bad: 'No answer within 3000 ms', more: 'The time limit changed from 10 s to 3 s in release 4.18.', facts: { Address: 'api.cards.example/v2/charge', 'Time limit': '3000 ms, was 10000 ms', Tries: '1 of 1', Card: 'hidden' } }), s('keep', 1, 'Keep the basket', 'checkout', 3062, 8, null), s('write', 2, 'Write basket 48710', 'database', 3063, 6, null, { sql: 'update baskets set state = \'kept\' where id = 48710' })] },
+    slow: { path: 'GET /basket', code: 200, all: 2410, usual: 180, when: '8:04:11 pm', who: 'Alexandria Featherstonehaugh-Montgomery', first: 'each', say: '<b>2.4 s in all, usually 0.2 s.</b> 2.0 s went to reading 48 products one after another, 42 ms each.',
+      S: [s('root', 0, 'Show the basket', 'web', 0, 2410, 180), s('sign', 1, 'Check the sign-in', 'web', 4, 12, 11), s('load', 1, 'Load the basket', 'checkout', 18, 2162, 90), s('db1', 2, 'Read basket 48102', 'database', 20, 9, 6, { sql: 'select * from baskets where id = 48102' }), s('each', 2, 'Read one product, 48 times', 'database', 34, 2016, 66, { many: 48, more: 'They run one after another. One query for all 48 would take about as long as one of them.', sql: 'select * from products where id = …' }), s('sum', 2, 'Add up the total', 'checkout', 2052, 126, 20), s('hole', 1, 'Not recorded', 'unknown', 2182, 148, null, { hole: true, more: 'Something ran here that does not write down its steps. It may be an older part of the shop.' }), s('page', 1, 'Build the page', 'web', 2330, 76, 60)] },
+    normal: { path: 'POST /checkout/pay', code: 200, all: 604, usual: 612, when: '8:05:33 pm', who: 'Jun Watanabe', first: 'root', say: '<b>0.6 s in all, as usual.</b> Most of it is the card provider, 0.5 s.',
+      S: [s('root', 0, 'Pay for the basket', 'web', 0, 604, 612), s('sign', 1, 'Check the sign-in', 'web', 4, 11, 11), s('load', 1, 'Load the basket', 'checkout', 15, 21, 22), s('db1', 2, 'Read basket 48193', 'database', 17, 6, 6, { sql: 'select * from baskets where id = 48193' }), s('stock', 1, 'Check stock', 'stock', 36, 13, 14), s('pay', 1, 'Take the payment', 'payments', 50, 530, 540), s('ask', 2, 'Ask the card provider', 'card provider', 54, 518, 521, { facts: { Address: 'api.cards.example/v2/charge', Tries: '1 of 1', Card: 'hidden' } }), s('done', 1, 'Make the order', 'orders', 582, 20, 24)] } };
+  let key = state === 'slow-step' ? 'slow' : state === 'all-normal' ? 'normal' : 'failed', R = T[key], sel = R.first, shut = new Set(), q = '', view = [0, R.all], long = false;
+  const took = (ms) => (ms >= 1000 ? (ms / 1000).toFixed(1) + ' s' : ms + ' ms'), get = (id) => R.S.find((x) => x.id === id), kids = (x) => { const i = R.S.indexOf(x), K = []; for (let j = i + 1; j < R.S.length && R.S[j].l > x.l; j++) K.push(R.S[j]); return K; }, up = (x) => { for (let j = R.S.indexOf(x) - 1; j >= 0; j--) if (R.S[j].l < x.l) return R.S[j]; return null; };
+  const leaf = (x) => !kids(x).length, isSlow = (x) => leaf(x) && !x.bad && !x.hole && x.l > 0 && x.d > R.all * .3 && x.usual != null && x.d > x.usual * 3;
+  function rows() { const out = []; let skip = 99; for (const x of R.S) { if (x.l > skip) continue; skip = 99; if (long && x.d < R.all / 100) continue; out.push(x); if (shut.has(x.id)) skip = x.l; } return q ? out.filter((x) => hits(x) || kids(x).some(hits)) : out; }
+  const hits = (x) => ui.matches(`${x.name} ${x.by} ${x.sql || ''}`, q);
+
+  function draw(focus) {
+    const V = view[1] - view[0], L = rows(), pos = (t) => ((t - view[0]) / V) * 100, gap = [10, 20, 50, 100, 200, 500, 1000].find((g) => V / g <= (innerWidth < 640 ? 4 : 6)) || 1000, ticks = []; for (let t = Math.ceil(view[0] / gap) * gap; t <= view[1] - gap * .4; t += gap) ticks.push(t);
+    if (L.length && !L.some((x) => x.id === sel)) sel = (L.find(hits) || L[0]).id;
+    $('ax').innerHTML = ticks.map((t) => `<span style="left:${pos(t)}%">${t ? (gap >= 500 ? t / 1000 + ' s' : t + ' ms') : '0'}</span>`).join('') + '<span style="left:100%"></span>';
+    $('tree').innerHTML = L.length ? L.map((x) => { const K = kids(x).length, on = x.id === sel, open = !shut.has(x.id), word = `${x.name}, ${x.by}, ${took(x.d)}${x.usual ? `, usually ${took(x.usual)}` : ''}${x.bad ? `, failed: ${x.bad}` : ''}`; return `<div class="t ${x.bad && !K ? 'is-bad' : isSlow(x) ? 'is-slow' : ''} ${x.hole ? 'is-hole' : ''} ${q && !hits(x) ? 'is-dim' : ''}" role="treeitem" aria-level="${x.l + 1}" ${K ? `aria-expanded="${open}"` : ''} aria-selected="${on}" tabindex="${on ? 0 : -1}" data-id="${x.id}" aria-label="${esc(word)}" style="--l:${x.l}"><div class="n">${K ? `<span data-tw>${ui.icon('chevron-right', 'sm').replace('ui-icon', 'ui-icon tw')}</span>` : '<span class="no"></span>'}<div><b>${ui.mark(x.name, q)}</b><small>${x.bad ? (K ? 'A step inside failed, ' : 'Failed, ') : ''}${ui.mark(x.by, q)}${K && !open ? `, ${K} steps inside` : ''}</small></div></div><div class="w"><i class="${x.many ? 'many' : ''}" style="left:${pos(x.at)}%;width:${(x.d / V) * 100}%"></i>${x.at + x.d <= view[0] ? '<small class="off">earlier</small>' : x.at >= view[1] ? '<small class="off is-r">later</small>' : ''}${x.usual ? `<u style="left:${pos(x.at + x.usual)}%"></u>` : ''}</div><span class="d">${took(x.d)}</span></div>`; }).join('') : `<div class="none"><b>No step called “${esc(q)}”</b><p class="ui-muted">Steps have names such as “Check stock” or “card provider”.</p></div>`;
+    $('zoomed').innerHTML = V < R.all ? `<button class="ui-btn ui-btn--sm" data-whole>${ui.icon('arrow-left', 'sm')}Whole request</button>` : '';
+    panel(); if (focus) $('tree').querySelector('[tabindex="0"]')?.focus({ preventScroll: false });
+  }
+  function panel() {
+    const x = get(sel), S = $('side'), L = rows(); S.hidden = !L.length; const p = Math.round((x.d / R.all) * 100), K = kids(x), own = x.d - R.S.filter((o) => up(o) === x).reduce((n, o) => n + o.d, 0), slow = x.usual && x.d > x.usual * 1.5;
+    S.innerHTML = `<div><h2>${esc(x.name)}</h2><p class="ui-small ui-muted">${x.hole ? 'A gap between two steps' : `Done by ${x.by}`}</p></div>
+      ${x.bad ? `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${x.bad}</p>${x.more ? `<p>${x.more}</p>` : ''}</div></div>` : x.more ? `<p class="say">${x.more}</p>` : ''}
+      <dl class="ui-dl"><dt>Took</dt><dd class="ui-num">${took(x.d)}${x.l ? `, ${p < 1 ? 'under 1' : p}% of all` : ''}</dd>${x.usual ? `<dt>Usually</dt><dd class="ui-num">${took(x.usual)}${slow ? `, now ${(x.d / x.usual).toFixed(x.d / x.usual < 10 ? 1 : 0)} times that` : ''}</dd>` : ''}${K.length && x.l ? `<dt>Outside its steps</dt><dd class="ui-num">${took(own)}</dd>` : ''}<dt>Started</dt><dd class="ui-num">${x.at ? `after ${took(x.at)}` : R.when}</dd>${x.l ? '' : `<dt>Customer</dt><dd>${esc(R.who)}</dd>`}${x.many ? `<dt>Each time</dt><dd class="ui-num">${Math.round(x.d / x.many)} ms</dd>` : ''}${Object.entries(x.facts || {}).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+      ${x.sql ? `<div class="ui-code"><div class="ui-code__head">Database query<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#sql">Copy</button></div><pre id="sql"><code>${esc(x.sql)}</code></pre></div>` : ''}
+      <div class="ui-row ui-row--wrap">${x.l && (view[0] !== x.at || view[1] !== x.at + x.d) ? '<button class="ui-btn ui-btn--sm" data-zoom>Zoom to this step</button>' : ''}<button class="ui-btn ui-btn--sm" data-ui-copy="https://admin.fernhill.example/requests/req_xdt1lu?step=${x.id}">${ui.icon('link', 'sm')}Copy link</button></div>`;
+    /* on a phone the details stand right under the step */
+    const row = $('tree').querySelector(`[data-id="${sel}"]`); if (innerWidth <= 860 && row) row.after(S); else if (S.parentElement !== $('g')) $('g').append(S);
+  }
+  function load(k) { key = k; R = T[k]; sel = R.first; shut.clear(); view = [0, R.all]; q = ''; if ($('q').value) { $('q').value = ''; $('q').dispatchEvent(new Event('input')); } $('h1').innerHTML = `<span>${R.path}</span><span class="ui-badge ${R.code >= 500 ? 'ui-badge--bad' : ''}">${R.code}${R.code >= 500 ? ' Failed' : ''}</span>`; $('say').innerHTML = R.say; keep(); draw();
+    $('others').innerHTML = [['failed', 'POST /checkout/pay, failed', '3.1 s'], ['slow', 'GET /basket, slow', '2.4 s'], ['normal', 'POST /checkout/pay, as usual', '0.6 s']].map(([v, l, d]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${v === k}" data-load="${v}">${ui.icon('check')}<span>${l}</span><span class="ui-menu__end">${d}</span></button>`).join(''); }
+  /* the panel must leave the tree before the tree is written again */
+  const keep = () => { if ($('side').parentElement !== $('g')) $('g').append($('side')); }, redraw = (f) => { keep(); draw(f); };
+  const choose = (id, f) => { sel = id; redraw(f); };
+  $('tree').addEventListener('click', (e) => { const r = e.target.closest('.t'); if (!r) return; if (e.target.closest('[data-tw]')) { const id = r.dataset.id; if (shut.has(id)) shut.delete(id); else shut.add(id); choose(id, true); } else choose(r.dataset.id, true); });
+  $('tree').addEventListener('dblclick', (e) => { if (e.target.closest('.t')) zoom(); });
+  $('tree').addEventListener('keydown', (e) => {
+    if (!e.target.closest('.t')) return; e.stopPropagation(); const L = rows(), i = L.findIndex((x) => x.id === sel), x = L[i], has = kids(x).length; let n;
+    if (e.key === 'ArrowDown') n = L[i + 1]; else if (e.key === 'ArrowUp') n = L[i - 1]; else if (e.key === 'Home') n = L[0]; else if (e.key === 'End') n = L.at(-1);
+    else if (e.key === 'ArrowRight') { if (has && shut.has(sel)) { shut.delete(sel); n = x; } else if (has) n = L[i + 1]; } else if (e.key === 'ArrowLeft') { if (has && !shut.has(sel)) { shut.add(sel); n = x; } else n = up(x); }
+    else if (e.key === 'Enter') { e.preventDefault(); zoom(); return; } else if (e.key === 'Escape') { if (view[1] - view[0] < R.all) whole(); return; } else return; e.preventDefault(); if (n) choose(n.id, true);
+  });
+  function zoom() { const x = get(sel); if (!x.l) return whole(); const p = x.d * .02; view = [Math.max(0, x.at - p), Math.min(R.all, x.at + x.d + p)]; redraw(true); ui.say(`Zoomed to ${x.name}`); }
+  function whole() { view = [0, R.all]; redraw(true); }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && view[1] - view[0] < R.all && !document.querySelector('.ui-menu:popover-open') && e.target !== $('q')) whole(); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if ('zoom' in b.dataset) zoom(); if ('whole' in b.dataset) whole(); if (b.dataset.load) { load(b.dataset.load); ui.say('Request opened'); } });
+  $('long').onchange = () => { long = $('long').checked; redraw(); };
+  let wait; $('q').addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => { if (q === $('q').value.trim()) return; q = $('q').value.trim(); shut.clear(); const h = R.S.find((x) => q && hits(x)); if (h) sel = h.id; redraw(); if (q) { const n = R.S.filter(hits).length; ui.say(`${n} ${n === 1 ? 'step' : 'steps'}`); }; }, 120); });
+  let w = innerWidth; addEventListener('resize', () => { if (w !== innerWidth) { w = innerWidth; redraw(); } });
+  load(key);
+  if (state === 'zoomed') { sel = 'load'; const x = get('load'); view = [x.at - 1, x.at + x.d + 1]; redraw(); }
+  if (state === 'nothing-found') { $('q').value = 'gift card'; queueMicrotask(() => $('q').dispatchEvent(new Event('input'))); }
+</script>
+</body>
+</html>

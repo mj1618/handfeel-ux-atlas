@@ -11,7 +11,7 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   /* the map */
-  .map { --sea: color-mix(in oklab, var(--c1) 24%, var(--surface)); --land: color-mix(in oklab, var(--text) 3.5%, var(--surface)); --town: color-mix(in oklab, var(--text) 8%, var(--surface)); --park: color-mix(in oklab, var(--c6) 26%, var(--surface));
+  .map { --sea: color-mix(in oklab, oklch(from var(--c1) l .1 235) 24%, var(--surface)); --land: color-mix(in oklab, var(--text) 3.5%, var(--surface)); --town: color-mix(in oklab, var(--text) 8%, var(--surface)); --park: color-mix(in oklab, oklch(from var(--c6) l .14 145) 26%, var(--surface));
     --road: light-dark(var(--surface), color-mix(in oklab, var(--text) 20%, var(--surface))); --edge: color-mix(in oklab, var(--text) 22%, var(--surface));
     position: relative; overflow: hidden; isolation: isolate; background: var(--land); cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
   .map:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; } .map.is-held { cursor: grabbing; } .map.is-page { touch-action: pan-y; } .map.is-draw { cursor: crosshair; }
@@ -26,6 +26,7 @@
   .m-way { fill: none; stroke: var(--accent); stroke-width: 5px; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .1 9; } .m-way--rim { stroke: var(--surface); stroke-width: 9px; stroke-dasharray: none; }
   .tag { display: flex; align-items: center; gap: 6px; width: max-content; padding: 4px 9px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-strong); translate: -50% calc(-100% - 14px); }
   .tag::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; margin-left: -5px; rotate: 45deg; background: inherit; }
+  .tag--door.is-left { translate: calc(-100% - 14px) -50%; } .tag--door.is-left::after { display: none; } .tag--door.is-left::before { left: auto; right: -20px; top: calc(50% - 6px); margin: 0; }
   .tag--door { background: var(--text); color: var(--surface); translate: -50% 14px; } .tag--door::after { bottom: auto; top: -5px; } .tag--door::before { content: ""; position: absolute; left: 50%; top: -20px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--text); border: 2px solid var(--surface); box-sizing: border-box; }
   .spot { display: grid; place-items: center; width: 28px; height: 28px; margin: -14px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); color: var(--primary); font-weight: var(--fw-strong); font-size: var(--fs-14); }
   .tag small { font-weight: var(--fw-regular); font-size: var(--fs-12); } .tag--two { flex-direction: column; align-items: flex-start; gap: 0; } .spot { width: max-content; min-width: 28px; margin: 0; translate: -50% -50%; padding: 0 9px; font-size: var(--fs-13); color: var(--text); }
@@ -35,13 +36,13 @@
   .place__card { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); grid-template-rows: auto 1fr; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
   .place__top { padding: var(--sp-6) var(--sp-6) 0; } .place__more { padding: var(--sp-5) var(--sp-6) var(--sp-6); } .place__map { grid-column: 2; grid-row: 1 / span 2; min-height: 560px; border-left: 1px solid var(--line); position: relative; }
   .place__map .map { position: absolute; inset: 0; } .place h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .place__open { margin-top: 2px; } .place__open b { font-weight: var(--fw-strong); }
-  .place__where { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-3); margin-top: var(--sp-5); align-items: start; } .place__where > .ui-icon { margin-top: 1px; color: var(--text-muted); } .place__where p { grid-column: 2; } .place__where #addr ~ p, .place__where p:only-of-type { grid-column: 2 / -1; } .place__where .ui-btn { margin: -4px -8px 0 0; }
+  .place__where { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-3); margin-top: var(--sp-5); align-items: start; } .place__where > .ui-icon { margin-top: 1px; color: var(--text-muted); } .place__where p { grid-column: 2; } .place__where #addr ~ p, .place__where p:only-of-type { grid-column: 2 / -1; } .place__where .ui-btn { margin: -4px -8px 0 0; } .place__where .ui-btn--done { margin-right: 0; }
   .place__do { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); margin-top: var(--sp-5); }
   .place h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .place__part { padding-top: var(--sp-5); border-top: 1px solid var(--line); } .place__part + .place__part { margin-top: var(--sp-5); }
   .place__part .ui-segment { width: 100%; margin-top: var(--sp-3); } .place__part .ui-segment button { flex: 1; } .steps { margin: var(--sp-3) 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 6px; min-height: 76px; align-content: start; } .steps li { counter-increment: s; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-2); } .steps li::before { content: counter(s); color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .hours { margin-top: var(--sp-2); } .hours div { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 3px 0; } .hours dt, .hours dd { margin: 0; font-variant-numeric: tabular-nums; } .hours .is-today { font-weight: var(--fw-strong); }
   .place__back { position: absolute; z-index: 5; left: 50%; top: var(--sp-3); translate: -50% 0; box-shadow: var(--shadow); background: var(--surface-float); } .nomap { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--sp-2); padding: var(--sp-6); text-align: center; background: var(--surface-2); }
-  @media (max-width: 859px) { .place { margin: 0; padding: 0; } .place__card { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; border: 0; border-radius: 0; } .place__top { padding: var(--sp-5) var(--sp-4) var(--sp-5); } .place__map { grid-column: 1; grid-row: auto; min-height: 0; height: 280px; border: solid var(--line); border-width: 1px 0; } .place__more { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .steps { min-height: 0; } .place__part:first-child { border: 0; padding-top: 0; } }
+  @media (max-width: 859px) { .place { margin: 0; padding: 0; } .place__card { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; border: 0; border-radius: 0; } .place__top { padding: var(--sp-5) var(--sp-4) var(--sp-5); } .place__map { grid-column: 1; grid-row: auto; min-height: 0; height: 280px; border: solid var(--line); border-width: 1px 0; } .m-ctl .ui-btn { min-height: 44px; } .place__more { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .steps { min-height: 0; } .place__part:first-child { border: 0; padding-top: 0; } }
 </style>
 </head>
 <body>
@@ -146,7 +147,7 @@ const map = cityMap($('#map'), { at: { x: SHOP.at[0], y: SHOP.at[1], k: 9 }, min
 map.under.innerHTML = `<path class="m-house" d="${SHOP.houses}"/><path class="m-shop" d="${SHOP.shop}"/>`;
 const mk = (cls, html) => { const e = document.createElement('span'); e.className = cls; e.innerHTML = html; e.setAttribute('aria-hidden', 'true'); return e; };
 const door = mk('tag tag--door tag--two', '<span>Harrow Supply</span><small>Entrance</small>'), start = mk('spot', ''); map.pin(door, SHOP.door);
-function way(quiet) {
+function way(quiet) { door.classList.toggle('is-left', by === 'car');
   const w = WAYS[by]; map.over.innerHTML = `<path class="m-way m-way--rim" d="${line(w.line)}"/><path class="m-way" d="${line(w.line)}"/>`; start.textContent = w.name; map.pin(start, w.from);
   $('#steps').innerHTML = w.steps.map((s) => `<li>${s}</li>`).join(''); map.fit([...w.line, w.from, SHOP.at], { pad: map.w > 500 ? 84 : 58, bottom: map.w > 500 ? 0 : 34, max: 13, quiet });
 }

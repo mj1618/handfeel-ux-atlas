@@ -3,7 +3,7 @@
 
 Looks like a normal table. Click a value to change it, and it saves itself.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Tables that are read all day and corrected now and then: products, contacts, tasks, invoices.

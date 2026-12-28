@@ -4,7 +4,7 @@
 Select words and comment. The comment stands beside them in the margin.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comments.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Reviewing documents, articles, contracts, help pages, quotes.
 - Avoid when: The text is short, or you know the better wording: then suggest it.
@@ -36,10 +36,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Cards in the order of the text. The open one stands exactly at its words; the others are pushed up or down, 10 px apart, and slide in 180 ms. Only when too many cards stand above it to fit does it move down.
 - A comment is tied to a paragraph and to a start and an end in it, and moves along when text above it changes.
 - Two comments on the same words: a press opens the one with the shorter selection.
-- Spaces at the ends of a selection are cut off. A selection across paragraphs is one comment with several highlights.
+- A selection grows to whole words, and spaces at its ends are cut off. A drag that slips out of the column at the side stays in the text. A selection across paragraphs is one comment with several highlights.
 - Words deleted: the comment stays beside the paragraph and says "These words are no longer in the text", with the old words crossed out.
 - Resolved ones, when shown, have a dashed line instead of the highlight.
 - A press in the text outside a highlight closes the open card. What you wrote in it is kept.
+- A resolved comment says who resolved it, on the closed and on the open card.
 
 ## States
 
@@ -54,12 +55,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: from highlight to highlight, and to each paragraph's comment button
 - Enter or space on a highlight: open the comment
-- Escape: close it and go back to the words
+- Escape: leaves the reply box with your text in it; again closes the card and goes back to the words
 - Ctrl or Cmd and Enter: send
 
 ## On a phone
 
-No margin. Each paragraph has a speech bubble with the number of open comments at its right. It opens the thread in a sheet at the bottom, with the words still visible above, and arrows for the comment before and after. After selecting words a wide Comment button stands at the bottom, clear of the phone's own menu.
+No margin. Each paragraph has a speech bubble with the number of open comments at its right. With resolved ones shown it counts and opens those too. It opens the thread in a sheet at the bottom, with the words still visible above, and arrows for the comment before and after. After selecting words a wide Comment button stands at the bottom, clear of the phone's own menu.
 
 ## Accessibility
 
@@ -79,6 +80,7 @@ No margin. Each paragraph has a speech bubble with the number of open comments a
 - tablet: Upright as on a phone, across with the margin. With a pen: circle the words, write beside them.
 - desktop: The same, with a shortcut to comment on the selection.
 - eink: Marked words with a number, comments as notes at the foot of the page.
+- Equivalent to [Ask about selected text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-about-selected-text.md) in AI answers and sources: Select words in an answer and ask about them beside it. The main chat stays as it is.
 
 ## Also consider
 
@@ -88,3 +90,12 @@ No margin. Each paragraph has a speech bubble with the number of open comments a
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/document-editor.md) in Text and block editors: A sheet of paper under one bar with every tool, and a list of contents at the left.
 - Alternative to [Article editor with comments](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/article-editor-with-comments.md) in Content management pages: The text in the middle, comments and checks beside it, and Schedule at the top.
 - Alternative to [Select and request a change](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/select-and-request-change.md) in Versions and suggested changes: Select words, say what should change, and see old and new right there before you use it.
+
+## Tested by agents, not by people
+
+- Feel: Reading and discussing happen in one place. Cards glide aside when one opens, which takes a moment to get used to.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 5.4 of 7
+- Easy: The words and the remark about them are read together; On a phone the bubble beside a paragraph opens its talk in a sheet, with the words still visible
+- Hard: At 1280 px nothing shows that a whole paragraph can be commented on until you point at it; On a phone a comment by the bubble marks the whole paragraph, not the wrong word; After Undo the talk comes back closed
+- Still open: The bubble beside a paragraph is invisible with a mouse until you point at the paragraph.
+- Verdict: ship

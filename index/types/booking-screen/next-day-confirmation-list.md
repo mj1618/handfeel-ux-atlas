@@ -4,12 +4,12 @@
 Tomorrow’s bookings that are not certain yet, with a call card for each person.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Places where an empty hour costs money and reminders alone are not enough
 - Avoid when: People pay in full when they book, or drop in
 - Gains: Shows 7 people to deal with, not 18 bookings; What was said becomes one press, and the time is free early enough to fill; Ends: “Everybody is coming tomorrow”
-- Costs: Needs reminders that people can answer; Of use for half an hour a day, then done; Calls take time. Good texts have to come first
+- Costs: Needs reminders that people can answer; Of use for half an hour a day, then done; Calls take time. Good texts have to come first; Knows only tomorrow: a no-show today has to be refilled in the schedule
 - Seen in: Open Dental (confirmation list and ASAP list)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/next-day-confirmation-list.html (add `?state=cancelled`, `?state=after-deadline`, `?state=all-certain`, `?state=not-loaded`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/next-day-confirmation-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/next-day-confirmation-list-phone.jpg)
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - “Did not pick up” notes the time and keeps the person on the list. “Next” first goes to those not rung yet.
 - After the deadline each person without an answer also has “Keep the time” and “Give the time away”. Nothing is given away by itself.
 - Undo is on the card of each result.
+- A freed time, also after a move, is offered to one person who fits. Nobody gets two offers at once.
 
 ## States
 
@@ -87,3 +88,12 @@ The list fills the page and the reason stands under the name. A press opens the 
 - [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
 - [Resource day schedule](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/resource-day-schedule.md): One column per person or room over the day, with the waiting list beside it.
+
+## Tested by agents, not by people
+
+- Feel: A short list with an end. You press what the person said, and the next step is already there.
+- Reached 4 of 10 goals, 1.2 presses on average, ease 3.2 of 7
+- Easy: Moving somebody who asked for it: two presses; Seeing why each person is not certain, in their own words; Texting several people at once, with the text in sight
+- Hard: Anything that happens today; After an offer the card says that it was sent, but not what came back
+- Still open: The answer to an offer is not shown in the demo.
+- Verdict: ship

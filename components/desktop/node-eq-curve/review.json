@@ -1,0 +1,134 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "live sound engineer with a mouse, hunting a ring in a rehearsal recording",
+      "tasks": [
+        {
+          "task": "Find the ringing peak in the loop and pull it down by at least 6 dB",
+          "completed": true,
+          "steps": 2,
+          "note": "Resting on the grey spectrum froze it; dragging the 1.19k label gave -17.4 dB. A first try rested on the blue curve, which offers a new band instead of freezing"
+        },
+        {
+          "task": "Roll off everything below about 80 Hz",
+          "completed": true,
+          "steps": 1,
+          "note": "The low cut dot drags straight there"
+        },
+        {
+          "task": "Widen the high shelf without changing its frequency",
+          "completed": true,
+          "steps": 1,
+          "note": "Three wheel notches over the dot: Q 0.71 to 0.56, still 8.00 kHz"
+        },
+        {
+          "task": "Set one band to exactly A4 by typing",
+          "completed": true,
+          "steps": 4,
+          "note": "Double-clicking the dot failed and made a second band instead. It worked from the keyboard: Tab, Enter, A4, Enter"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "Double-clicking a dot, the documented way to type a value, put a second band exactly on top of it and doubled the boost or cut. No field opened",
+          "fixed": true,
+          "fix": "The handler now looks at what is under the pointer; pointer capture had hidden the dot from it. Works with mouse and double tap"
+        },
+        {
+          "severity": "major",
+          "what": "With the focus on a peak label or a toolbar button, arrow keys silently moved the selected band. On Undo, seven presses of Down took 3.5 dB off the high shelf",
+          "fixed": true,
+          "fix": "Arrow keys do nothing on toolbar buttons, and Left and Right on a peak label go to the next label"
+        },
+        {
+          "severity": "minor",
+          "what": "Typing A4 with the Frequency field selected did nothing; Enter then opened the field with the old value",
+          "fixed": true,
+          "fix": "Typing on a value in the strip opens the field with that character"
+        },
+        {
+          "severity": "minor",
+          "what": "Some freezes left the thin 3.42 kHz whistle without a label while lower bumps got one",
+          "fixed": true,
+          "fix": "Peaks are ranked by the height you see, and up to five are labelled. The 3.42 kHz label was there in all 9 freezes checked afterwards"
+        },
+        {
+          "severity": "minor",
+          "what": "The small field labels measured 4.4:1 on the glass strip in the nightwatch theme",
+          "fixed": true,
+          "fix": "Label colour moved towards the main text colour; it now measures 5.1:1 there"
+        },
+        {
+          "severity": "minor",
+          "what": "Resting where the blue curve crosses the peak offers a new band and never freezes. You have to rest above or below the curve",
+          "fixed": false
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "podcast editor cleaning up a rehearsal recording",
+    "feel": "Resting on the spectrum stops it and names the whistle, so one pull on its label removes the noise without any hunting.",
+    "easy": [
+      "The ringing peak: rest for 1.2 seconds, then drag the 1.19k label down. The band lands on the exact frequency with a narrow width already set",
+      "Typing A4 on a dot, or straight onto the Frequency field, gives 440 Hz",
+      "Undo takes back one gesture, and Delete moves on to the next band"
+    ],
+    "hard": [
+      "When a deep cut stretches the scale from 12 to 30 dB, every other dot changes height. I went for the low cut where it had just been, missed, and drew a selection box instead",
+      "Double-click means two things: near the bottom of the graph it makes a notch, higher up a bell. Only the shape that appears tells you",
+      "Which bracket key widens a band is not written on the screen"
+    ],
+    "scores": {
+      "learnability": 3,
+      "efficiency": 5,
+      "comfort": 3,
+      "feedback": 4,
+      "forgiveness": 4,
+      "delight": 4
+    },
+    "tasks": [
+      {
+        "task": "Find the ringing peak in the loop and pull it down by at least 6 dB",
+        "completed": true,
+        "steps": 2,
+        "note": "Rest, then drag the label. 110 px gave -17.4 dB, 40 px gave -6.3 dB. This is why efficiency is 5: finding, placing and narrowing the band are one drag"
+      },
+      {
+        "task": "Roll off everything below about 80 Hz",
+        "completed": true,
+        "steps": 3,
+        "note": "The first grab missed because the scale had changed. Then the existing low cut went to 80.4 Hz in one drag"
+      },
+      {
+        "task": "Widen the high shelf without changing its frequency",
+        "completed": true,
+        "steps": 1,
+        "note": "Wheel over the dot: Q 0.71 to 0.52, still 8.00 kHz"
+      },
+      {
+        "task": "Set one band to exactly A4 by typing",
+        "completed": true,
+        "steps": 3,
+        "note": "Double-click, type A4, Enter"
+      }
+    ],
+    "measured": {
+      "minTargetPx": 32,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": null
+    },
+    "openIssues": [
+      "Text contrast could not be measured, because all of it sits over the graph or a translucent strip",
+      "Resting exactly on the blue curve offers a new band and does not freeze the spectrum. Rest above or below it, or press F",
+      "The sound of Listen was not judged"
+    ],
+    "verdict": "ship"
+  }
+}

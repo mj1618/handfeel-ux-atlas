@@ -11,7 +11,7 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   /* ---- the same in every option of this type ---- */
-  body { background: var(--surface); } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
   h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h1:focus, h2:focus, h3:focus, .was:focus { outline: 0; }
   .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
   .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
@@ -26,7 +26,7 @@
   .doing { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
   .was { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; line-height: 20px; } .was > .ui-icon { color: var(--text-muted); } .was.is-read { color: var(--text-muted); font-size: var(--fs-13); } .was small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
   .box { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); cursor: text; } .box:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
-  .box textarea { display: block; width: 100%; min-width: 0; height: 32px; max-height: 144px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font: inherit; font-size: var(--fs-16); line-height: 24px; field-sizing: content; } .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .box textarea { display: block; width: 100%; min-width: 0; min-height: 32px; max-height: 144px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font: inherit; font-size: var(--fs-16); line-height: 24px; field-sizing: content; } .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
   .box--line { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
   /* ---- this option ---- */
   main { max-width: 1040px; margin: 0 auto; padding: 32px 24px 48px; display: grid; gap: 40px; }
@@ -35,11 +35,11 @@
   .ask { display: grid; gap: var(--sp-3); padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
   .ask h3 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); text-wrap: balance; } .ask .btns { margin-top: 4px; }
   .ask .letter { padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); }
-  .ask .words { justify-self: start; }
+  .ask .words { justify-self: start; } .letter ins { text-decoration: none; background: color-mix(in oklab, var(--accent) 22%, var(--surface)); border-radius: 3px; padding: 1px 2px; }
   .sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 32px; align-items: start; } .sheet[hidden] { display: none; }
   .sheet section { display: grid; gap: 14px; border-top: 1px solid var(--line); padding-top: 14px; min-width: 0; } .cap { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); } .cap small { font-size: inherit; font-weight: var(--fw-regular); color: var(--text-muted); }
   .scope { width: min(320px, calc(100vw - 16px)); }
-  @media (max-width: 640px) { main { padding: 0 0 32px; } .window { border: 0; border-radius: 0; padding: 20px 16px 12px; } .window .talk { min-height: calc(100dvh - 130px); } .sheet { padding: 0 16px; } .ask .btns .ui-btn { flex: 1 1 100%; justify-content: center; } }
+  @media (max-width: 640px) { main { padding: 0 0 32px; } .window { border: 0; border-radius: 0; padding: 20px 16px 12px; } .window .talk { min-height: calc(100dvh - 130px); } .window .talk > * { scroll-margin-bottom: 92px; } .window .box { position: sticky; bottom: 12px; z-index: 1; box-shadow: 0 0 0 12px var(--surface); } .sheet { padding: 0 16px; } .ask .btns .ui-btn { flex: 1 1 100%; justify-content: center; } }
 </style>
 </head>
 <body>
@@ -84,18 +84,28 @@
   /* ---- this option ---- */
   const TIME = '10:14 am'; let n = 0, always = '', pending = null, run = 0;
   const wait = (f, ms) => { const r = run; setTimeout(() => r === run && f(), ms); };
+  /* A date in the words somebody types ("until 11 January, not the 4th"), written out with its real weekday */
+  const BY = 'Monday 4 January';
+  const newDate = (t) => { const s = t.toLowerCase().replace(/\bnot\b(?: (?:by|on|until|the|monday))* \d{1,2}(?:st|nd|rd|th)?(?: january)?/, ''); let d = null, m;
+    if ((m = s.match(/\b(\d{1,2})(?:st|nd|rd|th)?(?: of)? (jan|feb)/))) d = new Date(2027, m[2] === 'jan' ? 0 : 1, +m[1]); else if ((m = s.match(/\b(\d{1,2})(?:st|nd|rd|th)\b/))) d = new Date(2027, 0, +m[1]);
+    else if (/\bweek\b/.test(s)) d = new Date(2027, 0, 11); else if ((m = s.match(/\b(mon|tue|wed|thu|fri)[a-z]*day\b/))) d = new Date(2027, 0, 4 + (['mon', 'tue', 'wed', 'thu', 'fri'].indexOf(m[1]) || 7));
+    const w = d && `${d.toLocaleDateString('en-AU', { weekday: 'long' })} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`; return w && w !== BY ? w : ''; };
   /* What is asked: an email or a refund. The words name the act, never the tool. */
-  const reminder = (c) => ({ title: `Send an email to ${c.name}?`, rows: [['To', `${c.who}<small>${c.mail}</small>`], ['Subject', subject(c)]], text: letter(c), done: `Email sent to ${c.name}, ${TIME}`, no: `You did not allow the email to ${c.name}. Nothing was sent.`, scope: 'Payment reminders' });
-  const REFUND = { title: 'Refund $40.00 to Harbour Cafe?', rows: [['For', 'Delivery fee, charged twice<small>Invoice INV-2040</small>'], ['Paid to', 'Card ending 4471']], yes: 'Refund $40.00', note: 'Cannot be undone. Money is asked every time.', done: `$40.00 refunded to Harbour Cafe, ${TIME}`, no: 'You did not allow the refund. No money was moved.' };
-  /* One question. state: ask, once, chat, every, no, other, late, blocked */
+  const reminder = (c) => ({ title: `Send an email to ${c.name}?`, rows: [['To', `${c.who}<small>${c.mail}</small>`], ['Subject', subject(c)]], text: letter(c), done: `Email sent to ${c.name}, ${TIME}`, no: `You did not allow the email to ${c.name}. Nothing was sent.`, scope: 'Payment reminders', by: BY });
+  const refund = (sum) => ({ sum, title: `Refund ${money(sum)} to Harbour Cafe?`, rows: [['For', 'Delivery fee, charged twice<small>Invoice INV-2040</small>'], ['Paid to', 'Card ending 4471']], yes: `Refund ${money(sum)}`, note: 'Cannot be undone. Money is asked every time.', done: `${money(sum)} refunded to Harbour Cafe, ${TIME}`, no: 'You did not allow the refund. No money was moved.' }), REFUND = refund(40);
+  /* Words typed while a question waits. If they change the act, the same question comes back with the change in it. If not, they count as no. */
+  const amend = (q, t) => { if (q.sum) { const m = t.match(/\$?(\d+(?:\.\d{1,2})?)/), n = m ? +m[1] : 0; return n > 0 && n < 40 && n !== q.sum ? { ...refund(n), note: `Changed from ${money(q.sum)}. Cannot be undone.` } : null; }
+    const d = newDate(t); return d && d !== q.by ? { ...q, by: d, open: true, text: q.text.replace(q.by, d), note: `Changed: “${d}” in place of “${q.by}”.` } : null; };
+  /* One question. state: ask, changed, once, chat, every, no, other, late, blocked */
   function ask(host, q, state = 'ask', after) {
-    const id = `q${++n}`, el = document.createElement('div'); let open = false, on = state === 'chat' || state === 'every', went = state !== 'ask', born = performance.now(); host.append(el);
+    const id = `q${++n}`, el = document.createElement('div'); let open = !!q.open, on = state === 'chat' || state === 'every', went = state !== 'ask', born = performance.now(); host.append(el);
     const was = (mark, words, small = '') => `<div class="was" tabindex="-1">${icon(mark)}<div>${words}${small ? `<small>${small}</small>` : ''}</div></div>`;
     function draw(focus) {
-      const show = q.text ? `<button class="words" type="button" data-show aria-expanded="${open}">${open ? 'Hide' : 'Show'} the message</button>` : '', full = open ? `<p class="letter">${esc(q.text)}</p>` : '';
+      const show = q.text ? `<button class="words" type="button" data-show aria-expanded="${open}">${open ? 'Hide' : 'Show'} the message</button>` : '', full = open ? `<p class="letter">${esc(q.text).replace(q.open ? q.by : '\0', (d) => `<ins>${d}</ins>`)}</p>` : '';
       el.innerHTML = state === 'ask' ? `<section class="ask" aria-labelledby="${id}"><h3 id="${id}" tabindex="-1">${esc(q.title)}</h3><dl class="facts">${q.rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${show}${full}${q.note ? `<p class="fine">${q.note}</p>` : ''}
         <div class="btns"><button class="ui-btn ui-btn--primary" type="button" data-a="once">${q.yes || 'Allow once'}</button>${q.scope ? `<button class="ui-btn" type="button" data-ui-menu="${id}m">Always allow<i data-ui-icon="chevron-down sm"></i></button>` : ''}<button class="ui-btn ui-btn--ghost" type="button" data-a="no">Don’t allow</button></div></section>
         ${q.scope ? `<div class="ui-menu ui-menu--sheet scope" id="${id}m" popover aria-label="Always allow"><button class="ui-menu__item" data-a="chat"><span class="ui-two ui-two--wrap"><span>In this chat</span><small>${q.scope} only, until you close it</small></span></button><button class="ui-menu__item" data-a="every"><span class="ui-two ui-two--wrap"><span>In every chat</span><small>${q.scope} only, until you change it</small></span></button></div>` : ''}`
+        : state === 'changed' ? was('edit', `You asked for a change. ${q.sum ? 'No money was moved' : 'Nothing was sent'}.`)
         : state === 'no' ? was('x', esc(q.no), '<button class="words" type="button" data-a="ask">Ask me again</button>')
         : state === 'other' ? was('check', q.done.replace(TIME, '10:12 am'), 'Marcus Bell allowed it on his phone.')
         : state === 'late' ? was('clock', 'Nobody answered for 24 hours, so nothing was sent.', '<button class="words" type="button" data-a="ask">Ask me again</button>')
@@ -104,31 +114,32 @@
         : was('check', esc(q.done), q.auto ? `Sent without asking, as you allowed. <button class="words" type="button" data-stop>Ask me every time</button>` : '');
       if (focus) (el.querySelector(focus) || el.querySelector('.was'))?.focus({ preventScroll: true });
     }
-    const answer = (a) => { if (a === 'chat' || a === 'every') { on = true; if (host === talk) always = a; } state = a; born = performance.now(); if (pending === me) { pending = null; hint(); } draw(a === 'ask' ? 'h3' : '.was'); ui.say(a === 'ask' ? q.title : el.innerText); if (a === 'ask') { if (host === talk) { pending = me; hint(); } } else if (!went) { went = true; after?.(a); } };
+    const answer = (a) => { if (a === 'chat' || a === 'every') { on = true; if (host === talk) always = a; } state = a; born = performance.now(); if (pending === me) { pending = null; hint(); } draw(a === 'ask' ? 'h3' : '.was'); ui.say(a === 'ask' ? q.title : el.innerText); if (a === 'ask') { if (host === talk) { pending = me; hint(); } } else if (!went) { went = true; after?.(a, q); } };
     el.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.show !== undefined) { open = !open; draw('[data-show]'); } if (b.dataset.stop !== undefined) { on = false; if (host === talk) always = ''; if (q.auto) state = 'chat'; q.auto = false; draw('.was'); ui.say(`${q.scope} ask every time again.`); }
       if (b.dataset.a && performance.now() - born > 300) answer(b.dataset.a); });
-    const me = { answer, el, q }; draw(); return me;
+    const me = { answer, el, q, after, change: () => { state = 'changed'; draw(); } }; draw(); return me;
   }
   /* ---- the chat ---- */
   const talk = $('#talk'), add = (html) => { talk.insertAdjacentHTML('beforeend', html); const el = talk.lastElementChild; if (run > 1 || ui.state !== 'default') el.scrollIntoView({ block: 'nearest' }); return el; };
   const said = (t) => add(`<p class="said">${esc(t)}</p>`), reply = (t) => { add(`<p class="reply">${t}</p>`); ui.say(t); }, read = (t) => add(`<div class="was is-read">${icon('file')}<div>${t}</div></div>`);
   const doing = (t, f, ms = 1300) => { const el = add(`<p class="doing"><span class="ui-spinner" role="img" aria-label="Working"></span>${t}</p>`); wait(() => { el.remove(); f(); }, ms); };
   const hint = () => { $('#say').placeholder = pending ? 'Or say what to do instead' : 'Message the assistant'; };
-  const put = (q, state, after) => { const a = ask(talk, q, state, after); if (state === 'ask') { pending = a; hint(); if (run > 1 || talk.contains(document.activeElement) || document.activeElement === document.body) a.el.scrollIntoView({ block: 'nearest' }); ui.say(q.title); } return a; };
+  const put = (q, state, after) => { const a = ask(talk, q, state, after); if (state === 'ask') { pending = a; hint(); if (run > 1 || navigator.userActivation?.hasBeenActive) a.el.scrollIntoView({ block: 'nearest' }); ui.say(q.title); } return a; };
   const START = 'Remind Fernhill Dental about their overdue invoice, and refund Harbour Cafe the $40.00 delivery fee we charged twice.';
-  let mailed = '', paid = '';
-  const end = () => reply(`${mailed === 'no' ? 'Fernhill Dental got no email.' : 'Fernhill Dental has the reminder.'} ${paid === 'no' ? 'The refund to Harbour Cafe is still open.' : 'Harbour Cafe has the $40.00 back in 3 to 5 days.'} Baxter Plumbing is 14 days late too. Write “remind Baxter” if I should email them.`);
-  const askRefund = () => put(REFUND, 'ask', (a) => { paid = a; doing('Finishing', end, 900); }), money2 = () => doing('Preparing the refund', askRefund);
+  let mailed = '', paid = '', back = 40;
+  const end = () => reply(`${mailed === 'no' ? 'Fernhill Dental got no email.' : 'Fernhill Dental has the reminder.'} ${paid === 'no' ? 'Harbour Cafe got no refund.' : `Harbour Cafe has the ${money(back)} back in 3 to 5 days.`} Baxter Plumbing is 14 days late too. Write “remind Baxter” if I should email them.`);
+  const askRefund = () => put(REFUND, 'ask', (a, q) => { paid = a; back = q.sum; doing('Finishing', end, 900); }), money2 = () => doing('Preparing the refund', askRefund);
   const mail1 = (a) => { mailed = a; if (a === 'no' && instead) { const t = instead; instead = ''; said(t); return doing('Reading', () => { reply('No email was sent. I put your words on invoice INV-2031 as a note.'); money2(); }, 900); } money2(); };
   let instead = '';
   $('#box').addEventListener('submit', (e) => { e.preventDefault(); const f = $('#say'), t = f.value.trim(); if (!t) return f.focus(); f.value = '';
-    if (pending) { const p = pending, one = mailed === ''; if (one) instead = t; p.answer('no'); if (!one) { said(t); if (p.q !== REFUND) doing('Reading', () => reply('All right, nothing was sent. I will not ask about it again unless you do.'), 900); } f.focus(); return; }
+    if (pending) { const p = pending, q = amend(p.q, t); if (q) { pending = null; hint(); p.change(); said(t); doing(q.sum ? 'Changing the refund' : 'Changing the email', () => put(q, 'ask', p.after), 900); return f.focus(); }
+      const one = mailed === ''; if (one) instead = t; p.answer('no'); if (!one) { said(t); if (!p.q.sum) doing('Reading', () => reply('All right, nothing was sent. I will not ask about it again unless you do.'), 900); } f.focus(); return; }
     said(t); const c = CUSTOMERS.find((x) => t.toLowerCase().includes(x.name.toLowerCase().split(' ')[0]) && x.mail);
     doing(c ? `Reading INV-${c.id}` : 'Reading', () => { if (!c) return reply('I can send payment reminders and refunds. Name a customer, for example “remind Baxter”.'); const q = reminder(c); if (always) { q.auto = true; put(q, 'once'); } else put(q, 'ask', () => {}); }, 900); });
   $('#say').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#box').requestSubmit(); } });
   $('.box').addEventListener('click', (e) => { if (!e.target.closest('button')) $('#say').focus(); });
-  function load() { run++; const s = ui.state; talk.innerHTML = ''; pending = null; always = ''; mailed = paid = instead = ''; said(START); read('Read INV-2031 and the last 3 emails'); const f = reminder(cust(2031));
+  function load() { run++; const s = ui.state; talk.innerHTML = ''; pending = null; always = ''; mailed = paid = instead = ''; back = 40; said(START); read('Read INV-2031 and the last 3 emails'); const f = reminder(cust(2031));
     if (s === 'money') { mailed = 'once'; put(f, 'once'); askRefund(); }
     else if (s === 'denied') { mailed = 'no'; put(f, 'no', mail1); askRefund(); }
     else if (s === 'always') { mailed = paid = 'once'; always = 'chat'; put(f, 'chat'); put(REFUND, 'once'); end(); said('Remind Baxter'); const q = reminder(cust(2029)); q.auto = true; put(q, 'once'); }

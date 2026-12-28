@@ -46,6 +46,7 @@
   .reply h3 { margin: 4px 0 -10px; font-size: var(--fs-14); font-weight: var(--fw-strong); } .reply li { padding: 6px 0; line-height: 21px; } .reply li + li { border-top: 1px solid var(--line); } .reply small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; }
   .ui-alert { margin: 20px 0 0; }
   @media (max-width: 860px) { .stage { padding: 20px 16px 32px; } .page > h1 { font-size: 22px; line-height: 28px; } .row__line { grid-template-columns: minmax(0, 1fr); padding: 14px 0 16px; gap: 4px; } .row__name { min-height: 44px; align-items: center; margin-block: -8px -4px; } .row__name .ui-icon { margin: 0; } .row__what { padding-left: 22px; } .pick { display: grid; grid-template-columns: 1fr 1fr; margin-top: 10px; } .more { padding: 0 0 16px; } .foot { padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); } .foot progress { display: none; } }
+  .ui-textarea { field-sizing: content; max-height: 220px; }
 </style>
 </head>
 <body>
@@ -160,7 +161,7 @@ function fill() {
   const part = (list, t) => (list.length ? `<h3>${t} ${list.length}</h3><ul class="plain">${list.map((c) => `<li>${esc(c.name)}${c.old || c.now ? `: ${answer[c.id] === 'no' ? (c.old ? `stays ${esc(c.old.toLowerCase())}` : 'stays out') : esc(c.now.replace('New: ', ''))}` : ''}${why[c.id] ? `<small>“${esc(why[c.id])}”</small>` : ''}</li>`).join('')}</ul>` : ''), of = (k) => CHANGES.filter((c) => answer[c.id] === k), n = left().length;
   $('#replybody').innerHTML = (n ? `<div class="ui-alert ui-alert--info" style="margin:0">${icon('info')}<div class="ui-alert__body"><p>${many(n, 'change')} still to decide. You can reply when all are decided.</p></div></div>` : '') + part(of('no'), 'You decline') + part(of('yes'), 'You accept') + (n === CHANGES.length ? '' : ''); $('#reply [data-ui-close="send"]').disabled = n > 0; $('#reply [autofocus]').textContent = n ? 'Go on deciding' : 'Not yet';
 }
-$('#reply').addEventListener('ui:open', fill); $('#reply').addEventListener('close', () => { if ($('#reply').returnValue !== 'send') return; sent = true; draw(); $('#stage').scrollTop = 0; ui.toast('Reply sent to Priya Menon'); });
+$('#reply').addEventListener('ui:open', fill); $('#reply').addEventListener('close', () => { if ($('#reply').returnValue !== 'send') return; sent = true; ui.toast.clear(); draw(); $('#stage').scrollTop = 0; ui.toast('Reply sent to Priya Menon'); });
 if (state === 'clause-open') open.add('fee'); if (state === 'declined-with-message') { answer.fee = 'no'; why.fee = 'We can do $2,400. Below that we lose money on every visit.'; open.add('fee'); answer.start = 'yes'; }
 if (['all-decided', 'reply', 'sent'].includes(state)) { CHANGES.forEach((c) => { answer[c.id] = ['fee', 'windows'].includes(c.id) ? 'no' : 'yes'; }); why.fee = 'We can do $2,400. Below that we lose money on every visit.'; sent = state === 'sent'; }
 draw(); if (state === 'reply') addEventListener('load', () => { ui.open('reply', $('#send')); fill(); });

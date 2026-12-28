@@ -19,7 +19,10 @@
     "merge tags",
     "duplicate tags",
     "tag groups",
-    "category tree"
+    "category tree",
+    "tag cleanup",
+    "deduplicate tags",
+    "product categories"
   ],
   "tags": [
     "categories",
@@ -36,27 +39,27 @@
     {
       "if": "You have up to about 50 categories, and someone adds one now and then",
       "use": "category-list-side-form",
-      "because": "List and form share one page, so nobody loses their place or adds a double."
+      "because": "Adding took two presses and leaves the cursor ready for the next one. The form warns when nearly the same name exists."
     },
     {
       "if": "People type tags freely and the list has grown past a hundred",
       "use": "tag-table-bulk-actions",
-      "because": "Sorting by use, ticking many and one merge is the only way to stay on top."
+      "because": "Any two tags can be merged, also when they look nothing alike: ticks stay while you search for the next one."
     },
     {
       "if": "Categories sit inside one another and become a menu or a report",
       "use": "category-tree-editor",
-      "because": "Moving a branch is one drag, and the menu beside it shows the result before customers see it."
+      "because": "A branch moves with one drag, or with Move to on a phone, and shoppers see nothing until you publish."
     },
     {
       "if": "Tags answer different questions, such as material, room and style",
       "use": "tag-groups",
-      "because": "Each group becomes a field of its own, so people choose instead of typing."
+      "because": "Each group becomes a field of its own, so people choose instead of typing. The preview shows that field."
     },
     {
       "if": "The list is years old and full of near doubles",
       "use": "merge-duplicate-tags",
-      "because": "It finds the pairs for you. Offer it from the tag table, not instead of it."
+      "because": "It finds the pairs for you, one press each or all sure ones together. It cannot add tags, so open it from the tag table."
     }
   ],
   "compare": {
@@ -72,7 +75,7 @@
       "category-list-side-form": [
         "Up to about 50",
         "Fastest: form always open",
-        "No",
+        "No, one at a time",
         "Warns while you type",
         "Flat",
         "Good, form in a sheet"
@@ -81,7 +84,7 @@
         "Hundreds",
         "One line in the table",
         "Yes: merge and delete",
-        "Only for the same name",
+        "Same name only, offers merge",
         "Flat",
         "Good, bar at the bottom"
       ],
@@ -89,15 +92,15 @@
         "Hundreds, if well nested",
         "In place, at any level",
         "A branch at a time",
-        "Only inside one parent",
+        "Same name in one parent",
         "Three levels",
         "Fair: moves by menu"
       ],
       "tag-groups": [
         "About 200 in 10 groups",
         "At the end of a group",
-        "Sorts many into a group",
-        "One group per tag",
+        "Only tags in no group",
+        "Same name, offers merge",
         "Groups of tags",
         "Good, long page"
       ],
@@ -105,7 +108,7 @@
         "Any, shows only suspects",
         "Not its job",
         "Yes: all sure pairs",
-        "Finds and removes them",
+        "Finds look-alikes, not synonyms",
         "Pairs to decide",
         "Good, one by one"
       ]
@@ -128,7 +131,10 @@
     "After a merge people keep typing the old name and the double returns. Let the old name lead to the new one.",
     "Matching by machine and merging without asking: steel and stainless steel are not the same.",
     "A default category that can be deleted leaves things that nobody can find.",
-    "A tree with no limit on depth. Two or three levels are enough, and say the limit while dragging."
+    "A tree with no limit on depth. Two or three levels are enough, and say the limit while dragging.",
+    "Letting a second press land on the row that moved up. After a delete, ignore presses on the list for half a second, or two things are gone.",
+    "Hiding the search field while something is ticked. The two tags that must become one are often far apart: keep the ticks while the search changes.",
+    "Filling in a place for the contents of a deleted category at random. Suggest the parent or a default one, otherwise make the person choose."
   ],
   "usedIn": [
     "settings-pages",
@@ -244,7 +250,7 @@
         "costs": [
           "One at a time: nothing for many rows",
           "The form takes a third of the width all the time",
-          "On a phone the list and the form are not seen together"
+          "Two that mean the same become one only by deleting: the way there is not obvious"
         ]
       },
       "seenIn": [
@@ -271,12 +277,13 @@
         "behaviour": [
           "Sorted by name. Press a column head to sort by products, press again to turn it round",
           "From three letters on, the form compares with what exists: capitals, accents, \"&\" and \"and\", plurals, one wrong letter, or one word of a longer name. A match shows \"You already have Cushions and throws, with 47 products. Edit that one\". It warns and does not block",
-          "Exactly the same name, whatever the capitals, is an error and cannot be saved",
+          "Exactly the same name, whatever the capitals, cannot be saved. While editing, a link offers to move everything into the one that exists",
           "While a name is changed the hint says how many products and which places change with it, and that old links keep working",
-          "An empty category with no other use is deleted at once with Undo. Any other opens the dialog",
+          "An empty category with no other use is deleted at once with Undo, and the list ignores presses for half a second, so a double press does not take the next row. Any other opens the dialog",
           "The dialog suggests the default category, and lists the menu links and discounts that change too",
-          "Pressing another row with unsaved changes asks in the form: Save or Discard. Nothing is lost silently",
-          "Every change has Undo for 10 seconds"
+          "Pressing another row, or beside the sheet on a phone, with something typed asks in the form: Save, Discard or Keep editing. Nothing is lost silently",
+          "Every change has Undo for 10 seconds",
+          "A name over 60 characters is not cut: an error says how many it has"
         ],
         "states": [
           "No categories: a short suggestion in the list, the form ready beside it",
@@ -290,19 +297,20 @@
           "Tab: search, column heads, rows, then the form",
           "Enter on a row: edit it, with the name selected",
           "Enter in Name: save",
-          "Escape in the dialog: keep the category"
+          "Escape in the dialog: keep the category. Escape at the question about unsaved changes: keep editing"
         ],
-        "phone": "Only the list, with Add category on top. A row or the button opens the same form as a sheet from the bottom. Delete is inside the sheet.",
+        "phone": "Only the list, with Add category on top. A row or the button opens the same form as a sheet from the bottom. Delete is inside the sheet. A press beside the sheet closes it when nothing was changed.",
         "a11y": [
           "Each row has a real button with the name of the category",
           "The edited row has aria-current",
           "The warning about a similar name is a status and is read out; the error is tied to the field",
-          "After deleting, the focus goes to the category that got the products"
+          "After deleting, the focus goes to the category that got the products, or to the row that took the place of the deleted one"
         ],
         "copy": [
           "Buttons say what they do: \"Add category\", \"Save changes\", \"Delete and move 28 products\"",
           "Dialog: \"Delete Rugs?\", then \"Move its 28 products to\"",
-          "After it: \"Rugs deleted. 28 products moved to Textiles\", with Undo"
+          "After it: \"Rugs deleted. 28 products moved to Textiles\", with Undo",
+          "\"Two for the same thing? Move everything into Bedding\""
         ]
       },
       "equivalents": [
@@ -360,7 +368,7 @@
           "Shows what is unused and what a rule depends on"
         ],
         "costs": [
-          "You have to spot the doubles yourself",
+          "You have to spot the doubles yourself: nothing points them out",
           "Says nothing about what a tag means",
           "Too much for a short list"
         ]
@@ -375,7 +383,7 @@
         "anatomy": [
           "Title and New tag",
           "Four figures that are also the filter: All tags, Not on any product, On 1 to 3 products, Used by a rule",
-          "Search field. When something is ticked, a dark bar takes its place: how many, Merge, Delete, and a cross to clear",
+          "Search field. When something is ticked, a dark bar stands beside it: how many, Merge, Delete, and a cross to clear",
           "Table: checkbox, tag, products, last added, the rule that uses it, rename and delete",
           "50 rows, then \"Show 50 more\""
         ],
@@ -389,16 +397,17 @@
         "behaviour": [
           "Sorted by products, most first",
           "Products that had two of the merged tags count once, and the dialog says how many those are",
-          "Renaming to a name that exists turns the button into Merge, and the line below says so before you press",
+          "Ticks stay while you search again, so tags that are far apart can be merged. The bar says how many of them are not in view",
+          "Renaming to a name that exists turns the button into Merge, and the line below says so before you press. Starting on another tag with a half-typed name asks to finish this one first",
           "Rules follow a merge or a rename. A tag that a rule needs cannot be deleted: the dialog names the rule and deletes the others",
-          "Unused tags are deleted at once with Undo; used ones ask first and give the number of products",
+          "Unused tags are deleted at once with Undo, and the list ignores presses for half a second, so a double press does not take the next one. Used ones ask first, with their names and the number of products",
           "Shift and click ticks a range. The box in the head ticks the rows that are shown",
           "A changed or new tag that would land out of sight stands on top until you sort, search or switch",
-          "Choosing a figure clears the search and the ticks. Every change has Undo for 10 seconds"
+          "Choosing a figure clears the search and the ticks. Every change has Undo for 10 seconds. A name can have 40 characters; a longer one is not cut but refused"
         ],
         "states": [
-          "Selected: the bar replaces the search field at the same height, so the table does not move",
-          "One ticked: Merge is missing, and the bar says \"Tick another one to merge\"",
+          "Selected: the bar stands beside the search field at the same height, so the table does not move",
+          "One ticked: Merge is greyed out, and the bar says \"Tick another one to merge\"",
           "Renaming: the row becomes a field with what the change will do",
           "Merging: the dialog",
           "Not on any product: the same table, by name",
@@ -411,12 +420,13 @@
           "Arrow keys in the dialog: choose the name that stays",
           "Shift + click: a range"
         ],
-        "phone": "Rows become cards with checkbox, name, number and last use. The bar stands at the bottom above the thumb. Tap the name to rename; delete through ticking.",
+        "phone": "Rows become cards with checkbox, name, number and last use. The bar stands at the bottom above the thumb, and the search field stays on top. Tap the name to rename; delete through ticking.",
         "a11y": [
           "The table has real heads with aria-sort",
           "Checkboxes are named after the tag: \"Select cushions\"",
           "The number of ticked rows is a status",
-          "The line under the rename field is read out when it changes"
+          "The line under the rename field is read out when it changes",
+          "After deleting, the focus goes to the tag that took its place"
         ],
         "copy": [
           "\"Merge 3 tags into one\", \"Which name stays?\", \"Merge into cushions\"",
@@ -480,7 +490,7 @@
         ],
         "costs": [
           "Dragging far in a long tree is slow; Move to is needed as well",
-          "Publishing is one more step",
+          "Publishing is one more press after every round of changes",
           "Each thing has one place only"
         ]
       },
@@ -507,12 +517,13 @@
         "behaviour": [
           "The upper quarter of a row means before it, the lower quarter after it, the middle inside it. A line or a frame shows which",
           "A closed branch opens when you hold over it for 0.7 seconds. The page scrolls near its edges",
-          "Three levels at most. A place that does not fit says \"Only 3 levels deep\" and takes nothing",
+          "Three levels at most. A place that does not fit says \"Too deep: 3 levels at most\" and takes nothing",
           "Move to: search all places by name, with the path; those that do not fit are grey with the reason",
-          "Deleting something with contents asks where they go and suggests one level up. An empty one goes at once",
-          "Two categories in the same place cannot have the same name",
+          "Deleting something with contents asks where they go. It suggests one level up; when that is impossible nothing is filled in and the person has to choose. An empty one goes at once",
+          "Two categories in the same place cannot have the same name. The error stands under the field and offers to put this one into the other",
           "Hidden and empty categories are left out of the menu",
-          "Every change has Undo for 10 seconds; Discard and Publish as well"
+          "Every change has Undo for 10 seconds; Discard and Publish as well",
+          "Dropping a branch where it was changes nothing and leaves it open"
         ],
         "states": [
           "Moving: the row stays grey in its old place, the target is framed",
@@ -527,7 +538,7 @@
           "M: Move to. F2: rename. Delete: delete",
           "Escape while dragging: back to the old place"
         ],
-        "phone": "No dragging: the more menu has Move to, Move up and Move down. A switch on top changes between Categories and Shop menu.",
+        "phone": "No dragging: the more menu, with the name of the category on top, has Move to, Move up and Move down. A switch on top changes between Categories and Shop menu.",
         "a11y": [
           "role tree with treeitem, level, position and number in the set",
           "The name of each row includes its products and badge",
@@ -537,7 +548,9 @@
         "copy": [
           "While dragging: \"Storage, with 3 categories and 35 products. Into Office supplies\"",
           "\"They stay, and need a new place.\"",
-          "List of changes: \"Storage: from Furniture to Office supplies\""
+          "List of changes: \"Storage: from Furniture to Office supplies\"",
+          "\"The top level already has Textiles, with 172 products. Put Bathroom into it\"",
+          "The button counts: \"Delete and move 38 products\""
         ]
       },
       "equivalents": [
@@ -594,7 +607,8 @@
         "costs": [
           "Someone has to think about the groups first",
           "A tag that fits two groups must choose one",
-          "Changing a group to one per product leaves clashes to solve"
+          "Changing a group to one per product leaves clashes to solve",
+          "A loose tag has to go into a group before it can be renamed"
         ]
       },
       "seenIn": [
@@ -609,11 +623,11 @@
           "Title, one line that explains groups, New group",
           "One section per group: name, its rule as a menu button, more menu; below it the tags with their number, most used first, and Add",
           "After ten tags: \"14 more\"",
-          "Last, on a grey ground: the tags in no group",
+          "Last, on a grey ground: the tags in no group, each with a small box, and above them a row with one button per group, New group and Delete",
           "At the right: a product with one field per group, as people will see it"
         ],
         "flow": [
-          "Pick some of the loose tags. A bar at the bottom says how many, with a button for each group",
+          "Pick some of the loose tags. The row above them says how many, and its buttons wake up",
           "Press a group: they move there and are marked",
           "Press the rule of a group and choose One per product or Several per product. The field at the right changes with it",
           "If products have two already, a dialog says how many and offers to leave them for now or keep the first",
@@ -621,6 +635,8 @@
         ],
         "behaviour": [
           "A tag is in one group only. Adding one that exists elsewhere says where, and offers to move it here",
+          "Renaming a tag to one that exists, in any group, offers to merge the two and says how many products that makes",
+          "The row with the groups is always there and stays in view above the loose tags. It never comes up over them, and a picked tag keeps its width, so nothing moves under the pointer",
           "One per product gives a select, several gives a field with tokens",
           "Must be filled in is a tick in the same menu; the other fields say Optional",
           "Clashes that were left stay visible in the group: \"31 products still have more than one colour. Keep the first on each\"",
@@ -630,7 +646,7 @@
           "Adding stays open for the next tag until Done or Escape. Every change has Undo for 10 seconds"
         ],
         "states": [
-          "Sorting: three picked, the bar at the bottom",
+          "Sorting: three picked, the buttons above them awake",
           "Only one: the dialog for products that have two",
           "To choose: the group with the line about what is left",
           "New group: name and rule",
@@ -639,20 +655,22 @@
         "keyboard": [
           "Tab through groups and tags; Enter opens the menu of a tag",
           "Space or Enter on a loose tag: pick it",
-          "Enter in the add field: add and go on. Escape: done",
+          "Enter in the add field: add and go on. Escape: done. Enter in the dialog about one per product: allow only one",
           "Arrow right in the menu: the list of groups"
         ],
-        "phone": "One column: groups, loose tags, then the product. Tags are 44 px high, menus come from the bottom, and the bar with the groups scrolls sideways.",
+        "phone": "One column: groups, loose tags, then the product. Tags are 44 px high, menus come from the bottom, and the buttons for the groups wrap onto two lines.",
         "a11y": [
           "Each group is a region with its name",
           "Loose tags are toggle buttons with aria-pressed",
           "The number of picked tags is a status",
-          "After a move the focus is on the first moved tag"
+          "After a move the focus is on the first moved tag",
+          "After deleting, the focus goes to the next tag"
         ],
         "copy": [
           "Rule as words: \"One per product, must be filled in\"",
           "\"Delete group, keep its tags\"",
-          "\"new is in no group yet. Move it here\""
+          "\"new is in no group yet. Move it here\"",
+          "\"steel already exists, on 38 products. Merge the two: 64 products\""
         ]
       },
       "equivalents": [
@@ -710,7 +728,8 @@
           "Old names lead to the new one, so doubles do not return"
         ],
         "costs": [
-          "Finds spellings, not every meaning",
+          "Finds spellings, not every meaning: two different words for one thing stay unseen",
+          "Nothing can be added, and only what is in a set can be renamed",
           "A page people need a few times a year",
           "A wrong merge is hard to see later, so it needs a long Undo"
         ]
@@ -734,13 +753,13 @@
           "Press Merge all 9",
           "Go through the others: Compare products shows three products of each",
           "Press Merge or Not the same. The row says what happened, with Undo",
-          "Open Never used, untick what should stay, and delete the rest"
+          "Open Never used, untick what should stay (one box unticks all), and delete the rest"
         ],
         "behaviour": [
           "Sure means: the same after removing capitals, accents, spaces, punctuation and the plural, or a known spelling (grey, gray). Everything else goes to the second group",
-          "The most used name is chosen, and any other can be typed under Other name",
+          "The most used name is chosen, and any other can be typed under Other name. A name that is a tag of its own is refused, with its number of products, and Merge all leaves that set out",
           "The result counts products that had both tags once",
-          "A decided row keeps its height and place until the tab is opened again, so nothing jumps under the pointer",
+          "A decided row keeps its height and place until the tab is opened again. Undo stands where Merge was, so it ignores presses for half a second: a double press does not take the merge back",
           "Not the same is remembered and never suggested again",
           "Rules and collections follow the kept name",
           "An old name still works: whoever types it gets the new one",
@@ -757,7 +776,7 @@
         "keyboard": [
           "Arrow keys: choose the name to keep",
           "Tab: Other name, Not the same, Merge",
-          "Enter in Other name: merge",
+          "Enter in Other name: merge. Escape: back to the most used name",
           "After a decision the focus is on Undo in the same row"
         ],
         "phone": "Each set is a block: names, result, two buttons side by side. Merge all is a wide button under its heading.",
@@ -770,7 +789,8 @@
         "copy": [
           "\"Same word, written differently\" and \"Might mean the same\", not \"95% match\"",
           "\"steel and stainless steel stay apart. We will not ask again.\"",
-          "\"Whoever types an old name gets the new one.\""
+          "\"Whoever types an old name gets the new one.\"",
+          "\"living room is a tag of its own, on 142 products. Use another word.\""
         ]
       },
       "equivalents": [

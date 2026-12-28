@@ -33,13 +33,16 @@ Rebuild it with the product's own components.
 
 - Ticked at the start: the total, first order, and anything unusual such as a different billing address. In a real product, tick facts that are rare and that people used in earlier rules
 - Numbers turn into round steps below the value, the nearest three, with the middle one chosen. Another amount opens a field "More than $", which must stay below the value of the example
-- An email turns into its ending, text into the part that stays the same from record to record
+- An email is shown and used by its ending, "@post.example", text into the part that stays the same from record to record
 - A choice such as delivery method also offers its opposite: "All but pick up in store"
 - A fact with only one meaning shows it as text, one with several has a select
 - How common: share of all records of 30 days with that fact. Under 1 percent is written so
 - The example always matches, whatever is ticked
 - Existing records are changed only when the box is ticked
 - Turn on rule stops at an amount that is too high: "Must be below $981.35"
+- While the rule is on, a change waits: the badge says "On, not saved" and Discard and Save changes take the place of Turn off rule. Discard has Undo
+- "Do it now" is offered only before the rule is on. After it was used, the message says that the waiting orders were done too
+- Use another order starts a new rule, which is off
 
 ## States
 
@@ -57,7 +60,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The title has its own line, and Use another order and Turn on rule stand side by side below it. Facts stay one list: name and value on the left, how common on the right, and the select below when ticked. Count and similar orders follow.
+The title has its own line, and Use another order and Turn on rule stand side by side below it. Facts stay one list: name and value on the left, how common on the right, and the select below when ticked. Count and similar orders follow. While changes wait, Discard and Save changes stand in a bar at the bottom edge.
 
 ## Accessibility
 

@@ -39,6 +39,7 @@ Rebuild it with the product's own components.
 - Lines from done tasks are dotted
 - Every change offers Undo
 - Tasks are made elsewhere: here only links, person, date and done change
+- Finished tasks are not offered as something to wait for
 
 ## States
 
@@ -87,7 +88,7 @@ No map. Three groups instead: Can start now, Waiting (with what for), Done. A ta
 ## Tested by agents, not by people
 
 - Feel: The one screen that says whom to ask today, and why, before anything is pressed.
-- Reached 8 of 10 goals, 1.4 presses on average, ease 5 of 7
+- Reached 10 of 12 goals, 2 presses on average, ease 5 of 7
 - Easy: The box on top answers the question; The message to that person is written already; Links that would go in a circle say why they are off
 - Hard: No new tasks; Worth little unless somebody keeps the links up to date
 - Still open: Tasks cannot be added: it needs a list beside it

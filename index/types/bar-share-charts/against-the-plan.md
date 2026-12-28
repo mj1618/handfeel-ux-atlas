@@ -30,7 +30,7 @@ Rebuild it with the product's own components.
 1. Read the title, then the first rows: the worst are on top
 2. Choose % of plan: all marks line up in one place, and the difference turns into percent
 3. Choose Spending: now over is bad, and the order, words and colour follow
-4. Press Set a plan on a row. A field opens in the row with last year as the suggestion. Enter saves, the row moves to its place, and a message offers Undo
+4. Press Set a plan on a row. A field opens in the row, with last year as the suggestion if there was one, otherwise empty. Enter saves, the row moves to its place, and a message offers Undo
 
 ## Behaviour
 
@@ -41,6 +41,7 @@ Rebuild it with the product's own components.
 - In % of plan every bar is measured against its own plan, and the scale goes to at least 125%
 - A row without a plan keeps its bar in dollars, and has none in percent. It is not in the sum
 - An amount of zero, nothing, or ten million and more is refused: the field is marked and says Enter an amount from $1 to $9,999,999
+- An amount being typed stays in the field when the unit is switched
 - Nobody needs to build a plan first: Use 2025 as the plan fills in every row at once
 - What cannot be drawn is named under the chart: Discontinued lines (−$3,180) is not shown
 - In dollars, a small overrun next to a very large row hides behind the mark. The words still say it, and % of plan shows it

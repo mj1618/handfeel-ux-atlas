@@ -39,7 +39,7 @@
   .dpa-check svg { opacity: 0; color: var(--on-accent); }
   .dpa-check[aria-checked="true"] i { background: var(--accent); border-color: var(--accent); }
   .dpa-check[aria-checked="true"] svg { opacity: 1; }
-  .dpa-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 4px; }
+  .dpa-text { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.2; overflow: hidden; overflow-wrap: anywhere; padding-left: 4px; }
   .is-done .dpa-text { color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 1px; }
   .dpa-tag { flex: none; margin-left: 8px; padding: 2px 8px; border-radius: 8px; background: var(--surface-2); color: var(--text-muted); font-size: 13px; }
 
@@ -59,6 +59,7 @@
   .dpa-slot { position: absolute; left: 8px; right: 8px; top: 0; display: flex; align-items: center; border-radius: 12px; background: color-mix(in srgb, var(--accent) 13%, var(--surface)); color: var(--accent); font-size: 15px; font-weight: 600; opacity: 0; transition: opacity 120ms; pointer-events: none; will-change: transform; }
   .dpa-slot.is-on { opacity: 1; }
   .dpa-slot i { width: 22px; height: 22px; margin: 0 15px 0 11px; border: 2px dashed currentColor; border-radius: 7px; opacity: .8; }
+  .dpa-slot.is-low:not(.is-head) i { margin-left: 88px; } /* clear of the inbox tray */
   .dpa-slot.is-head { font-size: 18px; font-weight: 650; }
   .dpa-slot.is-head i { width: 0; height: 0; margin: 0 0 0 118px; border: 0; }
 
@@ -75,7 +76,7 @@
   .dpa-add.is-bar .dpa-puck::after { scale: 1 0; }
   .dpa-add.is-in .dpa-puck { scale: .58; box-shadow: none; }
   .is-carrying .dpa-add { outline: 0; }
-  .dpa-add.is-gone { visibility: hidden; }
+  .dpa-add.is-gone .dpa-puck { visibility: hidden; } /* still catches the second tap of a double tap */
   .dpa-add.is-back .dpa-puck { animation: dpa-grow 420ms var(--ease-spring); }
   @keyframes dpa-grow { from { scale: 0; } }
 
@@ -98,7 +99,7 @@
   .dpa-toast b { display: block; font-size: 15px; }
   .dpa-toast div > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .dpa-toast span { display: block; }
-  .dpa .dpa-toast button { flex: none; width: 60px; height: 46px; border-radius: 12px; font-weight: 700; font-size: 15px; }
+  .dpa .dpa-toast button { flex: none; width: 60px; margin-left: 8px; height: 46px; border-radius: 12px; font-weight: 700; font-size: 15px; }
   .dpa-toast button:focus-visible { outline-color: var(--surface); outline-offset: -4px; }
   @keyframes dpa-up { from { opacity: 0; transform: translateY(12px); } }
 
@@ -228,6 +229,7 @@
       if (still) o.slotY = to; else busy = spring(o, 'slotY', 'slotV', to, 900, 50, dt) || busy;
       slotY = o.slotY; slotV = o.slotV;
       slot.style.transform = `translateY(${slotY}px)`;
+      const low = listTop() + slotY; slot.classList.toggle('is-low', !!carry && low + slotTall() > H - 104 && low < H - 40);
     }
     if (!carry) {
       const to = keys ? { x: W - (at.head ? 66 : 46), y: listTop() + topOf(at.i) + slotTall() / 2 } : home();
@@ -354,6 +356,7 @@
   add.addEventListener('mousedown', (e) => e.preventDefault()); // the new row takes the focus, not the button
   add.addEventListener('click', (e) => { // a tap, or Enter
     if (keys || (wasDrag && performance.now() - dragged < 400)) { wasDrag = false; return; }
+    if (draft && performance.now() - born < 500 && !draft.el.querySelector('input').value) return; // a double tap asks for one row, not for none
     finish(); hideToast();
     insert(rows.length, false);
   });
@@ -363,10 +366,10 @@
   root.addEventListener('contextmenu', (e) => { if (!e.target.closest('input')) e.preventDefault(); });
 
   /* ---- the handover. The plus comes apart: its circle becomes the checkbox, its upright becomes the caret ---- */
-  let draft = null;
+  let draft = null, born = 0;
   function insert(i, isHead) {
     const r = row('', { head: isHead, fresh: true, fromY: 0 });
-    draft = r;
+    draft = r; born = performance.now();
     rows.splice(i, 0, r);
     const li = document.createElement('li');
     r.el = li;
@@ -464,23 +467,23 @@
   function openInbox() {
     finish(); hideToast();
     $('notes').innerHTML = ''; inbox.slice(-3).reverse().forEach((t) => { const li = document.createElement('li'); li.textContent = t; $('notes').append(li); });
-    $('sheet').hidden = false; $('note').value = '';
+    $('sheet').hidden = false; // words that were typed but not saved are still in the field
     for (const el of root.children) if (el !== $('sheet')) el.inert = true;
     if (!hf.preview) $('note').focus({ preventScroll: true });
   }
   function shutInbox() { $('sheet').hidden = true; for (const el of root.children) el.inert = false; if (!hf.preview) add.focus({ preventScroll: true }); }
   $('link').addEventListener('click', openInbox);
   $('shut').addEventListener('click', shutInbox);
-  $('shade').addEventListener('click', shutInbox);
-  $('sheet').querySelector('form').addEventListener('submit', (e) => {
-    e.preventDefault();
+  $('shade').addEventListener('click', saveNote); // like a row: tapping elsewhere keeps what you wrote
+  $('sheet').querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); saveNote(); });
+  function saveNote() {
     const text = $('note').value.trim();
     if (!text) return shutInbox();
-    inbox.push(text);
+    inbox.push(text); $('note').value = '';
     shutInbox(); count();
     $('link').querySelector('b').classList.add('dpa-bump');
-    toast(`“${text}” is in the inbox`, `${inbox.length} to sort out later`, () => { inbox.splice(inbox.lastIndexOf(text), 1); count(); });
-  });
+    toast(`“${text}”`, `In the inbox, ${inbox.length} to sort out later`, () => { inbox.splice(inbox.lastIndexOf(text), 1); count(); });
+  }
 
   /* ---- keyboard: carry the same slot with the arrows ---- */
   function startKeys(i) { finish(); hideToast(); keys = true; add.classList.add('is-up'); offer({ i, head: false }); showKeys('Choose a place. '); }

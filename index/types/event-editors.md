@@ -3,7 +3,7 @@
 
 Put an event in the calendar, once or repeatedly, and change it later.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: create event, event form, new event, appointment form, meeting form, quick add event, recurring event, recurrence picker, repeat rule, rrule, edit series, reschedule, cancel booking, no-show, find a time, scheduling assistant, natural language date.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -11,6 +11,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If an event has people, a place, notes or a reminder: **Full event form** (`full-event-form`). Everything is on one page, and it says who is busy before the invitations go out.
 - If people look at a calendar and only need to block some time: **Quick event popover** (`name-it-in-place`). The slot they press already answers day and time, so a title is enough.
+- If your own entry has to move and nobody needs a message: **Quick event popover** (`name-it-in-place`). One pull to the new time, with Undo. Nobody is told.
 - If the same thing happens every week or month: **Recurrence editor with date preview** (`repeats-as-dates`). Real dates show the holiday and the 31st, which a rule in words hides.
 - If others are booked on it and it has to move or go: **Reschedule or cancel with impact** (`move-or-cancel`). Who is affected, the fee and the message are seen before the button is pressed.
 - If several busy colleagues must be free at once: **Meeting time finder** (`find-a-time-for-all`). It compares the calendars and offers the times, so nobody has to.
@@ -21,42 +22,42 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | You start from | Least you must give | Handles repeats | Shows clashes | On a phone | Work to build |
 |---|---|---|---|---|---|---|
 | Full event form | A button | Title, day and time | Common rules, with an end | Per person and room | Good, long page | Medium |
-| Quick event popover | A free slot in the calendar | Nothing: a slot is enough | Only under More options | One line, your week behind | Good, as a bottom sheet | Medium: placing and dragging |
+| Quick event popover | A free slot in the calendar | Nothing: a slot is enough | Simple ones, under More options | Your own week only | Good, as a bottom sheet | Medium: placing and dragging |
 | Recurrence editor with date preview | An event that exists | Rhythm and end | Best: every rule and exception | On each date | Good, dates below the rule | High: date rules |
 | Reschedule or cancel with impact | A booking that exists | New time, or a reason | This one, or this and later | Staff, room and guests | Good, one column | High: fees and messages |
 | Meeting time finder | The people | People and a length | No | Best: everybody side by side | Good, grid is turned | High: needs all calendars |
-| Natural language quick add | An empty line | One sentence | Simple ones: every second Tuesday | One line | Good, dictation works too | High: reading language |
+| Natural language quick add | An empty line | One sentence | Simple ones, with an end | Your own calendar only | Good, dictation works too | High: reading language |
 
 ## Options
 
 ### 1. Full event form (`full-event-form`)
 
-One page with every field: title, time, repeat, place and notes, with the people beside it. Best for: Meetings and appointments with other people, a room, notes or a repeat. The form behind “New event” and “Edit”. Avoid when: Somebody only wants to block an hour. Start with the quick popover and lead here.
+One page with every field: title, time, repeat, place and notes, with the people beside it. Best for: Meetings and appointments with other people, a room, notes or a repeat. The form behind “New event” and “Edit”. Avoid when: Somebody only wants to block an hour. Start with the quick popover and lead here. In the test: Predictable from top to bottom. It answers every question, but only after a time has been chosen.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/full-event-form.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/full-event-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/full-event-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/full-event-form.html)
 
 ### 2. Quick event popover (`name-it-in-place`)
 
-Click or drag in the calendar, type a title in the small box beside it, and press Enter. Best for: Your own or a team calendar where most entries are a title and a time. Avoid when: Every event needs several facts, such as client, service and price. Then open the full form at once.
+Click or drag in the calendar, type a title in the small box beside it, and press Enter. Best for: Your own or a team calendar where most entries are a title and a time. Avoid when: Every event needs several facts, such as client, service and price. Then open the full form at once. In the test: The quickest with a mouse: press, type, Enter. Anything with other people is out of its reach.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/name-it-in-place.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/name-it-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/name-it-in-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/name-it-in-place.html)
 
 ### 3. Recurrence editor with date preview (`repeats-as-dates`)
 
-Set how often it repeats and see every real date beside it. Fix the odd one right there. Best for: Classes, team meetings, regular visits, invoices and rosters: anything that happens again and must dodge holidays. Avoid when: It happens once, or “every week” without an end is all people ever choose. A select in the event form will do.
+Set how often it repeats and see every real date beside it. Fix the odd one right there. Best for: Classes, team meetings, regular visits, invoices and rosters: anything that happens again and must dodge holidays. Avoid when: It happens once, or “every week” without an end is all people ever choose. A select in the event form will do. In the test: Calm and exact: you see the dates, not a promise. It is a second step, not a way to add events.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/repeats-as-dates.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/repeats-as-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/repeats-as-dates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/repeats-as-dates.html)
 
 ### 4. Reschedule or cancel with impact (`move-or-cancel`)
 
-Choose a new time or cancel, and see beside it who is affected, the fee and the message. Best for: Appointments, classes and visits with clients, where a change costs money or trust. Avoid when: Only you are affected. Drag it in the calendar and offer Undo.
+Choose a new time or cancel, and see beside it who is affected, the fee and the message. Best for: Appointments, classes and visits with clients, where a change costs money or trust. Avoid when: Only you are affected. Drag it in the calendar and offer Undo. In the test: Reassuring: who, how much and which words are all there before the press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/move-or-cancel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/move-or-cancel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/move-or-cancel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/move-or-cancel.html)
 
 ### 5. Meeting time finder (`find-a-time-for-all`)
 
-Add people and a length. It offers the best times and shows everybody’s day side by side. Best for: Meetings of three or more people whose calendars you may see: teams, interviews, reviews. Avoid when: Most guests are from outside, so their calendars are hidden. Send a poll or a booking link.
+Add people and a length. It offers the best times and shows everybody’s day side by side. Best for: Meetings of three or more people whose calendars you may see: teams, interviews, reviews. Avoid when: Most guests are from outside, so their calendars are hidden. Send a poll or a booking link. In the test: The hard question becomes the easy one. For anything with two people it is too much machine.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/find-a-time-for-all.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/find-a-time-for-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/find-a-time-for-all-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/find-a-time-for-all.html)
 
 ### 6. Natural language quick add (`type-a-sentence`)
 
-Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below. Best for: People who live on the keyboard, a quick-add shortcut, and phones with dictation. Avoid when: Your users write in many languages, or every event needs fixed fields such as service and price.
+Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below. Best for: People who live on the keyboard, a quick-add shortcut, and phones with dictation. Avoid when: Your users write in many languages, or every event needs fixed fields such as service and price. In the test: By far the fastest for something new, and it shows what it understood while you type.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/type-a-sentence.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/type-a-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/type-a-sentence-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/type-a-sentence.html)
 
 ## Pitfalls
@@ -71,6 +72,32 @@ Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below
 - Showing somebody as free when you just cannot see their calendar.
 - Showing the title of other people’s private events to explain why they are busy. “Busy” is enough.
 - Storing a repeat in universal time. A 10 am class moves by an hour when the clocks change. Store local time and zone.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One form for everything, new and changed: **Full event form**. The only one that reached all four goals at both widths, in 4 to 9 presses
+- Best for Your own entries, with a calendar on a wide screen: **Quick event popover**. 2 presses to add, one pull to move. On a phone the same took 5 and 7
+- Best for Many new events from the keyboard, or by dictation: **Natural language quick add**. 1 press each for the single event and for the repeat with an end; the next best needed 2 and 5
+- Best for A series that has to dodge holidays: **Recurrence editor with date preview**. Showed all 10 dates before saving, and marked a holiday and a taken room in the series it opened with
+- Best for Others are booked and must hear of the change: **Reschedule or cancel with impact**. 2 presses moved the class and told 11 people. The popover moved it in 1 and told nobody
+- Best for Four busy people, any time that suits: **Meeting time finder**. 2 presses with the people filled in; the full form needed a guessed day and 9 presses in all
+
+Goals:
+1. Tomorrow at 4 I sit down with Marcus alone. Get it in.
+2. Somebody has to look over the staff plan at 10 every other Wednesday, up to the end of May.
+3. The Tuesday morning group has to go to Wednesday noon, and those who booked need to know.
+4. Get Marcus, Priya, Jo and Tim together for an hour next week, when none of them has something else.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Full event form | 4/4 | 6 | 4/4 | 5.8 | 4/4 | 6 | 4/4 | 5.5 | 0 |
+| Quick event popover | 2/4 | 5.8 | 4/4 | 4.5 | 2/4 | 8.3 | 4/4 | 3.5 | 0 |
+| Recurrence editor with date preview | 1/4 | 2 | 1/4 | 2.8 | 1/4 | 2 | 1/4 | 2.8 | 0 |
+| Reschedule or cancel with impact | 1/4 | 0.5 | 1/4 | 2.5 | 1/4 | 0.5 | 1/4 | 2.5 | 0 |
+| Meeting time finder | 2/4 | 2.5 | 2/4 | 3.3 | 2/4 | 2.8 | 2/4 | 3.3 | 1 |
+| Natural language quick add | 2/4 | 1.3 | 2/4 | 4.5 | 2/4 | 1.3 | 2/4 | 4.5 | 0 |
 
 ## Often used with it
 

@@ -3,7 +3,7 @@
 
 All products at one scale on a ruled shelf. Set your space to see what fits.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. In other lists every product fills its tile, so an 18 cm lamp looks as big as a 66 cm one. Here the range is drawn at one scale beside a known object, with your own space drawn behind each. Closest: Sofa Sizer lists the nearest sofas to typed sizes, Tangiblee compares chosen products at scale, ThisBig shows one product beside an object. We found no shop that lists and filters a range this way. It could fail with wrong sizes, photos in perspective, or where detail matters more.

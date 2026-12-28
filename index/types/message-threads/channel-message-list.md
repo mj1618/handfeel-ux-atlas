@@ -4,7 +4,7 @@
 One row per message, all on the left, with name and time.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams of about 5 to 50 in one room, where people read far more than they write.
 - Avoid when: Only two people talk, or many matters run at once.
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - System lines, deleted messages and your own ones do not count as new.
 - With hundreds of new messages the line gives the full number and it still opens at the first one; "Go to latest" is one press.
 - Muted: you only hear when somebody writes your name.
+- An edit changes the quote of that message too. The button says "Save" while you edit. Text you had half written when you press Edit comes back after Save or cancel.
 
 ## States
 
@@ -88,3 +89,12 @@ The same list. Thumbs up and Reply move into the menu behind three dots, which s
 - [Chronological thread](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/chronological-thread.md) in Discussion and question pages: All replies in the order they came, with a bar at the side that jumps in time.
 - Alternative to [Reactions and quick poll](https://mj1618.github.io/handfeel-ui-library/index/types/comments/quick-voices.md) in Comments and mentions: One press answers: a thumb under a comment, or a vote in a small poll.
 - Alternative to [Chat with open questions on top](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/open-questions.md): Questions to you stay on top of the chat until you answer them.
+
+## Tested by agents, not by people
+
+- Feel: Opens where you stopped and reads down like a page. The price is reading other people's talks too.
+- Reached 12 of 12 goals, 2.2 presses on average, ease 5.3 of 7
+- Easy: Opens at the line above the first of 21 new messages; The reply shows the line it answers, so talks that cross stay readable
+- Hard: Catching up means scrolling: about two screens at 1280, more on a phone; Who needs you is found only by looking for your name
+- Still open: No search, and no list of messages with your name
+- Verdict: ship

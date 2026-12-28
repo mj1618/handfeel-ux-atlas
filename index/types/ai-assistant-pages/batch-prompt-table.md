@@ -98,6 +98,7 @@ One column at a time with a switch, each row a small block, source above and ans
 - [Agents at work](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work.md): See what an AI agent is doing, answer its questions, and check that the work is right.
 - [Chat with a history sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md): One conversation fills the page. All earlier ones are in a list at the side.
 - Alternative to [Interactive answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/interactive-answer.md) in AI answers and sources: The answer is one sentence and a live table you can filter, sort and act on.
+- Alternative to [Cost estimate before you run it](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/estimate-before-run.md) in Usage and limits: Beside the button stands what this run will cost, and it changes with every setting.
 - Alternative to [Search across documents with AI](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-the-whole-archive.md) in AI answers and sources: One question reads every document and shows how many say what. Press a number to read them.
 
 ## Tested by agents, not by people

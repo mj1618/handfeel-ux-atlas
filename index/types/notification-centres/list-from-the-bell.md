@@ -96,7 +96,7 @@ The panel fills the screen, with a cross at the top right. The rows are the same
 - [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
 - Alternative to [Dismissible announcement bar](https://mj1618.github.io/handfeel-ui-library/index/types/banners/news-you-can-skip.md) in Banners and site-wide notices: A slim dark strip with one piece of news and a link. Close it once and it never returns.
 - Alternative to [Background task tray](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.
-- Alternative to [Notify when ready](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
+- Alternative to [Notify by email only if not seen](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/email-if-not-seen.md) in Notification preferences: News shows in the app first, then on the phone, then by email, only while you have not seen it.
 
 ## Tested by agents, not by people
 

@@ -85,33 +85,33 @@ Texts scroll past while one picture stays in place and changes with them. Best f
 
 agent-driven browser session, same goals on every option. Presses count clicks and taps, not scrolling or typed letters. Zero presses means the answer could be read; the first press then counts as right., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for A first overview of several features, also on a phone: **Feature grid**. Three of five goals answered without a press or a scroll at 1280 px, and all six features fit one phone screen (852 px).
-- Best for A claim people doubt, such as a fee or how fast the money comes: **Alternating feature rows**. Fee, time and the screen itself were read side by side without a press at both widths.
-- Best for People who ask how much work it is and how long it takes: **How it works steps**. Each step has its time in bold. The two working days were found without a press and need no reading of small print.
+- Best for A first overview of several features, also on a phone: **Feature grid**. The rough picture got ease 7 at both widths, and all six features fit about one phone screen (852 px).
+- Best for A claim people doubt, such as a fee or how fast the money comes: **Alternating feature rows**. The only option where time and fee were both read without a press, at both widths.
+- Best for People who ask how much work it is and how long it takes: **How it works steps**. Each step has its time in bold. It says little else: three goals needed the full list.
 - Best for Pictures of several features in little height: **Feature tabs with screenshot**. Four features and their pictures in one screen (800 px), one press for each picture, against 1,436 px for three rows.
-- Best for One feature that must stand out, seen mostly on wide screens: **Bento feature grid**. Four of five goals without a press at 1280 px. On a phone it grows to 2,025 px and the sizes no longer say anything.
-- Best for Visitors who come with one exact question: **Grouped feature list**. The hard goal got ease 7 only here: "us dollars" gave one result, marked as costing extra.
-- Best for Telling how one thing changes over time: **Sticky scroll features**. Late, reminded and paid are followed on the same invoice. Choose it for that only: it was the one option that missed a goal.
+- Best for One feature that must stand out, seen mostly on wide screens: **Bento feature grid**. Three of five goals without a press at 1280 px. On a phone it grows to 2,025 px and the sizes no longer say anything.
+- Best for Visitors who come with one exact question: **Grouped feature list**. The hard goal got ease 7 only here: a whole question about euros left two features, one marked as costing extra.
+- Best for Telling how one thing changes over time: **Sticky scroll features**. Late, reminded and paid are followed on the same invoice. For anything else it was the slowest: ease 3 for two goals at both widths.
 
 Goals:
-1. Clients forget about me. Will it nag them, so I never have to?
-2. Somebody settles with Visa tonight. How long until the cash lands?
-3. I mow a lawn all season for the same people. Can they be charged without me lifting a finger?
-4. Before trusting this, I want to inspect the screen clients end up on.
-5. Hard case: my best clients are American and hate converting. Is that handled, or is it extra?
+1. What would this do for a business like mine, roughly?
+2. My clients always settle late. Would this chase them for me, and what would they get?
+3. If somebody uses plastic, how soon do I have it and what do I lose on it?
+4. The same people owe me the same amount each month. Can that run without me?
+5. Hard case: I have a client overseas. Could I charge them in euros?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Feature grid | 5/5 | 0.4 | 5/5 | 6.6 | 5/5 | 0.4 | 5/5 | 6.2 | 0 |
-| Alternating feature rows | 5/5 | 0.4 | 5/5 | 5.8 | 5/5 | 0.4 | 5/5 | 5.2 | 0 |
-| How it works steps | 5/5 | 0.4 | 5/5 | 5.6 | 5/5 | 0.4 | 5/5 | 4.6 | 0 |
-| Feature tabs with screenshot | 5/5 | 0.6 | 5/5 | 6 | 5/5 | 0.6 | 5/5 | 5.4 | 0 |
-| Bento feature grid | 5/5 | 0.2 | 5/5 | 6.4 | 5/5 | 0.2 | 5/5 | 5.8 | 0 |
-| Grouped feature list | 5/5 | 0.6 | 5/5 | 5.8 | 5/5 | 1.2 | 5/5 | 5.4 | 0 |
-| Sticky scroll features | 4/5 | 0.6 | 4/5 | 3.6 | 4/5 | 0.6 | 4/5 | 3.2 | 2 |
+| Feature grid | 5/5 | 0.6 | 5/5 | 6.4 | 5/5 | 0.6 | 5/5 | 6 | 0 |
+| Alternating feature rows | 5/5 | 0.4 | 5/5 | 5.6 | 5/5 | 0.4 | 5/5 | 4.8 | 0 |
+| How it works steps | 5/5 | 0.8 | 5/5 | 4.8 | 5/5 | 0.8 | 5/5 | 4 | 0 |
+| Feature tabs with screenshot | 5/5 | 1 | 5/5 | 5.6 | 5/5 | 1 | 5/5 | 5.2 | 0 |
+| Bento feature grid | 5/5 | 0.4 | 5/5 | 6.2 | 5/5 | 0.4 | 5/5 | 5.2 | 0 |
+| Grouped feature list | 5/5 | 0.6 | 5/5 | 5.8 | 5/5 | 1 | 5/5 | 5.2 | 0 |
+| Sticky scroll features | 5/5 | 0.6 | 5/5 | 4.2 | 5/5 | 0.6 | 5/5 | 4 | 0 |
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Hero sections](https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md), [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md)
+[Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Hero sections](https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md), [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Landing page designs](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=feature-sections. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.json

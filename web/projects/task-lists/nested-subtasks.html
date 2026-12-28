@@ -138,7 +138,7 @@
     });
     if (focus) { const x = $(`[data-k="t${focus}"]`); if (x) { x.focus({ preventScroll: true }); x.scrollIntoView({ block: 'nearest' }); const c = caret ?? x.value.length; x.setSelectionRange(c, c); } }
   }
-  const fail = (text) => { ui.say(text); toast(text, { kind: 'info', ms: 3500, replace: 'level' }); };
+  const fail = (text) => { ui.say(text); toast(text, { kind: 'info', ms: 3500, replace: 'level', at: innerWidth < 640 ? 'top' : undefined }); };
   function indent(i, by) {
     const t = a[i], e = end(i), deepest = Math.max(...a.slice(i, e).map((x) => x.d));
     if (by > 0) { const p = prev(i); if (p < 0) return fail('There is no task above to put it under'); if (deepest + 1 >= DEEP) return fail(`${DEEP} levels is the most`); a[p].shut = false; }
@@ -157,7 +157,7 @@
     if (t.asWords || kids(at(t.id)).length) return; const v = t.title.trimEnd(), m = END.exec(v), w = m?.[1].toLowerCase(), d = !m ? null : w === 'tonight' ? D.today() : w === 'next week' ? D.addDays(D.today(), 7) : D.parse(w); if (!d) return;
     const old = t.due, show = () => { const x = $(`[data-k="t${t.id}"]`); if (!x) return; x.value = t.title; x.closest('.r').querySelector('.n--d').outerHTML = dateCell(t); };
     t.title = v.slice(0, m.index).trim(); t.due = D.iso(d); show();
-    toast(`Due ${when(t.due).replace(/^To/, 'to')}`, { action: 'Keep the words', onAction: () => { t.title = v; t.due = old; t.asWords = true; show(); } });
+    toast(`Due ${when(t.due).replace(/^To/, 'to')}`, { at: innerWidth < 640 ? 'top' : undefined, action: 'Keep the words', onAction: () => { t.title = v; t.due = old; t.asWords = true; show(); } });
   }
   const structure = (fn, n, box) => { const c = box?.selectionStart; if (fn(at(n))) paint(box ? n : null, c); else box?.focus(); ui.say(`Level ${a[at(n)].d + 1}`); };
   const add = (i, d, title = '') => { const t = T(d, title); a.splice(i, 0, t); return t.id; };

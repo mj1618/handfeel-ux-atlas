@@ -195,8 +195,10 @@
     5: '<svg viewBox="0 0 80 50"><path d="M8 44H72"/><path class="k" d="M22 28C30 18 44 18 50 24C50 16 60 14 62 20C62 28 52 34 42 35C34 35 28 32 22 28Z"/><path d="M62 20L74 24M42 35V44M36 34L33 44M22 28L12 26"/></svg>',
   };
   const NAME = { 50: 'kestrel', 20: 'lighthouse', 5: 'sandpiper' };
+  const TEENS = ['eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
   const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-  const word = (n) => WORDS[n] ?? String(n);
+  const TENS = ['', 'ten', 'twenty', 'thirty', 'forty'];
+  const word = (n) => WORDS[n] ?? TEENS[n - 11] ?? (n < 50 ? TENS[Math.floor(n / 10)] + (n % 10 ? '-' + WORDS[n % 10] : '') : String(n));
   const some = (n, d) => n === 1 ? `a ${d}` : `${word(n)} ${d}s`;
   const join = (list) => list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list.at(-1);
   const list = (c) => join(D.filter((d) => c[d]).map((d) => some(c[d], d)));
@@ -415,13 +417,24 @@
     if (!to) return [why];
     const out = {}, into = {};
     D.forEach((k) => { out[k] = Math.max(0, have[k] - to[k]); into[k] = Math.max(0, to[k] - have[k]); });
-    return [why, `Swap ${list(out)} for ${list(into)}`, () => { have = to; touched = true; paint(); say(); tellLater(); }];
+    return [why, `Swap ${list(out)} for ${list(into)}`, () => {
+      const was = have, old = touched;
+      have = to; touched = true; paint();
+      say(`Swapped ${list(out)} for ${list(into)}.`, 'Undo', () => { have = was; touched = old; paint(); say(); tellLater(); });
+    }];
   }
   function change(d, dir, repeat) {
     if (phase !== 'pick') return false;
     if (dir > 0) {
       const no = blocked(d);
-      if (no) { if (still()) rows[d].count.classList.remove('is-shake'); else shake(rows[d].count); if (!repeat || no[0].startsWith('Only') || !short()) say(...no); return false; }
+      if (no) { if (still()) rows[d].count.classList.remove('is-shake'); else shake(rows[d].count); 
+        const now = performance.now(), same = offerFor === d && now - offerAt < 8000;
+        if (same && !repeat && no[2] && now - offerAt > 350) { no[2](); return false; } // asked for it again, after reading the offer: that is a yes
+        if (repeat && $('say').firstElementChild.textContent === no[0]) return false;
+        if (!same) offerAt = now;
+        say(...no); offerFor = no[2] ? d : 0;
+        return false;
+      }
     } else if (!have[d]) { shake(rows[d].count); return false; }
     have[d] += dir; touched = true;
     if (!still()) rows[d].count.animate([{ transform: `translateY(${dir * -9}px)` }, { transform: 'none' }], { duration: 110, easing: 'ease-out' });
@@ -432,8 +445,9 @@
   function tellLater() { clearTimeout(speak); if (!hf.preview) speak = setTimeout(() => hf.announce(short() ? `$${short()} left to choose.` : `All $${total} chosen: ${list(have)}.`), 700); }
 
   /* ---- one line of help, news or repair ---- */
-  let offer = null;
+  let offer = null, offerFor = 0, offerAt = 0; // offerFor: the kind of note whose + brought the offer up
   function say(text, action, fn) {
+    offerFor = 0;
     const box = $('say'), [t, b] = box.children;
     const focused = document.activeElement === b;
     box.classList.toggle('is-news', !!text);
@@ -455,9 +469,9 @@
       r.count.textContent = have[d];
       r.count.setAttribute('aria-valuenow', have[d]); r.count.setAttribute('aria-valuemax', stock[d]);
       r.count.setAttribute('aria-valuetext', `${have[d]}, $${have[d] * d}`);
-      r.sub.textContent = !stock[d] ? 'None left' : stock[d] < 6 ? `Only ${stock[d]} here` : have[d] ? `$${have[d] * d}` : '';
+      r.sub.textContent = !stock[d] ? 'None left' : stock[d] < 6 ? `${have[d] ? `$${have[d] * d}, only` : 'Only'} ${stock[d]} here` : have[d] ? `$${have[d] * d}` : '';
       r.el.classList.toggle('is-out', !stock[d]);
-      r.less.setAttribute('aria-disabled', !have[d]); r.more.setAttribute('aria-disabled', !!no);
+      r.less.setAttribute('aria-disabled', !have[d]); r.more.setAttribute('aria-disabled', !!no && !no[2]); // a swap can still make room, so + is not dead
     }
     const isBest = done && D.every((d) => have[d] === best[d]);
     $('fill').textContent = done ? 'Fewest notes' : 'Fill the rest';
@@ -549,6 +563,11 @@
     else if (view === 'amount' && total) { go('mix'); paint(); rows[50].count.focus({ preventScroll: true }); }
   }
   $('back').addEventListener('click', back);
+
+  /* The second half of a double tap lands on whatever the new screen has put under the finger. It must not count. */
+  for (const t of ['pointerdown', 'click']) document.querySelector('.bmp').addEventListener(t, (e) => {
+    if (view !== 'other' && performance.now() - changedAt < 450 && (t === 'pointerdown' || e.detail)) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
 
   /* ---- keyboard ---- */
   let row = 0;

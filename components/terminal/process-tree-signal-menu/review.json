@@ -1,0 +1,147 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "on-call operator at three in the morning, half awake, server on fire",
+      "tasks": [
+        {
+          "task": "Find which parent process owns the runaway workers",
+          "completed": true,
+          "steps": 2,
+          "note": "T, then Left. The bar stayed on the same worker and the parent was in view at once."
+        },
+        {
+          "task": "Tag that whole branch and end it politely",
+          "completed": true,
+          "steps": 3,
+          "note": "C, K, Enter. The menu said 10 tagged processes and TERM was already chosen."
+        },
+        {
+          "task": "Deal with the one process that ignores the polite signal",
+          "completed": false,
+          "steps": 3,
+          "note": "Fine when the process was tagged. From the plain list, the log said that 1212 had not answered TERM, but K a few seconds later aimed at 1211. Completed after the fix."
+        },
+        {
+          "task": "Follow a process while the list keeps re-sorting",
+          "completed": true,
+          "steps": 1,
+          "note": "F. The bar stayed on 1205 over 4 seconds of updates and through a change of sort order."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "In the sorted list the next refresh put another process under the bar, right after a click or a signal. In 2 of 3 runs, clicking 1212 and pressing K opened the menu for 1207. After CONT to 4012 the next K aimed at 2963, and KILL ended the wrong process.",
+          "fixed": true,
+          "fix": "A click now follows the process that was clicked, and the bar stays with a single process that did not end after a signal. Three repeat runs all aimed at 1212."
+        },
+        {
+          "severity": "major",
+          "what": "Tags hidden by a filter were still signalled, and the menu did not say so: the list showed only ntpd, the menu said 2 tagged processes, and Enter ended two that were out of sight.",
+          "fixed": true,
+          "fix": "The menu warns how many targets are not shown in the list, and otherwise names what is tagged. The count is announced too."
+        },
+        {
+          "severity": "major",
+          "what": "Typing 19 for STOP with a pause between the digits chose KILL. A 1 typed soon after a 9 was ignored.",
+          "fixed": true,
+          "fix": "Digits no longer expire. A digit that does not continue a number starts a new one."
+        },
+        {
+          "severity": "minor",
+          "what": "A filter without matches left an empty table, and K did nothing without saying why.",
+          "fixed": true,
+          "fix": "The table says that nothing matches and how to clear the filter, and K explains itself in the log."
+        },
+        {
+          "severity": "minor",
+          "what": "With one forgotten tag elsewhere, K aimed at that process while the bar was on another, without pointing it out.",
+          "fixed": true,
+          "fix": "The menu adds: the tagged one, not the bar."
+        },
+        {
+          "severity": "minor",
+          "what": "With a filter on, the follow badge was cut off at the right edge.",
+          "fixed": true,
+          "fix": "The state badge moved to the first line, next to the host name."
+        },
+        {
+          "severity": "minor",
+          "what": "The log went on saying Following 1205 after moving the bar had ended it.",
+          "fixed": true,
+          "fix": "Moving away writes that the process is no longer followed."
+        },
+        {
+          "severity": "minor",
+          "what": "When the bar was placed with the arrow keys and follow is off, rows still slide under it, so a slow K can open on a neighbour. The menu names its target before anything is sent.",
+          "fixed": false,
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "System administrator on a server with every core busy",
+    "feel": "T and one press Left take you from a hot worker to the parent that keeps starting it, and the menu names its target before you send.",
+    "easy": [
+      "The bar stays on the same process when the list turns into a tree, so finding the owner took two keys.",
+      "The menu counts and names its targets, and says so when a filter hides them: 2 not shown in the list.",
+      "After the polite signal the log said that 9 of 10 had ended and named the one that had not. K then aimed at exactly that process."
+    ],
+    "hard": [
+      "Ending a single worker looks like success and is undone a moment later, when the parent starts a new one. Only a line in the log tells you to go for the parent.",
+      "P, M and N leave the tree without a word, so sorting a branch by processor load loses the family view.",
+      "Rows still move under the bar unless follow is on. The menu names the process, and that name has to be read."
+    ],
+    "scores": {
+      "learnability": 3,
+      "efficiency": 4,
+      "comfort": 4,
+      "feedback": 4,
+      "forgiveness": 4,
+      "delight": 3
+    },
+    "tasks": [
+      {
+        "task": "Find which parent process owns the runaway workers",
+        "completed": true,
+        "steps": 2,
+        "note": "T, Left. tilemill-sup, 1180."
+      },
+      {
+        "task": "Tag that whole branch and end it politely",
+        "completed": true,
+        "steps": 3,
+        "note": "C, K, Enter, with TERM already chosen. Also done with the mouse only."
+      },
+      {
+        "task": "Deal with the one process that ignores the polite signal",
+        "completed": true,
+        "steps": 3,
+        "note": "K, 9, Enter. The menu had 1212 as its target and turned red for KILL."
+      },
+      {
+        "task": "Follow a process while the list keeps re-sorting",
+        "completed": true,
+        "steps": 1,
+        "note": "F. The bar stayed on 713 while it moved from fourth to fifth place."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 17,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 4.76
+    },
+    "openIssues": [
+      "Starting the renderer again with R moves follow from the process you chose to the new one, without asking.",
+      "Pausing replaces the follow badge at the top, so while paused only the command row shows that follow is on.",
+      "In the plain list, with follow off, a slow K can open on a neighbour of the row you meant."
+    ],
+    "verdict": "ship"
+  }
+}

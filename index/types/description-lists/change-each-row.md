@@ -3,7 +3,7 @@
 
 Each row has a Change link. It opens a small dialog for that one value.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Account pages, subscriptions and "check your answers" pages, where a change has a price or a start date.

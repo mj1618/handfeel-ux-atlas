@@ -20,7 +20,10 @@
     "stepper progress",
     "dry run",
     "partial failure",
-    "retry failed"
+    "retry failed",
+    "row status column",
+    "progress per row",
+    "run a column"
   ],
   "tags": [
     "progress",
@@ -57,6 +60,11 @@
       "if": "The job goes through different kinds of work, and one of them cannot be undone",
       "use": "stages-with-names",
       "because": "People see which step is running, until when stopping is harmless, and what a stuck step needs."
+    },
+    {
+      "if": "The job changes records in a list, and people need some of those records before the rest is done",
+      "use": "state-on-each-row",
+      "because": "Each row says whether it is done, so the one order somebody needs can be used at once."
     },
     {
       "if": "It cannot be undone and a mistake would hit everybody",
@@ -119,6 +127,14 @@
         "2 to 30 minutes",
         "Every step can resume"
       ],
+      "state-on-each-row": [
+        "In the list, on each record",
+        "Yes, the states stay there",
+        "In the row, at once",
+        "Fix or Try again there",
+        "1 to 30 minutes",
+        "A state per record, live"
+      ],
       "try-a-few-first": [
         "On the page, in two rounds",
         "The rest waits for your yes",
@@ -158,7 +174,8 @@
     "A spinner that turns for ever. After about 30 seconds without movement, say since when and what you are doing about it",
     "Reading every number out to screen readers. Announce quarters, problems and the end",
     "Go on in the place where Stop was. A double press then stops and starts the job again",
-    "A start button that is back after Stop and begins from zero. It has to say \"Send the other 597\""
+    "A start button that is back after Stop and begins from zero. It has to say \"Send the other 597\"",
+    "A finished message only. When the job changes records in a list, people cannot tell whether the one they need is done, and wait for all"
   ],
   "usedIn": [
     "imports-exports",
@@ -289,6 +306,46 @@
       "url": "https://jira.atlassian.com/browse/JRACLOUD-82346",
       "publisher": "Atlassian",
       "howUsed": "A reported fault: the bar starts full while the real progress is near zero. Used for the pitfalls.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Run progress",
+      "url": "https://university.clay.com/docs/run-progress",
+      "publisher": "Clay",
+      "howUsed": "Each column of a table has its own progress bar over all rows, hidden ones too, with a breakdown: successful, running, failed.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Cells and runs",
+      "url": "https://docs.promptlayer.com/features/tables/cells-and-runs",
+      "publisher": "PromptLayer",
+      "howUsed": "Each cell has a state from queued to completed or failed. A failed one is opened, corrected and run again alone.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "How runs work",
+      "url": "https://www.texau.com/helpcenter/open-source/automation/how-runs-work",
+      "publisher": "TexAu",
+      "howUsed": "Cells say queued, running, filled, skipped or failed with the reason. The run goes on without the page, and a bar above counts and leads to the failed ones.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Run workflow column",
+      "url": "https://docs.airops.com/actions/grids/run-workflows-in-grid/run-workflow-column",
+      "publisher": "AirOps",
+      "howUsed": "Cells say Pending, the running step, Success or Error. The column heading runs the remaining rows or only those with errors.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Bulk e-mail invoices",
+      "url": "https://intercom.help/erp-go/en/articles/12060186-bulk-e-mail-invoices",
+      "publisher": "ERPGo",
+      "howUsed": "The same job as the demo: each invoice in the list changes from Emailing to Emailed or Failed, with the reason on it, and nobody has to stay.",
       "accessed": "2026-12-28",
       "verified": true
     }
@@ -783,7 +840,7 @@
       "usefulness": 54,
       "idea": "Named steps, one below the other: done, running now, still to come.",
       "bestFor": "Jobs made of different kinds of work: publish, migrate, close the month, pay everybody.",
-      "avoidWhen": "One step repeated many times: a bar with a count says more.",
+      "avoidWhen": "One step repeated many times: a bar with a count says more. Take agent-work/steps-in-plain-words when an AI chooses the steps and people may correct it on the way; this one when the steps are always the same.",
       "tradeoffs": {
         "gains": [
           "Explains why it takes so long",
@@ -898,6 +955,148 @@
         "projects",
         "logistics",
         "hr"
+      ]
+    },
+    {
+      "id": "state-on-each-row",
+      "name": "Progress on each table row",
+      "usefulness": 53,
+      "idea": "Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once.",
+      "bestFor": "Bulk work on records that people have in a list: sending invoices, getting prices, filling a column, printing labels.",
+      "avoidWhen": "The job makes one file, or works on records nobody has on screen. Take status-trackers/progress-in-a-list to follow orders over days; this one is for a job you started.",
+      "tradeoffs": {
+        "gains": [
+          "You can see whether the one record you need is done",
+          "Finished rows can be used while the others run",
+          "A failure stands on its own record, with its fix"
+        ],
+        "costs": [
+          "Failures sit on other pages of a long list. The count in the heading has to find them",
+          "A state and a lock per record on the server",
+          "Restless when many rows on screen change together",
+          "Fixing many is slower than in one list: open, save, next"
+        ]
+      },
+      "seenIn": [
+        "ERPGo bulk emailing of invoices",
+        "AirOps grids",
+        "TexAu tables",
+        "Clay tables",
+        "PromptLayer tables"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Page title and one line: \"Sending. About 2 minutes left. Sent invoices are ready to use, and you can leave this page.\"",
+          "Find field for a name or number, and a chip \"Showing Failed\" with a cross while a filter is on",
+          "The usual table: customer with number, due date, amount",
+          "One more column, last and wide enough for the longest reason. A status column that is there already does this work",
+          "Heading of that column: \"546 of 1,250 sent\", which opens the filter, \"5 failed\", Stop at the right, and a 4 px bar below",
+          "State in the row: Waiting; spinner and Sending; check and \"Sent 2:33 pm\"; red icon and the reason",
+          "Button at the end of the row only where it helps: Fix or Try again on a failed row, Skip on a waiting one",
+          "Pressing a row opens the record at the side, as on any other day"
+        ],
+        "flow": [
+          "Press Send 1,250 invoices. Every row changes from Not sent to Waiting, and the heading of the column turns into count and bar",
+          "Rows change to Sending and then to Sent, here and there, because the job follows invoice numbers and the list follows names",
+          "Find the one customer you need. It says Sent: open it and record the payment, while the others run",
+          "Open a waiting row and change it. It is held while it is open and goes out next, with the change",
+          "A row fails: its reason and a button stand in the row, and the count in the heading goes up",
+          "Press \"5 failed\": only those rows. Fix opens the record with the wrong entry selected. Save and send puts it first in the queue",
+          "The end: the bar and the marks go away, sent rows are quiet text, and only failed ones keep colour"
+        ],
+        "behaviour": [
+          "Rows keep their place and their height while results arrive, also when the table is sorted by state",
+          "A filter is a picture of the moment it was chosen: a fixed row stays there and says Sent. New failures are added at the end of the Failed list",
+          "The count and the filter cover all pages, not only the rows on screen",
+          "A row is locked only while it is worked on, for seconds: its text is grey, it opens for reading, and says when it can be changed",
+          "If the row that is open gets done, the panel changes from locked to usable by itself",
+          "A cause that may pass, such as no answer from the mail server, is tried three times before the row says failed. Its button is Try again. A cause in the data has Fix",
+          "Skip works at once, with Undo in the message. A skipped row has \"Send after all\"",
+          "Stop: those on their way are finished, the others say Not sent, and the button above the list says \"Send the other 659\"",
+          "After a stop, Try again or Save and send on one row sends only that one. The rest stays stopped",
+          "No movement for 30 seconds: amber bar, \"Not moving since 2:33 pm\", rows on their way say \"No answer yet\", and Try now",
+          "Send only the changed rows to the page, at most a few times a second. Rows off the screen are not drawn",
+          "States live on the server. Anyone who opens the list sees them, with the name of who started the job. Stop is for that person and for admins",
+          "The time in \"Sent 2:33 pm\" stays after the job. Failed stays until it is fixed or skipped"
+        ],
+        "states": [
+          "Start: the column says Not sent, the button says how many and how long",
+          "Running: all states next to each other",
+          "Only failed ones: chip, short list, a button in each row",
+          "Not moving: amber bar, since when, Try now",
+          "Stopped: how many went out, how many did not",
+          "Done: quiet, failed ones marked, the line above gives the totals",
+          "Started by a colleague: name and time, no Stop",
+          "Nothing found, or nothing with this state: one line and Show all rows"
+        ],
+        "keyboard": [
+          "Tab: heading (count, failed, Stop), then the name in each row and its button",
+          "Enter on a name: opens the record. Escape closes it, and the focus is back on the row",
+          "Enter in the field of a failed one: saves and sends",
+          "When a pressed button goes away, the focus moves to the name in the same row"
+        ],
+        "phone": "Each row is a card: name and amount, below it the state with its button. The heading of the column becomes a strip with count, failed, Stop and bar, and sticks to the top while the list scrolls. Skip is always visible. The record opens over the whole width. The lines above it keep their height in every state, so Stop never moves.",
+        "a11y": [
+          "The state is text in a normal table cell, so it is read with the row",
+          "Do not announce each row. Announce quarters, each failure with its name and reason, a stop and the end",
+          "Buttons carry the customer: \"Fix: Harbour Bakery\"",
+          "The spinner is hidden from screen readers, the word Sending is enough",
+          "The failed button is a toggle and says whether it is on"
+        ],
+        "copy": [
+          "One word for the state, in the words of the job: Waiting, Sending, Sent. For prices: Waiting, Updating, and then the price itself",
+          "The reason in place of the word Failed: \"No email address\"",
+          "Say that finished ones can be used: \"Sent invoices are ready to use\". People wait for all of them otherwise",
+          "After a stop use Not sent, never Waiting"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "small-screen-tables/two-line-rows",
+          "how": "Cards with the state as the last line, and the count stuck to the top"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same table, with the record in a second column, so the list stays in sight while one is fixed"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "A wall screen in the packing room: rows of today, the failed ones first, no buttons"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "One line per item that rewrites its own state, with finished ones scrolling away and failed ones listed at the end"
+        }
+      ],
+      "alternatives": [
+        "fix-while-it-runs",
+        "count-in-place",
+        "partly-done",
+        "status-trackers/progress-in-a-list",
+        "bulk-actions/bar-over-the-list"
+      ],
+      "states": [
+        "running",
+        "start",
+        "failed-only",
+        "stuck",
+        "stopped",
+        "done",
+        "started-by-a-colleague"
+      ],
+      "height": 800,
+      "width": "container",
+      "apps": [
+        "accounting",
+        "commerce",
+        "crm",
+        "logistics",
+        "analytics"
       ]
     },
     {

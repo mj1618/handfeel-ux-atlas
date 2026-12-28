@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. Left: file name, how and when it came in, zoom, and the document on grey
 3. Right, 440 to 500 px: one notice when something is wrong, then supplier, bill number, bill date and due date, the lines (text, amount, category), GST, total
 4. Under the total: one line that says whether lines and GST add up to it
-5. Foot that stays in view: "Not a bill" at the left, "Save and next" at the right
+5. Foot that stays in view: "Not a bill" at the left, with three ready reasons and one in own words, "Save and next" at the right
 
 ## Flow
 
@@ -91,12 +91,12 @@ The document is a strip of 216 px that stays under the top bar and scrolls to th
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - Alternative to [Transaction list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transaction-list-with-detail-panel.md) in Transaction history pages: A list at the left; the chosen payment with receipt, category and note at the right.
 - Alternative to [Shared queue with claim](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/take-the-next.md) in Work queues and triage: A team works from one list. Take one, and your name on it tells the others.
-- Alternative to [AI field suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/drafts-in-the-fields.md) in Writing and filling-in help: Empty fields get a suggested answer with its source; accept them one by one or all at once.
+- Alternative to [Prefilled form to check](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
 
 ## Tested by agents, not by people
 
 - Feel: Calm and quick: the paper answers every question, and nothing doubtful gets through.
-- Reached 10 of 10 goals, 3 presses on average, ease 5.9 of 7
-- Easy: Two presses for a bill with one smudged date; Five bills with four different problems took seven presses; A copy, a new bank account and a missing total are each explained in place; Date typed by hand and saved with the keyboard alone
-- Hard: On a phone only the top of the bill shows, so the total needs a scroll or the full-screen button; On a phone a missing total is below the first screen until you press save; "Not a bill" offers three fixed reasons and no free words
+- Reached 10 of 10 goals, 3.2 presses on average, ease 6.1 of 7
+- Easy: Two presses for a bill with one smudged date; Five bills with four different problems took seven presses; A copy, a new bank account and a missing total are each explained in place; Date typed by hand and saved with the keyboard alone; What is not a bill leaves with a ready reason or your own words
+- Hard: On a phone only the top of the bill shows, so the total needs a scroll or the full-screen button; On a phone a missing total is below the first screen until you press save
 - Verdict: ship

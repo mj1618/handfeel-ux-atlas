@@ -27,7 +27,7 @@
   .htf-ring[data-b="1"] { stroke-dasharray: 9 4; }
   .htf-ring[data-b="2"] { stroke-dasharray: .1 5.65; stroke-width: 2.4; stroke-linecap: round; }
   .htf-ring.is-lit { stroke: var(--accent); }
-  .htf-scale { font-size: 11px; fill: var(--text-muted); stroke: var(--bg); stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; text-anchor: middle; font-variant-numeric: tabular-nums; }
+  .htf-scale { font-size: 11px; fill: color-mix(in srgb, var(--text) 45%, var(--text-muted)); stroke: var(--bg); stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; text-anchor: middle; font-variant-numeric: tabular-nums; }
   .htf-north { font-size: 12px; font-weight: 700; fill: var(--text); stroke: var(--bg); stroke-width: 6px; paint-order: stroke; text-anchor: middle; }
   .htf-ahead { fill: var(--text); opacity: .09; transition: opacity var(--dur-2), fill var(--dur-2); }
   .htf-ahead.is-on { fill: var(--accent); opacity: .38; }
@@ -73,10 +73,9 @@
   .htf-compass { width: 38px; text-align: center; font-size: 13px; font-weight: 600; color: var(--text-muted); }
 
   .htf button.htf-roll { flex: 1; position: relative; overflow: hidden; text-align: left; background: var(--surface-2); }
-  .htf-row { position: absolute; left: 14px; right: 34px; top: 4px; height: 30px; display: flex; align-items: center; gap: 9px; white-space: nowrap; font-size: 15px; font-weight: 650; }
+  .htf-row { position: absolute; left: 14px; right: 30px; top: 4px; height: 30px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; white-space: nowrap; font-size: 14px; line-height: 16px; font-weight: 650; }
   .htf-row svg { margin: 0; flex: none; color: var(--accent); }
   .htf-tick { position: absolute; right: 11px; top: 11px; }
-  .htf-roll.is-tight .htf-row svg { display: none; }
   .htf-ask { position: absolute; left: 50%; transform: translateX(-50%); padding: 3px 12px; border-radius: 13px; background: var(--text); color: var(--bg); font-size: 14px; line-height: 20px; font-weight: 650; white-space: nowrap; pointer-events: none; z-index: 4; }
   .htf-ask[hidden] { display: none; }
 </style>
@@ -217,8 +216,9 @@
   }
 
   /* ---- drop, name, keep ---- */
+  const over = () => left <= 0 && !hf.preview;
   function drop(deg, r, from, speed = [0, 0]) {
-    if (mode === 'done') return;
+    if (over()) return;
     finish();
     r = clamp(r, 24, 77);
     const bearing = turn(deg + heading), b = bandOf(r);
@@ -240,6 +240,8 @@
     if (twin) { pick = 'same'; setMode('ask'); buzz([10, 60, 10]); return hf.announce(`Same ${nameOf(d).toLowerCase()}? Same bird or another.`); }
     store();
   }
+  // The place is a fact, the name is only our suggestion. If nobody touched it, it is not written down as heard.
+  function lapse() { if (!live.named) { live.sp = 'unsure'; paint(live); } confirm(); }
   function store() {
     keep(); const d = live; live = null; twin = null; dots.push(d);
     setMode('idle'); buzz(10);
@@ -255,7 +257,7 @@
   }
   const flying = [];
   // Whatever is open is closed the way that loses nothing.
-  function finish() { if (mode === 'pending' && live) { confirm(); } if (mode === 'ask') store(); settle(); }
+  function finish() { if (mode === 'pending' && live) lapse(); if (mode === 'ask') store(); settle(); }
   function settle() { if (mode === 'edit') live = null; aim = null; eye = -1; if (mode !== 'pending' && mode !== 'ask' && mode !== 'done') setMode('idle'); }
 
   function open(d) {
@@ -267,7 +269,6 @@
   }
   function closeEdit() { const p = past.at(-1)?.dots.find((o) => o.id === live.id); if (p && p.sp === live.sp && p.r === live.r && p.bearing === live.bearing) past.pop(); hf.announce(`${nameOf(live)}.`); live = null; setMode('idle'); }
   function tapDot(d) {
-    if (mode === 'done') return;
     if (d === live) return mode === 'pending' ? confirm() : mode === 'edit' ? closeEdit() : undefined;
     if (mode === 'ask' && d === twin) return answer('same');
     open(d);
@@ -276,16 +277,18 @@
   /* ---- the strip under the face ---- */
   const show = (...ids) => ['undo', 'say', 'compass', 'roll', 'remove', 'same', 'other', 'next'].forEach((id) => { $(id).hidden = !ids.includes(id); });
   function setMode(m) {
+    if (m === 'idle' && over()) m = 'done';                            // corrections after time lead back to the summary
     mode = m;
     const inDock = $('dock').contains(document.activeElement) ? document.activeElement : null;
-    if (m === 'pending') show('roll');
+    if (m === 'pending') show('undo', 'roll');
     else if (m === 'edit') show('roll', 'remove');
     else if (m === 'ask') show('same', 'other');
     else if (m === 'done') show('say', 'next');
     else if (m === 'browse') show('say');
     else show('undo', 'say', 'compass');
     if (inDock?.hidden) face.focus({ preventScroll: true });
-    $('roll').classList.toggle('is-tight', m === 'edit');
+    if (m === 'pending' || m === 'edit') labelRoll();
+    $('undo').setAttribute('aria-label', m === 'pending' ? 'Discard this dot' : 'Undo');
     $('say').classList.toggle('is-open', m === 'browse');
     $('ask').hidden = m !== 'ask';
     if (m === 'ask') { $('ask').textContent = `Same ${nameOf(live).toLowerCase()}?`; $('ask').style.top = at(relative(live), live.r)[1] > C ? '14px' : '172px'; choose(pick); }
@@ -297,7 +300,7 @@
   const mmss = () => `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
   let ahead = null;
   function words() {
-    $('undo').setAttribute('aria-disabled', !past.length);
+    $('undo').setAttribute('aria-disabled', !past.length && mode !== 'pending');
     $('compass').textContent = POINTS[Math.round(((heading % 360) + 360) % 360 / 45) % 8];
     const facing = mode === 'done' ? null : [...dots].sort((a, b) => Math.abs(relative(a)) - Math.abs(relative(b))).find((d) => Math.abs(relative(d)) <= 8) ?? null;
     if (facing !== ahead) { ahead = facing; $('ahead').classList.toggle('is-on', !!ahead); if (ahead && moved) { buzz(12); hf.announce(`${nameOf(ahead)} straight ahead.`); if (!still()) ahead.el.animate({ scale: [1, 1.350, 1] }, { duration: 300, easing: 'ease-out' }); } }
@@ -305,7 +308,7 @@
     if (aim) say(clock(aim.deg), BANDS[bandOf(aim.r)]);
     else if (mode === 'done') { const k = new Set(dots.map((d) => d.sp).filter((s) => s !== 'unsure')).size; say(`${n} bird${n === 1 ? '' : 's'}`, `${k} species`); }
     else if (mode === 'browse') say(nameOf(dots[eye]), where(dots[eye]).replace(', ', ' · '));
-    else if (ahead) say(`${nameOf(ahead)} ahead`, BANDS[bandOf(ahead.r)]);
+    else if (ahead) say(nameOf(ahead), `ahead, ${BANDS[bandOf(ahead.r)].replace(' to ', '\u2013')}`);
     else say(n ? `${n} bird${n === 1 ? '' : 's'}` : 'Listening', `${mmss()} left`);
   }
   let moved = false;
@@ -319,19 +322,20 @@
     if (!list.length) return;
     const base = Math.floor(pos);
     rows.forEach((el, i) => {
-      const n = base + i - 1, sp = wrap(n), off = n - pos;
-      if (el.dataset.s !== sp) { el.dataset.s = sp; el.querySelector('path').setAttribute('d', BIRDS[sp][2]); el.lastChild.textContent = BIRDS[sp][0]; }
+      const n = base + i - 1, sp = wrap(n), off = n - pos, ask = mode === 'pending' && !live?.named && sp === live?.sp ? '?' : '';
+      if (el.dataset.s !== sp + ask) { el.dataset.s = sp + ask; el.querySelector('path').setAttribute('d', BIRDS[sp][2]); el.lastChild.textContent = BIRDS[sp][0] + ask; }
       el.style.transform = `translateY(${off * 30}px) scale(${1 - Math.min(1, Math.abs(off)) * 0.14})`;
       el.style.opacity = clamp(1.15 - Math.abs(off) * 0.95, 0, 1);
       el.setAttribute('aria-hidden', Math.abs(off) > 0.5);
     });
   }
+  const labelRoll = () => $('roll').setAttribute('aria-label', `${nameOf(live)}. ${mode === 'edit' ? 'Done' : 'Confirm'}`);
   let sayTimer;
   function name(n) { // n: position in the list
     const sp = wrap(Math.round(n));
     if (sp === live.sp) return;
     live.sp = sp; paint(live); buzz(6);
-    $('roll').setAttribute('aria-label', `${nameOf(live)}. ${mode === 'edit' ? 'Done' : 'Confirm'}`);
+    labelRoll();
     clearTimeout(sayTimer); sayTimer = setTimeout(() => { if (live) hf.announce(nameOf(live)); }, 350);
   }
 
@@ -339,7 +343,7 @@
   let restTimer, browseTimer, spare = 0;
   function crown(n) {
     if (mode === 'pending' || mode === 'edit') {
-      want += n; drain = HOLD_MS; name(want);
+      live.named = true; want += n; drain = HOLD_MS; name(want);
       clearTimeout(restTimer); restTimer = setTimeout(() => { want = Math.round(want); wake(); }, 120);
       return wake();
     }
@@ -380,7 +384,7 @@
       if (mode === 'pending' || mode === 'edit') { live.r = r; drain = HOLD_MS; light(k - 1); setTimeout(() => light(-1), 250); refresh(); }
       else if (mode !== 'done' && mode !== 'ask') { startAim(aim?.deg ?? 0); aim.r = r; light(k - 1); refresh(); }
     } else if (k === '[' || k === ']') body(k === '[' ? -15 : 15);
-    else if (k === 'Backspace' || k === 'Delete') { if (mode === 'edit') remove(); else if (mode === 'ask') dropPending(true); else if (mode !== 'done') undo(); }
+    else if (k === 'Backspace' || k === 'Delete') { if (mode === 'edit') remove(); else if (mode === 'ask') dropPending(true); else undo(); }
     else if (k === 'Escape') {
       if (aim) { stopAim(); refresh(); } else if (mode === 'pending') dropPending(true); else if (mode === 'ask') { twin = null; dropPending(true); } else if (mode === 'edit') closeEdit(); else if (mode === 'browse') settle(); else return;
     } else if (k === 'Enter') {
@@ -416,7 +420,7 @@
     const [x, y] = local(e), p = polar(x, y), g = grab;
     g.x = x; g.y = y;
     g.trail.push([e.timeStamp, x, y]); while (g.trail.length > 2 && e.timeStamp - g.trail[0][0] > 60) g.trail.shift();
-    if (g.kind === 'wait' && Math.hypot(x - g.x0, y - g.y0) > 8 && mode !== 'done') {
+    if (g.kind === 'wait' && Math.hypot(x - g.x0, y - g.y0) > 8 && (!over() || (g.dot && !g.centre))) {
       if (g.dot && !g.centre) {                                          // pick a dot up to correct where it was
         g.kind = 'move';
         if (g.dot !== live) { finish(); keep(); }
@@ -445,11 +449,12 @@
       const cap = Math.min(1, 1.6 / (speed || 1));
       drop(end.deg, end.r, at(polar(g.x, g.y).deg, Math.min(84, polar(g.x, g.y).r)), v.map((q) => q * cap));
     } else if (g.kind === 'move') { refresh(); if (g.dot !== live) hf.announce(`${nameOf(g.dot)} moved to ${where(g.dot)}.`); buzz(10); }
-    else if (g.kind === 'wait' && ok && mode !== 'done') {
+    else if (g.kind === 'wait' && ok) {
       const p = polar(g.x, g.y);
       if (g.dot) return tapDot(g.dot);
       if (mode === 'edit') return closeEdit();
       if (mode === 'browse') return settle();
+      if (mode === 'done') return;
       if (g.centre) return [0, 1, 2].forEach((b) => swellRing(b, b * 70)); // a tap on yourself: the rings show where to go
       if (mode !== 'ask') drop(p.deg, p.r, [g.x, g.y]);
     }
@@ -461,7 +466,7 @@
   /* The name strip: roll it with a finger, or tap to accept. */
   let roll = null, rolled = false;
   $('roll').addEventListener('pointerdown', (e) => { if (e.button) return; touch = e.pointerType !== 'mouse'; roll = { id: e.pointerId, y: e.clientY, from: want }; rolled = false; $('roll').setPointerCapture(e.pointerId); });
-  $('roll').addEventListener('pointermove', (e) => { if (e.pointerId !== roll?.id || !live) return; const dy = roll.y - e.clientY; if (Math.abs(dy) > 5) rolled = true; if (rolled) { want = roll.from + dy / 26; drain = HOLD_MS; name(want); wake(); } });
+  $('roll').addEventListener('pointermove', (e) => { if (e.pointerId !== roll?.id || !live) return; const dy = roll.y - e.clientY; if (Math.abs(dy) > 5) rolled = true; if (rolled) { live.named = true; want = roll.from + dy / 26; drain = HOLD_MS; name(want); wake(); } });
   const endRoll = (e) => { if (e.pointerId !== roll?.id) return; roll = null; want = Math.round(want); wake(); };
   $('roll').addEventListener('pointerup', endRoll); $('roll').addEventListener('pointercancel', endRoll);
   $('roll').addEventListener('click', () => { if (rolled) { rolled = false; return; } if (mode === 'pending') confirm(); else if (mode === 'edit') closeEdit(); });
@@ -537,7 +542,7 @@
     }
     if (live) {
       const ring = live.el.querySelector('circle');
-      if (mode === 'pending') { if (!grab && !roll && !hold_) drain -= dt * 1000; ring.setAttribute('stroke-dasharray', `${clamp(drain / HOLD_MS, 0, 1)} 1`); busy = true; if (drain <= 0) confirm(); } else ring.setAttribute('stroke-dasharray', '0 1');
+      if (mode === 'pending') { if (!grab && !roll && !hold_) drain -= dt * 1000; ring.setAttribute('stroke-dasharray', `${clamp(drain / HOLD_MS, 0, 1)} 1`); busy = true; if (drain <= 0) lapse(); } else ring.setAttribute('stroke-dasharray', '0 1');
     }
     dots.forEach((d) => { if (d !== live) d.el.querySelector('circle').setAttribute('stroke-dasharray', '0 1'); });
     const link = $('link');
@@ -553,7 +558,7 @@
   if (!hf.preview) setInterval(() => {
     if (left <= 0 || document.hidden) return;
     left--;
-    if (!left) { stopAim(); finish(); setMode('done'); hf.announce(`Time. ${$('say').textContent}`); }
+    if (!left) { stopAim(); finish(); setMode('done'); hf.announce(`Time. ${$('say').firstChild.textContent}, ${$('say').lastChild.textContent}.`); }
     drawTime();
   }, 1000);
 

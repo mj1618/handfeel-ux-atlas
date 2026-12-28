@@ -95,9 +95,9 @@ The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Ch
 
 ## Tested by agents, not by people
 
-- Feel: Clear about time and quiet about price. The line at an hour settles what is too late without any sums.
-- Reached 8 of 10 goals, 5 presses on average, ease 3.8 of 7
+- Feel: Clear about time and quieter about price. The line at an hour settles what is too late without any sums.
+- Reached 8 of 10 goals, 3.8 presses on average, ease 4.8 of 7
 - Easy: Who arrives in time, and how much is left over; A night or a long wait on the way cannot be missed
-- Hard: Finding the cheapest without the price order; On a phone the bars are small and say little beside the times
+- Hard: Comparing prices: the lowest is marked, the rest is one small column; On a phone the bars are small and say little beside the times
 - Still open: On a phone the bars add little; most of the work is done by “Be there by” and the times
 - Verdict: ship-with-caveats

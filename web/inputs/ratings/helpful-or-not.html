@@ -52,12 +52,12 @@
     main.append(el);
     const $ = (s) => el.querySelector(s), after = $('.after'), why = $('.why'), no = $('[data-v=no]'), yes = $('[data-v=yes]');
     /* The answer counts at the first press. Pressing the same button again takes it back. */
-    const vote = (v) => {
+    const vote = (v, back) => {
       yes.setAttribute('aria-pressed', v === 'yes'); no.setAttribute('aria-pressed', v === 'no'); no.setAttribute('aria-expanded', v === 'no'); why.hidden = v !== 'no';
-      after.textContent = v === 'yes' ? 'Thank you. Your answer is counted.' : v === 'no' ? 'Your answer is counted.' : ''; after.hidden = !v;
+      after.textContent = v === 'yes' ? 'Thank you. Your answer is counted.' : v === 'no' ? 'Your answer is counted.' : back ? 'Your answer was removed.' : ''; after.hidden = !v && !back;
     };
     /* The second click of a double click must not take the answer back */
-    el.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b && e.detail < 2) vote(b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.v); if (e.target.closest('[href="#support"]')) { e.preventDefault(); ui.toast('Opens the contact form with this page’s name filled in'); } });
+    el.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b && e.detail < 2) { const on = b.getAttribute('aria-pressed') === 'true'; vote(on ? '' : b.dataset.v, on); } if (e.target.closest('[href="#support"]')) { e.preventDefault(); ui.toast('Opens the contact form with this page’s name filled in'); } });
     const send = () => { why.hidden = true; no.setAttribute('aria-expanded', false); after.innerHTML = 'Thank you. This goes to the people who write these pages. <a class="ui-link" href="#support">Contact support</a> if you still need an answer.'; };
     why.addEventListener('submit', (e) => { e.preventDefault(); send(); no.focus(); });
     vote(start.vote || ''); if (start.reason) $(`[value="${start.reason}"]`).checked = true; if (start.sent) send();

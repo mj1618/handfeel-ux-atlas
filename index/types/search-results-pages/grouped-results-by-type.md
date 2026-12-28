@@ -3,7 +3,7 @@
 
 The best three or four of every kind on one page, each group with See all.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: One search over a whole business, a library or a site, by people who do not know where the answer is

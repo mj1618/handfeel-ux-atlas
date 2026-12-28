@@ -43,6 +43,7 @@
   .lsd-log ol { height: 100%; overflow: hidden; margin: 0; padding: 2px 12px 0; list-style: none; }
   .lsd-log li { display: flex; gap: 10px; margin-bottom: 7px; }
   .lsd-log li code { font: inherit; color: var(--warn); }
+  .lsd-log li span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
 
   .lsd-diff { display: flex; flex-direction: column; padding: 0 0 2px; }
   .lsd-tabs { flex: none; display: flex; gap: 4px; margin: -11px 0 2px 10px; }
@@ -57,7 +58,7 @@
   .lsd-rows { position: relative; min-height: 100%; outline: 0; user-select: none; -webkit-user-select: none; cursor: default; }
   .lsd-h { height: 28px; padding: 6px 12px 0; color: var(--text-muted); white-space: pre; }
   .lsd-h b { color: var(--info); font-weight: 400; } .lsd-h.is-sel b, .lsd-h.is-sel { color: var(--text); font-weight: 700; }
-  .lsd-l { display: grid; grid-template-columns: 78px 24px minmax(0, 1fr); height: 20px; white-space: pre; tab-size: 2; color: var(--text-muted); }
+  .lsd-l { display: grid; grid-template-columns: 78px 24px minmax(0, 1fr); min-height: 20px; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; color: var(--text-muted); }
   .lsd-l > :first-child { display: grid; grid-template-columns: 1fr 1fr; text-align: right; color: var(--text-muted); touch-action: none; cursor: ns-resize; }
   .lsd-l > :nth-child(2) { text-align: center; font-weight: 700; }
   .lsd-l.is-add, .lsd-l.is-del { color: var(--text); }
@@ -88,6 +89,7 @@
   .lsd-form label { white-space: nowrap; color: var(--accent); font-weight: 700; }
   .lsd-form input { flex: 1; min-width: 0; height: 32px; padding: 0 10px; border: 1px solid var(--text-muted); border-radius: calc(var(--radius) * .35); background: var(--surface); color: var(--text); font: inherit; caret-color: var(--accent); }
   .lsd-form input::placeholder { color: var(--text-muted); opacity: 1; }
+  .lsd-form input[aria-invalid=true] { border-color: var(--bad); } .lsd-form input[aria-invalid=true]::placeholder { color: var(--bad); }
   .lsd-form input:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
   .lsd .lsd-form button { height: 32px; padding: 0 10px; background: var(--surface-2); border-radius: calc(var(--radius) * .35); }
   .lsd .lsd-form button[type=submit] { background: var(--accent); color: var(--on-accent); font-weight: 700; }
@@ -116,7 +118,7 @@
   </section>
   <footer class="lsd-foot">
     <div id="lsd-bar"><div class="lsd-say" id="lsd-say"></div><div class="lsd-keys" id="lsd-keys" role="toolbar" aria-label="Commands"></div></div>
-    <form class="lsd-form" id="lsd-form" hidden autocomplete="off"><label for="lsd-msg" id="lsd-lab"></label><input id="lsd-msg" type="text" maxlength="72" placeholder="what changes, in a few words" spellcheck="false"><button type="submit">Enter commit</button><button type="button" id="lsd-nope">Esc back</button></form>
+    <form class="lsd-form" id="lsd-form" hidden autocomplete="off"><label for="lsd-msg" id="lsd-lab"></label><input id="lsd-msg" type="text" placeholder="what changes, in a few words" spellcheck="false"><button type="submit">Enter commit</button><button type="button" id="lsd-nope">Esc back</button></form>
   </footer>
 </main>
 
@@ -240,7 +242,7 @@
 
   /* ---- state. The staged flag on each line is the whole index: both views are derived from it every time ---- */
   let S = load();
-  let ui = { file: 0, side: 'u', mode: 'hunk', cur: 0, anchor: 0, sticky: false };
+  let ui = { file: 0, side: 'u', mode: 'hunk', cur: 0, other: 0, anchor: 0, sticky: false }; // other: where you were on the other side
   let undo = [], redo = [], draft = '';
   const file = () => S.files[ui.file];
   const changed = (f) => f.lines.filter((l) => l.t !== ' ');
@@ -279,7 +281,7 @@
   function pick() {
     flat = hunks.flatMap((h) => h.rows);
     if (!flat.length) { picked = new Set(); return; }
-    if (!flat.some((r) => r.id === ui.cur)) ui.cur = hunks[0].ids[0];
+    if (!flat.some((r) => r.id === ui.cur)) { const all = hunks.flatMap((h) => h.ids); ui.cur = all.find((id) => id >= ui.cur) ?? all.at(-1); } // gone: the next change after it
     if (ui.mode === 'hunk') { const h = hunks[hunkOf(ui.cur)]; ui.cur = h.ids[0]; ui.anchor = 0; ui.sticky = false; picked = new Set(h.ids); return; }
     let i = flat.findIndex((r) => r.id === ui.cur), j = ui.anchor ? flat.findIndex((r) => r.id === ui.anchor) : i;
     if (j < 0) { j = i; ui.anchor = 0; ui.sticky = false; }
@@ -330,11 +332,11 @@
       const verb = ui.side === 'u' ? 'Stage' : 'Unstage';
       act.innerHTML = `${verb} ${ui.mode === 'hunk' ? 'hunk' : picked.size === 1 ? 'line' : picked.size + ' lines'}`;
       act.setAttribute('aria-label', `${verb} ${plural(picked.size)}`);
-      act.style.transform = `translateY(${top + (ui.mode === 'hunk' ? 3 : -2)}px)`;
       const head = ui.mode === 'hunk', curEl = head ? sel[0] : $('l' + ui.cur);
       box.setAttribute('aria-activedescendant', curEl.id);
-      const pad = 44, y0 = head ? top : curEl.offsetTop, y1 = head ? Math.min(top + h, top + scroller.clientHeight - pad) : y0 + 20;
+      const pad = 44, y0 = head ? top : curEl.offsetTop, y1 = head ? Math.min(top + h, top + scroller.clientHeight - pad) : y0 + curEl.offsetHeight;
       if (y0 < scroller.scrollTop + (head ? 0 : pad)) scroller.scrollTop = y0 - (head ? 6 : pad); else if (y1 > scroller.scrollTop + scroller.clientHeight - (head ? 6 : pad)) scroller.scrollTop = y1 - scroller.clientHeight + (head ? 6 : pad);
+      act.style.transition = ''; place();
     } else box.removeAttribute('aria-activedescendant');
     box.setAttribute('aria-label', `${ui.side === 'u' ? 'Unstaged' : 'Staged'} changes in ${file().path}`);
 
@@ -367,14 +369,26 @@
     $('title').textContent = changed(file()).length ? file().path : ''; $('clean').hidden = S.files.some((f) => changed(f).length);
     keys();
   }
+  // The button sits on the first selected line you can see. It never covers the end of that line: then it moves one line up.
+  function place() {
+    const sel = [...box.querySelectorAll('.is-sel')]; if (!sel.length || act.hidden) return;
+    const edge = scroller.scrollTop, first = sel.find((el) => el.offsetTop >= edge) ?? sel.at(-1);
+    let y = first.offsetTop + (first.classList.contains('lsd-h') ? 3 : -2);
+    if (first.dataset.id) {
+      const text = document.createRange(); text.selectNodeContents(first.lastChild);
+      if (text.getBoundingClientRect().right > act.getBoundingClientRect().left - 4) y -= 22;
+    }
+    act.style.transform = `translateY(${first.offsetTop < edge ? y : Math.max(edge + 2, y)}px)`;
+  }
+  scroller.addEventListener('scroll', () => { act.style.transition = 'none'; place(); });
   const count = (side) => S.files.reduce((n, f) => n + pending(f, side).length, 0);
   const nextFile = () => { for (let k = 1; k < S.files.length; k++) { const i = (ui.file + k) % S.files.length; if (pending(S.files[i], 'u').length) return i; } return -1; };
 
   const inFiles = () => $('files').contains(document.activeElement);
   function keys() {
-    const go = ui.side === 'u' ? 'stage' : 'unstage', what = ui.mode === 'hunk' ? 'hunk' : picked.size > 1 ? `${picked.size} lines` : 'line';
+    const go = !picked.size ? 'nothing to' : ui.side === 'u' ? 'stage' : 'unstage', what = !picked.size ? (ui.side === 'u' ? 'stage' : 'unstage') : ui.mode === 'hunk' ? 'hunk' : picked.size > 1 ? `${picked.size} lines` : 'line', clean = !count('u') && !count('s');
     const list = inFiles() ? [['Space', 'space', pending(file(), 'u').length ? 'stage whole file' : 'unstage whole file'], ['Enter', 'enter', 'open diff'], ['C', 'commit', 'commit'], ['Z', 'undo', 'undo']]
-      : [['Space', 'space', `${go} ${what}`], ['A', 'mode', ui.mode === 'hunk' ? 'single lines' : 'whole hunks'], ['V', 'range', ui.sticky ? 'end range' : 'range', ui.sticky], ['Tab', 'flip', ui.side === 'u' ? 'staged side' : 'unstaged side'], ['C', 'commit', 'commit'], ['Z', 'undo', 'undo'], ['Esc', 'back', ui.sticky ? 'drop range' : ui.mode === 'line' ? 'whole hunks' : 'files']];
+      : [['Space', 'space', `${go} ${what}`], ['A', 'mode', ui.mode === 'hunk' ? 'single lines' : 'whole hunks'], ['V', 'range', ui.sticky ? 'end range' : 'range', ui.sticky], ['Tab', 'flip', ui.side === 'u' ? 'staged side' : 'unstaged side'], ['C', 'commit', 'commit'], ['Z', 'undo', 'undo'], ['Esc', 'back', ui.sticky ? 'drop range' : ui.mode === 'line' ? 'whole hunks' : 'files']].filter(([, d]) => flat.length || !['space', 'mode', 'range', ...(clean ? ['flip', 'commit', 'back'] : [])].includes(d));
     const html = list.map(([k, d, t, on]) => `<button type="button" tabindex="-1" data-do="${d}"${on === undefined ? '' : ` aria-pressed="${on}"`}><kbd>${k}</kbd> ${t}</button>`).join('');
     if ($('keys').dataset.html !== html) { $('keys').innerHTML = html; $('keys').dataset.html = html; }
   }
@@ -394,7 +408,7 @@
     if (inFiles()) {
       const f = file(), to = pending(f, 'u').length > 0, ids = pending(f, to ? 'u' : 's').map((l) => l.id);
       if (!ids.length) return;
-      const moved = transfer(ids, to); ui.side = 'u'; ui.mode = 'hunk'; draw({ moved, dir: to ? 1 : -1 });
+      const moved = transfer(ids, to); if (ui.side === 's') { ui.side = 'u'; ui.cur = ui.other; ui.other = 0; } ui.mode = 'hunk'; draw({ moved, dir: to ? 1 : -1 });
       return say(`${to ? 'Staged' : 'Unstaged'} all ${plural(ids.length)} of ${f.path}.`);
     }
     if (!flat.length) return say(ui.side === 'u' ? 'Nothing left to stage in this file.' : 'Nothing staged in this file.', true);
@@ -430,8 +444,8 @@
     else { ui.mode = 'line'; ui.anchor = ui.anchor || ui.cur; ui.sticky = true; say('Range started. Move to grow it.'); }
     draw({ jump: true });
   }
-  function flip(side = ui.side === 'u' ? 's' : 'u') { if (side === ui.side) return; ui.side = side; ui.anchor = 0; ui.sticky = false; ui.cur = 0; scroller.scrollTop = 0; draw({ jump: true }); say(`${side === 'u' ? 'Unstaged' : 'Staged'} changes, ${plural(pending(file()).length)}.`); }
-  function openFile(i) { ui = { ...ui, file: i, cur: 0, anchor: 0, sticky: false, side: 'u', mode: 'hunk' }; scroller.scrollTop = 0; draw({ jump: true }); }
+  function flip(side = ui.side === 'u' ? 's' : 'u') { if (side === ui.side) return; ui.side = side; ui.anchor = 0; ui.sticky = false; [ui.cur, ui.other] = [ui.other, ui.cur]; scroller.scrollTop = 0; draw({ jump: true }); say(`${side === 'u' ? 'Unstaged' : 'Staged'} changes, ${plural(pending(file()).length)}.`); }
+  function openFile(i) { ui = { ...ui, file: i, cur: 0, other: 0, anchor: 0, sticky: false, side: 'u', mode: 'hunk' }; scroller.scrollTop = 0; draw({ jump: true }); }
   function leave() {
     if (ui.sticky || ui.anchor) { ui.sticky = false; ui.anchor = 0; draw({ jump: true }); }
     else if (ui.mode === 'line') mode();
@@ -450,11 +464,13 @@
   function ask() {
     const n = count('s');
     if (!n) return say('Nothing is staged yet, so there is nothing to commit.', true);
-    $('bar').hidden = true; $('form').hidden = false; $('lab').textContent = `Commit ${plural(n)}`; $('msg').value = draft; $('msg').focus();
+    $('bar').hidden = true; $('form').hidden = false; $('lab').textContent = `Commit ${plural(n)}`; $('msg').value = draft; $('msg').placeholder = 'what changes, in a few words'; $('msg').removeAttribute('aria-invalid'); $('msg').focus();
   }
+  // Going somewhere else puts the form away and keeps what was typed.
+  function stash() { if ($('form').hidden) return; draft = $('msg').value.trim(); $('form').hidden = true; $('bar').hidden = false; }
   function answer(ok) {
     const text = $('msg').value.trim();
-    if (ok && !text) { $('msg').placeholder = 'a commit needs a message'; hf.announce('A commit needs a message.'); return; }
+    if (ok && !text) { $('msg').value = ''; $('msg').placeholder = 'a commit needs a message'; $('msg').setAttribute('aria-invalid', 'true'); $('msg').focus(); hf.announce('A commit needs a message.'); return; }
     draft = text; $('form').hidden = true; $('bar').hidden = false;
     if (!ok) { box.focus({ preventScroll: true }); draw({ jump: true }); return; }
     const n = count('s'), hash = (Math.imul(undo.length + 77, 2654435761) >>> 4).toString(16).padStart(7, 'a').slice(0, 7);
@@ -462,7 +478,7 @@
     for (const f of S.files) f.lines = f.lines.filter((l) => !(l.t === '-' && l.staged)).map((l) => (l.staged ? { ...l, t: ' ', staged: false } : l));
     S.log.unshift([hash, text]);
     if (!changed(file()).length) { const i = S.files.findIndex((f) => changed(f).length); if (i >= 0) ui.file = i; }
-    ui = { ...ui, side: 'u', mode: 'hunk', cur: 0, anchor: 0, sticky: false };
+    ui = { ...ui, side: 'u', mode: 'hunk', cur: 0, other: 0, anchor: 0, sticky: false };
     draw({ jump: true }); box.focus({ preventScroll: true });
     const left = count('u');
     say(`Committed ${plural(n)}: ${text}. ${left ? plural(left) + ' still here' : 'Nothing left over'}.`, false, `<code>${hash}</code> ${esc(text)}. ${left ? `${plural(left)} still here, not committed` : 'Nothing left over'}.`);
@@ -474,9 +490,9 @@
   addEventListener('keydown', (e) => {
     if (e.isComposing) return;
     const el = document.activeElement, k = e.key;
-    if (el === $('msg')) { if (k === 'Escape') { e.preventDefault(); answer(false); } return; }
+    if (!$('form').hidden) { if (k === 'Escape') { e.preventDefault(); answer(false); } return; }
     if (k.toLowerCase() === 'z' && (e.metaKey || e.ctrlKey) && !e.altKey) { e.preventDefault(); return e.shiftKey ? travel(redo, undo, 'redo') : DO.undo(); }
-    if (e.metaKey || e.ctrlKey || e.altKey || !$('form').hidden) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
     const files = inFiles(), diff = el === box || el === document.body || el === scroller;
     if (!files && !diff && (k === 'Enter' || k === ' ' || k === 'Tab')) return; // an ordinary button
     if (k === 'Tab') { if (el !== box || e.shiftKey) return; flip(); }
@@ -498,7 +514,7 @@
     e.preventDefault();
   });
   const panes = () => { const f = inFiles(); root.classList.toggle('in-diff', !f); $('filebox').classList.toggle('is-active', f); $('diffbox').classList.toggle('is-active', !f && (hf.preview || document.activeElement === box)); keys(); };
-  document.addEventListener('focusin', panes); document.addEventListener('focusout', () => setTimeout(panes, 0));
+  document.addEventListener('focusin', (e) => { if (!$('form').contains(e.target)) stash(); panes(); }); document.addEventListener('focusout', () => setTimeout(panes, 0));
 
   /* ---- pointer: press a line to take it, pull to take more ---- */
   let drag = null;
@@ -536,6 +552,7 @@
   $('u').addEventListener('click', () => { box.focus({ preventScroll: true }); flip('u'); }); $('s').addEventListener('click', () => { box.focus({ preventScroll: true }); flip('s'); });
   $('files').addEventListener('click', (e) => { const b = e.target.closest('.lsd-file'); if (b) { openFile(+b.dataset.i); box.focus({ preventScroll: true }); } });
   $('commit').addEventListener('click', ask);
+  $('msg').addEventListener('input', () => $('msg').removeAttribute('aria-invalid'));
   $('form').addEventListener('submit', (e) => { e.preventDefault(); answer(true); });
   $('nope').addEventListener('click', () => answer(false));
 
@@ -545,7 +562,7 @@
 
   /* Gallery card: skip the rename, take the fix apart line by line, look at the staged side, take it all back. */
   if (hf.preview) {
-    const reset = () => { S = load(); undo = []; redo = []; ui = { file: 0, side: 'u', mode: 'hunk', cur: 0, anchor: 0, sticky: false }; scroller.scrollTop = 0; space(); };
+    const reset = () => { S = load(); undo = []; redo = []; ui = { file: 0, side: 'u', mode: 'hunk', cur: 0, other: 0, anchor: 0, sticky: false }; scroller.scrollTop = 0; space(); };
     reset();
     if (!hf.reducedMotion) {
       const script = [[1500, mode], [600, () => step(1)], [350, () => step(1, true)], [900, () => step(-1, true)], [200, () => step(-1, true)], [900, space], [800, () => step(1)], [500, () => step(1, true)], [900, space], [1400, () => flip()], [2200, () => flip()], [900, mode], [700, () => hop(1)], [800, space], [1600, DO.undo], [700, DO.undo], [700, DO.undo], [1200, reset]];

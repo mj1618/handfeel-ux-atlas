@@ -87,8 +87,8 @@ Numbers first, then the answer, then the other plans. A bar at the bottom keeps 
 - [Base plan plus add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/base-plus-add-ons.md): Tick the features you want and watch the total add up.
 - [Spending limit](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/your-own-ceiling.md) in Usage and limits: You type the most you want to spend a month, when to be told, and what stops at the limit.
 - Alternative to [Feature comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/everything-compared.md): Every feature on its own row, with plan names and buttons that stay on top.
+- Alternative to [Calculator with live result](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
 - Alternative to [Itemised usage bill](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/bill-so-far.md) in Billing, payment methods and cancelling: The bill of the running month, item by item, with an estimate of where it will end.
-- Alternative to [Instant quote form](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/instant-quote-form.md) in Quotes and approvals by customers: Answer a few questions and watch a price range get narrower beside them.
 
 ## Tested by agents, not by people
 

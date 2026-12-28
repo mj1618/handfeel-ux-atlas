@@ -114,7 +114,7 @@ const signBox = (host, { name = '', initials = false, mode = 'type' } = {}) => {
   const path = (s) => s.length > 1 ? `M${s.map((p) => p.join(' ')).join('L')}` : `M${s[0].join(' ')}l.1 .1`;
   const show = () => {
     const draw = mode === 'draw'; box.classList.toggle('is-draw', draw); svg.toggleAttribute('hidden', !draw); script.hidden = draw; clear.hidden = !draw || !strokes.length;
-    script.textContent = input.value.trim(); hint.textContent = draw ? (strokes.length ? '' : 'Sign here with a finger or the mouse') : input.value.trim() ? 'Your typed name is your signature' : 'Your name appears here as you type it';
+    script.textContent = input.value.trim(); script.style.fontSize = ''; if (!draw && script.scrollWidth > script.clientWidth) script.style.fontSize = `${Math.max(13, Math.floor(36 * script.clientWidth / script.scrollWidth) - 1)}px`; hint.textContent = draw ? (strokes.length ? '' : 'Sign here with a finger or the mouse') : input.value.trim() ? 'Your typed name is your signature' : 'Your name appears here as you type it';
     svg.innerHTML = strokes.map((s) => `<path class="ink" d="${path(s)}"/>`).join('');
   };
   const at = (e) => { const b = box.getBoundingClientRect(); return [Math.round(e.clientX - b.left), Math.round(e.clientY - b.top)]; };
@@ -125,7 +125,7 @@ const signBox = (host, { name = '', initials = false, mode = 'type' } = {}) => {
   input.oninput = () => { if (input.value.trim().includes(' ')) { $('#sg-name-e', host).hidden = true; input.removeAttribute('aria-invalid'); } show(); };
   host.addEventListener('ui:change', (e) => { if (!e.detail?.value) return; mode = e.detail.value; $('#sg-e', host).hidden = true; box.removeAttribute('aria-invalid'); show(); });
   const mark = () => {
-    if (mode === 'type') return `<span class="script">${esc(input.value.trim())}</span>`;
+    if (mode === 'type') return `<span class="script"${script.style.fontSize ? ` style="font-size:${script.style.fontSize}"` : ''}>${esc(input.value.trim())}</span>`;
     const p = strokes.flat(), x = p.map((q) => q[0]), y = p.map((q) => q[1]), l = Math.min(...x) - 4, t = Math.min(...y) - 4;
     return `<svg viewBox="${l} ${t} ${Math.max(...x) - l + 4} ${Math.max(...y) - t + 4}" role="img" aria-label="Drawn signature">${strokes.map((s) => `<path class="ink" d="${path(s)}"/>`).join('')}</svg>`;
   };
@@ -158,7 +158,7 @@ const status = () => {
 const main1 = () => is('expired') ? ['fresh', 'Ask for a new date'] : old ? ['v2', 'Open version 2'] : is('forwarded') ? ['mine', 'Ask to sign instead'] : done?.no ? null : ['jump', 'Accept and sign'];
 const price = () => `<div class="sum"><span>${done?.mark ? (two ? 'You signed for' : 'You accepted') : 'Total'}</span><strong>${money(TOTAL)}</strong><span class="quiet">Includes GST of ${money(gstIn(TOTAL))}</span></div>`;
 const others = () => `<div class="others"><button class="ui-btn" data-ui-dialog="ask">Ask a question</button>${locked || done ? '' : '<button class="ui-btn" data-ui-dialog="no">Decline</button>'}<button class="ui-btn ui-btn--icon" id="print" aria-label="Print or save as PDF" data-ui-tip="Print or save as PDF">${icon('printer')}</button></div>`;
-const askedHtml = () => `<p class="quiet">You asked ${CO.by.split(' ')[0]}</p><p>${esc(asked)}</p>`;
+const askedHtml = () => `<p class="quiet">Sent to ${CO.by.split(' ')[0]} just now</p><p>${esc(asked)}</p>`;
 const aside = () => { const go = main1(), left = daysTo(JOB.until); return `<aside class="side" id="sign" tabindex="-1" aria-label="Price and answer">${price()}
   ${done?.mark ? '' : `<p>${is('expired') ? `Ended ${day(JOB.until)}` : `<span class="until">Valid until ${day(JOB.until)}</span> <span class="quiet">(${many(left, 'day')} left)</span>`}</p>`}
   ${done?.mark ? (two ? `<section class="blk"><h2>Signatures</h2><ul class="who"><li><span class="is-ok">${icon('check')}</span><span class="ui-two"><span>${JOB.who}</span><small>${done.at}</small></span></li><li>${icon('clock')}<span class="ui-two ui-two--wrap"><span>James Whitfield</span><small>Link sent, not signed yet</small></span><button class="ui-btn ui-btn--sm" id="again">Send again</button></li></ul></section>` : `<div class="rec__sig"><span class="signed">${done.mark}</span><span>${esc(done.name)}</span><span class="quiet">${done.at}, for quote ${JOB.no}</span></div>`)
@@ -175,8 +175,8 @@ const draw = () => {
     <section class="blk"><h2>When you pay</h2>${payPlan(TOTAL)}</section>
     <div class="ui-accordion" id="terms"><details><summary>Terms</summary><p>The price does not change unless you ask for something else or we find something nobody could see. Then we stop, show you and agree a price in writing first. Our work is guaranteed for 7 years. You can cancel free of charge until the deposit is paid.</p></details></div></div>${aside()}</div></main>
     ${done || !go ? '' : `<div class="dock" id="dock"><div><b>${money(TOTAL)}</b><small>${is('expired') ? 'Ended' : 'Valid until'} ${day(JOB.until)}</small></div><button class="ui-btn ui-btn--primary" data-same="${go[0]}">${go[1]}</button></div>`}
-    <dialog class="ui-dialog ui-dialog--sheet" id="ask"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Ask ${CO.by.split(' ')[0]} a question</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="q">Your question</label><textarea class="ui-textarea" id="q" rows="4" autofocus></textarea><p class="ui-help">He answers by email. The quote stays open.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="q-go">Send question</button></div></dialog>
-    <dialog class="ui-dialog ui-dialog--sheet" id="no"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Decline this quote?</h2></div><div class="ui-dialog__body"><fieldset class="ui-choices"><legend>What is the main reason?</legend>${['It costs more than we planned', 'We chose somebody else', 'The dates do not suit us', 'We are not doing the work now'].map((t, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="${t}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('')}</fieldset></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it open</button><button class="ui-btn ui-btn--danger" data-ui-close="no">Decline quote</button></div></dialog>`;
+    <dialog class="ui-dialog ui-dialog--sheet" id="ask"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Ask ${CO.by.split(' ')[0]} a question</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="q">Your question</label><textarea class="ui-textarea" id="q" rows="4" autofocus aria-describedby="q-h"></textarea><p class="ui-error" id="q-e" hidden>${icon('alert', 'sm')}<span>Write your question first</span></p><p class="ui-help" id="q-h">He answers by email. The quote stays open.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="q-go">Send question</button></div></dialog>
+    <dialog class="ui-dialog ui-dialog--sheet" id="no"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Decline this quote?</h2></div><div class="ui-dialog__body"><fieldset class="ui-choices"><legend>What is the main reason? <span class="ui-label__hint">Optional</span></legend>${['It costs more than we planned', 'We chose somebody else', 'The dates do not suit us', 'We are not doing the work now'].map((t) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="${t}"><span>${t}</span></label>`).join('')}</fieldset></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it open</button><button class="ui-btn ui-btn--danger" data-ui-close="no">Decline quote</button></div></dialog>`;
   wire();
 };
 const wire = () => {
@@ -190,8 +190,8 @@ const wire = () => {
   on('reopen', () => { done = null; draw(); $('#sg-name').focus({ preventScroll: true }); toast('The quote is open again'); });
   const dock = $('[data-same]'); if (dock) dock.onclick = () => dock.dataset.same === 'jump' ? jump() : document.getElementById(dock.dataset.same)?.click();
   $$('.acc a').forEach((x) => { x.onclick = (e) => { e.preventDefault(); const t = $(x.getAttribute('href')), d = $('details', t); if (d) d.open = true; t.scrollIntoView({ block: 'center' }); }; });
-  $('#q-go').onclick = () => { const v = $('#q').value.trim(); if (!v) { $('#q').focus(); return; } asked = v; ui.close('ask'); $('#q').value = ''; $('.asked').innerHTML = askedHtml(); $('.asked').hidden = false; toast('Question sent to Marco'); };
-  $('#no').addEventListener('close', (e) => { if (e.target.returnValue !== 'no') return; done = { no: $('[name=why]:checked').value }; draw(); scrollTo(0, 0); $('#reopen').focus(); });
+  $('#q-go').onclick = () => { const v = $('#q').value.trim(); if (!v) { $('#q-e').hidden = false; $('#q').setAttribute('aria-invalid', 'true'); $('#q').focus(); return; } asked = v; ui.close('ask'); $('#q').value = ''; $('.asked').innerHTML = askedHtml(); $('.asked').hidden = false; $('.asked').scrollIntoView({ block: 'nearest' }); ui.say('Question sent to Marco'); };
+  $('#no').addEventListener('close', (e) => { if (e.target.returnValue !== 'no') return; done = { no: $('[name=why]:checked')?.value ?? 'none given' }; draw(); scrollTo(0, 0); $('#reopen').focus(); });
   seen?.disconnect(); box = null;
   if (!$('#f')) return;
   box = signBox($('#sg'), { name: is('signing') ? JOB.who : '' });

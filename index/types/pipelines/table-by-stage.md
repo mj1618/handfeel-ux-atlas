@@ -40,6 +40,7 @@ Rebuild it with the product's own components.
 - Grouping can be by stage, by owner or off
 - 25 rows per group, then a button for more. Search opens folded groups
 - Deals ticked and then filtered away are no longer ticked
+- A close date typed without a year is the next one, never one that has passed
 
 ## States
 
@@ -94,7 +95,7 @@ Each deal is a short row: tick box, company and what they want, value at the rig
 ## Tested by agents, not by people
 
 - Feel: The fastest for corrections: most changes are two or three presses in the row. A month's total can be had, but you build it.
-- Reached 8 of 10 goals, 4.2 presses on average, ease 4.7 of 7
+- Reached 12 of 14 goals, 3.7 presses on average, ease 5.3 of 7
 - Easy: Next activity, stage and date change in the row itself; Ticked deals are added up in the bar
 - Hard: The total of a month takes sorting and ticking; On a phone the stage is only in the opened deal
 - Still open: Ticking a range with one press needs Shift and a mouse. On a phone every deal is ticked one by one.

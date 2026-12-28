@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: People who search for "you or them", and customers who want to leave the other product
 - Avoid when: You cannot check the facts about the other one, or would have to hide where it is better
 - Gains: Answers a question buyers already have; Admitting a weakness makes the rest believable; Takes away the fear of switching with steps and a price; Sends the wrong customers away early
-- Costs: Gets old whenever the other one changes; Wrong claims can become a legal matter; One page for each rival; Always read as advertising
+- Costs: Gets old whenever the other one changes; Wrong claims can become a legal matter; One page for each rival; Always read as advertising; Answers only the points you listed
 - Seen in: Asana (one page for each competitor, with questions about switching), Vidyard, Mailchimp and Zendesk (examples in Unbounce’s guide)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/us-versus-them-page.html (add `?state=switching-help`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/us-versus-them-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/us-versus-them-page-phone.jpg)
@@ -84,7 +84,7 @@ Both columns stay next to each other with smaller pictures and short lists. In t
 ## Tested by agents, not by people
 
 - Feel: Advertising that you can believe, because it says when to buy the other one.
-- Reached 10 of 10 goals, 0.4 presses on average, ease 5.3 of 7
+- Reached 12 of 16 goals, 0.4 presses on average, ease 4.4 of 7
 - Easy: Both columns speak to a kind of person; The price with a trade-in is worked out on the page
 - Hard: You know that one side wrote it; On a phone the column that names who is ahead goes, bold is all that is left
 - Verdict: ship

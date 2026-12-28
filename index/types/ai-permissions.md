@@ -3,75 +3,103 @@
 
 Let an AI assistant do work for you, and be asked before it does something that matters.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: human in the loop, tool approval, permission prompt, allow once, always allow, agent permissions, approve AI action, autonomy settings, permission mode, auto mode, shadow mode, AI memory, guardrails, HITL, asking before acting.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If an assistant in a chat uses tools: sends, books, updates records: **Allow once or always** (`allow-once-or-always`). It is the pattern people already know, and “always allow” takes away the questions that are not worth asking.
-- If somebody outside will read the result: an email, a post, a quote: **Action preview and approval** (`this-act-this-effect`). A yes to “send an email” says nothing about the words. Here people read them, and fix them on the spot.
+- If an assistant in a chat uses tools: sends, books, updates records: **Allow once or always** (`allow-once-or-always`). A no takes one press, the routine question goes away in two, and it is the pattern people already know.
+- If somebody outside will read the result: an email, a post, a quote: **Action preview and approval** (`this-act-this-effect`). The whole text is open before the yes, and a wrong word is changed on the spot. Other forms hide it behind a press.
 - If one job leads to more than about five actions of the same kind: **Batch approval list** (`batch-approval`). Asked eleven times, people stop reading. One list with the odd cases on top gets a real look.
-- If the same people want more care for one job and more speed for the next: **Permission mode switch** (`permission-mode`). One switch beside the message sets how much is asked, and it can be changed while the work runs.
-- If you want people to hand over a task they do every week: **Autonomy proposal with track record** (`judged-by-past-cases`). Their own cases convince or warn them better than a promise. The differences become rules.
+- If the same people want more care for one job and more speed for the next: **Permission mode switch** (`permission-mode`). One switch beside the message sets how much is asked. It can be tightened while the work runs, and money is still asked.
+- If you want people to hand over a task they do every week: **Autonomy proposal with track record** (`judged-by-past-cases`). They see what it would have done with their own cases, and each difference becomes a rule. It takes more reading than any other form.
 - If the assistant learns facts about customers and habits: **Memory approval prompt** (`remember-this`). A wrong fact that nobody saw spoils every later answer. A sentence is quickly checked.
 
 ## Compare
 
 | Option | What gets the yes | You can change it first | Interruptions | Main risk | On a phone | Work to build |
 |---|---|---|---|---|---|---|
-| Allow once or always | One action, or its kind | No, only by saying so | Many, until always allowed | Yes without reading | Very good, three wide buttons | Small |
+| Allow once or always | One action, or its kind | Yes, in words: “until 11 January” | Many, until always allowed | Yes without reading | Very good, three wide buttons | Small |
 | Action preview and approval | One finished email or change | Best: edit it in place | One per action | Slow for many | Good, one long page | Medium: a preview per action |
 | Batch approval list | A whole list, minus unticked rows | Yes, open a row | One for the whole job | Rows go unread | Good, rows become cards | Medium: checks and partial failures |
-| Permission mode switch | Everything in this chat | Not in the fastest mode | You choose how many | Forgetting which mode is on | Good, as a bottom sheet | Medium: sort all actions by risk |
-| Autonomy proposal with track record | One kind of work, from now | Yes, by adding rules | None afterwards | Few cases prove little | Works, long to read | Large: dry runs and records |
-| Memory approval prompt | One fact for later | Yes, reword it | Now and then | Offered too often | Very good | Small, plus a list |
+| Permission mode switch | Everything in this chat | Yes, in words, until it leaves | You choose how many | Forgetting which mode is on | Good, as a bottom sheet | Medium: sort all actions by risk |
+| Autonomy proposal with track record | One kind of work, from now | Rules yes, email text no | None afterwards | Few cases prove little | Works, long page to scroll | Large: dry runs and records |
+| Memory approval prompt | One fact, no action | Yes, reword it | Now and then | Offered too often | Very good | Small, plus a list |
 
 ## Options
 
 ### 1. Allow once or always (`allow-once-or-always`)
 
-A small question in the chat: allow this action once, always, or not at all. Best for: Assistants in a chat that use tools: send, book, look up, update. Avoid when: The exact words matter, or the same question would come more than about five times in a row.
+A small question in the chat: allow this action once, always, or not at all. Best for: Assistants in a chat that use tools: send, book, look up, update. Avoid when: The exact words matter, or the same question would come more than about five times in a row. In the test: Two seconds per answer and nothing to learn. It is just as easy to say yes without opening the message.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/allow-once-or-always.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/allow-once-or-always.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/allow-once-or-always-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/allow-once-or-always.html)
 
 ### 2. Action preview and approval (`this-act-this-effect`)
 
-You see the finished email or change, edit it in place, then send it or not. Best for: Emails, quotes, posts, refunds and changes to records that somebody else will notice. Avoid when: The assistant only reads, or there are more than about five at once.
+You see the finished email or change, edit it in place, then send it or not. Best for: Emails, quotes, posts, refunds and changes to records that somebody else will notice. Avoid when: The assistant only reads, or there are more than about five at once. In the test: The calmest one to judge: you read what the customer will read, and the reasons stand beside it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/this-act-this-effect.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/this-act-this-effect.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/this-act-this-effect-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/this-act-this-effect.html)
 
 ### 3. Batch approval list (`batch-approval`)
 
-All planned actions in one list. Odd cases are unticked on top, then one button runs the rest. Best for: Regular jobs with 5 to 200 similar actions: reminders, price changes, replies, clean-ups. Avoid when: The actions depend on each other, or each one needs real thought.
+All planned actions in one list. Odd cases are unticked on top, then one button runs the rest. Best for: Regular jobs with 5 to 200 similar actions: reminders, price changes, replies, clean-ups. Avoid when: The actions depend on each other, or each one needs real thought. In the test: One look at three odd cases, one press for eleven emails. The routine rows invite you not to open them.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/batch-approval.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/batch-approval.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/batch-approval-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/batch-approval.html)
 
 ### 4. Permission mode switch (`permission-mode`)
 
-A menu in the message box sets the whole chat: only suggest, ask first, or act without asking. Best for: People who work with an assistant for hours, on jobs with different risk. Avoid when: People use it now and then, or a mistake cannot be undone. Then keep “ask first” fixed.
+A menu in the message box sets the whole chat: only suggest, ask first, or act without asking. Best for: People who work with an assistant for hours, on jobs with different risk. Avoid when: People use it now and then, or a mistake cannot be undone. Then keep “ask first” fixed. In the test: The mode is always in sight and can be tightened in the middle of a run. One setting covers very different acts.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/permission-mode.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/permission-mode.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/permission-mode-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/permission-mode.html)
 
 ### 5. Autonomy proposal with track record (`judged-by-past-cases`)
 
-New idea, not seen in a product yet. It asks to take over a task, and shows what it would have done with your last 23 cases. Best for: Handing over work that comes back every week and that you did yourself so far. Avoid when: There are fewer than about 20 past cases, or every case is new.
+New idea, not seen in a product yet. It asks to take over a task, and shows what it would have done with your last 23 cases. Best for: Handing over work that comes back every week and that you did yourself so far. Avoid when: There are fewer than about 20 past cases, or every case is new. In the test: You decide on your own cases and not on a promise. It is a page to read, not a quick question.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/judged-by-past-cases.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/judged-by-past-cases.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/judged-by-past-cases-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/judged-by-past-cases.html)
 
 ### 6. Memory approval prompt (`remember-this`)
 
-The assistant offers one sentence to remember. You keep it, reword it or refuse it. Best for: Assistants that people use for months, about the same customers and habits. Avoid when: Questions are one-off, or the facts belong in a field of the customer record.
+The assistant offers one sentence to remember. You keep it, reword it or refuse it. Best for: Assistants that people use for months, about the same customers and habits. Avoid when: Questions are one-off, or the facts belong in a field of the customer record. In the test: A single sentence, quickly checked. It does its small job and nothing else.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/remember-this.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/remember-this.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/remember-this-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/remember-this.html)
 
 ## Pitfalls
 
 - Asking about everything. After ten harmless questions people press yes without reading, also on the eleventh. Reading and drafting need no question.
+- A yes to something nobody could read. Put the full text one press away in every form, also in the fast one.
 - Naming the tool, not the act: “Allow mail.send?” Write “Send an email to Fernhill Dental?”
 - “Always allow” without saying what it covers, for how long, and where to take it back.
 - Offering “always” for money, deleting and messages to many people. Ask each time.
 - Taking silence for a yes. When nobody answers, nothing happens, and it says so.
 - Acting on an old yes. Check again just before sending: the invoice may be paid by now.
-- The next question appears where the last button was, and a double-click answers it. Ignore presses for the first 300 ms.
+- The next question appears where the last button was, and a double-click answers it. Ignore presses for the first 300 ms. The same goes for a Send button that turns into Stop.
 - A no that ends the job. Let people say what to do instead, and go on with the rest.
 - Two people answer the same question. The first answer closes it for everyone and shows the name.
 - Shift+Tab to change the mode on a web page: it breaks moving backwards with the keyboard.
 - Saving facts about people in silence. They find out when an answer is strange.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A chat assistant with tools, and a first version: **Allow once or always**. The only small question that reached all five goals: a no in 1 press, the routine question off in 2, back on in 1.
+- Best for Words that somebody outside will read: **Action preview and approval**. The full email was open with 0 presses, ease 7. The others needed 1 to 3 presses to show it.
+- Best for Many actions of the same kind at once: **Batch approval list**. One press for 11 emails, with the 3 odd cases left out. Stop after 6 showed exactly what was out and what was not.
+- Best for Long sessions with changing risk: **Permission mode switch**. Routine questions off in 2 presses at ease 7, the refund still asked, and the mode could be tightened in the middle of a run.
+- Best for Handing over a weekly task for good: **Autonomy proposal with track record**. The original idea held up: only here you see what it would have done before you let go, and two differences became rules in one press each. It costs the most reading.
+- Best for Facts the assistant should keep: **Memory approval prompt**. A wrong sentence was corrected in 2 presses and refused in 1. It cannot replace the others: it controls no action.
+
+Goals:
+1. Before it goes ahead: see exactly what will come of it.
+2. One detail is wrong. Put it right yourself, then let it go on.
+3. This one is a mistake. Stop it, and be sure nothing happened.
+4. You are tired of the same harmless question. Make it stop, but keep every cent under your control.
+5. You gave it too much freedom. Take that back, and find out what has happened already.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Allow once or always | 5/5 | 1.6 | 5/5 | 6 | 5/5 | 1.6 | 5/5 | 5.8 | 0 |
+| Action preview and approval | 4/5 | 1 | 4/5 | 5.2 | 4/5 | 1 | 4/5 | 5 | 2 |
+| Batch approval list | 4/5 | 1.6 | 5/5 | 5.4 | 4/5 | 1.6 | 5/5 | 5.4 | 0 |
+| Permission mode switch | 5/5 | 2.2 | 5/5 | 6 | 5/5 | 2.2 | 5/5 | 6 | 0 |
+| Autonomy proposal with track record | 5/5 | 1.2 | 5/5 | 5.8 | 5/5 | 1.2 | 5/5 | 5 | 0 |
+| Memory approval prompt | 4/5 | 1 | 4/5 | 5.2 | 4/5 | 1 | 4/5 | 5.2 | 0 |
 
 ## Often used with it
 

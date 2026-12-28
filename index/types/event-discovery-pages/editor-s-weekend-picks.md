@@ -39,9 +39,11 @@ Rebuild it with the product's own components.
 - A pick that sells out stays, greyed, says since when, and names one other thing with the reason
 - Within a day the order is time, not rank. Only the first choice is a ranking
 - Paid entries are not in the ten. If you sell places, put them elsewhere and mark them
-- Search looks through all events, not only the ten, and switches to that tab
+- Search looks at all events on all dates, not only the ten or this weekend. The title says “all dates”, no tab is marked, and the first 12 are shown with “Show all 51 dates”
 - After Sunday noon show what is left of Sunday, then next weekend as soon as it is written
 - The day is written in each pick, because people copy and send single ones
+- Places left belong to one date of a weekly event, never to the whole series
+- The window of an event that repeats has buttons for up to six dates with places left or “Sold out”; save and tickets follow the chosen date
 
 ## States
 
@@ -52,7 +54,8 @@ Rebuild it with the product's own components.
 - Not written yet: last week’s list with its date, and when the new one comes (not in the demo)
 - Email wrong: says what is missing under the field
 - Signed up: the next date and the address, in place of the form
-- A search with nothing this weekend: the next match with its date, and a button to open it
+- A filter with nothing this weekend: the next match with its date, and a button to open it
+- Searching: matches of all dates under their day
 
 ## Keyboard
 
@@ -95,9 +98,9 @@ One column. The first choice keeps its large picture; the others have a small sq
 
 ## Tested by agents, not by people
 
-- Feel: The quickest way to a good evening: one choice with a reason and a ticket button. Outside this weekend it has almost nothing.
-- Reached 6 of 10 goals, 1.2 presses on average, ease 4.4 of 7
-- Easy: The first choice can be booked or saved with one press; The reasons and “one thing to know” answer what a filter cannot
-- Hard: Tomorrow and the 9th cannot be looked up; only a search by name reaches past the weekend; Search shows a plain list, not picks
-- Still open: Holds only this weekend: needs a full list or calendar beside it; On a phone the tabs are 40 px high
+- Feel: The quickest way to a good weekend: few choices, each with a reason. For any other day it is the wrong page.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 4 of 7
+- Easy: The first choice can be booked or saved from the page; The reasons and “one thing to know” answer what a filter cannot; The search covers all dates, so the pottery class with two places was saved in two presses
+- Hard: There is no way to choose a day: for 16 January you search “music”, show all 51 dates and scroll; It never says that nothing is on on New Year’s Day; it starts on Saturday
+- Still open: Holds only this weekend: needs a full list or a calendar beside it
 - Verdict: ship-with-caveats

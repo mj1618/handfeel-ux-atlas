@@ -120,7 +120,7 @@
 
   const el = $('amount'); let v = { n: LAST }, currency = 'AUD', seen = null;
   const places = () => CUR[currency][1];
-  const set = (n) => { v = { n }; el.value = seen = fmt(n, places()); say(); };
+  const set = (n) => { v = { n }; ui.write(el, seen = fmt(n, places())); say(); };
   function money(code) { currency = $('cur').value = code; $('sign').textContent = CUR[code][0]; }
 
   /** The line under the field: what the number means, a question with its answers, or what is wrong. */
@@ -139,12 +139,12 @@
   function settle() {
     if (seen === el.value) return;
     const r = read(el.value, places()), p = places();
-    if (r.empty) { v = { n: null }; el.value = ''; }
+    if (r.empty) { v = { n: null }; ui.write(el, ''); }
     else if (r.error) v = { n: v.n, error: r.error };
     else if (r.n < 0) v = { n: v.n, error: 'An invoice cannot be below zero.', acts: [[`Use ${fmt(-r.n, p)}`, () => set(-r.n)]] };
     else if (r.long) v = { n: v.n, error: p ? 'Cents have two places.' : 'Yen has no cents.', acts: [[`Round to ${fmt(r.n, p)}`, () => set(r.n)], ...(r.other ? [[`I meant ${fmt(r.other, p)}`, () => set(r.other)]] : [])] };
     else {
-      v = { n: r.n }; el.value = fmt(r.n, p);
+      v = { n: r.n }; ui.write(el, fmt(r.n, p));
       if (r.cur && r.cur !== currency) v = { n: r.n, doubt: `That looks like ${CUR[r.cur][3]}.`, acts: [[`Change to ${r.cur}`, () => { money(r.cur); set(r.n); }], [`Keep ${currency}`, () => set(r.n)]] };
       else if (r.other) v = { n: r.n, doubt: `Read as ${fmt(r.n, p)}.`, acts: [[`I meant ${fmt(r.other, p)}`, () => set(r.other)]] };
       else if (currency === 'AUD' && (r.n >= LAST * 10 || (r.n > 0 && r.n <= LAST / 10))) v = { n: r.n, doubt: `The last invoice was ${fmt(LAST)}. Is ${fmt(r.n)} right?`, acts: [['Yes, it is right', () => set(r.n)], [`Use ${fmt(LAST)}`, () => set(LAST)]] };

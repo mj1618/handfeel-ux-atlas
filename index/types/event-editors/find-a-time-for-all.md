@@ -4,12 +4,12 @@
 Add people and a length. It offers the best times and shows everybody’s day side by side.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Meetings of three or more people whose calendars you may see: teams, interviews, reviews.
 - Avoid when: Most guests are from outside, so their calendars are hidden. Send a poll or a booking link.
 - Gains: Nobody has to compare calendars; Says why a time does not work, and for whom; When nothing fits, it says what would help
-- Costs: Only as good as the calendars people keep; Needs permission to see when others are busy; Wide: a grid of people and hours
+- Costs: Only as good as the calendars people keep; Needs permission to see when others are busy; Wide: a grid of people and hours; No repeats, and it cannot move an event that exists
 - Seen in: Google Calendar, Outlook
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/find-a-time-for-all.html (add `?state=clash`, `?state=nobody-free`, `?state=hidden-calendar`, `?state=sent`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/find-a-time-for-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/find-a-time-for-all-phone.jpg)
@@ -37,7 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Order of the best times: nobody needed is busy; then fewest optional people missing; then soon; lunch, after 5 pm and half hours count a little against a time
 - One suggestion a day, so that four suggestions are four real choices. Two a day for meetings under an hour
-- Suggestions lie between 9 am and 5:30 pm. By hand, 8 am to 6 pm
+- Suggestions, gaps and the row All free lie between 9 am and 6 pm; a suggestion starts so that it ends by 5:30 pm. By hand, 8 am to 6 pm
 - Somebody whose calendar you cannot see is never called free: “All you can see are free. You cannot see the calendar of …”
 - Of others you see Busy, not the title. Your own events have their name
 - Once chosen, a time stays when people or length change. Only the verdict changes
@@ -96,3 +96,12 @@ The people fold into one line. Best times in two columns come first, then the gr
 - [Time with time zone](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/time-and-place.md) in Date and time fields: One row per person with their city and local time; change one and the other follows.
 - [Assignee picker with availability](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/who-is-free.md) in Search and pick fields: People listed with status and workload, best choice suggested first.
 - Alternative to [Suggested staff and times](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/suggested-people-and-times.md) in Team and resource planners: Choose a job and get a short ranked list: this person, at this time, for these reasons.
+
+## Tested by agents, not by people
+
+- Feel: The hard question becomes the easy one. For anything with two people it is too much machine.
+- Reached 4 of 8 goals, 2.6 presses on average, ease 3.3 of 7
+- Easy: Four times that suit all, before anybody looks at a calendar; Says who is busy and until when, and offers the next free time
+- Hard: A fixed hour with one person took four times the presses of the popover; Rows in the turned grid on a phone are low, so half hours are easy to miss
+- Still open: No repeating meetings
+- Verdict: ship

@@ -82,7 +82,7 @@
     <button type="button" class="dsg-half" id="dsg-sink" aria-label="Rise slower, or sink"></button>
     <svg class="dsg-svg" viewBox="0 0 208 248" preserveAspectRatio="none" aria-hidden="true">
       <defs><clipPath id="dsg-zoneclip"><rect x="30" y="50" width="18" height="48" rx="2"/></clipPath></defs>
-      <rect x="30" y="50" width="18" height="48" rx="2" fill="var(--good)" opacity=".24"/>
+      <rect id="dsg-zone" x="30" y="50" width="18" height="34" rx="2" fill="var(--good)" opacity=".24"/>
       <rect id="dsg-fill" x="30" width="18" fill="var(--good)" clip-path="url(#dsg-zoneclip)"/>
       <path d="M25 13l5-5 5 5M25 235l5 5 5-5" fill="none" stroke="var(--text-muted)" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/>
       <g id="dsg-ticks"></g>
@@ -194,7 +194,7 @@
     if (!hf.reducedMotion) $('line').animate([{ strokeDasharray: '600 600', strokeDashoffset: 600 }, { strokeDasharray: '600 600', strokeDashoffset: 0 }], { duration: 900, easing: 'ease-out' });
   }
   $('again').addEventListener('click', () => {
-    dive(); $('up').hidden = true; $('dive').hidden = false;
+    dive(); setAsk(0); $('up').hidden = true; $('dive').hidden = false;
     if (document.activeElement === document.body || document.activeElement === $('again')) $('speed').focus({ preventScroll: true, focusVisible: lastInput === 'key' });
     hf.announce('18 metres. Ascend to 5 metres'); draw();
   });
@@ -204,6 +204,7 @@
   function shout(text, tone) {
     tapWrist(tone, 2);
     if (hf.preview) return;
+    hf.announce('');                                             // the last calm message is no longer true
     $('alert').textContent = ''; setTimeout(() => { $('alert').textContent = text; }, 40);
     clearTimeout(clearAlert); clearAlert = setTimeout(() => { $('alert').textContent = ''; }, 4000);
   }
@@ -239,7 +240,7 @@
     if (t < resetTill) return { verb: 'Reset', rest: 'return to 5 m', icon: UP, tone: 'warn' };
     if (cleared) return { verb: 'Cleared', rest: 'rise slowly', icon: DONE, tone: 'good' };
     if (started) return { say: 'Stop at 5 m', hint: d < 3.3 ? 'Ease down a little' : d > 6.7 ? 'Ease up a little' : 'Hold it here' };
-    if (d < RESET_AT) return { say: 'Stop at 5 m', hint: 'Starts at 6 m' };
+    if (d < RESET_AT) return { say: 'Stop at 5 m', hint: Math.round(ask) > 0 ? 'Starts at 6 m' : 'Rise to 6 m' };
     return { say: 'No-stop time', hint: 'Ascend to 5 m' };
   }
 
@@ -248,7 +249,7 @@
     if (surfaced) return;
     const d = seen(), shown = d.toFixed(1), rate = speed, up = Math.round(rate);
     const blink = !hf.reducedMotion && Math.floor(performance.now() / 300) % 2;         // under two flashes a second
-    const tone = rate > FAST ? 'bad' : rate > GOOD ? 'warn' : 'good';
+    const tone = rate > FAST || slow ? 'bad' : rate > GOOD ? 'warn' : 'good';
     put($('m'), shown.split('.')[0]); put($('d'), '.' + shown.split('.')[1]);
     $('depth').style.color = hold === 'high' && !blink ? 'var(--warn)' : '';
     $('depth').setAttribute('aria-valuenow', shown); $('depth').setAttribute('aria-valuetext', `${shown} metres`);
@@ -256,7 +257,7 @@
 
     attr($('arrow'), 'd', up > 0 ? 'M6 1l5.500 10H.5z' : up < 0 ? 'M6 11L.5 1h11z' : 'M0 4.500h12v3H0z');
     put($('mpm'), up ? `${Math.abs(up)} m/min` : 'Holding level');
-    $('rate').style.color = rate > GOOD ? `var(--${tone})` : '';
+    $('rate').style.color = rate > GOOD || slow ? `var(--${tone})` : '';
     $('level').classList.toggle('is-level', !Math.round(ask));
     put($('level'), !Math.round(ask) ? 'Level' : 'Level off');
 
@@ -265,6 +266,8 @@
     const reach = clamp(rate * 2.4, -30, 44), end = clamp(y - reach, 14, 236) - y;      // where this speed takes you next
     attr($('trend'), 'd', Math.abs(rate) > 0.8 ? `M39 0V${end.toFixed(1)}` : 'M0 0');
     $('trend').style.stroke = rate > 0 ? `var(--${tone})` : 'var(--info)';
+    // The zone is exactly where the timer runs: down to 6 m until it has started, a little deeper once it has.
+    attr($('zone'), 'height', started || cleared ? 48 : Y(START_AT) - Y(CEIL));
     const part = (cleared ? 1 : 1 - left / STOP) * 48;
     $('fill').setAttribute('y', 98 - part); $('fill').setAttribute('height', part);
     root.classList.toggle('is-clear', cleared);

@@ -3,7 +3,7 @@
 
 Ring up a sale for the person at the counter, take the money, and close the cash drawer.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: POS, POS system, till, cash register, register, checkout counter, cashier screen, in-person payment, cash drawer, end of day, cash up, Z report, restaurant POS.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -18,45 +18,45 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Compare
 
-| Option | Part of the job | Presses for one item | Set-up it needs | For new staff | What reports can show | On a phone |
-|---|---|---|---|---|---|---|
-| Product tiles with cart | Ringing up | One, more with choices | Products with groups | Easy: everything is in sight | Sales per product | Good, cart in a sheet |
-| Payment screen with change | Taking the money | One for the usual cases | Card terminal | Easy: change is worked out | Payments per way | Good, all in one column |
-| Barcode-first till | Ringing up | None, just scan | Products with codes, a scanner | Easy until a code fails | Sales per product, stock | Good with the camera |
-| Amount keypad | Ringing up | Three or four digits | None | Easy, prices by heart | Amounts and rough groups | Made for it |
-| Table plan with open bills | Ringing up over time | Table first, then one | Products and a room plan | Medium: bills have stages | Products, tables, waiting time | Good, list replaces the plan |
-| Cash drawer closing | End of the day | One field per coin | A known float | Easy, step by step | Differences and their reasons | Good, count then result |
+| Option | Part of the job | Presses for one item | Set-up it needs | For new staff | What reports can show | On a phone | Splitting a payment |
+|---|---|---|---|---|---|---|---|
+| Product tiles with cart | Ringing up | One, more with choices | Products with groups | Easy: everything is in sight | Sales per product | Good, cart in a sheet | No, needs the payment screen |
+| Payment screen with change | Taking the money | One for the usual cases | Card terminal | Easy: change is worked out | Payments per way | Good, all in one column | Half, third, quarter or any amount |
+| Barcode-first till | Ringing up | None, just scan | Products with codes, a scanner | Easy until a code fails | Sales per product, stock | Good with the camera | No, needs the payment screen |
+| Amount keypad | Ringing up | Its digits, then Next amount | None | Easy, prices by heart | Amounts and rough groups | Made for it | No, needs the payment screen |
+| Table plan with open bills | Ringing up over time | Two before the product itself | Products and a room plan | Medium: bills have stages | Products, tables, waiting time | Good, list replaces the plan | By item or equal parts |
+| Cash drawer closing | End of the day | One field per coin | A known float | Easy, step by step | Differences and their reasons | Good, count then result | Does not apply |
 
 ## Options
 
 ### 1. Product tiles with cart (`product-tiles-with-cart`)
 
-Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below. Best for: Cafes, bakeries, salons and small shops with up to about 150 products that staff know by sight. Avoid when: There are thousands of products, or most of them carry a barcode.
+Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below. Best for: Cafes, bakeries, salons and small shops with up to about 150 products that staff know by sight. Avoid when: There are thousands of products, or most of them carry a barcode. In the test: Look, press, done. The new item opens with its choices in the cart and never blocks the next press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/product-tiles-with-cart.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/product-tiles-with-cart.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/product-tiles-with-cart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/product-tiles-with-cart.html)
 
 ### 2. Payment screen with change (`payment-with-change`)
 
-Card is one button; cash has one button per likely note, each showing the change to give. Best for: The last step of any till, and anywhere staff take cash, cards and mixed payments in person. Avoid when: Customers pay by themselves online, or only one way to pay exists: then a card terminal alone is enough.
+Card is one button; cash has one button per likely note, each showing the change to give. Best for: The last step of any till, and anywhere staff take cash, cards and mixed payments in person. Avoid when: Customers pay by themselves online, or only one way to pay exists: then a card terminal alone is enough. In the test: Calm and quick. The change is known before the note is pressed, and then fills the screen.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/payment-with-change.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/payment-with-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/payment-with-change-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/payment-with-change.html)
 
 ### 3. Barcode-first till (`barcode-first-till`)
 
-Scan items one after another; the newest shows large on top and the list fills the screen. Best for: Shops with hundreds or thousands of labelled goods: grocery, books, hardware, pharmacy, gifts. Avoid when: Most of what you sell has no label, such as coffee, haircuts or cut flowers.
+Scan items one after another; the newest shows large on top and the list fills the screen. Best for: Shops with hundreds or thousands of labelled goods: grocery, books, hardware, pharmacy, gifts. Avoid when: Most of what you sell has no label, such as coffee, haircuts or cut flowers. In the test: Fast and forgiving. A code nobody knows becomes a line without a price, and scanning goes on.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/barcode-first-till.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/barcode-first-till.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/barcode-first-till-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/barcode-first-till.html)
 
 ### 4. Amount keypad (`amount-keypad`)
 
-Type each price on a large number pad and charge the sum; no product list needed. Best for: Market stalls, trades, repairs and one-person businesses with changing prices. Avoid when: You need sales per product or stock counts, or several people have to know the same prices.
+Type each price on a large number pad and charge the sum; no product list needed. Best for: Market stalls, trades, repairs and one-person businesses with changing prices. Avoid when: You need sales per product or stock counts, or several people have to know the same prices. In the test: Like a pocket calculator that takes money. Best on the phone, where the keys sit under the thumb.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/amount-keypad.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/amount-keypad.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/amount-keypad-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/amount-keypad.html)
 
 ### 5. Table plan with open bills (`table-plan-with-open-bills`)
 
-Start from a plan of the room; press a table to see its bill, add to it, split it or take payment. Best for: Restaurants, bars and cafes with table service, where a bill stays open for an hour. Avoid when: People pay when they order. Then the table is one step too many.
+Start from a plan of the room; press a table to see its bill, add to it, split it or take payment. Best for: Restaurants, bars and cafes with table service, where a bill stays open for an hour. Avoid when: People pay when they order. Then the table is one step too many. In the test: The room reads at a glance. Single sales take longer, and shared bills are easy.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/table-plan-with-open-bills.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/table-plan-with-open-bills.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/table-plan-with-open-bills-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/table-plan-with-open-bills.html)
 
 ### 6. Cash drawer closing (`cash-drawer-closing`)
 
-Count notes and coins, then see if the drawer is short or over, and what goes to the bank. Best for: The end of a shift or a day at any till that takes cash. Avoid when: Nobody pays in cash. Then a daily list of card payments is enough.
+Count notes and coins, then see if the drawer is short or over, and what goes to the bank. Best for: The end of a shift or a day at any till that takes cash. Avoid when: Nobody pays in cash. Then a daily list of card payments is enough. In the test: Honest and unhurried. It asks for the count first, then says short or over in words.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/cash-drawer-closing.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/cash-drawer-closing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/cash-drawer-closing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/cash-drawer-closing.html)
 
 ## Pitfalls
@@ -66,10 +66,38 @@ Count notes and coins, then see if the drawer is short or over, and what goes to
 - Asking "Are you sure?" for removing a line. Remove it and offer Undo: the queue is waiting.
 - Stopping the whole sale for one unknown barcode. Keep it as a line without a price and go on.
 - Clearing the change from the screen by a timer. It has to stay until the next sale starts.
+- A double press on the cash button that also hits "New sale", which appears under the same finger. Ignore presses for a moment after the screen changes.
 - Forgetting that cash is rounded where small coins do not exist, while cards are not.
 - Hiding that the till is offline, or blocking everything. Say what still works and what is at risk.
 - Showing the expected cash before the count. People then count until it fits.
 - Small targets. Staff press with one hand while looking at the customer: 44 px at least, 60 for the main ones.
+
+## Test results
+
+agent-driven browser session, same goals on every option, at 1280 and 390 px. Presses count clicks and taps, and a typed number as one with the press before it. Goals follow one another, so the screen of the goal before is open. An option is marked as not reached when its screen has nothing for the goal: the options cover different parts of the job., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Cafes, bakeries and small shops: **Product tiles with cart**. One press for an item and one to take it back, at both widths. Nothing was faster for goods without a code.
+- Best for Full baskets with barcodes: **Barcode-first till**. A code and Enter add an item without a press, and an unknown code did not stop the sale.
+- Best for Taking cash, or splitting between people: **Payment screen with change**. One press for a note with its change shown beforehand. Half each took 4 presses. The small payment window of the tile, barcode and keypad tills could not do it.
+- Best for One person with a phone and changing prices: **Amount keypad**. Nothing to set up. Four presses for a $5.50 item, against one with tiles, so it suits few items per sale.
+- Best for Table service and bills that stay open: **Table plan with open bills**. The only one that keeps many bills open in view and splits them by item or in equal parts: 7 presses for both halves, payment included.
+- Best for The end of the day: **Cash drawer closing**. The only one that answers whether the cash adds up. It took 4 steps for the last three coins, and named what was not counted.
+
+Goals:
+1. The person in front of you wants one more thing, a hot milky one for $5.50. Get it onto what they owe.
+2. They hand over one big note. Finish up, and know what goes back.
+3. The last thing you did was a slip. Put it right.
+4. Hard: two friends want to settle half each.
+5. Everybody has gone home. Is the money in the box what it ought to be?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Product tiles with cart | 3/5 | 1.4 | 4/5 | 4.6 | 3/5 | 1.4 | 4/5 | 4.6 | 4 |
+| Payment screen with change | 3/5 | 1.4 | 4/5 | 4.8 | 3/5 | 1.4 | 4/5 | 4.6 | 0 |
+| Barcode-first till | 3/5 | 1.4 | 4/5 | 4.6 | 3/5 | 1.4 | 4/5 | 4.2 | 4 |
+| Amount keypad | 3/5 | 1.8 | 4/5 | 4 | 3/5 | 1.8 | 4/5 | 4.2 | 2 |
+| Table plan with open bills | 4/5 | 2.4 | 4/5 | 5.2 | 4/5 | 2.8 | 4/5 | 4.4 | 0 |
+| Cash drawer closing | 2/5 | 1 | 1/5 | 3 | 2/5 | 1 | 1/5 | 3 | 2 |
 
 ## Often used with it
 

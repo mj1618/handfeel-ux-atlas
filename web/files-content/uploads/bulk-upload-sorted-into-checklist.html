@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulk upload sorted into a checklist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Files: a small sheet with its kind, and a name that keeps its ending */
+  .kind { display: grid; place-items: center; flex: none; width: 40px; height: 40px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-12); font-weight: var(--fw-strong); color: var(--text-muted); }
+  .kind svg.pic { width: 100%; height: 100%; } .pic { display: block; }
+  .fname { display: flex; min-width: 0; white-space: nowrap; } .fname > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: pre; } .fname > :last-child { flex: none; white-space: pre; }
+  /* Stand-in for the computer's own file window */
+  .pick { display: grid; margin: 0 calc(var(--sp-3) * -1); padding: 0; list-style: none; }
+  .pick__row { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 52px; padding: 6px var(--sp-3); border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; } .pick__row:hover { background: var(--wash-1); }
+  .pick__row:has(:checked) { background: var(--wash-accent); } .pick__row > .ui-two { flex: 1; min-width: 0; } .pick__row:focus-visible { outline-offset: -2px; }
+  /* The first page of a paper, drawn */
+  .sheet { display: block; width: 100%; height: 100%; } .s-paper { fill: var(--surface); } .s-ink { fill: var(--text); font-family: var(--font-ui); } .s-soft { fill: color-mix(in oklab, var(--text) 82%, var(--surface)); font-family: var(--font-ui); } .s-rule { fill: color-mix(in oklab, var(--text) 26%, var(--surface)); } .s-tone { fill: color-mix(in oklab, var(--c1) 24%, var(--surface)); } .s-dark { fill: color-mix(in oklab, var(--c1) 74%, var(--text)); } .s-warm { fill: color-mix(in oklab, var(--c4) 34%, var(--surface)); }
+  .look { flex: none; display: block; width: 40px; height: 52px; padding: 0; overflow: hidden; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); cursor: zoom-in; } .look:hover { border-color: var(--text); } .look .kind { width: 100%; height: 100%; border: 0; border-radius: 0; } .look--big { width: 66px; height: 86px; }
+  .hole { flex: none; width: 40px; height: 52px; border: 1.5px dashed var(--line-field); border-radius: var(--r-sm); }
+
+  body { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--sp-4); align-content: start; min-height: 100dvh; padding: clamp(var(--sp-6), 5dvh, 56px) var(--sp-4) var(--sp-8); background: var(--bg); }
+  .box { width: min(760px, 100%); padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .box p { margin: 0; }
+  .box__head { display: grid; gap: 4px; padding-bottom: var(--sp-5); } .box__head h1 { margin: 0; }
+  .zone { width: 100%; min-height: 112px; align-content: center; padding-block: var(--sp-4); font: inherit; } .zone > * { pointer-events: none; } .zone u { text-underline-offset: 3px; } .zone .is-finger { display: none; }
+  .sum { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; padding-block: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); } .sum .ui-progress { flex: 0 1 200px; min-width: 60px; } .sum > span { min-width: 0; }
+  .block { margin: 0 0 var(--sp-4); padding: 0; list-style: none; }
+  .ask { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--wash-1); } .ask + .ask { margin-top: var(--sp-2); }
+  .ask__main { display: grid; align-content: start; gap: 2px; min-width: 0; } .ask h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); line-height: 22px; text-wrap: pretty; } .ask .fname { font-size: var(--fs-13); color: var(--text-muted); }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-3); }
+  .docs { margin: 0; padding: 0; list-style: none; } .doc { padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+  .slot { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; min-height: 60px; border-radius: var(--r-md); } .slot > .ui-btn { flex: none; }
+  .slot__text { flex: 1; display: grid; gap: 1px; min-width: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .slot h2, .doc > h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); line-height: 20px; color: var(--text); } .slot .fname { color: var(--text); } .slot__text b { font-weight: var(--fw-medium); color: var(--text); }
+  .slot__state { display: flex; align-items: center; gap: 4px; flex: none; font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
+  .is-bad { color: var(--bad) !important; } .is-bad .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 4px; }
+  .sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); margin-top: var(--sp-2); }
+  .slot.is-new { background: var(--wash-accent); box-shadow: 0 0 0 6px var(--wash-accent); } .slot.is-over { outline: 2px solid var(--accent); outline-offset: 4px; background: var(--wash-accent); }
+  .rest { padding-top: var(--sp-4); border-top: 1px solid var(--line); } .rest > h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); line-height: 20px; } .rest ul { margin: 0; padding: 0; list-style: none; } .rest li { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; } .rest .ui-two { flex: 1; min-width: 0; } .rest small { white-space: normal; } .rest__acts { display: flex; flex: none; align-items: center; gap: 4px; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--line); } .foot .ui-btn { flex: none; } .foot[hidden], .desk[hidden] { display: none; }
+  .big { width: min(300px, 100%); margin: 0 auto; aspect-ratio: 200 / 260; border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; } .big .kind { width: 100%; height: 100%; border: 0; font-size: var(--fs-20); }
+  .desk { user-select: none; display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); width: min(760px, 100%); font-size: var(--fs-13); color: var(--text-muted); } .desk [draggable] { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); cursor: grab; }
+  @media (hover: none), (max-width: 639px) { .desk { display: none; } .zone .is-finger { display: inline; } .zone .is-mouse { display: none; } }
+  @media (max-width: 639px) {
+    body { padding: 0; background: var(--surface); } .box { padding: var(--sp-5) var(--sp-4) 132px; border: 0; border-radius: 0; } .zone { min-height: 96px; }
+    .look, .hole { width: 44px; height: 57px; } .look--big { width: 66px; height: 86px; }
+    .ask { padding: var(--sp-3); gap: var(--sp-3); } .ask .acts { grid-column: 1 / -1; margin-top: 0; } .ask .acts > .ui-btn { flex: 1 1 100%; } .ask__main { align-content: center; } .ask { grid-template-rows: auto auto; } .ask__in { display: contents; }
+    .slot { align-items: flex-start; padding: 2px 0; } .slot > .ui-btn { align-self: center; } .slot { flex-wrap: wrap; } .slot > [data-do="reuse"] { order: 3; margin: 0 auto 0 calc(44px + var(--sp-3)); border: 1px solid var(--line-press); } .sides { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .rest li { padding: var(--sp-1) 0; }
+    .foot { position: fixed; z-index: 2; inset: auto 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); background: var(--surface); } .foot p { font-size: var(--fs-13); } .foot .ui-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="box">
+  <header class="box__head"><h1 class="ui-title" id="t"></h1><p class="ui-muted" id="lead"></p></header>
+  <button class="ui-drop zone" type="button" id="zone" aria-describedby="rules"></button>
+  <div class="sum" id="sum"></div>
+  <ul class="block" id="ask" aria-label="Questions about your files" hidden></ul>
+  <ol class="docs" id="docs" aria-label="Documents we need"></ol>
+  <section class="rest" id="rest" aria-labelledby="rest-t" hidden></section>
+  <div class="foot" data-ui-foot><p class="ui-small ui-muted" id="note"></p><button class="ui-btn ui-btn--primary" id="send" type="button"></button></div>
+</main>
+<div class="desk" id="desk"><span>Drag these onto the page:</span></div>
+<div class="ui-menu ui-menu--sheet" id="where" popover aria-label="Where does it belong?"></div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="page" aria-labelledby="page-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="page-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--sm"><div class="big" id="page-s"></div><p class="ui-small ui-muted" id="page-r" style="margin:0;text-align:center"></p></div><div class="ui-dialog__foot" id="page-f"></div></dialog>
+<script>
+/* ---------- Files: names, sizes, pictures ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const esc = ui.escape, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MB = 1e6, KB = 1e3;
+const size = (n) => n >= MB ? `${(n / MB).toFixed(n < 10 * MB ? 1 : 0)} MB` : `${Math.max(1, Math.round(n / KB))} KB`;
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+let lastId = 0;
+const make = (name, bytes, more = {}) => ({ id: ++lastId, name, bytes, ext: (name.match(/\.([^.]+)$/)?.[1] ?? '').toLowerCase(), state: 'new', part: 0, ...more });
+const isPhoto = (f) => ['jpg', 'jpeg', 'png', 'webp'].includes(f.ext);
+/** A visitor's own photo. */
+const pic = (f, box, label) => { const w = f.w ?? 400, h = f.h ?? 300, b = box ?? [0, 0, w, h];
+  return `<svg class="pic" viewBox="${b.map((n) => +n.toFixed(2)).join(' ')}" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${f.url ? `<image href="${f.url}" width="${w}" height="${h}"/>` : ''}</svg>`; };
+const LETTERS = { jpeg: 'JPG', docx: 'DOC', xlsx: 'XLS' };
+const kind = (f) => `<span class="kind" aria-hidden="true">${f.url ? pic(f) : esc((LETTERS[f.ext] ?? (f.ext || 'File')).toUpperCase().slice(0, 4))}</span>`;
+/* The end of a name says the kind and the version, so the middle gives way, not the end. */
+const fname = (name) => { const cut = Math.max(name.length - 10, Math.ceil(name.length / 2)); return `<span class="fname" title="${esc(name)}"><span>${esc(name.slice(0, cut))}</span><span>${esc(name.slice(cut))}</span></span>`; };
+/** A real file of the visitor. It never leaves the page. */
+async function real(file) {
+  const f = make(file.name || 'Pasted image.png', file.size);
+  if (isPhoto(f)) { const url = URL.createObjectURL(file); const img = new Image(); img.src = url; try { await img.decode(); Object.assign(f, { url, w: img.naturalWidth, h: img.naturalHeight }); } catch { URL.revokeObjectURL(url); } }
+  return f;
+}
+
+/* ---------- Stand-in for the computer's file window, with sample files ---------- */
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="pick" aria-labelledby="pick-t"><form method="dialog">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pick-t">Choose a file</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p class="ui-small ui-muted" style="margin:0 0 var(--sp-2)">Sample files. This stands in for the file window of your computer or phone.</p><ul class="pick" id="pick-l"></ul></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" id="pick-own">Use my own</button><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="pick-go" type="submit">Open</button></div></form></dialog>
+  <input type="file" id="own" hidden tabindex="-1" aria-label="Your own files">`);
+let picked = null, offered = [];
+/** Ask for files. one: a press on a row is enough. */
+function chooseFiles({ title, files, many = false, by }) {
+  offered = files; $('#pick-t').textContent = title; $('#own').multiple = many; $('#pick-go').hidden = !many;
+  $('#pick-l').innerHTML = files.map((f, i) => { const text = `${kind(f)}<span class="ui-two">${fname(f.name)}<small>${size(f.bytes)}</small></span>`;
+    return `<li>${many ? `<label class="pick__row"><input class="ui-check" type="checkbox" value="${i}" aria-label="${esc(f.name)}">${text}</label>` : `<button class="pick__row" type="button" data-i="${i}">${text}</button>`}</li>`; }).join('');
+  countPicked(); ui.open('pick', by);
+  return new Promise((ok) => { picked = ok; });
+}
+const answerPick = (list) => { const ok = picked; picked = null; ui.close('pick'); ok?.(list); };
+const fresh = (f) => ({ ...f, id: ++lastId, state: 'new', part: 0 });
+const countPicked = () => { const n = $$('#pick-l :checked').length; $('#pick-go').disabled = !n; $('#pick-go').textContent = n > 1 ? `Open ${n} files` : 'Open'; };
+$('#pick-l').addEventListener('change', countPicked);
+$('#pick-l').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) answerPick([fresh(offered[+b.dataset.i])]); });
+$('#pick form').addEventListener('submit', (e) => { e.preventDefault(); answerPick($$('#pick-l :checked').map((c) => fresh(offered[+c.value]))); });
+$('#pick').addEventListener('close', () => { const ok = picked; picked = null; ok?.([]); });
+$('#pick-own').onclick = () => $('#own').click();
+$('#own').onchange = async (e) => { const all = await Promise.all([...e.target.files].map(real)); e.target.value = ''; if (all.length) answerPick(all); };
+
+/* ---------- Uploading: one clock for all, at most three at a time ---------- */
+const line = []; let onStep = () => {}, onChange = () => {}, clockHeld = false;
+function upload(f) { Object.assign(f, { state: 'waiting', why: '' }); if (!line.includes(f)) line.push(f); fill(); }
+const fill = () => { while (line.filter((f) => f.state === 'going').length < 3) { const next = line.find((f) => f.state === 'waiting'); if (!next) break; next.state = 'going'; } };
+const drop = (f) => { const i = line.indexOf(f); if (i >= 0) line.splice(i, 1); fill(); };
+let then = performance.now();
+setInterval(() => {
+  const at = performance.now(), dt = Math.min(at - then, 400); then = at; if (hf.paused || clockHeld) return; let changed = false;
+  for (const f of line.filter((x) => x.state === 'going')) {
+    f.part = Math.min(1, f.part + dt / Math.min(6000, 1400 + f.bytes / 1100));
+    if (f.breaks && f.part > f.breaks) { f.breaks = 0; f.state = 'failed'; f.why = 'The connection broke.'; drop(f); changed = true; ui.say(`${f.name} was not uploaded. ${f.why}`); }
+    else if (f.part >= 1) { f.state = 'done'; drop(f); changed = true; ui.say(`${f.name} uploaded.`); }
+    else onStep(f);
+  }
+  if (changed) { fill(); onChange(); }
+}, 100);
+/** Draw again without losing the place of the keyboard, and never between the two halves of a press: that would lose the press. */
+let held = null; const later = new Map(), letGo = () => { held = null; for (const [el, again] of [...later]) { later.delete(el); again(); } };
+for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, (e) => { if (ev === 'pointerdown' || e.key === ' ') held = e.target; }, true);
+for (const ev of ['pointerup', 'pointercancel', 'keyup']) addEventListener(ev, () => setTimeout(letGo, 60), true);
+addEventListener('click', () => { held = null; }, true);
+$('#where').addEventListener('toggle', (e) => { if (e.newState === 'closed') letGo(); }); // an open menu needs its button until it closes
+function paint(el, html, fallback) {
+  if (held && el.contains(held) || $('#where').matches(':popover-open')) { later.set(el, () => paint(el, html, fallback)); return; } later.delete(el);
+  const was = document.activeElement, key = el.contains(was) ? was.dataset.key : null, row = key != null && was.closest('.slot')?.dataset.slot; el.innerHTML = html;
+  if (key != null) ($(`[data-key="${key}"]`, el) ?? (row ? $(`.slot[data-slot="${row}"] .ui-btn`, el) : null) ?? fallback?.())?.focus({ preventScroll: true });
+}
+
+/* ---------- The option: drop the whole pile, and every paper goes to its place on the list ---------- */
+const LIMIT = 10 * MB, TAKES = ['pdf', 'jpg', 'jpeg', 'png'], KINDS = { xlsx: 'Spreadsheets', csv: 'Spreadsheets', docx: 'Word documents', tiff: 'TIFF pictures', heic: 'HEIC photos', mov: 'Videos', zip: 'ZIP files' };
+const DOCS = [
+  { id: 'reg', name: 'Business registration', need: 'The certificate with your company number' },
+  { id: 'bank', name: 'Bank statement', need: 'From the last 3 months, with name and account number' },
+  { id: 'ins', name: 'Insurance certificate', need: 'Public liability, valid today' },
+  { id: 'id', name: 'Photo ID of the owner', need: 'Passport or driver licence, both sides', sides: ['Front', 'Back'] },
+  { id: 'home', name: 'Proof of address', need: 'A bill or bank statement from the last 3 months' },
+];
+const SLOTS = DOCS.flatMap((d) => (d.sides ?? ['']).map((side) => ({ key: side ? `${d.id}:${side}` : d.id, doc: d, side, label: side ? `${d.name}, ${side.toLowerCase()}` : d.name })));
+const slot = (key) => SLOTS.find((s) => s.key === key), low = (s) => s[0].toLowerCase() + s.slice(1), labelOf = (key) => low(slot(key).label);
+/* What is on the first page. In a product this comes from the service that reads it. */
+const t = (x, y, s, words, cls = 's-soft', more = '') => `<text class="${cls}" x="${x}" y="${y}" font-size="${s}" ${more}>${words}</text>`, bars = (x, y, w, n, gap = 13) => Array.from({ length: n }, (_, i) => `<rect class="s-rule" x="${x}" y="${y + i * gap}" width="${i === n - 1 ? w * .6 : w}" height="4" rx="2"/>`).join('');
+const bold = 'font-weight="650"';
+const ART = {
+  reg: `<circle class="s-tone" cx="100" cy="42" r="19"/><circle class="s-dark" cx="100" cy="42" r="9"/>${t(100, 88, 15, 'Certificate of', 's-ink', `${bold} text-anchor="middle"`)}${t(100, 106, 15, 'registration', 's-ink', `${bold} text-anchor="middle"`)}${t(100, 134, 11, 'Pell and Rowe Pty Ltd', 's-soft', 'text-anchor="middle"')}${t(100, 150, 11, 'Company 604 118 327', 's-soft', 'text-anchor="middle"')}${bars(36, 176, 128, 4)}`,
+  faint: `<g transform="rotate(-3 100 130)"><circle class="s-tone" cx="100" cy="42" r="19"/>${t(100, 88, 15, 'Certificate of', 's-ink', `${bold} text-anchor="middle"`)}${t(100, 106, 15, 'registration', 's-ink', `${bold} text-anchor="middle"`)}<path class="s-warm" d="M44 92q28-10 62-2t26 10-30 14-54-2-4-20z"/>${t(100, 138, 11, 'Pell and Rowe Pty Ltd', 's-soft', 'text-anchor="middle"')}${bars(36, 162, 128, 5)}</g>`,
+  ins: `<path class="s-dark" d="M100 20l20 7v15c0 13-9 20-20 25-11-5-20-12-20-25V27z"/>${t(100, 90, 15, 'Certificate of', 's-ink', `${bold} text-anchor="middle"`)}${t(100, 108, 15, 'insurance', 's-ink', `${bold} text-anchor="middle"`)}${t(100, 134, 11, 'Public liability', 's-soft', 'text-anchor="middle"')}<rect class="s-tone" x="30" y="146" width="140" height="26" rx="4"/>${t(100, 163, 10.5, 'Ends 30 November {year}', 's-ink', 'text-anchor="middle"')}${bars(36, 192, 128, 3)}`,
+  bank: `${t(22, 36, 15, 'Northbank', 's-ink', bold)}${t(22, 54, 11, 'Statement, November 2026')}${t(22, 70, 11, 'Pell and Rowe Pty Ltd')}<rect class="s-tone" x="22" y="84" width="156" height="14"/>${[0, 1, 2, 3, 4, 5, 6].map((i) => `<rect class="s-rule" x="22" y="${108 + i * 18}" width="${[70, 88, 62, 80, 74, 90, 58][i]}" height="4" rx="2"/><rect class="s-rule" x="${[142, 148, 138, 150, 144, 140, 148][i]}" y="${108 + i * 18}" width="${[36, 30, 40, 28, 34, 38, 30][i]}" height="4" rx="2"/>`).join('')}`,
+  bill: `<path class="s-dark" d="M34 18l-14 20h10l-4 16 16-22H32z"/>${t(50, 34, 14, 'Harbour Energy', 's-ink', bold)}${t(50, 50, 11, 'Electricity bill, 4 December')}${t(22, 80, 11, 'Pell and Rowe Pty Ltd')}${t(22, 95, 11, '14 Mill Lane, Fitzroy')}${[24, 34, 42, 30, 38, 52].map((h, i) => `<rect class="${i === 5 ? 's-dark' : 's-tone'}" x="${24 + i * 26}" y="${176 - h}" width="17" height="${h}"/>`).join('')}${t(178, 208, 17, '$184.20', 's-ink', `${bold} text-anchor="end"`)}${bars(22, 226, 100, 2)}`,
+  front: `<rect class="s-tone" x="12" y="66" width="176" height="112" rx="9"/>${t(24, 86, 11, 'Driver licence', 's-ink', bold)}<rect class="s-paper" x="24" y="96" width="50" height="64" rx="3"/><circle class="s-dark" cx="49" cy="118" r="11"/><path class="s-dark" d="M30 160c0-18 8-27 19-27s19 9 19 27z"/>${t(84, 110, 10, 'Priya Rowe', 's-ink')}${t(84, 125, 10, 'Born 4 May 1984', 's-ink')}${bars(84, 138, 90, 2)}`,
+  back: `<rect class="s-tone" x="12" y="66" width="176" height="112" rx="9"/><rect class="s-dark" x="12" y="80" width="176" height="20"/>${bars(24, 114, 96, 3)}${[0, 5, 9, 15, 18, 24, 29, 32, 38, 43].map((x, i) => `<rect class="s-dark" x="${132 + x}" y="112" width="${i % 3 ? 2 : 3.5}" height="44"/>`).join('')}`,
+  flyer: `<rect class="s-warm" x="0" y="0" width="200" height="150"/>${t(100, 70, 26, 'Autumn', 's-ink', `${bold} text-anchor="middle"`)}${t(100, 98, 26, 'sale', 's-ink', `${bold} text-anchor="middle"`)}${t(100, 126, 11, '20% off all lamps', 's-ink', 'text-anchor="middle"')}${bars(36, 176, 128, 4)}`,
+  blur: `<g transform="rotate(4 100 130)"><rect class="s-tone" x="24" y="30" width="110" height="16" rx="8"/>${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<rect class="s-rule" x="24" y="${66 + i * 20}" width="${[150, 138, 146, 120, 150, 142, 128, 90][i]}" height="9" rx="4.5"/>`).join('')}</g>`,
+};
+const P = (art, read, guess, more = {}) => ({ art, read, guess, ...more });
+const REG = P('reg', 'Certificate of registration, Pell and Rowe Pty Ltd', ['reg']), BILL = P('bill', 'Electricity bill, 14 Mill Lane, 4 December 2026', ['home']), INS = P('ins', 'Public liability, ends 30 November 2027', ['ins'], { year: 2027 });
+const SAMPLES = [
+  make('scan-0043.pdf', 1.4 * MB, { has: [P('faint', 'A certificate for Pell and Rowe Pty Ltd. A stain covers its title.', ['reg', 'ins'])] }),
+  make('bank-statement-december.pdf', 410 * KB, { has: [P('bank', 'Northbank statement, November 2026', ['bank'])] }),
+  make('IMG_2041.jpg', 2.2 * MB, { has: [P('front', 'Driver licence, side with the photo', ['id:Front'])] }),
+  make('IMG_2042.jpg', 2.1 * MB, { has: [P('back', 'Driver licence, side with the barcode', ['id:Back'])] }),
+  make('electricity-bill.pdf', 280 * KB, { has: [BILL] }),
+  make('price-list-2027.xlsx', 96 * KB),
+  make('insurance-2027.pdf', 1.3 * MB, { has: [INS] }),
+  make('insurance-2026.pdf', 1.3 * MB, { has: [P('ins', 'Public liability, ended 30 November 2026', ['ins'], { year: 2026, old: 'This one ended on 30 November 2026. Add the new certificate.' })] }),
+  make('company-registration.pdf', 620 * KB, { has: [REG] }),
+  make('all-papers-scanned.pdf', 6.2 * MB, { has: [{ ...REG, page: 1 }, { ...INS, page: 2 }, { ...BILL, page: 3 }] }),
+  make('scan-0044.pdf', 900 * KB, { has: [P('blur', 'The scan is too blurred to read.', [])] }),
+  make('autumn-sale-flyer.pdf', 3.1 * MB, { has: [P('flyer', 'A flyer. Not one of the papers on this list.', [], { other: true })] }),
+];
+const FOLDER = [0, 1, 2, 3, 4, 5];
+/** Without the reading service only the name of a visitor's own file can be judged, and the page says so. */
+const WORDS = [['reg', /regist|company|abn|acn/i], ['bank', /bank|statement/i], ['ins', /insur|liabil/i], ['id:Front', /front|passport|licen[cs]e|\bid\b/i], ['id:Back', /back/i], ['home', /bill|electric|water|gas|address|rates|lease/i]];
+const readOwn = (f) => { const g = WORDS.filter(([, re]) => re.test(f.name)).map(([k]) => k).slice(0, 2); return [P('', g.length ? 'Judged by its name in this demo.' : 'Nothing in its name says what it is.', g)]; };
+
+/* One paper is one piece: a file, or one page of it. at: a place on the list, 'ask', 'unused', or 'gone'. */
+let pieces = [], batch = [], going = false, stopped = 0, lastPress = 0, again = '', told = '';
+const at = (key) => pieces.find((p) => p.at === key), old = (p) => p.at === 'ins' && p.old ? p.old : '';
+const good = (key) => at(key) && !old(at(key)), slotsOf = (d) => SLOTS.filter((s) => s.doc === d);
+const have = (d) => slotsOf(d).every((s) => good(s.key)), sent = (d) => slotsOf(d).every((s) => at(s.key)?.sent), ready = (d) => have(d) && !sent(d);
+const asks = () => pieces.filter((p) => p.at === 'ask'), unused = () => pieces.filter((p) => p.at === 'unused');
+const title = (p) => p.page ? `${p.name}, page ${p.page}` : p.name;
+const piece = (f, one, more = {}) => ({ id: ++lastId, name: f.name, bytes: f.bytes, ext: f.ext, url: f.url, w: f.w, h: f.h, page: 0, year: '', old: '', other: false, art: '', read: '', guess: [], sent: false, why: '', bad: false, ask: '', landed: 0, file: f, ...one, ...more });
+const land = (p, key) => Object.assign(p, { at: key, sent: false, why: '', ask: '', landed: performance.now() });
+const aside = (p, why, bad = false) => Object.assign(p, { at: 'unused', sent: false, why, bad, ask: '' });
+/** Where does it belong? Sure: straight to its place. Two places possible, or the place is taken: one question. */
+function sort(p) {
+  if (p.other) return aside(p, p.read);
+  if (p.guess.length !== 1) return Object.assign(p, { at: 'ask', ask: p.guess.length ? 'which' : 'what' });
+  const key = p.guess[0], there = at(key);
+  if (!there) return land(p, key);
+  if (p.old && key === 'ins') return aside(p, `Ended 30 November ${p.year}. ${there.name} is newer.`);
+  if (old(there)) { aside(there, `Ended 30 November ${there.year}. ${title(p)} is used instead.`); return land(p, key); }
+  return Object.assign(p, { at: 'ask', ask: 'instead' });
+}
+function add(list, key = '') {
+  if (!list.length) return; again = told = ''; stopped = 0; ui.toast.clear();
+  if (!going) batch = [];
+  for (const f of list) {
+    const twin = pieces.find((p) => p.name === f.name && p.bytes === f.bytes);
+    if (twin && key && twin.at !== key && !twin.page && !twin.sent) pieces = pieces.filter((p) => p !== twin); // chosen for another row: it moves there
+    else if (twin && twin.at !== 'unused' && twin.at !== 'gone' || batch.some((b) => b.name === f.name && b.bytes === f.bytes && isGoing(b))) { again = `${f.name} is already here.`; if (key) ui.toast(again); continue; }
+    pieces = pieces.filter((p) => !(p.name === f.name && p.at === 'unused'));
+    const no = !TAKES.includes(f.ext) ? `${KINDS[f.ext] ?? 'Files of this kind'} cannot be used. Add a PDF, JPG or PNG.` : !f.bytes ? 'This file is empty.' : f.bytes > LIMIT ? `${size(f.bytes)} is too big. The most is 10 MB.` : '';
+    if (no) { pieces.push(aside(piece(f, {}), no, true)); continue; }
+    f.key = key; batch.push(f); upload(f);
+  }
+  going = batch.some(isGoing); if (!going) finish(); draw();
+}
+const isGoing = (f) => f.state === 'waiting' || f.state === 'going';
+function arrive(f) {
+  const all = (f.has ?? readOwn(f)).map((one) => piece(f, one));
+  if (f.key) { const p = all[0], there = at(f.key); if (there) aside(there, `${title(p)} took its place.`); land(p, f.key); pieces.push(...all); all.slice(1).forEach(sort); }
+  else for (const p of all) { sort(p); pieces.push(p); }
+}
+function finish() {
+  const lost = asks().filter((p) => p.ask === 'failed').length, q = asks().length - lost, un = unused().length;
+  ui.say([again, `${plural(inPlace(), 'paper')} in place.`, lost ? `${lost} did not arrive.` : '', q ? plural(q, 'question') + '.' : '', un ? `${un} not used.` : ''].join(' '));
+}
+const inPlace = () => SLOTS.filter((s) => good(s.key) && !at(s.key).sent).length;
+onStep = () => progress();
+onChange = () => {
+  for (const f of batch) if (!f.seen && f.state === 'done') { f.seen = true; arrive(f); }
+  else if (!f.seen && f.state === 'failed') { f.seen = true; pieces = pieces.filter((p) => p.file !== f); pieces.push(piece(f, { read: 'The connection broke.' }, { at: 'ask', ask: 'failed' })); }
+  const was = going; going = batch.some(isGoing); if (was && !going) told = ''; draw(); if (was && !going) finish();
+};
+
+/* ---------- Drawing ---------- */
+const sheet = (p) => p.url ? pic(p) : p.art ? `<svg class="sheet" viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="s-paper" width="200" height="260"/>${ART[p.art].replace('{year}', p.year)}</svg>` : kind(p);
+const look = (p, big = '') => `<button class="look ${big}" type="button" data-do="look" data-p="${p.id}" data-key="look${p.id}" aria-label="Look at ${esc(title(p))}">${sheet(p)}</button>`;
+const names = (p) => fname(title(p));
+const btn = (p, what, words, cls = '', more = '') => `<button class="ui-btn ${cls}" type="button" data-do="${what}" data-p="${p.id}" data-key="${what}${more}${p.id}" ${more ? `data-slot="${more}"` : ''}>${words}</button>`;
+const menuBtn = (p, words, cls = '') => `<button class="ui-btn ${cls}" type="button" data-ui-menu="where" data-ui-align="end" data-p="${p.id}" data-key="move${p.id}">${words}<span class="ui-sr"> ${esc(title(p))}</span></button>`;
+function question(p) {
+  const [a, b] = p.guess;
+  return p.ask === 'which' ? { q: `Is this the ${labelOf(a)} or the ${labelOf(b)}?`, acts: btn(p, 'answer', slot(a).label, '', a) + btn(p, 'answer', slot(b).label, '', b), other: 'Something else' }
+    : p.ask === 'instead' ? { q: `Use this ${labelOf(a)} instead of ${esc(title(at(a) ?? p))}?`, acts: btn(p, 'answer', 'Use this one', '', a) + btn(p, 'out', 'Keep the other'), other: 'Something else' }
+    : p.ask === 'failed' ? { q: 'This file did not arrive', acts: btn(p, 'retry', 'Try again') + btn(p, 'drop', 'Leave it out', 'ui-btn--ghost') }
+    : { q: 'What is this?', acts: '', other: 'Choose what it is' };
+}
+function askRow(p) {
+  const { q, acts, other } = question(p);
+  return `<li class="ask" id="p${p.id}">${p.ask === 'failed' ? kind(p) : look(p, 'look--big')}<div class="ask__in"><div class="ask__main"><h2>${q}</h2>${names(p)}<p class="ui-small ui-muted">${esc(p.read)}</p></div><div class="acts">${acts}${other ? menuBtn(p, other, acts ? 'ui-btn--ghost' : '') + (acts ? '' : btn(p, 'out', 'Leave it out', 'ui-btn--ghost')) : ''}</div></div></li>`;
+}
+const fresher = (p) => p.landed && performance.now() - p.landed < 1500 ? ' is-new' : '';
+function place(s) {
+  const p = at(s.key), head = s.side ? `<b>${s.side}</b>` : `<h2>${s.doc.name}</h2>`, maybe = !p && asks().find((q) => q.ask === 'which' && q.guess.includes(s.key));
+  if (!p) return `<div class="slot" data-slot="${s.key}"><span class="hole"></span><div class="slot__text">${head}<span>${maybe ? `Maybe ${esc(title(maybe))}. Answer the question above.` : s.side ? 'Missing' : s.doc.need}</span></div>${reuse(s)}<button class="ui-btn ui-btn--sm" type="button" data-do="choose" data-slot="${s.key}" data-key="choose${s.key}">Choose file<span class="ui-sr">, ${esc(s.label)}</span></button></div>`;
+  const under = old(p) ? `<span class="is-bad">${ui.icon('alert', 'sm')}${old(p)}</span>` : `<span>${p.guess.length ? esc(p.read) : 'You put it here.'}</span>`;
+  return `<div class="slot${fresher(p)}" data-slot="${s.key}">${look(p)}<div class="slot__text">${head}${names(p)}${under}</div>${p.sent ? `<span class="slot__state">${ui.icon('clock', 'sm')}Being checked</span>` : old(p) ? `<button class="ui-btn ui-btn--sm" type="button" data-do="choose" data-slot="${s.key}" data-key="choose${s.key}">Choose file<span class="ui-sr">, ${esc(s.label)}</span></button>` : menuBtn(p, 'Move', 'ui-btn--sm ui-btn--ghost')}</div>`;
+}
+const reuse = (s) => { const b = at('bank'); return s.key === 'home' && b && !b.sent && !going && b.guess.includes('bank') ? btn(b, 'reuse', 'Use the bank statement', 'ui-btn--sm ui-btn--ghost') : ''; };
+const docRow = (d) => `<li class="doc" id="d-${d.id}">${d.sides ? `<h2>${d.name}</h2><div class="sides">${slotsOf(d).map(place).join('')}</div>` : place(slotsOf(d)[0])}</li>`;
+const restRow = (p) => `<li id="p${p.id}">${p.art || p.url ? look(p) : kind(p)}<span class="ui-two ui-two--wrap">${names(p)}<small class="${p.bad ? 'is-bad' : ''}">${p.bad ? ui.icon('alert', 'sm') : ''}${esc(p.why)}</small></span><span class="rest__acts">${p.bad ? '' : menuBtn(p, 'Use it', 'ui-btn--sm ui-btn--ghost')}<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="drop" data-p="${p.id}" data-key="drop${p.id}" aria-label="Remove ${esc(title(p))}">${ui.icon('x', 'sm')}</button></span></li>`;
+function progress() {
+  const n = batch.length, done = batch.filter((f) => !isGoing(f)).length, bar = $('#sum progress'), v = batch.reduce((a, f) => a + (isGoing(f) ? f.part : 1), 0) / n;
+  if (bar) { bar.value = v; $('#sum span').textContent = `Reading ${Math.min(done + 1, n)} of ${n}`; }
+}
+function sum() {
+  if (going) { if (!$('#sum progress')) $('#sum').innerHTML = '<progress class="ui-progress" max="1" value="0" aria-label="Reading your files"></progress><span class="ui-num"></span><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" id="stop">Stop</button>'; return progress(); }
+  const lost = asks().filter((p) => p.ask === 'failed').length, q = asks().length - lost, n = inPlace(), un = unused().length, parts = [n ? `${plural(n, 'paper')} in place` : '', lost ? `${lost} did not arrive` : '', q ? plural(q, 'question') : '', un ? `${un} not used` : ''].filter(Boolean);
+  const words = !pieces.length && !again ? 'Put in the whole folder if you like. Nothing is sent until you press Send.'
+    : `${again ? `${again} ` : ''}${stopped ? `Stopped. ${plural(stopped, 'file')} not read. ` : ''}${parts.length ? `${parts.join(', ')}.` : ''}${n ? ' Check the places, then send.' : ''}`;
+  $('#sum').innerHTML = `<span>${esc(words)}</span>`;
+}
+const nextStop = () => asks()[0];
+function draw() {
+  const left = DOCS.filter((d) => !have(d)).length, go = DOCS.filter(ready).length, all = DOCS.every(sent), q = asks().length, un = unused();
+  $('#t').textContent = all ? 'Everything is in' : left ? `${plural(left, 'document')} ${left < 5 ? 'still missing' : 'to upload'}` : 'Nothing is missing';
+  $('#lead').textContent = all ? 'We check documents within 2 working days and email you, whatever the answer.' : 'Harrow Furniture needs 5 documents by Friday 8 January to pay your invoices.';
+  if (!$('#zone').classList.contains('is-over')) zoneWords();
+  const onStop = document.activeElement?.id === 'stop'; sum(); $('#zone').hidden = $('#sum').hidden = all && !going && !q;
+  const show = q && (!going || !$('#ask').hidden); $('#ask').hidden = !show; paint($('#ask'), show ? asks().map(askRow).join('') : '', () => $('#zone'));
+  paint($('#docs'), DOCS.map(docRow).join(''), () => $('#send'));
+  $('#rest').hidden = !un.length; paint($('#rest'), un.length ? `<h2 id="rest-t">Not used</h2><ul>${un.map(restRow).join('')}</ul>` : '', () => $('#zone'));
+  $('.foot').hidden = $('#desk').hidden = all; $('#send').textContent = go ? `Send ${plural(go, 'document')}` : 'Send';
+  $('#note').textContent = told || (go ? left ? `You can send the other ${left === 1 ? 'one' : left} later.` : 'Nothing is sent yet.' : DOCS.some(sent) ? `${plural(DOCS.filter(sent).length, 'document')} sent.` : 'Nothing is sent yet.');
+  if (onStop && !$('#stop')) ($('#ask .acts button') ?? $('#zone')).focus({ preventScroll: true });
+  clearTimeout(draw.cool); if (pieces.some((p) => fresher(p))) draw.cool = setTimeout(() => $$('.slot.is-new').forEach((x) => x.classList.remove('is-new')), 1550);
+}
+function zoneWords(n = 0) {
+  $('#zone').innerHTML = `${ui.icon(n ? 'download' : 'upload')}<b>${n ? `Drop ${typeof n === 'number' ? plural(n, 'file') : 'your files'}` : `<span class="is-mouse">Drop all your papers here or <u>choose files</u></span><span class="is-finger">Choose all your papers, or take photos</span>`}</b><span id="rules">${n ? 'Each paper goes to its place on the list.' : 'Each goes to its place on the list. PDF, JPG or PNG, up to 10 MB each.'}</span>`;
+}
+
+/* ---------- What a press does ---------- */
+/** Every answer can be taken back: remember where each paper was. */
+function change(words, fn) {
+  const was = pieces.map((p) => [p, { ...p }]); told = ''; again = ''; stopped = 0; fn(); draw();
+  ui.toast(words, { action: 'Undo', onAction() { pieces = was.map(([p, c]) => Object.assign(p, c, { landed: 0 })); draw(); } });
+}
+function move(p, key) {
+  const there = at(key), from = p.at, swap = there && slot(from);
+  change(swap ? 'The two files changed places' : `${title(p)} is now the ${labelOf(key)}`, () => { if (there) { swap ? land(there, from) : aside(there, `${title(p)} took its place.`); } land(p, key); });
+  after(from, p);
+}
+/** Where the focus goes when its button is gone: the next question, else the paper that was moved. */
+const after = (from, p) => { const q = from === 'ask' && asks()[0]; ($(q ? `#p${q.id} .acts button` : `[data-key="move${p.id}"]`) ?? $('#send')).focus({ preventScroll: true }); };
+const twice = () => { const now = performance.now(), yes = now - lastPress < 350; lastPress = now; return yes; }; // the second half of a double press would answer the next question
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const what = b.dataset.do, p = pieces.find((x) => x.id === +b.dataset.p), key = b.dataset.slot;
+  if (what === 'look') return lookAt(p, b);
+  if (twice()) return;
+  if (b.closest('#page')) ui.close('page');
+  if (what === 'choose') { const [f] = await chooseFiles({ title: slot(key).label, files: SAMPLES, by: b }); if (f) add([f], key); }
+  if (what === 'answer') move(p, key);
+  if (what === 'out') { const from = p.at, one = p.ask === 'instead' ? `You kept ${title(at(p.guess[0]) ?? p)}.` : 'You left it out.'; change(`${title(p)} is not used`, () => aside(p, one)); after(from, p); }
+  if (what === 'drop') { change(`${title(p)} removed`, () => { p.at = 'gone'; }); ($('#ask .acts button') ?? $('#rest li button:last-child') ?? $('#zone')).focus({ preventScroll: true }); }
+  if (what === 'retry') { const f = p.file; pieces = pieces.filter((x) => x !== p); Object.assign(f, { seen: false, part: 0 }); if (!going) batch = []; if (!batch.includes(f)) batch.push(f); upload(f); going = true; told = ''; draw(); $('#stop')?.focus({ preventScroll: true }); }
+  if (what === 'reuse') change('The bank statement counts for both', () => { pieces.push(piece(p.file, { art: p.art, read: p.read, page: p.page, guess: p.guess }, { at: 'home', landed: performance.now() })); });
+});
+$('#sum').addEventListener('click', (e) => { if (e.target.id !== 'stop') return; const off = batch.filter(isGoing); stopped = off.length; off.forEach(drop); batch = batch.filter((f) => !off.includes(f)); going = false; told = ''; draw(); $('#zone').focus({ preventScroll: true }); });
+/* One menu for all: it is filled for the paper whose button was pressed. */
+const fillMenu = (e) => { const b = e.target.closest?.('[data-ui-menu="where"]'); if (!b || (e.type === 'keydown' && !['Enter', ' ', 'ArrowDown'].includes(e.key))) return;
+  const p = pieces.find((x) => x.id === +b.dataset.p); $('#where').dataset.p = p.id;
+  $('#where').innerHTML = `<div class="ui-menu__label">Where does it belong?</div>${SLOTS.filter((s) => s.key !== p.at && !at(s.key)?.sent).map((s) => `<button class="ui-menu__item" data-to="${s.key}"><span class="ui-two"><span>${s.label}</span><small>${at(s.key) ? `${slot(p.at) ? 'Changes places with' : 'Replaces'} ${esc(title(at(s.key)))}` : 'Missing'}</small></span></button>`).join('')}${p.at === 'unused' ? '' : `<div class="ui-menu__sep"></div>${slot(p.at) ? '<button class="ui-menu__item" data-to="other"><span>Choose another file</span></button>' : ''}<button class="ui-menu__item" data-to="unused"><span>Leave it out</span></button>`}`; };
+addEventListener('click', fillMenu, true); addEventListener('keydown', fillMenu, true);
+$('#where').addEventListener('click', async (e) => { const i = e.target.closest('[data-to]'); if (!i) return; const p = pieces.find((x) => x.id === +$('#where').dataset.p); ui.hide($('#where')); if ($('#page').open) ui.close('page');
+  if (i.dataset.to === 'other') { const key = p.at, [f] = await chooseFiles({ title: slot(key).label, files: SAMPLES, by: $(`[data-key="move${p.id}"]`) }); if (f) add([f], key); return; }
+  if (i.dataset.to !== 'unused') return move(p, i.dataset.to); const from = p.at; change(`${title(p)} is not used`, () => aside(p, 'You left it out.')); after(from, p); });
+/* The page, large. A question can be answered right there. */
+function lookAt(p, by) {
+  $('#page-t').textContent = title(p); $('#page-s').innerHTML = sheet(p); $('#page-r').textContent = p.read;
+  const q = p.at === 'ask' ? question(p).acts.replaceAll('data-key="', 'data-key="big-') : ''; $('#page-f').innerHTML = q || '<button class="ui-btn" type="button" data-ui-close>Close</button>'; ui.open('page', by);
+}
+$('#send').onclick = () => {
+  const stop = nextStop(), go = DOCS.filter(ready);
+  told = going ? 'Still reading. Check the places first, then send.' : stop ? stop.ask === 'failed' ? `Try ${stop.name} again, or leave it out.` : `Answer the question about ${stop.name} first.` : !go.length ? 'Add a document first.' : '';
+  if (told) { draw(); ui.say(told); if (stop && !going) { $(`#p${stop.id}`).scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' }); $(`#p${stop.id} .acts button`).focus({ preventScroll: true }); } return; }
+  for (const d of go) for (const s of slotsOf(d)) at(s.key).sent = true;
+  again = ''; const left = DOCS.filter((d) => !sent(d)); draw(); ui.toast.clear(); ui.toast(left.length ? `${plural(go.length, 'document')} sent. Still missing: ${left.map((d) => low(d.name)).join(', ')}.` : 'Everything is in. We email you within 2 working days.');
+  if (!left.length) { $('#t').tabIndex = -1; $('#t').style.outline = '0'; $('#t').focus({ preventScroll: true }); scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); }
+};
+$('#zone').onclick = async (e) => add(await chooseFiles({ title: 'Choose files', files: SAMPLES, many: true, by: e.currentTarget }));
+
+/* ---------- Dropping: the whole page takes a pile. One file on one document goes exactly there. ---------- */
+const zone = $('#zone'), kindOf = (e) => ['text/x-pile', 'text/x-one'].find((k) => e.dataTransfer.types.includes(k)), carries = (e) => kindOf(e) || e.dataTransfer.types.includes('Files');
+const countOf = (e) => kindOf(e) === 'text/x-pile' ? FOLDER.length : kindOf(e) ? 1 : [...e.dataTransfer.items].filter((i) => i.kind === 'file').length || 'some';
+const spot = (e) => { const s = countOf(e) === 1 && e.target.closest?.('[data-slot].slot'); return s && !at(s.dataset.slot)?.sent ? s : null; };
+let over = '';
+const leave = () => { over = ''; zone.classList.remove('is-over'); $$('.slot.is-over').forEach((x) => x.classList.remove('is-over')); zoneWords(); };
+addEventListener('dragover', (e) => { e.preventDefault(); if (!carries(e)) return; e.dataTransfer.dropEffect = 'copy'; const s = spot(e), now = s ? s.dataset.slot : 'all'; if (now === over) return; leave(); over = now; if (s) s.classList.add('is-over'); else { zone.classList.add('is-over'); zoneWords(countOf(e)); } });
+addEventListener('dragleave', (e) => { if (!e.relatedTarget) leave(); }); addEventListener('dragend', leave);
+addEventListener('drop', async (e) => { e.preventDefault(); const s = spot(e)?.dataset.slot ?? '', k = kindOf(e); leave(); const list = k ? JSON.parse(e.dataTransfer.getData(k)).map((i) => fresh(SAMPLES[i])) : await Promise.all([...e.dataTransfer.files].map(real)); add(list, s); });
+addEventListener('paste', async (e) => { const all = [...e.clipboardData.files]; if (all.length) { e.preventDefault(); add(await Promise.all(all.map(real))); } });
+for (const [icon, words, list] of [['folder', 'Folder with 6 papers', FOLDER], ['file', 'insurance-2027.pdf', [6]], ['file', 'all-papers-scanned.pdf', [9]]]) { const s = document.createElement('span'); s.draggable = true; s.innerHTML = `${ui.icon(icon, 'sm')}${words}`; s.addEventListener('dragstart', (e) => { e.dataTransfer.setData(list.length > 1 ? 'text/x-pile' : 'text/x-one', JSON.stringify(list)); e.dataTransfer.effectAllowed = 'copy'; }); $('#desk').append(s); }
+
+/* ---------- Where the demo starts ---------- */
+const given = (i, key, more = {}) => { const f = fresh(SAMPLES[i]); return piece(f, f.has?.[0] ?? {}, { at: key, ...more }); };
+const FOUR = () => [given(1, 'bank'), given(2, 'id:Front'), given(3, 'id:Back'), given(4, 'home')];
+const NO = () => given(5, 'unused', { bad: true, why: 'Spreadsheets cannot be used. Add a PDF, JPG or PNG.' });
+const holdClock = () => { clockHeld = true; for (const ev of ['pointermove', 'pointerdown', 'keydown']) addEventListener(ev, () => { clockHeld = false; }, { once: true }); };
+({
+  default() { pieces = [given(0, 'ask', { ask: 'which' }), ...FOUR(), NO()]; },
+  start() {}, over() { zone.classList.add('is-over'); zoneWords(6); for (const ev of ['pointermove', 'pointerdown', 'keydown']) addEventListener(ev, leave, { once: true }); },
+  reading() { pieces = [given(1, 'bank'), given(2, 'id:Front'), NO()]; batch = [1, 2, 3, 4, 0].map((i) => fresh(SAMPLES[i])); batch.forEach((f, i) => { if (i < 2) Object.assign(f, { state: 'done', seen: true, part: 1 }); else { f.part = [0, 0, .7, .5, .3][i]; upload(f); } }); going = true; holdClock(); },
+  'wrong-place'() { pieces = [given(8, 'reg'), given(1, 'home'), given(6, 'ins'), given(2, 'id:Front'), given(3, 'id:Back'), given(4, 'bank')]; },
+  problems() { const f = fresh(SAMPLES[4]); pieces = [piece(f, { read: 'The connection broke.' }, { at: 'ask', ask: 'failed' }), given(10, 'ask', { ask: 'what' }), given(8, 'reg'), given(1, 'bank'), given(7, 'ins'), given(2, 'id:Front'), given(11, 'unused', { why: 'A flyer. Not one of the papers on this list.' })]; },
+  sent() { pieces = [given(8, 'reg', { sent: true }), given(1, 'bank', { sent: true }), given(6, 'ins', { sent: true }), given(2, 'id:Front', { sent: true }), given(3, 'id:Back', { sent: true }), given(4, 'home', { sent: true })]; },
+}[ui.state] ?? (() => {}))();
+draw();
+</script>
+</body>
+</html>

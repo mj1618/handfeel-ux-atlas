@@ -81,7 +81,7 @@ Under 1080 px the line turns and runs down the left side with the numbers on it.
 ## Tested by agents, not by people
 
 - Feel: Takes away the worry about effort. You know what you do, what they do, and how long.
-- Reached 10 of 10 goals, 0.4 presses on average, ease 5.1 of 7
-- Easy: Time until the money arrives is the clearest of all options; The next thing to press is obvious
-- Hard: Reminders are only a line at the end, on a phone after all steps; Says little about anything outside the path
+- Reached 10 of 10 goals, 0.8 presses on average, ease 4.4 of 7
+- Easy: Time until the money arrives is in bold beside the step; The next thing to press is obvious
+- Hard: Reminders are one line at the end, and the fee is not in the section; Says little about anything outside the path
 - Verdict: ship

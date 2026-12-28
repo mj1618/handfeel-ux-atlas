@@ -4,12 +4,12 @@
 A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who work with an assistant for hours, on jobs with different risk.
 - Avoid when: People use it now and then, or a mistake cannot be undone. Then keep “ask first” fixed.
 - Gains: One press takes away a series of questions; The mode is always in sight, beside the words you send; Can be changed while the work runs
-- Costs: Coarse: one setting for very different actions; People forget that the fast mode is on; You must sort every action into safe or always asked
+- Costs: Coarse: one setting for very different actions; People forget that the fast mode is on; You must sort every action into safe or always asked; In the fast mode nothing can be corrected before it is out
 - Seen in: Claude Code, Claude in Chrome, ChatGPT (per app)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/permission-mode.html (add `?state=asking`, `?state=only-suggest`, `?state=without-asking`, `?state=switched-off`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/permission-mode.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/permission-mode-phone.jpg)
@@ -21,9 +21,9 @@ Rebuild it with the product's own components. Not tested yet.
 3. Only suggest: reads and writes drafts, sends and changes nothing
 4. Ask first: asks before each email and each change
 5. Act without asking: sends emails and updates records, still asks before refunds and deleting
-6. Last line: “A new chat starts with Ask first”
-7. In the chat: one list of steps per request, each with its state, and Skip and Send in the step that waits
-8. Send becomes Stop while it works
+6. Heading of the menu: “In this chat. A new chat starts with Ask first.” Nothing readable stands under the last entry, where a thumb would choose the riskiest mode by accident
+7. In the chat: one list of steps per request, each with its state, and Skip and Send in the step that waits. “Read the email” opens the text in a waiting or finished step
+8. Send becomes Stop while it works, and Send again as soon as there are words in the box
 
 ## Flow
 
@@ -38,10 +38,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 - The mode belongs to this chat. A new chat starts with Ask first
 - A new mode counts from the next step. A question that is already open stays open until it is answered
+- Words typed while it works do not stop it. A new date changes every email that is not out yet, and the answer says how many
 - The fast mode is coloured in the button. It is the only coloured one
 - Some actions are asked in every mode: money, deleting, messages to more than 10 people, changes to permissions
 - Only suggest leaves drafts that can be sent one by one
-- Stop ends at once. What was sent stays sent, and the sentence at the end counts it
+- Stop ends at once, but not in the first half second, so that a double press on Send does not stop the work. What was sent stays sent, and the sentence at the end counts it
 - An owner can switch off the fast mode for the company. It stays in the menu, locked, with the name of who can change it
 - After three refused actions in a row, the fast mode goes back to Ask first and says so
 
@@ -91,3 +92,11 @@ The menu comes up from the bottom with rows at least 56 px high. In the steps, S
 - [Prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.
 - [Approve a whole plan](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-to-the-whole-plan.md) in Approvals: A list of steps gets one yes. Untick what you do not want; final steps are marked.
 - Alternative to [Autonomy proposal with track record](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/judged-by-past-cases.md): It asks to take over a task, and shows what it would have done with your last 23 cases.
+
+## Tested by agents, not by people
+
+- Feel: The mode is always in sight and can be tightened in the middle of a run. One setting covers very different acts.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6 of 7
+- Easy: The refund is asked in every mode; A line in the list shows where the new mode began; Sent emails can be read afterwards
+- Hard: In the fast mode nothing can be corrected before it is out; The first question comes only after choosing and sending
+- Verdict: ship

@@ -3,7 +3,7 @@
   "name": "Prompt boxes",
   "section": "ai",
   "job": "Let someone ask an AI for something, with what it needs to know, and stay in charge.",
-  "summary": "Seven ways: plain box, page context, suggestions, attached files, steering, voice, visible assumptions.",
+  "summary": "Eight ways: plain box, page context, suggestions, files, steering, voice, assumptions, questions first.",
   "usefulness": 70,
   "aka": [
     "AI input",
@@ -17,7 +17,9 @@
     "context chips",
     "prompt starters",
     "voice input",
-    "dictation"
+    "dictation",
+    "clarifying questions",
+    "ask user question"
   ],
   "tags": [
     "ai",
@@ -47,6 +49,11 @@
       "if": "The answer must come from certain files or records",
       "use": "choose-what-it-reads",
       "because": "People see exactly what is read, and what does not fit, before they send."
+    },
+    {
+      "if": "It starts longer jobs, and a wrong guess means doing the job again",
+      "use": "asks-before-it-starts",
+      "because": "Two presses settle what only the person can decide. Clear requests start at once, without a question."
     },
     {
       "if": "One request runs for a minute or longer",
@@ -129,6 +136,14 @@
         "Stop, then ask again",
         "Fine, but tall",
         "High: reading questions reliably"
+      ],
+      "asks-before-it-starts": [
+        "You, by answering its questions",
+        "Your text; it asks after sending",
+        "Answers to press",
+        "Stop, or change an answer",
+        "Very good: one question, big answers",
+        "High: knowing when to ask"
       ]
     }
   },
@@ -140,7 +155,8 @@
     "Three, four or six suggestions; as rows or as chips",
     "Hold to speak instead of press to start and stop",
     "A slash that inserts a saved prompt",
-    "A line under the box that answers can be wrong"
+    "A line under the box that answers can be wrong",
+    "Questions as a list on one card instead of one at a time, for two short ones"
   ],
   "pitfalls": [
     "Enter sends while an input method is still composing a word, so half a Japanese or Chinese sentence goes out",
@@ -156,7 +172,9 @@
     "Stop that throws away finished work",
     "An answer about one record that reads like an answer about everything",
     "Drafting to the wrong customer because the name was not found: say so, and write nothing",
-    "Answering “I will keep that in mind” to a message that was not understood"
+    "Answering “I will keep that in mind” to a message that was not understood",
+    "Asking what could be looked up, or asking every time: people stop reading and press the way past it",
+    "Questions as text in the chat, which people must remember and answer in prose"
   ],
   "usedIn": [
     "ai-assistant-pages",
@@ -265,6 +283,46 @@
       "url": "https://arxiv.org/abs/2407.02651",
       "publisher": "arXiv",
       "howUsed": "Closest research to visible assumptions: editable assumptions, tried with 18 participants, who reported more control than with a plain chat",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "GenUI In Real Life: Buttons and Checkboxes",
+      "url": "https://www.nngroup.com/articles/genui-buttons-and-checkboxes/",
+      "publisher": "Nielsen Norman Group",
+      "howUsed": "One question per page with choices and an own-words field is easier than questions in text; a limit on the number of questions",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "User interaction",
+      "url": "https://dbeaver.com/docs/cloudbeaver/User-Interaction-Actions/",
+      "publisher": "DBeaver (CloudBeaver)",
+      "howUsed": "Asks when a request can be read in more than one way; one press on a choice continues; own answer and Skip question",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Handle approvals and user input",
+      "url": "https://code.claude.com/docs/en/agent-sdk/user-input",
+      "publisher": "Anthropic (Claude Code)",
+      "howUsed": "One to four questions with two to four answers each, a label and a description per answer, own text as an answer",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Let Taskade EVE Ask Questions",
+      "url": "https://www.taskade.com/learn/genesis/eve-ask-questions",
+      "publisher": "Taskade",
+      "howUsed": "Up to three questions once at the start, a marked recommended answer, a summary line of what was chosen or skipped, none when the request is clear",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Agent questions",
+      "url": "https://docs.flutterflow.io/ffx/answer-the-agent",
+      "publisher": "FlutterFlow",
+      "howUsed": "Card on the message field, 1 of 2, moves on after each answer, own words typed in the message field, letting the agent choose the recommended answer",
       "accessed": "2026-12-28",
       "verified": true
     }
@@ -509,6 +567,150 @@
       ],
       "height": 760,
       "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "asks-before-it-starts",
+      "name": "Clarifying questions before it starts",
+      "usefulness": 64,
+      "idea": "After you send a job, it asks two or three short questions with answers to press.",
+      "bestFor": "Jobs with many results or a long run, where one missing decision changes everything: letters to many customers, reports, set-ups",
+      "avoidWhen": "Quick questions and small jobs, where a wrong first try costs less than a question",
+      "tradeoffs": {
+        "gains": [
+          "The first result is the right one, without a second long request",
+          "Answers show what each choice means: how many customers, how much money",
+          "The answers stay above the result and can be changed there"
+        ],
+        "costs": [
+          "One or two more presses before anything starts",
+          "Asked too often, people press Just start unread",
+          "It must know what it can look up and what only you can decide"
+        ]
+      },
+      "seenIn": [
+        "Claude (one to four questions with choices)",
+        "Taskade EVE (up to three questions, one marked as recommended)",
+        "FlutterFlow (question card on the message field)",
+        "CloudBeaver (choices when a request can be read in more than one way)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Your request, as a sent message",
+          "The question card and the text box in one frame, the card on top. The card has: a line “2 questions, then I start” with a close button at its end; the question; two to four answers below each other",
+          "Each answer: its number, a short name, one line on what it means here (“4 customers, $7,935.50”), and on the first one the mark “Suggested”",
+          "Below a thin line the usual text box, now for your own answer: “Or answer in your own words”",
+          "Under it: Back (from the second question on), Just start with the words “with the suggested answers”, and Send at the end",
+          "Later, under your request: one line with the answers, “To: More than 14 days late. Tone: Friendly”, each of them a button. Then the result"
+        ],
+        "flow": [
+          "Type “Write a reminder to customers who owe us” and send",
+          "It looks up what it can first (“Checking who is late”, about a second). Then the card opens above the box with the first question: “Who should get one?”",
+          "Press an answer. The next question takes its place at once: “How should it sound?” There is no Next button",
+          "After the last answer the card goes away, the answers fold to one line under your request, and the job starts",
+          "Or press Just start at any time: what you answered counts, the rest takes the suggested answers. The line then says “suggested” beside each of those",
+          "Press an answer in the line to change it. Its question opens again with your answer marked. Another answer does the whole job again in the same place, with Undo"
+        ],
+        "behaviour": [
+          "A question is asked only when all four are true: the request does not say it, it cannot be looked up, the result would be quite different, and doing the job again costs more than answering. Otherwise it starts at once",
+          "So “Write a friendly reminder to Okafor and Daughters” starts without a question. “Write a friendly reminder to customers who owe us” gets one, about who",
+          "Of two customers with the same name, it asks only if the records do not settle it. A reminder to Tran goes to the only Tran with something overdue, and the answer says so. A question about what Tran bought is answered for both",
+          "An invoice named in the request is the only one read, and the answer ends with “From INV-2031 and nothing else”",
+          "Two or three questions, never more than four, all together before the start. None while it works",
+          "The question that changes most comes first. The number can fall when an answer settles a later question; it never grows",
+          "The likely answer stands first and is marked. When you were asked the same before, your last answer stands first, marked “Last time”",
+          "Answers are complete choices with real figures from your records, not “Yes” and “No”. No answer “Other”: that is what the text box is for",
+          "Own words may answer several questions at once: “everyone, short and friendly” answers both, and the second is not asked",
+          "Own words that lead to nobody are not accepted: “Nobody is more than 40 days late. The longest is Marchetti Catering with 28 days.”",
+          "A name to leave out that it does not know is never passed over: “Who is “Dana”? No customer with that name is late.”",
+          "Presses in the first 0.4 seconds of a new question do not count, so that a double press does not answer two",
+          "It waits as long as it takes. Nothing starts because time has passed",
+          "Close or Escape takes the request back into the text box, unsent. When changing an answer it only closes the card",
+          "A second request typed while a question is open is read as an answer. To ask something else, close the card first",
+          "Text you had begun in the box when you change an answer is put aside and comes back"
+        ],
+        "states": [
+          "Before sending: the plain box, “If a decision is missing, it asks before it starts”",
+          "First question: no Back. The top line has the number of questions",
+          "Later question: Back, and “Last question, then I start”",
+          "Which one: a single question when a name fits two customers",
+          "Own words not understood: the text stays, and a line under the box says what to do",
+          "Finished: the answers in one line, then the result",
+          "Changing: “Choose another answer and it does the job again”, no Back and no Just start",
+          "Nothing to ask: the job starts and no card shows",
+          "Unknown customer or invoice: it says so, does nothing, and “Change the request” puts the request back in the box"
+        ],
+        "keyboard": [
+          "When a question opens, the focus is on its first answer, or on yours when you come back to it",
+          "1 to 4: choose that answer. Only outside the text box, so “30 days” can be typed",
+          "Up and Down: move between the answers, and from the last one into the text box",
+          "Enter: choose the answer with the focus, or send your own words",
+          "Any letter: goes to the text box and starts your own answer",
+          "Escape: take the request back"
+        ],
+        "phone": "Card and box become one sheet at the bottom edge, one question at a time, and your request stays visible above it. Answers are 56 px high without numbers. The keyboard opens only when you press the text field.",
+        "a11y": [
+          "The card is a group named by its top line and the question, so moving the focus in reads “2 questions, then I start. Who should get one?”",
+          "Answers are buttons, and your earlier one has aria-pressed",
+          "“Suggested” and “Last time” are words inside the button",
+          "After the last answer the focus goes to the text box (to Stop with a finger), and “Writing 4 reminders” is announced",
+          "Each answer in the folded line has a name such as “Tone: Friendly, suggested. Change”"
+        ],
+        "copy": [
+          "Questions of five words or fewer: “Who should get one?”, “How should it sound?”",
+          "“2 questions, then I start”, so people know how long it takes",
+          "“Just start with the suggested answers”, not “Skip”: say what happens",
+          "Show a tone with a sentence, not only its name: “Please pay it within 7 days, or call us today.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same sheet at the bottom, one question at a time, one press per answer"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "One question per screen, the suggested answer first; a second press starts the job"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Asks one thing and names two answers: “Only the ones over 14 days late, or everyone?” “Just start” works at any time"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "At most one spoken question; the rest waits until the car is parked"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "ripening-question-tray",
+          "how": "For long jobs: it starts on its guess and keeps the question open, with what a change would cost"
+        }
+      ],
+      "alternatives": [
+        "shows-its-assumptions",
+        "steer-while-it-works",
+        "agent-work/plan-first",
+        "agent-work/it-guesses-and-notes",
+        "choice-lists/answer-moves-on"
+      ],
+      "states": [
+        "default",
+        "last-question",
+        "which-one",
+        "not-understood",
+        "finished",
+        "nothing-to-ask",
+        "before-sending"
+      ],
+      "height": 620,
+      "width": "container",
       "apps": [
         "any"
       ]

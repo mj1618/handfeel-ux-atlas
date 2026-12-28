@@ -4,12 +4,12 @@
 Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Restaurants, bars and cafes with table service, where a bill stays open for an hour.
 - Avoid when: People pay when they order. Then the table is one step too many.
 - Gains: Shows at a glance who waits and who owes; Many bills open at once without mixing them up; Moving, joining and splitting are part of it
-- Costs: The plan has to match the room; One more press before the first item; More stages to learn: seated, ordered, sent, billed, paid
+- Costs: The plan has to match the room; Two more presses before the first item; More stages to learn: seated, ordered, sent, billed, paid
 - Seen in: Toast POS, Square for Restaurants, Odoo Point of Sale
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/table-plan-with-open-bills.html (add `?state=add-items`, `?state=free-table`, `?state=split`, `?state=move`, `?state=list`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/table-plan-with-open-bills.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/table-plan-with-open-bills-phone.jpg)
@@ -44,6 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Sending, moving, taking off and freeing a table offer Undo
 - Adding an item to a printed bill marks it as not printed again
 - The list has three parts: waiting for you, open with the longest first, free
+- The main button changes from Pay to Send as soon as something is new, and Pay moves below it
 
 ## States
 
@@ -91,3 +92,11 @@ The list replaces the plan, with tables that wait on top. A table opens over the
 - [Product tiles with cart](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/product-tiles-with-cart.md): Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.
 - [Live order board](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/live-order-board.md) in Orders and dispatch: Orders move across four columns as the team packs them, live on every screen.
 - [Payment screen with change](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/payment-with-change.md): Card is one button; cash has one button per likely note, each showing the change to give.
+
+## Tested by agents, not by people
+
+- Feel: The room reads at a glance. Single sales take longer, and shared bills are easy.
+- Reached 8 of 10 goals, 2.6 presses on average, ease 4.8 of 7
+- Easy: The late table is the only one with a colour, and says why; Split by item or in equal parts, and the last person pays the odd cents; Moving, joining and sending can all be undone
+- Hard: The big button changes from Pay to Send once something is new. A press from habit sent the order to the kitchen, which Undo took back; Two presses come before the first product
+- Verdict: ship

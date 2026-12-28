@@ -3,11 +3,11 @@
 
 The top bar picks an area, the sidebar shows the pages of that area.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
 Rebuild it with the product's own components. 
 
 - Best for: Large suites whose areas are used by different people: selling, stock, money
-- Avoid when: There are fewer than about twelve pages, or people cross between areas for every task
+- Avoid when: There are fewer than about twelve pages, or people cross between areas for every task. Take navbars/two-rows when each area has up to about seven pages and tables need the full width; this one when an area has more pages than fit in a row
 - Gains: Holds 15 to 40 pages, with only a handful in view; Each person learns one area and ignores the rest; Coming back to an area finds the page you left; Permissions map to areas
 - Costs: Two places to look for everything; People must know which area a page belongs to. Search has to say it; Loses both a bar and a column of space; Work that crosses areas costs an extra step
 - Seen in: Carbon UI shell with header and left panel, Tremor page shells

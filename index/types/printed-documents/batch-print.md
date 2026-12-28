@@ -4,12 +4,12 @@
 Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Packing tables, month-end invoices, school reports: more than about five documents at a time.
 - Avoid when: One document at a time is the normal case. A print button on the record is quicker.
 - Gains: One print for the whole morning; Papers come out sorted, nothing to shuffle; Missing addresses and drafts are found before paper is used; After a paper jam it goes on at the right page
-- Costs: Big sets take time to make: show the count; The browser cannot tell if the paper came out, so people have to confirm; Paper goes stale when orders change after printing
+- Costs: Big sets take time to make: show the count; The browser cannot tell if the paper came out, so people have to confirm; Paper goes stale when orders change after printing; One customer is hard to find among the small pages: put the name under each
 - Seen in: Shopify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/batch-print.html (add `?state=both-sides`, `?state=after-printing`, `?state=nothing-ticked`, `?state=by-document`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/batch-print.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/batch-print-phone.jpg)
@@ -24,7 +24,7 @@ Rebuild it with the product's own components. Not tested yet.
 6. Right, on top: orders that need a look, one line each with the reason and a button that repairs it
 7. "12 pages. In the order they leave the printer"
 8. Small pages in a grid, numbered from 1, each with its document and "1 of 2"
-9. A press on a page opens it large, with the page before and the next page
+9. A press on a page opens it large, with the page before, the next page and a button for real size
 
 ## Flow
 
@@ -43,7 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Pages you already have turn grey, say "You have it" and are not printed again. With both sides the last good page goes up in twos, so that going on starts at a front
 - Any change to the ticks starts the set again from page 1
 - Marking as printed is never automatic. It can be undone
-- Over 200 pages, make the file in the background and send a message when it is ready. Split what the printer cannot take
+- Not in the demo: over 200 pages, make the file in the background and send a message when it is ready. Split what the printer cannot take
 
 ## States
 
@@ -52,8 +52,8 @@ Rebuild it with the product's own components. Not tested yet.
 - after-printing: the question and the last good page
 - nothing-ticked: says to tick orders, Print is off
 - by-document: with the pick list in front
-- Making a large set: "Making 180 pages, 64 done", with Stop
-- No permission for invoices: that tick box is off and says who can print them
+- Not in the demo, making a large set: "Making 180 pages, 64 done", with Stop
+- Not in the demo, no permission for invoices: that tick box is off and says who can print them
 
 ## Keyboard
 
@@ -91,3 +91,12 @@ The notes come first, and the question after printing takes their place. Then th
 - [Invoice PDF](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/invoice-pdf.md): Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
 - Alternative to [Pick list to tick off](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/pick-list.md): Place first, large quantities, a box to tick and room to write, in the order you walk.
 - Alternative to [Label sheet](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/label-sheet.md): Set how many of each, press the first free label on the sheet, and see where every label lands.
+
+## Tested by agents, not by people
+
+- Feel: The strongest for a pile of papers: it names the few odd ones first and picks up after a jam. Finding one customer among the pages is slower.
+- Reached 10 of 10 goals, 1.3 presses on average, ease 5.6 of 7
+- Easy: The number of pages is on the button; Missing address and draft are repaired without leaving; "Last good page" turns the button into "Print from page 12"
+- Hard: Small pages show the order number but no customer; Long customer names are cut in the list of orders
+- Still open: Small pages could carry the customer's name. Today only the order number connects them with the list.
+- Verdict: ship

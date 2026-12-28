@@ -61,7 +61,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The home of this layout. The stage fills everything under the top bar, the four buttons stand on it at the right above the thumb, and answers come up from the bottom over two thirds of the screen while the film pauses.
+The home of this layout. The stage fills everything under the top bar, the four buttons stand on it at the right above the thumb, and answers come up from the bottom over two thirds of the screen while the film pauses. Messages stand above those buttons, never on them.
 
 ## Accessibility
 
@@ -89,8 +89,8 @@ The home of this layout. The stage fills everything under the top bar, the four 
 ## Tested by agents, not by people
 
 - Feel: Smooth, one thing at a time, and you never know what you did not see.
-- Reached 6 of 10 goals, 5.8 presses on average, ease 3.5 of 7
-- Easy: One swipe or key for each post.; The panel stays open beside the stage at a desk and follows to the next post.; It stops after twelve and says so.
-- Hard: No groups, no list, no order of time.; On a phone the answers cover the text you are answering.; Text posts look empty.
-- Still open: New posts can be left out without a word.; On a phone the answers cover the post.
+- Reached 6 of 10 goals, 6.4 presses on average, ease 3.2 of 7
+- Easy: One swipe or key for each post.; Helpful, answers, Save and More are always in the same place.
+- Hard: Two of the six new posts never came.; A certain post is only found by moving past the others or by search.; One group alone cannot be read.
+- Still open: Posts can be left out without a word: do not use it as the only view.; On a phone the answers cover the text of the post.; On a phone the message after saving covers a line of the text for a few seconds.
 - Verdict: ship-with-caveats

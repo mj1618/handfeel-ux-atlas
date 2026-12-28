@@ -4,14 +4,14 @@
 It asks to take over a task, and shows what it would have done with your last 23 cases.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Assistants offer “always allow” without proof, and tests on past cases sit in an admin tool, rated by hand. Here the offer opens with your own decisions beside the assistant’s, and each difference becomes a rule in one press. A practice week lies between maybe and yes. Closest: Intercom’s batch tests, and “shadow mode” in engineering. It fails when records are thin, or when 21 of 23 is read as safe although the rare case is the expensive one.
 
 - Best for: Handing over work that comes back every week and that you did yourself so far.
 - Avoid when: There are fewer than about 20 past cases, or every case is new.
 - Gains: Trust comes from your own cases, not from a promise; The differences show rules nobody had written down; A practice week costs nothing and risks nothing
-- Costs: Needs clean records of what people did, and a way to run without effect; The same as you is not always right; Rare cases do not turn up in 23
+- Costs: The most to read before a yes, above all on a phone; Needs clean records of what people did, and a way to run without effect; The same as you is not always right; Rare cases do not turn up in 23
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/judged-by-past-cases.html (add `?state=mended`, `?state=practice-week`, `?state=practice-over`, `?state=on`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/judged-by-past-cases.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/judged-by-past-cases-phone.jpg)
 
@@ -22,7 +22,7 @@ A new idea of this library, not seen in a product yet. Assistants offer “alway
 3. The differences, one block each: customer and amount, what you did and why, what the assistant would have done, both with dates
 4. Under each: “Make it a rule: remind schools after 14 days” and “Its way is fine too”
 5. Closed line: “The 21 where it did the same”, opens to the full list
-6. What it would be allowed to do: only first reminders, highest amount (can be changed), working hours, your new rules, when it goes back to asking
+6. What it would be allowed to do: only first reminders, highest amount (can be changed), the text it uses with “Read an example”, working hours, your new rules, when it goes back to asking
 7. Buttons: Practise for a week (filled), Let it send now, Not now
 
 ## Flow
@@ -32,7 +32,7 @@ A new idea of this library, not seen in a product yet. Assistants offer “alway
 3. Set the highest amount
 4. Practise for a week: each day a list of what it would have sent. You go on working as usual
 5. After five working days: day by day, how many were the same. Then Let it send first reminders
-6. When it is on: today’s emails, the limits, and Ask me every time again
+6. When it is on: today’s emails, each with “Read the email”, the limits, and Ask me every time again. That stops it at once and says how many were sent today
 
 ## Behaviour
 
@@ -93,3 +93,12 @@ You and the assistant stay side by side in each case, under the customer. The an
 - [Permission mode switch](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/permission-mode.md): A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
 - [Batch approval list](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/batch-approval.md): All planned actions in one list. Odd cases are unticked on top, then one button runs the rest.
 - [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
+
+## Tested by agents, not by people
+
+- Feel: You decide on your own cases and not on a promise. It is a page to read, not a quick question.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 5.4 of 7
+- Easy: Two differences turned into two rules, one press each; The practice week sends nothing; An upper amount can be set before saying yes
+- Hard: The longest page, above all on a phone; The wording of the emails is fixed
+- Still open: After “Ask me every time again” the list of what was sent is gone; only the count is shown.
+- Verdict: ship-with-caveats

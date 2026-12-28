@@ -82,7 +82,7 @@ agent-driven browser session, same goals on every option, 2026-12-28. Tests were
 - Best for Notifications, or anything people refuse when they do not see the point: **Pre-permission prompt**. A no took one press and the browser was never asked, so it can be offered again
 - Best for Many people will not agree, or work on locked computers: **Manual option alongside**. The same travel time in two presses without any question. On permission on click they had to refuse first
 - Best for The browser has already been told no: **Blocked permission help**. Three presses with every step ticked off, and one press to get in without. It cannot ask the first time, so pair it with another option
-- Best for Regular users who manage their own notifications: **Switch in settings**. Fewest presses back after a refusal: two against three to five elsewhere
+- Best for Regular users who manage their own notifications: **Switch in settings**. Fewest presses back after a refusal: two against three or four elsewhere
 - Best for A call or lesson with somebody waiting at the other end: **Pre-call device check**. The only one that found a silent microphone although everything was allowed
 
 Goals:
@@ -95,7 +95,7 @@ Goals:
 |---|---|---|---|---|---|---|---|---|---|
 | Permission on click | 4/4 | 2.8 | 3/4 | 5.5 | 4/4 | 2.8 | 3/4 | 5.5 | 2 |
 | Pre-permission prompt | 4/4 | 2.5 | 4/4 | 6.3 | 4/4 | 2.5 | 4/4 | 6.3 | 0 |
-| Manual option alongside | 4/4 | 3.3 | 4/4 | 5.8 | 4/4 | 3.3 | 4/4 | 5.8 | 0 |
+| Manual option alongside | 4/4 | 3 | 4/4 | 5.8 | 4/4 | 3 | 4/4 | 5.8 | 0 |
 | Blocked permission help | 2/4 | 1 | 2/4 | 4 | 2/4 | 1 | 2/4 | 4 | 0 |
 | Switch in settings | 4/4 | 2 | 4/4 | 6.3 | 4/4 | 2 | 4/4 | 6.3 | 0 |
 | Pre-call device check | 4/4 | 2.5 | 4/4 | 6.3 | 4/4 | 2.5 | 4/4 | 6.3 | 0 |

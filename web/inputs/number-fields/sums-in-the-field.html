@@ -149,12 +149,12 @@
     const el = $(r.id), text = el.value.trim(), w = work(text);
     if (!r.error && r.n !== null && text === fmt(r.n)) return rest(r); // left as it was: the sum behind it is kept
     r.error = false;
-    if (w.empty) { r.n = null; r.sum = ''; el.value = ''; }
-    else if ('n' in w && Math.abs(w.n) < 1e9) { r.n = round(w.n); r.sum = w.sum || round(w.n) !== round(w.n, 8) ? text : ''; el.value = fmt(r.n); }
+    if (w.empty) { r.n = null; r.sum = ''; ui.write(el, ''); }
+    else if ('n' in w && Math.abs(w.n) < 1e9) { r.n = round(w.n); r.sum = w.sum || round(w.n) !== round(w.n, 8) ? text : ''; ui.write(el, fmt(r.n)); }
     else {
       r.error = true; const s = soFar(text), acts = [];
-      if (w.open) { const closed = text + ')'.repeat((text.match(/\(/g) ?? []).length - (text.match(/\)/g) ?? []).length); if ('n' in work(closed)) acts.push(['Close it', () => { el.value = closed; settle(r); }]); }
-      else if (s && w.error && !/zero/.test(w.error) && Math.abs(s.n) < 1e9) acts.push([`Use $${fmt(round(s.n))}`, () => { el.value = String(round(s.n)); settle(r); }]);
+      if (w.open) { const closed = text + ')'.repeat((text.match(/\(/g) ?? []).length - (text.match(/\)/g) ?? []).length); if ('n' in work(closed)) acts.push(['Close it', () => { ui.write(el, closed); settle(r); }]); }
+      else if (s && w.error && !/zero/.test(w.error) && Math.abs(s.n) < 1e9) acts.push([`Use $${fmt(round(s.n))}`, () => { ui.write(el, String(round(s.n))); settle(r); }]);
       put(r.id, 'bad', w.error ?? 'That is too large. It has to be under $1,000,000,000.', acts); return;
     }
     rest(r);

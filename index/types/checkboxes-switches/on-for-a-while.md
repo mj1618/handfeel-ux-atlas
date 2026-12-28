@@ -85,6 +85,7 @@ The choices come up as a sheet from the bottom edge, with rows of at least 44 px
 - [Do not disturb schedule](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/quiet-times.md) in Notification preferences: Set the days and hours notifications may arrive; the rest waits.
 - [Planned maintenance banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
 - Alternative to [Snooze until date or reply](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
+- Alternative to [Temporary access](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/temporary-access.md) in Roles and permissions: Give extra access until a set day or hour. It ends by itself.
 
 ## Tested by agents, not by people
 

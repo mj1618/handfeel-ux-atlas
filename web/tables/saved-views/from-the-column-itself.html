@@ -172,7 +172,7 @@
   wrap.addEventListener('click', (e) => {
     const s = e.target.closest('[data-sort]'); if (s) return change((n) => { const id = s.dataset.sort; n.sort = [id, n.sort[0] === id ? -n.sort[1] : COL[id].type === 'text' ? 1 : -1]; });
     if (e.target.closest('#more')) { shownRows += 50; return drawList(); }
-    if (e.target.closest('#unfilter')) { query = ''; if (byId('q')) byId('q').value = ''; change((n) => Object.assign(n, { status: [], due: '', owner: '', state: '', min: '' })); $('#wrap').focus(); }
+    if (e.target.closest('#unfilter')) { query = ''; if (byId('q')) byId('q').value = ''; change((n) => Object.assign(n, { status: [], due: '', owner: '', state: '', min: '' })); $('#wrap').focus({ preventScroll: true }); }
   });
   let lastWidth = 0; new ResizeObserver(() => { if (Math.abs(wrap.clientWidth - lastWidth) > 1) { lastWidth = wrap.clientWidth; keep(drawList); } }).observe(wrap);
   if (byId('q')) byId('q').addEventListener('input', (e) => { query = e.target.value.trim(); shownRows = 50; drawList(); });
@@ -275,7 +275,7 @@
     addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end);
   });
   wrap.addEventListener('dblclick', (e) => { const z = e.target.closest('[data-rz]'); if (z) fit(z.dataset.rz); });
-  byId('reset').onclick = () => { const was = L, g = gone; L = look(start0); gone = []; redraw(); wrap.focus({ focusVisible: false }); ui.toast('Columns are back as they were', { action: 'Undo', onAction() { L = was; gone = g; redraw(); } }); };
+  byId('reset').onclick = () => { const was = L, g = gone; L = look(start0); gone = []; redraw(); wrap.focus({ focusVisible: false, preventScroll: true }); ui.toast('Columns are back as they were', { action: 'Undo', onAction() { L = was; gone = g; redraw(); } }); };
   const n0 = look(); L = n0; freeze(); start0 = look(L);
   if (ui.state === 'hidden') { gone = [{ id: 'issued', after: 'status' }, { id: 'due', after: 'status' }, { id: 'total', after: 'owner' }]; L.cols = L.cols.filter((c) => !gone.some((g) => g.id === c)); }
   if (ui.state === 'wide') { L.cols = COLS.map((c) => c.id); for (const c of COLS) L.w[c.id] ??= c.w; L.pins = 2; addEventListener('load', () => wrap.scrollTo(420, 0)); }

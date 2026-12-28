@@ -15,7 +15,7 @@
   .tft-type { display: grid; grid-template-columns: 808px 1fr; column-gap: 48px; }
   .tft h1 { margin: 0; font-size: 42px; line-height: 50px; letter-spacing: -.02em; }
   .tft-hint { margin: 4px 0 14px; min-height: 34px; color: var(--text-muted); } .tft-hint.is-bad { color: var(--bad); font-weight: 650; }
-  .tft-field { display: flex; align-items: center; height: 82px; padding: 0 24px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); font-size: 42px; font-weight: 600; overflow: hidden; } .tft-field span { display: flex; width: 100%; white-space: pre; overflow: hidden; } .tft-field.is-long span { justify-content: flex-end; }
+  .tft-field { display: flex; align-items: center; height: 82px; padding: 0 24px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); font-size: 42px; font-weight: 600; overflow: hidden; } .tft-field span { display: flex; align-items: center; width: 100%; white-space: pre; overflow: hidden; } .tft-field.is-long span { justify-content: flex-end; }
   .tft-field i { flex: none; width: 4px; height: 50px; margin-left: 3px; border-radius: 2px; background: var(--accent); animation: tft-blink 1.1s steps(1) infinite; } @keyframes tft-blink { 50% { opacity: 0; } }
   .tft-sug { display: flex; gap: 8px; height: 60px; margin: 12px 0; } .tft .tft-sug button { padding: 0 22px; border-radius: 12px; font-weight: 650; background: color-mix(in oklab, var(--accent) 12%, var(--surface)); white-space: nowrap; max-width: 520px; overflow: hidden; text-overflow: ellipsis; }
   .tft-keys { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; } .tft .tft-keys button { height: 66px; border-radius: 12px; background: var(--surface-2); font-size: 32px; font-weight: 550; display: flex; align-items: center; justify-content: center; gap: 10px; }
@@ -39,13 +39,14 @@
     email: { title: 'What is your email?', hint: 'We send a link to it. You never type a password here.', rows: ['1234567890', 'qwertyuiop', 'asdfghjkl@', 'zxcvbnm._-'], said: 'priya at northgate dental dot example', phone: 'priya@northgatedental.example', next: 'Next', kind: 'email address' },
   };
   const NAMES = 'Aisha Alex Amelia Anna Anton Ben Carla Charlotte Daniel David Elena Emma Fatima George Hannah Isaac James Jonas Julia Kai Laura Leo Lucas Marcus Maria Maya Mia Mohammed Nina Noah Oliver Olivia Paul Peter Priya Robert Sam Sarah Sofia Thomas Tom Victor William Yusuf Zoe'.split(' ');
-  const val = { name: '', email: '' }; let step = 'name', shift = true, err = '', put = null, wait = '', timer, guard = 0, done = false;
+  const val = { name: '', email: '' }; let step = 'name', shift = true, err = '', put = null, wait = '', timer, guard = 0, done = false, from = '';
+  const SLIP = /\.(con|cmo|vom|ocm|comm)$/i;
 
   const wrong = { name: () => val.name.trim() ? '' : 'Type a name first.', email: () => { const v = val.email.trim(); return !v ? 'Type an email address first.' : !v.includes('@') ? 'The @ is missing.' : !/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v) ? 'It should end in something like .com' : ''; } };
   function sugs() {
     const v = val[step], out = []; if (put && put.step === step) out.push(['back', `Put back “${put.v || 'nothing'}”`]);
     if (step === 'name') { const w = v.split(' ').pop(); if (w) NAMES.filter((n) => n.toLowerCase().startsWith(w.toLowerCase()) && n !== w).slice(0, 4).forEach((n) => out.push(['end:' + n, n])); }
-    else { const first = val.name.trim().split(' ')[0].toLowerCase(), [, site] = v.split('@'); if (!v && /^[a-z]+$/.test(first)) out.push(['add:' + first, first]); if (site && !/\.[a-z]{2,}$/i.test(site)) ['.com', '.org', '.net'].filter((e) => e.startsWith(site.match(/\.\w*$/)?.[0] || '.')).forEach((e) => out.push(['end:' + e, e])); }
+    else { const first = val.name.trim().split(' ')[0].toLowerCase(), [, site] = v.split('@'); if (!v && /^[a-z]+$/.test(first)) out.push(['add:' + first, first]); if (site && SLIP.test(site)) out.push(['end:.com', '.com']); else if (site && !/\.[a-z]{2,}$/i.test(site)) ['.com', '.org', '.net'].filter((e) => e.startsWith(site.match(/\.\w*$/)?.[0] || '.')).forEach((e) => out.push(['end:' + e, e])); }
     return out;
   }
   const btn = (k, t, c = '', l = '') => `<button type="button" data-k="${esc(k)}" class="${c}"${l ? ` aria-label="${l}"` : ''}>${t}</button>`;
@@ -74,8 +75,8 @@
   const caps = () => step === 'name' && /(^|[\s-])$/.test(val.name);
   function set(v, k) { val[step] = v; err = ''; shift = caps(); draw(k); }
   function halt() { clearTimeout(timer); clearInterval(timer); wait = ''; }
-  function to(s) { halt(); step = s; err = ''; put = null; shift = caps(); guard = performance.now() + 450; root.dataset.step = ''; draw('*'); hf.announce(s === 'check' ? `Is this right? ${val.name}, ${val.email}` : STEP[s].title); }
-  function replace(v) { if (val[step] && val[step] !== v) put = { step, v: val[step] }; guard = performance.now() + 450; set(v, v ? 'next' : ''); hf.announce(v || 'Emptied'); }
+  function to(s) { halt(); step = s; err = ''; put = null; shift = caps(); guard = performance.now() + 450; root.dataset.step = ''; draw(val[s] ? 'next' : '*'); hf.announce(s === 'check' ? `Is this right? ${val.name}, ${val.email}` : STEP[s].title); }
+  function replace(v) { if (val[step] && val[step] !== v) put = { step, v: val[step] }; guard = performance.now() + 450; set(v, !v ? '' : step === 'email' && SLIP.test(v) ? 'end:.com' : 'next'); /* .con is a slip: the correction comes first */ hf.announce(v || 'Emptied'); }
 
   /* "priya dot raman at northgate dental dot example" */
   const spoken = (t) => t.toLowerCase().replace(/[.,!?]+$/, '').replace(/\s+(at|@)\s+/, '@').replace(/\s*\b(dot|point)\b\s*/g, '.').replace(/\s*\bunderscore\b\s*/g, '_').replace(/\s*\b(dash|hyphen|minus)\b\s*/g, '-').replace(/\s/g, '');
@@ -101,11 +102,13 @@
   }
   root.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { if (!hf.preview) b.focus({ preventScroll: true }); press(b.dataset.k); } });
 
-  /* The nearest button in the direction of the arrow. Left and right go round within the letters. */
+  /* The nearest button in the direction of the arrow. At the left edge Left goes round; at the right edge Right reaches the phone, and Left comes back to the same key. */
   function move(dir) {
     const all = [...root.querySelectorAll('button')], a = document.activeElement; if (!all.includes(a)) return focus();
+    if (a.dataset.k === 'phone' && dir === 'ArrowLeft') { const b = all.find((x) => x.dataset.k === from); if (b) return b.focus({ preventScroll: true }); }
     const c = (el) => { const r = el.getBoundingClientRect(), s = r.width / (el === a ? 1.09 : 1) / 2; return { x: r.x + r.width / 2, y: r.y + r.height / 2, s }; }, p = c(a), side = /Left|Right/.test(dir), sign = /Right|Down/.test(dir) ? 1 : -1;
     const best = all.filter((b) => b !== a).map((b) => { const q = c(b), d = (side ? q.x - p.x : q.y - p.y) * sign, off = side ? Math.abs(q.y - p.y) : Math.max(0, Math.abs(q.x - p.x) - q.s); return { b, q, d, n: d > 12 && (!side || off < 40 || b.dataset.k === 'phone' || a.dataset.k === 'phone') ? d + off * (side ? .3 : 1.5) : Infinity }; }).sort((m, n) => m.n - n.n)[0];
+    if (best.b.dataset.k === 'phone') from = a.dataset.k;
     if (best.n < Infinity) return best.b.focus({ preventScroll: true });
     if (side && a.closest('.tft-keys')) { const row = all.filter((b) => b.closest('.tft-keys') && Math.abs(c(b).y - p.y) < 10); (sign > 0 ? row[0] : row[row.length - 1]).focus({ preventScroll: true }); }
   }

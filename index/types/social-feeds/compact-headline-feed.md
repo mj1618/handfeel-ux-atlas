@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. One row of controls: New, Top, Open questions; a group menu; the keys at the right.
 2. Rows under two headings: "New since yesterday, 6:00 pm" and "Before that", each with its number.
 3. A row, 28 px high: arrow with votes, title, a small mark for picture or film, shop, answers, age. The menu appears on hover or focus.
-4. The post as its own page, 720 px: "All posts" on top, post, answers, field, then "Next" with the title of the next post.
+4. The post as its own page, 720 px: "All posts" on top, post, Helpful and Save, answers, field, then "Next" with the title of the next post.
 
 ## Flow
 
@@ -36,7 +36,7 @@ Rebuild it with the product's own components.
 - Voting works in the row without opening the post.
 - No text and no pictures in the list, only a mark that there is one.
 - Long titles are cut with dots at a desk and wrap to two lines on a phone.
-- The menu on every post: Copy link, Hide this post, Mute the person, Report post. Hide, mute and report leave one line in the place of the post with Undo; the focus goes to Undo and nothing else moves.
+- The menu on every row: Save, Copy link, Hide this post, Mute the person, Report post. Hide, mute and report leave one line in the place of the post with Undo; the focus goes to Undo and nothing else moves.
 - An open post is one step in the browser's history, however many you read with Next. A half-written answer waits in its post.
 
 ## States
@@ -86,9 +86,9 @@ Two or three lines for each row: title (two lines at most), then answers, age an
 
 ## Tested by agents, not by people
 
-- Feel: Fast and dry. Six new titles are taken in at one look; reading means going in and out.
-- Reached 10 of 10 goals, 4.6 presses on average, ease 5.6 of 7
-- Easy: All new titles are in sight at once.; Read titles turn grey.; Next leads through the new posts without the list.
-- Hard: Every post costs a change of page.; Saving is only possible in the open post, not in the row.; No pictures, so picture posts say little.
+- Feel: Fast and dry. The whole of the news is six lines, and the one without an answer stands out.
+- Reached 10 of 10 goals, 4 presses on average, ease 5.7 of 7
+- Easy: All new titles are in sight at once, and read ones turn grey.; Next leads through the new posts and says when they are over.; Save, hide and mute work from the row.
+- Hard: Reading any post costs a change of page.; No pictures, so picture posts say little.
 - Still open: The list does not show posts that arrive while it is open.
 - Verdict: ship

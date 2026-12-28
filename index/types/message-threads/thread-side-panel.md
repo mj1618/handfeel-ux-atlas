@@ -4,12 +4,12 @@
 Replies to one message open beside the channel, not in it.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Busy channels, where one message can start a long talk that most people do not need.
 - Avoid when: Groups under about 8 people, where a second place to look costs more than it saves.
 - Gains: The channel stays short: 6 messages instead of 31 here; All replies to one matter stand together; You can read the channel while you answer
-- Costs: Two places to look, and new replies do not move the channel; A decision in a thread is missed by everybody else; People answer in the channel by mistake; Needs about 960 px for both sides
+- Costs: Two places to look, and new replies do not move the channel; A decision in a thread is missed by the others: here the channel still shows the old date; People answer in the channel by mistake; Needs about 960 px for both sides
 - Seen in: Slack (threads), Microsoft Teams (threads layout)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/thread-side-panel.html (add `?state=closed`, `?state=first-reply`, `?state=also-to-all`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/thread-side-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/thread-side-panel-phone.jpg)
@@ -37,11 +37,13 @@ Rebuild it with the product's own components. Not tested yet.
 - Within 60 px of the end a new message scrolls into view. Further up nothing moves: a button at the bottom centre says "Go to latest", and "2 new messages" once some arrive.
 - Enter sends, Shift and Enter makes a new line. With a finger, Enter makes a line and only the button sends. The box grows to 180 px, then scrolls.
 - A text over 420 characters shows 4 lines and "Show all". Another language has "Show in English" below it. A deleted message leaves "Tom deleted this message" in its place.
-- Threads have one level. A reply to a reply starts with that person's name.
+- Threads have one level. A reply to a reply starts with that person's name, put in front of what you already typed. It does not show which of their messages you mean.
 - New replies never move the message down the channel. They show as a number below it and in the header button.
 - Replies are read when the end of the thread was in view for about a second.
 - You follow a thread you started, answered, or are named in. Following can be turned off for each thread.
 - A reply can be sent to the channel later, from its menu.
+- The button says "Save" while you edit. Text you had half written when you press Edit comes back after Save or cancel.
+- Unsent text is kept for each thread, also after closing it.
 
 ## States
 
@@ -83,3 +85,13 @@ The channel comes first. A thread covers it as its own screen with Back. Below 9
 - [Channel message list](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/channel-message-list.md): One row per message, all on the left, with name and time.
 - [Nested replies](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/nested-replies.md) in Discussion and question pages: Each reply is indented under the post it answers, and branches fold away.
 - [Comment thread](https://mj1618.github.io/handfeel-ui-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
+- Alternative to [Ask about selected text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-about-selected-text.md) in AI answers and sources: Select words in an answer and ask about them beside it. The main chat stays as it is.
+
+## Tested by agents, not by people
+
+- Feel: The channel stays short, but catching up is opening thread after thread.
+- Reached 10 of 12 goals, 5.4 presses on average, ease 3.9 of 7
+- Easy: The button with the number of threads with new replies lists where to go; A half reply waited in its thread while another one was open
+- Hard: The channel still shows the old date; the new one is only in the thread; Inside a thread a reply names the person, not which of their messages; On a phone every thread needs a press in and a press back
+- Still open: No step from one thread to the next: back to the menu each time; A decision made in a thread does not reach the channel unless somebody sends it there
+- Verdict: ship-with-caveats

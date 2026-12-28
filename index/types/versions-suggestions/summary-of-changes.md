@@ -4,7 +4,7 @@
 Changes as a short list by topic, old and new value side by side, money first.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Contracts, quotes, terms and policies that come back changed to a busy person.
 - Avoid when: Every word matters equally, or the changes are too free to name in a few words.
@@ -44,6 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Several changes in one clause that belong to one topic are one row
 - The reply cannot be sent while something is open. Decisions and messages are kept if the page is left
 - Over 30 changes: "Wording only" starts closed
+- The message field grows with the text
 
 ## States
 
@@ -80,7 +81,7 @@ Each change is a block: topic, values, meaning, then Decline and Accept across t
 
 ## The same job elsewhere
 
-- phone: The best of the six on a phone: one block for each change, decided with the thumb.
+- phone: One block for each change, with the values readable without opening it. Eleven of them are a long scroll.
 - watch: "11 changes, fee $2,450 to $2,300". Read there, decide elsewhere.
 - voice: Reads the topics with old and new value in the same order, and takes accept, decline or a message.
 - terminal: A short list of what will be different, with yes, no or a remark. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/)
@@ -89,6 +90,14 @@ Each change is a block: topic, values, meaning, then Decline and Accept across t
 
 - [Track changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/track-changes.md): Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Quote with change requests](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/ask-for-a-change.md) in Quotes and approvals by customers: Press a line to say what should differ. The next version shows only what changed.
+- [Quote with change requests](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/ask-for-a-change.md) in Quotes and approvals by customers: Say on each line what should differ. The next version shows only what changed.
 - [Compare versions side by side](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/compare-versions.md) in Change history and audit logs: Each version is a column and each field a row, so differences show along the row.
 - Alternative to [Changes since last approval](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/changes-since-last-approval.md) in Approvals: A repeat request shows only what differs from the last yes. If nothing does, it is one line.
+
+## Tested by agents, not by people
+
+- Feel: Clear at once. The money is on top with what it means, and nothing is sent before all is answered.
+- Reached 10 of 10 goals, 3 presses on average, ease 6.3 of 7
+- Easy: Old and new days to pay are readable without a press, at both widths; The answer can be changed or taken back with the same buttons; The reply shows all answers and messages before it goes
+- Hard: Eleven changes on a phone are a long scroll; The changed text itself is only seen by opening a line or the agreement
+- Verdict: ship

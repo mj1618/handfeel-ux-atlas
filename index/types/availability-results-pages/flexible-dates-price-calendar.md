@@ -95,7 +95,7 @@ The search folds into one row, “Sydney to Hobart, Any day in February, 2 trave
 ## Tested by agents, not by people
 
 - Feel: The month answers “when is it cheap” before anything is pressed. On a fixed day it is one step more than the others.
-- Reached 10 of 10 goals, 5 presses on average, ease 5.1 of 7
+- Reached 10 of 10 goals, 4.4 presses on average, ease 5.6 of 7
 - Easy: The cheapest day: listed first, 3 presses to a held price; Seeing what a chosen day costs more than the cheapest
-- Hard: Comparing one kind of fare across flights; On a phone the flights are under the month
+- Hard: A fixed day with several wishes: 7 presses; On a phone the flights are under the month
 - Verdict: ship

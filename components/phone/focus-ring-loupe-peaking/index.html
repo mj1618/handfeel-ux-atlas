@@ -359,9 +359,13 @@
   }
   function aim(x, y) { spot = { x: clamp(x, 20, W - 20), y: clamp(y, 20, H - 20) }; const k = $('pic').clientWidth / W; $('spot').style.transform = `translate(${spot.x * k}px, ${spot.y * k}px)`; $('loupe').style.transform = `translate(${clamp(spot.x * k, 84, W * k - 84)}px, ${clamp(spot.y * k, 84, H * k - 84)}px)`; dirty = true; }
 
-  let sayTimer, hushTimer;
+  let sayTimer, hushTimer, told = false;
+  function astray() { // once: something came sharp, but the loupe is magnifying another thing. Say how to aim it
+    if (told || af || held || lens === 'off' || hf.preview || !verdict().sharp) return; const i = under(); if (i === nearest()) return;
+    told = true; setTimeout(() => { if (!af && !held) say(`Loupe is on the ${PLANES[i].name.toLowerCase()}. Tap to move it`, 3600); }, 900);
+  }
   function say(t, ms = 2200) { $('say').textContent = t; $('say').classList.add('is-on'); clearTimeout(sayTimer); sayTimer = setTimeout(() => $('say').classList.remove('is-on'), ms); if (!hf.preview) hf.announce(t); }
-  const settle = () => { clearTimeout(hushTimer); hushTimer = setTimeout(() => { if (!hf.preview && document.activeElement !== $('dial')) hf.announce(`${spoken()}, ${verdict().text}`); }, 600); };
+  const settle = () => { clearTimeout(hushTimer); hushTimer = setTimeout(() => { if (spin) return settle(); astray(); if (!hf.preview && document.activeElement !== $('dial')) hf.announce(`${spoken()}, ${verdict().text}`); }, 600); };
 
   /* ================================================================== hands ==== */
   let mark = 0; const markOf = () => MARKS.filter(([d]) => d >= focus).length;
@@ -378,14 +382,16 @@
   function nudge(d) { if (af) manual(true, true); spin = 0; loupe(true); turn(d); loupe(false, 900); settle(); stir(); }
 
   const dial = $('dial'); let g = null;
-  dial.addEventListener('pointerdown', (e) => { if (e.button || g) return; dial.setPointerCapture(e.pointerId); spin = 0; held = true; g = { id: e.pointerId, x: e.clientX, x0: e.clientX, t: e.timeStamp, v: 0, live: false }; stir(); });
+  dial.addEventListener('pointerdown', (e) => { if (e.button || g) return; dial.setPointerCapture(e.pointerId); spin = 0; held = true; g = { id: e.pointerId, x: e.clientX, x0: e.clientX, t: e.timeStamp, v: 0, live: false, from: focus, af }; stir(); });
   dial.addEventListener('pointermove', (e) => {
     if (e.pointerId !== g?.id) return; if (!g.live) { if (Math.abs(e.clientX - g.x0) < 3) return; g.live = true; g.x = g.x0; if (af) manual(true, true); loupe(true); }
     const dx = e.clientX - g.x, dt = (e.timeStamp - g.t) / 1000; g.x = e.clientX; if (dt > 0) { g.v += (dx / dt - g.v) * Math.min(1, dt / .045); g.t = e.timeStamp; }
     if (bend && Math.sign(dx) !== Math.sign(bend)) { bend += dx * .5; if (Math.sign(bend) === Math.sign(dx)) bend = 0; dirty = true; } else turn(dx / PXD, true); // the barrel stays under the thumb
     stir();
   });
-  const drop = (e) => { if (e.pointerId !== g?.id) return; const { live, v, t } = g; g = null; held = false; if (live) { if (e.type === 'pointerup' && e.timeStamp - t < 60 && Math.abs(v) > 140 && !bend) spin = -clamp(v, -2600, 2600); loupe(false, 450 + (spin ? 350 : 0)); settle(); } else if (af) say('Slide the ring to take over from autofocus'); stir(); };
+  const drop = (e) => { if (e.pointerId !== g?.id) return; const { live, v, t, from, af: auto } = g; g = null; held = false;
+    if (live && e.type === 'pointercancel') { bend = 0; if (auto) manual(false); else { focus = from; mark = markOf(); meterDue = true; loupe(false, 450); } return stir(); } // the system took the touch: put focus back
+    if (live) { if (e.type === 'pointerup' && e.timeStamp - t < 60 && Math.abs(v) > 140 && !bend) spin = -clamp(v, -2600, 2600); loupe(false, 450 + (spin ? 350 : 0)); settle(); } else if (af) say('Slide the ring to take over from autofocus'); stir(); };
   dial.addEventListener('pointerup', drop); dial.addEventListener('pointercancel', drop);
 
   function expose(n) { n = clamp(n, -9, 9); if (n === ev) return; ev = n; meterDue = true; $('scale').querySelector('b').style.transform = `translateY(${-ev * 12}px)`; stir(1200); }
@@ -394,9 +400,9 @@
   pic.addEventListener('pointerdown', (e) => { if (e.button || p) return; pic.setPointerCapture(e.pointerId); p = { id: e.pointerId, x: e.clientX, y: e.clientY, ev, how: '' }; });
   pic.addEventListener('pointermove', (e) => { if (e.pointerId !== p?.id) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; if (!p.how && Math.hypot(dx, dy) > 8) { p.how = Math.abs(dy) > Math.abs(dx) ? 'light' : 'none'; p.y = e.clientY; if (p.how === 'light') scale(true); } if (p.how === 'light') expose(p.ev + Math.round((p.y - e.clientY) / 24)); });
   const up = (e) => {
-    if (e.pointerId !== p?.id) return; const q = p; p = null; if (q.how) { scale(false); if (q.how === 'light' && !hf.preview && ev !== q.ev) setTimeout(() => hf.announce(`Exposure ${pic.getAttribute('aria-valuetext')}`), 200); return; } if (e.type !== 'pointerup') return;
+    if (e.pointerId !== p?.id) return; const q = p; p = null; if (e.type === 'pointercancel') { scale(false); return expose(q.ev); } if (q.how) { scale(false); if (q.how === 'light' && !hf.preview && ev !== q.ev) setTimeout(() => hf.announce(`Exposure ${pic.getAttribute('aria-valuetext')}`), 200); return; } if (e.type !== 'pointerup') return;
     const r = pic.getBoundingClientRect(), k = W / r.width; aim((e.clientX - r.left) * k, (e.clientY - r.top) * k);
-    if (af) refocus(); else { say('Loupe moved here. Focus unchanged', 1600); loupe(true); loupe(false, 1300); } stir();
+    if (af) refocus(); else { told = true; say(lens === 'off' ? 'Loupe is off. Focus unchanged' : 'Loupe moved here. Focus unchanged', 1600); loupe(true); loupe(false, 1300); } stir();
   };
   pic.addEventListener('pointerup', up); pic.addEventListener('pointercancel', up);
   function under() { for (let i = PLANES.length - 1; i > 0; i--) { const s = main[i].set[0], c = s.getContext('2d'), z = 6 * K, d = c.getImageData((spot.x - AREA.x) * K - z / 2, (spot.y - main[i].area.y) * K - z / 2, z, z).data; let n = 0; for (let k = 3; k < d.length; k += 4) n += d[k] > 128; if (n > z * z * .4) return i; } return 0; }

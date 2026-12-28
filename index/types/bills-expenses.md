@@ -101,13 +101,13 @@ Goals:
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Bill capture with document view | 5/5 | 3 | 5/5 | 6 | 5/5 | 3 | 5/5 | 5.8 | 0 |
+| Bill capture with document view | 5/5 | 3.2 | 5/5 | 6.2 | 5/5 | 3.2 | 5/5 | 6 | 0 |
 | Receipt photo expense claim | 3/5 | 1.8 | 5/5 | 5 | 3/5 | 1.8 | 5/5 | 5 | 0 |
 | Expense report | 4/5 | 2.8 | 5/5 | 5.2 | 4/5 | 2.8 | 5/5 | 5.2 | 0 |
 | Batch bill payment | 5/5 | 2 | 5/5 | 6.2 | 5/5 | 2 | 5/5 | 6 | 0 |
 | Receipt matching for card purchases | 5/5 | 2.6 | 5/5 | 6 | 5/5 | 2.6 | 5/5 | 5.8 | 0 |
-| Three-way match | 3/5 | 1 | 4/5 | 5.4 | 3/5 | 1 | 4/5 | 5 | 0 |
-| Auto-approval rules | 2/5 | 1.2 | 5/5 | 4.4 | 2/5 | 1.2 | 5/5 | 4.4 | 0 |
+| Three-way match | 4/5 | 1.2 | 4/5 | 5.8 | 4/5 | 1.2 | 4/5 | 5.4 | 0 |
+| Auto-approval rules | 3/5 | 1.4 | 5/5 | 4.8 | 3/5 | 1.4 | 5/5 | 4.8 | 0 |
 
 ## Often used with it
 

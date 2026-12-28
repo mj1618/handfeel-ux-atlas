@@ -4,7 +4,7 @@
 Let someone book an appointment, a visit or a place that suits them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: appointment booking, time slot picker, scheduling page, reservation form, booking widget, booking calendar, availability picker, delivery slot picker, arrival window, seat map, seat selection.
+9 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: appointment booking, time slot picker, scheduling page, reservation form, booking widget, booking calendar, availability picker, delivery slot picker, arrival window, seat map, seat selection, waitlist, earlier appointment, preferred times, cancellation list.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -14,7 +14,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people want the soonest time, often on a phone: **Next available slots** (`first-free`). One press holds the soonest time, two an evening. No calendar to search.
 - If you go to the customer, or deliver: **Arrival window picker** (`arrival-windows`). A two-hour window is a promise you can keep. A start time is not.
 - If people compare days on a computer, or check their own calendar: **Week availability grid** (`week-in-columns`). One press for an evening or a lunch time. A phone shows only three days.
-- If people can only come at a certain hour, often on a phone: **Preferred time calendar** (`nearest-time-calendar`). One setting shows every day that suits. A plain calendar took five or six presses.
+- If people can come only on certain days or parts of the day, such as evenings or Saturday morning: **Preferred days and times first** (`your-times-first`). Two presses for an evening or a lunch time, also on a phone. If nothing fits, they see the closest and can ask for a message.
+- If the first free time is weeks away and people often cancel: **Waitlist for an earlier time** (`earlier-time-waitlist`). The person has a certain time, and a cancelled one finds its next taker. Works on top of any other picker.
+- If one exact hour counts, such as 5:30 pm, and any day will do: **Preferred time calendar** (`nearest-time-calendar`). One setting shows every day that suits. A plain calendar took five or six presses.
 - If seats, tables or desks differ: **Seat map picker** (`place-on-a-plan`). Where you sit is the choice, so show the room.
 
 ## Compare
@@ -25,6 +27,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Service, staff, then time | A service | 3 or more | Slowest: steps, then days | Seven days with counts | Very good: one question each | High: services, staff, lengths |
 | Next available slots | A time | 1 | Fast for evenings, else by scrolling | None, but can start later | Very good | Low |
 | Arrival window picker | A day | 1 to 3 | Two-hour windows only | Seven days with prices | Very good | High: routes and prices |
+| Preferred days and times first | Your days and hours | 1 to 3 | Very fast: tick days and hours | Only days that fit, soonest first | Good: ticks above, times below | Medium |
+| Waitlist for an earlier time | A time | 1, 2 with the wish for earlier | Fast for evenings, else by scrolling | None: list of first times | Very good: offer opens from a text | High: matching, messages, expiry |
 | Week availability grid | A time | 1, more per week ahead | Fast: look along a row | Seven days with all times | Fair: three days at once | Medium, high with own calendar |
 | Seat map picker | A place | 2 for one, 3 for two | The time is fixed | One date at a time | Good up to 60 seats | High: a plan per room |
 | Preferred time calendar | An hour | 1 to 3 | Very fast: set it once | Five weeks, best time each | Good, though the days are tight | Medium |
@@ -51,17 +55,27 @@ The next few free times as large buttons, with no calendar to search. Best for: 
 Pick a two-hour window for a visit or delivery, with the price of each one. Best for: Anything that comes to the customer: repairs, home visits, deliveries, collections. Avoid when: The customer comes to you: they need a start time, not a window. In the test: Clear and honest: few choices, a price on each, and a promise that sounds possible to keep.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/arrival-windows.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/arrival-windows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/arrival-windows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/arrival-windows.html)
 
-### 5. Week availability grid (`week-in-columns`)
+### 5. Preferred days and times first (`your-times-first`)
+
+Tick the days and hours that suit you; only free times that fit are listed, soonest first. Best for: People with fixed weeks: shifts, school runs, part-time work. Clinics, tutors, trades and classes with evening or Saturday times. Avoid when: Few times are free at all, or most people take the first one: then the ticks are in the way. In the test: One question a person can answer without thinking, and every time in the list fits. The list follows each tick.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/your-times-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/your-times-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/your-times-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/your-times-first.html)
+
+### 6. Waitlist for an earlier time (`earlier-time-waitlist`)
+
+Book a time now; when an earlier one opens, see both and choose to move or keep. Best for: Booked-out diaries where people cancel: clinics, specialists, inspections, driving tests, popular salons. Avoid when: The next free time is a day or two away, or visits need days of preparation. In the test: Relief: a time is safe, and the offer needs one look and one press. It is clear that nothing is lost by saying no.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/earlier-time-waitlist.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/earlier-time-waitlist.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/earlier-time-waitlist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/earlier-time-waitlist.html)
+
+### 7. Week availability grid (`week-in-columns`)
 
 Seven days side by side with all free times, so the whole week is seen at once. Best for: Flexible people, and meetings that must fit around an own calendar. Avoid when: Few times are free: then it is a large, nearly empty grid. In the test: Everything is in view and nothing needs opening. Dense, but the rows make it easy to scan.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/week-in-columns.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/week-in-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/week-in-columns-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/week-in-columns.html)
 
-### 6. Seat map picker (`place-on-a-plan`)
+### 8. Seat map picker (`place-on-a-plan`)
 
 Pick a numbered seat, table or desk on a plan of the room, or from a list. Best for: Places that differ: classes, theatres, restaurants, desks, trains. Avoid when: All places are alike: ask only for the number of people. In the test: You see the room and point at your spot. It answers where, never when.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/place-on-a-plan.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/place-on-a-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/place-on-a-plan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/place-on-a-plan.html)
 
-### 7. Preferred time calendar (`nearest-time-calendar`)
+### 9. Preferred time calendar (`nearest-time-calendar`)
 
 New idea, not seen in a product yet. Set the time that suits you; every day shows its free time closest to it. Best for: People tied to an hour: after work, in the lunch break, before school ends. Avoid when: Few times a day are free, or people have a day in mind and no hour. In the test: A look of puzzlement, then the calendar answers for five weeks at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/nearest-time-calendar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/nearest-time-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/nearest-time-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/nearest-time-calendar.html)
@@ -79,6 +93,8 @@ New idea, not seen in a product yet. Set the time that suits you; every day show
 - Moving that cancels the old time first. The old one stays until the new one is confirmed.
 - Greyed taken times in a long list. They make a day look full and bury the free ones.
 - A seat map without a list. It shuts out people who use a screen reader or large text.
+- A waiting list that sends one free time to everybody. Most answers come too late, and people stop reading. Ask a few at a time and say how many.
+- A search that ends with "no results". Name the closest time and what is different about it, then offer a message.
 
 ## Test results
 
@@ -87,10 +103,12 @@ Agent-driven browser session with real presses in Chromium, same goals on every 
 - Best for Somebody who wants to be seen as soon as possible: **Next available slots**. One press at both widths, and it says so: the soonest time is the first row. The calendar also needs one press, but only because it opens on the first free day.
 - Best for A visit on a day people already have in mind: **Calendar then time slots**. Two presses to a morning three weeks away, against three on the week grid and six with the steps.
 - Best for People who can only come at a certain hour, on a computer: **Week availability grid**. One press for the evening and one for lunch, without opening a day. The calendar needed five and six.
-- Best for People who can only come at a certain hour, on a phone: **Preferred time calendar**. One press for the evening, two for lunch, and five weeks answered at once. The week grid shows three days on a phone and needed two for the evening.
+- Best for People who can only come on certain days or parts of the day, also on a phone: **Preferred days and times first**. Two presses for an evening and two for lunch at both widths, with the first press right each time. The calendar with times needed five and six. It is the only one that takes two evenings and a Saturday morning in one wish.
+- Best for One exact hour, such as 5:30 pm, on any day: **Preferred time calendar**. One press for the evening and two for lunch, with 35 days checked at once and the closest time in each. It took a moment to understand, and the soonest time of all needed two presses.
 - Best for Several services or several staff: **Service, staff, then time**. The only one that asks what and with whom. It costs three presses for the soonest time and seven for an evening, with no confusion on the way.
 - Best for Visits and deliveries to the customer: **Arrival window picker**. Every goal about time took one to three presses, because there are only five or six windows a day.
 - Best for Seats, desks or tables that differ: **Seat map picker**. Two people side by side in three presses. No other option can do it, and this one cannot choose a time.
+- Best for A diary that is full for weeks, where people cancel: **Waitlist for an earlier time**. Two presses hold a time and ask for an earlier one. An offer is answered with one press, and one more takes it back. No other option does anything after the booking.
 
 Goals:
 1. It hurts. Get me in as early as anybody can see me.
@@ -106,6 +124,8 @@ Goals:
 | Service, staff, then time | 5/6 | 4.3 | 5/6 | 3.8 | 5/6 | 4.3 | 5/6 | 3.8 | 10 |
 | Next available slots | 5/6 | 1.8 | 5/6 | 5.3 | 5/6 | 1.8 | 5/6 | 5.3 | 0 |
 | Arrival window picker | 5/6 | 1.7 | 5/6 | 5.3 | 5/6 | 1.7 | 5/6 | 5.3 | 0 |
+| Preferred days and times first | 5/6 | 1.7 | 5/6 | 5.8 | 5/6 | 1.7 | 5/6 | 5.8 | 0 |
+| Waitlist for an earlier time | 5/6 | 1.2 | 5/6 | 5.7 | 5/6 | 1.2 | 5/6 | 5.7 | 0 |
 | Week availability grid | 5/6 | 1.5 | 5/6 | 5.5 | 5/6 | 2 | 5/6 | 4.8 | 0 |
 | Seat map picker | 2/6 | 1 | 2/6 | 2.8 | 2/6 | 1 | 2/6 | 2.8 | 0 |
 | Preferred time calendar | 5/6 | 1.5 | 4/6 | 5.2 | 5/6 | 1.7 | 4/6 | 5 | 0 |

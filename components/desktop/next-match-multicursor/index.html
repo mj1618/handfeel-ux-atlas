@@ -71,10 +71,10 @@
   .nmc-foot { position: relative; display: flex; align-items: center; gap: 4px; padding: 0 14px 0 8px; background: var(--surface-2); border-top: 1px solid var(--border); font-size: 12px; font-variant-numeric: tabular-nums; }
   .nmc .nmc-foot button { height: 26px; padding: 0 10px; border-radius: 6px; }
   .nmc .nmc-foot button:hover { background: color-mix(in srgb, var(--text) 10%, transparent); }
-  .nmc-foot span { padding: 0 8px; }
-  .nmc-msg { margin-left: auto; font-weight: 600; }
+  .nmc-foot span { padding: 0 8px; white-space: nowrap; }
+  .nmc-foot .nmc-msg { margin-left: auto; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
   .nmc-msg.is-wait { color: var(--on-accent); background: var(--accent); border-radius: 5px; line-height: 22px; }
-  @media (prefers-reduced-motion: reduce) { .nmc *, .nmc-layer .sel.is-new.is-in, .nmc .nmc-bar { transition: none !important; } .nmc-layer .sel.is-new.is-in { animation: none; } .nmc-layer .ink { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .nmc *, .nmc-layer .sel.is-new.is-in, .nmc .nmc-bar { transition: none !important; } .nmc-layer .sel.is-new.is-in, .nmc-layer .car { animation: none; } .nmc-layer .ink { display: none; } }
 </style>
 
 <main class="nmc" id="nmc">
@@ -87,14 +87,14 @@
   <div class="nmc-bar" id="nmc-bar" role="toolbar" aria-label="Matches" hidden></div>
   <button type="button" class="nmc-far" id="nmc-above" style="top:46px" hidden></button>
   <button type="button" class="nmc-far" id="nmc-below" style="bottom:42px" hidden></button>
-  <footer class="nmc-foot"><span id="nmc-pos"></span><button type="button" id="nmc-mode" hidden></button><span class="nmc-msg" id="nmc-msg"></span></footer>
+  <footer class="nmc-foot"><span id="nmc-pos"></span><button type="button" id="nmc-mode" aria-keyshortcuts="Alt+W" hidden></button><span class="nmc-msg" id="nmc-msg"></span></footer>
 </main>
 
 <script>
 (() => {
   const $ = (id) => document.getElementById('nmc-' + id);
   const root = document.getElementById('nmc'), view = $('view'), input = $('in'), bar = $('bar');
-  const mac = /Mac|iP/.test(navigator.platform), M = mac ? '\u2318' : 'Ctrl ', SH = mac ? '\u21e7' : 'Shift ';
+  const mac = /Mac|iP/.test(navigator.platform), M = mac ? '\u2318' : 'Ctrl ', SH = mac ? '\u21e7' : 'Shift ', AW = mac ? '\u2325W' : 'Alt W';
   const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -136,7 +136,7 @@ note "Beans need picking by hand"
 `;
 
   /* ==== model ====
-     sels: sorted, never overlapping. a = anchor, h = head, n = order of picking.
+     sels: sorted, never overlapping. a = anchor, h = head, n = order of picking. w = picked as a whole word, so it matches whole words. home = where All started.
      hunt: the search under way. picks can be stepped back; text is never touched by it. */
   let text = FILE, count = 0, hunt = null, trail = [], offer = true;
   const at0 = FILE.indexOf('crate small') + 2;
@@ -178,7 +178,7 @@ note "Beans need picking by hand"
   function begin() {                                       // true when there is something to look for
     if (hunt) return true;
     const s = newest();
-    if (!bare(s)) { hunt = { needle: text.slice(lo(s), hi(s)), whole: false, skipped: [] }; if (hunt.needle.includes('\n')) { hunt = null; return false; } return true; }
+    if (!bare(s)) { hunt = { needle: text.slice(lo(s), hi(s)), whole: !!s.w, skipped: [] }; if (hunt.needle.includes('\n')) { hunt = null; return false; } return true; }
     return false;
   }
   function addNext() {
@@ -214,7 +214,7 @@ note "Beans need picking by hand"
   function addAll() {
     press('all'); if (sels.some(bare)) { addNext(); if (!hunt) return; } if (!begin()) return;
     const rest = left(); if (!rest.length) return full();
-    mark(); const first = newest(); for (const i of rest) sels.push({ a: i, h: i + hunt.needle.length, n: ++count }); first.n = ++count; // keep the view where the eye is
+    mark(); const first = newest(); if (first === oldest()) first.home = true; for (const i of rest) sels.push({ a: i, h: i + hunt.needle.length, n: ++count }); first.n = ++count; // keep the view where the eye is
     merge(); draw({ ring: true, every: true }); full();
   }
   function splitLines() {
@@ -237,7 +237,7 @@ note "Beans need picking by hand"
     if (!(kind && kind === lastKind && now - lastTime < 900)) past.push(before);
     lastKind = kind; lastTime = now; future = [];
     let out = '', p = 0; const ink = [];
-    sels = plan.map(([f, t, ins, a = ins.length, h = a], i) => { f = Math.max(f, p); out += text.slice(p, f); const o = out.length; out += ins; p = Math.max(t, f); if (ins) ink.push([o, o + ins.length]); return { a: o + a, h: o + h, n: sels[i].n }; });
+    sels = plan.map(([f, t, ins, a = ins.length, h = a], i) => { f = Math.max(f, p); out += text.slice(p, f); const o = out.length; out += ins; p = Math.max(t, f); if (ins) ink.push([o, o + ins.length]); return { a: o + a, h: o + h, n: sels[i].n, home: sels[i].home }; });
     text = out + text.slice(p); plain(); hush(); split(); merge(); draw({ text: true, ink }); reveal(newest(), true);
     if (sels.length > 1) { clearTimeout(spoken); spoken = setTimeout(() => hf.announce(`Changed in ${sels.length} places`), 700); }
   }
@@ -258,7 +258,7 @@ note "Beans need picking by hand"
   /* ==== moving ==== */
   const near = (p, d) => { let q = clamp(p + d, 0, text.length); if (/[\udc00-\udfff]/.test(text[q] || '')) q = clamp(q + d, 0, text.length); return q; };
   function jump(p, d) { const c = (i) => text[d > 0 ? i : i - 1]; let i = p; while (c(i) && !word(c(i))) i += d; if (i === p || word(c(i))) while (word(c(i))) i += d; return i; }
-  function move(keep, fn) { sels = sels.map((s) => { const [h, g] = [].concat(fn(s)); return { a: keep ? s.a : h, h, g, n: s.n }; }); plain(); lastKind = ''; merge(); draw(); reveal(newest(), true); if (sels.length === 1 && !keep) readLine(); }
+  function move(keep, fn) { sels = sels.map((s) => { const [h, g] = [].concat(fn(s)); return { a: keep ? s.a : h, h, g, n: s.n, home: s.home }; }); plain(); lastKind = ''; merge(); draw(); reveal(newest(), true); if (sels.length === 1 && !keep) readLine(); }
   let readTimer, readRow = -1;
   function readLine() { const r = rc(sels[0].h)[0]; if (r === readRow) return; readRow = r; clearTimeout(readTimer); readTimer = setTimeout(() => hf.announce(lines[r] || 'blank'), 250); }
   const vert = (d, keep) => move(keep, (s) => { const [r, c] = rc(s.h), g = s.g ?? c; return r + d < 0 ? [0, g] : r + d >= lines.length ? [text.length, g] : [pos(r + d, g), g]; });
@@ -288,40 +288,44 @@ note "Beans need picking by hand"
     const [r, c] = rc(last.h); input.style.left = 56 + xOf(r, c) + 'px'; input.style.top = 8 + r * LH + 'px';
     const y = (p) => `top:${((rc(p)[0] + 0.5) / lines.length) * 100}%`;
     $('rule').innerHTML = '<b id="nmc-thumb"></b>' + loose.map((i) => `<i class="${hunt.skipped.includes(i) ? 'skip' : 'rest'}" style="${y(i)}"></i>`).join('') + (hunt || sels.length > 1 ? sels.map((s) => `<i class="sel" style="${y(s.h)}"></i>`).join('') : '');
-    const m = $('mode'); m.hidden = !hunt; if (hunt) { m.textContent = hunt.whole ? 'Whole word' : 'Any text'; m.title = hunt.whole ? 'Only where it stands alone. Press to match inside words too' : 'Also inside longer words. Press for whole words only'; }
+    const m = $('mode'); m.hidden = !hunt; if (hunt) { m.textContent = hunt.whole ? 'Whole word' : 'Any text'; m.title = hunt.whole ? `Only where it stands alone. Press to match inside words too (${AW})` : `Also inside longer words. Press for whole words only (${AW})`; }
     $('pos').textContent = sels.length > 1 ? `${sels.length} ${sels.every(bare) ? 'cursors' : 'selections'}` : `Line ${r + 1}, column ${c + 1}`;
     drawBar(); scrolled();
   }
 
   /* ==== the bar ==== */
   let kind = '';
-  const btn = (id, label, keys, cls = '') => `<button type="button" data-b="${id}" class="${cls}" title="${label}${keys ? ' (' + keys + ')' : ''}">${label}${keys && id !== 'skip' ? ` <kbd aria-hidden="true">${keys}</kbd>` : ''}</button>`;
+  const btn = (id, label, keys, cls = '') => `<button type="button" data-b="${id}" class="${cls}" title="${label}${keys ? ' (' + keys + ')' : ''}">${label}${keys && id !== 'skip' && id !== 'all' ? ` <kbd aria-hidden="true">${keys}</kbd>` : ''}</button>`;
   function drawBar() {
     const s = newest(), many = sels.length > 1, w = !many && bare(s) && offer ? wordAt(s.h) : null;
     const rows = !many && !bare(s) ? rc(hi(s))[0] - rc(lo(s))[0] + (rc(hi(s))[1] ? 1 : 0) : 0;
-    const k0 = hunt ? 'hunt' : rows > 1 ? 'lines' : many ? 'many' : w && matches({ needle: text.slice(...w), whole: true }).length > 1 ? 'word' : !bare(s) && !many && rows <= 1 && matches({ needle: text.slice(lo(s), hi(s)) }).length > 1 ? 'word' : '';
+    const k0 = hunt ? 'hunt' : rows > 1 ? 'lines' : many ? 'many' : w && matches({ needle: text.slice(...w), whole: true }).length > 1 ? 'word' : !bare(s) && !many && rows <= 1 && matches({ needle: text.slice(lo(s), hi(s)), whole: !!s.w }).length > 1 ? 'word' : '';
     const k = k0 === 'many' ? 'many' + !!trail.length + !!past.length : k0, fresh = bar.hidden && k; bar.hidden = !k; if (!k) { kind = ''; return; }
-    if (k !== kind) bar.innerHTML = '<strong></strong>' + (k === 'hunt' ? btn('add', 'Add', M + 'D', 'is-main') + btn('skip', 'Skip', `${M}K ${M}D`) + btn('back', 'Back', M + 'U') + btn('all', 'All', '') : k === 'word' ? btn('add', w ? 'Select' : 'Add next', M + 'D', 'is-main') : k === 'lines' ? btn('split', 'One cursor per line', SH + M + 'L', 'is-main') : btn('one', 'One cursor', 'Esc') + (trail.length ? btn('back', 'Back', M + 'U') : past.length ? btn('undo', 'Undo', M + 'Z') : ''));
+    if (k !== kind) bar.innerHTML = '<strong></strong>' + (k === 'hunt' ? btn('add', 'Add', M + 'D', 'is-main') + btn('skip', 'Skip', `${M}K ${M}D`) + btn('back', 'Back', M + 'U') + btn('all', 'All', SH + M + 'L') : k === 'word' ? btn('add', w ? 'Select' : 'Add next', M + 'D', 'is-main') : k === 'lines' ? btn('split', 'One cursor per line', SH + M + 'L', 'is-main') : btn('one', 'One cursor', 'Esc') + (trail.length ? btn('back', 'Back', M + 'U') : past.length ? btn('undo', 'Undo', M + 'Z') : ''));
     kind = k;
     const n = bar.querySelector('strong');
     if (k === 'hunt') { const t = tally(); n.innerHTML = `${t.got} of ${t.all}${t.sk ? ` <small>${t.sk} skipped</small>` : ''}`; const none = t.got + t.sk >= t.all; for (const b of ['add', 'all']) bar.querySelector(`[data-b=${b}]`).setAttribute('aria-disabled', none); bar.querySelector('[data-b=back]').setAttribute('aria-disabled', !trail.length); }
-    else if (k === 'word') { const needle = w ? text.slice(...w) : text.slice(lo(s), hi(s)); n.innerHTML = `${esc(needle.slice(0, 14))} <small>${matches({ needle, whole: !!w }).length} times</small>`; if (bar.querySelector('[data-b=add]').firstChild.data.trim() !== (w ? 'Select' : 'Add next')) { kind = ''; return drawBar(); } }
+    else if (k === 'word') { const needle = w ? text.slice(...w) : text.slice(lo(s), hi(s)); n.innerHTML = `${esc(needle.slice(0, 14))} <small>${matches({ needle, whole: !!w || !!s.w }).length} times</small>`; if (bar.querySelector('[data-b=add]').firstChild.data.trim() !== (w ? 'Select' : 'Add next')) { kind = ''; return drawBar(); } }
     else if (k === 'lines') n.textContent = `${rows} lines`; else n.textContent = `${sels.length} ${sels.every(bare) ? 'cursors' : 'selected'}`;
     placeBar(fresh);
   }
   function placeBar(still) {
     if (bar.hidden) return;
-    const [r] = rc(newest().h), raw = 36 + 8 + r * LH - view.scrollTop + LH / 2 - 20, y = clamp(raw, 42, root.clientHeight - 32 - 46);
+    const [r] = rc(newest().h), raw = 36 + 8 + r * LH - view.scrollTop + LH / 2 - 20;
     const end = 56 + Math.max(xOf(r, lines[r].length), 0) + 8 - view.scrollLeft, left = Math.max(12, Math.min(Math.max(436, 0), root.clientWidth - 24 - bar.offsetWidth));
+    const hits = (el) => !el.hidden && left + bar.offsetWidth > root.clientWidth - 36 - el.offsetWidth; // never on top of the notes about cursors out of sight
+    const top = hits($('above')) ? 80 : 42, foot = root.clientHeight - 32 - (hits($('below')) ? 84 : 46);
+    const y = left < 436 ? (raw < foot - 32 ? foot : top) : clamp(raw, top, foot); // no room beside the text: wait at the bottom edge, or at the top when the pick is down there
     bar.classList.toggle('is-still', !!still); bar.style.left = left + 'px'; bar.style.transform = `translateY(${y}px)`; bar.style.setProperty('--lead', (Math.abs(raw - y) < 8 ? clamp(left - end, 0, 400) : 0) + 'px');
   }
   function press(id) { const b = bar.querySelector(`[data-b=${id}]`); if (!b) return; b.classList.add('is-hit'); setTimeout(() => b.classList.remove('is-hit'), 140); }
   const DO = { add: addNext, skip, back: stepBack, all: addAll, split: splitLines, one: single, undo: () => travel(past, future, 'undo') };
   bar.addEventListener('click', (e) => { const b = e.target.closest('[data-b]'); if (!b) return; endChord(); const had = document.activeElement === b; DO[b.dataset.b](); if (had && !b.isConnected) (bar.querySelector('button') || input).focus(); });
-  $('mode').onclick = () => { // narrowing lets go of picks inside longer words. Back brings them back
+  const flip = () => { // narrowing lets go of picks inside longer words. Back brings them back
     if (!hunt) return; mark(); hunt.whole = !hunt.whole; const ok = matches(hunt), fit = sels.filter((s) => ok.includes(lo(s)));
     if (fit.length) sels = fit; else if (hunt.whole) { trail.pop(); hunt.whole = false; return say('None of these stands alone'); }
     draw(); const t = tally(); say(`${hunt.whole ? 'Whole word' : 'Any text'}: ${t.all} matches`); };
+  $('mode').onclick = flip;
 
   /* ==== scrolling ==== */
   function reveal(s, tight) { // only when it is out of sight, then with room around it
@@ -350,8 +354,8 @@ note "Beans need picking by hand"
 
   /* ==== keys ==== */
   let chord = 0, leaving = false;
-  function endChord() { if (!chord) return; clearTimeout(chord); chord = 0; const m = $('msg'); m.className = 'nmc-msg'; m.textContent = ''; }
-  function single() { const s = oldest(); sels = [s]; hunt = null; trail = []; offer = false; draw(); reveal(s); say('One cursor'); }
+  function endChord() { if (!chord) return; clearTimeout(chord); chord = 0; bar.querySelector('[data-b=skip]')?.classList.remove('is-hit'); const m = $('msg'); m.className = 'nmc-msg'; m.textContent = ''; }
+  function single() { const s = sels.find((k) => k.home) || oldest(); if (hunt?.whole) s.w = true; sels = [s]; hunt = null; trail = []; offer = false; draw(); reveal(s); say('One cursor'); }
   addEventListener('keydown', (e) => {
     if (e.isComposing || e.keyCode === 229) return;
     const el = document.activeElement, here = el === input || el === document.body || el === view, mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase(), keep = e.shiftKey;
@@ -362,6 +366,7 @@ note "Beans need picking by hand"
       const cmd = k === 'd' ? addNext : k === 'k' ? wait : k === 'u' ? stepBack : k === 'l' && keep ? splitLines : k === 'z' ? () => keep ? travel(future, past, 'redo') : travel(past, future, 'undo') : k === 'y' ? () => travel(future, past, 'redo') : k === 'a' && here ? () => { sels = [{ a: 0, h: text.length, n: ++count }]; plain(); draw(); } : null;
       if (cmd) { stop(); return cmd(); }
     }
+    if (hunt && e.altKey && !mod && e.code === 'KeyW') { stop(); return flip(); }
     if (!here) { if (e.key === 'Escape') { e.preventDefault(); input.focus({ preventScroll: true }); } return; }
     if (mod && e.altKey && /^Arrow(Up|Down)$/.test(e.key)) { stop(); return lineCursor(e.key === 'ArrowUp' ? -1 : 1); }
     if (e.key === 'Escape') {
@@ -369,7 +374,7 @@ note "Beans need picking by hand"
       const s = sels[0]; if (!bare(s)) { sels = [{ a: s.h, h: s.h, n: s.n }]; plain(); draw(); }
       leaving = true; return say('Tab now leaves the editor');
     }
-    if (e.key === 'Tab') { if (leaving || keep) { leaving = false; return; } stop(); return edit('', (s) => [lo(s), hi(s), '  ']); }
+    if (e.key === 'Tab') { if (leaving || keep || el !== input) { leaving = false; return; } stop(); return edit('', (s) => [lo(s), hi(s), '  ']); }
     leaving = false;
     const edge = mac ? e.metaKey : false, far = mac ? e.altKey : e.ctrlKey;
     const act = {
@@ -383,7 +388,7 @@ note "Beans need picking by hand"
     if (act) { stop(); return act(); }
     if (el !== input && e.key.length === 1 && !mod && !hf.preview) input.focus({ preventScroll: true });
   });
-  function wait() { const m = $('msg'); m.className = 'nmc-msg is-wait'; m.textContent = `${M}K then D skips this one`; clearTimeout(msgTimer); hf.announce('Waiting for D to skip'); bar.querySelector('[data-b=skip]')?.classList.add('is-hit'); chord = setTimeout(() => { endChord(); bar.querySelector('[data-b=skip]')?.classList.remove('is-hit'); }, 1500); }
+  function wait() { const m = $('msg'); m.className = 'nmc-msg is-wait'; m.textContent = `${M}K then D skips this one`; clearTimeout(msgTimer); hf.announce('Waiting for D to skip'); bar.querySelector('[data-b=skip]')?.classList.add('is-hit'); chord = setTimeout(endChord, 5000); }
 
   /* ==== text coming in and going out ==== */
   const flush = () => { const v = input.value; input.value = ''; if (v) insert(v); };
@@ -404,7 +409,7 @@ note "Beans need picking by hand"
     taps = { n: now - taps.t < 350 && Math.abs(p - taps.p) < 2 ? taps.n + 1 : 1, t: now, p };
     if (!hf.preview) input.focus({ preventScroll: true });
     if (q.gutter || taps.n === 3) { sels = [{ a: starts[q.r], h: Math.min(text.length, starts[q.r] + lines[q.r].length + 1), n: ++count }]; plain(); pull = { kind: 'line', r: q.r }; }
-    else if (taps.n === 2) { const w = wordAt(p) || [p, p]; sels = [{ a: w[0], h: w[1], n: ++count }]; plain(); pull = { kind: 'word', w }; }
+    else if (taps.n === 2) { const w = wordAt(p) || [p, p]; sels = [{ a: w[0], h: w[1], n: ++count, w: true }]; plain(); pull = { kind: 'word', w }; }
     else if (e.altKey) {
       const hit = sels.find((s) => p >= lo(s) && p <= hi(s));
       mark(); hunt = null; offer = false;
@@ -421,7 +426,7 @@ note "Beans need picking by hand"
     view.style.cursor = spot(e).gutter ? 'default' : '';
     if (!pull || pull.id !== e.pointerId) return; const q = spot(e), p = pos(q.r, q.c);
     if (pull.kind === 'free') { if (p === sels[0].h) return; sels[0].h = p; offer = false; }
-    else if (pull.kind === 'word') { const w = wordAt(p) || [p, p]; const f = p < pull.w[0]; sels = [{ a: f ? pull.w[1] : pull.w[0], h: f ? w[0] : Math.max(w[1], pull.w[1]), n: sels[0].n }]; }
+    else if (pull.kind === 'word') { const w = wordAt(p) || [p, p]; const f = p < pull.w[0]; sels = [{ a: f ? pull.w[1] : pull.w[0], h: f ? w[0] : Math.max(w[1], pull.w[1]), n: sels[0].n, w: !f && w[1] <= pull.w[1] }]; }
     else if (pull.kind === 'line') { const a = Math.min(q.r, pull.r), b = Math.max(q.r, pull.r); sels = [{ a: starts[a], h: Math.min(text.length, starts[b] + lines[b].length + 1), n: sels[0].n }]; }
     else { if (q.r === pull.q.r && q.v === pull.q.v && !pull.on) return; pull.on = true; sels = []; const [a, b] = [Math.min(q.r, pull.q.r), Math.max(q.r, pull.q.r)]; for (let r = a; r <= b; r++) { const n = lines[r].length, x = Math.min(pull.q.v, q.v); if (n < x) continue; sels.push({ a: starts[r] + Math.min(n, pull.q.v), h: starts[r] + Math.min(n, q.v), n: ++count }); } if (!sels.length) sels = pull.base; merge(); say(`${sels.length} cursors`, true); }
     draw(); const s = newest(), [r] = rc(s.h), y = 8 + r * LH; if (y < view.scrollTop) view.scrollTop = y - 4; else if (y + LH > view.scrollTop + view.clientHeight) view.scrollTop = y + LH - view.clientHeight + 4;

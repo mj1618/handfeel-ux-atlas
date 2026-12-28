@@ -18,8 +18,8 @@
   .toc-turn b { display: block; font-size: 38px; line-height: 42px; font-variant-numeric: tabular-nums; } .toc-turn span span { font-size: 24px; }
   .toc-eta { position: absolute; right: 20px; top: 20px; height: 60px; padding: 0 20px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); display: flex; align-items: center; gap: 8px; font-size: 24px; } .toc-eta b { font-variant-numeric: tabular-nums; }
   .toc-side { position: absolute; right: 0; top: 0; bottom: 0; width: 320px; padding: 20px; display: grid; grid-template-rows: 64px 1fr 1fr 1fr; gap: 14px; background: var(--bg); }
-  .toc .toc-mic { display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 32px; background: var(--surface-2); font-weight: 600; } .toc-ic { width: 34px; height: 34px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .toc .toc-tile { display: flex; align-items: center; gap: 16px; padding: 0 18px; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); text-align: left; } .toc-tile .toc-ic { width: 44px; height: 44px; color: var(--accent); } .toc-tile b { display: block; font-size: 25px; line-height: 30px; font-weight: 650; } .toc-tile small { display: block; font-size: 19px; line-height: 24px; color: var(--text-muted); } .toc-tile.is-on .toc-ic { color: var(--good); }
+  .toc .toc-mic { display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 32px; background: var(--surface-2); font-weight: 600; } .toc .toc-mic.is-on { background: var(--accent); color: var(--on-accent); } .toc-ic { width: 34px; height: 34px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .toc .toc-tile { display: flex; align-items: center; gap: 16px; padding: 0 18px; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); text-align: left; } .toc-tile .toc-ic { width: 44px; height: 44px; color: var(--accent); } .toc-tile b { display: block; font-size: 25px; line-height: 30px; font-weight: 650; } .toc-tile small { display: block; font-size: 22px; line-height: 27px; color: var(--text-muted); } .toc-tile.is-on .toc-ic { color: var(--good); }
 
   /* One line at the bottom of the map, away from the next turn. It is spoken, so it need not be read. */
   .toc-toast { position: absolute; left: 20px; bottom: 20px; width: 600px; min-height: 104px; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 14px 14px 14px 22px; border-radius: 26px; background: var(--surface); box-shadow: var(--shadow); }
@@ -33,7 +33,7 @@
     <div class="toc-turn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 21v-8a4 4 0 0 0-4-4H4M9 4 4 9l5 5"/></svg><span><b id="toc-far"></b><span id="toc-road"></span></span></div>
     <div class="toc-eta">Arrive <b id="toc-eta"></b></div>
   </section>
-  <aside class="toc-side"><button type="button" class="toc-mic" id="toc-mic"><svg class="toc-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Speak</button><button type="button" class="toc-tile" id="toc-late"></button><button type="button" class="toc-tile" id="toc-fuel"></button><button type="button" class="toc-tile" id="toc-place"></button></aside>
+  <aside class="toc-side"><button type="button" class="toc-mic" id="toc-mic"><svg class="toc-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="toc-mictext">Speak</span></button><button type="button" class="toc-tile" id="toc-late"></button><button type="button" class="toc-tile" id="toc-fuel"></button><button type="button" class="toc-tile" id="toc-place"></button></aside>
   <div class="toc-toast" id="toc-toast" role="group" aria-label="Message" hidden></div>
 </main>
 <script>
@@ -43,14 +43,14 @@
   const IC = { late: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>', fuel: '<path d="M5 21V4h9v17M3 21h13M5 11h9M14 8h3l2 3v6a1.500 1.500 0 0 1-3 0v-3h-2"/>', place: '<path d="M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>', done: '<path d="m4 13 5 5L20 6"/>', wait: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', info: '<path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6"/>' };
   const SHOW = 8000, ROADS = ['Mill Road', 'Station Street', 'Harbour Lane'];
   /* late: idle > hold (still here, Undo works) > lost (no signal, keeps trying) > told */
-  let fuel = false, place = false, late = 'idle', told = '', holdLeft = 0, lostLeft = 0, signal = false, far = 640, road = 0, queue = null, now = null, left = 0, hist = [], said = '', t0 = performance.now(), knob = false, plain = false, swapped = -1e9, down = 0;
+  let fuel = false, place = false, late = 'idle', told = '', holdLeft = 0, lostLeft = 0, signal = false, far = 640, road = 0, queue = null, now = null, left = 0, hist = [], said = '', t0 = performance.now(), knob = false, plain = false, swapped = -1e9, moved = -1e9, recent = 'fuel', down = 0, turned = 0, listen = 0;
   const eta = () => fuel ? '2:40' : '2:34', turning = () => far < 160;
 
   function draw() {
     $('eta').textContent = eta(); $('pin').toggleAttribute('hidden', !fuel); $('road').textContent = `Left, ${ROADS[road]}`;
     const tile = (id, ic, title, sub, on) => { const b = $(id), h = `${svg(IC[on ? 'done' : ic])}<span><b>${title}</b><small>${sub}</small></span>`; if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; } b.classList.toggle('is-on', !!on); };
-    if (late === 'hold') tile('late', 'wait', 'Telling Priya', 'Press to stop it'); else if (late === 'lost') tile('late', 'wait', 'No signal yet', 'Priya is told later'); else if (late === 'told' && told === eta()) tile('late', 'late', 'Priya knows', `You arrive ${told}`, true); else tile('late', 'late', 'Tell Priya', `I arrive ${eta()}`);
-    tile('fuel', 'fuel', fuel ? 'Fuel stop added' : 'Add a fuel stop', fuel ? 'Press to take it out' : '6 minutes more', fuel);
+    if (late === 'hold') tile('late', 'wait', 'Telling Priya', 'Press to stop it'); else if (late === 'lost') tile('late', 'wait', 'No signal yet', 'Press to stop it'); else if (late === 'told' && told === eta()) tile('late', 'late', 'Priya knows', `You arrive ${told}`, true); else tile('late', 'late', 'Tell Priya', `I arrive ${eta()}`);
+    tile('fuel', 'fuel', fuel ? 'Fuel stop added' : 'Add a fuel stop', fuel ? 'Press to remove' : '6 minutes more', fuel);
     tile('place', 'place', place ? 'Place saved' : 'Save this place', place ? 'Press to forget it' : 'To find it again', place);
   }
   /* One message at a time, and none during a turn: it waits until the road is easy again. The button itself answers at once. */
@@ -62,23 +62,27 @@
     toast.hidden = false; const b = toast.querySelector('button'); if (b) b.onclick = () => undo(now.undo); if (had) (b ?? $('mic')).focus({ preventScroll: true });
     hf.announce(now.text); if (!hf.reducedMotion) toast.animate([{ transform: 'translateY(30px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'ease-out' });
   }
-  function hide() { if (toast.contains(document.activeElement)) $('fuel').focus({ preventScroll: true, focusVisible: knob }); toast.hidden = true; now = null; }
+  /* The knob on Undo stops the clocks, but not for good: a knob left there must not hold back a message or cover a turn. */
+  const onUndo = () => toast.contains(document.activeElement) && performance.now() - turned < 10000;
+  function hide() { if (toast.contains(document.activeElement)) rest(); toast.hidden = true; now = null; }
 
   const act = {
     late(v = true) {
       if (v) { if (late === 'hold' || late === 'lost') return say(late === 'lost' ? 'Still no signal. Priya is told as soon as it is back' : 'Priya is being told already', 'wait', () => act.late(false)); if (late === 'told' && told === eta()) return say(`Priya knows already that you arrive at ${told}`, 'info'); late = 'hold'; holdLeft = SHOW; keep('late', () => act.late(false)); draw(); return say(`Telling Priya that you arrive at ${eta()}`, 'info', () => act.late(false)); }
-      if (late === 'hold' || late === 'lost') { forget('late'); late = told ? 'told' : 'idle'; draw(); return say('Stopped. Priya was not told'); }
+      if (late === 'hold' || late === 'lost') { forget('late'); recent = 'late'; late = told ? 'told' : 'idle'; draw(); return say('Stopped. Priya was not told'); }
       say(late === 'told' ? 'Priya has the message already. It stays sent' : 'Priya was not told anything', 'info');
     },
     fuel(v = !fuel) { if (v === fuel) return say(v ? 'The fuel stop is there already' : 'There is no fuel stop', 'info'); fuel = v; keep('fuel', () => act.fuel(!v)); draw(); say(v ? `Fuel stop added. You arrive at ${eta()}` : `Fuel stop taken out. You arrive at ${eta()}`, 'done', () => act.fuel(!v)); },
     place(v = !place) { if (v === place) return say(v ? 'This place is saved already' : 'No place is saved here', 'info'); place = v; keep('place', () => act.place(!v)); draw(); say(v ? `Place saved, near ${ROADS[(road + 2) % 3]}` : 'Place forgotten', 'done', () => act.place(!v)); },
   };
   /* Undo by voice goes back through what was done, newest first. A message that was sent leaves this list. */
+  /* From Undo the focus goes to the button of the same thing, and a hurried second press there does nothing. */
+  function rest() { moved = performance.now(); $(recent).focus({ preventScroll: true, focusVisible: knob }); }
   function forget(id) { hist = hist.filter((h) => h.id !== id); }
-  function keep(id, back) { forget(id); if (!plain) hist.push({ id, back }); }
+  function keep(id, back) { recent = id; forget(id); if (!plain) hist.push({ id, back }); }
   function undo(back) {
     back ??= hist.at(-1)?.back; if (!back) return say('There is nothing to undo', 'info');
-    const had = toast.contains(document.activeElement); plain = true; back(); plain = false; if (had) $('fuel').focus({ preventScroll: true, focusVisible: knob });
+    const had = toast.contains(document.activeElement); plain = true; back(); plain = false; if (had) rest();
   }
 
   /* Nothing that comes up under a finger takes the second half of a double press. */
@@ -86,8 +90,10 @@
   addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) down = performance.now(); }, true);
   let lastTile = [null, 0];
   toast.addEventListener('click', (e) => { if (down - swapped < 500) { e.preventDefault(); e.stopPropagation(); } }, true);
-  ['late', 'fuel', 'place'].forEach((id) => { $(id).onclick = () => { const n = performance.now(); if (lastTile[0] === id && n - lastTile[1] < 600) return; lastTile = [id, n]; id === 'late' ? act.late(!(late === 'hold')) : act[id](); }; });
-  $('mic').onclick = () => say('Listening. Try “add a fuel stop”', 'info');
+  ['late', 'fuel', 'place'].forEach((id) => { $(id).onclick = () => { const n = performance.now(); if (down - moved < 500 || (lastTile[0] === id && n - lastTile[1] < 600)) return; lastTile = [id, n]; id === 'late' ? act.late(!(late === 'hold' || late === 'lost')) : act[id](); }; });
+  /* Listening shows in the button itself, so it is seen at once, also during a turn when no line may appear. */
+  function hear(on) { clearTimeout(listen); $('mic').classList.toggle('is-on', on); $('mictext').textContent = on ? 'Listening' : 'Speak'; if (on) listen = setTimeout(() => hear(false), 8000); }
+  $('mic').onclick = () => { hear(true); if (turning()) hf.announce('Listening'); else say('Try “add a fuel stop”', 'info'); };
 
   /* Voice: a whole sentence or nothing. */
   const RULES = [
@@ -102,24 +108,24 @@
   ];
   hf.on('voice', (text) => {
     const w = text.toLowerCase().replace(/’/g, "'").replace(/[.,!?]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^((hey|ok|okay|please|can you|could you) )+/, '').replace(/( (please|thanks|thank you|now))+$/, '');
-    const hit = RULES.find(([r]) => r.test(w)); knob = true;
+    const hit = RULES.find(([r]) => r.test(w)); knob = true; hear(false);
     if (hit) return hit[1]();
-    if (/\b(priya|fuel|petrol|gas|place|undo|message)\b/.test(w)) say('I did not get all of that. Nothing was changed', 'info');
+    say('I did not get that. Nothing was changed', 'info');
   });
 
   const stops = () => [$('mic'), $('late'), $('fuel'), $('place'), ...toast.querySelectorAll('button')].filter((b) => b.offsetParent);
   function move(d) { const all = stops(), i = all.indexOf(document.activeElement); all[Math.max(0, Math.min(all.length - 1, i < 0 ? 0 : i + d))].focus({ preventScroll: true, focusVisible: true }); }
-  let turn = 0; addEventListener('wheel', (e) => { e.preventDefault(); knob = true; turn += e.deltaY; if (Math.abs(turn) >= 40) { move(Math.sign(turn)); turn = 0; } }, { passive: false });
-  addEventListener('keydown', (e) => { knob = true; if (e.key === 'Enter' && e.repeat) return e.preventDefault(); const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape' && now) hide(); });
+  let turn = 0; addEventListener('wheel', (e) => { e.preventDefault(); knob = true; turned = performance.now(); turn += e.deltaY; if (Math.abs(turn) >= 40) { move(Math.sign(turn)); turn = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { knob = true; turned = performance.now(); if (e.key === 'Enter' && e.repeat) return e.preventDefault(); const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape' && now) hide(); });
 
   function tick() {
     const n = performance.now(), dt = hf.paused ? 0 : Math.min(250, n - t0); t0 = n;
     if (!(hf.preview && hf.reducedMotion)) far -= dt * .022;
     if (far <= 0) { far = 780; road = (road + 1) % 3; $('road').textContent = `Left, ${ROADS[road]}`; if (queue) next(); }
     $('far').textContent = far < 25 ? 'Now' : `${Math.round(far / 10) * 10} m`;
-    if (now && turning() && !toast.contains(document.activeElement)) { if (left > 2500) queue = now; hide(); }
-    if (now && !toast.contains(document.activeElement)) { left -= dt; const bar = toast.querySelector('i'); if (bar) bar.style.transform = `scaleX(${Math.max(0, left / SHOW)})`; if (left <= 0) hide(); }
-    if (late === 'hold' && !(queue && turning()) && !toast.contains(document.activeElement)) { holdLeft -= dt; if (holdLeft <= 0) { if (!signal) { signal = true; late = 'lost'; lostLeft = 14000; draw(); say('No signal. Priya is told as soon as it is back', 'wait', () => act.late(false)); } else sent(); } }
+    if (now && turning() && !onUndo()) { if (left > 2500) queue = now; hide(); }
+    if (now && !onUndo() && !(hf.preview && hf.reducedMotion)) { left -= dt; const bar = toast.querySelector('i'); if (bar) bar.style.transform = `scaleX(${Math.max(0, left / SHOW)})`; if (left <= 0) hide(); }
+    if (late === 'hold' && !(queue && turning()) && !onUndo()) { holdLeft -= dt; if (holdLeft <= 0) { if (!signal) { signal = true; late = 'lost'; lostLeft = 14000; draw(); say('No signal. Priya is told as soon as it is back', 'wait', () => act.late(false)); } else sent(); } }
     else if (late === 'lost') { lostLeft -= dt; if (lostLeft <= 0) sent(); }
   }
   function sent() { told = eta(); late = 'told'; forget('late'); draw(); say(`Priya knows that you arrive at ${told}`); }

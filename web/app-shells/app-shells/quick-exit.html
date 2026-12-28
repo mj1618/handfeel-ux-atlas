@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- For the whole page: rel="noreferrer" on the link does not cover location.replace, which would tell the other website where somebody came from -->
+<meta name="referrer" content="no-referrer">
+<title>Quick exit button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<!-- Decided before the first paint, so the page you left never flashes on the way to the other one -->
+<script>document.documentElement.dataset.site = ui.state === 'away' ? 'weather' : 'report';</script>
+<style>
+  [data-site="weather"] .report, [data-site="report"] .weather { display: none; }
+  html { scroll-padding-top: 88px; } body { background: var(--surface); }
+  h1:focus { outline: 0; }
+  /* The one bar. It stays at the top, and nothing on the page may lie over it. */
+  .bar { position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .bar__in { display: flex; align-items: center; gap: var(--sp-5); max-width: 1104px; min-height: 72px; margin-inline: auto; padding: 0 var(--sp-8); }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; margin-right: auto; font-weight: var(--fw-strong); }
+  .keys { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  .dots { display: flex; gap: 5px; } .dots i { width: 9px; height: 9px; border: 1.5px solid var(--text-muted); border-radius: 50%; } .dots i.is-on { background: var(--bad); border-color: var(--bad); }
+  .keys.is-counting { color: var(--text); font-weight: var(--fw-medium); }
+  .exit { flex: none; padding-inline: 18px; font-weight: var(--fw-strong); }
+  .skip { position: fixed; left: 8px; top: 80px; z-index: 9; translate: 0 -200px; } .skip:focus { translate: 0; }
+  .col { max-width: 608px; margin-inline: auto; padding: var(--sp-10) var(--sp-6) var(--sp-16); }
+  .step { display: grid; gap: var(--sp-6); } .step[hidden] { display: none; } .step > header { display: grid; gap: 6px; } .step h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .step > header p, .step p { margin: 0; }
+  .step h2 { margin: 0 0 4px; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .go { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+  .facts { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .facts li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); } .facts b { display: block; font-weight: var(--fw-strong); } .facts .ui-icon { margin-top: 1px; color: var(--text-muted); }
+  .step textarea { min-height: 148px; }
+  .ui-dl dd { overflow-wrap: anywhere; white-space: pre-line; } .answers > div { grid-template-columns: 150px minmax(0, 1fr) auto; } .answers dd { text-align: left; } .answers .ui-btn { margin-block: -4px; }
+  .code { font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  /* What opens instead: an ordinary weather page that has nothing to do with the first one */
+  .weather { max-width: 688px; margin-inline: auto; padding: var(--sp-10) var(--sp-6) var(--sp-12); }
+  .weather header p { margin: 0; } .weather h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+  .now { display: flex; align-items: center; gap: var(--sp-4); margin: var(--sp-6) 0; } .now b { font-size: 56px; line-height: 60px; font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; } .now .ui-icon { width: 48px; height: 48px; } .now p { margin: 0; }
+  .hours { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0 0 var(--sp-8); padding: var(--sp-4) 0; border-block: 1px solid var(--line); list-style: none; text-align: center; } .hours li { display: grid; justify-items: center; gap: 6px; font-variant-numeric: tabular-nums; } .hours small { color: var(--text-muted); font-size: var(--fs-13); }
+  .days { width: 100%; border-collapse: collapse; } .days :is(th, td) { padding: 12px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); } .days td:last-child { text-align: right; } .days td { vertical-align: middle; } .days .what { display: flex; align-items: center; gap: 8px; }
+  .demo-note { margin: var(--sp-10) 0 0; color: var(--text-muted); font-size: var(--fs-13); } .demo-note a { display: inline-block; }
+  @media (max-width: 860px) {
+    /* The button takes the whole width: no aiming. Below it the name scrolls away. */
+    .bar__in { min-height: 0; padding: 8px var(--sp-4); } .bar .brand, .keys { display: none; } .exit { flex: 1; min-height: 48px; font-size: var(--fs-16); }
+    .col { padding: var(--sp-5) var(--sp-4) var(--sp-12); } .phone-brand { display: flex; margin-bottom: var(--sp-6); }
+    .go .ui-btn { flex: 1; min-height: 48px; } .weather { padding: var(--sp-6) var(--sp-4) var(--sp-10); }
+  }
+  @media (min-width: 861px) { .phone-brand { display: none; } }
+  @media (max-width: 560px) { .answers > div { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; } .answers dt { grid-column: 1; } .answers dd { grid-column: 1; } .answers div > :last-child { grid-area: 1 / 2 / span 2; align-self: center; } }
+</style>
+</head>
+<body>
+<div class="report" id="report">
+  <!-- A plain link and the first thing on the page: works without script, and the first Tab lands on it -->
+  <div class="bar" id="bar"><div class="bar__in">
+    <div class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span><span class="ui-truncate">Fernhill Supplies</span></div>
+    <div class="keys" id="keys"><span id="keys-text">or press Shift 3 times</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <a class="ui-btn ui-btn--danger ui-btn--xl exit" id="exit" href="?state=away" rel="nofollow noreferrer">Leave this page</a>
+  </div></div>
+  <a class="ui-btn skip" href="#page">Skip to the page</a>
+  <main class="col" id="page">
+    <div class="brand phone-brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span><span>Fernhill Supplies</span></div>
+
+    <section class="step" data-step="start" hidden>
+      <header><h1 tabindex="-1">Before you start</h1><p class="ui-muted">Tell us about something wrong at work. An outside adviser reads it, not your manager. It takes about 5 minutes.</p></header>
+      <ul class="facts">
+        <li><i data-ui-icon="logout"></i><span><b>You can leave at any moment</b>Press Leave this page, at the top. The screen goes blank at once, and a weather page opens.</span></li>
+        <li class="has-keys"><i data-ui-icon="arrow-up"></i><span><b>On a keyboard, press Shift 3 times</b>It works anywhere on the page, also while you type.</span></li>
+        <li><i data-ui-icon="trash"></i><span><b>What you typed is deleted when you leave</b>To come back, open this page again and start from the top.</span></li>
+        <li><i data-ui-icon="history"></i><span><b>Your visit stays in the browser’s history</b>And your employer may see what a work computer opens. Your own phone is safer. <button class="ui-link" type="button" data-go="advice">How to hide your visit</button></span></li>
+      </ul>
+      <p class="ui-muted" id="try">You can try the button now. Nothing is typed yet.</p>
+      <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-go="topic" id="begin">Start the report</button></div>
+    </section>
+
+    <section class="step" data-step="advice" hidden>
+      <header><h1 tabindex="-1">How to hide your visit</h1><p class="ui-muted">Leaving clears the screen. It does not clear the device.</p></header>
+      <ul class="facts">
+        <li><i data-ui-icon="phone"></i><span><b>Use a device nobody else looks at</b>Your own phone, on mobile data and not on the Wi-Fi at work. A computer in a library is good too.</span></li>
+        <li><i data-ui-icon="eye-off"></i><span><b>Open a private window</b>It keeps no history once you close it. Look for New private window in the browser’s menu.</span></li>
+        <li><i data-ui-icon="history"></i><span><b>Remove this page from the history</b>Open History, find Fernhill and remove only those lines. An empty history can raise questions.</span></li>
+        <li><i data-ui-icon="alert"></i><span><b>Some things cannot be hidden here</b>If somebody has put software on your device to watch it, they can still see this page. Use another device.</span></li>
+      </ul>
+      <div class="go"><button class="ui-btn ui-btn--lg" type="button" data-go="start">Back</button></div>
+    </section>
+
+    <form class="step" data-step="topic" novalidate autocomplete="off" hidden>
+      <header><p class="ui-small ui-muted">Step 1 of 4</p><h1 tabindex="-1">What is it about?</h1></header>
+      <div class="ui-field"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="What is it about?" aria-describedby="topic-e">
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="topic" value="Stock or money"><span class="ui-choice__text"><span>Stock or money</span><span class="ui-small ui-muted">Theft, false invoices, gifts from suppliers</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="topic" value="Safety"><span class="ui-choice__text"><span>Safety</span><span class="ui-small ui-muted">Forklifts, racks, chemicals, long shifts</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="topic" value="How people are treated"><span class="ui-choice__text"><span>How people are treated</span><span class="ui-small ui-muted">Bullying, harassment, unfair pay</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="topic" value="Something else"><span class="ui-choice__text"><span>Something else</span></span></label>
+      </div><p class="ui-error" id="topic-e" hidden><i data-ui-icon="alert sm"></i><span>Choose one. Something else is fine.</span></p></div>
+      <div class="go"><button class="ui-btn ui-btn--lg" type="button" data-go="start">Back</button><button class="ui-btn ui-btn--primary ui-btn--lg">Next</button></div>
+    </form>
+
+    <form class="step" data-step="what" novalidate autocomplete="off">
+      <header><p class="ui-small ui-muted">Step 2 of 4</p><h1 tabindex="-1">What happened?</h1></header>
+      <div class="ui-field"><label class="ui-label" for="what">In your own words</label><textarea class="ui-textarea" id="what" maxlength="4000" aria-describedby="what-h what-e"></textarea><p class="ui-help" id="what-h">Leave out anything that only you could know.</p><p class="ui-error" id="what-e" hidden><i data-ui-icon="alert sm"></i><span>Write at least one sentence, so that somebody can look into it.</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="when">When was it? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="when" autocomplete="off" maxlength="120"></div>
+      <div class="ui-field"><label class="ui-label" for="who">Who was there? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="who" autocomplete="off" maxlength="200"></div>
+      <p class="ui-small ui-muted">Nothing is sent until step 4. If you leave, it is deleted.</p>
+      <div class="go"><button class="ui-btn ui-btn--lg" type="button" data-go="topic">Back</button><button class="ui-btn ui-btn--primary ui-btn--lg">Next</button></div>
+    </form>
+
+    <form class="step" data-step="reach" novalidate autocomplete="off" hidden>
+      <header><p class="ui-small ui-muted">Step 3 of 4</p><h1 tabindex="-1">May the adviser contact you?</h1></header>
+      <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="May the adviser contact you?">
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="reach" value="no" checked><span class="ui-choice__text"><span>No, I stay anonymous</span><span class="ui-small ui-muted">You get a number to ask for news with</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="reach" value="yes"><span class="ui-choice__text"><span>Yes, by email</span></span></label>
+      </div>
+      <div class="ui-field" id="mail-f" hidden><label class="ui-label" for="mail">Your private email</label><input class="ui-input" id="mail" type="email" autocomplete="off" aria-describedby="mail-h mail-e"><p class="ui-help" id="mail-h">Not your work address, and one that nobody else opens. The subject will only say Your question.</p><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span>Write a full address, such as name@mail.example</span></p></div>
+      <div class="go"><button class="ui-btn ui-btn--lg" type="button" data-go="what">Back</button><button class="ui-btn ui-btn--primary ui-btn--lg">Next</button></div>
+    </form>
+
+    <form class="step" data-step="check" novalidate hidden>
+      <header><p class="ui-small ui-muted">Step 4 of 4</p><h1 tabindex="-1">Check and send</h1><p class="ui-muted">Only the outside adviser gets this.</p></header>
+      <dl class="ui-dl ui-dl--rows answers" id="answers"></dl>
+      <div class="go"><button class="ui-btn ui-btn--lg" type="button" data-go="reach">Back</button><button class="ui-btn ui-btn--primary ui-btn--lg">Send the report</button></div>
+    </form>
+
+    <section class="step" data-step="sent" hidden>
+      <header><h1 tabindex="-1">Your report is sent</h1><p>The adviser reads it within 2 working days.</p></header>
+      <div><p class="ui-muted">Your report number</p><p class="code">FR-2291</p></div>
+      <p>Ask for news with this number on 1800 555 014. Write it down only where nobody else looks.</p>
+      <p>You can leave now. Nothing you typed is left on this device, but the visit is in the browser’s history. <button class="ui-link" type="button" data-go="advice">How to hide your visit</button></p>
+    </section>
+  </main>
+</div>
+
+<main class="weather" id="weather">
+  <header><h1>Perth</h1><p class="ui-muted">Monday 28 December</p></header>
+  <div class="now"><i data-ui-icon="sun"></i><b>33°</b><p>Sunny<br><span class="ui-muted">Light wind from the south-west</span></p></div>
+  <ul class="hours" id="hours" aria-label="Next hours"></ul>
+  <table class="days" aria-label="Next days"><tbody id="days"></tbody></table>
+  <p class="demo-note">In this demo, this page stands in for another website. <a class="ui-link" id="again" href="?state=before-you-start">Open the report page again</a></p>
+</main>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const address = (state) => { const u = new URL(location.href); u.searchParams.set('state', state); u.searchParams.set('theme', document.documentElement.dataset.theme); u.hash = ''; return u.href; };
+  const KEPT = 'fernhill-form', FIELDS = ['what', 'when', 'who', 'mail'];
+  const forget = () => { try { sessionStorage.removeItem(KEPT); } catch { /* storage is off: nothing to forget */ } };
+
+  function weather() {
+    document.title = 'Weather in Perth';
+    forget();
+    const icon = (n, s) => ui.icon(n, s);
+    $('#hours').innerHTML = [['3 pm', 33, 'sun'], ['4 pm', 33, 'sun'], ['5 pm', 31, 'sun'], ['6 pm', 29, 'sun'], ['7 pm', 26, 'cloud'], ['8 pm', 24, 'moon']].map(([t, d, i]) => `<li><small>${t}</small>${icon(i)}<span>${d}°</span></li>`).join('');
+    $('#days').innerHTML = [['Tuesday', 'sun', 'Sunny', 19, 34], ['Wednesday', 'sun', 'Sunny', 21, 36], ['Thursday', 'cloud', 'Some cloud', 20, 31], ['Friday', 'cloud', 'Cloudy', 18, 27], ['Saturday', 'sun', 'Sunny', 17, 29]].map(([d, i, w, lo, hi]) => `<tr><th scope="row">${d}</th><td><span class="what">${icon(i)}${w}</span></td><td class="ui-num"><span class="ui-muted">${lo}°</span> &nbsp;${hi}°</td></tr>`).join('');
+    $('#again').href = address('before-you-start');
+    $('#report').remove();
+  }
+
+  function report() {
+    // The same dull title on every step: it shows on the tab and stays in the history
+    document.title = 'Staff form, Fernhill';
+    $('#weather').remove();
+    const exit = $('#exit'), AWAY = address('away'); exit.href = AWAY;
+
+    /* ---- leaving: blank first, then forget, then go. No question, no animation. ---- */
+    let gone = false;
+    function leave() {
+      if (gone) return; gone = true;
+      document.body.replaceChildren(); document.title = '\u200B';
+      document.body.insertAdjacentHTML('beforeend', '<p class="ui-sr" role="status">Loading</p>');
+      forget();
+      // replace, not a normal link: this address gives up its place, so Back does not return to it.
+      // The demo waits 0.6 s so that the blank screen can be seen. A real page goes at once.
+      setTimeout(() => location.replace(AWAY), 600);
+    }
+    // Every kind of click leaves. With Shift still held a browser would open a second window and leave this page standing.
+    ['click', 'auxclick'].forEach((n) => exit.addEventListener(n, (e) => { if (e.button === 2) return; e.preventDefault(); leave(); }));
+
+    /* ---- Shift on its own, 3 times in 5 seconds. Shift for a capital or a selection does not count. ---- */
+    const keys = $('#keys'), dots = $$('.dots i'), words = ['or press Shift 3 times', 'Shift 2 more times', 'Shift 1 more time'];
+    let pressed = 0, alone = false, timer = 0;
+    const show = () => { dots.forEach((d, i) => d.classList.toggle('is-on', i < pressed)); keys.classList.toggle('is-counting', pressed > 0); $('#keys-text').textContent = words[pressed] ?? words[2]; };
+    const reset = () => { clearTimeout(timer); if (pressed) { pressed = 0; show(); } };
+    addEventListener('keydown', (e) => { if (e.key === 'Shift') { if (!e.repeat) alone = !(e.ctrlKey || e.altKey || e.metaKey); } else { alone = false; reset(); } }, true);
+    addEventListener('pointerdown', () => { alone = false; }, true);
+    addEventListener('keyup', (e) => {
+      if (e.key !== 'Shift' || !alone) return; alone = false; pressed += 1;
+      if (pressed === 1) { clearTimeout(timer); timer = setTimeout(reset, 5000); }
+      show(); if (pressed === 3) return leave();
+      ui.say(pressed === 1 ? 'Shift 2 more times to leave' : 'Shift 1 more time to leave');
+    }, true);
+
+    /* ---- the steps. One address and one place in the history, so there is no trail of steps to go back through. ---- */
+    const steps = $$('[data-step]'); let now = 'what';
+    const value = (n) => $(`[name="${n}"]:checked`)?.value ?? '';
+    const keep = () => { try { sessionStorage.setItem(KEPT, JSON.stringify({ at: Date.now(), now, topic: value('topic'), reach: value('reach'), ...Object.fromEntries(FIELDS.map((f) => [f, document.getElementById(f).value])) })); } catch { /* storage is off: a reload starts again */ } };
+    const fill = (d) => { FIELDS.forEach((f) => { document.getElementById(f).value = d[f] ?? ''; }); ['topic', 'reach'].forEach((n) => { const r = $(`[name="${n}"][value="${d[n]}"]`); if (r) r.checked = true; }); mail(); };
+    const mail = () => { $('#mail-f').hidden = value('reach') !== 'yes'; };
+    function go(step, focus = true) {
+      now = step; if (step === 'check') answers();
+      if (step === 'start' && FIELDS.some((f) => document.getElementById(f).value)) { $('#try').textContent = 'What you typed is still here. It is deleted when you leave or send it.'; $('#begin').textContent = 'Go on with the report'; }
+      steps.forEach((s) => { s.hidden = s.dataset.step !== step; });
+      if (step !== 'sent' && step !== 'start' && step !== 'advice') keep();
+      if (focus) { scrollTo(0, 0); $(`[data-step="${step}"] h1`).focus({ preventScroll: true }); }
+    }
+    const answers = () => { $('#answers').innerHTML = [['About', value('topic') || 'Not chosen', 'topic'], ['What happened', $('#what').value.trim(), 'what'], ['When', $('#when').value.trim() || 'Not answered', 'what'], ['Who was there', $('#who').value.trim() || 'Not answered', 'what'], ['Contact', value('reach') === 'yes' ? $('#mail').value.trim() : 'None, anonymous', 'reach']].map(([k, v, to]) => `<div><dt>${k}</dt><dd>${ui.escape(v)}</dd><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="${to}" aria-label="Change ${k.toLowerCase()}">Change</button></div>`).join(''); };
+    const wrong = (id, field, bad) => { document.getElementById(id).hidden = !bad; if (bad) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid'); if (bad) field.focus(); return bad; };
+    const NEXT = {
+      topic: () => !wrong('topic-e', $('[name="topic"]'), !value('topic')) && 'what',
+      what: () => !wrong('what-e', $('#what'), $('#what').value.trim().length < 10) && 'reach',
+      reach: () => !wrong('mail-e', $('#mail'), value('reach') === 'yes' && !/^\S+@\S+\.\S+$/.test($('#mail').value.trim())) && 'check',
+      check: () => { forget(); fill({ topic: '', reach: 'no' }); $$('[name="topic"]').forEach((r) => { r.checked = false; }); return 'sent'; },
+    };
+    document.addEventListener('submit', (e) => { e.preventDefault(); const to = NEXT[e.target.dataset.step]?.(); if (to) go(to); });
+    let adviceFrom = 'start';
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-go]'); if (!b) return;
+      if (b.dataset.go === 'advice') adviceFrom = now;
+      go(now === 'advice' ? adviceFrom : b.dataset.go);
+    });
+    document.addEventListener('input', (e) => { if (e.target.id === 'what') $('#what-e').hidden || wrong('what-e', $('#what'), false); if (e.target.id === 'mail') $('#mail-e').hidden || wrong('mail-e', $('#mail'), false); keep(); });
+    document.addEventListener('change', (e) => { if (e.target.name === 'reach') mail(); if (e.target.name === 'topic') wrong('topic-e', $('[name="topic"]'), false); keep(); });
+    $('.skip').addEventListener('click', (e) => { e.preventDefault(); $(`[data-step="${now}"] h1`).focus(); });
+
+    /* A phone keyboard can push the top of the page out of sight. The bar follows what is really visible. */
+    const seen = window.visualViewport, stay = () => { $('#bar').style.translate = seen.scale > 1.01 ? '' : `0 ${Math.max(0, seen.offsetTop)}px`; };
+    if (seen) { seen.addEventListener('scroll', stay); seen.addEventListener('resize', stay); }
+    // A copy that the browser kept in memory must not come back with what was typed
+    addEventListener('pageshow', (e) => { if (e.persisted && gone) location.replace(AWAY); });
+
+    /* ---- where the demo starts ---- */
+    const halfway = { topic: 'Stock or money', what: 'On Fridays after the courier has gone, boxes of toner leave through the back door. They are not on any order. The count of aisle 4 is then changed so that it adds up.', when: 'The last three Fridays, about 4 pm', who: '', reach: 'no' };
+    const back = ['reload', 'back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type);
+    let kept = null; try { kept = JSON.parse(sessionStorage.getItem(KEPT)); } catch { /* nothing kept */ }
+    if (back && kept && Date.now() - kept.at < 15 * 60000) { fill(kept); go(kept.now, false); return; }
+    forget();
+    if (ui.state === 'before-you-start') return go('start', false);
+    if (ui.state === 'how-to-hide') return go('advice', false);
+    fill(halfway); go(ui.state === 'check' ? 'check' : 'what', false);
+    if (ui.state === 'two-presses') { pressed = 2; show(); }
+  }
+  (ui.state === 'away' ? weather : report)();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Choose version, pack and quantity on the card. The basket stays open beside it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
 Rebuild it with the product's own components. 
 
 - Best for: Groceries, refills, parts and anything people buy several of and already know.
@@ -94,7 +94,7 @@ Cards become rows: picture left, name, price and button right. The choices open 
 ## Tested by agents, not by people
 
 - Feel: Quick and calm: four pieces in the basket in 5 presses, with the total always in view.
-- Reached 8 of 10 goals, 1.6 presses on average, ease 5 of 7
+- Reached 8 of 12 goals, 1.5 presses on average, ease 4.5 of 7
 - Easy: Three of one and one of another in 5 presses, the fewest of the options with pictures; Light and price of two bulbs stand on the cards, no press needed; The next Choose already offers the light colour and pack of the last one
 - Hard: No sizes on the cards, so what fits a gap cannot be found out; On a phone "Sold out" is at the end of a list of two and a half screens; Pressing twice on Add for a second piece does not always count as two
 - Verdict: ship

@@ -83,7 +83,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Album covers in two columns, and the tabs scroll sideways. Inside an album the name has a line of its own, with Add pictures, Share and More below it. Share is a sheet from the bottom. Upload in the top bar is a plain button, so New album or Add pictures is the only filled one. The actions for chosen files are in a bar at the bottom.
+Album covers in two columns, and the tabs scroll sideways. Inside an album the name has a line of its own, with Add pictures, Share and More below it. On All files the menu goes below the search when the name of the filter in use is long. Share is a sheet from the bottom. Upload in the top bar is a plain button, so New album or Add pictures is the only filled one. The actions for chosen files are in a bar at the bottom.
 
 ## Accessibility
 
@@ -122,8 +122,7 @@ Album covers in two columns, and the tabs scroll sideways. Inside an album the n
 ## Tested by agents, not by people
 
 - Feel: Calm and tidy at the door; as soon as a file is in no album it is a plain long list.
-- Reached 8 of 10 goals, 4.9 presses on average, ease 4.9 of 7
-- Easy: Seeing a chosen set and passing it on by link; Going back: same place, same album in focus
-- Hard: Finding files by anything but their name or album; Listing what is no longer allowed
-- Still open: Ended licences cannot be listed; On a phone two filled buttons, Upload and New album, compete
+- Reached 10 of 10 goals, 3.8 presses on average, ease 5.6 of 7
+- Easy: Seeing a chosen set, and passing it on by link with an end date; Finding a file that is in no album from the same search; Going back: same place, same album in focus
+- Hard: Ended licences: one tab and one menu away from the first page; Everything depends on somebody filing: 14,885 of 18,720 files are in no album
 - Verdict: ship

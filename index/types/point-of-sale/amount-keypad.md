@@ -4,12 +4,12 @@
 Type each price on a large number pad and charge the sum; no product list needed.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Market stalls, trades, repairs and one-person businesses with changing prices.
 - Avoid when: You need sales per product or stock counts, or several people have to know the same prices.
 - Gains: Works on the first day; Fits a phone in one hand; Any price, at any time
-- Costs: Staff must know the prices; Typing slips go straight into the sum; Reports know amounts, not products
+- Costs: Staff must know the prices; Typing slips go straight into the sum; Reports know amounts, not products; No split payment, and four or five presses per item
 - Seen in: Square Point of Sale
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/amount-keypad.html (add `?state=empty`, `?state=how-many`, `?state=check-amount`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/amount-keypad.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/amount-keypad-phone.jpg)
@@ -37,7 +37,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Limits: $9,999.99 per amount, 99 of the same
 - The group is cleared after each amount, so an old one is never booked by mistake
 - Bringing an amount back adds the one on the keypad first
-- The keys never move. Messages and the note field open above them
+- The keys never move. The note field opens above them, and messages with Undo stand at the top of the screen, so no key is covered
+- After payment: the change stays until New sale is pressed, and a double press on a note cannot reach it
 
 ## States
 
@@ -85,3 +86,11 @@ This is its natural size. Keys fill the lower half within reach of the thumb, wi
 - [Currency input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
 - [Calculator field](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/sums-in-the-field.md) in Number, money and slider fields: Type a sum such as 12*45+20 and the field works it out.
 - [Payment screen with change](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/payment-with-change.md): Card is one button; cash has one button per likely note, each showing the change to give.
+
+## Tested by agents, not by people
+
+- Feel: Like a pocket calculator that takes money. Best on the phone, where the keys sit under the thumb.
+- Reached 6 of 10 goals, 1.8 presses on average, ease 4.1 of 7
+- Easy: Nothing to set up and nothing to look for; 25 instead of 25.00 is questioned once, with both readings as buttons; What is still on the keypad counts, so Charge never forgets the last amount
+- Hard: Digits typed without Next amount are joined to the price already there: 17.98 and 5 becomes 179.85; Four or five presses per item, and the price has to be known
+- Verdict: ship

@@ -82,7 +82,7 @@ One column under 860 px: text first, then its picture, in every row. 20 px betwe
 ## Tested by agents, not by people
 
 - Feel: Calm and convincing: the claim, the fee and the screen stand side by side.
-- Reached 10 of 10 goals, 0.4 presses on average, ease 5.5 of 7
-- Easy: The fee and the two days stand right beside the picture; Nothing has to be pressed for the features it shows
+- Reached 10 of 10 goals, 0.4 presses on average, ease 5.2 of 7
+- Easy: Fee, time and planned emails are read without a press; The proof stands beside the claim at both widths
 - Hard: Three features take 1,436 px on a desktop and 2,065 px on a phone; What is not among the three is far away
 - Verdict: ship

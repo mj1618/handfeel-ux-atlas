@@ -1,0 +1,1120 @@
+{
+  "id": "log-explorers",
+  "name": "Logs, errors and traces",
+  "section": "data-display",
+  "job": "Find out what went wrong in a system, when it began and whom it hit.",
+  "summary": "Request log, live stream, histogram, grouped errors, job log, trace and comparison, on the same bad evening.",
+  "usefulness": 44,
+  "aka": [
+    "log viewer",
+    "log explorer",
+    "request log",
+    "API log",
+    "live tail",
+    "tail logs",
+    "error tracking",
+    "issue list",
+    "build log",
+    "job output",
+    "trace waterfall",
+    "distributed tracing",
+    "span view",
+    "observability",
+    "BubbleUp",
+    "stack trace"
+  ],
+  "tags": [
+    "logs",
+    "errors",
+    "debugging",
+    "monitoring",
+    "developers",
+    "support"
+  ],
+  "decide": [
+    {
+      "if": "Support or developers look up single calls: \"what happened to this order?\"",
+      "use": "request-log",
+      "because": "One line per request, and the panel says what was sent, what came back and why it failed."
+    },
+    {
+      "if": "The question is what to repair first, or how many people were hit",
+      "use": "grouped-errors",
+      "because": "241 lines of the same fault become one line with the number of people it hit."
+    },
+    {
+      "if": "Something is happening now, or you are testing a change",
+      "use": "live-log-stream",
+      "because": "Lines arrive within a second, and scrolling up stops them."
+    },
+    {
+      "if": "You know that it broke, but not when",
+      "use": "log-histogram",
+      "because": "The jump is visible in the bars, and dragging over it says what was new."
+    },
+    {
+      "if": "A job, import or build ran through and failed somewhere",
+      "use": "step-log",
+      "because": "Its output folds into steps, and the failed one is open."
+    },
+    {
+      "if": "One request is slow and several systems take part in it",
+      "use": "trace-waterfall",
+      "because": "Bars show which step took the time, with its usual time marked."
+    },
+    {
+      "if": "Only some requests fail and nobody sees the pattern",
+      "use": "failure-comparison",
+      "because": "It checks every field and names the ones the failures share."
+    }
+  ],
+  "compare": {
+    "criteria": [
+      "Question it answers",
+      "Says how many were hit",
+      "One line is",
+      "Clear to non-developers",
+      "With millions of lines",
+      "On a phone",
+      "Work to build"
+    ],
+    "rows": {
+      "request-log": [
+        "What happened to this one?",
+        "Requests, not people",
+        "One request",
+        "Good, with reasons in words",
+        "Good, with search and pages",
+        "Good, list then detail",
+        "Medium"
+      ],
+      "grouped-errors": [
+        "What do we repair first?",
+        "Yes, people and times",
+        "One fault, however often",
+        "Good",
+        "Very good",
+        "Good, as cards",
+        "High: grouping rules"
+      ],
+      "live-log-stream": [
+        "What is happening now?",
+        "No",
+        "One written line",
+        "Low",
+        "Needs filters or a sample",
+        "Usable for a quick look",
+        "Medium: steady scrolling"
+      ],
+      "log-histogram": [
+        "When did it begin?",
+        "Lines, not people",
+        "One written line",
+        "Medium",
+        "Very good, counts are cheap",
+        "Good, tap and drag handles",
+        "Medium"
+      ],
+      "step-log": [
+        "Where did this run stop?",
+        "Yes, orders in this run",
+        "One line of output",
+        "Medium",
+        "One run only",
+        "Good",
+        "Low"
+      ],
+      "trace-waterfall": [
+        "Which step was slow?",
+        "No",
+        "One step of one request",
+        "Medium",
+        "One request only",
+        "Usable, bars under names",
+        "High: every system must report"
+      ],
+      "failure-comparison": [
+        "What do the failures share?",
+        "Requests, not people",
+        "One field, chosen against others",
+        "Good: the answer is a sentence",
+        "Good, on a sample",
+        "Good, boxes are fiddly",
+        "High: needs rich fields"
+      ]
+    }
+  },
+  "smallVariations": [
+    "Long lines cut off or shown in full, as a switch",
+    "Times with milliseconds, in local time or UTC, or as \"12 s ago\"",
+    "Which columns are shown, and a pinned field as a column",
+    "Newest first for looking up, oldest first for reading a story",
+    "Severity as a word, a coloured word or a tinted row. Never as colour alone",
+    "Filters as chips, as a side panel with counts, or typed as field:value",
+    "Saved searches, and an alert made from a search",
+    "Trace as a flame chart or as a list of steps by total time, beside the waterfall",
+    "Light or dark log area"
+  ],
+  "pitfalls": [
+    "A list that moves while somebody reads it. Hold new lines back behind \"Show 12 new\", and stop following on the first scroll up.",
+    "Passwords, card numbers, keys and email addresses in the log. Mask them before they are stored, and show \"hidden\" so nobody searches for a fault there.",
+    "No word about the time zone. Say which one the times are in, and offer UTC, because two people on a call read different clocks.",
+    "An empty list without a reason. Say what was searched, in which span, and where the nearest line is.",
+    "Showing a sample as if it were everything. Say \"1 line in 40\" as long as it is true.",
+    "Red for every warning and every refused card. When all is red, the real fault is not seen.",
+    "A link that opens the search and not the line. A shared link opens the same line, months later if it is still kept.",
+    "Counting how often instead of how many people. A background job that fails 1,204 times may hit nobody.",
+    "Search that skips folded parts without saying so.",
+    "Codes without words. \"504\" needs \"Card provider timed out\" beside it.",
+    "Hiding holes. Missing lines, lost connections and unrecorded time get a visible mark, or people draw wrong conclusions.",
+    "Drawing thousands of rows at once. Show some hundreds, load more on request, and keep copying of text possible."
+  ],
+  "usedIn": [
+    "integrations",
+    "automation-runs",
+    "alert-watch",
+    "status-pages",
+    "analytics-screen"
+  ],
+  "goesWith": [
+    "alert-watch",
+    "table-filters",
+    "code-blocks",
+    "search-boxes",
+    "trend-charts",
+    "status-pages",
+    "change-history",
+    "triage-queues"
+  ],
+  "sources": [
+    {
+      "title": "Runtime Logs",
+      "url": "https://vercel.com/docs/logs/runtime",
+      "product": "Vercel",
+      "publisher": "Vercel",
+      "howUsed": "One row per request, filters for level, route, host and status, live mode, a detail sidebar with the log messages, and an address that opens one request. Informed request-log.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "View API request logs",
+      "url": "https://docs.stripe.com/development/dashboard/request-logs",
+      "product": "Stripe",
+      "publisher": "Stripe",
+      "howUsed": "Requests filtered by date, status, method, address and the id of a record; an error opens the failed content and the reason. Basis for request-log.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "How Workbench works",
+      "url": "https://docs.stripe.com/workbench/overview",
+      "product": "Stripe Workbench",
+      "publisher": "Stripe",
+      "howUsed": "Errors grouped with occurrences beside the requests that caused them, suggestions how to resolve them, a list that is refreshed by hand, and shareable views.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Live Tail",
+      "url": "https://docs.datadoghq.com/logs/explorer/live_tail/",
+      "product": "Datadog",
+      "publisher": "Datadog",
+      "howUsed": "Lines seconds after they are written, narrowed by the usual search, and a random sample when too many match. Basis for the busy state of live-log-stream.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Logs in Explore",
+      "url": "https://grafana.com/docs/grafana/latest/explore/logs-integration/",
+      "product": "Grafana",
+      "publisher": "Grafana Labs",
+      "howUsed": "Live tail with pause and resume, volume bars above the lines, lines around one line, wrapping, and a short link that opens one line in a fixed span.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "View logs by using the Logs Explorer",
+      "url": "https://docs.cloud.google.com/logging/docs/view/logs-explorer-interface",
+      "product": "Google Cloud Logging",
+      "publisher": "Google Cloud",
+      "howUsed": "A timeline of bars split by severity with handles for the span, zoom to a bar, show or hide matching entries from a value, and a stream that pauses when you scroll. Basis for log-histogram.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Log Patterns",
+      "url": "https://docs.datadoghq.com/logs/explorer/analytics/patterns/",
+      "product": "Datadog",
+      "publisher": "Datadog",
+      "howUsed": "Lines that differ only in numbers and names are one pattern with a count. Used for the list of line kinds in log-histogram.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Issues",
+      "url": "https://docs.sentry.io/product/issues/",
+      "product": "Sentry",
+      "publisher": "Sentry",
+      "howUsed": "Similar events become one issue; sorting by users, events, age and trend; assigning by ownership. Basis for grouped-errors.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Issue status and triage",
+      "url": "https://docs.sentry.io/product/issues/states-triage/",
+      "product": "Sentry",
+      "publisher": "Sentry",
+      "howUsed": "New, resolved, archived until escalating, resolved in the next release, and regressed when it returns. Basis for Fixed, Muted and Back again.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Issue Details",
+      "url": "https://docs.sentry.io/product/issues/issue-details/",
+      "product": "Sentry",
+      "publisher": "Sentry",
+      "howUsed": "Stack trace, the events that led up to the error, spread of tag values, and stepping through examples.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Use workflow run logs",
+      "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs",
+      "product": "GitHub Actions",
+      "publisher": "GitHub",
+      "howUsed": "Steps with their time, the failed step opened by itself, a link from a line number, and a search that covers expanded steps only. Basis for step-log, which searches all steps.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Trace View",
+      "url": "https://docs.datadoghq.com/tracing/trace_explorer/trace_view/",
+      "product": "Datadog",
+      "publisher": "Datadog",
+      "howUsed": "Waterfall with share of the total and duration per row, collapsing, zoom to a step and its children, and other views of the same trace. Basis for trace-waterfall.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Trace View",
+      "url": "https://docs.sentry.io/concepts/key-terms/tracing/trace-view/",
+      "product": "Sentry",
+      "publisher": "Sentry",
+      "howUsed": "Nested steps beside duration bars, a side panel, a chosen row kept in the address, and marks for missing or shifted parts.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Identify outliers with BubbleUp",
+      "url": "https://docs.honeycomb.io/investigate/analyze/identify-outliers/",
+      "product": "Honeycomb",
+      "publisher": "Honeycomb",
+      "howUsed": "Draw a box around points, compare them with the rest over every field, and filter by a value that differs. Basis for failure-comparison.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "variants": [
+    {
+      "id": "request-log",
+      "name": "Request log with detail panel",
+      "usefulness": 44,
+      "idea": "One line per request. Press one to see beside it what was sent, what came back and why.",
+      "bestFor": "API, webhook and website logs in ordinary products, where support or developers look up single calls.",
+      "avoidWhen": "The same fault fills the list hundreds of times: then grouped errors say it in one line.",
+      "tradeoffs": {
+        "gains": [
+          "Answers \"what happened to this order?\" in one search",
+          "Says the reason in words, not only a code",
+          "Any value in the panel becomes a filter",
+          "Stepping through requests keeps the list in view"
+        ],
+        "costs": [
+          "Shows single cases, not when it began: that took five presses back through the list",
+          "What was sent has to be masked and deleted after a while",
+          "Needs a sentence written for every kind of error",
+          "Counts requests, not the people behind them"
+        ]
+      },
+      "seenIn": [
+        "Vercel",
+        "Stripe"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title, then one row: search field, segment All / Failed / Slow, time span button",
+          "Chips for filters that came from pressing a value, only when there are any",
+          "List: time with seconds, method and address in a fixed-width font, result, how long it took, customer. The customer column goes away when the panel is open",
+          "Panel at the right, 38% wide and at least 380 px: \"2 of 1,710\", newer, earlier, copy link, close",
+          "In the panel: code and reason as title, one sentence what it meant for the customer, facts, then two tabs: Log lines, and Sent and received"
+        ],
+        "flow": [
+          "Type a name, address, error or request number, or press Failed",
+          "Press a line. The panel opens beside the list and the line stays marked",
+          "Read the title and the sentence. Look at the log lines, with their time since the start of the request",
+          "Press a value, such as Release 4.18: \"Show only these 509\", \"Hide these\" or \"Copy\"",
+          "Arrow down in the list, or the arrows in the panel, go to the next request",
+          "Copy the link and send it to a colleague"
+        ],
+        "behaviour": [
+          "Newest first. 60 lines, then \"Show 60 earlier\"; the last time the button says how many are left",
+          "New requests never push the list down. After 5 seconds a button \"Show 12 new\" floats at the top",
+          "Search looks in address, customer, error, reason, request number, payment and release; every word must be found; it runs 150 ms after the last key",
+          "Failed means 500 and above. A declined card or a wrong password (400 to 499) is not a failure and has no colour",
+          "Slow means 1 second or more; those times are bold in every list",
+          "Two filters on the same field replace each other. Two \"is not\" add up. Pressing a chip turns \"is\" into \"is not\"",
+          "An open request stays open when a filter hides it; the counter then says \"Not in this list\"",
+          "Card tokens, passwords and email addresses are stored as \"hidden\"",
+          "What was sent and received is kept 7 days, the rest 90"
+        ],
+        "states": [
+          "Default: a failed request is open",
+          "failed-only: only failures, with a filter chip",
+          "nothing-found: repeats the words and the span, offers \"Clear search and filters\"",
+          "content-deleted: facts and log lines are there, the tab Sent and received says that the content is deleted after 7 days",
+          "load-failed: an error box that says the shop itself is not affected, and \"Try again\""
+        ],
+        "keyboard": [
+          "/: search",
+          "Down, up on a line: next line; with the panel open it follows",
+          "Enter on a line: open",
+          "Escape: close the panel, the focus goes back to its line"
+        ],
+        "phone": "Two lines per request: address and time taken, then result and time. The detail fills the screen with \"Requests\" as the way back; the list keeps its place. Choosing a filter in the detail returns to the list.",
+        "a11y": [
+          "Each line is a button whose text reads as a sentence: time, method, address, result, time taken, customer",
+          "The open line has aria-current",
+          "The number of results is announced after a search",
+          "Results have words, so colour is never alone"
+        ],
+        "copy": [
+          "Reasons: \"The card provider did not answer within 3 seconds. No money was taken and the basket was kept.\"",
+          "Empty: No requests fit. Nothing for \"refund\" between 7:00 pm and 8:06 pm.",
+          "Load error: \"Your shop is not affected, and nothing in the log is lost.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Cards with address, result and time; the detail is its own screen with a way back"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same two panes in landscape; in portrait the detail covers the list"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "log-histogram-time-hop",
+          "how": "Lines in the terminal, with a hop from error to error"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The same panes in an app window, with the panel resizable"
+        }
+      ],
+      "alternatives": [
+        "grouped-errors",
+        "live-log-stream",
+        "integrations/what-was-sent",
+        "automation-runs/run-log",
+        "change-history/log-for-everyone"
+      ],
+      "states": [
+        "default",
+        "failed-only",
+        "nothing-found",
+        "content-deleted",
+        "load-failed"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "grouped-errors",
+      "name": "Grouped error list",
+      "usefulness": 42,
+      "idea": "The same fault is one line, with how many people it hit, since when, and who has it.",
+      "bestFor": "Teams that decide every day what to repair first, and want to know when a repaired fault returns.",
+      "avoidWhen": "You look for one customer's request: only a few of the people hit are listed, and there is no search. Or a system has a handful of errors a week.",
+      "tradeoffs": {
+        "gains": [
+          "Thousands of lines become a short list to work through",
+          "People hit, not noise, decides the order",
+          "Each fault has an owner and an end",
+          "A fault that returns says so by itself"
+        ],
+        "costs": [
+          "Grouping goes wrong: one cause in two lines, or two causes in one",
+          "Hides the single case behind an example",
+          "Needs releases and customers in every error"
+        ]
+      },
+      "seenIn": [
+        "Sentry",
+        "Stripe Workbench"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title and one line that explains the list",
+          "Tabs with counts: Open, Fixed, Muted",
+          "Table: tick box, error with the place under it and a badge New or Back again, trend of 20 bars, people hit, times, since, who has it",
+          "Page of one error: badge and place, title, one sentence with people, time and release, buttons Give to, Mute, Mark as fixed",
+          "Left: where it broke (your own code open, library steps folded), what happened before",
+          "Right: larger trend, facts, what the cases share, who was hit"
+        ],
+        "flow": [
+          "Read the top line: 148 people since 7:42 pm",
+          "Press it. The page says what customers could not do, and since which release",
+          "Look at the marked line of code, step through examples with the arrows, or press a person under \"Who was hit\" to see what happened to them",
+          "Give it to somebody",
+          "Mark as fixed: \"in the next release\" or \"already\". It moves to Fixed, with Undo for 10 seconds",
+          "If it happens again it returns to Open as \"Back again\", with who had marked it as fixed and when"
+        ],
+        "behaviour": [
+          "Errors with the same message shape and the same line of your code are one group; numbers, names and ids in the text are ignored",
+          "Sorted by people hit; Times and Since can be pressed. An error that hits nobody ends up last even with 1,204 cases",
+          "New: first seen in the last 24 hours. Back again: seen after it was marked as fixed, in the release that should have it or a later one",
+          "\"Fixed in the next release\" ignores cases from older releases",
+          "Mute until it gets twice as bad, for a week, or for good. A muted error still counts",
+          "Tick two or more and merge them: the counts add up under the one with most people, with Undo",
+          "What they share: the values most frequent in this group, each with its share among everybody else",
+          "Library steps are folded and counted. The own line that failed is marked",
+          "Who was hit lists the last three people as buttons, and a download holds all of them"
+        ],
+        "states": [
+          "Default: six open errors",
+          "one-error: the page of one error",
+          "back-again: a fixed one that returned, with a warning that says when and in which release",
+          "fixed: the tab Fixed with who fixed what in which release",
+          "none-open: \"No open errors\", when the last one was closed, and that new ones appear within a minute"
+        ],
+        "keyboard": [
+          "Tab and Enter: open an error, sort, tick",
+          "Left, right on the tabs: change the list",
+          "Escape: back to the list, the focus on the same line and at the same scroll position"
+        ],
+        "phone": "Each error is a card: title, place, trend, people hit, since and owner. On the page the three buttons share one row, and the right column follows below.",
+        "a11y": [
+          "A real table with sort buttons and aria-sort",
+          "Trends have a text: at most 13, now 10",
+          "The title is a button; the whole row is only an extra target",
+          "The tick box and the owner button name the error they belong to"
+        ],
+        "copy": [
+          "Title: what failed, not the class of the exception",
+          "Sentence: \"148 customers could not pay since 7:42 pm, one minute after release 4.18 went to half of the visitors.\"",
+          "Returned: \"Priya marked this as fixed in 4.17 on 21 December. It was seen again in 4.18 today.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "notification-centres-on-phone",
+          "how": "A message for a new or returned error opens its card, with Give to and Mute"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "notification-centres-on-watch",
+          "how": "Only new errors that hit many people: name, people hit, \"I have it\""
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The same list, with the error page beside it from 1400 px"
+        }
+      ],
+      "alternatives": [
+        "request-log",
+        "failure-comparison",
+        "alert-watch/grouped-by-cause",
+        "triage-queues",
+        "integrations/sync-errors-by-reason"
+      ],
+      "states": [
+        "default",
+        "one-error",
+        "back-again",
+        "fixed",
+        "none-open"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "live-log-stream",
+      "name": "Live log stream",
+      "usefulness": 40,
+      "idea": "New lines arrive at the bottom while you watch. Scroll up and it pauses.",
+      "bestFor": "Watching what happens right now: after a release, while testing, during a fault.",
+      "avoidWhen": "You want to know when something began, or readers are not technical.",
+      "tradeoffs": {
+        "gains": [
+          "Press a button in the product and see it here a second later",
+          "Raw lines, nothing left out or interpreted",
+          "Pause, open a line, and keep only what it has in common"
+        ],
+        "costs": [
+          "Faster than about ten lines a second nobody can read it",
+          "No picture of how much or since when",
+          "Following, pausing and catching up are easy to get wrong"
+        ]
+      },
+      "seenIn": [
+        "Datadog",
+        "Grafana",
+        "Google Cloud Logging",
+        "Vercel"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title, a status with a dot: \"Live, about 70 lines a minute\", and Pause at the right",
+          "Search field, segment All / Warnings / Errors, view menu (long lines in full, Melbourne time or UTC)",
+          "Chips for filters that came from a line",
+          "Lines in a fixed-width font: arrow, time with milliseconds, level, part of the system, text. Newest at the bottom",
+          "While paused: a floating button at the bottom, \"6 new lines, go to the latest\""
+        ],
+        "flow": [
+          "Lines run in and the view follows the last one",
+          "Scroll up, press Pause, press Space or open a line: the view stands still and new lines are counted",
+          "Press a line. Its fields open under it",
+          "Press a value: only these, hide these, or copy. Or press \"All 5 lines of this request\"",
+          "Press Resume or the floating button: back at the latest line, following again"
+        ],
+        "behaviour": [
+          "Scrolling up by more than 60 px pauses. Scrolling back to the very end follows again, unless Pause was pressed or a line is open",
+          "Search looks in the text and in the fields behind it. A line found by a field says so at its end: \"Customer: Marcus Lindqvist\"",
+          "Filters work on what is already here and on what comes. While paused, nothing is added to the list: only new lines that fit are counted on the button",
+          "Shows the last 300 matching lines; \"Show 300 earlier\", or fewer when fewer are left, adds more without moving what you read",
+          "Long lines are cut off at one line; opening one shows all of it",
+          "Errors have a light tint and a red word, warnings a bold word, the rest is grey",
+          "New lines have a tint for under a second",
+          "When too many arrive, it shows a random part and says how many: \"1 line in 40\"",
+          "After a lost connection the missed lines are fetched and put in their place, with a note where",
+          "A click that ends a text selection does not open the line, so copying works",
+          "Every line has a link of its own"
+        ],
+        "states": [
+          "Default: live",
+          "paused: with the time it stopped at",
+          "filtered: errors from payments only",
+          "line-open: fields under the line, paused",
+          "nothing-yet: \"Waiting for a line that fits. None since 7:00 pm.\"",
+          "connection-lost: status in red, what happens to missed lines, \"Connect now\"",
+          "busy: the note about the sample"
+        ],
+        "keyboard": [
+          "Space: pause or resume",
+          "End, in the list: go to the latest and follow",
+          "/: search",
+          "Up, down in the list: from line to line, which pauses. The list is one tab stop. Enter: open or close the line",
+          "Escape: close the open line"
+        ],
+        "phone": "Time, level and part on the first line, the text under it in at most two lines. Pause stays in the title row.",
+        "a11y": [
+          "role=\"log\" with aria-live off: reading out every line would be unusable. Pause, live and connection changes are announced",
+          "Movement can always be stopped, by a button and by a key",
+          "The arrow of each line is a button with aria-expanded and the time in its name",
+          "The dot does not pulse with reduced motion"
+        ],
+        "copy": [
+          "Status says the rate: \"Live, about 70 lines a minute\"",
+          "Paused at 20:05:38",
+          "Lost: \"The log stopped at 8:05:30 pm. Your shop is not affected. Lines written meanwhile are fetched later.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "terminal",
+          "ref": "log-histogram-time-hop",
+          "how": "The lines run in the terminal itself; a key turns the same moment into bars"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A quick look with one filter; use a message for new errors instead of watching"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "On a wall screen show counts and a trend, not lines that nobody can read"
+        }
+      ],
+      "alternatives": [
+        "log-histogram",
+        "request-log",
+        "step-log"
+      ],
+      "states": [
+        "default",
+        "paused",
+        "filtered",
+        "line-open",
+        "nothing-yet",
+        "connection-lost",
+        "busy"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "log-histogram",
+      "name": "Log histogram with drill-in",
+      "usefulness": 38,
+      "idea": "Bars show lines per minute. Drag over the peak to read just those, and what was new.",
+      "bestFor": "Finding when a problem began, and what changed at that moment.",
+      "avoidWhen": "Little is logged, or you already have the request number.",
+      "tradeoffs": {
+        "gains": [
+          "The start of a problem is visible before reading a line",
+          "Names what there is more of than just before",
+          "Works the same with a thousand and a billion lines"
+        ],
+        "costs": [
+          "Small faults drown in the height of the bars",
+          "Dragging needs care on a phone",
+          "Counting for every search needs a fast store"
+        ]
+      },
+      "seenIn": [
+        "Google Cloud Logging",
+        "Grafana",
+        "Vercel"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Search field, then two time fields: from and to",
+          "Bars, one per minute: errors in red at the bottom, everything else in grey on top. The height of the highest bar is written above",
+          "Dashed marks for events such as \"Release 4.18, 7:41 pm\"",
+          "Two handles at the ends of the chosen span; what is outside is faded",
+          "One line that names the jump, with a button that chooses it",
+          "Span as heading with the number of lines and errors; buttons Show all, Zoom in, Back",
+          "Up to 5 kinds of line: how many here, how many in the same time just before. Over the whole log: \"Kinds of lines, errors first\", without the second number",
+          "The lines themselves, oldest first"
+        ],
+        "flow": [
+          "Look at the bars. Press \"Show 7:41 to 7:48 pm\", drag over the peak, or type two times",
+          "Everything below follows at once",
+          "Read \"What there is more of than before\": 60 here, 0 before",
+          "Press a kind of line to see only those",
+          "Open the first line: all lines of that request, with its customer and release",
+          "Zoom in for bars of 10 seconds, and go back"
+        ],
+        "behaviour": [
+          "Dragging chooses whole bars. Dragging a handle moves one end. A tap chooses one bar",
+          "The chart itself never moves while a span is chosen; only what is below changes",
+          "Zoom in redraws the chosen span with the finest of 1, 5, 10, 30 or 60 seconds that gives at most 72 bars. Back returns to the earlier span and choice",
+          "Kinds of line: numbers, ids, amounts and product names are replaced by \"…\". Sorted by how many more than in the same length of time before; without a time before, errors first, then by count",
+          "Oldest first, because the first error is the interesting one",
+          "40 lines, then up to 100 more",
+          "Times can be typed as 7:42, 742, 7:42:30 pm or 19:42. Without am or pm the time inside the log is taken",
+          "Search changes the bars as well, and looks in the customer and request number too. A line found that way ends with \"Customer: Marcus Lindqvist\". The jump is only named for the whole log without a search"
+        ],
+        "states": [
+          "Default: the minutes around the jump are chosen",
+          "whole-span: nothing chosen, the jump is named with a button",
+          "zoomed: 10-second bars with a way back",
+          "nothing-here: says so, names the time of the nearest matching line and goes there. With none anywhere, it offers to clear the search"
+        ],
+        "keyboard": [
+          "Tab to a handle, then left and right: one bar; with Shift: five; Home and End: as far as possible",
+          "Enter in a time field: use it; Escape: put the old time back",
+          "Enter on a kind of line: only those"
+        ],
+        "phone": "The bars keep the full width with fewer labels. A tap chooses a minute, and handles with a wide touch area change it. Moving up and down still scrolls the page.",
+        "a11y": [
+          "Each handle is a slider that speaks its time",
+          "The bars are one picture with a description; numbers are in the text below",
+          "After a choice the span and its counts are announced",
+          "The two time fields do everything the dragging does"
+        ],
+        "copy": [
+          "The jump: \"Errors jumped at 7:42 pm, from almost none to about 20 lines a minute.\"",
+          "Span: \"7:41 to 7:48 pm. 505 lines, 120 of them errors. Melbourne time.\"",
+          "Wrong order: \"Choose a time after 7:45 pm\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "terminal",
+          "ref": "log-histogram-time-hop",
+          "how": "Bars made of characters; a key hops from error to error"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "linked-brush-histograms",
+          "how": "Several histograms at once; a window dragged over one redraws the others"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Tap a bar, then drag its handles"
+        }
+      ],
+      "alternatives": [
+        "live-log-stream",
+        "failure-comparison",
+        "trend-charts/zoom-into-a-stretch",
+        "trend-charts/with-what-happened"
+      ],
+      "states": [
+        "default",
+        "whole-span",
+        "zoomed",
+        "nothing-here"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "step-log",
+      "name": "Job log with folding steps",
+      "usefulness": 36,
+      "idea": "The output of one run, folded into its steps. The step that failed is already open.",
+      "bestFor": "Imports, exports, nightly jobs, builds and releases: anything that runs through and ends.",
+      "avoidWhen": "Many things happen at the same time and there is no beginning and end.",
+      "tradeoffs": {
+        "gains": [
+          "The place where it stopped is on the first screen",
+          "Hundreds of lines that worked stay out of the way",
+          "Runs can be compared with the last good one",
+          "Easy to build from plain text"
+        ],
+        "costs": [
+          "Only as good as the steps the job reports",
+          "One run at a time: no picture of how often it fails",
+          "Raw text still needs somebody who can read it"
+        ]
+      },
+      "seenIn": [
+        "GitHub Actions"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Name of the job, and one sentence: where it stopped and what that means for the data",
+          "Run again, with a menu: from the step that failed, or from the beginning",
+          "Left column: the last runs with time, result and how long",
+          "Search over every step, with matches counted and next and previous; Times; Download",
+          "Steps as folding rows: arrow, result, number and name, warnings, how long",
+          "Lines with numbers in a fixed-width font"
+        ],
+        "flow": [
+          "Open a failed run: step 4 is open and its error lines are tinted",
+          "Read \"0 of 38 orders were sent\"",
+          "Open another step, or search: every step says how many matches it has, also folded ones",
+          "Press a line number: a link to that line is copied and the line stays marked",
+          "Press Run again. The new run stands on top of the list; the step at work is open and follows its last line; finished steps fold"
+        ],
+        "behaviour": [
+          "Failed run: only the failed step is open. Good run: all are folded",
+          "Steps after the failure are grey, \"Not run\", and do not open",
+          "More than 24 lines: the first 6 and last 6 are shown, with \"Show 28 more lines\". Search shows all of them",
+          "Search starts at the first match in an error line, else at the first match, and opens its step",
+          "Line numbers run through the whole run, so a number means one line",
+          "The heading of an open step stays at the top while its lines scroll by",
+          "While running, following stops when the last line is scrolled out of sight",
+          "Keys are written as \"hidden, ends in 7Q\"",
+          "Download gives all steps in one text file"
+        ],
+        "states": [
+          "Default: failed at step 4",
+          "running: steps done, one at work, others waiting; Stop",
+          "all-worked: all folded, with the total time",
+          "searching: matches in several steps, the first one marked"
+        ],
+        "keyboard": [
+          "/: search; Enter: next match; Shift + Enter: match before",
+          "Enter or Space on a step: open or fold",
+          "Enter on a line number: copy its link"
+        ],
+        "phone": "The runs move into a button \"Run 1284\" with a sheet. Search takes a full row. Lines wrap, numbers stay.",
+        "a11y": [
+          "Steps are details elements, so they work without script",
+          "Results are icons with words beside them: \"Not run\", \"1 warning\"",
+          "The search result count is a status and is read out",
+          "While running, only the change of step is announced, not every line"
+        ],
+        "copy": [
+          "First sentence says the consequence: \"No orders were sent, and none are lost.\"",
+          "Menu: \"From the step that failed. Keeps what steps 1 to 3 read.\"",
+          "Error lines say what was expected and what was there instead"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same steps in one column; a message says when a run failed and opens the failed step"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "The same output as plain text, with the summary as its last line"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "notification-centres-on-watch",
+          "how": "Only the end: worked or stopped at step 4, with Run again"
+        }
+      ],
+      "alternatives": [
+        "automation-runs/run-detail",
+        "long-jobs/stages-with-names",
+        "trace-waterfall"
+      ],
+      "states": [
+        "default",
+        "running",
+        "all-worked",
+        "searching"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "trace-waterfall",
+      "name": "Trace waterfall",
+      "usefulness": 33,
+      "idea": "Every step of one request as a bar, placed by when it started and how long it took.",
+      "bestFor": "One slow or broken request that passes through several systems.",
+      "avoidWhen": "You want to know how often it happens, or only one system is involved.",
+      "tradeoffs": {
+        "gains": [
+          "The longest bar answers \"what was slow?\" at a glance",
+          "The usual time on each bar shows what is not normal",
+          "Shows waiting, repeats and gaps that no log line mentions"
+        ],
+        "costs": [
+          "Every system has to take part and pass on the request number",
+          "Shows one case: not since when, nor how many others",
+          "Very short steps are almost invisible until you zoom"
+        ]
+      },
+      "seenIn": [
+        "Sentry",
+        "Datadog"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Request and result as title, then one or two sentences: total, usual total, and where the time went",
+          "Find a step; \"Only steps over 1%\"; a key for the usual-time mark; \"Another request\"",
+          "Time scale",
+          "Rows: name with the system under it, indented by nesting; bar; duration",
+          "A thin upright mark on each bar: the usual time",
+          "Panel for the chosen step: error or explanation, took, usual, started, facts, database query, Zoom, Copy link"
+        ],
+        "flow": [
+          "Read the sentence. The step it names is already chosen",
+          "Press another row to see its details",
+          "Double-press, press Enter or \"Zoom to this step\": the scale covers only that step",
+          "\"Whole request\" or Escape goes back",
+          "Open another request to compare"
+        ],
+        "behaviour": [
+          "Rows in the order they started, children under their parent",
+          "One bar has the strong colour: failed is red, much slower than usual (over 3 times, and over 30% of the total) is black. Parents stay grey and say \"a step inside failed\"",
+          "The same step repeated in a row is one row, \"Read one product, 48 times\", with a striped bar",
+          "Time that no step accounts for is a hatched row, \"Not recorded\"",
+          "A bar is never thinner than 3 px. When zoomed, rows outside the scale say \"earlier\" or \"later\"",
+          "Search keeps the parents of what it finds, in grey",
+          "The panel shows the share of the total, and for a parent the time outside its steps",
+          "Card data and customers in queries are left out"
+        ],
+        "states": [
+          "Default: failed, the card provider did not answer",
+          "slow-step: worked, but slow, with 48 repeats and a gap",
+          "all-normal: as usual, nothing marked",
+          "zoomed: one step fills the scale",
+          "nothing-found: says what steps are called"
+        ],
+        "keyboard": [
+          "Down, up: next and previous step, the panel follows",
+          "Right: unfold, then into the first child. Left: fold, then to the parent",
+          "Home, End: first and last step",
+          "Enter: zoom to the step. Escape: whole request",
+          "/: find a step"
+        ],
+        "phone": "Name and duration on one line, the bar under it over the full width. The details open right under the chosen step.",
+        "a11y": [
+          "A tree with levels, folded state and one tab stop",
+          "Each row reads as a sentence: name, system, duration, usual, failed and why",
+          "Failed and \"not recorded\" are words, not only colours"
+        ],
+        "copy": [
+          "\"3.1 s in all, usually 0.6 s. 3.0 s went to waiting for the card provider, which never answered.\"",
+          "Steps are named by what they do: \"Check stock\", not the function name",
+          "Repeats come with the remedy: \"One query for all 48 would take about as long as one of them.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "desktop",
+          "ref": "flame-graph-zoom-search",
+          "how": "Stacked bars for a whole program, to zoom into and search"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Names above bars, details folded out under the step"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "An indented list with durations and bars made of characters"
+        }
+      ],
+      "alternatives": [
+        "request-log",
+        "step-log",
+        "flame-graph-zoom-search",
+        "failure-comparison"
+      ],
+      "states": [
+        "default",
+        "slow-step",
+        "all-normal",
+        "zoomed",
+        "nothing-found"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "failure-comparison",
+      "name": "What failures have in common",
+      "usefulness": 28,
+      "idea": "Choose the bad requests, and see which facts they share that the others do not.",
+      "bestFor": "Faults that hit only some people, when nobody can say which.",
+      "avoidWhen": "Everything fails, very few requests are concerned, or requests carry few facts.",
+      "tradeoffs": {
+        "gains": [
+          "Checks every field, also those nobody would have thought of",
+          "The answer is a sentence that anyone can read",
+          "Leaving a value out shows at once whether the fault is gone"
+        ],
+        "costs": [
+          "Two things that go together are not yet a cause",
+          "Needs many requests and many facts about each",
+          "Leads to a pattern, never to one customer",
+          "Drawing a box is fiddly with a finger"
+        ]
+      },
+      "seenIn": [
+        "Honeycomb"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title and a menu: compare with the same addresses, or with everything else",
+          "Ready choices: Failed, Slower than 2 s, Refused; then chips",
+          "Every request as a dot: time across, duration up. Chosen ones in the accent colour",
+          "The answer as a heading: \"All 109 share two things: release 4.18 and paid with a saved card\", and how many of all requests with both were hit",
+          "Under it, what the chosen requests reported: \"Card provider timed out, 241 times, first at 7:42 pm\", at most 4 errors",
+          "Fields that differ, most different first: per value two bars, chosen and others, with percentages",
+          "One folded line names the fields that are the same"
+        ],
+        "flow": [
+          "Start with Failed, or draw a box around dots that look odd",
+          "Read the sentence, and the errors under it: who was hit, what went wrong and since when",
+          "Look at the first fields: saved card 100% against 38%",
+          "Press a value: look only at these, or leave these out",
+          "Everything is counted again. \"Nothing stands out\" after leaving it out confirms the suspicion"
+        ],
+        "behaviour": [
+          "Compared with other requests to the same addresses, so that \"all failed payments are payments\" is not the answer",
+          "Difference of a field: the largest gap between the two shares of any value, in points. Shown from 20 points, more when few are chosen",
+          "The sentence names at most 3 values that at least 85% of the chosen have, and that are at least one and a half times as frequent as among the others",
+          "It also says how many of all requests with these values were hit. Without that number the sentence misleads",
+          "At most 4 values per field, then \"and 2 more\"",
+          "Under 10 chosen: a line says that it can be chance",
+          "A box replaces the ready choice; a ready choice removes the box",
+          "Pressing a chip turns \"is\" into \"is not\""
+        ],
+        "states": [
+          "Default: 246 failed requests",
+          "box-drawn: ten minutes chosen by hand",
+          "one-left-out: saved cards left out, nothing stands out",
+          "nothing-stands-out: an ordinary group, says that the cause may not be recorded",
+          "too-few: under 10 requests, with the warning"
+        ],
+        "keyboard": [
+          "Tab to a ready choice, Enter: use it. No box is needed, and a box cannot be drawn with keys",
+          "Tab to a value, Enter: only these or leave out",
+          "Enter on a chip: turn it around; on its cross: remove it"
+        ],
+        "phone": "Same order, one field per row. The ready choices matter more than the box; a finger draws inside the chart, and the page scrolls outside it.",
+        "a11y": [
+          "The dots are one picture with a description; all numbers are in the text",
+          "Each value is a button that reads both percentages",
+          "The sentence is a live region and is read after every change"
+        ],
+        "copy": [
+          "Never \"caused by\": \"It happens together. That is a strong hint, not proof.\"",
+          "No difference: \"Nothing stands out. The cause may be something that is not written down.\"",
+          "Few: \"Only 5 requests: a difference this small in number can be chance.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "desktop",
+          "ref": "linked-brush-histograms",
+          "how": "Drag a window over one histogram and see all others change for those records"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The ready choices and the sentence; bars below"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "The sentence alone answers \"what do the failed payments have in common?\""
+        }
+      ],
+      "alternatives": [
+        "grouped-errors",
+        "log-histogram",
+        "linked-brush-histograms"
+      ],
+      "states": [
+        "default",
+        "box-drawn",
+        "one-left-out",
+        "nothing-stands-out",
+        "too-few"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    }
+  ],
+  "created": "2026-12-28"
+}

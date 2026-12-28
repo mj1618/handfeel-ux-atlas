@@ -4,12 +4,12 @@
 Vans move on the map as they drive. Type an address to see who is closest in minutes.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/maps.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Dispatching repairs, deliveries, care visits and security rounds during the day.
 - Avoid when: A customer waits for one delivery: show them one van and the minutes left. Or nobody acts on the positions.
 - Gains: Ranks by driving time, so a river does not fool anyone; Old positions look old; Where, next stop and call are in one row
-- Costs: Needs a position from every van; Watching people: they must know, and it must stop after work; Movement draws the eye all day
+- Costs: Needs a position from every van; Watching people: they must know, and it must stop after work; Movement draws the eye all day; Two times per van, now and after this stop, have to be read together
 - Seen in: MyGeotab, ServiceTitan, Fleetio
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/live-fleet.html (add `?state=closest`, `?state=one-van`, `?state=no-signal`, `?state=connection-lost`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/live-fleet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/live-fleet-phone.jpg)
@@ -29,7 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Type an address: vans sort by minutes, the first three show their minutes on the map, the map fits them
 3. Each row has two figures: minutes if they leave now, and minutes if they finish this stop first
 4. Press a van: its way ahead and numbered stops appear, and the map keeps it in sight until you move the map yourself
-5. Press “Give Malik this job”: it is his, with Undo
+5. Press “Give Malik this job”: the search closes, the map shows all vans, and his row says “then Central Station”. Undo takes it back and opens the search again
 
 ## Behaviour
 
@@ -37,6 +37,8 @@ Rebuild it with the product's own components. Not tested yet.
 - No position for 2 minutes: the van counts as No signal, stays where it was last seen, and shows that time
 - The order of the list never changes by itself. It is sorted once, when an address is chosen
 - Minutes are by road from the place of the van. A van without a signal shows “Unknown” and comes last, one on a break comes before it
+- Closing a van puts the map back where it was before, unless you moved it yourself
+- A filter moves the map only when one of its vans is out of sight
 - A van without a signal or on a break cannot be given the job. The reason stands beside the button, Call stays
 - Positions are kept and shown during working hours only
 
@@ -87,3 +89,13 @@ The map stays on top at 40% of the height, the list scrolls under it. Zoom with 
 - [Route planner with stops](https://mj1618.github.io/handfeel-ui-library/index/types/maps/stops-in-order.md): Stops are a numbered list. Move one, and the line on the map and every time follow.
 - [Split list and map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/list-with-map.md): The same places as a list and as pins. Point at one and it lights up in the other.
 - [Live delivery map](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
+- Alternative to [Dispatch board with map](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen/dispatch-board-with-map.md) in Logistics and delivery pages: All rounds and a live map, with the van that will be late on top and one answer that saves the promise.
+
+## Tested by agents, not by people
+
+- Feel: Type where, read minutes, press a name. The map moves without getting in the way.
+- Reached 2 of 12 goals, 0.7 presses on average, ease 2.2 of 7
+- Easy: Sorted by driving time, with the first three marked on the map; A van without a signal looks old, says since when, and cannot be given a job
+- Hard: The van at the top is soonest only if it drops what it is doing; The row says which job was added, but the drawn way does not go there
+- Still open: A job that was given is not drawn on the van's route.
+- Verdict: ship

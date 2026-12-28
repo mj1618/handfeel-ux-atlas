@@ -3,13 +3,13 @@
 
 A magazine front: picked sets, new ones and the people who made them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Large public galleries and stores with many makers, where people come for ideas or have to trust strangers
 - Avoid when: You have under 50 templates, or nobody whose job it is to pick and write every month
 - Gains: Gives ideas to people who came without one; A set covers a whole job, not one document; Names and faces make templates by strangers easier to trust
-- Costs: Needs an editor, for good; A known template is found only through search; The longest way to a new project
+- Costs: Needs an editor, for good; A known template needs the search, or the purposes at the very end of the page; One more page between the front and a template
 - Seen in: Notion (featured collections, categories, creators), Shopify Theme Store
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/editorial-template-collections.html (add `?state=collection`, `?state=maker`, `?state=search`, `?state=no-match`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/editorial-template-collections.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/editorial-template-collections-phone.jpg)
@@ -30,7 +30,7 @@ Rebuild it with the product's own components.
 1. Scroll, or search at once.
 2. Press a collection: its page opens with numbered templates.
 3. Press Use, or a template for the preview.
-4. Use opens a small dialog: Project name, filled with the template name and selected; Starts on, filled with next Monday; under it the result, "14 tasks, Mon 4 Jan to Fri 29 Jan", which follows the date. Create project.
+4. Use opens a small dialog: Project name, filled with the template name and selected; Starts on, filled with next Monday (or First day, Moving day, Show opens or Closing date); under it the result, "14 tasks, Mon 4 Jan to Fri 29 Jan", which follows the date. Create project.
 5. The new project opens with its tasks in the first view of the template. A toast says "Vale Clinic was created" with Undo. Back to templates returns to the same place in the page. On a collection or maker page, Templates at the top returns to the same place on the front.
 
 ## Behaviour
@@ -43,6 +43,10 @@ Rebuild it with the product's own components.
 - Templates by others are tried by the team first, and the maker page says so and what they can see.
 - A template above the plan stays in the list, with a lock and "Business plan" in its facts. It can be previewed. Instead of Use it offers "See the Business plan" and the closest template on the present plan.
 - Tasks hold working days counted from the start, never fixed dates. Weekends are skipped. A day typed without a year that is already over means next year.
+- Some templates are built around one day: New starter asks for the First day, Office move for the Moving day, a trade show for the day it opens, a tender for the Closing date. Their tasks count back and forward from that day, so "Send the contract" falls ten working days before somebody starts. The day suggested is the earliest one that leaves the usual time.
+- If a task would fall before today it is due today, and the sum says so: "3 are due today, because there is less time than usual."
+- A day that is missing or cannot be read stops Create project, and its field says what to write. It is never swapped for another day.
+- Start with a blank project, pressed after a search that found nothing, takes the searched words as its name, selected.
 
 ## States
 
@@ -89,9 +93,9 @@ One column. The big collection keeps its two pictures under the text, collection
 
 ## Tested by agents, not by people
 
-- Feel: Pleasant to read and good for ideas. Slow as soon as you know what you want.
-- Reached 10 of 10 goals, 4 presses on average, ease 5.6 of 7
-- Easy: Seeing which templates belong together; Trust, through names and reasons
-- Hard: A known template: only the search leads to it
+- Feel: Pleasant to read. Good when a collection matches, and only a search box when none does.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 5.5 of 7
+- Easy: Seeing which templates belong together, and in what order; Trust, through names and reasons
+- Hard: A template that no collection has; Long page on a phone
 - Still open: On a phone the purposes are at the very end of a long page.
 - Verdict: ship

@@ -49,12 +49,12 @@
     .map(([name, firm, kinds, used]) => { kinds = kinds.split(' '); return { name, firm, kinds, used: used || (kinds.length === 1 ? kinds[0] : ''), n: split(name), f: split(firm) }; }).sort((a, b) => fold(a.name).localeCompare(fold(b.name)));
   const by = (n) => P.find((p) => p.name === n), GROUPS = ['ABC', 'DEF', 'GHI', 'JKL', 'MNO', 'PQRS', 'TUV', 'WXYZ'];
   let recent = [by('Rachel Adams'), by('Daniel Cartner'), by('Mum'), by('David Lee')], S = { v: 'home' }, past = [], hearing = false, t1, tick, left = 0, swapped = -999, line = '';
-  const busy = () => performance.now() - swapped < 500, focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true }); }, cap = (s) => s[0].toUpperCase() + s.slice(1);
+  const busy = () => performance.now() - swapped < 500, focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true }); }, cap = (s) => s[0].toUpperCase() + s.slice(1), name = (s) => s.split(' ').map((w) => w && cap(w)).join(' ');
 
   const row = (p, which) => `<button type="button" class="cbc-r ${which ? 'is-which' : ''}" data-i="${P.indexOf(p)}"><i aria-hidden="true">${esc(p.name.split(/[\s-]/).map((x) => x[0]).slice(0, 2).join(''))}</i><span><b>${esc(p.name)}</b><small>${esc(which ? p.firm || cap(p.used) : [p.used && cap(p.used), p.firm].filter(Boolean).join(', '))}</small></span>${TEL}</button>`;
   function draw() {
     const calling = S.v === 'call' || S.v === 'ring'; main.hidden = $('side').hidden = calling; $('call').hidden = !calling;
-    $('mic').classList.toggle('is-on', hearing); $('mt').textContent = hearing ? 'Listening' : 'Say a name'; $('ms').textContent = hearing ? (S.v === 'which' ? 'The company, or “the second one”' : S.v === 'kind' ? '“Mobile” or “work”' : 'First name, last name or company') : S.v === 'home' ? '“Call Sarah Mitchell”' : ''; $('ms').hidden = !$('ms').textContent;
+    $('mic').classList.toggle('is-on', hearing); $('mt').textContent = hearing ? 'Listening' : S.v === 'which' || S.v === 'kind' ? 'Say which one' : 'Say a name'; $('ms').textContent = S.v === 'which' ? 'The company, or “the second one”' : S.v === 'kind' ? S.p.kinds.map((k) => `“${cap(k)}”`).join(' or ') : hearing ? 'First name, last name or company' : S.v === 'home' ? '“Call Sarah Mitchell”' : ''; $('ms').hidden = !$('ms').textContent;
     $('abc').textContent = S.v === 'home' ? 'By letter' : 'Back'; if (calling) return;
     if (S.v === 'home') main.innerHTML = `<div class="cbc-head"><h1>${line ? line : 'Call again'}</h1></div><div class="cbc-list">${recent.slice(0, 4).map((p) => row(p)).join('')}</div>`;
     if (S.v === 'abc') main.innerHTML = `<div class="cbc-head"><h1>First letter of the first name</h1></div><div class="cbc-tiles">${GROUPS.map((g) => `<button type="button" data-g="${g}">${g}</button>`).join('')}</div>`;
@@ -98,10 +98,12 @@
     if (S.v === 'kind' && !t && S.p.kinds.includes(kind)) return call(S.p, kind); if (S.v === 'kind' && !t) return miss(`${esc(S.p.name)} has no ${kind} number`, `No ${kind} number`);
     const words = t.split(' ').filter((w) => !/^(from|at|the|of|and|one)$/.test(w)); let hits = words.length ? (S.v === 'which' ? who(words, S.l) : []) : []; if (!hits.length) hits = words.length && words.length < 6 ? who(words) : [];
     /* Said exactly: no need to offer the ones that only sound alike, unless there are several. */
-    const exact = hits.filter((p) => words.every((w) => [...p.n, ...p.f].includes(w))); if (exact.length && words.length > 1) hits = exact;
-    if (!hits.length) return asked || words.length < 3 ? miss(`Nobody called “${esc(cap(t || kind || raw))}”<small>${S.v === 'home' ? 'These are the people you called last.' : 'Say it again, or go back.'}</small>`, `Nobody called ${t || kind}. Say another name, or choose by letter.`) : miss('Say only a name<small>Such as “Call Rachel Adams”</small>', 'Say only a name.');
+    const exact = hits.filter((p) => words.every((w) => [...p.n, ...p.f].includes(w))); const again = S.v === 'which' && hits.length === S.l.length && hits.every((p) => S.l.includes(p)); if (exact.length && (words.length > 1 || (again && t !== S.said))) hits = exact;
+    /* The answer fits everybody who is already on the screen: say so, or it looks as if nothing was heard. */
+    if (again && hits.length === S.l.length) return miss(`“${esc(name(t))}” fits ${hits.length === 2 ? 'both' : 'all of them'}<small>Say the company, or “the second one”.</small>`, `${name(t)} fits ${hits.length === 2 ? 'both' : 'all of them'}. Say the company, or the second one.`);
+    if (!hits.length) return asked || words.length < 3 ? miss(`Nobody called “${esc(name(t || kind || raw))}”<small>${S.v === 'home' ? 'These are the people you called last.' : 'Say it again, or go back.'}</small>`, `Nobody called ${t || kind}. Say another name, or choose by letter.`) : miss('Say only a name<small>Such as “Call Rachel Adams”</small>', 'Say only a name.');
     if (hits.length === 1) { const p = hits[0]; if (kind && !p.kinds.includes(kind)) { go({ v: 'kind', p }); const h = main.querySelector('h1'); h.innerHTML = `No ${kind} number for ${esc(p.name)}`; return hf.announce(h.textContent); } return call(p, kind); }
-    const same = hits.every((p) => p.name === hits[0].name), l = hits.slice(0, 8); go({ v: 'which', l, title: same ? `Which ${esc(hits[0].name)}?` : 'Which one?' }); hf.announce(`${same ? 'Which ' + hits[0].name : 'Which one'}? ${l.slice(0, 3).map((p) => (same ? p.firm : `${p.name}, ${p.firm}`)).join('. Or ')}`);
+    const same = hits.every((p) => p.name === hits[0].name), l = hits.slice(0, 8); go({ v: 'which', l, said: t, title: same ? `Which ${esc(hits[0].name)}?` : 'Which one?' }); hf.announce(`${same ? 'Which ' + hits[0].name : 'Which one'}? ${l.slice(0, 3).map((p) => (same ? p.firm : `${p.name}, ${p.firm}`)).join('. Or ')}`);
   }
   const SAY = ['Call Sarah', 'Call Daniel', 'Call Rachel Adams at work', 'Call Fiona']; let said = 0;
   function quiet() { clearTimeout(t1); if (hearing) { hearing = false; draw(); } }

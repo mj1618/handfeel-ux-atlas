@@ -42,7 +42,7 @@ Rebuild it with the product's own components.
 - A bill that waits comes back when the delivery changes, or two days before it is due
 - Everything agrees: one press approves
 - Approving can be undone. Undo takes the place of Approve, so it ignores presses for 0.6 seconds
-- Waiting asks for no note. Add one if somebody else has to know why
+- Waiting offers a note but does not ask for it. The note is kept in the history of the bill
 
 ## States
 
@@ -88,8 +88,8 @@ The three papers are rows. Each line is a block with ordered, received and bille
 ## Tested by agents, not by people
 
 - Feel: It says what is wrong in one sentence, and the usual answer is already chosen.
-- Reached 6 of 10 goals, 1 presses on average, ease 5.2 of 7
-- Easy: The difference is solved with one press, and the amount on the button is the amount paid; Each choice says what follows from it; Order, delivery and bill open without leaving the page
-- Hard: One bill per screen, no list for a pile; Letting a bill wait asks for no word on why
-- Still open: Waiting has no field for a note; No way to go on to the next bill
+- Reached 8 of 10 goals, 1.2 presses on average, ease 5.6 of 7
+- Easy: The difference is solved with one press, and the amount on the button is the amount paid; Each choice says what follows from it; Order, delivery and bill open without leaving the page; A bill can wait with a note, and the note stands in its history
+- Hard: One bill per screen, no list for a pile; On a phone the message to the supplier and the lines that agree are below the first screen
+- Still open: No way to go on to the next bill
 - Verdict: ship-with-caveats

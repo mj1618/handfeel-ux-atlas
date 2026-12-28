@@ -240,10 +240,12 @@ document.addEventListener('click', (e) => {
   else if ('noname' in d) { const id = naming; naming = null; list(); $(`[data-more="${id}"]`)?.focus(); }
   else if ('retry' in d) { failed = false; draw(); }
   else if ('plan' in d) ui.toast('Would open the plans page');
-  else if (d.more) { const v = versions.find((x) => x.id === d.more); $('#more').dataset.for = d.more; $('#more [data-do="name"] span').textContent = v.name ? 'Change the name' : 'Name this version'; $('#more [data-do="unname"]').hidden = !v.name; }
   else if (d.do) { const v = versions.find((x) => x.id === $('#more').dataset.for); if (d.do === 'name') { naming = v.id; list(); setTimeout(() => $('#vn')?.focus(), 30); } if (d.do === 'copy') ui.toast(`Copy made: “Cleaning agreement, ${dayText(v.at).toLowerCase()}”`); if (d.do === 'unname') { const was = v.name; v.name = undefined; draw(); ui.toast(`Name removed. The version stays.`, { at: 'left', action: 'Undo', onAction() { v.name = was; draw(); } }); } }
   else if (b.id === 'leave') ui.toast('Would go back to writing');
 });
+/* An arrow key opens the menu without a click, so it is made ready as soon as its button has the focus or the pointer */
+const ready = (e) => { const d = e.target.closest?.('[data-more]')?.dataset; if (!d) return; const v = versions.find((x) => x.id === d.more); $('#more').dataset.for = d.more; $('#more [data-do="name"] span').textContent = v.name ? 'Change the name' : 'Name this version'; $('#more [data-do="unname"]').hidden = !v.name; };
+['focusin', 'pointerdown'].forEach((t) => document.addEventListener(t, ready, true));
 document.addEventListener('submit', (e) => { const f = e.target.closest('[data-name]'); if (!f) return; e.preventDefault(); const v = versions.find((x) => x.id === f.dataset.name), t = $('#vn').value.trim(); v.name = t || undefined; naming = null; draw(); $(`[data-v="${v.id}"]`)?.focus({ preventScroll: true }); ui.say(t ? `Named ${t}` : 'No name'); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && naming) { e.preventDefault(); const id = naming; naming = null; list(); $(`[data-more="${id}"]`)?.focus(); return; } const go = e.target.closest?.('.ver__go'); if (go && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); const all = $$('.ver__go'); all[all.indexOf(go) + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); } if (e.key === 'F7') { e.preventDefault(); $(`[data-step="${e.shiftKey ? -1 : 1}"]`).click(); } });
 document.addEventListener('change', (e) => { if (e.target.id === 'named') { named = e.target.checked; list(); $('#named').focus(); ui.say(`${$$('.ver__go').length} versions`); } });

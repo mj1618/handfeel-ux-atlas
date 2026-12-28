@@ -81,6 +81,7 @@
   .trm-row[aria-pressed="true"] { box-shadow: inset 3px 0 0 var(--text); background: var(--surface-2); }
   .trm-row:focus-visible { outline-offset: -3px; }
   .trm-list .trm-cut { height: 16px; display: flex; align-items: center; gap: 6px; padding: 0 6px; font-size: 11px; line-height: 14px; font-weight: 600; color: var(--text-muted); pointer-events: none; font-variant-numeric: tabular-nums; }
+  .trm-cut.is-off { opacity: 0; }
   .trm-cut::after { content: ""; flex: 1; height: 1px; background: var(--text-muted); }
 
   .trm-map { position: relative; overflow: hidden; background: var(--bg); touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
@@ -127,6 +128,7 @@
     .trm-place > span { left: 37px; top: 13px; } .trm-place.at-l > span { right: 37px; } .trm-place.at-b > span { top: 35px; } .trm-place.at-t > span { top: -9px; }
     .trm-drop, .trm-walk .trm-seg button { min-width: 44px; }
   }
+  @media (max-width: 1000px) { .trm-legend { bottom: 68px; } }
   @media (max-width: 720px) {
     .trm { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } .trm-map { order: -1; } .trm-panel { border: 0; border-top: 1px solid var(--border); overflow-y: auto; } .trm-legend { display: none; } .trm-scroll { flex: none; }
   }
@@ -273,7 +275,7 @@
     return out;
   }
   function toLand(x, y) {
-    x = clamp(x, .15, VIEW.w - .15); y = clamp(y, .15, VIEW.h - .3);
+    x = clamp(x, .32, VIEW.w - .32); y = clamp(y, .78, VIEW.h - .3); // room for the whole pin, which stands above its point
     const [ci, cj] = cell(x, y); if (ground[cj * NX + ci]) return [x, y];
     let best = FAR, out = [x, y];
     for (let r = 1; r < 80 && best > (r - 1) * H; r++) for (let a = -r; a <= r; a++) for (const [i, j] of [[ci + a, cj - r], [ci + a, cj + r], [ci - r, cj + a], [ci + r, cj + a]]) {
@@ -471,14 +473,18 @@
   const mins = (t) => t >= FAR ? '\u2013' : String(Math.ceil(t));
   const nearest = (p) => ST.reduce((a, s) => Math.hypot(s.x - p.x, s.y - p.y) < Math.hypot(a.x - p.x, a.y - p.y) ? s : a).name;
 
+  let hold = null;
   function panel() {
     const meet = two && view === 'both', A = people[0].times, B = people[1].times, me = people[two ? sel : 0].times;
     const key = PLACES.map((_, i) => meet ? Math.max(A[i], B[i]) : me[i]), lit = key.map((t) => t <= M), n = lit.filter(Boolean).length;
     const order = PLACES.map((_, i) => i).sort((a, b) => lit[b] - lit[a] || (meet && lit[a] ? Math.abs(Math.ceil(A[a]) - Math.ceil(B[a])) - Math.abs(Math.ceil(A[b]) - Math.ceil(B[b])) : 0) || key[a] - key[b] || a - b);
     root.classList.toggle('is-two', two);
     const rh = rows[0].offsetHeight || 25;
-    order.forEach((i, at) => {
-      const li = rows[i], b = li.firstChild, e = b.querySelectorAll('em'); li.style.transform = `translateY(${at * rh + (at >= n ? 16 : 0)}px)`; li.classList.toggle('is-lit', lit[i]);
+    // While a pin is in the hand the rows hold still and only their numbers change, so one place can be watched. They sort on release
+    if (!drag || !hold) hold = { order, n };
+    $('cut').classList.toggle('is-off', !!drag);
+    hold.order.forEach((i, at) => {
+      const li = rows[i], b = li.firstChild, e = b.querySelectorAll('em'); li.style.transform = `translateY(${at * rh + (at >= hold.n ? 16 : 0)}px)`; li.classList.toggle('is-lit', lit[i]);
       put(e[0], mins(A[i])); e[0].classList.toggle('is-in', A[i] <= M); e[1].hidden = !two; if (two) { put(e[1], mins(B[i])); e[1].classList.toggle('is-in', B[i] <= M); }
       const say = (t) => t >= FAR ? 'out of reach' : Math.ceil(t) + ' minutes'; b.setAttribute('aria-label', two ? `${PLACES[i][0]}, Rowan ${say(A[i])}, Amara ${say(B[i])}` : `${PLACES[i][0]}, ${say(A[i])}${lit[i] ? '' : ', beyond the limit'}`);
       li.dataset.at = at;
@@ -486,9 +492,9 @@
       marks[i].setAttribute('aria-label', `${PLACES[i][0]}, ${key[i] >= FAR ? 'out of reach' : Math.ceil(key[i]) + ' minutes'}`);
       marks[i].classList.toggle('is-lit', meet ? lit[i] : two ? A[i] <= M || B[i] <= M : lit[i]);
     });
-    // Reading order follows what is seen, but never while someone is inside the list
-    if (!$('list').contains(document.activeElement)) { const now = [...$('list').children].slice(1), want = order.map((i) => rows[i]); if (want.some((r, i) => r !== now[i]) && !drag) $('list').append(...want); }
-    $('cut').style.transform = `translateY(${n * rh}px)`; put($('cut'), n === 14 ? 'All within reach' : `${M} min`);
+    // Reading order follows what is seen, but never while someone is inside the list or pointing at it: a row that is taken out and put back forgets the pointer
+    if (!$('list').contains(document.activeElement) && !$('list').matches(':hover')) { const now = [...$('list').children].slice(1), want = order.map((i) => rows[i]); if (want.some((r, i) => r !== now[i]) && !drag) $('list').append(...want); }
+    $('cut').style.transform = `translateY(${hold.n * rh}px)`; put($('cut'), n === 14 ? 'All within reach' : `${M} min`);
     put($('m'), String(M)); $('range').value = M; $('range').style.setProperty('--at', (M - 5) / 55 * 100 + '%'); $('range').setAttribute('aria-valuetext', `${M} minutes, ${n} of 14 places`);
     const c = (t) => t.filter((v) => v <= M).length;
     $('count').innerHTML = meet ? `<b>${n} of 14</b> places<br>both can reach` : two ? `Rowan <b>${c(A)}</b>, Amara <b>${c(B)}</b><br>of 14 places` : `<b>${n} of 14</b> places<br>within reach`;
@@ -526,13 +532,21 @@
     const over = (j) => j.t > M ? `, ${Math.ceil(j.t) - M} over` : '';
     card.innerHTML = (h.name ? `<b>${h.name}</b>` : '') + js.map((j) => { const p = people[j.who], tag = two ? `<i class="trm-key ${j.who ? 'is-b' : ''}" style="font-style:normal">${p.name[0]}</i>` : ''; return `<p>${tag}<span>${j.t === undefined ? `No way here with walks of ${W} min or less` : `<b>${Math.ceil(j.t)} min${over(j)}</b><br>${legText(j)}`}</span></p>`; }).join('');
     const w = card.offsetWidth, hh = card.offsetHeight, x = ox + h.x * k, y = oy + h.y * k;
-    card.style.transform = `translate(${Math.round(x + 22 + w > cw - 8 ? Math.max(8, x - w - 22) : x + 22)}px, ${Math.round(clamp(y + (y > ch - hh - 90 ? -hh - 22 : 22), 8, ch - hh - 8))}px)`;
+    // Of the four corners, take the one that hides least of the route
+    const pts = route.flatMap((j) => [...j.walks.flat(), ...j.rides.flatMap((d) => d.pts.slice(1).flatMap((q, i) => { const a = ST[d.pts[i]], b = ST[q]; return Array.from({ length: 9 }, (_, t) => [a.x + (b.x - a.x) * t / 8, a.y + (b.y - a.y) * t / 8]); }))]).map(([u, v]) => [ox + u * k, oy + v * k]).concat([[x, y]]);
+    let least = Infinity, spot = [8, 8];
+    for (const [l, t] of [[x + 22, y + 22], [x + 22, y - hh - 22], [x - w - 22, y + 22], [x - w - 22, y - hh - 22]]) {
+      const cx = clamp(l, 8, Math.max(8, cw - w - 8)), cy = clamp(t, 8, Math.max(8, ch - hh - 72)), hid = pts.filter(([u, v]) => u > cx - 8 && u < cx + w + 8 && v > cy - 8 && v < cy + hh + 8).length + (Math.abs(cx - l) + Math.abs(cy - t)) / 40;
+      if (hid < least - .01) { least = hid; spot = [cx, cy]; }
+    }
+    card.style.transform = `translate(${Math.round(spot[0])}px, ${Math.round(spot[1])}px)`;
     wake();
   }
   const pick = (i) => { held = held === i ? -1 : i; hot = null; explain(); if (held >= 0) { const js = (two ? [0, 1] : [0]).map((w) => [people[w], journey(people[w], PLACES[i][2], PLACES[i][3])]); hf.announce(`${PLACES[i][0]}. ` + js.map(([p, j]) => `${p.name}: ` + (j ? `${Math.ceil(j.t)} minutes. ${j.legs.map(([n, m]) => `${n.name || n} ${m}`).join(', ')}` : 'out of reach')).join('. ')); } };
   rows.forEach((r, i) => { const b = r.firstChild; b.addEventListener('click', () => pick(i)); b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hot = { x: PLACES[i][2], y: PLACES[i][3], name: PLACES[i][0], i }; explain(); } }); b.addEventListener('pointerleave', () => { hot = null; explain(); });
     b.addEventListener('focus', () => { if (b.matches(':focus-visible')) { hot = { x: PLACES[i][2], y: PLACES[i][3], name: PLACES[i][0], i }; explain(); } }); b.addEventListener('blur', () => { hot = null; explain(); });
     b.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); const at = +r.dataset.at + d; rows.find((q) => +q.dataset.at === at)?.firstChild.focus(); }); });
+  $('list').addEventListener('pointerleave', () => { hot = null; explain(); panel(); });
   marks.forEach((m, i) => { m.addEventListener('click', () => pick(i)); m.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !drag) { hot = { x: PLACES[i][2], y: PLACES[i][3], name: PLACES[i][0], i }; explain(); } }); });
 
   /* ================= Moving a pin ================= */
@@ -540,10 +554,11 @@
   const remember = (merge) => { const now = performance.now(); if (!merge || now - pastAt > 1200) past.push([sel, people[sel].tx, people[sel].ty]); pastAt = now; if (past.length > 30) past.shift(); };
   const at = (e) => { const r = map.getBoundingClientRect(); return [(e.clientX - r.left - ox) / k, (e.clientY - r.top - oy) / k]; };
   map.addEventListener('pointerdown', (e) => {
+    if (drag && !drag.direct && e.pointerType === 'touch' && e.pointerId !== drag.id) return release(null, true); // two fingers are a pinch, not a place to stand
     if (e.button || drag || e.target.closest('.trm-place, .trm-walk, .trm-undo')) return;
     const pin = e.target.closest('.trm-pin'), [x, y] = at(e);
     if (pin) sel = +pin.dataset.who; else e.preventDefault();
-    const p = people[sel]; remember(); hot = null; held = -1;
+    const p = people[sel]; remember(); hot = null; if (!pin) held = -1; // a picked place stays picked while its pin moves
     drag = { id: e.pointerId, dx: pin ? p.x - x : 0, dy: pin ? p.y - y : 0, direct: !!pin, from: [p.tx, p.ty], moved: false };
     map.setPointerCapture(e.pointerId); p.pin.classList.add('is-up'); p.spot.classList.add('is-up'); p.pin.classList.add('by-hand'); p.pin.focus({ preventScroll: true });
     if (!pin) steer(p, x, y); explain(); panel();
@@ -559,7 +574,7 @@
   function release(e, cancel) {
     if (!drag || (e && e.pointerId !== drag.id)) return; const p = people[sel];
     if (cancel) { [p.tx, p.ty] = drag.from; past.pop(); } else if (Math.hypot(p.tx - drag.from[0], p.ty - drag.from[1]) < .01) past.pop();
-    drag = null; p.pin.classList.remove('is-up'); p.spot.classList.remove('is-up'); wake(); panel(); say();
+    drag = null; p.pin.classList.remove('is-up'); p.spot.classList.remove('is-up'); wake(); panel(); explain(); say();
   }
   map.addEventListener('pointerup', (e) => release(e)); map.addEventListener('pointercancel', (e) => release(e, true));
   function undo() { const q = past.pop(); if (!q) return; const refocus = document.activeElement === $('undo') && !past.length; sel = q[0]; people[sel].tx = q[1]; people[sel].ty = q[2]; panel(); wake(); say(); if (refocus) people[sel].pin.focus(); }

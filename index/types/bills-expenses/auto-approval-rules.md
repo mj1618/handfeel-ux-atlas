@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. Rule form: supplier, total at most, bills in a month, two conditions that are always on, list of what was done, day to ask again
 3. Trial at the right: how many of the last bills would have passed, a bar for each, the limit as a line, and the ones that would still have come
 4. List of rules: limit, what each did, change, remove, switch
-5. A stopped rule with the reason and the bill
+5. A stopped rule with the reason and the bill. The bill opens both bank accounts and the number to call; the rule starts again with the name of who confirmed it
 
 ## Flow
 
@@ -89,8 +89,8 @@ Conditions first, then the trial with every second month named. The result of th
 ## Tested by agents, not by people
 
 - Feel: Seeing old bills pass or stop makes the limit easy to trust.
-- Reached 4 of 10 goals, 1.2 presses on average, ease 4.4 of 7
-- Easy: Turned on with one press, the limit is already sensible; The trial follows while you type or move the line; A changed bank account stops the rule and says so
-- Hard: Does nothing for bills that wait now; A stopped rule sends you to the bill to solve it; Taking back an approval asks for no reason
-- Still open: The way to the stopped bill is only a note in the demo
+- Reached 6 of 10 goals, 1.4 presses on average, ease 4.8 of 7
+- Easy: Turned on with one press, the limit is already sensible; The trial follows while you type or move the line; A changed bank account stops the rule, and it starts again only with the name of who confirmed it
+- Hard: Does nothing for bills that wait now; Turning a rule off or taking back an approval asks for no reason
+- Still open: No place for a word on why a rule was turned off
 - Verdict: ship-with-caveats

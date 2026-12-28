@@ -70,24 +70,25 @@ function start(s) {
   $('#list').className = `list${member() ? ' ro' : ''}`; $('#list').replaceChildren(...order.map((k) => nodes[k])); draw();
   const me = $('#me'); me.textContent = member() ? 'PR' : 'IK'; me.className = `ui-avatar ui-avatar--${member() ? 5 : 3}`; me.setAttribute('aria-label', `Signed in as ${member() ? 'Priya Raghunathan' : 'Imogen Kaur'}`);
 }
-// From the top down, each one gets what it needs until 9 January. What is left goes to the next.
-function plan() { let rest = left + added; return order.map((k) => { const n = need(k), got = Math.min(rest, n), days = Math.floor(got / AUTO[k][1]); if (got === n) { rest -= n; return RESET; } rest -= days * AUTO[k][1]; return days; }); }
+// From the top down, each one gets what it needs until 9 January. The first that cannot takes what is left, the ones below it wait. Half a day means less than one.
+function plan() { let rest = left + added; return order.map((k) => { const n = need(k), got = Math.min(rest, n), days = Math.floor(got / AUTO[k][1]); rest -= got; return got === n ? RESET : days || (got ? .5 : 0); }); }
+const fate = (d) => d === RESET ? 'Runs until 9 January' : d >= 1 ? `Runs until about ${day(d)}` : d ? 'Runs out today' : 'Waits from today';
 function draw() {
   const p = plan(), fit = p.filter((d) => d === RESET).length, ok = fit === order.length, none = left + added === 0; let last = -1; while (p[last + 1] === RESET) last++;
   order.forEach((k, i) => {
     const li = nodes[k], out = $('.out', li), d = p[i]; $('.n', li).textContent = i + 1; $('[data-by="-1"]', li).disabled = i === 0; $('[data-by="1"]', li).disabled = i === order.length - 1;
-    const text = d === RESET ? 'Runs until 9 January' : d ? `Runs until about ${day(d)}` : 'Waits from today', key = `${text}${wait[k]}${member()}`; if (out.dataset.key === key) return; out.dataset.key = key; out.className = `out${d === RESET ? '' : ' is-warn'}`;
+    const text = fate(d), key = `${text}${wait[k]}${member()}`; if (out.dataset.key === key) return; out.dataset.key = key; out.className = `out${d === RESET ? '' : ' is-warn'}`;
     out.innerHTML = `${ui.icon(d === RESET ? 'check' : 'pause', 'sm')}<span><b>${text}</b>${d === RESET ? `<small>${num(need(k))} runs kept for it</small>` : member() ? `<small>${wait[k] === 'keep' ? 'Then catches up on 9 January' : 'What it misses is skipped'}</small>` : ''}</span>${d === RESET ? '' : `<span class="ui-select ui-select--sm"><select aria-label="What happens to runs that wait: ${AUTO[k][0]}"><option value="keep"${wait[k] === 'keep' ? ' selected' : ''}>Catch up on 9 January</option><option value="skip"${wait[k] === 'skip' ? ' selected' : ''}>Skip what it misses</option></select></span>`}`;
   });
   if (ok || none) cut.remove(); else { cut.innerHTML = `<span>${last < 0 ? 'What is left is not enough for the first one' : `${num(left + added)} runs are enough down to here`}</span>`; const at = last < 0 ? $('#list').firstChild : nodes[order[last]].nextSibling; if (at !== cut) $('#list').insertBefore(cut, at); }
   $('#head').textContent = ok ? 'All your automations can run' : none ? 'No runs left until 9 January' : 'Which automations run first?';
-  $('#lead').textContent = ok ? `${num(left + added)} runs are left until 9 January and about ${num(all)} are needed. The order counts only when runs get short.` : none ? 'Everything waits. The order decides what catches up first on 9 January, or as soon as you add runs.' : `${num(left + added)} runs are left until 9 January and about ${num(all)} are needed. ${member() ? 'Imogen Kaur sets the order.' : 'Put the important ones on top. They keep their runs, the ones at the bottom wait.'}`;
+  $('#lead').textContent = ok ? `${num(left + added)} runs are left until 9 January and about ${num(all)} are needed. The order counts only when runs get short.` : none ? 'Everything waits. The order decides what catches up first on 9 January, or as soon as you add runs. Boards, tasks and files work as usual.' : `${num(left + added)} runs are left until 9 January and about ${num(all)} are needed. ${member() ? 'Imogen Kaur sets the order.' : 'Put the important ones on top. They keep their runs, the ones at the bottom wait.'}`;
   const packs = Math.ceil((all - left - added) / 1000) * 1000; $('#way').hidden = ok || member(); $('#way-p').textContent = `${num(packs)} more runs are enough for all five until 9 January. Charged once, to Visa ending 4471.`; $('#add').textContent = `Add ${num(packs)} runs for ${money(packs / 100)}`;
   return p;
 }
 function place() { order.forEach((k) => { if (nodes[k] !== held?.li) $('#list').append(nodes[k]); }); if (held) { const next = order[order.indexOf(held.k) + 1]; $('#list').insertBefore(nodes[held.k], next ? nodes[next] : null); } return draw(); }
-function tell(k, p) { const d = p[order.indexOf(k)]; ui.say(`${AUTO[k][0]}, place ${order.indexOf(k) + 1} of ${order.length}. ${d === RESET ? 'Runs until 9 January' : d ? `Runs until about ${day(d)}` : 'Waits from today'}`); }
-function undo(was) { ui.toast('Order saved', { kind: 'good', replace: true, at: innerWidth < 640 ? 'top' : undefined, // on a phone the last button is at the bottom
+function tell(k, p) { const d = p[order.indexOf(k)]; ui.say(`${AUTO[k][0]}, place ${order.indexOf(k) + 1} of ${order.length}. ${fate(d)}`); }
+function undo(was) { ui.toast('Order saved', { kind: 'good', replace: true, at: 'top', // the button that adds runs is at the bottom
     action: 'Undo', onAction() { order = was; place(); } }); }
 function move(k, by, focus) { const was = [...order], i = order.indexOf(k), j = i + by; if (j < 0 || j >= order.length) return; order.splice(i, 1); order.splice(j, 0, k); tell(k, place()); (focus.disabled ? $(`[data-by="${-by}"]`, nodes[k]) : focus).focus(); undo(was); }
 

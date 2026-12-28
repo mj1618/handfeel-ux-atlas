@@ -4,7 +4,7 @@
 Let someone write and format text, from a short field to a long page.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: rich text editor, WYSIWYG, block editor, markdown editor, document editor, note editor, formatting toolbar, bubble menu, inline toolbar, slash commands, focus mode, zen mode, article editor, text formatting.
+8 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: rich text editor, WYSIWYG, block editor, markdown editor, document editor, note editor, formatting toolbar, bubble menu, inline toolbar, slash commands, focus mode, zen mode, article editor, text formatting, TK reminders, placeholder text check, unfinished text warning, fill in later.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -13,7 +13,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If office staff write documents of several pages: **Document editor with toolbar** (`document-editor`). It works like the word processor they already know.
 - If pages mix text with tables, pictures and notes, and get rearranged: **Block editor** (`block-editor`). Every part can be moved or turned into something else.
 - If mostly running text on a clean page, such as posts and news: **Floating toolbar on selection** (`selection-toolbar`). Tools appear only when words are selected.
-- If many people write the same kind of document, and parts get forgotten: **Guided template editor** (`guided-template`). Questions show what belongs where, and gaps are counted.
+- If writers wait for a price, a date or a name, and texts go out with "TK" or "[name]" in them: **Placeholder check before publishing** (`placeholder-check`). A gap is marked while writing, counted, and named before the text is published.
+- If many people write the same kind of document, and parts get forgotten: **Guided template editor** (`guided-template`). Questions show what belongs where, and empty parts are counted.
 - If the writers are developers, or the text is kept as plain files: **Markdown editor with preview** (`markdown-with-preview`). Fast without a mouse, and changes compare line by line.
 - If one person writes long texts in long sittings: **Distraction-free editor** (`distraction-free-editor`). Nothing on screen but the words, and the line stays at one height.
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Document editor with toolbar | In one bar, always visible | One to forty pages | High: like a word processor | Cut and paste, with contents | Works, tools move to bottom | Medium: mostly library features |
 | Block editor | Behind / and a handle | One to ten screens | Medium: / and handle are learned | Best: choose blocks, then drag | Works, moving takes many presses | High: blocks, menus, dragging |
 | Floating toolbar on selection | Hidden until words are selected | One to ten screens | Medium: tools show on selection | Cut and paste | Works, bar at the bottom | Medium: placing the toolbar |
+| Placeholder check before publishing | In one bar, plus Fill in later | One to ten screens | High: gaps are coloured and counted | Cut and paste | Good, gap count at the bottom | Medium: marks and a check |
 | Guided template editor | Beside the part being written | Five to ten short parts | Best: it asks questions | No: the template sets the order | Good, one part after another | Medium: plus making templates |
 | Markdown editor with preview | Typed as symbols | Any | Low: symbols must be learned | Move lines of text | Works, preview is a second tab | Low: text box and parser |
 | Distraction-free editor | Gone while you type | Long texts | Low: formatting needs shortcuts | Cut and paste | Good, tools appear on selection | Medium: scrolling and dimming |
@@ -51,17 +53,22 @@ Every paragraph, list point and picture is a block you can add with /, move or c
 A clean page with no toolbar. Select words and a small one appears above them. Best for: Posts, news, announcements and simple pages where the page should look as it will be published. Avoid when: People format a lot, or rarely write here: they look for buttons and find none. Take toolbars/appears-at-the-selection when you only add the small bar to a page that people read, mark or comment on; this one when you need the whole writing page. In the test: The calmest page of the ordinary editors. For a selected word the tools are right there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/selection-toolbar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/selection-toolbar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/selection-toolbar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/selection-toolbar.html)
 
-### 5. Guided template editor (`guided-template`)
+### 5. Placeholder check before publishing (`placeholder-check`)
+
+Mark what is still missing while you write. Publish then names every gap that is left. Best for: Articles, newsletters, offers and product texts where a price, date or name comes later from somebody else. Avoid when: Short texts written in one go, or texts that are full of square brackets, such as code and legal quotes. In the test: An ordinary editor that remembers what you still owe it. Pressing Publish feels safe.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/placeholder-check.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/placeholder-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/placeholder-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/placeholder-check.html)
+
+### 6. Guided template editor (`guided-template`)
 
 The headings are there; each asks a question, and your answer becomes the text. Best for: Documents many people write in the same shape: help articles, job ads, briefs, incident reports, procedures. Avoid when: Every text is different, or the writer knows the form by heart. In the test: You answer questions, and suddenly the article is there. What is missing is always in sight.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/guided-template.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/guided-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/guided-template-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/guided-template.html)
 
-### 6. Markdown editor with preview (`markdown-with-preview`)
+### 7. Markdown editor with preview (`markdown-with-preview`)
 
 Type plain text with symbols such as ## on the left, and see the page on the right. Best for: Developers and technical writers, and text that is stored in files and compared line by line. Avoid when: Anybody else writes here now and then. Symbols look like mistakes to them. In the test: Fewest presses of all, for those who know the symbols. The page beside it removes the doubt.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/markdown-with-preview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/markdown-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/markdown-with-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/markdown-with-preview.html)
 
-### 7. Distraction-free editor (`distraction-free-editor`)
+### 8. Distraction-free editor (`distraction-free-editor`)
 
 All buttons fade away while you type, and only the current paragraph stays dark. Best for: Long texts written in long sittings: articles, reports, chapters, course material. Avoid when: The text is short, or layout, tables and pictures are most of the work. In the test: Very quiet: the words stay at one height and the rest is gone. Formatting is an interruption.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/distraction-free-editor.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/distraction-free-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/distraction-free-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/distraction-free-editor.html)
@@ -82,13 +89,14 @@ All buttons fade away while you type, and only the current paragraph stays dark.
 
 ## Test results
 
-agent-driven browser session, same goals on every option at 1280 and 390 px, repeated on the final version. Presses count clicks, taps, drags and command keys, not typed letters. Goals 0 to 2 also in Safari's engine, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option at 1280 and 390 px, repeated on the final version. Presses count clicks, taps, drags and command keys, not typed letters. Goals 0 to 2 also in Safari's engine. Goal 5 came with the placeholder check and was tried on it and its two nearest neighbours, 2026-12-28. Tests were done by agents, not by people.
 
 - Best for One text field in a form: **Basic rich text field**. Bold in 2 presses and a link in 3, with every tool in sight. It has no headings, so it ends where topics begin.
 - Best for Office staff, or when in doubt about a full editor: **Document editor with toolbar**. Reached all five goals at both widths without a wrong turn, and every tool could be seen.
 - Best for Pages that are rearranged often, at a desk: **Block editor**. A topic moved with 2 presses once both blocks were chosen, against 5 with cut and paste. On a phone it took 8.
 - Best for Running text on a page that should look published: **Floating toolbar on selection**. As few presses as the document editor for bold, links and a new topic, with nothing on the page until words are selected.
-- Best for Many people writing the same kind of document: **Guided template editor**. A further topic in 2 presses, and it is the only one that says what is missing. Topics cannot change places.
+- Best for Texts that wait for a price, a date or a name: **Placeholder check before publishing**. The only one of three that stopped a missing fact from going live, in 4 presses. Everything else took as many presses as in the document editor, or fewer.
+- Best for Many people writing the same kind of document: **Guided template editor**. A further topic in 2 presses, and it says which parts are still empty. A gap inside a sentence it does not see. Topics cannot change places.
 - Best for Developers and technical writers: **Markdown editor with preview**. A link and a new topic in 2 presses each, the fewest of all, but only with the symbols in mind.
 - Best for Long texts in long sittings: **Distraction-free editor**. Everything leaves while typing. The price: bold took 4 presses where the others needed 2.
 
@@ -98,14 +106,16 @@ Goals:
 3. Put in a further topic near the bottom, with a name of its own.
 4. Bring the closing topic forward by one, with everything that belongs to it.
 5. Hard case: take over material from another site without its odd look, then regret it.
+6. One fact has not come in yet. Get on with the writing, and be sure it cannot go out half done.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
 | Basic rich text field | 4/5 | 3.4 | 4/5 | 5.6 | 4/5 | 3.4 | 4/5 | 5 | 2 |
-| Document editor with toolbar | 5/5 | 3.8 | 5/5 | 6.4 | 5/5 | 3.8 | 5/5 | 5.8 | 0 |
+| Document editor with toolbar | 5/6 | 3.7 | 5/6 | 5.7 | 5/6 | 3.7 | 5/6 | 5.2 | 0 |
 | Block editor | 5/5 | 3.4 | 4/5 | 6 | 5/5 | 4.2 | 5/5 | 5.4 | 1 |
 | Floating toolbar on selection | 5/5 | 3.8 | 5/5 | 5.8 | 5/5 | 3.8 | 5/5 | 5.2 | 0 |
-| Guided template editor | 4/5 | 2.2 | 4/5 | 5.8 | 4/5 | 2.2 | 4/5 | 5 | 0 |
+| Placeholder check before publishing | 6/6 | 3.7 | 6/6 | 6.3 | 6/6 | 3.7 | 6/6 | 6.2 | 1 |
+| Guided template editor | 4/6 | 2.7 | 4/6 | 5.3 | 4/6 | 2.3 | 4/6 | 4.7 | 0 |
 | Markdown editor with preview | 5/5 | 3.4 | 5/5 | 5.4 | 5/5 | 3.4 | 5/5 | 4.6 | 0 |
 | Distraction-free editor | 5/5 | 3.8 | 5/5 | 4.8 | 5/5 | 3.4 | 5/5 | 5.4 | 0 |
 

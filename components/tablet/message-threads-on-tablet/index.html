@@ -17,6 +17,7 @@
   .ctt-side { min-height: 0; overflow-y: auto; padding: 26px 12px; border-right: 1px solid var(--border); background: var(--surface); } .draw .ctt-side { display: none; }
   .ctt-side h1 { margin: 0 12px 12px; font-size: 28px; line-height: 36px; letter-spacing: -.02em; } .ctt-side ul { list-style: none; margin: 0; padding: 0; }
   .ctt .ctt-row { width: 100%; min-height: 72px; padding: 10px 12px; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; text-align: left; border-radius: 16px; } .ctt-row[aria-current=true] { background: color-mix(in oklab, var(--accent) 12%, var(--surface)) !important; }
+  .ctt-row[aria-current=true] small { color: color-mix(in oklab, var(--text-muted) 70%, var(--text)) !important; }
   .ctt-row b, .ctt-row small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ctt-row b { font-size: 16px; line-height: 21px; } .ctt-row small { font-size: 14px; line-height: 19px; color: var(--text-muted); } .ctt-row i { font-style: normal; min-width: 22px; padding: 0 7px; line-height: 22px; border-radius: 11px; background: var(--accent); color: var(--on-accent); text-align: center; font-size: 13px; font-weight: 700; }
 
   .ctt-chat { min-width: 0; min-height: 0; display: flex; flex-direction: column; } .draw .ctt-chat { border-left: 1px solid var(--border); }
@@ -35,7 +36,8 @@
   .ctt-sk { height: 44px; margin-top: 10px; border-radius: 20px; background: var(--surface-2); }
   .ctt-foot { flex: none; padding: 10px 16px 20px; background: var(--surface); border-top: 1px solid var(--border); }
   .ctt-att { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 15px; line-height: 20px; } .ctt-att svg.ph { width: 92px; height: 69px; border-radius: 10px; flex: none; } .ctt-att small { display: block; color: var(--text-muted); font-size: 14px; }
-  .ctt-bar { display: flex; align-items: flex-end; gap: 8px; } .ctt-bar textarea { flex: 1; min-width: 0; height: 48px; max-height: 118px; padding: 12px 18px; border: 1px solid var(--text-muted); border-radius: 24px; background: var(--bg); color: var(--text); font-size: 17px; line-height: 22px; resize: none; outline: 0; user-select: text; -webkit-user-select: text; } .ctt-bar textarea:focus { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .ctt-bar textarea::placeholder { color: var(--text-muted); } .ctt .ctt-bar .ctt-go:disabled { background: var(--surface-2); color: var(--text-muted); cursor: default; }
+  .ctt-bar { display: flex; align-items: flex-end; gap: 8px; } .ctt-bar textarea { flex: 1; min-width: 0; height: 48px; max-height: 118px; padding: 12px 18px; border: 1px solid var(--text-muted); border-radius: 24px; background: var(--bg); color: var(--text); font-size: 17px; line-height: 22px; resize: none; outline: 0; user-select: text; -webkit-user-select: text; } .ctt-bar textarea:focus { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .ctt-bar textarea::placeholder { color: var(--text-muted); } .ctt-att > span { flex: 1; } .ctt .ctt-att button { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 22px; }
+  .ctt .ctt-bar .ctt-go[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); cursor: default; }
 
   /* the photo as a sheet of paper */
   .ctt-desk { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--surface-2); }
@@ -72,37 +74,39 @@
   let c = chats[0], desk = null /* { m, ink, c } */, sent = 0, pen = false, ringOn = -1, calm = 0;
   const face = (k) => `<span class="ctt-face" style="--tone:var(--c${k.tone})" aria-hidden="true">${k.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>`, what = (m) => m.t || (m.ink ? 'Photo with marks' : 'Photo');
 
-  function side() { const s = $('.ctt-side'); if (s) s.innerHTML = `<h1>Chats</h1><ul>${chats.map((k) => { const m = k.msgs.at(-1); return `<li><button class="ctt-row" data-chat="${k.id}" aria-current="${k === c}">${face(k)}<span style="min-width:0"><b>${esc(k.name)}</b><small>${m ? (m.who === 'me' ? 'You: ' : '') + esc(what(m)) : 'No messages yet'}</small></span>${k.un ? `<i aria-label="${k.un} new">${k.un}</i>` : ''}</button></li>`; }).join('')}</ul>`; }
+  function side() { const s = $('.ctt-side'); if (s) s.innerHTML = `<h1>Chats</h1><ul>${chats.map((k) => { const m = k.msgs.at(-1); return `<li><button class="ctt-row" data-chat="${k.id}" aria-current="${k === c}">${face(k)}<span style="min-width:0"><b>${esc(k.name)}</b><small>${m ? (m.st === 'bad' ? 'Not sent: ' : m.who === 'me' ? 'You: ' : '') + esc(what(m)) : 'No messages yet'}</small></span>${k.un ? `<i aria-label="${k.un} new">${k.un}</i>` : ''}</button></li>`; }).join('')}</ul>`; }
   function msgs(stick) {
-    const col = $('.ctt-col'), f = $('.ctt-flow'), y = f.scrollTop, at = f.scrollHeight - f.scrollTop - f.clientHeight < 90;
+    const col = $('.ctt-col'), f = $('.ctt-flow'), y = f.scrollTop, at = f.scrollHeight - f.scrollTop - f.clientHeight < 90, held = document.activeElement?.dataset?.pic;
     if (c.broken !== undefined) return; const mine = c.msgs.filter((m) => m.who === 'me').at(-1);
     col.innerHTML = !c.msgs.length ? `<div class="ctt-none">${face(c)}<h3>Say hello to ${c.name.split(' ')[0]}</h3><p>Only the two of you can read this.</p></div>` : c.msgs.map((m, i) => { const me = m.who === 'me', p = c.msgs[i - 1];
       return (m.d ? `<div class="ctt-day">${m.d}</div>` : '') + `<div class="ctt-m ${me ? 'me' : ''} ${!p || p.who !== m.who || m.d ? 'run' : ''}">${m.pic ? (m.lost ? `<button class="ctt-pic" data-get="${m.id}"><span class="ctt-lost"><span>${m.lost === 'go' ? 'Loading the photo' : 'The photo did not load'}</span><b>${m.lost === 'go' ? '' : 'Try again'}</b></span></button>` : `<button class="ctt-pic" data-pic="${m.id}" aria-current="${desk?.m === m}" aria-label="${PHOTO[m.pic][0]}${m.ink ? ', with marks' : ''}. Draw on it">${photo(m.pic, m.ink)}<span class="ctt-tag">${I(PEN, 20)}${desk?.m === m ? 'Open' : c.desks?.[m.id]?.ink.length > c.desks?.[m.id]?.was ? 'Go on drawing' : 'Draw on it'}</span></button>`) : ''}${m.t ? `<div class="ctt-b" ${m.pic ? 'style="margin-top:4px"' : ''}>${esc(m.t)}</div>` : ''}${m.st === 'bad' ? `<div class="ctt-st"><button data-again="${m.id}">Not sent. Try again</button></div>` : m === mine ? `<div class="ctt-st">${m.st === 'go' ? 'Sending' : m.st === 'ok' ? 'Delivered' : 'Read'}</div>` : ''}</div>`; }).join('') + (c.typing ? `<div class="ctt-m run"><span class="ctt-dots" role="img" aria-label="${c.name} is writing"><i></i><i></i><i></i></span></div>` : '');
-    f.scrollTop = stick || at ? f.scrollHeight : y;
+    f.scrollTop = stick || at ? f.scrollHeight : y; if (held) $(`[data-pic="${held}"]`)?.focus({ preventScroll: true });
   }
   function draw(stick = true) {
-    app.classList.toggle('draw', !!desk); app.innerHTML = `${desk ? `<section class="ctt-desk" aria-label="Draw on the photo"><header><button class="ctt-quiet" data-do="shut">${I(X, 20)}Close</button><h2>From ${esc(desk.m.who === 'me' ? 'you' : c.name.split(',')[0])}</h2><button class="ctt-quiet" data-do="undo">${I(UNDO, 20)}Undo</button></header><div class="ctt-paper"></div><div class="ctt-tools"><div role="radiogroup" aria-label="Pen colour" style="display:flex;gap:6px">${INK.map(([n, h]) => `<button class="ctt-ink" role="radio" data-ink="${h}" aria-label="${n}"><i style="background:${h}"></i></button>`).join('')}</div><span class="gap"></span><button class="ctt-quiet" data-do="ring">${I(RING)}Add a circle</button></div></section>` : '<nav class="ctt-side" aria-label="Chats"></nav>'}
+    app.classList.toggle('draw', !!desk); app.innerHTML = `${desk ? `<section class="ctt-desk" aria-label="Draw on the photo"><header><button class="ctt-quiet" data-do="shut">${I(X, 20)}Close</button><h2>From ${esc(desk.m.who === 'me' ? 'you' : c.name.split(',')[0])}</h2><button class="ctt-quiet" data-do="undo">${I(UNDO, 20)}Undo</button></header><div class="ctt-paper"></div><div class="ctt-tools"><div role="radiogroup" aria-label="Pen colour" style="display:flex;gap:6px">${INK.map(([n, h]) => `<button class="ctt-ink" role="radio" data-ink="${h}" aria-label="${n}"><i style="background:${h}"></i></button>`).join('')}</div><span class="gap"></span><button class="ctt-quiet" data-do="cut" hidden>Remove circle</button><button class="ctt-quiet" data-do="ring">${I(RING)}Add a circle</button></div></section>` : '<nav class="ctt-side" aria-label="Chats"></nav>'}
       <section class="ctt-chat" aria-label="Chat"><header class="ctt-head">${face(c)}<div><h2 tabindex="-1">${esc(c.name)}</h2><p>${c.sub}</p></div></header><div class="ctt-flow"><div class="ctt-col"></div></div>
       <footer class="ctt-foot"><div class="ctt-att" hidden></div><div class="ctt-bar"><textarea rows="1" aria-label="Write to ${esc(c.name)}" placeholder="Write to ${c.name.split(' ')[0]}"></textarea><button class="ctt-go" data-do="send">Send</button></div></footer></section>`;
     side(); const ta = $('textarea'); ta.value = c.text || ''; ta.addEventListener('input', () => { c.text = ta.value; foot(); }); if (desk) paper(); foot();
-    if (c.broken !== undefined) { const k = c; $('.ctt-foot').hidden = true; $('.ctt-col').innerHTML = '<div class="ctt-sk" style="width:52%"></div><div class="ctt-sk" style="width:38%;align-self:flex-end"></div><div class="ctt-sk" style="width:60%"></div>'; setTimeout(() => { if (c !== k) return; if (k.broken) { k.broken = false; $('.ctt-col').innerHTML = '<div class="ctt-none" role="alert"><h3>Messages did not load</h3><p>There was no answer. Nothing is lost.</p><button class="ctt-go" style="margin-top:10px" data-do="again">Try again</button></div>'; } else { delete k.broken; draw(); } }, 900); return; }
+    if (c.broken !== undefined) { const k = c; $('.ctt-foot').hidden = true; $('.ctt-col').innerHTML = '<div class="ctt-sk" style="width:52%"></div><div class="ctt-sk" style="width:38%;align-self:flex-end"></div><div class="ctt-sk" style="width:60%"></div>'; setTimeout(() => { if (c !== k) return; if (k.broken) { k.broken = false; $('.ctt-col').innerHTML = '<div class="ctt-none" role="alert"><h3>Messages did not load</h3><p>There was no answer. Nothing is lost.</p><button class="ctt-go" style="margin-top:10px" data-do="again">Try again</button></div>'; } else { const on = document.activeElement === $('.ctt-head h2'); delete k.broken; draw(); if (on) $('.ctt-head h2').focus({ focusVisible: false, preventScroll: true }); } }, 900); return; }
     msgs(stick);
   }
   /* ---- the photo you draw on. The original in the chat is never changed ---- */
   function paper() {
     const p = $('.ctt-paper'), at = document.activeElement?.dataset?.i; p.innerHTML = photo(desk.m.pic, desk.ink, true) + (desk.ink.length ? '' : '<div class="ctt-hint">Draw on the photo with the pen or a finger</div>');
-    $('[data-do=undo]').disabled = !desk.steps.length; app.querySelectorAll('[data-ink]').forEach((b) => { const on = b.dataset.ink === desk.c; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+    $('[data-do=undo]').disabled = !desk.steps.length; $('[data-do=cut]').hidden = ringOn < 0; app.querySelectorAll('[data-ink]').forEach((b) => { const on = b.dataset.ink === desk.c; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
     const r = ringOn >= 0 && $(`.ctt-ring[data-i="${ringOn}"]`); if (r) { r.classList.add('on'); if (at !== undefined) r.focus({ preventScroll: true }); } foot();
   }
   const keep = () => { desk.steps.push(JSON.stringify(desk.ink)); };
+  /* the drawing that goes out with the next message: the open one, or the one that was closed last */
+  const mine = () => { const d = desk || c.hold; return d && d.ink.length > d.was ? d : null; };
   function foot() {
-    const a = $('.ctt-att'), t = $('textarea'), on = desk && desk.ink.length > desk.was; a.hidden = !on; if (on) a.innerHTML = `${photo(desk.m.pic, desk.ink)}<span><b>Your drawing</b><small>The first photo stays as it is</small></span>`;
-    t.placeholder = on ? 'Add a few words' : `Write to ${c.name.split(' ')[0]}`; t.style.height = '48px'; t.style.height = Math.min(118, t.scrollHeight + 2) + 'px'; $('[data-do=send]').disabled = !on && !t.value.trim();
+    const a = $('.ctt-att'), t = $('textarea'), d = mine(), on = !!d; a.hidden = !on; if (on) a.innerHTML = `${photo(d.m.pic, d.ink)}<span><b>Your drawing</b><small>The first photo stays as it is</small></span>${desk ? '' : `<button data-do="off" aria-label="Do not send the drawing now">${I(X, 20)}</button>`}`;
+    t.placeholder = on ? 'Add a few words' : `Write to ${c.name.split(' ')[0]}`; t.style.height = '48px'; t.style.height = Math.min(118, t.scrollHeight + 2) + 'px'; $('[data-do=send]').setAttribute('aria-disabled', !on && !t.value.trim());
   }
   function lay(m) { calm = performance.now() + 450; c.desks ??= {}; desk = c.desks[m.id] ??= { m, ink: structuredClone(m.ink || []), was: (m.ink || []).length, steps: [], c: INK[0][1] }; ringOn = -1; draw(); if (!hf.preview) $('[data-do=shut]').focus({ focusVisible: false }); }
   function send() {
-    const t = $('textarea').value.trim(), on = desk && desk.ink.length > desk.was; if (!t && !on) return; const k = c, m = M('me', t, on ? { pic: desk.m.pic, ink: structuredClone(desk.ink) } : {}); if (!k.msgs.length) m.d = 'Today'; k.msgs.push(m); k.text = '';
-    if (on) { delete k.desks[desk.m.id]; desk = null; } $('textarea').value = ''; draw(); go(m, k, ++sent === 2); if (!hf.preview) $('textarea').focus({ preventScroll: true });
+    const t = $('textarea').value.trim(), on = mine(); if (!t && !on) return; const k = c, m = M('me', t, on ? { pic: on.m.pic, ink: structuredClone(on.ink) } : {}); if (!k.msgs.length) m.d = 'Today'; k.msgs.push(m); k.text = '';
+    if (on) { delete k.desks[on.m.id]; k.hold = desk = null; } $('textarea').value = ''; draw(); go(m, k, ++sent === 2); if (!hf.preview) $('textarea').focus({ preventScroll: true });
   }
   const show = (k) => { if (c === k) msgs(); if (!desk) side(); };
   function go(m, k, bad) {
@@ -110,8 +114,10 @@
       setTimeout(() => { const t = k.back[k.n = Math.min(k.back.length - 1, (k.n ?? -1) + 1)]; k.typing = k.busy = false; delete m.st; k.msgs.push(M(k.id, t)); if (c !== k) k.un++; hf.announce(`${k.name}: ${t}`); show(k); }, 2700); }, 800);
   }
   const act = {
-    shut: () => { const m = desk.m; desk = null; draw(); $(`[data-pic="${m.id}"]`)?.focus({ focusVisible: false }); }, send, again: () => draw(),
-    undo: () => { if (!desk.steps.length) return; desk.ink = JSON.parse(desk.steps.pop()); ringOn = -1; paper(); hf.announce('Undone'); if ($('[data-do=undo]').disabled && !hf.preview) $('[data-do=shut]').focus({ focusVisible: false }); },
+    shut: () => { const m = desk.m; c.hold = mine(); desk = null; draw(); $(`[data-pic="${m.id}"]`)?.focus({ focusVisible: false }); }, send, again: () => { draw(); $('.ctt-head h2').focus({ focusVisible: false, preventScroll: true }); },
+    off: () => { c.hold = null; foot(); $('textarea').focus({ preventScroll: true }); hf.announce('The drawing stays on the photo'); },
+    cut: () => { if (ringOn < 0) return; keep(); desk.ink.splice(ringOn, 1); ringOn = -1; paper(); $('[data-do=ring]').focus({ focusVisible: false }); hf.announce('Circle removed'); },
+    undo: () => { if (!desk.steps.length) return; const i = document.activeElement?.dataset?.i, b = $('[data-do=undo]'); desk.ink = JSON.parse(desk.steps.pop()); ringOn = i !== undefined && desk.ink[i]?.ring ? +i : -1; paper(); hf.announce('Undone'); if (hf.preview) return; if (b.disabled) $('[data-do=shut]').focus({ focusVisible: false }); else if (i !== undefined && ringOn < 0) b.focus(); },
     ring: () => { keep(); desk.ink.push({ ring: 1, x: 320, y: 250, r: 62, c: desk.c }); ringOn = desk.ink.length - 1; paper(); $(`.ctt-ring[data-i="${ringOn}"]`).focus({ preventScroll: true }); hf.announce('Circle added in the middle. Drag it, or use the arrow keys.'); },
   };
   app.addEventListener('click', (e) => {
@@ -120,6 +126,7 @@
     else if (d.pic) { const m = c.msgs.find((x) => x.id === +d.pic); if (desk?.m !== m) lay(m); } else if (d.ink) { desk.c = d.ink; ringOn = -1; paper(); b.focus({ preventScroll: true }); } else if (d.do) act[d.do]();
     else if (d.again) go(c.msgs.find((x) => x.id === +d.again), c); else if (d.get) { const m = c.msgs.find((x) => x.id === +d.get), k = c; m.lost = 'go'; msgs(); setTimeout(() => { delete m.lost; if (c === k) msgs(); hf.announce('Photo loaded'); }, 900); }
   });
+  app.addEventListener('mousedown', (e) => { if (e.target.closest('[data-do=send]')) e.preventDefault(); }); // the field keeps its cursor, also when Send is pressed twice
   /* ---- pen: a mark from the first touch. Once a pen was used, a finger or a palm leaves no marks ---- */
   let g = null; const spot = (e) => { const r = $('.ctt-paper').getBoundingClientRect(); return [(e.clientX - r.left) * 640 / r.width, (e.clientY - r.top) * 480 / r.height].map((n) => Math.round(n * 10) / 10); };
   app.addEventListener('pointerdown', (e) => {
@@ -133,7 +140,7 @@
   app.addEventListener('pointermove', (e) => {
     if (!g || e.pointerId !== g.id) return; const p = spot(e);
     if (g.ring) { const s = g.ring; if (g.size) s.r = Math.max(26, Math.min(260, s.r + (p[0] - g.p[0] + p[1] - g.p[1]) * .75)); else { s.x = Math.max(0, Math.min(640, s.x + p[0] - g.p[0])); s.y = Math.max(0, Math.min(480, s.y + p[1] - g.p[1])); } g.p = p; g.did = true; $(`.ctt-ring[data-i="${ringOn}"]`).outerHTML = mark(s, ringOn, true); $(`.ctt-ring[data-i="${ringOn}"]`).classList.add('on'); return; }
-    for (const q of (e.getCoalescedEvents?.() || [e]).map(spot)) if (Math.hypot(q[0] - g.pts.at(-1)[0], q[1] - g.pts.at(-1)[1]) > 2.5) g.pts.push(q);
+    const all = e.getCoalescedEvents?.() || []; for (const q of (all.length ? all : [e]).map(spot)) if (Math.hypot(q[0] - g.pts.at(-1)[0], q[1] - g.pts.at(-1)[1]) > 2.5) g.pts.push(q);
     if (g.pts.length > 1) { const a = g.pts; let d = `M${a[0].join(' ')}`; for (let i = 1; i < a.length - 1; i++) d += `Q${a[i].join(' ')} ${(a[i][0] + a[i + 1][0]) / 2} ${(a[i][1] + a[i + 1][1]) / 2}`; g.s.d = d + `L${a.at(-1).join(' ')}`; for (const el of g.el) el.setAttribute('d', g.s.d); }
   });
   const lift = (ok) => (e) => { if (!g || e.pointerId !== g.id) return; if (!ok) desk.ink = JSON.parse(g.old); else if (g.s) { desk.steps.push(g.old); desk.ink.push(g.s); } else if (g.did) desk.steps.push(g.old); g = null; paper(); };
@@ -149,7 +156,7 @@
   draw();
   if (hf.preview) {
     const full = [{ d: 'M470 330Q420 312 390 317Q340 322 320 356Q318 400 390 420Q456 416 482 372Q488 346 462 326', c: '#d3202a', w: 9 }, { d: 'M250 214Q300 250 352 304M352 304L350 268M352 304L316 300', c: '#d3202a', w: 9 }];
-    lay(c.msgs[2]); desk.ink = [...full]; c.text = 'Stop here, beside the hall door.'; draw(); let i = 0, loop; const run = () => { clearInterval(loop); loop = setInterval(() => { i = (i + 1) % 3; desk.ink = full.slice(0, [2, 0, 1][i]); paper(); }, 1600); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run();
+    lay(c.msgs[2]); desk.ink = [...full]; c.text = 'Stop here, beside the hall door.'; draw(); let i = 0, loop; const run = () => { clearInterval(loop); if (!hf.reducedMotion) loop = setInterval(() => { i = (i + 1) % 3; desk.ink = full.slice(0, [2, 0, 1][i]); paper(); }, 1600); }; hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run();
   }
 })();
 </script>

@@ -4,12 +4,12 @@
 A small question in the chat: allow this action once, always, or not at all.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Assistants in a chat that use tools: send, book, look up, update.
 - Avoid when: The exact words matter, or the same question would come more than about five times in a row.
 - Gains: Known from other assistants, so nothing to learn; Stays in the chat, two seconds per answer; Routine questions can be switched off one kind at a time
-- Costs: People get used to pressing Allow; Shows what kind of action it is, less what it will read like; The assistant stands still until somebody answers
+- Costs: People get used to pressing Allow; The full text is closed at first, so a wrong date is easily missed; The assistant stands still until somebody answers
 - Seen in: ChatGPT, Claude in Chrome, Vercel AI Elements (component)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/allow-once-or-always.html (add `?state=money`, `?state=denied`, `?state=always`, `?state=answered-elsewhere`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/allow-once-or-always.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/allow-once-or-always-phone.jpg)
@@ -32,7 +32,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Allow once: the action runs, the card becomes “Email sent to Fernhill Dental, 10:14 am”, the work goes on
 4. Always allow: the same, and the line adds “Payment reminders no longer ask in this chat. Ask me every time”
 5. Don’t allow: “Nothing was sent”, with Ask me again. The rest of the job goes on
-6. Or type what to do instead: that counts as no, and the words go to the assistant
+6. Or type what to do instead. A new date or amount brings the same question back, with the change marked. Anything else counts as no, and the words are kept as a note
 
 ## Behaviour
 
@@ -99,3 +99,12 @@ The card fills the width and the three buttons stack: Allow once, Always allow, 
 - [Autonomy level per task](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
 - Alternative to [Permission on click](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/permission-on-click.md) in Device permission prompts: Nothing is asked until you press the button that needs it, such as Use my location.
 - Alternative to [Memory approval prompt](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/remember-this.md): The assistant offers one sentence to remember. You keep it, reword it or refuse it.
+
+## Tested by agents, not by people
+
+- Feel: Two seconds per answer and nothing to learn. It is just as easy to say yes without opening the message.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 5.9 of 7
+- Easy: A no says at once that nothing was sent; The way back stands beside what was allowed; Money never offers Always
+- Hard: The text of the email is closed at first, so a wrong date is easy to miss; A change must be put into words
+- Still open: The demo understands a new date or a smaller amount. Other typed words count as no and are kept as a note.
+- Verdict: ship

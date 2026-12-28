@@ -1,0 +1,147 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "on-call engineer at night, mouse first, then keyboard only",
+      "tasks": [
+        {
+          "task": "Box the slow cluster and name the field that best explains it",
+          "completed": true,
+          "steps": 1,
+          "note": "One drag. The sentence named payment_provider: quillpay, 98% of the box and 11% of the rest."
+        },
+        {
+          "task": "Filter to that value and check that the slow cluster remains",
+          "completed": true,
+          "steps": 2,
+          "note": "807 requests kept, and the slow band stayed."
+        },
+        {
+          "task": "Exclude it instead and confirm the heatmap looks healthy",
+          "completed": true,
+          "steps": 2,
+          "note": "The slow band was gone. The menu shows the result on the heatmap before it is chosen."
+        },
+        {
+          "task": "Draw a box over ordinary traffic and notice how the answer changes",
+          "completed": true,
+          "steps": 1,
+          "note": "It named app_version, with 7.2.9 at 40% against 22%, while the first bar and the bigger difference was 7.3.1 at under 1% against 41%."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "After choosing Exclude, new bars slid in under the resting pointer and counted as a hover. With the pointer over a value that was now 0%, the whole heatmap turned grey, so the result just asked for was hidden. Undo and Group by did the same.",
+          "fixed": true,
+          "fix": "A bar or group only lights up its requests once the pointer has really moved since the data changed."
+        },
+        {
+          "severity": "major",
+          "what": "With four filters the Undo button wrapped alone to the left edge of a second line, away from where it had just been, and the lowest cards were cut off.",
+          "fixed": true,
+          "fix": "Clauses wrap in their own area; the count and Undo stay at the top right. Cards are a little shorter, so a second line of clauses fits."
+        },
+        {
+          "severity": "major",
+          "what": "Keyboard: Escape on a bar or a group, and Undo after it, left focus on the page body, so the next key started from the top again.",
+          "fixed": true,
+          "fix": "When a redraw removes the focused item, focus goes to the heatmap."
+        },
+        {
+          "severity": "minor",
+          "what": "Hovering or focusing a bar put '98% vs 11%' on top of the bar and hid half of it, so the longest bar looked shorter than the ones below.",
+          "fixed": true,
+          "fix": "The two shares now stand one above the other, each beside its own bar. Nothing is covered."
+        },
+        {
+          "severity": "minor",
+          "what": "The sentence could name another value than the first bar of the first card.",
+          "fixed": true,
+          "fix": "Both now use the same measure, the largest difference in either direction."
+        },
+        {
+          "severity": "minor",
+          "what": "Escape while looking at all values of a field threw away the whole box.",
+          "fixed": true,
+          "fix": "Escape closes that field first, the box after that."
+        },
+        {
+          "severity": "minor",
+          "what": "After Group by, four of the ten fields sat below the edge with no sign of them.",
+          "fixed": true,
+          "fix": "The names of the third row now show at the bottom edge."
+        },
+        {
+          "severity": "minor",
+          "what": "The gallery card kept the caption 'quillpay: 98% of the box' after the box and those requests were gone.",
+          "fixed": true,
+          "fix": "The caption is cleared whenever the query changes."
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "on-call engineer looking for the cause of slow requests, mouse and then keyboard",
+    "feel": "I boxed the slow band and one sentence named the cause; before I filtered, the menu had already shown me on the map what would stay.",
+    "easy": [
+      "One drag gave a plain sentence: quillpay is 98% of the box and 11% of the rest",
+      "Keep only and Exclude show how many requests stay, and light them up on the map, before you press",
+      "Undo brings back the box together with the filter",
+      "A box over ordinary traffic said: This selection looks like everything else"
+    ],
+    "hard": [
+      "The sentence has the same weight for a strong and a weak difference: 134 ordinary requests gave \"Differs most in endpoint: 37% against 20%\", which reads like a cause",
+      "A box that takes in parts of two slow clusters names one field (app_version, 72%) for both. Nothing suggests that the box holds a mix",
+      "Drawing by keyboard goes one cell at a time: about 100 arrow presses for the wide slow band"
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 4,
+      "comfort": 3,
+      "feedback": 5,
+      "forgiveness": 4,
+      "delight": 4
+    },
+    "tasks": [
+      {
+        "task": "Box the slow cluster and name the field that best explains it",
+        "completed": true,
+        "steps": 1,
+        "note": "One drag. payment_provider = quillpay, in the first card and in the sentence. The sentence, the live comparison and the lit cells all answered the same drag."
+      },
+      {
+        "task": "Filter to that value and check that the slow cluster remains",
+        "completed": true,
+        "steps": 2,
+        "note": "807 of 6,000 requests, and the band at 1 second is still there. The box is cleared by the filter."
+      },
+      {
+        "task": "Exclude it instead and confirm the heatmap looks healthy",
+        "completed": true,
+        "steps": 3,
+        "note": "Undo, bar, Exclude. The band at 1 second is gone. A smaller cluster near 500 ms stays and has another cause: a box there named endpoint = /catalogue, 92% against 36%."
+      },
+      {
+        "task": "Draw a box over ordinary traffic and notice how the answer changes",
+        "completed": true,
+        "steps": 1,
+        "note": "226 requests: no field differs by much. A wide box (1,027) and a small one (134) still named a field, with weak shares."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 24,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 5.02
+    },
+    "openIssues": [
+      "minor: weak differences are worded like strong ones. Show the strength, or name no field below a threshold",
+      "minor: no larger step for drawing a box by keyboard"
+    ],
+    "verdict": "ship"
+  }
+}

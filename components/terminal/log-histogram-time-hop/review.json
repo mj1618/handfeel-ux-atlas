@@ -1,0 +1,144 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "site engineer woken at 3 am, one hand on the keyboard, looking for what broke",
+      "tasks": [
+        {
+          "task": "Reach the first error using a single key",
+          "completed": true,
+          "steps": 1,
+          "note": "E lands on 00:03:12 and the clock shows the leap of 3 h 3 min."
+        },
+        {
+          "task": "Find the minute with the most errors and read its first line",
+          "completed": true,
+          "steps": 10,
+          "note": "Histogram, E, Z twice, then on through the storm to 00:09. After zooming, that minute was the last row on screen."
+        },
+        {
+          "task": "Hide the health-check noise and check how many lines vanished",
+          "completed": true,
+          "steps": 5,
+          "note": "Search, Enter, O, O. 2,160 lines, struck through before they went."
+        },
+        {
+          "task": "Bookmark the likely root cause, an early warning, and come back to it from the end of the log",
+          "completed": true,
+          "steps": 4,
+          "note": "W, M, End, U. It fails if lines like the bookmarked one are hidden in between."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "Hiding lines like a bookmarked one hid the bookmark too. U then said \"No bookmarks yet: press M on a line\", with the mark still on the time scale.",
+          "fixed": true,
+          "fix": "A marked line is never hidden. The preview says how many marked lines stay."
+        },
+        {
+          "severity": "major",
+          "what": "While typing a search the bottom row still offered E, W, O and M, which only typed letters. Nothing said that Enter keeps the search and Escape goes back.",
+          "fixed": true,
+          "fix": "During a search the row shows those two keys, and both can be clicked or tapped."
+        },
+        {
+          "severity": "minor",
+          "what": "Text such as \"[bad\" gave \"unfinished pattern, still showing 0\", and Enter did nothing.",
+          "fixed": true,
+          "fix": "Text that is not a valid pattern is searched as it stands, and the count says so."
+        },
+        {
+          "severity": "minor",
+          "what": "After hiding the health checks, a search for \"health\" said that nothing matched.",
+          "fixed": true,
+          "fix": "It says that every line with \"health\" is hidden."
+        },
+        {
+          "severity": "minor",
+          "what": "Z did nothing in the log view, without a word.",
+          "fixed": true,
+          "fix": "It says that Z works in the histogram and how to get there."
+        },
+        {
+          "severity": "minor",
+          "what": "The dots for \"none\" in the histogram had a contrast of 3.62 in the weakest theme.",
+          "fixed": true,
+          "fix": "They use the full muted text colour."
+        },
+        {
+          "severity": "minor",
+          "what": "Zooming keeps the chosen row where it is, so the worst minute can end up below the edge, and nothing points to it.",
+          "fixed": false
+        },
+        {
+          "severity": "minor",
+          "what": "Below 760 px the chips for hidden lines disappear, so without a keyboard there is no way to bring them back.",
+          "fixed": false
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "On-call engineer reading a night log by keyboard",
+    "feel": "E throws you three hours to the first error, and the clock says how far you jumped, so you never wonder where you are.",
+    "easy": [
+      "One key crossed 2,900 lines of routine log to the first error at 00:03:12, and the clock showed +3h 3m.",
+      "Swapping with I keeps the moment: the histogram opened on the bucket of the line I was reading, and Enter came back to its first error.",
+      "Hiding strikes the lines through and counts them before anything goes. I hid the ticket mails by mistake and Shift+O brought all 376 back."
+    ],
+    "hard": [
+      "The key row offers next error and next warning but not Shift for the previous one. The root cause lies before the first error, so Shift+W is the key you need and the one nobody tells you about.",
+      "Finding the worst minute took two zoom steps and six presses down. No key goes to the tallest red bar.",
+      "The status line went on saying 1 line matches \"cert\" several steps after the search was done."
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 5,
+      "comfort": 4,
+      "feedback": 4,
+      "forgiveness": 4,
+      "delight": 4
+    },
+    "tasks": [
+      {
+        "task": "Reach the first error using a single key",
+        "completed": true,
+        "steps": 1,
+        "note": "E. This is the reason for the 5 in efficiency."
+      },
+      {
+        "task": "Find the minute with the most errors and read its first line",
+        "completed": true,
+        "steps": 11,
+        "note": "E, I, Z twice, Down six times, Enter. 00:09 had 49 errors and opened at 00:09:00, an order dropped without payment."
+      },
+      {
+        "task": "Hide the health-check noise and check how many lines vanished",
+        "completed": true,
+        "steps": 4,
+        "note": "Down twice, O, O. 2,160 lines, counted before and after. The same worked with three clicks."
+      },
+      {
+        "task": "Bookmark the likely root cause, an early warning, and come back to it from the end of the log",
+        "completed": true,
+        "steps": 5,
+        "note": "E, Shift+W, M, End, U. The warning was a card gateway certificate that could not be renewed."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 20,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 4.76
+    },
+    "openIssues": [
+      "Zooming does not point to the worst bucket, and it can end up below the edge of the screen.",
+      "The first test round found that below 760 px the chips for hidden lines disappear, which leaves no way to bring lines back without a keyboard. Marked as open there and not tested again."
+    ],
+    "verdict": "ship"
+  }
+}

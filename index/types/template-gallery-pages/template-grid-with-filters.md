@@ -3,7 +3,7 @@
 
 A grid of filled-in previews, with search, filters and sorting on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: A dozen to some thousands of templates that look different from each other, such as pages, posters, boards and calendars
@@ -27,7 +27,7 @@ Rebuild it with the product's own components.
 
 1. Look through the grid, or type, or set a filter: the grid and the count change at once.
 2. Press a card: the preview dialog opens. Previous and next go through the filtered list without closing it.
-3. Use opens a small dialog: Project name, filled with the template name and selected; Starts on, filled with next Monday; under it the result, "14 tasks, Mon 4 Jan to Fri 29 Jan", which follows the date. Create project.
+3. Use opens a small dialog: Project name, filled with the template name and selected; Starts on, filled with next Monday (or First day, Moving day, Show opens or Closing date); under it the result, "14 tasks, Mon 4 Jan to Fri 29 Jan", which follows the date. Create project.
 4. The new project opens with its tasks in the first view of the template. A toast says "Vale Clinic was created" with Undo. Back to templates returns to the same place in the page.
 
 ## Behaviour
@@ -41,6 +41,10 @@ Rebuild it with the product's own components.
 - Use appears on the card on hover and on focus, as a short cut past the preview.
 - A template above the plan stays in the list, with a lock and "Business plan" in its facts. It can be previewed. Instead of Use it offers "See the Business plan" and the closest template on the present plan.
 - Tasks hold working days counted from the start, never fixed dates. Weekends are skipped. A day typed without a year that is already over means next year.
+- Some templates are built around one day: New starter asks for the First day, Office move for the Moving day, a trade show for the day it opens, a tender for the Closing date. Their tasks count back and forward from that day, so "Send the contract" falls ten working days before somebody starts. The day suggested is the earliest one that leaves the usual time.
+- If a task would fall before today it is due today, and the sum says so: "3 are due today, because there is less time than usual."
+- A day that is missing or cannot be read stops Create project, and its field says what to write. It is never swapped for another day.
+- Start with a blank project, pressed after a search that found nothing, takes the searched words as its name, selected.
 
 ## States
 
@@ -93,9 +97,9 @@ Two cards across. Search takes a full row, the filters a block of two by two, st
 
 ## Tested by agents, not by people
 
-- Feel: Quick and familiar. The pictures and the count do the work, and nothing needs explaining.
-- Reached 10 of 10 goals, 3.9 presses on average, ease 6.2 of 7
-- Easy: Search by a word that is not in the name; Going through several in the preview
-- Hard: Two templates that look alike, without opening them
-- Still open: A template name that was searched without success has to be typed again for the blank project.
+- Feel: Quick and familiar. The pictures do the work, and the preview answers what a picture cannot.
+- Reached 10 of 10 goals, 3.8 presses on average, ease 5.6 of 7
+- Easy: Finding one by a word that is not in its name; Judging looks: seven at once, two across on a phone; Going through several in the preview, with filters and place kept
+- Hard: A template that is not in the first rows, without typing; Two that look alike, without opening them
+- Still open: On a phone the tasks in the preview scroll in a box inside the page.
 - Verdict: ship

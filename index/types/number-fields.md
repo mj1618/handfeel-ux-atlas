@@ -4,7 +4,7 @@
 Let someone enter a number, an amount of money or a range.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 88 of 100, which is how likely a normal product needs this. Also called: stepper, currency input, money input, quantity picker, range slider, spinner, spinbutton, percentage field, price filter, numeric input, preset amounts, calculator field, dual range slider, dollar or percent toggle.
+9 options, most useful first. Usefulness 88 of 100, which is how likely a normal product needs this. Also called: stepper, currency input, money input, quantity picker, range slider, spinner, spinbutton, percentage field, price filter, numeric input, preset amounts, calculator field, dual range slider, dollar or percent toggle, guest picker, passenger selector, travellers and rooms, party size, occupancy picker.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,7 +12,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If it is any ordinary number: **Number input** (`number-input`). Everyone knows how to type in a box. Add a unit and a short hint, nothing else.
 - If it is money: **Currency input** (`typed-money`). People paste amounts in many forms. The field has to read them all and show the currency.
 - If it is a discount, deposit, tip or commission, given as a sum or as a percentage: **Amount or percent field** (`amount-or-percent`). The other form and the total are in view, whichever one is typed.
-- If it is a small whole number that changes by one or two: **Number stepper** (`step-or-type`). Two presses are quicker than opening a keyboard.
+- If it is one small whole number that changes by one or two: **Number stepper** (`step-or-type`). Two presses are quicker than opening a keyboard.
+- If several small numbers share one limit, such as adults, children and infants: **Guest and passenger picker** (`guest-picker`). One field holds them all, one line says what is left, and each kind has its own rule beside it.
 - If people try out values to see the result: **Slider with number input** (`slider-with-number`). Dragging shows many results in a second, and the box takes the exact number.
 - If most people pick one of a few amounts: **Preset amounts** (`common-amounts`). One press is enough, and the amounts show what is normal.
 - If it filters a long list by price: **Range slider with histogram** (`range-over-stock`). The bars show where the products are, so the first range is a sensible one.
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Slider with number input | Yes, in the box | No | Yes, roughly | Yes, while dragging | Good, number stays visible | Medium |
 | Preset amounts | Under Other | No, one is chosen | Yes, one press | On the button | Two per row, very good | Low |
 | Amount or percent field | Yes, either way | Yes, no discount | No | Yes, the other form | Wide switch, decimal keypad | Medium |
+| Guest and passenger picker | Yes, by pressing | Yes, until the first press | Yes, all of it | Yes, total against the limit | Sheet with big buttons | Medium: limits and ages |
 | Range slider with histogram | Yes, in two boxes | Yes, means any price | Yes, roughly | Yes, a live count | Good, large handles | High |
 | Calculator field | Yes, and it adds up | Yes | No | Yes, while typing | Needs extra keys | Medium: a small parser |
 
@@ -45,7 +47,7 @@ Type or paste an amount any way; it is formatted as money when you leave. Best f
 
 ### 3. Number stepper (`step-or-type`)
 
-Minus and plus buttons around a number you can also type. Best for: Quantities, guests and copies: small whole numbers with a sensible start. Avoid when: Numbers differ by hundreds, or there is no usual number to start from. In the test: The quickest way to one more. For anything else it is an ordinary box with a small number in it.
+Minus and plus buttons around a number you can also type. Best for: Quantities, copies and seats: one small whole number with a sensible start. Avoid when: Numbers differ by hundreds, or there is no usual number to start from. In the test: The quickest way to one more. For anything else it is an ordinary box with a small number in it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/step-or-type.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/step-or-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/step-or-type-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/step-or-type.html)
 
 ### 4. Slider with number input (`slider-with-number`)
@@ -63,12 +65,17 @@ A few ready amounts to press, and Other to type your own. Best for: Credit, dona
 One field with a $ and % switch that always shows the other value. Best for: Discounts, deposits, tips and commission. Avoid when: Only one form is ever used, or the total is not known yet. In the test: Clear: the other form and the total are right below, whichever way you say it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/amount-or-percent.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/amount-or-percent.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/amount-or-percent-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/amount-or-percent.html)
 
-### 7. Range slider with histogram (`range-over-stock`)
+### 7. Guest and passenger picker (`guest-picker`)
+
+One field reads "2 adults, 1 child"; press it for a plus and minus per kind. Best for: Stays, travel, tables, classes and tickets: two to five kinds of people with one shared limit. Avoid when: Only the total matters: use one stepper, one press against three. For groups over about ten, let people type. In the test: The field says who is coming, not only how many. It explains its limit, and offers a way past it.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/guest-picker.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/guest-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/guest-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/guest-picker.html)
+
+### 8. Range slider with histogram (`range-over-stock`)
 
 Two handles under a bar chart that shows how many items sit at each price. Best for: Filtering many products, homes or bookings by price, size or date. Avoid when: There are fewer than about 30 items. Two boxes or a few price bands do the job. In the test: Exploring is a pleasure, exact limits are work. The count on the button settles the rest.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/range-over-stock.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/range-over-stock.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/range-over-stock-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/range-over-stock.html)
 
-### 8. Calculator field (`sums-in-the-field`)
+### 9. Calculator field (`sums-in-the-field`)
 
 Type a sum such as 12*45+20 and the field works it out. Best for: Invoices, expenses and quotes, where people reach for a calculator. Avoid when: Public forms, where a minus or a slash is more likely a typing mistake. In the test: A normal money field until you type a sign, then a calculator that shows its work.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/sums-in-the-field.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/sums-in-the-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/sums-in-the-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/sums-in-the-field.html)
@@ -90,10 +97,12 @@ Type a sum such as 12*45+20 and the field works it out. Best for: Invoices, expe
 - A line of help that still belongs to the number before, such as the tax of the old amount
 - Reading every comma as thousands: 2,75 kg becomes 275 kg
 - Bars and handles on different scales, so the coloured bars are not the ones that are counted
+- A total such as "4 guests" when the price or the seats depend on who they are
+- Counters that all go grey at once, with no word about the limit they share
 
 ## Test results
 
-Agent-driven browser session (Chromium, headless), second round by a fresh agent. Same goals on every option, at 1280 px with a mouse and at 390 px with touch. Each press, drag, key, typed or pasted number, and leaving the field counts as one press. Every option was used before its code, spec and first review were read. The numbers are from the final version, by the same agent, who knew the screens by then; what went wrong before is under "fixed"., 2026-12-28. Tests were done by agents, not by people.
+Agent-driven browser session (Chromium, headless), second round by a fresh agent. Same goals on every option, at 1280 px with a mouse and at 390 px with touch. Each press, drag, key, typed or pasted number, and leaving the field counts as one press. Every option was used before its code, spec and first review were read. The numbers are from the final version, by the same agent, who knew the screens by then; what went wrong before is under "fixed". Later a third agent added the guest picker and two goals of its own (the last two), and did those two on its nearest neighbours, the stepper and the number input, as well. It counted presses on the guest picker from the closed field, and it read the first results before testing., 2026-12-28. Tests were done by agents, not by people.
 
 - Best for A number that is already known: **Number input**. Three presses for a known number and for a messy paste, ease 7 for both.
 - Best for Prices, invoices and pasted amounts: **Currency input**. It read every form that was pasted, and it alone asked whether an unusual amount was right.
@@ -103,6 +112,7 @@ Agent-driven browser session (Chromium, headless), second round by a fresh agent
 - Best for Discounts and deposits: **Amount or percent field**. Every goal showed the other form and the total at once, at both widths.
 - Best for Narrowing a long list by price: **Range slider with histogram**. One drag widened the range and gave the new count. Two exact limits took five presses.
 - Best for People who add things up before they type: **Calculator field**. Adding 5 and doubling both worked on the old sum, with the result shown on the way.
+- Best for Several kinds of people under one limit: **Guest and passenger picker**. The only one of the three tried that could say two adults, two children and a baby: four presses. The stepper and the number input hold only the total.
 
 Goals:
 1. I know exactly what it has to be. Get that in.
@@ -110,15 +120,18 @@ Goals:
 3. Go for about double. Near enough is fine.
 4. Put in something absurdly high, see what happens, and end with one that is fine.
 5. Paste " $40.00 " out of an email, sign and spaces included.
+6. Two of us, a nine year old, a five year old and a baby. Get all of that in.
+7. The baby stays at home after all. Take it out again.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Number input | 5/5 | 3.6 | 5/5 | 6.2 | 5/5 | 3.6 | 5/5 | 6 | 0 |
+| Number input | 6/7 | 3.4 | 7/7 | 5.6 | 6/7 | 3.4 | 7/7 | 5.4 | 0 |
 | Currency input | 5/5 | 3.8 | 5/5 | 5.6 | 5/5 | 3.6 | 5/5 | 5.8 | 1 |
-| Number stepper | 5/5 | 3.2 | 5/5 | 6 | 5/5 | 3.2 | 5/5 | 6 | 0 |
+| Number stepper | 6/7 | 2.9 | 7/7 | 5.6 | 6/7 | 2.9 | 7/7 | 5.6 | 0 |
 | Slider with number input | 5/5 | 2.8 | 5/5 | 6 | 5/5 | 2.8 | 5/5 | 6 | 0 |
 | Preset amounts | 5/5 | 2.6 | 5/5 | 5.6 | 5/5 | 2.6 | 5/5 | 5.6 | 0 |
 | Amount or percent field | 5/5 | 3.8 | 5/5 | 6.2 | 5/5 | 3.8 | 5/5 | 6 | 0 |
+| Guest and passenger picker | 6/7 | 3.9 | 6/7 | 5.4 | 6/7 | 3.9 | 6/7 | 5.4 | 2 |
 | Range slider with histogram | 5/5 | 3.2 | 5/5 | 5.8 | 5/5 | 3.8 | 4/5 | 5.2 | 1 |
 | Calculator field | 5/5 | 3.8 | 5/5 | 6.4 | 5/5 | 4 | 5/5 | 6.2 | 0 |
 
@@ -128,6 +141,6 @@ Goals:
 
 ## Often used with it
 
-[Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ui-library/index/types/discounts.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md), [Stock and receiving](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control.md)
+[Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ui-library/index/types/discounts.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Event pages](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md), [Stock and receiving](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=number-fields. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.json

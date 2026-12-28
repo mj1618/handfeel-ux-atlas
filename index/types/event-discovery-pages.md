@@ -11,10 +11,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If people come with a day in mind, or you are not sure: **Event list by day** (`events-list-by-day`). Most plans start with “what is on Saturday?”: one press on the day, then its events in order of time. Holds five events or five hundred and needs no pictures. Start here when in doubt.
 - If people are open about the day and good pictures exist for every event: **Event cards by category** (`event-cards-by-category`). Pictures and kinds help people who know what they like. One evening is slower here than in the list, because its events are spread over the kinds.
-- If one venue, club or school with up to about three events a day: **Month calendar of events** (`month-calendar-of-events`). The whole month fits, gaps show, and regulars plan weeks ahead. On a phone only numbers are left in the days.
+- If one venue, club or school with up to about three events a day: **Month calendar of events** (`month-calendar-of-events`). The whole month fits, gaps show before you press, and a day weeks away is one press. On a phone only numbers are left in the days.
 - If events are spread over a region and the way there decides: **Events map with a list** (`events-map-with-list`). You see at once what is close and what is close to each other.
 - If you have an editor with taste and more events than anybody will read: **Editor’s weekend picks** (`editor-s-weekend-picks`). The only layout that says what is worth it. It cannot answer “what is on the 9th?”, so put it on top of a full list, not in its place.
-- If people have a gap to fill: a free afternoon, a stopover, an hour with children: **Search by free time** (`search-by-free-time`). It checks start, end and the way there, which every other layout leaves to the reader. Best as a second view beside the list.
+- If people have a gap to fill: a free afternoon, a stopover, an hour with children: **Search by free time** (`search-by-free-time`). It checks start, end and the way there, which every other layout leaves to the reader. Setting day and hours takes the most presses, so offer it as a second view beside the list.
 
 ## Compare
 
@@ -36,7 +36,7 @@ A row of days with counts, and under it every event of each day in order of time
 
 ### 2. Event cards by category (`event-cards-by-category`)
 
-Pictures in rows, one row for each kind of event, with tiles to open a whole kind. Best for: Ticket sites and city guides with many events, good pictures and visitors who only know they want to go out. Avoid when: You have no pictures, fewer than about 30 events, or people always come for a certain day. In the test: Lively and inviting, and a kind is one press away. For one evening you hunt through the rows for cards that start late.
+Pictures in rows, one row for each kind of event, with tiles to open a whole kind. Best for: Ticket sites and city guides with many events, good pictures and visitors who only know they want to go out. Avoid when: You have no pictures, fewer than about 30 events, or people always come for a certain day. In the test: Lively and inviting, and a kind is one press away. For one evening you hunt through cards that are not in order of time.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/event-cards-by-category.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/previews/event-cards-by-category.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/previews/event-cards-by-category-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/event-cards-by-category.html)
 
 ### 3. Month calendar of events (`month-calendar-of-events`)
@@ -46,17 +46,17 @@ A whole month with event names in each day, and the chosen day in full beside it
 
 ### 4. Events map with a list (`events-map-with-list`)
 
-A map with the number of events at each place, and beside it a list of what the map shows. Best for: Regions, festivals over a whole city, markets, open studios: when the way there decides. Avoid when: Everything is in one building or online, or places are only known as “Sydney”. In the test: Opens on this weekend with every place in view, and shows at once what is in the same town. For “which day” it is slower.
+A map with the number of events at each place, and beside it a list of what the map shows. Best for: Regions, festivals over a whole city, markets, open studios: when the way there decides. Avoid when: Everything is in one building or online, or places are only known as “Sydney”. In the test: Shows at once what is in your own town and what is far. Finding a day further away is slower than in the list or the month.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-map-with-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/previews/events-map-with-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/previews/events-map-with-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/events-map-with-list.html)
 
 ### 5. Editor’s weekend picks (`editor-s-weekend-picks`)
 
-Ten events chosen by a named person, each with a reason to go, new every week. Best for: City magazines, tourist offices, newsletters, venues with a wide programme and somebody who knows it. Avoid when: Nobody will write it every week, or people come to find one certain event. In the test: The quickest way to a good evening: one choice with a reason and a ticket button. Outside this weekend it has almost nothing.
+Ten events chosen by a named person, each with a reason to go, new every week. Best for: City magazines, tourist offices, newsletters, venues with a wide programme and somebody who knows it. Avoid when: Nobody will write it every week, or people come to find one certain event. In the test: The quickest way to a good weekend: few choices, each with a reason. For any other day it is the wrong page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/editor-s-weekend-picks.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/previews/editor-s-weekend-picks.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/previews/editor-s-weekend-picks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/editor-s-weekend-picks.html)
 
 ### 6. Search by free time (`search-by-free-time`)
 
-Say when you are free and see only the events you can reach and be back from in time. Best for: Parents, shift workers, travellers with a gap: a certain day, a certain window, several towns. Avoid when: Events have no end time, or people plan weeks ahead without a fixed window. In the test: Feels like a helpful friend: when to leave and when you are back. But every question starts with setting day and hours.
+Say when you are free and see only the events you can reach and be back from in time. Best for: Parents, shift workers, travellers with a gap: a certain day, a certain window, several towns. Avoid when: Events have no end time, or people plan weeks ahead without a fixed window. In the test: Like a helpful friend: when to leave and when you are back. But every question starts with setting a day and hours.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/search-by-free-time.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/previews/search-by-free-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/previews/search-by-free-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/search-by-free-time.html)
 
 ## Pitfalls
@@ -71,33 +71,34 @@ Say when you are free and see only the events you can reach and be back from in 
 - “From 8 pm” with no end. People with a sitter or a last bus need the end time.
 - Paid places mixed in without a word. Mark them as ads.
 - Only the venue’s name. Add the town or the distance; visitors do not know “The Bell Room”.
+- “2 places left” on every Saturday of a class. Count places for each date, and let people change the date in the opened event.
 
 ## Test results
 
-agent-driven browser session, same goals on every option, on the final version. Presses count clicks, taps and command keys, not typed letters or scrolling. A goal counts as not reached when the page does not hold those days., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, on the final version. Presses count clicks and taps, two for a dropdown or a menu, and not typing, scrolling or swiping. A goal counts as reached when the answer stands on the screen; the hard goal when the right date is saved, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for A day is fixed and you want to see what is on: **Event list by day**. One press on the day, start and end times under each other; no goal took more than four presses
-- Best for People know what they like but not when: **Event cards by category**. Music in Alderton took three presses without choosing a date; list, calendar and map took four or five
-- Best for A venue, club or school whose regulars plan ahead: **Month calendar of events**. After a search a weekly class shows on all its Saturdays at once
-- Best for Events spread over several towns: **Events map with a list**. With day and kind set one pin was left, in the right town
-- Best for People who want to be told what is good: **Editor’s weekend picks**. A reason and tickets in one press; the others needed two or three and gave no reason
-- Best for A fixed gap: a sitter, a last bus, a stopover: **Search by free time**. The only one that said when to leave and when you are home; add it as a second view, not as the main page
+- Best for People come with a day in mind, or you are not sure: **Event list by day**. All five goals reached, none with more than three presses, and the free places stand in the row
+- Best for People know what they like but not when: **Event cards by category**. This weekend and Family took two presses and gave three cards with pictures; for a certain day it needed three or four
+- Best for A venue, club or school whose regulars plan ahead: **Month calendar of events**. A day three weeks away was one press, the fewest of all six, and the empty day showed without pressing
+- Best for Events spread over several towns: **Events map with a list**. The only one where the town was clear without reading: tonight’s 7:30 pm stood on Millbrook, on a phone inside a pin for two events
+- Best for People who want to be told what is good: **Editor’s weekend picks**. The only one with reasons. It missed New Year’s Day and has no way to choose a day, so put it on top of a list
+- Best for A fixed gap: a sitter, a last bus, a stopover: **Search by free time**. The only one that said when to leave and when you are home. Five to nine presses to set day and hours: offer it as a second view
 
 Goals:
-1. We have a sitter from 7 on the day after New Year’s Day. Choose a night out and keep it to show my partner.
-2. The kids need something to do tomorrow morning, and I do not want to pay.
-3. A friend raved about working with clay. When could the two of us do that, and is there room?
-4. Hard: we are in Alderton on the 9th with no car. Is anybody playing live?
-5. No idea what I feel like. Give me one good reason to leave the house on our days off, and get us in.
+1. The children are bored: something made for them on Sunday before lunch.
+2. My sister is here on 16 January: a concert that evening, with seats left.
+3. Tonight, after seven, in my own town, Millbrook.
+4. Hard: two of us want to try pottery. The first session with room for both. Keep it for later.
+5. New Year’s Day: is anything happening, and if not, what comes first after it?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Event list by day | 5/5 | 2 | 5/5 | 5.8 | 5/5 | 2 | 5/5 | 5.4 | 0 |
-| Event cards by category | 5/5 | 2.6 | 5/5 | 5.8 | 5/5 | 2.6 | 5/5 | 5.4 | 0 |
-| Month calendar of events | 5/5 | 2.6 | 5/5 | 5.6 | 5/5 | 2.6 | 5/5 | 5 | 0 |
-| Events map with a list | 5/5 | 2 | 5/5 | 5.8 | 5/5 | 2 | 5/5 | 5.2 | 0 |
-| Editor’s weekend picks | 3/5 | 1.2 | 3/5 | 4.4 | 3/5 | 1.2 | 3/5 | 4.4 | 0 |
-| Search by free time | 5/5 | 2.8 | 5/5 | 5 | 5/5 | 2.8 | 5/5 | 4.8 | 0 |
+| Event list by day | 5/5 | 1.2 | 5/5 | 6.4 | 5/5 | 1.4 | 5/5 | 5.8 | 0 |
+| Event cards by category | 5/5 | 2.8 | 5/5 | 5.2 | 5/5 | 2.8 | 5/5 | 4.8 | 0 |
+| Month calendar of events | 5/5 | 1.2 | 5/5 | 6.2 | 5/5 | 1.2 | 5/5 | 5.8 | 0 |
+| Events map with a list | 5/5 | 3 | 5/5 | 5.2 | 5/5 | 3 | 5/5 | 4.4 | 0 |
+| Editor’s weekend picks | 4/5 | 1.8 | 4/5 | 4 | 4/5 | 1.8 | 4/5 | 4 | 0 |
+| Search by free time | 5/5 | 5.6 | 5/5 | 4.6 | 5/5 | 5.6 | 5/5 | 4.4 | 0 |
 
 ## Often used with it
 

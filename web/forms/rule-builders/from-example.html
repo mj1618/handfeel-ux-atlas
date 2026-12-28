@@ -36,7 +36,13 @@
   @media (max-width: 640px) {
     .ui-pagehead__title { flex: 1 0 100%; } .ui-pagehead__actions { flex: 1 0 100%; } .ui-pagehead__actions .ui-btn { flex: 1; } .ui-pagehead__lead { order: 1; } .ui-pagehead__actions { order: 2; }
     .facts-head { display: none; } .fact { grid-template-columns: 24px minmax(0, 1fr) auto; padding: 12px 0; column-gap: 12px; position: relative; } .fact > input { grid-row: 1 / 3; align-self: start; margin-top: 2px; } .fact > label { grid-column: 2; font-size: var(--fs-13); } .fact > label::after { content: ""; position: absolute; inset: 0 0 auto; height: 60px; }
-    .fact__v { grid-column: 2; grid-row: 2; } .fact__c { grid-column: 3; grid-row: 1 / 3; } .fact__r { grid-column: 2 / 4; margin-top: 6px; } .fact__r > span:not(.ui-select, .ui-control, .ui-error) { padding-left: 0; } .fact__r.is-off { display: none; } .then .ui-select { flex: 1; } .then .ui-choice { padding: 8px 0; }
+    .fact__v { grid-column: 2; grid-row: 2; } .fact__c { grid-column: 3; grid-row: 1 / 3; } .fact__r { grid-column: 2 / 4; margin-top: 6px; } .fact__r > span:not(.ui-select, .ui-control, .ui-error) { padding-left: 0; } .fact__r:is(.is-off, :has(> .is-same)) { display: none; } .then .ui-select { flex: 1; } .then .ui-choice { padding: 8px 0; }
+  }
+  /* changes that wait for Save: on a phone the two buttons stand at the bottom, near the thumb */
+  @media (max-width: 640px) {
+    html:has(#drop:not([hidden])) { --bar-bottom: 72px; } html:has(#drop:not([hidden])) .ui-page { padding-bottom: 96px; }
+    .ui-pagehead__actions:has(#drop:not([hidden])) { position: fixed; inset: auto 0 0; z-index: 5; display: flex; gap: 8px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line-press); }
+    .ui-pagehead__actions:has(#drop:not([hidden])) > * { flex: 1; } .ui-pagehead__actions:has(#drop:not([hidden])) > span > #save { width: 100%; } .ui-pagehead__actions:has(#drop:not([hidden])) > [data-ui-menu] { display: none; }
   }
 </style>
 </head>
@@ -44,7 +50,7 @@
 <main class="ui-main">
   <div class="ui-page ui-page--wide">
     <header class="ui-pagehead"><nav aria-label="Breadcrumb" class="crumb"><ol class="ui-crumbs"><li><a href="#order" id="crumb">Order</a></li><li aria-current="page">New rule</li></ol></nav>
-      <div class="ui-pagehead__title"><h1>Orders like this one</h1><span class="ui-badge" id="on">Off</span></div><div class="ui-pagehead__actions"><button class="ui-btn" data-ui-menu="others" data-ui-align="end">Use another order<i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--primary" id="save">Turn on rule</button></div>
+      <div class="ui-pagehead__title"><h1>Orders like this one</h1><span class="ui-badge" id="on">Off</span></div><div class="ui-pagehead__actions"><button class="ui-btn" data-ui-menu="others" data-ui-align="end">Use another order<i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn" id="drop" hidden>Discard</button><button class="ui-btn ui-btn--primary" id="save">Turn on rule</button></div>
       <p class="ui-pagehead__lead" id="lead"></p></header>
     <div class="ui-menu ui-menu--sheet" id="others" popover aria-label="Orders to start from"></div>
     <div class="build">
@@ -138,28 +144,36 @@
     total: () => below(o.total, [50, 100, 200, 300, 500, 750, 900, 1200, 1500]).map((n) => [C('total', 'more', n), `More than ${usd(n)}`]),
     items: () => below(o.items, [1, 2, 5, 10, 20, 30]).map((n) => [C('items', 'more', n), `More than ${n} items`]),
     before: () => (o.before ? [[C('before', 'more', 0), 'Has ordered before']] : [[C('before', 'is', 0), 'First orders']]),
-    email: () => [[C('email', 'has', o.email.slice(o.email.indexOf('@'))), `Any address ${o.email.slice(o.email.indexOf('@'))}`]],
+    email: () => [[C('email', 'has', o.email.slice(o.email.indexOf('@'))), o.email.slice(o.email.indexOf('@'))]],
     ship: () => [[C('ship', 'is', [o.ship]), o.ship], ...(o.ship === 'Pick up in store' ? [] : [[C('ship', 'not', ['Pick up in store']), 'All but pick up in store']])],
     country: () => [[C('country', 'is', [o.country]), o.country], ...(o.country === 'Australia' ? [] : [[C('country', 'not', ['Australia']), 'All but Australia']])],
   }[f] ?? (() => [[C(f, 'is', [o[f]]), o[f]]]))();
   /** The condition a fact stands for now: one of the ways, or an amount of your own. */
   const now = (x) => (x.at === 'own' ? C(x.f, 'more', x.own) : x.w[x.at][0]);
-  const SHOW = { total: (o) => ui.money(o.total), before: nth, items: (o) => plural(o.items, 'item') };
+  const SHOW = { total: (o) => ui.money(o.total), before: nth, items: (o) => plural(o.items, 'item'), email: (o) => o.email.slice(o.email.indexOf('@')) };
   const ORDER = ['total', 'before', 'items', 'ship', 'addr', 'pay', 'country', 'email'];
   let ex, on, more = false, first = true;
   function use(no) {
     const o = RECENT.find((x) => x.no === no); ex = { o, facts: ORDER.map((f) => { const w = ways(o, f); return { f, w, at: FIELDS[f].kind === 'number' ? Math.min(1, w.length - 1) : 0, on: f === 'total' || (f === 'before' && !o.before) || (f === 'addr' && o.addr[0] === 'D') }; }) };
     if (first && ui.state === 'nothing-ticked') ex.facts.forEach((x) => { x.on = false; });
     if (first && ui.state === 'only-this-one') ex.facts.forEach((x) => { x.on = ['total', 'before', 'items', 'ship'].includes(x.f); x.at = 0; });
-    on = first && ui.state === 'on'; first = false; more = false; draw();
+    on = first && ui.state === 'on'; first = false; more = false; kept = snapped(); draw();
   }
+  const snapped = () => JSON.stringify([rule(), id('act').value]), dirty = () => on && snapped() !== kept, all = () => JSON.stringify([ex.facts.map(({ at, on, own }) => ({ at, on, own })), id('act').value]); let kept, keptAll;
+  function back(s) { const [f, a] = JSON.parse(s); f.forEach((x, i) => Object.assign(ex.facts[i], x)); id('act').value = a; draw(); }
+  /* a rule that is on changes only when it is saved: nobody wants half an amount to be live */
+  function head() {
+    const d = dirty(); id('on').textContent = !on ? 'Off' : d ? 'On, not saved' : 'On'; id('save').textContent = d ? 'Save changes' : on ? 'Turn off rule' : 'Turn on rule';
+    id('save').classList.toggle('ui-btn--primary', !on || d); id('drop').hidden = !d;
+  }
+
   const rule = (skip) => ex.facts.filter((x) => x.on && x !== skip).map(now);
   const like = (r) => RECENT.filter((o) => r.every((c) => test(o, c)));
   const share = (c) => { const p = RECENT.filter((o) => test(o, c)).length / RECENT.length * 100; return p < 1 ? 'Under 1%' : `${Math.round(p)}%`; };
   function draw() {
     const { o, facts } = ex, [, end, why] = EXAMPLES.find((x) => x[0] === o.no);
     id('crumb').textContent = `Order #${o.no}`; id('lead').textContent = `#${o.no} from ${o.name} was ${end}: ${why}. Tick what made it worth a check.`;
-    id('facts').innerHTML = facts.map((x, i) => { const n = FIELDS[x.f].name, w = x.w; return `<li class="fact" data-i="${i}"><input class="ui-check" type="checkbox" id="f${i}"${x.on ? ' checked' : ''}><label for="f${i}">${n}</label><span class="fact__v">${esc(SHOW[x.f]?.(o) ?? o[x.f])}</span><span class="fact__r${x.on ? '' : ' is-off'}">${x.at === 'own' ? `<span class="ui-control ui-control--sm"><span class="ui-control__affix">More than${x.f === 'total' ? ' $' : ''}</span><input class="ui-input ui-input--num" id="s${i}" data-own inputmode="decimal" autocomplete="off" aria-label="${n}: more than" aria-describedby="e${i}" value="${whole(x.own)}"></span><span class="ui-error" id="e${i}" hidden></span>` : w.length > 1 ? `<span class="ui-select ui-select--sm"><select aria-label="${n}: how close" id="s${i}">${w.map(([, t], k) => `<option value="${k}"${k === x.at ? ' selected' : ''}>${t}</option>`).join('')}${FIELDS[x.f].kind === 'number' ? `<option value="own">${x.f === 'total' ? 'Another amount' : 'Another number'}</option>` : ''}</select></span>` : `<span>${esc(w[0][1])}</span>`}</span><span class="fact__c"></span></li>`; }).join('');
+    id('facts').innerHTML = facts.map((x, i) => { const n = x.f === 'email' ? 'Email ends in' : FIELDS[x.f].name, w = x.w; return `<li class="fact" data-i="${i}"><input class="ui-check" type="checkbox" id="f${i}"${x.on ? ' checked' : ''}><label for="f${i}">${n}</label><span class="fact__v">${esc(SHOW[x.f]?.(o) ?? o[x.f])}</span><span class="fact__r${x.on ? '' : ' is-off'}">${x.at === 'own' ? `<span class="ui-control ui-control--sm"><span class="ui-control__affix">More than${x.f === 'total' ? ' $' : ''}</span><input class="ui-input ui-input--num" id="s${i}" data-own inputmode="decimal" autocomplete="off" aria-label="${n}: more than" aria-describedby="e${i}" value="${whole(x.own)}"></span><span class="ui-error" id="e${i}" hidden></span>` : w.length > 1 ? `<span class="ui-select ui-select--sm"><select aria-label="${n}: how close" id="s${i}">${w.map(([, t], k) => `<option value="${k}"${k === x.at ? ' selected' : ''}>${t}</option>`).join('')}${FIELDS[x.f].kind === 'number' ? `<option value="own">${x.f === 'total' ? 'Another amount' : 'Another number'}</option>` : ''}</select></span>` : `<span class="${x.f === 'before' && o.before ? '' : 'is-same'}">${esc(w[0][1])}</span>`}</span><span class="fact__c"></span></li>`; }).join('');
     count();
   }
   let speak;
@@ -175,8 +189,8 @@
     const list = [...hits].sort((a, b) => (b === ex.o) - (a === ex.o)), some = more ? list.slice(0, 40) : list.slice(0, 5);
     id('list').innerHTML = some.map((o) => (o === ex.o ? orderRow(o).replace('<li>', '<li class="is-example">').replace(/<small>.*?<\/small>/, '<small>The order you started from</small>') : orderRow(o))).join(''); id('list').hidden = !n;
     id('all').hidden = n <= 5; id('all').textContent = more ? 'Show fewer' : n > 40 ? 'Show 40' : `Show all ${n}`;
-    const wait = hits.filter((o) => o.day < 5 && o !== ex.o).length; id('also').hidden = !wait; id('also-t').textContent = `Do it now for ${wait === 1 ? 'the 1 similar order' : `the ${wait} similar orders`} not packed yet`;
-    id('on').textContent = on ? 'On' : 'Off'; id('save').textContent = on ? 'Turn off rule' : 'Turn on rule'; id('save').classList.toggle('ui-btn--primary', !on);
+    const wait = hits.filter((o) => o.day < 5 && o !== ex.o).length; id('also').hidden = !wait || (on && !dirty()); id('also-t').textContent = `Do it now for ${wait === 1 ? 'the 1 similar order' : `the ${wait} similar orders`} not packed yet`;
+    head();
     clearTimeout(speak); speak = setTimeout(() => ui.say(r.length ? `${plural(others, 'other order')} ${others === 1 ? 'is' : 'are'} like it` : 'No rule yet'), 700);
   }
   id('facts').addEventListener('change', (e) => {
@@ -200,10 +214,12 @@
   id('crumb').onclick = (e) => { e.preventDefault(); ui.toast('This would go back to the order', { kind: 'info' }); };
   id('save').onclick = (e) => {
     if (e.detail > 1) return; // the second half of a double press
-    if (!on && !rule().length) { ui.toast('Tick at least one fact first', { kind: 'warn' }); id('f0').focus(); return; }
-    on = !on; const now = !id('also').hidden && id('now').checked; count(); ui.toast(on ? (now ? 'Rule is on, also for orders not packed yet' : 'Rule is on for new orders') : 'Rule is off', { kind: on ? 'good' : 'info', replace: 'on' });
+    if (on && !dirty()) { on = false; count(); ui.toast('Rule is off', { kind: 'info', replace: 'on' }); return; }
+    if (!rule().length) { ui.toast('Tick at least one fact first', { kind: 'warn' }); id('f0').focus(); return; }
+    const was = on, too = !id('also').hidden && id('now').checked; on = true; kept = snapped(); keptAll = all(); id('now').checked = false; count(); ui.toast(`${was ? 'Changes saved' : 'Rule is on for new orders'}${too ? ', and done for those not packed yet' : ''}`, { kind: 'good', replace: 'on' });
   };
-  use(8097);
+  id('drop').onclick = () => { const was = all(); back(keptAll); id('save').focus({ focusVisible: false }); ui.toast('Changes discarded', { kind: 'info', replace: 'on', action: 'Undo', onAction() { back(was); } }); };
+  use(8097); keptAll = all();
 })();
 </script>
 </body>

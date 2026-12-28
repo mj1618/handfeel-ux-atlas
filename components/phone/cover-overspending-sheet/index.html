@@ -9,7 +9,7 @@
 <body>
 <!-- handfeel:component:start -->
 <style>
-  .cos { position: relative; height: 100%; min-height: 640px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .cos { position: relative; height: 100%; min-height: 560px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
   .cos button { border: 0; margin: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; text-align: inherit; }
   .cos [hidden] { display: none !important; }
   .cos h1, .cos h2, .cos p, .cos ul { margin: 0; padding: 0; list-style: none; }
@@ -91,6 +91,7 @@
   .is-roomy .cos-big { font-size: 48px; line-height: 54px; transform-origin: 50% 60%; }
   .is-roomy .cos-need { justify-content: center; }
   @media (max-height: 780px) { .is-roomy .cos-pocket { width: 116px; height: 118px; } }
+  @media (max-width: 374px) { .cos-hole { grid-template-columns: 84px 1fr; gap: 14px; padding: 6px 16px 12px; } .cos-pocket { width: 84px; height: 86px; } .cos-big { font-size: 34px; line-height: 40px; } }
 
   .cos-pane { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; padding: 0 16px 8px; border-top: 1px solid var(--border); }
   .cos-ask { padding: 12px 8px 4px !important; font-size: 15px; line-height: 20px; font-weight: 600; }
@@ -141,11 +142,14 @@
   .cos-keys button { min-height: 48px; border-radius: 12px; background: var(--surface-2); font-size: 24px; font-weight: 500; display: grid; place-items: center; }
   .cos-keys button:active { background: var(--border); }
 
+  @media (max-height: 700px) { .cos-pad { padding-top: 0; } .cos-entry { min-height: 46px; } .cos-foot { padding: 8px 16px 14px; } .cos-keys { min-height: 210px; } }
+
   .cos-moves { padding: 4px 24px 28px !important; overflow: hidden auto; }
   .cos-moves li { display: flex; align-items: center; gap: 10px; min-height: 66px; padding: 8px 0; }
   .cos-moves li + li { border-top: 1px solid var(--border); }
   .cos-moves span { flex: 1; font-size: 16px; line-height: 20px; }
   .cos-moves small { display: block; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .cos-moves .cos-warn { color: var(--warn); }
   .cos .cos-undo { min-width: 64px; min-height: 44px; padding: 0 14px; border-radius: 22px; background: var(--surface-2); font-size: 15px; font-weight: 600; text-align: center; }
 
   .cos-ghost { position: absolute; z-index: 9; left: 0; top: 0; width: 50px; height: 50px; margin: -25px; border-radius: 50%; background: color-mix(in srgb, var(--text) 26%, transparent); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--surface) 70%, transparent); pointer-events: none; opacity: 0; transition: opacity 240ms; }
@@ -244,7 +248,7 @@
     for (const p of pots) {
       if (p.group !== group) { html += `${group ? '</ul>' : ''}<h2>${p.group}</h2><ul class="cos-group">`; group = p.group; }
       const v = seen[p.id] ?? (seen[p.id] = p.bal), bad = p.bal < 0;
-      const note = bad ? (drafts[p.id]?.length ? 'Ran over, your choices are kept' : 'Ran over, tap to cover') : p.note;
+      const note = bad ? (drafts[p.id]?.length ? 'Ran over, choices kept' : 'Ran over, tap to cover') : p.note;
       const inner = `${icon(p)}<span>${p.name}${note ? `<small>${note}</small>` : ''}</span><b class="${pillClass(v)}" data-pill="${p.id}">${usd(v)}</b>`;
       html += `<li>${bad ? `<button type="button" class="cos-row" data-cover="${p.id}">${inner}</button>` : `<div class="cos-row">${inner}</div>`}</li>`;
     }
@@ -341,7 +345,8 @@
   function goBack() {
     if (view === 'pad') { endPad(false); show('cover'); sheet.querySelector(`[data-amt=${padFor.id}]`)?.focus(); }
     else if (view === 'pick' && parts().length) { show('cover'); focusIn(); }
-    else if ((view === 'pick' || view === 'cover') && opener === $('banner') && over().length > 1) { show('which'); focusIn(); }
+    else if (view === 'cover') { parts().pop(); show('pick'); focusIn(); } // back to the list the last source was picked from
+    else if (view === 'pick' && opener === $('banner') && over().length > 1) { show('which'); focusIn(); }
     else closeSheet();
   }
   $('back').addEventListener('click', goBack);
@@ -553,6 +558,10 @@
   $('most').addEventListener('click', () => { padFor.amt = most(padFor); fresh = true; paintPad(); });
 
   /* ---- picking, dropping, finishing ---- */
+  // A press during the pour gets the whole offer, never the amount the animation happened to be showing.
+  let pour = null;
+  const endPour = () => { if (!pour) return; const { s, full } = pour; pour = null; s.amt = full; paintAmounts(); };
+  for (const type of ['pointerdown', 'keydown', 'click']) root.addEventListener(type, endPour, true);
   $('pane').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     const d = b.dataset;
@@ -568,9 +577,11 @@
       parts().push(s);
       show('cover');
       // The offer pours in: thumb, pocket and figure arrive together.
-      tween(0, full, 260, (v, end) => { if (!to || view !== 'cover' || !parts().includes(s) || s.amt > full) return; s.amt = v; paintAmounts(); if (end) slosh(50); });
+      pour = { s, full };
+      tween(0, full, 260, (v, end) => { if (pour?.s !== s) return; s.amt = v; paintAmounts(); if (end) { pour = null; slosh(50); } });
       hf.announce(`${usd(full)} from ${pot(d.from).name}. ${full === -to.bal || !gap() ? '' : 'Still to find: ' + usd(-to.bal - sum(parts()) + s.amt - full)}`);
       focusIn();
+      $('pane').scrollTop = $('pane').scrollHeight; // the new slider, not the first one
     }
   });
   function startCover(p) {
@@ -583,7 +594,7 @@
   $('go').addEventListener('click', () => {
     if (view === 'pad') { const id = padFor.id; endPad(true); show('cover'); sheet.querySelector(`[data-amt=${id}]`)?.focus(); return; }
     if ($('go').getAttribute('aria-disabled') === 'true') return;
-    const m = { to: to.id, parts: parts().filter((s) => s.amt).map((s) => ({ ...s })), when: 'Just now' };
+    const m = { to: to.id, parts: parts().filter((s) => s.amt).map((s) => ({ ...s })), when: 'Just now', was: to.bal };
     delete drafts[to.id];
     apply(m, 1);
     moves.unshift(m);
@@ -616,8 +627,14 @@
     document.querySelector(`[data-cover=${snackMove.to}]`)?.focus({ preventScroll: true });
   });
 
+  const list = (n) => n.length < 2 ? n.join('') : `${n.slice(0, -1).join(', ')} and ${n.at(-1)}`;
+  // An older move may have been spent since. Say so before Undo opens a new hole.
+  function warnUndo(m) {
+    const left = pot(m.to).bal - sum(m.parts);
+    return m.undone || left >= 0 || left === m.was ? '' : `<small class="cos-warn">Undo leaves ${pot(m.to).name} at <b style="font-weight:inherit;white-space:nowrap">${usd(left)}</b></small>`;
+  }
   function paintMoves() {
-    $('moves').innerHTML = moves.map((m, i) => `<li><span>${usd(sum(m.parts))} to ${pot(m.to).name}<small>${m.when}, from ${m.parts.map((s) => pot(s.id).name).join(' and ')}</small></span>${m.undone ? '<small>Put back</small>' : `<button type="button" class="cos-undo" data-undo="${i}" aria-label="Undo ${usd(sum(m.parts))} to ${pot(m.to).name}">Undo</button>`}</li>`).join('');
+    $('moves').innerHTML = moves.map((m, i) => `<li><span>${usd(sum(m.parts))} to ${pot(m.to).name}<small>${m.when}, from ${list(m.parts.map((s) => pot(s.id).name))}</small>${warnUndo(m)}</span>${m.undone ? '<small>Put back</small>' : `<button type="button" class="cos-undo" data-undo="${i}" aria-label="Undo ${usd(sum(m.parts))} to ${pot(m.to).name}">Undo</button>`}</li>`).join('');
   }
   $('moves').addEventListener('click', (e) => {
     const i = e.target.closest('[data-undo]')?.dataset.undo; if (!i) return;
@@ -639,7 +656,7 @@
   /* ---- keyboard ---- */
   addEventListener('keydown', (e) => {
     if (!view || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === 'Escape') { e.preventDefault(); return goBack(); }
+    if (e.key === 'Escape') { e.preventDefault(); return view === 'cover' ? closeSheet() : goBack(); } // leaving keeps the choices, Back would drop one
     if (view === 'pad') {
       if (/^\d$/.test(e.key)) { e.preventDefault(); return press(e.key); }
       if (e.key === 'Backspace') { e.preventDefault(); return press('del'); }

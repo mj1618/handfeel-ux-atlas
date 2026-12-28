@@ -88,7 +88,9 @@ The list stands under the box at full width. “2 open” next to Send is what y
 - tablet: The same two columns in landscape, the list below in portrait.
 - car: When the reply is read back, a wrong date is named: “The order says Wednesday”.
 - watch: No list. A ready phrase takes its date from the order, so there is nothing to check.
+- Equivalent to [Duplicate with leftover check](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/duplicate-with-leftover-check.md) in Template gallery pages: Copy your last project and get a list of what still belongs to the old customer.
 - Equivalent to [Underlined corrections](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/underlined-corrections.md) in Writing and filling-in help: Mistakes are underlined as you write; press one to see the fix and change or ignore it.
+- Equivalent to [Placeholder check before publishing](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/placeholder-check.md) in Text and block editors: Mark what is still missing while you write. Publish then names every gap that is left.
 
 ## Also consider
 
@@ -96,7 +98,6 @@ The list stands under the box at full width. “2 open” next to Send is what y
 - [AI-drafted reply](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/draft-to-check.md): The reply is already written. You read it, say what to change, and send it.
 - [Saved replies](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/ready-texts.md): Type / to put in a ready answer, with the name, order and date already filled in.
 - [Email compose window](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/email-compose-window.md): A window in the corner with To, Subject and text, while the page behind stays usable.
-- Alternative to [Automation test run](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/try-it-first.md) in Automation builders: Choose a real person and see every email and task they would get, with nothing sent.
 
 ## Tested by agents, not by people
 

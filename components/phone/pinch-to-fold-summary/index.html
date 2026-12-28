@@ -194,6 +194,7 @@
   let state = 'open';          // open, working, summary
   let s = 1;                   // height of the paper as a share of the screen. 1 is flat
   let top = 0;                 // where its upper edge is
+  let place = null, landed = 0; // where you were reading before a key point took you elsewhere
   let ready = false, built = false, made = false, kick = 0, strips = [];
 
   /* ---- the paper ----
@@ -297,6 +298,9 @@
     }
     made = true; state = 'summary'; fold.hidden = true; s = 0.3;
     scroll.style.visibility = 'hidden'; scroll.inert = true;
+    // Only looked something up? Then unfolding goes back to the old place. Whoever read on from there has a new place.
+    if (place !== null && Math.abs(scroll.scrollTop - landed) < 60) { scroll.scrollTop = place; built = false; }
+    place = null;
     sum.hidden = false; sum.scrollTop = 0; sum.style.opacity = ''; sum.style.transform = '';
     sum.classList.remove('is-in'); void sum.offsetWidth; sum.classList.add('is-in');
     root.classList.remove('is-folding');
@@ -313,7 +317,9 @@
     if (state === 'working') { packet.hidden = true; packet.classList.remove('is-in'); s = Math.max(s, 0.1); }
     if (to) {
       const el = $(to);
+      place = scroll.scrollTop;
       scroll.scrollTop = Math.max(0, el.offsetTop - root.clientHeight * 0.24);
+      landed = scroll.scrollTop;
       built = false;
     }
     const s0 = Math.max(0.1, s), top0 = root.clientHeight * (1 - s0) / 2;
@@ -458,11 +464,13 @@
   $('nohint').addEventListener('click', () => { $('hint').hidden = true; tab.focus(); });
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-    if (e.key === 's' || e.key === 'S') { if (state === 'open') commit(); }
+    if (e.key === 's' || e.key === 'S') { if (g) return; if (state === 'open') commit(); else open(); }
     else if (e.key === 'Escape') { if (g) { drag = null; tab.style.transform = ''; two = null; end(true); } else if (state !== 'open') open(); }
     else return;
     e.preventDefault();
   });
+  // The tip has been seen once the reader moves on. It must not sit on the text for the whole article.
+  scroll.addEventListener('scroll', () => { if (state === 'open' && scroll.scrollTop > 240 && !$('hint').contains(document.activeElement)) $('hint').hidden = true; }, { passive: true });
   addEventListener('resize', () => { built = false; draw(); });
 
   /* ---- gallery card: two fingertips fold the page, think again, fold it for good, and open it ---- */

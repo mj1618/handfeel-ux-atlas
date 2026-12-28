@@ -4,7 +4,7 @@
 Type what you can spend, and see which lines change and what you give up.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. When a quote is too high most customers say nothing and leave. Packages only offer the sums the seller chose, and a change request costs days. Here the customer types a sum and gets a firm version for it at once, from cheaper choices the seller priced beforehand. Closest: interactive quotes with priced options per line, but without a target sum. It fails when the seller prepares no cheaper choices, or when customers type less just to see how low it goes.
 
@@ -19,17 +19,17 @@ A new idea of this library, not seen in a product yet. When a quote is too high 
 
 1. Title, number, customer, end date
 2. Box on top: "What would you like to spend?" with a field, a slider from the least to the full price, one sentence with the result, and a short list of what changes and by how much
-3. The lines of the quote. A changed line has a tint, old and new price, what you get instead, what you give up, and "Keep as quoted"
+3. The lines of the quote, and "Ask Marco a question" under them. A changed line has a tint, old and new price, what you get instead, what you give up, and "Keep as quoted"
 4. Unchanged lines that could change say how much they would save, with "Use this too"
 5. Total, payments worked out for this total
 6. Side column: total, how much less, Accept this version, Back to the full quote, and that each total is a firm offer
 
 ## Flow
 
-1. The full quote shows first, without any savings on it.
+1. The full quote shows first, without any savings on it. (The demo opens one step later, with 15,000 typed.)
 2. Type 15,000 or move the slider. "3 changes bring it to $14,949."
 3. Read what each changed line gives up.
-4. Press "Keep as quoted" on one that matters. Other lines change instead, if they can.
+4. Press "Keep as quoted" on one that matters. Other lines change instead, if they can. A message names them and offers Undo.
 5. Accept this version. The window lists the changes and asks for the full name.
 
 ## Behaviour
@@ -86,4 +86,14 @@ The box comes first and is as wide as the screen. The button stands under the te
 ## Also consider
 
 - [Good, better, best packages](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/good-better-best.md): Three versions side by side, extras to tick, and a total that follows.
-- [Quote with change requests](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/ask-for-a-change.md): Press a line to say what should differ. The next version shows only what changed.
+- [Quote with change requests](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/ask-for-a-change.md): Say on each line what should differ. The next version shows only what changed.
+- Alternative to [Reverse calculator](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/reverse-calculator.md) in Checkers and calculators: Type the result you can live with and see which inputs would get you there.
+
+## Tested by agents, not by people
+
+- Feel: The only page that answers "two thousand too much" by itself, with a firm price and what it costs you. Keeping one thing can change many others.
+- Reached 10 of 10 goals, 1 presses on average, ease 6.4 of 7
+- Easy: Typing a sum gave a price just under it at once, with nothing to wait for; Every saving says what you give up; The lowest price is said plainly, with the reason
+- Hard: Keeping the tiles brought in four other changes. It says which, but that is a lot to take in; The seller has to price a cheaper choice for each line first
+- Still open: It only works when the seller has priced cheaper choices beforehand. With one or two of them, packages or a change request do as well.
+- Verdict: ship-with-caveats

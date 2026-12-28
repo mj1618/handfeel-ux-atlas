@@ -99,6 +99,16 @@
   .wcs-snack button:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
   .wcs-dot { position: absolute; z-index: 95; left: 0; top: 0; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: rgb(255 255 255 / .42); box-shadow: 0 0 0 1.5px rgb(0 0 0 / .35); pointer-events: none; opacity: 0; transition: opacity var(--dur-2); }
 
+  /* A short phone: everything under the open card still has to fit above the pile. */
+  @media (max-height: 760px) {
+    .wcs .wcs-pile { height: 68px; }
+    .wcs-more { top: 326px; bottom: 68px; gap: 8px; padding: 2px; margin: 0 -2px; overflow: hidden auto; touch-action: pan-y; scrollbar-width: none; }
+    .wcs .wcs-go, .wcs .wcs-soft { height: 46px; }
+    .wcs-list li:nth-child(n+2) { display: none; }
+    .wcs-code { padding: 12px; } .wcs-code svg[width="184"] { width: 124px; height: 124px; }
+    .wcs-reader { gap: 6px; padding-top: 0; } .wcs-reader svg { width: 76px; height: 76px; }
+    .wcs.is-open .wcs-snack { bottom: 8px; } /* over the pile, so the arrows stay free for the next step */
+  }
   @media (prefers-reduced-motion: reduce) {
     .wcs *, .wcs *::before, .wcs *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; }
     .wcs-go:active, .wcs-soft:active { transform: none; }
@@ -116,7 +126,7 @@
   </div>
   <section class="wcs-more" id="wcs-more" aria-label="Card details"></section>
   <button type="button" class="wcs-pile" id="wcs-pile" aria-label="Put the card back" hidden></button>
-  <div class="wcs-snack" id="wcs-snack"><span></span><button type="button">Undo</button></div>
+  <div class="wcs-snack" id="wcs-snack"><span></span><button type="button" aria-keyshortcuts="Control+Z Meta+Z">Undo</button></div>
 </main>
 
 <script>
@@ -125,6 +135,7 @@
   const root = document.getElementById('wcs'), view = $('view'), deck = $('deck'), more = $('more');
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const H = 212, HOLD = 350;
+  const tell = (text) => { if (!hf.preview) hf.announce(text); };
 
   /* ---- the cards, all invented ---- */
   const wave = (y, a) => `<path d="M-10 ${y}q22-${a} 45 0t45 0 45 0 45 0 45 0 45 0 45 0 45 0"/>`;
@@ -170,7 +181,7 @@
   deck.append(tag, empty);
   empty.hidden = true;
 
-  let open = null, drag = null, pressed = null, tagOn = 'harbour', tagOff = 0, tagV = 0;
+  let artFit = '', open = null, drag = null, pressed = null, tagOn = 'harbour', tagOff = 0, tagV = 0;
   const all = () => [...groups.pay, ...groups.pass, ...groups.old];
   const groupOf = (id) => Object.keys(groups).find((g) => groups[g].includes(id));
   const front = () => groups.pay[groups.pay.length - 1];
@@ -195,6 +206,8 @@
   function layout({ stagger = 0, pull = 0 } = {}) {
     const s = slots(), top = view.scrollTop, room = view.clientHeight;
     deck.style.height = `${s.height}px`;
+    const fit = deck.clientWidth < 356 ? 'xMidYMid meet' : 'xMidYMid slice'; // a narrow card shrinks its picture, it never cuts a seat number
+    if (fit !== artFit) { artFit = fit; for (const svg of deck.querySelectorAll('.wcs-art')) svg.setAttribute('preserveAspectRatio', fit); }
     $('l-pay').style.transform = 'translateY(4px)';
     $('l-pass').style.transform = `translateY(${s.passLabel + 2}px)`; $('l-pass').hidden = !groups.pass.length;
     $('l-old').style.transform = `translateY(${s.oldLabel + 2}px)`; $('l-old').hidden = !groups.old.length;
@@ -205,7 +218,7 @@
       if (open === id) y = top + 10;
       else if (open) { // the pile at the bottom edge. While the open card is pulled down it starts to come apart again
         const deep = others.length - 1 - others.indexOf(id);
-        y = top + room - 38 - deep * 9;
+        y = top + room - 38 - deep * (innerHeight <= 760 ? 5 : 9);
         size = 1 - Math.min(deep, 7) * .012;
         y += (s.at[id] - y) * pull; size += (1 - size) * pull;
       } else if (drag && drag.id !== id && groupOf(id) === drag.group) {
@@ -297,7 +310,7 @@
     layout({ stagger: 16 });
     fade();
     if (!hf.preview) cards[id].btn.focus({ preventScroll: true });
-    hf.announce(`${CARDS[id].full} is out of the stack`);
+    tell(`${CARDS[id].full} is out of the stack`);
   }
   function putBack() {
     if (!open) return;
@@ -312,27 +325,28 @@
   function settleTucks() { for (const id in cards) { const c = cards[id]; if (c.tuck !== null) { c.tuck = null; c.cover = 0; c.el.style.clipPath = ''; } } }
 
   /* ---- order, and undo ---- */
-  let snackTimer, restore = null;
+  let snackTimer, restore = null, stay = 6000;
   const snapshot = () => { const g = structuredClone(groups); return () => { groups = g; }; };
-  function snack(text, undo) {
-    restore = undo;
+  function snack(text, undo, ms = 6000) {
+    restore = undo; stay = ms;
     $('snack').firstElementChild.textContent = text;
     $('snack').classList.add('is-on');
-    hf.announce(`${text}. Undo is available.`);
+    tell(`${text}. Undo is available.`);
     hideLater();
   }
-  function hideLater() { clearTimeout(snackTimer); snackTimer = setTimeout(() => { if ($('snack').contains(document.activeElement)) return hideLater(); hideSnack(); }, 6000); }
+  function hideLater() { clearTimeout(snackTimer); snackTimer = setTimeout(() => { if ($('snack').contains(document.activeElement)) return hideLater(); hideSnack(); }, stay); }
   const hideSnack = () => { $('snack').classList.remove('is-on'); restore = null; };
-  $('snack').lastElementChild.addEventListener('click', () => {
+  $('snack').lastElementChild.addEventListener('click', undoLast);
+  function undoLast() {
     const was = restore, had = $('snack').contains(document.activeElement);
     if (!was) return;
     hideSnack(); settleTucks(); was();
     if (open && !groupOf(open)) open = null;
     syncDom(); layout({ stagger: 10 });
     if (open) details();
-    hf.announce(front() ? `Undone. ${CARDS[front()].full} is your default` : 'Undone');
+    tell(front() ? `Undone. ${CARDS[front()].full} is your default` : 'Undone');
     if (had) (cards[open] ?? cards[front()])?.btn.focus({ preventScroll: true });
-  });
+  }
   const place = (id) => { const list = groups[groupOf(id)]; return `${list.indexOf(id) + 1} of ${list.length}`; };
   function moved(id, wasFront, undo) {
     if (front() !== wasFront) snack(`${CARDS[front()].full} is now your default`, undo);
@@ -340,7 +354,7 @@
   }
   function move(id, step) { // without dragging
     const list = groups[groupOf(id)], i = list.indexOf(id), to = clamp(i + step, 0, list.length - 1);
-    if (to === i) return hf.announce(step < 0 ? 'Already at the back' : 'Already at the front');
+    if (to === i) return tell(step < 0 ? 'Already at the back' : 'Already at the front');
     const undo = snapshot(), was = front();
     list.splice(i, 1); list.splice(to, 0, id);
     syncDom(); layout(); moved(id, was, undo);
@@ -361,12 +375,12 @@
     if (!group) { c.tx = -440; c.ty = c.y; c.next = null; c.el.inert = true; wake(); setTimeout(() => { if (!groupOf(id)) c.el.classList.add('is-gone'); }, hf.reducedMotion ? 0 : 700); }
     else { syncDom(); layout(); }
     const text = group === 'old' ? `${CARDS[id].name} moved to Expired passes` : group ? `${CARDS[id].name} is back with your passes` : `${CARDS[id].name} removed${was === id && front() ? `. ${CARDS[front()].full} is now your default` : ''}`;
-    snack(text, undo);
+    snack(text, undo, group ? 6000 : 12000); // a lost card is worth more time than a moved one
     if (!hf.preview && !group) (cards[front()] ?? cards[all()[0]])?.btn.focus({ preventScroll: true });
   }
   empty.firstChild.addEventListener('click', () => {
     groups.pay = [...PAYMENTS]; syncDom(); layout({ stagger: 40 });
-    hf.announce('Your three sample cards are back');
+    tell('Your three sample cards are back');
     cards[front()].btn.focus({ preventScroll: true });
   });
 
@@ -414,7 +428,7 @@
     else if (act === 'remove') drop(id);
     else if (act === 'used') drop(id, 'old');
     else if (act === 'unuse') drop(id, 'pass');
-    else if (act === 'flip') { const on = cards[id].el.classList.toggle('is-flipped'); b.textContent = on ? 'See the front' : 'See the back'; hf.announce(on ? CARDS[id].rear.replace(/<[^>]+>/g, ' ') : 'Front of the ticket'); }
+    else if (act === 'flip') { const on = cards[id].el.classList.toggle('is-flipped'); b.textContent = on ? 'See the front' : 'See the back'; tell(on ? CARDS[id].rear.replace(/<[^>]+>/g, ' ') : 'Front of the ticket'); }
   });
 
   let payTimer;
@@ -424,7 +438,7 @@
     hideSnack();
     more.innerHTML = `<div class="wcs-reader"><svg viewBox="0 0 108 108" aria-hidden="true"><path class="wcs-wave" d="M37 42a22 22 0 0 1 0 24"/><path class="wcs-wave" d="M52 32a40 40 0 0 1 0 44"/><path class="wcs-wave" d="M67 22a58 58 0 0 1 0 64"/></svg><h2 tabindex="-1">Hold near the reader</h2>${once}<button type="button" class="wcs-soft" data-do="cancel" style="padding:0 34px">Cancel</button></div>`;
     more.querySelector('h2').focus({ preventScroll: true });
-    hf.announce('Hold near the reader');
+    tell('Hold near the reader');
     c.ty = view.scrollTop + 1; wake(); // the card leans towards the reader
     stopPay();
     payTimer = setTimeout(() => {
@@ -432,7 +446,7 @@
       const stay = id !== front() ? `Default stays ${CARDS[front()].full}` : `With ${CARDS[id].full}`;
       more.innerHTML = `<div class="wcs-reader"><svg class="is-yes" viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="42"/><path pathLength="1" d="M35 55l13 13 26-28"/></svg><h2 tabindex="-1">Paid 6.40 at Ferry kiosk</h2><p>${stay}</p><button type="button" class="wcs-go" data-do="over" style="padding:0 34px">Done</button></div>`;
       more.querySelector('h2').focus({ preventScroll: true });
-      hf.announce(`Paid 6.40 at Ferry kiosk. ${stay}`);
+      tell(`Paid 6.40 at Ferry kiosk. ${stay}`);
       navigator.userActivation?.hasBeenActive && navigator.vibrate?.([12, 60, 24]);
       c.ty = view.scrollTop + 10; c.v = 260; wake();
     }, 1200);
@@ -479,7 +493,7 @@
     root.classList.add('is-dragging');
     navigator.userActivation?.hasBeenActive && navigator.vibrate?.(14);
     layout();
-    hf.announce(`Holding ${CARDS[id].name}, ${place(id)}`);
+    tell(`Holding ${CARDS[id].name}, ${place(id)}`);
   }
   function carry(y) {
     const c = cards[drag.id], list = groups[drag.group], s = slots(), base = s[drag.group], end = base + (list.length - 1) * s.peek;
@@ -507,7 +521,7 @@
     layout();
     const changed = groups[group].indexOf(id) !== from;
     setTimeout(() => { swallow = false; if (drag) return; syncDom(); }, 40);
-    if (changed) { if (hf.preview) return; moved(id, was, undo); } else hf.announce(`${CARDS[id].name} stays ${place(id)}`);
+    if (changed) { if (hf.preview) return; moved(id, was, undo); } else tell(`${CARDS[id].name} stays ${place(id)}`);
   }
 
   addEventListener('pointermove', (e) => {
@@ -564,6 +578,7 @@
 
   /* ---- keyboard ---- */
   document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && restore && !drag) { e.preventDefault(); undoLast(); return; }
     if (e.ctrlKey || e.metaKey) return;
     if (e.key === 'Escape') { if (drag) release(false); else if (more.querySelector('[data-do=cancel]')) more.querySelector('[data-do=cancel]').click(); else putBack(); return; }
     const step = { ArrowUp: -1, ArrowDown: 1 }[e.key];

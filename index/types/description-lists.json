@@ -20,7 +20,11 @@
   "copy to clipboard",
   "reveal secret",
   "masked field",
-  "show more fields"
+  "show more fields",
+  "last verified",
+  "data freshness",
+  "confirm contact details",
+  "stale data"
  ],
  "tags": [
   "record",
@@ -60,6 +64,11 @@
    "if": "The record has more than about 25 details",
    "use": "few-then-all",
    "because": "Five answer most visits. For the rest, search is faster than scrolling."
+  },
+  {
+   "if": "A phone number or address is often out of date when somebody uses it",
+   "use": "last-confirmed",
+   "because": "The date shows what not to trust. The question comes when the answer is at hand."
   }
  ],
  "compare": {
@@ -112,6 +121,13 @@
     "Not needed",
     "No",
     "Search stays at the top"
+   ],
+   "last-confirmed": [
+    "Fair, two lines each",
+    "Two presses, or one Yes",
+    "Not needed",
+    "Says when and how confirmed",
+    "Question full width, large buttons"
    ]
   }
  },
@@ -136,7 +152,8 @@
   "Eight links that all read \"Change\" to a screen reader. Each needs the name of its value.",
   "The number of dots gives away the length of a secret. Always show the same number.",
   "A copied account number brings its spaces along and the bank form refuses it.",
-  "Values are cut off with dots. In a record the value is the point: let it wrap."
+  "Values are cut off with dots. In a record the value is the point: let it wrap.",
+  "An old value looks exactly like a fresh one. Where a wrong phone number or address costs something, show when it was last right."
  ],
  "usedIn": [
   "record-pages",
@@ -221,6 +238,30 @@
    "url": "https://support.google.com/accounts/answer/27442",
    "publisher": "Google",
    "howUsed": "Each personal detail is an entry that opens its own short page with the question and Save.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "How do I mark a phone number as wrong or good",
+   "url": "https://help.lemlist.com/en/articles/16957914-how-do-i-mark-a-phone-number-as-wrong-or-good",
+   "publisher": "lemlist",
+   "howUsed": "A number is not verified, good or wrong, with who said so and a \"Last check\" date under the field. Nothing asks while the number is in use.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "How content is verified in Guru",
+   "url": "https://help.getguru.com/docs/verifying-and-unverifying-cards",
+   "publisher": "Guru",
+   "howUsed": "A named person confirms that content is still right, prompted by reminders at an interval. The reminder comes on a schedule, not at the moment of use.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Patient registrar playbook, chapter 2",
+   "url": "https://playbook.healthit.gov/playbook/registrar/chapter-2",
+   "publisher": "HealthIT.gov",
+   "howUsed": "Give people the stored details and have them verified, instead of asking whether anything has changed. Basis for asking about one stored value.",
    "accessed": "2026-12-28",
    "verified": true
   }
@@ -1049,7 +1090,12 @@
     "property",
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "description-lists/last-confirmed",
+     "as": "alternative"
+    }
+   ],
    "origin": "sourced",
    "path": "web/data-display/description-lists/few-then-all.html",
    "preview": "web/data-display/description-lists/previews/few-then-all.jpg",
@@ -1058,6 +1104,158 @@
     489
    ],
    "previewPhone": "web/data-display/description-lists/previews/few-then-all-phone.jpg"
+  },
+  {
+   "id": "last-confirmed",
+   "name": "Last confirmed dates",
+   "usefulness": 47,
+   "idea": "Details show when they were last confirmed. Use an old one and it asks if it is still right.",
+   "bestFor": "Phone numbers, addresses and contacts of customers, suppliers and patients, where a wrong one costs a call, a parcel or an unpaid bill.",
+   "avoidWhen": "Customers keep their own details up to date in an account, or the values do not age: tax number, plan, contract dates.",
+   "tradeoffs": {
+    "gains": [
+     "An old value no longer looks like a fresh one",
+     "One question, about the value in use, when the answer is at hand",
+     "The record gets fresher each time it is used"
+    ],
+    "costs": [
+     "Every such value needs a date and a source",
+     "People can press Yes without knowing",
+     "Two lines per value, so fewer fit"
+    ]
+   },
+   "seenIn": [],
+   "origin": "original",
+   "newIdea": "The other options show a number from 2021 exactly like one from yesterday. lemlist has a \"Last check\" date under a phone number, but somebody must go and mark it. Guru reminds an expert on a schedule. Closest here is customer-profiles/details-to-confirm, a list of up to three questions per call. This has no list: only the value in use asks, in its row or in the order it is needed for. It fails if people press Yes to be rid of it, so it never blocks, and skipping leaves the old date.",
+   "spec": {
+    "anatomy": [
+     "One row per value: label (116 px), value with a pencil, and at the right end the button that uses it: Call, Email, Send invoice, New order.",
+     "Under a value that can go out of date: \"Confirmed 9 days ago\", 13 px grey. Older than a year: dark text and a clock.",
+     "Values we set ourselves, or that do not age, have no date: plan, seats, renewal.",
+     "The question stands at the right end of the row, where the button was: \"Still Hannah's number?\", Yes, Change, Not sure.",
+     "In an order or invoice dialog the same question stands under the value, with Yes and Change only.",
+     "Last line of the card: which values are over a year old, and that the question comes when they are used."
+    ],
+    "flow": [
+     "Press Call. The head of the card says \"Calling Hannah\", then \"On a call with Hannah 0:03\" and End call.",
+     "When the call is answered, and the number is old, the question takes the place of the button.",
+     "Press Yes. The date reads \"Confirmed just now\" and Undo stands in the row.",
+     "Or press Change. The value becomes a field with everything selected. Enter saves, and the date reads \"Changed just now\".",
+     "Or press Not sure, or go on working. The old date stays and the next use asks again.",
+     "Press New order. The dialog shows items, total and the delivery address with its date and question. Create order works with or without an answer.",
+     "Press a date to see how we know: \"20 Nov 2024. A delivery was signed for here.\" and the button \"It is still right\"."
+    ],
+    "behaviour": [
+     "Old means more than 12 months since the last confirmation, or never confirmed. Set the limit per kind of value.",
+     "Ask only about the value in use, one question at a time. A fresh value never asks.",
+     "Ask when the answer can be known: in a call after somebody picks up, in an order or invoice before it goes out.",
+     "The question never blocks. Sending without an answer leaves the date as it was: sending is not proof.",
+     "Proof counts without a question: a mail written from the address, a signed delivery. The date line then names it.",
+     "Proof against counts too: when mail bounces the date is replaced by \"Mail came back yesterday\" in red, and the dialog makes Change the main button. The other one reads \"Send anyway\".",
+     "For 400 ms after an answer further presses are ignored, because Call or a field now lies under the pointer.",
+     "The dialog keeps its height when the question goes, so Send stays in place.",
+     "A new value is dated today.",
+     "In a dialog, \"Only for this order\" uses another address once and leaves the customer as it is.",
+     "Undo takes back the value and its date together. It stays until the next change, without a timer.",
+     "Age in words: today, yesterday, days up to 14, weeks up to 2 months, months up to 2 years, then years.",
+     "The pencil edits any value at any time, with the same field and rules as click-to-edit.",
+     "On a wide screen the question fills free space beside the value, so no row moves."
+    ],
+    "states": [
+     "Asking (first view of the demo): in a call, question in the phone row.",
+     "At rest: dates under values, clock on the old ones.",
+     "Changing: field with Save and Cancel. Cancel returns to the question.",
+     "Confirmed: \"Confirmed just now\" and Undo.",
+     "In an order: dialog with the question under the address.",
+     "Known to be wrong: \"Mail came back yesterday\" in red.",
+     "All fresh: only grey dates, no question. Last line: \"Everything that can go out of date was confirmed in the last 12 months.\"",
+     "Not saved: \"Not saved. Check your connection.\" in red in place of the date, Try again, Undo."
+    ],
+    "keyboard": [
+     "Tab: value, its date, then the button that uses it. In a question: Yes, Change, Not sure.",
+     "When a question comes up in a row or dialog, focus is on the question itself, so a second Enter answers nothing.",
+     "Enter: saves a field. Escape: cancels it, or closes the question as Not sure.",
+     "After an answer in a dialog, focus goes to the value, so a second Enter neither sends nor closes."
+    ],
+    "phone": "Label above value, date below it, the button on the label line. The question opens under the date over the full width, with three 44 px buttons, and pushes the rows below down. The head shows only the time and End call. Orders and invoices come as a bottom sheet.",
+    "a11y": [
+     "The question is a group named by its text, and is read out when it appears.",
+     "Age is in words. The clock and the colour only repeat it.",
+     "The date button is named \"Confirmed 14 months ago, Phone. How we know\".",
+     "\"Phone: (02) 5550 0142. Confirmed just now.\" is read out after an answer."
+    ],
+    "copy": [
+     "Ask the way people speak: \"Still Hannah's number?\", not \"Verify contact data\".",
+     "\"Confirmed\", never \"Verified\": a person said so, no system checked it.",
+     "\"Never confirmed\" for imported values, not an empty date.",
+     "\"Not sure\" is an honest answer and stands beside Yes."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "After a call to a saved customer, one card asks whether the number was right."
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "For drivers: on arrival, \"Still the back entrance?\" with two large buttons."
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "sign-in-on-kiosk",
+     "how": "At check-in the visitor sees the stored phone and address and confirms or corrects them."
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "The assistant reads the address back before it places the order, and stores a yes with the date."
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "One line in an order confirmation: where it goes, and a link to change it."
+    }
+   ],
+   "alternatives": [
+    "press-a-value",
+    "few-then-all",
+    "customer-profiles/details-to-confirm",
+    "change-history/field-history-popover"
+   ],
+   "states": [
+    "asking",
+    "rest",
+    "changing",
+    "confirmed",
+    "in-an-order",
+    "proved-wrong",
+    "all-fresh",
+    "not-saved"
+   ],
+   "height": 700,
+   "width": "container",
+   "apps": [
+    "crm",
+    "commerce",
+    "health",
+    "support",
+    "booking"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "health-screen/pre-visit-check-in",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/data-display/description-lists/last-confirmed.html",
+   "preview": "web/data-display/description-lists/previews/last-confirmed.jpg",
+   "previewSize": [
+    864,
+    709
+   ],
+   "previewPhone": "web/data-display/description-lists/previews/last-confirmed-phone.jpg"
   }
  ],
  "created": "2026-12-28",
@@ -1081,7 +1279,9 @@
    "Three more people start there on Monday. They need 28 licences, not 25.",
    "Hard: they grow to 60 people. That is more than their present package allows.",
    "You corrected the wrong fact and it is already stored. Put it back.",
-   "Take the address for writing to them into another program, letter for letter."
+   "Take the address for writing to them into another program, letter for letter.",
+   "Which of these would you not bet on any more?",
+   "You reach her on the stored number. Leave a sign for the next colleague that it works."
   ],
   "options": {
    "facts-in-groups": {
@@ -1138,28 +1338,28 @@
     "verdict": "ship",
     "openIssues": [],
     "tested": {
-     "goals": 9,
+     "goals": 13,
      "reached": 9,
-     "presses": 2.1,
+     "presses": 1.8,
      "wrongTurns": 2,
      "firstPressRight": 7,
-     "ease": 6.2,
+     "ease": 4.6,
      "byWidth": {
       "390": {
-       "goals": 4,
+       "goals": 6,
        "reached": 4,
-       "presses": 2,
+       "presses": 1.7,
        "wrongTurns": 1,
        "firstPressRight": 3,
-       "ease": 6.3
+       "ease": 4.5
       },
       "1280": {
-       "goals": 5,
+       "goals": 7,
        "reached": 5,
-       "presses": 2.2,
+       "presses": 1.9,
        "wrongTurns": 1,
        "firstPressRight": 4,
-       "ease": 6.2
+       "ease": 4.7
       }
      }
     }
@@ -1302,28 +1502,72 @@
      "Reading only. Where people also correct records, add click-to-edit values to these rows"
     ],
     "tested": {
-     "goals": 6,
+     "goals": 10,
      "reached": 3,
-     "presses": 0.2,
+     "presses": 0.5,
      "wrongTurns": 0,
      "firstPressRight": 3,
-     "ease": 3.7,
+     "ease": 2.6,
      "byWidth": {
       "390": {
-       "goals": 1,
+       "goals": 3,
        "reached": 1,
-       "presses": 0,
+       "presses": 0.7,
        "wrongTurns": 0,
        "firstPressRight": 1,
-       "ease": 7
+       "ease": 3
       },
       "1280": {
-       "goals": 5,
+       "goals": 7,
        "reached": 2,
-       "presses": 0.2,
+       "presses": 0.4,
        "wrongTurns": 0,
        "firstPressRight": 2,
-       "ease": 3
+       "ease": 2.4
+      }
+     }
+    }
+   },
+   "last-confirmed": {
+    "feel": "I saw at once which details had gone stale. The question came when I had the answer, and one press was enough.",
+    "easy": [
+     "A clock and the words mark the old values, and the last line names them",
+     "Call, then Yes: the date was fresh after two presses",
+     "An invoice and an order went out without an answer too, and the old date stayed",
+     "For the rest it works as fast as click-to-edit"
+    ],
+    "hard": [
+     "Two lines per value, so a phone shows about five values before scrolling",
+     "Values that depend on each other have an order, as in click-to-edit",
+     "On a phone the question pushes the rows below down"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "The idea held up for finding and refreshing old values. Whether people press Yes without knowing cannot be seen in a test by an agent"
+    ],
+    "tested": {
+     "goals": 13,
+     "reached": 13,
+     "presses": 1.8,
+     "wrongTurns": 2,
+     "firstPressRight": 11,
+     "ease": 6.4,
+     "byWidth": {
+      "390": {
+       "goals": 6,
+       "reached": 6,
+       "presses": 1.7,
+       "wrongTurns": 1,
+       "firstPressRight": 5,
+       "ease": 6.3
+      },
+      "1280": {
+       "goals": 7,
+       "reached": 7,
+       "presses": 1.9,
+       "wrongTurns": 1,
+       "firstPressRight": 6,
+       "ease": 6.4
       }
      }
     }
@@ -1359,6 +1603,11 @@
     "for": "Records with dozens of details",
     "option": "few-then-all",
     "why": "The asked date was among the five on top, and one typed word found a detail out of 41."
+   },
+   {
+    "for": "Phone numbers and addresses that go out of date",
+    "option": "last-confirmed",
+    "why": "The only one of the three tried on it that showed which values are old, with no press, and that noted a working number, with 2 presses. A plain change was as fast as click-to-edit."
    }
   ],
   "fixed": [
@@ -1487,6 +1736,30 @@
     "severity": "minor",
     "what": "The card did not say when the plan renews, though its dialogs speak of that date",
     "fix": "A Renews row with its badge, in place of Customer since"
+   },
+   {
+    "option": "last-confirmed",
+    "severity": "major",
+    "what": "The second press of a double click on Yes or Cancel fell on what came up in the same place, such as Call or a field, or it selected text in the dialog.",
+    "fix": "Presses within 400 ms after an answer are ignored, in the rows and in the whole dialog. The focus stays where it was put."
+   },
+   {
+    "option": "last-confirmed",
+    "severity": "major",
+    "what": "With an invoice address that was known to be wrong, Send was still the strongest button.",
+    "fix": "Change is now the main button, and the other one says Send anyway."
+   },
+   {
+    "option": "last-confirmed",
+    "severity": "minor",
+    "what": "In the dialog the Send button moved up when the question went away.",
+    "fix": "The dialog keeps its height."
+   },
+   {
+    "option": "last-confirmed",
+    "severity": "minor",
+    "what": "On a phone the label sat lower than the button beside it, and the button touched the line above.",
+    "fix": "Label and button share one centre line, with even space around them."
    }
   ]
  }

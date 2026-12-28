@@ -4,7 +4,7 @@
 Today’s calls, emails and visits on the left; the person, the reason and the form beside them.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who call, write and visit all day, with 5 to 40 contacts to handle
 - Avoid when: Managers want totals, or hundreds of equal calls have to be made: use a call queue. Take pipelines/list-by-next-step when the list is about deals and a short form in the row is enough; this one when people need the customer's history beside each task
@@ -40,8 +40,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Saving needs a result and a next step. “Left a message” and “No answer” fill in “tomorrow”
 - For an email the next step is “No answer? Remind me”, filled in with three days
 - “Later” moves the task to tomorrow, Thursday or next Monday. It is counted as moved, not as done
-- Cancel keeps a changed email text until the page is closed
-- Undo for 10 seconds brings back the task, the note and the next step
+- What is typed is kept for each person: after Cancel, after going back to the list and after opening somebody else. It is there again when the form opens
+- Undo for 10 seconds takes the entry back and opens the form again with the result, the note and the day still filled in. It says “Called”, and nothing is dialled
 - The search finds people, companies, deals and telephone numbers and opens the contact in the panel
 
 ## States
@@ -94,3 +94,11 @@ The list fills the screen. A row opens the contact as its own page with a back a
 - [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
 - [Next best action cards](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+
+## Tested by agents, not by people
+
+- Feel: Never leaves you wondering what to do next. Each save brings up the next person.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 6.3 of 7
+- Easy: Whom to contact first, with the reason in a sentence; A next step is part of every save; Words survive Cancel, another contact and Undo
+- Hard: The longest way to a plain note: 6 presses, because result and day are required; On a phone the facts about the other contact stand below the history
+- Verdict: ship

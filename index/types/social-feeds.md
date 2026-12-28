@@ -4,13 +4,13 @@
 See what the people and groups I follow have posted, answer, and know when I am up to date.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 59 of 100, which is how likely a normal product needs this. Also called: social feed, social media feed, news feed, timeline, activity feed, home feed, community feed, community home page, forum front page, feed layout, infinite scroll, discussion list.
+7 options, most useful first. Usefulness 59 of 100, which is how likely a normal product needs this. Also called: social feed, social media feed, news feed, timeline, activity feed, home feed, community feed, community home page, forum front page, feed layout, infinite scroll, discussion list, following feed, wall of posts.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If you are not sure, or the community is small and mostly on phones: **Single-column feed** (`single-column-feed`). Everybody knows it, answering is three presses, and it says clearly when you have seen all.
-- If people belong to several groups, and there are events: **Three-column social layout** (`three-column-social-layout`). One press shows one group. Do not put anything only at the right: narrow screens drop it.
+- If you are not sure, or the community is small and mostly on phones: **Single-column feed** (`single-column-feed`). Everybody knows it, answering is two presses, and it says clearly when you have seen all.
+- If people belong to several groups, and there are events: **Three-column social layout** (`three-column-social-layout`). One press shows one group, one more the questions nobody answered. Put nothing only at the right: narrow screens drop it.
 - If posts are questions or links, and people choose by title: **Compact headline feed** (`compact-headline-feed`). About 22 titles at once where cards show one or two, and Next leads through the new ones.
 - If the picture is the post, and people look for ideas to keep: **Masonry picture feed** (`masonry-picture-feed`). Several pictures compete at once and one press saves. It cannot say what is new or when you are done.
 - If people should read once a day and then stop: **Daily digest** (`daily-digest-feed`). It has a real end. Bad for reading one group or for quick answers. Works beside any other layout.
@@ -33,17 +33,17 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Single-column feed (`single-column-feed`)
 
-One post under another, newest first, with a clear end after the new ones. Best for: Small and middle-sized communities, team news, and anything mostly read on a phone. Avoid when: People follow hundreds of others, or choose by title and skip most posts. In the test: Nothing to work out. It reads slowly but says honestly when you have seen everything.
+One post under another, newest first, with a clear end after the new ones. Best for: Small and middle-sized communities, team news, and anything mostly read on a phone. Avoid when: People follow hundreds of others, or choose by title and skip most posts. Take stacked-lists/stream-with-an-end when a few people post news and the others read; this one when members write posts themselves and need groups, order and mute. In the test: Nothing to work out. It reads slowly but says honestly when you have seen everything.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/single-column-feed.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/previews/single-column-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/previews/single-column-feed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/single-column-feed.html)
 
 ### 2. Three-column social layout (`three-column-social-layout`)
 
-Groups at the left, the feed in the middle, events and people at the right. Best for: Communities and company networks with several groups, events and people to discover, used at a desk. Avoid when: There are no groups. Two thin side columns around a simple feed are only noise. In the test: The same feed, with the groups always one press away. The right side is easy to ignore.
+Groups at the left, the feed in the middle, events and people at the right. Best for: Communities and company networks with several groups, events and people to discover, used at a desk. Avoid when: There are no groups. Two thin side columns around a simple feed are only noise. In the test: The same feed, with every group and every open question one press away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/three-column-social-layout.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/previews/three-column-social-layout.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/previews/three-column-social-layout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/three-column-social-layout.html)
 
 ### 3. Compact headline feed (`compact-headline-feed`)
 
-One text line per post with votes and answers, about 22 on a screen. Best for: Forums, questions and links, where busy readers pick two titles and skip twenty. Avoid when: Pictures or short remarks without a title carry the meaning. In the test: Fast and dry. Six new titles are taken in at one look; reading means going in and out.
+One text line per post with votes and answers, about 22 on a screen. Best for: Forums, questions and links, where busy readers pick two titles and skip twenty. Avoid when: Pictures or short remarks without a title carry the meaning. In the test: Fast and dry. The whole of the news is six lines, and the one without an answer stands out.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/compact-headline-feed.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/previews/compact-headline-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/previews/compact-headline-feed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/compact-headline-feed.html)
 
 ### 4. Daily digest (`daily-digest-feed`)
@@ -53,7 +53,7 @@ Once a day, one finished page: open questions, the best posts, the rest as title
 
 ### 5. Masonry picture feed (`masonry-picture-feed`)
 
-A wall of pictures in columns; press one to read it, or save it for later. Best for: Ideas, craft, design, shops and food: places where people look around and collect. Avoid when: People need to talk, find something again, or read in the order of time. In the test: Pleasant to look around in, useless for keeping up.
+A wall of pictures in columns; press one to read it, or save it for later. Best for: Ideas, craft, design, shops and food: places where people look around and collect. Avoid when: People need to talk, find something again, or read in the order of time. Take card-grids/masonry-columns when you only need the grid for your own pictures; this one when members post the pictures and people save them. In the test: Pleasant to look around in, useless for keeping up.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/masonry-picture-feed.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/previews/masonry-picture-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/previews/masonry-picture-feed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/masonry-picture-feed.html)
 
 ### 6. Full-screen one-at-a-time feed (`full-screen-one-at-a-time-feed`)
@@ -63,7 +63,7 @@ One post or film fills the screen; swipe up for the next. Best for: Short films 
 
 ### 7. Multi-column deck (`multi-column-deck`)
 
-Several feeds side by side, each scrolling on its own; you choose the columns. Best for: Community managers, support and press teams that watch several groups or topics all day. Avoid when: Members come to read for pleasure, or most use a phone. In the test: Everything is there at once. Good for work, tiring for reading.
+Several feeds side by side, each scrolling on its own; you choose the columns. Best for: Community managers, support and press teams that watch several groups or topics all day. Avoid when: Members come to read for pleasure, or most use a phone. In the test: Quick once the columns fit your work, and a wall of posts before that.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/multi-column-deck.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/previews/multi-column-deck.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/previews/multi-column-deck-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-feeds/multi-column-deck.html)
 
 ## Pitfalls
@@ -80,35 +80,37 @@ Several feeds side by side, each scrolling on its own; you choose the columns. B
 - An empty first page for new members instead of groups to join.
 - Throwing away a half-written answer when the list is drawn again.
 - Back in the browser leaves the feed when a post is open. Make the open post a step in the history.
+- Numbers of new posts beside the groups that stay after everything was read in the main feed.
+- A muted person who is still on the page. Take the posts out of every list at once, digests included.
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for A normal community or team feed, and whenever you are not sure: **Single-column feed**. All five goals reached at both widths. Answering took 3 presses, and the end says honestly whether anything is left.
-- Best for A community with several groups: **Three-column social layout**. One press for one group and two to save and find a post again. The only one with ease 6 or 7 on every goal.
-- Best for Many posts, chosen by title: **Compact headline feed**. All six new titles in one look, then Next through them. Saving and coming back cost more presses.
-- Best for People who watch several groups as their job: **Multi-column deck**. The group was in sight without a press, and a half-written answer stayed open beside the rest.
-- Best for Reading once a day and stopping: **Daily digest**. The clearest end of all, but no view of one group, and fresh posts are only titles under the end.
-- Best for Collecting ideas from pictures: **Masonry picture feed**. Filter in 1 press, save and find again in 2. Do not use it to keep up: nothing shows what is new.
-- Best for Short films on a phone: **Full-screen one-at-a-time feed**. One swipe for each post. Two of five goals failed: some news never came, and one group cannot be read alone.
+- Best for A normal community or team feed, and whenever you are not sure: **Single-column feed**. All five goals at both widths. Answering took 2 presses, one group 2, and the end says honestly whether anything is left.
+- Best for A community with several groups, or one where questions must not be missed: **Three-column social layout**. The unanswered question was one press away and one group too. Saved and found again in 2. The end clears every number.
+- Best for Many posts, chosen by title: **Compact headline feed**. The post without an answer stood out at once, and Next led through all six new ones. Each post read costs a change of page.
+- Best for People who watch several groups as their job: **Multi-column deck**. Open questions and the group were in sight at a desk without a press, and an answer took 2. On a phone that gain is gone.
+- Best for Reading once a day and stopping: **Daily digest**. The clearest end of all. But one group cannot be read alone, and a fresh question took 4 presses under the end.
+- Best for Collecting ideas from pictures: **Masonry picture feed**. One press shows a group, two save and find again. Do not use it to keep up: nothing shows what is new.
+- Best for Short films on a phone: **Full-screen one-at-a-time feed**. One swipe for each post. Two of five goals failed: two new posts never came, and one group cannot be read alone.
 
 Goals:
-1. Catch up on everything written since your last visit, and be sure that nothing is left over.
-2. Tell the man whose deliveries are stuck that you have the same trouble.
-3. Read only what the people who talk about sending things to customers wrote.
-4. Put the warning about dearer containers aside for later, then find it again.
-5. Halfway through writing to that man, look at something else, then come back and finish without starting over.
+1. Somebody is stuck and nobody has reacted. Write that person a few words.
+2. Go through everything written since your last visit, and be sure that nothing is left over.
+3. Put one aside for another day, then find it again.
+4. Read only what the people who talk about sending things wrote.
+5. Stop one person's writing from reaching you. Later, when the message about it is gone, allow it again.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Single-column feed | 5/5 | 3.2 | 5/5 | 6.2 | 5/5 | 3.2 | 5/5 | 6 | 0 |
-| Three-column social layout | 5/5 | 2.4 | 5/5 | 6.8 | 5/5 | 2.8 | 5/5 | 6.2 | 0 |
-| Compact headline feed | 5/5 | 4.6 | 5/5 | 5.6 | 5/5 | 4.6 | 5/5 | 5.6 | 0 |
-| Daily digest | 4/5 | 3.6 | 4/5 | 3.8 | 4/5 | 3.6 | 4/5 | 3.8 | 0 |
-| Masonry picture feed | 4/5 | 2.8 | 4/5 | 5 | 4/5 | 2.8 | 4/5 | 4.6 | 2 |
-| Full-screen one-at-a-time feed | 3/5 | 5.6 | 4/5 | 3.6 | 3/5 | 6 | 4/5 | 3.4 | 2 |
-| Multi-column deck | 5/5 | 2.4 | 5/5 | 5.8 | 5/5 | 2.6 | 5/5 | 5.6 | 0 |
+| Single-column feed | 5/5 | 2.6 | 5/5 | 5.8 | 5/5 | 2.6 | 5/5 | 5.8 | 0 |
+| Three-column social layout | 5/5 | 2.4 | 5/5 | 6.6 | 5/5 | 2.8 | 5/5 | 6.2 | 0 |
+| Compact headline feed | 5/5 | 4 | 5/5 | 5.8 | 5/5 | 4 | 5/5 | 5.6 | 0 |
+| Daily digest | 4/5 | 3.2 | 4/5 | 4 | 4/5 | 3.2 | 4/5 | 4 | 0 |
+| Masonry picture feed | 4/5 | 2.4 | 4/5 | 4.6 | 4/5 | 2.4 | 4/5 | 4 | 2 |
+| Full-screen one-at-a-time feed | 3/5 | 6.4 | 4/5 | 3.2 | 3/5 | 6.4 | 4/5 | 3.2 | 2 |
+| Multi-column deck | 5/5 | 2.2 | 5/5 | 6.2 | 5/5 | 2.6 | 5/5 | 5.8 | 0 |
 
 ## Often used with it
 

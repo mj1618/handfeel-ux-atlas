@@ -202,6 +202,7 @@
   // valve: 'shut' | 'opening' | 'open' | 'closing'.  run: what is in charge while something pours
   let valve = 0, valveAt = 0, wantOpen = false, head = 0, tail = 0, run = null, spill = [], drips = [], over = 0, bubbles = [], splash = 0, sink = 0, sinkV = 0, slide = 0, sliding = null, off = 0;
   const level = () => cup.vol + cup.disp, top = () => level() + cup.foam;
+  let flow = null;                          // what is really coming out: a drink chosen while the valve still shuts is not in it yet
   const drink = () => ({ key: base.id + '+' + (flav || ''), label: base.name + (flav ? ` + ${flav}` : ''), color: flav ? blend(rgb(base.l), rgb(F[flav][1]), .34) : rgb(base.l), fizz: base.fizz });
   const pouring = () => !!run;
 
@@ -209,7 +210,8 @@
     if (!base || run || sliding) return;
     if (level() >= 99) return say('That is a full cup already.', 'New cup', newCup);
     awake();
-    run = { kind, target, stage: 1, from: level(), mark: Math.floor(level() / 25), used: false };
+    flow = drink();
+    run = { kind, target, flav, stage: 1, from: level(), mark: Math.floor(level() / 25), used: false };
     open(); paint();
     say(kind === 'hand' ? 'The last drops fall after you stop.' : `Pouring a ${SIZES[kind][0]}.`, null, null, recipe());
   }
@@ -221,8 +223,8 @@
   }
   function done() {
     const r = run; run = null;
-    if (r.used && flav && stock[flav] > 0 && --stock[flav] === 0) {
-      const f = flav; flav = null; setFlavours(); if (still()) layout(true); else layout(); paint();
+    if (r.used && r.flav && stock[r.flav] > 0 && --stock[r.flav] === 0) {
+      const f = r.flav; if (flav === f) flav = null; setFlavours(); if (still()) layout(true); else layout(); paint();
       return say(`That was the last of the ${f}.`, null, null, recipe());
     }
     paint();
@@ -240,7 +242,7 @@
     return [...sums].map(([l, a]) => sums.size > 1 ? `${Math.round(a / cup.vol * 100)}% ${l}` : l).join(', ') + (cup.cubes.length ? ', ice' : '');
   }
   function add(amt) {
-    const d = drink(), last = cup.layers.at(-1);
+    const d = run ? flow : drink(), last = cup.layers.at(-1);
     if (last?.key === d.key) last.amt += amt; else cup.layers.push({ ...d, amt });
     cup.vol += amt; if (d.fizz) cup.foam += amt * .8;
     if (run) run.used = true;
@@ -255,6 +257,11 @@
 
   function pourSize(s) {
     awake();
+    if (run && !run.halted && run.kind !== s && level() < SIZES[s][1] - 3) { // another line, still ahead: go for that one
+      Object.assign(run, { kind: s, target: SIZES[s][1], stage: 1, from: level(), restAt: 0 });
+      if (!wantOpen) open();
+      paint(); return say(`Pouring a ${SIZES[s][0]}.`, null, null, recipe());
+    }
     if (run) return halt();
     if (!base) { nudge(keyEls[s]); return say('Choose a drink first.'); }
     if (level() >= SIZES[s][1] - 1) { nudge(keyEls[s]); return say(`Already past ${SIZES[s][0]}.`); }
@@ -302,6 +309,7 @@
     if (base) base.o.el.style.setProperty('--l', flav ? `rgb(${blend(rgb(base.l), rgb(F[flav][1]), .16)})` : base.l);
     BASES.forEach((b) => { if (b !== base) b.o.el.style.setProperty('--l', b.l); });
     $('cup').setAttribute('aria-label', cup.vol ? `Cup ${Math.round(level())} percent full: ${recipe()}` : cup.cubes.length ? 'A cup with ice' : 'An empty cup');
+    wake();                                 // with reduced motion nothing else redraws the bubbles
   }
 
   /* ---- drawing. The cup stands at x 360, its floor at y 950, its rim 370 higher ---- */
@@ -325,7 +333,7 @@
     const surf = (x) => yOf(level()) + wave * (Math.sin(x * .07 + now * .012) * 4 + Math.sin(x * .031 - now * .017) * 3);
     const stream = () => {
       if (!(head > tail && base)) return;
-      const c = drink().color, w = 4 + 13 * Math.max(valve, .18), end = Math.min(head, yOf(level()) + 6);
+      const c = (flow || drink()).color, w = 4 + 13 * Math.max(valve, .18), end = Math.min(head, yOf(level()) + 6);
       if (end > tail) { g.fillStyle = css(c, .92); g.beginPath(); g.moveTo(360 - w / 2 - 2, tail); g.lineTo(360 + w / 2 + 2, tail); g.quadraticCurveTo(360 + w / 2 - 1, mix(tail, end, .3), 360 + w / 2 - 1 + (still() ? 0 : Math.sin(now * .03) * 1.2), end); g.lineTo(360 - w / 2 + 1, end); g.quadraticCurveTo(360 - w / 2 + 1, mix(tail, end, .3), 360 - w / 2 - 2, tail); g.fill(); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(360 - w * .22, tail, Math.max(1.5, w * .14), Math.max(0, end - tail)); }
     };
     g.save(); g.beginPath(); g.rect(0, 0, 720, FLOOR - TALL + cy); g.clip(); stream(); g.restore(); // above the rim

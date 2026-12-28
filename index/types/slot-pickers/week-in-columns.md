@@ -3,7 +3,7 @@
 
 Seven days side by side with all free times, so the whole week is seen at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Flexible people, and meetings that must fit around an own calendar.
@@ -42,7 +42,7 @@ Rebuild it with the product's own components.
 - The own calendar is read only for this person. The page says that only they see it.
 - Arrows move seven days, on a phone three.
 - A time is held for 10 minutes from the press. The page gives the end as a clock time and shows no countdown. If the 10 minutes run out while the form is open, what was typed stays, and the line says whether the time is still free.
-- Move opens the picker again with a grey bar: "Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another." Name and mobile are not asked again.
+- Move opens the picker again with a grey bar: "Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another." Name and mobile are not asked again. The present time is not in the list, because moving to it would change nothing.
 - Cancel works at once and offers Undo in the same place. The time is kept for 5 minutes for that.
 - The time zone is always written. For a place people travel to it is the zone of that place. For a call it is the zone of the visitor, and can be changed.
 
@@ -93,7 +93,7 @@ Three days at a time with the same rows, 44 px buttons and arrows. Hour labels s
 - [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
 - Alternative to [Booking calendar on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
 - Alternative to [Time with time zone](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/time-and-place.md) in Date and time fields: One row per person with their city and local time; change one and the other follows.
-- Alternative to [Meeting time finder](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
+- Alternative to [Preferred days and times first](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/your-times-first.md): Tick the days and hours that suit you; only free times that fit are listed, soonest first.
 
 ## Tested by agents, not by people
 

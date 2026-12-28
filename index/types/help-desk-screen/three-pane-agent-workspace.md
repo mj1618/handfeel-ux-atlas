@@ -4,12 +4,12 @@
 Queue, conversation and order side by side; an exchange or refund goes out with the reply.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams of 2 to 30 at a shop or service who answer email, forms and chat for most of the day
 - Avoid when: A few messages a day: a shared mailbox is enough. For cases that run for weeks add the full ticket page. Same UX as support-inboxes/three-pane-support-inbox. Open that one, unless you want a refund or an exchange to go out together with the reply
 - Gains: Reply and refund cannot drift apart: one press does both; The next customer is one press away; You see at once that a colleague is already writing
-- Costs: Three columns need about 1100 px; The order actions must be connected to the shop; Little room for cases with many steps
+- Costs: Three columns need about 1100 px. On a phone the order sits behind a tab; The order actions must be connected to the shop; Little room for cases with many steps
 - Seen in: Zendesk, Gorgias, HubSpot, Teamwork Desk
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/three-pane-agent-workspace.html (add `?state=fix-with-reply`, `?state=colleague-on-it`, `?state=known-delay`, `?state=shop-not-answering`, `?state=all-answered`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/previews/three-pane-agent-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/previews/three-pane-agent-workspace-phone.jpg)
@@ -38,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Late is red, the last 30 minutes amber, the rest grey, always with words
 - Order actions happen when the reply is sent, never before
 - Changing the form changes the sentence in the text. Taking the line off removes the sentence too, if it was not edited
-- Undo works for 10 seconds. Until then nothing has left
+- Undo works for 10 seconds. Until then nothing has left. A double-click on Send never moves on to the next ticket
 - Next skips tickets a colleague is writing on
 - Drafts are kept per ticket, and replies and notes have separate drafts
 - If a colleague is writing, the reply box is replaced by the start of that answer and three choices: next ticket, leave a note, take it over
@@ -63,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The queue is a page of its own. A ticket opens over it with a back button and two tabs: Messages, and Order and customer. Ready answers become a strip that scrolls sideways above the reply box. "Add to the reply" returns to Messages.
+The queue is a page of its own. A ticket opens over it with a back button and two tabs: Messages, and Order and customer. Ready answers become a strip that scrolls sideways above the reply box. "Add to the reply" returns to Messages. The menu to pass a ticket on stays beside the subject.
 
 ## Accessibility
 
@@ -95,3 +95,12 @@ The queue is a page of its own. A ticket opens over it with a back button and tw
 - Alternative to [Live chat console](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/live-chat-console.md): Up to four chats side by side, each with its own reply box and a clock for who waits.
 - Alternative to [Clinical visit workspace](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/clinical-visit-workspace.md) in Health app screens: Patient facts on the left, today’s note in the middle, tests and next visits on the right.
 - Alternative to [Phone support call screen](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/phone-support-call-screen.md): Who is calling, why they probably call, what to say, and notes to type while you talk.
+
+## Tested by agents, not by people
+
+- Feel: Calm and complete. The next customer, the answer and the refund are in one place.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 6.3 of 7
+- Easy: Seeing who is next and who is already being answered; Sending the refund and the reply together; Working by keyboard: next ticket, reply, send, next
+- Hard: Knowing who has room before passing a ticket on; On a phone the order is behind a second tab
+- Still open: A ticket you passed on stays open and in your queue until you move on.
+- Verdict: ship

@@ -3,7 +3,7 @@
 
 Let someone get help with words or form fields right where they type, and stay in charge of the result.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: AI writing assistant, help me write, write with AI, rewrite with AI, grammar checker, autocomplete, smart compose, ghost text, AI autofill, inline suggestions, text generator, AI content label.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -18,59 +18,86 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Compare
 
-| Option | Starts from | Who takes the first step | What you check | Risk of invented facts | On a phone | Work to build |
-|---|---|---|---|---|---|---|
-| Write with AI button | An empty field | You press a button | The whole draft | High: show facts and gaps | Good: form under the field | Medium |
-| Rewrite selected text | Your own text | You select words | Old against new | Medium: facts can go missing | Good: panel at the bottom | Medium |
-| Underlined corrections | Your own text | It marks, you press | One word at a time | Low | Good: card at the bottom | High: good rules are hard |
-| AI field suggestions | Files and emails | It fills, you accept | Each field and its source | Medium: source is one press away | Fine: one column, more scrolling | High: reading files well |
-| Inline autocomplete | The sentence you type | It offers, you press Tab | A few grey words | Medium: easy to take unread | Fair: button or swipe | High: must answer very fast |
-| AI text attribution | A mixed text | It records by itself | Passages nobody has checked | Low: adds no text | Good: list under the text | High: origin of every letter |
+| Option | Starts from | Who takes the first step | What you check | Risk of invented facts | Says where a fact came from | On a phone | Work to build |
+|---|---|---|---|---|---|---|---|
+| Write with AI button | An empty field | You press a button | The whole draft | High: show facts and gaps | Lists the facts it may use | Good: form under the field | Medium |
+| Rewrite selected text | Your own text | You select words | Old against new | Medium: facts can go missing | No, a wrong year stays | Good: panel at the bottom | Medium |
+| Underlined corrections | Your own text | It marks, you press | One word at a time | Low | Yes, and marks a wrong one | Good: card at the bottom | High: good rules are hard |
+| AI field suggestions | Files and emails | It fills, you accept | Each field and its source | Medium: source is one press away | Yes, with the exact sentence | Fine: one column, more scrolling | High: reading files well |
+| Inline autocomplete | The sentence you type | It offers, you press Tab | A few grey words | Medium: easy to take unread | Says From this listing | Good: button or swipe | High: must answer very fast |
+| AI text attribution | A mixed text | It records by itself | Passages nobody has checked | Low: adds no text | Yes, for each passage | Good: list under the text | High: origin of every letter |
 
 ## Options
 
 ### 1. Write with AI button (`write-with-ai-button`)
 
-Press a button in an empty field, give a few words, and get a draft to use or discard. Best for: Descriptions, job ads, posts and emails that many people have to write and few like to start. Avoid when: The text is one short line, or its value is that a person wrote it, such as a reference or an apology.
+Press a button in an empty field, give a few words, and get a draft to use or discard. Best for: Descriptions, job ads, posts and emails that many people have to write and few like to start. Avoid when: The text is one short line, or its value is that a person wrote it, such as a reference or an apology. In the test: Three presses and a few words give a draft that stays outside your text until you say so.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/write-with-ai-button.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/write-with-ai-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/write-with-ai-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/write-with-ai-button.html)
 
 ### 2. Rewrite selected text (`change-what-you-marked`)
 
-Select words, choose shorter, clearer or friendlier, and compare old and new before replacing. Best for: Text people wrote themselves and want to improve in places: emails, descriptions, articles. Avoid when: The field is empty, or every word is agreed, such as contracts and medical notes.
+Select words, choose shorter, clearer or friendlier, and compare old and new before replacing. Best for: Text people wrote themselves and want to improve in places: emails, descriptions, articles. Avoid when: The field is empty, or every word is agreed, such as contracts and medical notes. In the test: Calm and safe: old and new are both in sight, and nothing moves before Replace.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/change-what-you-marked.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/change-what-you-marked.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/change-what-you-marked-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/change-what-you-marked.html)
 
 ### 3. Underlined corrections (`underlined-corrections`)
 
-Mistakes are underlined as you write; press one to see the fix and change or ignore it. Best for: Text that customers will read, written by people who know what they want to say. Avoid when: Codes, names and lists, where most words are not in a dictionary, or fields of one or two words.
+Mistakes are underlined as you write; press one to see the fix and change or ignore it. Best for: Text that customers will read, written by people who know what they want to say. Avoid when: Codes, names and lists, where most words are not in a dictionary, or fields of one or two words. In the test: It finds the mistakes and waits. Each one is a single small decision with its reason.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/underlined-corrections.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/underlined-corrections.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/underlined-corrections-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/underlined-corrections.html)
 
 ### 4. AI field suggestions (`drafts-in-the-fields`)
 
-Empty fields get a suggested answer with its source; accept them one by one or all at once. Best for: Forms whose answers are already in a file, an email or a call: listings, tickets, contacts, bills. Avoid when: A wrong value does harm and nobody will check it, or the form has only two or three fields.
+Empty fields get a suggested answer with its source; accept them one by one or all at once. Best for: Forms whose answers are already in a file, an email or a call: listings, tickets, contacts, bills. Avoid when: A wrong value does harm and nobody will check it, or the form has only two or three fields. In the test: The form fills itself but keeps asking for your yes, and every answer can prove itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/drafts-in-the-fields.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/drafts-in-the-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/drafts-in-the-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/drafts-in-the-fields.html)
 
 ### 5. Inline autocomplete (`it-goes-on-for-you`)
 
-Grey words finish your sentence; Tab takes them, typing on ignores them. Best for: People at a keyboard who write the same kind of text all day: support, sales, listings. Avoid when: Figures and promises matter and the words cannot come from a record, or most people write on a phone.
+Grey words finish your sentence; Tab takes them, typing on ignores them. Best for: People at a keyboard who write the same kind of text all day: support, sales, listings. Avoid when: Figures and promises matter and the words cannot come from a record, or every text is different. In the test: The lightest of all. One key takes the words, and typing on makes them disappear.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/it-goes-on-for-you.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/it-goes-on-for-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/it-goes-on-for-you-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/it-goes-on-for-you.html)
 
 ### 6. AI text attribution (`who-wrote-what`)
 
-Marks which passages you typed, AI wrote or you pasted, and which nobody has checked. Best for: Text somebody answers for: articles, reports, course work, health and legal notes. Avoid when: Private notes and quick messages, or when people would feel watched.
+Marks which passages you typed, AI wrote or you pasted, and which nobody has checked. Best for: Text somebody answers for: articles, reports, course work, health and legal notes. Avoid when: Private notes and quick messages, or when people would feel watched. In the test: A quiet record beside the text. It does little for the words themselves, but nothing unread can hide.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/who-wrote-what.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/who-wrote-what.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/who-wrote-what-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/who-wrote-what.html)
 
 ## Pitfalls
 
-- Writing over somebody's text with no way back. Undo must work with the usual keys, in one step.
+- Writing over somebody's text with no way back. One step with the usual keys, and a visible Undo for phones.
 - Inventing what is not known. Leave a visible gap or a question, never a likely figure.
 - A rewrite that drops a date, a price or a name. Compare them and say what is missing.
 - Suggested values that look the same as real ones, or are saved without being accepted.
 - Sending or publishing by itself. The help stops at the field.
 - Answering in another language than the text. Follow the language of the selected words.
-- Redrawing the field after each key, which moves the cursor and breaks undo.
+- Redrawing the field after each key breaks undo. Redrawing the line with Undo when the field loses focus swallows the press.
 - Two checkers in one field. Switch the browser's own underlines off when yours are on.
 - No way to switch it off, or sending private text to a service without saying so.
 - A field that no longer works when the AI is down. Typing must never depend on it.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for An empty text field that people do not know how to fill: **Write with AI button**. The only one that gave a whole text: three presses and a few words. What it did not know became a marked question instead of a guess.
+- Best for A paragraph that is correct but clumsy: **Rewrite selected text**. Four presses changed one paragraph and nothing else, with old and new side by side. It did not notice a wrong year.
+- Best for Text that must be free of mistakes before customers read it: **Underlined corrections**. Three presses cleared the paragraph, and it was the only one that marked a wrong year in finished text by itself.
+- Best for Forms whose answers are in files or emails: **AI field suggestions**. Two presses filled six fields, and one press showed the exact sentence behind a value. Every goal it could do got ease 7.
+- Best for People who type similar sentences all day: **Inline autocomplete**. One key or press per sentence, and none to turn it down. It cannot start from nothing.
+- Best for Text with AI or pasted parts that somebody has to answer for: **AI text attribution**. One press told where a passage came from and that nobody had checked it. Use it beside another option: it improves nothing itself.
+
+Goals:
+1. There is nothing there yet. Get the next bit in without wording it yourself.
+2. The first paragraph you wrote is not good enough. Get it put right and leave the rest alone.
+3. You let it in, and now you want it out again.
+4. It offers something you do not want. Turn it down and put in your own.
+5. Hard case: one fact in there may be wrong. Find out where it came from before it goes out.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Write with AI button | 4/5 | 1.8 | 4/5 | 5 | 4/5 | 1.8 | 4/5 | 5 | 2 |
+| Rewrite selected text | 3/5 | 2.4 | 3/5 | 4.4 | 3/5 | 2.4 | 3/5 | 4.4 | 4 |
+| Underlined corrections | 4/5 | 1.4 | 4/5 | 5.6 | 4/5 | 1.4 | 4/5 | 5.6 | 0 |
+| AI field suggestions | 4/5 | 1 | 4/5 | 5.8 | 4/5 | 1 | 4/5 | 5.8 | 0 |
+| Inline autocomplete | 4/5 | 0.4 | 4/5 | 5 | 4/5 | 0.4 | 4/5 | 5 | 0 |
+| AI text attribution | 4/5 | 1.2 | 4/5 | 4.6 | 4/5 | 1.2 | 4/5 | 4.6 | 0 |
 
 ## Often used with it
 

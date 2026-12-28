@@ -3,13 +3,13 @@
 
 When an upload will not fit, it says so before it starts and offers ways to finish.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md
-Rebuild it with the product's own components. Not tested yet.
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md
+Rebuild it with the product's own components. 
 
 - Best for: Uploads, imports, sends and invitations: anything where one action can use a lot at once.
 - Avoid when: Each action uses very little. Then warn once, in a banner or on the usage page.
 - Gains: Nothing fails halfway; The free way out comes first, so people can finish now; Silent for everybody who is far from a limit
-- Costs: Every place that uses the resource has to check; The size must be known before the action starts; Comes late: it cannot help to plan the month
+- Costs: Every place that uses the resource has to check; The size must be known before the action starts; Comes late: it says nothing about the rest of the month
 - Seen in: Notion: ask an admin when uploads are paused, imports list the files that were skipped
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/told-in-time.html (add `?state=just-fits`, `?state=plenty`, `?state=full`, `?state=member`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/told-in-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/told-in-time-phone.jpg)
@@ -27,9 +27,10 @@ Rebuild it with the product's own components. Not tested yet.
 1. Choose files. Before anything is sent, the total is compared with what is left
 2. Too big: "These 5 files are 500 MB too big"
 3. Press "Upload the other 4": the named file is unticked and the rest starts
-4. Or untick files yourself. Verdict, bar and ways follow with each tick
-5. Or add 10 GB: a dialog shows the monthly price, what is charged today and the card. After paying, the upload starts by itself
-6. At the end the files are in the project, and a button offers the one that was left out
+4. Or untick files yourself. Verdict, bar and ways follow with each tick, and the title says "Upload 4 of 5 files"
+5. Or delete old versions: a question first, because the space is used at once and nothing can be undone. "Keep them" has the focus
+6. Or add 10 GB: a dialog shows the monthly price, what is charged today and the card. After paying, the upload starts by itself
+7. At the end the files are in the project, and a button offers the one that was left out
 
 ## Behaviour
 
@@ -40,7 +41,8 @@ Rebuild it with the product's own components. Not tested yet.
 - All or nothing: the upload never starts when it is known not to fit
 - Files go one after the other, in the order of the list
 - The files stay chosen while you decide or pay
-- Cross or Cancel during the upload stops it and adds nothing
+- The cross during the upload stops it and adds nothing. The files stay chosen
+- One way on is the main button: leaving something out. When nothing fits, a free way and a paid way look the same, so nobody is pushed to pay
 
 ## States
 
@@ -56,7 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Tab: files, then the ways on, in reading order
 - Space: tick or untick a file. The verdict is read out
 - Enter on a way: does it
-- Escape: closes the storage dialog and keeps the chosen files
+- Escape: closes a dialog and keeps the chosen files
 
 ## On a phone
 
@@ -90,4 +92,14 @@ The panel fills the width. Each way on has its text first and a full-width butto
 - [Required action banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md) in File uploads: Drop files on one area or press it; each file gets its own row below.
 - Alternative to [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
+- Alternative to [Cost estimate before you run it](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/estimate-before-run.md): Beside the button stands what this run will cost, and it changes with every setting.
 - Alternative to [Locked feature with upgrade](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/locked-but-visible.md): A paid feature stays in its place and shows part of your own data, with a trial or a request.
+
+## Tested by agents, not by people
+
+- Feel: Helpful at the right moment: it names the file to leave out, and money is the last of three ways.
+- Reached 6 of 12 goals, 0.8 presses on average, ease 4.5 of 7
+- Easy: One press finishes the job for free; Ticking files changes the verdict at once
+- Hard: No view of the month; The deleted old versions are gone, so the extra question is needed
+- Still open: The files are examples. The demo has no file picker
+- Verdict: ship

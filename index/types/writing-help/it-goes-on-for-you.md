@@ -4,10 +4,10 @@
 Grey words finish your sentence; Tab takes them, typing on ignores them.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People at a keyboard who write the same kind of text all day: support, sales, listings.
-- Avoid when: Figures and promises matter and the words cannot come from a record, or most people write on a phone.
+- Avoid when: Figures and promises matter and the words cannot come from a record, or every text is different.
 - Gains: Saves typing without leaving the line; Ignoring it takes no action at all; Nothing to learn but Tab
 - Costs: Easy to take without reading; Pulls everybody towards the same sentences; Tab no longer leaves the field while words are offered
 - Seen in: Gmail, Google Docs, Visual Studio Code
@@ -36,14 +36,14 @@ Rebuild it with the product's own components. Not tested yet.
 - Escape hides it for this sentence, not only for this letter
 - Moving the cursor or pressing elsewhere takes the grey words away
 - Grey words are not part of the text: they are not saved, copied or counted
-- Taking them is one undo step
+- Taking them is one undo step, and Undo never touches the lines below
 - It must answer within about 300 ms after the pause. A late answer is thrown away when you have typed on
 
 ## States
 
 - Offered: grey words and the foot line
 - One word taken: the rest still offered
-- Taken: normal text and how to undo
+- Taken: normal text, and Taken with an Undo button until the next key
 - Ignored: nothing
 - Nothing known: nothing, without a message
 - Hidden for this sentence
@@ -85,3 +85,11 @@ No Tab key there, so Take it and One word are buttons under the text, and a swip
 - [Saved replies](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
 - [Slash menu](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
 - [Write with AI button](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/write-with-ai-button.md): Press a button in an empty field, give a few words, and get a draft to use or discard.
+
+## Tested by agents, not by people
+
+- Feel: The lightest of all. One key takes the words, and typing on makes them disappear.
+- Reached 8 of 10 goals, 0.4 presses on average, ease 5 of 7
+- Easy: Turning it down costs nothing: go on typing; On a phone a button and a swipe to the right both took the words; Escape gave Tab back and kept the rest of the sentence quiet
+- Hard: It needs the first letters from you, so it does not help somebody who has no idea how to start; It gives one sentence at a time and never looks at what is already written; From this listing is a small grey line that goes away once the words are taken
+- Verdict: ship

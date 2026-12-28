@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product page: quantity calculator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ==== Shared by all options of this type: the shop's frame ==== */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1312px; margin-inline: auto; padding-inline: 32px; }
+.skip { position: fixed; left: 8px; top: -60px; z-index: 30; } .skip:focus { top: 8px; }
+main:focus { outline: none; }
+.bar { position: relative; z-index: 6; display: flex; align-items: center; gap: 28px; height: 60px; padding: 0 32px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.bar__brand { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: 18px; line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-decoration: none; } .bar__brand svg { width: 24px; height: 24px; }
+.bar nav ul { display: flex; gap: 2px; } .bar nav a { display: block; padding: 8px 10px; border-radius: var(--r-md); color: var(--text); text-decoration: none; white-space: nowrap; } .bar nav a:hover { background: var(--wash-1); } .bar nav a[aria-current] { font-weight: var(--fw-strong); }
+.bar__end { display: flex; align-items: center; gap: 4px; margin-left: auto; } .bar__basket { gap: 6px; padding: 0 8px; min-width: var(--h-md); } .bar__basket b:empty { display: none; } .bar__menu { display: none; }
+.lines { display: grid; } .lines li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); } .lines .pic { width: 64px; height: 56px; }
+.pic { display: block; border-radius: var(--r-md); background: var(--tile); overflow: hidden; }
+.end-line { display: flex; justify-content: space-between; gap: 16px; }
+.foot { margin-top: 72px; border-top: 1px solid var(--line); padding-block: 24px; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); } .foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.say { display: flex; gap: 8px; align-items: flex-start; } .say > .ui-icon { flex: none; } .say--good > .ui-icon { color: var(--good); } .say--warn > .ui-icon { color: var(--warn); } .say--bad > .ui-icon { color: var(--bad); }
+a.ui-link, button.ui-link { min-height: 24px; } .ui-crumbs a { display: inline-block; padding-block: 2px; } button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; }
+@media (max-width: 900px) { .bar { gap: 4px; height: 56px; padding: 0 8px; } .bar nav { display: none; } .bar__menu { display: inline-flex; } }
+.say .ui-link { display: inline-block; min-height: 0; padding-block: 4px; margin-block: -4px; }
+@media (max-width: 720px) { .wrap { padding-inline: 16px; } .foot { margin-top: 48px; } button.ui-link, a.ui-link { min-height: 32px; } .say .ui-link { min-height: 0; padding-block: 8px; margin-block: -8px; } }
+
+/* ---- Choosing a version ---- */
+.pick { display: grid; gap: 20px; }
+.pick legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-medium); } .pick legend span { margin-left: 8px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; } .opts--size { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.opt { position: relative; cursor: pointer; } .opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.opt__box { display: grid; gap: 1px; padding: 7px 10px; border: 1px solid var(--line-field); border-radius: var(--r-md); text-align: center; font-weight: var(--fw-medium); white-space: nowrap; } .opt__box small { font-size: var(--fs-12); line-height: var(--lh-12); font-weight: var(--fw-regular); color: var(--text-muted); }
+.opt:hover .opt__box { background: var(--wash-1); }
+.opt input:checked + .opt__box { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.opt input:focus-visible + * { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt.is-out .opt__box { border-style: dashed; color: var(--text-muted); }
+.sw { display: block; width: 40px; height: 40px; border: 3px solid var(--surface); border-radius: 50%; background: var(--top); box-shadow: 0 0 0 1px var(--line-field); overflow: hidden; position: relative; }
+.sw--wood { background: repeating-linear-gradient(94deg, color-mix(in oklab, var(--top) 84%, var(--ink)) 0 1px, var(--top) 1px 6px); }
+.opt input:checked + .sw { box-shadow: 0 0 0 2px var(--text); }
+.opt.is-out .sw::after { content: ""; position: absolute; left: -10%; top: calc(50% - 1.5px); width: 120%; height: 3px; background: var(--surface); border-block: 1px solid var(--text); box-sizing: border-box; transform: rotate(-45deg); }
+.price { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) { .sw { width: 44px; height: 44px; } .opt__box { padding-inline: 4px; } }
+
+/* ---- Pictures: flat drawings, coloured from the theme. --ink stays dark and --paper light in every theme. ---- */
+:root { --ink: var(--text); --paper: var(--surface); --warm: color-mix(in oklab, var(--c4) 55%, var(--c2)); --tile: color-mix(in oklab, var(--warm) 7%, var(--surface-2)); }
+/* Wood is content: oak stays oak in every theme. Amber and red are warm everywhere, chart colours are not. */
+:root:not([data-theme^="plain"]) { --warm: color-mix(in oklab, var(--warn) 72%, var(--bad)); }
+:root[data-dark] { --ink: var(--bg); --paper: color-mix(in oklab, var(--text) 90%, var(--bg)); --room: color-mix(in oklab, var(--ink) 36%, var(--paper)); --tile: color-mix(in oklab, var(--warm) 8%, var(--room)); }
+:root {
+  --oak: color-mix(in oklab, var(--warm) 46%, color-mix(in oklab, var(--paper) 94%, var(--ink)));
+  --walnut: color-mix(in oklab, var(--warm) 50%, color-mix(in oklab, var(--ink) 86%, var(--paper)));
+  --white: color-mix(in oklab, var(--paper) 97%, var(--ink)); --black: color-mix(in oklab, var(--ink) 84%, var(--paper));
+  --grey: color-mix(in oklab, var(--ink) 38%, var(--paper)); --green: color-mix(in oklab, var(--c6) 42%, color-mix(in oklab, var(--ink) 50%, var(--paper)));
+  --skin: color-mix(in oklab, var(--warm) 34%, color-mix(in oklab, var(--paper) 86%, var(--ink))); --navy: color-mix(in oklab, var(--c1) 44%, var(--ink)); --knit: color-mix(in oklab, var(--c1) 40%, color-mix(in oklab, var(--paper) 88%, var(--ink)));
+  --wall: color-mix(in oklab, var(--warm) 9%, var(--surface-2)); --floor: color-mix(in oklab, var(--warm) 20%, color-mix(in oklab, var(--ink) 9%, var(--surface-2)));
+}
+:root[data-dark] { --wall: color-mix(in oklab, var(--warm) 9%, var(--room)); --floor: color-mix(in oklab, var(--warm) 18%, color-mix(in oklab, var(--ink) 16%, var(--room))); }
+.art { display: block; width: 100%; height: 100%; }
+.art .t { fill: var(--top); } .art .td { fill: color-mix(in oklab, var(--top) 80%, var(--ink)); } .art .tl { fill: none; stroke: color-mix(in oklab, var(--top) 86%, var(--ink)); stroke-width: .5; stroke-linecap: round; }
+.art .fr { fill: var(--frame); } .art .frd { fill: color-mix(in oklab, var(--frame) 76%, var(--ink)); } .art .frl { fill: color-mix(in oklab, var(--frame) 80%, var(--paper)); }
+.art .i { fill: var(--black); } .art .p { fill: var(--paper); } .art .g { fill: var(--grey); } .art .gl { fill: color-mix(in oklab, var(--ink) 18%, var(--paper)); } .art .sea { fill: color-mix(in oklab, var(--c1) 46%, var(--paper)); } .art .leaf { fill: color-mix(in oklab, var(--c6) 70%, var(--ink)); } .art .leaf2 { fill: color-mix(in oklab, var(--c6) 80%, var(--paper)); } .art .clay { fill: color-mix(in oklab, var(--c2) 58%, var(--paper)); }
+.art .sh { fill: color-mix(in oklab, var(--ink) 13%, var(--tile)); } .art .on-floor { fill: color-mix(in oklab, var(--ink) 18%, var(--floor)); }
+.art .wall { fill: var(--wall); } .art .floor { fill: var(--floor); } .art .n { fill: none; }
+.art .ln { fill: none; stroke-linecap: round; stroke-linejoin: round; } .art .s-i { stroke: var(--black); } .art .s-g { stroke: var(--grey); } .art .s-navy { stroke: var(--navy); } .art .s-knit { stroke: var(--knit); } .art .s-knitd { stroke: color-mix(in oklab, var(--knit) 80%, var(--ink)); } .art .s-skin { stroke: var(--skin); } .art .s-clay { stroke: color-mix(in oklab, var(--c2) 58%, var(--paper)); }
+.art .skin { fill: var(--skin); } .art .hair { fill: color-mix(in oklab, var(--walnut) 70%, var(--ink)); }
+.art .dim { fill: none; stroke: var(--ink); stroke-width: .5; } .art text { font: 500 6px var(--font-ui); fill: var(--ink); font-variant-numeric: tabular-nums; } .art .mid { text-anchor: middle; }
+/* ==== This page ==== */
+.pdp { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 24px 56px; align-items: start; padding-top: 16px; }
+.pdp > nav { grid-column: 1 / -1; }
+.left { display: grid; gap: 24px; min-width: 0; }
+.scene { aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; background: var(--tile); }
+.two { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 24px; } .two h2 { font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
+.two section { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; min-width: 0; } .two .pic { height: 210px; border-radius: var(--r-lg); } .two p { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+.plan { display: grid; place-items: center; padding: 12px 16px; } .plan p { max-width: 32ch; text-align: center; color: var(--text); }
+.buy { position: sticky; top: var(--stick-top, 24px); display: grid; gap: 20px; }
+.buy h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; }
+.pick { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 24px; } .pick .opts { gap: 8px; } .pick .opts--size { grid-template-columns: repeat(2, minmax(0, 1fr)); } .opt__box { white-space: normal; padding-inline: 6px; } .pick legend, .extra legend { display: block; }
+.pick .sw { width: 36px; height: 36px; }
+/* How much */
+.calc { display: grid; gap: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+.calc__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; } .calc__head h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.rooms { display: grid; gap: 12px; }
+.room { display: grid; gap: 4px; } .room__top { display: flex; align-items: center; gap: 8px; min-height: 24px; font-size: var(--fs-13); } .room__top b { font-weight: var(--fw-medium); } .room__top span { margin-left: auto; color: var(--text-muted); } .room__top .ui-btn { margin: -4px -6px -4px 0; }
+.room__by { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
+.room .ui-error { margin: 0; } .room .ui-error[hidden] { display: none; }
+.more-rooms { display: flex; flex-wrap: wrap; gap: 0 20px; } .more-rooms[hidden] { display: none; }
+.extra { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .extra legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-medium); }
+/* The answer, the number and the button read as one block. */
+.go { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 12px 8px; align-items: start; padding-top: 16px; border-top: 1px solid var(--line); } .go > * { min-width: 0; } .go .ui-stepper { width: 124px; } .go > .ui-btn { width: 100%; }
+.answer, .have { grid-column: 1 / -1; } .answer { display: grid; gap: 2px; min-height: 66px; align-content: start; } .answer b.big { font-size: var(--fs-16); line-height: var(--lh-16); } .answer p { color: var(--text-muted); } .answer .say--warn p, .answer .say--warn { color: var(--text); }
+@media (max-width: 860px) { .answer { min-height: 78px; } } /* room for the third line, so plus and minus stay under the finger */
+.qty-l { grid-column: 1 / -1; margin-bottom: -8px; font-weight: var(--fw-medium); }
+.more details { border-top: 1px solid var(--line); } .more details:last-child { border-bottom: 1px solid var(--line); }
+.more summary { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); cursor: pointer; list-style: none; } .more summary::-webkit-details-marker { display: none; } .more summary .ui-icon { transition: rotate var(--dur-2); } .more [open] > summary .ui-icon { rotate: 180deg; }
+.more__in { display: grid; gap: 12px; max-width: 68ch; padding-bottom: 24px; } .more { margin-top: 24px; }
+.stick { position: fixed; inset: auto 0 0; z-index: 8; display: flex; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .stick[hidden] { display: none; } .stick .ui-two { flex: 1; min-width: 0; } .stick b { font-size: var(--fs-16); }
+/* Carpet: colours are content and stay the same thing in every theme. */
+:root { --c-stone: color-mix(in oklab, var(--warm) 14%, color-mix(in oklab, var(--paper) 72%, var(--ink))); --c-slate: color-mix(in oklab, var(--ink) 62%, var(--paper)); --c-charcoal: color-mix(in oklab, var(--ink) 86%, var(--paper)); --c-sand: color-mix(in oklab, var(--warm) 34%, color-mix(in oklab, var(--paper) 84%, var(--ink))); }
+.art .ca { fill: var(--carpet); } .art .cb { fill: color-mix(in oklab, var(--carpet) 91%, var(--paper)); } .art .cc { fill: color-mix(in oklab, var(--carpet) 62%, var(--tile)); } .art .cs { fill: color-mix(in oklab, var(--carpet) 80%, var(--ink)); } .art .cl { fill: none; stroke: color-mix(in oklab, var(--carpet) 82%, var(--ink)); stroke-width: .6; } .art .on-ca { fill: color-mix(in oklab, var(--carpet) 72%, var(--ink)); }
+.art .skirt { fill: color-mix(in oklab, var(--paper) 90%, var(--ink)); } .art .box { fill: color-mix(in oklab, var(--warm) 34%, color-mix(in oklab, var(--paper) 88%, var(--ink))); } .art .boxd { fill: color-mix(in oklab, var(--warm) 38%, color-mix(in oklab, var(--paper) 74%, var(--ink))); }
+@media (max-width: 1080px) { .pdp { grid-template-columns: minmax(0, 1fr) 360px; column-gap: 32px; } .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { html { scroll-padding: 16px 0 96px; } .pdp { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 0; } .pdp > nav { display: none; } .left { display: contents; } .scene { margin-inline: -32px; border-radius: 0; aspect-ratio: 2 / 1; } .buy { position: static; } .two { order: 2; } .more { order: 3; margin-top: 8px; } .foot { padding-bottom: 96px; } }
+@media (max-width: 720px) { .scene { margin-inline: -16px; } }
+@media (max-width: 420px) { .pick { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<a class="ui-btn skip" href="#main">Skip to the product</a>
+<header class="bar">
+  <button class="ui-btn ui-btn--ghost ui-btn--icon bar__menu" data-ui-dialog="menu" aria-label="Menu"><i data-ui-icon="menu"></i></button>
+  <a class="bar__brand" href="#x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5h20M5.5 9v11M18.5 9v11M9 8V4h6v4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Larkfield</a>
+  <nav aria-label="Shop"><ul><li><a href="#x">Desks</a></li><li><a href="#x">Chairs</a></li><li><a href="#x">Lighting</a></li><li><a href="#x">Storage</a></li><li><a href="#x" aria-current="true">Flooring</a></li><li><a href="#x">For business</a></li></ul></nav>
+  <div class="bar__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-toast aria-label="Search"><i data-ui-icon="search"></i></button><button class="ui-btn ui-btn--ghost bar__basket" id="basket-open" data-ui-dialog="basket" aria-label="Basket, empty"><i data-ui-icon="cart"></i><b class="ui-num" id="basket-n"></b></button></div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap pdp">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Flooring</a></li><li><a href="#x">Carpet tiles</a></li><li aria-current="page">Loop</li></ol></nav>
+  <div class="left">
+    <div class="scene" id="scene"></div>
+    <div class="two">
+      <section aria-labelledby="plan-h"><h2 id="plan-h">Your floor, to scale</h2><div class="pic plan" id="plan"></div><p id="plan-say"></p></section>
+      <section aria-labelledby="box-h"><h2 id="box-h">One box</h2><div class="pic" id="box"></div><p id="box-say"></p></section>
+    </div>
+    <div class="more" id="more">
+      <details open><summary>How to measure<i data-ui-icon="chevron-down"></i></summary><div class="more__in"><p>Measure from wall to wall at the longest and the widest place, in metres. Split an L-shaped room into two rectangles and add the second one as another room.</p><p>Tiles at the walls are cut to size, and a cut tile cannot always be used again. That is what the extra is for: 10% for a simple room, 15% for many corners or tiles laid at an angle.</p></div></details>
+      <details open><summary>About this carpet<i data-ui-icon="chevron-down"></i></summary><div class="more__in"><p>Loop is a flat, hard-wearing carpet in tiles. Chairs roll on it, it takes the noise out of a room, and a stained tile can be lifted and replaced on its own.</p><dl class="ui-dl ui-dl--rows ui-dl--start"><div><dt>Tile</dt><dd id="d-size"></dd></div><div><dt>Box</dt><dd id="d-box"></dd></div><div><dt>Thickness</dt><dd>6.5 mm</dd></div><div><dt>Laid with</dt><dd>Tackifier or corner stickers. Lifts off again</dd></div><div><dt>Guarantee</dt><dd>10 years in an office</dd></div></dl></div></details>
+      <details open><summary>Delivery and returns<i data-ui-icon="chevron-down"></i></summary><div class="more__in"><p>Delivery to your door is free. Boxes you did not open come back free for 60 days and you get the full price for each.</p></div></details>
+    </div>
+  </div>
+  <section class="buy" id="buy" aria-label="Buy">
+    <div class="ui-stack ui-stack--sm"><h1>Loop carpet tiles</h1><p><b class="price" id="price"></b> <span class="ui-muted" id="per"></span></p></div>
+    <div class="pick" id="pick"></div>
+    <section class="calc" id="calc" aria-labelledby="calc-h">
+      <div class="calc__head"><h2 id="calc-h">What do you want to cover?</h2><span class="ui-segment ui-segment--sm" role="group" aria-label="How to enter it" id="mode"><button type="button" value="rooms" aria-pressed="true">Length and width</button><button type="button" value="area" aria-pressed="false">Area</button></span></div>
+      <div class="rooms" id="rooms"></div>
+      <div class="more-rooms" id="more-rooms"><button type="button" class="ui-link" id="add-room">Add another room</button><button type="button" class="ui-link" id="add-out">Leave out an area</button></div>
+      <fieldset><legend class="ui-sr">Extra for cuts</legend><div class="extra" id="extra"></div></fieldset>
+    </section>
+    <div class="go" id="go">
+      <div class="answer" id="answer"></div>
+      <div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One box fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="qty" type="number" min="1" max="200" value="1" aria-label="Boxes"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One box more"><i data-ui-icon="plus sm"></i></button></div>
+      <button class="ui-btn ui-btn--primary ui-btn--lg" id="add"></button>
+      <div class="have" id="have" hidden></div>
+    </div>
+    <div id="stand" aria-live="polite"></div>
+  </section>
+</div>
+<div class="stick" id="stick" hidden><span class="ui-two ui-two--wrap"><span><b class="ui-num" id="stick-price"></b> <span class="ui-small ui-muted" id="stick-by"></span></span><small id="stick-words"></small></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="stick-go">Add to basket</button></div>
+</main>
+<footer class="foot"><div class="wrap"><span>Larkfield Office Furniture</span><span>Free delivery in 1 to 3 working days</span><span>Free returns for 60 days</span><span>Prices include GST</span></div></footer>
+<dialog class="ui-dialog ui-dialog--drawer" id="basket" aria-labelledby="basket-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="basket-h">Basket</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="basket-body"></div><div class="ui-dialog__foot" id="basket-foot" hidden><span class="is-start">Total <b class="ui-num" id="basket-sum"></b></span><button class="ui-btn ui-btn--primary" data-toast>Go to checkout</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="menu" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Shop</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-nav"><li><a class="ui-nav__item" href="#x"><span>Desks</span></a></li><li><a class="ui-nav__item" href="#x"><span>Chairs</span></a></li><li><a class="ui-nav__item" href="#x"><span>Lighting</span></a></li><li><a class="ui-nav__item" href="#x"><span>Storage</span></a></li><li><a class="ui-nav__item" href="#x" aria-current="true"><span>Flooring</span></a></li><li><a class="ui-nav__item" href="#x"><span>For business</span></a></li></ul></div></dialog>
+<script>
+/* ==== Shared by all options of this type: helpers and the desk in the picture ==== */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+/* The pictures need to know whether the theme is dark: their ink stays dark. */
+const tone = () => document.documentElement.toggleAttribute('data-dark', getComputedStyle(document.documentElement).colorScheme.includes('dark')); tone(); window.hf?.on?.('theme', () => requestAnimationFrame(tone));
+const by = (list, id) => list.find((x) => x.id === id);
+const cash = (n) => `$${n.toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
+const day = (iso) => { const d = ui.date.fromIso(iso); return `${new Intl.DateTimeFormat('en-AU', { weekday: 'long' }).format(d)} ${d.getDate()} ${new Intl.DateTimeFormat('en-AU', { month: 'long' }).format(d)}`; };
+const SOON = '2026-12-31', LATER = '2027-01-18';
+const swatch = (list, id) => `--${list}: var(--${id})`;
+const put = (x, y, s) => `<g transform="translate(${x} ${y})">${s}</g>`;
+function onDesk(y, w, some = 'screen lamp plant') {
+  let s = '';
+  if (some.includes('screen')) s += put(0, y, `<path class="g" d="M-11 1h22l-2-3h-18zM-2 -2h4v-12h-4z"/><rect class="i" x="-29" y="-46" width="58" height="34" rx="2"/><rect class="p" x="-27" y="-44" width="54" height="30" rx=".8"/><path class="sea" d="M-23 -40h16v22h-16z"/><path class="gl" d="M-3 -40h26v3h-26zM-3 -33h20v2h-20zM-3 -28h26v2h-26zM-3 -23h15v2h-15z"/><path class="gl" d="M-17 5h28l1 4h-30z"/>`);
+  if (some.includes('lamp')) s += put(-w * .37, y, `<ellipse class="i" cx="0" cy="1" rx="7" ry="1.8"/><path class="ln s-i" stroke-width="1.4" d="M0 0V-20L10 -36"/><path class="i" d="M4 -40l13 7-1.5 3.5C11 -31 6 -33 3 -36z"/>`);
+  if (some.includes('plant')) s += put(w * .37, y, `<path class="leaf" d="M0 -9C-9 -12 -11 -21 -8 -26C-1 -22 1 -16 0 -9z"/><path class="leaf2" d="M0 -9C8 -13 10 -21 6 -29C0 -23 -2 -16 0 -9z"/><path class="leaf" d="M0 -9C5 -11 11 -11 13 -17C6 -19 1 -15 0 -9z"/><path class="p" d="M-6 -10h12l-1.5 11h-9z"/>`);
+  if (some.includes('mug')) s += put(w * .22, y + 4, '<path class="clay" d="M-3.5 -8h7v8h-7z"/><path class="ln s-clay" stroke-width="1.3" d="M3.5 -6.5c4 0 4 5 0 5"/>');
+  return s;
+}
+/* The desk from the front, a little from above. */
+function desk({ w = 140, d = 70, h = 74, top = 'oak', frame = 'black', legs = 'lift', some = 'screen lamp plant', extras = '', name = '', floor = 'sh' } = {}) {
+  const r = d * .24, W = w / 2, B = W * .94, y = -h, x = W - 17, wood = top === 'oak' || top === 'walnut';
+  const grain = wood ? [.16, .33, .5, .67, .84].map((k, i) => { const yy = y - r * k, hw = W + (B - W) * k; return `<path class="tl" d="M${-hw + 3 + i * 9} ${yy}C${-hw * .4} ${yy - .8} ${hw * .1} ${yy + .8} ${hw - 4 - ((i * 23) % 31)} ${yy}"/>`; }).join('') : '';
+  const leg = (sx) => { const cx = sx * x, side = sx < 0 ? 2.8 : -4.6;
+    if (legs === 'four') return `<path class="frd" d="M${sx * (B - 6) - 1.5} ${y}h3V${-r}h-3z"/><path class="fr" d="M${sx * (W - 5) - 2} ${y + 2}h4V0h-4z"/>`;
+    if (legs === 'a') return `<path class="frd" d="M${cx - 2} ${y}h4l${sx * 9} ${h - r + 2}h-4z"/><path class="fr" d="M${cx - 2} ${y + 2}h4l${sx * 11} ${h - 2}h-4z"/><path class="fr" d="M${cx - 2} ${y + 2}h4l${-sx * 9} ${h - 2}h-4z"/>`;
+    if (legs === 'drawers') return sx < 0 ? `<path class="fr" d="M${-W + 5} ${y + 2}h4V0h-4z"/><path class="frd" d="M${-B + 5} ${y}h3V${-r}h-3z"/>` : `<rect class="fr" x="${W - 45}" y="${y + 2}" width="41" height="${h - 5}" rx="1"/><path class="frd" d="M${W - 42} ${y + 6}h35v15h-35zM${W - 42} ${y + 23}h35v18h-35zM${W - 42} ${y + 43}h35v${h - 51}h-35z"/><path class="frl" d="M${W - 30} ${y + 9}h11v1.6h-11zM${W - 30} ${y + 26}h11v1.6h-11zM${W - 30} ${y + 46}h11v1.6h-11z"/>`;
+    const split = Math.max(24, 100 - h * .22), low = -h + 46;
+    return `<path class="frd" d="M${cx - 4} ${-r - 1}h8l${sx * 1.5} ${r + 1}h-${sx < 0 ? 11 : 8}z" opacity="0"/><path class="fr" d="M${cx - 3.4} ${-r + 1}h6.8l${1.2 + sx * .9} ${r - 1}h-9.2z"/><path class="frd" d="M${cx - 4.6 + sx * .9} 0h9.2v2.6h-9.2z"/><path class="fr" d="M${cx - 2.8} ${low - 2}h5.6V-6h-5.6z"/><path class="frd" d="M${cx + side + (sx < 0 ? -2 : 1.8)} ${low - 2}h2V-6h-2z"/>${h > 92 ? `<path class="fr" d="M${cx - 3.5} ${low - 2}h7v${Math.min(28, h - 78)}h-7z"/>` : ''}<path class="fr" d="M${cx - 4.3} ${y + 2}h8.6V${low}h-8.6z"/><path class="frl" d="M${cx + (sx < 0 ? 2.4 : -4.3)} ${y + 2}h1.9V${low}h-1.9z"/>`; };
+  const more = (extras.includes('tray') ? `<path class="g" d="M${-x + 12} ${y + 7}h${2 * x - 24}l-3 8h-${2 * x - 30}z"/><path class="ln s-i" stroke-width=".9" d="M${-x + 18} ${y + 9}h${2 * x - 38}"/>` : '')
+    + (extras.includes('drawer') ? `<rect class="fr" x="${-x + 14}" y="${y + 2.8}" width="44" height="10" rx="1"/><path class="frl" d="M${-x + 30} ${y + 6}h12v1.6h-12z"/>` : '')
+    + (extras.includes('power') ? `<rect class="i" x="${W * .52}" y="${y - r * .74}" width="19" height="3.6" rx="1"/><path class="gl" d="M${W * .52 + 2.5} ${y - r * .74 + 1}h3v1.5h-3zM${W * .52 + 7.5} ${y - r * .74 + 1}h3v1.5h-3zM${W * .52 + 12.5} ${y - r * .74 + 1}h3v1.5h-3z"/>` : '')
+    + (extras.includes('wheels') ? [-1, 1].map((k) => `<circle class="i" cx="${k * x}" cy="4" r="3.4"/><circle class="gl" cx="${k * x}" cy="4" r="1.2"/>`).join('') : '');
+  return `<g style="${swatch('top', top)};${swatch('frame', frame)}"><ellipse class="${floor}" cx="0" cy="${-r / 2 + 2}" rx="${W + 3}" ry="${r / 2 + 3}"/>${leg(-1)}${leg(1)}${legs === 'lift' ? `<path class="frd" d="M${-x} ${y + 2}h${2 * x}v4.5h${-2 * x}z"/>` : ''}${legs === 'four' ? `<path class="frd" d="M${-W + 5} ${y + 2}h${w - 10}v5h${10 - w}z"/>` : ''}${more}<path class="t" d="M${-W} ${y}L${-B} ${y - r}H${B}L${W} ${y}z"/>${grain}<path class="td" d="M${-W} ${y}h${w}v2.8h${-w}z"/>${legs === 'lift' ? `<rect class="i" x="${W - 27}" y="${y + 2.8}" width="13" height="3.6" rx=".8"/><path class="sea" d="M${W - 25} ${y + 3.8}h5v1.6h-5z"/>` : ''}${name ? `<text class="mid" x="0" y="${y + 2.3}" style="font-size:2.6px;letter-spacing:.2px;fill:${top === 'white' || top === 'oak' ? 'var(--ink)' : 'var(--paper)'}">${ui.escape(name)}</text>` : ''}${onDesk(y - r * .52, w, some)}</g>`;
+}
+const svg = (box, inside, label = '', fit = 'meet') => `<svg class="art" viewBox="${box}" preserveAspectRatio="xMidYMid ${fit}" ${label ? `role="img" aria-label="${ui.escape(label)}"` : 'aria-hidden="true"'}>${inside}</svg>`;
+
+/* ==== This page ==== */
+/* The one thing that must be right for every product: how much one box covers. */
+const NAME = 'Loop carpet tiles';
+const SIZES = [{ id: 'square', name: 'Square', w: .5, l: .5, words: '50 x 50 cm', inBox: 16, covers: 4, price: 116 }, { id: 'plank', name: 'Plank', w: 1, l: .25, words: '25 x 100 cm', inBox: 12, covers: 3, price: 96 }];
+const COLOURS = [{ id: 'sand', name: 'Sand', stock: 24 }, { id: 'stone', name: 'Stone', stock: 85 }, { id: 'slate', name: 'Slate', stock: 40 }, { id: 'charcoal', name: 'Charcoal', stock: 62 }];
+const EXTRA = [{ id: 0, name: 'No extra', why: 'already added' }, { id: 10, name: '10% extra', why: 'simple room' }, { id: 15, name: '15% extra', why: 'many corners' }];
+const one = (n) => (Math.round(n * 10) / 10).toLocaleString('en-AU', { maximumFractionDigits: 1 }), up = (n) => Math.ceil(n * 10 - 1e-6) / 10;
+const m2 = (n) => `${one(n)}\u00a0m²`, m = (n) => String(+n.toFixed(2));
+const boxes = (n) => `${n} ${n === 1 ? 'box' : 'boxes'}`;
+
+let uid = 0; const room = (l = '', w = '', out = false) => ({ id: ++uid, l, w, out });
+const st = { size: 'square', colour: 'slate', mode: 'rooms', rooms: [room('5.4', '3.8')], area: '', extra: 10, own: false };
+if (ui.state === 'empty') st.rooms = [room()];
+if (ui.state === 'several-rooms') st.rooms = [room('5.4', '3.8'), room('4.2', '3'), room('2.4', '0.6', true)];
+const size = () => by(SIZES, st.size), colour = () => by(COLOURS, st.colour), key = () => `${st.size}-${st.colour}`;
+
+/* What people write: 5.4, 5,4, 540 cm, 5m40. Metres come back; NaN when it cannot be read. */
+function metres(text) {
+  const t = String(text).trim().toLowerCase().replace(',', '.').replace(/\s+/g, ''); if (!t) return null;
+  let x = t.match(/^(\d+)m(\d{1,2})$/); if (x) return +x[1] + +x[2].padEnd(2, '0') / 100;
+  x = t.match(/^(\d*\.?\d+|\d+\.)(mm|cm|m|m2|m²)?$/); return x ? parseFloat(x[1]) / (x[2] === 'mm' ? 1000 : x[2] === 'cm' ? 100 : 1) : NaN;
+}
+const good = (n, most = 100) => n > 0 && n < most;
+/* The whole sum, in one place. */
+function sum() {
+  const r = { floor: 0, out: 0, missing: false, ready: false, known: [] };
+  if (st.mode === 'area') { const a = metres(st.area); if (good(a, 10000)) { r.floor = a; r.ready = true; } else r.missing = r.odd = !!st.area; }
+  else for (const x of st.rooms) { const l = metres(x.l), w = metres(x.w); if (good(l) && good(w)) { r[x.out ? 'out' : 'floor'] += l * w; r.known.push({ ...x, l, w }); } else if (x.l || x.w) { r.missing = true; r.open ??= x; if ([[x.l, l], [x.w, w]].some(([t, n]) => t.trim() && !good(n))) r.odd = r.open === x || r.odd; } }
+  if (st.mode === 'rooms') r.ready = r.floor > 0;
+  r.net = r.floor - r.out; if (r.ready && r.net <= 0) { r.ready = false; r.over = true; }
+  r.need = r.net * (1 + st.extra / 100); r.boxes = r.ready ? Math.max(1, Math.ceil(r.need / size().covers - 1e-9)) : 0; return r;
+}
+const LIMIT = 200, qty = () => { const n = Math.floor(+$('#qty').value); return n >= 1 ? Math.min(n, LIMIT) : 0; };
+
+/* ---- Choices ---- */
+$('#pick').innerHTML = `<fieldset><legend>Size<span id="say-size"></span></legend><div class="opts opts--size">${SIZES.map((x) => `<label class="opt"><input type="radio" name="size" value="${x.id}" ${x.id === st.size ? 'checked' : ''}><span class="opt__box">${x.name}<small>${x.words}</small></span></label>`).join('')}</div></fieldset><fieldset><legend>Colour<span id="say-colour"></span></legend><div class="opts">${COLOURS.map((x) => `<label class="opt"><input type="radio" name="colour" value="${x.id}" ${x.id === st.colour ? 'checked' : ''}><span class="sw" style="--top: var(--c-${x.id})"></span><span class="ui-sr">${x.name}</span></label>`).join('')}</div></fieldset>`;
+$('#extra').innerHTML = EXTRA.map((x) => `<label class="opt"><input type="radio" name="extra" value="${x.id}" ${x.id === st.extra ? 'checked' : ''}><span class="opt__box">${x.name}<small>${x.why}</small></span></label>`).join('');
+$('#pick').addEventListener('change', (e) => { st[e.target.name] = e.target.value; const b = inBasket(); if (b && !sum().ready) { st.own = true; $('#qty').value = b.n; } follow(); });
+$('#extra').addEventListener('change', (e) => { st.extra = +e.target.value; follow(); });
+
+/* ---- Rooms. Rows are added and taken away, never drawn again while somebody types. ---- */
+const field = (x, k, name) => `<div class="ui-control"><input class="ui-input" inputmode="decimal" autocomplete="off" data-k="${k}" value="${ui.escape(x[k])}" aria-label="${name}" aria-describedby="err-${x.id}"><span class="ui-control__affix" aria-hidden="true">${k === 'area' ? 'm²' : k === 'l' ? 'm long' : 'm wide'}</span></div>`;
+function row(x) {
+  const el = document.createElement('div'); el.className = 'room'; el.dataset.id = x.id; el.setAttribute('role', 'group');
+  el.innerHTML = `<div class="room__top"><b></b><span class="ui-num"></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-off>${ui.icon('x', 'sm')}</button></div><div class="room__by">${field(x, 'l', 'Length in metres')}<span class="ui-muted" aria-hidden="true">x</span>${field(x, 'w', 'Width in metres')}</div><p class="ui-error" id="err-${x.id}" hidden></p>`;
+  return el;
+}
+const drawRooms = () => {
+  $('#rooms').replaceChildren(...(st.mode === 'rooms' ? st.rooms.map(row) : [Object.assign(document.createElement('div'), { className: 'room', innerHTML: `${field({ id: 'area', area: st.area }, 'area', 'Total area in square metres')}<p class="ui-error" id="err-area" hidden></p>` })]));
+  $('#more-rooms').hidden = st.mode === 'area'; names();
+};
+function names() {
+  let n = 0; const rooms = st.rooms.filter((x) => !x.out).length;
+  for (const el of $$('.room[data-id]')) {
+    const x = st.rooms.find((y) => y.id === +el.dataset.id), l = metres(x.l), w = metres(x.w), name = x.out ? 'Left out' : `Room ${++n}`; x.name = name;
+    el.setAttribute('aria-label', name); $('b', el).textContent = name; $('.room__top span', el).textContent = good(l) && good(w) ? `${x.out ? '\u2212' : ''}${m2(l * w)}` : '';
+    const b = $('[data-off]', el); b.hidden = !x.out && rooms === 1; b.setAttribute('aria-label', `Remove ${x.out ? 'what is left out' : name.toLowerCase()}`);
+  }
+  $('#add-room').hidden = st.rooms.length >= 12; $('#add-out').hidden = st.rooms.length >= 12;
+}
+function put1(x) { st.rooms.push(x); st.rooms.sort((a, b) => a.out - b.out); const el = row(x), at = st.rooms.indexOf(x); $('#rooms').insertBefore(el, $('#rooms').children[at] || null); names(); $('input', el).focus(); }
+$('#add-room').onclick = () => put1(room()); $('#add-out').onclick = () => put1(room('', '', true));
+$('#mode').addEventListener('ui:change', (e) => { const to = $('#mode [aria-pressed=true]').value; if (to === st.mode) return; if (to === 'area') { const r = sum(); if (r.ready) st.area = m(r.net); } st.mode = to; drawRooms(); follow(); });
+const store = (i) => { if (i.dataset.k === 'area') st.area = i.value; else st.rooms.find((x) => x.id === +i.closest('.room').dataset.id)[i.dataset.k] = i.value; };
+$('#rooms').addEventListener('input', (e) => { store(e.target); if (e.target.getAttribute('aria-invalid')) check(e.target.closest('.room'), true); names(); follow(); });
+/* Checked when the field is left. A room of 540 m is centimetres: say so and offer it, do not guess. */
+$('#rooms').addEventListener('change', (e) => { const n = metres(e.target.value); if (n > 0 && /[a-z,]/i.test(e.target.value)) { ui.write(e.target, m(n)); store(e.target); } const el = e.target.closest('.room'); if (pressing) after = () => check(el); else check(el); });
+/* A message that opens while the mouse is down would push the button away from under it. It waits until the press is over. */
+let pressing = false, after = null, had = null;
+addEventListener('pointerdown', (e) => { pressing = true; had = document.activeElement; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => setTimeout(() => { pressing = false; const f = after; after = null; f?.(); }), true);
+/* The first press on a field chooses what is in it, so the next key replaces it. A second press puts the cursor. */
+$('#rooms').addEventListener('click', (e) => { const i = e.target; if (i.tagName === 'INPUT' && had !== i && i.selectionStart === i.selectionEnd) i.select(); });
+function check(el, soft) {
+  const p = $('.ui-error', el); let say = '';
+  for (const i of $$('input', el)) {
+    const area = i.dataset.k === 'area', n = metres(i.value), bad = i.value.trim() !== '' && !good(n, area ? 10000 : 100); if (bad) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid');
+    if (bad && !say) say = !area && n >= 100 && n < 10000 ? `<span>${m(n)} m is very long. <button type="button" class="ui-link" data-cm="${i.dataset.k}">Use ${m(n / 100)} m</button></span>` : `<span>${area ? 'Write the area in square metres, such as 20.5' : 'Write it in metres, such as 5.4'}</span>`;
+  }
+  if (soft && say && !p.hidden) return; p.hidden = !say; p.innerHTML = say && ui.icon('alert', 'sm') + say;
+}
+$('#rooms').addEventListener('click', (e) => {
+  const c = e.target.closest('[data-cm]'), o = e.target.closest('[data-off]');
+  if (c) { const el = c.closest('.room'), i = $(`[data-k=${c.dataset.cm}]`, el); ui.write(i, m(metres(i.value) / 100)); store(i); i.focus(); check(el); names(); follow(); }
+  if (o) { const el = o.closest('.room'), at = st.rooms.findIndex((x) => x.id === +el.dataset.id), [gone] = st.rooms.splice(at, 1); el.remove(); names(); follow(); $('#add-room').focus();
+    if (gone.l || gone.w) ui.toast(`${gone.name} removed`, { action: 'Undo', onAction() { put1(gone); follow(); } }); }
+});
+/* Enter goes to the next field, and from the last one to the button. */
+$('#rooms').addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return; e.preventDefault(); const all = $$('#rooms input'), next = all[all.indexOf(e.target) + 1]; if (next) { next.focus(); next.select(); } else $('#add').focus(); });
+
+/* ---- The number of boxes. It follows the measurements until somebody types their own. Theirs then stays. ---- */
+function follow() { const r = sum(); if (!r.ready && !r.missing && !r.over) st.own = st.own && true; if (!st.own && r.ready) $('#qty').value = Math.min(r.boxes, LIMIT); paint(); }
+$('#qty').addEventListener('input', () => { const r = sum(); st.own = r.ready ? qty() !== r.boxes : false; paint(); });
+$('#qty').addEventListener('change', () => { if (!qty()) { st.own = false; $('#qty').value = Math.min(sum().boxes || 1, LIMIT); } else if (+$('#qty').value !== qty()) $('#qty').value = qty(); paint(); });
+$('#answer').addEventListener('click', (e) => { if (e.target.closest('[data-take]')) { st.own = false; follow(); $('#add').focus(); } });
+
+/* One sentence: what the boxes cover, what is needed, and why the two differ. */
+function answer(r, n) {
+  const s = size(), have = n * s.covers, big = `<b class="big">${boxes(n)} ${n === 1 ? 'covers' : 'cover'} ${m2(have)}.</b>`, take = r.boxes <= LIMIT ? ` <button type="button" class="ui-link" data-take>Take ${boxes(r.boxes)}</button>` : '';
+  if (!n) return '<b class="big">Type how many boxes.</b>';
+  if (r.over) return `${big}<div class="say say--bad">${ui.icon('alert', 'sm')}<span>You leave out ${m2(r.out)}, but the floor is only ${m2(r.floor)}.</span></div>`;
+  if (!r.ready && r.odd) return `${big}<div class="say say--warn">${ui.icon('info', 'sm')}<span>This is not worked out for your floor. A measurement above cannot be used.</span></div>`;
+  if (!r.ready) return `${big}<p>${r.missing ? 'Fill in both the length and the width.' : 'Type your measurements to see how many you need.'}</p>`;
+  const need = up(r.need), what = `You need ${m2(need)}: ${m2(r.net)} of floor${st.extra ? ` and ${st.extra}% extra for cuts` : ''}.`;
+  if (r.boxes > LIMIT) return `${big}<div class="say say--warn">${ui.icon('info', 'sm')}<span>${what} That is ${r.boxes} boxes, and ${LIMIT} is the most in one order here. <a class="ui-link" href="#x">Ask for a price</a></span></div>`;
+  if (n < r.boxes) { const short = r.net - have;
+    if (short > 1e-6) return `${big}<div class="say say--warn">${ui.icon('alert', 'sm')}<span>Your floor is ${m2(r.net)}, so ${m2(Math.max(.1, Math.round(r.net * 10) / 10 - have))} would stay bare.${take}</span></div>`;
+    const left = Math.floor((have / r.net - 1) * 100 + 1e-6); return `${big}<div class="say say--warn">${ui.icon('info', 'sm')}<span>Enough for the ${m2(r.net)} of floor, with ${left ? `only ${left}% extra` : 'nothing extra'} for cuts instead of ${st.extra}%.${take}</span></div>`; }
+  if (n > r.boxes) return `${big}<p>${what} That is ${boxes(n - r.boxes)} more than you need.${take}</p>`;
+  const over = Math.floor((have - r.need) / (s.w * s.l) + 1e-6);
+  return `${big}<p>${what}${over ? ` About ${over} ${over === 1 ? 'tile' : 'tiles'} left over.` : ''}</p>`;
+}
+/* A room that is only half filled in is not in the sum. Say so, or the number looks complete. */
+const uncounted = (r) => r.ready && r.open ? `<p class="say say--warn">${ui.icon('info', 'sm')}<span>${r.open.out ? 'The area to leave out' : r.open.name} is not counted yet. ${r.odd ? 'A measurement in it cannot be used.' : 'It needs a length and a width.'}</span></p>` : '';
+let told = '', wait;
+function paint() {
+  const r = sum(), n = qty(), s = size(), c = colour(), cost = n * s.price;
+  $('#price').textContent = `${cash(s.price)} a box`; $('#per').textContent = `${s.inBox} tiles, ${m2(s.covers)}. ${cash(s.price / s.covers)} per m²`;
+  $('#say-colour').textContent = c.name; $('#d-size').textContent = s.words; $('#d-box').textContent = `${s.inBox} tiles, covers ${m2(s.covers)}, 17 kg`;
+  const html = answer(r, n) + (n ? uncounted(r) : ''); if ($('#answer').innerHTML !== html) $('#answer').innerHTML = html;
+  /* Read out once the typing stops, not at every key. */
+  clearTimeout(wait); wait = setTimeout(() => { const t = $('#answer').textContent; if (told && t !== told) ui.say(t); told = t; }, 800);
+  const more = n - c.stock;
+  const line = more > 0 && c.stock ? `<div class="say say--warn">${ui.icon('truck')}<div><b>${c.stock} arrive ${day(SOON)}, the other ${more} on ${day(LATER)}</b><br><span>Two deliveries can differ a little in shade.</span></div></div>` : `<div class="say">${ui.icon('truck')}<div><b>Arrives ${day(SOON)}, free</b><br><span class="ui-muted">Boxes you do not open come back free for 60 days.</span></div></div>`;
+  if ($('#stand').dataset.k !== `${more > 0 && more}${c.id}`) { $('#stand').innerHTML = line; $('#stand').dataset.k = `${more > 0 && more}${c.id}`; }
+  button(n, cost); pictures(r); fit();
+}
+/* Once in the basket, the page changes that line. It never puts a second lot on top. */
+const inBasket = () => basket.lines.find((l) => l.key === key());
+function button(n, cost) {
+  const b = inBasket(), a = $('#add'), same = b && b.n === n && b.words2 === forWhat(); if (a.dataset.busy) return;
+  a.textContent = !n ? 'Add to basket' : same ? `${boxes(n)} in your basket` : b && b.n === n ? 'Save the new measurements' : b ? `Change to ${boxes(n)}, ${cash(cost)}` : `Add ${boxes(n)}, ${cash(cost)}`; a.disabled = !n; a.setAttribute('aria-disabled', !!same);
+  const others = basket.lines.filter((l) => l !== b), h = b ? `<p class="say say--good">${ui.icon('check')}<span>${boxes(b.n)} in your basket. <button type="button" class="ui-link" data-ui-dialog="basket">See basket</button></span></p>` : others.length ? `<p class="say">${ui.icon('cart')}<span>${others.map((l) => `${boxes(l.n)} of ${l.words.split(',')[0]}`).join(' and ')} already in your basket. <button type="button" class="ui-link" data-ui-dialog="basket">See basket</button></span></p>` : '';
+  if ($('#have').innerHTML !== h) $('#have').innerHTML = h; $('#have').hidden = !h; bar(n, cost, same, b);
+}
+/* What the order is for: goes on the basket line, so the shop can check it. */
+function forWhat() { const r = sum(); if (!r.ready) return ''; const list = st.mode === 'area' ? m2(r.net) : r.known.map((x) => `${x.out ? 'without ' : ''}${m(x.l)} x ${m(x.w)} m`).join(', '); return `For ${list}${st.extra ? `, ${st.extra}% extra` : ', no extra'}`; }
+
+/* ---- Basket ---- */
+const basket = { lines: [], sum() { return this.lines.reduce((a, l) => a + l.n * l.price, 0); },
+  draw() {
+    const n = this.lines.reduce((a, l) => a + l.n, 0); $('#basket-n').textContent = n || ''; $('#basket-open').setAttribute('aria-label', n ? `Basket, ${boxes(n)}` : 'Basket, empty');
+    $('#basket-body').innerHTML = n ? `<ul class="lines">${this.lines.map((l, i) => `<li><span class="pic">${l.art}</span><span class="ui-two ui-two--wrap"><span>${NAME}</span><small>${l.words}</small><small>${boxes(l.n)} x ${cash(l.price)}</small>${l.words2 ? `<small>${l.words2}</small>` : ''}</span><span style="text-align:right"><b class="ui-num">${cash(l.n * l.price)}</b><br><button class="ui-link ui-small" data-edit="${i}" aria-label="Change ${l.words}">Change</button><br><button class="ui-link ui-small" data-off="${i}" aria-label="Remove ${l.words}">Remove</button></span></li>`).join('')}</ul>` : '<div class="ui-empty"><i data-ui-art="box"></i><h3>Your basket is empty</h3><p>What you add shows up here.</p></div>';
+    $('#basket-foot').hidden = !n; $('#basket-sum').textContent = cash(this.sum()); ui.enhance($('#basket-body')); if (ready) paint();
+  } };
+let ready = false;
+const snapshot = () => structuredClone({ size: st.size, colour: st.colour, mode: st.mode, rooms: st.rooms, area: st.area, extra: st.extra, own: st.own });
+$('#basket-body').addEventListener('click', (e) => {
+  const o = e.target.closest('[data-off]'), c = e.target.closest('[data-edit]');
+  if (o) { const at = +o.dataset.off, [gone] = basket.lines.splice(at, 1); basket.draw(); $('#basket [data-ui-close]').focus(); ui.toast(`${gone.words.split(',')[0]} removed`, { action: 'Undo', onAction() { basket.lines.splice(at, 0, gone); basket.draw(); } }); }
+  if (c) { const l = basket.lines[+c.dataset.edit]; Object.assign(st, structuredClone(l.was)); $('#qty').value = l.n; restore(); ui.close('basket'); requestAnimationFrame(() => { $('#calc').scrollIntoView({ block: 'nearest' }); $('#rooms input').focus(); }); }
+});
+function restore() { for (const k of ['size', 'colour', 'extra']) $$(`[name=${k}]`).forEach((i) => { i.checked = i.value === String(st[k]); }); $$('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.value === st.mode)); drawRooms(); paint(); }
+/* The button says it happened, where it was pressed. Presses in the next second are ignored. */
+function add(btn) {
+  const n = qty(); if (!n || btn.dataset.busy || btn.getAttribute('aria-disabled') === 'true') return;
+  const old = inBasket(), line = { key: key(), n, price: size().price, words: `${colour().name}, ${size().words}`, words2: forWhat(), art: tileArt(), was: snapshot() };
+  btn.dataset.busy = 1; if (old) Object.assign(old, line); else basket.lines.unshift(line); basket.draw(); btn.innerHTML = `${ui.icon('check')}<span>${old ? 'Changed' : 'Added'}</span>`; ui.say(`${old ? 'Changed to' : 'Added'} ${boxes(n)}, ${cash(n * line.price)}`);
+  setTimeout(() => { delete btn.dataset.busy; paint(); }, 1400);
+}
+$('#add').onclick = (e) => add(e.currentTarget);
+
+/* ---- Pictures: the room, the floor drawn from the measurements, and one box ---- */
+const tint = () => `--carpet: var(--c-${st.colour})`;
+const tileArt = () => svg('0 0 64 56', `<g style="${tint()}">${[0, 1].map((r) => [0, 1].map((c) => `<path class="${(r + c) % 2 ? 'ca' : 'cb'}" d="M${c * 32} ${r * 28}h32v28h-32z"/>`).join('')).join('')}</g>`);
+function scene() {
+  /* One point perspective: the eye is 160 cm up, the desk 350 cm away. */
+  const s = size(), at = (x, d) => { const k = 350 / d; return `${(x * k).toFixed(1)} ${(-160 + 160 * k).toFixed(1)}`; }, near = 250, far = 500, dw = s.w * 100, dl = s.l * 100; let f = '';
+  for (let d = near, i = 0; d < far; d += dl, i++) for (let x = -400 - (s.id === 'plank' ? (i % 2) * 50 : 0), j = 0; x < 400; x += dw, j++) { const d2 = Math.min(far, d + dl); f += `<path class="${(i + j) % 2 ? 'ca' : 'cb'}" d="M${at(x, d)}L${at(x, d2)}L${at(x + dw, d2)}L${at(x + dw, d)}z"/>`; }
+  return svg('-176 -154 352 198', `<g style="${tint()}"><path class="wall" d="M-300 -260h600v216h-600z"/><path class="skirt" d="M-300 -57h600v9h-600z"/>${f}</g>${put(-126, -26, `<path class="leaf" d="M0 -30C-26 -40 -30 -68 -22 -84C-2 -70 2 -52 0 -30z"/><path class="leaf2" d="M0 -30C22 -44 28 -66 16 -92C-2 -74 -6 -50 0 -30z"/><path class="leaf" d="M0 -30C14 -36 30 -36 36 -52C16 -58 2 -46 0 -30z"/><path class="p" d="M-15 -32h30l-4 32h-22z"/>`)}<g style="${tint()}">${desk({ w: 160, d: 80, h: 74, top: 'oak', frame: 'white', some: 'screen lamp mug', floor: 'on-ca' })}</g>`, `A desk on ${colour().name.toLowerCase()} carpet tiles, ${s.words}`, 'slice');
+}
+function boxArt() {
+  const s = size(), w = s.id === 'plank' ? 74 : 50; let t = ''; for (let i = 0; i < 5; i++) { const y = -44 - i * 3.4; t += `<path class="cs" d="M${-w} ${y}L0 ${y + 20}L${w} ${y}v3L0 ${y + 23}L${-w} ${y + 3}z"/><path class="${i % 2 ? 'ca' : 'cb'}" d="M${-w} ${y}L0 ${y - 20}L${w} ${y}L0 ${y + 20}z"/>`; }
+  return svg('-90 -88 180 100', `<g style="${tint()}"><path class="sh" d="M${-w - 4} -16L0 8L${w + 4} -16L0 -40z"/><path class="box" d="M${-w - 2} -44L0 -22V2L${-w - 2} -20z"/><path class="boxd" d="M${w + 2} -44L0 -22V2L${w + 2} -20z"/>${t}</g>`, `An open box of ${s.inBox} tiles`);
+}
+/* Each room as rectangles of whole tiles, with the cut ones along two walls lighter. */
+function plan(rooms) {
+  const s = size(), long = rooms.reduce((a, r) => a + r.l, 0), high = Math.max(...rooms.map((r) => r.w)); let x = 0, out = '', cut = 0, all = 0, gap = 0, u = 0, total = 0;
+  for (let i = 0; i < 6; i++) { total = long + gap * (rooms.length - 1); u = Math.max(total / 2.7, high) / 9; gap = Math.max(.6, u * 2.2); } // the measurement stands between two rooms
+  for (const r of rooms) {
+    const cols = Math.ceil(r.l / s.w - 1e-6), rows = Math.ceil(r.w / s.l - 1e-6), many = cols * rows > 900, plank = s.id === 'plank'; let a = '', b = '', c = '';
+    for (let i = 0; i < rows; i++) { const y0 = i * s.l, h = Math.min(s.l, r.w - y0), off = plank && i % 2 ? s.w / 2 : 0;
+      for (let p = -off; p < r.l - 1e-6; p += s.w) { const l = Math.max(0, p), w = Math.min(r.l, p + s.w) - l, isCut = w < s.w - 1e-6 || h < s.l - 1e-6; all++; if (isCut) cut++; if (!many) { const d = `M${(x + l).toFixed(3)} ${y0.toFixed(3)}h${w.toFixed(3)}v${h.toFixed(3)}h${(-w).toFixed(3)}z`; if (isCut) c += d; else if ((i + Math.round((p + off) / s.w)) % 2) a += d; else b += d; } } }
+    out += many ? `<path class="ca" d="M${x} 0h${r.l}v${r.w}h${-r.l}z"/>` : `<path class="ca" d="${a}"/><path class="cb" d="${b}"/><path class="cc" d="${c}"/><path class="cl" style="stroke-width:${u * .06}" d="${c}"/>`;
+    out += `<path class="dim" style="stroke-width:${u * .1}" d="M${x} 0h${r.l}v${r.w}h${-r.l}z"/><text class="mid" style="font-size:${u}px" x="${x + r.l / 2}" y="${-u * .5}">${m(r.l)} m</text><text class="mid" style="font-size:${u}px" transform="translate(${x - u * .5} ${r.w / 2}) rotate(-90)">${m(r.w)} m</text>`; x += r.l + gap;
+  }
+  return { cut, all, art: svg(`${-u * 1.8} ${-u * 1.8} ${total + u * 2.4} ${high + u * 2.4}`, `<g style="${tint()}">${out}</g>`, `${rooms.map((r) => `${r.name}, ${m(r.l)} by ${m(r.w)} metres`).join('. ')}. ${cut} tiles at the walls are cut`) };
+}
+let drawn = '';
+function pictures(r) {
+  const rooms = st.mode === 'rooms' ? r.known.filter((x) => !x.out).slice(0, 4) : [], k = JSON.stringify([key(), st.mode, r.known, r.floor]); if (k === drawn) return; drawn = k;
+  $('#scene').innerHTML = scene(); $('#box').innerHTML = boxArt(); $('#box-say').textContent = `${size().inBox} tiles of ${size().words}, ${m2(size().covers)}`;
+  if (!rooms.length) { $('#plan').innerHTML = `<p>${st.mode === 'area' ? 'With length and width we can draw it. The number of boxes is right without.' : 'Type a length and a width, and your floor is drawn here tile by tile.'}</p>`; $('#plan-say').textContent = ''; return; }
+  const p = plan(rooms), more = r.known.filter((x) => !x.out).length - rooms.length; $('#plan').innerHTML = p.art;
+  $('#plan-say').textContent = `${p.cut ? `${p.cut} of ${p.all} tiles are cut at the walls, shown fainter.` : 'No tile has to be cut.'}${r.out ? ` The ${m2(r.out)} left out are not drawn.` : ''}${more ? ` ${more} more ${more === 1 ? 'room is' : 'rooms are'} not drawn.` : ''}`;
+}
+
+/* When the box is taller than the window it sticks by its lower end, so the button stays in sight. */
+const fit = () => $('#buy').style.setProperty('--stick-top', `${Math.min(24, innerHeight - $('#buy').offsetHeight - 24)}px`); addEventListener('resize', fit);
+/* On a phone a slim bar keeps number, price and button while the real button is out of sight. */
+let seen = true; const narrow = matchMedia('(max-width: 860px)');
+new IntersectionObserver(([e]) => { seen = e.intersectionRatio > .8; bar(); }, { threshold: [0, .8, 1] }).observe($('#add'));
+let last = [];
+/* The bar can be pressed with the answer out of sight, so it says what the answer would warn about. */
+const date = (iso) => day(iso).replace(/^\S+ /, '');
+function short(n) { const r = sum(), have = n * size().covers; if (r.odd || r.over) return 'check measurements'; return r.ready && r.net - have > 1e-6 ? `${m2(Math.max(.1, r.net - have))} stay bare` : m2(have); }
+function bar(...now) { if (now.length) last = now; const [n, cost, same, b] = last; $('#stick').hidden = !(narrow.matches && !seen); $('#stick-price').textContent = n ? cash(cost) : ''; $('#stick-by').textContent = n ? `${n > colour().stock ? 'last on' : 'by'} ${date(n > colour().stock ? LATER : SOON)}` : ''; $('#stick-words').textContent = n ? `${boxes(n)}, ${short(n)}` : 'No boxes yet'; const g = $('#stick-go'); if (!g.dataset.busy) { g.textContent = same ? 'See basket' : b ? 'Change basket' : 'Add to basket'; g.disabled = !n; } }
+$('#stick-go').onclick = (e) => { if (last[2]) ui.open('basket', e.currentTarget); else add(e.currentTarget); };
+const fold = () => $$('#more details').forEach((d, i) => { d.open = !narrow.matches || i === 0; }); fold(); narrow.addEventListener('change', () => { fold(); bar(); });
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href="#x"]'); if (a) { e.preventDefault(); ui.toast('This example only has the page about the carpet tiles'); } });
+$$('[data-toast]').forEach((b) => b.addEventListener('click', () => ui.toast('This example only has the page about the carpet tiles')));
+
+drawRooms(); $('#qty').value = sum().boxes || 1;
+if (ui.state === 'too-few') { $('#qty').value = 5; st.own = true; }
+if (ui.state === 'more-than-in-stock') { st.rooms = [room('14.5', '10')]; st.rooms.push(room('6', '4')); drawRooms(); $('#qty').value = sum().boxes; }
+ready = true; paint();
+if (ui.state === 'in-basket') { basket.lines.unshift({ key: key(), n: qty(), price: size().price, words: `${colour().name}, ${size().words}`, words2: forWhat(), art: tileArt(), was: snapshot() }); basket.draw(); }
+</script>
+</body>
+</html>

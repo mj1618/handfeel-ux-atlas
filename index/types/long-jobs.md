@@ -4,7 +4,7 @@
 Start something that takes minutes, carry on, and come back to a clear result.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: progress bar, progress indicator, background task, background job, job status, activity tray, batch progress, bulk operation, long-running operation, import progress, export ready, stepper progress, dry run, partial failure, retry failed.
+8 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: progress bar, progress indicator, background task, background job, job status, activity tray, batch progress, bulk operation, long-running operation, import progress, export ready, stepper progress, dry run, partial failure, retry failed, row status column, progress per row, run a column.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people start jobs on several pages and go on working: **Background task tray** (`goes-to-the-tray`). One button on every page shows what runs, what waits and what failed.
 - If it takes ten minutes to hours and ends in a file or a report: **Notify when ready** (`ready-later`). Nobody needs to watch. A message brings them back, and the file is kept in a list.
 - If the job goes through different kinds of work, and one of them cannot be undone: **Staged progress steps** (`stages-with-names`). People see which step is running, until when stopping is harmless, and what a stuck step needs.
+- If the job changes records in a list, and people need some of those records before the rest is done: **Progress on each table row** (`state-on-each-row`). Each row says whether it is done, so the one order somebody needs can be used at once.
 - If it cannot be undone and a mistake would hit everybody: **Test run first** (`try-a-few-first`). Ten people get the mistake, not all 1,250. It costs one more look each time.
 - If a batch runs for some minutes, and a person can fix each fault in seconds, such as a wrong address: **Fix problems while it runs** (`fix-while-it-runs`). Waiting time is used for fixing. Fixed ones go back into the queue, so the job ends complete.
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Background task tray | Top bar, on every page | Yes, it follows you | The button says "1 failed" | Try again from the tray | 1 to 30 minutes | A job list on the server |
 | Notify when ready | Email or bell, then a list | Yes, close everything | In the message | Reason and another way | 10 minutes to a day | Email, storage, expiry |
 | Staged progress steps | On the page, step by step | Yes, but come back to look | At the step that stops | Answer there, go on there | 2 to 30 minutes | Every step can resume |
+| Progress on each table row | In the list, on each record | Yes, the states stay there | In the row, at once | Fix or Try again there | 1 to 30 minutes | A state per record, live |
 | Test run first | On the page, in two rounds | The rest waits for your yes | After the first 10 | Change it, test 10 others | Any, if hard to undo | A good pick of samples |
 | Fix problems while it runs | On the page, list below | Yes, it waits for you | As they happen | Fix it, back in the queue | 3 to 30 minutes | A queue that takes items back |
 
@@ -53,15 +55,20 @@ You ask for a file and leave. An email tells you when it is ready to download. B
 
 ### 5. Staged progress steps (`stages-with-names`)
 
-Named steps, one below the other: done, running now, still to come. Best for: Jobs made of different kinds of work: publish, migrate, close the month, pay everybody. Avoid when: One step repeated many times: a bar with a count says more. In the test: Explains itself. You see what is still harmless to stop, before it is too late.
+Named steps, one below the other: done, running now, still to come. Best for: Jobs made of different kinds of work: publish, migrate, close the month, pay everybody. Avoid when: One step repeated many times: a bar with a count says more. Take agent-work/steps-in-plain-words when an AI chooses the steps and people may correct it on the way; this one when the steps are always the same. In the test: Explains itself. You see what is still harmless to stop, before it is too late.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/stages-with-names.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/stages-with-names.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/stages-with-names-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/stages-with-names.html)
 
-### 6. Test run first (`try-a-few-first`)
+### 6. Progress on each table row (`state-on-each-row`)
+
+Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once. Best for: Bulk work on records that people have in a list: sending invoices, getting prices, filling a column, printing labels. Avoid when: The job makes one file, or works on records nobody has on screen. Take status-trackers/progress-in-a-list to follow orders over days; this one is for a job you started. In the test: The list you know, with an answer on every row. You stop waiting for the whole job and use what is done.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/state-on-each-row.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/state-on-each-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/state-on-each-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/state-on-each-row.html)
+
+### 7. Test run first (`try-a-few-first`)
 
 Run 10 first, look at the results, then run the other 1,240 or change something. Best for: Jobs that cannot be taken back or cost money per item: emails, letters, payments, AI columns. Avoid when: It can be undone with one press, or there are fewer than about 50 items. In the test: Slower at the start and much calmer at the big button.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/try-a-few-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/try-a-few-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/try-a-few-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/try-a-few-first.html)
 
-### 7. Fix problems while it runs (`fix-while-it-runs`)
+### 8. Fix problems while it runs (`fix-while-it-runs`)
 
 New idea, not seen in a product yet. Failed ones show under the bar at once. Fix one and it goes back into the queue. Best for: Batches of some minutes with a few faults that a person can fix in seconds: addresses, choices, missing fields. Avoid when: It is over in seconds, nobody watches, or one fault would spoil all the others. In the test: The wait becomes useful. When the bar is full, the job really is finished.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/fix-while-it-runs.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/fix-while-it-runs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/fix-while-it-runs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/fix-while-it-runs.html)
@@ -79,6 +86,7 @@ New idea, not seen in a product yet. Failed ones show under the bar at once. Fix
 - Reading every number out to screen readers. Announce quarters, problems and the end
 - Go on in the place where Stop was. A double press then stops and starts the job again
 - A start button that is back after Stop and begins from zero. It has to say "Send the other 597"
+- A finished message only. When the job changes records in a list, people cannot tell whether the one they need is done, and wait for all
 
 ## Test results
 
@@ -89,8 +97,9 @@ agent-driven browser session, same goals on every option, 2026-12-28. Tests were
 - Best for Working on while things run: **Background task tray**. The only one that was still in sight on every page, with several jobs and those of colleagues.
 - Best for Files that take ten minutes or more: **Notify when ready**. One press and you can close everything. In return nobody can tell slow from stuck.
 - Best for Several kinds of work, one of them final: **Staged progress steps**. The only one that says before the emails go out that stopping is still harmless. A stuck step was solved with one press.
+- Best for Records that people need before the whole job is done: **Progress on each table row**. The only one of the three tried that answered for one customer: 3 presses to see theirs was sent and record the payment, with the rest still running.
 - Best for Work that cannot be taken back: **Test run first**. The empty greeting reached 1 customer in the test. It costs one more round and you have to stay for it.
-- Best for Small faults that take seconds to fix: **Fix problems while it runs**. The idea held up: five faults fixed with the keyboard and all 1,250 sent without a second round. It gains nothing if you leave.
+- Best for Small faults that take seconds to fix: **Fix problems while it runs**. The idea held up: five faults fixed with the keyboard and all 1,250 sent without a second round. It gains nothing if you leave. Per fault it takes fewer presses than a Fix button on each row.
 
 Goals:
 1. Set it off, then find out how long I have to wait and whether I may go and do other work.
@@ -98,16 +107,18 @@ Goals:
 3. It is over. Did everybody get theirs?
 4. Hard case: a few went wrong. Put them right, and nobody may get theirs twice.
 5. It seems to have hung. What now?
+6. One of them is on the line now. Is theirs out, and can I note the money that came in?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Inline progress bar with count | 4/5 | 0.8 | 5/5 | 6 | 4/5 | 0.8 | 5/5 | 6 | 0 |
+| Inline progress bar with count | 4/6 | 0.7 | 6/6 | 5.2 | 4/6 | 0.7 | 6/6 | 5.2 | 0 |
 | Partial success result | 2/5 | 0.4 | 5/5 | 3.4 | 2/5 | 0.4 | 5/5 | 3.2 | 0 |
 | Background task tray | 5/5 | 1.2 | 5/5 | 6 | 5/5 | 1.2 | 5/5 | 6 | 0 |
 | Notify when ready | 4/5 | 0.8 | 5/5 | 5.8 | 4/5 | 0.8 | 5/5 | 5.8 | 0 |
 | Staged progress steps | 5/5 | 0.8 | 5/5 | 6.8 | 5/5 | 0.8 | 5/5 | 6.8 | 0 |
+| Progress on each table row | 6/6 | 1.5 | 6/6 | 6.8 | 6/6 | 1.5 | 6/6 | 6.8 | 0 |
 | Test run first | 4/5 | 1.2 | 5/5 | 5.2 | 4/5 | 1.2 | 5/5 | 5.2 | 0 |
-| Fix problems while it runs | 4/5 | 0.6 | 5/5 | 5.8 | 4/5 | 0.6 | 5/5 | 5.6 | 0 |
+| Fix problems while it runs | 4/6 | 0.5 | 6/6 | 5 | 4/6 | 0.5 | 6/6 | 4.8 | 0 |
 
 ## Often used with it
 

@@ -80,7 +80,7 @@ agent-driven browser session, same goals on every option. Presses count from the
 - Best for Several live chats at once: **Ticket workspace with tabs**. Leaving a half-written reply and coming back was easiest here, and a new message showed on its tab.
 - Best for One fault and many people who write: **Linked incident tickets**. The only one that answered everybody at once: eleven people with five presses, each with their own order and amount. Add it to an inbox.
 - Best for Many similar tickets and no time to choose: **Auto-assigned next ticket**. Two presses per customer and nothing to decide, the same on a phone. Do not choose it if people have to go back and forth.
-- Best for Messages with three or four questions: **Question-by-question reply**. It took as many presses as a note and a reply, but it kept track of the open question until the answer had gone out.
+- Best for Messages with three or four questions: **Question-by-question reply**. Seven presses, and the ticket was solved. A note and a reply took six or seven and left the last answer still to be sent. The open question stayed in sight all the time.
 
 Goals:
 1. Get back to the person we have kept hanging the longest.
@@ -92,12 +92,12 @@ Goals:
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Three-pane support inbox | 5/6 | 2.8 | 5/6 | 5.7 | 5/6 | 3.7 | 5/6 | 5.2 | 0 |
+| Three-pane support inbox | 5/6 | 2.7 | 5/6 | 5.7 | 5/6 | 3.7 | 5/6 | 5.2 | 0 |
 | Ticket table for managers | 5/6 | 3.5 | 5/6 | 5.3 | 5/6 | 3.5 | 5/6 | 4.5 | 0 |
-| Ticket workspace with tabs | 5/6 | 3.2 | 5/6 | 5.7 | 5/6 | 4 | 5/6 | 4.8 | 0 |
+| Ticket workspace with tabs | 5/6 | 3 | 5/6 | 5.7 | 5/6 | 3.7 | 5/6 | 5 | 0 |
 | Linked incident tickets | 2/6 | 1 | 2/6 | 2.7 | 2/6 | 1.2 | 2/6 | 2.5 | 0 |
 | Auto-assigned next ticket | 3/6 | 1 | 3/6 | 3.7 | 3/6 | 1.2 | 3/6 | 3.5 | 0 |
-| Question-by-question reply | 2/6 | 1.2 | 2/6 | 2.8 | 2/6 | 1.2 | 2/6 | 2.8 | 0 |
+| Question-by-question reply | 2/6 | 1.2 | 2/6 | 2.8 | 2/6 | 1.3 | 2/6 | 2.8 | 0 |
 
 ## Often used with it
 

@@ -4,7 +4,7 @@
 Address, opening hours and the way in as text, with one place on a map beside it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/maps.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Contact pages, booking confirmations, event pages, branch pages and pick-up emails.
 - Avoid when: People still have to choose among places: then start with a list and a map.
@@ -37,6 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - The map opens showing the start, the whole way and the door, with 58 to 84 px around them
 - Train is chosen at first, or the way most visitors come
+- The label at the door stands on the side the way does not come from, so it never covers the dotted line
 - Scrolling the page over the map scrolls the page. Ctrl or Cmd with the wheel zooms, and the wheel alone shows that hint for 1.4 seconds
 - On a touch screen one finger scrolls the page and two fingers move the map
 - Steps name what a person sees: a street, an exit, a door colour. The last one has the minutes on foot
@@ -88,3 +89,11 @@ One column: name, address, entrance and the two buttons fill the first screen. T
 - [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md): Reach the right person and know when they will answer.
 - [Small business website pages](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md): See whether a local business does what you need, what it costs and when it is open, then book or go there.
 - Alternative to [Opening hours and address first](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
+
+## Tested by agents, not by people
+
+- Feel: Everything is said in words before the map is needed. The map only confirms it.
+- Reached 2 of 12 goals, 0 presses on average, ease 2.2 of 7
+- Easy: The way in, the door and the minutes are on the first screen at both widths, without a press; Copy takes the address and the entrance together
+- Hard: It knows one place, so it cannot compare; Turn-by-turn directions happen in another app
+- Verdict: ship

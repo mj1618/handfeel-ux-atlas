@@ -91,6 +91,7 @@ The same order of things in one column. The strip with the order stays on top, b
 - [Returns and refunds](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds.md): Take something back and return the right amount of money.
 - Alternative to [Self-service return request](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/self-service-return-request.md) in Returns and refunds: The customer picks items, a reason and what they want, and gets a return code at once.
 - Alternative to [Help centre by product or audience](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-centre-by-product-or-audience.md): First pick your product or your role; then you see only the articles that fit.
+- Alternative to [Tenant portal](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen/tenant-portal.md) in Property: homes, rents and repairs: The tenant’s own page: pay the rent, report a repair, and see who comes when.
 
 ## Tested by agents, not by people
 

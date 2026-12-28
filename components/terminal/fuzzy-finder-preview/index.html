@@ -62,7 +62,7 @@
   .ffp-field input::placeholder { color: var(--text-muted); font-weight: 400; opacity: 1; }
   .ffp-ghost { color: transparent; pointer-events: none; }
   .ffp-ghost s { text-decoration: wavy underline 2px var(--bad); text-underline-offset: 4px; text-decoration-skip-ink: none; }
-  .ffp-ghost q { quotes: none; box-shadow: inset 0 -3px 0 var(--accent-2); }
+  .ffp-ghost q { quotes: none; box-shadow: inset 0 -2px 0 var(--text-muted); }
   .ffp-ghost .c { display: inline-block; width: 9px; height: 20px; margin-left: 1px; vertical-align: -4px; background: var(--accent); }
   .ffp-prompt.is-idle > b { color: var(--text-muted); }
   .ffp .ffp-do { flex: none; height: 28px; margin-left: 6px; padding: 0 8px; color: var(--text-muted); border-radius: calc(var(--radius) * .35); white-space: nowrap; }
@@ -99,7 +99,7 @@
     <section class="ffp-left" aria-label="Find a file">
       <div class="ffp-tray" id="ffp-tray" hidden></div>
       <div class="ffp-list" id="ffp-list" role="listbox" aria-label="Files, best match first" aria-multiselectable="true"></div>
-      <div class="ffp-none" id="ffp-none" hidden>Nothing matches the underlined part.<button type="button" tabindex="-1" id="ffp-back"></button></div>
+      <div class="ffp-none" id="ffp-none" hidden><span id="ffp-why"></span><button type="button" tabindex="-1" id="ffp-back"></button></div>
       <div class="ffp-info"><span id="ffp-count"></span><span class="k" id="ffp-marks"></span></div>
       <div class="ffp-prompt" id="ffp-prompt">
         <b aria-hidden="true">&gt;</b>
@@ -715,11 +715,14 @@ psql:
   }
   /* Nothing left: find the smallest thing to take back, so nobody has to retype the rest. */
   function wayBack(q) {
+    // Often only the capital is wrong: that is no reason to throw letters away.
+    const small = q.toLowerCase(), cap = q.search(/[A-Z]/);
+    if (cap >= 0) { const n = search(small).length; if (n) return { rest: small, n, from: cap, to: cap + q.slice(cap).match(/^[A-Z]+/)[0].length, cased: true }; }
     const tokens = [...q.matchAll(/\S+/g)];
     if (tokens.length > 1) for (const t of [...tokens].reverse()) {
       if (t[0] === '|') continue;
-      const rest = (q.slice(0, t.index) + q.slice(t.index + t[0].length)).replace(/\s+/g, ' ').trim(), n = search(rest).length;
-      if (n && parse(rest).groups.length) return { rest, n, from: t.index, to: t.index + t[0].length };
+      const rest = (q.slice(0, t.index) + q.slice(t.index + t[0].length)).replace(/\s+/g, ' ').trim();
+      for (const r of [rest, rest.toLowerCase()]) { const n = search(r).length; if (n && parse(r).groups.length) return { rest: r, n, from: t.index, to: t.index + t[0].length }; }
     }
     for (let k = q.length - 1; k >= 0; k--) { const rest = q.slice(0, k), n = search(rest).length; if (n) return { rest, n, from: k, to: q.length }; }
     return { rest: '', n: items.length, from: 0, to: q.length };
@@ -774,7 +777,7 @@ psql:
     $('count').innerHTML = `<b>${found.length}</b>/${items.length}`;
     const shownSet = marks.size && new Set(found.map((f) => f.item)), away = marks.size ? [...marks.keys()].filter((m) => !shownSet.has(m)).length : 0;
     $('marks').textContent = marks.size ? `${marks.size} marked${away ? `, ${away} not in this list` : ''}` : '';
-    $('open').innerHTML = found.length ? `<kbd>Enter</kbd> open${marks.size ? ' ' + marks.size : ''}` : '<kbd>Enter</kbd> go back';
+    $('open').innerHTML = found.length ? `<kbd>Enter</kbd> open${marks.size ? ' ' + marks.size : ''}` : `<kbd>Enter</kbd> ${back?.cased ? 'ignore case' : 'go back'}`;
     const trayWas = $('tray').offsetHeight;
     $('tray').hidden = !marks.size;
     $('tray').innerHTML = [...marks.keys()].slice(-4).map((m) => `<button type="button" tabindex="-1" data-i="${m.i}" title="Unmark ${esc(m.text)}" class="${shownSet.has(m) ? '' : 'is-away'}">${esc(m.text.slice(m.base))}</button>`).join('') + (marks.size > 4 ? `<span>and ${marks.size - 4} more</span>` : '');
@@ -812,12 +815,13 @@ psql:
     found = search(query); cur = top = 0;
     back = found.length ? null : wayBack(query);
     $('none').hidden = !back;
-    if (back) $('back').innerHTML = back.rest ? `<kbd>Enter</kbd> back to <b>${esc(back.rest)}</b>, ${back.n} ${back.n === 1 ? 'file' : 'files'}` : '<kbd>Enter</kbd> start again';
+    $('why').textContent = back?.cased ? 'A capital letter makes case count.' : 'Nothing matches the underlined part.';
+    if (back) $('back').innerHTML = back.rest ? `<kbd>Enter</kbd> ${back.cased ? 'search for' : 'back to'} <b>${esc(back.rest)}</b>, ${back.n} ${back.n === 1 ? 'file' : 'files'}` : '<kbd>Enter</kbd> start again';
     ghost(query);
     if (query && help) toggleHelp(false);
     layout(); draw(); follow();
     clearTimeout(sayTimer);
-    if (!hf.preview && query) sayTimer = setTimeout(() => hf.announce(found.length ? `${found.length} of ${items.length} files. Best: ${found[0].item.text}` : `No files match.${back.rest ? ` Enter goes back to ${back.rest}, ${back.n} files.` : ''}`), 500);
+    if (!hf.preview && query) sayTimer = setTimeout(() => hf.announce(found.length ? `${found.length} of ${items.length} files. Best: ${found[0].item.text}` : `No files match.${back.cased ? ' A capital letter makes case count.' : ''}${back.rest ? ` Enter ${back.cased ? 'searches for' : 'goes back to'} ${back.rest}, ${back.n} ${back.n === 1 ? 'file' : 'files'}.` : ''}`), 500);
   }
   /* Behind the typed text: operators get an underline, the part that kills the result gets a wavy one. */
   function ghost(q) {
@@ -859,14 +863,15 @@ psql:
     $('again').tabIndex = -1;
     setQuery(seed); if (!hf.preview) input.focus({ preventScroll: true });
   }
-  function accept() {
+  function accept(only) { // a double-clicked row opens by itself, whatever is marked elsewhere
     if (back) return setQuery(back.rest);
-    const chosen = marks.size ? [...marks.keys()] : found[cur] ? [found[cur].item] : [];
+    const chosen = only ? [only] : marks.size ? [...marks.keys()] : found[cur] ? [found[cur].item] : [];
     if (!chosen.length) return;
     print(`<span class="p">tidepool $</span> edit ${chosen.map((c) => `<b>${esc(c.text)}</b>`).join(' \\\n    ')}`);
-    print(`<span class="o">${chosen.length === 1 ? '1 file' : chosen.length + ' files'} open in the editor</span>`);
-    marks.clear(); shut();
-    hf.announce(`Opened ${chosen.length === 1 ? chosen[0].text : chosen.length + ' files'}. Press Enter to find another.`);
+    print(`<span class="o">${chosen.length === 1 ? '1 file' : chosen.length + ' files'} open in the editor${only && marks.size ? `, ${marks.size} still marked` : ''}</span>`);
+    if (!only) marks.clear();
+    shut();
+    hf.announce(`Opened ${chosen.length === 1 ? chosen[0].text : chosen.length + ' files'}.${marks.size ? ` ${marks.size} still marked.` : ''} Press Enter to find another.`);
   }
   function cancel() {
     const kept = marks.size;
@@ -913,7 +918,7 @@ psql:
     cur = i; taps = { item: gutter ? null : item, t: e.timeStamp };
     if (gutter || e.shiftKey || e.metaKey || e.ctrlKey) mark(item); else draw();
     follow();
-    if (again) accept();
+    if (again) { marks.delete(item); accept(item); }
   });
   let spin = 0;
   list.addEventListener('wheel', (e) => {
@@ -925,7 +930,7 @@ psql:
   list.addEventListener('pointermove', (e) => { if (!pull) return; const n = Math.trunc((e.clientY - pull.y) / ROW); if (n) { list.setPointerCapture(e.pointerId); pull.y += n * ROW; move(n, true); } });
   for (const t of ['pointerup', 'pointercancel']) list.addEventListener(t, () => { pull = null; });
   $('mark').addEventListener('click', () => { mark(found[cur]?.item); move(1); });
-  $('open').addEventListener('click', accept);
+  $('open').addEventListener('click', () => accept());
   $('back').addEventListener('click', () => setQuery(back.rest));
   $('ask').addEventListener('click', () => toggleHelp());
   $('tray').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) mark(items[b.dataset.i]); });

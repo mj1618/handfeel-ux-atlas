@@ -3,7 +3,7 @@
  "name": "AI answers and sources",
  "section": "ai",
  "job": "Get an answer from an AI, see how far to trust it, and use it.",
- "summary": "Five ways to show an answer: chat text, with sources, as a live table, counted over documents, as changes.",
+ "summary": "Six ways to show an answer: chat, with sources, live table, side questions, counted documents, what changed.",
  "usefulness": 68,
  "aka": [
   "AI chat",
@@ -18,7 +18,10 @@
   "AI search",
   "ask your documents",
   "RAG answer",
-  "answer diff"
+  "answer diff",
+  "side chat",
+  "highlight and ask",
+  "inline follow-up"
  ],
  "tags": [
   "ai",
@@ -43,6 +46,11 @@
    "if": "The answer is records or figures that your product already holds",
    "use": "interactive-answer",
    "because": "People filter, sort and act right there. One press where a chat needs a second question."
+  },
+  {
+   "if": "Answers are long, and people trip over single words or figures in them",
+   "use": "ask-about-selected-text",
+   "because": "The small question is answered beside the sentence. The answer keeps its place and the big task goes on."
   },
   {
    "if": "The question is “what do they say, and how many say it?” over dozens of messages or calls",
@@ -89,6 +97,14 @@
     "Good, rows become cards",
     "High: one component per topic"
    ],
+   "ask-about-selected-text": [
+    "Chat text with side questions",
+    "Select it, ask where from",
+    "Copy, send a finding back",
+    "Beside the words, or below",
+    "Good, side question in a sheet",
+    "Medium: marks tied to words"
+   ],
    "ask-the-whole-archive": [
     "Counted groups with a quote",
     "Read every message, correct it",
@@ -115,7 +131,8 @@
   "A line that says how the answer was made, folded away. If the steps matter, it is an agent log",
   "Several drafts next to each other to pick from, for headlines and names",
   "A long text that people go on editing belongs beside the chat: see ai-assistant-pages/chat-with-document-canvas",
-  "A short answer above ordinary search results: see search-results-pages/answer-above-results"
+  "A short answer above ordinary search results: see search-results-pages/answer-above-results",
+  "Selected words quoted in the main question box, to ask about them there. The follow-up then stands below, as in any chat"
  ],
  "pitfalls": [
   "Opening with “Great question” or “Based on your data”. The first bold sentence is the answer.",
@@ -128,7 +145,8 @@
   "Making something up when nothing was found. Say what was searched and what can be asked instead.",
   "Throwing the text away on Stop, or the question on an error. Keep both.",
   "Charts or tables whose figures differ from the sentence above. Write both from the same data.",
-  "Reading every new word out to screen readers. Announce the start, the end and the first sentence."
+  "Reading every new word out to screen readers. Announce the start, the end and the first sentence.",
+  "Letting a side question find a mistake that the main chat never hears about. Offer to correct it, and keep reminding."
  ],
  "usedIn": [
   "ai-assistant-pages",
@@ -229,6 +247,38 @@
    "url": "https://apify.com/zinin/ai-answer-change-alert.md",
    "publisher": "Apify",
    "howUsed": "Compares wording and cited sites of a repeated question with the run before, as rows of data for monitoring, not as an answer to read.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Side Chat (Ask or Quote)",
+   "url": "https://docs.typingmind.com/chat-management/side-chat-(ask-or-quote)",
+   "publisher": "TypingMind",
+   "howUsed": "Highlight part of a reply and choose Ask: a separate chat opens that knows the earlier messages, stays out of the main one and is not saved. Quote puts the words in the main box instead.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Pin Ask",
+   "url": "https://community.obsidian.md/plugins/pin-ask",
+   "publisher": "Obsidian community",
+   "howUsed": "Asking about highlighted text in a note. A small badge with a number stays at the words and opens the saved questions again; the same words reuse the same badge.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Kindle Ask this Book launches in the iOS app",
+   "url": "https://9to5mac.com/2025/12/15/kindle-ask-this-book-ai-powered-feature-launches-in-ios-app/",
+   "publisher": "9to5Mac",
+   "howUsed": "Highlight a passage in a book, then tap a suggested question or type one. The answer comes on the reading page.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Feature request: Ask about this, inline subthreads for selected text",
+   "url": "https://community.openai.com/t/feature-request-ask-about-this-inline-subthreads-for-selected-text/1390498",
+   "publisher": "OpenAI Developer Community",
+   "howUsed": "Describes the problem: a small clarification either clutters the main conversation or needs a new chat. Asks for a small thread tied to the selected words.",
    "accessed": "2026-12-28",
    "verified": true
   }
@@ -374,7 +424,7 @@
      "as": "alternative"
     },
     {
-     "ref": "ai-answers/what-changed-since-last-time",
+     "ref": "ai-answers/ask-about-selected-text",
      "as": "alternative"
     }
    ],
@@ -519,11 +569,11 @@
      "as": "alternative"
     },
     {
-     "ref": "docs-pages/task-recipe-page",
+     "ref": "ai-answers/ask-about-selected-text",
      "as": "alternative"
     },
     {
-     "ref": "message-composers/draft-to-check",
+     "ref": "docs-pages/task-recipe-page",
      "as": "alternative"
     }
    ],
@@ -681,6 +731,158 @@
     800
    ],
    "previewPhone": "web/ai/ai-answers/previews/interactive-answer-phone.jpg"
+  },
+  {
+   "id": "ask-about-selected-text",
+   "name": "Ask about selected text",
+   "usefulness": 54,
+   "idea": "Select words in an answer and ask about them beside it. The main chat stays as it is.",
+   "bestFor": "Long answers with terms and figures: reports, explanations, contracts, health and learning texts",
+   "avoidWhen": "Answers are two or three sentences long, or every follow-up belongs to the main task",
+   "tradeoffs": {
+    "gains": [
+     "A small question does not push the answer away",
+     "The reply stands at the words it is about, and stays there",
+     "The main chat keeps to the big task"
+    ],
+    "costs": [
+     "Nobody finds it without a hint: selecting is invisible",
+     "What was learned at the side is unknown to the main chat until it is passed on",
+     "Two question boxes; on a phone the side one covers the main one",
+     "Several side questions scatter over the text",
+     "Each new mark moves the words after it a little"
+    ]
+   },
+   "seenIn": [
+    "TypingMind (Ask opens a side chat about highlighted words)",
+    "Pin Ask for Obsidian (a numbered badge at the words opens the thread again)",
+    "Kindle app (ask about a highlighted passage without leaving the page)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Left, up to 660 px: the question, the answer, the main question box. Right, 376 px: room for the side question, empty until one is open, so the text never gets narrower",
+     "Before the first side question the empty room says: “Something unclear? Select the words and ask about them here. The main chat stays as it is.”",
+     "At a selection: one floating button, “Ask about this”, with its shortcut",
+     "Side question, top: the title, delete, close; below it the quoted words, tinted like the words in the answer, at most 3 lines",
+     "Middle: questions in small bubbles, replies as text. Under each reply “Use this in the main chat”",
+     "Bottom: “Explain” and “Where is this from?” until each has been asked, then the field “Ask about these words”",
+     "In the answer: the words are underlined on light grey. After them, and after a comma or full stop, a small button with a speech bubble and the number of side questions",
+     "Under the answer: Copy, “Ask about a part”, and “3 side questions”, which lists them all"
+    ],
+    "flow": [
+     "Select words. The button appears just above them",
+     "Press it. The column opens at the height of the words, which stay tinted; the cursor is in its field",
+     "Press Explain, or type. “Checking your returns”, then the reply is written in the column. Ask on as long as you like",
+     "Close it. The words keep their mark and number; press either to go on where you were",
+     "“Use this in the main chat” adds one line below the last answer: “Added from a side question. The next answers know it.”, with Change and Take out. Nothing is asked in the main chat",
+     "If the reply contradicts the answer, it stands in a warning box, “The answer is wrong here”, with “Correct the main chat”. That adds the corrected statement as the line, and the mark then reads “Corrected”"
+    ],
+    "behaviour": [
+     "The side question knows the main chat up to that answer. The main chat knows nothing of the side question except lines that were passed on",
+     "Half a selected word becomes the whole word; spaces, a comma or a full stop at the ends are left out. A selection beyond the answer is cut at its end",
+     "The same words selected again open the side question that is already there. Marks may overlap",
+     "The column follows its words when the chat scrolls, but never leaves the window; it stops 16 px from the edge. It grows down, then up, then scrolls inside",
+     "One column at a time. Opening another closes the first and keeps it. Text that was typed and not sent is kept too",
+     "Words without a question lose their mark when the column closes",
+     "Pressing the quoted words brings them back into view",
+     "A contradiction nobody passed on: the number turns into a warning, and a line over the main box says “A side reply contradicts the answer above.” with “Correct the main chat” and a cross. It stays until one of them is pressed",
+     "The same mistake in several side replies is corrected once. Taking the correction out brings the warning back",
+     "A later answer that used the line says so: “Takes the line you added into account.”",
+     "The line is at most 240 characters: the quoted words, then the start of the reply. It can be rewritten or taken out, with Undo",
+     "Delete takes the whole side question away, with Undo. A line that was already passed on stays",
+     "A reply that is on its way when the column closes is finished and kept",
+     "Copy takes the answer without marks and numbers",
+     "No selecting while an answer is still being written"
+    ],
+    "states": [
+     "Side question open, others marked in the text",
+     "No side questions: the hint in the empty room",
+     "Words selected: the button",
+     "New: the quote, Explain, Where is this from? and an empty field",
+     "Reply on its way; stopped: the text so far and “Carry on”, or “Ask again” if nothing had been written",
+     "Contradiction: the warning box, and the reminder after closing",
+     "Passed on: the line in the main chat and an answer that uses it",
+     "Failed: “No reply came through. The connection dropped. Your question is still here.” with Try again",
+     "Not known: “I do not know that.” and what it can see. There is nothing to pass on then"
+    ],
+    "keyboard": [
+     "Cmd or Ctrl + J: ask about the selected words",
+     "“Ask about a part”, for those who cannot select with a pointer: every sentence can be chosen. Arrow keys move, Home and End jump, Enter asks, Escape cancels",
+     "Enter in the field: send. Shift+Enter: new line",
+     "Escape: stops a reply that is on its way; otherwise closes the column. The focus goes to the number at the words, and the text has not moved. In the main question box it leaves the column open",
+     "Tab: numbers in the text in reading order, then the buttons under the answer"
+    ],
+    "phone": "A sheet over the lower half, at most 56% of the height. The page behind it is not dimmed and still scrolls, and the words are moved into the upper part. The keyboard opens only when the field is pressed. “Ask about this” stands under the selection, because the phone puts its own menu above. “Ask about a part” lets people tap a sentence. Closing returns to the old scroll position.",
+    "a11y": [
+     "The column is a region named after the quoted words. It does not trap the focus",
+     "The number is a button: “2 side questions about “Wrong size: 22””, and whether it is open. A warning is said in words too",
+     "Start and end of a reply are announced; a contradiction is announced as “The answer is wrong here”",
+     "Marks have an underline, not only a colour",
+     "In “Ask about a part” each sentence is a button with its full text as name"
+    ],
+    "copy": [
+     "“Ask in the main chat” and “Ask about these words”: each box says where the question goes",
+     "“Where is this from?” gets a source or a calculation: “19 ÷ 214 = 8.9%”. If there is none: “From nowhere. I concluded it from the total and did not look at the dates.”",
+     "“The answer is wrong here”, not “Slight correction”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A sheet over the lower half; tap a sentence instead of dragging a selection"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "comments/margin-comments",
+     "how": "Beside the text when held wide, like a comment in the margin; a sheet when held upright"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "Cut in with “What is a write-off?”. It explains in one sentence and goes on reading where it stopped"
+    },
+    {
+     "formFactor": "e-reader",
+     "ref": "",
+     "how": "Hold a word, choose Ask, and the reply covers the lower third of the page"
+    }
+   ],
+   "alternatives": [
+    "chat-answer",
+    "stands-on-its-sources",
+    "comments/margin-comments",
+    "message-threads/thread-side-panel",
+    "writing-help/change-what-you-marked"
+   ],
+   "states": [
+    "side-question",
+    "no-side-questions",
+    "words-selected",
+    "new-question",
+    "contradicts",
+    "used-in-main-chat",
+    "failed"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "content",
+    "analytics",
+    "education",
+    "health",
+    "support",
+    "accounting"
+   ],
+   "linkedFrom": [],
+   "path": "web/ai/ai-answers/ask-about-selected-text.html",
+   "preview": "web/ai/ai-answers/previews/ask-about-selected-text.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/ai/ai-answers/previews/ask-about-selected-text-phone.jpg"
   },
   {
    "id": "ask-the-whole-archive",
@@ -1071,7 +1273,7 @@
     }
    },
    "interactive-answer": {
-    "feel": "Quickest of the five for the next question about figures: press, and sentence and rows change together.",
+    "feel": "Quickest of the six for the next question about figures: press, and sentence and rows change together.",
     "easy": [
      "Period and reason change the sentence as well",
      "“Only the wrong size” changes the table, with Undo",
@@ -1108,6 +1310,49 @@
        "wrongTurns": 1,
        "firstPressRight": 4,
        "ease": 5
+      }
+     }
+    }
+   },
+   "ask-about-selected-text": {
+    "feel": "Plain chat with a margin: a doubt about three words is settled beside them and the answer does not move.",
+    "easy": [
+     "The answer kept its place through three side questions",
+     "A mistake found at the side comes back as a warning until it is corrected or dismissed",
+     "A side question about the breakage rate answered for the carafe alone, without naming it"
+    ],
+    "hard": [
+     "Nothing shows that words can be selected, except the hint and “Ask about a part”",
+     "Two question boxes: on a wide screen the cursor starts in the side one",
+     "On a phone the open sheet hides the main box and Copy"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Selecting by touch with the phone’s own handles was not tested; the phone runs used “Ask about a part”"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 2.6,
+     "wrongTurns": 1,
+     "firstPressRight": 9,
+     "ease": 5.7,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.2,
+       "wrongTurns": 1,
+       "firstPressRight": 4,
+       "ease": 6
       }
      }
     }
@@ -1197,7 +1442,7 @@
    {
     "for": "Any question, and a first version",
     "option": "chat-answer",
-    "why": "All five goals reached, no wrong turn. The only one where Stop and Carry on lose nothing at ease 7."
+    "why": "All five goals reached, no wrong turn, and nothing to learn. Stop and Carry on lose nothing."
    },
    {
     "for": "Facts that somebody else will check",
@@ -1208,6 +1453,11 @@
     "for": "Figures and records inside your product",
     "option": "interactive-answer",
     "why": "The worst item of the past days took 1 press. The others needed a new question, 2 or 3 presses."
+   },
+   {
+    "for": "Long answers where people trip over single words or figures",
+    "option": "ask-about-selected-text",
+    "why": "Three side questions left the answer where it was; plain chat put each reply below it. For fresh questions it takes as many presses as chat, one more on a phone while the sheet is open."
    },
    {
     "for": "What many people say, with proof",
@@ -1304,6 +1554,30 @@
     "severity": "minor",
     "what": "“Show the full answer” stayed after it was pressed; “Stopped.” gave no way on.",
     "fix": "The button goes away; Ask again after a stop."
+   },
+   {
+    "option": "ask-about-selected-text",
+    "severity": "major",
+    "what": "A stopped answer or side reply could not go on. “Ask again” threw away what was written.",
+    "fix": "Carry on goes on from the same word. Ask again shows only when nothing had been written."
+   },
+   {
+    "option": "ask-about-selected-text",
+    "severity": "major",
+    "what": "With the same mistake in two side replies, the warning stayed after the main chat was corrected.",
+    "fix": "One correction settles every reply about that mistake, also later ones. Taking it out brings the warning back."
+   },
+   {
+    "option": "ask-about-selected-text",
+    "severity": "major",
+    "what": "On a phone, Change opened a field whose Save and Cancel were hidden behind the question box.",
+    "fix": "The whole form is scrolled into view."
+   },
+   {
+    "option": "ask-about-selected-text",
+    "severity": "minor",
+    "what": "Found in the code: the timer that writes a reply ran on after its column was closed.",
+    "fix": "Closing ends the writing; the full reply is kept."
    }
   ]
  }

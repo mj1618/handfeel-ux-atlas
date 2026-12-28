@@ -92,6 +92,7 @@ Header, next step, then three equal tabs: Activity, Details, Related. Activity i
 - [Record page with related documents bar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/related-documents-bar.md): Quote, order, invoice and payment in one row, with the missing one marked.
 - Alternative to [Company page with contacts by role](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/company-page-with-contacts.md) in Customer profiles and duplicates: One page per company: who to contact for what, filtered by location.
 - Alternative to [Clinical visit workspace](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/clinical-visit-workspace.md) in Health app screens: Patient facts on the left, today’s note in the middle, tests and next visits on the right.
+- Alternative to [Property list with detail](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen/property-list-with-detail.md) in Property: homes, rents and repairs: Every home in one list, the ones that need something on top, and one home open beside it.
 
 ## Tested by agents, not by people
 

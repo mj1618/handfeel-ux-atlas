@@ -3,7 +3,7 @@
   "name": "Booking pages and time slots",
   "section": "calendar-booking",
   "job": "Let someone book an appointment, a visit or a place that suits them.",
-  "summary": "Calendar with times, next free times, service and staff, windows, week grid, seat map.",
+  "summary": "Calendar with times, next free times, your days first, waitlist, staff, windows, week grid, seat map.",
   "usefulness": 69,
   "aka": [
     "appointment booking",
@@ -16,7 +16,11 @@
     "delivery slot picker",
     "arrival window",
     "seat map",
-    "seat selection"
+    "seat selection",
+    "waitlist",
+    "earlier appointment",
+    "preferred times",
+    "cancellation list"
   ],
   "tags": [
     "booking",
@@ -54,7 +58,17 @@
       "because": "One press for an evening or a lunch time. A phone shows only three days."
     },
     {
-      "if": "People can only come at a certain hour, often on a phone",
+      "if": "People can come only on certain days or parts of the day, such as evenings or Saturday morning",
+      "use": "your-times-first",
+      "because": "Two presses for an evening or a lunch time, also on a phone. If nothing fits, they see the closest and can ask for a message."
+    },
+    {
+      "if": "The first free time is weeks away and people often cancel",
+      "use": "earlier-time-waitlist",
+      "because": "The person has a certain time, and a cancelled one finds its next taker. Works on top of any other picker."
+    },
+    {
+      "if": "One exact hour counts, such as 5:30 pm, and any day will do",
       "use": "nearest-time-calendar",
       "because": "One setting shows every day that suits. A plain calendar took five or six presses."
     },
@@ -129,6 +143,22 @@
         "Five weeks, best time each",
         "Good, though the days are tight",
         "Medium"
+      ],
+      "your-times-first": [
+        "Your days and hours",
+        "1 to 3",
+        "Very fast: tick days and hours",
+        "Only days that fit, soonest first",
+        "Good: ticks above, times below",
+        "Medium"
+      ],
+      "earlier-time-waitlist": [
+        "A time",
+        "1, 2 with the wish for earlier",
+        "Fast for evenings, else by scrolling",
+        "None: list of first times",
+        "Very good: offer opens from a text",
+        "High: matching, messages, expiry"
       ]
     }
   },
@@ -153,7 +183,9 @@
     "Calling a request a booking. If somebody still has to say yes, say so in the button and in the confirmation.",
     "Moving that cancels the old time first. The old one stays until the new one is confirmed.",
     "Greyed taken times in a long list. They make a day look full and bury the free ones.",
-    "A seat map without a list. It shuts out people who use a screen reader or large text."
+    "A seat map without a list. It shuts out people who use a screen reader or large text.",
+    "A waiting list that sends one free time to everybody. Most answers come too late, and people stop reading. Ask a few at a time and say how many.",
+    "A search that ends with \"no results\". Name the closest time and what is different about it, then offer a message."
   ],
   "usedIn": [
     "booking-screen",
@@ -286,6 +318,51 @@
       "howUsed": "Filters by date and by morning, afternoon or evening. The closest existing thing to nearest-time-calendar, which it does not replace.",
       "accessed": "2026-12-28",
       "verified": true
+    },
+    {
+      "title": "Earlier appointment offers available through MyCare",
+      "url": "https://www.uclh.nhs.uk/our-services/find-service/mycare-uclh/earlier-appointment-offers",
+      "product": "MyCare UCLH",
+      "publisher": "University College London Hospitals",
+      "howUsed": "Offer with day, place, clinician and deadline (8 hours). Accept or keep, no answer leaves the booking alone, first come first served, more than one offer possible, and leaving the list. Basis for earlier-time-waitlist.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Get an earlier appointment with Fast Pass wait list",
+      "url": "https://www.austinregionalclinic.com/patient-guide/mychart-tips/get-an-earlier-appointment-with-fast-pass-wait-list",
+      "product": "MyChart",
+      "publisher": "Austin Regional Clinic",
+      "howUsed": "The tick box on the last page of booking, joining later from the visit, and offers that go to several patients at once.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Fill canceled appointment slots faster with a client waitlist",
+      "url": "https://acuityscheduling.com/learn/fill-slots-with-waitlist-software",
+      "product": "Acuity Scheduling",
+      "publisher": "Acuity Scheduling",
+      "howUsed": "Clients name a time or a window, everybody who fits is texted, the first to book gets it, and the business sets how close to the visit that may be.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "How to schedule a new patient appointment with a provider",
+      "url": "https://www.hurleymc.com/files/schedule-online/how-to-schedule-a-new-patient-appointment-online.pdf",
+      "product": "MyChart",
+      "publisher": "Hurley Medical Center",
+      "howUsed": "Tick boxes for morning and afternoon of each weekday beside a list of free times by date. Basis for your-times-first.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Define scheduling preferences",
+      "url": "https://www.austinregionalclinic.com/patient-guide/mychart-tips/define-scheduling-preferences",
+      "product": "MyChart",
+      "publisher": "Austin Regional Clinic",
+      "howUsed": "Preferred days and times are saved in the account and can be used to show only visits that fit.",
+      "accessed": "2026-12-28",
+      "verified": true
     }
   ],
   "variants": [
@@ -336,7 +413,7 @@
           "Morning is before 12, evening starts at 5 pm. An empty part of the day has no heading.",
           "If somebody else took a time while the page was open, the press shows it above the times that are left, and the list is new.",
           "A time is held for 10 minutes from the press. The page gives the end as a clock time and shows no countdown. If the 10 minutes run out while the form is open, what was typed stays, and the line says whether the time is still free.",
-          "Move opens the picker again with a grey bar: \"Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another.\" Name and mobile are not asked again.",
+          "Move opens the picker again with a grey bar: \"Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another.\" Name and mobile are not asked again. The present time is not in the list, because moving to it would change nothing.",
           "Cancel works at once and offers Undo in the same place. The time is kept for 5 minutes for that.",
           "The time zone is always written. For a place people travel to it is the zone of that place. For a call it is the zone of the visitor, and can be changed."
         ],
@@ -464,7 +541,7 @@
           "Days when the person does not work say \"Not in\". Days when all is taken say \"Full\". Holidays say \"Closed\".",
           "The week arrows choose the first free day of the new week, so the times below always belong to a day in view.",
           "A time is held for 10 minutes from the press. The page gives the end as a clock time and shows no countdown. If the 10 minutes run out while the form is open, what was typed stays, and the line says whether the time is still free.",
-          "Move opens the picker again with a grey bar: \"Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another.\" Name and mobile are not asked again.",
+          "Move opens the picker again with a grey bar: \"Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another.\" Name and mobile are not asked again. The present time is not in the list, because moving to it would change nothing.",
           "Cancel works at once and offers Undo in the same place. The time is kept for 5 minutes for that.",
           "The time zone is always written. For a place people travel to it is the zone of that place. For a call it is the zone of the visitor, and can be changed."
         ],
@@ -582,9 +659,10 @@
           "A part of the day filters over all days, so \"After 5\" may start next week.",
           "Later times are added below and focus goes to the first new one. After 16 rows the button goes away and the date field remains.",
           "A date in the field starts the list from that day, and the heading says so: \"Free from Mon 18 Jan\". Emptying it goes back to the soonest. The part of the day stays.",
+          "A day that was asked for can be opened up: \"Show 3 more on Mon 18 Jan\" stands under its two times and shows the rest in place.",
           "Ticking \"Text me if something earlier comes free\" puts the person on a list. They keep their time until they accept another.",
           "A time is held for 10 minutes from the press. The page gives the end as a clock time and shows no countdown. If the 10 minutes run out while the form is open, what was typed stays, and the line says whether the time is still free.",
-          "Move opens the picker again with a grey bar: \"Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another.\" Name and mobile are not asked again.",
+          "Move opens the picker again with a grey bar: \"Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another.\" Name and mobile are not asked again. The present time is not in the list, because moving to it would change nothing.",
           "Cancel works at once and offers Undo in the same place. The time is kept for 5 minutes for that.",
           "The time zone is always written. For a place people travel to it is the zone of that place. For a call it is the zone of the visitor, and can be changed."
         ],
@@ -645,7 +723,9 @@
       "alternatives": [
         "day-then-time",
         "nearest-time-calendar",
-        "local-business-pages/booking-first-page"
+        "local-business-pages/booking-first-page",
+        "earlier-time-waitlist",
+        "your-times-first"
       ],
       "states": [
         "default",
@@ -715,7 +795,7 @@
           "The page says that the window is about arriving, and how long the visit takes.",
           "Day before: a text with a narrower one-hour window. On the day: a text when the person is on the way.",
           "A time is held for 10 minutes from the press. The page gives the end as a clock time and shows no countdown. If the 10 minutes run out while the form is open, what was typed stays, and the line says whether the time is still free.",
-          "Move opens the picker again with a grey bar: \"Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another.\" Name and mobile are not asked again.",
+          "Move opens the picker again with a grey bar: \"Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another.\" Name and mobile are not asked again. The window of the booking is marked \"Yours now\" and cannot be chosen.",
           "Cancel works at once and offers Undo in the same place. The time is kept for 5 minutes for that.",
           "The time zone is always written. For a place people travel to it is the zone of that place. For a call it is the zone of the visitor, and can be changed."
         ],
@@ -789,6 +869,270 @@
       ]
     },
     {
+      "id": "your-times-first",
+      "name": "Preferred days and times first",
+      "usefulness": 50,
+      "idea": "Tick the days and hours that suit you; only free times that fit are listed, soonest first.",
+      "bestFor": "People with fixed weeks: shifts, school runs, part-time work. Clinics, tutors, trades and classes with evening or Saturday times.",
+      "avoidWhen": "Few times are free at all, or most people take the first one: then the ticks are in the way.",
+      "tradeoffs": {
+        "gains": [
+          "Several days, each with its own hours, in one question",
+          "Never ends in nothing: the closest times say what is different about them",
+          "The wish is kept for next time, and shows the business which hours it lacks"
+        ],
+        "costs": [
+          "A table of ticks before the times, which people in a hurry must see past",
+          "Hides good times just outside the ticks, unless nothing fits",
+          "On a phone the times start below the ticks"
+        ]
+      },
+      "seenIn": [
+        "MyChart"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Left, \"When can you come?\": a table with Monday to Saturday across and four times of day down: Morning 8 to 12, Lunch time 12 to 2, Afternoon 2 to 5, Evening after 5. A tick box in each cell; a dash where the business is closed",
+          "Day names and times of day are buttons that tick their whole column or row. \"Clear\" beside the heading, only when something is set",
+          "Under the table two date fields: From (\"Today\") and Until (\"Any day\")",
+          "Right: the wish in words as heading (\"Tue or Thu after 5, or Sat in the morning\"), below it how many times on how many days, then one row per day: date, how far away, its times as buttons",
+          "\"Show later days\" under five rows",
+          "When nothing fits: \"The closest times\" with a reason on each, and \"Text me when one fits\""
+        ],
+        "flow": [
+          "Opens with nothing ticked: all free times, soonest first. Somebody in a hurry presses one at once.",
+          "Tick cells, or press \"Evening\" for every evening there is. The list changes with each tick; there is no Search button.",
+          "Set From or Until only if the date matters.",
+          "Press a time. It is held and the details open. \"Change time\" goes back with all ticks in place.",
+          "If nothing fits, take one of the closest times, or leave a mobile number for a message.",
+          "The button names what it books: \"Book Tue 5 Jan, 5:00 pm\". The confirmation replaces the form in the same card."
+        ],
+        "behaviour": [
+          "No tick means any time. Ticks add up: a time fits if its weekday and time of day are ticked. A time belongs to the part in which it starts.",
+          "Pressing a day or a time of day ticks its whole line; if all of it is ticked already, it clears the line.",
+          "Days are sorted by date. A day shows up to five times; with six or more it shows four and \"3 more\", which opens them in place.",
+          "Five days at first, five more per press. Focus goes to the first new time.",
+          "Nothing fits: give way in one thing at a time and show at most one time for each. The hour: a ticked weekday, at most three hours off (\"1 hour before 5\"). The weekday: \"Your time of day, but on a Wednesday\". The date: \"What you ticked, 1 day after your last day\". Sorted by date.",
+          "The message is about exactly what is ticked, repeated in words. If the ticks change, the offer is made again for the new wish. \"Stop\" ends it at once.",
+          "After a booking the ticks are kept with the account, or on the device without one. Next time they are set already and the page says so: \"Ticked from your last booking.\" They are never kept from a visit that ended without a booking.",
+          "An Until before From is an error under the field. It is not used until it is put right, and ticks go on working meanwhile.",
+          "For the business: count the wishes that found nothing, by weekday and time of day.",
+          "A time is held for 10 minutes from the press. The page gives the end as a clock time and shows no countdown. If the 10 minutes run out while the form is open, what was typed stays, and the line says whether the time is still free.",
+          "Move opens the picker again with a grey bar: \"Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another.\" Name and mobile are not asked again. The present time is not in the list, because moving to it would change nothing.",
+          "Cancel works at once and offers Undo in the same place. The time is kept for 5 minutes for that.",
+          "The time zone is always written. For a place people travel to it is the zone of that place. For a call it is the zone of the visitor, and can be changed."
+        ],
+        "states": [
+          "Default: nothing ticked, all times",
+          "Ticked: evenings on two days and Saturday morning",
+          "Nothing fits: the closest times with reasons, and the message",
+          "Remembered: ticks from the last booking, with a line that says so",
+          "Details: the held time beside the form",
+          "Booked: day and time in the heading, then what, with whom, where, name, price, reference. Buttons: Add to calendar, Move, Cancel booking."
+        ],
+        "keyboard": [
+          "Tab enters the table once, arrow keys move in it and skip closed cells",
+          "Space ticks a cell; Enter or Space on a day or time of day ticks its line",
+          "Tab goes on to From, Until, then the times",
+          "In a date field: type \"18 jan\" or \"18/1\", then Enter"
+        ],
+        "phone": "The table comes first, at full width with cells 44 px high, then the dates, then the days with their times. The first times are on the first screen or just below. No sheet, no filter button: the question is the page.",
+        "a11y": [
+          "The table is a grid of real tick boxes named \"Thursday after 5\". Closed cells read \"Closed\".",
+          "Half a second after a change it announces how many days fit and the first time.",
+          "Time buttons read \"Tuesday 5 January, 5:00 pm, with Hana Sato\".",
+          "Only ticks change in the table, it is never drawn again, so focus stays.",
+          "After a press on a time, focus goes to the heading of the details, which is the chosen time. After booking it goes to the confirmation heading. Going back, it goes to the picker.",
+          "Errors stand under their field, are linked to it, and focus goes to the first one."
+        ],
+        "copy": [
+          "The wish is repeated the way people say it: \"Mon to Fri at lunch time\", \"any day in the morning\"",
+          "Nothing fits: \"Nothing is free on Tue or Thu after 5 until Mon 4 Jan\", then the closest",
+          "A reason says what differs, not that it is an alternative: \"1 hour before 5\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page. In an app the ticks live in the profile and the page opens with the times"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Tuesday or Thursday after five\" is one sentence. Answer with the first two that fit, or the closest and what differs"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "No ticks: the next three times that fit the saved wish"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "At the front desk after a visit: tick the days with large cells, take the next visit home on paper"
+        }
+      ],
+      "alternatives": [
+        "nearest-time-calendar",
+        "first-free",
+        "week-in-columns",
+        "working-hours/paint-the-week"
+      ],
+      "states": [
+        "default",
+        "ticked",
+        "nothing-fits",
+        "remembered",
+        "details",
+        "booked"
+      ],
+      "height": 700,
+      "width": "container",
+      "apps": [
+        "booking",
+        "health",
+        "education",
+        "property"
+      ]
+    },
+    {
+      "id": "earlier-time-waitlist",
+      "name": "Waitlist for an earlier time",
+      "usefulness": 48,
+      "idea": "Book a time now; when an earlier one opens, see both and choose to move or keep.",
+      "bestFor": "Booked-out diaries where people cancel: clinics, specialists, inspections, driving tests, popular salons.",
+      "avoidWhen": "The next free time is a day or two away, or visits need days of preparation.",
+      "tradeoffs": {
+        "gains": [
+          "A certain booking and the chance of a better one, without calling each day",
+          "Cancelled times are filled without phone calls",
+          "Nothing is lost by not answering"
+        ],
+        "costs": [
+          "Needs matching, messages with a deadline, and care for people who are too late",
+          "Two more questions in the booking form",
+          "Offers at short notice annoy people unless the notice question is asked"
+        ]
+      },
+      "seenIn": [
+        "MyCare UCLH",
+        "MyChart",
+        "Acuity Scheduling"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "List: \"First free times\", under it \"Everything before Mon 18 Jan is taken\", beside it Any time, Morning, Afternoon, After 5. Then the times as rows, \"Show later times\", and a tick box \"Tell me if something earlier opens\" with one line about how it works",
+          "In the booking form the same tick box, and under it: Which days would suit you? (six day buttons), At what time? (Any, Morning, Afternoon, After 5), How much notice do you need? (2 hours, A day, 3 days), and a sentence that repeats the answers",
+          "In the confirmation a box \"Looking for an earlier time\" with the answers, the mobile number, Change and Stop looking",
+          "The offer: heading, deadline, two halves side by side (You have, Free now) with day, time, person and how far away, then two buttons: \"Move to Tue 5 Jan\" and \"Keep Mon 18 Jan\""
+        ],
+        "flow": [
+          "Pick one of the free times, for a certain part of the day if it matters. Tick the box in the list or in the form.",
+          "Answer the two questions, or leave them: any day, any time, a day's notice. Book.",
+          "Somebody cancels. A text arrives with both times and a link that opens the offer without signing in.",
+          "Move: the booking changes at once, the old time is kept five minutes for Undo, and the search ends. Keep: everything stays, and the search goes on.",
+          "No answer: nothing changes, and the search goes on."
+        ],
+        "behaviour": [
+          "A part of the day chosen above the list is also the first answer to \"At what time?\" for the earlier time. It can be changed there.",
+          "The booking stays until the person says yes. Moving takes the new time first and gives the old one back after that.",
+          "An offer is sent only if weekday, time of day and notice fit, and only for times before the booked one.",
+          "A free time goes to three people at once, longest on the list first, and the offer says so. The first yes gets it. If nobody answers by half of the time, the next three are asked.",
+          "An offer is open for a few hours and always ends before the notice the person asked for. The end is a clock time, no countdown. No texts between 8 pm and 8 am.",
+          "A time somebody turned down is not offered to them again.",
+          "If somebody was faster, the page says so after the press, shows the time the person still has, and they stay on the list.",
+          "A different person or place in the offer is said in a sentence, not only shown.",
+          "After a move the search ends. One button starts it again.",
+          "Cancelling the booking or reaching the day of the visit takes the person off the list.",
+          "When every time is taken, the same questions with a mobile number make a waiting list without a booking. The offer then has one half and \"Take Tue 5 Jan\", which holds the time and opens the form.",
+          "If nothing in the list is more than a week away, leave the tick box out.",
+          "A time is held for 10 minutes from the press. The page gives the end as a clock time and shows no countdown. If the 10 minutes run out while the form is open, what was typed stays, and the line says whether the time is still free.",
+          "Move opens the picker again with a grey bar: \"Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another.\" Name and mobile are not asked again. The present time is not in the list, because moving to it would change nothing.",
+          "Cancel works at once and offers Undo in the same place. The time is kept for 5 minutes for that.",
+          "The time zone is always written. For a place people travel to it is the zone of that place. For a call it is the zone of the visitor, and can be changed."
+        ],
+        "states": [
+          "Default: first free times and the tick box",
+          "Details: the form with the two questions open",
+          "Booked and waiting: what is looked for, Change, Stop looking",
+          "Offer open: both times, two buttons, the deadline",
+          "Offer gone: somebody else was faster, the booking is unchanged",
+          "Offer ended: no answer in time, nothing changed",
+          "Moved: the new time, and Undo for five minutes",
+          "Stopped: one line, and a button to start again",
+          "Fully booked: the questions alone, \"Join the waiting list\""
+        ],
+        "keyboard": [
+          "Tab through the parts of the day, the rows, \"Show later times\", the tick box",
+          "Day buttons: Space or Enter turns one on or off",
+          "In an offer: Tab reaches Move first, then Keep. No key answers by itself"
+        ],
+        "phone": "The offer is made for the phone, because it opens from a text. Both times stay side by side even at 360 px, with the buttons below each other at full width.",
+        "a11y": [
+          "The offer is a list of two terms, \"You have\" and \"Free now\", so the order is clear without the columns.",
+          "Focus goes to the heading of the offer, and after an answer to the heading that says what happened.",
+          "Day buttons are toggles with full names. The sentence with the answers is a polite status.",
+          "After a press on a time, focus goes to the heading of the details, which is the chosen time. After booking it goes to the confirmation heading. Going back, it goes to the picker.",
+          "Errors stand under their field, are linked to it, and focus goes to the first one."
+        ],
+        "copy": [
+          "Tick box: \"Tell me if something earlier opens. You keep this time until you say yes to another.\"",
+          "Text: \"Tue 5 Jan, 10:00 am is free. You have Mon 18 Jan, 8:00 am. Answer by 3:00 pm today: (link)\"",
+          "Buttons name the days: \"Move to Tue 5 Jan\", \"Keep Mon 18 Jan\". Never \"Accept\" and \"Decline\"",
+          "Too late: \"Somebody else was faster. Nothing changed for you.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A notification with both times; pressing it opens the offer. Move and Keep may be buttons in the notification itself"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Both times on one screen, Move and Keep below"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "A call: \"Tuesday the fifth at ten is free. You have Monday the eighteenth. Shall I move you?\" Silence keeps the booking"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "For the front desk: a cancelled time shows who was asked and who answered"
+        }
+      ],
+      "alternatives": [
+        "first-free",
+        "your-times-first",
+        "my-bookings-pages/next-booking-first"
+      ],
+      "states": [
+        "default",
+        "details",
+        "booked",
+        "offer",
+        "offer-gone",
+        "offer-ended",
+        "moved",
+        "stopped",
+        "fully-booked"
+      ],
+      "height": 640,
+      "width": "container",
+      "apps": [
+        "booking",
+        "health",
+        "education",
+        "support"
+      ]
+    },
+    {
       "id": "week-in-columns",
       "name": "Week availability grid",
       "usefulness": 47,
@@ -838,7 +1182,7 @@
           "The own calendar is read only for this person. The page says that only they see it.",
           "Arrows move seven days, on a phone three.",
           "A time is held for 10 minutes from the press. The page gives the end as a clock time and shows no countdown. If the 10 minutes run out while the form is open, what was typed stays, and the line says whether the time is still free.",
-          "Move opens the picker again with a grey bar: \"Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another.\" Name and mobile are not asked again.",
+          "Move opens the picker again with a grey bar: \"Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another.\" Name and mobile are not asked again. The present time is not in the list, because moving to it would change nothing.",
           "Cancel works at once and offers Undo in the same place. The time is kept for 5 minutes for that.",
           "The time zone is always written. For a place people travel to it is the zone of that place. For a call it is the zone of the visitor, and can be changed."
         ],
@@ -961,7 +1305,7 @@
           "If a place is taken by somebody else before Continue, a message names it and names the nearest free ones. The page never swaps places by itself.",
           "With different prices the price stands on the place or in the key, and beside each chosen place.",
           "A time is held for 10 minutes from the press. The page gives the end as a clock time and shows no countdown. If the 10 minutes run out while the form is open, what was typed stays, and the line says whether the time is still free.",
-          "Move opens the picker again with a grey bar: \"Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another.\" Name and mobile are not asked again.",
+          "\"Change places\" opens the plan again with a grey bar: \"Changing places 3 and 4. Nothing changes until you confirm.\" The places of the booking are chosen already, and a line says they are yours now. Name and mobile are not asked again.",
           "Cancel works at once and offers Undo in the same place. The time is kept for 5 minutes for that."
         ],
         "states": [
@@ -1085,7 +1429,7 @@
           "Looking at a day holds nothing.",
           "The side shows the eight other times closest to the wish, four on a phone. If there are more, a button says how many: \"Show 3 more\".",
           "A time is held for 10 minutes from the press. The page gives the end as a clock time and shows no countdown. If the 10 minutes run out while the form is open, what was typed stays, and the line says whether the time is still free.",
-          "Move opens the picker again with a grey bar: \"Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another.\" Name and mobile are not asked again.",
+          "Move opens the picker again with a grey bar: \"Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another.\" Name and mobile are not asked again. The present time is not in the list, because moving to it would change nothing.",
           "Cancel works at once and offers Undo in the same place. The time is kept for 5 minutes for that.",
           "The time zone is always written. For a place people travel to it is the zone of that place. For a call it is the zone of the visitor, and can be changed."
         ],
@@ -1142,7 +1486,8 @@
       "alternatives": [
         "day-then-time",
         "week-in-columns",
-        "first-free"
+        "first-free",
+        "your-times-first"
       ],
       "states": [
         "default",

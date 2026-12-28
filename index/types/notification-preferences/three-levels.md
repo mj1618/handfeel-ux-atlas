@@ -3,7 +3,7 @@
 
 Pick one of three levels, and see which of last week’s news it lets through.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 - Best for: People who will not read a list of settings, and the first question during sign-up
@@ -77,7 +77,7 @@ One column: the three cards, “Adjust single kinds”, then last week’s list.
 - [Per-project notification settings](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/default-with-exceptions.md): One level for all projects, and a different one for the few that need it.
 - [Notification switch list](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/switch-list.md): One switch for each kind of notification, and all go to the same places.
 - [Notification volume review](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/volume-review.md): See which kinds sent the most last week, how many you opened, and turn those down.
-- [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md): Let someone choose one of a few options, with all of them in view.
+- [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
 - Alternative to [Notification matrix](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/grid-of-kinds.md): A table: kinds of notifications down, channels across, a box where they meet.
 - Alternative to [Do not disturb schedule](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/quiet-times.md): Set the days and hours notifications may arrive; the rest waits.
 

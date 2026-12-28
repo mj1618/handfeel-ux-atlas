@@ -4,12 +4,12 @@
 The list on the left, one small form beside it to add a category or edit the chosen one.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Up to about 50 categories that a manager adds to now and then: blog, shop, expenses, tickets
 - Avoid when: There are hundreds of tags to clean up, or categories sit inside one another
 - Gains: Add several in a row without leaving the page; You see what exists while you type a new one; One form to learn for adding and editing
-- Costs: One at a time: nothing for many rows; The form takes a third of the width all the time; On a phone the list and the form are not seen together
+- Costs: One at a time: nothing for many rows; The form takes a third of the width all the time; Two that mean the same become one only by deleting: the way there is not obvious
 - Seen in: WordPress, GitHub (labels, form above the list)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/category-list-side-form.html (add `?state=adding`, `?state=editing`, `?state=in-use`, `?state=empty`, `?state=read-only`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/category-list-side-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/category-list-side-form-phone.jpg)
@@ -35,12 +35,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Sorted by name. Press a column head to sort by products, press again to turn it round
 - From three letters on, the form compares with what exists: capitals, accents, "&" and "and", plurals, one wrong letter, or one word of a longer name. A match shows "You already have Cushions and throws, with 47 products. Edit that one". It warns and does not block
-- Exactly the same name, whatever the capitals, is an error and cannot be saved
+- Exactly the same name, whatever the capitals, cannot be saved. While editing, a link offers to move everything into the one that exists
 - While a name is changed the hint says how many products and which places change with it, and that old links keep working
-- An empty category with no other use is deleted at once with Undo. Any other opens the dialog
+- An empty category with no other use is deleted at once with Undo, and the list ignores presses for half a second, so a double press does not take the next row. Any other opens the dialog
 - The dialog suggests the default category, and lists the menu links and discounts that change too
-- Pressing another row with unsaved changes asks in the form: Save or Discard. Nothing is lost silently
+- Pressing another row, or beside the sheet on a phone, with something typed asks in the form: Save, Discard or Keep editing. Nothing is lost silently
 - Every change has Undo for 10 seconds
+- A name over 60 characters is not cut: an error says how many it has
 
 ## States
 
@@ -56,24 +57,25 @@ Rebuild it with the product's own components. Not tested yet.
 - Tab: search, column heads, rows, then the form
 - Enter on a row: edit it, with the name selected
 - Enter in Name: save
-- Escape in the dialog: keep the category
+- Escape in the dialog: keep the category. Escape at the question about unsaved changes: keep editing
 
 ## On a phone
 
-Only the list, with Add category on top. A row or the button opens the same form as a sheet from the bottom. Delete is inside the sheet.
+Only the list, with Add category on top. A row or the button opens the same form as a sheet from the bottom. Delete is inside the sheet. A press beside the sheet closes it when nothing was changed.
 
 ## Accessibility
 
 - Each row has a real button with the name of the category
 - The edited row has aria-current
 - The warning about a similar name is a status and is read out; the error is tied to the field
-- After deleting, the focus goes to the category that got the products
+- After deleting, the focus goes to the category that got the products, or to the row that took the place of the deleted one
 
 ## Wording
 
 - Buttons say what they do: "Add category", "Save changes", "Delete and move 28 products"
 - Dialog: "Delete Rugs?", then "Move its 28 products to"
 - After it: "Rugs deleted. 28 products moved to Textiles", with Undo
+- "Two for the same thing? Move everything into Bedding"
 
 ## The same job elsewhere
 
@@ -86,3 +88,12 @@ Only the list, with Add category on top. A row or the button opens the same form
 - [Tag table with bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/tag-table-bulk-actions.md): All tags in one table with their use. Tick several to merge or delete, press a name to rename it.
 - [Category tree editor](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/category-tree-editor.md): Drag categories into one another; the menu beside it shows what customers will see.
 - [Tag picker](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
+
+## Tested by agents, not by people
+
+- Feel: Quick and calm. The form is always there and the list shows what exists.
+- Reached 8 of 10 goals, 2 presses on average, ease 5.3 of 7
+- Easy: Adding several in a row without touching the mouse; Seeing that nearly the same name exists before saving; Deleting: the dialog says where the 28 products go and which discount changes with them
+- Hard: Making two into one. The way there is to rename one to the name of the other, or to delete it; Cleaning up many: every one needs its own form or dialog; Putting one under another is not possible
+- Still open: No way to tick several
+- Verdict: ship

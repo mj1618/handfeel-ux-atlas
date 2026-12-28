@@ -3,7 +3,7 @@
 
 One row of starters above your recent projects; a press asks for a name, and it is made.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools people open every day to make another one of the same few things: documents, projects, designs, reports
@@ -26,7 +26,7 @@ Rebuild it with the product's own components.
 ## Flow
 
 1. Press a tile: the small dialog opens at once, because people know what is in it. See the tasks first leads to the preview. In All templates a press on a card opens the preview, as nobody knows all 24.
-2. The small dialog, from a tile or from Use: Project name, filled with the template name and selected; Starts on, filled with next Monday; under it the result, "14 tasks, Mon 4 Jan to Fri 29 Jan", which follows the date. Create project.
+2. The small dialog, from a tile or from Use: Project name, filled with the template name and selected; Starts on, filled with next Monday (or First day, Moving day, Show opens or Closing date); under it the result, "14 tasks, Mon 4 Jan to Fri 29 Jan", which follows the date. Create project.
 3. The new project opens. Back on the page it is the first row under Recent projects.
 4. Press All 24 templates: the row unfolds into the groups and the recent projects step aside. Close templates or Escape brings them back.
 
@@ -39,6 +39,10 @@ Rebuild it with the product's own components.
 - Undo after creating also takes the project out of the list.
 - A template above the plan stays in the list, with a lock and "Business plan" in its facts. It can be previewed. Instead of Use it offers "See the Business plan" and the closest template on the present plan.
 - Tasks hold working days counted from the start, never fixed dates. Weekends are skipped. A day typed without a year that is already over means next year.
+- Some templates are built around one day: New starter asks for the First day, Office move for the Moving day, a trade show for the day it opens, a tender for the Closing date. Their tasks count back and forward from that day, so "Send the contract" falls ten working days before somebody starts. The day suggested is the earliest one that leaves the usual time.
+- If a task would fall before today it is due today, and the sum says so: "3 are due today, because there is less time than usual."
+- A day that is missing or cannot be read stops Create project, and its field says what to write. It is never swapped for another day.
+- Start with a blank project, pressed after a search that found nothing, takes the searched words as its name, selected.
 
 ## States
 
@@ -79,14 +83,15 @@ The strip scrolls sideways with the third tile cut off, so it is clear that ther
 ## Also consider
 
 - [Template grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-grid-with-filters.md): A grid of filled-in previews, with search, filters and sorting on top.
+- [Duplicate with leftover check](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/duplicate-with-leftover-check.md): Copy your last project and get a list of what still belongs to the old customer.
 - [Recent and starred](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/recent-and-starred.md) in App home pages: Shows the last thing you had open, then what you starred, then everything recent.
 - [Simple list with search and filters](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
 
 ## Tested by agents, not by people
 
-- Feel: Made for repeating: two presses for what you did last month. Anything else takes a detour.
-- Reached 10 of 10 goals, 4 presses on average, ease 5.9 of 7
+- Feel: Made for repeating: two presses for what you did last month. Anything else is a detour.
+- Reached 10 of 12 goals, 3 presses on average, ease 5.3 of 7
 - Easy: Doing the same as last time; Going back to a running project
-- Hard: Looking for something you have never used
-- Still open: The visible search finds projects, not templates, while the templates are closed.
+- Hard: Something you have never used: six presses; Searching: the field in sight finds projects, not templates
+- Still open: The search in sight finds projects, not templates, while the templates are closed.; Pressing into the date does not select it, so the old date has to be removed first.
 - Verdict: ship

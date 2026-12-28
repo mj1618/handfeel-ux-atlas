@@ -32,10 +32,12 @@ Rebuild it with the product's own components.
 
 - Left and right stay while the middle scrolls. If a side is taller than the window it scrolls alone.
 - Every place remembers how far down it was.
+- Whoever reaches the end on Home has seen the new posts of all groups, so the numbers beside them go.
 - The post box suggests the group you are in.
 - Posts inside a group do not repeat its name.
-- Questions to answer: questions with one answer or none, not counting yours.
+- Questions to answer: questions with one answer or none, not counting yours. The number leaves out those you answered, at once; the question stays in the list.
 - A block at the right with nothing in it is left out. Three blocks at most.
+- Nothing stands twice on a page: on Events the block Coming up is left out at the right.
 - Leaving a group takes one press and shows a toast with Undo.
 - The menu on every post: Copy link, Hide this post, Mute the person, Report post. Hide, mute and report leave one line in the place of the post with Undo; the focus goes to Undo and nothing else moves.
 - The pill for new posts and the end count only what belongs to the open place. Saved, Events and Questions to answer have no pill. While posts wait, the end does not say "up to date".
@@ -85,9 +87,9 @@ The left column becomes a tab bar: Home, Groups, Events, Saved. The right column
 
 ## Tested by agents, not by people
 
-- Feel: The same feed, with the groups always one press away. The right side is easy to ignore.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 6.5 of 7
-- Easy: One press for one group, with its number of new posts.; Saved is a place of its own.; Back in the browser goes to the place before, at the same height.
-- Hard: The right column did not help with any of the five goals.; On a phone groups are one step deeper.
+- Feel: The same feed, with every group and every open question one press away.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 6.4 of 7
+- Easy: Questions to answer has its own place and an honest number.; One press for one group.; Saved is a place of its own.
+- Hard: The right column did not help with any of the five goals.; On a phone groups and questions are one step deeper.
 - Still open: Questions to answer is the last row of the Groups page on a phone and easy to miss.
 - Verdict: ship

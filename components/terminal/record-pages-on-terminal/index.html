@@ -11,8 +11,8 @@
 <style>
   .rtm { width: 100%; height: 100%; min-height: 600px; padding: 12px 18px; overflow: hidden; background: var(--bg); color: var(--text); font: 15px/24px var(--font-mono); display: grid; grid-template-rows: minmax(0, 1fr) 24px 24px; }
   .rtm button { all: unset; box-sizing: border-box; cursor: pointer; } .rtm button:focus-visible { outline: 2px solid var(--accent); }
-  .rtm-body { overflow: hidden; outline: 0; } .rtm-l { min-height: 24px; white-space: pre; overflow: hidden; text-overflow: ellipsis; } .rtm-l.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
-  .rtm-t { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3ch; } .rtm-t b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rtm-body { overflow: hidden; outline: 0; } .rtm-l { min-height: 24px; white-space: pre; overflow: hidden; text-overflow: ellipsis; } .rtm-l.wrap { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 20ch; text-indent: -20ch; }
+  .rtm-t { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3ch; } .rtm-t b { white-space: normal; overflow-wrap: anywhere; }
   .rtm .dim { color: var(--text-muted); } .rtm .acc { color: var(--accent); } .rtm .good { color: var(--good); } .rtm .warn { color: var(--warn); } .rtm .bad { color: var(--bad); }
   .rtm-f { display: grid; grid-template-columns: 2ch 14ch minmax(0, 1fr); height: 24px; white-space: pre; cursor: default; } .rtm-f > span { overflow: hidden; text-overflow: ellipsis; } .rtm-f.is-cur { background: var(--text); color: var(--bg); } .rtm-f.is-cur * { color: inherit; }
   .rtm-f.is-edit { background: var(--surface-2); color: var(--text); box-shadow: inset 3px 0 var(--accent); }
@@ -34,7 +34,7 @@
     'customer 318': { t: 'Hartwell Property Group', fields: [f('contact', 'Tomas Arvedson', { free: true }), f('phone', '555 0142', { free: true }), f('email', 'tomas@hartwell.example', { free: true }), f('owes', '$401.00', { was: 'if they approve job 2207' }), f('open job', '2207 Office laptop, 14-inch', { to: 'job 2207' })], log: [['Fri 6      9:15 am', 'brought in job 2207'], ['Mon 2      1:20 pm', 'paid $310.00 for job 2150']] },
     'part 5521': { t: 'Memory module, 16 GB', fields: [f('in stock', '0'), f('price', '$189.00'), f('supplier', 'Northgate Parts, 6 days'), f('for job', '2207 Office laptop, 14-inch', { to: 'job 2207' })], next: ['Order it', 'Would be here on Wed 18 March.'], act: 'order', log: [] },
     'job 2211': { t: 'Reception printer', tone: 'acc', fields: [f('state', 'new', { set: STATE }), f('customer', 'Pinewood Dental'), f('due back', '', { set: DAYS }), f('assigned', '', { set: PEOPLE }), f('shelf', '', { free: true })], next: ['Give it to somebody', 'It came in 20 minutes ago.'], log: [] },
-    'job 2198': { t: 'Conference room display with wall mount, two speakers and a very long cable to the projector', tone: 'good', fields: [f('state', 'ready to collect', { set: STATE }), f('customer', 'Westmoreland and Featherstonehaugh Surveyors and Valuers, North Office'), f('due back', 'Tue 10 March', { set: DAYS }), f('to pay', '$1,248.50')], log: Array.from({ length: 40 }, (_, i) => [`${40 - i} days ago`.padEnd(18), `note ${40 - i}: cable measured again`]) }
+    'job 2198': { t: 'Conference room display with wall mount, two speakers and a very long cable to the projector', tone: 'good', fields: [f('state', 'ready to collect', { set: STATE }), f('customer', 'Westmoreland and Featherstonehaugh Surveyors and Valuers, North Office'), f('due back', 'Tue 10 March', { set: DAYS }), f('to pay', '$1,248.50')], log: Array.from({ length: 40 }, (_, i) => [`${i + 1} ${i ? 'days' : 'day'} ago`.padEnd(18), `note ${40 - i}: cable measured again`]) }
   };
   let name = 'job 2207', cur = 0, off = 0, edit = null, mode = 'view', trail = [], undo = [], more = false, hist = [], hi = 0, flaky = true, pending = true, shown = [], confirm = false;
   const rec = () => R[name], msg = (t, c = 'dim', say = true) => { $('msg').className = 'rtm-l ' + c; $('msg').textContent = t; if (say && t && !hf.preview) hf.announce(t); };
@@ -52,7 +52,7 @@
     if (r.log.length > l.length) L.push(`<div class="rtm-l dim">${r.log.length - l.length} older${plain ? '' : ', m shows them'}</div>`); return L;
   }
   function draw() {
-    if (mode !== 'view') return; const L = html(), fit = Math.floor($('body').clientHeight / 24); off = Math.max(0, Math.min(off, L.length - fit)); $('body').innerHTML = L.slice(off).join('');
+    if (mode !== 'view') return; const L = html(), fit = Math.floor($('body').clientHeight / 24); off = Math.max(0, Math.min(off, L.length - fit + (more ? rec().log.filter((l) => l[1].length > 78).length : 0))); $('body').innerHTML = L.slice(off).join('');
     $('body').setAttribute('aria-label', `${name}, ${rec().t}`); const x = rec().fields[cur];
     keys(edit ? [['Enter', 'save'], ['Tab', 'next choice'], ['Esc', 'cancel']] : [['j k', 'move'], ...(x.set || x.free ? [['e', 'edit']] : []), ...(x.to ? [['Enter', 'open']] : []), ['y', 'copy'], ...(rec().act ? [['o', 'order']] : []), ['n', 'note'], ['m', more ? 'less' : 'more'], ...(undo.length ? [['u', 'undo']] : []), ...(trail.length ? [['b', 'back']] : []), ['r', 'refresh'], ['q', 'quit']]);
     if (edit) { const i = $('ed'); hint(); if (!hf.preview) { i.focus(); i.setSelectionRange(edit.sel ? 0 : i.value.length, i.value.length); edit.sel = false; } } else if (!hf.preview) $('body').focus({ preventScroll: true });
@@ -64,16 +64,22 @@
   const hits = () => (rec().fields[cur].set || []).filter((s) => s.toLowerCase().includes(edit.v.toLowerCase()));
   function hint() { const x = rec().fields[cur], h = $('hint'); if (!x.set || !h) return; const l = edit.sel || edit.v === x.v ? x.set : hits(); h.textContent = l.length ? l.slice(0, 3).join(' | ') + (l.length > 3 ? ' ...' : '') : 'no such choice'; h.className = l.length ? 'dim' : 'bad'; }
   function begin() { const x = rec().fields[cur]; if (!x.set && !x.free) return msg(x.to ? `${x.k} cannot be changed here. Enter opens ${x.to}.` : `${x.k} is worked out, it cannot be changed.`, 'warn'); edit = { v: x.v, sel: true, n: x.set ? x.set.indexOf(x.v) : 0 }; msg(x.set ? 'Type a few letters, or Tab for the next choice.' : ''); draw(); }
+  /* The next step belongs to the state: when one changes, so does the other. */
+  function follow(r) {
+    const at = (k) => r.fields.find((x) => x.k === k), v = at('state').v, part = at('part'), price = at('price'), due = at('due back')?.v, day = due ? `Due back ${due}.` : 'No day is agreed yet.', wait = v === 'waiting for approval';
+    r.led = true; r.tone = { 'waiting for approval': 'warn', approved: 'good', 'ready to collect': 'good' }[v] || 'acc'; if (price) price.was = wait ? 'not agreed yet' : 'agreed';
+    r.next = wait ? [`Get a yes${price ? ` for ${price.v}` : ''}`, 'The customer has not answered yet.'] : v === 'ready to collect' ? ['Tell the customer it is ready', day] : v === 'closed' ? ['Nothing, the job is closed', 'Change the state to open it again.'] : part && !/here on/.test(part.v) ? ['Order the memory module', 'Enter on the part line opens it.'] : part ? ['Fit the memory module', 'It is here on Wed 18 March.'] : ['Do the repair', day];
+  }
   function keep() {
     const x = rec().fields[cur]; let v = edit.v.trim(); if (x.set) { const h = x.set.find((s) => s.toLowerCase() === v.toLowerCase()) ? [x.set.find((s) => s.toLowerCase() === v.toLowerCase())] : v ? hits() : []; if (h.length !== 1) return msg(h.length ? `${h.length} choices fit "${v}". Type more, or press Tab.` : `"${v}" is not a choice. Nothing was saved.`, 'bad'); v = h[0]; }
-    edit = null; if (v === x.v) { msg('Nothing changed.'); return draw(); } const old = x.v; put(() => { x.v = v; x.was = `was ${old || 'empty'}`; rec().log.unshift(['just now          ', `you changed ${x.k} from ${old || 'empty'} to ${v}`]); }, `${x.k} is now ${v}. Saved. u takes it back.`);
+    edit = null; if (v === x.v) { msg('Nothing changed.'); return draw(); } const old = x.v; put(() => { x.v = v; x.was = `was ${old || 'empty'}`; rec().log.unshift(['just now          ', `you changed ${x.k} from ${old || 'empty'} to ${v}`]); const r = rec(); if (x.k === 'state' || (r.led && x.k === 'due back')) follow(r); else if (x.k === 'assigned' && r.next?.[0] === 'Give it to somebody') r.next = ['Find out what is wrong', `${v} has it now.`]; }, `${x.k} is now ${v}. Saved. u takes it back.`);
   }
   /* Every change keeps a copy of the record it touched. */
-  function put(run, text) { const n = name, copy = JSON.stringify(R[n]); run(); undo.push([n, copy]); msg(text, 'good'); draw(); }
-  function takeBack() { const u = undo.pop(); if (!u) return msg('Nothing to take back.'); R[u[0]] = JSON.parse(u[1]); if (name !== u[0]) open(u[0]); cur = Math.min(cur, rec().fields.length - 1); msg(`Taken back in ${u[0]}.`, 'good'); draw(); }
-  function order() { if (!rec().act) return; put(() => { const r = rec(); delete r.act; r.next = ['On its way', 'Here on Wed 18 March.']; r.tone = 'good'; r.log.unshift(['just now          ', 'you ordered 1 for job 2207, $189.00']); }, 'Ordered 1 from Northgate Parts, $189.00. u takes it back for 10 minutes.'); }
+  function put(run, text, also = []) { const copy = [name, ...also].map((n) => [n, JSON.stringify(R[n])]); run(); undo.push(copy); msg(text, 'good'); draw(); }
+  function takeBack() { const u = undo.pop(); if (!u) return msg('Nothing to take back.'); u.forEach(([n, c]) => { R[n] = JSON.parse(c); }); if (name !== u[0][0]) open(u[0][0]); cur = Math.min(cur, rec().fields.length - 1); msg(`Taken back in ${u.map((x) => x[0]).join(' and ')}.`, 'good'); draw(); }
+  function order() { if (!rec().act) return; put(() => { const r = rec(); delete r.act; r.next = ['On its way', 'Here on Wed 18 March.']; r.tone = 'good'; r.log.unshift(['just now          ', 'you ordered 1 for job 2207, $189.00']); R['job 2207'].fields.find((x) => x.k === 'part').v = 'Memory module, here on Wed 18 March'; R['job 2207'].log.unshift(['just now          ', 'you ordered the memory module, $189.00']); if (R['job 2207'].led) follow(R['job 2207']); }, 'Ordered 1 from Northgate Parts, $189.00. u takes it back.', ['job 2207']); }
   function copy() { const x = rec().fields[cur]; if (!x.v) return msg(`${x.k} is empty.`); try { navigator.clipboard?.writeText(x.v).catch(() => {}); } catch {} msg(`Copied ${x.v}`, 'good'); }
-  function refresh() { if (pending && name === 'job 2207') { pending = false; const s = rec().fields.find((x) => x.k === 'shelf'); s.was = `was ${s.v}, moved by Mirela just now`; s.v = 'Bay 1, bench'; draw(); return msg('1 change: shelf is now Bay 1, bench.', 'good'); } msg('Up to date.'); }
+  function refresh() { if (pending && name === 'job 2207') { pending = false; const old = rec().fields.find((x) => x.k === 'shelf').v, moved = (r) => { const s = r.fields.find((x) => x.k === 'shelf'); s.was = `was ${old}, moved by Mirela just now`; s.v = 'Bay 1, bench'; return r; }; moved(rec()); /* Undo takes back our change only, not hers. */ undo.forEach((u) => u.forEach((x) => { if (x[0] === name) x[1] = JSON.stringify(moved(JSON.parse(x[1]))); })); draw(); return msg('1 change: shelf is now Bay 1, bench.', 'good'); } msg('Up to date.'); }
   function ask() { mode = 'note'; $('msg').className = 'rtm-l rtm-sh'; $('msg').innerHTML = `<span class="acc">+</span><input id="line" aria-label="Note" placeholder="Your note, Enter saves it" maxlength="200">`; keys([['Enter', 'save'], ['Esc', 'cancel']]); $('line').focus(); }
 
   /* Quitting leaves the record in the scrollback as plain text, so it can still be read and copied. */
@@ -97,7 +103,7 @@
     if (KEY[k]) { e?.preventDefault(); if (e?.repeat && !/^(j|k|Arrow|Page)/.test(k)) return; KEY[k](); }
   }
   addEventListener('keydown', (e) => { if (e.ctrlKey && e.key === 'c' && mode === 'view' && !edit) { e.preventDefault(); return quit(); } if (e.ctrlKey || e.metaKey || e.altKey) return; key(e.key, e); });
-  addEventListener('input', (e) => { if (e.target.id === 'ed') { edit.v = e.target.value; hint(); } });
+  addEventListener('input', (e) => { if (e.target.id === 'ed') { edit.v = e.target.value; hint(); if ($('msg').classList.contains('bad')) msg('', 'dim', false); } });
   $('keys').addEventListener('pointerdown', (e) => e.preventDefault());
   $('keys').addEventListener('click', (e) => { const k = e.target.closest('button')?.dataset.k; if (k) key(k === 'j k' ? 'j' : k); });
   $('body').addEventListener('click', (e) => { if (mode === 'shell') return $('line').focus(); const r = e.target.closest('[data-i]'); if (!r || edit || mode !== 'view') return; const i = +r.dataset.i; if (i === cur) return KEY.Enter(); cur = i; msg('', 'dim', false); draw(); speak(); });

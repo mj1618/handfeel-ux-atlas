@@ -122,8 +122,8 @@
   function arm(r) {
     const busy = rings.find((o) => o.state === 'rec');
     for (const o of rings) if (o.state === 'armed') Object.assign(o, { state: 'empty' }); // only the latest one records
-    r.state = 'armed'; r.at = busy ? busy.on : nextBar(); r.events = []; r.vol = 0.8; r.start = r.at; r.c = COLOURS[r.i]; if (undoFor === r) hideUndo();
-    hf.announce(`Ring ${r.i + 1} records on the next bar`);
+    r.state = 'armed'; r.at = busy ? busy.on : nextBar(); if (!busy && r.at - beat() < 2) r.at += BAR; /* always time to get your hands to the pads */ r.events = []; r.vol = 0.8; r.start = r.at; r.c = COLOURS[r.i]; if (undoFor === r) hideUndo();
+    hf.announce(`Ring ${r.i + 1} records in ${Math.ceil(r.at - beat())} beats`);
   }
   function queue(r, what) { // stop or play on the next bar. Doing it again before then takes it back
     if (r.q) { r.q = ''; r.off = NEVER; if (r.state === 'stop') r.on = NEVER; return; }
@@ -363,7 +363,7 @@
     if (k === 'escape') { if (menuFor) closeMenu(true); else if (picking) pick(null); return; }
     if (menuFor) return;
     if ((k === 'enter' || k === ' ') && inRing && e.repeat) e.preventDefault();
-    if (k === 'r' && !e.repeat) { wakeSound(); const r = rings.find((o) => o.state === 'empty'); if (r) { arm(r); refresh(); els[r.i].ring.focus({ preventScroll: true }); } else say('All eight rings are full'); return; }
+    if (k === 'r' && !e.repeat) { wakeSound(); const wait = rings.find((o) => o.state === 'armed'), r = rings.find((o) => o.state === 'empty'); if (wait) { clear(wait); hf.announce('Cancelled'); } else if (r) { arm(r); refresh(); els[r.i].ring.focus({ preventScroll: true }); } else say('All eight rings are full'); return; }
     const d = { arrowleft: -1, arrowright: 1 }[k]; if (d) { e.preventDefault(); els[mod((inRing ? focusRing.i : -Math.max(d, 0)) + d, 8)].ring.focus({ preventScroll: true }); return; }
     if (k === 'arrowup' || k === 'arrowdown') { e.preventDefault(); stepVol(focusRing, k === 'arrowup' ? 1.5 : -1.5); return; }
     if (!inRing) return;
@@ -395,7 +395,7 @@
       const on = r.state === 'armed'; g.strokeStyle = on ? pal.bad : pal['text-muted']; g.globalAlpha = on ? 1 : 0.75; g.lineWidth = on ? 3 : 2; if (!on) g.setLineDash([R * TAU / 40 * 0.5, R * TAU / 40 * 0.5]); g.beginPath(); g.arc(x, y, R - 1, 0, TAU); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
       if (on) { // the wiper always reaches twelve o'clock exactly on the bar
         g.fillStyle = pal.bad; const wait = r.at - b, ph = wait > BAR ? 0 : step ? Math.floor(phase * 4) / 4 : phase; if (ph > 0) { donut(x, y, r0, R, 0, ph); g.fill(); }
-        g.fillStyle = pal.text; g.textAlign = 'center'; g.textBaseline = 'middle'; const q = 1 + 0.18 * (step ? 0 : (1 - mod(b, 1)) ** 3); g.font = `700 ${R * 0.42 * q}px ${pal['font-ui']}`; g.fillText(Math.max(1, Math.ceil(wait - 1e-6)), x, y + 2);
+        g.fillStyle = pal.text; g.textAlign = 'center'; g.textBaseline = 'middle'; const q = 1 + 0.18 * (step ? 0 : (1 - mod(b, 1)) ** 3); g.font = `700 ${R * 0.42 * q}px ${pal['font-ui']}`; if (wait > BAR) { g.fillStyle = pal.bad; icon(x, y, 'rec', R * 0.1); } else g.fillText(Math.max(1, Math.ceil(wait - 1e-6)), x, y + 2);
       } else { g.strokeStyle = pal.text; plus(x, y, R * 0.13, 3.5); }
       return;
     }

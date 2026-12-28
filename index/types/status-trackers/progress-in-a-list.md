@@ -91,6 +91,7 @@ Each row becomes a card: name with the arrow, the bar at full width, then the st
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+- Alternative to [Progress on each table row](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/state-on-each-row.md) in Progress and long jobs: Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once.
 - Alternative to [Checklist grid](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
 
 ## Tested by agents, not by people

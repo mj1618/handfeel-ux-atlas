@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Help pages, documentation, chat and AI answers, search results
 - Avoid when: You need to know how good, not only whether it worked
 - Gains: The smallest thing you can ask: one press; Points straight at the page that needs work; Fits under a chat answer as two icons
-- Costs: Few people press it, and unhappy ones press more often; No room for “fairly good”: a pleased person and a lukewarm one both press Yes
+- Costs: Few people press it, and unhappy ones press more often; No room for “fairly good”: a pleased person and a lukewarm one both press Yes; Nothing on the screen says that a second press takes the answer back
 - Seen in: GOV.UK, Help centres and documentation sites, AI chat products
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/helpful-or-not.html (add `?state=yes`, `?state=no-reason`, `?state=thanks`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/helpful-or-not.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/helpful-or-not-phone.jpg)
@@ -26,7 +26,7 @@ Rebuild it with the product's own components.
 1. Press Yes: the button is marked and the line says “Thank you. Your answer is counted.” Nothing else opens
 2. Press No: the button is marked, the answer is counted and the question opens below
 3. Choose a reason or write, press Send: the question closes and says who reads it
-4. Press the same button again to take the answer back, or the other one to change it
+4. Press the same button again to take the answer back, “Your answer was removed.”, or the other one to change it
 
 ## Behaviour
 
@@ -86,8 +86,8 @@ The question stands above two buttons that share the width, 44 px high. The rest
 
 ## Tested by agents, not by people
 
-- Feel: So small that answering costs less than deciding whether to answer.
-- Reached 6 of 10 goals, 1 presses on average, ease 4.6 of 7
+- Feel: Answering costs less than deciding whether to answer.
+- Reached 8 of 10 goals, 1.4 presses on average, ease 3.8 of 7
 - Easy: One press, and Yes asks nothing more; A way to support stands beside Send
-- Hard: No middle answer; Send and Contact support are two paths, so the reason has to be sent as well
+- Hard: No middle answer; Taking the answer back is a second press that nothing announces; Words typed under No do not reach support
 - Verdict: ship

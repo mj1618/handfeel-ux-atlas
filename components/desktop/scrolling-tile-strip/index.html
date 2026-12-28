@@ -119,9 +119,10 @@
   .sts-chat small { color: var(--text-muted); font-size: 11.5px; margin: 4px 4px -2px; }
   .sts-chat p.is-in { animation: sts-born 220ms var(--ease-out); }
   .sts-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sts-sheet, .sts-look { overflow-y: auto; scrollbar-width: thin; }
   .sts-sheet { font-size: 12.5px; font-variant-numeric: tabular-nums; }
   .sts-sheet table { border-collapse: collapse; width: 100%; } .sts-sheet td, .sts-sheet th { border: 1px solid var(--border); padding: 5px 10px; text-align: right; font-weight: 400; white-space: nowrap; }
-  .sts-sheet th { background: var(--surface-2); color: var(--text-muted); } .sts-sheet td:first-child, .sts-sheet th:first-child { text-align: left; }
+  .sts-sheet th { position: sticky; top: 0; background: var(--surface-2); color: var(--text-muted); box-shadow: 0 1px var(--border); } .sts-sheet td:first-child, .sts-sheet th:first-child { text-align: left; }
   .sts-calc { display: grid; grid-template-rows: 1fr minmax(0, 5fr); padding: 14px; gap: 10px; }
   .sts-calc output { align-self: end; text-align: right; font: 600 34px/40px var(--font-ui); font-variant-numeric: tabular-nums; overflow: hidden; white-space: nowrap; }
   .sts-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; min-height: 0; }
@@ -305,7 +306,7 @@
     s.view = to; layout();
   }
   const push = (s, d) => (s.view + d < 0 && d < 0) || (s.view + d > maxView(s) && d > 0) ? d * 0.25 : d; // rubber band
-  function bump(dx, dy) { if (!hf.reducedMotion) { for (const s of spaces) { s.y.v += dy; for (const n of wins(s)) { n.x.v += dx; n.y.v += dy; } } } wake(); }
+  function bump(dx, dy) { flash(focused()); hf.announce(`Nothing further ${dx > 0 ? 'left' : dx < 0 ? 'right' : dy > 0 ? 'up' : 'down'}`); if (!hf.reducedMotion) { for (const s of spaces) { s.y.v += dy; for (const n of wins(s)) { n.x.v += dx; n.y.v += dy; } } } wake(); }
 
   /* ==== actions ==== */
   function where(w) { const s = home(w), c = colOf(s, w); return `${w.title}, column ${s.cols.indexOf(c) + 1} of ${s.cols.length}${c.wins.length > 1 ? `, window ${c.wins.indexOf(w) + 1} of ${c.wins.length}` : ''}`; }
@@ -380,7 +381,7 @@
     if (over) toggleOver(false);
     const s = space(), w = back || makeWin(app || FRESH[turn++ % 3]), from = s.focus, was = s.view;
     const c = { id: ++uid, w: back?.width ?? APPS[w.app].w, wins: [w], mx: spring(0), mw: spring(0), fresh: true };
-    s.cols.splice(from ? s.cols.indexOf(colOf(s, from)) + 1 : 0, 0, c);
+    s.cols.splice(back?.spot?.s === s ? Math.min(back.spot.i, s.cols.length) : from ? s.cols.indexOf(colOf(s, from)) + 1 : 0, 0, c); // a closed one goes back to its place
     s.trail.push({ w, view: was, from });
     s.focus = w; reveal(s, c); tidy(); layout();
     for (const k of [w.x, w.y, w.w, w.h]) { k.x = k.t; k.v = 0; }
@@ -392,7 +393,7 @@
     if (!w) return;
     const s = home(w), c = colOf(s, w), i = s.cols.indexOf(c), r = c.wins.indexOf(w), mine = s.focus === w, way = s.trail.at(-1);
     const change = () => { c.wins.splice(r, 1); if (!c.wins.length) dropCol(s, c); };
-    w.width = c.w;
+    w.width = c.w; w.spot = { s, i: c.wins.length > 1 && r ? i + 1 : i };
     if (!mine) { holdStill(s, change); s.trail = s.trail.filter((t) => t.w !== w && t.from !== w); }
     else if (way?.w === w && (!way.from || colOf(s, way.from))) { s.trail.pop(); change(); s.focus = way.from; s.view = way.view; } // straight back to where you were
     else { change(); s.trail = []; s.focus = c.wins[r] || c.wins[r - 1] || (s.cols[i] || s.cols[i - 1])?.wins[0] || null; s.view = clamp(s.view, 0, maxView(s)); reveal(s, colOf(s, s.focus)); }
@@ -520,18 +521,22 @@
     const w = e.target.closest('.sts-win')?._win, [x, y] = local(e);
     if (!w) return;
     const title = e.target.closest('.sts-title');
-    if (!over && !title && e.pointerType === 'touch' && !e.target.closest('textarea')) { swipe = { id: e.pointerId, x, v: 0, t: e.timeStamp, moved: 0, w }; root.setPointerCapture(e.pointerId); return; }
+    if (!over && !title && e.pointerType === 'touch' && !e.target.closest('textarea')) { swipe = { id: e.pointerId, x, y, v: 0, t: e.timeStamp, moved: 0, w, down: 0, box: scroller(e.target) }; root.setPointerCapture(e.pointerId); return; }
     if (!over && w !== focused()) { space().focus = w; space().trail = []; chrome(); } // the ring answers the press, the strip waits for the release
     if (!over && !title) return;
     const [wx, wy] = toWorld(x, y);
     drag = { id: e.pointerId, win: w, x, y, at: [x, y], gx: (wx - w.x.x) / w.w.x, gy: wy - w.y.x, live: false };
     root.setPointerCapture(e.pointerId); e.preventDefault();
   });
-  root.addEventListener('mousedown', (e) => { if (over || (!e.target.closest('.sts-win') && !e.target.closest('.sts-side button, .sts-corner'))) e.preventDefault(); }); // scrolling the map must not take the keyboard away
-  let swipe = null, corner = false;
+  root.addEventListener('mousedown', (e) => { if (over || e.target.closest('.sts-title button') || (!e.target.closest('.sts-win') && !e.target.closest('.sts-side button, .sts-corner'))) e.preventDefault(); }); // scrolling the map or using a title-bar button must not take the keyboard away
+  let swipe = null, corner = false, hot = -1e4;
   root.addEventListener('pointermove', (e) => {
     const [x, y] = local(e);
-    if (e.pointerType === 'mouse') { const inside = x < 6 && y < 6; if (inside && !corner && !drag) toggleOver(); corner = inside; }
+    if (e.pointerType === 'mouse') { const inside = x < 6 && y < 6; if (inside && !corner && !drag) { toggleOver(); hot = performance.now(); } corner = inside; }
+    if (swipe?.box && swipe.id === e.pointerId && swipe.moved <= 8) { // up and down belongs to the content, sideways to the strip
+      const d = y - swipe.y; swipe.y = y; swipe.down += Math.abs(d);
+      if (swipe.down > 8) { swipe.box.scrollTop -= d; return; }
+    }
     if (swipe?.id === e.pointerId) { const d = x - swipe.x; swipe.moved += Math.abs(d); swipe.v = d / Math.max(1, e.timeStamp - swipe.t); swipe.x = x; swipe.t = e.timeStamp; if (swipe.moved > 8) { space().trail = []; pan(space(), push(space(), -d)); } return; }
     if (drag?.id !== e.pointerId) return;
     drag.at = [x, y];
@@ -539,7 +544,7 @@
     if (drag.live) follow(x, y);
   });
   root.addEventListener('pointerup', (e) => {
-    if (swipe?.id === e.pointerId) { const k = swipe; swipe = null; if (k.moved <= 8) return setFocus(k.w); const s = space(); s.view += -k.v * 220; return settleView(s); }
+    if (swipe?.id === e.pointerId) { const k = swipe; swipe = null; if (k.down > 8 && k.moved <= 8) return; if (k.moved <= 8) return setFocus(k.w); const s = space(); s.view += -k.v * 220; return settleView(s); }
     if (drag?.id !== e.pointerId) return;
     if (drag.live) return drop();
     const w = drag.win; drag = null;
@@ -559,9 +564,15 @@
     if (!b && over) { const s = spaces.find((k) => k.el.contains(e.target)); if (s) { over = false; goSpace(spaces.indexOf(s)); } return; }
     if (!b && w && !over && e.pointerType !== 'touch') setFocus(w, { say: w !== focused() });
   });
-  let idle;
+  // A window that cuts off its content keeps a plain vertical wheel for itself. Everything else moves the strip.
+  const scroller = (t) => { for (let el = t; el?.closest?.('.sts-in'); el = el.parentElement) if (el.scrollHeight > el.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return el; return null; };
+  let idle, roll, rollEnd;                                 // decided once per gesture, so a flick never changes its mind halfway
   root.addEventListener('wheel', (e) => {
-    if (e.ctrlKey) return; e.preventDefault(); if (drag) return;
+    if (e.ctrlKey) return;
+    if (roll === undefined) roll = !over && !drag && !e.shiftKey && Math.abs(e.deltaY) > Math.abs(e.deltaX) ? scroller(e.target) : null;
+    clearTimeout(rollEnd); rollEnd = setTimeout(() => { roll = undefined; }, 170);
+    if (roll) return;
+    e.preventDefault(); if (drag) return;
     const s = space(), d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 16 : 1);
     if (!s.cols.length) return;
     s.trail = []; const go = push(s, d);
@@ -580,7 +591,8 @@
   map.addEventListener('pointerup', letGo); map.addEventListener('pointercancel', letGo);
   map.addEventListener('click', (e) => { if (map._skip) return; const c = e.target.closest('button')?._col; if (c) setFocus(c.last && c.wins.includes(c.last) ? c.last : c.wins[0]); });
 
-  $('corner').onclick = $('over').onclick = () => toggleOver();
+  $('corner').onclick = () => { if (performance.now() - hot > 700) toggleOver(); }; // the corner answered already, the click means the same
+  $('over').onclick = () => toggleOver();
   $('new').onclick = () => openNew(); $('back').onclick = reopen;
   $('spaces').addEventListener('mousedown', (e) => e.preventDefault());
 
@@ -592,7 +604,9 @@
     if (!e.altKey) {
       if (over && arrow && !e.ctrlKey && !e.metaKey) { e.preventDefault(); const c = colOf(space(), focused()), r = c ? c.wins.indexOf(focused()) + arrow[1] : -1; if (arrow[0]) return focused() ? goCol(arrow[0]) : bump(-arrow[0] * 260, 0); return c?.wins[r] ? goRow(arrow[1]) : goSpace(active + arrow[1]); }
       if (over && e.key === 'Enter' && (e.target === $('corner') || e.target === document.body)) { e.preventDefault(); return toggleOver(false); }
-      const f = focused();
+      const f = focused(), page = { ArrowDown: 40, ArrowUp: -40, PageDown: 200, PageUp: -200 }[e.key];
+      const box = page && f && e.target === f.el && scroller(f.el.querySelector('.sts-in'));
+      if (box) { e.preventDefault(); box.scrollTop += page; return; }
       if (f?.app === 'calc' && !over && !e.ctrlKey && !e.metaKey && !(e.target.tagName === 'BUTTON' && /^(Enter| )$/.test(e.key))) { const k = { '/': '\u00f7', '*': '\u00d7', x: '\u00d7', '-': '\u2212', Enter: '=', Backspace: 'C' }[e.key] || e.key; if (/^[\d.+=\u00f7\u00d7\u2212C]$/.test(k)) { e.preventDefault(); calc(f, k); } }
       return;
     }

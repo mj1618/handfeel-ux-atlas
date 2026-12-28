@@ -86,7 +86,7 @@ The chart turns on its side: one line per step, name at the left, bar in the mid
 ## Tested by agents, not by people
 
 - Feel: The only one that knows last week. The answer is there before the first press, and one press shows the deals behind it.
-- Reached 8 of 10 goals, 3.8 presses on average, ease 4.8 of 7
+- Reached 12 of 14 goals, 3.7 presses on average, ease 5 of 7
 - Easy: Both totals in one sentence, every step with its amount; No change brings up deals that stood still, longest first
 - Hard: Everyday changes all go through the opened deal; A deal has to be looked for under the right change
 - Verdict: ship

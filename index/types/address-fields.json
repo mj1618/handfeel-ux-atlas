@@ -3,7 +3,7 @@
  "name": "Address and place fields",
  "section": "inputs",
  "job": "Let someone give a correct address with little typing.",
- "summary": "Address form, autocomplete, postcode lookup, saved addresses, verification, paste and a map pin.",
+ "summary": "Address form, autocomplete, postcode lookup, delivery area check, saved addresses, paste and a map pin.",
  "usefulness": 80,
  "aka": [
   "address form",
@@ -23,7 +23,11 @@
   "location picker",
   "location field",
   "drop a pin",
-  "map picker"
+  "map picker",
+  "postcode checker",
+  "delivery area checker",
+  "do you deliver to me",
+  "ZIP code checker"
  ],
  "tags": [
   "address",
@@ -66,6 +70,11 @@
    "if": "The exact gate or door matters, or there is no address",
    "use": "point-on-the-map",
    "because": "The only one that saves a point as well as an address."
+  },
+  {
+   "if": "You do not deliver everywhere, or not at one price",
+   "use": "delivery-area-check",
+   "because": "Two presses to yes or no, the day and the price, before anything is chosen. It does not check the address: put another option behind it."
   }
  ],
  "compare": {
@@ -133,6 +142,14 @@
     "Best",
     "Works, map takes half",
     "Map service"
+   ],
+   "delivery-area-check": [
+    "Postcode, before you shop",
+    "3 to 7 characters",
+    "Only unknown postcodes",
+    "Go on without the check",
+    "Good: one field, one answer",
+    "Same rules as the checkout"
    ]
   }
  },
@@ -145,7 +162,8 @@
   "A tick for a billing address that is the same",
   "A small map picture under the chosen address, only to look at",
   "Saved addresses as cards side by side instead of a list",
-  "The checked address in a dialog instead of on the page"
+  "The checked address in a dialog instead of on the page",
+  "The delivery check in the header, in a banner or beside Add to basket"
  ],
  "pitfalls": [
   "Search with no way to type the address. New buildings and farms are not in the data, and the order is lost.",
@@ -158,7 +176,9 @@
   "Forcing the corrected version on people. The service can be wrong, they live there.",
   "Clearing the fields when the country changes.",
   "Suggestions in alphabetical order. Put the nearest and best first.",
-  "A map as the only way in. It cannot be used by everybody."
+  "A map as the only way in. It cannot be used by everybody.",
+  "A delivery check that says yes and a checkout that says no. Both must ask the same rules.",
+  "Asking for a postcode before anybody may look around. Many leave."
  ],
  "usedIn": [
   "checkouts",
@@ -166,7 +186,9 @@
   "sign-up",
   "customer-profiles",
   "booking-screen",
-  "order-handling"
+  "order-handling",
+  "product-pages",
+  "shop-home-pages"
  ],
  "goesWith": [
   "text-fields",
@@ -280,6 +302,54 @@
    "url": "https://help.curri.com/en/articles/4843833-delivering-without-an-address",
    "publisher": "Curri",
    "howUsed": "Placing a pin on the map instead of an address, with the exact point sent to the driver.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Postcode checker",
+   "url": "https://buunto.helpscoutdocs.com/article/81-postcode-checker",
+   "publisher": "Buunto",
+   "howUsed": "A postcode field with Check in a shop. The answer has a Change button and is remembered between visits. A postcode that cannot be found has its own message, and the checkout compares its postcode with the checked one.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "New feature: postcode checker",
+   "url": "https://www.buunto.com/post/2026/feature-postcode-checker/",
+   "publisher": "Buunto",
+   "howUsed": "The postcode is asked before any delivery date is shown. Areas are set by exact postcode, by its first letters or by a range.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Shipping availability checker",
+   "url": "https://apps.shopify.com/shipping-availability-checker",
+   "publisher": "Shopify App Store",
+   "howUsed": "A check on the product page before anything is in the basket, with the expected delivery time and a waiting list for places that are not served.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Are there delivery boundaries?",
+   "url": "https://help.farro.co.nz/portal/en/kb/articles/are-there-delivery-boundaries",
+   "publisher": "Farro",
+   "howUsed": "A grocer whose postcode checker says whether they deliver, which ways there are and what each costs in that area.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Home delivery",
+   "url": "https://www.wiltshirefarmfoods.com/how-to-get-started/home-delivery",
+   "publisher": "Wiltshire Farm Foods",
+   "howUsed": "A postcode entered before shopping finds the local outlet and its delivery days, with a separate message when the postcode cannot be found.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Show shipping costs on product pages",
+   "url": "https://baymard.com/research-articles/show-shipping-costs-on-product-pages",
+   "publisher": "Baymard Institute",
+   "howUsed": "People look for the delivery cost on the product page before they add to the basket. Say which place an estimate is for and let them change it.",
    "accessed": "2026-12-28",
    "verified": true
   }
@@ -843,6 +913,10 @@
     {
      "ref": "checkouts/delivery-and-pickup-options",
      "as": "alternative"
+    },
+    {
+     "ref": "address-fields/delivery-area-check",
+     "as": "alternative"
     }
    ],
    "path": "web/inputs/address-fields/postcode-lookup.html",
@@ -979,6 +1053,148 @@
     390
    ],
    "previewPhone": "web/inputs/address-fields/previews/suggested-correction-phone.jpg"
+  },
+  {
+   "id": "delivery-area-check",
+   "name": "Delivery area check",
+   "usefulness": 54,
+   "idea": "Type only your postcode to see if we deliver to you, when, and for how much.",
+   "bestFor": "Shops with their own vans, groceries, furniture, meals and home services that serve only some places",
+   "avoidWhen": "Everything goes everywhere at one price. Write that price on the page instead",
+   "tradeoffs": {
+    "gains": [
+     "No surprise at the last step: day and price come first",
+     "A no still leads somewhere: collect, a parcel, or a message later",
+     "The postcode is typed once and is waiting in the address form"
+    ],
+    "costs": [
+     "It gives no address, so you still need another option at the checkout",
+     "It does not find typing slips: a swapped postcode in the same area gets the same yes",
+     "One more box on the page for people who only look around",
+     "The rules must be the same as at the checkout, to the day and the price"
+    ]
+   },
+   "seenIn": [
+    "Buunto",
+    "Farro",
+    "Wiltshire Farm Foods"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "A short question as the heading: Do we deliver to you?",
+     "Postcode, a short field, with the button Check beside it",
+     "The answer takes the place of the field: a mark, one sentence as heading, Change at the right end",
+     "Under the heading of a yes: next day and price on one line, the latest time to order on a quiet line",
+     "Under a part yes: one line for what comes and one for what does not, each with its own way, day and price",
+     "Under a no: the nearest place to collect with distance and day, then the buttons Collect from Port Cray and Tell me when you do",
+     "Below it the shop goes on as usual. Each product line ends with its own delivery: Arrives Thursday 31 December, or Collect from Ashbridge",
+     "Basket line: items, delivery, total, and Enter address"
+    ],
+    "flow": [
+     "Look around and add things. Nothing waits for the check",
+     "Type the postcode and press Enter or Check",
+     "The answer replaces the field, and every product line and the total are filled in",
+     "Not served: press Collect from, or Tell me when you do and leave an email",
+     "Enter address opens the address form with postcode and town already filled in",
+     "The address form checks the postcode once more by the same rules. If it was changed and the delivery is different, a message says what is different and offers the old postcode again"
+    ],
+    "behaviour": [
+     "The first half is enough when the whole district has the same rules: AX4 works like AX4 2LN. Ask for all of it only when the answer depends on it",
+     "Any spelling works: ax42ln, AX4-2LN. It is rewritten in the right form. O and 0, I and 1 are swapped where only one can be right",
+     "Four outcomes, never mixed up: yes, only some things, no, and a postcode we do not know",
+     "A postcode we do not know stays in the field with an error, and the old answer is dropped. It is never called not served. The person can still go on: the address form takes it and says the delivery is confirmed before paying",
+     "Day and price come from the same rules as the checkout, for the order as it is. One delivery has one price, however many items",
+     "Pressing Enter or Save right after changing the postcode in the address form does not save when the delivery is different. The message comes first, the next press saves",
+     "If the day passes or the price changes before the order is placed, say it at the top of the checkout",
+     "The postcode is remembered on this device, also for the next visit, and shown in the header of every page as Deliver to AX4 2LN. Signed-in people start with the postcode of their default address",
+     "Never a window over the page on arrival, and never a guess from the network address shown as a fact",
+     "Change puts the old postcode back in the field, selected. Cancel or Escape brings the old answer back",
+     "Items that cannot come stay in the basket and turn into items to collect. Nothing is removed without a word",
+     "Tell me sends one email, once, and the box says so"
+    ],
+    "states": [
+     "Before: heading, field, Check. Product lines without delivery",
+     "Checking: Check is busy, under a second",
+     "We deliver to AX4 2LN: Next on Thursday 31 December, £6. Order by 5 pm Wednesday",
+     "Only small items to AX7 3JU: small items Thursday, £4, by parcel. Furniture: collect from Ashbridge, free",
+     "We do not deliver to AX19 7TT: collect from Port Cray, or Tell me when you do",
+     "No place to collect either: say so and offer only the message. Products lose Add. What is in the basket stays, with one line: The oak desk cannot go to ZE1 0AA. Change the postcode, or remove it",
+     "Not known: We do not know AX4 9ZZ. Check it for a typing slip. If the building is new, go on shopping: we confirm the delivery before you pay",
+     "Service down: We cannot check right now. Try again, or go on shopping: we check again with your address",
+     "Address form: postcode filled in, day and price in the total",
+     "Address form with another postcode: what is different, and Use AX4 2LN again"
+    ],
+    "keyboard": [
+     "Enter in the field: check",
+     "Tab from the answer: Change, then the buttons in the answer",
+     "Escape while changing: back to the old answer, focus on Change",
+     "Escape in the email field: closes it",
+     "Enter in the address form: saves. After a postcode with another delivery, the first Enter shows the message and the second saves"
+    ],
+    "phone": "Full width. Field and Check on one line, Cancel under them while changing. The answer keeps the same order. Buttons in the answer wrap under each other. In the header the postcode is one line that opens the same field.",
+    "a11y": [
+     "The answer is announced, and the focus goes to its heading, not to Change, so a second Enter does not undo it",
+     "The error is tied to the field with aria-describedby",
+     "The mark is decoration: the heading says yes, only small items or no in words",
+     "Change is named Change postcode",
+     "The message in the address form is a status, so it is read when the postcode field is left"
+    ],
+    "copy": [
+     "Do we deliver to you?, not Check serviceability",
+     "Say the postcode back in every answer: We deliver to AX4 2LN",
+     "A day with its date, not 2 to 3 working days",
+     "No is said plainly, followed by what does work: We do not deliver to AX19 7TT. You can collect from Port Cray, 4 miles away",
+     "Not known is about the postcode, not served is about us. Use different sentences"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same box at full width. In a native app it is the line Deliver to at the top of the shop, and it opens a small sheet with the field."
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "In a shop: postcode on large keys beside the product, answered with day and price for this item."
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "Ask for the postcode, say it back, then one sentence: Yes, on Thursday, for six pounds."
+    }
+   ],
+   "alternatives": [
+    "address-fields/postcode-lookup",
+    "rates-zones/places-with-rates",
+    "product-pages"
+   ],
+   "states": [
+    "default",
+    "served",
+    "some-items",
+    "not-served",
+    "tell-me",
+    "unknown",
+    "unavailable",
+    "address",
+    "address-changed"
+   ],
+   "height": 600,
+   "width": "container",
+   "apps": [
+    "commerce",
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/inputs/address-fields/delivery-area-check.html",
+   "preview": "web/inputs/address-fields/previews/delivery-area-check.jpg",
+   "previewSize": [
+    992,
+    514
+   ],
+   "previewPhone": "web/inputs/address-fields/previews/delivery-area-check-phone.jpg"
   },
   {
    "id": "paste-and-split",
@@ -1262,15 +1478,18 @@
  "doc": "index/types/address-fields.md",
  "devices": [],
  "review": {
-  "method": "agent-driven browser session, same goals on every option, on the final version. Presses count clicks, taps, drags, the paste command and the keys Tab, Enter and Escape, not typed letters. Goals ran one after the other in one session, so from the second goal on a press on Change is included. Autocomplete, postcode lookup and paste started empty, verification started from its form.",
+  "method": "agent-driven browser session, same goals on every option, on the final version. Presses count clicks, taps, drags, the paste command and the keys Tab, Enter and Escape, not typed letters. Goals ran one after the other in one session, so from the second goal on a press on Change is included. Autocomplete, postcode lookup and paste started empty, verification started from its form. Later round, by another fresh agent: the delivery area check was added and did all goals at both widths. The last three goals came with it and were also tried on its two nearest neighbours, the address form and postcode lookup. In that round selecting everything in a field counts as a press, and the first goal includes putting one item in the basket. That agent had read the text and code of the new option before most of its goals, so its first presses count for less.",
   "date": "2026-12-28",
-  "tester": "Claude agent, did not build the demos and used them before reading their code",
+  "tester": "Claude agents, did not build the demos. The first used them before reading their code",
   "goals": [
    "Get my parcel sent to where I live: the fifth unit upstairs, in the block at fourteen.",
    "This one goes to my parents instead, number twenty-seven near the trains.",
    "Hard: it was only built last month and nobody has heard of it. Get it accepted anyway.",
    "I type fast and swap letters. Make sure a slip does not travel with the parcel.",
-   "The courier has to come round to the rear. Let them know."
+   "The courier has to come round to the rear. Let them know.",
+   "I have not picked a thing yet. Would it reach my house, how soon, and what does the trip cost?",
+   "Hard: my brother is out where few vans go. Find out if he can have it, and what he could do if not.",
+   "I was promised a day and a price, then wrote down my cousin's place instead. Is the promise still true?"
   ],
   "options": {
    "address-form": {
@@ -1282,35 +1501,36 @@
     ],
     "hard": [
      "Three spelling mistakes in one address were saved without a warning",
-     "Another address means typing every field again, and emptying the flat field by hand"
+     "Another address means typing every field again, and emptying the flat field by hand",
+     "An address that cannot be served is saved without a word"
     ],
     "verdict": "ship",
     "openIssues": [
      "No check that an address exists. That is the nature of this option: combine it with address verification."
     ],
     "tested": {
-     "goals": 10,
+     "goals": 16,
      "reached": 6,
-     "presses": 4.4,
-     "wrongTurns": 0,
+     "presses": 3.3,
+     "wrongTurns": 2,
      "firstPressRight": 8,
-     "ease": 3.4,
+     "ease": 2.5,
      "byWidth": {
       "390": {
-       "goals": 5,
+       "goals": 8,
        "reached": 3,
-       "presses": 4.4,
-       "wrongTurns": 0,
+       "presses": 3.3,
+       "wrongTurns": 1,
        "firstPressRight": 4,
-       "ease": 3.2
+       "ease": 2.4
       },
       "1280": {
-       "goals": 5,
+       "goals": 8,
        "reached": 3,
-       "presses": 4.4,
-       "wrongTurns": 0,
+       "presses": 3.3,
+       "wrongTurns": 1,
        "firstPressRight": 4,
-       "ease": 3.6
+       "ease": 2.6
       }
      }
     }
@@ -1408,35 +1628,36 @@
     "hard": [
      "Useless when you do not know the postcode",
      "A new house means a failed search first, then a form",
-     "On a phone, narrowing the list takes one more tap"
+     "On a phone, narrowing the list takes one more tap",
+     "Not found says nothing about whether you deliver there"
     ],
     "verdict": "ship",
     "openIssues": [
      "A swapped postcode that also exists would show another street. Only the list reveals it."
     ],
     "tested": {
-     "goals": 10,
+     "goals": 16,
      "reached": 8,
-     "presses": 3.4,
-     "wrongTurns": 2,
+     "presses": 3.1,
+     "wrongTurns": 8,
      "firstPressRight": 8,
-     "ease": 4.6,
+     "ease": 3.3,
      "byWidth": {
       "390": {
-       "goals": 5,
+       "goals": 8,
        "reached": 4,
-       "presses": 3.6,
-       "wrongTurns": 1,
+       "presses": 3.3,
+       "wrongTurns": 4,
        "firstPressRight": 4,
-       "ease": 4.4
+       "ease": 3.1
       },
       "1280": {
-       "goals": 5,
+       "goals": 8,
        "reached": 4,
-       "presses": 3.2,
-       "wrongTurns": 1,
+       "presses": 3,
+       "wrongTurns": 4,
        "firstPressRight": 4,
-       "ease": 4.8
+       "ease": 3.4
       }
      }
     }
@@ -1566,6 +1787,50 @@
       }
      }
     }
+   },
+   "delivery-area-check": {
+    "feel": "A quick, plain answer before you shop. After that it is an ordinary address form with the postcode already in it.",
+    "easy": [
+     "ax42ln and Enter gave the day, the price and the latest time to order",
+     "A no came with a place to collect and a way to be told later",
+     "Half a postcode, AX4, was enough",
+     "A changed postcode at the checkout says what is different and offers the old one again"
+    ],
+    "hard": [
+     "The whole address still has to be typed at the end",
+     "The swapped postcode AX4 2NL got the same yes as AX4 2LN",
+     "No note for the driver"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "It checks where you deliver, not whether the address is right. Put address autocomplete or verification behind it."
+    ],
+    "tested": {
+     "goals": 16,
+     "reached": 12,
+     "presses": 4.3,
+     "wrongTurns": 0,
+     "firstPressRight": 14,
+     "ease": 4.6,
+     "byWidth": {
+      "390": {
+       "goals": 8,
+       "reached": 6,
+       "presses": 4.3,
+       "wrongTurns": 0,
+       "firstPressRight": 7,
+       "ease": 4.6
+      },
+      "1280": {
+       "goals": 8,
+       "reached": 6,
+       "presses": 4.3,
+       "wrongTurns": 0,
+       "firstPressRight": 7,
+       "ease": 4.6
+      }
+     }
+    }
    }
   },
   "best": [
@@ -1603,6 +1868,11 @@
     "for": "Showing a gate, a rear door or a building site",
     "option": "point-on-the-map",
     "why": "The only one that saved the exact spot. Four presses with a note."
+   },
+   {
+    "for": "Shops that do not deliver everywhere, or not at one price",
+    "option": "delivery-area-check",
+    "why": "Two presses to the day and the price, before anything is chosen. The address form saved a postcode that no van serves, and postcode lookup only said that it found no addresses."
    }
   ],
   "fixed": [
@@ -1701,6 +1971,24 @@
     "severity": "minor",
     "what": "The first form was still captioned Empty after saving.",
     "fix": "The caption follows: Saved, then Changing it."
+   },
+   {
+    "option": "delivery-area-check",
+    "severity": "major",
+    "what": "Enter in a changed postcode at the checkout saved at once: a delivery had become a collection, or £6 had become £9, before the message could be read",
+    "fix": "The message comes first, with the focus on Save address. The next press saves."
+   },
+   {
+    "option": "delivery-area-check",
+    "severity": "minor",
+    "what": "Half-typed AX42L was rewritten as AX 42L",
+    "fix": "Only a full postcode is rewritten."
+   },
+   {
+    "option": "delivery-area-check",
+    "severity": "minor",
+    "what": "Escape while changing the postcode put the focus on Tell me when you do",
+    "fix": "It goes back to Change."
    }
   ]
  }

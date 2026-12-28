@@ -80,6 +80,7 @@ Fills the screen. Tokens wrap onto more lines, are 44 px high, and a very long n
 - phone: One question per screen with large answers. See [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - voice: The assistant asks for whatever is missing, then reads the whole thing back.
 - terminal: A command that asks for each missing argument in turn.
+- Equivalent to [Choose the type, then its own form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/pick-the-kind-first.md) in Form layouts: First choose a type from a short page. The next page asks only what that type needs.
 
 ## Also consider
 

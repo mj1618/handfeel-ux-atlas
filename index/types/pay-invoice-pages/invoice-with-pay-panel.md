@@ -3,13 +3,13 @@
 
 The whole invoice on the left, the amount and the ways to pay on the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Most invoices to businesses. The person can check every line and pay without leaving the page.
-- Avoid when: The sum is small and known, or nearly everybody opens it on a phone. Then the amount and one button do it.
+- Avoid when: The sum is small and known, or nearly everybody opens it on a phone. Then the amount and one button do it. Take client-portal-pages/approve-and-pay-portal when a client has quotes and invoices in one place; this one when an email leads to a single invoice.
 - Gains: The proof is beside the decision; One page for everybody: checker, payer and bookkeeper; The same page later shows the receipt
-- Costs: On a phone the payment is below the invoice, so it needs a bar at the bottom; More to read than a known sum needs; Card fields are in view before anybody decided to use a card
+- Costs: On a phone the payment is below the invoice, so it needs a bar at the bottom; More to read than a known sum needs; Card fields are in view before anybody decided to use a card; One wrong line holds up the whole sum: there is only a general question
 - Seen in: Stripe hosted invoice page, PayPal invoices, Xero online invoices
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/invoice-with-pay-panel.html (add `?state=bank-transfer`, `?state=overdue`, `?state=card-refused`, `?state=waiting`, `?state=paid`, `?state=already-paid`, `?state=replaced`, `?state=not-for-you`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/invoice-with-pay-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/invoice-with-pay-panel-phone.jpg)
@@ -98,6 +98,7 @@ One column: title, invoice, then payment. A bar at the bottom shows the amount, 
 - [Forward to the person who pays](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/approve-then-pay.md): Check the invoice, add a note, and send it to a colleague who pays.
 - [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
 - [Purchase order checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
+- [Dispute a line and pay the rest](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/dispute-line-pay-rest.md): Mark the line that is wrong, say why, and pay the rest now.
 - Alternative to [Record a payment on an invoice](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/record-payment-on-invoice.md) in Payments in and reminders: A short form beside the invoice. The amount left is filled in; change it if they paid less or more.
 - Alternative to [Payment method list](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/payment-method-list.md) in Payment fields: Choose card, wallet, bank or invoice; only the chosen one opens.
 - Alternative to [Invoice PDF](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
@@ -105,7 +106,7 @@ One column: title, invoice, then payment. A bar at the bottom shows the amount, 
 ## Tested by agents, not by people
 
 - Feel: Calm and complete. The bill and the payment sit side by side, so there is nothing to look for.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 5.9 of 7
+- Reached 10 of 12 goals, 1.6 presses on average, ease 5.3 of 7
 - Easy: Every line, the tax number and what is left are in view before any press; A refused card keeps its number, and the bank details are one press away; After paying, the same page is the receipt
 - Hard: On a phone the payment is a full screen further down. The bar brings you there
 - Verdict: ship

@@ -4,14 +4,14 @@
 Say “Yes, if”: tick what must be true, and the order goes out by itself once it is.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. With only yes and no, people wait for the last detail, or say yes in a comment that nothing checks. Here the approver sets limits and the product watches them. Closest: answers such as “up to 10%” in Power Automate, “approve with changes” in Filestage, automatic merging in GitHub. A search on 28 December 2026 found no business approval with conditions that complete it. It fails if conditions cannot be checked, or if they are added out of habit.
 
 - Best for: Requests where the price, a date or a second yes is still open when the approver looks at them.
 - Avoid when: All facts are known, so a plain yes will do, or nothing can be checked by the product.
 - Gains: The approver answers once and is not asked about details; No waiting for a small missing fact; A price that moves a little does not start the approval again; If something fails, only that comes back
-- Costs: Takes longer than a plain yes; The product must know prices, dates and answers; Free conditions depend on somebody who ticks them; New to most people
+- Costs: Takes longer than a plain yes; The product must know prices, dates and answers; Free conditions depend on somebody who ticks them; New to most people; No question back: put Ask beside it if people need one
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/approve-with-conditions.html (add `?state=plain-yes`, `?state=waiting`, `?state=went-out`, `?state=came-back`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/approve-with-conditions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/approve-with-conditions-phone.jpg)
 
@@ -20,7 +20,7 @@ A new idea of this library, not seen in a product yet. With only yes and no, peo
 1. Title, amount, who asks, and one sentence that names what is still open
 2. Card with three answers side by side: Yes, Yes if, No
 3. Under Yes if: one row per condition with a tick box, a sentence with its field, and at the right whether it is true now
-4. The four conditions: the total stays at or under an amount, delivery is confirmed by a day, a second person approves too, something else in your own words
+4. The four conditions: the total stays at or under an amount, delivery is confirmed for a day or earlier, a second person approves too, something else in your own words
 5. A line with a day: if that has not happened by then, it comes back to you
 6. Button that counts: Approve with two conditions
 7. Later: the same conditions as a list with check, cross or empty circle, and below it what happened with times
@@ -56,7 +56,7 @@ A new idea of this library, not seen in a product yet. With only yes and no, peo
 - Went out: ordered by itself, with the history
 - Came back: one false condition marked, Accept or Reject
 - No condition ticked: the button is off, “Tick what must be true first”
-- No: reason is required
+- No: a reason is required. Without one: “Write a reason” under the field, until you type
 - Not in the demo. Day passed: “Delivery is still not confirmed”, Wait longer or Reject
 
 ## Keyboard
@@ -97,3 +97,12 @@ The card runs from edge to edge. Each condition wraps: sentence, field, and belo
 - [Default on no response](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/silence-means.md): The question says what happens, and when, if nobody answers in time.
 - [Condition rows with live count](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
 - [Auto-approval rules](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/auto-approval-rules.md) in Bills, receipts and expense claims: Set a limit for a supplier and see which past bills it would have approved.
+
+## Tested by agents, not by people
+
+- Feel: It says what people mean by "fine, as long as". Afterwards each condition shows whether it is true.
+- Reached 8 of 10 goals, 2.2 presses on average, ease 5.1 of 7
+- Easy: Agreeing within a price or a date; Seeing which condition failed
+- Hard: Asking a question; Finding the button on a phone
+- Still open: No question back: put Ask beside it
+- Verdict: ship

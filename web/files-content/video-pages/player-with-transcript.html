@@ -62,6 +62,7 @@
   .find { padding: var(--sp-4) var(--sp-6); border-bottom: 1px solid var(--line); background: var(--surface); } .find h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .find .ui-row { gap: 4px; } .find .ui-control { flex: 1; min-width: 0; } .find .n { padding: 0 6px; color: var(--text-muted); font-size: var(--fs-13); } .find .n:empty { display: none; } .find .n.none { color: var(--text); }
   .words { flex: 1; min-height: 0; overflow-y: auto; padding: var(--sp-5) var(--sp-6) var(--sp-16); overscroll-behavior: contain; }
   .words mark { border-radius: 2px; background: color-mix(in oklab, var(--c4) 34%, var(--surface)); color: inherit; } .words mark.is-here { background: var(--strong); color: var(--on-strong); }
+  .words .w-h { cursor: pointer; } .words .w-h:hover { text-decoration: underline; text-underline-offset: 3px; }
   .back { position: absolute; left: 50%; bottom: 20px; translate: -50% 0; box-shadow: var(--shadow); } .back[hidden] { display: none; }
   .sel { position: fixed; z-index: 20; display: flex; gap: 2px; padding: 4px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); box-shadow: var(--shadow); } .sel[hidden] { display: none; } .sel .ui-btn { --_bg: var(--strong); --_fg: var(--on-strong); --_line: transparent; --_mix: var(--on-strong); }
   .none { flex: 1; } .none[hidden], .words[hidden] { display: none; } .none .ui-empty { padding-top: var(--sp-10); } .none ol { margin: var(--sp-4) var(--sp-6); padding: var(--sp-4) 0 0; border-top: 1px solid var(--line); list-style: none; } .none ol button { display: flex; gap: 12px; width: 100%; min-height: 36px; align-items: center; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; } .none ol button:hover { background: var(--wash-1); } .none ol span { width: 36px; color: var(--accent); font-variant-numeric: tabular-nums; } .none h3 { margin: 0 0 6px; }
@@ -350,10 +351,11 @@ function Player(root, o = {}) {
     range.max = P.sec; B('cc').disabled = !P.words || P.n !== NOW; B('cc').setAttribute('aria-label', B('cc').disabled ? 'This recording has no captions' : 'Captions'); const ps = parts().length ? parts() : [{ at: 0, end: P.sec }];
     segs.innerHTML = ps.map((p) => `<i style="flex:${p.end - p.at}" data-a="${p.at}" data-b="${p.end}"></i>`).join(''); $('.pl-time span', root).textContent = ` / ${fmt(P.sec)}`; paint();
   }
-  const actions = { play: P.toggle, back: () => P.seek(P.t - 10), fwd: () => P.seek(P.t + 10), mute: P.mute, cc: () => P.setCaptions(!P.captions), full: P.full };
+  const moved = (t) => { P.begun = true; look(); P.seek(t); }; /* whoever looks for a place wants to see the picture, without the big button on it */
+  const actions = { play: P.toggle, back: () => moved(P.t - 10), fwd: () => moved(P.t + 10), mute: P.mute, cc: () => P.setCaptions(!P.captions), full: P.full };
   root.addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b && actions[b.dataset.p]) actions[b.dataset.p](); if (e.target.closest('.pl-hit') && e.detail < 2) P.toggle(); }); /* a double press is one press */
-  range.addEventListener('input', () => P.seek(+range.value));
-  range.addEventListener('keydown', (e) => { const by = { ArrowLeft: -5, ArrowRight: 5, PageDown: -30, PageUp: 30 }[e.key]; if (by && !e.altKey) { e.preventDefault(); P.seek(P.t + by); } if (e.key === ' ') { e.preventDefault(); P.toggle(); } });
+  range.addEventListener('input', () => moved(+range.value));
+  range.addEventListener('keydown', (e) => { const by = { ArrowLeft: -5, ArrowRight: 5, PageDown: -30, PageUp: 30 }[e.key]; if (by && !e.altKey) { e.preventDefault(); moved(P.t + by); } if (e.key === ' ') { e.preventDefault(); P.toggle(); } });
   const line = $('.pl-line', root);
   line.addEventListener('pointermove', (e) => {
     const r = range.getBoundingClientRect(), t = Math.min(P.sec, Math.max(0, (e.clientX - r.left) / r.width * P.sec)); tip.hidden = false;
@@ -371,11 +373,11 @@ function Player(root, o = {}) {
   document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu" id="speeds" popover aria-label="Speed"><div class="ui-menu__label">Speed</div>${SPEEDS.map((r) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${r === 1}" data-r="${r}">${ui.icon('check')}<span>${r === 1 ? 'Normal' : r + '×'}</span></button>`).join('')}</div>
 <dialog class="ui-dialog ui-dialog--sm" id="keys"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Keys for the player</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows">${[['Play or pause', 'Space or K'], ['Back or forward 10 seconds', 'J, L'], ['Back or forward 5 seconds', '← →'], ['Part before, next part', 'P, N'], ['Captions', 'C'], ['Mute', 'M'], ['Slower, faster', '&lt; &gt;'], ['Full screen', 'F'], ...(o.keys || [])].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></dialog>`);
   $('#speeds').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (b) P.setRate(+b.dataset.r); });
-  P.step = (d) => { const ps = parts(); if (!ps.length) return; const i = partAt(P.t).i; P.seek(d < 0 && P.t - ps[i].at > 3 ? ps[i].at : (ps[i + d] ?? ps[i]).at); };
+  P.step = (d) => { const ps = parts(); if (!ps.length) return; const i = partAt(P.t).i; moved(d < 0 && P.t - ps[i].at > 3 ? ps[i].at : (ps[i + d] ?? ps[i]).at); };
   document.addEventListener('keydown', (e) => {
     if (P.blocked || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input:not([type=range], [type=checkbox]), textarea, select, dialog, [popover], [role=tablist]')) return;
     const press = e.target.closest('button, a, summary, input'), k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-    const act = { k: P.toggle, j: actions.back, l: actions.fwd, n: () => P.step(1), p: () => P.step(-1), c: () => !B('cc').disabled && actions.cc(), m: P.mute, f: P.full, '?': () => ui.open('keys'), '<': () => P.setRate(SPEEDS[Math.max(0, SPEEDS.indexOf(P.rate) - 1)]), '>': () => P.setRate(SPEEDS[Math.min(5, SPEEDS.indexOf(P.rate) + 1)]), ...(press ? {} : { ' ': P.toggle, ArrowLeft: () => P.seek(P.t - 5), ArrowRight: () => P.seek(P.t + 5) }) }[k];
+    const act = { k: P.toggle, j: actions.back, l: actions.fwd, n: () => P.step(1), p: () => P.step(-1), c: () => !B('cc').disabled && actions.cc(), m: P.mute, f: P.full, '?': () => ui.open('keys'), '<': () => P.setRate(SPEEDS[Math.max(0, SPEEDS.indexOf(P.rate) - 1)]), '>': () => P.setRate(SPEEDS[Math.min(5, SPEEDS.indexOf(P.rate) + 1)]), ...(press ? {} : { ' ': P.toggle, ArrowLeft: () => moved(P.t - 5), ArrowRight: () => moved(P.t + 5) }) }[k];
     if (act) { e.preventDefault(); act(); }
   });
   P.mute(); P.mute(); B('cc').setAttribute('aria-pressed', P.captions); build(); return P;
@@ -424,26 +426,28 @@ box.innerHTML = '<p class="w-from">Written by software and corrected by Harrow. 
 let follow = true, moving = 0;
 const area = () => { if (wide.matches) { const r = box.getBoundingClientRect(); return { top: r.top, height: r.height, by: (y) => box.scrollBy({ top: y, behavior: hf.reducedMotion ? 'auto' : 'smooth' }) }; } const top = $('#find').getBoundingClientRect().bottom; return { top, height: innerHeight - top, by: (y) => scrollBy({ top: y, behavior: hf.reducedMotion ? 'auto' : 'smooth' }) }; };
 function bring(el, always) { if (!el || player.n !== NOW) return; const a = area(), r = el.getBoundingClientRect(), y = r.top - a.top; if (always || y < a.height * .08 || y > a.height * .62) { moving = performance.now() + 700; a.by(y - a.height * .3); } }
+const reached = () => wide.matches || $('#find').getBoundingClientRect().top < $('#player').offsetHeight + 12; /* a phone page stays still until you have scrolled to the words */
 const saidEl = () => $(`[data-c="${cueAt(player.t).i}"]`, box);
 function pill() { const b = $('#back'), started = player.playing || player.t > 0; b.hidden = follow || !started || !player.words || player.n !== NOW; if (b.hidden) return; $('#back-t').textContent = fmt(player.t); const up = saidEl().getBoundingClientRect().top < area().top + 20; $('#back svg').style.rotate = up ? '180deg' : ''; }
 const away = () => { if (player.n !== NOW || performance.now() < moving || !(player.playing || player.t > 0)) return; const r = saidEl().getBoundingClientRect(), a = area(); follow = r.top > a.top - 4 && r.bottom < a.top + a.height; pill(); };
 (box).addEventListener('scroll', away, { passive: true }); addEventListener('scroll', () => { if (!wide.matches) away(); }, { passive: true });
 $('#back').onclick = () => { follow = true; bring(saidEl(), true); pill(); };
-wireWords(box, player, () => { follow = true; pill(); }); wireShare(player);
-player.on((type) => { if ((type === 'cue' || type === 'seek') && follow && !q.value) bring(saidEl()); if (/time|seek|play|pause/.test(type)) pill(); if (type === 'seek' && !follow && document.activeElement === player.range) { follow = true; bring(saidEl()); } });
+wireWords(box, player, () => { follow = true; pill(); }); box.addEventListener('click', (e) => { const h = e.target.closest('.w-h'); if (h && getSelection().isCollapsed) { follow = true; player.seek(PARTS[h.dataset.part].at, true); pill(); } }); wireShare(player);
+player.on((type) => { if ((type === 'cue' || type === 'seek') && follow && !q.value && reached()) bring(saidEl()); if (/time|seek|play|pause/.test(type)) pill(); if (type === 'seek' && !follow && document.activeElement === player.range) { follow = true; bring(saidEl()); } });
 /* Finding: every place is marked in the text and on the time line */
+const isPart = (el) => el.classList.contains('w-h'), textOf = (el) => (isPart(el) ? PARTS[el.dataset.part].name : CUES[el.dataset.c].text), timeOf = (m) => { const el = m.closest('.w-s, .w-h'); return isPart(el) ? PARTS[el.dataset.part].at : CUES[el.dataset.c].at; }; /* the names of the parts are found too */
 let hits = [], at = 0;
 function find() {
   const text = q.value.trim(), re = text ? new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/['’]/g, '[\'’]').replace(/\s+/g, '\\s+'), 'gi') : null;
-  $$('.w-s', box).forEach((el) => { const plain = CUES[el.dataset.c].text; if (!re) { if ($('mark', el)) el.textContent = plain; return; } let out = '', from = 0; for (const m of plain.matchAll(re)) { out += ui.escape(plain.slice(from, m.index)) + `<mark>${ui.escape(m[0])}</mark>`; from = m.index + m[0].length; } if (from) el.innerHTML = out + ui.escape(plain.slice(from)); else if ($('mark', el)) el.textContent = plain; });
-  hits = $$('mark', box); at = Math.max(0, hits.findIndex((m) => CUES[m.closest('.w-s').dataset.c].at >= player.t)); player.hits([...new Set(hits.map((m) => CUES[m.closest('.w-s').dataset.c].at))]);
+  $$('.w-s, .w-h', box).forEach((el) => { const plain = textOf(el); if (!re) { if ($('mark', el)) el.textContent = plain; return; } let out = '', from = 0; for (const m of plain.matchAll(re)) { out += ui.escape(plain.slice(from, m.index)) + `<mark>${ui.escape(m[0])}</mark>`; from = m.index + m[0].length; } if (from) el.innerHTML = out + ui.escape(plain.slice(from)); else if ($('mark', el)) el.textContent = plain; });
+  hits = $$('mark', box); at = Math.max(0, hits.findIndex((m) => timeOf(m) >= player.t)); player.hits([...new Set(hits.map(timeOf))]);
   $('#prev').hidden = $('#nxt').hidden = hits.length < 2; $('#n').classList.toggle('none', !!text && !hits.length); here(!!text);
   if (!text) { $('#n').textContent = ''; if (player.t > 0) { follow = true; bring(saidEl(), true); pill(); } }
 }
 function here(go) { hits.forEach((m, i) => m.classList.toggle('is-here', i === at)); $('#n').textContent = hits.length ? `${at + 1} of ${hits.length}` : 'Not said'; if (go && hits[at]) { bring(hits[at], true); if (player.t > 0) { follow = false; } } }
 const move = (d) => { if (!hits.length) return; at = (at + d + hits.length) % hits.length; here(true); };
 q.addEventListener('input', find); $('#prev').onclick = () => move(-1); $('#nxt').onclick = () => move(1);
-q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); move(e.shiftKey ? -1 : 1); } if (e.key === 'Escape') { q.value = ''; find(); q.blur(); box.focus({ preventScroll: true }); } });
+q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); move(e.shiftKey ? -1 : 1); } if (e.key === 'Escape') { e.preventDefault(); if (q.value) { q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); } else { q.blur(); box.focus({ preventScroll: true }); } } /* first empties the field, then leaves it */ });
 /* Selected words can be copied together with a link to the moment */
 const sel = $('#sel'); let picked = null;
 document.addEventListener('selectionchange', () => { const s = getSelection(); const a = s.anchorNode?.parentElement?.closest('.w-s'), f = s.focusNode?.parentElement?.closest('.w-s'); if (s.isCollapsed || !a || !f || !box.contains(a)) { sel.hidden = true; return; } const cue = CUES[Math.min(+a.dataset.c, +f.dataset.c)]; picked = { cue, text: [...new Set(s.toString().split('\n'))].join(' ').replace(/\s\d+:\d\d\s/g, ' ').trim() }; const r = s.getRangeAt(0).getBoundingClientRect(); sel.hidden = false; sel.style.left = `${Math.min(innerWidth - sel.offsetWidth - 8, Math.max(8, r.left + r.width / 2 - sel.offsetWidth / 2))}px`; sel.style.top = `${r.top - sel.offsetHeight - 8 < 60 ? r.bottom + 8 : r.top - sel.offsetHeight - 8}px`; });

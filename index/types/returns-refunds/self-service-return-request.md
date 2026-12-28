@@ -3,8 +3,8 @@
 
 The customer picks items, a reason and what they want, and gets a return code at once.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds.md
-Rebuild it with the product's own components. Not tested yet.
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds.md
+Rebuild it with the product's own components. 
 
 - Best for: Online shops with more than a few returns a week, above all for clothes, shoes and gifts.
 - Avoid when: Few returns, or goods that need a talk first, such as furniture, custom work or machines.
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Four steps, named at the top: Items, Reason, Your choice, Send it back
-2. Items: a card per product with tick box, picture, version and price paid. A stepper appears when several were bought
+2. Items: a card per product with tick box, picture, version and price paid. When several were bought the price says "each". A stepper appears once the card is ticked, and the price follows it
 3. Reason: six cards per item. A fault adds a text field and a photo
 4. Your choice: exchange with sizes, store credit, money back, each with its sum, its date and its cost
 5. At the side from step 3: "You get", with the sum after the label
@@ -40,7 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Store credit is worth 10% more, and is ready when the parcel is scanned at the drop-off. The exchange leaves at that moment too. Money waits until the goods were checked
 - The label costs $8.00, once per return, and only for money back without a fault. It shows in the choice and in the sum
 - A finished step can be opened again from the row on top. The answers stay
-- The new item is reserved until the last day to send
+- Each faulty item has its own words and photo. The new item is reserved until the last day to send
 - Cancelling is possible until the drop-off, with Undo
 
 ## States
@@ -89,4 +89,15 @@ One step per screen with Continue and Back at the bottom. The other steps shrink
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - [Order history pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
 - [Refund, exchange or store credit](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/refund-exchange-or-store-credit.md): Three cards side by side show what each way out gives, when, and what it costs.
+- Alternative to [Refund status tracker](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/refund-status-tracker.md): Shows the amount, the card it goes to, the step it is at and the last day it should arrive.
+- Alternative to [Dispute a line and pay the rest](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/dispute-line-pay-rest.md) in Pay an invoice online: Mark the line that is wrong, say why, and pay the rest now.
 - Alternative to [Return request review](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/return-request-review.md): Requests that fit your rules are approved together; the rest you decide one by one.
+
+## Tested by agents, not by people
+
+- Feel: Like being helped by somebody patient: one plain question at a time, and the price of each answer next to it.
+- Reached 8 of 16 goals, 3.6 presses on average, ease 3.8 of 7
+- Easy: The rules are answered before anybody types: the last day, what cannot come back, and the way in when something is faulty.
+- Hard: Reason and choice are asked again for every item.; The customer sees one long page per step when three items go back.
+- Still open: Other parcel points and following the parcel only show a message in the demo
+- Verdict: ship

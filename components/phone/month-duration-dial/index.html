@@ -120,6 +120,13 @@
   .mdd-home b { display: block; font-size: 16px; line-height: 20px; }
   .mdd-home span { display: block; font-size: 13px; line-height: 19px; color: var(--text-muted); }
   .mdd-home em { display: block; margin-top: 6px; font-style: normal; font-size: 14px; font-variant-numeric: tabular-nums; }
+  @media (max-height: 699px) { /* small phones: closer together, so Next stays on the screen */
+    .mdd { min-height: 620px; }
+    .mdd-page { padding: 8px 20px 10px; }
+    .mdd h1 { margin: 9px 0 8px; }
+    .mdd-stage { margin-top: 9px; }
+    .mdd-sum { margin-top: 5px; }
+  }
   @media (prefers-reduced-motion: reduce) { .mdd * { transition: none !important; } }
 </style>
 
@@ -405,7 +412,7 @@
   stage.addEventListener('wheel', (e) => {
     if (e.ctrlKey) return;
     e.preventDefault();
-    turned += clamp(-e.deltaY / 60, -1, 1);
+    turned += clamp(-e.deltaY / 40, -1, 1); // 40 is one detent of a crown, a mouse sends more
     if (Math.abs(turned) >= 1) { soft = false; set(value + Math.sign(turned)); turned = 0; }
   }, { passive: false });
   $('less').onclick = () => { soft = false; set(value - 1); };
@@ -457,11 +464,11 @@
       const wins = Array.from({ length: w * 2 }, (_, i) => `<rect x="${58 - w * 11 + (i % w) * 22 + 4}" y="${34 + (i / w | 0) * 27}" width="13" height="19" rx="6.5" fill="${i % 3 ? 'var(--surface)' : 'var(--accent-2)'}"/>`).join('');
       return `<div class="mdd-home"><svg viewBox="0 0 116 104" aria-hidden="true"><rect width="116" height="104" style="fill:color-mix(in srgb, var(--${c}) 26%, var(--surface-2))"/><path d="M${58 - w * 11 - 7} 26h${w * 22 + 14}v78h-${w * 22 + 14}z" style="fill:color-mix(in srgb, var(--${c}) 72%, var(--surface))"/><path d="M${58 - w * 11 - 12} 26l${w * 11 + 12}-15 ${w * 11 + 12} 15z" style="fill:color-mix(in srgb, var(--c2) 70%, var(--text) 20%)"/>${wins}<rect x="51" y="87" width="14" height="17" rx="2" style="fill:var(--text)"/></svg><div><b>${name}</b><span>${what}</span><em><strong>${usd(rate)}</strong> a month${any || value === 1 ? '' : `<br>${usd(rate * value)} total`}</em></div></div>`;
     }).join('');
-    $('pick').hidden = true; $('found').hidden = false; $('found-h').focus();
+    $('pick').hidden = true; $('found').hidden = false; scrollTo(0, 0); $('found-h').focus();
   }
   $('next').onclick = () => leave(false);
   $('skip').onclick = () => leave(true);
-  $('edit').onclick = () => { $('found').hidden = true; $('pick').hidden = false; tab(true); ring.focus({ focusVisible: false }); };
+  $('edit').onclick = () => { $('found').hidden = true; $('pick').hidden = false; tab(true); scrollTo(0, 0); ring.focus({ preventScroll: true }); };
 
   /* ---- start ---- */
   pickStart(2); started = true; tell(value); commit(); draw();

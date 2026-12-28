@@ -3,7 +3,7 @@
 
 A plain box for typing a number, with a unit or prefix and a short hint.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Any number people already know: a quantity, a weight, a rate, a number of days.
@@ -56,7 +56,7 @@ Rebuild it with the product's own components.
 ## Keyboard
 
 - Tab: into the box with everything selected
-- Up and Down: one more or one less, inside the limits
+- Up and Down: one more or one less, inside the limits. The new number is selected, so typing replaces it
 - Enter: checks and tidies the number, selects it, and sends the form where there is one
 - Escape: puts back the last number that was allowed
 
@@ -90,11 +90,12 @@ Full width with 16 px text. Whole numbers open the number keypad, decimals the o
 - [Currency input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/typed-money.md): Type or paste an amount any way; it is formatted as money when you leave.
 - [Text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/hint-then-error.md) in Text fields: A label, a box and a hint. If the answer is wrong, the error replaces the hint.
 - Alternative to [Slider with number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
+- Alternative to [Guest and passenger picker](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/guest-picker.md): One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
 
 ## Tested by agents, not by people
 
 - Feel: Plain and quick. It takes a messy paste, stays quiet while you type and names the rule when you leave.
-- Reached 10 of 10 goals, 3.6 presses on average, ease 6.1 of 7
+- Reached 12 of 14 goals, 3.4 presses on average, ease 5.5 of 7
 - Easy: Pasting " $40.00 " gave 40; Too high a number comes back with a button for the highest one
-- Hard: No help with "about double": you work it out yourself; Up and Down change it by one, but nothing on screen says so
+- Hard: No help with "about double": you work it out yourself; Up and Down change it by one, but nothing on screen says so; One total only: who the five people are does not fit in it
 - Verdict: ship

@@ -103,45 +103,46 @@ Move tasks from the backlog into the next two weeks until the days are full. Bes
 - The same checklist copied for thirty customers as thirty lists, so nobody can see who is stuck on which step
 - A task that jumps to another group the moment its date changes, so "next" opens the wrong one
 - A detail panel that throws away a half-written comment when another task is opened
+- Showing who holds a task up without a way to ask that person
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Writing something down before it is forgotten: **Quick-add to-do list**. Two presses, and it showed "Thu 31 Dec" before saving. The lists by status and by due date also read a day at the end of the words.
+- Best for Writing something down before it is forgotten: **Quick-add to-do list**. Two presses, and it showed "Thu 31 Dec" before saving. The lists by status, by due date and with levels also read a day at the end of the words.
 - Best for Knowing what to do first, for one person: **Tasks grouped by due date**. Overdue and Today answered it without a press. A new day took two presses, giving the task away three.
-- Best for A team that changes many tasks every day: **Grouped issue list**. Day and person change in the row: four presses, five with the panel. Several tasks take one status together. What to do first was the weak one.
-- Best for Going through many tasks and answering in each: **Task list with detail panel**. Three tasks read in three presses, with steps and comments. The list by status took five and shows no comments. The first five goals were all reached.
-- Best for Everything about one task: **Task detail page**. Fields, files and discussion in one place. It is no place for new tasks, so pair it with a list.
+- Best for A team that changes many tasks every day: **Grouped issue list**. Day and person change in the row in four presses. All work of a colleague went to somebody else in five, with one Undo; the detail panel took six for the same two tasks.
+- Best for Going through many tasks and answering in each: **Task list with detail panel**. Three tasks read in three presses, then a comment in two more. It showed why card payments are stuck and took the message to the person. All of the first six goals were reached.
+- Best for Everything about one task: **Task detail page**. Fields, files and discussion in one place, and two presses to ask the person it waits for. It is no place for new tasks, so pair it with a list.
 - Best for Finding what is stuck and whom to ask: **Task dependencies**. Answered on top without a press, with a button to ask that person. New tasks cannot be added there.
-- Best for The same steps for many customers: **Checklist grid**. The longest delay was read without a press, one step for four customers took two presses, a new customer with nine dated steps two. The list by status and the live checklist failed two and three of these four goals. Single tasks have no place in the grid.
+- Best for The same steps for many customers: **Checklist grid**. One step for four customers took two presses, a new customer with nine dated steps two. The other three lists tried on these goals had no way to set up a new customer beside the rest. Single tasks have no place in the grid.
 - Best for Several people going through the same steps now: **Live shared checklist**. It was plain which steps were free, one press takes one, and rows kept their place. It has no dates.
-- Best for Breaking one big thing into parts: **Nested tasks (outline)**. Enter and Tab built the parts without a mouse. It did not help with what to do first.
-- Best for Deciding how much a team takes on: **Sprint planning from backlog**. The sum followed every move and it said what to put back. Four of the five goals were not possible.
+- Best for Breaking one big thing into parts: **Nested tasks (outline)**. Enter and Tab built the parts without a mouse, and a day at the end of a line became its date. It did not help with what to do first.
+- Best for Deciding how much a team takes on: **Sprint planning from backlog**. The sum followed every move, it said what to put back, and after a change of person it named who has room. Four of the first six goals were not possible.
 
 Goals:
-1. Something came up: ring the landlord Thursday. Get it out of my head.
-2. What should I get on with first?
-3. That one is finished, cross it off. Oops, wrong one: bring it back.
-4. I cannot get to this one this week. Push it to next Monday and let Grace have it.
-5. Why is the card stuff not moving, and who do I chase?
-6. Which of them has been stuck the longest, and at what point?
-7. I just did the same thing for everybody who still needed it. Put that down in one go.
+1. A phone call has to be made in three days. Make sure it is not lost.
+2. What should be dealt with first?
+3. One job is finished. Say so. Then notice it was the wrong one and put it back.
+4. A colleague takes over one job, and it may be a week later.
+5. Taking money by card is stuck. Find out why, and tell the person who has to move.
+6. A colleague is away from tomorrow. Someone else takes all of their work.
+7. The same step got done for everybody who still needed it. Put that down in one go.
 8. Somebody starts with us today and has to go through everything the others did. Set it up.
 9. One of these makes no sense here, and for another we can do nothing until they get back to us. Write both down.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Quick-add to-do list | 4/5 | 2 | 4/5 | 4.6 | 4/5 | 2 | 4/5 | 4.6 | 0 |
-| Grouped issue list | 7/9 | 1.8 | 7/9 | 4.3 | 7/9 | 1.9 | 7/9 | 4.2 | 0 |
-| Task list with detail panel | 7/9 | 1.8 | 7/9 | 5 | 7/9 | 1.8 | 7/9 | 5 | 2 |
-| Tasks grouped by due date | 4/5 | 1.8 | 4/5 | 5.4 | 4/5 | 1.8 | 4/5 | 5.4 | 0 |
-| Task detail page | 3/5 | 1.2 | 3/5 | 3.8 | 3/5 | 1.2 | 3/5 | 3.8 | 0 |
-| Nested tasks (outline) | 3/5 | 1.6 | 3/5 | 4 | 3/5 | 1.6 | 3/5 | 4 | 0 |
-| Checklist grid | 8/9 | 1.8 | 8/9 | 5.6 | 8/9 | 2.2 | 8/9 | 5.3 | 0 |
+| Quick-add to-do list | 5/6 | 1.7 | 5/6 | 5.3 | 5/6 | 1.7 | 5/6 | 5.3 | 0 |
+| Grouped issue list | 6/9 | 2.3 | 6/9 | 4.6 | 6/9 | 2.6 | 6/9 | 4.3 | 0 |
+| Task list with detail panel | 7/9 | 2.6 | 7/9 | 4.8 | 7/9 | 2.7 | 7/9 | 4.8 | 2 |
+| Tasks grouped by due date | 4/6 | 1.5 | 4/6 | 4.8 | 4/6 | 1.5 | 4/6 | 4.8 | 0 |
+| Task detail page | 3/6 | 1.3 | 3/6 | 3.7 | 3/6 | 1.3 | 3/6 | 3.7 | 0 |
+| Nested tasks (outline) | 4/6 | 2 | 4/6 | 4.5 | 4/6 | 2 | 4/6 | 4.5 | 0 |
+| Checklist grid | 6/9 | 1.8 | 6/9 | 4.9 | 6/9 | 2.2 | 6/9 | 4.7 | 0 |
 | Live shared checklist | 4/9 | 0.6 | 4/9 | 3 | 4/9 | 0.6 | 4/9 | 3 | 0 |
-| Task dependencies | 4/5 | 1.4 | 4/5 | 5 | 4/5 | 1.4 | 4/5 | 5 | 0 |
-| Sprint planning from backlog | 1/5 | 0.4 | 1/5 | 1.8 | 1/5 | 0.4 | 1/5 | 1.8 | 0 |
+| Task dependencies | 5/6 | 2 | 5/6 | 5 | 5/6 | 2 | 5/6 | 5 | 0 |
+| Sprint planning from backlog | 2/6 | 1 | 2/6 | 2.5 | 2/6 | 1.2 | 2/6 | 2.3 | 0 |
 
 ## On other devices
 

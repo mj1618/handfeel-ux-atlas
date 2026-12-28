@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Phones, and a last decision between two when there are many others in the list
 - Avoid when: People need three or four at once on a wide screen
 - Gains: Fits on every phone without sliding; Says how much better, not only which; One side can be tried against all the others; Equal lines are folded away from the start
-- Costs: Three candidates mean remembering; Counting lines won treats all as equally important; Wastes a wide screen
+- Costs: A fact that rules things out, such as body height, means going through them one by one; Counting lines won treats all as equally important; Wastes a wide screen
 - Seen in: Apple (a model list above each column), GSMArena (compare with another phone)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/two-with-a-swipe.html (add `?state=swapped`, `?state=choosing`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/two-with-a-swipe.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/two-with-a-swipe-phone.jpg)
@@ -36,7 +36,7 @@ Rebuild it with the product's own components.
 - The arrows go round without an end and step over the one on the other side, so it is never compared with itself
 - Better is decided only where it is plain (price, load, travel, steadiness, noise, saved heights, assembly, warranty). Size and material are shown in full black on both sides
 - If one value is not published, neither side is better
-- When the pictures have scrolled away, both names and prices stay in a bar on top
+- When the pictures have scrolled away, both names and prices stay in a bar on top. They are buttons too: change a side there and read the same line again
 - The address holds both, so the comparison can be sent
 - The button of the one you added says "In cart". Pressed again it offers Remove
 
@@ -52,7 +52,7 @@ Rebuild it with the product's own components.
 
 - Tab: arrows and name of the left side, then of the right side, then the folded line and the two buttons
 - Enter on an arrow: next or last one, focus stays on the arrow
-- Enter on a name: opens the list with the focus on the one shown now. Tab goes through the others, Escape closes it
+- Enter on a name: opens the list with the focus on the one shown now. Tab goes through the others, Escape closes it. When the pictures have scrolled away, the two names in the bar do the same
 
 ## On a phone
 
@@ -78,6 +78,7 @@ This is the phone form. Name of the fact above, two values below it side by side
 - watch: One fact on each screen, two values one above the other; turn the crown for the next fact.
 - tv: Left and right change the right side, up and down move through the facts.
 - Equivalent to [Compare with similar products](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/compare-with-similar-products.md) in Related products and add-ons: A table with this product first and three similar ones beside it, line by line.
+- Equivalent to [Compare two scenarios](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/scenario-comparison.md) in Checkers and calculators: Keep one case, change something in the other, and read the difference between them.
 - Equivalent to [Compare both systems](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/compare-both-sides.md) in Integrations, API keys and webhooks: Put both systems side by side and see which records are missing or different.
 
 ## Also consider
@@ -86,12 +87,11 @@ This is the phone form. Name of the fact above, two values below it side by side
 - [Us versus them page](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/us-versus-them-page.md): Your product against one named rival, also where the rival is better.
 - [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
 - [Feature comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
-- Alternative to [Side-by-side diff](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/side-by-side-diff.md) in Versions and suggested changes: Old version left, new version right, line by line, with unchanged lines folded away.
 
 ## Tested by agents, not by people
 
 - Feel: Quick and clear for two. It says how much better, so there is nothing to work out.
-- Reached 10 of 10 goals, 0.4 presses on average, ease 6.2 of 7
-- Easy: Differences come in words and units; Changing one side leaves the page where it was; Same ease on a phone and a wide screen
-- Hard: With a third candidate you have to remember; The count of lines says nothing about what matters
+- Reached 16 of 16 goals, 1.3 presses on average, ease 5.9 of 7
+- Easy: Differences come in words and units; Changing one side leaves the page where it was, also from the bar on top; Same ease on a phone and a wide screen
+- Hard: Looking for one fact among seven means going through them: six presses for the tall person; With a third candidate you have to remember; The count of lines says nothing about what matters
 - Verdict: ship

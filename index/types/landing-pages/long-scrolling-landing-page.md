@@ -96,9 +96,9 @@ One column. The header keeps the name, Sign in and a menu with the four links. H
 - [Founder letter page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/founder-letter-page.md) in About pages: A signed letter in one column says why the company exists; plain facts follow.
 - [Us versus them page](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/us-versus-them-page.md) in Comparisons: Your product against one named rival, also where the rival is better.
 - [Scrolling story product page](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/scrolling-story-product-page.md) in Product pages: Scroll through one reason at a time. The price and buy button stay on top.
+- Alternative to [Warm local business page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/warm-local-landing-page.md) in Landing page designs: Warm paper colours, soft serifs and cut-paper pictures; hours, address and phone come first.
 - Alternative to [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md): One offer and one email field, with no menu and nothing else to click.
-- Alternative to [Company summary with sections](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-summary-with-sections.md) in About pages: Two sentences say what you do; short blocks cover team, history, figures and jobs.
-- Alternative to [Audience split home page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/audience-split-home-page.md): Visitors pick their group first, and each group gets its own page and button.
+- Alternative to [Full-picture landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/full-picture-landing-page.md) in Landing page designs: One large scene fills the first screen, text sits on it, and a picture leads every section.
 
 ## Tested by agents, not by people
 

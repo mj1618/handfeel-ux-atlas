@@ -4,12 +4,12 @@
 The assistant offers one sentence to remember. You keep it, reword it or refuse it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Assistants that people use for months, about the same customers and habits.
 - Avoid when: Questions are one-off, or the facts belong in a field of the customer record.
 - Gains: Nothing is stored that nobody saw; Wrong or badly worded facts are caught at the start; Later answers can name the sentence they used
-- Costs: One more thing to answer; Offered too often, it is ignored; Needs a list where everything can be found and deleted
+- Costs: One more thing to answer; Offered too often, it is ignored; Needs a list where everything can be found and deleted; Gives no control over what the assistant does
 - Seen in: Augment Code (Memory Review), ChatGPT (list of saved memories)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/remember-this.html (add `?state=reworded`, `?state=used`, `?state=refused`, `?state=replaces-old`, `?state=list`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/remember-this.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/remember-this-phone.jpg)
@@ -89,3 +89,11 @@ The card has the full width and the buttons share a row. The list fills the scre
 - [Allow once or always](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/allow-once-or-always.md): A small question in the chat: allow this action once, always, or not at all.
 - [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/shows-its-assumptions.md) in Prompt boxes: While you type, it lists what it will use, marks what it assumed, and lets you change it.
 - [To-do cards and insights](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
+
+## Tested by agents, not by people
+
+- Feel: A single sentence, quickly checked. It does its small job and nothing else.
+- Reached 8 of 10 goals, 1 presses on average, ease 5.2 of 7
+- Easy: Rewording happens in place; A later answer names the sentence it used; Forget works at once and has Undo
+- Hard: It gives no control over actions; No trace of the answers that a wrong sentence has shaped
+- Verdict: ship

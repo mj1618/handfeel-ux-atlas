@@ -4,12 +4,12 @@
 Drag categories into one another; the menu beside it shows what customers will see.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops, help centres and accounts with two or three levels, above all when the tree is also a menu
 - Avoid when: Things belong in several places at once, or the list is flat
 - Gains: A whole branch moves in one go; You see the menu before anybody else does; Nothing goes live until you publish
-- Costs: Dragging far in a long tree is slow; Move to is needed as well; Publishing is one more step; Each thing has one place only
+- Costs: Dragging far in a long tree is slow; Move to is needed as well; Publishing is one more press after every round of changes; Each thing has one place only
 - Seen in: Adobe Commerce, WordPress (parent field)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/category-tree-editor.html (add `?state=moving`, `?state=changed`, `?state=deleting`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/category-tree-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/category-tree-editor-phone.jpg)
@@ -34,12 +34,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 - The upper quarter of a row means before it, the lower quarter after it, the middle inside it. A line or a frame shows which
 - A closed branch opens when you hold over it for 0.7 seconds. The page scrolls near its edges
-- Three levels at most. A place that does not fit says "Only 3 levels deep" and takes nothing
+- Three levels at most. A place that does not fit says "Too deep: 3 levels at most" and takes nothing
 - Move to: search all places by name, with the path; those that do not fit are grey with the reason
-- Deleting something with contents asks where they go and suggests one level up. An empty one goes at once
-- Two categories in the same place cannot have the same name
+- Deleting something with contents asks where they go. It suggests one level up; when that is impossible nothing is filled in and the person has to choose. An empty one goes at once
+- Two categories in the same place cannot have the same name. The error stands under the field and offers to put this one into the other
 - Hidden and empty categories are left out of the menu
 - Every change has Undo for 10 seconds; Discard and Publish as well
+- Dropping a branch where it was changes nothing and leaves it open
 
 ## States
 
@@ -58,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-No dragging: the more menu has Move to, Move up and Move down. A switch on top changes between Categories and Shop menu.
+No dragging: the more menu, with the name of the category on top, has Move to, Move up and Move down. A switch on top changes between Categories and Shop menu.
 
 ## Accessibility
 
@@ -72,6 +73,8 @@ No dragging: the more menu has Move to, Move up and Move down. A switch on top c
 - While dragging: "Storage, with 3 categories and 35 products. Into Office supplies"
 - "They stay, and need a new place."
 - List of changes: "Storage: from Furniture to Office supplies"
+- "The top level already has Textiles, with 172 products. Put Bathroom into it"
+- The button counts: "Delete and move 38 products"
 
 ## The same job elsewhere
 
@@ -84,3 +87,12 @@ No dragging: the more menu has Move to, Move up and Move down. A switch on top c
 - [Category list with side form](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/category-list-side-form.md): The list on the left, one small form beside it to add a category or edit the chosen one.
 - [Tag groups](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/tag-groups.md): Tags sorted into groups such as Material and Room, each with a rule: one or several per product.
 - [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/nested-drag.md) in Trees and reordering: Drag up or down to change the order, and right to put a row inside the one above.
+
+## Tested by agents, not by people
+
+- Feel: Sure-footed. The menu beside the tree shows what each move does, and nothing is live yet.
+- Reached 10 of 10 goals, 3.9 presses on average, ease 5.9 of 7
+- Easy: Moving a whole branch: the label at the pointer says what comes along and where it goes; Trying things out, because shoppers see nothing until Publish; Working by keyboard: arrows, F2, M and Alt with the arrows all did what they say
+- Hard: Everything needs one more press to go live; Making two into one goes through Delete; On a phone you switch between the tree and the menu, so you do not see the effect while you move
+- Still open: Putting a branch into another can leave two children with the same name side by side
+- Verdict: ship

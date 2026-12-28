@@ -4,12 +4,12 @@
 Boxes joined by lines from the top down; press a number to open one team at a time.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/people-directories.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Understanding who leads what, finding the right manager, and planning teams with empty places
 - Avoid when: Looking up a number, or a company of fifteen people with one manager
 - Gains: Shows at a glance where a person sits and who decides; Empty places and second managers are visible; The same data as a list works on a phone and with a screen reader
-- Costs: Only as right as the manager field of each person; Wide: more than seven people side by side need scrolling or a smaller view; Says who leads, not who does the work
+- Costs: Only as right as the manager field of each person; Wide: more than seven people side by side need scrolling or a smaller view; Says who leads, not who does the work; Who is working today shows only in each person’s card
 - Seen in: Workable, PeopleSoft, Pingboard, Remote
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/tree-of-teams.html (add `?state=one-person`, `?state=vacant`, `?state=two-managers`, `?state=list`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/previews/tree-of-teams.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/previews/tree-of-teams-phone.jpg)
@@ -29,7 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. It opens with the top, the heads of department and one department
 2. Press the number in a box: that team appears in a row below, the way to it is drawn stronger, and the team that was open beside it closes
 3. Find a person: the chart opens the way down to them, moves them to the middle and marks the box
-4. Press a photo or name: a small card with today, manager, team size, phone, Message and Open profile
+4. Press a photo or name: a small card with today, the stand-in if the person is away, manager, team size, phone, Message and Open profile
 
 ## Behaviour
 
@@ -88,3 +88,12 @@ The list is the default: each level a little further in, with a line at the left
 - [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
 - [Tree and pivot tables](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
 - [Relationship map](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/relationship-map.md) in Customer profiles and duplicates: A small chart of the customer’s people: who approves, who orders and who pays.
+
+## Tested by agents, not by people
+
+- Feel: The clearest picture of who is above whom. For a phone number or today’s status you open people one by one.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 5.4 of 7
+- Easy: Who is above Grace is readable without a press when her team is open, and drawn as one strong line after a search; The search list shows job and office, so five people with one name are told apart; On a phone the indented list says the same as the chart
+- Hard: Help with a broken computer means guessing the department; the search knows names only; Who is at work shows only in each person’s card; The face was found because she stands at the top; deep in a team the photos are small and hidden until opened
+- Still open: The search field takes names, not jobs or topics
+- Verdict: ship

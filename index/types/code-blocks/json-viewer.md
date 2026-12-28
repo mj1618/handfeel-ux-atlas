@@ -80,4 +80,5 @@ Rows are 44 px high and less indented, the search field has a line of its own, a
 ## Also consider
 
 - [Grouped description list](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
+- [Logs, errors and traces](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
 - [Webhook delivery log](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/what-was-sent.md) in Integrations, API keys and webhooks: Every message sent to another system: open it, read the answer, send it again.

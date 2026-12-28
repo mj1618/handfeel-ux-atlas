@@ -3,7 +3,7 @@
 
 Type your postcode, press Find address, and choose your house from the list.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: The United Kingdom, the Netherlands and other places where a postcode covers a few houses
@@ -88,12 +88,13 @@ Field and button on one line. The list is 300 px high with rows of 48 px and scr
 - [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md): One field per part. The country decides which fields there are and what they are called.
 - [Native select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
 - Alternative to [Delivery and pickup options](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
+- Alternative to [Delivery area check](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/delivery-area-check.md): Type only your postcode to see if we deliver to you, when, and for how much.
 
 ## Tested by agents, not by people
 
 - Feel: Two short steps in a fixed order. The list is calm and the right house is easy to spot.
-- Reached 8 of 10 goals, 3.4 presses on average, ease 4.6 of 7
+- Reached 8 of 16 goals, 3.1 presses on average, ease 3.3 of 7
 - Easy: Postcode, Enter, 5, Enter: the least work of the options that start empty; Two letters swapped in the postcode: nothing found, and the message repeats the postcode, so the slip is easy to see
-- Hard: Useless when you do not know the postcode; A new house means a failed search first, then a form; On a phone, narrowing the list takes one more tap
+- Hard: Useless when you do not know the postcode; A new house means a failed search first, then a form; On a phone, narrowing the list takes one more tap; Not found says nothing about whether you deliver there
 - Still open: A swapped postcode that also exists would show another street. Only the list reveals it.
 - Verdict: ship

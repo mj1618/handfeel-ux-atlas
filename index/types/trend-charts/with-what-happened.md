@@ -88,6 +88,7 @@ Only numbers above the chart, as pins of 32 px. The notes follow as a list with 
 - [Line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/single-line.md): One line over time. Point at it, or use the arrow keys, to read a value.
 - [Line chart with range zoom](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/zoom-into-a-stretch.md): A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+- Alternative to [Log histogram with drill-in](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers/log-histogram.md) in Logs, errors and traces: Bars show lines per minute. Drag over the peak to read just those, and what was new.
 - Alternative to [Conversion rate over time](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/conversion-over-time.md) in Funnels and retention: Each step as a line by week, with a grey band for the usual ups and downs.
 - Alternative to [One measurement over time](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/single-value-over-time.md) in Health record and test result pages: A sentence and a line show where one value is heading, with what was done marked on it.
 

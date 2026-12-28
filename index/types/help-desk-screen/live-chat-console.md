@@ -4,12 +4,12 @@
 Up to four chats side by side, each with its own reply box and a clock for who waits.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People on chat duty who hold two to four short conversations at once
 - Avoid when: Chats are rare or long: use the workspace with one conversation. Not on small laptops with four chats
 - Gains: Nobody waits unseen behind a tab; You read the next question while the first customer types; A chat that gets too long carries on by email
-- Costs: Narrow columns, little room for the order; Tiring: agree on a limit and on breaks; Easy to write to the wrong person if columns move
+- Costs: Narrow columns, little room for the order; Tiring: agree on a limit and on breaks; Easy to write to the wrong person if columns move; A last "thank you" starts the clock again, until you end the chat
 - Seen in: LiveChat with Super Agent
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/live-chat-console.html (add `?state=new-chat`, `?state=four-chats`, `?state=customer-left`, `?state=chat-ended`, `?state=no-chats`, `?state=not-taking`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/previews/live-chat-console.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/previews/live-chat-console-phone.jpg)
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - If the customer closes the page, the answer goes by email, and the reply box says so
 - Switch off: no new chats, the open ones stay. Visitors see "Leave us a message"
 - Closing a column needs one answer (the topic), already guessed
+- Give to Tom closes the column at once. For 10 seconds Undo brings it back in its old place, with your draft
 
 ## States
 
@@ -65,7 +66,7 @@ One chat fills the screen. The others are tabs on top with name and waiting time
 
 ## Accessibility
 
-- Each column is a region called "Chat with Aisha Karim", its messages are a log that is read out
+- Each column is a region called "Chat with Aisha Karim", its messages are a log: only the new line is read out
 - Reply boxes are named after the person
 - The waiting time is text, amber only repeats it
 - What the customer is typing is not announced
@@ -89,3 +90,12 @@ One chat fills the screen. The others are tabs on top with name and waiting time
 - [Ticket workspace with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/tickets-in-tabs.md) in Support inboxes and tickets: Each ticket opens in its own tab, with its draft kept and a dot when the customer writes.
 - [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
 - [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
+
+## Tested by agents, not by people
+
+- Feel: Quick and direct. All clocks are in view, but four columns ask for full attention.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 5.2 of 7
+- Easy: Seeing who waits longest; Answering without changing the screen
+- Hard: Fixing an order takes several steps in a small window; A thank-you counts as waiting again
+- Still open: A last "thank you" starts the clock until the chat is ended.; Nothing shows that the customer also has an email ticket.; On a phone only one chat is in view.
+- Verdict: ship-with-caveats

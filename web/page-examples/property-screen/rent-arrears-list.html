@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rent arrears list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .open { scroll-margin-top: 64px; }
+  body { background: var(--surface); } h1, h2, h3, h4, p { margin: 0; } .muted { color: var(--text-muted); } .bad { color: var(--bad); } .s13 { font-size: var(--fs-13); line-height: 20px; } [tabindex='-1']:focus { outline: 0; } .ui-navbar__brand { white-space: nowrap; } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .page { max-width: 1160px; margin: 0 auto; padding: 24px 32px 72px; display: grid; gap: 24px; } .page > * { min-width: 0; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .top { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: end; justify-content: space-between; } .top .sum { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.02em; }
+  .bank { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding: 14px 16px; background: var(--bg); border-radius: var(--r-lg); } .bank > div:first-child { flex: 1 1 320px; min-width: 0; } .go { display: flex; flex-wrap: wrap; gap: 8px; }
+  .group { display: grid; } .group > h2 { display: flex; gap: 8px; align-items: baseline; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .group > h2 span { font-weight: var(--fw-regular); color: var(--text-muted); } .group > ul { margin: 0; padding: 0; list-style: none; }
+  .row { border-bottom: 1px solid var(--line); } .row__in { display: grid; grid-template-columns: minmax(0, 1.1fr) 80px 100px minmax(0, 2fr) 150px; gap: 4px 24px; align-items: start; padding: 14px 0; } .row__in > * { min-width: 0; } .row__in > :last-child { justify-self: end; } .who { overflow-wrap: anywhere; } .who b { font-weight: var(--fw-strong); } .owes { text-align: right; font-weight: var(--fw-strong); } .late { text-align: right; } .next b { font-weight: var(--fw-medium); }
+  .rungs { display: flex; gap: 4px 14px; flex-wrap: wrap; margin: 6px 0 0; padding: 0; list-style: none; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .rungs li { display: flex; align-items: center; gap: 5px; } .rungs li::before { content: ''; width: 8px; height: 8px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--line-field); } .rungs .is-done::before { background: var(--text-muted); border-color: var(--text-muted); } .rungs .is-now { color: var(--text); font-weight: var(--fw-medium); } .rungs .is-now::before { border: 2.5px solid var(--accent); }
+  .open { padding: 4px 0 24px; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px 40px; } .open > * { min-width: 0; } .form { display: grid; gap: 16px; align-content: start; } .open .ui-textarea { min-height: 124px; } .side { display: grid; gap: 16px; align-content: start; } .side h3 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); } .side .ui-dl { margin-top: 4px; } .promise { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); } .promise[hidden] { display: none; }
+  .steps { display: flex; flex-wrap: wrap; gap: 4px 12px; } .calm { padding: 40px 0; }
+  @media (max-width: 1000px) and (min-width: 641px) { .row__in { grid-template-columns: minmax(0, 1fr) 88px 104px; } .row__in > .next { grid-column: 1; } .row__in > :last-child { grid-column: 2 / 4; } }
+  @media (max-width: 860px) { html { --bar-bottom: 76px; scroll-padding-block: 64px 84px; } .page { padding: 16px 16px 96px; gap: 20px; } h1 { font-size: 22px; line-height: 28px; } .open { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .row__in { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; } .row__in > .who { grid-row: 1 / 3; } .row__in > .next { grid-column: 1 / -1; margin-top: 8px; } .row__in > :last-child { grid-column: 1 / -1; justify-self: stretch; margin-top: 10px; } .row__in > :last-child .ui-btn { width: 100%; } .bank .go { width: 100%; } .bank .go > * , .form .go > * { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#x"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">F</span>Fallowfield Lettings</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x" data-away>Homes</a><a class="ui-tab" href="#x" aria-current="page">Rent</a><a class="ui-tab" href="#x" data-away>Repairs</a><a class="ui-tab" href="#x" data-away>Leases</a><a class="ui-tab" href="#x" data-away>Owners</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--4">RC</span><span>Renee Castellano</span></span></div></header>
+<div class="ui-topbar"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" style="margin-inline:8px 6px">F</span><span class="ui-truncate">Fallowfield Lettings</span><span class="ui-avatar ui-avatar--sm ui-avatar--4" style="margin-right:8px">RC</span></div>
+<main class="page" id="page"></main>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#x" data-away><i data-ui-icon="home"></i><span>Homes</span></a><a href="#x" aria-current="page"><i data-ui-icon="cash"></i><span>Rent</span></a><a href="#x" data-away><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 5.6a4 4 0 0 1-5.4 4.9l-5.3 5.3a1.6 1.6 0 0 1-2.3-2.3l5.3-5.3A4 4 0 0 1 13.900 2.900L11.600 5.200l.6 2.200 2.200.6z"/></svg><span>Repairs</span></a><a href="#x" data-away><i data-ui-icon="calendar"></i><span>Leases</span></a></nav>
+<script>
+/* ---------- The scenario, the same in every option: Fallowfield Lettings looks after 46 homes. Monday 28 December 2026, 2:14 pm. Rents are per month. ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape, I = (n, sm = 'sm') => ui.icon(n, sm);
+const D = ui.date, TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n)), gap = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5);
+const cash = (n) => ui.money(n).replace(/\.00$/, ''), plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`, Up = (s) => s[0].toUpperCase() + s.slice(1);
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${iso.slice(0, 4) === '2026' ? '' : ` ${iso.slice(0, 4)}`}`; }, wd = (iso) => D.DAYS[D.fromIso(iso).getDay()].slice(0, 3);
+const near = (iso) => `${wd(iso)} ${short(iso).replace(' 2027', '')}`, day = (iso) => (iso === TODAY ? 'today' : iso === plus(TODAY, 1) ? 'tomorrow' : iso === plus(TODAY, -1) ? 'yesterday' : near(iso));
+const initials = (n) => n.split(/[ -]/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join('').slice(0, 2);
+const face = (n, size = '') => `<span class="ui-avatar ${size} ui-avatar--${1 + [...n].reduce((s, c) => s + c.charCodeAt(0), 0) % 6}" aria-hidden="true">${esc(initials(n))}</span>`;
+/* number street | bedrooms | rent | tenant | day rent is due | moved in | lease ends (none: month to month) | owner */
+const HOMES = `1 Weir House|1|1980|Beatriz Moreno|1|2024-03-16|2027-03-15|H
+2 Weir House|2|2180|Oliver Tate|1|2025-06-01|2027-05-31|H
+3 Weir House|2|2180|Connor Walsh|19|2025-08-19|2027-08-18|H
+4 Weir House|1|1960|Mei-Ling Chua|1|2023-11-01||H
+5 Weir House|2|2210|Patrick and Orla Dunne|1|2026-02-01|2028-01-31|H
+6 Weir House|1|1990|Yusuf Demir|1|2026-09-05|2027-09-04|H
+7 Weir House|2|2160|Lena Vogt|14|2025-02-15|2027-02-14|H
+8 Weir House|1|1970|Marcus Bell|1|2024-10-01|2027-09-30|H
+9 Weir House|2|2240|Samira Haddad|1|2025-08-15|2027-08-14|H
+10 Weir House|3|2690|The Ferreira-Montgomery household|1|2025-04-10|2027-04-09|H
+11 Weir House|2|2140|Hamish O’Rourke|15|2026-01-15|2027-07-14|H
+12 Weir House|2|2230|Joy Achterberg|1|2025-12-01|2027-11-30|H
+13 Weir House|1|1985|Rahul Menon|1|2026-05-20|2027-05-19|H
+14 Weir House|3|2720|Claire Beaumont|1|2024-07-01|2027-06-30|H
+1 Station Court|1|1850|Tariq Aziz|1|2025-10-01|2027-09-30|S
+2 Station Court|1|1890|Ruth Vandermeer|1|2025-05-01|2027-04-30|M
+3 Station Court|2|2050|Jonas Lind|1|2026-06-15|2027-06-14|S
+4 Station Court|1|1860|Kiri Parata|1|2024-04-01|2027-11-30|S
+5 Station Court|2|2070|Emma and Leo Fischer|1|2026-07-01|2027-06-30|S
+6 Station Court|1|1845|Desmond Clarke|1|2022-09-01||S
+7 Station Court|2|1950|Dale Prentice|1|2024-08-01|2027-07-31|M
+8 Station Court|1|1870|Anika Rao|1|2026-10-12|2027-10-11|S
+9 Station Court|2|2100||1|||S
+10 Station Court|2|2040|Victor Salgado|1|2025-11-01|2027-10-31|S
+11 Station Court|1|1855|Freya Lindqvist|1|2025-03-01|2027-02-28|S
+12 Station Court|3|2480|Noor Rahimi|1|2026-04-01|2028-03-31|S
+1 Mill Row|2|2360|Gareth Pugh|1|2025-07-20|2027-07-19|E
+2 Mill Row|2|2340|Sophie Nakamura|1|2026-03-01|2028-02-29|E
+3 Mill Row|3|2690|Abena and Kofi Mensah|1|2024-12-01|2027-11-30|E
+4 Mill Row|2|2450||1|||M
+5 Mill Row|2|2380|Theo Marchetti|1|2025-09-12|2027-09-11|E
+6 Mill Row|2|2390|Ines Duarte|25|2025-01-25|2027-07-24|E
+7 Mill Row|3|2710|William Hargreaves|1|2023-05-01||E
+8 Mill Row|2|2365|Zara Whitcombe|1|2026-08-01|2027-07-31|E
+1 Orchard Terrace|3|2850|Ibrahim Kone|1|2025-06-10|2027-06-09|O
+2 Orchard Terrace|3|2790|Hannah Lindell|1|2025-02-01|2027-01-31|O
+3 Orchard Terrace|4|3150|The Novak family|1|2024-01-15|2028-01-14|O
+4 Orchard Terrace|3|2820|Grace Whitlow|1|2026-05-01|2027-04-30|O
+5 Orchard Terrace|3|2780|Aaliyah Brooks|5|2025-10-05|2027-10-04|O
+6 Orchard Terrace|3|2840|Peter Okonkwo|1|2025-12-15|2027-12-14|O
+23 Canal Street|3|2650|Lucia Ferrante|1|2025-03-21|2027-03-20|M
+8 Priory Lane|4|3300||1|||O
+41 Priory Lane|3|2900|Edwin Baxter|1|2024-06-01|2027-05-31|O
+17 Kiln Close|2|2250|Maya Sorensen|1|2026-11-01|2027-10-31|E
+19 Kiln Close|2|2260|Arjun Pillai|1|2026-01-10|2028-01-09|E
+102 Bridge Street|4|3420|Dr Constance Adeyemi|1|2025-08-01|2027-07-31|S`.split('\n').map((r) => { const [id, beds, rent, tenant, due, from, to, own] = r.split('|'), i = id.indexOf(' '); return { id, no: +id.slice(0, i), street: id.slice(i + 1), beds: +beds, rent: +rent, tenant, due: +due, from, to, own }; });
+HOMES.forEach((h, i) => { h.phone = `0491 570 ${String(100 + i)}`; h.mail = h.tenant && `${h.tenant.replace(/^(The|Dr) /, '').split(/ |-/)[0].toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')}@mail.example`; });
+const OWNERS = { H: 'Harrow Street Housing', S: 'Station Court Holdings', M: 'Margaret Ellison', E: 'Ellison Family Trust', O: 'David and Ruth Osei' };
+const home = (id) => HOMES.find((h) => h.id === id);
+/* Rent that has not come in. since: the day the oldest unpaid rent was due */
+const LATE = {
+  '7 Station Court': { owed: 3400, since: '2026-11-01', last: 'Paid $500 on 12 Dec', chased: ['2026-12-14', 'Letter'] },
+  '5 Orchard Terrace': { owed: 2780, since: '2026-12-05', last: 'Nothing for December', chased: ['2026-12-22', 'Phone call'], promise: '2026-12-30' },
+  '11 Weir House': { owed: 120, since: '2026-12-15', last: 'Paid $2,020 of $2,140 on 15 Dec', chased: null },
+  '3 Weir House': { owed: 2180, since: '2026-12-19', last: 'Nothing for this month', chased: ['2026-12-22', 'Text'] },
+  '6 Mill Row': { owed: 2390, since: '2026-12-25', last: 'Nothing for this month', chased: null } };
+const lateDays = (id) => gap(LATE[id].since, TODAY);
+/* Homes nobody lives in */
+const EMPTY = {
+  '4 Mill Row': { since: '2026-12-14', was: 2350, next: 'Advertised at $2,450', views: ['Wed 30 Dec, 11:00 am', 'Wed 30 Dec, 11:30 am'] },
+  '9 Station Court': { since: '2026-12-01', was: 2050, next: 'Let from 9 Jan', letFrom: '2027-01-09', letTo: '2028-01-08', to: 'Malik Osei' },
+  '8 Priory Lane': { since: '2026-11-30', was: 3250, next: 'New bathroom until 22 Jan', until: '2027-01-22' } };
+/* Repairs. stage: new, yes (waiting for a yes), booked, done. how: now, soon, whenever */
+const REPAIRS = [
+  { id: 'R1', home: '9 Weir House', what: 'Water through the ceiling', how: 'now', stage: 'new', on: TODAY, at: '1:52 pm', kind: 'plumber' },
+  { id: 'R2', home: '3 Weir House', what: 'No hot water', how: 'soon', stage: 'booked', on: '2026-12-24', at: '7:40 am', kind: 'heating', who: 'Halloran Heating', when: '2026-12-29', slot: '10 am to 12', cost: 220 },
+  { id: 'R3', home: '2 Station Court', what: 'Oven does not heat', how: 'soon', stage: 'yes', on: '2026-12-21', at: '6:15 pm', kind: 'electrician', cost: 780, asked: '2026-12-23' },
+  { id: 'R4', home: '4 Mill Row', what: 'Paint bedroom and hall', how: 'whenever', stage: 'booked', on: '2026-12-15', at: '9:20 am', kind: 'painter', who: 'Kerr Decorating', when: '2027-01-04', slot: '8 am to 4 pm', cost: 1150 },
+  { id: 'R5', home: '9 Weir House', what: 'Kitchen tap drips', how: 'whenever', stage: 'booked', on: '2026-12-22', at: '8:05 pm', kind: 'plumber', who: 'Tran Plumbing', when: '2026-12-29', slot: '8 to 10 am', cost: 140 },
+  { id: 'R6', home: '2 Orchard Terrace', what: 'Fence panel is down', how: 'whenever', stage: 'new', on: '2026-12-26', at: '10:12 am', kind: 'handyman' },
+  { id: 'R7', home: '23 Canal Street', what: 'Smoke alarm keeps beeping', how: 'soon', stage: 'new', on: '2026-12-27', at: '9:48 pm', kind: 'electrician' },
+  { id: 'R8', home: '10 Station Court', what: 'Bedroom window does not lock', how: 'soon', stage: 'yes', on: '2026-12-23', at: '4:30 pm', kind: 'locksmith', cost: 640, asked: TODAY },
+  { id: 'R9', home: '5 Station Court', what: 'Shower drain is blocked', how: 'soon', stage: 'done', on: '2026-12-19', at: '7:55 am', kind: 'plumber', who: 'Tran Plumbing', when: '2026-12-22', cost: 185 },
+  { id: 'R10', home: '12 Weir House', what: 'Washing machine tap replaced', how: 'soon', stage: 'done', on: '2026-12-16', at: '5:20 pm', kind: 'plumber', who: 'Tran Plumbing', when: '2026-12-18', cost: 165 },
+  { id: 'R11', home: '1 Mill Row', what: 'Gutter overflows', how: 'whenever', stage: 'done', on: '2026-12-08', at: '8:10 am', kind: 'handyman', who: 'Reid Property Care', when: '2026-12-15', cost: 210 }];
+const HOW = { now: 'Emergency', soon: 'Urgent', whenever: 'Can wait' };
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); if (a.dataset.away !== undefined) ui.toast(`${a.textContent.trim()} is not part of this example`, { kind: 'info', replace: 'away' }); });
+/* Trades and the first time each is free */
+const TRADES = [['Tran Plumbing', 'plumber', TODAY, '3 to 4 pm', 140, '03 5550 0142'], ['Blackwood Plumbing', 'plumber', '2026-12-29', '1 to 3 pm', 120, '03 5550 0177'], ['Halloran Heating', 'heating', '2026-12-29', '10 am to 12', 160, '03 5550 0119'], ['Marsden Electrical', 'electrician', '2026-12-29', '3 to 5 pm', 165, '03 5550 0128'], ['Volt and Sons', 'electrician', '2026-12-30', '9 to 11 am', 130, '03 5550 0135'], ['Reid Property Care', 'handyman', '2027-01-04', '9 to 11 am', 95, '03 5550 0163'], ['City Locksmiths', 'locksmith', '2026-12-29', '11 am to 1 pm', 150, '03 5550 0154'], ['Kerr Decorating', 'painter', '2027-01-04', '8 am to 4 pm', 0, '03 5550 0181']].map(([name, kind, on, slot, call, tel]) => ({ name, kind, on, slot, call, tel }));
+
+/* ---------- This option. The steps are this office's own rule: how many days after the due day each one is allowed ---------- */
+const STEPS = [['Text', 3], ['Call', 7], ['Letter', 10], ['Notice', 14]];
+/* at: which step is next; log: what was done; hold: a reason to wait until a day */
+const CASES = { '7 Station Court': { at: 3, log: [['Text', '2026-11-05'], ['Call', '2026-11-10'], ['Letter', '2026-12-14']], lines: [['November', 1450], ['December', 1950]] }, '3 Weir House': { at: 1, log: [['Text', '2026-12-22']], lines: [['19 Dec to 18 Jan', 2180]], note: 'No hot water since Thu 24 Dec. Halloran Heating comes tomorrow, 10 am to 12.' }, '11 Weir House': { at: 0, log: [], lines: [['15 Dec to 14 Jan', 120]] }, '5 Orchard Terrace': { at: 1, log: [['Text', '2026-12-09'], ['Call', '2026-12-22']], lines: [['5 Dec to 4 Jan', 2780]] }, '6 Mill Row': { at: 0, log: [], lines: [['25 Dec to 24 Jan', 2390]], hold: '2026-12-30' } };
+const S = { open: null, out: 'promised', bank: true, sent: {}, gone: [] };
+const nick = (h) => h.tenant.split(' ')[0], late = () => Object.keys(LATE).map(home).sort((a, b) => lateDays(b.id) - lateDays(a.id));
+const place = (h) => (LATE[h.id].promise ? 'promised' : CASES[h.id].hold ? 'wait' : 'today'), step = (h) => STEPS[CASES[h.id].at][0];
+const DO = { Text: (h) => `Text ${nick(h)}`, Call: (h) => `Ring ${nick(h)}`, Letter: () => 'Send the letter', Notice: () => 'Send the notice' };
+const WHY = { Text: (h) => `${LATE[h.id].last}. Nobody has written yet.`, Call: (h) => `No answer to the text of ${near(LATE[h.id].chased[0])}.`, Letter: () => 'No payment since the call.', Notice: (h) => `No answer to the letter of ${near(LATE[h.id].chased[0])}. ${LATE[h.id].last}.` };
+const rungs = (h) => { const c = CASES[h.id]; return `<ol class="rungs" aria-label="Steps">${STEPS.map(([n], i) => { const d = c.log.find((l) => l[0] === n); return `<li class="${d ? 'is-done' : i === c.at ? 'is-now' : ''}"${!d && i === c.at ? ' aria-current="step"' : ''}>${n}${d ? ` ${d[1] === TODAY ? 'today' : short(d[1])}` : ''}</li>`; }).join('')}</ol>`; };
+function row(h) {
+  const L = LATE[h.id], c = CASES[h.id], p = place(h), st = step(h), open = S.open === h.id;
+  const next = p === 'promised' ? `<b>Promised to pay on ${near(L.promise)}</b><p class="muted s13">If it is not here by then, ${nick(h)} is back under “Do today”.</p>` : p === 'wait' ? `<b>Look again ${day(c.hold)}</b><p class="muted s13">${c.why ?? 'Banks were closed from 25 to 27 Dec. It may be on its way.'}</p>` : `<b>${st} today</b><p class="muted s13">${WHY[st](h)}</p>${c.note ? `<p class="s13">${c.note}</p>` : ''}`;
+  return `<li class="row" data-id="${h.id}"><div class="row__in"><div class="who"><b>${esc(h.tenant)}</b><p class="muted">${h.id}</p></div><div class="owes num">${cash(L.owed)}</div><div class="late num ${lateDays(h.id) > 7 ? 'bad' : ''}">${plural(lateDays(h.id), 'day')} late</div><div class="next">${next}${rungs(h)}</div>
+    <div>${open ? `<button class="ui-btn ui-btn--ghost" type="button" data-do="shut">Close</button>` : `<button class="ui-btn${p === 'today' && h === late().find((x) => place(x) === 'today' && (!bankBad() || step(x) === 'Text' || step(x) === 'Call')) ? ' ui-btn--primary' : ''}" type="button" data-do="open">${p === 'promised' ? 'Change' : p === 'wait' ? 'Do it now' : DO[st](h)}</button>`}</div></div>${open ? unfolded(h) : ''}</li>`;
+}
+function unfolded(h) {
+  const L = LATE[h.id], c = CASES[h.id], kind = place(h) === 'promised' ? 'Call' : step(h), tel = h.phone.replace(/ /g, ''); let f;
+  if (kind === 'Text') f = `<form class="form" data-form="text"><div class="ui-field"><label class="ui-label" for="msg">Text to ${esc(h.tenant)}, ${h.phone}</label><textarea class="ui-textarea" id="msg">Hello ${nick(h)}, ${L.owed < h.rent ? `thank you for the rent of ${near(L.since)}. ${cash(L.owed)} is still missing.` : `the rent of ${cash(L.owed)} from ${near(L.since)} has not reached us yet.`} Can you send it this week, or tell me if something is wrong? Renee, Fallowfield Lettings, 03 5550 0100</textarea></div><div class="go"><button class="ui-btn ui-btn--primary">Send text</button><button class="ui-btn" type="button" data-do="paid">Record a payment</button></div></form>`;
+  if (kind === 'Call') f = `<form class="form" data-form="call"><p><a class="ui-btn" href="tel:${tel}">${I('phone')}${h.phone}</a></p><div><p class="ui-label" id="cl" style="margin-bottom:6px">What did ${nick(h)} say?</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="cl"><label class="ui-choice"><input class="ui-radio" type="radio" name="out" value="promised"${S.out === 'promised' ? ' checked' : ''}><span>Promised to pay</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="out" value="none"${S.out === 'none' ? ' checked' : ''}><span>Did not answer</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="out" value="hard"${S.out === 'hard' ? ' checked' : ''}><span>Cannot pay it all at once</span></label></div></div>
+    <div class="promise" id="pr"${S.out === 'promised' ? '' : ' hidden'}><div class="ui-field"><label class="ui-label" for="on">Pays on</label><div class="ui-control" data-ui-date><input class="ui-input" id="on" data-value="${L.promise ?? '2026-12-31'}" data-min="${TODAY}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div></div></div><p class="muted s13" id="hint">${HINT[S.out]}</p><div class="go"><button class="ui-btn ui-btn--primary">Save the call</button><button class="ui-btn" type="button" data-do="paid">Record a payment</button></div></form>`;
+  if (kind === 'Letter' || kind === 'Notice') f = `<form class="form" data-form="letter"><p>${kind === 'Notice' ? `This tells ${esc(h.tenant)} that the lease can end if ${cash(L.owed)} is not paid by <b>${near(plus(TODAY, 14))}</b>. ${OWNERS[h.own]} gets a copy.` : `The letter asks for ${cash(L.owed)} by <b>${near(plus(TODAY, 7))}</b>.`}</p><p>It goes by email to ${h.mail} and by registered post to ${h.id}.</p><div class="go"><button class="ui-btn ui-btn--primary">Send the ${kind.toLowerCase()}</button><button class="ui-btn" type="button" data-do="ring">Ring once more first</button><button class="ui-btn" type="button" data-do="paid">Record a payment</button></div></form>`;
+  if (S.pay) f = `<form class="form" data-form="pay"><div class="ui-field" style="max-width:200px"><label class="ui-label" for="sum1">Amount received</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="sum1" inputmode="decimal" value="${L.owed.toFixed(2)}" aria-describedby="sumE"></div><p class="ui-error" id="sumE" hidden></p></div><div class="go"><button class="ui-btn ui-btn--primary">Record payment</button><button class="ui-btn" type="button" data-do="nopay">Back</button></div></form>`;
+  return `<div class="open">${f}<div class="side"><div><h3>What is owed</h3><dl class="ui-dl">${c.lines.map(([a, b]) => `<dt>${a}</dt><dd class="num">${cash(b)}</dd>`).join('')}</dl></div>${c.log.length ? `<div><h3>What was done</h3><dl class="ui-dl">${c.log.map(([a, d]) => `<dt>${a}</dt><dd>${day(d)}</dd>`).join('')}</dl></div>` : ''}</div></div>`;
+}
+const HINT = { promised: 'We watch the bank on that day and only bring this back if nothing came.', none: 'You ring again tomorrow. After three calls without an answer the letter is next.', hard: 'We send a form to split the rent over two or three dates. Nothing else goes out while you wait for it.' };
+const bankBad = () => ui.state === 'bank-not-loaded' && !S.again; // then no letter or notice is the main button
+const GROUPS = [['today', 'Do today', 'the longest late first'], ['promised', 'Promised', 'we watch the bank'], ['wait', 'Wait', 'too early to write']];
+function draw(focus) {
+  const all = late(), sum = all.reduce((n, h) => n + LATE[h.id].owed, 0), bad = bankBad();
+  $('#page').innerHTML = `<header class="top"><div><h1 tabindex="-1" id="h">Late rent</h1><p class="muted">${bad ? 'Bank last read yesterday, 6 pm.' : 'Bank read today, 1 pm.'} ${HOMES.filter((h) => h.tenant).length - all.length} of ${HOMES.filter((h) => h.tenant).length} rents are in.</p></div>${all.length ? `<div><span class="sum num">${cash(sum)}</span> <span class="muted">from ${plural(all.length, 'home')}</span></div>` : ''}</header>
+  ${bad ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The bank did not answer today</p><p>Rents that came in since yesterday, 6 pm, are missing here. Wait with letters and notices.</p></div><button class="ui-btn ui-btn--sm" type="button" data-do="again">Try again</button></div>` : S.bank && LATE['6 Mill Row'] && !bad ? `<section class="bank" aria-label="Payment without a home"><div><p><b>${cash(2390)} came in today from “I DUARTE”, without an address</b></p><p class="muted">It fits 6 Mill Row, Ines Duarte: same name and the same amount.</p></div><div class="go"><button class="ui-btn" type="button" data-do="match">It is 6 Mill Row</button><button class="ui-btn ui-btn--ghost" type="button" data-do="nomatch">Something else</button></div></section>` : ''}
+  ${GROUPS.map(([k, name, how]) => { const g = all.filter((h) => place(h) === k); return g.length ? `<section class="group"><h2>${name} <span>${g.length > 1 ? `${g.length}, ${how}` : g.length}</span></h2><ul>${g.map(row).join('')}</ul></section>` : k === 'today' && all.length ? `<section class="group"><h2>Do today <span>0</span></h2><p class="muted" style="padding:14px 0">Nobody else to chase today.</p></section>` : ''; }).join('') || `<div class="ui-empty"><h3>All rent is in</h3><p>The next rents are due on Fri 1 Jan. Whoever has not paid by Mon 4 Jan stands here.</p></div>`}
+  <p class="muted s13">Your steps: ${STEPS.map(([n, d]) => `${n.toLowerCase()} after ${d} days`).join(', ')}. <a class="ui-link" href="#x" data-away>Change steps</a></p>`;
+  if (focus) ($(focus) ?? $('#h')).focus({ preventScroll: true });
+}
+/* Every answer is kept as a copy, so Undo brings back the whole list as it was */
+const keep = () => JSON.stringify([LATE, CASES, S.bank]);
+function done(text, was) { S.open = null; S.pay = false; draw('#h'); ui.toast(text, { action: 'Undo', ms: 10000, onAction() { const [a, b, c] = JSON.parse(was); for (const [to, from] of [[LATE, a], [CASES, b]]) { Object.keys(to).forEach((k) => delete to[k]); Object.assign(to, from); } S.bank = c; draw('#h'); } }); }
+function logStep(id, n) { const c = CASES[id]; c.log = [...c.log.filter((l) => l[0] !== n), [n, TODAY]]; LATE[id].chased = [TODAY, n]; }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const k = b.dataset.do, id = b.closest('.row')?.dataset.id, at = (sel) => `.row[data-id="${id}"] ${sel}`;
+  if (k === 'open') { S.open = id; S.pay = false; S.out = 'promised'; draw(); $(at('textarea, .row:is([data-id]) .open input:checked, .open input, .open button'))?.focus({ preventScroll: true }); const box = $(at('.open')); innerWidth <= 860 ? box.scrollIntoView({ block: 'start', behavior: 'smooth' }) : box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } // on a phone to the top, clear of a message at the bottom
+  if (k === 'shut' && e.detail < 2) { // the second press of a double press must not close what the first one opened
+     S.open = null; S.pay = false; draw(at('[data-do=open]')); }
+  if (k === 'paid') { S.pay = true; draw('#sum1'); } if (k === 'nopay') { S.pay = false; draw(at('[data-do=paid]')); }
+  if (k === 'ring') { CASES[id].at = 1; S.out = 'promised'; draw(at('.open input')); }
+  if (k === 'match') { const was = keep(); delete LATE['6 Mill Row']; done(`${cash(2390)} recorded for 6 Mill Row`, was); }
+  if (k === 'nomatch') { const was = keep(); S.bank = false; done('Left for bookkeeping', was); }
+  if (k === 'again') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { S.again = true; draw('#h'); ui.say('The bank answered'); }, 900); }
+});
+/* Escape closes the row, unless words were changed in it */
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || !S.open || e.defaultPrevented || $(':popover-open')) return; const t = $('#msg'); if (t && t.value !== t.defaultValue) return; $('[data-do=shut]')?.click(); });
+document.addEventListener('change', (e) => { if (e.target.name !== 'out') return; S.out = e.target.value; $('#pr').hidden = S.out !== 'promised'; $('#hint').textContent = HINT[S.out]; });
+document.addEventListener('submit', (e) => {
+  e.preventDefault(); const id = S.open, h = home(id), L = LATE[id], c = CASES[id], f = e.target.dataset.form, was = keep();
+  if (f === 'text') { if (!$('#msg').value.trim()) return $('#msg').focus(); logStep(id, 'Text'); c.at = 1; c.hold = '2026-12-31'; c.why = 'The text went out today. Give it three days.'; return done(`Text sent to ${h.tenant}`, was); }
+  if (f === 'call') { logStep(id, 'Call'); delete L.promise; delete c.hold;
+    if (S.out === 'promised') { const v = $('[data-ui-date]', e.target).uiValue; if (!v) { Object.assign(L, JSON.parse(was)[0][id]); return $('#on').focus(); } L.promise = v; return done(`${nick(h)} pays on ${near(v)}`, was); }
+    c.hold = S.out === 'none' ? plus(TODAY, 1) : '2027-01-04'; c.at = Math.max(c.at, 1); c.why = S.out === 'none' ? 'Rang today, no answer.' : 'The form to pay in parts was sent today.'; return done('Call saved', was); }
+  if (f === 'letter') { const n = step(h); logStep(id, n); c.hold = plus(TODAY, n === 'Notice' ? 14 : 7); c.why = `The ${n.toLowerCase()} gives time until then.`; c.at = Math.min(3, c.at + (n === 'Letter' ? 1 : 0)); return done(`${n} sent to ${h.tenant}`, was); }
+  if (f === 'pay') { const n = +$('#sum1').value.replace(/[,$\s]/g, ''), err = $('#sumE'); if (!(n > 0) || n > L.owed) { err.hidden = false; err.innerHTML = `${I('alert')}<span>${n > L.owed ? `More than the ${cash(L.owed)} that is owed` : 'Write an amount, such as 500'}</span>`; $('#sum1').setAttribute('aria-invalid', 'true'); return $('#sum1').focus(); }
+    if (n === L.owed) delete LATE[id]; else { L.owed = Math.round((L.owed - n) * 100) / 100; L.last = `Paid ${cash(n)} today`; let left = n; c.lines = c.lines.map(([a, b]) => { const t = Math.min(left, b); left -= t; return [a, b - t]; }).filter(([, b]) => b > 0); } return done(`${cash(n)} from ${h.tenant} recorded`, was); }
+});
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'nobody-late') Object.keys(LATE).forEach((k) => delete LATE[k]); S.open = s === 'logging-a-call' ? '3 Weir House' : s === 'sending-a-notice' ? '7 Station Court' : null; draw(); });
+</script>
+</body>
+</html>

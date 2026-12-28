@@ -32,13 +32,14 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- Inside a group: priority first, then due date
+- Inside a group: priority first, then due date. Grouped by person or priority, finished tasks come last
 - The Done group starts folded
 - Search narrows all groups and hides empty ones
 - A new task takes the value of the group it was added in, appears right under the field and is lit for a moment. A day at the end of the words becomes the date; the message offers "Keep the words"
 - Grouping and folds are remembered per person
 - Every change offers Undo; a change to many has one Undo
 - Large groups show 60 rows, then "Show more"
+- A search keeps the selection; the bar says how many selected tasks are not in this search
 
 ## States
 
@@ -56,7 +57,7 @@ Rebuild it with the product's own components.
 - S, P, A, D: status, priority, person, due date
 - C: new task. /: search
 - Escape in the field for a new task: stop, and go to the task added last
-- Escape: close, then clear the selection
+- Escape: close, then clear the selection, also from the bar
 
 ## On a phone
 
@@ -98,7 +99,7 @@ Two-line rows: title, then marks, person and date. A Select button shows the box
 ## Tested by agents, not by people
 
 - Feel: Everything changes where it stands. Calm for a list this dense, once the small marks are known.
-- Reached 14 of 18 goals, 1.8 presses on average, ease 4.3 of 7
-- Easy: Date, person and status change in the row; The open task says who else is waiting; After adding, the focus is on the new task
-- Hard: The marks for status and priority have to be learned; No order by day, so "what now" is a search; The same steps for a second customer have to be written again
+- Reached 12 of 18 goals, 2.4 presses on average, ease 4.4 of 7
+- Easy: Date, person and status change in the row; Everything a person has goes to somebody else in five presses, with one Undo; After adding, the focus is on the new task
+- Hard: The marks for status and priority have to be learned; No order by day, so "what now" is a search; No comments: you see who holds a task up and cannot ask
 - Verdict: ship

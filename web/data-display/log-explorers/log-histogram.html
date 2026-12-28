@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log histogram with drill-in</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { gap: 20px; } h1, h2, p { margin: 0; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .bar .ui-control { flex: 1 1 240px; min-width: 0; } .tm { display: flex; gap: 8px; align-items: center; } .tm input { width: 116px; font-variant-numeric: tabular-nums; } .tm-e { flex-basis: 100%; } .tm-e[hidden] { display: none; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: var(--fs-14); } .jump[hidden] { display: none; }
+  .ch { position: relative; padding: 24px 0 24px; user-select: none; -webkit-user-select: none; }
+  .plot { position: relative; height: 168px; border-bottom: 1px solid var(--line-press); touch-action: pan-y; cursor: crosshair; } .bars { position: absolute; inset: 0; display: flex; align-items: flex-end; }
+  .b { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 .5px; } .b i { display: block; background: color-mix(in oklab, var(--text-muted) 55%, var(--surface)); } .b i.e { background: var(--bad); } .b:hover { background: var(--wash-1); }
+  .veil { position: absolute; inset-block: 0; background: color-mix(in oklab, var(--surface) 68%, transparent); pointer-events: none; } .frame { position: absolute; inset-block: 0; background: color-mix(in oklab, var(--accent) 8%, transparent); border-inline: 2px solid var(--accent); pointer-events: none; }
+  .hd { position: absolute; top: 0; bottom: 0; width: 28px; margin-left: -14px; cursor: ew-resize; touch-action: none; display: grid; place-items: center; border-radius: var(--r-md); } .hd::before { content: ""; width: 10px; height: 32px; border-radius: 5px; background: var(--surface); border: 2px solid var(--accent); }
+  .mk { position: absolute; top: -20px; bottom: 0; border-left: 1px dashed var(--text); pointer-events: none; } .mk span { position: absolute; top: -4px; right: 6px; font-size: var(--fs-12); line-height: 16px; white-space: nowrap; } .mk.is-left span { right: auto; left: 6px; } .ch.is-left .top { right: 0; left: auto; }
+  .ax span { position: absolute; bottom: 0; transform: translateX(-50%); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; } .ax span:first-child { transform: none; }
+  .top { position: absolute; top: 4px; left: 0; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); } .tip { position: absolute; z-index: 4; bottom: calc(100% - 20px); padding: 4px 8px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-12); line-height: 16px; white-space: nowrap; pointer-events: none; transform: translateX(-50%); } .tip[hidden] { display: none; }
+  .sum { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; } .sum > div:last-child { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ms { margin: 0; padding: 0; list-style: none; } .m { display: grid; grid-template-columns: minmax(0, 1fr) 72px 120px; gap: 0 16px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .m:hover { background: var(--wash-1); } .m[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 2px 0 var(--accent); } .m > * { min-width: 0; } .m b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .m b.e { color: var(--bad); } .m .n { text-align: right; font-weight: var(--fw-strong); } .m .o { text-align: right; font-size: var(--fs-13); color: var(--text-muted); } .mh { min-height: 32px; cursor: default; font-size: var(--fs-13); color: var(--text-muted); } .mh:hover { background: none; } .mh .n { font-weight: inherit; }
+  .is-one .m { grid-template-columns: minmax(0, 1fr) 72px; } .is-one .o { display: none; } .ls .why { margin-left: 1ch; }
+  .ls { margin: 0; padding: 0; list-style: none; } .ls details { border-bottom: 1px solid var(--line); } .ls summary, .ls .in > div { display: grid; grid-template-columns: 96px 48px 80px minmax(0, 1fr); gap: 0 12px; padding: 5px 8px; font: 13px/20px var(--font-mono); overflow-wrap: anywhere; } .ls summary { cursor: pointer; list-style: none; } .ls summary::-webkit-details-marker { display: none; } .ls summary:hover { background: var(--wash-1); } .ls [open] summary { background: var(--wash-accent); } .ls span { color: var(--text-muted); } .ls .e { color: var(--bad); font-weight: 600; } .ls .w { color: var(--text); font-weight: 600; } .ls .in { padding: 8px 0 12px 20px; border-top: 1px solid var(--line); } .ls .in p { padding: 0 8px 4px; }
+  @media (max-width: 640px) { .ch { padding-top: 44px; } .mk { top: -40px; } .top { top: 24px; } .tm { width: 100%; } .tm input { flex: 1; width: 0; } .plot { height: 140px; } .m { grid-template-columns: minmax(0, 1fr) 48px 76px; gap: 0 8px; min-height: 48px; } .is-one .m { grid-template-columns: minmax(0, 1fr) 48px; } .ls summary, .ls .in > div { grid-template-columns: auto auto 1fr; padding: 8px 4px; font-size: 12px; } .ls summary > :last-child, .ls .in > div > :last-child { grid-column: 1 / -1; } .sum > div:last-child .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <h1 class="ui-title">Log</h1>
+  <div class="bar">
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Words in the line" aria-label="Words in the line" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <div class="tm"><input class="ui-input" id="from" aria-label="From" autocomplete="off" aria-describedby="tm-e"><span class="ui-muted">to</span><input class="ui-input" id="to" aria-label="To" autocomplete="off" aria-describedby="tm-e"></div>
+    <p class="ui-error tm-e" id="tm-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+  </div>
+  <section class="ch" id="ch" aria-label="Lines over time"><div class="plot" id="plot"><div class="bars" id="bars" role="img"></div><div id="marks"></div><div class="veil" id="v1"></div><div class="veil" id="v2"></div><div class="frame" id="frame"></div><div class="hd" id="h1" role="slider" tabindex="0" aria-label="Start of the chosen span"></div><div class="hd" id="h2" role="slider" tabindex="0" aria-label="End of the chosen span"></div><div class="tip" id="tip" hidden></div></div><div class="ax" id="ax"></div><span class="top" id="topn"></span></section>
+  <p class="jump" id="jump"></p>
+  <div class="sum"><div><h2 id="sum-t"></h2><p class="ui-small ui-muted" id="sum-n"></p></div><div id="sum-b"></div></div>
+  <section id="found"></section>
+</main>
+
+<script>
+  /* Fernhill Homewares, an online shop. Monday 28 December 2026, 7:00 to 8:06 pm.
+     7:41 pm: release 4.18 goes to half of the visitors. From 7:42 pm, saved cards on 4.18 time out. All made up, always the same. */
+  const LOG = (() => {
+    let s = 41813; const r = () => (s = (s * 48271) % 2147483647) / 2147483647, pick = (a) => a[Math.floor(r() * a.length)], some = (w) => { let x = r() * w.reduce((n, i) => n + i[1], 0); for (const i of w) if ((x -= i[1]) < 0) return i[0]; return w[0][0]; };
+    const who = ['Hannah Ofori', 'Marcus Lindqvist', 'Priya Raghunathan', 'Tom Whitfield', 'Aroha Ngata', 'Jun Watanabe', 'Beatriz Carvalho', 'Oliver Brandt', 'Siobhan Keane', 'Daniel Mwangi', 'Leila Haddad', 'Grace Pemberton', 'Ivan Petrov', 'Chloe Marchetti', 'Samuel Adeyemi', 'Ingrid Solberg', 'Alexandria Featherstonehaugh-Montgomery', 'Rohan Desai', 'Mei Tran', 'Kirsty Douglas'];
+    const items = ['linen-duvet-cover', 'oak-side-table', 'stoneware-bowl-set', 'wool-throw', 'glass-carafe', 'brass-desk-lamp'], words = ['lamp', 'duvet+cover', 'oak+table', 'gift+card', 'towels'];
+    const all = [];
+    const add = (t, fail) => {
+      const kind = fail ? 'pay' : some([['item', 38], ['search', 15], ['basket', 16], ['pay', 14], ['stock', 9], ['login', 5], ['address', 3]]);
+      const x = { t, who: pick(who), release: t > 70860 && r() < .5 ? '4.18' : '4.17', country: some([['Australia', 74], ['New Zealand', 18], ['Singapore', 8]]), browser: some([['Chrome', 46], ['Safari', 38], ['Firefox', 9], ['Edge', 7]]), device: some([['Phone', 62], ['Computer', 38]]), server: pick(['web-1', 'web-2', 'web-3']), status: 200, method: 'GET', id: 'req_' + Math.floor(r() * 2e9 + 4e8).toString(36), basket: 48000 + Math.floor(r() * 900), total: Math.round((r() * 340 + 24) * 20) / 20, card: 1000 + Math.floor(r() * 8999) };
+      x.ms = Math.round(40 + r() * r() * 380);
+      if (kind === 'item') { x.path = '/products/' + pick(items); if (r() < .025) { x.path = '/products/rattan-mirror'; x.status = 404; x.err = 'Page not found'; } }
+      if (kind === 'search') x.path = '/search?q=' + pick(words);
+      if (kind === 'basket') { x.method = 'POST'; x.path = '/basket/items'; if (r() < .012) { x.status = 500; x.err = 'Gift card has no amount'; } }
+      if (kind === 'stock') { x.path = '/api/stock/' + pick(items); x.who = ''; if (r() < .03) { x.status = 503; x.err = 'Stock service is busy'; x.ms += 900; } }
+      if (kind === 'login') { x.method = 'POST'; x.path = '/sign-in'; if (r() < .12) { x.status = 401; x.err = 'Wrong password'; } }
+      if (kind === 'address') x.path = '/checkout/address';
+      if (kind === 'pay') {
+        x.method = 'POST'; x.path = '/checkout/pay'; x.pay = some([['Saved card', 34], ['New card', 48], ['Bank transfer', 18]]); x.ms = Math.round(420 + r() * 700);
+        if (fail) { x.pay = 'Saved card'; x.release = '4.18'; }
+        else if (t > 70920 && x.pay === 'Saved card') x.release = '4.17';
+        if (fail) { x.status = 504; x.err = 'Card provider timed out'; x.ms = 3020 + Math.round(r() * 160); }
+        else if (r() < .07) { x.status = 402; x.err = 'Card declined'; }
+      }
+      all.push(x);
+    };
+    for (let m = 0; m < 66; m++) {
+      const base = 68400 + m * 60; for (let i = 0, n = 18 + Math.round(r() * 9); i < n; i++) add(base + r() * 60);
+      if (m >= 42) for (let i = 0, n = [5, 9, 12, 11, 13, 10][m - 42] || 8 + Math.round(r() * 4); i < n; i++) add(base + (m === 42 ? 7 : 0) + r() * 52, true);
+    }
+    return all.sort((a, b) => a.t - b.t);
+  })();
+  /* what one request wrote down */
+  const linesOf = (x) => {
+    const L = [], put = (at, level, from, text) => L.push({ t: x.t + at / 1000, level, from, text, x, n: L.length });
+    if (x.pay) {
+      put(4, 'info', 'checkout', `Basket ${x.basket} is ready to pay, total $${x.total.toFixed(2)}`);
+      if (x.pay !== 'Bank transfer') put(12, 'info', 'payments', `Charging ${x.pay.toLowerCase()} ending ${x.card}, $${x.total.toFixed(2)}`);
+      if (x.status === 504) { put(3014, 'error', 'payments', 'Card provider timed out: no answer within 3000 ms'); put(3017, 'warn', 'checkout', `Payment not taken, basket ${x.basket} kept`); }
+      else if (x.status === 402) put(x.ms - 9, 'warn', 'payments', 'Card declined by the bank: insufficient funds');
+      else put(x.ms - 9, 'info', 'payments', `Payment accepted, $${x.total.toFixed(2)}`);
+    } else if (x.status >= 500) put(x.ms - 5, 'error', x.path.startsWith('/api') ? 'stock' : 'basket', x.err);
+    put(x.ms, x.status >= 500 ? 'error' : x.status >= 400 ? 'warn' : 'info', 'web', `${x.method} ${x.path} ${x.status} in ${x.ms} ms`);
+    return L;
+  };
+  const clock = (t, sec = true) => { const h = Math.floor(t / 3600) % 24, m = Math.floor(t / 60) % 60, z = (n) => String(n).padStart(2, '0'); return `${h % 12 || 12}:${z(m)}${sec ? ':' + z(Math.floor(t % 60)) : ''} ${h < 12 ? 'am' : 'pm'}`; };
+  const took = (ms) => (ms < 1000 ? ms + ' ms' : (ms / 1000).toFixed(1) + ' s');
+  const num = (n) => n.toLocaleString('en-AU');
+
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state;
+  const all = LOG.flatMap(linesOf).sort((a, b) => a.t - b.t), DAY = [68400, 72360], STEPS = [1, 5, 10, 30, 60];
+  /* the same message with other numbers is one kind of line */
+  all.forEach((l) => { l.kind = l.text.replace(/\/products\/\S+/, '/products/…').replace(/\/api\/stock\/\S+/, '/api/stock/…').replace(/\?q=\S+/, '').replace(/^Basket \d+/, 'Basket …').replace(/basket \d+/, 'basket …').replace(/\$[\d.]+/, '$…').replace(/ending \d+/, 'ending …').replace(/ in \d+ ms$/, ''); });
+  let view = [...DAY], sel = [...DAY], back = [], q = '', kind = '', shown = 40, step = 60;
+  const whole = () => sel[0] === view[0] && sel[1] === view[1], hit = (l) => (!q || ui.matches(`${l.text} ${l.from} ${l.level} ${l.x.who || ''} ${l.x.id}`, q)), within = (l, a, b) => l.t >= a && l.t < b;
+  const say = (t) => (t % 60 ? clock(t) : clock(t, false)), span = (a, b) => (say(a).slice(-2) === say(b).slice(-2) ? `${say(a).slice(0, -3)} to ${say(b)}` : `${say(a)} to ${say(b)}`);
+  const pct = (t) => ((t - view[0]) / (view[1] - view[0])) * 100;
+
+  function chart() {
+    step = STEPS.find((s) => (view[1] - view[0]) / s <= 72) || 60; const n = Math.round((view[1] - view[0]) / step), B = Array.from({ length: n }, () => [0, 0]);
+    all.forEach((l) => { if (within(l, ...view) && hit(l)) B[Math.floor((l.t - view[0]) / step)][l.level === 'error' ? 1 : 0]++; }); chart.B = B;
+    const max = Math.max(...B.map((b) => b[0] + b[1]), 1); $('bars').innerHTML = B.map((b, i) => `<div class="b" data-i="${i}"><i style="height:${(b[0] / max) * 100}%"></i><i class="e" style="height:${(b[1] / max) * 100}%"></i></div>`).join('');
+    $('bars').setAttribute('aria-label', `${n} bars, one for each ${step === 60 ? 'minute' : step + ' seconds'}. The highest has ${max} ${max === 1 ? 'line' : 'lines'}`); $('topn').textContent = `${max} ${max === 1 ? 'line' : 'lines'} ${step === 60 ? 'a minute' : `in ${step} s`}`;
+    const gap = [5, 10, 30, 60, 120, 300, 600, 900].find((g) => (view[1] - view[0]) / g <= (innerWidth < 640 ? 4 : 8)) || 900, T = []; for (let t = Math.ceil(view[0] / gap) * gap; t <= view[1] - gap * .3; t += gap) T.push(t);
+    $('ax').innerHTML = T.map((t) => `<span style="left:${pct(t)}%">${say(t)}</span>`).join('');
+    $('ch').classList.toggle('is-left', within({ t: 70860 }, ...view) && pct(70860) < 30); $('marks').innerHTML = within({ t: 70860 }, ...view) ? `<div class="mk ${pct(70860) < 30 ? 'is-left' : ''}" style="left:${pct(70860)}%"><span>Release 4.18, 7:41 pm</span></div>` : '';
+  }
+  function frame() {
+    const [a, b] = sel.map(pct); $('v1').style.cssText = `left:0;width:${a}%`; $('v2').style.cssText = `left:${b}%;right:0`; $('frame').style.cssText = `left:${a}%;width:${b - a}%`; $('frame').hidden = whole(); $('frame').style.display = whole() ? 'none' : ''; $('h1').style.left = a + '%'; $('h2').style.left = b + '%';
+    [['h1', 0], ['h2', 1]].forEach(([h, i]) => { $(h).setAttribute('aria-valuemin', view[0]); $(h).setAttribute('aria-valuemax', view[1]); $(h).setAttribute('aria-valuenow', sel[i]); $(h).setAttribute('aria-valuetext', say(sel[i])); });
+    if (document.activeElement !== $('from')) $('from').value = say(sel[0]); if (document.activeElement !== $('to')) $('to').value = say(sel[1]);
+  }
+  function result() {
+    const [a, b] = sel, L = all.filter((l) => within(l, a, b) && hit(l)), bad = L.filter((l) => l.level === 'error').length;
+    $('sum-t').textContent = span(a, b); $('sum-n').textContent = `${num(L.length)} ${L.length === 1 ? 'line' : 'lines'}, ${bad ? num(bad) + ' of them errors' : 'no errors'}. Melbourne time.`;
+    $('sum-b').innerHTML = `${back.length ? `<button class="ui-btn ui-btn--sm" data-back>${ui.icon('arrow-left', 'sm')}Back to ${span(...back.at(-1).view)}</button>` : ''}${whole() ? '' : `<button class="ui-btn ui-btn--sm" data-whole>Show all of ${span(...view)}</button>${step > 1 && (b - a) >= step ? '<button class="ui-btn ui-btn--sm" data-zoom>Zoom in</button>' : ''}`}`;
+    if (!L.length) { const next = all.find((l) => l.t >= b && hit(l)), prev = all.filter((l) => l.t < a && hit(l)).at(-1); $('found').innerHTML = `<div class="ui-empty">${ui.icon('search')}<h3>No lines ${q ? `with “${esc(q)}” ` : ''}in this span</h3><p>${prev || next ? `The nearest one is at ${clock((next && (!prev || next.t - b < a - prev.t) ? next : prev).t)}.` : `There are none in ${span(...DAY)} at all.`}</p><div class="ui-empty__actions">${prev || next ? '<button class="ui-btn" data-near>Go to the nearest</button>' : '<button class="ui-btn" data-none>Clear the search</button>'}</div></div>`; result.near = next && (!prev || next.t - b < a - prev.t) ? next : prev; return; }
+    const len = b - a, prior = a - len >= DAY[0], K = new Map(); L.forEach((l) => { const k = K.get(l.kind) || { k: l.kind, n: 0, o: 0, e: l.level === 'error' }; k.n++; K.set(l.kind, k); }); if (prior) all.forEach((l) => { if (within(l, a - len, a) && K.has(l.kind)) K.get(l.kind).o++; });
+    if (kind && !K.has(kind)) kind = ''; const top = [...K.values()].sort((x, y) => (prior ? (y.n - y.o) - (x.n - x.o) : (y.e - x.e) || y.n - x.n)).slice(0, 5), M = kind ? L.filter((l) => l.kind === kind) : L;
+    $('found').innerHTML = `<h2>${prior ? 'What there is more of than before' : 'Kinds of lines, errors first'}</h2><ul class="ms ${prior ? '' : 'is-one'}" style="margin:8px 0 28px"><li class="m mh" aria-hidden="true"><span>Line</span><span class="n">Here</span><span class="o">${prior ? `${len >= 60 ? Math.round(len / 60) + ' min' : len + ' s'} before` : ''}</span></li>${top.map((k) => `<li><button class="m" data-kind="${esc(k.k)}" aria-pressed="${kind === k.k}"><b class="${k.e ? 'e' : ''}">${esc(k.k)}</b><span class="n ui-num">${num(k.n)}</span><span class="o ui-num">${prior ? num(k.o) : ''}</span></button></li>`).join('')}</ul>
+      <div class="ui-spread"><h2>${kind ? 'These lines' : 'Lines'}, oldest first</h2>${kind ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" data-kind="">Show every line</button>' : ''}</div><ul class="ls" style="margin-top:8px">${M.slice(0, shown).map((l) => `<li><details><summary><time>${clock(l.t)}</time><span class="${l.level[0] === 'i' ? '' : l.level[0]}">${l.level}</span><span>${l.from}</span><div>${ui.mark(l.text, q)}${q && l.x.who && !ui.matches(l.text, q) && ui.matches(l.x.who, q) ? ` <span class="why">Customer: ${ui.mark(l.x.who, q)}</span>` : ''}</div></summary><div class="in"><p class="ui-small ui-muted">All lines of request ${l.x.id}${l.x.who ? `, customer ${l.x.who}, release ${l.x.release}` : ''}</p>${linesOf(l.x).map((o) => `<div><time>${clock(o.t)}</time><span class="${o.level[0] === 'i' ? '' : o.level[0]}">${o.level}</span><span>${o.from}</span><div>${esc(o.text)}</div></div>`).join('')}</div></details></li>`).join('')}</ul>
+      <div class="ui-spread" style="padding:16px 8px"><span class="ui-small ui-muted ui-num">${num(Math.min(shown, M.length))} of ${num(M.length)}</span>${M.length > shown ? '<button class="ui-btn ui-btn--sm" data-more>Show ' + Math.min(100, M.length - shown) + ' more</button>' : ''}</div>`;
+  }
+  const jump = () => { const j = $('jump'); j.hidden = !!q || back.length > 0 || (sel[0] <= 70920 && sel[0] >= 70800 && !whole()); j.innerHTML = '<span><b>Errors jumped at 7:42 pm</b>, from almost none to about 20 lines a minute.</span><button class="ui-btn ui-btn--sm" data-jump>Show 7:41 to 7:48 pm</button>'; };
+  const all_ = () => { chart(); frame(); result(); jump(); };
+  const pick = (a, b, quiet) => { a = Math.max(view[0], Math.min(a, view[1] - step)); b = Math.min(view[1], Math.max(b, a + step)); sel = [a, b]; shown = 40; $('from').removeAttribute('aria-invalid'); $('to').removeAttribute('aria-invalid'); $('tm-e').hidden = true; frame(); result(); jump(); if (!quiet) ui.say(`${span(a, b)}, ${$('sum-n').textContent}`); };
+  const go = (v, s) => { view = v; sel = s || [...v]; all_(); };
+
+  /* drag anywhere: a new span. Drag a handle: change that end. A tap takes one bar. */
+  const at = (e) => { const r = $('plot').getBoundingClientRect(); return view[0] + Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (view[1] - view[0]); }, snap = (t, f) => view[0] + Math[f]((t - view[0]) / step) * step;
+  let drag = null; $('plot').addEventListener('pointerdown', (e) => { if (e.button) return; const h = e.target.closest('.hd'); drag = { h: h?.id, t: at(e), x: e.clientX, was: [...sel] }; $('plot').setPointerCapture(e.pointerId); if (h) h.focus(); $('tip').hidden = true; });
+  $('plot').addEventListener('pointermove', (e) => {
+    if (!drag) { const b = e.target.closest('.b'); $('tip').hidden = !b; if (b) { const i = +b.dataset.i, [o, f] = chart.B[i], t = view[0] + i * step; $('tip').textContent = `${say(t)}: ${o + f} lines${f ? `, ${f} errors` : ''}`; const w = $('plot').clientWidth; $('tip').style.left = Math.max(80, Math.min(w - 80, ((i + .5) / chart.B.length) * w)) + 'px'; } return; }
+    if (Math.abs(e.clientX - drag.x) < 4 && !drag.on) return; drag.on = true; const t = at(e);
+    if (drag.h === 'h1') sel = [Math.min(snap(t, 'round'), sel[1] - step), sel[1]]; else if (drag.h) sel = [sel[0], Math.max(snap(t, 'round'), sel[0] + step)]; else sel = [snap(Math.min(t, drag.t), 'floor'), Math.max(snap(Math.max(t, drag.t), 'ceil'), snap(Math.min(t, drag.t), 'floor') + step)]; frame();
+  });
+  $('plot').addEventListener('pointerleave', () => { $('tip').hidden = true; });
+  $('plot').addEventListener('pointerup', () => { if (!drag) return; const d = drag; drag = null; if (d.on) pick(...sel); else if (!d.h) pick(Math.min(snap(d.t, 'floor'), view[1] - step), snap(d.t, 'floor') + step); });
+  $('plot').addEventListener('pointercancel', () => { if (drag) sel = drag.was; drag = null; frame(); });
+  let later; ['h1', 'h2'].forEach((id, i) => $(id).addEventListener('keydown', (e) => { const m = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key], n = [...sel]; if (e.key === 'Home') n[i] = i ? sel[0] + step : view[0]; else if (e.key === 'End') n[i] = i ? view[1] : sel[1] - step; else if (m) n[i] += m * step * (e.shiftKey ? 5 : 1); else return; e.preventDefault(); n[i] = i ? Math.min(view[1], Math.max(n[1], sel[0] + step)) : Math.max(view[0], Math.min(n[0], sel[1] - step)); sel = n; frame(); clearTimeout(later); later = setTimeout(() => pick(...sel), 250); }));
+
+  /* 7:42, 742, 7:42:30 pm and 19:42 all work. Without am or pm it is the one inside the log. */
+  function read(s) { const m = s.trim().toLowerCase().match(/^(\d{1,2})[:.]?(\d{2})?(?:[:.](\d{2}))?\s*(am|pm)?$/); if (!m || +m[1] > 23 || +(m[2] || 0) > 59 || +(m[3] || 0) > 59) return null; let h = +m[1]; if (m[4] === 'pm' && h < 12) h += 12; if (m[4] === 'am' && h === 12) h = 0; if (!m[4] && h < 12) h += 12; return h * 3600 + +(m[2] || 0) * 60 + +(m[3] || 0); }
+  function typed(el, i) { const t = read(el.value), n = [...sel], bad = (w) => { el.setAttribute('aria-invalid', 'true'); $('tm-e').hidden = false; $('tm-e').lastElementChild.textContent = w; }; if (t === null) return bad('Write a time like 7:42 pm'); n[i] = t; if (t < DAY[0] || t > DAY[1]) return bad(`The log covers ${span(...DAY)}`); if (n[0] >= n[1]) return bad(i ? `Choose a time after ${say(n[0])}` : `Choose a time before ${say(n[1])}`); if (n[0] < view[0] || n[1] > view[1]) { back = []; view = [...DAY]; chart(); } pick(...n); $('from').value = say(sel[0]); $('to').value = say(sel[1]); }
+  [['from', 0], ['to', 1]].forEach(([id, i]) => { $(id).addEventListener('change', () => typed($(id), i)); $(id).addEventListener('focus', () => $(id).select()); $(id).addEventListener('keydown', (e) => { if (e.key === 'Escape') { $(id).value = say(sel[i]); $(id).removeAttribute('aria-invalid'); $('tm-e').hidden = true; } }); });
+  let wait; $('q').addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => { if (q === $('q').value.trim()) return; q = $('q').value.trim(); kind = ''; shown = 40; all_(); ui.say($('sum-n').textContent); }, 150); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if ('kind' in d) { const k = d.kind; kind = kind === k ? '' : k; shown = 40; result(); const n = kind && [...document.querySelectorAll('.m[data-kind]')].find((o) => o.dataset.kind === kind); (n || document.querySelector('.m[data-kind]')).focus({ preventScroll: true }); }
+    else if ('zoom' in d) { back.push({ view, sel }); go([...sel]); $('h1').focus({ preventScroll: true }); }
+    else if ('back' in d) { const o = back.pop(); go(o.view, o.sel); $('h1').focus({ preventScroll: true }); }
+    else if ('whole' in d) { pick(...view); $('h1').focus({ preventScroll: true }); }
+    else if ('jump' in d) { pick(70860, 71280); $('h1').focus({ preventScroll: true }); }
+    else if ('near' in d) { const m = Math.floor(result.near.t / 60) * 60; back = []; view = [...DAY]; chart(); pick(m, m + 60); $('h1').focus({ preventScroll: true }); }
+    else if ('none' in d) { $('q').value = ''; $('q').dispatchEvent(new Event('input')); $('q').focus(); }
+    else if ('more' in d) { const n = shown; shown += 100; result(); document.querySelectorAll('.ls summary')[n]?.focus({ preventScroll: true }); }
+  });
+  let w = innerWidth; addEventListener('resize', () => { if (w !== innerWidth) { w = innerWidth; chart(); } });
+
+  if (state === 'default') sel = [70860, 71280];
+  if (state === 'whole-span') sel = [...DAY];
+  if (state === 'zoomed') { back = [{ view: [...DAY], sel: [70860, 71280] }]; view = [70860, 71280]; sel = [70920, 70950]; }
+  if (state === 'nothing-here') { q = 'gift card has'; $('q').value = q; sel = [70860, 71280]; queueMicrotask(() => $('q').dispatchEvent(new Event('input'))); }
+  all_();
+</script>
+</body>
+</html>

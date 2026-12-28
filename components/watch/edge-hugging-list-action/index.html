@@ -246,6 +246,15 @@
     to(next < 0 ? -34 : next > last ? end + 34 : stops[next]);
   }
 
+  /* What the crown has brought up: the button once it is open, otherwise the row in the middle.
+     A press without a pointer acts on this, so it must be where the focus is too. */
+  const current = () => target >= end - 1 ? (restoreOn ? restore : $('edge')) : rows[nearest(target)].el;
+  function follow(always) {
+    const at = document.activeElement, el = current();
+    if (at === el || !always && at !== $('edge') && !rows.some((r) => r.el === at)) return;
+    pointerFocus = true; el.focus({ preventScroll: true }); pointerFocus = false; // the list is already there
+  }
+
   /* ---- the session ---- */
   const chosen = () => SETS.filter((s) => s.on);
   function paintLabel() {
@@ -381,9 +390,9 @@
     const click = Math.abs(e.wheelDeltaY || 0), px = Math.abs(e.deltaY), dir = Math.sign(e.deltaY);
     const turn = px % 100 === 0 ? px / 100 : click && click % 120 === 0 && click !== px * 3 ? click / 120 : px / 40;
     clearTimeout(restTimer);
-    if (Number.isInteger(turn)) return stepBy(dir * turn);  // one detent, one row
+    if (Number.isInteger(turn)) { stepBy(dir * turn); return follow(); } // one detent, one row
     rest = clamp(target + dir * turn * (ROW + GAP), -30, end + 30); // a trackpad: follow it, then settle
-    to(rest); restTimer = setTimeout(() => to(stops[nearest(target)]), 120);
+    to(rest); restTimer = setTimeout(() => { to(stops[nearest(target)]); follow(); }, 120);
   }, { passive: false });
 
   /* ---- finger ---- */
@@ -416,7 +425,7 @@
     grab = null; root.classList.remove('is-held');
     if (!live) { if (was) { dragged = true; to(stops[nearest(pos)], true); } else wake(); return; } // a touch that stops a moving list is not a tap
     vel = bump ? 0 : speed;
-    to(stops[nearest(clamp(pos + speed * 0.2, 0, end))], true);
+    to(stops[nearest(clamp(pos + speed * 0.2, 0, end))], true); follow();
   };
   addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
   $('list').addEventListener('click', (e) => { // a near miss between or beside the small rows brings the closest one in
@@ -431,14 +440,17 @@
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     lastInput = 'key'; dragged = false;
     if (e.key === 'Escape') {
-      if (state === 'count') cancel(); else if (state === 'list') { if (document.activeElement === $('edge')) items[0].el.focus({ preventScroll: true }); to(0, true); } else return;
+      if (state === 'count') cancel(); else if (state === 'list') { to(0, true); follow(); } else return;
       return e.preventDefault();
     }
     if ((e.key === 'Enter' || e.key === ' ') && e.repeat) return e.preventDefault();
     if (state !== 'list') return;
     const dir = { ArrowDown: 1, ArrowUp: -1 }[e.key];
     const order = [...items.map((r) => r.el), ...(restoreOn ? [restore] : []), $('edge')], at = order.indexOf(document.activeElement);
-    if (dir && at < 0) stepBy(dir);
+    // Nothing focused yet: carry on from the row in the middle.
+    if (at < 0 && (e.key === 'Enter' || e.key === ' ')) { if (document.activeElement !== document.body) return; follow(true); current().click(); }
+    else if (at < 0 && e.key === 'Tab' && !e.shiftKey && target > 1) follow(true);
+    else if (dir && at < 0) { const next = order[order.indexOf(current()) + dir]; if (next) next.focus({ preventScroll: true }); else stepBy(dir); }
     else if (dir) { const next = at + dir; if (order[next]) order[next].focus({ preventScroll: true }); else stepBy(dir); }
     else if (e.key === 'Home') at < 0 ? to(0, true) : order[0].focus({ preventScroll: true });
     else if (e.key === 'End') at < 0 ? to(end, true) : order.at(-1).focus({ preventScroll: true });

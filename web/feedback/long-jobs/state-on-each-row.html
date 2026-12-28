@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress on each table row</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html { scroll-padding-top: 60px; } body { background: var(--surface); }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); width: min(1040px, 100%); margin: 0 auto; padding: var(--sp-6) var(--sp-6) var(--sp-16); }
+  .ui-pagehead__title h1 { outline: 0; } .ui-pagehead__actions { min-height: 36px; } .ui-pagehead__lead { font-variant-numeric: tabular-nums; text-wrap: pretty; min-height: 20px; padding-right: 0; } .ui-pagehead__lead .is-warn { color: var(--warn); font-weight: var(--fw-medium); }
+  .find { max-width: 300px; flex: 1 1 220px; }
+  /* The heading of the column is the progress of the job */
+  .ui-table { table-layout: fixed; } @container ui-table (min-width: 640.02px) { .ui-table tbody td { height: 52px; } } .ui-table .c-due { width: 92px; } .ui-table .c-amt { width: 120px; } .ui-table .c-job { width: 372px; padding-left: var(--sp-8); }
+  .ui-table thead th { position: sticky; top: 0; z-index: 3; vertical-align: bottom; padding-bottom: 8px; border-bottom: 0; box-shadow: inset 0 -1px var(--line-press); }
+  .jobhead { display: grid; gap: 4px; } .jobhead__line { display: flex; align-items: center; gap: 2px; min-height: 32px; margin-left: -8px; margin-right: -8px; }
+  .jobhead .ui-btn { font-variant-numeric: tabular-nums; } .jobhead #count { color: var(--text); font-weight: var(--fw-strong); } .jobhead #stop { margin-left: auto; color: var(--text); } .jobhead #bad { color: var(--bad); } .jobhead #bad[aria-pressed="true"] { background: var(--wash-2); }
+  .jobhead .ui-btn[hidden] { display: none; } .jobhead__plain { padding: 0 8px; transform: translateY(12px); } .jobhead__plain[hidden] { display: none; }
+  .name { display: block; max-width: 100%; min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } tbody tr { cursor: pointer; } tbody tr:hover .name { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-field); }
+  .name:focus-visible { outline-offset: -1px; }
+  .st { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: 32px; margin-right: -8px; } .st__what { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--text-muted); } .st__what > span { min-width: 0; } .st__what .ui-icon { flex: none; } .st__what .ui-spinner { flex: none; width: 14px; height: 14px; margin: 0 1px; }
+  .st__what.is-bad { color: var(--bad); } .st__what.is-now { color: var(--text); } .st .ui-btn { flex: none; } .st__gap { flex: none; width: 16px; }
+  .is-fresh .ui-icon { animation: came 2.4s var(--ease-out); } @keyframes came { 0%, 70% { color: var(--good); } }
+  tr.is-locked .name, tr.is-locked td { color: var(--text-muted); }
+  @media (hover: hover) and (min-width: 640px) { .st .later { opacity: 0; } tr:is(:hover, :focus-within) .st .later { opacity: 1; } }
+  .paid { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .pager { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .pager[hidden] { display: none; }
+  .none { padding: var(--sp-8) var(--sp-3); text-align: center; color: var(--text-muted); } .none[hidden] { display: none; } .none p { margin: 0 0 var(--sp-3); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); }
+  #d-t { outline: 0; overflow-wrap: anywhere; } #d-b { display: grid; align-content: start; gap: var(--sp-5); } #d-b > * { min-width: 0; margin: 0; } .now { display: flex; gap: 8px; color: var(--text-muted); } .now .ui-icon, .now .ui-spinner { flex: none; margin-top: 1px; } .now.is-good .ui-icon { color: var(--good); } .now b { color: var(--text); font-weight: var(--fw-medium); }
+  .now > span { min-width: 0; overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .ui-table .c-due { display: none; } .ui-table .c-job { width: 340px; padding-left: var(--sp-5); } }
+  @media (max-width: 639px) { .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-12); gap: var(--sp-3); } .find { max-width: none; flex-basis: 100%; } main .ui-btn { min-height: 44px; } .ui-pagehead__actions { min-height: 44px; } .ui-pagehead__lead { min-height: 63px; } }
+  @container ui-table (max-width: 640px) {
+    .ui-table--reflow thead { display: block; position: sticky; top: 0; z-index: 3; background: var(--surface); } .ui-table--reflow thead tr { display: block; } .ui-table--reflow thead th { display: none; } .ui-table--reflow thead th.c-job { display: block; position: static; width: auto; height: auto; padding: 4px 2px 8px; }
+    .jobhead__line { min-height: 44px; margin-right: -2px; } .jobhead__plain { padding: 0 8px; }
+    .ui-table--reflow tbody tr { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp-3); padding: 10px 2px 4px; row-gap: 0; } .ui-table--reflow [data-m="title"] { grid-column: 1; grid-row: 1; } .ui-table--reflow [data-m="end"] { grid-column: 2; grid-row: 1; }
+    .ui-table--reflow td.c-job[data-m] { grid-column: 1 / -1; grid-row: 2; width: auto; padding: 0; } .st { min-height: 44px; margin: -10px 0 0; } tbody .st .ui-btn { min-width: 44px; min-height: 44px; } .ui-table--reflow [data-m="end"] { align-self: start; } .name { line-height: 24px; white-space: normal; overflow-wrap: anywhere; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">December invoices</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" type="button" id="go" hidden></button><button class="ui-btn" type="button" id="now" hidden>Try now</button></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-toolbar"><div class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Find a customer or number" aria-label="Find a customer or invoice number"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-chip" id="chip" hidden><button type="button" data-ui-menu="which" id="chip-b"></button><button type="button" id="chip-x" aria-label="Show all rows"><i data-ui-icon="x sm"></i></button></span></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="table" aria-label="December invoices"><thead><tr><th>Customer</th><th class="c-due">Due</th><th class="is-num c-amt">Amount</th>
+    <th class="c-job"><div class="jobhead"><div class="jobhead__line"><span class="jobhead__plain" id="plain">Email</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="count" data-ui-menu="which"><span id="count-t"></span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="bad" aria-pressed="false"></button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="stop">Stop</button></div><progress class="ui-progress" id="bar" max="1250" value="0" aria-label="Invoices sent"></progress></div></th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="none" id="none" hidden><p></p><button class="ui-btn" type="button">Show all rows</button></div></div>
+  <nav class="pager" id="pager" aria-label="Pages"><span id="where"></span><span class="ui-row"><button class="ui-btn ui-btn--sm" type="button" id="prev">Previous</button><button class="ui-btn ui-btn--sm" type="button" id="next">Next</button></span></nav>
+  <div class="try"><span>Try it:</span><button class="ui-btn ui-btn--sm" type="button" id="cut">Cut off the mail server</button><button class="ui-btn ui-btn--sm" type="button" id="again">Start over</button><span>The demo runs about four times faster than real life.</span></div>
+</main>
+<div class="ui-menu" id="which" popover aria-label="Which rows to show"></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="inv" aria-labelledby="d-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-t" tabindex="-1"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form class="ui-dialog__body" id="d-b" novalidate></form><div class="ui-dialog__foot" id="d-f"></div></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), esc = ui.escape, num = (n) => Math.floor(n).toLocaleString('en-AU');
+const okMail = (v) => /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v) && !/\.exmaple$/i.test(v);
+const TOTAL = 1250, REAL = 4, FAST = 4, AT_ONCE = 40, PER = 25;
+
+/* ---- The list: sorted by customer. Sending goes by invoice number, so results arrive here and there ---- */
+const KNOWN = { 1: ['Abbott Street Florist', 148], 2: ['Acacia Aged Care', 6120], 3: ['Adeyemi Plumbing', 905.5], 4: ['Alder and Finch Architects', 3380], 5: ['Anh Tran', 59.9], 6: ['Ashgrove Tennis Club', 740], 7: ['Baxter Removals', 1265], 8: ['Bayside Printing', 412.35],
+  46: ['Harbour Bakery', 420], 112: ['Northside Dental', 2150.75], 187: ['Lakeside Property Management and Maintenance Services', 4290], 204: ['Priya Raghunathan', 96.5], 260: ['Greenway Cleaning', 560], 391: ['Aldgate Primary School', 1920], 402: ['Okafor and Daughters', 310], 518: ['Corner Street Cafe', 188.2], 640: ['Ailsa McKinnon', 72.4], 777: ['Tom Lindqvist', 64], 905: ['Marlow Physiotherapy', 845], 1021: ['Westfield Tyres and Auto', 1315.6],
+  561: ['Amara Nwosu', 118], 583: ['Alpine Heating and Cooling', 2486], 668: ['Apex Roofing and Guttering', 7340], 702: ['Arcadia Theatre Company', 1575], 934: ['Aurora Skin Clinic', 620], 1057: ['Avenue Road Pharmacy', 1108.45], 1110: ['Banksia Childcare Centre', 2960], 433: ['Beacon Street Books', 236.8], 816: ['Archer and Sons Joinery', 4415] };
+const BAD = { 46: { why: 'No email address' }, 112: { why: 'Mail server did not answer', soft: true }, 187: { why: 'Two contacts, choose one', pick: ['dana@lakesidepm.example', 'payables@lakesidepm.example'] }, 260: { why: 'Address does not exist', mail: 'accounts@greenwaycleaning.exmaple' }, 391: { why: 'No email address' }, 640: { why: 'Address does not exist', mail: 'ailsa.mckinon@mailbox.example' }, 777: { why: 'No email address' }, 1021: { why: 'Address does not exist', mail: 'office@westfieldtyre.example' } };
+const PLACES = 'Beechwood Bellevue Birchgrove Blackburn Bluewater Bridge Brighton Brookfield Camden Canterbury Carlton Cedar Chapel Clifton Coastal Cooper Crescent Dalton Darling Eastgate Elmwood Fairfield Fernhill Fitzroy Forest Garden Glenview Granite Hampton Hawthorn Highfield Hillcrest Ironbark Jasmine Kingsway Laurel Linden Lygon Maple Marina Meadow Merri Newport Northcote Oakleigh Orchard Parkside Pelican Princes Quarry Railway Redgum Richmond Riverside Rosebank Seaview Silver Southbank Station Stonegate Sunbury Tamar Torrens Upwey Valley Victoria Waratah Waterloo Willow Yarra'.split(' ');
+const TRADES = ['Accounting', 'Bakery', 'Butchers', 'Cafe', 'Carpentry', 'Catering', 'Chiropractic', 'Cycles', 'Dental Care', 'Early Learning', 'Electrical', 'Engineering', 'Flooring', 'Framing', 'Glass', 'Hardware', 'Joinery', 'Landscapes', 'Legal', 'Medical Centre', 'Motors', 'Nursery', 'Optometry', 'Painters', 'Pharmacy', 'Physiotherapy', 'Plumbing', 'Primary School', 'Printing', 'Removals', 'Sports Club', 'Swim School', 'Tiling', 'Vet Clinic'];
+const FIRST = 'Bianca Callum Daniel Elena Farah Gideon Hannah Imran Joanna Kenji Leila Marcus Nadia Oscar Petra Ravi Sofia Thomas Uma Vincent Wen Yasmin Zoe'.split(' '), LAST = 'Achterberg Bianchi Chua Doyle Eriksen Farrugia Gallagher Haddad Ivanov Jensen Kapoor Lombardi Mbeki Nakamura Osei Petrov Quinn Rossi Singh Tanaka Uddin Vella Walsh Yilmaz'.split(' ');
+const DUE = [['4 Jan', '4 January 2027'], ['11 Jan', '11 January 2027'], ['27 Jan', '27 January 2027']];
+const TAKEN = new Set(Object.values(KNOWN).map((k) => k[0]));
+const step = (i, m) => (i * m) >>> 0;
+function invent(i) { for (let k = i; ; k += 1297) { const h = step(k, 2654435761), n = i % 4 === 0 ? `${FIRST[h % FIRST.length]} ${LAST[(h >>> 9) % LAST.length]}` : `${PLACES[h % PLACES.length]} ${TRADES[(h >>> 11) % TRADES.length]}`; if (!TAKEN.has(n)) { TAKEN.add(n); return [n, 40 + (h % 412000) / 100]; } } }
+const mailOf = (name) => `accounts@${name.toLowerCase().replace(/ and /g, '').replace(/[^a-z]/g, '').slice(0, 22)}.example`;
+let recs, sorted;
+function fresh() {
+  TAKEN.clear(); Object.values(KNOWN).forEach((k) => TAKEN.add(k[0]));
+  recs = Array.from({ length: TOTAL }, (_, x) => { const i = x + 1, [name, amt] = KNOWN[i] ?? invent(i), bad = BAD[i]; return { i, inv: 3000 + i, name, amt, bad, mail: bad ? bad.mail ?? (bad.soft ? mailOf(name) : '') : mailOf(name), state: 'draft' }; });
+  sorted = [...recs].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/* ---- The job ---- */
+let mode, queue, flight, budget, sent, quarter, stoppedAt = -1e4, only = null, by, startAt = 31;
+const count = (s) => recs.filter((r) => r.state === s).length;
+const clock = () => `2:${String(startAt + Math.floor((sent + count('failed')) / 240)).padStart(2, '0')} pm`;
+const left = () => { const s = (queue.length + flight.length) / REAL; return s < 50 ? 'Less than a minute left' : s < 90 ? 'About a minute left' : `About ${Math.round(s / 60)} minutes left`; };
+function put(r, state, live) { r.state = state; if (state === 'sent') { sent += 1; r.at = clock(); r.bad = null; } if (state === 'failed' && live) ui.say(`${r.name} failed: ${r.bad.why}. ${count('failed')} failed.`); paint(r, live); if (live && open === r) detail(true); }
+function finish(r, live) { put(r, r.bad ? 'failed' : 'sent', live); if (r.state === 'failed' && filter === 'failed' && !shown.includes(r)) { shown.push(r); shown.length > 1 && shown.length - at <= PER ? ($('#rows').append(row(r)), foot()) : page(); } }
+function refill() { if (mode !== 'running') return; for (let k = 0; flight.length < AT_ONCE && k < queue.length;) { if (queue[k] === open) { k += 1; continue; } const [r] = queue.splice(k, 1); flight.push(r); put(r, 'sending', true); } }
+function tick(dt) {
+  if (mode !== 'running' && mode !== 'stopping') return;
+  budget += dt * REAL * FAST; refill();
+  while (budget >= 1 && flight.length) { budget -= 1; finish(flight.shift(), true); }
+  if (!flight.length) budget = 0; refill();
+  if (!flight.length && mode === 'stopping') { mode = 'stopped'; ui.say(only ? `${only.name} sent.` : `Stopped. ${num(sent)} sent.`); only = null; all(); }
+  else if (!flight.length && !queue.length) { mode = 'done'; ui.say(`Finished. ${num(sent)} sent, ${count('failed')} failed.`); all(); }
+  const q = Math.floor(sent / TOTAL * 4); if (q > quarter && mode === 'running') { quarter = q; ui.say(`${num(sent)} of 1,250 sent`); }
+  head();
+}
+function again(r) { r.bad = null;
+  if (mode === 'stopped' || only && mode === 'stopping') { mode = 'stopping'; only = r; flight.push(r); budget = -1.6 * REAL * FAST; put(r, 'sending', true); all(); return; } // after a stop, one row goes out alone
+  if (mode === 'stopping') { flight.push(r); put(r, 'sending', true); head(); return; } // still on the way out: it joins them
+  put(r, 'waiting', true); queue.unshift(r); if (mode === 'done') { mode = 'running'; all(); } refill(); head(); }
+
+/* ---- One row: made once, only the state cell is written again, and only when it changes ---- */
+const SAY = (cls, icon, text) => `<span class="st__what ${cls}">${icon}<span>${text}</span></span>`, gap = '<span class="st__gap" aria-hidden="true"></span>';
+function cell(r) {
+  const btn = (what, text, cls = '') => `<button class="ui-btn ui-btn--sm ${cls}" type="button" data-do="${what}" aria-label="${text}: ${esc(r.name)}">${text}</button>`;
+  if (r.state === 'sent') return SAY('', mode === 'done' ? gap : ui.icon('check', 'sm'), `Sent ${r.at}`);
+  if (r.state === 'sending') return SAY('is-now', mode === 'stuck' ? ui.icon('clock', 'sm') : '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>', mode === 'stuck' ? 'No answer yet' : 'Sending');
+  if (r.state === 'failed') return SAY('is-bad', ui.icon('alert', 'sm'), esc(r.bad.why)) + (r.bad.soft ? btn('again', 'Try again') : btn('fix', 'Fix'));
+  if (r.state === 'skipped') return SAY('', gap, 'Skipped') + btn('back', 'Send after all', 'ui-btn--ghost');
+  if (r.state === 'waiting') return SAY('', gap, mode === 'stopped' ? 'Not sent' : 'Waiting') + (mode === 'stopped' ? '' : btn('skip', 'Skip', 'ui-btn--ghost later'));
+  return SAY('', '', 'Not sent');
+}
+function paint(r, live) {
+  if (!r.el) return; const html = cell(r), box = $('.st', r.el); r.el.classList.toggle('is-locked', r.state === 'sending'); $('.paid', r.el).textContent = r.paid ? 'Paid' : ''; $('.amt', r.el).textContent = ui.money(r.amt);
+  if (r.html === html) return; const had = box.contains(document.activeElement); r.html = html; box.innerHTML = html; box.classList.toggle('is-fresh', !!live && r.state === 'sent'); if (had) $('.name', r.el).focus({ preventScroll: true });
+}
+let shown = [], filter = 'all', at = 0;
+const WORD = { all: 'All rows', failed: 'Failed', waiting: 'Waiting', sending: 'Being sent', sent: 'Sent', skipped: 'Skipped' };
+function choose(f = filter) { filter = f; const q = $('#q').value.trim(); shown = sorted.filter((r) => (f === 'all' || r.state === f) && (!q || ui.matches(`${r.name} INV-${r.inv}`, q))); at = 0; page(); head(); }
+function row(r) { const tr = document.createElement('tr'); r.el = tr; r.html = ''; tr.rec = r; tr.innerHTML = `<td data-m="title"><button class="name" type="button">${esc(r.name)}</button><small class="ui-two__sub ui-small ui-muted">INV-${r.inv}</small></td><td class="c-due ui-num">${DUE[r.i % 3][0]}</td><td class="is-num c-amt" data-m="end"><span class="amt"></span><span class="paid"></span></td><td class="c-job" data-m="status"><div class="st"></div></td>`; paint(r); return tr; }
+function page() {
+  recs.forEach((r) => { r.el = null; }); const part = shown.slice(at, at + PER), body = $('#rows'), out = document.createDocumentFragment();
+  out.append(...part.map(row));
+  body.replaceChildren(out); $('#table').hidden = false; $('#none').hidden = !!part.length;
+  if (!part.length) $('#none p').textContent = $('#q').value.trim() ? `Nothing found for “${$('#q').value.trim()}”${filter === 'all' ? '' : ` in ${WORD[filter]}`}.` : { failed: 'Nothing has failed.', waiting: 'Nothing is waiting.', sending: 'Nothing is being sent.', sent: 'Nothing has been sent yet.', skipped: 'Nothing was skipped.', all: '' }[filter];
+  foot();
+}
+function foot() { $('#pager').hidden = shown.length <= PER; $('#where').textContent = `${num(at + 1)} to ${num(Math.min(at + PER, shown.length))} of ${num(shown.length)}`; $('#prev').disabled = !at; $('#next').disabled = at + PER >= shown.length; }
+const all = () => { recs.forEach((r) => paint(r)); head(); };
+
+/* ---- Heading and first line ---- */
+const text = (el, t) => { if (el.dataset.w !== t) { el.dataset.w = t; el.innerHTML = t; } };
+function head() {
+  const bad = count('failed'), skip = count('skipped'), rest = queue.length + flight.length, start = mode === 'start';
+  $('#plain').hidden = !start; $('#count').hidden = start; text($('#count-t'), `<span class="ui-sr">Email: </span>${num(sent)} of 1,250 sent`);
+  $('#bar').style.visibility = start || mode === 'done' ? 'hidden' : ''; $('#bar').value = sent; $('#bar').classList.toggle('ui-progress--warn', mode === 'stuck');
+  $('#stop').hidden = !['running', 'stuck'].includes(mode) || !!by; $('#bad').hidden = !bad && filter !== 'failed'; text($('#bad'), `${bad} failed`); $('#bad').setAttribute('aria-pressed', filter === 'failed');
+  $('#go').hidden = !(start || mode === 'stopped'); text($('#go'), start ? 'Send 1,250 invoices' : `Send the other ${num(rest)}`); $('#now').hidden = mode !== 'stuck'; $('#cut').disabled = mode !== 'running';
+  $('#chip').hidden = filter === 'all'; if (filter !== 'all') text($('#chip-b'), `Showing <b>${WORD[filter]}</b>`);
+  const lost = `${bad ? ` ${bad} could not be sent.` : ''}${skip ? ` ${skip} skipped.` : ''}`;
+  text($('#lead'), { start: '1,250 customers get their invoice by email. It takes about 5 minutes.', running: `${by ? `${by} started this at 2:31 pm.` : 'Sending.'} ${left()}. Sent invoices are ready to use, and you can leave this page.`, stopping: only ? `Stopped. Only ${esc(only.name)} is being sent.` : `Stopping. ${flight.length} are on their way already.`, stopped: `Stopped. ${num(sent)} customers have their invoice, the other ${num(rest)} have not been sent anything.${lost}`, stuck: `<span class="is-warn">Not moving since ${clock()}.</span> The mail server does not answer. We try again every minute, and nobody gets an invoice twice.`, done: bad || skip ? `Finished at ${clock()}. ${num(sent)} of 1,250 sent.${lost}` : `All 1,250 invoices sent. Finished at ${clock()}.` }[mode]);
+}
+$('#which').addEventListener('beforetoggle', (e) => { if (e.newState !== 'open') return; $('#which').innerHTML = Object.entries(WORD).filter(([k]) => k !== 'skipped' || count(k)).map(([k, w]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === filter}" data-f="${k}">${ui.icon('check')}<span>${w}</span><span class="ui-menu__end">${num(k === 'all' ? TOTAL : count(k))}</span></button>`).join(''); });
+$('#which').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { ui.hide($('#which')); choose(b.dataset.f); } });
+$('#bad').onclick = () => choose(filter === 'failed' ? 'all' : 'failed');
+$('#chip-x').onclick = () => { choose('all'); $('#q').focus({ preventScroll: true }); };
+$('#none button').onclick = () => { $('#q').value = ''; choose('all'); $('#h').focus({ preventScroll: true }); };
+$('#q').addEventListener('input', () => choose());
+$('#prev').onclick = () => { at -= PER; page(); $('#h').focus(); scrollTo(0, 0); }; $('#next').onclick = () => { at += PER; page(); $('#h').focus(); scrollTo(0, 0); };
+$('#stop').onclick = () => { stoppedAt = performance.now(); if (mode === 'stuck') { queue.unshift(...flight); flight.forEach((r) => put(r, 'waiting')); flight = []; mode = 'stopped'; } else mode = 'stopping'; all(); $('#h').focus({ preventScroll: true }); };
+$('#go').onclick = () => { if (performance.now() - stoppedAt < 600) return; if (mode === 'start') recs.forEach((r) => { if (r.state === 'draft') r.state = 'waiting'; }); mode = 'running'; all(); refill(); $('#h').focus({ preventScroll: true }); ui.say('Sending'); };
+$('#cut').onclick = () => { mode = 'stuck'; all(); ui.say('Not moving. The mail server does not answer.'); }; $('#now').onclick = () => { mode = 'running'; all(); $('#h').focus({ preventScroll: true }); ui.say('Going on'); };
+$('#again').onclick = () => { ui.toast.clear(); begin('start'); $('#h').focus({ preventScroll: true }); };
+
+/* ---- Open an invoice: everything stays usable, except in the seconds in which it is sent ---- */
+let open = null;
+$('#rows').addEventListener('click', (e) => { const r = e.target.closest('tr')?.rec, what = e.target.closest('[data-do]')?.dataset.do; if (!r) return;
+  if (what === 'again') { again(r); return; } if (what === 'skip') { skip(r); return; } if (what === 'back') { again(r); return; }
+  show(r); });
+function skip(r) { queue = queue.filter((x) => x !== r); r.was = r.state; put(r, 'skipped'); head(); ui.toast(`${r.name} skipped`, { action: 'Undo', onAction() { if (r.was === 'failed') { put(r, 'failed'); head(); } else { put(r, mode === 'start' ? 'draft' : 'waiting'); queue.unshift(r); if (mode === 'done') mode = 'running'; all(); } } }); }
+function show(r) { open = r; detail(); ui.open('inv', $('.name', r.el)); if (r.state === 'failed' && $('#m')) { const m = $('#m'); m.focus(); if (m.value && m.select) m.select(); } }
+function detail(moved) {
+  const r = open, s = r.state, lock = s === 'sending', done = s === 'sent', pick = s === 'failed' && r.bad.pick; if (!moved) r.el && ($('#inv').dataset.from = r.inv); $('#d-t').textContent = r.name;
+  const now = { draft: ['', ui.icon('mail'), '<b>Not sent yet</b>'], waiting: ['', ui.icon('clock'), mode === 'stopped' ? '<b>Not sent.</b> It goes out when you send the rest.' : '<b>Waiting.</b> It is held while this is open, and goes out with your changes.'], sending: ['', '<span class="ui-spinner" aria-hidden="true"></span>', '<b>Being sent right now.</b> You can change it again in a few seconds.'], sent: ['is-good', ui.icon('check-circle'), `<b>Sent ${r.at}</b> to ${esc(r.mail)}`], skipped: ['', ui.icon('minus'), '<b>Skipped.</b> This customer gets no email.'] }[s];
+  $('#d-b').innerHTML = `${s === 'failed' ? `<div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(r.bad.why)}</p><p>${r.bad.soft ? 'We tried three times. It may work now.' : { done: 'The others are finished. This one goes out as soon as you fix it.', stopped: 'Only this one goes out when you fix it. The rest stays stopped.', stuck: 'It goes out once the mail server answers again.' }[mode] ?? 'The other invoices go on. This one goes out as soon as you fix it.'}</p></div></div>` : `<p class="now ${now[0]}">${now[1]}<span>${now[2]}</span></p>`}
+    ${done ? '' : `<div class="ui-field"><label class="ui-label" for="m">Email</label>${pick ? `<span class="ui-select"><select id="m" aria-describedby="m-e"><option value="">Choose who gets it</option>${r.bad.pick.map((p) => `<option>${p}</option>`).join('')}</select></span>` : `<input class="ui-input" id="m" type="email" autocomplete="off" value="${esc(r.mail)}" placeholder="name@company.com" aria-describedby="m-e" ${lock ? 'readonly' : ''}>`}<p class="ui-error" id="m-e" hidden></p></div>`}
+    <div class="ui-field"><label class="ui-label" for="po">Order number <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="po" autocomplete="off" value="${esc(r.po ?? '')}" ${lock ? 'readonly' : ''}></div>
+    <dl class="ui-dl"><dt>Invoice</dt><dd class="ui-num">INV-${r.inv}</dd><dt>Due</dt><dd>${DUE[r.i % 3][1]}</dd><dt>Amount</dt><dd class="ui-num">${ui.money(r.amt)}</dd>${r.paid ? '<dt>Paid</dt><dd>Today</dd>' : ''}</dl><button type="submit" hidden></button>`;
+  $('#d-f').innerHTML = lock ? '<button class="ui-btn" type="button" data-ui-close>Close</button>' : done ? `<button class="ui-btn" type="button" data-act="save">Save</button>${r.paid ? '' : '<button class="ui-btn ui-btn--primary" type="button" data-act="pay">Record payment</button>'}` : s === 'failed' ? '<button class="ui-btn is-start" type="button" data-act="skip">Skip</button><button class="ui-btn ui-btn--primary" type="button" data-act="send">Save and send</button>' : s === 'skipped' ? '<button class="ui-btn ui-btn--primary" type="button" data-act="send">Save and send</button>' : `${s === 'waiting' && mode !== 'stopped' ? '<button class="ui-btn is-start" type="button" data-act="skip">Skip</button>' : ''}<button class="ui-btn ui-btn--primary" type="button" data-act="save">Save</button>`;
+  $('#m')?.addEventListener('input', () => wrong('')); if (moved) { $('#d-t').focus({ preventScroll: true }); if (done) ui.say(`${r.name} is sent. You can change it again.`); }
+}
+function wrong(t) { const e = $('#m-e'); if (!e) return; e.hidden = !t; e.innerHTML = t ? `${ui.icon('alert', 'sm')}<span>${t}</span>` : ''; t ? $('#m').setAttribute('aria-invalid', 'true') : $('#m').removeAttribute('aria-invalid'); if (t) $('#m').focus(); }
+function act(what) {
+  const r = open; if (what === 'skip') { ui.close('inv'); skip(r); return; }
+  if (what !== 'pay' && $('#m')) { const v = $('#m').value.trim(); if (!v && (r.state === 'failed' || r.mail)) return wrong($('#m').matches('select') ? 'Choose one of the two' : 'Write an email address'); if (v && !okMail(v)) return wrong('Check the ending, such as .com or .example'); if (r.bad && !r.bad.soft && r.state === 'failed' && v === r.bad.mail) return wrong('This address came back. Change it first'); if (v !== r.mail && r.bad && r.state !== 'failed') r.bad = null; r.mail = v; }
+  r.po = $('#po').value.trim(); if (what === 'pay') { r.paid = true; paint(r); ui.toast(`Payment of ${ui.money(r.amt)} recorded`, { action: 'Undo', onAction() { r.paid = false; paint(r); } }); }
+  ui.close('inv'); if (what === 'send') again(r); if (what === 'save') ui.toast(`INV-${r.inv} saved`);
+}
+$('#d-f').addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b) act(b.dataset.act); });
+$('#d-b').addEventListener('submit', (e) => { e.preventDefault(); $('#d-f .ui-btn--primary[data-act]:not([data-act="pay"])')?.click(); });
+$('#inv').addEventListener('close', () => { open = null; });
+
+/* ---- Begin somewhere ---- */
+function begin(how, upTo = 0) {
+  if ($('#inv').open) ui.close('inv'); open = only = null; fresh(); mode = how; sent = 0; budget = 0; queue = [...recs]; flight = []; 
+  if (how !== 'start') { recs.forEach((r) => { r.state = 'waiting'; }); queue.splice(0, upTo).forEach((r) => finish(r)); if (how === 'running' || how === 'stuck') { flight = queue.splice(0, Math.min(AT_ONCE, queue.length)); flight.forEach((r) => { r.state = 'sending'; }); } }
+  quarter = Math.floor(sent / TOTAL * 4); $('#q').value = ''; choose('all');
+}
+let then = performance.now();
+setInterval(() => { const t = performance.now(), dt = Math.min(t - then, 1000) / 1000; then = t; if (!hf.paused) tick(dt); }, 200);
+
+const s = ui.state;
+if (s === 'start') begin('start'); else if (s === 'done') begin('done', TOTAL); else if (s === 'stuck') begin('stuck', 551); else if (s === 'stopped') begin('stopped', 591);
+else { if (s === 'started-by-a-colleague') by = 'Malik Osei'; begin('running', 551); if (s === 'failed-only') choose('failed'); }
+</script>
+</body>
+</html>

@@ -4,12 +4,12 @@
 One case fills the page: open tasks on top, then the whole history, with details beside it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Business customers, IT and repairs: cases with several people, several steps and more than one day
 - Avoid when: Most tickets need one answer. Then the page is a detour: answer in the workspace
 - Gains: Whoever takes over sees what is left without reading everything; Nothing closes with a promise still open; It says what the customer has not been told yet
-- Costs: The queue is out of sight; Tasks must be kept up to date; Too much page for a simple question
+- Costs: The queue is out of sight: it cannot say who should be answered first; Tasks must be kept up to date; Too much page for a simple question; Shows who has the ticket, but not whether that person is writing right now
 - Seen in: HubSpot
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/full-ticket-page.html (add `?state=booking-courier`, `?state=news-to-tell`, `?state=close-too-early`, `?state=closed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/previews/full-ticket-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/previews/full-ticket-page-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Breadcrumb: Inbox, ticket number
 2. Head: customer and problem as title. Under it who waits for whom, time left, days open. Close ticket and Reply at the right
-3. Main column, first: "What is left to do, 3 of 4". Each task has a box, name, date or problem, one button that does it, and a person
+3. Main column, first: "What is left to do, 3 of 4 open". Each task has a box, name, date or problem, one button that does it, and a person
 4. Main column, then: "Everything so far" with All, Messages, Team only. The reply box is on top, newest entry under it
 5. Entries: messages with a face, team notes on a tinted ground, events as one grey line
 6. Side column, 296 px: details to change (with, priority, about), customer, order, linked tickets
@@ -29,7 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Press the button of a task, such as "Book again". A small form opens under it, with limits already applied (the dock closes at 3 pm)
 3. The task gets its new date, and the history gets a line
 4. Above the reply box appears "Martin does not know yet" with the news as buttons. Press one: its sentence, and its file, go into the reply
-5. Send. The page now says "Waiting for Martin"
+5. Send. The page now says "Waiting for Martin", with Undo for 10 seconds
 6. Press Close ticket. If something is open, it is listed, with "Close when they are done"
 
 ## Behaviour
@@ -88,3 +88,12 @@ One column: head, tasks, reply and history, then the details. Close ticket and R
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
 - [Record page with stage path](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/stage-on-top.md) in Record pages and their headers: The steps of the work across the top, with what the current step still needs.
 - [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
+
+## Tested by agents, not by people
+
+- Feel: Like a clear handover note. What is stuck and what the customer does not know yet is written down.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 4.5 of 7
+- Easy: Seeing what is left without reading the history; Telling the customer about a change with one press
+- Hard: Finding out who to answer first; Handing over on a phone: the list is far down
+- Still open: Does not show that a colleague is writing.; No refund on this page: tasks cover the courier and the invoice.
+- Verdict: ship

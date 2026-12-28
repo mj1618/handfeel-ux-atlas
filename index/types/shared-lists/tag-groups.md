@@ -4,12 +4,12 @@
 Tags sorted into groups such as Material and Room, each with a rule: one or several per product.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Tags that describe different sides of the same thing: product facts, issue type and priority, region and department
 - Avoid when: Tags are loose keywords that answer no common question
 - Gains: People choose from a short list instead of typing; Filters and reports work, because a group has one meaning; Shows at once which fields each change creates
-- Costs: Someone has to think about the groups first; A tag that fits two groups must choose one; Changing a group to one per product leaves clashes to solve
+- Costs: Someone has to think about the groups first; A tag that fits two groups must choose one; Changing a group to one per product leaves clashes to solve; A loose tag has to go into a group before it can be renamed
 - Seen in: Linear, GitLab (scoped labels), Document360, Discourse
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/tag-groups.html (add `?state=sorting`, `?state=only-one`, `?state=to-choose`, `?state=new-group`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/tag-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/tag-groups-phone.jpg)
@@ -19,12 +19,12 @@ Rebuild it with the product's own components. Not tested yet.
 1. Title, one line that explains groups, New group
 2. One section per group: name, its rule as a menu button, more menu; below it the tags with their number, most used first, and Add
 3. After ten tags: "14 more"
-4. Last, on a grey ground: the tags in no group
+4. Last, on a grey ground: the tags in no group, each with a small box, and above them a row with one button per group, New group and Delete
 5. At the right: a product with one field per group, as people will see it
 
 ## Flow
 
-1. Pick some of the loose tags. A bar at the bottom says how many, with a button for each group
+1. Pick some of the loose tags. The row above them says how many, and its buttons wake up
 2. Press a group: they move there and are marked
 3. Press the rule of a group and choose One per product or Several per product. The field at the right changes with it
 4. If products have two already, a dialog says how many and offers to leave them for now or keep the first
@@ -33,6 +33,8 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - A tag is in one group only. Adding one that exists elsewhere says where, and offers to move it here
+- Renaming a tag to one that exists, in any group, offers to merge the two and says how many products that makes
+- The row with the groups is always there and stays in view above the loose tags. It never comes up over them, and a picked tag keeps its width, so nothing moves under the pointer
 - One per product gives a select, several gives a field with tokens
 - Must be filled in is a tick in the same menu; the other fields say Optional
 - Clashes that were left stay visible in the group: "31 products still have more than one colour. Keep the first on each"
@@ -43,7 +45,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## States
 
-- Sorting: three picked, the bar at the bottom
+- Sorting: three picked, the buttons above them awake
 - Only one: the dialog for products that have two
 - To choose: the group with the line about what is left
 - New group: name and rule
@@ -53,12 +55,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab through groups and tags; Enter opens the menu of a tag
 - Space or Enter on a loose tag: pick it
-- Enter in the add field: add and go on. Escape: done
+- Enter in the add field: add and go on. Escape: done. Enter in the dialog about one per product: allow only one
 - Arrow right in the menu: the list of groups
 
 ## On a phone
 
-One column: groups, loose tags, then the product. Tags are 44 px high, menus come from the bottom, and the bar with the groups scrolls sideways.
+One column: groups, loose tags, then the product. Tags are 44 px high, menus come from the bottom, and the buttons for the groups wrap onto two lines.
 
 ## Accessibility
 
@@ -66,12 +68,14 @@ One column: groups, loose tags, then the product. Tags are 44 px high, menus com
 - Loose tags are toggle buttons with aria-pressed
 - The number of picked tags is a status
 - After a move the focus is on the first moved tag
+- After deleting, the focus goes to the next tag
 
 ## Wording
 
 - Rule as words: "One per product, must be filled in"
 - "Delete group, keep its tags"
 - "new is in no group yet. Move it here"
+- "steel already exists, on 38 products. Merge the two: 64 products"
 
 ## The same job elsewhere
 
@@ -84,3 +88,12 @@ One column: groups, loose tags, then the product. Tags are 44 px high, menus com
 - [Category tree editor](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/category-tree-editor.md): Drag categories into one another; the menu beside it shows what customers will see.
 - [Tag table with bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/tag-table-bulk-actions.md): All tags in one table with their use. Tick several to merge or delete, press a name to rename it.
 - [Tag picker](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
+
+## Tested by agents, not by people
+
+- Feel: Clear once you see the product at the side: each group is a field with its own rule.
+- Reached 10 of 10 goals, 2.9 presses on average, ease 6.2 of 7
+- Easy: Sorting several loose tags into a group in one go; Seeing at once what a rule does, on a product that works; Making a field allow only one: the dialog says that 164 products have two and lets you leave them for later
+- Hard: Making two into one is only offered after you type the name of the other; A loose tag has to go into a group before it can be renamed; On a phone the page is long: the product stands below all groups
+- Still open: Loose tags cannot be renamed where they are; No search: with many groups a tag is hard to find
+- Verdict: ship-with-caveats

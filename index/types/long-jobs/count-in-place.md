@@ -3,7 +3,7 @@
 
 A bar where you pressed the button, with "340 of 1,250" and the time left.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 - Best for: One kind of work that takes 10 seconds to about 10 minutes and that people like to watch.
@@ -91,13 +91,14 @@ The same. Count and time left wrap to two lines when they do not fit. Buttons ar
 - [Progress toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
 - [Long-wait loading message](https://mj1618.github.io/handfeel-ui-library/index/types/loading/slow-and-honest.md) in Loading states: After 5 seconds it says how long it usually takes, with Cancel and Notify me.
 - [Loading button](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/reports-its-own-progress.md) in Buttons: Shows a spinner while it works, then says it is done or failed.
+- Alternative to [Progress on each table row](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/state-on-each-row.md): Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once.
 - Alternative to [Test run first](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/try-a-few-first.md): Run 10 first, look at the results, then run the other 1,240 or change something.
 - Alternative to [Fix problems while it runs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/fix-while-it-runs.md): Failed ones show under the bar at once. Fix one and it goes back into the queue.
 
 ## Tested by agents, not by people
 
 - Feel: Calm and complete for one job. All questions about waiting are answered in three lines.
-- Reached 8 of 10 goals, 0.8 presses on average, ease 6 of 7
+- Reached 8 of 12 goals, 0.7 presses on average, ease 5.2 of 7
 - Easy: Knowing how far it is and how long it takes; Stopping, and seeing exactly what went out; Understanding a standstill
 - Hard: Doing anything about failed items; Following it from another page
 - Still open: The link to the failed ones leads nowhere in this demo. Pair it with the partial success result.

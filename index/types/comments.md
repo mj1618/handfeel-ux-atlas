@@ -3,7 +3,7 @@
 
 Say something about one thing, get an answer, and close the matter.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: comment thread, annotations, mentions, @mention, inline comments, review comments, feedback pins, proofing, suggested edits, track changes, reactions, emoji reactions, quick poll, resolve comment, discussion.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -14,8 +14,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If they review a text and want to ask or discuss: **Comments beside the text** (`margin-comments`). The remark stands level with the words it is about.
 - If they know the better wording already: **Suggested edits** (`suggested-edits`). One press puts it in. A comment would have to be typed over by somebody else.
 - If somebody has to do something because of the comment: **Assigned comments** (`comment-with-a-job`). It has a name and a day, and it stays open. Add it to any of the others.
-- If yes, thanks, or one of three answers is enough: **Reactions and quick poll** (`quick-voices`). One press instead of six replies that say yes.
-- If work comes back in a new version and you check it: **Before and after for each comment** (`before-and-after-check`). It shows what was done, what was missed, and what changed without asking.
+- If yes, thanks, or one of three answers is enough: **Reactions and quick poll** (`quick-voices`). One press instead of six replies that say yes. Add it to a comment thread.
+- If work comes back in a new version and you check it: **Before and after for each comment** (`before-and-after-check`). It shows what was missed and what changed without asking. Comments come first, in another option.
 
 ## Compare
 
@@ -26,44 +26,44 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Pinned annotations | A point on a picture | Yes, to the pixel | Resolve hides the pin | Pins crowd, use the list | Pins, then a sheet | Pins cover the design |
 | Suggested edits | A paragraph | Yes, word by word | Accept or decline | Accept all helps | Card under the paragraph | Accepted without reading |
 | Assigned comments | One person and a day | Names the place | The person says done | Best: only yours show | Same list | A second task list |
-| Reactions and quick poll | A comment | No | Press, or the poll closes | Counts, not lines | Large targets | A thumb read as approval |
+| Reactions and quick poll | A comment | No | Only a poll closes | Counts, not lines | Large targets | A thumb read as approval |
 | Before and after for each comment | A comment and a version | Yes, shows a cut-out | Right, or not yet | One pass, progress shown | Works, more scrolling | Needs saved versions |
 
 ## Options
 
 ### 1. Comment thread (`under-the-record`)
 
-A list of comments under the page, oldest first, with one level of replies. Best for: Any record people talk about: orders, customers, tasks, invoices, articles. Avoid when: Most comments are about one spot in a picture or a text. People then write "the second line on the left".
+A list of comments under the page, oldest first, with one level of replies. Best for: Any record people talk about: orders, customers, tasks, invoices, articles. Avoid when: Most comments are about one spot in a picture or a text. People then write "the second line on the left". In the test: Nothing to learn: read down, reply, resolve. The only effort is writing which part of the page you mean.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comments/under-the-record.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/under-the-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/under-the-record-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/under-the-record.html)
 
 ### 2. Comments beside the text (`margin-comments`)
 
-Select words and comment. The comment stands beside them in the margin. Best for: Reviewing documents, articles, contracts, help pages, quotes. Avoid when: The text is short, or you know the better wording: then suggest it.
+Select words and comment. The comment stands beside them in the margin. Best for: Reviewing documents, articles, contracts, help pages, quotes. Avoid when: The text is short, or you know the better wording: then suggest it. In the test: Reading and discussing happen in one place. Cards glide aside when one opens, which takes a moment to get used to.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comments/margin-comments.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/margin-comments.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/margin-comments-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/margin-comments.html)
 
 ### 3. Pinned annotations (`on-the-exact-spot`)
 
-Click a spot on a picture or page to leave a numbered pin with a comment. Best for: Designs, photos, floor plans, PDFs and web pages that several people review. Avoid when: The thing under review is a list or a long text.
+Click a spot on a picture or page to leave a numbered pin with a comment. Best for: Designs, photos, floor plans, PDFs and web pages that several people review. Avoid when: The thing under review is a list or a long text. In the test: Pointing replaces explaining. The list at the side keeps the pins manageable, but an open talk hides part of the page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comments/on-the-exact-spot.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/on-the-exact-spot.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/on-the-exact-spot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/on-the-exact-spot.html)
 
 ### 4. Suggested edits (`suggested-edits`)
 
-Change the text yourself. The owner accepts or declines each change. Best for: Texts with one owner and several people who know better: prices, dates, legal lines, translations. Avoid when: It is about an opinion or a question, or everybody may simply edit. Take versions-suggestions/track-changes when several people work on the exact words of a whole document; this one when readers send a few corrections to a page with one owner.
+Change the text yourself. The owner accepts or declines each change. Best for: Texts with one owner and several people who know better: prices, dates, legal lines, translations. Avoid when: It is about an opinion or a question, or everybody may simply edit. Take versions-suggestions/track-changes when several people work on the exact words of a whole document; this one when readers send a few corrections to a page with one owner. In the test: The quickest way from a mistake to the right words. It is a tool for wording only, and goes quiet when you want to talk.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comments/suggested-edits.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/suggested-edits.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/suggested-edits-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/suggested-edits.html)
 
 ### 5. Assigned comments (`comment-with-a-job`)
 
-Name a person and a day in a comment; it stays on their list until it is done. Best for: Reviews with a deadline, handovers, month end: comments that ask for something. Avoid when: You already have a task list people live in. Then turn the comment into a task there.
+Name a person and a day in a comment; it stays on their list until it is done. Best for: Reviews with a deadline, handovers, month end: comments that ask for something. Avoid when: You already have a task list people live in. Then turn the comment into a task there. In the test: Clear about who has to do what. After sending you see the job in the list, with the name and the day.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comments/comment-with-a-job.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/comment-with-a-job.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/comment-with-a-job-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/comment-with-a-job.html)
 
 ### 6. Reactions and quick poll (`quick-voices`)
 
-One press answers: a thumb under a comment, or a vote in a small poll. Best for: Thanks, "seen", "I agree", and small choices in a team. Avoid when: The answer has to count later: approvals, prices, contracts. A thumb is no signature.
+One press answers: a thumb under a comment, or a vote in a small poll. Best for: Thanks, "seen", "I agree", and small choices in a team. Avoid when: The answer has to count later: approvals, prices, contracts. A thumb is no signature. Not alone either: add it to a comment thread. In the test: Answering takes no thought and one press. It is an addition to comments, not a way to finish something.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comments/quick-voices.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/quick-voices.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/quick-voices-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/quick-voices.html)
 
 ### 7. Before and after for each comment (`before-and-after-check`)
 
-New idea, not seen in a product yet. A new version comes back: each comment shows its spot before and after. Say right or not yet. Best for: Work that goes back and forth: designs, brochures, web pages, plans, translations. Avoid when: There are no versions, or the person who does the work also decides if it is right.
+New idea, not seen in a product yet. A new version comes back: each comment shows its spot before and after. Say right or not yet. Best for: Work that goes back and forth: designs, brochures, web pages, plans, translations. Avoid when: There are no versions, or the person who does the work also decides if it is right. In the test: Like going down a checklist with the evidence beside it. Good for checking, no use for talking.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comments/before-and-after-check.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/before-and-after-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/before-and-after-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/before-and-after-check.html)
 
 ## Pitfalls
@@ -78,6 +78,35 @@ New idea, not seen in a product yet. A new version comes back: each comment show
 - A comment that asks for something, with nobody named. It is read by five people and done by none.
 - Telling everybody about every comment. Tell those who are named, those who wrote in the thread, and the owner.
 - Mixing notes for the team with comments a customer can read. If both exist, say at the box who will see it.
+
+## Test results
+
+agent-driven browser session, same goals on every option, at 1280 and 390 px. An earlier agent began from pictures alone and fixed what it found; a second agent repeated all goals on the final version with real clicks and taps, and the numbers are from that run. Presses count clicks, taps and drags, not typing, Enter in place of a press, or scrolling. The second agent knew the demos by then, so wrong turns are fewer than for a newcomer. Wrong turns on goals not reached count the places tried. Ease is the tester's judgement., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Comments on any record, or when you are not sure: **Comment thread**. All five goals reached at both widths in 1 to 3 presses, every first press right, and no difference between computer and phone except scrolling to the box.
+- Best for Somebody has to act on the comment: **Assigned comments**. Best scores of all seven: nothing below 6 of 7. Three presses gave Yuki the job, and one press showed what was done, by whom and when.
+- Best for Reviewing a picture, a page or a plan: **Pinned annotations**. All goals reached, and the place needs no words. Costs one wrong press at 1280 px, because the open talk covered its neighbour.
+- Best for Discussing a text: **Comments beside the text**. All goals reached with 1 to 3 presses, and the remark stands beside its words. One press more than a thread for a new comment at 1280 px.
+- Best for You know the right wording: **Suggested edits**. Two presses to correct, one to accept. It failed at naming a colleague and at finding an earlier decision, so keep comments next to it.
+- Best for A yes, a thanks or a vote: **Reactions and quick poll**. One press answered, the least of all. It could not finish a matter or look one up, so it belongs inside another option.
+- Best for Checking a new version against what was asked: **Before and after for each comment**. The new idea held up for that job: the forgotten request and the unasked price change were on the first screen at 1280 px. It failed at answering or naming a colleague, so use it after comments, not instead.
+
+Goals:
+1. Something on this page is wrong. Let the others know what it should be.
+2. A colleague is waiting to hear back from you. Say yes, or say what you know.
+3. One matter is finished, so get it out of the way. Then you learn it was not: bring it back.
+4. Yuki has to look into something. Make sure that she hears of it.
+5. Hard: you are told that a point from last week was dealt with. Find out what it was about and who dealt with it.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Comment thread | 5/5 | 2 | 5/5 | 6.4 | 5/5 | 2 | 5/5 | 6.2 | 0 |
+| Comments beside the text | 5/5 | 2.2 | 5/5 | 5.6 | 5/5 | 2.6 | 5/5 | 5.2 | 0 |
+| Pinned annotations | 5/5 | 2.2 | 4/5 | 5.8 | 5/5 | 3 | 5/5 | 5.6 | 1 |
+| Suggested edits | 3/5 | 2 | 3/5 | 4.4 | 3/5 | 2 | 3/5 | 4.4 | 6 |
+| Assigned comments | 5/5 | 2 | 5/5 | 6.8 | 5/5 | 2 | 5/5 | 6.8 | 0 |
+| Reactions and quick poll | 3/5 | 1.6 | 3/5 | 4.4 | 3/5 | 1.6 | 3/5 | 4 | 4 |
+| Before and after for each comment | 3/5 | 2.2 | 3/5 | 4.2 | 3/5 | 2.2 | 3/5 | 3.6 | 6 |
 
 ## Often used with it
 

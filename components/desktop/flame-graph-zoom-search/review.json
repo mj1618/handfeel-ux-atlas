@@ -1,0 +1,140 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "backend developer looking for a slow spot, mouse and keyboard, no manual",
+      "tasks": [
+        {
+          "task": "Find the function that burns the most time in its own code",
+          "completed": false,
+          "steps": 2,
+          "note": "The widest lit edge led to re::build_dfa at 9.2%. The right answer is mem::alloc, 13.1% spread over 34 places, and no screen showed that number."
+        },
+        {
+          "task": "Zoom into the image resizing branch and read a name that was hidden",
+          "completed": true,
+          "steps": 1,
+          "note": "One click on img::resize spelled out blend_rows and blend_pixels."
+        },
+        {
+          "task": "Work out what share of all time is spent on memory allocation",
+          "completed": true,
+          "steps": 1,
+          "note": "The mem button: 19.2% in 34 places."
+        },
+        {
+          "task": "Return to the full view in one action",
+          "completed": true,
+          "steps": 1,
+          "note": "0 or the Whole profile button."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "A function's own time was only shown for one place at a time, and adding up its places gave the time including its callees (18.1% for mem::alloc). The first task led to a confident wrong answer.",
+          "fixed": true,
+          "fix": "The footer gives own time over all places of the function, and the search total says how much is own code. Repeating the task shows 13.1% for mem::alloc."
+        },
+        {
+          "severity": "major",
+          "what": "After pressing a module button, clicking the search box and typing 'resize' searched for ^mem::resize and said that no function has that name.",
+          "fixed": true,
+          "fix": "A search written by a button is selected on the first click, so typing replaces it. What you typed yourself is still edited in place."
+        },
+        {
+          "severity": "major",
+          "what": "'Add up all' appears for the frame under the pointer, but on the way down to it the pointer crosses other frames and the button changes or goes away. The S key that does the same was not shown.",
+          "fixed": true,
+          "fix": "The button now shows its key, so S can be pressed while resting on the frame. After a click on the frame the button stays."
+        },
+        {
+          "severity": "minor",
+          "what": "While the pieces gathered, the total counted up: 0.4 seconds after typing it read 9.4%, half of the real share.",
+          "fixed": true,
+          "fix": "The final number is there at once. Only the strip moves."
+        },
+        {
+          "severity": "minor",
+          "what": "At 1000 px wide the label 'Of whole profile' touched its number.",
+          "fixed": true,
+          "fix": "More room and a fixed gap."
+        },
+        {
+          "severity": "minor",
+          "what": "One match was announced as 'in 1 places'.",
+          "fixed": true,
+          "fix": "Singular when it is one."
+        },
+        {
+          "severity": "minor",
+          "what": "In a short window (1000 by 600) the deepest frames are cut off at the top. The wheel and arrow keys reach them, but nothing says so, and a finger cannot scroll there.",
+          "fixed": false,
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "back-end developer reading a processor profile, mouse and then keyboard",
+    "feel": "Click, it widens, Escape, it is back: I could wander into thin frames without fear, and the footer kept the sums honest.",
+    "easy": [
+      "Zoom keeps the callers as faded bars, so a click on one goes back out to it",
+      "A wrong click on a frame 0.2% wide was undone with one Escape",
+      "The search total gives share of all time, own code and share of this view in one line",
+      "An unfinished regular expression is explained and the last good search stays"
+    ],
+    "hard": [
+      "The widest lit edge is re::build_dfa (9.2%), but mem::alloc spends more, 13.1% over 34 thin places. You see that only if you happen to rest on one of them; there is no list ranked by own time",
+      "Many frames in the full view are too thin for a name, so finding them means hovering or searching"
+    ],
+    "scores": {
+      "learnability": 3,
+      "efficiency": 4,
+      "comfort": 4,
+      "feedback": 4,
+      "forgiveness": 4,
+      "delight": 4
+    },
+    "tasks": [
+      {
+        "task": "Find the function that burns the most time in its own code",
+        "completed": true,
+        "steps": 2,
+        "note": "mem::alloc, 13.1% over all 34 places. The first look goes to re::build_dfa at 9.2%. Resting on an alloc frame shows the sum."
+      },
+      {
+        "task": "Zoom into the image resizing branch and read a name that was hidden",
+        "completed": true,
+        "steps": 1,
+        "note": "One click on img::resize. blend_ro… became img::blend_rows, and thin frames got the names realloc and lanczos."
+      },
+      {
+        "task": "Work out what share of all time is spent on memory allocation",
+        "completed": true,
+        "steps": 1,
+        "note": "The mem button: 19.2% of all samples in 34 places. S on mem::alloc alone gives 18.1%, of which 13.1% is its own code."
+      },
+      {
+        "task": "Return to the full view in one action",
+        "completed": true,
+        "steps": 1,
+        "note": "Whole profile, or 0. The search stays on."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 26,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 5.02
+    },
+    "openIssues": [
+      "minor: no ranked list of functions by own time, so the costliest one can be missed",
+      "minor: in a short window the deepest frames are cut off at the top without a sign (known from the earlier round, not tested again)"
+    ],
+    "verdict": "ship"
+  }
+}

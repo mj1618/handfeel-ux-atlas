@@ -61,7 +61,7 @@
   .lht-bin div i:nth-child(1) { background: var(--bad); }
   .lht-bin div i:nth-child(2) { background: repeating-linear-gradient(90deg, var(--warn) 0 3px, transparent 3px 5px); }
   .lht-bin div i:nth-child(3) { background: color-mix(in srgb, var(--text-muted) 45%, var(--bg)); }
-  .lht-bin em { font-style: normal; color: var(--text-muted); opacity: .8; }
+  .lht-bin em { font-style: normal; color: var(--text-muted); }
 
   .lht-rail { position: relative; border-left: 1px solid var(--border); background: var(--surface); cursor: pointer; touch-action: none; }
   .lht-rail canvas { position: absolute; inset: 0; }
@@ -76,7 +76,6 @@
   .lht-ask { position: absolute; inset: 0; display: flex; align-items: center; gap: 1ch; padding: 0 14px 0 24px; background: var(--surface-2); }
   .lht-ask input { flex: 1; min-width: 0; height: 24px; padding: 0; border: 0; outline: 0; background: none; caret-color: var(--accent); }
   .lht-ask b { color: var(--accent); }
-  .lht-ask.is-bad span { color: var(--bad); }
 
   .lht-keys { display: flex; align-items: center; gap: 4px; padding: 0 10px; background: var(--surface); }
   .lht-keys button { display: flex; align-items: center; gap: 7px; height: 28px; padding: 0 8px 0 4px; border: 0; border-radius: min(4px, var(--radius)); background: none; white-space: nowrap; }
@@ -174,7 +173,7 @@
     filters.forEach((f) => { f.n = 0; });
     for (const m of msgs) {
       const f = filters.find((x) => x.re.test(m.key));
-      if (f) { f.n++; continue; }
+      if (f && !marks.has(m.i)) { f.n++; continue; } // a marked line is never hidden
       vis.push(m.i); starts.push(rowsTotal); rowsTotal += m.rows;
     }
     count(); find();
@@ -186,6 +185,7 @@
     binMax = Math.max(1, ...bins.map((b) => b.e + b.w + b.i));
   }
   let re = null;
+  const noHits = () => msgs.some((m) => re?.test(m.key)) ? `Every line with "${query}" is hidden` : `No lines match "${query}"`;
   const find = () => { hits = re ? vis.filter((i) => re.test(msgs[i].key)) : []; };
 
   /* ---- drawing: only the rows on screen exist ---- */
@@ -216,7 +216,7 @@
         const m = msgs[vis[p]];
         const el = put(pool, pane, m.i, starts[p] * RH - t, () => { const d = document.createElement('div'); d.setAttribute('role', 'option'); d.innerHTML = lineHtml(m); d.q = re; d.m = m.i; return d; }, enter?.(m, starts[p] * RH - t));
         if (el.q !== re) { el.innerHTML = lineHtml(m); el.q = re; }
-        el.className = `lht-msg is-${m.lv}${m.i === focus ? ' is-on' : ''}${marks.has(m.i) ? ' is-mark' : ''}${pending && pending.re.test(m.key) ? ' is-going' : ''}`;
+        el.className = `lht-msg is-${m.lv}${m.i === focus ? ' is-on' : ''}${marks.has(m.i) ? ' is-mark' : ''}${pending && goes(m) ? ' is-going' : ''}`;
         el.setAttribute('aria-setsize', vis.length); el.setAttribute('aria-posinset', p + 1); el.setAttribute('aria-selected', m.i === focus);
         if (m.i === focus) on = el;
       }
@@ -271,7 +271,7 @@
     const m = msgs[focus], b = bins[binOf(m.t)];
     if (!$('note').classList.contains('is-note')) {
       if (mode === 'hist') $('note').textContent = b.first < 0 ? 'Nothing here' : `Opens at ${clock(m.t)} ${WORD[m.lv].trim()} ${m.who}: ${m.text}`;
-      else $('note').textContent = pending ? '' : query ? `${hits.length ? num(hits.length) : 'No'} ${hits.length === 1 ? 'line matches' : 'lines match'} "${query}"` : `lanternfish, ${clock(0, false)} to ${clock(SPAN, false)}`;
+      else $('note').textContent = pending ? '' : query ? (hits.length ? `${num(hits.length)} ${hits.length === 1 ? 'line matches' : 'lines match'} "${query}"` : noHits()) : `lanternfish, ${clock(0, false)} to ${clock(SPAN, false)}`;
     }
     $('crumb').innerHTML = mode === 'log' ? `<b>LOG</b> &gt; ${m.who}` : `<b>HISTOGRAM</b> &gt; ${NAMES[zoom]} per row &gt; full bar is ${num(binMax)} lines`;
     $('pos').textContent = mode === 'log' ? `${num(posOf(focus) + 1)}/${num(vis.length)}` : `${binOf(m.t) + 1}/${bins.length}`;
@@ -350,7 +350,7 @@
   }
   function shake(d) { if (!hf.reducedMotion) $(mode).animate([{ transform: 'none' }, { transform: `translateY(${-d * 7}px)` }, { transform: 'none' }], { duration: 160, easing: 'ease-out' }); }
   function nextOf(list, d, what) {
-    if (!list.length) return note(what === 'hit' ? (query ? `Nothing matches "${query}"` : 'Search first: press /') : 'No bookmarks yet: press M on a line');
+    if (!list.length) return note(what === 'hit' ? (query ? noHits() : 'Search first: press /') : 'No bookmarks yet: press M on a line');
     const p = lower(list, focus), i = d > 0 ? (list[p] === focus ? p + 1 : p) : p - 1;
     if (list[i] !== undefined) return mode === 'log' ? hop(list[i]) : openAt(list[i]);
     if (what === 'hit') { note(`No more matches ${d > 0 ? 'after' : 'before'} ${clock(msgs[d > 0 ? list.at(-1) : list[0]].t)}`); return shake(d); }
@@ -387,6 +387,7 @@
   }
 
   /* ---- hide lines like this one ---- */
+  const goes = (m) => pending.re.test(m.key) && !marks.has(m.i);
   function askHide() {
     if (mode !== 'log') return;
     if (pending) return doHide();
@@ -394,8 +395,9 @@
     const words = m.key.replace(port, '\u0001').split(' '), wild = words.map((w) => /[\d\u0001]/.test(w));
     const r = new RegExp('^' + words.map((w, i) => wild[i] ? (w.includes('\u0001') ? '\\S+(?: \\S+)?' : '\\S+') : w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join(' ') + '$');
     pending = { re: r, label: words.map((w, i) => wild[i] ? '*' : w).join(' ') };
-    const n = vis.filter((i) => r.test(msgs[i].key)).length;
-    $('ask').hidden = false; $('ask').className = 'lht-ask'; $('q').hidden = true; $('sign').textContent = 'hide'; $('found').textContent = `${pending.label}  \u2014  ${num(n)} ${n === 1 ? 'line' : 'lines'}. Enter hides, Esc keeps`;
+    const all = vis.filter((i) => r.test(msgs[i].key)).length, n = vis.filter((i) => goes(msgs[i])).length, kept = all - n;
+    if (!n) { pending = null; return note(`Marked lines stay: nothing else is like ${kept === 1 ? 'this one' : 'these'}`); }
+    $('ask').hidden = false; $('ask').className = 'lht-ask'; $('q').hidden = true; $('sign').textContent = 'hide'; $('found').textContent = `${pending.label}  \u2014  ${num(n)} ${n === 1 ? 'line' : 'lines'}${kept ? `, ${kept} marked stays` : ''}. Enter hides, Esc keeps`;
     render(); keys();
   }
   function closeAsk() { $('ask').hidden = true; $('q').hidden = false; $('sign').textContent = '/'; $('found').textContent = ''; }
@@ -409,19 +411,20 @@
     glide(() => render((x, y) => ({ y, o: 0 }))); railMarks(); chips(); setClock(true); keys();
   }
   function doHide() {
-    const f = pending; if (vis.every((i) => f.re.test(msgs[i].key))) { cancelHide(); return note('That would hide everything'); }
-    pending = null; closeAsk(); refilter(() => filters.push(f)); note(`Hid ${num(f.n)} lines. Shift+O brings them back`);
+    const f = pending; if (vis.every((i) => goes(msgs[i]))) { cancelHide(); return note('That would hide everything'); }
+    pending = null; closeAsk(); refilter(() => filters.push(f)); note(`Hid ${num(f.n)} ${f.n === 1 ? 'line' : 'lines'}. Shift+O brings ${f.n === 1 ? 'it' : 'them'} back`);
   }
-  function unhide(i = filters.length - 1) { if (!filters[i]) return note('Nothing is hidden'); const f = filters[i]; const n = f.n; refilter(() => filters.splice(i, 1)); note(`${num(n)} lines are back`); }
+  function unhide(i = filters.length - 1) { if (!filters[i]) return note('Nothing is hidden'); const f = filters[i]; const n = f.n; refilter(() => filters.splice(i, 1)); note(n === 1 ? '1 line is back' : `${num(n)} lines are back`); }
 
   /* ---- search: the view follows while you type, Esc puts you back ---- */
   let before = null;
-  function ask() { if (pending) cancelHide(); before = { focus, top: { ...top }, query, re, mode }; $('ask').hidden = false; $('ask').className = 'lht-ask'; $('q').value = ''; $('found').textContent = ''; $('q').focus(); }
+  function ask() { if (pending) cancelHide(); before = { focus, top: { ...top }, query, re, mode }; $('ask').hidden = false; $('ask').className = 'lht-ask'; $('q').value = ''; $('found').textContent = ''; $('q').focus(); keys(); }
   function typed() {
     const v = $('q').value; let r = null;
-    try { r = v ? new RegExp(v, /[A-Z]/.test(v) ? '' : 'i') : null; } catch { $('ask').classList.add('is-bad'); $('found').textContent = `unfinished pattern, still showing ${num(hits.length)}`; return; }
-    $('ask').classList.remove('is-bad'); re = r; query = v; find();
-    $('found').textContent = v ? `${hits.length ? num(hits.length) : 'no'} ${hits.length === 1 ? 'line' : 'lines'}` : '';
+    const how = /[A-Z]/.test(v) ? '' : 'i'; let plain = '';
+    try { r = v ? new RegExp(v, how) : null; } catch { r = new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), how); plain = ' with exactly this text'; }
+    re = r; query = v; find();
+    $('found').textContent = v ? `${hits.length ? num(hits.length) : 'no'} ${hits.length === 1 ? 'line' : 'lines'}${plain}` : '';
     if (hits.length && mode === 'log') { const h = hits[lower(hits, before.focus)] ?? hits.at(-1); focus = h; const y = yOf(); if (y < top.log || y + tall() > top.log + H()) top.log = y - Math.floor(H() / 3 / RH) * RH; setClock(true); }
     render(); railMarks();
   }
@@ -431,10 +434,10 @@
     if (keep && !query) { re = null; find(); }
     if (keep && hits.length && mode === 'hist') openAt(hits[lower(hits, from)] ?? hits.at(-1));
     const el = render(); railMarks(); keys();
-    if (keep && query) { if (hits.length) { flash(el); hopped(msgs[from].t, msgs[focus].t); } else note(`Nothing matches "${query}"`); speak(); }
+    if (keep && query) { if (hits.length) { flash(el); hopped(msgs[from].t, msgs[focus].t); } else return note(noHits()); speak(); }
   }
   $('q').addEventListener('input', typed);
-  $('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if (!$('ask').classList.contains('is-bad')) endAsk(true); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); endAsk(false); } });
+  $('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); endAsk(true); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); endAsk(false); } });
   $('q').addEventListener('blur', () => setTimeout(() => { if (before && document.activeElement !== $('q') && document.hasFocus()) endAsk(true); }, 0));
 
   function mark() {
@@ -444,6 +447,7 @@
 
   /* ---- keys and buttons share one table ---- */
   const DO = {
+    Enter: ['keep this search', () => endAsk(true)], Esc: ['back to where I was', () => endAsk(false)],
     e: ['next error', () => nextLevel('e', 1), () => nextLevel('e', -1)], w: ['next warning', () => nextLevel('w', 1), () => nextLevel('w', -1)],
     i: [() => mode === 'log' ? 'histogram' : 'log', () => swap()], z: ['finer', () => zoomBy(1), () => zoomBy(-1)],
     '/': ['search', ask], n: ['next hit', () => nextOf(hits, 1, 'hit'), () => nextOf(hits, -1, 'hit')],
@@ -451,11 +455,12 @@
     u: ['to mark', () => nextOf([...marks].filter((i) => vis[posOf(i)] === i).sort((a, b) => a - b), 1, 'mark'), () => nextOf([...marks].filter((i) => vis[posOf(i)] === i).sort((a, b) => a - b), -1, 'mark')],
   };
   function keys() {
-    const list = mode === 'log' ? ['e', 'w', 'i', '/', ...(query ? ['n'] : []), 'o', 'm', ...(marks.size ? ['u'] : [])] : ['e', 'w', 'i', 'z', 'Z', '/'];
+    const list = before ? ['Enter', 'Esc'] : mode === 'log' ? ['e', 'w', 'i', '/', ...(query ? ['n'] : []), 'o', 'm', ...(marks.size ? ['u'] : [])] : ['e', 'w', 'i', 'z', 'Z', '/'];
     const held = document.activeElement?.dataset?.k;
-    $('keys').innerHTML = list.map((k) => `<button type="button" data-k="${k}"><kbd>${k === 'Z' ? 'Shift+Z' : k.toUpperCase()}</kbd>${k === 'Z' ? 'coarser' : [].concat(DO[k][0]).map((x) => typeof x === 'function' ? x() : x)}</button>`).join('');
+    $('keys').innerHTML = list.map((k) => `<button type="button" data-k="${k}"><kbd>${k === 'Z' ? 'Shift+Z' : k.length > 1 ? k : k.toUpperCase()}</kbd>${k === 'Z' ? 'coarser' : [].concat(DO[k][0]).map((x) => typeof x === 'function' ? x() : x)}</button>`).join('');
     if (held) ($('keys').querySelector(`[data-k="${held}"]`) || view).focus({ preventScroll: true });
   }
+  $('keys').addEventListener('mousedown', (e) => { if (before) e.preventDefault(); }); // the field keeps focus until its button is pressed
   $('keys').addEventListener('click', (e) => { const k = e.target.closest('button')?.dataset.k; if (k) quiet(); if (k) k === 'Z' ? zoomBy(-1) : DO[k][1](); });
   $('chips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { unhide(+b.dataset.f); view.focus({ preventScroll: true }); } });
   function blink(k) { const b = $('keys').querySelector(`[data-k="${k}"]`); if (b) { b.classList.add('is-hit'); setTimeout(() => b.classList.remove('is-hit'), 130); } }
@@ -463,7 +468,7 @@
     if (e.ctrlKey || e.metaKey || e.altKey || e.target === $('q')) return;
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, page = Math.floor(H() / RH) - 2, onButton = e.target.closest?.('button');
     if (!/^(Shift|Tab|CapsLock)$/.test(e.key)) quiet();
-    if (DO[k]) { if (k === 'z' && mode !== 'hist') return; blink(k === 'z' && e.shiftKey ? 'Z' : k); (e.shiftKey && DO[k][2] || DO[k][1])(); }
+    if (DO[k] && k !== 'Enter') { if (k === 'z' && mode !== 'hist') return note('Z works in the histogram: press I first'); blink(k === 'z' && e.shiftKey ? 'Z' : k); (e.shiftKey && DO[k][2] || DO[k][1])(); }
     else if (k === 'ArrowDown') step(1); else if (k === 'ArrowUp') step(-1);
     else if (k === 'PageDown' || (k === ' ' && !onButton)) step(page); else if (k === 'PageUp') step(-page);
     else if (k === 'Home') hop(vis[0]); else if (k === 'End') hop(vis.at(-1));

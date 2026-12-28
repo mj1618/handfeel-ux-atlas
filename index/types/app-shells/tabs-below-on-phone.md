@@ -3,11 +3,11 @@
 
 A sidebar on a computer, a bar with four places at the bottom of a phone.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools used at a desk and while moving: warehouses, field work, shops, care
-- Avoid when: The product is only used at a desk, or no four places clearly lead on the phone
+- Avoid when: The product is only used at a desk, or no four places clearly lead on the phone. Take phone-navigation/bottom-bar when you only need the bar on the phone; this one when you need one frame for computer, tablet and phone
 - Gains: On the phone the main places are one tap away and always in view; Each place keeps where you were in it; The same links and addresses work on every device; Counts are seen without opening a menu
 - Costs: 56 px of every phone screen; Somebody has to decide which four, and defend it; Two forms of navigation to design and test; Fights with other things at the bottom: main buttons, toasts, the keyboard
 - Seen in: Android adaptive navigation: bar on small windows, rail on larger ones

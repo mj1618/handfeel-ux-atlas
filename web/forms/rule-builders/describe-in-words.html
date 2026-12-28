@@ -38,7 +38,7 @@
   }
 
   /* this option */
-  .ask { display: grid; gap: 10px; max-width: 760px; } .ask .ui-textarea { min-height: 76px; font-size: var(--fs-16); line-height: 24px; } .ask__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .ask__foot p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); flex: 1 1 220px; }
+  .ask { display: grid; gap: 10px; max-width: 760px; } .ask .ui-textarea { min-height: 76px; field-sizing: content; max-height: 240px; font-size: var(--fs-16); line-height: 24px; } .ask__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .ask__foot p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); flex: 1 1 220px; }
   .tries { display: grid; justify-items: start; gap: 8px; } .tries h2, .read h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .tries .ui-btn { height: auto; min-height: var(--h-lg); padding-block: 7px; white-space: normal; text-align: left; font-weight: var(--fw-regular); }
   .build { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: start; } .read { min-width: 0; } .read > p { margin: 2px 0 12px; color: var(--text-muted); }
   .bit { display: grid; grid-template-columns: 168px minmax(0, 1fr) 36px; gap: 2px 16px; padding: 12px 0; border-top: 1px solid var(--line); align-items: start; } .bit q { quotes: "“" "”"; color: var(--text-muted); line-height: 20px; padding-top: 1px; overflow-wrap: anywhere; } .bit__is { min-width: 0; display: grid; gap: 8px; } .bit__is > p { margin: 0; } .bit__is > .ui-small { color: var(--text-muted); } .bit .ui-spread { margin-block: -4px; } .bit > .ui-btn { margin-top: -7px; color: var(--text-muted); }
@@ -49,12 +49,18 @@
   .sk { display: grid; gap: 14px; padding: 14px 0; max-width: 640px; }
   @media (max-width: 960px) { .build { grid-template-columns: minmax(0, 1fr); gap: 28px; } .seen { padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--line-press); } }
   @media (max-width: 640px) { .bit { grid-template-columns: minmax(0, 1fr) 44px; } .bit q { grid-column: 1; } .bit__is { grid-column: 1 / 3; grid-row: 2; } .bit .ui-spread { margin-block: -4px; } .bit > .ui-btn { grid-column: 2; grid-row: 1; } .bit .cond { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 0; } .bit .cond__f { grid-column: 1 / 3; } .bit .cond__o { grid-column: 1; } .bit .cond__v { grid-column: 2; } .bit .cond:is(.is-wide, :has(.pickv)) > .cond__o { grid-column: 1 / 3; } .bit .cond:is(.is-wide, :has(.pickv)) > .cond__v { grid-column: 1 / 3; } .ask__foot .ui-btn { width: 100%; } .bit__pick .ui-segment { width: 100%; } .bit__pick .ui-segment > button { flex: 1; min-height: 40px; padding-inline: 6px; } .bit__pick .ui-segment small { display: none; } }
+  /* changes that wait for Save: on a phone the two buttons stand at the bottom, near the thumb */
+  @media (max-width: 640px) {
+    html:has(#drop:not([hidden])) { --bar-bottom: 72px; } html:has(#drop:not([hidden])) .ui-page { padding-bottom: 96px; }
+    .ui-pagehead__actions:has(#drop:not([hidden])) { position: fixed; inset: auto 0 0; z-index: 5; display: flex; gap: 8px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line-press); }
+    .ui-pagehead__actions:has(#drop:not([hidden])) > * { flex: 1; } .ui-pagehead__actions:has(#drop:not([hidden])) > span > #save { width: 100%; } .ui-pagehead__actions:has(#drop:not([hidden])) > [data-ui-menu] { display: none; }
+  }
 </style>
 </head>
 <body>
 <main class="ui-main">
   <div class="ui-page ui-page--wide">
-    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>New order rule</h1><span class="ui-badge" id="on">Off</span></div><div class="ui-pagehead__actions"><button class="ui-btn" id="save" hidden>Turn on rule</button></div></header>
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>New order rule</h1><span class="ui-badge" id="on">Off</span></div><div class="ui-pagehead__actions"><button class="ui-btn" id="drop" hidden>Discard</button><button class="ui-btn" id="save" hidden>Turn on rule</button></div></header>
     <form class="ask" id="ask"><label class="ui-label" for="text">What should happen, and to which orders?</label><textarea class="ui-textarea" id="text" maxlength="400" placeholder="Such as: hold big orders from new customers"></textarea>
       <div class="ask__foot"><button class="ui-btn ui-btn--primary" id="go"><span id="go-t">Write the rule</span></button><p id="tip"></p></div></form>
     <section class="tries" id="tries"><h2>For example</h2><button class="ui-btn" type="button" data-try>Hold big orders from new customers unless they pick up in store</button><button class="ui-btn" type="button" data-try>Ask the customer to confirm orders over $300 when the billing address is different</button><button class="ui-btn" type="button" data-try>Tag express orders going overseas</button></section>
@@ -145,6 +151,19 @@
         : `<input class="ui-input" ${at('v')} autocomplete="off" aria-label="${f.name}, text" placeholder="${c.f === 'code' ? 'Such as SUMMER15' : 'Such as @company.com'}" value="${esc(c.v)}">`;
     return `${field}${op}<span class="cond__v">${value}</span>`;
   }
+  /* Typing ahead in a select works only while it stays in the page. So a redraw swaps everything around the one in use, never that one. */
+  function redraw(holder, html, focus) {
+    const used = document.activeElement, box = document.createElement('div'); box.innerHTML = html;
+    const twin = used?.tagName === 'SELECT' && used.id === focus && holder.contains(used) && [...box.querySelectorAll('select')].find((s) => s.id === focus);
+    if (!twin) { holder.replaceChildren(...box.childNodes); if (focus) document.getElementById(focus)?.focus({ focusVisible: false }); return; }
+    const swap = (now, next) => {
+      if (now === used) { $('option[value=""]', used)?.remove(); return; }
+      if (now !== holder) for (const a of next.attributes) now.setAttribute(a.name, a.value);
+      const mine = [...now.childNodes].find((n) => n.contains(used)), its = [...next.childNodes], at = its.findIndex((n) => n.contains(twin));
+      [...now.childNodes].forEach((n) => { if (n !== mine) n.remove(); }); mine.before(...its.slice(0, at)); mine.after(...its.slice(at + 1)); swap(mine, its[at]);
+    };
+    swap(holder, box);
+  }
   /** Listens on root. get(key) gives the condition; changed(key, whole) is called after each change; whole: other controls are needed now. */
   function listen(root, get, changed) {
     const vals = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'ui-popover ui-popover--flush', id: 'vals' })); vals.setAttribute('popover', 'auto'); vals.setAttribute('role', 'dialog'); vals.setAttribute('aria-label', 'Choose values');
@@ -177,28 +196,31 @@
   /* ================================================================ this option */
   const id = (x) => document.getElementById(x);
   /* The demo has no model behind it: a small list of phrases stands in for one. guess: other readings to choose from. */
-  const num = (t) => parseFloat(t.replace(/[^\d.]/g, '')), not = (m) => /unless|except|not /.test(m);
+  const num = (t) => parseFloat(t.replace(/[^\d.]/g, '')), not = (m) => /unless|except|not |ignor|skip|leave out|apart|exclud/.test(m);
+  const NO = '(?:(?:but |and )?(?:unless|except|not|ignore|ignoring|skip|leave out|apart from|excluding)(?: (?:when|if|for|those|the|orders|ones|people|customers))* )?', WHO = '(?:(?:they|they’re|it|it’s|is|are|who|that|which|for|orders|people|customers|want to|will) )*', say2 = (s) => new RegExp(s);
   const KNOWN = [
     [/(?:over|above|more than|worth more than|bigger than) \$?([\d,]+)(?! items)/, (m) => ({ c: C('total', 'more', num(m[1])) })],
     [/(?:under|below|less than) \$?([\d,]+)(?! items)/, (m) => ({ c: C('total', 'less', num(m[1])) })],
     [/more than ([\d,]+) items/, (m) => ({ c: C('items', 'more', num(m[1])) })],
     [/(?:very )?(?:big|large|expensive|high[- ]value)(?: orders?)?/, () => ({ c: C('total', 'more', 500), guess: [250, 500, 1000], why: 'You gave no amount, so $500 is a guess.' })],
     [/small(?: orders?)?/, () => ({ c: C('total', 'less', 50), guess: [30, 50, 100], why: 'You gave no amount, so $50 is a guess.' })],
-    [/(?:from |by )?(?:(?:brand[- ])?new|first[- ]time) (?:customers?|buyers?|people)|first orders?/, () => ({ c: C('before', 'is', 0), why: 'New is read as no earlier orders.' })],
+    [/(?:from |by )?(?:(?:someone|somebody|anyone|people|customers?|buyers?) )?(?:who )?(?:has |have )?(?:never|not) (?:yet )?(?:bought|ordered|purchased|shopped)(?: anything)?(?: from us| with us| here)?(?: before)?/, () => ({ c: C('before', 'is', 0) })],
+    [/(?:from |by )?(?:(?:brand[- ])?new|first[- ]time) (?:customers?|buyers?|people|shoppers?)|(?:from |by )?(?:(?:someone|somebody|anyone|people|customers?|buyers?) )?who(?: is| are|’s|’re) (?:brand[- ])?new|(?:their )?first (?:orders?|purchases?)/, () => ({ c: C('before', 'is', 0), why: 'New is read as no earlier orders.' })],
     [/(?:from |by )?(?:regulars?|returning customers?|regular customers?)/, () => ({ c: C('before', 'more', 3), why: 'Regular is read as more than 3 earlier orders.' })],
-    [/(?:unless |except (?:when |if )?|not )?(?:they |it is |it’s |for )?(?:pick(?:ed|ing)? ?up|collect(?:ed|ion)?)(?: in store| from the store)?/, (m) => ({ c: C('ship', not(m[0]) ? 'not' : 'is', ['Pick up in store']) })],
-    [/(?:unless |except |not )?express(?: orders?| delivery)?/, (m) => ({ c: C('ship', not(m[0]) ? 'not' : 'is', ['Express']) })],
-    [/(?:going |shipped |sent |delivered )?(?:overseas|abroad|international(?:ly)?|outside australia)/, () => ({ c: C('country', 'not', ['Australia']), why: 'Overseas is read as any country but Australia.' })],
+    [say2(`${NO}${WHO}(?:pick(?:ed|ing|s)? ?(?:it |them |this )?up|collect(?:ed|ion|ing|s)?)(?: it| them)?(?: themselves| in person)?(?: in store| in the store| from the store| from us)?`), (m) => ({ c: C('ship', not(m[0]) ? 'not' : 'is', ['Pick up in store']) })],
+    [say2(`${NO}${WHO}express(?: orders?| delivery)?`), (m) => ({ c: C('ship', not(m[0]) ? 'not' : 'is', ['Express']) })],
+    [say2(`${NO}${WHO}(?:going |shipped |sent |delivered )?(?:overseas|abroad|international(?:ly)?|outside australia)`), (m) => ({ c: C('country', not(m[0]) ? 'is' : 'not', ['Australia']), why: 'Overseas is read as any country but Australia.' })],
     [/(?:when |if |with )?(?:the |a )?(?:billing (?:address )?(?:and delivery (?:address )?)?(?:is |are )?different|different billing(?: address)?)(?: from (?:the )?delivery(?: address)?)?/, () => ({ c: C('addr', 'is', ['Different from delivery']) })],
+    [/(?:when |if |where |with )?(?:the |a )?(?:card|billing) address (?:is not|isn’t|does not match|doesn’t match|is different (?:from|to)|differs from|other than)(?: the same as)? ?(?:the delivery (?:address|one)|where it(?: is|’s) (?:being )?(?:sent|going)|the delivery)?/, () => ({ c: C('addr', 'is', ['Different from delivery']) })],
     [/(?:paid |paying )?(?:with |by )?pay later/, () => ({ c: C('pay', 'is', ['Pay later']) })],
     [/(?:paid |paying )?(?:with |by )?bank transfer/, () => ({ c: C('pay', 'is', ['Bank transfer']) })],
   ];
-  const DOES = [[/ask (?:the )?customers? to confirm(?: it| them)?|confirm/, 'ask the customer to confirm it'], [/tag|mark|label|flag/, 'add the tag “Check”'], [/hold(?: back)?|stop|check|review|pause/, 'hold it for a check']];
-  const FILL = new Set('a an all any and the of from for to in on when if that which orders order customers customer with is are they it them their its me please every new until i we somebody someone looks look at before packed goes going only but unless except anything everything something purchase purchases sale sales buyer buyers people person anyone who worth costing dollars place places placed make makes made then just automatically'.split(' '));
+  const DOES = [[/ask (?:the )?customers? to confirm(?: it| them)?|confirm/, 'ask the customer to confirm it'], [/(?:just )?(?:put |add )?(?:a |the )?(?:tag|mark|label|flag)/, 'add the tag “Check”'], [/hold(?: back)?|stop|check|review|pause/, 'hold it for a check']];
+  const FILL = new Set('a an all any and the of from for to in on when if that which orders order customers customer with is are they it them their its me please every new until i we somebody someone looks look at before instead dollars bucks packed goes going only but unless except anything everything something purchase purchases sale sales buyer buyers people person anyone who worth costing dollars place places placed make makes made then just automatically spend spends spending spent cost costs'.split(' '));
   function read(text) {
     const t = ` ${text.toLowerCase().replace(/'/g, '’').replace(/\s+/g, ' ')} `; let rest = t; const bits = []; let act = null;
     // "also ..." or "or anything ..." starts a second rule. Mixing its conditions into this one would change what this one means.
-    const two = t.search(/[.;,]? (?:and )?also | or (?:anything|any |orders|when |if |those)/); if (two > 8) { const q = t.slice(two).replace(/^[.;, ]+/, '').trim(); bits.push({ at: two, q, c: null, second: true }); rest = t.slice(0, two) + ' '; }
+    const two = t.search(/[.;,]? (?:and )?also | or (?!more |less |so )/); if (two > 8) { const q = t.slice(two).replace(/^[.;, ]+/, '').trim(); bits.push({ at: two, q, c: null, second: true }); rest = t.slice(0, two) + ' '; }
     for (const [re, make] of KNOWN) { const m = rest.match(re); if (m) { bits.push({ at: t.indexOf(m[0]), q: m[0].trim(), ...make(m) }); rest = rest.replace(m[0], ' | '); } }
     for (const [re, a] of DOES) { const m = rest.match(re); if (m) { act = { at: t.indexOf(m[0]), q: m[0].trim(), act: a }; rest = rest.replace(m[0], ' | '); break; } }
     for (const part of rest.split(/[|,.;]| and | or /)) { const w = part.trim().split(' ').filter(Boolean); if (w.some((x) => !FILL.has(x.replace(/[^a-z]/g, '')) && /[a-z]{3}/.test(x))) { while (w.length && FILL.has(w[0])) w.shift(); while (w.length && FILL.has(w.at(-1))) w.pop(); bits.push({ at: t.indexOf(w[0]), q: w.join(' '), c: null }); } }
@@ -208,13 +230,19 @@
   let R = null, on = false, more = false, mine = {}, myAct = null;
   const used = () => R.bits.filter((b) => b.c && !blank(b.c)).map((b) => b.c);
   function bit(b, i) {
-    const c = b.c, left = `<q>${esc(b.q)}</q>`, x = `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-drop="${i}" aria-label="Leave out “${esc(b.q)}”">${icon('x', 'sm')}</button>`;
+    const c = b.c, left = `<q>${esc(b.q.replace(/[.,;]$/, ''))}</q>`, x = `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-drop="${i}" aria-label="Leave out “${esc(b.q)}”">${icon('x', 'sm')}</button>`;
     if (b.second) return `<div class="bit" data-bit="${i}">${left}<div class="bit__is"><p><span class="ui-badge ui-badge--warn">Not used</span></p><p class="ui-small">This is a second rule. One is written at a time, so leave it out here and write it next.</p></div>${x}</div>`;
-    if (!c) return `<div class="bit" data-bit="${i}">${left}<div class="bit__is"><p><span class="ui-badge ui-badge--warn">Not used</span></p><p class="ui-small">Orders have no field for this, so the rule leaves it out.</p><div class="ui-row"><button class="ui-btn ui-btn--sm" data-fix="${i}">Choose a condition</button></div></div>${x}</div>`;
+    if (!c) return `<div class="bit" data-bit="${i}">${left}<div class="bit__is"><p><span class="ui-badge ui-badge--warn">Not used</span></p><p class="ui-small">This was not understood, so the rule leaves it out.</p><div class="ui-row"><button class="ui-btn ui-btn--sm" data-fix="${i}">Choose a condition</button></div></div>${x}</div>`;
     const how = b.open ? `<div class="cond${c.op === 'between' ? ' is-wide' : ''}" data-cond="${i}">${parts(c, `b${i}`)}</div>`
       : b.guess ? `<p><b>${esc(FIELDS[c.f].name)}</b> ${OPS.number[c.op]}</p><div class="bit__pick"><span class="ui-segment" role="group" aria-label="Amount">${b.guess.map((g) => `<button type="button" data-guess="${i}" value="${g}" aria-pressed="${g === c.v}">${usd(g)}<small>${plural(RECENT.filter((o) => used().every((y) => test(o, y === c ? { ...c, v: g } : y))).length, 'order')}</small></button>`).join('')}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-fix="${i}">Other</button></div>`
         : `<div class="ui-spread"><span>${c.f === 'before' ? `<b>${esc(say(c).replace(/^./, (m) => m.toUpperCase()))}</b></span>` : `<b>${esc(FIELDS[c.f].name)}</b> ${OPS[FIELDS[c.f].kind][c.op]} <b>${esc(c.op === 'none' ? '' : Array.isArray(c.v) ? either(c.v) : FIELDS[c.f].money ? usd(c.v) : c.v)}</b></span>`}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-fix="${i}" aria-label="Change ${FIELDS[c.f].name.toLowerCase()}">Change</button></div>`;
     return `<div class="bit" data-bit="${i}">${left}<div class="bit__is">${how}${b.why && !b.open ? `<p class="ui-small">${esc(b.why)}</p>` : ''}</div>${x}</div>`;
+  }
+  const snapped = () => JSON.stringify([used(), R.act.act]), dirty = () => on && snapped() !== kept, all = () => JSON.stringify([R, id('text').value, mine, myAct]); let kept, keptAll;
+  /* a rule that is on changes only when it is saved: nobody wants half an amount to be live */
+  function head() {
+    const d = dirty(); id('on').textContent = !on ? 'Off' : d ? 'On, not saved' : 'On'; id('save').textContent = d ? 'Save changes' : on ? 'Turn off rule' : 'Turn on rule';
+    id('save').classList.toggle('ui-btn--primary', !on || d); id('drop').hidden = !d;
   }
   let speak;
   function count() {
@@ -222,15 +250,15 @@
     id('n').textContent = n ? plural(n, 'order') : 'No orders'; id('of').textContent = u.length ? `match, of ${whole(RECENT.length)} in the last 30 days` : 'That is every order of the last 30 days';
     id('reads').innerHTML = `When ${esc(u.map(say).join(' and ') || 'any order comes in')}, <b>${esc(R.act.act)}</b>.`;
     id('list').innerHTML = hits.slice(0, more ? 40 : 4).map((o) => orderRow(o)).join(''); id('list').hidden = !n; id('all').hidden = n <= 4; id('all').textContent = more ? 'Show fewer' : n > 40 ? 'Show 40' : `Show all ${n}`;
-    clearTimeout(speak); speak = setTimeout(() => ui.say(`${n ? plural(n, 'order') : 'No orders'} match`), 700);
+    head(); clearTimeout(speak); speak = setTimeout(() => ui.say(`${n ? plural(n, 'order') : 'No orders'} match`), 700);
   }
   function draw(focus) {
     const guess = R.bits.filter((b) => b.guess).length, off = R.bits.filter((b) => !b.c).length, odd = R.bits.some((b) => !b.c && !b.second);
     id('sub').textContent = off ? `${off === 1 ? 'One part was' : `${off} parts were`} not ${odd ? 'understood' : 'used'}. Look at ${off === 1 ? 'it' : 'them'} before you turn the rule on.` : guess ? 'Each part of your text, and how it was read. Check the guess.' : 'Each part of your text, and how it was read.';
-    id('bits').innerHTML = `<div class="bit"><q>${esc(R.act.q || 'no action written')}</q><div class="bit__is">${R.act.open ? `<span class="ui-select act"><select id="act" aria-label="What happens">${DOES.map(([, a]) => `<option value="${esc(a)}"${a === R.act.act ? ' selected' : ''}>${esc(a.replace(/^./, (m) => m.toUpperCase()))}</option>`).join('')}</select></span>` : `<div class="ui-spread"><span>Then <b>${esc(R.act.act)}</b></span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="act-fix" aria-label="Change what happens">Change</button></div>`}${R.act.none ? '<p class="ui-small">You did not say what should happen, so this is a guess.</p>' : ''}</div></div>` + R.bits.map(bit).join('');
-    id('save').textContent = on ? 'Turn off rule' : 'Turn on rule'; id('on').textContent = on ? 'On' : 'Off'; count(); if (focus) (id(focus) ?? $(focus))?.focus({ focusVisible: false });
+    redraw(id('bits'), `<div class="bit"><q>${esc(R.act.q || 'no action written')}</q><div class="bit__is">${R.act.open ? `<span class="ui-select act"><select id="act" aria-label="What happens">${DOES.map(([, a]) => `<option value="${esc(a)}"${a === R.act.act ? ' selected' : ''}>${esc(a.replace(/^./, (m) => m.toUpperCase()))}</option>`).join('')}</select></span>` : `<div class="ui-spread"><span>Then <b>${esc(R.act.act)}</b></span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="act-fix" aria-label="Change what happens">Change</button></div>`}${R.act.none ? '<p class="ui-small">You did not say what should happen, so this is a guess.</p>' : ''}</div></div>` + R.bits.map(bit).join(''), focus);
+    count(); if (focus) (id(focus) ?? $(focus))?.focus({ focusVisible: false });
   }
-  const view = (v) => { id('tries').hidden = v !== 'empty'; id('wait').hidden = v !== 'wait'; id('out').hidden = v !== 'out'; id('save').hidden = v !== 'out'; id('go').setAttribute('aria-busy', v === 'wait'); id('go').classList.toggle('ui-btn--primary', v !== 'out'); id('save').classList.toggle('ui-btn--primary', v === 'out' && !on); id('go-t').textContent = v === 'out' ? 'Write it again' : 'Write the rule'; id('tip').textContent = v === 'out' ? 'What you changed by hand stays, as long as its words are still in the text.' : 'Nothing is turned on until you say so.'; };
+  const view = (v) => { id('tries').hidden = v !== 'empty'; id('wait').hidden = v !== 'wait'; id('out').hidden = v !== 'out'; id('save').hidden = v !== 'out'; id('go').setAttribute('aria-busy', v === 'wait'); id('go').classList.toggle('ui-btn--primary', v !== 'out'); if (v === 'out') head(); else id('drop').hidden = true; id('go-t').textContent = v === 'out' ? 'Update rule' : 'Write the rule'; id('tip').textContent = v === 'out' ? 'What you changed by hand stays, as long as its words are still in the text.' : 'Nothing is turned on until you say so.'; };
   function write(now) {
     const text = id('text').value.trim(); if (!text) { id('text').focus(); ui.toast('Write a few words first', { kind: 'warn' }); return; }
     const done = () => { R = read(text); R.bits.forEach((b) => { if (mine[b.q]) { b.c = mine[b.q]; b.guess = null; b.why = 'Changed by you.'; } }); if (myAct && myAct.q === R.act.q) { R.act.act = myAct.act; R.act.none = false; } view('out'); draw(now ? null : 'head'); };
@@ -249,7 +277,8 @@
   });
   id('bits').addEventListener('change', (e) => { if (e.target.id !== 'act') return; R.act.act = e.target.value; R.act.none = false; myAct = { q: R.act.q, act: e.target.value }; count(); });
   id('all').onclick = () => { more = !more; count(); };
-  id('save').onclick = (e) => { if (e.detail > 1) return; const i = R.bits.findIndex((b) => !b.c || blank(b.c)); if (!on && i >= 0) { ui.toast(`Decide about “${R.bits[i].q}” first`, { kind: 'warn', replace: 'on' }); (id(`b${i}-v`) ?? id(`b${i}-list`) ?? id(`b${i}-f`) ?? $(`[data-fix="${i}"]`) ?? $(`[data-drop="${i}"]`)).focus(); return; } on = !on; view('out'); draw(); ui.toast(on ? 'Rule is on for new orders' : 'Rule is off', { kind: on ? 'good' : 'info', replace: 'on' }); };
+  id('save').onclick = (e) => { if (e.detail > 1) return; if (on && !dirty()) { on = false; head(); ui.toast('Rule is off', { kind: 'info', replace: 'on' }); return; } const i = R.bits.findIndex((b) => !b.c || blank(b.c)); if (i >= 0) { ui.toast('Look at the part that is not used first', { kind: 'warn', replace: 'on' }); const el = (id(`b${i}-v`) ?? id(`b${i}-list`) ?? id(`b${i}-f`) ?? $(`[data-fix="${i}"]`) ?? $(`[data-drop="${i}"]`)); el.focus(); el.scrollIntoView({ block: 'center' }); return; } const was = on; on = true; kept = snapped(); keptAll = all(); head(); ui.toast(was ? 'Changes saved' : 'Rule is on for new orders', { kind: 'good', replace: 'on' }); };
+  id('drop').onclick = () => { const was = all(), to = (s) => { let t; [R, t, mine, myAct] = JSON.parse(s); id('text').value = t; draw(); }; to(keptAll); id('save').focus({ focusVisible: false }); ui.toast('Changes discarded', { kind: 'info', replace: 'on', action: 'Undo', onAction() { to(was); } }); };
   id('text').value = TEXT[ui.state] ?? (ui.state === 'empty' ? '' : TEXT.default);
   if (ui.state === 'empty') view('empty'); else if (ui.state === 'writing') view('wait'); else write(true);
 })();

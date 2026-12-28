@@ -3,47 +3,17 @@
   "name": "Flame Graph with Zoom and Matched Share",
   "origin": "sourced",
   "summary": "See where a program spends its time as stacked bars, click to zoom into any frame, search to add up its share.",
-  "description": "Every rectangle is a function and its width is the share of samples it appeared in; callers sit below, callees above. Click a frame and its two edges slide out to the full width while names appear as they fit; the callers stay behind as faded bars that lead back. A lit top edge marks time a function spends in its own code. Search highlights every match and then pushes all the scattered pieces together into one block along the bottom, so the total is something you watch add up.",
+  "description": "Every rectangle is a function and its width is the share of samples it appeared in; callers sit below, callees above. Click a frame and its two edges slide out to the full width while names appear as they fit; the callers stay behind as faded bars that lead back. A lit top edge marks time a function spends in its own code. Search highlights every match and then pushes all the scattered pieces together into one block along the bottom, so you see where the total comes from. The total also says how much of it is own code, because a function scattered over many places never shows one wide lit edge.",
   "level": "component",
   "tier": "specialist",
   "usefulness": 35,
-  "formFactors": [
-    "desktop"
-  ],
+  "formFactors": ["desktop"],
   "category": "data-viz",
-  "domains": [
-    "developer",
-    "science"
-  ],
-  "styles": [
-    "dense-pro",
-    "minimal"
-  ],
-  "interactions": [
-    "tap",
-    "hover",
-    "keyboard",
-    "type",
-    "scroll"
-  ],
-  "aka": [
-    "flamegraph",
-    "icicle graph",
-    "stack trace visualisation",
-    "CPU profile",
-    "profiler view",
-    "call stack chart",
-    "partition chart"
-  ],
-  "tags": [
-    "zoomable",
-    "hierarchy",
-    "profiling",
-    "search-total",
-    "part-to-whole",
-    "performance",
-    "self-time"
-  ],
+  "domains": ["developer", "science"],
+  "styles": ["dense-pro", "minimal"],
+  "interactions": ["tap", "hover", "keyboard", "type", "scroll"],
+  "aka": ["flamegraph", "icicle graph", "stack trace visualisation", "CPU profile", "profiler view", "call stack chart", "partition chart"],
+  "tags": ["zoomable", "hierarchy", "profiling", "search-total", "part-to-whole", "performance", "self-time"],
   "sources": [
     {
       "title": "Flame Graphs",
@@ -74,20 +44,12 @@
     }
   ],
   "differsFromSource": "Colours follow the module instead of random warm hues. Ours are the animated zoom, the lit edge for a function's own time, the strip that gathers scattered matches into one block, stepping through matches, same-name marks on hover, module buttons, arrow-key movement and the animated flip to an icicle layout. The profile is one fixed, generated set of 252 frames; there is no file loading and no comparison between two profiles.",
-  "whenToUse": [
-    "Part-to-whole data in a deep hierarchy: profiles, disk usage, bundle size, cost breakdowns",
-    "Finding the few wide items among thousands",
-    "When the same item recurs in many branches and its total matters"
-  ],
-  "whenNotToUse": [
-    "Showing order or duration over time; use a trace timeline",
-    "Shallow data, where a sorted bar chart is easier to read",
-    "First-time audiences without a sentence on what width means"
-  ],
+  "whenToUse": ["Part-to-whole data in a deep hierarchy: profiles, disk usage, bundle size, cost breakdowns", "Finding the few wide items among thousands", "When the same item recurs in many branches and its total matters"],
+  "whenNotToUse": ["Showing order or duration over time; use a trace timeline", "Shallow data, where a sorted bar chart is easier to read", "First-time audiences without a sentence on what width means"],
   "controls": [
     {
       "input": "Hover or focus a frame",
-      "does": "Shows its name, samples, own time and share at the bottom, and marks other frames with the same name. Rest on a cut-off name to see it in full"
+      "does": "Shows its name, samples, own time and share at the bottom, plus its own time over every place it occurs, and marks other frames with the same name. Rest on a cut-off name to see it in full"
     },
     {
       "input": "Click / Enter",
@@ -119,11 +81,11 @@
     },
     {
       "input": "S or Add up all",
-      "does": "Searches for the current function's name everywhere"
+      "does": "Searches for the current function's name everywhere, and shows its total and its own time"
     },
     {
       "input": "Module buttons",
-      "does": "Add up everything in one module"
+      "does": "Add up everything in one module. Click the search box afterwards and type to replace it"
     },
     {
       "input": "Click a piece in the bottom strip",
@@ -139,17 +101,8 @@
     }
   ],
   "portingNotes": "Build one merged tree from folded stacks, store start and width in samples, and draw to a canvas; hit testing is depth plus a binary search. Animate the zoom by holding one frame and moving its two screen edges linearly, which avoids the swerve you get from animating offset and scale. Total only outermost matches, or recursion counts twice. In SwiftUI use Canvas with one accessibility element moved over the current frame; in Compose use Canvas with semantics on a proxy.",
-  "tasks": [
-    "Find the function that burns the most time in its own code",
-    "Zoom into the image resizing branch and read a name that was hidden",
-    "Work out what share of all time is spent on memory allocation",
-    "Return to the full view in one action"
-  ],
-  "related": [
-    "process-tree-signal-menu",
-    "heatmap-outlier-explainer",
-    "log-histogram-time-hop"
-  ],
+  "tasks": ["Find the function that burns the most time in its own code", "Zoom into the image resizing branch and read a name that was hidden", "Work out what share of all time is spent on memory allocation", "Return to the full view in one action"],
+  "related": ["process-tree-signal-menu", "heatmap-outlier-explainer", "log-histogram-time-hop"],
   "created": "2026-12-28",
-  "a11y": "The graph is one tab stop with the tree role. Its single tree item sits over the current frame and carries the name, samples, share of the whole, share of the view, own time and whether it matched; each move is announced. Arrow keys follow the picture, so Up is always up, also when flipped. Search totals, errors in a pattern and zooms are announced. Text on every tint is checked in code against 4.5:1 for the active theme. With reduced motion, zoom, flip and gathering are instant. Known gaps: only the current frame is exposed to assistive tech, not the whole tree; frames can be one pixel wide, so a pointer needs zoom or Next match to reach them; module hues are not distinguishable in every theme, so names carry the meaning."
+  "a11y": "The graph is one tab stop with the tree role. Its single tree item sits over the current frame and carries the name, samples, share of the whole, share of the view, own time here and over all places, and whether it matched; each move is announced. Arrow keys follow the picture, so Up is always up, also when flipped. Search totals, errors in a pattern and zooms are announced. Text on every tint is checked in code against 4.5:1 for the active theme. With reduced motion, zoom, flip and gathering are instant. Known gaps: only the current frame is exposed to assistive tech, not the whole tree; frames can be one pixel wide, so a pointer needs zoom or Next match to reach them; module hues are not distinguishable in every theme, so names carry the meaning."
 }

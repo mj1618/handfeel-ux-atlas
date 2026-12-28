@@ -11,7 +11,7 @@
 <style>
   .rst {
     --tool: var(--accent); --on-tool: var(--on-accent);
-    position: relative; display: grid; grid-template-rows: 288px 46px minmax(0, 1fr); width: 100%; height: 100%; min-height: 620px; overflow: hidden;
+    position: relative; display: grid; grid-template-rows: 288px 46px minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); width: 100%; height: 100%; min-height: 620px; overflow: hidden;
     background: var(--bg); color: var(--text); font-size: 13px; line-height: 18px; user-select: none; -webkit-user-select: none;
   }
   .rst.is-position { --tool: var(--warn); --on-tool: var(--bg); }
@@ -47,7 +47,7 @@
   .rst-tools button { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border-radius: calc(var(--radius) * .5); font-weight: 550; }
   .rst-tools button[aria-pressed=true] { background: var(--tool); color: var(--on-tool); }
   .rst kbd { font: 12px/18px var(--font-mono); }
-  .rst-say { flex: 1; min-width: 0; padding: 0 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); }
+  .rst-say { flex: 1; min-width: 0; margin: 0 10px; max-height: 34px; line-height: 17px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--text-muted); }
   .rst-time { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
   .rst-time b { font: 600 17px/24px var(--font-mono); }
   .rst-time i { font-style: normal; color: var(--text-muted); }
@@ -487,14 +487,19 @@
   const say = (t) => { put($('say'), t); if (!hf.preview) hf.announce(t); };
   function flash(d) { if (!d) return; $('diff').textContent = `${d < 0 ? '\u2212' : '+'}${secs(Math.abs(d))}`; $('diff').classList.add('is-on'); clearTimeout(diffTimer); diffTimer = setTimeout(() => $('diff').classList.remove('is-on'), 1800); }
   function bar() { $('undo').disabled = !past.length; $('redo').disabled = !future.length; for (const [id, l, w] of [['undo', past, 'Undo'], ['redo', future, 'Redo']]) { const e = l.at(-1); $(id).title = e ? `${w} ${e.label}` : w; $(id).setAttribute('aria-label', $(id).title); } put($('total'), `of ${mmss(total(model))}`); }
-  function set(m, direct) { model = m; if (!find(m, selected)) selected = null; head = clamp(head, 0, Math.max(0, total(m) - 1)); show(m, direct); panel(); bar(); heads(); ruler(); }
+  function set(m, direct) { model = m; if (!find(m, selected)) selected = null; head = clamp(head, 0, Math.max(0, total(m) - 1)); show(m, direct); panel(); bar(); heads(); ruler(); const f = document.activeElement; if (f?.disabled && selected) els.get(selected)?.el.focus({ preventScroll: true }); } // a button that has just run out must not drop the keyboard
   function commit(m, label, text, merge) {
     if (JSON.stringify(m) === JSON.stringify(model)) { set(model); return false; }
     const e = past.at(-1), t = performance.now(), d = total(m) - total(model);
     if (merge && e?.merge === merge && t - e.t < 900) e.t = t; else past.push({ m: model, label, merge, t });
     future.length = 0; set(m); flash(d); if (text) say(text); return true;
   }
-  function step(from, to, word) { if (drag) return; const e = from.pop(); if (!e) return; const d = total(e.m) - total(model); to.push({ m: model, label: e.label }); set(e.m); flash(d); say(`${word} ${e.label}`); }
+  function step(from, to, word) { if (drag) return; const e = from.pop(); if (!e) return; const d = total(e.m) - total(model);
+    to.push({ m: model, label: e.label }); const was = model, lost = !document.activeElement || document.activeElement === document.body || $('scroll').contains(document.activeElement);
+    set(e.m); const back = [...e.m.story, ...e.m.att].find((c) => c.kind !== 'gap' && !find(was, c.id)); // what came back is what you want to look at next
+    if (back) pick(back.id, lost); else if (!selected && e.m.story.length) pick(e.m.story[0].id, lost); else if (!e.m.story.length && lost) $('back').focus();
+    flash(d); say(`${word} ${e.label}`);
+  }
   const undo = () => step(past, future, 'Undid:'), redo = () => step(future, past, 'Redid:');
   function pick(id, focus) { selected = id; if (id) focusId = id; for (const [k, n] of els) { n.el.setAttribute('aria-selected', k === id); n.el.tabIndex = k === focusId ? 0 : -1; } panel(); if (focus && id) { els.get(id)?.el.focus({ preventScroll: true }); reveal(id); } }
   function reveal(id) { const n = els.get(id), sc = $('scroll'); if (!n) return; const l = PAD + n.tx, r = l + n.tw; if (l < sc.scrollLeft + 20) sc.scrollLeft = l - 40; else if (r > sc.scrollLeft + sc.clientWidth - 20) sc.scrollLeft = Math.min(l - 40, r - sc.clientWidth + 40); }
@@ -517,7 +522,7 @@
       const near = story ? model.story[i + 1]?.id || model.story[i - 1]?.id : c.parent, had = document.activeElement?.dataset?.id === id;
       m = remove(model, id, what === 'gap'); const g = what === 'gap' ? m.story[Math.min(i, m.story.length - 1)].id : near;
       selected = find(m, g) ? g : m.story[0]?.id ?? null; focusId = selected;
-      commit(m, `delete ${c.name}`, `${c.name} deleted, ${what === 'gap' ? 'its gap stays' : story ? 'the rest closed up' : 'nothing else moved'}${orphans(model, m, id)}`); if (had && selected) els.get(selected)?.el.focus({ preventScroll: true }); else if (had) $('back').focus();
+      commit(m, `delete ${c.name}`, `${c.name} deleted, ${what === 'gap' ? 'its gap stays' : story ? 'the rest closed up' : 'nothing else moved'}${orphans(model, m, id)}`); if (had && selected) els.get(selected)?.el.focus({ preventScroll: true }); else if (!selected && !hf.preview) $('back').focus();
     } else if (what === 'shorter' || what === 'longer') trimBy('r', what === 'longer' ? MIN : -MIN);
   }
   function trimBy(edge, d) { const c = find(model, selected); if (!c) return; const r = trim(model, c.id, edge, d, position()); if (!commit(r.m, `trim ${c.name}`, `${c.name}, ${secs(find(r.m, c.id)?.dur ?? 0)}`, 'trim' + c.id + edge) || r.spent) say(c.dur <= MIN && !r.spent ? 'Half a second is the shortest' : 'No more source to use'); }
@@ -590,7 +595,7 @@
   const absOfAny = (m, id) => { const a = m.att.find((k) => k.id === id); return a ? absOf(m, a) : starts(m)[id]; };
   function moveTo(cx, cy) {
     drag.cx = cx; drag.cy = cy;
-    if (!drag.live) { if (Math.hypot(cx - drag.x0, cy - drag.y0) < (drag.edge ? 2 : 5)) return; drag.live = true; drag.s0 = $('scroll').scrollLeft; skim = null; $('skim').hidden = true; if (playing) toggle(false); pick(drag.id); panel(); document.body.style.cursor = drag.edge ? 'ew-resize' : 'grabbing'; }
+    if (!drag.live) { if (Math.hypot(cx - drag.x0, cy - drag.y0) < (drag.edge ? 2 : 5)) return; drag.live = true; drag.s0 = $('scroll').scrollLeft; skim = null; $('skim').hidden = true; if (playing) toggle(false); pick(drag.id); panel(); $('diff').classList.remove('is-on'); if (!drag.ghost) put($('say'), `${drag.edge ? 'Trimming' : 'Moving'} ${find(model, drag.id).name}. Escape puts it back`); document.body.style.cursor = drag.edge ? 'ew-resize' : 'grabbing'; }
     follow();
   }
   function clean() { float = null; for (const k of ['slot', 'over', 'tip']) $(k).hidden = true; shiftTo = 0; document.body.style.cursor = ''; document.querySelectorAll('.rst-edge').forEach((e) => e.classList.remove('is-hot', 'is-spent')); }
@@ -607,7 +612,12 @@
     return true;
   }
   function cancel(quiet) { const d = drag; drag = null; if (!d?.live) return; clean(); set(d.base); if (!quiet) say(`Cancelled. ${find(d.base, d.id).name} is back where it was`); }
-  function autoscroll(dt) { const sc = $('scroll'), r = sc.getBoundingClientRect(), l = drag.cx - r.left - 46, q = drag.cx - r.right + 46, v = l < 0 ? l : q > 0 ? q : 0; if (!v || drag.edge) return false; const b = sc.scrollLeft; sc.scrollLeft += clamp(v, -60, 60) * 14 * dt; if (sc.scrollLeft !== b) { follow(); return true; } return false; }
+  function autoscroll(dt) { const sc = $('scroll'), r = sc.getBoundingClientRect(), l = drag.cx - r.left - 46, q = drag.cx - r.right + 46, v = l < 0 ? l : q > 0 ? q : 0; 
+    if (!v || drag.edge) { drag.owed = 0; return false; }
+    if (v < 0 ? sc.scrollLeft <= 0 : sc.scrollLeft >= sc.scrollWidth - sc.clientWidth - 1) return false;
+    drag.owed = (drag.owed || 0) + clamp(v, -60, 60) * 14 * dt; const whole = Math.trunc(drag.owed); // the browser drops fractions of a pixel, so save them up
+    if (whole) { drag.owed -= whole; sc.scrollLeft += whole; follow(); } return true;
+  }
 
   const sc = $('scroll'); let scrub = null, captured = null;
   sc.addEventListener('pointerdown', (e) => {

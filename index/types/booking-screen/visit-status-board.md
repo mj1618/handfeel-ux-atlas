@@ -4,12 +4,12 @@
 Four columns from Expected to To pay show where everybody is and how long they wait.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Clinics, vets, garages and salons where people wait, change rooms and pay at the end
 - Avoid when: One person works alone, or people arrive and simply start. Take team-schedulers/who-is-here when only the front desk needs to know; this one when the whole team moves people between rooms
 - Gains: Waiting time is in plain sight, longest on top; Free and busy rooms are places on the board; The whole team sees the same thing, also on a screen on the wall
-- Costs: Only true if everybody presses when something happens; Shows the next hour only; Needs about 1,000 px for all four columns
+- Costs: Only true if everybody presses when something happens; Shows the next hour, and cannot book, move or refill a time; Needs about 1,000 px for all four columns
 - Seen in: Digitail Flowboard (stages, time in stage, staff screen), SKED front desk (lobby and a column per room)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/visit-status-board.html (add `?state=long-wait`, `?state=screen`, `?state=closing`, `?state=not-loaded`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/visit-status-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/visit-status-board-phone.jpg)
@@ -26,20 +26,22 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Somebody comes: “Here”. The card goes to Waiting and the clock starts.
-2. “Take to Room 2”. If their room is busy the button is “Choose another room” and opens the free ones.
-3. “Finished” frees the room and moves the card to To pay, or to Gone if it is paid already.
-4. “Mark $96 paid” ends the visit.
-5. With a mouse a card can also be dragged to a column or onto a room.
+2. “Take to Room 2”. If their own room is busy and one other is free, the button names that one. If several are free it says “Choose another room” and opens them.
+3. In a room while the person who treats them is still busy: “Waiting for Priya, who is with Marcus”, the minutes go on, and the button is “Back to Waiting”.
+4. “Finished” frees the room and moves the card to To pay, or to Gone if it is paid already.
+5. “Mark $96 paid” ends the visit.
+6. With a mouse a card can also be dragged to a column or onto a room.
 
 ## Behaviour
 
 - Waiting counts from arrival. From 10 minutes it is amber, from 20 minutes red with “tell them why”.
-- In a room the bar fills with the booked time. Over time it says “3 min over” in amber.
+- In a room the bar fills with the booked time, from when the treatment starts. Over time it is full and says “3 min over” in amber.
 - One visit per room. A busy room refuses and says who is in it.
 - A new minute redraws the board every 60 seconds, but not while a menu is open or a card is held.
 - Every step can be undone in the message, and one step back is in the menu.
 - Choosing one person hides other people’s cards but still shows their rooms as busy.
 - Screen view shows first names with one letter, larger, without buttons.
+- “Did not come” says how long the person who treats is now free: “Tom is free until 11:45 am.”
 
 ## States
 
@@ -88,3 +90,11 @@ One column at a time. Four large figures on top are the switch: Expected, Waitin
 - [Front desk check-in list](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/front-desk.md): A large list of who comes next, with Here, Form and Paid as buttons in each row.
 - [Resource day schedule](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/resource-day-schedule.md): One column per person or room over the day, with the waiting list beside it.
 - [Front desk arrivals list](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
+
+## Tested by agents, not by people
+
+- Feel: You read it from across the room. Each card has one large next step, but it only knows the present hour.
+- Reached 4 of 10 goals, 1.6 presses on average, ease 3.7 of 7
+- Easy: Seeing the longest wait and the free room without a press; One press per step, with Undo
+- Hard: Booking, moving or refilling: not possible; On a phone rooms and waiting people are not in sight together
+- Verdict: ship

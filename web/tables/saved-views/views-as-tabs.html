@@ -178,7 +178,7 @@
   wrap.addEventListener('click', (e) => {
     const s = e.target.closest('[data-sort]'); if (s) return change((n) => { const id = s.dataset.sort; n.sort = [id, n.sort[0] === id ? -n.sort[1] : COL[id].type === 'text' ? 1 : -1]; });
     if (e.target.closest('#more')) { shownRows += 50; return drawList(); }
-    if (e.target.closest('#unfilter')) { query = ''; if (byId('q')) byId('q').value = ''; change((n) => Object.assign(n, { status: [], due: '', owner: '', state: '', min: '' })); $('#wrap').focus(); }
+    if (e.target.closest('#unfilter')) { query = ''; if (byId('q')) byId('q').value = ''; change((n) => Object.assign(n, { status: [], due: '', owner: '', state: '', min: '' })); $('#wrap').focus({ preventScroll: true }); }
   });
   let lastWidth = 0; new ResizeObserver(() => { if (Math.abs(wrap.clientWidth - lastWidth) > 1) { lastWidth = wrap.clientWidth; keep(drawList); } }).observe(wrap);
   if (byId('q')) byId('q').addEventListener('input', (e) => { query = e.target.value.trim(); shownRows = 50; drawList(); });
@@ -305,7 +305,7 @@
   document.addEventListener('click', fillMenu, true); document.addEventListener('keydown', fillMenu, true);
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-act]')?.dataset.act, d = e.target.closest('[data-do]')?.dataset.do, v = target;
-    if (d === 'reset') { reset(); wrap.focus({ focusVisible: false }); } if (d === 'save') { save(); wrap.focus({ focusVisible: false }); }
+    if (d === 'reset') { reset(); wrap.focus({ focusVisible: false, preventScroll: true }); } if (d === 'save') { save(); wrap.focus({ focusVisible: false, preventScroll: true }); }
     if (d === 'ok') { delete view().note; redraw(); } if (d === 'keep-old') { const n = view().note; delete view().note; const c = add(`${view().name}, my version`, 'me', n.old); openView(c.id); ui.toast(`“${c.name}” is a view only you see`); }
     if (a === 'rename') { byId('re-name').value = v.name; byId('re-err').hidden = true; byId('re-name').removeAttribute('aria-invalid'); setTimeout(() => { ui.open('d-name'); byId('re-name').select(); }); }
     if (a === 'copy') copyView(v); if (a === 'delete') removeView(v);

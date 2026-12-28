@@ -3,7 +3,7 @@
 
 Check the invoice, add a note, and send it to a colleague who pays.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. An invoice page only offers Pay, and approval lives in the accounting tools of larger companies. A small company forwards the email, and the payer has to ask whether it is right. Here the invoice page takes the approval, the note and the booking, and hands them to the payer. Closest: approving from an email, and naming another payer. We found no product where the receiver does both on the page. It could fail if the link reaches the wrong hands, or if approvals must stay in the company system.
@@ -95,6 +95,7 @@ Invoice first, then the panel. A bar at the bottom shows the amount and "Pass it
 - [Share checkout with the payer](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/share-checkout-with-payer.md) in Pricing and plan pickers: Pick the plan, then send a link so the person with the company card can pay.
 - [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
 - [Purchase order checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
+- [Dispute a line and pay the rest](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/dispute-line-pay-rest.md): Mark the line that is wrong, say why, and pay the rest now.
 
 ## Tested by agents, not by people
 

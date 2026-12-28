@@ -4,10 +4,10 @@
 Set who must approve up to which amount, and try the limits on an example.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Companies where purchases, bills, discounts or refunds need different people at different amounts.
-- Avoid when: One person approves everything, or the approver depends on department and supplier as well: use a decision table.
+- Avoid when: You need the page where somebody answers: this one only sets the rules. Also not if the approver depends on department and supplier: use a decision table.
 - Gains: Small things need no approval at all; The rules are visible instead of in somebody’s head; The example answers “who gets this?” before saving; Shows how much work a new limit saves
 - Costs: One rule only: the amount; People may split a purchase to stay under a limit; Limits get old: look at them once a year
 - Seen in: Ramp (approval matrix with amount ranges, test of a workflow), Brex (review above an amount), HubSpot (approval above a discount)
@@ -26,7 +26,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Flow
 
-1. Type an amount in the example: its row is marked and the path shows each person in turn
+1. Type an amount in the example: its row is marked “Your example” and the path shows each person in turn
 2. Change a limit from 500 to 1,000 and leave the field: the counts change, with the old number below: 47 purchases, was 41
 3. Press Add in a row and choose a person. They are put in order of rank
 4. Add a limit: a new row above the last one, with double the amount of the limit before it, already selected for typing
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - New limits apply to new purchases. Those that are waiting keep their approver
 - Purchases from one supplier on one day are added up, so that splitting does not help. Not in the demo
 - Other currencies are converted at the rate of the day of asking. Not in the demo
+- After an amount is changed, Tab goes to the next field and the first press on another button counts: the counts are drawn again after that
 - At most three people in a row. Every save is kept with who and when
 
 ## States
@@ -94,3 +95,12 @@ Each range is a block: amount and remove on one line, the people below, then the
 - [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md): Decide who may see and do what, and check that it is right.
 - Alternative to [Open shifts and swaps](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/open-shifts-and-swaps.md) in Shift rosters: Staff take open shifts, or swap and give away their own, without calling the planner.
 - Alternative to [Autonomy level per task](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
+
+## Tested by agents, not by people
+
+- Feel: Clear for a page of rules: an example shows at once who would be asked. It needs an answer page beside it.
+- Reached 2 of 12 goals, 0.8 presses on average, ease 3 of 7
+- Easy: Seeing who must approve an amount; Finding a rule that points to somebody who left
+- Hard: Finding the example on a phone; Everything about answering a request
+- Still open: Only sets the rules: combine it with a page where people answer
+- Verdict: ship-with-caveats

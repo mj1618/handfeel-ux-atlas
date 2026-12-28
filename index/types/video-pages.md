@@ -31,12 +31,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Watch page with up next list (`player-with-up-next-list`)
 
-The player and its facts on the left, a list of what to watch next on the right. Best for: Libraries where people watch one thing after another: webinars, product tutorials, a video channel, training clips. Avoid when: There is only one recording, or people come to find one sentence in it. In the test: Nothing to learn. Going on is the easiest thing on the page, finding a remark is not.
+The player and its facts on the left, a list of what to watch next on the right. Best for: Libraries where people watch one thing after another: webinars, product tutorials, a video channel, training clips. Avoid when: There is only one recording, or people come to find one sentence in it. In the test: Nothing to learn. Going on is the easiest thing here. Finding a remark means reading.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-up-next-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-up-next-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-up-next-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/player-with-up-next-list.html)
 
 ### 2. Player with transcript (`player-with-transcript`)
 
-Everything that is said stands beside the video. Search it, press a sentence, hear it. Best for: Meetings, interviews, sales calls, webinars and lectures, where people look for one thing that was said. Avoid when: The picture carries the meaning (music, product films), or nobody will check the text. In the test: Like searching a document that can talk. With one remembered word it is the quickest of the six.
+Everything that is said stands beside the video. Search it, press a sentence, hear it. Best for: Meetings, interviews, sales calls, webinars and lectures, where people look for one thing that was said. Avoid when: The picture carries the meaning (music, product films), or nobody will check the text. In the test: Like searching a document that can talk. One word from memory is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-transcript.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-transcript.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-transcript-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/player-with-transcript.html)
 
 ### 3. Recording with chapters (`chaptered-recording-page`)
@@ -46,7 +46,7 @@ The recording is a list of named parts with pictures. Press one to play only tha
 
 ### 4. Player with timed comments (`player-with-timed-comments`)
 
-Comments hang at their second: faces on the time line, the talk beside the video. Best for: Screen recordings for colleagues, review of a video before it goes out, training where people ask questions. Avoid when: The audience is the open public and nobody answers, or there will be two comments at most. In the test: Good for talking about a video, weak for looking something up in it.
+Comments hang at their second: faces on the time line, the talk beside the video. Best for: Screen recordings for colleagues, review of a video before it goes out, training where people ask questions. Avoid when: The audience is the open public and nobody answers, or there will be two comments at most. In the test: Good for talking about a video. For looking something up you hope that somebody commented there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-timed-comments.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-timed-comments.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-timed-comments-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/player-with-timed-comments.html)
 
 ### 5. Series page with episodes (`show-page-with-episodes`)
@@ -78,28 +78,28 @@ The video fills the whole width on a dark ground. Everything else is below it. B
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Find something that was said, from one remembered word: **Player with transcript**. The hard goal took a word and one press on the sentence, at both sizes. The other pages needed long scrolling, opening a part, or pointing along the time line.
-- Best for Watch one thing after another: **Watch page with up next list**. The next one was one press on the right without scrolling. In the theatre page it was at the far end, and in the others it is one small link.
-- Best for Get one part out of a long recording, or send only that part: **Recording with chapters**. The sum was found and played with one press, because the line under the name already said it. A link to a part stops when the part is over.
-- Best for A series people follow or mostly listen to: **Series page with episodes**. Any other episode was one press, the first kept its place, and playing went on while searching and changing the season.
-- Best for Talk about a video with colleagues: **Player with timed comments**. It is the only page where a remark keeps its second: the film paused at 4:32, the comment went in at 4:32. For looking something up it was among the weakest.
-- Best for Slides or films with small details: **Theatre mode page**. It had the largest picture at 1280 px. Finding a remark and going on both took the longest scrolls, so offer it as a mode and not as the only page.
+- Best for Find something that was said, from one remembered word: **Player with transcript**. One word and one press played the sentence at both sizes. On the other pages it took reading, guessing a part and listening, or a comment that happened to hang there.
+- Best for Watch one thing after another: **Watch page with up next list**. The next one was one press on the right without scrolling. In the theatre page it was at the far end, in three others one small row or link.
+- Best for Get one part out of a long recording, or send only that part: **Recording with chapters**. The right part was one press, because the line under its name said what it is about. A link to a part stops when the part is over.
+- Best for A series people follow or mostly listen to: **Series page with episodes**. Any other episode was one press, the first kept its place, and playing went on while looking around. For one sentence it was the slowest, because it has no transcript.
+- Best for Talk about a video with colleagues: **Player with timed comments**. The only page where a remark keeps its second. Looking something up worked only where somebody had commented, otherwise by sliding along the time line.
+- Best for Slides or films with small details: **Theatre mode page**. The largest picture at 1280 px. Parts, transcript and next all needed a scroll, and on a phone nothing is gained, so offer it as a mode.
 
 Goals:
-1. I have ten minutes. Get it going, and have them talk a bit quicker.
-2. They did a sum for how big a basket must be before postage costs nothing. Play me that.
-3. Somebody mentioned what one country overseas costs to send to. Only a passing remark. Play that sentence.
-4. Give me an address that opens right there, for a colleague.
-5. Done with this one. Put on whatever comes after it.
+1. Get it going, then halt it where it is.
+2. Take me to the place where they deal with people who live a long way off.
+3. How long does it take them to get one box ready? Let me hear that sentence.
+4. Point a colleague at exactly that spot.
+5. This one is done. Go on with whatever comes after it.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Watch page with up next list | 5/5 | 1.8 | 5/5 | 5.8 | 5/5 | 2 | 5/5 | 4.8 | 1 |
-| Player with transcript | 5/5 | 2.8 | 5/5 | 5.6 | 5/5 | 2 | 5/5 | 5.8 | 1 |
-| Recording with chapters | 5/5 | 1.8 | 5/5 | 6.2 | 5/5 | 1.8 | 5/5 | 5 | 0 |
-| Player with timed comments | 5/5 | 1.6 | 4/5 | 5.2 | 5/5 | 1.6 | 4/5 | 5.4 | 0 |
-| Series page with episodes | 5/5 | 1.8 | 5/5 | 5.8 | 5/5 | 2.4 | 4/5 | 5.6 | 0 |
-| Theatre mode page | 5/5 | 1.8 | 5/5 | 4.8 | 5/5 | 1.8 | 5/5 | 4.6 | 0 |
+| Watch page with up next list | 5/5 | 1.6 | 5/5 | 6 | 5/5 | 1.8 | 5/5 | 5 | 0 |
+| Player with transcript | 5/5 | 1.8 | 5/5 | 6.2 | 5/5 | 1.8 | 5/5 | 6 | 0 |
+| Recording with chapters | 5/5 | 1.6 | 5/5 | 6.2 | 5/5 | 1.6 | 5/5 | 5.2 | 0 |
+| Player with timed comments | 5/5 | 1.4 | 5/5 | 5.4 | 5/5 | 1.4 | 5/5 | 5.2 | 0 |
+| Series page with episodes | 5/5 | 2 | 5/5 | 5.6 | 5/5 | 2.2 | 5/5 | 5.6 | 0 |
+| Theatre mode page | 5/5 | 1.6 | 5/5 | 4.8 | 5/5 | 1.6 | 5/5 | 4.6 | 0 |
 
 ## Often used with it
 

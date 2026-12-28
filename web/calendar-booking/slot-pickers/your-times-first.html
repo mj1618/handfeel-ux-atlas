@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a visit: your days and times first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { --w: 920px; }
+  /* ---- Shared by every option of this type: the card, the times, the details, the confirmation ---- */
+  h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } p { text-wrap: pretty; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--w, 880px)); padding: 32px 24px; }
+  .book__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 4px 24px; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+  .book__head p { color: var(--text-muted); } .zone { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); line-height: 28px; }
+  .group { margin-bottom: 8px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .slot { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; transition: border-color var(--dur-1), background var(--dur-1); }
+  .slot:hover { border-color: var(--accent); background: linear-gradient(var(--wash-accent), var(--wash-accent)) var(--surface); }
+  .slot:active { background: var(--wash-3); }
+  .slot.is-gone, .slot.is-gone:hover { border-style: dashed; border-color: var(--line); background: none; color: var(--text-muted); font-weight: var(--fw-regular); text-decoration: line-through; cursor: default; }
+  .moving { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 24px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+  /* the time is held while the details are filled in */
+  .details { display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+  .held { display: grid; gap: 16px; align-content: start; justify-items: start; padding: 24px; border-right: 1px solid var(--line); }
+  .held h2, .done h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .facts { display: grid; gap: 4px; padding: 0; list-style: none; } .facts li { display: flex; gap: 8px; } .facts .ui-icon { flex: none; margin-top: 0; color: var(--text-muted); }
+  .hold { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .you { display: grid; gap: 20px; align-content: start; padding: 24px; max-width: 480px; } .you .ui-btn--primary { justify-self: start; } .you .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin-top: -8px; }
+  .done { display: grid; gap: 20px; justify-items: start; padding: 32px 24px; } .done__t { display: flex; gap: 12px; align-items: flex-start; } .done__t > .ui-icon { flex: none; width: 28px; height: 28px; color: var(--good); } .done__t.is-off > .ui-icon { color: var(--text-muted); }
+  .done__t p { margin-top: 4px; color: var(--text-muted); } .done .ui-dl { width: min(440px, 100%); } .acts { display: flex; flex-wrap: wrap; gap: 8px; } #forBox { margin-top: 8px; }
+  @media (max-width: 760px) {
+    .details { grid-template-columns: minmax(0, 1fr); } .held { border-right: 0; border-bottom: 1px solid var(--line); gap: 12px; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0; } .book.ui-card { border-width: 0 0 1px; border-radius: 0; box-shadow: none; min-height: 100vh; }
+    .book__head { padding: 16px; } .moving { padding: 10px 16px; } .held, .you, .done { padding: 20px 16px; } .slot { min-height: 44px; }
+    .you { max-width: none; } .you .ui-btn--primary { width: 100%; justify-self: stretch; } .zone { line-height: 20px; }
+  }
+
+  /* ---- This option ---- */
+  .both { display: grid; grid-template-columns: 448px minmax(0, 1fr); } .wish { padding: 20px 24px 24px; border-right: 1px solid var(--line); } .fits { padding: 20px 24px 24px; min-width: 0; }
+  #clear { margin: -8px 0; } .both h2 { font-size: var(--fs-16); line-height: 28px; font-weight: var(--fw-strong); } .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; } .note { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .grid { width: calc(100% + 8px); margin: 12px -4px 20px; table-layout: fixed; border-collapse: separate; border-spacing: 4px; } .grid col:first-child { width: 96px; } .grid th, .grid td { padding: 0; font-weight: var(--fw-regular); }
+  .all { display: grid; align-content: center; width: 100%; min-height: 32px; padding: 0 4px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-weight: var(--fw-medium); cursor: pointer; } .all:hover { background: var(--wash-1); } .all:active { background: var(--wash-3); }
+  tbody .all { min-height: 44px; width: calc(100% + 8px); margin-left: -8px; padding-left: 8px; text-align: left; } .all small { font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); white-space: nowrap; }
+  .cell { display: grid; place-items: center; height: 44px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); cursor: pointer; transition: background var(--dur-1), border-color var(--dur-1); } .cell:hover { border-color: var(--accent); }
+  .cell:has(:checked) { border-color: var(--accent); background: linear-gradient(var(--wash-accent), var(--wash-accent)) var(--surface); } .shut { display: grid; place-items: center; height: 44px; color: var(--text-muted); }
+  .dates { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .dates .ui-field { min-width: 0; }
+  .days { display: grid; margin: 12px 0 0; padding: 0; list-style: none; } .days li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--line); } .days b { display: block; line-height: 20px; font-weight: var(--fw-strong); white-space: nowrap; }
+  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .chips .slot { min-width: 82px; } #later { margin-top: 12px; }
+  .close { display: grid; gap: 8px; margin: 8px 0 20px; padding: 0; list-style: none; } .close button { display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; width: 100%; min-height: 60px; padding: 8px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .close button:hover { border-color: var(--accent); background: linear-gradient(var(--wash-accent), var(--wash-accent)) var(--surface); }
+  .close b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .close small { grid-column: 1; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .close .ui-icon { grid-row: 1 / 3; grid-column: 2; color: var(--text-muted); }
+  .sub { margin: 16px 0 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .tell { display: grid; gap: 8px; justify-items: start; padding-top: 16px; border-top: 1px solid var(--line); }
+  @media (max-width: 900px) { .both { grid-template-columns: minmax(0, 1fr); } .wish { border-right: 0; border-bottom: 1px solid var(--line); } }
+  @media (max-width: 640px) { .wish, .fits { padding: 16px; } .grid { margin: 8px -4px 16px; } .grid col:first-child { width: 80px; } .all { min-height: 44px; } .days li { grid-template-columns: 88px minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="ui-card book">
+  <header class="book__head"><div><h1 class="ui-title">First physio visit</h1><p>45 minutes, $120, Elm Street Physio</p></div><p class="zone"><i data-ui-icon="clock sm"></i>Melbourne time</p></header>
+  <div class="moving" id="moving" hidden></div>
+  <section id="pick" aria-label="Choose a time" tabindex="-1"><div class="both">
+    <div class="wish"><div class="top"><h2 id="ask" tabindex="-1">When can you come?</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" id="clear" hidden>Clear</button></div><p class="note" id="memo">Press a day or a time of day to tick the whole line.</p>
+      <table class="grid" role="grid" aria-labelledby="ask"><colgroup><col><col><col><col><col><col><col></colgroup><thead id="gh"></thead><tbody id="gb"></tbody></table>
+      <div class="dates"><div class="ui-field"><label class="ui-label" for="from">From</label><div class="ui-control" data-ui-date id="fromBox"><input class="ui-input" id="from" placeholder="Today" data-min="2026-12-28" data-max="2027-02-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for the first day"><i data-ui-icon="calendar"></i></button></div></div>
+        <div class="ui-field"><label class="ui-label" for="until">Until</label><div class="ui-control" data-ui-date id="untilBox"><input class="ui-input" id="until" placeholder="Any day" data-min="2026-12-28" data-max="2027-02-28" aria-describedby="until-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for the last day"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="until-e" hidden><i data-ui-icon="alert sm"></i><span>This is before the first day</span></p></div></div></div>
+    <div class="fits" id="fits"></div>
+  </div></section>
+  <section class="details" id="details" aria-label="Your details" hidden></section>
+  <section class="done" id="done" aria-label="Your booking" hidden></section>
+</div></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  /* ---- Shared by every option of this type: dates, who is free when, holding, details, confirmation ---- */
+  const { icon, say, escape: esc } = ui, D = ui.date, iso = D.iso, today = D.today();
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const low = (t) => t.replace(/^To(day|morrow)/, 'to$1');
+  const NB = '\u00a0', one = (n, a, b = `${a}s`) => `${n} ${n === 1 ? a : b}`;
+  const gap = (a, b) => Math.round((b - a) / 864e5), LAST = D.addDays(today, 62);
+  const mon = (d) => D.MONTHS[d.getMonth()].slice(0, 3), wd = (d) => D.DAYS[d.getDay()].slice(0, 3);
+  const short = (d) => `${wd(d)} ${d.getDate()} ${mon(d)}`, long = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`;
+  const near = (d) => ({ 0: 'Today', 1: 'Tomorrow' })[gap(today, d)] ?? short(d);
+  const hm = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')}`, clock = (m) => `${hm(m)}${NB}${m < 720 ? 'am' : 'pm'}`;
+  const STAFF = {
+    hana: { name: 'Hana Sato', ini: 'HS', c: 1, days: [1, 2, 4, 6] },
+    marcus: { name: 'Marcus Webb', ini: 'MW', c: 4, days: [2, 3, 5, 6] },
+    alex: { name: 'Alexandra Papadopoulos', ini: 'AP', c: 5, days: [1, 3, 4, 5] } };
+  const dice = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; return (h >>> 0) % 100; };
+  /* Why nobody can come that day, or '' */
+  const shut = (d) => (gap(today, d) < 0 ? 'Past' : gap(LAST, d) > 0 ? 'Not open for booking yet' : iso(d) === '2027-01-01' ? 'Closed for New Year’s Day' : iso(d) === '2027-01-26' ? 'Closed for Australia Day' : d.getDay() === 0 ? 'Closed on Sundays' : '');
+  /* While a booking is being moved, its own time is not offered: moving it to where it is would change nothing */
+  let mine = null;
+  /* Free start times of a day: [{ d, m, who }] */
+  function free(d, who = 'any', len = 45) {
+    const n = gap(today, d), k = d.getDay(); if (shut(d) || n === 0 || iso(d) === '2026-12-31') return [];
+    const [a, b] = k === 6 ? [540, 780] : k === 2 || k === 4 ? [480, 1200] : [480, 1050], chance = n < 4 ? 9 : n < 9 ? 15 : n < 16 ? 24 : 36, out = [];
+    for (let m = a; m + len <= b; m += 30) { if ((m >= 720 && m < 780) || (mine && mine.m === m && iso(mine.d) === iso(d))) continue; const w = Object.keys(STAFF).filter((s) => (who === 'any' || who === s) && STAFF[s].days.includes(k) && dice(`${s}${iso(d)}/${m}`) < chance); if (w[0]) out.push({ d, m, who: w[0] }); }
+    return out;
+  }
+  const days = (from, n) => Array.from({ length: n }, (_, i) => D.addDays(from, i));
+  const parts = (list) => [['Morning', (m) => m < 720], ['Afternoon', (m) => m >= 720 && m < 1020], ['Evening', (m) => m >= 1020]].map(([t, f]) => [t, list.filter((x) => f(x.m))]).filter(([, l]) => l.length);
+
+  const loaded = Date.now(), nowText = (plus = 0) => clock(581 + plus + Math.floor((Date.now() - loaded) / 6e4));
+  /* One booking from the press on a time to the confirmation. Every option hands over what it calls a time. */
+  function booking({ what, text = (s) => `${near(s.d)}, ${clock(s.m)}`, verb = (s) => `${short(s.d)}, ${clock(s.m)}`, facts, change = 'Change time', back, after = '', earlier = false }) {
+    const you = { name: '', mobile: '', other: '', note: '', forOther: false, early: false }; let held = null, booked = null, timer, moving = false;
+    facts ??= (s) => [['user', 'With', STAFF[s.who].name], ['map-pin', 'Where', '14 Elm Street, Fitzroy']];
+    const pick = $('#pick'), box = $('#details'), done = $('#done'), bar = $('#moving');
+    const show = (el, focus) => { for (const x of [pick, box, done]) x.hidden = x !== el; bar.hidden = !(moving && el === pick); if (focus) { ($('h2', el) ?? el).focus({ preventScroll: true }); scrollTo(0, 0); } };
+    const field = (id, label, extra, err) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" value="${esc(you[id])}" ${extra}><p class="ui-error" id="${id}-e" hidden>${icon('alert', 'sm')}<span>${err}</span></p></div>`;
+    const good = { name: () => you.name.trim().length > 1, mobile: () => you.mobile.replace(/\D/g, '').length >= 8, other: () => !you.forOther || you.other.trim().length > 1 };
+    const check = (id) => { const i = document.getElementById(id), e = document.getElementById(`${id}-e`); if (!i) return true; const ok = good[id](); e.hidden = ok; ok ? i.removeAttribute('aria-invalid') : i.setAttribute('aria-invalid', true); i.toggleAttribute('aria-describedby', false); if (!ok) i.setAttribute('aria-describedby', `${id}-e`); return ok; };
+    function draw() {
+      const s = held, w = what(s);
+      box.innerHTML = `<div class="held"><div><h2 tabindex="-1">${text(s)}</h2><p class="hold" role="status">Held for you until ${nowText(10)}</p></div>
+        <ul class="facts">${facts(s).map(([i, , v]) => `<li>${icon(i)}<span>${esc(v)}</span></li>`).join('')}</ul><button class="ui-btn" type="button" id="change">${change}</button></div>
+        <form class="you" novalidate>${moving ? `<p>You have <b>${low(text(booked))}</b>. It stays yours until you press the button below.</p>` : `${field('name', 'Name', 'autocomplete="name"', 'Enter your name')}${field('mobile', 'Mobile', 'type="tel" inputmode="tel" autocomplete="tel" placeholder="0491 570 156"', 'Enter a mobile number, such as 0491 570 156')}
+        <div class="ui-stack ui-stack--sm"><label class="ui-choice"><input class="ui-check" type="checkbox" id="forOther"${you.forOther ? ' checked' : ''}><span>This is for someone else</span></label><div id="forBox"${you.forOther ? '' : ' hidden'}>${field('other', 'Their name', '', 'Enter their name')}</div>
+        ${earlier ? `<label class="ui-choice"><input class="ui-check" type="checkbox" id="early"${you.early ? ' checked' : ''}><span class="ui-choice__text"><span>Text me if something earlier comes free</span><span class="ui-small ui-muted">You keep this time until you accept another.</span></span></label>` : ''}</div>
+        <div class="ui-field"><label class="ui-label" for="note">What is it about? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="2">${esc(you.note)}</textarea></div>`}
+        <button class="ui-btn ui-btn--primary ui-btn--lg" id="go"><span>${moving ? 'Move to' : 'Book'} ${verb(s)}</span></button><p class="fine">${w.pay ?? `Pay ${w.price} on the day.`} Move or cancel for free until the day before.</p></form>`;
+      /* only this line changes when the ten minutes are over: redrawing the form would take the cursor away */
+      clearTimeout(timer); timer = setTimeout(() => { if (!box.hidden) $('.hold', box).textContent = 'We held it for 10 minutes. It is still free.'; }, 6e5);
+      $('#change').onclick = () => { held = null; back?.(s); show(pick, true); };
+      const f = $('form', box);
+      f.oninput = (e) => { const id = e.target.id; you[id] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if (id === 'forOther') { $('#forBox').hidden = !you.forOther; if (you.forOther) $('#other').focus(); } if (e.target.getAttribute('aria-invalid')) check(id); };
+      f.onfocusout = (e) => { if (e.target.id in good && e.target.value) check(e.target.id); };
+      f.onsubmit = (e) => { e.preventDefault(); const go = $('#go'); if (go.getAttribute('aria-busy')) return; const bad = moving ? [] : ['name', 'mobile', 'other'].filter((id) => !check(id)); if (bad.length) return document.getElementById(bad[0]).focus(); go.setAttribute('aria-busy', true); setTimeout(() => finish(), 600); };
+    }
+    function finish(quiet) {
+      const was = moving; moving = false; mine = null; clearTimeout(timer); booked = held; held = null; const s = booked, w = what(s);
+      done.innerHTML = `<div class="done__t">${icon('check-circle')}<div><h2 tabindex="-1">${was ? 'Moved to' : 'Booked for'} ${low(text(s))}</h2><p>We are texting the details to ${esc(you.mobile)}.${you.early ? ' If something earlier comes free, we text you that too.' : ''}</p></div></div>
+        <dl class="ui-dl ui-dl--start"><dt>What</dt><dd>${esc(w.title)}, ${w.len}</dd>${facts(s).map(([, k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}<dt>Name</dt><dd>${esc(you.forOther ? `${you.other}, booked by ${you.name}` : you.name)}</dd><dt>Price</dt><dd>${w.price}${w.paid ? '' : ', paid on the day'}</dd><dt>Reference</dt><dd class="ui-num">EL-40718</dd></dl>${typeof after === 'function' ? after(s) : after}
+        <div class="acts"><a class="ui-btn" id="ics" download="visit.ics">${icon('calendar')}Add to calendar</a><button class="ui-btn" id="move">Move</button><button class="ui-btn ui-btn--danger-quiet" id="cancel">Cancel booking</button></div>`;
+      const at = (m) => `${iso(s.d).replace(/-/g, '')}T${String(Math.floor(m / 60)).padStart(2, '0')}${String(m % 60).padStart(2, '0')}00`;
+      $('#ics').href = URL.createObjectURL(new Blob([`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:EL-40718\r\nSUMMARY:${w.title}\r\nDTSTART;TZID=Australia/Melbourne:${at(s.m)}\r\nDTEND;TZID=Australia/Melbourne:${at(s.end ?? s.m + parseInt(w.len))}\r\nEND:VEVENT\r\nEND:VCALENDAR`], { type: 'text/calendar' }));
+      $('#move').onclick = () => { moving = true; mine = booked; bar.innerHTML = `<p>Moving <b>${low(text(booked))}</b>. You keep it until you confirm another.</p><button class="ui-btn ui-btn--sm" type="button">Keep it as it is</button>`; $('button', bar).onclick = () => { moving = false; mine = null; show(done, true); }; back?.(booked); show(pick, true); };
+      $('#cancel').onclick = () => { done.innerHTML = `<div class="done__t is-off">${icon('x-circle')}<div><h2 tabindex="-1">Cancelled: ${low(text(s))}</h2><p>Nothing to pay. We keep the time for you until ${nowText(5)}, in case you change your mind.</p></div></div><div class="acts"><button class="ui-btn" id="undo">Undo, keep my booking</button><button class="ui-btn" id="again">Book another time</button></div>`; $('#undo').onclick = () => { held = s; finish(); }; $('#again').onclick = () => { booked = null; back?.(s); show(pick, true); }; $('h2', done).focus(); };
+      show(done, !quiet);
+    }
+    return { hold(s) { held = s; draw(); show(box, true); }, reset() { moving = false; mine = null; held = booked = null; clearTimeout(timer); show(pick); },
+      sample(s) { Object.assign(you, { name: 'Imogen Karlsson', mobile: '0491 570 156' }); held = s; }, booked(s) { this.sample(s); finish(true); }, details(s) { this.sample(s); draw(); show(box); }, get moving() { return moving && booked; } };
+  }
+  /* The waiting list: one field, and a clear promise */
+  function waitlist(when, joined) {
+    let w = $('#wait'); if (!w) { document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="wait"><form style="display:contents" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Tell me if a time comes free</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body ui-stack"><p></p><div class="ui-field"><label class="ui-label" for="wm">Mobile</label><input class="ui-input" id="wm" type="tel" inputmode="tel" autocomplete="tel" placeholder="0491 570 156" autofocus><p class="ui-error" id="wm-e" hidden>${icon('alert', 'sm')}<span>Enter a mobile number, such as 0491 570 156</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary">Text me</button></div></form></dialog>`); w = $('#wait'); }
+    $('p', w).textContent = `We text you when a time comes free: ${when}. The first to answer gets it.`; const i = $('#wm');
+    $('form', w).onsubmit = (e) => { e.preventDefault(); const ok = i.value.replace(/\D/g, '').length >= 8; $('#wm-e').hidden = ok; i.toggleAttribute('aria-invalid', false); if (!ok) { i.setAttribute('aria-invalid', true); i.setAttribute('aria-describedby', 'wm-e'); return i.focus(); } ui.close('wait'); joined(); };
+    ui.open('wait');
+  }
+  const start = (fn) => { fn(ui.state ?? 'default'); document.addEventListener('ui:state', () => fn(ui.state)); };
+
+  /* ---- This option ---- */
+  const B = booking({ what: () => ({ title: 'First physio visit', len: '45 minutes', price: '$120' }), back: () => draw() });
+  const PARTS = [['Morning', '8 to 12', 'in the morning', 480, 720], ['Lunch time', '12 to 2', 'at lunch time', 720, 840], ['Afternoon', '2 to 5', 'in the afternoon', 840, 1020], ['Evening', 'After 5', 'after 5', 1020, 1440]];
+  const WEEK = [1, 2, 3, 4, 5, 6], SHORT = (k) => D.DAYS[k].slice(0, 3), closed = (k, p) => (k === 6 && p > 0) || (p === 3 && k !== 2 && k !== 4);
+  const wish = new Set(); let from = null, until = null, asked = null, shown = 5, open = new Set(), told = null, remembered = false;
+  const key = (k, p) => `${k}-${p}`, partOf = (m) => PARTS.findIndex(([, , , a, b]) => m >= a && m < b), fits = (s) => !wish.size || wish.has(key(s.d.getDay(), partOf(s.m)));
+  const or = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} or ${l.at(-1)}`;
+
+  /* The table of ticks is drawn once; later only the ticks change, so the focus stays where it is */
+  $('#gh').innerHTML = `<tr><td></td>${WEEK.map((k) => `<th scope="col"><button type="button" class="all" data-day="${k}" tabindex="-1" aria-label="${D.DAYS[k]}, all times">${SHORT(k)}</button></th>`).join('')}</tr>`;
+  $('#gb').innerHTML = PARTS.map(([name, hours], p) => `<tr><th scope="row"><button type="button" class="all" data-part="${p}" tabindex="-1" aria-label="${name}, ${hours}, all days"><span>${name}</span><small>${hours}</small></button></th>${WEEK.map((k) => `<td>${closed(k, p) ? `<span class="shut"><span aria-hidden="true">–</span><span class="ui-sr">Closed</span></span>` : `<label class="cell"><input type="checkbox" class="ui-check" data-cell="${key(k, p)}" tabindex="-1" aria-label="${D.DAYS[k]} ${PARTS[p][2]}"></label>`}</td>`).join('')}</tr>`).join('');
+  $('[data-cell]').tabIndex = 0;
+  const stops = $$('#gh tr, #gb tr').map((r) => [...r.children].map((c) => $('button, input', c)));
+  const rove = (el) => { stops.flat().forEach((x) => { if (x) x.tabIndex = x === el ? 0 : -1; }); };
+  $('.grid').addEventListener('focusin', (e) => { if (stops.flat().includes(e.target)) rove(e.target); });
+  $('.grid').addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!step) return; e.preventDefault();
+    let r = stops.findIndex((l) => l.includes(e.target)), c = stops[r]?.indexOf(e.target);
+    while (stops[r += step[0]]?.[c += step[1]] !== undefined) if (stops[r][c]) return stops[r][c].focus();
+  });
+
+  /* The wish in words: "Tue or Thu after 5", "any day in the morning" */
+  function words() {
+    if (!wish.size) return 'any day, any time'; const by = new Map();
+    for (const k of WEEK) { const ps = [0, 1, 2, 3].filter((p) => wish.has(key(k, p))); if (!ps.length) continue; const all = ps.length === [0, 1, 2, 3].filter((p) => !closed(k, p)).length && ps.length > 1, id = all ? 'all' : ps.join(); by.set(id, [...(by.get(id) ?? []), k]); }
+    if (by.size > 3) return 'the times you ticked';
+    const text = (l) => l.length === 6 ? 'any day' : l.length > 2 && l.at(-1) - l[0] === l.length - 1 ? `${SHORT(l[0])} to ${SHORT(l.at(-1))}` : or(l.map(SHORT));
+    return [...by].map(([id, l]) => `${text(l)} ${id === 'all' ? 'at any time' : or(id.split(',').map((p) => PARTS[p][2]))}`).join(', or ');
+  }
+  const cap = (t) => t[0].toUpperCase() + t.slice(1), inside = (d) => (!from || d >= from) && (!until || d <= until), EVERY = days(today, 63);
+  const span = () => (until ? (from ? ` between ${short(from)} and ${short(until)}` : ` until ${short(until)}`) : from ? ` from ${short(from)}` : '');
+  const found = () => EVERY.filter(inside).map((d) => [d, free(d).filter(fits)]).filter(([, l]) => l.length);
+
+  /* Nothing fits: give way in one thing at a time, and say in which. One each: the hour, the weekday, the date */
+  const mins = (n) => n < 60 ? `${n} minutes` : `${n % 60 ? `${Math.floor(n / 60)}½` : n / 60} hour${n === 60 ? '' : 's'}`;
+  function misses() {
+    const out = [], all = EVERY.filter(inside).flatMap((d) => free(d)); let best;
+    for (const s of all) for (let p = 0; p < 4; p++) { if (!wish.has(key(s.d.getDay(), p))) continue; const [, , , a, b] = PARTS[p], by = s.m < a ? a - s.m : s.m - b + 30; if (by <= 180 && (!best || by < best.by)) best = { s, by, why: `${mins(by)} ${s.m < a ? `before ${a === 1020 ? '5' : hm(a)}` : 'later than you ticked'}` }; }
+    if (best) out.push(best);
+    const other = all.find((s) => [...wish].some((w) => +w[2] === partOf(s.m)) && s !== best?.s); if (other) out.push({ s: other, why: `Your time of day, but on a ${D.DAYS[other.d.getDay()]}` });
+    const after = until && EVERY.filter((d) => d > until).flatMap((d) => free(d)).find(fits); if (after) { const n = gap(until, after.d); out.push({ s: after, why: `What you ticked, ${one(n, 'day')} after your last day` }); }
+    const before = from && EVERY.filter((d) => d < from).flatMap((d) => free(d)).filter(fits).at(-1); if (before && !after) out.push({ s: before, why: `What you ticked, ${one(gap(before.d, from), 'day')} before your first day` });
+    return out.sort((a, b) => a.s.d - b.s.d || a.s.m - b.s.m);
+  }
+  let list = [];
+  const chip = (s) => `<button type="button" class="slot" data-i="${list.push(s) - 1}" aria-label="${long(s.d)}, ${clock(s.m)}, with ${STAFF[s.who].name}">${clock(s.m)}</button>`;
+  function draw() {
+    const l = found(), el = $('#fits'), n = l.reduce((a, [, x]) => a + x.length, 0); list = [];
+    $$('[data-cell]').forEach((i) => { i.checked = wish.has(i.dataset.cell); }); $('#clear').hidden = !wish.size && !from && !asked;
+    $('#memo').textContent = remembered && wish.size ? 'Ticked from your last booking. Change what is different this time.' : 'Press a day or a time of day to tick the whole line.';
+    if (l.length) {
+      el.innerHTML = `<h2>${wish.size ? cap(words()) : 'Any day, any time'}</h2><p class="note" role="status">${one(n, 'free time')} on ${one(l.length, 'day')}${span()}, soonest first</p><ul class="days">${l.slice(0, shown).map(([d, x]) => { const far = gap(today, d), all = open.has(iso(d)) || x.length <= 5; return `<li><div><b>${near(d)}</b>${far > 1 ? `<span class="note">in ${far} days</span>` : ''}</div><div class="chips">${(all ? x : x.slice(0, 4)).map(chip).join('')}${all ? '' : `<button type="button" class="ui-btn ui-btn--ghost" data-open="${iso(d)}" aria-label="${x.length - 4} more times on ${long(d)}">${x.length - 4} more</button>`}</div></li>`; }).join('')}</ul>${shown < l.length ? '<button type="button" class="ui-btn" id="later">Show later days</button>' : ''}`;
+      return;
+    }
+    const m = misses(), w = `${wish.size ? words() : 'any day'}${span()}`;
+    el.innerHTML = `<h2>Nothing is free${wish.size ? ` ${/^(any|the)/.test(words()) ? '' : 'on '}${words()}` : ''}${span()}</h2>${m.length ? `<p class="sub">The closest ${m.length === 1 ? 'time' : 'times'}</p><ul class="close">${m.map(({ s, why }) => `<li><button type="button" data-i="${list.push(s) - 1}"><b>${near(s.d)}, ${clock(s.m)}</b><small>${why}</small>${icon('chevron-right')}</button></li>`).join('')}</ul>` : '<p class="note" style="margin-bottom: 16px">Try more days, or a later last day.</p>'}
+      <div class="tell">${told === w ? `<p role="status"><b>We text you when a time that fits comes free.</b></p><p class="note">${cap(w)}. The first to answer gets it.</p><button type="button" class="ui-btn" id="stop">Stop</button>` : `<p>None of these? Somebody may still cancel.</p><button type="button" class="ui-btn" id="tell">${icon('bell')}Text me when one fits</button>`}</div>`;
+    if ($('#tell')) $('#tell').onclick = () => { waitlist(w, () => { told = w; draw(); $('#stop').focus(); }); };
+    if ($('#stop')) $('#stop').onclick = () => { told = null; draw(); $('#tell').focus(); say('Stopped'); };
+  }
+  let quiet; const changed = () => { shown = 5; open.clear(); draw(); clearTimeout(quiet); quiet = setTimeout(() => { const l = found(); say(l[0] ? `${one(l.length, 'day')}. First: ${near(l[0][0])}, ${clock(l[0][1][0].m)}` : 'Nothing free. The closest times are listed.'); }, 500); };
+  const toggle = (cells) => { const on = cells.every((c) => wish.has(c)); cells.forEach((c) => (on ? wish.delete(c) : wish.add(c))); changed(); };
+  $('.grid').addEventListener('change', (e) => { const c = e.target.dataset.cell; if (c) { e.target.checked ? wish.add(c) : wish.delete(c); changed(); } });
+  $('.grid').addEventListener('click', (e) => { const b = e.target.closest('.all'); if (!b) return; const { day, part } = b.dataset; toggle(day ? [0, 1, 2, 3].filter((p) => !closed(+day, p)).map((p) => key(day, p)) : WEEK.filter((k) => !closed(k, +part)).map((k) => key(k, part))); });
+  $('#clear').onclick = () => { wish.clear(); from = asked = null; $('#fromBox').uiSet(''); $('#untilBox').uiSet(''); wrong(); changed(); $('[data-cell]').focus(); };
+  /* A last day before the first day is not used until it is put right: ticks go on working meanwhile */
+  function wrong() { const bad = !!(from && asked && asked < from); until = bad ? null : asked; $('#until-e').hidden = !bad; bad ? $('#until').setAttribute('aria-invalid', true) : $('#until').removeAttribute('aria-invalid'); return bad; }
+  for (const id of ['from', 'until']) $(`#${id}Box`).addEventListener('ui:change', (e) => { if (e.detail.bad) { if (id === 'until') { asked = null; wrong(); changed(); } return; } const d = e.detail.value ? D.fromIso(e.detail.value) : null; if (id === 'from') from = d && d > today ? d : null; else asked = d; wrong(); changed(); });
+  $('#fits').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-i]'), o = e.target.closest('[data-open]'); if (b) return B.hold(list[b.dataset.i]);
+    if (o) { const n = list.indexOf(list.find((s) => iso(s.d) === o.dataset.open)); open.add(o.dataset.open); draw(); $(`[data-i="${n + 4}"]`).focus(); }
+    if (e.target.id === 'later') { const n = shown; shown += 5; draw(); $$('.days li')[n].querySelector('button').focus(); }
+  });
+  document.addEventListener('click', (e) => { if (e.target.id === 'again') { remembered = true; draw(); } });
+  start((state) => {
+    if (hf.preview && state === 'default') state = 'ticked';
+    wish.clear(); from = asked = null; shown = 5; open.clear(); told = null; remembered = state === 'remembered'; if (state !== 'default') ['2-3', '4-3'].forEach((c) => wish.add(c)); if (state === 'ticked' || state === 'remembered') wish.add('6-0');
+    if (state === 'nothing-fits') asked = D.addDays(today, 7);
+    wrong(); queueMicrotask(() => { $('#fromBox').uiSet?.(''); $('#untilBox').uiSet?.(until ? iso(until) : ''); }); B.reset(); draw();
+    if (state === 'details') B.details(found()[0][1][0]); if (state === 'booked') B.booked(found()[0][1][0]);
+  });
+});
+</script>
+</body>
+</html>

@@ -92,13 +92,13 @@ One pane at a time: list, then conversation with a back arrow. Customer and orde
 - [Three-pane inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/three-pane.md) in Inbox pages: Folders, message list and the open message sit side by side.
 - [Three-pane layout](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
 - Alternative to [Ticket table for managers](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/ticket-table-for-managers.md): All open tickets in a table, with each person’s load beside it, to share out the work.
+- Alternative to [Collapsed email thread](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/collapsed-email-thread.md) in Conversations and threads: Older emails fold to one line each; the newest is open to read.
 - Alternative to [Three-pane agent workspace](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/three-pane-agent-workspace.md) in Help desk pages: Queue, conversation and order side by side; an exchange or refund goes out with the reply.
-- Alternative to [Question-by-question reply](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/question-by-question-reply.md): A long message is split into its questions, and each one gets its own answer.
 
 ## Tested by agents, not by people
 
 - Feel: Like email with the order beside it. You read, write and press Next, and never wonder where you are.
-- Reached 10 of 12 goals, 3.3 presses on average, ease 5.4 of 7
+- Reached 10 of 12 goals, 3.2 presses on average, ease 5.4 of 7
 - Easy: The longest waiting ticket is open on arrival, and one button leads to the next; Order, price and earlier tickets are in sight without a press at 1280 px; A half-written reply is kept, and the list says Draft in red; If a colleague answered first, the reply is held back and the screen says who and what to do
 - Hard: Eleven people with the same fault mean eleven answers; After a search, Next leads to the main list and not to the next search result
 - Still open: Searching for a word finds every message that has it, so "twice" also brought four tickets about something else

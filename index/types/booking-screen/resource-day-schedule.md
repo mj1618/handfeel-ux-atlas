@@ -4,12 +4,12 @@
 One column per person or room over the day, with the waiting list beside it.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Two to eight people, rooms, chairs or courts, and somebody who answers the phone and fills gaps
 - Avoid when: Customers book by themselves, or people only need to be greeted. Take team-schedulers/staff-columns-day when you only need the day columns to put into your own page; this one when the page must also fill gaps from a waiting list and settle clashes
 - Gains: Free time is as visible as booked time, and says who could take it; A move is checked against person, room, hours and lunch before anybody hears of it; One panel for bookings, gaps, moves and the waiting list
-- Costs: The most work of the five: grid, dragging, clash rules, a way without dragging; More than eight columns get too narrow and need a filter; Names are small, so greeting somebody from it is slow
+- Costs: The most work of the five: grid, dragging, clash rules, a way without dragging; More than eight columns get too narrow and need a filter; Names are small, so greeting somebody from it is slow; The longest wait has to be found by comparing small lines, on a phone person by person
 - Seen in: Cliniko calendar (one column per practitioner, wait list), Jobber schedule (day by person, unscheduled drawer), Jane schedule (panel for the chosen appointment)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/resource-day-schedule.html (add `?state=booking`, `?state=gap`, `?state=move`, `?state=clash`, `?state=closed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/resource-day-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/resource-day-schedule-phone.jpg)
@@ -29,8 +29,8 @@ Rebuild it with the product's own components. Not tested yet.
 1. Fill a gap: press the gap. The panel says why it is free and lists who fits. “Offer by text” holds the time for 15 minutes; “Book in” is for somebody on the phone.
 2. Move: drag the booking to a time or person. It stands there with an outline, the old place is dashed, and the panel says “Nothing is changed yet” with from, to and the text. “Move and text Joel” or “Put it back”.
 3. Clash: the outline turns red, the panel names who is in the way and by how many minutes, with the two closest free times as buttons, then “Book both anyway” and “Put it back”.
-4. Cancel: the booking goes and the panel shows at once who could take the time.
-5. New booking: name, service, one list of all free times that are long enough.
+4. Cancel: the booking goes and the panel shows at once who could take the time. Once the start is over, the same button says “Did not come”.
+5. New booking: name, mobile (optional), service, one list of all free times that are long enough. Nothing free on this day: “Next free: Tuesday 29 December, 11:00 am with Elena” and a button that goes there with the name kept.
 
 ## Behaviour
 
@@ -43,6 +43,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Every change has Undo for 10 seconds, and the text waits as long.
 - The day opens a little before the present time.
 - Somebody from the waiting list can be dragged onto the day. If it does not fit, a message says why and nothing changes.
+- Move with nobody free: “Priya has no other free time on this day”, then up to two free times of each other person who does the service, as buttons.
+- “Mark as here” says who was told: “Joel Pemberton is here. Priya has a message.”
 
 ## States
 
@@ -62,7 +64,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One person at a time. A row of faces with their free time switches between them. No dragging: press a booking, then Move. The panel is a sheet from the bottom, and the waiting list is a button in the bar.
+One person at a time. A row of faces with their free time switches between them. No dragging: press a booking, then Move. The panel is a sheet from the bottom, and the waiting list is a button in the bar. An hour is 92 px high, so that half an hour is still 44 px to press.
 
 ## Accessibility
 
@@ -95,3 +97,13 @@ One person at a time. A row of faces with their free time switches between them.
 - [Staff columns day view](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.
 - Alternative to [Staff day timeline](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
 - Alternative to [Next-day confirmation list](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/next-day-confirmation-list.md): Tomorrow’s bookings that are not certain yet, with a call card for each person.
+- Alternative to [Dock door schedule](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen/dock-door-schedule.md) in Logistics and delivery pages: Doors side by side by the hour, with a list of trucks that wait, are late or come next and one button for each.
+
+## Tested by agents, not by people
+
+- Feel: Dense but complete. Every gap leads to somebody who wants it, and nothing is changed or texted before you say so.
+- Reached 10 of 10 goals, 3.8 presses on average, ease 5.4 of 7
+- Easy: Refilling a free time: three presses; Moving without a clash: the list holds only free times; Going to the next free day with the name kept
+- Hard: Finding one name fast; Seeing who has waited longest, above all on a phone
+- Still open: A long name is cut to one line in its box. The whole name is in the panel.
+- Verdict: ship

@@ -4,12 +4,12 @@
 Say how long you want to be away; get dates that use the fewest leave days and fit the team.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/leave.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: "I need ten days off some time this spring." People with free dates, and teams where requests are often turned down.
 - Avoid when: The dates are fixed by a wedding, a flight or school holidays.
 - Gains: No guessing: every date shown has enough leave and enough people; Holidays and own days off are used, so ten days off can cost two; Few dates come back declined
-- Costs: Everybody is steered to the same good weeks, so who asks first wins; Only good for whole stretches, not half days; Needs the team's leave and a minimum. Without them it is just a holiday calculator
+- Costs: Dates you already have in mind may not be in the list, even when they would fit; Everybody is steered to the same good weeks, so who asks first wins; Only good for whole stretches, not half days; Needs the team's leave and a minimum. Without them it is just a holiday calculator
 - Seen in: Annual Leave (iOS app), SmartCalculator leave optimizer
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/suggested-leave-dates.html (add `?state=two-weeks-in-summer`, `?state=nothing-fits`, `?state=too-few-people-shown`, `?state=requested`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/suggested-leave-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/suggested-leave-dates-phone.jpg)
@@ -37,6 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Suggestions do not overlap: of two that share days, the cheaper stays
 - Fewest days first; with the same cost the longer one, then the earlier one
 - Leave days lie between the chosen months. The free days around them may stick out
+- The month chosen last wins. The other one moves only as far as it must, and comes back when there is room again
 - Shows five, then the rest
 - Dates with too few people come back with the tick box. Those days are red and the row says how many are in
 - It suggests. The normal request and the normal answer follow
@@ -84,3 +85,12 @@ Length on top, the two months beside each other. The strip takes the full width;
 - [Leave request with balance](https://mj1618.github.io/handfeel-ui-library/index/types/leave/leave-request-with-balance.md): A short form; beside it the days it costs, what is left, and who else is away.
 - [Travel and availability results pages](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages.md): Choose a flight, train or room by time, price and what is included.
 - Alternative to [Leave balance over time](https://mj1618.github.io/handfeel-ui-library/index/types/leave/leave-balance-over-time.md): A line shows the balance day by day: earned, taken, and what ends with the leave year.
+
+## Tested by agents, not by people
+
+- Feel: Feels like a favour: the hard sum is done and the answer is a short list.
+- Reached 2 of 10 goals, 1.8 presses on average, ease 2.6 of 7
+- Easy: The hard goal was the top row after choosing two months; "10 days off for 3 days of leave" makes rows easy to compare; When nothing fits it says why and offers two ways on
+- Hard: Useless for dates that are fixed; Of two times that share days only the cheaper one is shown, without saying so
+- Still open: Needs the request form beside it for people who know their dates
+- Verdict: ship-with-caveats

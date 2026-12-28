@@ -3,7 +3,7 @@
 
 One list, best match first, with three small menus to narrow it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Most products: a site, an app or a shop where the right result is usually among the first ten
@@ -89,12 +89,12 @@ The search field gets its own row under the logo. The menus and the sort order b
 - [Results with filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md): Filters with counts stay open beside the list; tick several to narrow it.
 - Alternative to [Results with preview pane](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-preview-pane.md): The list stays at the left; the chosen result is open beside it.
 - Alternative to [AI answer above results](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/answer-above-results.md): Ask a question: a short written answer with its sources stands above the list.
-- Alternative to [Results on a map](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-on-a-map.md): List at the left, pins at the right; move the map and the list follows.
+- Alternative to [Matching passages inside each document](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/matching-passages-inside-documents.md): Each document lists the places where your words stand. Press one to open it there.
 
 ## Tested by agents, not by people
 
 - Feel: Nothing to learn, and the same at both widths. The first page mixes everything, so you reach for a menu.
-- Reached 8 of 10 goals, 3.2 presses on average, ease 5 of 7
+- Reached 10 of 14 goals, 3.3 presses on average, ease 4.7 of 7
 - Easy: The counts in the menus say what each choice will give; Next goes from one opened result to the following one; Misspelled words are put right, and the page says so
 - Hard: One value per menu, so two statuses at once are not possible; An answered message sat between the three that wait, no filter takes it out
 - Verdict: ship

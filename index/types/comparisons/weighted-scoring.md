@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Teams that choose a supplier, a tool, a flat or a candidate and have to explain the choice
 - Avoid when: One person buys something small, or the facts cannot be turned into points fairly
 - Gains: The reason for the choice can be shown later; Three or ten things take the same effort; Shows when it is a close call; Follows the reader’s own needs
-- Costs: A number looks more exact than it is; People turn the weights until their favourite wins; Turning facts into points is work and opinion; More to understand than a table; What is not rated is easily missed
+- Costs: A number looks more exact than it is; People turn the weights until their favourite wins; Turning facts into points is work and opinion; More to understand than a table; A fact that is not rated cannot be seen at all, and may be the one that rules something out
 - Seen in: airfocus (weighted scoring for projects), A sheet with weights in the first line, the usual home-made form
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/weighted-scoring.html (add `?state=sum-open`, `?state=budget-set`, `?state=close-call`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/weighted-scoring.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/weighted-scoring-phone.jpg)
@@ -34,11 +34,11 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Not counts 0, Some 1, A lot 3. Points: rating times weight, divided by the sum of weights, times 10, so the best possible is always 100
-- Ratings from 0 to 10 come from the facts by a fixed rule that is written next to the point: "$300 is 10, $1,400 is 0"
+- Ratings from 0 to 10 come from the facts by a fixed rule. Beside the point stands which way it goes, "Cheaper scores higher", and the opened sum has the exact rule, "$300 is 10, $1,400 is 0"
 - Less than 3 points apart is called close: "Only 1 point ahead of Tarn Compact. Look at both."
 - The same points: the cheaper one goes first
 - Rows slide for 320 ms. The settings do not move
-- While you type, the limit counts from $100, so half a number does not empty the list. When you leave the box every number counts
+- While you type, the limit counts from $100, so half a number does not empty the list. When you leave the box every number counts, and the text becomes a tidy number
 - Weights are part of the address, so others see the same result
 - The choice stays when the weights change. The big button always names the one that scores highest now
 
@@ -85,14 +85,15 @@ The answer stays on top of the screen while the weights are changed below it, so
 - [Verdict-first comparison page](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/verdict-first-comparison-page.md): Says which one is best for whom at the top; table and reasons follow.
 - [Product finder quiz](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+- Alternative to [Ranking question](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/rank-the-answers.md) in Radio groups and choice cards: Click answers in the order you like them, or drag them. A number shows the place.
 - Alternative to [Application review queue](https://mj1618.github.io/handfeel-ui-library/index/types/hiring/application-review-queue.md) in Hiring and performance reviews: One application at a time beside the same few points. Decide, and the next one opens.
-- Alternative to [Multi-criteria rating](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/several-qualities.md) in Ratings and reviews: A short table: rate each named quality from 1 to 5, or say you are not sure.
-- Alternative to [Blind interview scorecards](https://mj1618.github.io/handfeel-ui-library/index/types/hiring/blind-interview-scorecards.md) in Hiring and performance reviews: Each interviewer scores alone; the others’ scores show only after yours is in.
+- Alternative to [Eligibility checklist](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/eligibility-checklist.md) in Checkers and calculators: Every requirement in one list; answer each in its row and see which one is not met.
 
 ## Tested by agents, not by people
 
 - Feel: Playful and honest at once. Every press moves the list, and close calls are called close.
-- Reached 8 of 10 goals, 0.6 presses on average, ease 4.7 of 7
+- Reached 10 of 16 goals, 1 presses on average, ease 4.2 of 7
 - Easy: The answer follows each press at once; The sum behind each total can be opened; On a phone the answer stays in view above the settings
-- Hard: What is not rated is easily missed; Needs more thought than any of the others
+- Hard: What is not rated is missing: the load of a desk is nowhere to be found; Needs more thought than any of the others
+- Still open: A fact that nobody rated cannot be looked up. In a real product, link each name to its full facts
 - Verdict: ship

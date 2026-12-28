@@ -4,7 +4,7 @@
 All requests in a list, the open one beside it. Answer, and the next one opens.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Managers and finance people who answer several requests a day, of different kinds: money, leave, access, documents.
 - Avoid when: People get one request a week: a link to the request page is enough. For hundreds of alike ones use grouped approval.
@@ -40,6 +40,10 @@ Rebuild it with the product's own components. Not tested yet.
 - Each kind has its own facts. Leave: days, days left, who else is off. Expense: receipts, what is missing. Discount: new price, margin. Bill: compared with last month. Access: what can be seen, until when
 - At most one warning per request, written as a finding: “Over the 10% that sales may give alone.”
 - After an answer the buttons do nothing for 0.7 seconds, so a double-click never answers the next request
+- A key that is held down answers one request, not a row of them
+- Words typed for a question or a reason are kept when the form is closed, one draft per request
+- Sent by you has two groups: Open, which the count shows, and Answered
+- The deputy list says so when somebody asked for leave on those days
 - Undo for 8 seconds, then Change my answer under Done until the yes has been used
 - No tick boxes. For many alike requests link to grouped approval in Bulk actions
 - The deputy sees the same requests. Each answer records who gave it. You can still answer yourself
@@ -64,7 +68,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A: approve. Q: ask. R: reject. Only when no field has the focus
 - Tab: list, then the request, then the answers
 - Left and right on the tabs
-- Escape: closes the menu or the deputy form
+- Escape: closes the menu, the deputy form, or the question and reason form, back to the button that opened it
 
 ## On a phone
 
@@ -80,9 +84,9 @@ First only the list. A press opens the request on the full screen, with All requ
 ## Wording
 
 - Group names say when: “Answer today”, not “High priority”
-- “If you approve: Aisha can send the quote at once.”
+- “If you approve, Aisha can send the quote at once.”
 - Message: “Approved: 15% discount for Parkway Dental”, Undo
-- “Tom Eriksen decides for you from 4 to 8 January.”
+- “Helen Marchetti decides for you from Mon 4 Jan to Fri 8 Jan.”
 
 ## The same job elsewhere
 
@@ -103,3 +107,12 @@ First only the list. A press opens the request on the full screen, with All requ
 - Alternative to [Approve or decline by email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/approval-email.md) in Transactional emails: The facts and two buttons, Approve and Decline. One more press on a page confirms.
 - Alternative to [Leave approval with team calendar](https://mj1618.github.io/handfeel-ui-library/index/types/leave/leave-approval-with-team-calendar.md) in Leave and absence: The request drawn on the team's calendar, with how many people are in each day.
 - Alternative to [Return request review](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/return-request-review.md) in Returns and refunds: Requests that fit your rules are approved together; the rest you decide one by one.
+
+## Tested by agents, not by people
+
+- Feel: Quick and steady: answer, and the next request is there. The speed invites a yes without reading.
+- Reached 10 of 12 goals, 2.3 presses on average, ease 5.4 of 7
+- Easy: Working through a mixed pile by keyboard; Finding what is waiting for somebody else
+- Hard: Slowing down for the one request that matters; Agreeing to a part
+- Still open: The next request opens at once. A double-click is ignored, but a second press in a hurry answers a request that was not read
+- Verdict: ship

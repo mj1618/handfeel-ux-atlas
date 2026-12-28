@@ -4,12 +4,12 @@
 Set how often it repeats and see every real date beside it. Fix the odd one right there.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Classes, team meetings, regular visits, invoices and rosters: anything that happens again and must dodge holidays.
 - Avoid when: It happens once, or “every week” without an end is all people ever choose. A select in the event form will do.
 - Gains: Holidays and clashes are found while planning, not on the day; One date can be moved or left out without leaving the rule; The rule is read back in one sentence
-- Costs: Takes a page or a large dialog; More than most people need for a weekly meeting; Exceptions make the data model harder
+- Costs: Takes a page or a large dialog; One date can change its day, not its hour, and nobody is told; More than most people need for a weekly meeting; Exceptions make the data model harder
 - Seen in: ServiceM8
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/repeats-as-dates.html (add `?state=repaired`, `?state=month-end`, `?state=no-end`, `?state=running`, `?state=ended`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/repeats-as-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/repeats-as-dates-phone.jpg)
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Change any part of the rule: the dates, the count and the sentence follow at once
 2. Read down the list. Marked rows ask for a decision
-3. Press Leave out or Move: the row changes in place, with Undo, and the sentence adds “26 January moves to 27 January”
+3. Press Leave out or Move: the row changes in place, with Put back, and the sentence adds “26 January moves to 27 January”
 4. Or answer for all: Public holidays, Leave them out
 5. Save 13 classes. If a date is undecided, the list goes there and says so
 
@@ -44,6 +44,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Dates already held cannot change. The first date is then fixed, and only the coming ones follow a new rule
 - Limits: every 1 to 52, up to 200 times
 - Local time with its zone is stored, so 10 am stays 10 am when the clocks change
+- When the rule does not fall on the first date, a note beside its label says where it really starts: “Starts Wed 13 Jan”
+- A single date can move to another day, not to another hour
 
 ## States
 
@@ -96,3 +98,12 @@ The rule first, the dates under it with the page as the only scroll. The sentenc
 - [Sentence rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/sentence.md) in Rule and condition builders: The rule is one readable sentence; press an underlined word to change it.
 - [Year planner](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/year-planner.md) in Calendars: Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
 - Alternative to [Reschedule or cancel with impact](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/move-or-cancel.md): Choose a new time or cancel, and see beside it who is affected, the fee and the message.
+
+## Tested by agents, not by people
+
+- Feel: Calm and exact: you see the dates, not a promise. It is a second step, not a way to add events.
+- Reached 2 of 8 goals, 2 presses on average, ease 2.8 of 7
+- Easy: Count, last date and sentence change with every press; A holiday and a taken room were marked before saving, with the way out beside them
+- Hard: When the first date does not fit the new weekday, only a small note says where the series starts; One date cannot get another hour
+- Still open: Moving one date offers no other hour and no message to those booked
+- Verdict: ship

@@ -4,12 +4,12 @@
 One page with every field: title, time, repeat, place and notes, with the people beside it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Meetings and appointments with other people, a room, notes or a repeat. The form behind “New event” and “Edit”.
 - Avoid when: Somebody only wants to block an hour. Start with the quick popover and lead here.
 - Gains: Everything can be seen and changed in one place; Says who is busy and which room is taken before anybody is invited; The same page creates and edits
-- Costs: Hides the calendar, so you cannot see the rest of the day; More to read for a small event; Long on a phone
+- Costs: Hides the calendar: you pick a time first and hear about clashes after; More to fill in for a small event; Long on a phone, with people last
 - Seen in: Google Calendar, Outlook on the web
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/full-event-form.html (add `?state=empty`, `?state=busy`, `?state=error`, `?state=all-day`, `?state=repeating`, `?state=saved`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/full-event-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/full-event-form-phone.jpg)
@@ -33,6 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. If somebody or the room is busy: “Priya is busy then. Studio is taken 2 – 3 pm.” Press “Use 3:30 – 4:30 pm, all free” and the time changes
 5. Save. The event is shown as people will see it, with “No answer yet” beside each person
 6. Cancel empties the form at once. “Event dropped, nobody was told” offers to bring it back
+7. Edit opens the same form. The button says who hears of it: “Save and tell 3”, or “Save, tell 1, invite 1”. Cancel leaves the event as it was, and says so
 
 ## Behaviour
 
@@ -59,6 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Tab: title, day, starts, ends and on down, then people
+- The buttons stand at the top but come last in the Tab order, after the people
 - Up and Down in a time box: next choice; typing 230p or 14:30 works
 - Enter in the people box: add the marked person and stay there for the next one
 - Enter in the title: save
@@ -96,3 +98,12 @@ One column: title, day, start and end side by side, the rest, and people last. C
 - [Two-column edit page](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/two-column-edit-page.md) in Form layouts: Main fields in a wide column, status, dates and owner in a narrow one beside it.
 - [Time picker with durations](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/times-that-make-sense.md) in Date and time fields: Start and end times, where each end time in the list shows how long it makes it.
 - Alternative to [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/repeats-as-dates.md): Set how often it repeats and see every real date beside it. Fix the odd one right there.
+
+## Tested by agents, not by people
+
+- Feel: Predictable from top to bottom. It answers every question, but only after a time has been chosen.
+- Reached 8 of 8 goals, 6 presses on average, ease 5.6 of 7
+- Easy: The only option that reached all four goals; The button says what it sends: Save, Save and invite 4, Save and tell 3; One press repairs a clash
+- Hard: No calendar in view, so the first time is a guess; On a phone the people come last, at the end of a long page
+- Still open: Repeats are plain rules: a date that falls on a holiday is counted, but cannot be moved here
+- Verdict: ship

@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Review sites, shop magazines and lists of tools, with five to fifteen things
 - Avoid when: There are only two or three, or you cannot say why number 2 is not number 1
 - Gains: Skim the list or read it all; Room for many; Good and bad points beside each other; Found by people who search for "best"
-- Costs: The order is an opinion that looks like a fact; Long, and a lot of work to keep current; Two entries far apart are hard to compare; Sends people away to buy: nothing is chosen on the page
+- Costs: The order is an opinion that looks like a fact; Long, and a lot of work to keep current; Two entries far apart are hard to compare; A fact the review leaves out cannot be looked up; Sends people away to buy: nothing is chosen on the page
 - Seen in: Reviewed (all picks on top, longer reviews with pros and cons), Which? (contents, best picks, how it was tested, what to avoid)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/ranked-roundup-page.html (add `?state=jumped`, `?state=filtered`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/ranked-roundup-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/ranked-roundup-page-phone.jpg)
@@ -54,7 +54,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The table becomes two-line rows without pictures: name and score, below best for and price. The contents list becomes a bar on top, "3 of 7 Corrin Pro", that appears with the first review and opens all names in a sheet. Good and bad points stand one below the other.
+The table becomes two-line rows without pictures: name and score, below best for and price. The contents list becomes a bar on top, "3 of 7 Corrin Pro", that appears with the first review and opens all names in a sheet, with the one you are at marked. Good and bad points stand one below the other.
 
 ## Accessibility
 
@@ -85,7 +85,7 @@ The table becomes two-line rows without pictures: name and score, below best for
 ## Tested by agents, not by people
 
 - Feel: Easy to skim, pleasant to read. Good for finding candidates, weak for the last decision.
-- Reached 6 of 10 goals, 0.4 presses on average, ease 4.6 of 7
+- Reached 6 of 16 goals, 0.4 presses on average, ease 3.8 of 7
 - Easy: All seven and their order on one screen; Bad points are written for each, also for the winner; Filters keep the places
-- Hard: Two entries cannot be seen together; Buying happens elsewhere
+- Hard: Two entries cannot be seen together; A fact that the review leaves out cannot be found; Buying happens elsewhere
 - Verdict: ship

@@ -30,7 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Results list with Best, Cheapest, Fastest (`results-list-with-best-cheapest-fastest`)
 
-Three tiles name the best, cheapest and fastest; press one to reorder the list. Best for: Flights, long-distance trains, ferries and car hire from several sellers, on a day that is fixed. Avoid when: One seller with a handful of rooms or rates, or departures every half hour. In the test: Familiar and fast. The three tiles answer price and speed at a glance; anything about conditions means opening rows.
+Three tiles name the best, cheapest and fastest; press one to reorder the list. Best for: Flights, long-distance trains, ferries and car hire from several sellers, on a day that is fixed. Avoid when: One seller with a handful of rooms or rates, or departures every half hour. In the test: Familiar and fast. The three tiles answer price and speed at a glance; filters bring the price with a bag or a refund up into the rows.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/results-list-with-best-cheapest-fastest.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/results-list-with-best-cheapest-fastest-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/results-list-with-best-cheapest-fastest.html)
 
 ### 2. Fare and room rate table (`room-and-rate-table`)
@@ -50,7 +50,7 @@ Departures in time order, earlier and later; the chosen one’s tickets stay bes
 
 ### 5. Timeline of departures (`timeline-of-departures`)
 
-Each journey is a bar on the hours of the day; a line marks when you must be there. Best for: Work trips, connections and events with a fixed hour, and days with many changes of plane. Avoid when: People compare prices, or most use is on a phone. In the test: Clear about time and quiet about price. The line at an hour settles what is too late without any sums.
+Each journey is a bar on the hours of the day; a line marks when you must be there. Best for: Work trips, connections and events with a fixed hour, and days with many changes of plane. Avoid when: People compare prices, or most use is on a phone. In the test: Clear about time and quieter about price. The line at an hour settles what is too late without any sums.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/timeline-of-departures.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/timeline-of-departures.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/timeline-of-departures-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/timeline-of-departures.html)
 
 ## Pitfalls
@@ -72,26 +72,26 @@ Each journey is a bar on the hours of the day; a line marks when you must be the
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for A fixed day, and people want a good or cheap answer fast: **Results list with Best, Cheapest, Fastest**. Cheapest flight held in 3 presses and rated easiest for it (7 of 7). Works for 156 flights as for 14.
-- Best for Conditions decide: a refund, a bag, one seller with named rates: **Fare and room rate table**. Cheapest refundable flight in 2 presses at 1280 and 3 at 390. The other four took 8 to 12.
+- Best for A fixed day, and people want a good or cheap answer fast: **Results list with Best, Cheapest, Fastest**. Cheapest direct flight held in 3 presses with ease 7 at both widths. Works for 156 flights as for 14.
+- Best for Conditions decide: a refund, a bag, one seller with named rates: **Fare and room rate table**. 2 presses for the cheapest refundable flight at 1280, and 2 for a bag at both widths, without any filter. The others took 3 to 7.
 - Best for Dates are open and price decides: **Price calendar**. The only one that reached the cheapest day: 3 presses. On the other four the goal was given up.
-- Best for Departures all day, and people try one after another: **Departure list with ticket panel**. Total and tickets are always in view. Comparing refundable fares took 8 presses against 11 or 12 where each flight has to be opened.
-- Best for Being somewhere by a fixed hour: **Timeline of departures**. Shows only what is in time and the minutes to spare. It took 4 presses against 2 or 3, so use it where the margin matters more than speed.
+- Best for Departures all day, and people try one after another: **Departure list with ticket panel**. Total and tickets are always in view at 1280: 2 presses for the cheapest direct flight and 3 for the cheapest refundable one.
+- Best for Being somewhere by a fixed hour: **Timeline of departures**. Ease 7 for the noon meeting, the best of the five: only flights in time, with the minutes to spare. It took 4 presses against 2 to 4, so it saves reading, not presses.
 
 Goals:
-1. Spend as little as possible on getting there that Thursday, right up to paying.
-2. Land before one o’clock that day, for the least money.
-3. Your plans may fall through. Be able to get your money back if they do, for the lowest price.
+1. Get there that Thursday without changing planes, for as little as possible.
+2. You have a meeting at noon. Be there in time, and leave home as late as you can.
+3. Your plans may fall through. Get your money back if they do, for the lowest price that Thursday.
 4. Your dates are open. Go on whichever day of the month costs least.
-5. You finish work at four. Get there that night without changing planes, with a suitcase, for the least money.
+5. You finish work at four. Get there that night with a suitcase, for the least money.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Results list with Best, Cheapest, Fastest | 4/5 | 5.4 | 4/5 | 4.4 | 4/5 | 5.8 | 4/5 | 4.2 | 5 |
-| Fare and room rate table | 4/5 | 2 | 4/5 | 5.2 | 4/5 | 3.4 | 4/5 | 4.4 | 3 |
-| Price calendar | 5/5 | 5 | 5/5 | 5.2 | 5/5 | 5 | 5/5 | 5 | 0 |
-| Departure list with ticket panel | 4/5 | 4.2 | 4/5 | 4.6 | 4/5 | 5.6 | 4/5 | 4 | 4 |
-| Timeline of departures | 4/5 | 4.8 | 4/5 | 4.2 | 4/5 | 5.2 | 4/5 | 3.4 | 3 |
+| Results list with Best, Cheapest, Fastest | 4/5 | 4 | 4/5 | 4.8 | 4/5 | 4 | 4/5 | 4.8 | 3 |
+| Fare and room rate table | 4/5 | 2.6 | 4/5 | 5.2 | 4/5 | 2.8 | 4/5 | 4.4 | 3 |
+| Price calendar | 5/5 | 4.4 | 5/5 | 5.6 | 5/5 | 4.4 | 5/5 | 5.6 | 0 |
+| Departure list with ticket panel | 4/5 | 3.4 | 4/5 | 5.4 | 4/5 | 3.6 | 4/5 | 5 | 3 |
+| Timeline of departures | 4/5 | 3.8 | 4/5 | 5.2 | 4/5 | 3.8 | 4/5 | 4.4 | 3 |
 
 ## Often used with it
 

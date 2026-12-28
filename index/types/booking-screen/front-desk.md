@@ -4,12 +4,12 @@
 A large list of who comes next, with Here, Form and Paid as buttons in each row.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Reception at a clinic, salon, studio, gym or office, with somebody standing in front of you
 - Avoid when: You plan ahead or look for a free time. Take team-schedulers/who-is-here when people wait to be called and the longest wait matters most; this one when each arrival also needs a form or a payment
 - Gains: Check-in is three letters and Enter, or one press; Form and payment are in the same row, so nothing is forgotten at the counter; Learned in a minute by somebody who helps out
-- Costs: Shows no free time and no lengths; Says little about the rooms behind; About seven people on the screen, because rows are large
+- Costs: Cannot move a booking, and a time that comes free is not offered to anybody here; Says little about the rooms behind; About seven people on the screen, because rows are large
 - Seen in: Jane (Arrived and No show, paid and unpaid), SKED front desk (pending arrivals, lobby), Digitail (check-in as the first button)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/front-desk.html (add `?state=found`, `?state=here`, `?state=rush`, `?state=quiet`, `?state=no-show`, `?state=not-loaded`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/front-desk.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/front-desk-phone.jpg)
@@ -29,8 +29,8 @@ Rebuild it with the product's own components. Not tested yet.
 2. The row says “10:40 am” with a tick, and under the name what to tell them: “Tom knows. Goes in now.” or “She is running 10 min behind.”
 3. “Give form” shows a code for the tablet. The row says “Filling it in” until the form arrives.
 4. “Take $96” opens the amount with card, cash or invoice. The card goes to the reader.
-5. Somebody does not come: more, “Did not come”. It asks about the fee and the text, then the time is free.
-6. Walk-in: name, service, the first three free times today. Booked and marked as here in one press.
+5. Somebody does not come: more, “Did not come”. It says until when the time is then free, and asks about the fee and the text.
+6. Walk-in: name, service, the first three free times today. Booked and marked as here in one press. Nothing free today: the first times tomorrow, and the button says “Book for tomorrow”.
 
 ## Behaviour
 
@@ -95,3 +95,12 @@ Each row is a card: time, name, then the open buttons side by side. Search and t
 - Alternative to [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - Alternative to [Phone support call screen](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/phone-support-call-screen.md) in Help desk pages: Who is calling, why they probably call, what to say, and notes to type while you talk.
 - Alternative to [Pre-visit check-in form](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/pre-visit-check-in.md) in Health app screens: Before the visit, patients confirm or correct what the clinic knows, one part at a time.
+
+## Tested by agents, not by people
+
+- Feel: The fastest page for a person at the counter: letters, Enter, done, and it tells you what to say to them.
+- Reached 4 of 10 goals, 2.4 presses on average, ease 3.8 of 7
+- Easy: Check-in, also with the keyboard alone; Reading who comes next and who is late; Form and payment in the same row
+- Hard: Moving a booking: not possible; Refilling a time: not possible; Booking somebody who is on the phone
+- Still open: No link from a freed time to the schedule, where it could be refilled.
+- Verdict: ship

@@ -93,9 +93,9 @@ function seat(el, id, wide) {
 
 /* ---- this option: every letter knows where it came from. me = typed, a:1 = passage 1 by AI, p:2 = pasted passage 2, m:1 = typed by you inside passage 1. ---- */
 const MIXED = [['me', 'This flat is on the second floor of a quiet brick building. Both bedrooms have built-in wardrobes.\n\n'], ['a:1', 'The living room is filled with sun for most of the day, and the balcony looks over the garden.'], ['me', '\n\n'], ['p:2', 'The kitchen was renovated in 2021, and one wall was taken out to make space for a table.'], ['me', '\n\n'], ['a:3', 'Trams stop at the corner, and the shops on Harrow Road are '], ['m:3', 'a four minute walk.'], ['me', ' Viewings are on Thursdays from 4 pm.']];
-const PASSAGES = () => ({ 1: { kind: 'ai', from_: 'You asked for “the living room, friendly”', when: 'Today, 2:10 pm' }, 2: { kind: 'paste', from_: 'Copied from Email from the owner', when: 'Today, 2:14 pm' }, 3: { kind: 'ai', from_: 'You asked for “getting around, short”', when: 'Today, 2:16 pm' } });
+const PASSAGES = () => ({ 1: { kind: 'ai', from_: 'You asked for “the living room, friendly”', when: 'Today, 2:10 pm' }, 2: { kind: 'paste', from_: 'Copied from the owner’s email', when: 'Today, 2:14 pm' }, 3: { kind: 'ai', from_: 'You asked for “getting around, short”', when: 'Today, 2:16 pm' } });
 const MORE = ['There is space for bikes in the basement.', 'The building has a lift and a shared laundry.', 'The park is a short walk away.'];
-const card = $('#card'), on = $('#on'); let born = [], pass = {}, was = '', now = null, how = null, serial = 3, added = 0; const seen = new Map();
+const card = $('#card'), on = $('#on'); let gone_ = null, born = [], pass = {}, was = '', now = null, how = null, serial = 3, added = 0; const seen = new Map();
 const idOf = (b) => (b === 'me' ? 0 : +b.slice(2));
 const list = () => Object.keys(pass).map(Number).map((id) => { const from = born.findIndex((b) => idOf(b) === id), to = born.findLastIndex((b) => idOf(b) === id) + 1; return { id, from, to, ...pass[id], mine: born.includes(`m:${id}`) }; }).filter((p) => p.from >= 0).sort((a, b) => a.from - b.from);
 const label = (p) => (p.kind === 'ai' ? (p.mine ? 'AI, changed by you' : 'AI') : p.mine ? 'Pasted, changed by you' : 'Pasted');
@@ -120,14 +120,14 @@ card.addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.pr
 card.addEventListener('click', (e) => {
   const d = e.target.closest('[data-do]')?.dataset.do, id = now; if (!d) return; const p = list().find((x) => x.id === id); shut();
   if (d === 'check') { pass[id].checked = 'today'; ui.say('Marked as checked'); } if (d === 'open') delete pass[id].checked;
-  if (d === 'cut') { const gap = text.value.slice(p.to).match(/^\s+/)?.[0].length ?? 0; put(p.from, p.to + gap, ''); ui.toast('Passage removed', { action: 'Undo', onAction() { text.focus(); document.execCommand('undo'); } }); return; }
+  if (d === 'cut') { const gap = text.value.slice(p.to).match(/^\s+/)?.[0].length ?? 0; put(p.from, p.to + gap, ''); gone_ = ui.toast('Passage removed', { action: 'Undo', onAction() { text.focus(); document.execCommand('undo'); } }); return; }
   draw(); (d === 'close' ? text : $(`#todo [data-id="${id}"]`)).focus({ preventScroll: true });
 });
 /* what changed since the last key: the new letters get their origin, the others keep theirs */
 text.addEventListener('beforeinput', (e) => { if (!how) how = /paste|drop/i.test(e.inputType) ? 'p' : null; });
 text.addEventListener('paste', () => { how = 'p'; });
 text.addEventListener('input', () => {
-  const t = text.value, kind = how; how = null; shut();
+  const t = text.value, kind = how; how = null; shut(); gone_?.remove(); gone_ = null; // its Undo would now take back something else
   if (!byMe && seen.has(t)) born = [...seen.get(t)]; // undo and redo bring the origins back as well
   else {
     let end = 0; const most = Math.min(was.length, t.length - Math.min(text.selectionEnd, t.length)); while (end < most && was[was.length - 1 - end] === t[t.length - 1 - end]) end++;

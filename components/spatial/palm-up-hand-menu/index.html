@@ -197,6 +197,7 @@
   const fillC = el('circle', { class: 'phm-fill', r: R, pathLength: 100 }, ringG), gateC = el('circle', { class: 'phm-gate', r: R, pathLength: 100 }, ringG);
   const eyeG = el('g', { class: 'phm-eye', transform: `translate(${R} 0)` }, ringG);
   eyeG.innerHTML = '<circle class="bg" r="19"/><path d="M-11 0Q0-12 11 0 0 12-11 0z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle r="3.6" fill="currentColor"/>';
+  const reach = el('circle', { class: 'phm-grab', r: R }, ringG); reach.style.cssText = 'fill:transparent;stroke:none'; // the whole ring takes the press, not only the glove
   const armG = el('g', {}, handEl);
   const parts = {};
   function part(name, cls, w, fill) {
@@ -221,7 +222,7 @@
     const facing = c, set = (p, dLine, dBody) => { p.line.setAttribute('d', dLine); p.body.setAttribute('d', dBody || dLine); };
     const fat = Math.abs(c) + .74 * Math.abs(s);
     for (const [n, w] of [['sleeve', 66], ['cuff', 58]]) { parts[n].line.setAttribute('stroke-width', w * S * fat + 5); parts[n].body.setAttribute('stroke-width', w * S * fat); for (const q of ['line', 'body']) parts[n][q].style.strokeLinecap = 'butt'; }
-    set(parts.sleeve, D([[0, -52], [0, -330]])); parts.sleeve.z = -99;
+    set(parts.sleeve, D([[0, -52], [0, -580]])); parts.sleeve.z = -99;
     set(parts.cuff, D([[0, -6], [0, -56]])); parts.cuff.line.setAttribute('d', D([[0, -4], [0, -58]])); parts.cuff.z = -98;
     const h = P([0, -31, 26]); home.setAttribute('cx', h[0]); home.setAttribute('cy', h[1]); home.setAttribute('opacity', clamp(facing * 3, 0, 1));
     const palm = D(PALM) + 'Z'; set(parts.palm, palm); parts.palm.z = 0;
@@ -280,7 +281,7 @@
     setMode('carry'); snapBack = 1; navigator.userActivation?.hasBeenActive && navigator.vibrate?.(12);
     menu.classList.remove('is-pop'); void menu.offsetWidth; menu.classList.add('is-pop');
   }
-  const FREE = [500, 40]; // empty air beside the gauge
+  const FREE = [374, 40]; // empty air, clear of the gauge and the seal reading
   function pin(x = FREE[0], y = FREE[1]) { if (!m.shown) return; if (m.mode !== 'carry') detach(); m.goal = [clamp(x, 8, 1192 - MW), clamp(y, 8, 752 - MH)]; setMode('pinned'); relax(); hf.announce('Menu pinned in the air. Hand lowered.'); }
   function goHome() { setMode('fly'); recall = 0; turn(172); hf.announce('Menu back on the hand'); }
   function closeMenu() { show(false); setMode('hand'); lookT = -350; hf.announce('Menu closed. Turn your palm up to bring it back.'); }
@@ -319,9 +320,9 @@
       }
     }
     if (!m.held) flip = hand.x + 104 + MW > (flip ? 1110 : 1188); // no room on the little finger side: use the other
-    /* freeze: the menu waits for the finger instead of drifting with the hand */
+    /* freeze: the menu waits for the finger instead of drifting with the hand, but first it finishes its way there */
     const [ax, ay] = anchor(), gap = Math.hypot(ax - m.x, ay - m.y);
-    m.held = m.mode === 'hand' && m.shown && !grab && ((!eye.keys && eye.on && dMenu < (m.held ? 110 : 70) && gap < 210) || (!!eye.keys && menu.contains(document.activeElement)));
+    m.held = m.mode === 'hand' && m.shown && !grab && ((!eye.keys && eye.on && dMenu < (m.held ? 110 : 70) && gap < (m.held ? 210 : 40)) || (!!eye.keys && menu.contains(document.activeElement)));
     menu.classList.toggle('is-held', m.held);
     const spring = (gx, gy, k, c) => { if (calm()) { m.x = gx; m.y = gy; m.vx = m.vy = 0; return; } for (let i = 0; i < n; i++) { m.vx += (k * (gx - m.x) - c * m.vx) * h; m.vy += (k * (gy - m.y) - c * m.vy) * h; m.x += m.vx * h; m.y += m.vy * h; } };
     if (m.mode === 'hand' && !m.held) { if (Math.hypot(m.vx, m.vy) > 30) spring(ax, ay, 260, 15); else { const k = soft(dt * 12); m.x += (ax - m.x) * k; m.y += (ay - m.y) * k; m.vx = m.vy = 0; } }
@@ -350,6 +351,7 @@
     root.classList.toggle('is-aim', eye.on && !eye.touch && !hf.preview);
     menu.style.transform = `translate(${m.x.toFixed(1)}px, ${m.y.toFixed(1)}px)`;
     menu.classList.toggle('is-flipped', flip);
+    reach.style.pointerEvents = m.shown && m.mode !== 'pinned' ? 'none' : ''; // a press that just misses a button must not turn the menu away
     drawTether(ax, ay, dt); drawPointer(dMenu, dt); drawHand();
     const say = `${upOK ? 'Palm facing you' : hand.a > 60 ? 'Palm half turned' : 'Palm turned away'}${m.shown ? m.mode === 'pinned' ? ', menu pinned in the air' : ', menu open' : ''}`;
     if (say !== spoken) { spoken = say; handEl.setAttribute('aria-valuetext', say); }
@@ -413,7 +415,7 @@
   }
   let leak = false;
   function setLeak(on) { leak = on; root.classList.toggle('is-leak', on); $('leak').setAttribute('aria-pressed', on); $('over-limit').hidden = !on; hf.announce(on ? 'Leak view on. Hot spot at the shaft seal, 9 degrees over limit.' : 'Leak view off'); }
-  function note() { const e = [clock(), 'Seal at 71 °C']; log.push(e); paintLog(); $('log').lastElementChild.animate([{ color: 'var(--accent)', transform: calm() ? 'none' : 'translateX(-14px)' }, { transform: 'none' }], { duration: 700, easing: 'ease-out' }); offer('Undo note', () => { log.splice(log.indexOf(e), 1); paintLog(); }); hf.announce('Note logged: seal at 71 degrees'); }
+  function note() { const e = [clock(), 'Seal at 71 °C']; log.push(e); paintLog(); $('log').lastElementChild.animate([{ color: 'var(--accent)', transform: calm() ? 'none' : 'translateX(-14px)' }, { transform: 'none' }], { duration: 700, easing: 'ease-out' }); offer('Undo note', () => { log.splice(log.indexOf(e), 1); paintLog(); }); hf.announce(`Note logged: seal at 71 degrees. ${log.length} in log.`); }
   $('snap').addEventListener('click', snapshot); $('leak').addEventListener('click', () => setLeak(!leak)); $('note').addEventListener('click', note); $('close').addEventListener('click', closeMenu);
   btns.forEach((b) => b.addEventListener('pointerdown', (e) => { if (!e.button) b.classList.add('is-down'); }));
   btns.forEach((b) => b.addEventListener('pointerleave', () => b.classList.remove('is-down')));
@@ -489,7 +491,7 @@
       return e.preventDefault();
     }
     if (key === 'p' || key === 'P') { if (m.mode === 'pinned') goHome(); else if (m.shown) pin(); else hf.announce('Turn your palm up first'); return; }
-    if (at === handEl && (key === 'Enter' || key === ' ')) { e.preventDefault(); return turn(hand.ta < GATE ? 172 : 18); }
+    if ((at === handEl || at === document.body) && (key === 'Enter' || key === ' ')) { e.preventDefault(); handEl.focus({ focusVisible: true }); return turn(hand.ta < GATE ? 172 : 18); }
     if (!arrow) return;
     e.preventDefault();
     if (e.shiftKey) { hand.tx = clamp(hand.tx + arrow[0] * 40, 110, 1090); hand.ty = clamp(hand.ty + arrow[1] * 40, 210, 620); hand.up = Math.min(hand.ty, 520); return; }
@@ -502,14 +504,14 @@
       return;
     }
     if (arrow[1]) { eye.keys = arrow[1] < 0 ? 'pump' : 'hand'; hf.announce(arrow[1] < 0 ? 'Looking at the gauge' : 'Looking at your hand'); return; }
-    if (arrow[0] > 0 && m.shown && (hand.ta >= 170 || m.mode === 'pinned')) return btns[0].focus({ focusVisible: true });
+    if (arrow[0] > 0 && m.shown) return btns[0].focus({ focusVisible: true });
     turn(hand.ta + arrow[0] * 32);
   });
 
   hf.on('voice', (said) => { // for when both hands hold a spanner
     const s = String(said).toLowerCase();
     if (/snap|photo|picture/.test(s)) snapshot(); else if (/leak/.test(s)) setLeak(!/off|hide/.test(s) && !leak); else if (/note|log/.test(s)) note();
-    else if (/undo/.test(s)) $('undo').click(); else if (/close|hide/.test(s)) { m.mode === 'pinned' ? closeMenu() : relax(); } else if (/pin/.test(s)) pin();
+    else if (/undo/.test(s)) undoFn ? $('undo').click() : hf.announce('Nothing to undo'); else if (/close|hide/.test(s)) { m.mode === 'pinned' ? closeMenu() : relax(); } else if (/pin/.test(s)) pin();
     else if (/menu|palm/.test(s)) { eye.keys = 'hand'; eye.on = false; m.mode === 'pinned' ? goHome() : turn(172); } else hf.announce('Say snapshot, leak, note, menu or pin');
   });
 

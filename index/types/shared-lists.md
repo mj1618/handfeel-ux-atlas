@@ -3,53 +3,53 @@
 
 Keep the words that everybody sorts by few, clear and right.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: taxonomy, tag manager, tag management, label manager, manage labels, category editor, category manager, tracking categories, topics, keywords, merge tags, duplicate tags, tag groups, category tree.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+5 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: taxonomy, tag manager, tag management, label manager, manage labels, category editor, category manager, tracking categories, topics, keywords, merge tags, duplicate tags, tag groups, category tree, tag cleanup, deduplicate tags, product categories.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If you have up to about 50 categories, and someone adds one now and then: **Category list with side form** (`category-list-side-form`). List and form share one page, so nobody loses their place or adds a double.
-- If people type tags freely and the list has grown past a hundred: **Tag table with bulk actions** (`tag-table-bulk-actions`). Sorting by use, ticking many and one merge is the only way to stay on top.
-- If categories sit inside one another and become a menu or a report: **Category tree editor** (`category-tree-editor`). Moving a branch is one drag, and the menu beside it shows the result before customers see it.
-- If tags answer different questions, such as material, room and style: **Tag groups** (`tag-groups`). Each group becomes a field of its own, so people choose instead of typing.
-- If the list is years old and full of near doubles: **Merge duplicate tags** (`merge-duplicate-tags`). It finds the pairs for you. Offer it from the tag table, not instead of it.
+- If you have up to about 50 categories, and someone adds one now and then: **Category list with side form** (`category-list-side-form`). Adding took two presses and leaves the cursor ready for the next one. The form warns when nearly the same name exists.
+- If people type tags freely and the list has grown past a hundred: **Tag table with bulk actions** (`tag-table-bulk-actions`). Any two tags can be merged, also when they look nothing alike: ticks stay while you search for the next one.
+- If categories sit inside one another and become a menu or a report: **Category tree editor** (`category-tree-editor`). A branch moves with one drag, or with Move to on a phone, and shoppers see nothing until you publish.
+- If tags answer different questions, such as material, room and style: **Tag groups** (`tag-groups`). Each group becomes a field of its own, so people choose instead of typing. The preview shows that field.
+- If the list is years old and full of near doubles: **Merge duplicate tags** (`merge-duplicate-tags`). It finds the pairs for you, one press each or all sure ones together. It cannot add tags, so open it from the tag table.
 
 ## Compare
 
 | Option | How many it copes with | Adding one | Changing many at once | Guards against doubles | Shape of the list | On a phone |
 |---|---|---|---|---|---|---|
-| Category list with side form | Up to about 50 | Fastest: form always open | No | Warns while you type | Flat | Good, form in a sheet |
-| Tag table with bulk actions | Hundreds | One line in the table | Yes: merge and delete | Only for the same name | Flat | Good, bar at the bottom |
-| Category tree editor | Hundreds, if well nested | In place, at any level | A branch at a time | Only inside one parent | Three levels | Fair: moves by menu |
-| Tag groups | About 200 in 10 groups | At the end of a group | Sorts many into a group | One group per tag | Groups of tags | Good, long page |
-| Merge duplicate tags | Any, shows only suspects | Not its job | Yes: all sure pairs | Finds and removes them | Pairs to decide | Good, one by one |
+| Category list with side form | Up to about 50 | Fastest: form always open | No, one at a time | Warns while you type | Flat | Good, form in a sheet |
+| Tag table with bulk actions | Hundreds | One line in the table | Yes: merge and delete | Same name only, offers merge | Flat | Good, bar at the bottom |
+| Category tree editor | Hundreds, if well nested | In place, at any level | A branch at a time | Same name in one parent | Three levels | Fair: moves by menu |
+| Tag groups | About 200 in 10 groups | At the end of a group | Only tags in no group | Same name, offers merge | Groups of tags | Good, long page |
+| Merge duplicate tags | Any, shows only suspects | Not its job | Yes: all sure pairs | Finds look-alikes, not synonyms | Pairs to decide | Good, one by one |
 
 ## Options
 
 ### 1. Category list with side form (`category-list-side-form`)
 
-The list on the left, one small form beside it to add a category or edit the chosen one. Best for: Up to about 50 categories that a manager adds to now and then: blog, shop, expenses, tickets. Avoid when: There are hundreds of tags to clean up, or categories sit inside one another.
+The list on the left, one small form beside it to add a category or edit the chosen one. Best for: Up to about 50 categories that a manager adds to now and then: blog, shop, expenses, tickets. Avoid when: There are hundreds of tags to clean up, or categories sit inside one another. In the test: Quick and calm. The form is always there and the list shows what exists.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/category-list-side-form.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/category-list-side-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/category-list-side-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/category-list-side-form.html)
 
 ### 2. Tag table with bulk actions (`tag-table-bulk-actions`)
 
-All tags in one table with their use. Tick several to merge or delete, press a name to rename it. Best for: Long lists that everybody adds to: product tags, customer tags, ticket labels, keywords. Avoid when: There are only a dozen, or the tags need order and structure more than clean-up.
+All tags in one table with their use. Tick several to merge or delete, press a name to rename it. Best for: Long lists that everybody adds to: product tags, customer tags, ticket labels, keywords. Avoid when: There are only a dozen, or the tags need order and structure more than clean-up. In the test: A strong work table: search, tick, done. Dense, and it stays put while you work.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/tag-table-bulk-actions.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/tag-table-bulk-actions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/tag-table-bulk-actions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/tag-table-bulk-actions.html)
 
 ### 3. Category tree editor (`category-tree-editor`)
 
-Drag categories into one another; the menu beside it shows what customers will see. Best for: Shops, help centres and accounts with two or three levels, above all when the tree is also a menu. Avoid when: Things belong in several places at once, or the list is flat.
+Drag categories into one another; the menu beside it shows what customers will see. Best for: Shops, help centres and accounts with two or three levels, above all when the tree is also a menu. Avoid when: Things belong in several places at once, or the list is flat. In the test: Sure-footed. The menu beside the tree shows what each move does, and nothing is live yet.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/category-tree-editor.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/category-tree-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/category-tree-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/category-tree-editor.html)
 
 ### 4. Tag groups (`tag-groups`)
 
-Tags sorted into groups such as Material and Room, each with a rule: one or several per product. Best for: Tags that describe different sides of the same thing: product facts, issue type and priority, region and department. Avoid when: Tags are loose keywords that answer no common question.
+Tags sorted into groups such as Material and Room, each with a rule: one or several per product. Best for: Tags that describe different sides of the same thing: product facts, issue type and priority, region and department. Avoid when: Tags are loose keywords that answer no common question. In the test: Clear once you see the product at the side: each group is a field with its own rule.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/tag-groups.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/tag-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/tag-groups-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/tag-groups.html)
 
 ### 5. Merge duplicate tags (`merge-duplicate-tags`)
 
-Tags that look alike are put side by side: choose the name to keep, then merge or say they differ. Best for: Lists that many people typed into for years, after an import, or before tags become filters. Avoid when: The list is new or short: a warning while typing is enough.
+Tags that look alike are put side by side: choose the name to keep, then merge or say they differ. Best for: Lists that many people typed into for years, after an import, or before tags become filters. Avoid when: The list is new or short: a warning while typing is enough. In the test: Satisfying: the work is laid out, each set takes one press and the number goes down.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/merge-duplicate-tags.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/merge-duplicate-tags.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/merge-duplicate-tags-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/merge-duplicate-tags.html)
 
 ## Pitfalls
@@ -62,6 +62,34 @@ Tags that look alike are put side by side: choose the name to keep, then merge o
 - Matching by machine and merging without asking: steel and stainless steel are not the same.
 - A default category that can be deleted leaves things that nobody can find.
 - A tree with no limit on depth. Two or three levels are enough, and say the limit while dragging.
+- Letting a second press land on the row that moved up. After a delete, ignore presses on the list for half a second, or two things are gone.
+- Hiding the search field while something is ticked. The two tags that must become one are often far apart: keep the ticks while the search changes.
+- Filling in a place for the contents of a deleted category at random. Suggest the parent or a default one, otherwise make the person choose.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A short, flat list that somebody adds to now and then: **Category list with side form**. 2 presses to add one, at both widths, and the cursor waits for the next. It warned about Cushions and throws while Cushion was being typed.
+- Best for Hundreds of tags that everybody types into: **Tag table with bulk actions**. The only one that merged two tags of our own choice without a detour, in 6 presses, and it reached four of the five goals at both widths.
+- Best for Categories inside one another, or a list that is also a menu: **Category tree editor**. It reached all five goals and is the only one with levels. A branch of 3 categories and 35 products moved with one drag and a press on Publish.
+- Best for Tags that answer different questions, such as material, room and colour: **Tag groups**. 2 presses to sort a loose tag, 3 for two of them, and the product beside it showed the new field at once.
+- Best for An old list full of doubles: **Merge duplicate tags**. 1 press per set against 6 in the tag table, and it found the 14 sets itself. It cannot add a tag, so give it a place inside the tag table.
+
+Goals:
+1. We started selling a line that fits nowhere yet. Give everybody a word for it.
+2. One of the words reads wrong. Fix it everywhere at once.
+3. Hard: two of the words say one thing. Turn them into one and lose nothing.
+4. Get rid of one that nobody needs, then change your mind.
+5. One word belongs with others of its kind. Put it there.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Category list with side form | 4/5 | 2 | 4/5 | 5.4 | 4/5 | 2 | 4/5 | 5.2 | 0 |
+| Tag table with bulk actions | 4/5 | 2.6 | 4/5 | 5.6 | 4/5 | 2.8 | 4/5 | 5.4 | 0 |
+| Category tree editor | 5/5 | 3.8 | 5/5 | 6 | 5/5 | 4 | 5/5 | 5.8 | 0 |
+| Tag groups | 5/5 | 2.8 | 5/5 | 6.2 | 5/5 | 3 | 5/5 | 6.2 | 0 |
+| Merge duplicate tags | 3/5 | 1.6 | 3/5 | 3.8 | 3/5 | 1.6 | 3/5 | 3.8 | 0 |
 
 ## Often used with it
 

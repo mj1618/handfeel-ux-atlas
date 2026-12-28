@@ -1,0 +1,142 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "futures day trader at the open, mouse and hotkeys, no time to read",
+      "tasks": [
+        {
+          "task": "Place a buy for 5 at three ticks below the best bid",
+          "completed": true,
+          "steps": 1,
+          "note": "One click. The cell said Buy 5 @ 412.00, behind 122 before the press."
+        },
+        {
+          "task": "Drag that order up one tick, then cancel it by dragging it off the ladder",
+          "completed": false,
+          "steps": 2,
+          "note": "The market came down and filled the order as it was dropped one tick higher, so nothing was left to cancel. That is how a market works, not a fault. Done again after the fixes with the market paused: both halves worked, and the lifted order said Release to cancel."
+        },
+        {
+          "task": "Scroll away from the market, then recentre and explain where the last trade was",
+          "completed": true,
+          "steps": 2,
+          "note": "Wheel, then Centre. The last trade is the inverted price with its size. Further away, an arrow carries its price."
+        },
+        {
+          "task": "Buy at the market by clicking above the best ask, and read your position and profit or loss",
+          "completed": true,
+          "steps": 1,
+          "note": "The cell said Buy 5 now. Position, average and open profit or loss changed at once."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "Pressing Enter twice on Cancel buys sent an order. The button switched itself off and passed the focus to the ladder, where the second Enter sold at the market. Flatten was written the same way.",
+          "fixed": true,
+          "fix": "Buttons that run out keep the focus and do nothing. Repeated Enter on Cancel buys and on Flatten left no order and no position."
+        },
+        {
+          "severity": "minor",
+          "what": "Dragging an order through the market, the tag said Buy 10 now but the status line still said it would be moved.",
+          "fixed": true,
+          "fix": "The status line now says now, at the market."
+        },
+        {
+          "severity": "minor",
+          "what": "A double-click places two orders, and the message was the same as for one.",
+          "fixed": true,
+          "fix": "The message adds how many are there now. Two quick clicks still send two orders."
+        },
+        {
+          "severity": "minor",
+          "what": "C put the keyboard cursor on the best bid even in the ask column, where the next Enter would sell at the market.",
+          "fixed": true,
+          "fix": "It goes to the best price on its own side, which waits instead of filling."
+        },
+        {
+          "severity": "minor",
+          "what": "Flatten did not say that it had also cancelled orders, and called a loss made. Moving a stack of two reported only one of them.",
+          "fixed": true,
+          "fix": "It says lost or made and how many orders were cancelled. A stack is reported as a whole."
+        },
+        {
+          "severity": "minor",
+          "what": "After a tap, a cell kept its outline while prices scrolled under it, like a cursor that was not there.",
+          "fixed": true,
+          "fix": "The hover outline is only used where there is a pointer that hovers."
+        },
+        {
+          "severity": "minor",
+          "what": "The arrow back to the market covers one or two prices at the edge of the ladder.",
+          "fixed": false,
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "practising futures trader, mouse and then keyboard",
+    "feel": "The prices stay put while the market runs up and down them, so my hand learned where 412.00 was and my order went exactly there.",
+    "easy": [
+      "Before each click the status line says what will happen, such as Buy 5 @ 412.00, behind 122, or Buy 5 now, at the market",
+      "Moving an order is one short drag, and dropping it outside the ladder cancels it",
+      "When the market is out of view a tag with its price points the way back",
+      "Every key acted on the cursor row and said what it did"
+    ],
+    "hard": [
+      "The best bid moved a tick while I went from reading it to clicking, and four ticks in one later pause. Three below the best bid is only true for a moment, unless you press Pause",
+      "One click trades without a question, so a slip near the market fills at once. Only a waiting order can be taken back",
+      "Flatten also cancels waiting orders that have nothing to do with the position. It says so only afterwards"
+    ],
+    "scores": {
+      "learnability": 3,
+      "efficiency": 5,
+      "comfort": 3,
+      "feedback": 5,
+      "forgiveness": 3,
+      "delight": 4
+    },
+    "tasks": [
+      {
+        "task": "Place a buy for 5 at three ticks below the best bid",
+        "completed": true,
+        "steps": 1,
+        "note": "Best bid 412.15, one click at 412.00. Size 5 was already set. Size, side and price in a single click is why efficiency gets a 5."
+      },
+      {
+        "task": "Drag that order up one tick, then cancel it by dragging it off the ladder",
+        "completed": true,
+        "steps": 2,
+        "note": "Moved to 412.05, then cancelled. Both were confirmed in words. Feedback gets a 5 because the result is announced before and after every action."
+      },
+      {
+        "task": "Scroll away from the market, then recentre and explain where the last trade was",
+        "completed": true,
+        "steps": 2,
+        "note": "The wheel, then Centre. The last trade is the black price cell, 412.35 on the way back tag while scrolled away."
+      },
+      {
+        "task": "Buy at the market by clicking above the best ask, and read your position and profit or loss",
+        "completed": true,
+        "steps": 1,
+        "note": "Bought 5 at 412.40. Long 5, average 412.40, open loss $62.50, two seconds later a gain of $62.50."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 24,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 4.76
+    },
+    "openIssues": [
+      "minor: two quick clicks still place two orders. The message gives the new total",
+      "minor: Flatten does not warn that waiting orders go too",
+      "A real product needs a confirmation setting or a way to arm the ladder. Speed under a live feed was not tested"
+    ],
+    "verdict": "ship"
+  }
+}

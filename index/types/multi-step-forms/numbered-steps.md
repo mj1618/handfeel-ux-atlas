@@ -3,7 +3,7 @@
 
 Named steps in a line on top; you fill in one step at a time and press Next.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
 Rebuild it with the product's own components. 
 
 - Best for: 4 to 7 parts that build on one another and are finished in one sitting: applications, set-ups, imports, new accounts.
@@ -102,7 +102,7 @@ The line becomes one row under the header, 48 px: “Step 4 of 7 Payments”, mi
 ## Tested by agents, not by people
 
 - Feel: Calm and predictable: where you are, what comes next and how long it takes are always on the screen.
-- Reached 10 of 10 goals, 5.1 presses on average, ease 6.3 of 7
+- Reached 10 of 12 goals, 4.3 presses on average, ease 5.6 of 7
 - Easy: Step, total and minutes are on every screen; The button names the next step, or says it goes back to Review; An added step shows in the line at once and is explained under the answer
 - Hard: One wrong phone number means going back to a whole step; On a phone the other steps are behind a press; Earlier answers are out of sight until Review
 - Still open: The demo keeps answers in memory only: reloading the page starts it again. A product has to store them.

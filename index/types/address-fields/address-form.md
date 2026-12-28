@@ -3,7 +3,7 @@
 
 One field per part. The country decides which fields there are and what they are called.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Any form that needs an address, and the fallback behind every other option here
@@ -98,8 +98,8 @@ One column, fields 44 px high with 16 px text. The postcode field stays short. N
 ## Tested by agents, not by people
 
 - Feel: No surprises, and no help either. Everybody knows what to do, and everything has to be typed.
-- Reached 6 of 10 goals, 4.4 presses on average, ease 3.4 of 7
+- Reached 6 of 16 goals, 3.3 presses on average, ease 2.5 of 7
 - Easy: The brand-new house went in like any other address; ax42ln became AX4 2LN by itself; Changing the country keeps what was typed and renames the fields
-- Hard: Three spelling mistakes in one address were saved without a warning; Another address means typing every field again, and emptying the flat field by hand
+- Hard: Three spelling mistakes in one address were saved without a warning; Another address means typing every field again, and emptying the flat field by hand; An address that cannot be served is saved without a word
 - Still open: No check that an address exists. That is the nature of this option: combine it with address verification.
 - Verdict: ship

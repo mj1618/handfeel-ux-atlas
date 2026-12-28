@@ -4,7 +4,7 @@
 Says what stops and on which day, what keeps working, and the one way to fix it.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Declined cards, trials that end, cards, domains and contracts that expire, storage that is full.
 - Avoid when: Nothing stops. A reminder dressed up as a warning teaches people to ignore the real ones.
@@ -16,7 +16,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. Inbox line. Sender: the product. Subject: the cause, what stops, the day, “Card declined: your standing order stops on Mon 4 January”. Preview: the amount and that nothing stops if it is fixed before
+1. Inbox line. Sender: the product. Subject: what stops, the day, then the cause, “Standing order stops Mon 4 January: card declined”. A phone cuts off after about 45 characters, so the day stands early. Preview: the amount and that nothing stops if it is fixed before
 2. Headline: what stops, on which day, unless what
 3. Two or three sentences: what happened, and only what is known about why
 4. Table of days: until then, the day of the first loss (red), the day of the last one. Two to four lines
@@ -96,3 +96,11 @@ The headline may take three lines. The table keeps two columns: the day wraps af
 - [Failed payment recovery](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
 - [Payment reminder schedule](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/payment-reminder-schedule.md) in Payments in and reminders: Reminders stand on a line around the due date. Press one to change its day and words.
 - [Limit warning in context](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/told-in-time.md) in Usage and limits: When an upload will not fit, it says so before it starts and offers ways to finish.
+
+## Tested by agents, not by people
+
+- Feel: Serious but calm. You know the day, the loss and the way out before you press.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.3 of 7
+- Easy: What stops and on which day stood in the subject, also cut off on a phone; A saved card was chosen already, so paying took one press on the page; After paying, an email that all is good stands on top
+- Hard: The most to read of the emails with one button; On a phone of 390 by 844 the button is cut off by the lower edge, 14 px of it
+- Verdict: ship

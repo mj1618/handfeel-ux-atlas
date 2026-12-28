@@ -91,6 +91,7 @@ The page fits the width, and a double tap zooms to a readable size. Three button
 - [Document redaction](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/black-out-names.md): Personal details are marked for you; untick, add, check the preview, save a copy without them.
 - [Guided contract signing](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
 - Alternative to [Invoice PDF](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
+- Alternative to [Matching passages inside each document](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/matching-passages-inside-documents.md) in Search results pages: Each document lists the places where your words stand. Press one to open it there.
 
 ## Tested by agents, not by people
 

@@ -47,12 +47,18 @@
   .why { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; } .why li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; } .why small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .why .ui-icon { margin-top: 1px; }
   @media (max-width: 960px) { .build { grid-template-columns: minmax(0, 1fr); gap: 28px; } .seen { padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--line-press); } }
   @media (max-width: 640px) { .rows__head > .cond__left { display: none; } .rows__foot { padding-left: 34px; } .then { grid-template-columns: 34px minmax(0, 1fr); } .then > .ui-select { max-width: none; } }
+  /* changes that wait for Save: on a phone the two buttons stand at the bottom, near the thumb */
+  @media (max-width: 640px) {
+    html:has(#drop:not([hidden])) { --bar-bottom: 72px; } html:has(#drop:not([hidden])) .ui-page { padding-bottom: 96px; }
+    .ui-pagehead__actions:has(#drop:not([hidden])) { position: fixed; inset: auto 0 0; z-index: 5; display: flex; gap: 8px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line-press); }
+    .ui-pagehead__actions:has(#drop:not([hidden])) > * { flex: 1; } .ui-pagehead__actions:has(#drop:not([hidden])) > span > #save { width: 100%; } .ui-pagehead__actions:has(#drop:not([hidden])) > [data-ui-menu] { display: none; }
+  }
 </style>
 </head>
 <body>
 <main class="ui-main">
   <div class="ui-page ui-page--wide">
-    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Check large first orders</h1><span class="ui-badge" id="on">Off</span></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="save">Turn on rule</button></div></header>
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Check large first orders</h1><span class="ui-badge" id="on">Off</span></div><div class="ui-pagehead__actions"><button class="ui-btn" id="drop" hidden>Discard</button><button class="ui-btn ui-btn--primary" id="save">Turn on rule</button></div></header>
     <div class="build">
       <section aria-label="Rule">
         <div class="rows">
@@ -155,6 +161,19 @@
         : `<input class="ui-input" ${at('v')} autocomplete="off" aria-label="${f.name}, text" placeholder="${c.f === 'code' ? 'Such as SUMMER15' : 'Such as @company.com'}" value="${esc(c.v)}">`;
     return `${field}${op}<span class="cond__v">${value}</span>`;
   }
+  /* Typing ahead in a select works only while it stays in the page. So a redraw swaps everything around the one in use, never that one. */
+  function redraw(holder, html, focus) {
+    const used = document.activeElement, box = document.createElement('div'); box.innerHTML = html;
+    const twin = used?.tagName === 'SELECT' && used.id === focus && holder.contains(used) && [...box.querySelectorAll('select')].find((s) => s.id === focus);
+    if (!twin) { holder.replaceChildren(...box.childNodes); if (focus) document.getElementById(focus)?.focus({ focusVisible: false }); return; }
+    const swap = (now, next) => {
+      if (now === used) { $('option[value=""]', used)?.remove(); return; }
+      if (now !== holder) for (const a of next.attributes) now.setAttribute(a.name, a.value);
+      const mine = [...now.childNodes].find((n) => n.contains(used)), its = [...next.childNodes], at = its.findIndex((n) => n.contains(twin));
+      [...now.childNodes].forEach((n) => { if (n !== mine) n.remove(); }); mine.before(...its.slice(0, at)); mine.after(...its.slice(at + 1)); swap(mine, its[at]);
+    };
+    swap(holder, box);
+  }
   /** Listens on root. get(key) gives the condition; changed(key, whole) is called after each change; whole: other controls are needed now. */
   function listen(root, get, changed) {
     const vals = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'ui-popover ui-popover--flush', id: 'vals' })); vals.setAttribute('popover', 'auto'); vals.setAttribute('role', 'dialog'); vals.setAttribute('aria-label', 'Choose values');
@@ -193,9 +212,16 @@
   const id = (x) => document.getElementById(x);
   const matching = (list, use = usable(rule)) => (use.length ? list.filter((o) => (any ? use.some((c) => test(o, c)) : use.every((c) => test(o, c)))) : list);
 
+  const snapped = () => JSON.stringify([usable(rule), any, id('act').value]); let kept = '', keptAll;
+  const dirty = () => on && snapped() !== kept, all = () => JSON.stringify([rule, any, id('act').value]);
+  /* a rule that is on changes only when it is saved: nobody wants half an amount to be live */
+  function head() {
+    const d = dirty(); id('on').textContent = !on ? 'Off' : d ? 'On, not saved' : 'On'; id('save').textContent = d ? 'Save changes' : on ? 'Turn off rule' : 'Turn on rule';
+    id('save').classList.toggle('ui-btn--primary', !on || d); id('drop').hidden = !d;
+  }
+  function back(s) { [rule, any] = JSON.parse(s); id('act').value = JSON.parse(s)[2]; $$('#mode button').forEach((b) => b.setAttribute('aria-pressed', (b.value === 'any') === any)); draw(); }
   function draw(focus) {
-    id('rows').innerHTML = rule.map((c, i) => `<div class="cond${c.op === 'between' ? ' is-wide' : ''}" data-cond="${i}"><span class="cond__lead">${i ? (any ? 'or' : 'and') : 'If'}</span>${parts(c, `c${i}`)}<span class="cond__left"></span><button class="ui-btn ui-btn--ghost ui-btn--icon cond__x" data-del="${i}" aria-label="Remove condition ${i + 1}">${icon('x', 'sm')}</button>${gone(c) ? `<p class="ui-error cond__more">${icon('alert', 'sm')}<span>Orders have had no ${esc(c.was.toLowerCase())} since 12 December. Choose another field or remove this line.</span></p>` : ''}</div>`).join('') || '<p class="lead" style="padding:14px 0 10px 44px">No conditions yet, so the rule applies to every order.</p>';
-    if (focus) id(focus)?.focus({ focusVisible: false });
+    redraw(id('rows'), rule.map((c, i) => `<div class="cond${c.op === 'between' ? ' is-wide' : ''}" data-cond="${i}"><span class="cond__lead">${i ? (any ? 'or' : 'and') : 'If'}</span>${parts(c, `c${i}`)}<span class="cond__left"></span><button class="ui-btn ui-btn--ghost ui-btn--icon cond__x" data-del="${i}" aria-label="Remove condition ${i + 1}">${icon('x', 'sm')}</button>${gone(c) ? `<p class="ui-error cond__more">${icon('alert', 'sm')}<span>Orders have had no ${esc(c.was.toLowerCase())} since 12 December. Choose another field or remove this line.</span></p>` : ''}</div>`).join('') || '<p class="lead" style="padding:14px 0 10px 44px">No conditions yet, so the rule applies to every order.</p>', focus);
     count();
   }
   let speak;
@@ -216,7 +242,7 @@
     const shown = more ? hits.slice(0, 40) : hits.slice(0, 5);
     id('list').innerHTML = shown.map((o) => orderRow(o)).join(''); id('list').hidden = !n; id('all').hidden = n <= 5; id('all').textContent = more ? 'Show fewer' : n > 40 ? 'Show 40' : `Show all ${n}`;
     id('reads').innerHTML = use.length ? `When an order comes in and ${esc(use.map(say).join(any ? ', or ' : ' and '))}, <b>${esc(id('act').value)}</b>.` : `When any order comes in, <b>${esc(id('act').value)}</b>.`;
-    why(); clearTimeout(speak); speak = setTimeout(() => ui.say(`${n ? plural(n, 'order') : 'No orders'} match`), 700);
+    why(); head(); clearTimeout(speak); speak = setTimeout(() => ui.say(`${n ? plural(n, 'order') : 'No orders'} match`), 700);
   }
   function why() {
     const o = asked; if (!o) { id('why').innerHTML = ''; return; }
@@ -235,10 +261,12 @@
   id('act').onchange = count; id('all').onclick = () => { more = !more; count(); };
   id('save').onclick = (e) => {
     if (e.detail > 1) return; // the second half of a double press
+    if (on && !dirty()) { on = false; head(); ui.toast('Rule is off', { kind: 'info', replace: 'on' }); return; }
     const bad = rule.findIndex((c) => gone(c) || blank(c));
-    if (!on && bad >= 0) { const el = id(`c${bad}-v`) ?? id(`c${bad}-list`) ?? id(`c${bad}-f`); el.focus(); el.setAttribute('aria-invalid', true); ui.toast(gone(rule[bad]) ? `Replace ${rule[bad].was.toLowerCase()} first` : 'Fill in the marked condition first', { kind: 'warn', replace: 'on' }); return; }
-    on = !on; id('on').textContent = on ? 'On' : 'Off'; id('save').textContent = on ? 'Turn off rule' : 'Turn on rule'; id('save').classList.toggle('ui-btn--primary', !on); ui.toast(on ? 'Rule is on for new orders' : 'Rule is off', { kind: on ? 'good' : 'info', replace: 'on' });
+    if (bad >= 0) { const el = id(`c${bad}-v`) ?? id(`c${bad}-list`) ?? id(`c${bad}-f`); el.focus(); el.scrollIntoView({ block: 'center' }); el.setAttribute('aria-invalid', true); ui.toast(gone(rule[bad]) ? `Replace ${rule[bad].was.toLowerCase()} first` : 'Fill in the marked condition first', { kind: 'warn', replace: 'on' }); return; }
+    const was = on; on = true; kept = snapped(); keptAll = all(); head(); ui.toast(was ? 'Changes saved' : 'Rule is on for new orders', { kind: 'good', replace: 'on' });
   };
+  id('drop').onclick = () => { const was = all(); back(keptAll); id('save').focus({ focusVisible: false }); ui.toast('Changes discarded', { kind: 'info', replace: 'on', action: 'Undo', onAction() { back(was); } }); };
   const combo = id('combo');
   const offer = (q) => { const l = RECENT.filter((o) => ui.matches(`${o.no} #${o.no} ${o.name}`, q)).slice(0, 6); $('.ui-listbox', combo).innerHTML = l.map((o) => `<div class="ui-option" role="option" data-value="${o.no}" data-label="#${o.no} ${esc(o.name)}"><span class="ui-two"><span>${esc(o.name)}</span><small>#${o.no}, ${when(o)}</small></span><span class="ui-option__end">${ui.money(o.total)}</span></div>`).join('') || `<p class="ui-listbox__none">No order like this in the last 30 days</p>`; combo.uiRefresh?.(); };
   offer(''); combo.addEventListener('ui:query', (e) => offer(e.detail.text));

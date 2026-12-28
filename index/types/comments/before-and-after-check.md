@@ -4,14 +4,14 @@
 A new version comes back: each comment shows its spot before and after. Say right or not yet.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comments.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Elsewhere the person who did the work marks a comment as resolved, and whoever asked must believe it or compare whole versions by eye. Here the comments are the checklist: each shows its own cut-out from both versions, those where nothing changed come first, and changes nobody asked for get their own group. Closest: proofing tools that compare whole versions, apart from the comments. It fails when a comment has no place or a new layout changes everything: then use pins.
 
 - Best for: Work that goes back and forth: designs, brochures, web pages, plans, translations.
 - Avoid when: There are no versions, or the person who does the work also decides if it is right.
 - Gains: Shows a request that was forgotten, without searching for it; Shows a change nobody asked for, such as a price that jumped; The one who asked says when it is right, not the one who did it
-- Costs: Needs both versions and a place for each comment; A comment about the whole ("warmer, please") has no before and after; One more step before anything is approved
+- Costs: Needs both versions and a place for each comment; A comment about the whole ("warmer, please") has no before and after; You can only answer the maker: no reply to a colleague, no new comment
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/before-and-after-check.html (add `?state=not-yet`, `?state=ready`, `?state=sent`, `?state=waiting`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/before-and-after-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/before-and-after-check-phone.jpg)
 
@@ -27,7 +27,7 @@ A new idea of this library, not seen in a product yet. Elsewhere the person who 
 
 1. Open the new version: what needs your eye most is on top.
 2. Look at both pictures. Press "That is right" or "Not yet".
-3. "Not yet" counts at once. "Say what is missing" adds a note.
+3. "Not yet" counts at once. "Say what is missing" adds a note, which goes to the person who does the work.
 4. For a change nobody asked for: "Keep it" or "Put it back".
 5. "See it on the page": the whole page with the place framed, and a switch Before or After.
 6. Next: goes to the next one without an answer.
@@ -39,7 +39,7 @@ A new idea of this library, not seen in a product yet. Elsewhere the person who 
 - Nothing changed at that place: one picture, "The same in both versions", and the buttons "Ask again" and "Leave it".
 - The place is gone: "No longer on the page" instead of the second picture.
 - Changes are grouped by part, so one part is never listed twice.
-- Answered items turn grey but keep their height, so nothing moves under the pointer. Each has Undo.
+- Answered items turn grey but keep their height, so nothing moves under the pointer. Each has Undo. A note counts while you type it; Cancel puts the old one back.
 - Next round: only what was sent back, and whatever else changed since.
 - Approve is offered only when everything is right.
 
@@ -88,3 +88,12 @@ One column: comment, then before and after side by side, then the two buttons, h
 - [Suggested edits](https://mj1618.github.io/handfeel-ui-library/index/types/comments/suggested-edits.md): Change the text yourself. The owner accepts or declines each change.
 - [Assigned comments](https://mj1618.github.io/handfeel-ui-library/index/types/comments/comment-with-a-job.md): Name a person and a day in a comment; it stays on their list until it is done.
 - [Compare versions side by side](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/compare-versions.md) in Change history and audit logs: Each version is a column and each field a row, so differences show along the row.
+
+## Tested by agents, not by people
+
+- Feel: Like going down a checklist with the evidence beside it. Good for checking, no use for talking.
+- Reached 6 of 10 goals, 2.2 presses on average, ease 3.9 of 7
+- Easy: The forgotten request and the price nobody asked to change are the first two things you see; Before and after stand side by side with the difference marked
+- Hard: You cannot answer a colleague or bring one in; A new remark about a part that did not change has no place
+- Still open: It checks comments, it does not take new ones. Pair it with pins for the first round.
+- Verdict: ship-with-caveats

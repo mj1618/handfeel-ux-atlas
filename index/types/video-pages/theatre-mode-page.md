@@ -21,7 +21,7 @@ Rebuild it with the product's own components.
 3. Controls over the lower edge of the picture on a dark fade
 4. In the last 64 px, on the light page: title, facts, Save and Share. They show that there is more below
 5. Below: two sentences, parts as pictures in four columns, the transcript in a fold, the next sessions, up to four
-6. Player, the same in all six layouts: 16:9 picture with a large play button in the middle until the first play. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
+6. Player, the same in all six layouts: 16:9 picture with a large play button in the middle until the first play or the first move along the time line. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
 
 ## Flow
 
@@ -71,7 +71,7 @@ There is no larger width to gain: the film goes edge to edge in 16:9 with its co
 - Play and Pause change the name of the button, not only its icon
 - Hidden controls keep their place in the Tab order and appear as soon as one has the focus
 - After closing the small player the focus goes to the title
-- Text on the fade is over at least 72% dark, whatever the film shows
+- Text on the fade is over at least 88% dark, whatever the film shows
 
 ## Wording
 
@@ -94,8 +94,8 @@ There is no larger width to gain: the film goes edge to edge in 16:9 with its co
 ## Tested by agents, not by people
 
 - Feel: The best place to watch and the longest way to everything else.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 4.7 of 7
+- Reached 10 of 10 goals, 1.6 presses on average, ease 4.7 of 7
 - Easy: Small print on the slides can be read; Controls leave by themselves and any move brings them back; The film stays in the corner while you read
-- Hard: Next is at the far end of the page; On a phone it gives no larger picture than the others; The small player covers text on a phone
-- Still open: On a phone it is nearly the same page as the ordinary one
+- Hard: Next, parts and transcript are all below the edge; On a phone it gives no larger picture than the others; The small player covers text on a phone
+- Still open: On a phone it is nearly the same page as the ordinary one; The small player covers some of the text on a phone until it is closed
 - Verdict: ship-with-caveats

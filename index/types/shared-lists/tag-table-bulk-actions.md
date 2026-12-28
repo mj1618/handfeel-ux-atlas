@@ -4,12 +4,12 @@
 All tags in one table with their use. Tick several to merge or delete, press a name to rename it.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Long lists that everybody adds to: product tags, customer tags, ticket labels, keywords
 - Avoid when: There are only a dozen, or the tags need order and structure more than clean-up
 - Gains: Hundreds of tags stay manageable; Merging and deleting many takes one step; Shows what is unused and what a rule depends on
-- Costs: You have to spot the doubles yourself; Says nothing about what a tag means; Too much for a short list
+- Costs: You have to spot the doubles yourself: nothing points them out; Says nothing about what a tag means; Too much for a short list
 - Seen in: Zendesk, Document360, GitHub (rename in the row)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/tag-table-bulk-actions.html (add `?state=selected`, `?state=renaming`, `?state=merging`, `?state=never-used`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/tag-table-bulk-actions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/tag-table-bulk-actions-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Title and New tag
 2. Four figures that are also the filter: All tags, Not on any product, On 1 to 3 products, Used by a rule
-3. Search field. When something is ticked, a dark bar takes its place: how many, Merge, Delete, and a cross to clear
+3. Search field. When something is ticked, a dark bar stands beside it: how many, Merge, Delete, and a cross to clear
 4. Table: checkbox, tag, products, last added, the rule that uses it, rename and delete
 5. 50 rows, then "Show 50 more"
 
@@ -34,17 +34,18 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Sorted by products, most first
 - Products that had two of the merged tags count once, and the dialog says how many those are
-- Renaming to a name that exists turns the button into Merge, and the line below says so before you press
+- Ticks stay while you search again, so tags that are far apart can be merged. The bar says how many of them are not in view
+- Renaming to a name that exists turns the button into Merge, and the line below says so before you press. Starting on another tag with a half-typed name asks to finish this one first
 - Rules follow a merge or a rename. A tag that a rule needs cannot be deleted: the dialog names the rule and deletes the others
-- Unused tags are deleted at once with Undo; used ones ask first and give the number of products
+- Unused tags are deleted at once with Undo, and the list ignores presses for half a second, so a double press does not take the next one. Used ones ask first, with their names and the number of products
 - Shift and click ticks a range. The box in the head ticks the rows that are shown
 - A changed or new tag that would land out of sight stands on top until you sort, search or switch
-- Choosing a figure clears the search and the ticks. Every change has Undo for 10 seconds
+- Choosing a figure clears the search and the ticks. Every change has Undo for 10 seconds. A name can have 40 characters; a longer one is not cut but refused
 
 ## States
 
-- Selected: the bar replaces the search field at the same height, so the table does not move
-- One ticked: Merge is missing, and the bar says "Tick another one to merge"
+- Selected: the bar stands beside the search field at the same height, so the table does not move
+- One ticked: Merge is greyed out, and the bar says "Tick another one to merge"
 - Renaming: the row becomes a field with what the change will do
 - Merging: the dialog
 - Not on any product: the same table, by name
@@ -60,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Rows become cards with checkbox, name, number and last use. The bar stands at the bottom above the thumb. Tap the name to rename; delete through ticking.
+Rows become cards with checkbox, name, number and last use. The bar stands at the bottom above the thumb, and the search field stays on top. Tap the name to rename; delete through ticking.
 
 ## Accessibility
 
@@ -68,6 +69,7 @@ Rows become cards with checkbox, name, number and last use. The bar stands at th
 - Checkboxes are named after the tag: "Select cushions"
 - The number of ticked rows is a status
 - The line under the rename field is read out when it changes
+- After deleting, the focus goes to the tag that took its place
 
 ## Wording
 
@@ -87,3 +89,12 @@ Rows become cards with checkbox, name, number and last use. The bar stands at th
 - [Category list with side form](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/category-list-side-form.md): The list on the left, one small form beside it to add a category or edit the chosen one.
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
 - Alternative to [Tag groups](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/tag-groups.md): Tags sorted into groups such as Material and Room, each with a rule: one or several per product.
+
+## Tested by agents, not by people
+
+- Feel: A strong work table: search, tick, done. Dense, and it stays put while you work.
+- Reached 8 of 10 goals, 2.7 presses on average, ease 5.5 of 7
+- Easy: Merging any two tags, however far apart they stand in 218; Finding what nobody uses: the figures on top are the filter; Knowing what will break: a tag that a rule needs cannot be deleted, and the dialog names the rule
+- Hard: You have to notice the doubles yourself; On a phone the rows have no bin and nothing says that ticking is the way; It does not say what a tag is meant for
+- Still open: Changing to another figure drops the ticks and a half-typed name
+- Verdict: ship

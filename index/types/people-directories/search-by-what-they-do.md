@@ -4,7 +4,7 @@
 One search over all staff by name, job or topic, with who is working today in each row.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/people-directories.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Any company or school with more than about thirty people, as the main people page
 - Avoid when: Ten people who all know each other, or people who do not know what to type at all
@@ -34,7 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Order of results: exact name, name starting with the text, any word of the name or short name, job, topic, then team, office and extension
 - Every typed word must match the start of a word. Accents do not matter, and short names count: Kate finds Katherine and says “also Kate”
-- Topics know other words: receipt, refund and travel all find the person for expenses
+- If nobody matches every word, one word about a topic is enough: “laptop died” finds the person for broken laptops. Topics know other words: receipt, refund and travel all find the person for expenses
 - Filters and search add up. If they give nothing but the search alone would, say how many are outside and offer Search everywhere
 - No match: offer up to three names that differ by one or two letters
 - Two people with the same name: both rows add the office after the job
@@ -94,3 +94,11 @@ Search on top, the three filters in one row, then rows with photo, name, job, to
 - Alternative to [Avatar with name and detail](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/person-line.md) in People and avatars: A picture or initials, the name beside it, and one detail under it.
 - Alternative to [Employee profile](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/everything-about-one.md): One page per person; every group of facts says who can see it.
 - Alternative to [Org chart](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/tree-of-teams.md): Boxes joined by lines from the top down; press a number to open one team at a time.
+
+## Tested by agents, not by people
+
+- Feel: One field answers nearly everything. The row already says who is in, who is not, and who stands in.
+- Reached 10 of 14 goals, 1.9 presses on average, ease 4.4 of 7
+- Easy: Five people called Okafor, with job, status and extension, after one press and one word; “computer broken” and “laptop died” both lead to the person for broken laptops; Claire is away: the row says until when and names Marcus, before anything is opened
+- Hard: Finding a face without a name: filter by office, then scroll through about 80 small photos; Rows on a phone leave out the extension, so ringing back needs the person opened first; “laptop died” finds one person, in another office, and nobody nearer
+- Verdict: ship

@@ -3,7 +3,7 @@
 
 Filters with counts stay open beside the list; tick several to narrow it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Large collections with clear facts, such as shops, orders, documents, jobs and libraries
@@ -86,7 +86,7 @@ The sidebar goes. A Filters button with the number in use, and the sort order, s
 ## Tested by agents, not by people
 
 - Feel: You see what there is before you choose. One tick and the pile is small.
-- Reached 8 of 10 goals, 3.2 presses on average, ease 5.4 of 7
+- Reached 8 of 12 goals, 3.2 presses on average, ease 4.8 of 7
 - Easy: One tick was filter enough for four of the five goals; The button in the phone sheet says how many results will be left; Impossible filters show 0 instead of a dead end
 - Hard: On a phone every filter costs two presses more; Customer and Area start below the fold of the sidebar
 - Verdict: ship

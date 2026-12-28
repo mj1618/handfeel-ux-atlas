@@ -4,7 +4,7 @@
 Select words, say what should change, and see old and new right there before you use it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Improving one sentence or amount in a text that is otherwise finished.
 - Avoid when: Starting from an empty page, or changing a whole document at once.
@@ -38,11 +38,13 @@ Rebuild it with the product's own components. Not tested yet.
 - Only whole words can be selected. A selection over two paragraphs ends at the end of the first
 - The text does not change until "Use this" is pressed
 - The new words are compared with the old ones by the software. Anything outside the selection is thrown away, whatever the assistant sends back
-- If most words stay, differences are marked word by word. If more than about a quarter is new, old and new are shown as a whole
+- If most words stay, differences are marked word by word. With three or more separate places, or more than about a quarter new, old and new are shown as a whole
 - When the change takes away an amount or a period that stands elsewhere as well, the box says so: "“30 days” is also in 6.3. That stays as it is." The number is a link
-- One open request at a time. Clicking elsewhere closes an empty box, but never an answer
+- One open request at a time. Clicking elsewhere closes an empty box, but never an answer. The box keeps its place when the answer arrives
 - In an editor where a click sets the cursor, only dragging opens the box, with a small "Change" button first
 - Used changes glow for 4 seconds and stay in the list for the day
+- What is typed is a request, never the new text itself. If it is not clear, the box asks back
+- "Put back" in the list also takes away the message with Undo, so nothing can be undone twice
 
 ## States
 
@@ -93,3 +95,11 @@ A tap selects a sentence, because dragging handles is slow and opens the system 
 - [Floating toolbar on selection](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/selection-toolbar.md) in Text and block editors: A clean page with no toolbar. Select words and a small one appears above them.
 - [Comments beside the text](https://mj1618.github.io/handfeel-ui-library/index/types/comments/margin-comments.md) in Comments and mentions: Select words and comment. The comment stands beside them in the margin.
 - [Suggested corrections list](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/suggested-corrections-list.md): A list beside the text gives each mistake, the reason and better wordings to choose from.
+
+## Tested by agents, not by people
+
+- Feel: Direct. Point, say it in three words, and see old and new in the sentence before anything changes.
+- Reached 6 of 10 goals, 1.8 presses on average, ease 4.6 of 7
+- Easy: "make it 14 days" gives exactly that, and says that 30 days also stands in 6.3; An unclear request is asked back, and the text stays as it was; The list of changes puts back a single one
+- Hard: It answers only what was asked, so it does not help to review changes by others; Some sentences cannot be made shorter, and then the press was for nothing
+- Verdict: ship

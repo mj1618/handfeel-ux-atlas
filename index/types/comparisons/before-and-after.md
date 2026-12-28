@@ -80,16 +80,17 @@ The picture has the full width, 4 to 3, and is dragged with the thumb. Side by s
 ## Also consider
 
 - [Before and after gallery](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/before-and-after-gallery.md) in Portfolio pages: Each project is one picture with a handle; drag it to see the old state.
+- [Side-by-side diff](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/side-by-side-diff.md) in Versions and suggested changes: Old version left, new version right, line by line, with unchanged lines folded away.
 - [Conflicting record comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/which-one-is-right.md): Two sources disagree: pick the right value for each fact that differs.
 - [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
 - Alternative to [Results-first case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
 - Alternative to [Featured customer story](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/one-story.md) in Testimonials and social proof: One customer: the result, their quote, and what it looked like before and after.
-- Alternative to [Quote with change requests](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/ask-for-a-change.md) in Quotes and approvals by customers: Press a line to say what should differ. The next version shows only what changed.
+- Alternative to [Quote with change requests](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/ask-for-a-change.md) in Quotes and approvals by customers: Say on each line what should differ. The next version shows only what changed.
 
 ## Tested by agents, not by people
 
 - Feel: Understood at once. The list turns a nice picture into facts.
-- Reached 4 of 10 goals, 0 presses on average, ease 3.6 of 7
+- Reached 4 of 18 goals, 0 presses on average, ease 2.4 of 7
 - Easy: Drag anywhere on the picture, or use the arrow keys; A press on a line shows the place in both pictures
 - Hard: No decision can be made here; What got worse has no place unless you add it
 - Still open: Only for one thing at two moments. It does not help anybody pick between things.

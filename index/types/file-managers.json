@@ -3,7 +3,7 @@
  "name": "File managers",
  "section": "files-content",
  "job": "Let people find, look at, sort out and get back the files of a team.",
- "summary": "Folders with a table, recent files with search, a wall of pictures, a file picker, a trash, or columns.",
+ "summary": "Folders with a table, recent files with search, pictures, a file picker, a trash, columns, or storage cleanup.",
  "usefulness": 60,
  "aka": [
   "file browser",
@@ -21,7 +21,10 @@
   "Miller columns",
   "column view",
   "photo grid",
-  "attachments page"
+  "attachments page",
+  "free up space",
+  "storage manager",
+  "large files"
  ],
  "tags": [
   "files",
@@ -33,7 +36,8 @@
   "preview",
   "permissions",
   "drag and drop",
-  "recent"
+  "recent",
+  "storage"
  ],
  "decide": [
   {
@@ -60,6 +64,11 @@
    "if": "People can delete files",
    "use": "bin-with-days",
    "because": "Add it to any of the others. It makes deleting safe without a question first."
+  },
+  {
+   "if": "Storage is limited, and people hit the limit",
+   "use": "storage-cleanup",
+   "because": "It shows what deleting would gain. Link to it from the storage warning, and keep a trash beside it."
   },
   {
    "if": "Folders are deep, screens are wide and people browse all day",
@@ -124,6 +133,14 @@
     "Yes",
     "Weak: one column",
     "Medium"
+   ],
+   "storage-cleanup": [
+    "What takes the most space",
+    "Making room",
+    "Yes: tick",
+    "No",
+    "Good",
+    "High: finding copies"
    ]
   }
  },
@@ -146,7 +163,8 @@
   "Select all that means only the rows loaded so far.",
   "A picker that lets you choose a file the form then refuses.",
   "A search that needs the exact word: \"couch\" finds nothing when the file says sofa. Add synonyms, and search the trash too.",
-  "Trash that can only be reached from the folder tree, which a phone does not show."
+  "Trash that can only be reached from the folder tree, which a phone does not show.",
+  "Saying space is free when the files have only gone to the trash. Say when it comes back, and offer to empty them."
  ],
  "usedIn": [
   "client-portal-pages",
@@ -167,7 +185,8 @@
   "confirmations",
   "card-grids",
   "selects",
-  "empty-states"
+  "empty-states",
+  "usage-limits"
  ],
  "sources": [
   {
@@ -284,6 +303,42 @@
    "product": "Sanity",
    "publisher": "Sanity",
    "howUsed": "Filters set per field limit what the picker offers. Basis for the rules per field in pick-one-for-here.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Clean up and fix issues with your Google storage",
+   "url": "https://support.google.com/googleone/answer/9776477",
+   "product": "Google One",
+   "publisher": "Google",
+   "howUsed": "A page to clean up space with suggested groups and groups by service. Files are ticked, sorted and deleted after a confirmation. Basis for the groups in storage-cleanup.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Free up storage space in a work or school account",
+   "url": "https://support.google.com/a/users/answer/14300711",
+   "product": "Google Drive",
+   "publisher": "Google",
+   "howUsed": "A page that lists files from biggest to smallest, and the step of emptying the trash before the space is free. Basis for the order and for the message after moving in storage-cleanup.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Free up drive space in Windows",
+   "url": "https://support.microsoft.com/en-us/windows/free-up-drive-space-in-windows-85529ccb-c365-490d-b548-831022bc9b32",
+   "product": "Windows",
+   "publisher": "Microsoft",
+   "howUsed": "Cleanup recommendations in groups such as large or unused files, showing how much each selection would free. Basis for the figure that follows the ticks in storage-cleanup.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Manage your storage",
+   "url": "https://support.google.com/photos/answer/9284827",
+   "product": "Google Photos",
+   "publisher": "Google",
+   "howUsed": "Groups to review such as large photos and videos, an estimate of the space won, and moving to the trash for 30 days. Informed storage-cleanup.",
    "accessed": "2026-12-28",
    "verified": true
   }
@@ -960,7 +1015,8 @@
    "alternatives": [
     "confirmations/do-it-and-offer-undo",
     "change-history",
-    "toasts"
+    "toasts",
+    "file-managers/storage-cleanup"
    ],
    "states": [
     "default",
@@ -983,6 +1039,159 @@
     800
    ],
    "previewPhone": "web/files-content/file-managers/previews/bin-with-days-phone.jpg"
+  },
+  {
+   "id": "storage-cleanup",
+   "name": "Storage cleanup",
+   "usefulness": 43,
+   "origin": "sourced",
+   "idea": "What fills your storage, largest first. Tick files and see how much space you win.",
+   "bestFor": "Products with a storage limit that people reach: shared drives, media libraries, mail, design and video tools",
+   "avoidWhen": "Storage is cheap or without a limit, or files must be kept by law. To repair descriptions and licences of pictures, take media-library-pages/media-clean-up-list",
+   "tradeoffs": {
+    "gains": [
+     "A full storage has a way out other than paying: exact copies are ticked on arrival",
+     "Every tick shows what it wins, so people can stop when it is enough",
+     "Files that are still used are marked, and never ticked by a select all"
+    ],
+    "costs": [
+     "Needs a job that compares files, and a record of who opened what",
+     "Not opened does not mean not needed, so old files still have to be looked at",
+     "The space comes back only when the trash is emptied, which has to be explained each time"
+    ]
+   },
+   "seenIn": [
+    "Google One",
+    "Google Drive",
+    "Windows",
+    "Google Photos"
+   ],
+   "spec": {
+    "anatomy": [
+     "Head: the path and \"Free up space\"",
+     "One line with the figures, \"47.0 GB of 50 GB used\", and \"3.0 GB left\" at the far end, in a warning colour under 10%",
+     "One bar over the full width in four parts: files, ticked (striped), in the trash, free. Below it the same four with their figures",
+     "Four groups, safest first: In the trash, Exact copies, Videos over 1 GB, Not opened for two years. Each has a check box, a name, one line on what to know, its size, and an arrow",
+     "In the trash has no check box. It has the button Empty trash, because that wins space at once",
+     "An open group, largest first: check box, small picture or icon, name with the folder below, who opened it last and when, size, and a menu with three dots",
+     "For a copy, \"Stays in Products / Photos 2026\" stands beside its own folder. For a used file, \"Used on Home page and Winter sale\" stands below",
+     "Last line: Everything else, with its size and why it is not suggested, including the protected folders by name",
+     "Bar at the foot, there as soon as something is ticked: \"Frees 4.0 GB\", \"You would have 7.0 GB left once these leave the trash\", Untick all, and \"Move 8 files to trash\""
+    ],
+    "flow": [
+     "Arrive from the warning that storage is nearly full. Exact copies are open and ticked, and the foot says what they win.",
+     "Move them at once, or open another group and tick more. The striped part of the bar and the figure at the foot follow each tick.",
+     "Press a name to look at the file large, with its facts. The arrows go to the next file of the group, and it can be ticked or kept from there.",
+     "Press Move 8 files to trash. The foot turns into \"8 files moved to trash. The 4.0 GB comes back when the trash is emptied, or by itself on 27 January\", with Undo and Empty these now.",
+     "Empty these now asks once, lists the files, and frees the space. The page goes back to the top, the bar shrinks, and the foot says \"4.0 GB freed. You have 7.0 GB left\"."
+    ],
+    "behaviour": [
+     "A file is in one group only, the first that fits, so the groups and Everything else add up to the space used.",
+     "Only exact copies are ticked at the start: the same content, not only the same name. The copy that is used, or was opened last, stays. Keep this one instead in the menu swaps them, unless the other is used.",
+     "The check box of a group ticks every file in it that is not used, also the ones not shown yet. Used files can be ticked one by one, and then a question names the places before they are moved. Its safe answer leaves only those files out.",
+     "Many small old files are one row: a folder, or a year of a large folder. The files in it that are used stay, and the row says how many.",
+     "Last opened counts people who open, download or show the file, not backups or search.",
+     "Protected folders are never suggested, however old their papers are. Contracts, tax and pay are protected from the start.",
+     "Keep it, in the menu and in the large view, takes a file off the list for good, with Undo.",
+     "A file you may not delete has a lock in place of the check box, and says who can. Its size is not in the size of the group.",
+     "The bar counts files in the trash as used until they are gone. Put back is on every row of the trash.",
+     "A group shows 6 rows, then Show more. The copies ticked on arrival show only 2, so the other groups stay in view, and the button says \"Show 6 more, also ticked\". A group with nothing left says so and stays in its place.",
+     "Shift and a press ticks everything between, without the used files.",
+     "A tick changes the figures only. The list is not sorted or drawn again, so nothing moves."
+    ],
+    "states": [
+     "Nearly full: copies ticked, the foot with what they win",
+     "Videos open: two ticked, two used, one that only somebody else can delete",
+     "Old files open: rows for a whole year and for a folder",
+     "Still used: the question names the places",
+     "Moved: the foot says when the space comes back",
+     "Freed: the bar is shorter, the foot says how much is left",
+     "Full: a message above says that nobody can upload",
+     "Still comparing files: only the trash can be emptied, with what is being looked for",
+     "Nothing safe to suggest: says what was looked for, with See larger plans"
+    ],
+    "keyboard": [
+     "Tab: the group check box, its name, then the files",
+     "Enter or Space on a group name: open or fold it",
+     "Up and Down on a check box: the file before or after, also into the next open group",
+     "Space: tick or untick. Enter on a check box: look at the file",
+     "Left and Right in the large view: the file before and after",
+     "Escape: close the large view or the question, nothing changed"
+    ],
+    "phone": "The same order in one column. Who opened a file and when moves below its folder, and the menu stands under the size. The foot is two rows: the figures with Untick all, and the button over the full width. The large view and the menu come up from the bottom.",
+    "a11y": [
+     "Each group is a heading with a button that says open or folded; its check box is named \"Tick everything in Videos over 1 GB that is not used\"",
+     "Each check box is named with the file and its size",
+     "The bar is a picture only: the four figures below it are text",
+     "After a tick, a pause, then \"13 files ticked, frees 12.2 GB\" is announced once",
+     "After moving, the focus is on Undo. After emptying, on the title of the page",
+     "Used, locked and ticked are words or signs, not only a colour"
+    ],
+    "copy": [
+     "\"Move 14 files to trash\", with the number. Never \"Clean up\".",
+     "\"The 8.2 GB comes back when the trash is emptied, or by itself on 27 January.\" Do not say freed before it is.",
+     "\"Not opened for two years\", which is a fact. Not \"Unneeded files\", which is a guess.",
+     "\"Old does not mean useless, so look before you tick.\"",
+     "\"Leave those out\" and \"Move all 9 to trash\", not Cancel and OK."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "two-stage-swipe-triage",
+     "how": "The same list in one column. For old photos, one at a time: swipe to the trash or keep, with the space won on top"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "In the storage settings of the computer: the same groups for the disk, with Show in folder on every file"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Recordings, longest first, with the hours you win. Watched ones come first, and OK deletes"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "Folders by size, largest first. Go in with the arrow keys, mark with d, and the last line adds up what is marked"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Only the warning, with Send to phone"
+    }
+   ],
+   "alternatives": [
+    "file-managers/bin-with-days",
+    "usage-limits/told-in-time",
+    "media-library-pages/media-clean-up-list",
+    "usage-limits/meters-with-a-date"
+   ],
+   "states": [
+    "default",
+    "videos",
+    "old-files",
+    "still-used",
+    "moved",
+    "freed",
+    "full",
+    "counting",
+    "nothing-to-clean"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/file-managers/storage-cleanup.html",
+   "preview": "web/files-content/file-managers/previews/storage-cleanup.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/files-content/file-managers/previews/storage-cleanup-phone.jpg"
   },
   {
    "id": "column-browser",
@@ -1138,15 +1347,16 @@
  "doc": "index/types/file-managers.md",
  "devices": [],
  "review": {
-  "method": "agent-driven browser session, same goals on every option",
+  "method": "agent-driven browser session, same goals on every option. Goal 6 came with storage cleanup, which was tested later by another agent: all six goals on it, goal 6 also on the two nearest options.",
   "date": "2026-12-28",
-  "tester": "web test agent, not the builder",
+  "tester": "web test agents, not the builders",
   "goals": [
    "See the wide shot of the blue couch from the top of the website, nice and large",
    "Find the signed deal with the pottery people, wherever it is kept, and see what it says",
    "Shift three things to a better place in one go",
    "Something was thrown out by mistake a while ago: get it back to where it was",
-   "Get rid of the blue couch shot, but not if customers would notice. Find that out first"
+   "Get rid of the blue couch shot, but not if customers would notice. Find that out first",
+   "We are almost at the limit and nobody pays for more: make a good bit of room now, and lose nothing that matters"
   ],
   "options": {
    "folders-and-table": {
@@ -1165,28 +1375,28 @@
      "On a wide screen a picture can only be seen about 280 px wide."
     ],
     "tested": {
-     "goals": 10,
+     "goals": 12,
      "reached": 10,
-     "presses": 2.9,
+     "presses": 2.5,
      "wrongTurns": 1,
      "firstPressRight": 9,
-     "ease": 5.8,
+     "ease": 5.1,
      "byWidth": {
       "390": {
-       "goals": 5,
+       "goals": 6,
        "reached": 5,
-       "presses": 3,
+       "presses": 2.5,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 5.6
+       "ease": 4.8
       },
       "1280": {
-       "goals": 5,
+       "goals": 6,
        "reached": 5,
-       "presses": 2.8,
+       "presses": 2.5,
        "wrongTurns": 1,
        "firstPressRight": 4,
-       "ease": 6
+       "ease": 5.3
       }
      }
     }
@@ -1335,28 +1545,71 @@
      "A deleted file cannot be opened to look at it."
     ],
     "tested": {
-     "goals": 10,
+     "goals": 12,
      "reached": 2,
-     "presses": 0.2,
+     "presses": 0.3,
      "wrongTurns": 0,
      "firstPressRight": 2,
      "ease": 2.2,
      "byWidth": {
       "390": {
-       "goals": 5,
+       "goals": 6,
        "reached": 1,
-       "presses": 0.2,
+       "presses": 0.3,
        "wrongTurns": 0,
        "firstPressRight": 1,
        "ease": 2.2
       },
       "1280": {
-       "goals": 5,
+       "goals": 6,
        "reached": 1,
-       "presses": 0.2,
+       "presses": 0.3,
        "wrongTurns": 0,
        "firstPressRight": 1,
        "ease": 2.2
+      }
+     }
+    }
+   },
+   "storage-cleanup": {
+    "feel": "You see at once what fills the storage and what each tick wins. The safe part is ticked already.",
+    "easy": [
+     "4.0 GB free in three presses, without looking for a single file",
+     "Files that are still used are never ticked by a select all, and one press more names the places",
+     "Moved to the trash and really free are told apart at every step"
+    ],
+    "hard": [
+     "Two steps to win space: into the trash, then out of it",
+     "Deciding about old files: 1,103 of them, and only a person knows"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Does one job: finding, moving and sorting files need another option beside it.",
+     "Put back is only an arrow without a word."
+    ],
+    "tested": {
+     "goals": 12,
+     "reached": 4,
+     "presses": 0.8,
+     "wrongTurns": 0,
+     "firstPressRight": 4,
+     "ease": 2.7,
+     "byWidth": {
+      "390": {
+       "goals": 6,
+       "reached": 2,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 2.5
+      },
+      "1280": {
+       "goals": 6,
+       "reached": 2,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 2.8
       }
      }
     }
@@ -1410,7 +1663,7 @@
    {
     "for": "Keeping the files of a team in order",
     "option": "folders-and-table",
-    "why": "The only option that reached all five goals. Three files were moved with five presses and could be put back."
+    "why": "The only option that could find, open, move and put back files and warn before deleting one in use. Three files were moved with five presses and could be put back."
    },
    {
     "for": "Fetching one file",
@@ -1431,6 +1684,11 @@
     "for": "Getting something back",
     "option": "bin-with-days",
     "why": "One press, and it knows what to do when the folder is gone or the name is taken. Add it to any of the others."
+   },
+   {
+    "for": "Making room when the storage is nearly full",
+    "option": "storage-cleanup",
+    "why": "4.0 GB in three presses, only from exact copies. With folders or the trash alone, nobody could see what takes the space."
    },
    {
     "for": "Browsing deep folders with the keyboard",
@@ -1546,6 +1804,24 @@
     "severity": "minor",
     "what": "The list in Move to changed size while typing",
     "fix": "It keeps its size"
+   },
+   {
+    "option": "storage-cleanup",
+    "severity": "major",
+    "what": "The foot said \"7.0 GB left once the trash is emptied\". Emptying the trash would also free the 6.0 GB already in it, so the figure was wrong",
+    "fix": "\"You would have 7.0 GB left once these leave the trash\""
+   },
+   {
+    "option": "storage-cleanup",
+    "severity": "minor",
+    "what": "Keeping the only ticked file that is still used lost the keyboard focus",
+    "fix": "It goes back to the check box of that file"
+   },
+   {
+    "option": "storage-cleanup",
+    "severity": "minor",
+    "what": "After moving files on a phone, the page jumped down and hid the figures at the top",
+    "fix": "It stays where it was"
    }
   ]
  }

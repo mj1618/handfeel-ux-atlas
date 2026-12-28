@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team notification recipients</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 928px; margin-inline: auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); }
+  .page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .lead { margin: 4px 0 0; color: var(--text-muted); max-width: 76ch; text-wrap: pretty; }
+  #view > .ui-alert { margin-top: var(--sp-5); }
+  .group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) 132px; gap: 0 var(--sp-5); align-items: end; margin-top: var(--sp-8); padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .group h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .group span { font-size: var(--fs-13); color: var(--text-muted); }
+  .group.is-gap { display: flex; align-items: center; gap: 8px; justify-content: flex-start; } .is-gap > .ui-icon { color: var(--bad); } .is-gap.is-fine > .ui-icon { color: var(--good); }
+  .rows { margin: 0; padding: 0; list-style: none; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) 132px; gap: 4px var(--sp-5); align-items: center; min-height: 68px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .ev { display: grid; min-width: 0; } .ev b { font-weight: var(--fw-medium); } .ev small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; }
+  .who { display: grid; gap: 4px; min-width: 0; } .who p { margin: 0; } .told { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); }
+  .told > span { display: inline-flex; align-items: center; gap: 6px; min-width: 0; } .told .ui-icon { color: var(--text-muted); } .told .ui-avatar { flex: none; } .told small { font-size: var(--fs-13); color: var(--text-muted); }
+  .not { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .nobody { color: var(--bad); font-weight: var(--fw-strong); } .is-ok { color: var(--text-muted); }
+  .row > .ui-btn { justify-self: end; }
+  .note { margin: var(--sp-6) 0 0; max-width: 72ch; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .eg { margin: 0 0 var(--sp-4); color: var(--text-muted); } #pick .ui-control { margin-bottom: var(--sp-2); }
+  .list { max-height: min(312px, 38dvh); min-height: 180px; overflow: auto; margin: 0; padding: 0; border: 0; } .list h3 { margin: 0; padding: 12px 0 4px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .opt { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); } .opt .ui-choice { align-items: center; min-height: 52px; padding: 6px 4px; min-width: 0; }
+  .list h3:first-of-type { padding-top: 4px; } .res { min-height: 128px; margin-top: var(--sp-4); padding: var(--sp-4); border-radius: var(--r-md); background: var(--bg); } .res p { margin: 0; text-wrap: pretty; } .res p + p { margin-top: 2px; color: var(--text-muted); font-size: var(--fs-13); } .res .ui-btn { margin-top: 10px; } .res.is-bad b { color: var(--bad); } .res div { display: flex; flex-wrap: wrap; gap: 0 8px; }
+  @media (max-width: 760px) {
+    .page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .group { grid-template-columns: minmax(0, 1fr); } .group:not(.is-gap) span { display: none; }
+    .row { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 0; gap: 8px var(--sp-3); } .row .who { grid-column: 1 / -1; grid-row: 2; } .row > .ui-btn { grid-row: 1; grid-column: 2; align-self: start; } .row.is-gap > .ui-btn { grid-row: 3; grid-column: 1 / -1; justify-self: stretch; } .row.is-gap .ev { grid-column: 1 / -1; }
+    .res { min-height: 164px; padding: var(--sp-3) var(--sp-4); } #pick .ui-dialog__foot .ui-btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Team notifications</h1>
+  <p class="lead">Who is really told when something happens at Marlow, after everybody’s own settings and days off.</p>
+  <div id="view"></div>
+  <p class="note">Everybody in the team can see this page. It covers these work events only. What people turned off in their private notifications is not shown to anyone.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="pick" aria-labelledby="pick-h"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pick-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close without saving"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p class="eg" id="eg"></p><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" placeholder="Find a person" aria-label="Find a person"></div><fieldset class="list" id="list"><legend class="ui-sr">Who should be told</legend></fieldset><div class="res" id="res" role="status"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="save"><span>Save</span></button></div></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  // id: name, job, where work events reach this person, avatar colour, away until
+  const P = { kate: ['Kate Morgan', 'You', 'pe', 1], laura: ['Laura Bennett', 'Manager', 'pe', 2], james: ['James Whitlock', 'Projects', 'e', 3], sam: ['Sam Okafor', 'Sales', 'pe', 4], priya: ['Priya Nair', 'Developer', 'pe', 5], dan: ['Daniel Kim', 'Designer', 'e', 6], emma: ['Emma Costa', 'Accounts', 'e', 1, 'Monday 4 January'], grace: ['Grace Liu', 'Sales', 'pe', 2], tom: ['Tom Fraser', 'Developer', 'e', 3], nina: ['Nina Petrova', 'Writer', 'e', 4], omar: ['Omar Haddad', 'Support', 'pe', 5], ruby: ['Ruby Chen-Whitfield', 'Projects', 'e', 6] };
+  const ROLES = { shift: ['Whoever is on support', ['priya'], 'Priya Nair this week, Omar Haddad from 4 January'], sales: ['Everybody in Sales', ['sam', 'grace'], 'Sam Okafor and Grace Liu'] };
+  const HOW = { p: ['mobile', 'phone'], e: ['mail', 'email'] };
+  // id, needs somebody, name, example, times in 30 days, who should be told, who turned it off
+  const EVENTS = [
+    ['pay', 1, 'A customer’s payment fails', 'Bright Dental, INV-2031, $2,850.00: card declined', 4, 'james emma', 'james'],
+    ['down', 1, 'A customer’s website is down', 'Bright Dental website does not answer', 2, 'shift dan', 'dan'],
+    ['plan', 1, 'Our own plan payment fails', 'Card ending 4471 was declined', 0, 'laura', ''],
+    ['share', 1, 'A file is shared outside the company', 'Brand guide, by Nina Petrova', 6, 'kate laura', ''],
+    ['late', 0, 'An invoice is 7 days late', 'INV-2019, Oakline Furniture, $1,420.00', 3, 'laura emma', ''],
+    ['ask', 0, 'Somebody asks for a quote', 'Oakline Furniture, online shop', 9, 'sales kate', ''],
+    ['msg', 0, 'A customer writes', 'Bright Dental: Can we move the call?', 62, 'kate laura james sam priya dan grace tom nina omar ruby', 'tom'],
+    ['new', 0, 'Somebody joins the team', 'Ruby Chen-Whitfield, project manager', 1, '', '']];
+  let rows, gaps, fixed, look, stale, now, picks, asked, by, tick;
+  const first = (id) => P[id][0].split(' ')[0], initials = (n) => n.split(/[ -]/).map((x) => x[0]).slice(0, 2).join('');
+  const people = (set) => { const out = new Map(); for (const x of set) if (P[x]) out.set(x, ''); for (const x of set) if (ROLES[x]) ROLES[x][1].forEach((p) => out.has(p) || out.set(p, x === 'shift' ? 'on support' : '')); return out; };
+  /* The real result: chosen, not away, not turned off, not still being asked */
+  const real = (r, set = r.set, ask = r.ask) => { const told = [], not = []; for (const [p, why] of people(set)) { if (ask.has(p)) not.push([p, 'asked, no answer yet']); else if (r.off.has(p)) not.push([p, 'turned off']); else if (P[p][4]) not.push([p, `away until ${P[p][4]}`]); else told.push([p, why]); } return { told, not }; };
+  const names = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`;
+  const count = (n) => n ? `${n === 1 ? 'Once' : `${n} times`} in the last 30 days` : 'Not in the last 30 days';
+  const person = ([p, why]) => `<span><span class="ui-avatar ui-avatar--xs ui-avatar--${P[p][3]}" aria-hidden="true">${initials(P[p][0])}</span><span>${esc(P[p][0])}${p === 'kate' ? ' (you)' : ''}${why ? ` <small>${why}</small>` : ''}</span><span class="ui-row" style="gap:2px">${[...P[p][2]].map((c) => ui.icon(HOW[c][0], 'sm')).join('')}<span class="ui-sr">, by ${[...P[p][2]].map((c) => HOW[c][1]).join(' and ')}</span></span></span>`;
+  function row(r) {
+    const { told, not } = real(r), gap = r.must && !told.length, few = told.length > 4 ? told.slice(0, 3) : told;
+    return `<li class="row ${gap ? 'is-gap' : ''}"><span class="ev"><b>${r.name}</b><small>${esc(r.eg)}</small>${gap ? '' : `<small>${count(r.n)}</small>`}</span>
+      <div class="who">${told.length ? `<p class="told">${few.map(person).join('')}${told.length > few.length ? `<span>and ${told.length - few.length} more</span>` : ''}</p>` : gap ? `<p><span class="nobody">Nobody is told.</span> ${r.n ? `It happened ${r.n === 1 ? 'once' : `${r.n} times`} in the last 30 days.` : 'It has not happened in the last 30 days.'}</p>` : '<p class="is-ok">Nobody</p>'}${not.length ? `<p class="not">${not.map(([p, w]) => `${esc(P[p][0])}: ${w}`).join('<br>')}</p>` : ''}</div>
+      ${look ? '<span></span>' : `<button class="ui-btn ${gap && r.id === gaps[0] ? 'ui-btn--primary' : gap ? '' : 'ui-btn--ghost'}" type="button" data-row="${r.id}" aria-label="${gap ? 'Choose someone' : 'Change'}: ${r.name}">${gap ? 'Choose someone' : 'Change'}</button>`}</li>`;
+  }
+  function draw() {
+    const top = rows.filter((r) => gaps.includes(r.id)), open = rows.filter((r) => r.must && !real(r).told.length).length;
+    const head = (h) => `<div class="group"><h2>${h}</h2><span>Who is told</span></div>`, list = (l) => `<ul class="rows">${l.map(row).join('')}</ul>`;
+    $('view').innerHTML = `${stale ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">We could not read everybody’s settings just now</p><p>The names are from 9:02 am today. Somebody may have turned an event off since then.</p></div><button class="ui-btn ui-btn--sm" type="button" id="reload"><span>Check again</span></button></div>` : ''}${look ? `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">You can look, but not change this</p><p>Ask Laura Bennett if a name is missing.</p></div></div>` : ''}
+      ${stale && !open ? '' : `<div class="group is-gap ${open ? '' : 'is-fine'}">${ui.icon(open ? 'alert' : 'check-circle')}<h2 id="sum">${open ? `${open} important ${open === 1 ? 'event reaches' : 'events reach'} nobody` : 'Every important event reaches somebody'}</h2></div>`}${top.length ? list(top) : ''}
+      ${head('Always needs somebody')}${list(rows.filter((r) => r.must && !gaps.includes(r.id)))}${head('Good to know')}${list(rows.filter((r) => !r.must))}`;
+    ui.enhance($('view'));
+  }
+  const sub = (p) => now.off.has(p) ? asked.has(p) ? 'Asked, no answer yet' : 'Turned this off' : P[p][4] ? `Away until ${P[p][4]}` : `By ${[...P[p][2]].map((c) => HOW[c][1]).join(' and ')}`;
+  function pick(id, from) {
+    now = rows.find((r) => r.id === id); picks = new Set(now.set); asked = new Set(now.ask); by = from; $('pick-h').textContent = now.name; $('eg').textContent = `For example: ${now.eg}`; $('find').value = '';
+    const opt = (id, name, small) => `<div class="opt" data-find="${esc(`${name} ${P[id]?.[1] ?? ''}`)}"><label class="ui-choice"><input class="ui-check" type="checkbox" data-p="${id}" ${picks.has(id) ? 'checked' : ''}><span class="ui-choice__text"><span>${esc(name)}${id === 'kate' ? ' (you)' : ''}${P[id] && id !== 'kate' ? ` <span class="ui-muted">${P[id][1]}</span>` : ''}</span><span class="ui-small ui-muted" id="sub-${id}">${esc(small)}</span></span></label></div>`;
+    /* free people first; those who would not get it stand last */
+    const all = Object.keys(P).sort((a, b) => picks.has(b) - picks.has(a) || (now.off.has(a) || !!P[a][4]) - (now.off.has(b) || !!P[b][4]));
+    $('list').querySelectorAll('div, h3, p').forEach((x) => x.remove());
+    $('list').insertAdjacentHTML('beforeend', `<h3>By role</h3>${Object.entries(ROLES).map(([k, [n, , s]]) => opt(k, n, s)).join('')}<h3>People</h3>${all.map((p) => opt(p, P[p][0], sub(p))).join('')}<p id="none" class="ui-muted" hidden>Nobody by that name</p>`);
+    $('list').scrollTop = 0; result(); ui.open('pick', from); requestAnimationFrame(() => ($('res').querySelector('[data-take]') || $('list').querySelector('input:checked') || $('list').querySelector('input')).focus({ preventScroll: true }));
+  }
+  function result(refuse) {
+    const { told, not } = real(now, picks, asked), none = !told.length, t = told.map(([p]) => P[p][0]), off = not.filter(([p]) => now.off.has(p) && !asked.has(p));
+    const will = [...asked].filter((p) => !now.ask.has(p)).map(first), spare = none && now.must ? ['laura', 'priya', 'sam', 'kate', 'omar'].filter((p) => !now.off.has(p) && !picks.has(p)).slice(0, 3) : [];
+    $('res').className = `res ${none && now.must ? 'is-bad' : ''}`;
+    $('res').innerHTML = `<p><b>${none ? now.must ? will.length ? `Nobody is told until ${names(will)} says yes. Who else?` : 'Nobody would be told. Who takes over?' : 'Nobody is told' : `${t.length === 1 ? 'Told' : `${t.length} people are told`}: ${esc(t.length > 5 ? `${t.slice(0, 4).join(', ')} and ${t.length - 4} more` : names(t))}`}</b></p>${not.length ? `<p>Not told: ${not.map(([p, w]) => `${esc(P[p][0])}, ${w}`).join('; ')}</p>` : ''}${will.length ? `<p>${names(will)} will be asked when you save</p>` : ''}${refuse ? `<p role="alert">This event always needs somebody. Choose one more person, then save.</p>` : ''}
+      <div>${spare.map((p) => `<button class="ui-btn ui-btn--sm" type="button" data-take="${p}">${esc(P[p][0])}</button>`).join('')}${none ? '' : `<button class="ui-btn ui-btn--sm" type="button" id="test"><span>Send ${t.length === 1 ? 'them' : `these ${t.length}`} a test</span></button>`}${off.map(([p]) => `<button class="ui-btn ui-btn--sm" type="button" data-ask="${p}">Ask ${first(p)} to turn it on</button>`).join('')}</div>`;
+    ui.enhance($('res'));
+  }
+  $('list').addEventListener('change', (e) => { const p = e.target.dataset.p; if (!p) return; picks[e.target.checked ? 'add' : 'delete'](p); if (!e.target.checked) asked.delete(p); if (P[p]) $(`sub-${p}`).textContent = sub(p); result(); });
+  $('find').addEventListener('input', () => { const q = $('find').value.trim(); let n = 0; $('list').querySelectorAll('.opt').forEach((o) => { o.hidden = !!q && !ui.matches(o.dataset.find, q); n += !o.hidden; }); $('list').querySelectorAll('h3').forEach((h) => { h.hidden = !!q; }); $('none').hidden = n > 0; });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const s = b.dataset;
+    if (s.row) pick(s.row, b);
+    if (s.take) { const box = $('list').querySelector(`[data-p="${s.take}"]`); box.checked = true; picks.add(s.take); const l = $('list'); l.scrollTop += box.closest('.opt').getBoundingClientRect().bottom - l.getBoundingClientRect().bottom + 8; result(); $('save').focus({ preventScroll: true }); }
+    if (s.ask) { asked.add(s.ask); $(`sub-${s.ask}`).textContent = sub(s.ask); result(); $('save').focus({ preventScroll: true }); }
+    if (b.id === 'test') { const t = real(now, picks, asked).told.map(([p]) => P[p][0]); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast(`Test sent to ${t.length > 3 ? `${t.length} people` : names(t)}`); }, 600); }
+    if (b.id === 'save') {
+      if (now.must && !real(now, picks, asked).told.length && (real(now).told.length || ![...asked].some((p) => !now.ask.has(p)))) { result(true); $('res').scrollIntoView({ block: 'nearest' }); $('res').querySelector('button')?.focus({ preventScroll: true }); return; }
+      const r = now, old = [r.set, r.ask], same = [...picks].sort().join() === [...r.set].sort().join() && asked.size === r.ask.size; r.set = new Set(picks); r.ask = new Set(asked); ui.close('pick'); if (same) return; draw(); back(r.id);
+      const t = real(r).told.map(([p]) => P[p][0]); ui.toast(`Saved. ${t.length ? `${t.length > 2 ? `${t.length} people` : names(t)} ${t.length > 1 ? 'are' : 'is'} told` : r.must && r.ask.size ? `${names([...r.ask].map(first))} is asked. Nobody is told yet` : 'Nobody is told'}`, { action: 'Undo', onAction() { [r.set, r.ask] = old; draw(); back(r.id); } });
+    }
+    if (b.id === 'reload') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { stale = false; draw(); ui.toast('Checked just now'); document.querySelector('[data-row]')?.focus({ preventScroll: true }); }, 700); }
+  });
+  const back = (id) => setTimeout(() => document.querySelector(`[data-row="${id}"]`)?.focus({ preventScroll: true }));
+  const start = () => {
+    const s = ui.state; look = s === 'look-only'; stale = s === 'not-checked';
+    rows = EVENTS.map(([id, must, name, eg, n, set, off]) => ({ id, must: !!must, name, eg, n, set: new Set(set.split(' ').filter(Boolean)), off: new Set(off.split(' ').filter(Boolean)), ask: new Set() }));
+    if (['all-covered', 'last-one', 'not-checked'].includes(s)) rows[0].set.add('laura'); if (s === 'last-one') rows[3].set = new Set(['kate']); if (s === 'asked') rows[0].ask.add('james');
+    gaps = rows.filter((r) => r.must && !real(r).told.length).map((r) => r.id); draw();
+    if (s === 'last-one') requestAnimationFrame(() => { pick('share', document.querySelector('[data-row="share"]')); const box = $('list').querySelector('[data-p="kate"]'); box.checked = false; picks.delete('kate'); result(); });
+  };
+  document.addEventListener('ui:state', start); start();
+});
+</script>
+</body>
+</html>

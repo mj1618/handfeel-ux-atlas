@@ -3,8 +3,8 @@
 
 A paid feature stays in its place and shows part of your own data, with a trial or a request.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md
-Rebuild it with the product's own components. Not tested yet.
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md
+Rebuild it with the product's own components. 
 
 - Best for: Features of a higher plan that work on data the customer already has: reports, workload, history.
 - Avoid when: The person can never get it, or the feature is a safety basic that should not be sold separately.
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The preview works fully on the part it shows. It is never blurred and never invented
 - The headline is the strongest true finding in the preview. Without one, say in one sentence what the feature does
 - A trial needs no card, ends by itself and says the date
-- During the trial the box shows the days left and "Keep Business". Keeping it charges on the day the trial ends
+- During the trial the box shows the days left and "Keep Business". Keeping it charges on the day the trial ends, and "End it with the trial" takes it back until then
 - One request at a time. It can be taken back. After a no, asking again is possible after a month
 - "Hide this tab" hides it for this person only and can be undone
 
@@ -84,3 +84,12 @@ The box comes first with a full-width button, then the table with four weeks ins
 - [Sample data state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/example-filled-in.md) in Empty states: Fills the page with marked sample data until the first real data arrives.
 - [Limit warning in context](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/told-in-time.md): When an upload will not fit, it says so before it starts and offers ways to finish.
 - Alternative to [Plan change with proration](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.
+
+## Tested by agents, not by people
+
+- Feel: Persuasive without being pushy, because the headline and the rows are the team's own.
+- Reached 4 of 10 goals, 0.6 presses on average, ease 3.2 of 7
+- Easy: The preview can be pressed, not only looked at; A member can ask with a ready message and take it back
+- Hard: The table is long on a phone, below a tall box; It answers none of the questions about amounts
+- Still open: The headline needs a finding. The version without one is described but not shown
+- Verdict: ship

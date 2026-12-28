@@ -21,7 +21,7 @@
   .left { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .work { display: grid; grid-template-columns: 264px minmax(0, 1fr); } .work > * { min-width: 0; min-height: 0; }
   .list { border-right: 1px solid var(--line); background: var(--bg); overflow-y: auto; padding-bottom: 24px; } .list h1 { margin: 0; padding: 16px 16px 4px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .list h2 { margin: 0; padding: 16px 16px 6px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); display: flex; justify-content: space-between; } .list ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .row { display: block; width: 100%; padding: 9px 16px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .row b, .row span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .row b { font-weight: var(--fw-medium); } .row span { font-size: var(--fs-13); color: var(--text-muted); } .row:hover { background: var(--wash-1); } .row[aria-current="true"] { background: var(--wash-accent); box-shadow: inset 2px 0 var(--accent); } .row:focus-visible { outline-offset: -2px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; align-items: baseline; width: 100%; padding: 9px 16px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .row .about { grid-column: 1 / -1; } .row b, .row span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .row b { font-weight: var(--fw-medium); } .row span { font-size: var(--fs-13); color: var(--text-muted); } .row .left.bad { color: var(--bad); } .row .left.warn { color: var(--warn); } .row:hover { background: var(--wash-1); } .row[aria-current="true"] { background: var(--wash-accent); box-shadow: inset 2px 0 var(--accent); } .row:focus-visible { outline-offset: -2px; }
   .one { display: flex; flex-direction: column; } .scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 24px 32px 32px; }
   .top h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top h2:focus { outline: none; } .top p { margin: 2px 0 0; font-size: var(--fs-13); color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 0 12px; }
   .pair { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 32px; margin-top: 24px; } .pair > * { min-width: 0; } .pair h3, .facts h3 { margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); display: flex; justify-content: space-between; gap: 8px; align-items: center; min-height: 28px; } .words { margin: 0; white-space: pre-line; }
@@ -107,9 +107,11 @@
   let open = D[0], editing = false, stats = { same: 0, changed: 0, own: 0 }, lock = 0, teach = null;
   const plain = (d) => d.draft.map((x) => typeof x === 'string' ? x : x[0]).join('');
   const left = () => D.filter((d) => !d.done);
-  const unsure = (d) => d.draft && !d.text && d.facts.some((f) => f[2] === 'no');
+  // a claim without a source counts as settled only when its words are gone from the text
+  const guess = (d) => { const no = d.facts?.findIndex((f) => f[2] === 'no') ?? -1; return no < 0 ? '' : d.draft.find((x) => x[1] === no && typeof x !== 'string')[0]; };
+  const unsure = (d, t = d.text ?? (d.draft ? plain(d) : '')) => !!guess(d) && t.includes(guess(d));
   function drawList() {
-    el('list').innerHTML = `<h1>${left().length} to look at</h1>` + GROUPS.map(([g, n]) => { const l = left().filter((d) => d.group === g); return l.length ? `<h2><span>${n}</span><span>${l.length}</span></h2><ul>${l.map((d) => `<li><button class="row" data-no="${d.no}" aria-current="${d === open}"><b>${PEOPLE[d.c][0]}</b><span>${d.why ? `${d.why}. ` : ''}${d.about}</span></button></li>`).join('')}</ul>` : ''; }).join('');
+    el('list').innerHTML = `<h1>${left().length} to look at</h1>` + GROUPS.map(([g, n]) => { const l = left().filter((d) => d.group === g); return l.length ? `<h2><span>${n}</span><span>${l.length}</span></h2><ul>${l.map((d) => `<li><button class="row" data-no="${d.no}" aria-current="${d === open}"><b>${PEOPLE[d.c][0]}</b>${leftHtml(d.left)}<span class="about">${d.why ? `${d.why}. ` : ''}${d.about}</span></button></li>`).join('')}</ul>` : ''; }).join('');
     el('pcount').textContent = open ? `${left().indexOf(open) + 1} of ${left().length}` : '';
   }
   const claim = (d, x) => typeof x === 'string' ? esc(x) : `<button class="f ${d.facts[x[1]][2] === 'no' ? 'is-no' : ''}" data-f="${x[1]}" aria-describedby="fact-${x[1]}">${esc(x[0])}</button>`;
@@ -119,8 +121,8 @@
       <div class="pair"><section><h3>${first(p[0])} wrote</h3><p class="words">${esc(d.msg)}</p>${d.order ? `<ul class="goods">${goodsHtml(d.order)}</ul><p class="ui-small ui-muted" style="margin:8px 0 0">Order ${d.order}. ${ORDERS[d.order][2]}</p>` : ''}</section>
       <section>${d.draft ? `<h3>${editing ? 'Your version' : d.text ? 'Your version' : 'Draft by the AI'}${editing ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" data-a="restore">Back to the draft</button>' : ''}</h3><div class="draft">${editing ? `<textarea id="text" aria-label="The answer">${esc(d.text ?? plain(d))}</textarea>` : `<p class="words">${d.text ? esc(d.text) : d.draft.map((x) => claim(d, x)).join('')}</p>`}</div>
         ${d.does ? `<div class="alsodo">${icon(d.money ? 'cash' : 'check-circle', 'sm')}<p><b>${d.does}</b><br><span class="ui-small ui-muted">Happens when you send, and not before.</span></p></div>` : ''}
-        <div class="facts"><h3>What it is based on</h3><ul>${d.facts.map(([t, s, no, fix, name], i) => `<li id="fact-${i}" data-fact="${i}">${icon(no && !d.text ? 'alert' : 'check', 'sm').replace('ui-icon', `ui-icon ${no && !d.text ? 'warn' : 'good'}`)}<span>${no && d.text ? 'Comes in one width' : t}<small>${no && d.text ? 'You corrected this' : s}</small></span>${no ? '' : `<button class="ui-link ui-small" style="padding-block:3px" data-a="source" aria-label="Open ${esc(s)}">Open</button>`}${no && !d.text && !editing ? `<span class="acts"><button class="ui-btn ui-btn--sm" data-a="useFix">Say: one width, half a size more</button></span>` : ''}</li>`).join('')}</ul></div>`
-      : `<h3>No draft</h3><p class="words">${d.reason}</p><div class="draft" style="margin-top:12px"><textarea id="text" aria-label="Your answer" placeholder="Write to ${first(p[0])}"></textarea></div>`}</section></div>`;
+        <div class="facts"><h3>What it is based on</h3><ul>${d.facts.map(([t, s, no, fix, name], i) => `<li id="fact-${i}" data-fact="${i}">${icon(no && unsure(d) ? 'alert' : 'check', 'sm').replace('ui-icon', `ui-icon ${no && unsure(d) ? 'warn' : 'good'}`)}<span>${no && !unsure(d) ? 'Comes in one width' : t}<small>${no && !unsure(d) ? 'You corrected this' : s}</small></span>${no ? '' : `<button class="ui-link ui-small" style="padding-block:3px" data-a="source" aria-label="Open ${esc(s)}">Open</button>`}${no && unsure(d) && !editing ? `<span class="acts"><button class="ui-btn ui-btn--sm" data-a="useFix">Say: one width, half a size more</button></span>` : ''}</li>`).join('')}</ul></div>`
+      : `<h3>No draft</h3><p class="words">${d.reason}</p><div class="draft" style="margin-top:12px"><textarea id="text" aria-label="Your answer" placeholder="Write to ${first(p[0])}">${esc(d.text ?? '')}</textarea></div>`}</section></div>`;
     drawBar(); drawList();
   }
   function drawBar() {
@@ -128,15 +130,20 @@
     el('bar').innerHTML = d.draft && !editing ? `<button class="ui-btn ui-btn--primary" data-a="send" ${unsure(d) ? 'aria-disabled="true" aria-describedby="whynot"' : ''}>${d.money ? 'Send and refund $189.00' : 'Send'}</button><button class="ui-btn" data-a="edit">Change</button><button class="ui-btn deskonly" data-a="own">Write it myself</button>${unsure(d) ? '<span class="ui-small warn deskonly" id="whynot">Settle the marked fact first</span>' : `<span class="ui-small ui-muted deskonly">${ui.keyText('enter')} sends, E changes</span>`}<button class="ui-btn ui-btn--ghost sp" data-a="skip">Skip</button>`
       : `<button class="ui-btn ui-btn--primary" data-a="send">${d.money ? 'Send and refund $189.00' : 'Send'}</button>${d.draft ? '<button class="ui-btn" data-a="stop">Stop changing</button>' : ''}<button class="ui-btn ui-btn--ghost sp" data-a="skip">Skip</button>`;
   }
-  function go(d, focus = true) { open = d; editing = false; if (!d) return finish(); draw(); el('scroll').scrollTop = 0; if (focus) el('title').focus({ preventScroll: true }); }
+  /* what was typed stays with its message when another one is opened */
+  function keep() { const t = el('text')?.value.trim(); if (open && !open.done && t !== undefined && (editing || !open.draft)) { if (t && !(open.draft && t === plain(open))) open.text = t; else delete open.text; } }
+  function go(d, focus = true) { keep(); open = d; editing = false; if (!d) return finish(); draw(); el('scroll').scrollTop = 0; if (focus) el('title').focus({ preventScroll: true }); }
   const nextOf = (d) => { const l = [...left()], i = l.indexOf(d); return l.filter((x) => x !== d && !x.skipped)[Math.min(i, l.length - 2)] ?? l.find((x) => x !== d && !x.skipped) ?? l.find((x) => x !== d); };
   function send() {
     const d = open, t = el('text')?.value.trim(); if (Date.now() < lock) return;
-    if (unsure(d) && !editing) { $('.f.is-no').focus(); mark(+$('.f.is-no').dataset.f); ui.say('Settle the marked fact first'); return; }
+    if (d.draft && unsure(d, editing ? t : undefined)) {
+      const f = !editing && $('.f.is-no'); if (f) { f.focus(); mark(+f.dataset.f); ui.say('Settle the marked fact first'); return; }
+      if (!editing) edit(); const box = el('text'), i = box.value.indexOf(guess(d)); box.focus(); box.setSelectionRange(i, i + guess(d).length); ui.toast(`“${guess(d)}” has no source. Change or remove it first`, { kind: 'warn', at: 'left' }); return;
+    }
     if ((editing || !d.draft) && !t) { el('text').focus(); ui.toast('Write the answer first', { kind: 'warn' }); return; }
-    const was = d.text, changed = editing ? t !== plain(d) : !!d.text; if (editing) d.text = t;
+    const was = d.text, changed = editing ? t !== plain(d) : !!d.text; if (editing || !d.draft) d.text = t;
     const kind = !d.draft ? 'own' : changed ? 'changed' : 'same'; stats[kind]++; const to = nextOf(d); d.done = true; lock = Date.now() + 700; go(to);
-    ui.toast(`Sent to ${PEOPLE[d.c][0]}${d.does ? `. ${d.does.replace('Attaches', 'Attached').replace('Changes', 'Changed').replace('Refunds', 'Refunded')}` : ''}`, { action: 'Undo', ms: 10000, onAction() { d.done = false; stats[kind]--; if (kind !== 'changed') d.text = was; el('none').hidden = true; el('list').hidden = el('one').hidden = false; go(d); } });
+    ui.toast(`Sent to ${PEOPLE[d.c][0]}${d.does ? `. ${d.does.replace('Attaches', 'Attached').replace('Changes', 'Changed').replace('Refunds', 'Refunded')}` : ''}`, { action: 'Undo', ms: 10000, at: 'left', onAction() { d.done = false; stats[kind]--; if (kind === 'same') d.text = was; el('none').hidden = true; el('list').hidden = el('one').hidden = false; go(d); } });
   }
   function finish() {
     el('list').hidden = el('one').hidden = true; el('none').hidden = false; el('app').dataset.show = 'list'; const s = ui.state === 'all-looked-at' ? { same: 21, changed: 4, own: 3 } : stats;

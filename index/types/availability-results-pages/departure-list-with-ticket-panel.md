@@ -99,7 +99,7 @@ The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Ch
 ## Tested by agents, not by people
 
 - Feel: Reads like a station board with the ticket desk beside it. Moving from one departure to the next costs nothing.
-- Reached 8 of 10 goals, 4.9 presses on average, ease 4.3 of 7
-- Easy: Trying neighbouring departures with one press or an arrow key; The cheapest is marked in the list
+- Reached 8 of 10 goals, 3.5 presses on average, ease 5.2 of 7
+- Easy: Trying neighbouring departures with one press or an arrow key; The cheapest is marked in the list, or linked from its heading when it is out of view
 - Hard: A good flight before the asked hour is out of view until earlier ones are shown; On a phone the ticket is a page of its own, so comparing means going back and forth
 - Verdict: ship

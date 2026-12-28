@@ -79,7 +79,7 @@ One column with 12 px gaps under 640 px, in order of importance; wide tiles put 
 ## Tested by agents, not by people
 
 - Feel: Lively, and you see at once what matters most. On a phone it is just a long stack.
-- Reached 10 of 10 goals, 0.2 presses on average, ease 6.1 of 7
-- Easy: Four of five answers without a press; The large tile shows the customer’s screen immediately
+- Reached 10 of 10 goals, 0.4 presses on average, ease 5.7 of 7
+- Easy: Reminders and repeat billing are understood without a press; The large tile shows the customer’s screen immediately
 - Hard: On a phone 2,025 px, about as long as alternating rows; Small tiles need very short texts
 - Verdict: ship

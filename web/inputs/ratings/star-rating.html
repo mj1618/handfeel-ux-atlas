@@ -47,7 +47,7 @@
   .off .stars label { cursor: default; color: var(--line-press); }
   .done .stars { pointer-events: none; }
   @media (max-width: 960px) { main { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 640px) { main { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 32px; gap: 24px; } .cell > h2 { margin-bottom: 10px; } .go > .ui-btn { width: 100%; } .word { min-height: 40px; } }
+  @media (max-width: 640px) { main { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 32px; gap: 24px; } .cell > h2 { margin-bottom: 10px; } .go > .ui-btn { width: 100%; } .word { min-height: 40px; } .big .ui-link { display: inline-flex; align-items: center; min-height: 44px; } }
 </style>
 </head>
 <body>
@@ -102,11 +102,15 @@
     box.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') { const l = e.target.closest('label'); if (l) show(+l.querySelector('input').value); } });
     box.addEventListener('pointerleave', () => show());
     box.addEventListener('change', () => { show(); word.hidden = false; const f = box.closest('fieldset'); f.classList.remove('is-bad'); const e = f.querySelector('.ui-error'); if (e) e.hidden = true; if (id === 'live') $('#saved').textContent = ''; });
-    clear.onclick = () => { box.querySelector(':checked').checked = false; show(); if (id === 'live') $('#saved').textContent = ''; box.querySelector('input').focus(); ui.say('Rating cleared'); };
+    clear.onclick = () => {
+      const had = id === 'live' && $('#saved').textContent; box.querySelector(':checked').checked = false; show(); box.querySelector('input').focus();
+      /* A rating that was already saved is taken back at once, and the page says so */
+      if (id === 'live') $('#saved').textContent = had ? 'Rating removed' : ''; if (!had) ui.say('Rating cleared');
+    };
     show(); return value;
   };
   const live = wire('live', '1 is poor, 5 is excellent'); wire('set', '1 is poor, 5 is excellent'); wire('err', '1 is poor, 5 is excellent');
-  const fail = () => { $('#live-error').hidden = false; $('#live').classList.add('is-bad'); };
+  const fail = () => { $('#live-error').hidden = false; $('#live-word').hidden = true; $('#saved').textContent = ''; $('#live').classList.add('is-bad'); };
   $('#form').addEventListener('submit', (e) => {
     e.preventDefault();
     if (!live()) { fail(); ui.say('Choose 1 to 5 stars'); $('#live-stars input').focus(); return; }

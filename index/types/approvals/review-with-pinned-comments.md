@@ -4,12 +4,12 @@
 Press a place on the drawing to comment there, then approve that version or request changes.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Designs, plans, web pages, adverts, contracts and reports that go through two or more versions.
 - Avoid when: The question is about money or dates and there is nothing to look at.
 - Gains: No doubt which place is meant; All changes reach the maker in one go; The next version shows what was done about each comment; Clear which version was approved
-- Costs: Needs a viewer, pins and versions: a lot to build; Many people means many opinions; Small on a phone
+- Costs: Needs a viewer, pins and versions: a lot to build; Many people means many opinions; Small on a phone; A question reaches the maker only together with an answer
 - Seen in: Filestage, GitHub (comments on lines, sent with one answer), Google Drive (approvals that reset when the file changes)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/review-with-pinned-comments.html (add `?state=changes-shown`, `?state=changes-requested`, `?state=approved`, `?state=older-version`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/review-with-pinned-comments.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/review-with-pinned-comments-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Pins with numbers. Open ones dark, the chosen one in the accent, done ones pale with a check
 4. Right column, 360 px: every reviewer with their answer, then the comments, open ones first
 5. Comment: number, name, time, text, and Mark as done or Delete. Done ones say what was changed
-6. Bottom of that column: Approve version 3 and Request changes with the number of your comments
+6. Bottom of that column: one line on what an approval sets off, then Approve version 3 and Request changes with the number of your comments
 
 ## Flow
 
@@ -93,3 +93,12 @@ The document first at full width, then reviewers and comments below it. The two 
 - [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 - [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
 - Alternative to [Grading workspace](https://mj1618.github.io/handfeel-ui-library/index/types/education-screen/grading-workspace.md) in Education screens: One student's work beside the criteria. Give points, comment on the words, go to the next.
+
+## Tested by agents, not by people
+
+- Feel: The comment sits where the problem is, so few words are needed. Heavier than a form for a simple yes.
+- Reached 6 of 10 goals, 2.8 presses on average, ease 5.2 of 7
+- Easy: Pointing at the exact place; Seeing what changed since the last version
+- Hard: Asking something without also giving an answer; Understanding at first why Request changes is off
+- Still open: A plain question cannot be sent without Request changes
+- Verdict: ship

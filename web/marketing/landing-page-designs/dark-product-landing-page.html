@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lampwright: uptime and error monitoring for web teams</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  :root {
+    /* One light source: lamplight. Fast answers burn near white, slow ones sink to ember, no answer is a hole. */
+    --night: #0a0908; --pane: #100e0c; --line: #2a2520; --line-lit: #6b5439;
+    --lamp-1: #fff4dc; --lamp-2: #ffdca4; --lamp-3: #eda857; --lamp-4: #a8662c; --lamp-5: #5f3819; --unlit: #1b1815;
+    --say: #f3ece1; --quiet: #a99f92; --out: #ff6b57;
+    --display: Optima, Candara, "Noto Sans", "Source Sans 3", "Gill Sans", "Segoe UI", sans-serif;
+    --body: "Avenir Next", Avenir, "Segoe UI", "Noto Sans", "Liberation Sans", sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+    --edge: 32px;
+  }
+  html { scroll-behavior: smooth; background: var(--night); color-scheme: dark; }
+  body { background: var(--night); color: var(--say); font: 400 16px/26px var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  h1, h2, h3, p, ul, ol, dl, dt, dd, figure, blockquote, pre { margin: 0; padding: 0; } ul, ol { list-style: none; }
+  a { color: inherit; } p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--lamp-2); outline-offset: 4px; }
+  .wrap { width: min(1280px, 100% - 2 * var(--edge)); margin-inline: auto; }
+  h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.022em; }
+  h1 { font-size: clamp(46px, 7.1vw, 104px); line-height: .98; letter-spacing: -.035em; }
+  h2 { font-size: clamp(34px, 4.1vw, 58px); line-height: 1.05; }
+  h3 { font-size: 16px; line-height: 24px; font-weight: 600; }
+  .q { color: var(--quiet); } .m { font: 400 13px/20px var(--mono); }
+  .skip { position: absolute; left: 32px; top: -90px; z-index: 5; padding: 10px 16px; background: var(--lamp-2); color: var(--night); } .skip:focus { top: 10px; }
+
+  .top { display: flex; align-items: center; gap: 32px; min-height: 72px; font-size: 15px; }
+  .top a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--quiet); } .top a:hover, .foot a:hover { color: var(--say); }
+  .top .mark { gap: 11px; margin-right: auto; color: var(--say); font: 400 21px/1 var(--display); letter-spacing: -.01em; } .mark svg { width: 15px; height: 21px; }
+  .top a[data-start] { color: var(--lamp-2); }
+
+  .hero { padding-top: 28px; }
+  .say { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 48px; align-items: end; }
+  .say .lead { color: var(--quiet); font-size: 17px; line-height: 26px; max-width: 44ch; }
+  form { margin-top: 18px; } label { display: block; font-size: 14px; line-height: 20px; margin-bottom: 8px; }
+  .ask { display: flex; border: 1px solid var(--line-lit); background: var(--pane); border-radius: 3px; }
+  .ask:focus-within { border-color: var(--lamp-2); box-shadow: 0 0 0 1px var(--lamp-2), 0 0 44px -6px rgb(255 214 150 / .38); }
+  .ask input { flex: 1; min-width: 0; height: 52px; padding: 0 16px; border: 0; background: none; outline: 0; font: 400 15px/20px var(--mono); color: var(--say); } .ask input::placeholder { color: #938a7e; opacity: 1; }
+  .btn { flex: none; min-height: 44px; margin: 4px; padding: 0 20px; border: 0; border-radius: 1px; background: var(--lamp-2); color: #1d1206; font: 600 15px/20px var(--body); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+  .btn:hover { background: var(--lamp-1); } .btn:active { background: var(--lamp-3); } .btn[aria-disabled="true"] { background: var(--line); color: var(--quiet); cursor: progress; }
+  .ask.bad { border-color: var(--out); box-shadow: 0 0 0 1px var(--out); }
+  .answer { min-height: 74px; padding-top: 10px; font-size: 14px; line-height: 20px; color: var(--quiet); overflow-wrap: anywhere; }
+  .answer .err { color: var(--out); } .answer strong { color: var(--say); font-weight: 600; } .answer .no { color: var(--out); }
+  .answer .cities { display: flex; flex-wrap: wrap; gap: 2px 20px; font: 400 13px/20px var(--mono); margin: 2px 0 4px; }
+  .answer button { min-height: 32px; padding: 0; border: 0; background: none; color: var(--lamp-2); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; font: 600 14px/20px var(--body); }
+
+  /* The product */
+  .product { position: relative; margin-top: 26px; }
+  .spill { position: absolute; inset: 40px -2% auto; height: 430px; filter: blur(64px); opacity: .5; pointer-events: none; } .spill svg { width: 100%; height: 100%; }
+  .app { position: relative; border: 1px solid var(--line); background: var(--pane); border-radius: 4px; }
+  .app::before { content: ""; position: absolute; inset: -1px 0 auto; height: 1px; background: linear-gradient(90deg, transparent, var(--lamp-3) 22%, var(--lamp-1) 46%, var(--lamp-3) 70%, transparent); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; min-height: 52px; padding: 10px 20px; border-bottom: 1px solid var(--line); }
+  .bar b { font-weight: 500; color: var(--say); } .bar .now { margin-left: auto; color: var(--lamp-2); }
+  .day { padding: 16px 20px 0; display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 12px; }
+  .mins { grid-column: 2; display: flex; justify-content: space-between; margin-bottom: 7px; } .mins span { width: 0; white-space: nowrap; } .mins span:last-child { width: auto; }
+  .hrs { display: flex; flex-direction: column; justify-content: space-between; } .ax { font: 400 12px/12px var(--mono); color: var(--quiet); }
+  .field { position: relative; height: 336px; cursor: crosshair; touch-action: pan-y; } .field svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .field:focus-visible { outline-offset: 6px; }
+  .l1 { fill: var(--lamp-1); } .l2 { fill: var(--lamp-2); } .l3 { fill: var(--lamp-3); } .l4 { fill: var(--lamp-4); } .l5 { fill: var(--lamp-5); } .l0 { fill: var(--unlit); }
+  .halo { filter: blur(7px); opacity: .55; }
+  .hole { fill: #0a0908; stroke: var(--out); stroke-width: 1.5; vector-effect: non-scaling-stroke; } .cur { fill: none; stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .read { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 24px; align-items: center; min-height: 52px; padding: 10px 0; }
+  .read b { color: var(--say); font-weight: 500; min-width: 5ch; } .read .down { color: var(--out); } .key { margin-left: auto; display: flex; gap: 6px 16px; flex-wrap: wrap; } .key span { display: inline-flex; align-items: center; gap: 7px; } .key i { width: 12px; height: 9px; }
+  .panes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .panes > * { padding: 18px 20px 20px; min-width: 0; } .panes > * + * { border-left: 1px solid var(--line); }
+  .panes h3 { font: 400 13px/20px var(--mono); color: var(--quiet); margin-bottom: 10px; }
+  .sites li { display: grid; grid-template-columns: 9px minmax(0, 1fr) auto; gap: 11px; align-items: center; min-height: 32px; font: 400 13px/20px var(--mono); }
+  .sites i { width: 9px; height: 9px; background: var(--lamp-2); box-shadow: 0 0 12px 1px rgb(255 205 130 / .6); } .sites .ember i { background: var(--lamp-4); box-shadow: none; }
+  .sites span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sites em { font-style: normal; color: var(--quiet); }
+  .issue p { overflow-wrap: anywhere; } .issue .title { color: var(--say); font: 400 14px/21px var(--mono); }
+  .hist { display: flex; align-items: flex-end; gap: 2px; height: 46px; margin: 14px 0 6px; border-bottom: 1px solid var(--line-lit); } .hist i { flex: 1; background: var(--out); min-height: 1px; }
+  pre { font: 400 13px/22px var(--mono); overflow-x: auto; color: var(--quiet); tab-size: 2; } pre .ln { display: inline-block; width: 3ch; margin-right: 16px; text-align: right; color: #8b8175; user-select: none; } pre .hit { display: block; margin-inline: -20px; padding-inline: 20px; background: linear-gradient(90deg, rgb(255 107 87 / .2), rgb(255 107 87 / .04)); color: var(--say); box-shadow: inset 2px 0 var(--out); } pre .hit .ln { color: var(--quiet); } pre .k { color: var(--lamp-3); } pre .s { color: var(--lamp-2); }
+
+  section.part { padding-top: 144px; }
+  .night { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 64px; align-items: start; }
+  .night .q { margin-top: 20px; max-width: 40ch; }
+  .log li { display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 28px; position: relative; padding-bottom: 26px; } .log li:last-child { padding-bottom: 0; }
+  .log time { font: 400 13px/24px var(--mono); color: var(--quiet); } .log div { position: relative; padding-left: 28px; } .log p { color: var(--quiet); font-size: 15px; line-height: 23px; max-width: 52ch; }
+  .log div::before { content: ""; position: absolute; left: 0; top: 12px; bottom: -38px; width: 1px; background: var(--lamp-3); } .log li:last-child div::before { display: none; }
+  .log div::after { content: ""; position: absolute; left: -4px; top: 8px; width: 9px; height: 9px; background: var(--lamp-2); box-shadow: 0 0 14px 2px rgb(255 205 130 / .55); }
+  .log .dark div::before { background: repeating-linear-gradient(var(--out) 0 3px, transparent 3px 8px); } .log .dark div::after { background: var(--night); box-shadow: inset 0 0 0 1.5px var(--out); }
+
+  .kit { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 64px; align-items: start; margin-top: 44px; }
+  .list div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); column-gap: 24px; padding: 15px 0; border-top: 1px solid var(--line); } .list div:last-child { border-bottom: 1px solid var(--line); } .list dt { font-weight: 600; } .list dd { color: var(--quiet); }
+  .code { border: 1px solid var(--line); border-radius: 4px; background: var(--pane); } .code header { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 8px 0 20px; border-bottom: 1px solid var(--line); color: var(--quiet); } .code pre { padding: 18px 20px 20px; color: var(--say); }
+  .copy { min-height: 36px; padding: 0 12px; border: 0; background: none; color: var(--lamp-2); font: 600 14px/20px var(--body); cursor: pointer; } .copy:hover { color: var(--lamp-1); }
+  .kit .q { margin-top: 16px; font-size: 15px; line-height: 23px; }
+
+  .proof .strip { display: flex; gap: 3px; height: 132px; margin-top: 44px; } .strip i { flex: 1; background: linear-gradient(var(--lamp-1), var(--lamp-2) 30%, var(--lamp-3)); } .strip i.dim { background: linear-gradient(var(--out) 0 18%, var(--lamp-4) 18%); }
+  .strip-wrap { position: relative; } .strip-wrap::after { content: ""; position: absolute; inset: 60px 0 -20px; background: var(--lamp-3); filter: blur(70px); opacity: .22; z-index: -1; }
+  .ends { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-top: 12px; color: var(--quiet); }
+  .words { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 64px; margin-top: 72px; align-items: end; } blockquote { font: 400 clamp(23px, 2.35vw, 33px)/1.3 var(--display); letter-spacing: -.012em; text-wrap: pretty; } figcaption { color: var(--quiet); font-size: 15px; line-height: 23px; }
+
+  .cost { width: 100%; border-collapse: collapse; margin-top: 40px; } .cost th, .cost td { text-align: left; font-weight: 400; padding: 14px 24px 14px 0; border-top: 1px solid var(--line); vertical-align: top; } .cost tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
+  .cost tbody th { color: var(--quiet); width: 34%; } .cost thead td { border: 0; } .cost thead th { border: 0; padding-bottom: 22px; } .cost thead b { display: block; font: 400 clamp(38px, 4.6vw, 60px)/1.1 var(--display); letter-spacing: -.03em; } .cost thead span { color: var(--quiet); font-size: 15px; } .cost .lit { color: var(--lamp-2); } .cost thead .lit b { text-shadow: 0 0 46px rgb(255 200 120 / .5); }
+
+  .ask-us { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 64px; } details { border-top: 1px solid var(--line); } details:last-child { border-bottom: 1px solid var(--line); } summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 60px; padding: 12px 0; font-size: 17px; font-weight: 500; cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; } summary:hover { color: var(--lamp-2); }
+  summary::after { content: ""; width: 9px; height: 9px; flex: none; margin-right: 4px; box-shadow: inset 0 0 0 1.5px var(--lamp-3); } details[open] summary::after { background: var(--lamp-2); box-shadow: 0 0 16px 2px rgb(255 205 130 / .6); } details p { color: var(--quiet); padding: 0 48px 22px 0; max-width: 62ch; }
+
+  .last { position: relative; margin-top: 144px; padding: 120px 0 128px; overflow: hidden; border-top: 1px solid var(--line); }
+  .windows { position: absolute; inset: 0; width: 100%; height: 100%; } .last .wrap { position: relative; }
+  .last h2 { font-size: clamp(52px, 8.6vw, 124px); line-height: .96; letter-spacing: -.04em; } .last p { margin: 22px 0 26px; color: var(--quiet); font-size: 17px; max-width: 38ch; } .last .btn { margin: 0; min-height: 52px; padding: 0 26px; border-radius: 3px; font-size: 16px; }
+  .foot { border-top: 1px solid var(--line); padding: 24px 0 32px; font-size: 14px; line-height: 22px; color: var(--quiet); } .foot .wrap { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; } .foot p { margin-right: auto; } .foot a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lit-row { animation: light .5s ease-out both; animation-delay: calc(var(--r) * 34ms); } @keyframes light { from { opacity: 0; } }
+    .spill { animation: spill 1.3s .2s ease-out both; } @keyframes spill { from { opacity: 0; } }
+    .pulse { animation: pulse 2.4s ease-in-out infinite; } @keyframes pulse { 50% { opacity: .35; } }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  @media (max-width: 1000px) {
+    .say, .night, .kit, .words, .ask-us { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+    .panes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .panes .sites { grid-column: 1 / -1; border-bottom: 1px solid var(--line); } .panes .issue { border-left: 0; } .key { margin-left: 0; }
+    section.part { padding-top: 104px; } .last { margin-top: 104px; } .night { row-gap: 40px; }
+  }
+  @media (max-width: 640px) {
+    :root { --edge: 16px; } .top { min-height: 60px; gap: 20px; } .top a[href="#get"], .top a[data-start] { display: none; }
+    .hero { padding-top: 24px; } .say { row-gap: 18px; } .say .lead { font-size: 16px; line-height: 24px; } .product { margin-top: 12px; }
+    .bar, .day { padding-inline: 12px; } .bar { gap: 0 16px; } .bar .now { margin-left: 0; } .day { grid-template-columns: 16px minmax(0, 1fr); column-gap: 8px; } .field { height: 288px; } .halo { filter: blur(4px); }
+    .panes { grid-template-columns: minmax(0, 1fr); } .panes > * { padding-inline: 16px; } .panes > * + * { border-left: 0; border-top: 1px solid var(--line); } .panes .sites { border-bottom: 0; } pre .hit { margin-inline: -16px; padding-inline: 16px; }
+    section.part { padding-top: 88px; } .last { margin-top: 88px; padding: 72px 0 0; display: flex; flex-direction: column-reverse; } .windows { position: relative; height: 230px; margin-top: 48px; }
+    .log li { grid-template-columns: 64px minmax(0, 1fr); column-gap: 14px; } .log div { padding-left: 20px; }
+    .list div { grid-template-columns: minmax(0, 1fr); } .strip { gap: 1px; } .proof .strip { height: 96px; margin-top: 28px; } .words { margin-top: 48px; row-gap: 18px; }
+    .cost th, .cost td { padding-right: 10px; font-size: 15px; line-height: 22px; } .cost tbody th { width: 32%; } details p { padding-right: 0; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#site">Skip to check a site</a>
+<header class="wrap top">
+  <a class="mark" href="#top" id="top"><svg viewBox="0 0 15 21" aria-hidden="true"><path fill="#ffdca4" d="M0 0h15v14H0z"/><path fill="#a8662c" d="M3 16h9v2H3zM5 19h5v2H5z"/></svg>Lampwright</a>
+  <a href="#get">What you get</a><a href="#price">Price</a><a href="#questions">Questions</a><a href="#site" data-start>Check a site</a>
+</header>
+
+<main>
+  <section class="wrap hero" aria-labelledby="h1">
+    <div class="say">
+      <h1 id="h1">See the minute your site went dark.</h1>
+      <div>
+        <p class="lead">Lampwright checks your site every minute from three continents, and shows the line of code that broke it.</p>
+        <form novalidate>
+          <label for="site">Your web address</label>
+          <div class="ask"><input id="site" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="shop.example.com" aria-describedby="answer"><button class="btn" type="submit">Check it now</button></div>
+          <div class="answer" id="answer" aria-live="polite">Free, no account. You get an answer in about a second.</div>
+        </form>
+      </div>
+    </div>
+
+    <div class="product" role="group" aria-label="Lampwright, showing one day of the checkout at an invented shop">
+      <div class="spill" data-glow aria-hidden="true"></div>
+      <div class="app">
+        <div class="bar m q"><b>checkout.harrowandpine.example</b><span>Monday 28 December</span><span class="now">Answering in 148 ms</span></div>
+        <div class="day">
+          <div class="mins ax" aria-hidden="true"><span>:00</span><span>:15</span><span>:30</span><span>:45</span><span>:59</span></div>
+          <div class="hrs ax" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+          <div class="field" tabindex="0" role="slider" aria-label="Minute of the day" aria-valuemin="0" aria-valuemax="866"></div>
+          <div class="read m q"><b class="t"></b><span class="what"></span><span class="key" aria-hidden="true"><span><i style="background:var(--lamp-1)"></i>fast</span><span><i style="background:var(--lamp-4)"></i>slow</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--out)"></i>no answer</span></span></div>
+        </div>
+        <div class="panes">
+          <div class="sites"><h3>5 addresses</h3><ul>
+            <li><i></i><span>harrowandpine.example</span><em>96 ms</em></li><li><i></i><span>checkout.harrowandpine.example</span><em>148 ms</em></li><li><i></i><span>api.harrowandpine.example</span><em>71 ms</em></li><li class="ember"><i></i><span>search.harrowandpine.example</span><em>1,240 ms</em></li><li><i></i><span>nightly stock import</span><em>ran 02:00</em></li></ul></div>
+          <div class="issue"><h3>The error behind the gap</h3><p class="title">TypeError: Cannot read properties of undefined (reading 'rate')</p><div class="hist" aria-hidden="true"></div><p class="m q">418 times, 03:12 to 03:19. First seen 51 seconds after release 2.41.0.</p></div>
+          <div><h3>cart/shipping.ts</h3><pre tabindex="0" aria-label="Source code, line 48 marked"><span class="ln">46</span><span class="k">const</span> zone = zones.find(z =>
+<span class="ln">47</span>  z.postcodes.includes(to));
+<span class="hit"><span class="ln">48</span><span class="k">return</span> zone.rate * weight;</span><span class="ln">49</span>}</pre><p class="m q" style="margin-top:12px">Changed in 2.41.0: “Add New Zealand postcodes”</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap part night" aria-labelledby="h-night">
+    <div><h2 id="h-night">Seven dark minutes, explained by breakfast.</h2><p class="q">This is the gap in the picture above. Nobody had to dig through logs to write it. Lampwright did, while the shop was being fixed.</p></div>
+    <ol class="log">
+      <li><time>03:11:13</time><div><h3>Release 2.41.0 goes out</h3><p>Lampwright marks it on the day, with the 3 changes inside.</p></div></li>
+      <li class="dark"><time>03:12:04</time><div><h3>Sydney gets no answer</h3><p>One failed check is not news. Frankfurt and Oregon try straight away.</p></div></li>
+      <li class="dark"><time>03:12:09</time><div><h3>All three agree, and one phone rings</h3><p>Only the person on call. If they do not pick up in 4 minutes, the next one.</p></div></li>
+      <li class="dark"><time>03:12:31</time><div><h3>418 errors become one line</h3><p>The same mistake is counted once, with the file, the line and the release that brought it.</p></div></li>
+      <li><time>03:19:22</time><div><h3>Release 2.40.3 is back, and so is the light</h3><p>The status page updates itself. Customers who asked to know get one message.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="wrap part" id="get" aria-labelledby="h-get">
+    <h2 id="h-get">Everything that can go out, watched.</h2>
+    <div class="kit">
+      <dl class="list">
+        <div><dt>Addresses</dt><dd>Every minute from Sydney, Frankfurt and Oregon. Looks for the words you expect, so an empty page counts as down.</dd></div>
+        <div><dt>Errors</dt><dd>From the browser and the server, grouped by cause and tied to a release.</dd></div>
+        <div><dt>Certificates</dt><dd>A note 21 days before one runs out, and again at 7.</dd></div>
+        <div><dt>Scheduled jobs</dt><dd>If the nightly import does not check in by 02:15, you hear about it.</dd></div>
+        <div><dt>Status page</dt><dd>On your own address, in your own colours, updated without you.</dd></div>
+      </dl>
+      <div>
+        <div class="code"><header class="m"><span>app.ts</span><button class="copy" type="button">Copy</button></header><pre tabindex="0" aria-label="Code to install"><span class="k">import</span> { watch } <span class="k">from</span> <span class="s">"lampwright"</span>;
+
+watch({
+  site: <span class="s">"checkout"</span>,
+  release: process.env.RELEASE,
+});</pre></div>
+        <p class="q">Uptime checks need no code at all. Add these lines when you want errors too: 4 kB, and it never sends what people type.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap part proof" aria-labelledby="h-proof">
+    <h2 id="h-proof">We leave our own light on too.</h2>
+    <div class="strip-wrap"><div class="strip" role="img" aria-label="Lampwright's own last 90 days: 89 days without a gap, and 6 minutes down on 9 November"></div></div>
+    <div class="ends m"><span>30 September</span><span>99.995% over 90 days. 6 minutes down on 9 November, and we wrote up why.</span><span>Today</span></div>
+    <figure class="words"><blockquote>We used to learn about outages from customers. Last quarter we rang two of them first, to say it was already fixed.</blockquote><figcaption>Head of web, Harrow &amp; Pine<br>Furniture shop, 11 developers, 5 addresses watched</figcaption></figure>
+  </section>
+
+  <section class="wrap part" id="price" aria-labelledby="h-price">
+    <h2 id="h-price">Priced by address, never by error.</h2>
+    <table class="cost">
+      <thead><tr><td></td><th scope="col"><b>$0</b><span>One person</span></th><th scope="col" class="lit"><b>$29</b><span>A team, per month</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Addresses</th><td>3</td><td class="lit">25, then $1 each</td></tr>
+        <tr><th scope="row">Checked</th><td>Every 5 minutes</td><td class="lit">Every minute</td></tr>
+        <tr><th scope="row">Errors</th><td>Kept 7 days</td><td class="lit">Kept 90 days, no limit on how many</td></tr>
+        <tr><th scope="row">Who hears</th><td>Email</td><td class="lit">Phone, text, chat, with an on-call rota</td></tr>
+        <tr><th scope="row">People</th><td>1</td><td class="lit">Everyone you work with</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap part ask-us" id="questions" aria-labelledby="h-q">
+    <h2 id="h-q">Before you ask</h2>
+    <div>
+      <details open><summary>Will it wake me for nothing?</summary><p>A phone rings only when two of three places get no answer twice in a row. You can also set hours when only a full outage counts.</p></details>
+      <details><summary>What happens to the bill on a bad day?</summary><p>Nothing. A broken release can throw a million errors and the month still costs $29.</p></details>
+      <details><summary>What do you store about our visitors?</summary><p>The page, the browser and the error. No names, no form contents, no full IP address. Everything is deleted after 90 days.</p></details>
+      <details><summary>Can we watch something behind a login?</summary><p>Yes. Give Lampwright a test account or a header, and it checks the page your customers really see.</p></details>
+      <details><summary>Can we leave whenever we like?</summary><p>Yes, at the end of any month, from the settings page. Download your history first. We delete it 30 days later.</p></details>
+    </div>
+  </section>
+
+  <section class="last" aria-labelledby="h-last">
+    <svg class="windows" aria-hidden="true" preserveAspectRatio="xMaxYMid slice" viewBox="0 0 1280 480"></svg>
+    <div class="wrap"><h2 id="h-last">Leave a<br>light on.</h2><p>Type one address. See what we see.</p><a class="btn" href="#site" data-start>Check a site</a></div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><p>Lampwright is an invented company, made to show this design. The site check is made up and sends nothing.</p><a href="#get">What you get</a><a href="#price">Price</a><a href="#questions">Questions</a><a href="#top">Back to top</a></div></footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  /* One day: 24 rows of 60 minutes. Brightness is the response time. */
+  const NOW = 14 * 60 + 26, OUT = [192, 199], day = [];
+  let drift = 0;
+  for (let i = 0; i <= NOW; i++) {
+    const h = i / 60, m = i % 60; drift = drift * .86 + (rnd() - .5) * 40;
+    let ms = 128 + 95 * Math.max(0, Math.sin((h - 6) / 13 * Math.PI)) + drift + rnd() * 46;
+    if (m < 3 && h >= 1) ms += 210 - m * 60;                         // hourly job
+    if (i >= 120 && i < 141) ms += 330 * (1 - (i - 120) / 26);       // nightly import
+    if (i >= OUT[1] && i < OUT[1] + 9) ms += 420 - (i - OUT[1]) * 40; // warming up again
+    if (i >= 545 && i < 572) ms += 190 * Math.sin((i - 545) / 27 * Math.PI);
+    day.push(i >= OUT[0] && i < OUT[1] ? 0 : Math.round(ms));
+  }
+  day[NOW] = 148;
+  const level = ms => ms < 165 ? 1 : ms < 215 ? 2 : ms < 280 ? 3 : ms < 390 ? 4 : 5;
+  const PX = 20, PY = 14, W = 16, H = 10, cell = i => `M${(i % 60) * PX} ${Math.floor(i / 60) * PY}h${W}v${H}h-${W}z`;
+  let rows = '', holes = '';
+  for (let r = 0; r < 24; r++) {
+    const by = ['', '', '', '', '', ''];
+    for (let m = 0; m < 60; m++) { const i = r * 60 + m; if (i > NOW) by[0] += cell(i); else if (!day[i]) holes += cell(i); else if (i < NOW) by[level(day[i])] += cell(i); }
+    rows += `<g class="lit-row" style="--r:${r}">${by.map((d, l) => d && `<path class="l${l}" d="${d}"/>`).join('')}</g>`;
+  }
+  const bright = rows.replace(/<path class="l0"[^>]*>/g, ''), box = 'viewBox="0 0 1196 332" preserveAspectRatio="none" aria-hidden="true"';
+  const field = $('.field');
+  field.innerHTML = `<svg class="halo" ${box}>${bright}</svg><svg ${box}>${rows}<path class="hole" d="${holes}"/><path class="l1 pulse" d="${cell(NOW)}"/><path class="cur" d=""/></svg>`;
+  $('.spill').innerHTML = `<svg ${box}>${bright.replace(/ class="lit-row"/g, '')}</svg>`;
+
+  let at = 194;
+  function read(i) {
+    at = Math.max(0, Math.min(NOW, i)); const t = `${String(Math.floor(at / 60)).padStart(2, '0')}:${String(at % 60).padStart(2, '0')}`, ms = day[at];
+    const what = ms ? `${ms} ms from Sydney` + (at === 191 ? ', release 2.41.0 goes out' : at % 60 < 3 && at > 60 ? ', slower while the hourly job runs' : '') : 'No answer from Sydney, Frankfurt or Oregon';
+    $('.read .t').textContent = t; $('.read .what').textContent = what; $('.read .what').className = ms ? 'what' : 'what down';
+    $('.cur').setAttribute('d', `M${(at % 60) * PX - 3} ${Math.floor(at / 60) * PY - 3}h${W + 6}v${H + 6}h-${W + 6}z`);
+    field.setAttribute('aria-valuenow', at); field.setAttribute('aria-valuetext', `${t}, ${what}`);
+  }
+  read(at);
+  const point = e => { const b = field.getBoundingClientRect(); read(Math.max(0, Math.min(23, Math.floor((e.clientY - b.top) / b.height * 24))) * 60 + Math.max(0, Math.min(59, Math.floor((e.clientX - b.left) / b.width * 60)))); };
+  field.addEventListener('pointermove', point); field.addEventListener('pointerdown', point);
+  field.addEventListener('keydown', e => { const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -60, ArrowDown: 60, Home: -2000, End: 2000 }[e.key]; if (step) { e.preventDefault(); read(at + step); } });
+
+  $('.hist').innerHTML = [0, 0, 0, 0, 18, 64, 92, 100, 81, 77, 58, 30, 3, 0, 0, 0].map(v => `<i style="height:${v}%${v ? '' : ';background:var(--line-lit)'}"></i>`).join('');
+  $('.strip').innerHTML = Array.from({ length: 90 }, (_, i) => `<i${i === 40 ? ' class="dim"' : ` style="opacity:${(.72 + rnd() * .28).toFixed(2)}"`}></i>`).join('');
+
+  /* Last picture: a building at night. One window is lit. */
+  let win = ''; for (let y = 0; y < 9; y++) for (let x = 0; x < 11; x++) { const on = x === 6 && y === 4; win += `<rect x="${700 + x * 52}" y="${14 + y * 52}" width="34" height="36" fill="${on ? '#ffdca4' : '#14110f'}"/>`; }
+  $('.windows').innerHTML = `<defs><radialGradient id="g"><stop offset="0" stop-color="#ffc878" stop-opacity=".5"/><stop offset=".3" stop-color="#eda857" stop-opacity=".16"/><stop offset="1" stop-color="#eda857" stop-opacity="0"/></radialGradient></defs>${win}<circle cx="1029" cy="240" r="270" fill="url(#g)"/><rect x="1012" y="222" width="34" height="36" fill="#fff4dc"/>`;
+
+  $('.copy').addEventListener('click', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText($('.code pre').textContent); b.textContent = 'Copied'; } catch { b.textContent = 'Select the code to copy it'; } setTimeout(() => b.textContent = 'Copy', 2000); });
+
+  /* Check an address. The answer is made up from the letters, so the same address always gets the same one. */
+  const form = $('form'), site = $('#site'), ask = $('.ask'), answer = $('#answer'), btn = $('.btn', form), hint = answer.textContent; let timer;
+  function clear() { ask.classList.remove('bad'); site.removeAttribute('aria-invalid'); }
+  function check(wait) {
+    if (btn.getAttribute('aria-disabled')) return; clear();
+    const host = site.value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/[/?#].*$/, '');
+    if (!/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(host)) {
+      ask.classList.add('bad'); site.setAttribute('aria-invalid', 'true');
+      answer.innerHTML = `<p class="err">${host ? 'That is not a full web address. It needs a name and an ending, like shop.example.com.' : 'Type a web address first, like shop.example.com.'}</p>`; site.focus(); return;
+    }
+    btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Checking'; answer.textContent = 'Asking from Sydney, Frankfurt and Oregon.';
+    clearTimeout(timer); timer = setTimeout(() => {
+      btn.removeAttribute('aria-disabled'); btn.textContent = 'Check it now';
+      let n = 0; for (const c of host) n = (n * 31 + c.charCodeAt(0)) % 9973; const down = /(^|[.-])down[.-]/.test(host), a = 60 + n % 140;
+      answer.innerHTML = `<p><strong></strong></p><p class="cities">${['Sydney', 'Frankfurt', 'Oregon'].map((c, i) => `<span>${c} ${down ? '<span class="no">no answer</span>' : a + [0, 171, 94][i] + n % (i + 7) + ' ms'}</span>`).join('')}</p><p><button type="button">Keep watching it</button></p>`;
+      $('strong', answer).textContent = down ? `${host} is dark right now.` : `${host} is up. Certificate good for ${20 + n % 60} days.`;
+      $('button', answer).onclick = () => { answer.innerHTML = '<p tabindex="-1"><strong></strong> The next check is in 60 seconds. This example stops here and sends nothing.</p>'; $('strong', answer).textContent = `Watching ${host}.`; $('p', answer).focus(); };
+    }, wait);
+  }
+  form.addEventListener('submit', e => { e.preventDefault(); check(calm ? 300 : 1100); });
+  site.addEventListener('input', () => { if (site.getAttribute('aria-invalid')) { clear(); answer.textContent = hint; } });
+  document.querySelectorAll('[data-start]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); site.focus({ preventScroll: true }); }));
+  const state = new URLSearchParams(location.search).get('state'), show = { error: 'my shop', checked: 'shop.example.com', down: 'down.example.com' }[state];
+  if (show) { site.value = show; check(0); }
+})();
+</script>
+</body>
+</html>

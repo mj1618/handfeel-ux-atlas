@@ -4,7 +4,7 @@
 Find the right thing among everything a search brought back.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: search results page, SERP, global search, site search, search page, results list, faceted search, federated search, universal search, enterprise search, no results page, search listing page, AI overview, two-pane search.
+9 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: search results page, SERP, global search, site search, search page, results list, faceted search, federated search, universal search, enterprise search, no results page, search listing page, AI overview, two-pane search, near matches, partial matches, filter relaxation, search inside documents, full-text search.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people must read several results before they know which one is right: **Results with preview pane** (`results-with-preview-pane`). The list stays in view while you read, and the next result is one key. Needs a wide screen.
 - If people type questions and your documents hold the answers: **AI answer above results** (`answer-above-results`). The answer and its source are read without opening anything. It does not help with lists of records.
 - If results are places, and near or far decides: **Results on a map** (`results-on-a-map`). One press on the map picks an area nobody has to name. Results without an address need a list of their own.
+- If people set several limits, such as price, size and date, and often only two or three results are left: **Near matches below exact results** (`near-matches-below-exact-results`). It shows what $20 more or one day longer would bring, before anything changes. A must have never moves.
+- If results are long texts, and people look for one sentence in them: **Matching passages inside each document** (`matching-passages-inside-documents`). The sentence stands on the results page, and a press opens the document there instead of on page 1.
 
 ## Compare
 
@@ -27,6 +29,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Grouped results by type | Top 3 or 4 per kind | See all, then status for orders | Open one, then Next four times | Side by side, on one page | Long page, groups stacked | Medium |
 | Results with preview pane | A list and one open result | A menu for kind, then status | One press each, list stays | Mixed, kind named per row | Plain list, full pages | Large |
 | AI answer above results | An answer with its sources | Ask a narrower question | Open one, then Next four times | Mixed, kind named per row | Answer fills the first screen | Large, plus checking answers |
+| Near matches below exact results | What fits, then what nearly fits | Set limits, loosen one by one | Facts in the row, then Next | One kind at a time, own limits | Groups below, limits in two columns | Large, one query per filter |
+| Matching passages inside each document | Sentences inside the best document | Three menus, one value each | Read the sentences, open none | Mixed, short records one row | Places as full-width rows | Large, text split by heading |
 | Results on a map | Where the results are | Press a pin, move or zoom | Open one, then Next four times | No address: kept off the map | Map or list, one button | Large, needs a map service |
 
 ## Options
@@ -61,7 +65,17 @@ The list stays at the left; the chosen result is open beside it. Best for: Messa
 Ask a question: a short written answer with its sources stands above the list. Best for: Help centres, handbooks and policies, where people ask full questions and the text holds the answer. Avoid when: A wrong answer does harm and nobody checks it, or people mostly look for one known record. In the test: Excellent for one kind of question. For everything else a plain list without filters, under a box.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/answer-above-results.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/answer-above-results.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/answer-above-results-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/answer-above-results.html)
 
-### 7. Results on a map (`results-on-a-map`)
+### 7. Near matches below exact results (`near-matches-below-exact-results`)
+
+After the exact results come those that miss by one thing, grouped by what you give up. Best for: Shops, rentals, jobs, venues and stock searches where people set several limits and often get only a few results. Avoid when: Limits are absolute (allergy, legal, exact part number), or many records lack the facts people filter on. In the test: You set limits without fear, because the page tells you at once what each of them costs you.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/near-matches-below-exact-results.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/near-matches-below-exact-results.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/near-matches-below-exact-results-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/near-matches-below-exact-results.html)
+
+### 8. Matching passages inside each document (`matching-passages-inside-documents`)
+
+Each document lists the places where your words stand. Press one to open it there. Best for: Long texts: contracts, policies, manuals, help pages, reports and transcripts. Avoid when: Most results are short records such as orders or people, or files are scans without text. In the test: You read the documents from the results page, and land on the sentence when you open one.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/matching-passages-inside-documents.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/matching-passages-inside-documents.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/matching-passages-inside-documents-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/matching-passages-inside-documents.html)
+
+### 9. Results on a map (`results-on-a-map`)
 
 List at the left, pins at the right; move the map and the list follows. Best for: Deliveries, homes, shops, venues and field visits, where near or far decides. Avoid when: Place is only one fact among many, or half of the results have no address. In the test: You point at a place and see who is there. For anything without an address it is in the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-on-a-map.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/results-on-a-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/results-on-a-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/results-on-a-map.html)
@@ -81,6 +95,7 @@ List at the left, pins at the right; move the map and the list follows. Best for
 - Sorting by date by default. Best match comes first unless people come for the newest.
 - Showing 'nothing found' when the search itself failed.
 - Keeping the zoomed-in map for a new search. The results are then outside the picture.
+- Showing near matches between the exact ones without a word. Keep them apart and say what each one misses.
 
 ## Test results
 
@@ -93,6 +108,8 @@ agent-driven browser session, same goals on every option, 2026-12-28. Tests were
 - Best for Reading several results one after the other: **Results with preview pane**. Three messages in 4 presses with the list in view all the time, ease 7. On a phone it took 6, as in the simple list.
 - Best for Questions that a document answers: **AI answer above results**. The only one that answered a question in own words, with its source and an exception. Questions about orders and people got no answer.
 - Best for Finding who or what is close to somewhere: **Results on a map**. The only one that reached the goal about nearness, in 2 presses at a desk and 3 on a phone. Weakest for messages and documents.
+- Best for Shopping with several limits, when little is left: **Near matches below exact results**. The only one of three that showed what a little more money or time would bring: three results each, with $20 over or 1 day longer. 8 presses at a desk, 12 on a phone.
+- Best for Showing where something is written in a long document: **Matching passages inside each document**. It opened on page 4 with the sentence marked, in 4 presses. The simple list needed as many but opens at the top, which is enough only for short texts.
 
 Goals:
 1. Several people wrote in and still wait to hear from us. Read what the last three wrote, to the end.
@@ -100,15 +117,19 @@ Goals:
 3. Something bought last month stops working. How long do we fix the motor for free?
 4. The council gave something back. Which purchase was it?
 5. Hard: you visit the teacher with the stuck table. Who else do we sell to close by?
+6. The buyer has 600 to spend and needs it this week. What else would do if they gave a little on one of the two? (only for near matches and its two nearest)
+7. If mending goes on for too long, do they get a new one? Show the spot where that is written (only for passages and its two nearest)
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Simple results list | 4/5 | 3.2 | 4/5 | 5 | 4/5 | 3.2 | 4/5 | 5 | 2 |
-| Results with filter sidebar | 4/5 | 2.2 | 4/5 | 5.8 | 4/5 | 4.2 | 4/5 | 5 | 2 |
+| Simple results list | 5/7 | 3.3 | 5/7 | 4.7 | 5/7 | 3.3 | 5/7 | 4.7 | 4 |
+| Results with filter sidebar | 4/6 | 2.2 | 4/6 | 5.2 | 4/6 | 4.2 | 4/6 | 4.5 | 4 |
 | Tabs by result type | 4/5 | 2.6 | 4/5 | 5.4 | 4/5 | 2.6 | 4/5 | 5.4 | 2 |
 | Grouped results by type | 4/5 | 2 | 4/5 | 4.8 | 4/5 | 2 | 4/5 | 4.8 | 2 |
-| Results with preview pane | 4/5 | 3 | 4/5 | 5.4 | 4/5 | 3.6 | 4/5 | 4.8 | 2 |
+| Results with preview pane | 5/6 | 3 | 5/6 | 5.5 | 5/6 | 3.7 | 5/6 | 5 | 2 |
 | AI answer above results | 4/5 | 5.2 | 2/5 | 3.6 | 4/5 | 5.2 | 2/5 | 3.6 | 6 |
+| Near matches below exact results | 5/6 | 5.2 | 5/6 | 5.5 | 5/6 | 6.5 | 5/6 | 5.3 | 2 |
+| Matching passages inside each document | 5/6 | 3.7 | 5/6 | 5.3 | 5/6 | 3.7 | 5/6 | 5.3 | 2 |
 | Results on a map | 5/5 | 4.2 | 5/5 | 4.8 | 5/5 | 4.4 | 5/5 | 4.8 | 0 |
 
 ## Often used with it

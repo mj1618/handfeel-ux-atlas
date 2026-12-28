@@ -3,18 +3,18 @@
 
 See what changed in a text, say yes or no to each change, and go back if needed.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: version history, revision history, track changes, redline, suggesting mode, suggested edits, diff viewer, compare versions, compare documents, split diff, unified diff, code review, AI rewrite, inline AI edit, edit selection, grammar check, spell check panel, proofreading, contract comparison, restore version.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If people edit a document over days and fear breaking it: **Version history** (`version-history`). Every save can be read and brought back, and going back loses nothing.
+- If people edit a document over days and fear breaking it: **Version history** (`version-history`). Every save can be read and brought back, whole or by paragraph, and going back loses nothing.
 - If two sides negotiate the exact words, such as a contract or a policy: **Track changes** (`track-changes`). Each word that goes or comes stands in its sentence and waits for a yes or no.
 - If somebody wants one passage of a finished text rewritten, by an assistant: **Select and request a change** (`select-and-request-change`). They point at the words, and nothing outside them can move.
 - If software checks spelling, style or house rules: **Suggested corrections list** (`suggested-corrections-list`). Clear mistakes go in one press. Each doubtful case shows its reason and other choices.
 - If a busy person must answer a long document that came back changed: **Summary of changes** (`summary-of-changes`). Amounts and duties come first, and moved commas last.
-- If the content is code, a price list, settings or any other list of lines: **Side-by-side diff** (`side-by-side-diff`). Lines match up left and right, and what is the same is folded away.
+- If the content is code, a price list, settings or any other list of lines: **Side-by-side diff** (`side-by-side-diff`). Lines match up left and right, and what is the same is folded away. It takes comments, not a yes or no.
 
 ## Compare
 
@@ -23,40 +23,40 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Version history | How was it on that day? | Anybody, over time | By time, newest first | Bring back all or one paragraph | Good, step to each change | Good, versions in a sheet |
 | Track changes | Which words are different? | Other people, and you | As in the text | One by one, or all | Slow over 50 changes | Good for deciding, weak for typing |
 | Select and request a change | Can this part read better? | An assistant, when you ask | Where you point | Use or discard each answer | Good, one place at a time | Good, tap a sentence |
-| Suggested corrections list | What is wrong here? | A checker, by itself | As in the text | Pick a wording, or leave | Good, filter by kind | Good, one card at a time |
-| Summary of changes | What do I agree to now? | The other side | By what matters most | Yes or no per topic | Very good | Very good |
-| Side-by-side diff | Which lines are different? | Does not matter | By line number | Comment only | Very good, same lines folded | One column only |
+| Suggested corrections list | What is wrong here? | A checker, by itself | As in the text | Pick a wording, or leave | Good, fixes clear ones together | Good, one card at a time |
+| Summary of changes | What do I agree to now? | The other side | By what matters most | Yes or no per topic | Very good | Good, but a long scroll |
+| Side-by-side diff | Which lines are different? | Does not matter | By line number | Comment only, tick off files | Very good, same lines folded | One column only |
 
 ## Options
 
 ### 1. Version history (`version-history`)
 
-Pick an earlier version from a list, see what changed, and restore all or one paragraph. Best for: Documents, pages, designs and templates that people edit over days or weeks. Avoid when: The question is about one field of a record, or each change needs a yes or no. Take change-history/restore-previous-version when it is a record with fields, such as a product or a set-up; this one when it is a document of running text.
+Pick an earlier version from a list, see what changed, and restore all or one paragraph. Best for: Documents, pages, designs and templates that people edit over days or weeks. Avoid when: The question is about one field of a record, or each change needs a yes or no. Take change-history/restore-previous-version when it is a record with fields, such as a product or a set-up; this one when it is a document of running text. In the test: Calm and safe. Going back never feels risky, but it only looks back: nothing here asks for an answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/version-history.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/version-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/version-history-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/version-history.html)
 
 ### 2. Track changes (`track-changes`)
 
-Added and removed words stand in the text; one bar on top accepts or rejects each in turn. Best for: Contracts, policies, articles and reports where people agree on exact words. Avoid when: Most sentences are rewritten, or the reader only needs to know what matters. Take comments/suggested-edits when readers send a few corrections to a page with one owner; this one when several people work on the exact words of a whole document.
+Added and removed words stand in the text; one bar on top accepts or rejects each in turn. Best for: Contracts, policies, articles and reports where people agree on exact words. Avoid when: Most sentences are rewritten, or the reader only needs to know what matters. Take comments/suggested-edits when readers send a few corrections to a page with one owner; this one when several people work on the exact words of a whole document. In the test: Quick and steady. The buttons stay put, so ten changes go by in ten presses, each in its sentence.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/track-changes.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/track-changes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/track-changes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/track-changes.html)
 
 ### 3. Select and request a change (`select-and-request-change`)
 
-Select words, say what should change, and see old and new right there before you use it. Best for: Improving one sentence or amount in a text that is otherwise finished. Avoid when: Starting from an empty page, or changing a whole document at once.
+Select words, say what should change, and see old and new right there before you use it. Best for: Improving one sentence or amount in a text that is otherwise finished. Avoid when: Starting from an empty page, or changing a whole document at once. In the test: Direct. Point, say it in three words, and see old and new in the sentence before anything changes.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/select-and-request-change.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/select-and-request-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/select-and-request-change-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/select-and-request-change.html)
 
 ### 4. Suggested corrections list (`suggested-corrections-list`)
 
-A list beside the text gives each mistake, the reason and better wordings to choose from. Best for: Checking spelling, style, house rules or completeness before a text goes out. Avoid when: People made the changes themselves, or the text needs rewriting as a whole.
+A list beside the text gives each mistake, the reason and better wordings to choose from. Best for: Checking spelling, style, house rules or completeness before a text goes out. Avoid when: People made the changes themselves, or the text needs rewriting as a whole. In the test: Fast. Clear mistakes are gone in one press, and the doubtful ones come one at a time with a reason.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/suggested-corrections-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/suggested-corrections-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/suggested-corrections-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/suggested-corrections-list.html)
 
 ### 5. Summary of changes (`summary-of-changes`)
 
-Changes as a short list by topic, old and new value side by side, money first. Best for: Contracts, quotes, terms and policies that come back changed to a busy person. Avoid when: Every word matters equally, or the changes are too free to name in a few words.
+Changes as a short list by topic, old and new value side by side, money first. Best for: Contracts, quotes, terms and policies that come back changed to a busy person. Avoid when: Every word matters equally, or the changes are too free to name in a few words. In the test: Clear at once. The money is on top with what it means, and nothing is sent before all is answered.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/summary-of-changes.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/summary-of-changes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/summary-of-changes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/summary-of-changes.html)
 
 ### 6. Side-by-side diff (`side-by-side-diff`)
 
-Old version left, new version right, line by line, with unchanged lines folded away. Best for: Code, price lists, settings, translations and other text made of lines. Avoid when: Long flowing paragraphs, or readers who have never seen a diff. Same UX as code-blocks/code-diff. Open that one, unless you want to choose any two versions, comment on a line or see where lines moved.
+Old version left, new version right, line by line, with unchanged lines folded away. Best for: Code, price lists, settings, translations and other text made of lines. Avoid when: Long flowing paragraphs, or readers who have never seen a diff. Same UX as code-blocks/code-diff. Open that one, unless you want to choose any two versions, comment on a line or see where lines moved. In the test: Exact but passive. Every difference is there, level with the old line, and then it is up to you.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/side-by-side-diff.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/side-by-side-diff.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/side-by-side-diff-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/side-by-side-diff.html)
 
 ## Pitfalls
@@ -68,10 +68,38 @@ Old version left, new version right, line by line, with unchanged lines folded a
 - A moved paragraph shown as deleted and written again. People read it twice and search for a difference.
 - A rewritten sentence marked word by word turns into a patchwork. Show old and new as a whole.
 - Accept all also accepts two suggestions for the same words. Leave those for a person.
-- The next change slides under the button, and a double press decides it unread. Ignore a second press for a third of a second.
+- The next change slides under the button, and a double press decides it unread. Ignore a second press for a third of a second, and never put another button, such as Send, where Accept was.
 - An assistant changes a bit more than it was asked to. Lock everything outside the selection.
 - A summary that hides a change, or guesses what it means. List every change and link each one to its exact words.
 - The history ends without a word because of the plan. Say how much is kept, and what brings it back.
+- Undo in an old message still works after other steps and mixes up the text. Take the message away as soon as it no longer fits.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Answering a long document that came back changed: **Summary of changes**. The only one that shows the days to pay on the first view at both widths, with what they mean. All five goals reached, 11 presses from the first answer to the sent reply.
+- Best for Agreeing on exact words with several people: **Track changes**. All five goals reached. Ten changes in ten presses, each in its own sentence, and Undo always in the same place.
+- Best for Going back without fear: **Version history**. One paragraph came back in two presses and the rest stayed. It offers no yes or no.
+- Best for Cleaning up a text before it goes out: **Suggested corrections list**. Eight suggestions done in five presses, and each can be undone later. It does not show what people changed.
+- Best for Changing one passage of a finished text: **Select and request a change**. Three typed words changed the days and nothing else, and one press took it back.
+- Best for Finding every difference in lists, code or settings: **Side-by-side diff**. Every difference in the exact line, but only one of five goals reached, because it cannot decide or take back.
+
+Goals:
+1. How soon does our money come: what was it before, and what is it now?
+2. Say yes to one edit and no to another.
+3. Oops, wrong answer: take it back.
+4. Put one sentence back the way it was and leave all else alone.
+5. Hard case: get to the end. Every edit answered, none missed, and know that it is done.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Version history | 3/5 | 0.8 | 3/5 | 4.6 | 3/5 | 0.8 | 3/5 | 4.4 | 0 |
+| Track changes | 5/5 | 3 | 5/5 | 6.6 | 5/5 | 3 | 5/5 | 6.4 | 0 |
+| Select and request a change | 3/5 | 1.8 | 3/5 | 4.6 | 3/5 | 1.8 | 3/5 | 4.6 | 0 |
+| Suggested corrections list | 4/5 | 2.2 | 4/5 | 5.8 | 4/5 | 2.4 | 4/5 | 5.6 | 0 |
+| Summary of changes | 5/5 | 3 | 5/5 | 6.4 | 5/5 | 3 | 5/5 | 6.2 | 0 |
+| Side-by-side diff | 1/5 | 0.4 | 2/5 | 3 | 1/5 | 0.4 | 2/5 | 2.6 | 0 |
 
 ## Often used with it
 

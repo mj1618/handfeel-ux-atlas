@@ -4,12 +4,12 @@
 Click a spot on a picture or page to leave a numbered pin with a comment.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comments.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Designs, photos, floor plans, PDFs and web pages that several people review.
 - Avoid when: The thing under review is a list or a long text.
 - Gains: The place needs no words; Pins show at a glance where the trouble is; The list at the side works through them one by one
-- Costs: Pins cover part of what is reviewed; Many pins in one corner are hard to press; Somebody has to decide what happens to pins when a new version comes
+- Costs: Pins cover part of what is reviewed, and an open talk covers what is next to its pin; Many pins in one corner are hard to press; Somebody has to decide what happens to pins when a new version comes
 - Seen in: Figma, Asana (feedback on images), Pastel (comments on websites)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/on-the-exact-spot.html (add `?state=new-pin`, `?state=aiming`, `?state=resolved`, `?state=spot-gone`, `?state=none`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/on-the-exact-spot.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/on-the-exact-spot-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Bar: name of the page and version, "Add a comment".
 2. The page under review on a grey ground, at most 760 px wide, with numbered pins. The lower left corner of a pin is its point.
 3. Bubble beside the open pin: "Comment 3", arrows before and next, Resolve, close, the thread, a reply box.
-4. List at the right, 320 px: tabs Open 5 and Resolved 1. Each row has number, name, time, two lines, replies, "New".
+4. List at the right, 320 px: tabs Open 5 and Resolved 1. Each row has number, name, time, two lines, replies, "New"; a resolved one says "Resolved by Lena".
 5. Under the list a group "Their place is no longer on the page".
 
 ## Flow
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A new comment has a dot on its pin until you open it.
 - Resolved pins show, in outline, only while the Resolved tab is open.
 - With a finger a pin needs "Add a comment" first, so that scrolling and tapping stay harmless.
+- The second half of a double press on Comment does not set another pin.
 
 ## States
 
@@ -56,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 - C: add a comment with the keyboard
 - Arrow keys: move the new pin 10 px, with Shift 40 px. Enter: write
 - Tab: from pin to pin
-- Escape: close the bubble, or drop the new pin
+- Escape: leaves the box with your text in it; again closes the bubble or drops the new pin
 - Ctrl or Cmd and Enter: send
 
 ## On a phone
@@ -89,3 +90,12 @@ The page fills the screen. At the bottom: "Comments, 5 open" for the list, and "
 - [Before and after for each comment](https://mj1618.github.io/handfeel-ui-library/index/types/comments/before-and-after-check.md): A new version comes back: each comment shows its spot before and after. Say right or not yet.
 - [Assigned comments](https://mj1618.github.io/handfeel-ui-library/index/types/comments/comment-with-a-job.md): Name a person and a day in a comment; it stays on their list until it is done.
 - [Player with timed comments](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-timed-comments.md) in Video and audio pages: Comments hang at their second: faces on the time line, the talk beside the video.
+
+## Tested by agents, not by people
+
+- Feel: Pointing replaces explaining. The list at the side keeps the pins manageable, but an open talk hides part of the page.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 5.7 of 7
+- Easy: Press the place and write: 2 presses at 1280 px; The list shows every pin in words, with a tab for the resolved ones
+- Hard: An open talk covers the things next to its pin; On a phone one more press is needed, because a tap alone must not set a pin; Pins and texts overlap on a narrow page
+- Still open: The open bubble can lie over the very thing you want to comment on next. Close it first.
+- Verdict: ship-with-caveats

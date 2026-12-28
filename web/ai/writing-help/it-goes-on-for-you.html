@@ -70,7 +70,10 @@ const words = (s) => (s.match(/\S+/g) ?? []).length;
 const START = 'Sunny two-bedroom flat on the second floor of a quiet brick building. The balcony looks over the garden.\n\n';
 /* Sentences of the agency, and facts of this listing. A fact that is not in the listing is never guessed. */
 const LINES = [['Viewings are on Thursdays from 4 pm.', 1], ['The rent is $560 a week, paid monthly.', 1], ['The flat is available from 1 February.', 1], ['The living room gets sun for most of the day.'], ['Both bedrooms have built-in wardrobes.'], ['The kitchen has space for a small table.'], ['The balcony looks over the garden.'], ['Trams stop at the corner, and the shops are a four minute walk.'], ['The building has a lift and a shared laundry.'], ['There is space for bikes in the basement.'], ['Please call the office to book another time.'], ['We look forward to showing you around.'], ['It is a short walk to the park.']];
-const offerEl = $('#offer'), tip = $('#tip'), on = $('#on'); let ghost = null, timer = 0, no = -1;
+const offerEl = $('#offer'), tip = $('#tip'), on = $('#on'); let ghost = null, timer = 0, no = -1, lastAt = 0, lastTo = 0;
+/* Undo stands there until the next key. */
+const TAKEN = 'Taken. <button class="ui-btn ui-btn--link" type="button" id="undo">Undo</button>';
+tip.addEventListener('click', (e) => { if (e.target.id === 'undo') { const t = text.value; text.focus({ preventScroll: true }); document.execCommand('undo'); if (text.value === t) put(lastAt, lastTo, ''); } });
 /* the sentence the cursor is in: where it starts */
 const startOf = (t, at) => { let i = at; while (i > 0 && !/[.!?\n]/.test(t[i - 1])) i--; while (i < at && /\s/.test(t[i])) i++; return i; };
 function guess() {
@@ -85,8 +88,8 @@ function draw() {
 function offer(g, quiet) { ghost = g; draw(); if (g && !quiet) ui.say(`Suggestion: ${g.words.trim()} Tab to take it`); }
 function drop() { clearTimeout(timer); if (ghost) { ghost = null; draw(); } }
 function take(some) {
-  if (!ghost) return; const { at, words: all, fact } = ghost, bit = some ? all.match(/^\s*\S+/)[0] : all, rest = all.slice(bit.length); ghost = null; put(at, at, bit);
-  if (rest) offer({ at: at + bit.length, words: rest, fact }, true); else { draw(); tip.innerHTML = `Taken. ${ui.keyText('mod+z')} takes it out again`; }
+  if (!ghost) return; const { at, words: all, fact } = ghost, bit = some ? all.match(/^\s*\S+/)[0] : all, rest = all.slice(bit.length); ghost = null; lastAt = at; lastTo = at + bit.length; put(at, at, bit);
+  if (rest) offer({ at: at + bit.length, words: rest, fact }, true); else { draw(); tip.innerHTML = TAKEN; }
 }
 text.addEventListener('input', () => {
   const g = ghost; if (byMe) return draw(); clearTimeout(timer); tip.textContent = '';
@@ -111,7 +114,7 @@ let x0 = null; text.addEventListener('touchstart', (e) => { x0 = e.touches[0].cl
 document.addEventListener('ui:state', () => {
   const s = ui.state, so = { 'one-word-taken': 'Viewings are on Thursdays', taken: 'Viewings are on Thursdays from 4 pm.', ignored: 'Viewings are by appointment only', off: 'Viewings are', empty: null, 'nothing-known': 'The deposit is' }; no = -1; ghost = null; tip.textContent = ''; on.checked = s !== 'off';
   text.value = s === 'empty' ? '' : START + (so[s] ?? 'Viewings are'); text.setSelectionRange(text.value.length, text.value.length); ghost = guess(); draw();
-  if (s === 'taken') tip.textContent = `Taken. ${ui.keyText('mod+z')} takes it out again`; if (s === 'off') tip.textContent = 'Nothing is suggested while you write';
+  if (s === 'taken') { tip.innerHTML = TAKEN; lastAt = START.length + 'Viewings are'.length; lastTo = text.value.length; } if (s === 'off') tip.textContent = 'Nothing is suggested while you write';
 });
 </script>
 </body>

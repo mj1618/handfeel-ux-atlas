@@ -1,0 +1,143 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "developer who deploys just before a meeting",
+      "tasks": [
+        {
+          "task": "Find out how long it still takes and what visitors see meanwhile",
+          "completed": true,
+          "steps": 0,
+          "note": "One line under the steps answers both."
+        },
+        {
+          "task": "Leave it running, then come back",
+          "completed": true,
+          "steps": 2,
+          "note": "The empty line suggests ship watch."
+        },
+        {
+          "task": "Start another deploy, find out why it failed and repair it",
+          "completed": true,
+          "steps": 3,
+          "note": ""
+        },
+        {
+          "task": "Cancel a running deploy",
+          "completed": true,
+          "steps": 2,
+          "note": ""
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "\"ship back\" twice put the version that had just been taken away live again. For somebody in a hurry that brings the broken version back.",
+          "fixed": true,
+          "fix": "It only goes to older versions. The one taken away is marked withdrawn and is never offered again; at the oldest it says there is none before."
+        },
+        {
+          "severity": "major",
+          "what": "After the deploy failed for a missing key, the code let a plain \"ship up\" succeed without the key, so the repair was not needed. Found when reading the code.",
+          "fixed": true,
+          "fix": "Every deploy fails at Check until the key is set. Tried with two failures in a row, then the key."
+        },
+        {
+          "severity": "minor",
+          "what": "\"Version 41 still is, so visitors saw nothing\" can be read as an empty page.",
+          "fixed": true,
+          "fix": "\"Visitors still get version 41.\""
+        },
+        {
+          "severity": "minor",
+          "what": "Short answers had no empty line after them, so the next prompt stuck to them, and \"About a few seconds left\" read badly.",
+          "fixed": true,
+          "fix": "An empty line follows every answer; \"A few seconds left\"."
+        },
+        {
+          "severity": "minor",
+          "what": "\"ship set\", which the repair needs, was missing from \"ship help\". Its answer said the payment key came from the test shop.",
+          "fixed": true,
+          "fix": "Listed in help. The answer says it was read from the key store."
+        },
+        {
+          "severity": "minor",
+          "what": "The log said \"2 of 2 servers started\" while the step counted 1 of 2.",
+          "fixed": true,
+          "fix": "The log line says that both are starting."
+        },
+        {
+          "severity": "minor",
+          "what": "Opening the log with Tab and Enter rebuilds the row of buttons, which would drop focus. Found when reading the code.",
+          "fixed": true,
+          "fix": "Focus stays on the same button; checked with the keyboard."
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "developer who starts a deploy and goes back to other work",
+    "feel": "I left it, came back and repaired a failure mostly with Tab and Enter, because the next command always stood there in grey.",
+    "easy": [
+      "One line says how long is left and that the old version stays live until then.",
+      "The next useful command is shown in grey: Tab and Enter brought me back to the deploy, set the key and tried again.",
+      "The failure shows the page, the error and the two commands that repair it. No log had to be opened.",
+      "A second ship up during a deploy says One at a time and shows the running one."
+    ],
+    "hard": [
+      "While a deploy is shown, only l, q and c do something. A command typed there disappears without a word.",
+      "If the deploy ends while the cancel question is open, the y meant for it lands in the prompt.",
+      "ship back takes the live version away at once, without a question.",
+      "Tab adds the grey command only to an empty line. Typing after it gave ship set PAYMENT_KEYship log."
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 5,
+      "comfort": 4,
+      "feedback": 4,
+      "forgiveness": 3,
+      "delight": 3
+    },
+    "tasks": [
+      {
+        "task": "Find out how long it still takes and what visitors see meanwhile",
+        "completed": true,
+        "steps": 0,
+        "note": "About 55 s left, and Version 41 is live until then."
+      },
+      {
+        "task": "Leave it running, then come back",
+        "completed": true,
+        "steps": 3,
+        "note": "q, then Tab and Enter for the grey ship watch."
+      },
+      {
+        "task": "Start another deploy, find out why it failed and repair it",
+        "completed": true,
+        "steps": 5,
+        "note": "ship up, then Tab and Enter twice. The reason was already on the screen. This is why efficiency is 5."
+      },
+      {
+        "task": "Cancel a running deploy",
+        "completed": true,
+        "steps": 2,
+        "note": "c, then y. It says that version 42 is still live."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 26,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 5.19
+    },
+    "openIssues": [
+      "No blind test was done, so first use from the screen alone is not known.",
+      "Typed commands are lost while a deploy is shown.",
+      "Only this simulated terminal was used, not a real one with another width, colours or scrollback."
+    ],
+    "verdict": "ship-with-caveats"
+  }
+}

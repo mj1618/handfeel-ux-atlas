@@ -122,10 +122,11 @@
   }
 
   .osc-chip { position: absolute; left: var(--at, 50%); bottom: 84px; z-index: 8; display: flex; align-items: center; height: 48px; padding: 0 4px 0 18px; border-radius: 24px; background: var(--text); color: var(--bg); font-size: 14.5px; white-space: nowrap; transform: translateX(-50%); transition: transform 300ms var(--ease-spring), opacity 140ms, visibility 0s; box-shadow: 0 6px 20px rgb(0 0 0 / .25); }
+  .osc-chip.is-high { bottom: 146px; }
   .osc-chip[data-off] { opacity: 0; visibility: hidden; transform: translate(-50%, 20px); transition: transform 140ms, opacity 140ms, visibility 0s 140ms; }
   .osc .osc-chip button { height: 44px; padding: 0 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; border-radius: 22px; }
   .osc-chip button:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
-  @media (prefers-reduced-motion: reduce) { .osc *, .osc *::before { transition-duration: 1ms !important; } }
+  @media (prefers-reduced-motion: reduce) { .osc *, .osc *::before { transition-duration: 0s !important; } }
 </style>
 
 <main class="osc" id="osc">
@@ -198,12 +199,13 @@
   const seen = (s) => s === 'L' ? [0, 1] : s === 'R' ? [1, 2] : [+s];
 
   const panes = [...stage.querySelectorAll('.osc-pane')].map((el, i) => {
+    for (const t of ['wheel', 'touchmove', 'keydown']) el.querySelector('.osc-scroll').addEventListener(t, () => { panes[i].kept = null; }, { passive: true });
     const app = el.dataset.app, name = el.getAttribute('aria-label'), head = el.querySelector('.osc-head');
     head.insertAdjacentHTML('afterbegin', `<span class="osc-ico">${icon(app)}</span>`); head.insertAdjacentHTML('beforeend', '<button type="button"></button>');
     const cover = document.createElement('button'); cover.type = 'button'; cover.className = 'osc-cover'; cover.innerHTML = `<span class="osc-fill"></span><span class="osc-tag"><span class="osc-ico" style="writing-mode:initial">${icon(app)}</span><span>${name}</span><i class="osc-dot"></i><em></em></span>`; el.append(cover);
     const tab = document.createElement('button'); tab.type = 'button'; tab.style.setProperty('--k', el.style.getPropertyValue('--k')); tab.innerHTML = `<span class="osc-ico">${icon(app)}<i class="osc-dot"></i></span>${name}`; map.append(tab);
     const label = document.createElement('div'); label.className = 'osc-name'; label.textContent = name; label.setAttribute('aria-hidden', 'true'); stage.append(label);
-    return { i, app, name, el, inner: el.querySelector('.osc-inner'), head, big: head.lastChild, body: el.querySelector('.osc-body'), cover, tag: cover.querySelector('.osc-tag'), tab, label, slot: i, x: REST.L[i][0], w: HALF, vx: 0, vw: 0, ox: 0, vox: 0, catch: 0, flow: HALF, news: 0, last: null };
+    return { i, app, name, el, inner: el.querySelector('.osc-inner'), head, big: head.lastChild, body: el.querySelector('.osc-body'), cover, tag: cover.querySelector('.osc-tag'), tab, label, slot: i, x: REST.L[i][0], w: HALF, vx: 0, vw: 0, ox: 0, vox: 0, catch: 0, flow: HALF, news: 0, last: null, scroller: el.querySelector('.osc-scroll'), kept: null };
   });
   const by = (app) => panes.find((p) => p.app === app), inSlot = (s) => panes.find((p) => p.slot === s);
   const inView = (p) => !over && seen(state).includes(p.slot);
@@ -278,6 +280,14 @@
     if (Math.abs(to - x) < .3 && Math.abs(v) < 4) { x = to; v = 0; } o[k] = x; o[vk] = v; return x !== to;
   }
   let fading = false;
+  // Two columns are shorter than one, so a wide app cannot hold the old scroll position. Remember it for the way back
+  function reflow(p, flow) {
+    const c = p.scroller, low = c === chat && c.scrollHeight - c.scrollTop - c.clientHeight < 8;
+    if (p.flow === HALF) p.kept = c.scrollTop;
+    p.flow = flow; p.body.style.width = flow + 'px';
+    if (low) c.scrollTop = c.scrollHeight; else if (flow === HALF && p.kept !== null) c.scrollTop = p.kept;
+    if (flow === HALF) p.kept = null;
+  }
   function frame(now) {
     const dt = clamp((now - before) / 1000, .001, .034); before = now; let busy = false;
     const lay = pull ? along(pull.track, pull.pos) : REST[state];
@@ -288,7 +298,7 @@
       if (sort?.p === p) p.ox = sort.x; else busy = spring(p, 'ox', oSlot(p.slot), 340, .85, dt) || busy;
       // Text keeps its line breaks while things move, and settles into the new width at the end
       const flow = over ? HALF : w;
-      if (!pull && (over ? zoom > .9 : Math.abs(p.w - w) < 14) && p.flow !== flow) { p.flow = flow; p.body.style.width = flow + 'px'; if (!hf.reducedMotion) p.body.animate([{ opacity: .25 }, { opacity: 1 }], 200); }
+      if (!pull && (over ? zoom > .9 : Math.abs(p.w - w) < 14) && p.flow !== flow) { reflow(p, flow); if (!hf.reducedMotion) p.body.animate([{ opacity: .25 }, { opacity: 1 }], 200); }
     }
     if (!pinch) { const z = { z: zoom * 1000, vz: vZoom * 1000 }; busy = spring(z, 'z', over ? 1000 : 0, 230, 1, dt) || busy; zoom = z.z / 1000; vZoom = z.vz / 1000; }
     paint(); if (carry) busy = carryFrame(dt) || busy;
@@ -309,7 +319,7 @@
     }
     grips.forEach((g, d) => { const l = inSlot(d), at = l.x + l.w + GUT / 2, on = at > 20 && at < W - 20 && z < .05; g.style.transform = `translateX(${at}px)`; g.style.visibility = on ? 'visible' : 'hidden'; g.style.opacity = on ? 1 : 0; });
     // Undo stands under the notes, or under the page the card came from. Never over the chat's text field
-    const under = [by('notes'), by('harbour')].find(inView); chip.style.setProperty('--at', (under ? under.x + under.w / 2 : -400) + 'px');
+    const under = [by('notes'), by('harbour'), by('pals')].find(inView); chip.classList.toggle('is-high', under?.app === 'pals'); chip.style.setProperty('--at', (under ? under.x + under.w / 2 : -400) + 'px');
     // The bracket on the map is the glass itself: it shows exactly the part of the canvas that can be seen
     const tw = map.clientWidth / 3; let u0 = 3, u1 = 0; for (const e of ext) if (e.vis > 1) { u0 = Math.min(u0, e.p.slot + e.a / e.p.w); u1 = Math.max(u1, e.p.slot + e.b / e.p.w); }
     u0 = lerp(u0, 0, z); u1 = lerp(u1, 3, z); win.style.transform = `translateX(${u0 * tw}px)`; win.style.width = (u1 - u0) * tw + 'px';
@@ -318,8 +328,9 @@
   /* ==== all three ==== */
   let pinch = null, sort = null;
   function show(on, then) {
-    over = on; $('all').setAttribute('aria-pressed', on); $('all').setAttribute('aria-label', on ? 'Back to the apps' : 'Show all three apps');
-    if (then) then(); reach(); wake(); if (on) { hf.announce('All three apps'); if (keys) inSlot(seen(state)[0]).cover.focus({ preventScroll: true }); }
+    const held = panes.find((p) => p.cover === document.activeElement); over = on; $('all').setAttribute('aria-pressed', on); $('all').setAttribute('aria-label', on ? 'Back to the apps' : 'Show all three apps');
+    if (then) then(); reach(); wake(); if (on) { hf.announce('All three apps'); if (keys) { const c = inSlot(seen(state)[0]).cover; c.style.visibility = 'visible'; c.focus({ preventScroll: true }); } } // hidden things take no focus
+    else if (!then && held) land(inView(held) ? held : panes.find(inView));
   }
   $('all').addEventListener('click', () => show(!over));
   for (const p of panes) {
@@ -384,15 +395,17 @@
   addEventListener('keydown', (e) => {
     tourOff(); const typing = e.target.matches?.('input,textarea'), n = /^Digit([123])$/.exec(e.code);
     if (e.altKey && n) { e.preventDefault(); return bring(inSlot(n[1] - 1), true); }
-    if (e.key === 'Escape') { if (carry) return dropCard(true); if (over) { const p = panes.find((q) => q.cover === document.activeElement); show(false); if (p && inView(p)) land(p); } return; }
+    if (e.key === 'Escape') { if (carry) return dropCard(true); if (over) show(false); return; }
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'z' && !typing && takeBack) { e.preventDefault(); return undo(); }
     if (e.ctrlKey || e.metaKey || e.altKey || typing) return;
     if (e.key.toLowerCase() === 'o') { e.preventDefault(); return show(!over); }
     const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!k) return;
     if (over) { const p = panes.find((q) => q.cover === document.activeElement) || inSlot(1); e.preventDefault(); const t = inSlot(p.slot + k); if (!t) return; if (e.shiftKey) { swap(Math.min(p.slot, t.slot)); p.cover.focus(); } else t.cover.focus(); return; }
-    if (document.activeElement === document.body || map.contains(document.activeElement)) {
+    const from = panes.find((p) => p.el.contains(document.activeElement) && !p.cover.matches(':focus'));
+    if (from || document.activeElement === document.body || map.contains(document.activeElement)) {
       e.preventDefault(); const tr = swipeTrack(), i = tr.findIndex((q) => q.s === state), to = tr[i - k];
       if (!to) { for (const p of panes) p.vx = -k * 420; return wake(); }
-      const onMap = map.contains(document.activeElement); go(to.s); if (onMap) inSlot(k > 0 ? Math.max(...seen(state)) : Math.min(...seen(state))).tab.focus();
+      const onMap = map.contains(document.activeElement); go(to.s); if (from && !inView(from)) land(inSlot(k > 0 ? Math.max(...seen(state)) : Math.min(...seen(state)))); if (onMap) inSlot(k > 0 ? Math.max(...seen(state)) : Math.min(...seen(state))).tab.focus();
     }
   });
 
@@ -404,12 +417,13 @@
   const total = () => { $('total').textContent = [...$('costs').children].reduce((n, li) => n + (li.classList.contains('osc-sum') ? 0 : +li.dataset.cost || 0), 60); };
   let chipTimer, takeBack = null;
   function offer(text, fn) { takeBack = fn; chip.firstChild.textContent = text; delete chip.dataset.off; clearTimeout(chipTimer); const hide = () => { if (chip.contains(document.activeElement)) chipTimer = setTimeout(hide, 2000); else chip.dataset.off = ''; }; chipTimer = setTimeout(hide, 7000); }
-  chip.lastChild.addEventListener('click', () => { takeBack?.(); takeBack = null; chip.dataset.off = ''; hf.announce('Undone'); const p = panes.find(inView); if (keys) land(p); });
+  function undo() { if (!takeBack) return; const mine = chip.contains(document.activeElement); takeBack(); takeBack = null; chip.dataset.off = ''; hf.announce('Undone'); if (keys && mine) land(panes.find(inView)); }
+  chip.lastChild.addEventListener('click', undo);
   function addCost(stay) {
     const li = document.createElement('li'); li.dataset.cost = stay.price * 2;
     li.innerHTML = `<span>${stay.name}, two nights<small>skerry.example/stay</small></span><span>${stay.price * 2}</span>`; $('costs').insertBefore(li, $('costs').querySelector('.osc-gap')); total();
     if (!hf.reducedMotion) li.animate([{ background: 'color-mix(in oklab, var(--accent) 34%, transparent)' }, { background: 'transparent' }], 1100);
-    li.scrollIntoView?.({ block: 'nearest', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); stage.scrollLeft = 0;
+    by('notes').kept = null; li.scrollIntoView?.({ block: 'nearest', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); stage.scrollLeft = 0;
     const n = by('notes'); if (!inView(n)) news(n, `${stay.name} added`);
     offer('Added to Fieldnotes', () => { li.remove(); total(); read(n); }); hf.announce(`${stay.name}, ${stay.price} a night, added to Fieldnotes`);
   }
@@ -428,7 +442,7 @@
     el.querySelector('button').addEventListener('click', () => addCost(s));
     let g = null; const lift = () => { clearTimeout(g.timer); el.classList.remove('is-press'); const b = el.getBoundingClientRect(), r = root.getBoundingClientRect(); g.live = true; pickUp(s, el, g.id, g.x - r.left, g.y - r.top, (g.x0 - b.left) / b.width); };
     el.addEventListener('pointerdown', (e) => { if (e.button || carry || e.target.closest('button')) return; tourOff(); g = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' }; el.classList.add('is-press'); g.timer = setTimeout(lift, 180); letGoOfCard = stop; });
-    el.addEventListener('pointermove', (e) => { if (g?.id !== e.pointerId || g.live) return; g.x = e.clientX; g.y = e.clientY; const dx = Math.abs(g.x - g.x0), dy = Math.abs(g.y - g.y0); if (g.touch ? dx > 8 && dx > dy : Math.hypot(dx, dy) > 6) lift(); else if (dy > 8) stop(); });
+    el.addEventListener('pointermove', (e) => { if (g?.id !== e.pointerId || g.live) return; g.x = e.clientX; g.y = e.clientY; const dx = Math.abs(g.x - g.x0), dy = Math.abs(g.y - g.y0); if (g.touch) { if (Math.max(dx, dy) > 8) stop(); } else if (Math.hypot(dx, dy) > 6) lift(); }); // a finger has to hold, a mouse may just drag
     const stop = () => { if (g) clearTimeout(g.timer); g = null; el.classList.remove('is-press'); }; for (const t of ['pointerup', 'pointercancel']) el.addEventListener(t, stop);
     el.addEventListener('contextmenu', (e) => e.preventDefault()); el.addEventListener('dragstart', (e) => e.preventDefault());
   }
@@ -457,7 +471,7 @@
     const c = carry; carry = null; c.on?.cover.style.setProperty('--f', 0); for (const q of panes) q.el.classList.remove('is-target'); c.el.classList.remove('is-gone');
     const p = cancel ? null : under(c.x, c.y), ok = p && inView(p) && p.app !== 'harbour';
     const done = () => c.ghost.remove(), from = c.ghost.style.transform;
-    if (ok) { if (p.app === 'notes') addCost(c.stay); else { send(null, c.stay); } buzz(16); hf.reducedMotion ? done() : c.ghost.animate([{ transform: from, opacity: 1 }, { transform: from + ' scale(.35)', opacity: 0 }], { duration: 200, easing: 'ease-in' }).onfinish = done; }
+    if (ok) { if (p.app === 'notes') addCost(c.stay); else offer('Sent to Pals', send(null, c.stay)); buzz(16); hf.reducedMotion ? done() : c.ghost.animate([{ transform: from, opacity: 1 }, { transform: from + ' scale(.35)', opacity: 0 }], { duration: 200, easing: 'ease-in' }).onfinish = done; }
     else { // nobody wanted it: back to where it lives
       const b = c.el.getBoundingClientRect(), r = root.getBoundingClientRect(); hf.reducedMotion ? done() : c.ghost.animate([{ transform: from }, { transform: `translate(${b.left - r.left}px,${b.top - r.top}px) scale(1)`, opacity: 1, offset: .9 }, { transform: `translate(${b.left - r.left}px,${b.top - r.top}px)`, opacity: 0 }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }).onfinish = done;
       if (cancel === false && p && !inView(p)) hf.announce('Not added. Rest on the edge until it slides in');
@@ -472,20 +486,22 @@
     if (stay) { d.append(stay.name); const s = document.createElement('span'); s.textContent = `${stay.price} a night`; d.append(s); } else d.append(text);
     const low = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 60; chat.append(d); if (low || !who) chat.scrollTop = chat.scrollHeight;
     if (started && !hf.reducedMotion) d.animate([{ transform: 'translateY(10px) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    return d;
   }
   let started = false;
   [['Wren', 'Bikes are sorted. My cousin has four.'], ['Osei', 'Four? There are three of us.'], ['Wren', 'One is a spare. You have met me.'], ['', 'I am looking at beds now'], ['Osei', 'Near the seal rocks please, I want to be there before breakfast']].forEach((q) => bubble(...q)); started = true;
-  function hear(who, text) { bubble(who, text); const p = by('pals'); if (!inView(p)) news(p, `${who}: ${text}`); }
+  function hear(who, text) { const d = bubble(who, text), p = by('pals'); if (!inView(p)) news(p, `${who}: ${text}`); return d; }
   function news(p, text) { p.news++; p.el.classList.add('has-news'); p.tab.classList.add('has-news'); const e = p.cover.querySelector('em'); e.textContent = text; e.classList.add('is-on'); clearTimeout(p.hush); p.hush = setTimeout(() => e.classList.remove('is-on'), 6500); reach(); hf.announce(`${p.name}: ${text}`); }
   function read(p) { p.news = 0; p.el.classList.remove('has-news'); p.tab.classList.remove('has-news'); p.cover.querySelector('em').classList.remove('is-on'); }
   const answers = [['Osei', 'Good. I trust you with beds.'], ['Wren', 'Put it in the notes so I stop asking'], ['Osei', 'Perfect'], ['Wren', 'I will bring the big flask']]; let turn = 0;
   function send(text, stay) {
-    bubble('', text, stay); const a = stay ? ['Osei', stay.price > 100 ? `${stay.price}? It had better have a bath` : `${stay.price} a night? Book it before I do`] : /bath/i.test(text) ? ['Osei', 'Then I am happy'] : answers[turn++ % answers.length]; setTimeout(() => hear(...a), 1500);
+    const mine = bubble('', text, stay), a = stay ? ['Osei', stay.price > 100 ? `${stay.price}? It had better have a bath` : `${stay.price} a night? Book it before I do`] : /bath/i.test(text) ? ['Osei', 'Then I am happy'] : answers[turn++ % answers.length]; const reply = setTimeout(() => { theirs = hear(...a); }, 1500); let theirs;
+    return () => { clearTimeout(reply); mine.remove(); theirs?.remove(); };
   }
   $('say').addEventListener('submit', (e) => { e.preventDefault(); const t = box.value.trim(); if (!t) return box.focus(); box.value = ''; send(t); });
 
   /* ==== start ==== */
-  function size() { geometry(); for (const p of panes) { [p.x, p.w] = REST[state][p.slot]; p.vx = p.vw = 0; p.ox = oSlot(p.slot); p.flow = p.w; p.body.style.width = p.w + 'px'; } chat.scrollTop = chat.scrollHeight; reach(); paint(); }
+  function size() { geometry(); for (const p of panes) { [p.x, p.w] = REST[state][p.slot]; p.vx = p.vw = 0; p.ox = oSlot(p.slot); p.flow = p.w; p.kept = null; p.body.style.width = p.w + 'px'; } chat.scrollTop = chat.scrollHeight; reach(); paint(); }
   size(); addEventListener('resize', size);
   let tour = 0; function tourOff() { clearTimeout(tour); tour = 0; }
   if (!hf.preview) {

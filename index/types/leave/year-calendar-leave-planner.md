@@ -4,12 +4,12 @@
 The whole year on one page: drag over days, add several leaves, request them together.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/leave.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Planning the year in January, families with school holidays, and teams that must hand in all leave at once.
 - Avoid when: Most requests are a single day next week. The form is faster. Take calendars/year-planner when everybody looks at one year of projects, terms or seasons; this one when somebody plans their own days off and must see what is left.
 - Gains: Several leaves at once, each with what is left after it; Full days are marked before you choose them; Holidays and weekends in view, so long stretches are easy to find; Dates are pointed at, not typed
-- Costs: 365 days are a lot to look at for one day off; Twelve months of scrolling on a phone; Marked days show that it is full, not who is away
+- Costs: The button sends the whole plan, so a single leave means removing the others first; 365 days are a lot to look at for one day off; Twelve months of scrolling on a phone; Marked days show that it is full, not who is away
 - Seen in: Timetastic (a person's calendar), Annual Leave (iOS app)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/year-calendar-leave-planner.html (add `?state=nothing-planned`, `?state=choosing-last-day`, `?state=not-enough-leave`, `?state=too-few-people`, `?state=requested`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/year-calendar-leave-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/year-calendar-leave-planner-phone.jpg)
@@ -87,3 +87,12 @@ One month under another with 44 px days. The line on top stays while you scroll 
 - [Suggested leave dates](https://mj1618.github.io/handfeel-ui-library/index/types/leave/suggested-leave-dates.md): Say how long you want to be away; get dates that use the fewest leave days and fit the team.
 - [Year planner](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/year-planner.md) in Calendars: Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
 - [Leave request with balance](https://mj1618.github.io/handfeel-ui-library/index/types/leave/leave-request-with-balance.md): A short form; beside it the days it costs, what is left, and who else is away.
+
+## Tested by agents, not by people
+
+- Feel: Satisfying for a whole year at once: you see the year fill up. Heavy for four days in May.
+- Reached 6 of 10 goals, 1.6 presses on average, ease 3 of 7
+- Easy: Framed holidays beside free weekends show where a cheap long break lies; Each leave says both numbers, "3 days of leave, 10 days off in a row"; Struck-through days keep you away from weeks that are full
+- Hard: One button sends everything in the plan; May is about 1,200 px down on the phone; The days are small to hit with a mouse, about 21 px apart
+- Still open: No way to send only one leave of the plan
+- Verdict: ship

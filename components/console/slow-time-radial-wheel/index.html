@@ -64,12 +64,15 @@
   .srw button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: none; }
   .srw-now { left: 20px; bottom: 18px; width: 224px; height: 76px; padding: 0 16px 0 14px; display: grid; grid-template-columns: 46px 1fr; gap: 12px; align-items: center; text-align: left; border-left: 4px solid var(--accent) !important; }
   .srw-now svg { width: 44px; height: 44px; color: var(--text); } .srw-now b { display: block; font-size: 20px; line-height: 24px; } .srw-now small { font-size: 15px; line-height: 20px; color: var(--text-muted); }
-  .srw-was { left: 252px; bottom: 18px; width: 96px; height: 50px; padding: 0 10px; display: flex; gap: 8px; align-items: center; font-size: 14px !important; line-height: 16px; text-align: left; color: var(--text-muted) !important; } .srw-was svg { flex: none; width: 26px; height: 26px; }
+  .srw-was { left: 252px; bottom: 18px; min-width: 96px; height: 50px; padding: 0 14px 0 10px; display: flex; gap: 8px; align-items: center; font-size: 14px !important; line-height: 16px; text-align: left; color: var(--text-muted) !important; } .srw-was svg { flex: none; width: 26px; height: 26px; }
   .srw-keys { position: absolute; z-index: 2; right: 20px; bottom: 18px; display: flex; gap: 8px; }
   .srw-keys button { position: static; height: 50px; padding: 0 14px 0 10px; display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 600; white-space: nowrap; }
   .srw-keys button:active, .srw-keys button.is-hit { background: var(--surface-2); transform: translateY(1px); }
   .srw kbd { min-width: 28px; height: 28px; padding: 0 6px; display: grid; place-items: center; border-radius: 14px; background: var(--text); color: var(--bg); font: 700 14px/1 var(--font-ui); }
   .srw-keys small { font-size: 14px; font-weight: 500; color: var(--text-muted); }
+  .srw-keys .srw-stay { padding: 0 8px 0 12px; } .srw-stay span { display: flex; background: var(--surface-2); } .srw-stay i { padding: 0 10px; font: 600 14px/34px var(--font-ui); color: var(--text-muted); }
+  .srw-stay[aria-checked=false] i:first-child, .srw-stay[aria-checked=true] i:last-child { background: var(--accent); color: var(--on-accent); }
+  .srw-hint { position: static; height: 50px; padding: 0 16px 0 11px; display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 600; white-space: nowrap; pointer-events: none; } .srw-hint kbd:not(:first-child) { margin-left: 9px; }
   .srw-say { position: absolute; z-index: 2; left: 0; right: 0; top: 92px; margin: auto; width: fit-content; padding: 6px 16px; font-size: 17px; line-height: 24px; font-weight: 600; background: color-mix(in srgb, var(--surface) 94%, transparent); transition: opacity .15s; opacity: 0; pointer-events: none; }
   .srw-say.is-on { opacity: 1; } .srw-say.is-bad { color: var(--bad); } .srw-say.is-good { color: var(--good); }
   .srw-fly { position: absolute; z-index: 8; left: -24px; top: -24px; width: 48px; height: 48px; color: var(--accent); pointer-events: none; }
@@ -89,7 +92,8 @@
     <button type="button" class="srw-plate srw-now" id="srw-now"><svg class="srw-ico" viewBox="0 0 24 24" aria-hidden="true"></svg><span><b></b><small></small></span></button>
     <button type="button" class="srw-plate srw-was" id="srw-was"><svg class="srw-ico" viewBox="0 0 24 24" aria-hidden="true"></svg><span></span></button>
     <div class="srw-keys">
-      <button type="button" class="srw-plate" id="srw-stay" role="switch" aria-checked="false"><small>Tap LB:</small><span>swap back</span></button>
+      <div class="srw-plate srw-hint" id="srw-hint" aria-hidden="true" hidden></div>
+      <button type="button" class="srw-plate srw-stay" id="srw-stay" role="switch" aria-checked="false"><small>Tap LB to</small><span><i>swap back</i><i>stay open</i></span></button>
       <button type="button" class="srw-plate" id="srw-open"><kbd>LB</kbd>Tools</button>
       <button type="button" class="srw-plate" id="srw-use"><kbd>A</kbd>Use</button>
     </div>
@@ -202,7 +206,8 @@
     if (!over) world(dt);
     if (up) tickWheel(t);
     draw();
-    $('rate').textContent = 'x' + ts.toFixed(2); $('pace').style.transform = `scaleX(${ts})`;
+    const waits = !up && !over && hazard && !hazard.done && !awake && hazard.x <= 640; // the danger stands still until somebody plays: say so
+    $('rate').textContent = waits ? 'waiting' : 'x' + ts.toFixed(2); $('pace').style.transform = `scaleX(${waits ? 0 : ts})`;
     if (!hf.paused) raf = requestAnimationFrame(frame);
   }
   let lastInput = performance.now();
@@ -280,7 +285,7 @@
     paint();
     if (!hf.preview) hf.announce('Tools open. Time slowed.');
   }
-  function shut() { up = null; clearTimeout(settle); held.clear(); wheel.classList.remove('is-up'); root.classList.remove('is-slow'); $('dwell').setAttribute('hidden', ''); }
+  function shut() { up = null; keys(); clearTimeout(settle); held.clear(); wheel.classList.remove('is-up'); root.classList.remove('is-slow'); $('dwell').setAttribute('hidden', ''); }
   function cancel(quiet) { if (!up) return; up.memory.forEach((v, i) => { TOOLS[i].at = v; }); shut(); if (!quiet) say(`Kept the ${tool(now).name.toLowerCase()}`); }
   function take() { // letting go is the confirmation
     const { sel, x, y } = up;
@@ -310,7 +315,7 @@
     paint('9px'); speak();
   }
   function cycle(d) {
-    if (!up) { const n = TOOLS[now.s].items.length; if (n < 2) return shake($('now')); return equip({ s: now.s, i: (now.i + d + n) % n }); }
+    if (!up) { const n = TOOLS[now.s].items.length; if (n < 2) { shake($('now')); return say(`Nothing else in ${TOOLS[now.s].name.toLowerCase()}`); } return equip({ s: now.s, i: (now.i + d + n) % n }); }
     if (up.sel < 0) { up.sel = now.s; up.aimed = true; }
     const s = TOOLS[up.sel], n = s.items.length;
     if (n < 2) return shake($('hub'));
@@ -319,6 +324,12 @@
   let quiet;
   const speak = () => { if (hf.preview) return; clearTimeout(quiet); quiet = setTimeout(() => { if (!up) return; if (up.sel < 0) return hf.announce(`Keep ${tool(now).name}`); const s = TOOLS[up.sel], t = s.items[s.at]; hf.announce(`${s.name}. ${t.name}, ${s.at + 1} of ${s.items.length}, ${left(t)}`); }, 90); };
 
+  // While it is open the corner says what the buttons do now, and names the tool one press further into the slot.
+  function keys() {
+    const s = up && TOOLS[up.sel < 0 ? now.s : up.sel], n = s ? s.items.length : 0, next = n > 1 ? s.items[(s.at + 1) % n].name : '';
+    $('hint').hidden = !up; $('stay').hidden = !!up; $('use').lastChild.textContent = up ? 'Take' : 'Use';
+    if (up) $('hint').innerHTML = up.by === 'touch' ? (next && up.sel >= 0 ? `<small>Rest past the rim:</small>${next}` : '<small>Lift in the middle:</small>keep') : (next ? `<kbd>Y</kbd>${next}` : '') + '<kbd>B</kbd>Keep';
+  }
   function paint(from) {
     slots.forEach((el, i) => {
       const s = TOOLS[i], t = s.items[s.at], on = up?.sel === i, [, label] = el.querySelectorAll('text'), [x, y] = at(on ? 7 : 0, i * 45);
@@ -329,6 +340,7 @@
       el.querySelector('.srw-n').textContent = t.left === Infinity ? '' : t.left; label.textContent = s.name;
       el.querySelector('.srw-dots').innerHTML = s.items.length < 2 ? '' : s.items.map((_, k) => `<circle cx="${(k - (s.items.length - 1) / 2) * 10}" cy="33" r="3" class="${k === s.at ? 'is-on' : ''}"/>`).join('');
     });
+    keys();
     if (!up) return;
     const s = TOOLS[up.sel], t = s ? s.items[s.at] : tool(now), [a, b, c] = $('hub').children;
     a.textContent = s ? s.name : 'Keep'; b.textContent = t.name; b.style.fontSize = t.name.length > 10 ? '17px' : '';
@@ -356,7 +368,7 @@
     if (d < R1 * .24) { if (hub) choose(-1); up.out = 0; return; }
     const deg = Math.atan2(x, -y) * 180 / Math.PI, off = up.sel < 0 ? 180 : Math.abs(((deg - up.sel * 45) % 360 + 540) % 360 - 180);
     if (off > 27.5) choose((Math.round(deg / 45) + 8) % 8);
-    if (d < R1 * 1.05) up.out = 0; else if (!up.out && up.by !== 'pad') { up.out = performance.now(); up.wait = 420; }
+    if (d < R1 * 1.05) up.out = 0; else if (!up.out && up.by === 'touch') { up.out = performance.now(); up.wait = 420; }
   }
   // A finger has no X or Y button: resting it past the rim turns to the next tool in the slot. A fast flick over the rim does nothing extra.
   function tickWheel(t) {
@@ -379,10 +391,10 @@
   function releaseLB(by) {
     if (down !== by) return; down = '';
     if (!up) return;                                        // cancelled while held: the late release means nothing
-    if (up.again) { if (up.sel < 0) { shut(); swap(); } else take(); return; }
+    if (up.again) { if (up.sel >= 0) take(); else if (by === 'screen') cancel(); else { shut(); swap(); } return; }
     const quick = performance.now() - up.t < 180;
     if (up.stuck || up.by === 'touch') return;
-    if (quick && !up.aimed) { if (stay) { up.stuck = true; return; } shut(); return swap(); }
+    if (quick && !up.aimed) { if (stay || by === 'screen') { up.stuck = true; return; } shut(); return swap(); }
     take();
   }
 
@@ -464,7 +476,7 @@
 
   /* ---- on-screen buttons ---- */
   const hit = (el) => { el.classList.add('is-hit'); setTimeout(() => el.classList.remove('is-hit'), 90); };
-  function setStay(on) { stay = on; $('stay').setAttribute('aria-checked', on); $('stay').setAttribute('aria-label', 'A tap on LB keeps the wheel open'); $('stay').lastChild.textContent = on ? 'stay open' : 'swap back'; if (!hf.preview) hf.announce(on ? 'A tap keeps the wheel open. Enter takes the tool.' : 'A tap swaps back to the last tool.'); }
+  function setStay(on) { stay = on; $('stay').setAttribute('aria-checked', on); $('stay').setAttribute('aria-label', 'A tap on LB keeps the wheel open'); if (!hf.preview) hf.announce(on ? 'A tap keeps the wheel open. Enter takes the tool.' : 'A tap swaps back to the last tool.'); }
   for (const b of root.querySelectorAll('button')) b.addEventListener('mousedown', (e) => e.preventDefault()); // clicks leave the D-pad where it was
   const tap = (id, fn) => $(id).addEventListener('click', () => { awake = true; fn(); });
   tap('use', () => up ? take() : use()); tap('now', () => up || cycle(1)); tap('was', () => up || swap()); tap('stay', () => setStay(!stay)); tap('again', restart);

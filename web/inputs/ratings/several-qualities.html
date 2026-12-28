@@ -64,11 +64,15 @@
 
   function result(move) {
     const near = (v) => `${(v - 1) / 4 * 100}%`, rated = Q.filter(([id]) => val(id) > 0).map(([id, name, , avg]) => ({ name, id, me: val(id), avg })), gap = rated.filter((r) => r.id !== 'all').sort((a, b) => Math.abs(b.me - b.avg) - Math.abs(a.me - a.avg))[0];
-    const line = !gap || Math.abs(gap.me - gap.avg) < 1 ? 'You see this chair much as other buyers do.' : `Biggest difference: ${gap.name}. You gave ${gap.me}, other buyers ${gap.avg.toFixed(1)}.`;
+    const line = !rated.length ? 'You were not sure about any of these, so nothing counts in the average.' : !gap || Math.abs(gap.me - gap.avg) < 1 ? 'You see this chair much as other buyers do.' : `Biggest difference: ${gap.name}. You gave ${gap.me}, other buyers ${gap.avg.toFixed(1)}.`;
     $('form').hidden = true; $('result').hidden = false;
-    $('result').innerHTML = `<h1 tabindex="-1" id="done">Ratings saved</h1><p class="lead">${line}</p><ul class="key"><li><span class="you"></span>You</li><li><span class="them"></span>Average of 48 buyers</li></ul>
+    $('result').innerHTML = `<h1 tabindex="-1" id="done">Ratings saved</h1><p class="lead">${line}${$('note').value.trim() ? ' Your comment was sent.' : ''}</p><ul class="key"><li><span class="you"></span>You</li><li><span class="them"></span>Average of 48 buyers</li></ul>
       <dl class="cmp"><div class="axis" aria-hidden="true"><dt></dt><dd class="where"><span class="scale-ends ui-small ui-muted"><span>Poor</span><span>Excellent</span></span></dd><dd class="n"></dd></div>${Q.map(([id, name, , avg]) => { const v = val(id); return `<div><dt>${name}</dt><dd class="where"><div class="track" aria-hidden="true">${v ? `<i class="link" style="left:${near(Math.min(v, avg))};width:${Math.abs(v - avg) / 4 * 100}%"></i>` : ''}<i class="them" style="left:${near(avg)}"></i>${v ? `<i class="you" style="left:${near(v)}"></i>` : ''}</div></dd><dd class="n ui-num">${v ? `You ${v}` : '<span class="ui-muted">Not sure</span>'}, others ${avg.toFixed(1)}</dd></div>`; }).join('')}</dl>
-      <div class="foot" style="margin-top:20px"><button class="ui-btn" id="edit">Change my ratings</button></div>`;
+      <div class="foot" style="margin-top:20px"><button class="ui-btn" id="edit">Change my ratings</button><button class="ui-btn ui-btn--danger-quiet" id="remove">Remove my ratings</button></div>`;
+    $('remove').onclick = () => {
+      const was = Q.map(([id]) => val(id)), words = $('note').value; $('form').reset(); count(); $('result').hidden = true; $('form').hidden = false; document.querySelector('[name=comfort]').focus();
+      ui.toast('Ratings removed', { action: 'Undo', onAction() { put(...was); $('note').value = words; result(true); } });
+    };
     $('edit').onclick = () => { $('result').hidden = true; $('form').hidden = false; (document.querySelector('[name=comfort]:checked') || document.querySelector('[name=comfort]')).focus(); };
     if (move) $('done').focus({ preventScroll: true });
   }

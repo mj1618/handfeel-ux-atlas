@@ -101,8 +101,8 @@ The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Ch
 
 ## Tested by agents, not by people
 
-- Feel: Familiar and fast. The three tiles answer price and speed at a glance; anything about conditions means opening rows.
-- Reached 8 of 10 goals, 5.6 presses on average, ease 4.3 of 7
-- Easy: The cheapest flight: tile, row, Continue; Seeing what saving money costs in hours
-- Hard: Comparing one kind of fare across flights: 12 presses; Finding a cheaper day: prices show for one day at a time
+- Feel: Familiar and fast. The three tiles answer price and speed at a glance; filters bring the price with a bag or a refund up into the rows.
+- Reached 8 of 10 goals, 4 presses on average, ease 4.8 of 7
+- Easy: The cheapest flight: first row, Continue; The lowest refundable price: a filter and a tile; Seeing what saving money costs in hours
+- Hard: Getting somewhere by an hour: order by time has to be read, not seen; Finding a cheaper day: prices show for one day at a time
 - Verdict: ship

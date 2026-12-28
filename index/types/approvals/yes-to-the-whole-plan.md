@@ -4,12 +4,12 @@
 A list of steps gets one yes. Untick what you do not want; final steps are marked.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Work of many linked steps that a person or an assistant prepares: moves, onboarding, campaigns, clean-ups, AI agents.
 - Avoid when: Later steps depend on what earlier ones find out, or a single step needs real thought.
 - Gains: One decision instead of seven; The approver sees the total and the order; Nothing is done before the yes; Final steps can still ask again
-- Costs: Long plans are skimmed; Needs steps that can run, stop and be undone; Leaving out one step can take others with it
+- Costs: Long plans are skimmed; Needs steps that can run, stop and be undone; Leaving out one step can take others with it; No question about a single step in the demo: only leave it out or reject the plan
 - Seen in: HCP Terraform (confirm or discard a plan), Claude Code (plan mode)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/yes-to-the-whole-plan.html (add `?state=some-left-out`, `?state=running`, `?state=asks-again`, `?state=failed`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/yes-to-the-whole-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/yes-to-the-whole-plan-phone.jpg)
@@ -29,6 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Before a final step it stops: “End the contract for the storage room?” with Skip it and End the contract
 4. If a step fails, everything stops: Try again, or Go on without it, which also leaves out what depends on it
 5. At the end: the same list with what was done, and Undo on every step that allows it
+6. Reject plan: the bar asks for a reason, then the page says that nothing was done and shows your words
 
 ## Behaviour
 
@@ -38,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A step that needs another cannot be ticked alone. It says which one it needs
 - Final steps come last wherever the work allows it
 - The yes covers exactly these steps at these prices. If a price changes, that step stops and asks
-- Stop ends after the step that is running. What was done stays done and can be undone one by one. Go on with the plan continues
+- Stop works at once: the step that is running counts as not done. In a real product let a step finish if it cannot be broken off. What was done stays done and can be undone one by one. Go on with the plan continues
 - Undoing a step also undoes steps that need it, and says so. Final steps are never offered
 - Up to about ten steps. Group longer plans in phases with a yes each
 - Closing the page does not stop it. The result comes as a message
@@ -53,13 +54,14 @@ Rebuild it with the product's own components. Not tested yet.
 - Failed: what went wrong, what waits for it, two ways on
 - Done: results, Undo per step
 - Stopped: how far it got, Go on with the plan
-- Rejected: nothing was done, Open it again
+- Rejected: nothing was done, your reason, Open it again
+- Rejected without a reason: “Write a reason” under the field
 
 ## Keyboard
 
 - Tab: boxes and switches in order, then Reject plan and Approve
 - Space: ticks a step or turns the switch
-- Enter on Approve starts the plan
+- Enter on Approve starts the plan. Escape closes the reason
 - While it runs, Tab reaches Stop first
 
 ## On a phone
@@ -98,3 +100,12 @@ The list at full width with cost at the right of each title. The switch goes bel
 - Alternative to [Agent plan you can edit](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/plan-first.md) in Agents at work: It shows its steps before it starts. You change, add or remove steps, then press Start.
 - Alternative to [Batch approval list](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/batch-approval.md) in AI approvals and permissions: All planned actions in one list. Odd cases are unticked on top, then one button runs the rest.
 - Alternative to [Permission mode switch](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/permission-mode.md) in AI approvals and permissions: A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
+
+## Tested by agents, not by people
+
+- Feel: One look, one yes, and the two steps that are final still ask again. Long on a phone, but easy to follow.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 5.4 of 7
+- Easy: Leaving out one step; Stopping while it runs
+- Hard: Asking about a single step; Undoing everything: it goes step by step
+- Still open: No question back about a step
+- Verdict: ship

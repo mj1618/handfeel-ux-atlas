@@ -4,7 +4,7 @@
 Shows a six-digit code to type in the window you came from. There is no link.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Signing in, confirming an address or approving a payment, above all when the email is read on another device.
 - Avoid when: The person starts from the email and has no window open, as with invitations. Then a button is right.
@@ -56,6 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Page: field for six digits, “send a new code” below
 - Wrong code: “This is not the code. 4 tries left.” The digits stay in the field
 - Too many tries: the code is dead, wait 10 minutes or reply
+- Page opened again after signing in: “You are signed in already”, with the time the code was used
 - Plain text: the code is the first thing in the first line
 
 ## Keyboard
@@ -95,3 +96,11 @@ The code box goes across the width, digits stay 34 px. Several phones offer the 
 - [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
 - [Email code verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.
 - [Password reset by code](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/code-on-the-same-page.md) in Password reset and session timeout: Type a six-digit code and a new password without leaving the page.
+
+## Tested by agents, not by people
+
+- Feel: Glance, type, done. Afterwards the email still shows a code that no longer works.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6 of 7
+- Easy: The code stands first in the subject, so it can be read without opening the email; The page takes the code with or without the space; A stranger's attempt is explained, with the one thing to do about it
+- Hard: Two windows: you have to go back to the first one and type; Opened later, only the time in the text says that the code is dead
+- Verdict: ship

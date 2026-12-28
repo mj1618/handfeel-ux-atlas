@@ -4,7 +4,7 @@
 Opening balance, every invoice and payment, closing balance, and a slip to cut off and pay with.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Customers with several invoices a month, tenants, members, patients and suppliers who settle once a month.
 - Avoid when: There is one unpaid invoice. Send that invoice again, with a reminder.
@@ -39,7 +39,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Oldest first. An invoice stands before a payment of the same day
 - Payments that are not tied to an invoice settle the oldest invoice first. Ages are counted from the due date to the statement date
 - More pages: "Carried to page 2" and "Brought forward" show the balance at that point. Closing balance never stands alone at the top of a page
-- The slip is only on a statement that ends today. An older one shows a note why, so nobody pays an old balance
+- The slip is only on a statement that ends today. An older one shows a note why, so nobody pays an old balance, with "Continue to today" and Undo
+- A statement never ends after today. A later end is set to today, in the field too, and a message says so
 - In credit: the balance has a minus sign, "Closing balance, in your favour", a sentence what happens with the money, no ages and no slip
 - The slip always sits at the very bottom of the last page, whatever the length
 
@@ -50,7 +51,7 @@ Rebuild it with the product's own components. Not tested yet.
 - whole-year: 3 pages with carried balances
 - in-credit: a customer who paid twice
 - nothing-in-period: opening and closing balance with "No invoices or payments in this period"
-- ends-before-today: note above the page, no slip
+- ends-before-today: note above the page with "Continue to today", no slip
 - A period that cannot be read: the field says how to write it, and Print is off
 
 ## Keyboard
@@ -87,3 +88,11 @@ Customer and period each take a full row. The page is shown whole and opens to r
 - [Invoice PDF](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/invoice-pdf.md): Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
 - [Statement with several invoices](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/statement-pick-invoices.md) in Pay an invoice online: All open invoices with tick boxes. Pay one, some or all of them in one payment.
 - [Aged receivables table](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
+
+## Tested by agents, not by people
+
+- Feel: Answers "what do we owe" on one page. The period can be typed in ordinary words, and the slip appears only when the balance is current.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 6 of 7
+- Easy: "nov" and "jan to dec" are understood; Everything and Unpaid only end in the same figure; A period that cannot be read turns printing off and says how to write it
+- Hard: Most switches of the simple documents: five groups in the bar; A year of movements is three pages of small figures
+- Verdict: ship

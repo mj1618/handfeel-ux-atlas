@@ -4,7 +4,7 @@
 Find out who changed what and when, see the old value, and put it back if needed.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: audit log, audit trail, version history, revision history, change log, field history, property history, record history, track changes, activity log, who changed this, roll back, restore, undo import, diff.
+9 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: audit log, audit trail, version history, revision history, change log, field history, property history, record history, track changes, activity log, who changed this, roll back, restore, undo import, diff, my changes, my activity, undo my changes.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people ask "who changed this record?" while they look at it: **Record history panel** (`record-history-panel`). The answer opens beside the record, with old and new values, and nobody leaves the page.
 - If an owner, support or an auditor asks about the whole account, often months later: **Searchable audit log** (`log-for-everyone`). Only one list for the whole account finds an act whose record is unknown. It answers questions, it does not repair.
 - If two or three values matter most, such as a price, a rate or a due date: **Field history popover** (`field-history-popover`). One press shows the earlier values, a second one brings one back.
+- If people repair their own slips, and remember when they made one but not on which record: **What I changed today** (`what-i-changed-today`). Only their own day is listed, so the slip is found by its time, and it goes back in the same row.
 - If people edit a page, a document or a set-up many times and break it: **Restore previous version** (`restore-previous-version`). They choose a moment, see the thing as it was, and bring back all or part. For one wrong value the history panel is quicker.
 - If several people keep the same record up to date: **Changes since your last visit** (`changes-since-last-visit`). The page itself shows what is new. Nobody has to think of opening a history.
 - If your product has imports, bulk edits or automatic rules: **Undo an import or bulk change** (`undo-bulk-change`). One bad file changes hundreds of records. Nobody can repair them one by one.
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Searchable audit log | Who did this, anywhere? | Every record, also sign-ins | Own page for managers | Nothing | Good for looking up | Large: millions of entries |
 | Restore previous version | How was it on that day? | One record or document | Full page with versions | All or chosen fields | Good, versions in a sheet | Medium to large |
 | Field history popover | What was this value before? | One field | At the value | One value | Very good, as a sheet | Small |
+| What I changed today | What did I do today? | Your own changes, every record | Own page, from your menu | One value, or one bulk edit | Good, one card per change | Medium: needs a full log |
 | Changes since your last visit | What is new for me? | One record, since a day | In the record itself | Nothing | Very good | Medium: remember each visit |
 | Undo an import or bulk change | What did that import change? | Hundreds of records | Own page, from imports | Hundreds of values at once | Works, a desk job | Large: later edits, progress |
 | Compare versions side by side | Which version said what? | One record, 2 to 5 dates | Own page | Nothing | Two versions at most | Small to medium |
@@ -45,7 +47,7 @@ One list of everything everybody did, narrowed by name, kind of change and date.
 
 ### 3. Restore previous version (`restore-previous-version`)
 
-Pick a version from a list, see the record as it was, and restore all or some fields. Best for: Pages, documents, products, templates and set-ups that are edited often. Avoid when: Only one value is wrong, or the same mistake is in hundreds of records. In the test: Safe and clear about then and now, but a lot of page for one wrong value.
+Pick a version from a list, see the record as it was, and restore all or some fields. Best for: Pages, documents, products, templates and set-ups that are edited often. Avoid when: Only one value is wrong, or the same mistake is in hundreds of records. Take versions-suggestions/version-history when it is a document of running text; this one when it is a record with fields, such as a product or a set-up. In the test: Safe and clear about then and now, but a lot of page for one wrong value.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/restore-previous-version.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/restore-previous-version.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/restore-previous-version-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/restore-previous-version.html)
 
 ### 4. Field history popover (`field-history-popover`)
@@ -53,22 +55,27 @@ Pick a version from a list, see the record as it was, and restore all or some fi
 A clock button beside a value opens its earlier values, with "Use again". Best for: Prices, rates, dates and limits that change now and then and get questioned. Avoid when: One save changes many fields together: a single field hides the connection. In the test: The shortest way from a doubtful value to its story and back.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/field-history-popover.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/field-history-popover.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/field-history-popover-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/field-history-popover.html)
 
-### 5. Changes since your last visit (`changes-since-last-visit`)
+### 5. What I changed today (`what-i-changed-today`)
 
-Fields that changed since you last opened the record are highlighted, with the old value. Best for: Orders, staff, projects and tickets that several people keep up to date. Avoid when: People open a record once, or nearly everything changes every day. In the test: Like a colleague who underlined what is new. Nothing to open, nothing to search.
+A list of your own changes today on every record, with "Put back" in each row. Best for: Office work with many small edits on many records: payroll, stock, prices, bookings, contacts. Avoid when: You need to know what others did, or the record is already open: use the audit log or the history panel. In the test: Like reading back your own day. The slip jumps out, because both values stand beside each other.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/what-i-changed-today.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/what-i-changed-today.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/what-i-changed-today-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/what-i-changed-today.html)
+
+### 6. Changes since your last visit (`changes-since-last-visit`)
+
+Fields that changed since you last opened the record are highlighted, with the old value. Best for: Orders, staff, projects and tickets that several people keep up to date. Avoid when: People open a record once, or nearly everything changes every day. Same UX as record-pages/changes-since-last-visit. Open that one, unless you want marks that stay until "Mark as seen", or to compare with another day. In the test: Like a colleague who underlined what is new. Nothing to open, nothing to search.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/changes-since-last-visit.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/changes-since-last-visit.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/changes-since-last-visit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/changes-since-last-visit.html)
 
-### 6. Undo an import or bulk change (`undo-bulk-change`)
+### 7. Undo an import or bulk change (`undo-bulk-change`)
 
 Choose a past import, see what each record goes back to, and put hundreds back at once. Best for: Products with imports, bulk edits, syncs or automatic rules. Avoid when: A few records are wrong: fix them in their own history. In the test: A frightening job made calm: the figures say what goes back and what stays.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/undo-bulk-change.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/undo-bulk-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/undo-bulk-change-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/undo-bulk-change.html)
 
-### 7. Compare versions side by side (`compare-versions`)
+### 8. Compare versions side by side (`compare-versions`)
 
 Each version is a column and each field a row, so differences show along the row. Best for: Quotes, contracts, price lists and set-ups with a handful of versions that people argue about. Avoid when: There are dozens of small saves, or long texts: use a list or marked-up text. In the test: Good to argue over, slow to act on. The eye follows a row without effort.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/compare-versions.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/compare-versions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/compare-versions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/compare-versions.html)
 
-### 8. Visible corrections (`visible-corrections`)
+### 9. Visible corrections (`visible-corrections`)
 
 The wrong figure stays, struck through, beside the new one, with the reason under it. Best for: Timesheets, stock counts, cash books, inspections and care notes after approval. Avoid when: Drafts, where people should simply edit, or personal data that the law says must be erased. In the test: Honest like a paper ledger. The correction cannot be overlooked.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/visible-corrections.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/visible-corrections.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/visible-corrections-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/visible-corrections.html)
@@ -88,6 +95,7 @@ The wrong figure stays, struck through, beside the new one, with the reason unde
 - The name of whoever saved a version shown over values that somebody else set. Name the person at each value.
 - Searching for a person finds an import, but not that person's old and new values.
 - One save with six fields shown as six separate events.
+- Putting back your own value over what a colleague set after you. Name the colleague and their value first.
 
 ## Test results
 
@@ -101,6 +109,7 @@ agent-driven browser session, same goals on every option, 2026-12-28. Tests were
 - Best for Several fields broken at once, or a page or set-up to roll back: **Restore previous version**. Four fields go back with one press and good later edits can stay. For one field it took three presses, more than the panel or the popover.
 - Best for Figures that are already approved or signed: **Visible corrections**. The only one where the old figure, the new one and the reason stay in view. A correction took four presses.
 - Best for Talking through terms or prices on several dates: **Compare versions side by side**. Four dates at one look. For most other questions it was slower: four presses on a phone for a value in August. It gives no reasons and puts nothing back.
+- Best for Your own slip, on a record you no longer remember: **What I changed today**. The only one that did it: found by the time of day and put back with one press. The audit log found it in two and could not repair it.
 
 Goals:
 1. Her work got cut. Who did it, and why?
@@ -109,13 +118,15 @@ Goals:
 4. I was gone for a fortnight. What is new about her?
 5. Hard: one upload mangled the numbers of some two hundred people. Repair them all, but keep whatever has been repaired by hand.
 6. One line on a signed sheet is plainly too long. Put it right so that a checker can still read what it said. (Only for options about signed figures, and their nearest neighbours.)
+7. This morning you typed a wrong rate of pay for somebody, and you no longer know for whom. Get the earlier one in again. (Only for what-i-changed-today and its nearest neighbours.)
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Record history panel | 4/6 | 0.5 | 6/6 | 4.2 | 4/6 | 0.5 | 6/6 | 4.2 | 0 |
-| Searchable audit log | 3/5 | 1.4 | 5/5 | 4.2 | 3/5 | 1.4 | 5/5 | 4.2 | 4 |
+| Record history panel | 4/7 | 0.4 | 6/7 | 3.9 | 4/7 | 0.4 | 6/7 | 3.9 | 0 |
+| Searchable audit log | 3/6 | 1.5 | 6/6 | 4 | 3/6 | 1.5 | 6/6 | 4 | 4 |
 | Restore previous version | 4/5 | 1 | 5/5 | 4 | 4/5 | 1.4 | 5/5 | 4 | 0 |
 | Field history popover | 3/6 | 1.5 | 6/6 | 4.2 | 3/6 | 1.5 | 6/6 | 4.2 | 0 |
+| What I changed today | 1/6 | 0.8 | 4/6 | 2.7 | 1/6 | 0.8 | 4/6 | 2.5 | 4 |
 | Changes since your last visit | 2/5 | 0.4 | 5/5 | 3.8 | 2/5 | 0.4 | 5/5 | 3.8 | 2 |
 | Undo an import or bulk change | 1/5 | 0.4 | 5/5 | 2.4 | 1/5 | 0.4 | 5/5 | 2.4 | 0 |
 | Compare versions side by side | 2/5 | 0.4 | 5/5 | 3 | 2/5 | 0.8 | 5/5 | 3 | 0 |
@@ -123,6 +134,6 @@ Goals:
 
 ## Often used with it
 
-[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md), [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md), [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports.md), [Stock and receiving](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control.md)
+[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md), [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md), [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports.md), [Stock and receiving](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=change-history. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.json

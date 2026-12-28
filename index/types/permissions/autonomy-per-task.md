@@ -3,8 +3,8 @@
 
 Choose per task whether the assistant acts alone, tells you, asks first or never does it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md
-Rebuild it with the product's own components. Not tested yet.
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md
+Rebuild it with the product's own components. 
 
 - Best for: Products with an AI assistant or automation that does real work. Also for new staff whose work is checked at first.
 - Avoid when: It only writes drafts, or you need to say who may see what.
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. At most one suggestion on top, with the figures behind it and two buttons
 3. Four groups in order: Does it. Does it and tells you. Asks you first. Never. Each with a line on what it means
 4. A row per task: name, limit if there is one, what happened in the last 30 days, and a button with the level
-5. A row opens to its limit in dollars and the last few times, with Undo
+5. A row opens to its limit in dollars, “Up to $50 each. Above that it asks.”, and the last few times, with Undo
 
 ## Flow
 
@@ -34,7 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - New tasks start at Asks you first
 - A change works at once. There is no Save
-- An amount limit turns “does it” into “asks” above the limit
+- An amount limit turns “does it” into “asks” above the limit. A new limit counts at once, with Undo
 - What cannot be taken back, such as an email to all customers, cannot go above Asks you first. The menu says why
 - What only owners may do stays at Never and cannot be changed
 - It can never do more than the person it works for
@@ -89,3 +89,11 @@ Name, record and a wide level button stack in each row. The menu comes up from t
 - Alternative to [Allow once or always](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
 - Alternative to [Agent plan you can edit](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/plan-first.md) in Agents at work: It shows its steps before it starts. You change, add or remove steps, then press Start.
 - Alternative to [Permission mode switch](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/permission-mode.md) in AI approvals and permissions: A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
+
+## Tested by agents, not by people
+
+- Feel: Plain words for how freely it acts, with the counts beside them, so letting go of a task feels earned.
+- Reached 8 of 12 goals, 1.2 presses on average, ease 4.4 of 7
+- Easy: The groups say what happens without you; One press takes up the suggestion, with the figures behind it
+- Hard: The limit is inside the opened task; Says nothing on what people may do
+- Verdict: ship

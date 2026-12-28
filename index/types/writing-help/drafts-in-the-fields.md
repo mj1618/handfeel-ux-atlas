@@ -4,7 +4,7 @@
 Empty fields get a suggested answer with its source; accept them one by one or all at once.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Forms whose answers are already in a file, an email or a call: listings, tickets, contacts, bills.
 - Avoid when: A wrong value does harm and nobody will check it, or the form has only two or three fields.
@@ -49,7 +49,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Suggested: tinted fields with sources
 - One changed: yours, with the way back
 - Files disagree: both sentences side by side
-- All accepted: normal fields, sources still there
+- All accepted: normal fields with their sources, Undo accept all, and how many fields are left for you
 - Failed: Nothing was filled in, Try again
 - Not found: Please fill it in
 
@@ -89,3 +89,12 @@ One column. The line with Accept all comes first and the sources are 44 px high 
 - [Prefilled form to check](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
 - [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
 - [Paste an address](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/paste-and-split.md) in Address and place fields: Paste a whole address from an email. It is split into the fields for you.
+
+## Tested by agents, not by people
+
+- Feel: The form fills itself but keeps asking for your yes, and every answer can prove itself.
+- Reached 8 of 10 goals, 1 presses on average, ease 5.8 of 7
+- Easy: Two presses filled six of eight empty fields; One press shows the sentence a value came from, and two files that disagree stand side by side; Enter accepts and goes to the next, so six suggestions took six keys
+- Hard: Accept all is as easy as checking, and nothing tells you which ones you looked at; It leaves fields you filled in yourself alone, also when they are wrong; On a phone the form is long, and a long headline is cut off in its field
+- Still open: On a phone a suggested headline is longer than its field, so it cannot be read in full before it is accepted
+- Verdict: ship

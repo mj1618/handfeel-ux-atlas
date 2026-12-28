@@ -22,19 +22,21 @@ Rebuild it with the product's own components.
 4. Foot: how often you ask, and a link to stop
 5. Page: “Your answer: 8 out of 10” as the title, “Saved. You can close this page.”
 6. The same scale with 8 marked, to change it
-7. One question that fits the number, a text box, and for 0 to 6 a checkbox “Contact me about this” with the answer time, then Send comment
+7. One question that fits the number, a text box, and for 0 to 6 a checkbox “Contact me about this” with the answer time, then Send comment and Remove my answer
 
 ## Flow
 
 1. Press 8 in the email: the browser opens the page with 8 in the title, already saved
 2. Close it, or press another number: “Changed from 8 to 6 and saved.” The old number is always the one from the email
 3. Write a line, tick the contact box or both, and send: “Thank you” with the number, the words, who replies by when, and Edit answer
+4. Pressed by accident: Remove my answer, then “Your answer was removed. Nothing is saved.” with Undo
 
 ## Behaviour
 
 - Each link holds the survey, the person as a random code, and the number. No name or email address in the link
 - Count an answer when the page runs in a browser, not when the link is fetched. A link checker opens all eleven within seconds: throw those away
 - The last number counts, from the email or from the page
+- Remove my answer takes the number and the comment out, before and after sending. A press in an email is easily a slip
 - Pressing a second number in the email opens the same page with the new number
 - 0 to 6 asks “What should we do better?”, 7 and 8 “What would have made it a 10?”, 9 and 10 “What did we do well?”
 - All numbers look the same: no red, no green, none larger
@@ -50,6 +52,7 @@ Rebuild it with the product's own components.
 - Changed: old and new number in the line
 - Sent: number and words
 - Closed: “This survey closed on 30 November. Your number was not saved.” and a way to write
+- Removed: “Your answer was removed”, Undo
 
 ## Keyboard
 
@@ -88,8 +91,8 @@ The boxes stand in two rows, 0 to 5 and 6 to 10, each 48 px high, so no one hits
 
 ## Tested by agents, not by people
 
-- Feel: The page greets you with your own number, so you know at once that it arrived.
-- Reached 8 of 10 goals, 1.2 presses on average, ease 5.6 of 7
-- Easy: Answered from the email; A wrong number is corrected on the page that opens
+- Feel: The page greets you with your own number, so you know it arrived and can still change or remove it.
+- Reached 8 of 10 goals, 1.4 presses on average, ease 5.6 of 7
+- Easy: Answered from the email; A wrong number is corrected or removed on the page that opens; The reply has a day and an address
 - Hard: Eleven steps make 7 or 8 a guess; The question is about the shop, while the problem was the chair
 - Verdict: ship

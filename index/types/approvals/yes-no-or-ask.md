@@ -4,12 +4,12 @@
 One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Most requests: purchases, leave, discounts, access. Also as the page an email or chat message links to.
 - Avoid when: Somebody answers dozens of alike requests a day, or every request is a pure formality: raise the limit instead.
 - Gains: Everything needed for a yes is on one page; A question does not have to be a rejection; Says what happens after the yes, and until when it can be taken back; After a change only the difference is shown
-- Costs: One page per request is slow for many; A question adds a round and a wait; The asker must supply proof: quote, budget, reason
+- Costs: One page per request is slow for many; A question adds a round and a wait; The asker must supply proof: quote, budget, reason; All or nothing: a part or a limit needs another option
 - Seen in: Google Drive (approve or reject with a note, changes since your approval), GitHub (comment, approve, request changes), Power Automate (pass on to somebody else)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/yes-no-or-ask.html (add `?state=asked-back`, `?state=answered`, `?state=approved`, `?state=declined`, `?state=changed-after-yes`, `?state=own-request`, `?state=already-decided`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/yes-no-or-ask.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/yes-no-or-ask-phone.jpg)
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Read the request at the left, open the quote if needed
 2. Approve $3,490.00: the card turns into “You approved $3,490.00”, when the order goes out, and Take it back
-3. Ask: the buttons give way to a text field with three common questions to start from. Send question
+3. Ask: the buttons give way to a text field with three common questions to start from. A common question is added to what you typed, never put in its place. Send question
 4. The state becomes Question asked, the card says Waiting for Marcus, and all three answers stay possible
 5. When the reply comes, the card says Marcus answered and the reply stands under the question
 6. Reject: choose one of three reasons or Another reason, add a note, press Reject request. Marcus reads both
@@ -57,18 +57,18 @@ Rebuild it with the product's own components. Not tested yet.
 - Own request: who decides, Remind, Withdraw
 - Already decided by somebody else: who and when, no buttons
 - Passed on: who decides now, Take it back
-- Asked question left empty: “Write what you want to know” under the field
+- Asked question left empty: “Write what you want to know” under the field. Rejected without a choice: “Choose a reason” under the reasons
 
 ## Keyboard
 
 - Tab: the quote, then Approve, Ask, Reject, Pass to somebody else
 - Enter: presses the button that has the focus. No single-letter keys here, because one press may spend money
-- In the forms: Tab through the fields, Cancel gives the focus back to the button that opened it
+- In the forms: Tab through the fields. Cancel and Escape give the focus back to the button that opened it, and the words are kept
 - Escape: closes the quote or the menu
 
 ## On a phone
 
-One column: request first, answer card last. Approve, Ask and Reject stay at the bottom of the screen in two rows. Pass to somebody else moves into the card. Opening a form hides the fixed bar and brings the field into view. The menu comes up from the bottom.
+One column: request first, answer card last. As soon as something happened (question, reply, change, answer) the card moves above the request, so the news is on the first screen. Approve, Ask and Reject stay at the bottom of the screen in two rows. Pass to somebody else moves into the card. Opening a form hides the fixed bar and brings the field into view. The menu comes up from the bottom.
 
 ## Accessibility
 
@@ -102,3 +102,11 @@ One column: request first, answer card last. Approve, Ask and Reject stay at the
 - [Approval chain tracker](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
 - Alternative to [Allow once or always](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
 - Alternative to [Agent result with evidence](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/done-with-proof.md) in Agents at work: The finished work beside its source, with the doubtful ones first and a list of what was left out.
+
+## Tested by agents, not by people
+
+- Feel: Calm and complete. The amount is in the button, the consequence above it, and every answer can be taken back.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 5.9 of 7
+- Easy: Knowing what a yes sets off before pressing; Asking without rejecting; Seeing what changed after an earlier yes
+- Hard: Agreeing to a part, or up to a limit; Many requests in a row
+- Verdict: ship

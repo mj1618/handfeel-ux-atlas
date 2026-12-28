@@ -38,13 +38,16 @@
   .step { display: inline-flex; align-items: center; gap: 2px; font-variant-numeric: tabular-nums; } .step span { min-width: 60px; text-align: center; font-size: var(--fs-13); }
   .what { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 12px; align-items: center; min-width: 0; } .what p { margin: 0; overflow-wrap: anywhere; } .what__line { line-height: 22px; } .what__line b { font-weight: var(--fw-strong); } .what__line .ui-icon { display: inline-block; vertical-align: -3px; margin: 0 4px; color: var(--text-muted); } .what__by { color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; } .what--text { display: block; } .what .ui-avatar { width: 28px; height: 28px; }
   .yesno { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  /* Other buttons than Reject and Accept never stand where Accept was: a quick row of presses would answer them unread */
+  .what--two { grid-column: 2 / -1; grid-template-columns: auto minmax(0, 1fr); } .what__two { display: flex; gap: 4px; } .yesno--pick { grid-column: 2 / -1; justify-content: flex-start; padding: 4px 0 2px 72px; }
+  .decide.is-end { grid-template-columns: auto auto; justify-content: start; gap: 4px 32px; }
   .doc :is(ins, del) { cursor: pointer; } .doc :is(ins, del).is-on { background: color-mix(in oklab, var(--accent) 22%, var(--surface)); color: var(--text); } .doc .is-far { background: none; } .doc .is-alt { margin-left: 8px; } .is-view :is(ins, del) { cursor: auto; }
   .doc { outline: 0; } .cl { min-height: 32px; white-space: pre-wrap; } .cl.has::after { content: ""; position: absolute; left: -10px; top: 5px; bottom: 5px; width: 2px; background: var(--line-field); }
   .cl.is-whole { cursor: pointer; } .cl__tag { position: absolute; left: 52px; bottom: 3px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
   .who { position: absolute; right: -40px; top: 6px; display: flex; gap: 2px; } .who .ui-avatar { width: 22px; height: 22px; font-size: 9px; }
   .bar .ui-choice { min-height: 32px; } .bar .ui-choice { align-items: center; margin: 0; padding: 0; line-height: 20px; } .bar__end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
   @media (max-width: 860px) {
-    .decide { order: 3; grid-template-columns: auto minmax(0, 1fr); padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line-press); } .decide .step { grid-column: 1 / -1; justify-content: space-between; margin: -4px -8px 0; } .what { grid-column: 1 / -1; min-height: 64px; } .yesno { grid-column: 1 / -1; } .yesno .ui-btn { flex: 1 1 0; white-space: normal; }
+    .decide { order: 3; grid-template-columns: auto minmax(0, 1fr); padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line-press); } .decide .step { grid-column: 1 / -1; justify-content: space-between; margin: -4px -8px 0; } .what { grid-column: 1 / -1; min-height: 64px; } .yesno { grid-column: 1 / -1; } .yesno .ui-btn { flex: 1 1 0; white-space: normal; } .yesno--pick { flex-direction: column; flex-wrap: nowrap; padding: 0; } .yesno--pick .ui-btn { flex: none; } .decide.is-end { grid-template-columns: minmax(0, 1fr); } .decide.is-end .what { grid-column: 1 / -1 !important; min-height: 0; margin-bottom: 8px; }
     .bar .ui-segment { flex: 1; } .bar .ui-segment > button { flex: 1; padding: 0 4px; } .cl.has::after { left: 2px; } .cl__tag { left: 40px; } .who { display: none; } .stage { order: 2; } .top__end { gap: 0; }
   }
 </style>
@@ -147,7 +150,7 @@ if (state !== 'none') for (const [c, d] of Object.entries(start)) {
   const p = para(d.p), i = p.runs.findIndex((r) => r.k === 'same' && r.t.includes(d.from)), r = p.runs[i], x = r.t.indexOf(d.from);
   p.runs.splice(i, 1, ...[{ t: r.t.slice(0, x), k: 'same' }, { t: d.from, k: 'del', c }, { t: d.to, k: 'ins', c, alt: d.also && d.by }, d.also && { t: d.also.to, k: 'ins', c, alt: d.also.by }, { t: r.t.slice(x + d.from.length), k: 'same' }].filter((q) => q && q.t));
 }
-let on = 'c1', view = 'marks', person = '', past = [], future = [], serial = 0, said = null, pressed = 0;
+let on = 'c1', view = 'marks', person = '', past = [], future = [], serial = 0, said = null, pressed = 0, sent = false;
 const snap = () => JSON.stringify(S), keepUndo = (kind = '') => { const last = past.at(-1); if (kind && last?.kind === kind && Date.now() - last.at < 900) { last.at = Date.now(); return; } past.push({ s: snap(), on, kind, at: Date.now(), here: here() }); future = []; };
 const here = () => { const s = getSelection(); if (!$('#doc').contains(document.activeElement) || !s.anchorNode || !$('#doc').contains(s.anchorNode)) return null; const at = place(s.anchorNode, s.anchorOffset); return at?.p && { id: at.p.id, o: at.o }; };
 const order = () => { const out = []; for (const p of S.paras) { if (p.whole && !out.includes(p.whole.c)) out.push(p.whole.c); for (const r of p.runs) if (r.c && !out.includes(r.c)) out.push(r.c); } return out; };
@@ -171,7 +174,7 @@ function draw() {
     html += `<p class="cl" data-p="${p.id}" data-n="${n[p.id] ?? ''}">${inner(p)}</p>`;
   }
   $('#doc').innerHTML = html; for (const p of S.paras) dress(p);
-  $('#doc').contentEditable = String(view === 'marks'); $('#doc').setAttribute('aria-readonly', view !== 'marks'); $('#view').classList.toggle('is-view', view !== 'marks');
+  $('#doc').contentEditable = String(view === 'marks' && !sent); $('#doc').setAttribute('aria-readonly', view !== 'marks' || sent); $('#view').classList.toggle('is-view', view !== 'marks');
   bar();
 }
 /* Bar in the margin, faces, and where a moved paragraph went: outside the words, so the cursor never meets them */
@@ -191,14 +194,15 @@ function bar() {
   const list = open(), all = order(); if (!list.includes(on)) on = list[0]; const i = list.indexOf(on), c = S.ch[on], d = $('#decide'), had = d.contains(document.activeElement) && document.activeElement.dataset.key;
   $('#left').textContent = all.length ? `${many(all.length, 'change')} to decide` : past.length ? 'Nothing left to decide' : 'No changes';
   $('#allbtn').hidden = READ || !list.length; $('#undo').disabled = !past.length; $('#redo').disabled = !future.length;
+  d.classList.toggle('is-end', view === 'marks' && !all.length && past.length > 0); if (sent) { $('#undo').disabled = $('#redo').disabled = $('#track').disabled = true; $('#left').textContent = 'Sent back just now'; }
   const undo = said ? ` <span class="ui-sr" role="status">${esc(said)}</span>` : '';
   if (view !== 'marks') d.innerHTML = `<div class="what what--text" style="grid-column:1/3"><p class="what__line"><b>${view === 'final' ? 'How it reads if you accept everything' : 'How it read before the changes'}</b></p><p class="what__by">${all.length ? `${many(all.length, 'change')} still to decide. ` : ''}You cannot type in this view.</p></div><div class="yesno"><button class="ui-btn" type="button" data-view="marks" data-key="back">Back to changes</button></div>`;
-  else if (!list.length) d.innerHTML = `<div class="what what--text" style="grid-column:1/3"><p class="what__line"><b>${all.length ? `No changes by ${esc(full(person))}` : past.length ? 'All changes are decided' : 'No changes yet'}</b></p><p class="what__by">${all.length ? `${many(all.length, 'change')} by others` : past.length ? 'The agreement reads as you see it. Undo still works.' : 'Click in the text and type. What you add or take out is marked for the others.'}</p></div><div class="yesno">${all.length ? '<button class="ui-btn" type="button" data-everyone data-key="ev">Show everyone</button>' : past.length ? '<button class="ui-btn ui-btn--primary" type="button" data-send data-key="send">Send to Calder and Finch</button>' : ''}</div>`;
+  else if (!list.length) d.innerHTML = `<div class="what what--text" style="grid-column:1/3"><p class="what__line"><b>${all.length ? `No changes by ${esc(full(person))}` : sent ? 'Sent to Calder and Finch' : past.length ? 'All changes are decided' : 'No changes yet'}</b></p><p class="what__by">${all.length ? `${many(all.length, 'change')} by others` : sent ? 'Priya Menon gets it by email, with what you decided.' : past.length ? 'The agreement reads as you see it. Undo still works.' : 'Click in the text and type. What you add or take out is marked for the others.'}</p></div><div class="yesno">${all.length ? '<button class="ui-btn" type="button" data-everyone data-key="ev">Show everyone</button>' : past.length && !sent ? '<button class="ui-btn ui-btn--primary" type="button" data-send data-key="send">Send to Calder and Finch</button>' : ''}</div>`;
   else {
     const two = c.also, own = c.by === 'nadia';
     d.innerHTML = `<span class="step"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-step="-1" data-key="up" aria-label="Change before" data-ui-tip="Change before"><i data-ui-icon="chevron-up sm"></i></button><span>${i + 1} of ${list.length}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-step="1" data-key="down" aria-label="Next change" data-ui-tip="Next change"><i data-ui-icon="chevron-down sm"></i></button></span>
-      <div class="what">${face(c.by, '')}<div><p class="what__line">${two ? 'Two suggestions for the same words' : line(on)}</p><p class="what__by">${two ? `${first(c.by)}: ${esc(c.note)} ${first(two.by)}: ${esc(two.note)}` : `${own ? 'You' : esc(full(c.by))}, ${AT[c.by]}${c.note ? `. “${esc(c.note)}”` : ''}`}</p></div></div>
-      <div class="yesno">${READ ? (own ? '<button class="ui-btn" type="button" data-no data-key="no">Take back</button>' : '<span class="ui-small ui-muted">Grace Abara decides</span>') : two ? `<button class="ui-btn" type="button" data-no data-key="no">Keep ${esc(textOf(on, 'del'))}</button><button class="ui-btn" type="button" data-yes="${c.by}" data-key="a">${esc(textOf(on, 'ins', c.by))}, ${first(c.by)}</button><button class="ui-btn" type="button" data-yes="${two.by}" data-key="b">${esc(textOf(on, 'ins', two.by))}, ${first(two.by)}</button>` : own ? '<button class="ui-btn" type="button" data-no data-key="no">Take back</button><button class="ui-btn ui-btn--primary" type="button" data-yes data-key="yes">Accept</button>' : '<button class="ui-btn" type="button" data-no data-key="no">Reject</button><button class="ui-btn ui-btn--primary" type="button" data-yes data-key="yes">Accept</button>'}</div>`;
+      <div class="what${two ? ' what--two' : ''}">${two ? `<span class="what__two">${face(c.by, '')}${face(two.by, '')}</span>` : face(c.by, '')}<div><p class="what__line">${two ? 'Two suggestions for the same words' : line(on)}</p><p class="what__by">${two ? `${first(c.by)}: ${esc(c.note)} ${first(two.by)}: ${esc(two.note)}` : `${own ? 'You' : esc(full(c.by))}, ${AT[c.by]}${c.note ? `. “${esc(c.note)}”` : ''}`}</p></div></div>
+      <div class="yesno${two && !READ ? ' yesno--pick' : ''}">${READ ? (own ? '<button class="ui-btn" type="button" data-no data-key="no">Take back</button>' : '<span class="ui-small ui-muted">Grace Abara decides</span>') : two ? `<button class="ui-btn" type="button" data-yes="${c.by}" data-key="a">${esc(textOf(on, 'ins', c.by))}, ${first(c.by)}</button><button class="ui-btn" type="button" data-yes="${two.by}" data-key="b">${esc(textOf(on, 'ins', two.by))}, ${first(two.by)}</button><button class="ui-btn" type="button" data-no data-key="no">Keep ${esc(textOf(on, 'del'))}</button>` : own ? '<button class="ui-btn" type="button" data-no data-key="no">Take back</button><button class="ui-btn ui-btn--primary" type="button" data-yes data-key="yes">Accept</button>' : '<button class="ui-btn" type="button" data-no data-key="no">Reject</button><button class="ui-btn ui-btn--primary" type="button" data-yes data-key="yes">Accept</button>'}</div>`;
   }
   d.insertAdjacentHTML('beforeend', undo); if (had) [`[data-key="${had}"]`, '[data-key="yes"]', '[data-key="a"]', '.yesno .ui-btn', '.ui-btn'].map((x) => d.querySelector(x)).find(Boolean)?.focus({ preventScroll: true });
   $$('#show button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === view));
@@ -216,9 +220,9 @@ function settle(c, yes, alt) {
   delete S.ch[c];
 }
 function decide(yes, alt) {
-  if (Date.now() - pressed < 350) return; pressed = Date.now(); // the next change stands under the same button: a double press must not decide it
+  if (Date.now() < pressed) return; // the next change stands under the same button: a double press must not decide it
   const list = open(), i = list.indexOf(on); keepUndo(); said = yes ? 'Accepted' : 'Rejected'; settle(on, yes, alt); on = list[i + 1] ?? list[i - 1]; if (list[i + 1] === undefined) on = open()[0];
-  draw(); if (on) go(on);
+  draw(); if (on) go(on); pressed = Date.now() + (!on || S.ch[on]?.also ? 1000 : 350); // other buttons came: leave time to read them
 }
 function all(yes) { const list = open(), both = list.filter((c) => S.ch[c].also); keepUndo(); for (const c of list) if (!yes || !S.ch[c].also) settle(c, yes); said = null; draw(); const n = list.length - (yes ? both.length : 0); ui.toast(`${many(n, 'change')} ${yes ? 'accepted' : 'rejected'}${yes && both.length ? '. One is left, because two people want different words.' : ''}`, { action: 'Undo', ms: 10000, onAction: undoIt }); if (on) go(on); ($('.yesno .ui-btn--primary') ?? $('.yesno .ui-btn'))?.focus({ preventScroll: true }); }
 function undoIt() { const u = past.pop(); if (!u) return; const now = here(); future.push({ s: snap(), on, here: now }); S = JSON.parse(u.s); on = u.on; said = 'Undone'; draw(); if (now) { if (u.here && para(u.here.id)) caret(para(u.here.id), u.here.o); } else if (S.ch[on]) go(on); }
@@ -277,7 +281,7 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.step) move(+d.step); else if ('yes' in d) decide(true, d.yes); else if ('no' in d) decide(false);
   else if (d.all) all(d.all === 'yes'); else if (b.id === 'undo') undoIt(); else if (b.id === 'redo') redoIt();
-  else if (d.view) { view = d.view; draw(); } else if ('everyone' in d) { person = ''; draw(); } else if ('send' in d) ui.toast('Would send the agreement back, with the changes you decided');
+  else if (d.view) { view = d.view; draw(); } else if ('everyone' in d) { person = ''; draw(); } else if ('send' in d) { if (Date.now() < pressed) return; sent = true; said = 'Sent'; draw(); $('#stage').focus?.(); }
   else if (d.person !== undefined) { person = d.person; draw(); if (on) go(on); }
 });
 $('#all').addEventListener('ui:open', menus); $('#allbtn').addEventListener('pointerdown', menus); $('#allbtn').addEventListener('keydown', menus); $('#by').addEventListener('pointerdown', menus); $('#by').addEventListener('keydown', menus);

@@ -157,7 +157,8 @@
     [$('play'), $('keep'), $('back')].forEach((b, i) => { b.classList.toggle('is-cur', i === act); });
   }
   const stopPreview = () => { playing = false; };
-  function land() { paint(); const f = cur(); hf.announce(`${f.name}, ${films[at.r].label} ${films[at.r].col + 1} of ${films[at.r].items.length}`); if (still()) { f.el.classList.remove('is-flash'); void f.el.offsetWidth; f.el.classList.add('is-flash'); } wake(); }
+  const where = () => `${cur().name}, ${films[at.r].label} ${films[at.r].col + 1} of ${films[at.r].items.length}`;
+  function land() { paint(); const f = cur(); hf.announce(where()); if (still()) { f.el.classList.remove('is-flash'); void f.el.offsetWidth; f.el.classList.add('is-flash'); } wake(); }
 
   /* ---- the four signals ---- */
   function step(dx, dy) { // returns false at an edge
@@ -321,14 +322,15 @@
     }
     svg.append(sparks);
   }
+  const edge = () => hf.announce(`Nothing further that way${sheetOn ? '' : `. ${where()}`}`); // still says where you are, because fast steps replace each other's message
   let whyTimer;
   function explain(text, ms = 1300) { const w = $('why'); w.textContent = text; w.classList.add('is-on'); clearTimeout(whyTimer); whyTimer = setTimeout(() => w.classList.remove('is-on'), ms); }
   function finish(v, t) {
     if (v.why) { good = false; explain(v.why); hf.announce(`${v.why}. Nothing moved.`); return; }
     $('why').classList.remove('is-on'); good = true; learnt = true;
     if (v.tap) { if (tap(t) === 'double') explain(cur().kept ? 'Kept for later' : 'Removed', 1100); return; }
-    const s = invert ? -1 : 1, moved = step(v.dir[0] * s, v.dir[1] * s);
-    burst(v.dir, !moved);
+    const s = invert && !sheetOn ? -1 : 1, moved = step(v.dir[0] * s, v.dir[1] * s); // there are no posters to push in the detail
+    burst(v.dir, !moved); if (!moved) edge();
     if (touch?.kind === 'touch' || v.finger) navigator.vibrate?.(moved ? 8 : [4, 30, 4]);
     if (++strokes === 40) explain('40 strokes. Rest your thumb.', 4000);
   }
@@ -351,6 +353,11 @@
   pad.addEventListener('click', (e) => { if (!e.detail) auto('tap'); });
   pad.addEventListener('contextmenu', (e) => e.preventDefault()); tip.addEventListener('contextmenu', (e) => e.preventDefault());
 
+  for (const b of [pad, tip]) b.addEventListener('mousedown', (e) => { // a press leaves focus on the films, so Enter still means pinch after a swipe
+    e.preventDefault(); const f = document.activeElement;
+    if (sheetOn) { if (!sheet.contains(f)) f?.blur(); } else if (f !== shelf) shelf.focus({ preventScroll: true });
+  });
+
   /* ---- fingertip pinch: closes on press, opens the film on release ---- */
   let pinchId = null;
   tip.addEventListener('pointerdown', (e) => { if (e.button || pinchId !== null) return; pinchId = e.pointerId; keysOn = false; pinching = true; tip.setPointerCapture(e.pointerId); });
@@ -365,7 +372,7 @@
     script = { t: performance.now(), d, ms: (d ? 150 : 110) * slow, c, early: slow === 1, down: { x: c[0], y: c[1], x0: c[0], y0: c[1], t0: 0, tm: 1, pts: [c], now: () => 60 } };
     if (script.early) commit(what, d);
   }
-  function commit(what, d) { learnt = true; if (d) { const moved = step(...d); burst(d, !moved); } else tap(); }
+  function commit(what, d) { learnt = true; if (d) { const moved = step(...d); burst(d, !moved); if (!moved) edge(); } else tap(); }
   function runScript(t) {
     const s = script, k = clamp((t - s.t) / s.ms, 0, 1), e = k * (2 - k);
     if (s.d) { s.down.x = s.c[0] + s.d[0] * 96 * e; s.down.y = s.c[1] + s.d[1] * 56 * e; s.down.pts.push([s.down.x, s.down.y]); }

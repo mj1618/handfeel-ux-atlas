@@ -4,7 +4,7 @@
 Place first, large quantities, a box to tick and room to write, in the order you walk.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Work done standing up with full hands: picking, packing, stock counts, cleaning rounds, equipment checks.
 - Avoid when: Everybody carries a scanner or phone and the list changes by the minute. Then use a screen.
@@ -85,3 +85,11 @@ The paper is shown whole, with print at the bottom. Somebody who picks with a ph
 - [Scan-to-pack station](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
 - [Batch print](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/batch-print.md): Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
 - [Stock and receiving](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control.md): Know what is in stock and where, keep the counts right, and order in time.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a tool: place, large quantity, box to tick. A late change gives one small page instead of a second full list.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 6.2 of 7
+- Easy: Place and quantity are the largest things on the page; A product without a place comes first, with "Ask before you walk"; Large print is one press
+- Hard: Ticks and short quantities on paper have to be brought back to the screen by hand
+- Verdict: ship

@@ -281,19 +281,23 @@
   };
 
   const watch = {
-    name: 'Stopwatch', on: false, t0: 0, sum: 0, held: null,
+    name: 'Stopwatch', on: false, t0: 0, sum: 0, held: null, asking: false,
     ms: () => watch.sum + (watch.on ? now - watch.t0 : 0),
     say: (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}.${Math.floor(ms / 100) % 10}`,
-    hint: () => watch.on ? 'Hold to stop' : watch.sum ? `${watch.say(watch.sum)}. Hold longer to clear` : 'Hold to start',
+    hint: () => watch.on ? 'Hold to stop' : watch.asking ? 'Let go to go on, or keep holding to clear' : watch.sum ? `${watch.say(watch.sum)}. Tap here to clear` : 'Hold to start',
     label: () => watch.on ? 'stop' : watch.sum ? 'go on, keep holding to clear' : 'start',
     text: () => `Stopwatch ${watch.on ? 'running' : 'stopped'}, ${Math.floor(watch.ms() / 60000)} minutes ${Math.floor(watch.ms() / 1000) % 60} seconds`,
-    /* Time counts from the moment the finger lands. A press that turns out to be a tap is taken back. */
-    down(at) { watch.held = { on: watch.on, t0: watch.t0, sum: watch.sum }; if (watch.on) { watch.sum += at - watch.t0; watch.on = false; } else { watch.t0 = at; watch.on = true; } },
+    /* Time counts from the moment the finger lands. A press that turns out to be a tap is taken back.
+       On a stopped time a hold can still mean two things, so the time stands still until the finger decides. */
+    down(at) { watch.held = { on: watch.on, t0: watch.t0, sum: watch.sum }; if (watch.on) { watch.sum += at - watch.t0; watch.on = false; } else if (!watch.sum) { watch.t0 = at; watch.on = true; } },
     tap() { Object.assign(watch, watch.held); },
-    hold() { say(watch.on ? 'Started' : 'Stopped at ' + watch.say(watch.sum)); },
-    longer() { if (!watch.held?.sum || watch.held.on) return false; watch.on = false; watch.sum = 0; say('Cleared'); return true; },
+    hold() { watch.asking = !watch.held.on && watch.held.sum > 0; say(watch.asking ? 'Let go to go on, or keep holding to clear' : watch.on ? 'Started' : 'Stopped at ' + watch.say(watch.sum)); },
+    let(cancel) { if (watch.asking && !cancel) { watch.t0 = now; watch.on = true; say('Going on'); } watch.asking = false; },
+    longer() { if (!watch.asking) return false; watch.clear(); return true; },
+    clear() { watch.asking = watch.on = false; watch.sum = 0; say('Cleared'); },
+    line() { if (watch.on || !watch.sum) return false; watch.clear(); flash = .3; return true; }, // what the caption does when it offers something else than a hold
     draw() {
-      const ms = watch.ms(), s = Math.floor(ms / 1000), b = watch.on || !watch.sum || now % 900 < 620 || hf.reducedMotion ? 1 : .35;
+      const ms = watch.ms(), s = Math.floor(ms / 1000), b = watch.on || !watch.sum || watch.asking || now % 900 < 620 || hf.reducedMotion ? 1 : .35;
       tall(Math.floor(s % 60 / 10), 6, 9, b); tall(s % 10, 14, 9, b);
       word(String(Math.floor(s / 60) % 100), 4.5, 1, .55);
       word('.' + Math.floor(ms / 100) % 10, 20.500, 1, .55, -1);
@@ -331,7 +335,7 @@
     if (!press) return;
     const p = press; press = null; now = performance.now();
     key.classList.remove('is-down');
-    if (p.fired) p.toy.let?.(); else { p.toy.tap?.(); if (!cancel) step(1); }
+    if (p.fired) p.toy.let?.(cancel); else { p.toy.tap?.(); if (!cancel) step(1); }
   }
   function charge() { // the ring closes at half a second and the toy goes at once, without waiting for release
     if (!press) return;
@@ -340,13 +344,15 @@
     if (press.fired && !press.longer && held >= LONG) { press.longer = true; if (press.toy.longer?.()) { flash = .3; tick([10, 40, 10]); caption(); } }
   }
   key.addEventListener('pointerdown', (e) => { if (e.button || press) return; key.setPointerCapture(e.pointerId); down(); });
-  key.addEventListener('pointerup', () => up());
+  key.addEventListener('pointerup', (e) => { const r = key.getBoundingClientRect(), far = 24; up(!press?.fired && (e.clientX < r.left - far || e.clientX > r.right + far || e.clientY < r.top - far || e.clientY > r.bottom + far)); }); // sliding off takes a tap back
   key.addEventListener('pointercancel', () => up(true));
   key.addEventListener('contextmenu', (e) => e.preventDefault());
   key.addEventListener('click', (e) => { if (!e.detail && !press) step(1); }); // assistive tech has no press and hold here: see the caption button
   let byHand = 0;
   act.addEventListener('click', () => { // the caption does the same as a hold, for anyone who cannot hold
     if (press) return;
+    now = performance.now();
+    if (toys[cur].line?.()) return caption();
     down(); press.at -= HOLD; charge(); clearTimeout(byHand); byHand = setTimeout(() => up(true), 450);
   });
   addEventListener('blur', () => up(true));

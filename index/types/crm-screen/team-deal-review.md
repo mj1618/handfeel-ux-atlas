@@ -4,12 +4,12 @@
 For each seller, only the deals worth talking about, why, and what you agree on.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A sales lead with 3 to 12 people and a short weekly meeting with each of them
 - Avoid when: You sell alone, or the meeting is about the total forecast
 - Gains: Half an hour goes to the deals that need it; Last week’s promise stands beside the deal; What is agreed becomes a task at once
-- Costs: The rules must fit how you sell; Can feel like control if sellers do not see it too; No forecast and no chart
+- Costs: The rules must fit how you sell; Can feel like control if sellers do not see it too; No forecast, no chart, and no place to log a call
 - Seen in: Salesforce
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/team-deal-review.html (add `?state=discussing`, `?state=all-discussed`, `?state=nothing-to-discuss`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/team-deal-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/team-deal-review-phone.jpg)
@@ -41,7 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Healthy deals stay folded and can be pulled up
 - Deals that were not discussed come back next time, and the summary says how many
 - The seller sees the same page before the meeting
-- Undo for 10 seconds after each agreement
+- Undo for 10 seconds after each agreement. It goes back to that person and opens the form with what was typed. “Change” does the same later
 
 ## States
 
@@ -88,3 +88,11 @@ The team becomes three buttons in a row with their numbers. Deals are blocks wit
 - [Forecast by close date](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-will-come-in.md) in Sales pipelines: One column per month against its goal. Drag a deal to the month it will close.
 - [Next best action cards](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
 - [Team workload by week](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/team-workload-by-week.md) in Project management pages: People down, weeks across: planned hours against the hours each person has.
+
+## Tested by agents, not by people
+
+- Feel: Like a good agenda: four deals, one reason each, and a question to ask.
+- Reached 8 of 10 goals, 0.8 presses on average, ease 5.4 of 7
+- Easy: Which deals need talk, and why; A suggested agreement that only needs a yes; Healthy deals are folded away
+- Hard: Nothing can be logged about the customer; On a phone each deal fills more than a quarter of the screen, so four deals are a long scroll
+- Verdict: ship

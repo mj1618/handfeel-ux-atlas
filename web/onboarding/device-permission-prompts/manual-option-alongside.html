@@ -123,15 +123,16 @@
   const back = (id, text, what) => `<p class="ui-small ui-muted no">${text} <button type="button" class="ui-link" data-ui-toggle="how-${id}" aria-expanded="false">How to allow it</button></p><p class="how" id="how-${id}" hidden>${howTo(what)}</p>`;
   let run = 0, tell = 'email', ref = 'none';
   const trip = by('trip-a');
-  function answer(html, bad) { trip.hidden = !html; trip.innerHTML = html; by('from').toggleAttribute('aria-invalid', !!bad); if (bad) by('from').setAttribute('aria-invalid', 'true'); }
+  let good = ''; // the last travel time: a later no to the browser must not take it away
+  function answer(html, bad) { if (bad) good = ''; trip.hidden = !html; trip.innerHTML = html; by('from').toggleAttribute('aria-invalid', !!bad); if (bad) by('from').setAttribute('aria-invalid', 'true'); }
   function show(text, found) {
     const t = text.trim().toLowerCase(), p = PLACES.find(([n, c]) => t === c || t && n.toLowerCase().startsWith(t));
     if (!p) { answer(`<p class="ui-error">${icon('alert', 'sm')}<span>${t ? `We do not know “${esc(text.trim())}”. Try a suburb or postcode near Melbourne.` : 'Type a suburb or postcode, such as Carlton or 3053.'}</span></p>`, true); by('from').focus(); return; }
-    answer(`<p><b>${p[2]} minutes ${p[3] === 'On foot' ? 'on foot' : 'by public transport'}</b></p><p><span>Leave ${p[0]} by ${p[4]}. ${p[3] === 'On foot' ? '' : `${p[3]}.`}</span></p>${found ? '<p class="ui-small ui-muted" style="margin-top:4px">Found from your location. Not right? Type another place.</p>' : ''}`);
+    answer(good = `<p><b>${p[2]} minutes ${p[3] === 'On foot' ? 'on foot' : 'by public transport'}</b></p><p><span>Leave ${p[0]} by ${p[4]}. ${p[3] === 'On foot' ? '' : `${p[3]}.`}</span></p>${found ? '<p class="ui-small ui-muted" style="margin-top:4px">Found from your location. Not right? Type another place.</p>' : ''}`);
     ui.say(`${p[2]} minutes. Leave by ${p[4]}.`);
   }
   by('trip').addEventListener('submit', (e) => { e.preventDefault(); show(by('from').value); });
-  function noPlace() { by('here').hidden = by('or').hidden = true; answer(back('place', 'Your browser blocks location for this site. Typing gives the same answer.', 'location')); }
+  function noPlace() { by('here').hidden = by('or').hidden = true; answer(good + back('place', 'Your browser blocks location for this site. Typing gives the same answer.', 'location')); }
   const far = () => { ui.write(by('from'), 'Sydney'); answer(`<p class="ui-error">${icon('alert', 'sm')}<span>Your browser says you are in Sydney, 880 km away. A work network or VPN can cause this. Type where you start.</span></p>`, true); };
   by('here').addEventListener('click', async () => {
     const mine = run, b = by('here'); scene(web.perm.location === 'ask' ? ASKED : NOTE); const a = await web.ask(['location']); if (mine !== run) return; scene(NOTE);
@@ -156,10 +157,10 @@
     if (a === 'allowed') { tell = 'browser'; say('Saved. The first one comes only if something changes.'); radio('browser').focus(); return; }
     radio(tell).checked = true; radio(tell).focus(); (a === 'blocked' ? sayNo : say)(`${a === 'blocked' ? 'Your browser blocks notifications for this site.' : 'No answer given.'} We keep using ${tell === 'text' ? 'text messages' : 'email'}.`);
   });
-  web.changed = (k, v) => { if (web.open) web.close(); if (k === 'location') { if (v === 'blocked') noPlace(); else { by('here').hidden = by('or').hidden = false; answer(''); } } if (k === 'camera' && ref === 'none') drawRef(); if (k === 'camera' && v === 'blocked' && ref === 'camera') { ref = 'none'; drawRef(); } if (k === 'notifications' && v === 'blocked' && tell === 'browser') { tell = 'email'; radio('email').checked = true; sayNo('Your browser blocks notifications now. We use email again.'); } if (k === 'notifications' && v === 'allowed' && by('how-tell')) say('Allowed again. Choose notifications above to use them.'); };
+  web.changed = (k, v) => { if (web.open) web.close(); if (k === 'location') { if (v === 'blocked') noPlace(); else { by('here').hidden = by('or').hidden = false; answer(good); } } if (k === 'camera' && ref === 'none') drawRef(); if (k === 'camera' && v === 'blocked' && ref === 'camera') { ref = 'none'; drawRef(); } if (k === 'notifications' && v === 'blocked' && tell === 'browser') { tell = 'email'; radio('email').checked = true; sayNo('Your browser blocks notifications now. We use email again.'); } if (k === 'notifications' && v === 'allowed' && by('how-tell')) say('Allowed again. Choose notifications above to use them.'); };
   function begin(s) {
     run++; const no = s === 'all-blocked' ? 'blocked' : 'ask'; web.start(['location', 'camera', 'notifications'], { location: s === 'from-location' || s === 'wrong-place' ? 'allowed' : no, camera: no, notifications: no }); scene(NOTE);
-    by('from').value = ''; by('here').hidden = by('or').hidden = false; answer(''); ref = 'none'; tell = 'email'; radio('email').checked = true; say(''); drawRef();
+    by('from').value = ''; by('here').hidden = by('or').hidden = false; answer(good = ''); ref = 'none'; tell = 'email'; radio('email').checked = true; say(''); drawRef();
     if (s === 'typed') { by('from').value = 'Carlton'; show('Carlton'); } if (s === 'from-location') { by('from').value = 'Melbourne'; show('Melbourne', true); } if (s === 'wrong-place') { by('from').value = 'Sydney'; far(); }
     if (s === 'all-blocked') { noPlace(); sayNo('Your browser blocks notifications for this site. We keep using email.'); }
   }

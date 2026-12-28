@@ -38,7 +38,7 @@
   .csb-stop.is-sel.is-off::before { border-radius: 50%; box-shadow: 0 0 0 3px var(--text); }
   .csb-road { position: absolute; bottom: 122px; height: 4px; background: var(--border); }
   .csb-road i { position: absolute; top: -5px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--text); }
-  .csb-ends { position: absolute; bottom: 86px; left: 20px; right: 20px; display: flex; justify-content: space-between; color: var(--text-muted); line-height: 22px; }
+  .csb-ends { position: absolute; bottom: 86px; left: 20px; color: var(--text-muted); line-height: 22px; }
   .csb-foot { position: absolute; left: 20px; right: 20px; bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .csb-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-radius: var(--radius); background: var(--surface-2); padding: 0; }
   .csb-seg button { min-width: 74px; height: 60px; border-radius: var(--radius); font-weight: 650; font-variant-numeric: tabular-nums; }
@@ -48,6 +48,7 @@
 
   .csb-grip { position: absolute; right: 0; width: 84px; height: 72px; margin-top: -36px; touch-action: none; cursor: ns-resize; display: grid; place-items: center; z-index: 3; border-radius: var(--radius); }
   .csb-grip b { display: flex; align-items: center; justify-content: center; gap: 3px; width: 76px; height: 48px; border-radius: 24px; background: var(--text); color: var(--bg); font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; transition: transform var(--dur-1) var(--ease-out); }
+  .csb-grip small { position: absolute; right: 3px; bottom: 100%; margin-bottom: 0; font-size: 18px; line-height: 22px; color: var(--text-muted); white-space: nowrap; pointer-events: none; }
   .csb-grip.is-held b { transform: scale(1.12); }
   .csb-grip.is-knob b { background: var(--accent); color: var(--on-accent); }
   .csb-grip svg { position: static; width: 10px; height: 20px; }
@@ -60,15 +61,17 @@
   .csb-diff.is-late { color: var(--warn); } .csb-diff.is-early { color: var(--good); }
   .csb-diff.is-gone { opacity: 0; }
   .csb-styles { position: relative; display: grid; gap: 6px; margin-top: 14px; }
-  .csb-styles button { position: relative; display: grid; grid-template-columns: 26px 1fr auto; align-items: center; column-gap: 12px; min-height: 72px; padding: 0 16px 0 12px; text-align: left; border-radius: var(--radius); background: var(--surface-2); }
+  .csb-styles button { position: relative; display: grid; grid-template-columns: 26px 1fr auto; align-items: center; column-gap: 9px; min-height: 72px; padding: 0 12px; text-align: left; border-radius: var(--radius); background: var(--surface-2); }
   .csb-styles button > i { width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--text-muted); }
   .csb-styles button[aria-checked="true"] { background: var(--text); color: var(--bg); }
   .csb-styles button[aria-checked="true"] > i { border: 8px solid var(--bg); background: var(--text); }
   .csb-styles b { display: block; font-size: 22px; line-height: 27px; font-weight: 650; }
-  .csb-styles small { display: block; font-size: 18px; line-height: 23px; color: var(--text-muted); }
+  .csb-styles small { display: block; white-space: nowrap; font-size: 18px; line-height: 23px; color: var(--text-muted); }
   .csb-styles button[aria-checked="true"] small { color: inherit; }
   .csb-styles em { font-style: normal; text-align: right; font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
-  .csb-say { flex: 1; display: grid; align-items: center; margin: 4px 0; font-size: 18px; line-height: 24px; }
+  .csb-note { flex: 1; display: flex; align-items: center; gap: 14px; }
+  .csb-note button { flex: none; width: 92px; height: 62px; border-radius: var(--radius); background: var(--surface-2); font-size: 20px; font-weight: 650; }
+  .csb-say { flex: 1; margin: 4px 0; font-size: 18px; line-height: 24px; }
   .csb-say b { font-weight: 650; }
   .csb-act { display: grid; grid-template-columns: 1fr 64px; gap: 8px; }
   .csb-act button { height: 62px; border-radius: var(--radius); background: var(--surface-2); font-weight: 650; }
@@ -97,7 +100,7 @@
 
 <main class="csb" id="csb">
   <section class="csb-trip" aria-label="Route and battery">
-    <h1 class="csb-title">Lake Morvane <span>612 km, parked in Port Ellery</span></h1>
+    <h1 class="csb-title">Lake Morvane <span id="csb-where">612 km, parked in Port Ellery</span></h1>
     <div class="csb-plot" id="csb-plot">
       <svg id="csb-svg" aria-hidden="true">
         <defs><pattern id="csb-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="var(--bad)" stroke-width="2.500" opacity=".55"/></pattern></defs>
@@ -105,18 +108,18 @@
         <path class="csb-ghost" id="csb-ghost"/><path class="csb-drive" id="csb-drive"/><path class="csb-charge" id="csb-charge"/><g id="csb-vals"></g>
       </svg>
     </div>
-    <div class="csb-grip" id="csb-grip" role="slider" tabindex="0" aria-label="Battery wanted on arrival" aria-orientation="vertical" aria-valuemin="10" aria-valuemax="60"><b><svg viewBox="0 0 10 20" aria-hidden="true"><path d="M1.500 7 5 2.500 8.500 7M1.500 13 5 17.500 8.500 13" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="csb-goal"></span></b></div>
+    <div class="csb-grip" id="csb-grip" role="slider" tabindex="0" aria-label="Battery wanted on arrival" aria-orientation="vertical" aria-valuemin="10" aria-valuemax="60"><small aria-hidden="true">Arrive with</small><b><svg viewBox="0 0 10 20" aria-hidden="true"><path d="M1.500 7 5 2.500 8.500 7M1.500 13 5 17.500 8.500 13" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="csb-goal"></span></b></div>
     <div class="csb-road" id="csb-road"><i style="left:0"></i><i style="left:100%"></i></div>
     <div id="csb-stops" role="group" aria-label="Chargers on the route"></div>
-    <div class="csb-ends"><span>08:10</span><span>Arrive with</span></div>
+    <div class="csb-ends">08:10</div>
     <div class="csb-foot"><p id="csb-ml">Reach chargers with<small>at least this much left</small></p><div class="csb-seg" id="csb-margin" role="radiogroup" aria-labelledby="csb-ml"><button type="button" role="radio" data-v="5">5%</button><button type="button" role="radio" data-v="10">10%</button><button type="button" role="radio" data-v="15">15%</button></div></div>
   </section>
 
   <section class="csb-side" aria-label="Plan">
     <div class="csb-arr"><div><p>Arrive</p><div class="csb-time" id="csb-time"></div></div><div class="csb-diff is-gone" id="csb-diff"></div></div>
     <div class="csb-styles" id="csb-styles" role="radiogroup" aria-label="Stopping style"></div>
-    <div class="csb-say" id="csb-say"></div>
-    <div class="csb-act"><button type="button" class="csb-go" id="csb-undo" hidden></button><button type="button" class="csb-go" id="csb-start">Start trip</button><button type="button" id="csb-mic" aria-label="Speak" aria-pressed="false"><svg width="26" height="30" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><rect x="8.500" y="2" width="9" height="16" rx="4.500"/><path d="M3 13.500a10 10 0 0 0 20 0M13 23.500V28"/></svg></button></div>
+    <div class="csb-note"><div class="csb-say" id="csb-say"></div><button type="button" id="csb-undo" hidden>Undo</button></div>
+    <div class="csb-act"><button type="button" class="csb-go" id="csb-start">Start trip</button><button type="button" id="csb-mic" aria-label="Speak" aria-pressed="false"><svg width="26" height="30" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><rect x="8.500" y="2" width="9" height="16" rx="4.500"/><path d="M3 13.500a10 10 0 0 0 20 0M13 23.500V28"/></svg></button></div>
     <div class="csb-card" id="csb-card" role="group" aria-labelledby="csb-cname" hidden>
       <h2 id="csb-cname"></h2><p id="csb-ckm"></p>
       <div class="csb-nums" id="csb-cnums"></div>
@@ -132,7 +135,7 @@
   const $ = (id) => document.getElementById('csb-' + id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
 
   /* ================= The car and the road ================= */
-  const KM = 612, LEAVE = 8 * 60 + 10, START = 90, KWH = 77, PER100 = 19, SPEED = 104, OVERHEAD = 5, DRIVE = KM / SPEED * 60;
+  const KM = 612, LEAVE = 8 * 60 + 10, START = 90, KWH = 77, PER100 = 19, SPEED = 104, OVERHEAD = 5, DRIVE = Math.round(KM / SPEED * 60);
   const CHARGERS = [[118, 'Alder Junction'], [205, 'Quay Services'], [262, 'Tarn Fell'], [331, 'Milldown'], [402, 'Hollow Bridge'], [468, 'Sable Pass'], [540, 'Morvane South']].map(([km, name]) => ({ km, name }));
   const CURVE = [[0, 150], [10, 175], [30, 170], [50, 130], [60, 105], [70, 80], [80, 48], [90, 25], [100, 8]];
   const power = (p) => { let i = 1; while (CURVE[i][0] < p) i++; const [a, x] = CURVE[i - 1], [b, y] = CURVE[i]; return x + (y - x) * (p - a) / (b - a); };
@@ -151,7 +154,7 @@
       memo.set(key, best); return best;
     };
     const plans = []; if (START - use(KM) >= goal) plans.push({ t: 0, stops: [] });
-    for (let n = 0; n < 5; n++) { let best = null; pts.forEach((c, a) => { const p = Math.floor(START - use(c.km)); if (p < margin) return; const r = from(a, p, n); if (r && (!best || r.t < best.t)) best = r; }); if (best && best.stops.every((s) => s.out > s.in)) plans.push(best); }
+    for (let n = 0; n < 5; n++) { let best = null; pts.forEach((c, a) => { const p = Math.floor(START - use(c.km)); if (p < margin) return; const r = from(a, p, n); if (r && (!best || r.t < best.t)) best = r; }); if (best && best.stops.every((s) => s.out > s.in)) { const stops = best.stops.map((s) => ({ ...s, min: Math.round(s.min) })); plans.push({ t: stops.reduce((a, s) => a + s.min, 0), stops }); } } // whole minutes, so the clock, the rows and the pills always add up
     return plans;
   }
   function options(plans) { // three styles, honestly labelled when they agree
@@ -165,7 +168,7 @@
 
   /* ================= State ================= */
   const STYLES = [['quick', 'Quickest'], ['few', 'Fewer stops'], ['least', 'Fewest stops']], NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five'];
-  let style = 'quick', goal = 10, margin = 10, avoid = new Set(), opts, plan, sel = -1, undo = null, note = '';
+  let style = 'quick', goal = 10, margin = 10, avoid = new Set(), opts, plan, sel = -1, undo = null, note = '', hold = null;
   const clock = (m) => { m = Math.round(LEAVE + DRIVE + m); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }, hm = (m) => `${Math.round(m)} min`, plural = (n) => `${n} stop${n === 1 ? '' : 's'}`;
   const rows = STYLES.map(([key, name]) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.v = key; b.innerHTML = `<i></i><span><b>${name}</b><small></small></span><em></em>`; $('styles').append(b); return b; });
   const pills = CHARGERS.map((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'csb-stop'; b.innerHTML = '<span></span>'; b.dataset.i = i; $('stops').append(b); return b; });
@@ -198,7 +201,8 @@
 
   /* ================= Paint everything from the state ================= */
   let sayT; const announce = (extra) => { clearTimeout(sayT); if (!hf.preview) sayT = setTimeout(() => hf.announce(`${extra ? extra + ' ' : ''}${NUM[plan.stops.length]} stop${plan.stops.length === 1 ? '' : 's'}, arrive ${clock(plan.t)} with ${goal}%.`), 450); };
-  function render(why, quiet) {
+  let base = 0, sliding = false, diffEnds = 0; // a drag or a run of key presses is one change: compare with where it began, not with the last 5%
+  function render(why, quiet, slide) {
     const was = plan ? plan.t : null, next = options(solve(goal, margin, avoid));
     if (!next) return false;
     opts = next; plan = opts[style]; const best = opts.quick;
@@ -209,8 +213,9 @@
     pills.forEach((b, i) => { const q = plan.stops.find((v) => v.i === i), off = avoid.has(i), wide = q ? clamp(46 + q.min * .8, 54, 108) : 60; b.className = 'csb-stop' + (q ? ' is-used' : '') + (off ? ' is-off' : '') + (sel === i ? ' is-sel' : ''); b.style.left = X(CHARGERS[i].km) + 'px'; b.firstChild.style.width = wide + 'px'; put(b.firstChild, q ? `${Math.round(q.min)}\u2032` : ''); b.tabIndex = (sel >= 0 ? sel === i : plan.stops.length ? plan.stops[0].i === i : !i) ? 0 : -1; b.setAttribute('aria-label', `${CHARGERS[i].name}, ${CHARGERS[i].km} kilometres. ` + (q ? `Charge ${q.in} to ${q.out} percent, ${Math.round(q.min)} minutes` : off ? 'Avoided' : 'Not needed')); });
     $('margin').querySelectorAll('button').forEach((b) => { const on = +b.dataset.v === margin; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
     put($('goal'), goal + '%'); $('grip').setAttribute('aria-valuenow', goal); $('grip').setAttribute('aria-valuetext', `${goal} percent, arrive ${clock(plan.t)}`);
-    $('undo').hidden = !undo; $('start').hidden = !!undo; if (undo) put($('undo'), undo.label);
-    if (was !== null && !quiet) { const d = Math.round(LEAVE + DRIVE + plan.t) - Math.round(LEAVE + DRIVE + was), el = $('diff'); clearTimeout(diffT); if (d) { put(el, `${d > 0 ? '+' : '\u2212'}${Math.abs(d)} min`); el.className = 'csb-diff ' + (d > 0 ? 'is-late' : 'is-early'); diffT = setTimeout(() => el.classList.add('is-gone'), 3200); } }
+    $('undo').hidden = !undo; if (undo) $('undo').setAttribute('aria-label', undo.label);
+    if (was !== null && !quiet) { if (!(slide && sliding && (hold || performance.now() < diffEnds))) base = was; sliding = !!slide; diffEnds = performance.now() + 3200;
+      const d = plan.t - base, el = $('diff'); clearTimeout(diffT); if (!d) el.classList.add('is-gone'); else { put(el, `${d > 0 ? '+' : '\u2212'}${Math.abs(d)} min`); el.className = 'csb-diff ' + (d > 0 ? 'is-late' : 'is-early'); diffT = setTimeout(() => el.classList.add('is-gone'), 3200); } }
     frame(); morph(quiet); card(); if (!quiet) announce(why); return true;
   }
 
@@ -225,31 +230,33 @@
     put($('avoid'), off ? 'Allow this stop' : 'Avoid this stop'); $('avoid').className = off ? '' : 'csb-off';
   }
   function open(i, focus) { if (listening) mic(false); sel = i; render('', true); if (focus) $('close').focus({ preventScroll: true }); }
-  function close() { const i = sel; if (i < 0) return; sel = -1; render('', true); pills[i].tabIndex = 0; pills[i].focus({ preventScroll: true }); }
+  function close() { const i = sel; if (i < 0) return; sel = -1; shut = performance.now(); render('', true); pills[i].tabIndex = 0; pills[i].focus({ preventScroll: true }); }
 
   /* ================= Changes ================= */
+  // The card's buttons lie over the ones below, so a quick second press must not land on Start, Speak or Undo
+  let shut = -9999; const stray = () => performance.now() - shut < 500;
   const snap = (label) => ({ style, goal, margin, avoid: new Set(avoid), label });
   function restore() { if (!undo) return; const u = undo; undo = null; ({ style, goal, margin } = u); avoid = new Set(u.avoid); note = ''; sel = -1; render('Undone.'); if (document.activeElement === document.body || document.activeElement === $('undo')) rows.find((b) => b.dataset.v === style).focus({ preventScroll: true }); }
   function setStyle(v) { note = ''; undo = null; if (v !== style) { style = v; render(); } }
-  function setGoal(v) { v = clamp(Math.round(v / 5) * 5, 10, 60); if (v === goal) return; const old = goal; note = ''; undo = null; goal = v; if (!render()) refuse(() => { goal = old; }); }
-  function setMargin(v) { if (v === margin) return; const old = margin; note = ''; undo = null; margin = v; if (!render()) refuse(() => { margin = old; }); }
+  function setGoal(v) { v = clamp(Math.round(v / 5) * 5, 10, 60); if (v === goal) return; const old = goal; note = ''; undo = null; sel = -1; goal = v; if (!render('', false, true)) refuse(() => { goal = old; }); }
+  function setMargin(v) { if (v === margin) return; const old = margin; note = ''; undo = null; sel = -1; margin = v; if (!render()) refuse(() => { margin = old; }); }
   function toggle(i) {
-    const back = avoid.has(i), before = snap(back ? `Undo: avoid ${CHARGERS[i].name}` : `Undo: use ${CHARGERS[i].name}`); note = '';
-    back ? avoid.delete(i) : avoid.add(i); undo = before; sel = -1; note = back ? `${CHARGERS[i].name} is allowed again.` : `Without ${CHARGERS[i].name}. Every leg still keeps ${margin}% in hand.`;
-    if (!render(back ? 'Allowed.' : 'Avoided.')) { undo = null; refuse(() => { avoid.delete(i); }); } else if (!hf.preview) $('undo').focus({ preventScroll: true });
+    const back = avoid.has(i), older = undo, before = snap(back ? `Undo: avoid ${CHARGERS[i].name}` : `Undo: use ${CHARGERS[i].name}`); note = '';
+    back ? avoid.delete(i) : avoid.add(i); undo = before; sel = -1; shut = performance.now(); note = back ? `${CHARGERS[i].name} is allowed again.` : `Without ${CHARGERS[i].name}. You reach every charger with ${margin}% or more.`;
+    if (!render(back ? 'Allowed.' : 'Avoided.')) { undo = older; refuse(() => { avoid.delete(i); }); } else if (!hf.preview) $('undo').focus({ preventScroll: true });
   }
-  function refuse(putBack) { const w = blocker(margin, goal, avoid); putBack(); note = `<b>Not possible:</b> ${w.a} to ${w.b} is ${w.km} km, more than a full battery allows. Nothing was changed.`; render('Not possible. Nothing was changed.'); if (document.activeElement === document.body && !hf.preview) rows.find((b) => b.dataset.v === style).focus({ preventScroll: true }); }
+  function refuse(putBack) { const w = blocker(margin, goal, avoid); putBack(); note = `<b>Not possible:</b> ${w.a} to ${w.b} is ${w.km} km, too far on one charge.`; render('Not possible. Nothing was changed.'); if (document.activeElement === document.body && !hf.preview) rows.find((b) => b.dataset.v === style).focus({ preventScroll: true }); }
 
   $('styles').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setStyle(b.dataset.v); }); $('margin').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setMargin(+b.dataset.v); });
   $('stops').addEventListener('click', (e) => { // chargers sit closer together than a fingertip, so a tap goes to the nearest one, not to whichever pill is on top
     let b = e.target.closest('button'); if (!b) return; if (e.detail) { const x = e.clientX - $('plot').getBoundingClientRect().left, far = (q, i) => Math.abs(X(CHARGERS[i].km) - x) - (q.classList.contains('is-used') ? 8 : 0); b = pills.reduce((a, q, i) => far(q, i) < far(a, +a.dataset.i) ? q : a); }
     +b.dataset.i === sel ? close() : open(+b.dataset.i, true); });
-  $('avoid').addEventListener('click', () => toggle(sel)); $('close').addEventListener('click', close); $('undo').addEventListener('click', restore);
-  let started = false; $('start').addEventListener('click', () => { started = !started; put($('start'), started ? 'End trip' : 'Start trip'); note = started ? `<b>On your way.</b> First charge at ${plan.stops[0] ? plan.stops[0].name : 'the lake'}${plan.stops[0] ? `, in ${plan.stops[0].km} km` : ''}.` : ''; render('', true); hf.announce(started ? $('say').textContent : 'Trip ended.'); });
+  $('avoid').addEventListener('click', () => toggle(sel)); $('close').addEventListener('click', close); $('undo').addEventListener('click', () => { if (!stray()) restore(); });
+  let started = false; $('start').addEventListener('click', () => { if (stray()) return; started = !started; put($('where'), started ? '612 km, left Port Ellery' : '612 km, parked in Port Ellery'); put($('start'), started ? 'End trip' : 'Start trip'); note = started ? `<b>On your way.</b> First charge at ${plan.stops[0] ? plan.stops[0].name : 'the lake'}${plan.stops[0] ? `, in ${plan.stops[0].km} km` : ''}.` : ''; render('', true); hf.announce(started ? $('say').textContent : 'Trip ended.'); });
 
   /* ================= The arrival handle ================= */
-  const grip = $('grip'); let hold = null;
-  grip.addEventListener('pointerdown', (e) => { if (e.button || hold) return; grip.setPointerCapture(e.pointerId); hold = { id: e.pointerId, off: e.clientY - ($('plot').getBoundingClientRect().top + Y(goal)), was: goal }; grip.classList.add('is-held'); });
+  const grip = $('grip');
+  grip.addEventListener('pointerdown', (e) => { if (e.button || hold) return; grip.setPointerCapture(e.pointerId); sliding = false; hold = { id: e.pointerId, off: e.clientY - ($('plot').getBoundingClientRect().top + Y(goal)), was: goal }; grip.classList.add('is-held'); });
   grip.addEventListener('pointermove', (e) => {
     if (e.pointerId !== hold?.id) return; const y = e.clientY - hold.off - $('plot').getBoundingClientRect().top, p = 100 - (y - T) / (PH - T - B) * 100, soft = p < 10 ? 10 - Math.min(4, (10 - p) * .25) : p > 60 ? 60 + Math.min(4, (p - 60) * .25) : p;
     if (Math.abs(p - goal) > 3) setGoal(p); // solved once a step, with a little stickiness so that it never flickers between two
@@ -261,7 +268,7 @@
   /* ================= Rotary knob and keys: turn to move, press to grab ================= */
   let knob = false, spun = 0; const setKnob = (on) => { knob = on; grip.classList.toggle('is-knob', on); };
   grip.addEventListener('blur', () => setKnob(false));
-  const ring = () => sel >= 0 ? [$('avoid'), $('close')] : [grip, ...pills.filter((b, i) => b.classList.contains('is-used') || avoid.has(i)), ...$('margin').children, ...rows, $('undo').hidden ? $('start') : $('undo'), $('mic')];
+  const ring = () => sel >= 0 ? [$('avoid'), $('close')] : [grip, ...pills.filter((b, i) => b.classList.contains('is-used') || avoid.has(i)), ...$('margin').children, ...rows, ...($('undo').hidden ? [] : [$('undo')]), $('start'), $('mic')];
   addEventListener('wheel', (e) => {
     if (e.ctrlKey) return; e.preventDefault(); spun += Math.abs(e.deltaY) >= 100 ? Math.sign(e.deltaY) * 40 : e.deltaY; if (Math.abs(spun) < 40) return; const n = Math.trunc(spun / 40); spun -= n * 40;
     if (knob) return setGoal(goal - n * 5); const r = ring(), at = r.indexOf(document.activeElement), next = r[at < 0 ? (sel < 0 ? r.indexOf(rows.find((b) => b.dataset.v === style)) : 1) : clamp(at + Math.sign(n), 0, r.length - 1)]; next.focus({ preventScroll: true });
@@ -279,10 +286,10 @@
 
   /* ================= Voice ================= */
   let listening = false; function mic(on) { listening = on; $('mic').classList.toggle('is-on', on); $('mic').setAttribute('aria-pressed', on); if (on) { note = 'Listening. Try <b>\u201cfewest stops\u201d</b>, <b>\u201carrive with 40\u201d</b> or <b>\u201cavoid Tarn Fell\u201d</b>.'; } else if (note.startsWith('Listening')) note = ''; render('', true); }
-  $('mic').addEventListener('click', () => { if (sel >= 0) close(); mic(!listening); });
+  $('mic').addEventListener('click', () => { if (stray()) return; if (sel >= 0) close(); mic(!listening); });
   hf.on('voice', (said) => {
     const s = said.toLowerCase(), c = CHARGERS.findIndex((q) => s.includes(q.name.toLowerCase())), n = +(/\d+/.exec(s) || [])[0]; listening = false; $('mic').classList.remove('is-on'); $('mic').setAttribute('aria-pressed', false); note = ''; sel = -1;
-    if (/undo/.test(s) && undo) restore(); else if (c >= 0 && /avoid|skip|without/.test(s)) avoid.has(c) ? render('Already avoided.', true) : toggle(c); else if (c >= 0 && /allow|use/.test(s)) avoid.has(c) ? toggle(c) : render('Already allowed.', true); else if (c >= 0) open(c, true);
+    if (/undo/.test(s)) { if (undo) restore(); else note = 'There is nothing to undo.'; } else if (c >= 0 && /avoid|skip|without/.test(s)) avoid.has(c) ? render('Already avoided.', true) : toggle(c); else if (c >= 0 && /allow|use/.test(s)) avoid.has(c) ? toggle(c) : render('Already allowed.', true); else if (c >= 0) open(c, true);
     else if (/margin|charger/.test(s) && [5, 10, 15].includes(n)) setMargin(n); else if (n >= 10 && n <= 60) setGoal(n); else if (/fewest|one stop/.test(s)) setStyle('least'); else if (/fewer/.test(s)) setStyle('few'); else if (/quick|fast/.test(s)) setStyle('quick');
     else { note = `Heard \u201c${said.replace(/[<>&]/g, '')}\u201d. Try \u201cfewest stops\u201d or \u201carrive with 40\u201d.`; }
     render('', true); announce(note.startsWith('Heard') ? 'Not understood.' : '');

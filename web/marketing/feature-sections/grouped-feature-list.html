@@ -73,7 +73,7 @@
       <li data-words="foreign exchange euro usd us dollars international overseas abroad"><b>Other currencies</b><span class="ui-badge">Plus plan</span><p>Bill in 30 currencies</p></li>
     </ul></section>
     <section class="group" id="g1" aria-labelledby="g1h"><h3 id="g1h" tabindex="-1"><span class="t">Getting paid</span><button type="button" aria-expanded="false" aria-controls="g1l"><span>Getting paid</span><small data-n>6</small><i data-ui-icon="chevron-down"></i></button></h3><ul class="items" id="g1l">
-      <li data-words="credit card visa mastercard fees pay button"><b><a href="#/pay">Online payment</a></b><p>By card or bank transfer, from the invoice</p></li>
+      <li data-words="credit card visa mastercard fees pay button"><b><a href="#/pay">Online payment</a></b><p>Card 1.7% + 30c, bank transfer free</p></li>
       <li data-words="late overdue chase chasing nag follow-up unpaid"><b><a href="#/remind">Reminders</a></b><p>Emails before and after the due date</p></li>
       <li data-words="late overdue debtors owed"><b><a href="#/owed">Unpaid invoices</a></b><p>Everyone who owes you, the oldest first</p></li>
       <li data-words="proof of payment"><b>Receipts</b><p>Sent to the customer once they pay</p></li>
@@ -150,15 +150,17 @@ const q = document.getElementById('q'), count = document.getElementById('count')
 const groups = [...document.querySelectorAll('.group')], items = [...document.querySelectorAll('.items li')].map((li) => { const name = li.querySelector('a') || li.querySelector('b'), line = li.querySelector('p'); return { li, name, line, n: name.textContent, l: line.textContent, words: [name.textContent, line.textContent, li.dataset.words, li.closest('.group').querySelector('.t').textContent].join(' ').toLowerCase().split(/[\s,]+/) }; });
 // What people look for and we do not have. Saying so beats an empty list.
 const NOT = [[/pay ?roll|wages|salar/i, 'Payroll', 'Ledgerwren does not pay wages. You can export the costs to a payroll product.'], [/stock|inventor|warehouse/i, 'Stock', 'Ledgerwren does not count stock. It keeps a price list for what you sell.']];
-// Small words say nothing about a feature. If no feature has all the other words, the ones with the most of them are shown.
+// Small words say nothing about a feature. If no feature has all the other words, the closest ones are shown.
 const SMALL = new Set('a an and any are at be can could do does for from have how i if in is it me my of on or our the they to us we what when who will with you your'.split(' '));
 const has = (it, t) => it.words.some((w) => w.startsWith(t) || (t.length > 3 && t.endsWith('s') && w.startsWith(t.slice(0, -1))));
 let open = null, timer;
 function find() {
   const text = q.value.trim(), typed = text.toLowerCase().match(/[\p{L}\p{N}&-]+/gu) || [], big = typed.filter((t) => !SMALL.has(t)), look = big.length ? big : typed; let n = 0;
-  const score = items.map((it) => look.filter((t) => has(it, t)).length), best = Math.max(...score), close = !!text && best < look.length, gap = NOT.find((x) => x[0].test(text)), need = !text ? 0 : close && (gap || !best) ? Infinity : best;
+  const hits = items.map((it) => look.filter((t) => has(it, t))), most = Math.max(...hits.map((h) => h.length)), close = !!text && most < look.length;
+  // A word that few features have says more: "euros" beats "client".
+  const rare = (t) => 1 / hits.filter((h) => h.includes(t)).length, score = hits.map((h) => close ? h.reduce((a, t) => a + rare(t), 0) : h.length), best = Math.max(...score), gap = NOT.find((x) => x[0].test(text)), need = !text ? 0 : close && (gap || !best) ? Infinity : best;
   if (text && !open) open = groups.map((g) => g.classList.contains('is-open'));
-  for (const [i, it] of items.entries()) { const hit = score[i] >= need && (!text || typed.length > 0); it.li.hidden = !hit; n += hit; it.name.innerHTML = text ? ui.mark(it.n, look.join(' ')) : ui.escape(it.n); it.line.innerHTML = text ? ui.mark(it.l, look.join(' ')) : ui.escape(it.l); }
+  for (const [i, it] of items.entries()) { const hit = score[i] >= need - 1e-9 && (!text || typed.length > 0); it.li.hidden = !hit; n += hit; it.name.innerHTML = text ? ui.mark(it.n, look.join(' ')) : ui.escape(it.n); it.line.innerHTML = text ? ui.mark(it.l, look.join(' ')) : ui.escape(it.l); }
   groups.forEach((g, i) => {
     const k = g.querySelectorAll('li:not([hidden])').length; g.hidden = !k; jump.children[i].hidden = !k; jump.children[i].querySelector('[data-n]').textContent = g.querySelector('small').textContent = k;
     if (text) fold(g, true); else if (open) fold(g, open[i]);
@@ -168,6 +170,7 @@ function find() {
   if (!n) { const no = gap; none.querySelector('h3').textContent = no ? no[1] + ' is not included' : 'Nothing found for “' + text + '”'; none.querySelector('p').textContent = no ? no[2] : 'Try another word, or look through the list.'; }
   if (text) count.textContent = close && n ? 'No feature has all these words. ' + (n === 1 ? 'The closest one:' : 'The ' + n + ' closest:') : n + (n === 1 ? ' feature' : ' features'); else count.innerHTML = usual;
   clearTimeout(timer); if (text) timer = setTimeout(() => ui.say(n ? count.textContent : none.querySelector('h3').textContent), 500);
+  spy();
 }
 function fold(g, on) { g.classList.toggle('is-open', on); g.querySelector('h3 button').setAttribute('aria-expanded', on); }
 q.addEventListener('input', find); q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && q.value) { e.preventDefault(); q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); } }); document.getElementById('reset').addEventListener('click', () => { q.value = ''; find(); q.focus(); });

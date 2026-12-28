@@ -11,7 +11,7 @@
 <style>
   .ifr {
     position: relative; width: 100%; height: 100%; min-height: 720px; overflow: hidden; background: var(--bg); color: var(--text);
-    font-size: 24px; line-height: 32px; user-select: none; -webkit-user-select: none;
+    font-size: 24px; line-height: 32px; user-select: none; -webkit-user-select: none; touch-action: none;
   }
   .ifr button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
   .ifr button:focus-visible { outline: 0; }
@@ -27,7 +27,7 @@
   @keyframes ifr-drift { to { transform: scale(1.09); } }
   /* Not optional: this is what the words stand on. */
   .ifr-scrim { position: absolute; inset: 0; transition: opacity 500ms;
-    background: linear-gradient(transparent 46%, color-mix(in srgb, var(--bg) 90%, transparent) 66%, var(--bg) 86%), linear-gradient(90deg, var(--bg) 28%, color-mix(in srgb, var(--bg) 88%, transparent) 46%, transparent 71%), linear-gradient(var(--bg), transparent 17%); }
+    background: linear-gradient(transparent 46%, color-mix(in srgb, var(--bg) 90%, transparent) 66%, var(--bg) 86%), linear-gradient(90deg, var(--bg) 28%, color-mix(in srgb, var(--bg) 88%, transparent) 50%, transparent 74%), linear-gradient(var(--bg), transparent 17%); }
   .ifr.is-playing .ifr-scrim { opacity: 0; }
 
   .ifr-menu { position: absolute; z-index: 5; left: 64px; right: 64px; top: 32px; display: flex; align-items: center; gap: 6px; margin: 0; padding: 0; transition: opacity 240ms, transform 300ms var(--ease-out); }
@@ -36,6 +36,12 @@
   .ifr-menu button[aria-current] { color: var(--text); font-weight: 600; text-decoration: underline 3px var(--accent); text-underline-offset: 9px; }
   .ifr-menu button.is-on { background: var(--accent); color: var(--on-accent); text-decoration: none; }
   .ifr.is-open .ifr-menu, .ifr.is-playing .ifr-menu { opacity: 0; transform: translateY(-30px); pointer-events: none; }
+
+  /* A remote has a Back button. A finger or a mouse gets one on the screen. */
+  .ifr .ifr-back { position: absolute; z-index: 5; left: 50px; top: 30px; display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 24px 0 14px; border-radius: 28px; font-weight: 600; visibility: hidden; }
+  .ifr.is-open.is-pointer .ifr-back { visibility: visible; }
+  .ifr-back:hover, .ifr-back:focus-visible { background: var(--surface-2); }
+  .ifr-back svg { width: 26px; height: 26px; }
 
   .ifr-text { position: absolute; left: 64px; top: 116px; width: 660px; transition: opacity 200ms, transform 300ms var(--ease-out); }
   .ifr-text h1 { margin: 2px 0 8px; font-family: var(--font-display); font-size: 60px; line-height: 70px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
@@ -51,7 +57,7 @@
   .ifr:not(.is-open) .ifr-cred { visibility: hidden; }
   .ifr.is-playing .ifr-text { opacity: 0; }
 
-  .ifr-row { position: absolute; left: 0; top: 0; width: 100%; height: 230px; touch-action: pan-y; }
+  .ifr-row { position: absolute; left: 0; top: 0; width: 100%; height: 230px; }
   .ifr-row h2 { position: absolute; left: 64px; top: 0; margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; color: var(--text-muted); transition: color 200ms; }
   .ifr-row.is-here h2 { color: var(--text); }
   .ifr-row ul { position: absolute; left: 76px; top: 52px; margin: 0; padding: 0; list-style: none; }
@@ -68,7 +74,7 @@
   .ifr-sub b { font-weight: 600; } .ifr-sub span { margin-left: 14px; color: var(--text-muted); }
   .ifr.is-plain .ifr-row.is-here .ifr-sub { opacity: 1; transition: opacity 180ms 60ms; }
 
-  .ifr-acts { position: absolute; left: 64px; right: 64px; top: 414px; z-index: 3; visibility: hidden; opacity: 0; transform: translateY(26px); transition: opacity 140ms, transform 260ms var(--ease-out), visibility 0s 140ms; }
+  .ifr-acts { position: absolute; left: 64px; right: 64px; top: 424px; z-index: 3; visibility: hidden; opacity: 0; transform: translateY(26px); transition: opacity 140ms, transform 260ms var(--ease-out), visibility 0s 140ms; }
   .ifr.is-open .ifr-acts { visibility: visible; opacity: 1; transform: none; transition: opacity 220ms 60ms, transform 300ms var(--ease-out) 60ms; }
   .ifr.is-playing .ifr-acts { visibility: hidden; opacity: 0; }
   .ifr-btns { display: flex; gap: 14px; }
@@ -101,6 +107,7 @@
   <div class="ifr-sky" id="ifr-sky" aria-hidden="true"></div>
   <div class="ifr-scrim"></div>
   <nav class="ifr-menu" id="ifr-menu" aria-label="Nightjar"><b>Nightjar</b></nav>
+  <button class="ifr-back" id="ifr-back" type="button"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5l-8 8 8 8"/></svg>Back</button>
   <section class="ifr-text" id="ifr-text">
     <p class="ifr-kind" id="ifr-kind"></p><h1 id="ifr-name"></h1>
     <p class="ifr-meta ifr-late" id="ifr-meta"></p><p class="ifr-desc ifr-late" id="ifr-desc"></p><p class="ifr-cred ifr-late" id="ifr-cred"></p>
@@ -121,7 +128,7 @@
   const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join(''), sky = (a, b, c) => g('s', a, b, c) + R(0, 0, 1280, 720, 'url(#s)'), E = (x, y, a, b, f, e = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${e}/>`;
   const rand = (n) => { const s = Math.sin(n * 91.7 + 3.1) * 43758.5; return s - Math.floor(s); };
   const ART = {
-    salt: sky('#1f2c4d', '#e79a6b', '#7a5a78') + g('b', '#fff3c4', '#ffd98a', 0, 1) + P('M970 168L300 40V330z', '#ffe9ad', 'opacity=".32"') + P('M970 168L1280 90V270z', '#ffe9ad', 'opacity=".32"') + C(970, 168, 190, 'url(#b)') + P('M930 470l14-270h52l14 270z', '#f3e6d8') + P('M937 330h66l4 62h-74zM941 230h58l1 40h-61z', '#c9402f') + R(934, 190, 72, 12, '#24222f') + R(948, 146, 44, 44, '#fff1bd') + P('M940 146l30-34 30 34z', '#24222f') + P('M760 480q90-70 200-60t320-40v340H700z', '#2b2436') + R(0, 470, 1280, 250, '#35405f') + P('M740 480q110-50 220-40t320-30v90H740z', '#2b2436') + many(16, (i) => R(620 + rand(i) * 560, 500 + i * 12, 50 + rand(i + 9) * 130, 4, '#f0b283', 'opacity=".5"')) + P('M720 560h150l-24 34H748z', '#171522') + L('M790 560v-54M790 512l40 44', '#171522', 7),
+    salt: sky('#1f2c4d', '#e79a6b', '#7a5a78') + g('b', '#fff3c4', '#ffd98a', 0, 1) + P('M970 168L0 -17V403z', '#ffe9ad', 'opacity=".32"') + P('M970 168L1280 90V270z', '#ffe9ad', 'opacity=".32"') + C(970, 168, 190, 'url(#b)') + P('M930 470l14-270h52l14 270z', '#f3e6d8') + P('M937 330h66l4 62h-74zM941 230h58l1 40h-61z', '#c9402f') + R(934, 190, 72, 12, '#24222f') + R(948, 146, 44, 44, '#fff1bd') + P('M940 146l30-34 30 34z', '#24222f') + P('M760 480q90-70 200-60t320-40v340H700z', '#2b2436') + R(0, 470, 1280, 250, '#35405f') + P('M740 480q110-50 220-40t320-30v90H740z', '#2b2436') + many(16, (i) => R(620 + rand(i) * 560, 500 + i * 12, 50 + rand(i + 9) * 130, 4, '#f0b283', 'opacity=".5"')) + P('M720 560h150l-24 34H748z', '#171522') + L('M790 560v-54M790 512l40 44', '#171522', 7),
     kiln: sky('#1c0f0c', '#3a1a10', '#2a130d') + g('b', '#ffc46b', '#e2571d', 0, 1) + C(930, 270, 420, 'url(#b)') + P('M700 470V250a230 210 0 0 1 460 0v220z', '#6a3a28') + many(6, (i) => L(`M${700 + (i % 2) * 30} ${250 + i * 38}h${440}`, '#4d271a', 5)) + P('M780 470V290a150 150 0 0 1 300 0v180z', '#ff8a2b') + P('M810 470V310a120 120 0 0 1 240 0v160z', '#ffd06a') + P('M880 470q-34-60 0-110-10-24-10-30h80q0 10-10 30 34 50 0 110z', '#8b2f12') + R(860, 318, 100, 14, '#8b2f12') + R(0, 470, 1280, 26, '#20100b') + many(26, (i) => C(720 + rand(i) * 430, 60 + rand(i + 30) * 260, 2 + rand(i + 5) * 4, '#ffcf7a')) + P('M1130 496q-10-130 46-150 50 14 60 150z', '#140a07') + C(1176, 316, 34, '#140a07'),
     planets: sky('#2b2f77', '#f7b7a3', '#7660ae') + many(40, (i) => C(480 + rand(i) * 800, rand(i + 50) * 400, 1.5 + rand(i + 7) * 2.5, '#fff')) + L('M960 0v92M740 0v210M1160 0v120', '#e9e4ff', 2) + P('M960 92l118 44 44 116-44 116-118 44-118-44-44-116 44-116z', '#ff8f5e') + P('M960 92l118 44-118 116-118-116z', '#ffb98c') + P('M1122 252l-44 116-118 44V252z', '#d9603d') + P('M960 252l-160 0 42 116 118 44z', '#ee7a4d') + P('M740 210l54 34v62l-54 34-54-34v-62z', '#5ad0c0') + P('M740 210l54 34-54 32-54-32z', '#a0efe2') + P('M740 276v64l54-34v-62z', '#349f95') + P('M1160 120l36 22v44l-36 22-36-22v-44z', '#ffe07a') + P('M1160 164v44l36-22v-44z', '#dcae38') + `<g transform="rotate(-14 960 252)">${L('M770 252a190 46 0 0 0 380 0', '#fff6e6', 13)}</g>` + P('M560 470l120-50 26 40-30 56z', '#fff') + P('M680 420l-60 76 56 20z', '#cfd3ff') + P('M620 720q180-190 400-150t260-60v210z', '#4b3b86') + P('M600 720q240-90 420-60t260-30v90z', '#35296a') + C(1010, 530, 17, '#ffd2ac') + P('M994 545h32l14 62h-60z', '#ff6a6a') + L('M1026 556l36-40', '#ff6a6a', 10),
     doors: sky('#8fd3e8', '#ffe6b3', '#c8ebe4') + many(6, (i) => { const x = 560 + i * 122, h = 330 + (i % 3) * 34, y = 520 - h, c = ['#e8604c', '#f6b63c', '#3f9d8f', '#4a6fb5', '#d987a8', '#7a5a9e'][i]; return R(x, y, 116, h, c) + P(`M${x - 6} ${y}h128l-18-44H${x + 12}z`, '#4b3b4a') + R(x + 16, y + 34, 34, 54, '#fff5da') + R(x + 66, y + 34, 34, 54, i === 3 ? '#2f3f63' : '#fff5da') + R(x + 16, y + 122, 34, 54, i === 1 ? '#7a5312' : '#fff5da') + R(x + 66, y + 122, 34, 54, '#fff5da') + R(x + 36, 420, 46, 100, ['#5b2a26', '#6b4410', '#fff', '#ffd45e', '#5e2f44', '#fff'][i]) + C(x + 74, 472, 4, '#2b2230'); }) + R(520, 520, 760, 14, '#cbb8a0') + R(0, 534, 1280, 190, '#72656a') + L('M640 300q230 90 400 0', '#fff', 3) + P('M730 330h40l-4 54h-32zM820 344h44l10 40h-64zM920 338l30 0 6 60h-14l-7-40-7 40h-14z', '#fff') + C(985, 440, 20, '#8a5638') + P('M960 460h50l10 74h-70z', '#2d3a66') + C(890, 505, 13, '#f1e6d6') + E(872, 520, 28, 14, '#f1e6d6'),
@@ -204,7 +211,9 @@
   /* ================= the two clocks: the ring is now, the picture is when you rest ================= */
   let restTimer, movedAt = -1e9, shown = null, wordsFor = null;
   const put = (el, s) => { if (el.textContent !== s) el.textContent = s; };
-  function name(id) { const t = T[id]; put($('kind'), t.kind); put($('name'), t.name); }
+  function name(id) { const t = T[id]; put($('kind'), t.kind); if ($('name').textContent !== t.name) { put($('name'), t.name); fit(); } }
+  function fit() { const n = $('name'); n.style.fontSize = ''; const w = n.scrollWidth; if (w > 690) n.style.fontSize = 60 * 690 / w + 'px'; } // a long title gets smaller before it leaves the scrim
+  hf.on('theme', () => requestAnimationFrame(fit));
   function words(id) {
     const t = T[id]; wordsFor = id; put($('meta'), `${t.year}  \u00b7  ${t.type === 'film' ? 'Film' : 'Series'}  \u00b7  ${t.len}`); put($('desc'), t.desc); put($('cred'), t.cred);
     root.classList.remove('is-moving'); document.querySelectorAll('.ifr-late').forEach((el, i) => { el.classList.remove('is-in'); void el.offsetWidth; el.style.animationDelay = i * 60 + 'ms'; el.classList.add('is-in'); });
@@ -261,19 +270,20 @@
   function stop() { clearTimeout(playTimer); zone = 'open'; if (stale && view !== 'list') { stale = false; const r = row; build(); row = Math.min(r, rows.length - 1); } stack(); rows.forEach((x) => { x.y.at = x.y.to; }); actAt = 0; detail(); }
 
   /* ================= remote ================= */
-  let holdTimer; const release = () => clearTimeout(holdTimer);
-  function press(dir) { release(); to(cur().i + dir); const again = () => { if (zone === 'rows' && to(cur().i + dir)) holdTimer = setTimeout(again, 145); }; holdTimer = setTimeout(again, 350); }
+  let holdTimer, holdDir = 0; const release = () => clearTimeout(holdTimer);
+  function press(dir) { release(); holdDir = dir; to(cur().i + dir); const again = () => { if (zone === 'rows' && to(cur().i + dir)) holdTimer = setTimeout(again, 145); }; holdTimer = setTimeout(again, 350); }
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || hf.preview) return; const k = e.key, dx = { ArrowLeft: -1, ArrowRight: 1 }[k] ?? 0, dy = { ArrowUp: -1, ArrowDown: 1 }[k] ?? 0, ok = k === 'Enter' || k === ' ', back = k === 'Escape' || k === 'Backspace';
-    if (!dx && !dy && !ok && !back && k !== 'Home' && k !== 'End') return; e.preventDefault(); used = true; if (e.repeat) return;
+    if (!dx && !dy && !ok && !back && k !== 'Home' && k !== 'End') return; e.preventDefault(); used = true; root.classList.remove('is-pointer'); if (e.repeat) return;
     if (zone === 'play') { if (back || ok) stop(); return; }
     if (zone === 'open') { if (back) return shut(); if (ok) return act(); if (dx) { const lo = actAt > 1 ? 2 : 0, hi = actAt > 1 ? acts.length - 1 : 1; actAt = clamp(actAt + dx, lo, hi); } if (dy > 0 && actAt < 2) actAt = 2 + actAt; else if (dy < 0 && actAt > 1) actAt = Math.min(1, actAt - 2); return markActs(); }
     if (zone === 'menu') { if (ok) return choose(); if (back) { if (view !== 'home') { menuAt = 0; choose(); toMenu(); } return; } if (dx) { menuAt = clamp(menuAt + dx, 0, 3); markMenu(); focus(menuBtns[menuAt]); } if (dy > 0 && rows.length) toRow(0); return; }
     if (dx) return press(dx); if (dy) return toRow(row + dy); if (ok) return open(cur().ids[cur().i]); if (k === 'Home') return to(0); if (k === 'End') return to(99);
     if (cur().i > 0) to(0); else toMenu();
   });
-  addEventListener('keyup', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') release(); }); addEventListener('blur', release);
+  addEventListener('keyup', (e) => { if ({ ArrowLeft: -1, ArrowRight: 1 }[e.key] === holdDir) release(); }); addEventListener('blur', release);
   $('play').addEventListener('click', stop);
+  $('back').addEventListener('click', () => { used = true; if (zone === 'open') shut(); });
 
   /* ================= mouse and finger ================= */
   let hoverTimer, dragged = 0, downOn = null; // pressing gives a card focus, so remember whether it already had it
@@ -284,15 +294,27 @@
   }
   let drag = null;
   function swipe(el, r) {
-    el.addEventListener('pointerdown', (e) => { if (!e.button && !hf.preview) drag = { id: e.pointerId, r, x: e.clientX, s: rows[r].s.at, v: 0, lx: e.clientX, lt: e.timeStamp, live: false }; });
+    el.addEventListener('pointerdown', (e) => { if (!e.button && !hf.preview) drag = { id: e.pointerId, r, x: e.clientX, y: e.clientY, s: rows[r].s.at, v: 0, lx: e.clientX, lt: e.timeStamp, live: false }; });
     el.addEventListener('pointermove', (e) => {
-      if (e.pointerId !== drag?.id) return; const dx = e.clientX - drag.x, x = rows[r]; if (!drag.live) { if (Math.abs(dx) < 10) return; drag.live = true; el.setPointerCapture(e.pointerId); if (row !== r || zone !== 'rows') { row = r; zone = 'rows'; markMenu(); stack(); } }
+      if (e.pointerId !== drag?.id) return; if (!e.buttons) { if (!drag.live) drag = null; return; } const dx = e.clientX - drag.x, x = rows[r]; if (!drag.live) { if (Math.abs(dx) < 10 || Math.abs(e.clientY - drag.y) > Math.abs(dx)) return; drag.live = true; el.setPointerCapture(e.pointerId); if (row !== r || zone !== 'rows') { row = r; zone = 'rows'; markMenu(); stack(); } }
       const dt = e.timeStamp - drag.lt; if (dt > 0) { drag.v += ((e.clientX - drag.lx) / dt - drag.v) * Math.min(1, dt / 40); drag.lx = e.clientX; drag.lt = e.timeStamp; }
       let s = drag.s - dx; if (s < 0) s *= .35; if (s > x.max) s = x.max + (s - x.max) * .35; x.s.at = x.s.to = s; x.s.v = 0; x.k.to = 0; const i = clamp(Math.round(s / PITCH), 0, x.ids.length - 1); if (i !== x.i) { const d = Math.sign(i - x.i); x.i = i; place[x.name] = i; settle(d); } wake();
     });
     const end = (e) => { if (e.pointerId !== drag?.id) return; const d = drag; drag = null; if (!d.live) return; dragged = performance.now(); const x = rows[r], v = e.type === 'pointerup' && e.timeStamp - d.lt < 60 ? d.v : 0, s = clamp(x.s.at - v * 220, 0, x.max), i = clamp(Math.round(s / PITCH), 0, x.ids.length - 1); x.s.v = -v * 1000; const dir = Math.sign(i - x.i); x.i = i; place[x.name] = i; scrollTo(x, true); stack(); settle(dir); };
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    el.addEventListener('click', (e) => { if (hf.preview || e.target.closest('button') || performance.now() - dragged < 250 || (zone === 'rows' && row === r)) return; used = true; toRow(r); }); // the next row only peeks in: its title counts too
   }
+  // Up and down between the rows, for a finger and for a wheel.
+  let flick = null, wheelAt = 0;
+  const browsing = () => !hf.preview && rows.length && (zone === 'rows' || zone === 'menu');
+  const rowBy = (d) => { const r = clamp(row + d, 0, rows.length - 1); used = true; if (r !== row) toRow(r); };
+  root.addEventListener('pointerdown', (e) => { if (!hf.preview) root.classList.add('is-pointer'); flick = browsing() && !e.button ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null; }, true);
+  root.addEventListener('pointerup', (e) => {
+    if (drag?.id === e.pointerId && !drag.live) drag = null; // let go off the row: nothing is being dragged
+    const f = flick; if (f?.id !== e.pointerId) return; flick = null; const dy = e.clientY - f.y;
+    if (drag?.live || !browsing() || Math.abs(dy) < 60 || Math.abs(dy) < Math.abs(e.clientX - f.x)) return; dragged = performance.now(); rowBy(dy < 0 ? 1 : -1);
+  }, true);
+  root.addEventListener('wheel', (e) => { if (!browsing() || Math.abs(e.deltaY) < 4) return; e.preventDefault(); if (e.timeStamp - wheelAt < 320) return; wheelAt = e.timeStamp; rowBy(Math.sign(e.deltaY)); }, { passive: false });
 
   /* ================= clockwork ================= */
   let raf = 0, last = 0;

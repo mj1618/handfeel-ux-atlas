@@ -3,7 +3,7 @@
 
 One switch for each kind of notification, and all go to the same places.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with up to about 15 kinds and one or two channels
@@ -76,12 +76,12 @@ The same list, edge to edge with 16 px margins. Examples may take two lines. “
 - [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
 - Alternative to [Unsubscribe page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/from-the-message.md): A link in the email opens a page to stop that kind, or get it less often.
 - Alternative to [Consent settings page](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/consent-settings-page.md) in Privacy settings and data requests: Each use of your data has a Yes and a No, with what is stored and for how long.
-- Alternative to [Switch in settings](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/settings-switch.md) in Device permission prompts: The site never asks. A switch on the settings page brings the browser’s question.
+- Alternative to [Notify by email only if not seen](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/email-if-not-seen.md): News shows in the app first, then on the phone, then by email, only while you have not seen it.
 
 ## Tested by agents, not by people
 
 - Feel: Nothing to learn. One press, a small “Saved” beside it, done.
-- Reached 2 of 10 goals, 0.2 presses on average, ease 2.2 of 7
+- Reached 2 of 12 goals, 0.2 presses on average, ease 2 of 7
 - Easy: One press, the same on a phone; Turning everything off and getting all choices back
 - Hard: It cannot send one kind to the inbox and keep it off the phone
 - Verdict: ship

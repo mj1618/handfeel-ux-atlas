@@ -3,7 +3,7 @@
 
 Real requests under the box. Press one, change the marked word, send.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: New people, first runs and assistants that can do a known set of things

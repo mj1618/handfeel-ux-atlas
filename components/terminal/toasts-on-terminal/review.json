@@ -1,0 +1,156 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "shop administrator who clears orders fast by keyboard, looks up only now and then",
+      "tasks": [
+        {
+          "task": "Archive two orders and bring the first one back",
+          "completed": true,
+          "steps": 4,
+          "note": "a, a, u, u. Undo goes newest first, so the second order comes back on the way to the first"
+        },
+        {
+          "task": "Export all orders and copy a number while it runs",
+          "completed": true,
+          "steps": 4,
+          "note": "x, j twice, c. The answer on the left and the job on the right did not disturb each other"
+        },
+        {
+          "task": "Email a customer and deal with the failure",
+          "completed": true,
+          "steps": 2,
+          "note": "e, then r. The end of the export covered the failure before it was retried, r still worked"
+        },
+        {
+          "task": "Find out what happened three messages ago",
+          "completed": true,
+          "steps": 1,
+          "note": "m lists them with times"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "In the message list the line still showed 'u undo', but the key did nothing and gave no answer",
+          "fixed": true,
+          "fix": "u works in the messages too. The order comes back and is selected when the list of orders returns"
+        },
+        {
+          "severity": "major",
+          "what": "The end of the export covered an unsolved error 2.5 s after it appeared, together with its retry key. The error came back only 5 s later",
+          "fixed": true,
+          "fix": "A job that ends while an error is on the line says so at its own end on the right. The error stays"
+        },
+        {
+          "severity": "major",
+          "what": "At 560 px, a normal split pane, the amounts were cut off, the keys u and m were outside the window, and with an export running the answer shrank to 'Order 1...'",
+          "fixed": true,
+          "fix": "The name column follows the width, key labels become one word, and the job gives up its bar and then its words before the answer is cut. Long messages wrap in the list"
+        },
+        {
+          "severity": "minor",
+          "what": "'Nothing to undo' and 'The export is still running' had the green tick of something that was done, and filled the message list",
+          "fixed": true,
+          "fix": "Such answers have no tick and are not kept in the list"
+        },
+        {
+          "severity": "minor",
+          "what": "a, c and e on the empty list gave no answer at all",
+          "fixed": true,
+          "fix": "They say 'No order is selected'"
+        },
+        {
+          "severity": "minor",
+          "what": "Copying the same number twice changed nothing on the screen, so the second press looked lost",
+          "fixed": true,
+          "fix": "The second time it says 'Copied 1056 again'"
+        },
+        {
+          "severity": "minor",
+          "what": "When a job ended while row 3 of the messages was selected, the selection slid to another message",
+          "fixed": true,
+          "fix": "The selection stays on the same message. On the newest row it stays with the newest"
+        },
+        {
+          "severity": "minor",
+          "what": "At 1000 px the customer's name in the error was cut while an export ran",
+          "fixed": true,
+          "fix": "Shorter wording, and the bar makes room"
+        },
+        {
+          "severity": "minor",
+          "what": "In a 560 px split the name in an error is still cut while an export runs. The full text is one key away, under m",
+          "fixed": false,
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "shop administrator clearing orders by keyboard, eyes on the list",
+    "feel": "Undo was the key named beside the answer, and it still worked twelve seconds later. I never had to hurry.",
+    "easy": [
+      "Each answer names the order and its undo key. u again goes one further back, also from the message list.",
+      "With an export running, copy, email, archive and undo all answered on the left while the count went on at the right.",
+      "An unsolved email error came back on the line after other work had covered it, and r still sent it to the right customer.",
+      "m lists every message with its time, so what happened three messages ago is one key away."
+    ],
+    "hard": [
+      "Esc on an error also throws away its retry. r then does nothing and says nothing, and the way back is to find the customer and press e again.",
+      "Undo goes strictly newest first. To bring back the first of two archived orders, the second one comes back too.",
+      "After copying a number the line no longer shows u undo, although u still brings the archived order back.",
+      "In a 560 px split with an export running, the name in an error is cut to \"Harbour …\". The full text is under m."
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 4,
+      "comfort": 4,
+      "feedback": 4,
+      "forgiveness": 4,
+      "delight": 3
+    },
+    "tasks": [
+      {
+        "task": "Archive two orders and bring the first one back",
+        "completed": true,
+        "steps": 4,
+        "note": "a, a, u, u. The second order came back on the way to the first."
+      },
+      {
+        "task": "Export all orders and copy a number while it runs",
+        "completed": true,
+        "steps": 2,
+        "note": "x, c. Copied 1058 stood on the left, 48 of 360 on the right."
+      },
+      {
+        "task": "Email a customer and deal with the failure",
+        "completed": true,
+        "steps": 2,
+        "note": "e, then r. With a second email sent in between, r still went to the first customer."
+      },
+      {
+        "task": "Find out what happened three messages ago",
+        "completed": true,
+        "steps": 1,
+        "note": "m, then read the third row."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 24,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 5.19
+    },
+    "openIssues": [
+      "No blind test result was supplied, so first use by somebody who does not know the screen is unproven.",
+      "minor: r is silent when there is nothing to try again, also right after an error was put away with Esc. u says Nothing to undo in the same place.",
+      "minor: at 560 px the name in an error is cut while an export runs.",
+      "Not testable in a browser: how a screen reader in a real terminal reads the line when it changes."
+    ],
+    "verdict": "ship-with-caveats"
+  }
+}

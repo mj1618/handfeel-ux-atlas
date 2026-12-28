@@ -4,7 +4,7 @@
 One payment is spread over open invoices, oldest first. You correct the amounts.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Business customers who pay a round sum, a statement, or several invoices at once.
 - Avoid when: Payments carry one invoice number and the exact amount: match them by themselves.
@@ -31,6 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. Money left over: keep as credit, pay back, or ask them first
 5. Save: a list of what each invoice got, with Undo and the next payment
 6. No payer in the bank text: first choose from customers who owe exactly this sum, or find one
+7. Not from them: the same choice of customers, without the one you turned down
 
 ## Behaviour
 
@@ -64,7 +65,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Each invoice is a card: number, what for and days late at the left, amount left at the right, the field below with "Left after" beside it. Save and Leave for later stay at the bottom.
+Each invoice is a card: number, what for and days late at the left, amount left at the right, the field below with "Left after" beside it. Save and Leave for later stay at the bottom, with one line above them when something is left over or too much is placed.
 
 ## Accessibility
 
@@ -92,3 +93,11 @@ Each invoice is a card: number, what for and days late at the left, amount left 
 - [Suggested matches side by side](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
 - [Two-list matching](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/two-list-matching.md) in Bank reconciliation: Tick lines in the bank list and in the books list until the difference is zero.
 - [Statement with several invoices](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/statement-pick-invoices.md) in Pay an invoice online: All open invoices with tick boxes. Pay one, some or all of them in one payment.
+
+## Tested by agents, not by people
+
+- Feel: It has done the sums before you look. Every change says what is still open.
+- Reached 4 of 10 goals, 1 presses on average, ease 3.2 of 7
+- Easy: 1,000.00 for two invoices was saved with one press; Too much and too little are both shown while you type, also in the bar at the bottom of a phone; Undo after saving
+- Hard: Many figures: five columns for four invoices; On a phone the answers for what is left over are below all invoices; the bar has a link to them
+- Verdict: ship

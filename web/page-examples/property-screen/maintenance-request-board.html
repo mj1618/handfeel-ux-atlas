@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maintenance request board</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, h4, p { margin: 0; } .muted { color: var(--text-muted); } .bad { color: var(--bad); } .s13 { font-size: var(--fs-13); line-height: 20px; } [tabindex='-1']:focus { outline: 0; } .ui-navbar__brand { white-space: nowrap; }
+  .wrap { display: grid; grid-template-rows: auto auto minmax(0, 1fr); } @media (min-width: 861px) { .wrap { height: calc(100dvh - 53px); } }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 20px 24px 16px; } .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .top > div:first-child { flex: 1 1 220px; min-width: 0; } .top .ui-control { flex: 0 1 260px; }
+  .tabs { display: none; } .board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 0 24px 20px; min-height: 0; } .col { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; background: var(--bg); border-radius: var(--r-lg); position: relative; } .col h2 { display: flex; align-items: baseline; gap: 8px; padding: 12px 14px 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .col h2 span { font-weight: var(--fw-regular); color: var(--text-muted); } .cards { overflow-y: auto; padding: 2px 8px 12px; display: grid; gap: 8px; align-content: start; } .col.is-over { box-shadow: inset 0 0 0 2px var(--accent); } .hint { display: none; padding: 10px 12px; border: 1px dashed var(--accent); border-radius: var(--r-md); font-size: var(--fs-13); line-height: 20px; } .is-dragging .col .hint { display: block; } .is-dragging .col.is-from .hint { display: none; }
+  .card { position: relative; display: grid; gap: 8px; padding: 12px; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-md); } .card.is-now { border: 2px solid var(--bad); padding: 11px; } .card .open { display: block; border: 0; padding: 0; margin: 0 28px 0 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; cursor: pointer; overflow-wrap: anywhere; } .card .open::after { content: ''; position: absolute; inset: 0; border-radius: inherit; } .card:hover { background: color-mix(in oklab, var(--text) 2.5%, var(--surface)); } .card .open:focus-visible { outline: 0; } .card:has(.open:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .card p { font-size: var(--fs-13); line-height: 20px; overflow-wrap: anywhere; } .card .move { position: absolute; top: 6px; right: 6px; z-index: 1; } .card > .ui-btn--primary { position: relative; z-index: 1; justify-self: start; } .card .ui-badge { justify-self: start; }
+  .card.is-lifted { opacity: 0; } .ghost { position: fixed; z-index: 50; pointer-events: none; box-shadow: var(--shadow); rotate: 1.5deg; } .calm { padding: 8px 6px; }
+  .none { padding: 48px 24px; }
+  /* one request */
+  #one .ui-dialog__body { display: grid; gap: 24px; align-content: start; } .sect { display: grid; gap: 10px; min-width: 0; } .sect h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .words { margin: 0; padding: 12px 14px; background: var(--bg); border-radius: var(--r-lg); display: grid; gap: 4px; overflow-wrap: anywhere; } .pic { width: 100%; max-width: 168px; aspect-ratio: 4 / 3; border-radius: var(--r-md); display: block; } .hist { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; } .hist li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px; } .hist time { color: var(--text-muted); } .who { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; } .go { display: flex; flex-wrap: wrap; gap: 8px; } .next { display: grid; gap: 16px; }
+  @media (max-width: 1080px) and (min-width: 861px) { .board { gap: 8px; padding-inline: 16px; } .top { padding-inline: 16px; } }
+  @media (max-width: 860px) { html { --bar-bottom: 76px; scroll-padding-block: 64px 84px; } .top { padding: 16px 16px 8px; } .top .ui-control { flex: 1 1 100%; } .tabs { display: flex; margin: 0 16px 12px; } .board { display: block; padding: 0 16px 92px; } .col { display: none; background: none; } .col.is-shown { display: block; } .col h2 { display: none; } .cards { padding: 0; gap: 10px; } .card { padding: 14px; } .card .move { top: 2px; right: 2px; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#x"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">F</span>Fallowfield Lettings</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x" data-away>Homes</a><a class="ui-tab" href="#x" data-away>Rent</a><a class="ui-tab" href="#x" aria-current="page">Repairs</a><a class="ui-tab" href="#x" data-away>Leases</a><a class="ui-tab" href="#x" data-away>Owners</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--4">RC</span><span>Renee Castellano</span></span></div></header>
+<div class="ui-topbar"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" style="margin-inline:8px 6px">F</span><span class="ui-truncate">Fallowfield Lettings</span><span class="ui-avatar ui-avatar--sm ui-avatar--4" style="margin-right:8px">RC</span></div>
+<main class="wrap" id="wrap">
+  <div class="top"><div><h1>Repairs</h1><p class="muted" id="sum"></p></div><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a repair" placeholder="Home, person or problem" data-ui-key="/" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+  <div class="ui-tabs tabs" role="tablist" aria-label="Stage" id="tabs"></div>
+  <div class="board" id="board"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="oneT"><div class="ui-dialog__head"><div style="flex:1;min-width:0"><h2 class="ui-dialog__title" id="oneT" tabindex="-1"></h2><p class="muted" id="oneS"></p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="oneB"></div></dialog>
+<div class="ui-menu ui-menu--sheet" id="mv" popover></div>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#x" data-away><i data-ui-icon="home"></i><span>Homes</span></a><a href="#x" data-away><i data-ui-icon="cash"></i><span>Rent</span></a><a href="#x" aria-current="page"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 5.6a4 4 0 0 1-5.4 4.9l-5.3 5.3a1.6 1.6 0 0 1-2.3-2.3l5.3-5.3A4 4 0 0 1 13.900 2.900L11.600 5.200l.6 2.200 2.200.6z"/></svg><span>Repairs</span></a><a href="#x" data-away><i data-ui-icon="calendar"></i><span>Leases</span></a></nav>
+<script>
+/* ---------- The scenario, the same in every option: Fallowfield Lettings looks after 46 homes. Monday 28 December 2026, 2:14 pm. Rents are per month. ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape, I = (n, sm = 'sm') => ui.icon(n, sm);
+const D = ui.date, TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n)), gap = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5);
+const cash = (n) => ui.money(n).replace(/\.00$/, ''), plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`, Up = (s) => s[0].toUpperCase() + s.slice(1);
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${iso.slice(0, 4) === '2026' ? '' : ` ${iso.slice(0, 4)}`}`; }, wd = (iso) => D.DAYS[D.fromIso(iso).getDay()].slice(0, 3);
+const near = (iso) => `${wd(iso)} ${short(iso).replace(' 2027', '')}`, day = (iso) => (iso === TODAY ? 'today' : iso === plus(TODAY, 1) ? 'tomorrow' : iso === plus(TODAY, -1) ? 'yesterday' : near(iso));
+const initials = (n) => n.split(/[ -]/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join('').slice(0, 2);
+const face = (n, size = '') => `<span class="ui-avatar ${size} ui-avatar--${1 + [...n].reduce((s, c) => s + c.charCodeAt(0), 0) % 6}" aria-hidden="true">${esc(initials(n))}</span>`;
+/* number street | bedrooms | rent | tenant | day rent is due | moved in | lease ends (none: month to month) | owner */
+const HOMES = `1 Weir House|1|1980|Beatriz Moreno|1|2024-03-16|2027-03-15|H
+2 Weir House|2|2180|Oliver Tate|1|2025-06-01|2027-05-31|H
+3 Weir House|2|2180|Connor Walsh|19|2025-08-19|2027-08-18|H
+4 Weir House|1|1960|Mei-Ling Chua|1|2023-11-01||H
+5 Weir House|2|2210|Patrick and Orla Dunne|1|2026-02-01|2028-01-31|H
+6 Weir House|1|1990|Yusuf Demir|1|2026-09-05|2027-09-04|H
+7 Weir House|2|2160|Lena Vogt|14|2025-02-15|2027-02-14|H
+8 Weir House|1|1970|Marcus Bell|1|2024-10-01|2027-09-30|H
+9 Weir House|2|2240|Samira Haddad|1|2025-08-15|2027-08-14|H
+10 Weir House|3|2690|The Ferreira-Montgomery household|1|2025-04-10|2027-04-09|H
+11 Weir House|2|2140|Hamish O’Rourke|15|2026-01-15|2027-07-14|H
+12 Weir House|2|2230|Joy Achterberg|1|2025-12-01|2027-11-30|H
+13 Weir House|1|1985|Rahul Menon|1|2026-05-20|2027-05-19|H
+14 Weir House|3|2720|Claire Beaumont|1|2024-07-01|2027-06-30|H
+1 Station Court|1|1850|Tariq Aziz|1|2025-10-01|2027-09-30|S
+2 Station Court|1|1890|Ruth Vandermeer|1|2025-05-01|2027-04-30|M
+3 Station Court|2|2050|Jonas Lind|1|2026-06-15|2027-06-14|S
+4 Station Court|1|1860|Kiri Parata|1|2024-04-01|2027-11-30|S
+5 Station Court|2|2070|Emma and Leo Fischer|1|2026-07-01|2027-06-30|S
+6 Station Court|1|1845|Desmond Clarke|1|2022-09-01||S
+7 Station Court|2|1950|Dale Prentice|1|2024-08-01|2027-07-31|M
+8 Station Court|1|1870|Anika Rao|1|2026-10-12|2027-10-11|S
+9 Station Court|2|2100||1|||S
+10 Station Court|2|2040|Victor Salgado|1|2025-11-01|2027-10-31|S
+11 Station Court|1|1855|Freya Lindqvist|1|2025-03-01|2027-02-28|S
+12 Station Court|3|2480|Noor Rahimi|1|2026-04-01|2028-03-31|S
+1 Mill Row|2|2360|Gareth Pugh|1|2025-07-20|2027-07-19|E
+2 Mill Row|2|2340|Sophie Nakamura|1|2026-03-01|2028-02-29|E
+3 Mill Row|3|2690|Abena and Kofi Mensah|1|2024-12-01|2027-11-30|E
+4 Mill Row|2|2450||1|||M
+5 Mill Row|2|2380|Theo Marchetti|1|2025-09-12|2027-09-11|E
+6 Mill Row|2|2390|Ines Duarte|25|2025-01-25|2027-07-24|E
+7 Mill Row|3|2710|William Hargreaves|1|2023-05-01||E
+8 Mill Row|2|2365|Zara Whitcombe|1|2026-08-01|2027-07-31|E
+1 Orchard Terrace|3|2850|Ibrahim Kone|1|2025-06-10|2027-06-09|O
+2 Orchard Terrace|3|2790|Hannah Lindell|1|2025-02-01|2027-01-31|O
+3 Orchard Terrace|4|3150|The Novak family|1|2024-01-15|2028-01-14|O
+4 Orchard Terrace|3|2820|Grace Whitlow|1|2026-05-01|2027-04-30|O
+5 Orchard Terrace|3|2780|Aaliyah Brooks|5|2025-10-05|2027-10-04|O
+6 Orchard Terrace|3|2840|Peter Okonkwo|1|2025-12-15|2027-12-14|O
+23 Canal Street|3|2650|Lucia Ferrante|1|2025-03-21|2027-03-20|M
+8 Priory Lane|4|3300||1|||O
+41 Priory Lane|3|2900|Edwin Baxter|1|2024-06-01|2027-05-31|O
+17 Kiln Close|2|2250|Maya Sorensen|1|2026-11-01|2027-10-31|E
+19 Kiln Close|2|2260|Arjun Pillai|1|2026-01-10|2028-01-09|E
+102 Bridge Street|4|3420|Dr Constance Adeyemi|1|2025-08-01|2027-07-31|S`.split('\n').map((r) => { const [id, beds, rent, tenant, due, from, to, own] = r.split('|'), i = id.indexOf(' '); return { id, no: +id.slice(0, i), street: id.slice(i + 1), beds: +beds, rent: +rent, tenant, due: +due, from, to, own }; });
+HOMES.forEach((h, i) => { h.phone = `0491 570 ${String(100 + i)}`; h.mail = h.tenant && `${h.tenant.replace(/^(The|Dr) /, '').split(/ |-/)[0].toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')}@mail.example`; });
+const OWNERS = { H: 'Harrow Street Housing', S: 'Station Court Holdings', M: 'Margaret Ellison', E: 'Ellison Family Trust', O: 'David and Ruth Osei' };
+const home = (id) => HOMES.find((h) => h.id === id);
+/* Rent that has not come in. since: the day the oldest unpaid rent was due */
+const LATE = {
+  '7 Station Court': { owed: 3400, since: '2026-11-01', last: 'Paid $500 on 12 Dec', chased: ['2026-12-14', 'Letter'] },
+  '5 Orchard Terrace': { owed: 2780, since: '2026-12-05', last: 'Nothing for December', chased: ['2026-12-22', 'Phone call'], promise: '2026-12-30' },
+  '11 Weir House': { owed: 120, since: '2026-12-15', last: 'Paid $2,020 of $2,140 on 15 Dec', chased: null },
+  '3 Weir House': { owed: 2180, since: '2026-12-19', last: 'Nothing for this month', chased: ['2026-12-22', 'Text'] },
+  '6 Mill Row': { owed: 2390, since: '2026-12-25', last: 'Nothing for this month', chased: null } };
+const lateDays = (id) => gap(LATE[id].since, TODAY);
+/* Homes nobody lives in */
+const EMPTY = {
+  '4 Mill Row': { since: '2026-12-14', was: 2350, next: 'Advertised at $2,450', views: ['Wed 30 Dec, 11:00 am', 'Wed 30 Dec, 11:30 am'] },
+  '9 Station Court': { since: '2026-12-01', was: 2050, next: 'Let from 9 Jan', letFrom: '2027-01-09', letTo: '2028-01-08', to: 'Malik Osei' },
+  '8 Priory Lane': { since: '2026-11-30', was: 3250, next: 'New bathroom until 22 Jan', until: '2027-01-22' } };
+/* Repairs. stage: new, yes (waiting for a yes), booked, done. how: now, soon, whenever */
+const REPAIRS = [
+  { id: 'R1', home: '9 Weir House', what: 'Water through the ceiling', how: 'now', stage: 'new', on: TODAY, at: '1:52 pm', kind: 'plumber' },
+  { id: 'R2', home: '3 Weir House', what: 'No hot water', how: 'soon', stage: 'booked', on: '2026-12-24', at: '7:40 am', kind: 'heating', who: 'Halloran Heating', when: '2026-12-29', slot: '10 am to 12', cost: 220 },
+  { id: 'R3', home: '2 Station Court', what: 'Oven does not heat', how: 'soon', stage: 'yes', on: '2026-12-21', at: '6:15 pm', kind: 'electrician', cost: 780, asked: '2026-12-23' },
+  { id: 'R4', home: '4 Mill Row', what: 'Paint bedroom and hall', how: 'whenever', stage: 'booked', on: '2026-12-15', at: '9:20 am', kind: 'painter', who: 'Kerr Decorating', when: '2027-01-04', slot: '8 am to 4 pm', cost: 1150 },
+  { id: 'R5', home: '9 Weir House', what: 'Kitchen tap drips', how: 'whenever', stage: 'booked', on: '2026-12-22', at: '8:05 pm', kind: 'plumber', who: 'Tran Plumbing', when: '2026-12-29', slot: '8 to 10 am', cost: 140 },
+  { id: 'R6', home: '2 Orchard Terrace', what: 'Fence panel is down', how: 'whenever', stage: 'new', on: '2026-12-26', at: '10:12 am', kind: 'handyman' },
+  { id: 'R7', home: '23 Canal Street', what: 'Smoke alarm keeps beeping', how: 'soon', stage: 'new', on: '2026-12-27', at: '9:48 pm', kind: 'electrician' },
+  { id: 'R8', home: '10 Station Court', what: 'Bedroom window does not lock', how: 'soon', stage: 'yes', on: '2026-12-23', at: '4:30 pm', kind: 'locksmith', cost: 640, asked: TODAY },
+  { id: 'R9', home: '5 Station Court', what: 'Shower drain is blocked', how: 'soon', stage: 'done', on: '2026-12-19', at: '7:55 am', kind: 'plumber', who: 'Tran Plumbing', when: '2026-12-22', cost: 185 },
+  { id: 'R10', home: '12 Weir House', what: 'Washing machine tap replaced', how: 'soon', stage: 'done', on: '2026-12-16', at: '5:20 pm', kind: 'plumber', who: 'Tran Plumbing', when: '2026-12-18', cost: 165 },
+  { id: 'R11', home: '1 Mill Row', what: 'Gutter overflows', how: 'whenever', stage: 'done', on: '2026-12-08', at: '8:10 am', kind: 'handyman', who: 'Reid Property Care', when: '2026-12-15', cost: 210 }];
+const HOW = { now: 'Emergency', soon: 'Urgent', whenever: 'Can wait' };
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); if (a.dataset.away !== undefined) ui.toast(`${a.textContent.trim()} is not part of this example`, { kind: 'info', replace: 'away' }); });
+/* Trades and the first time each is free */
+const TRADES = [['Tran Plumbing', 'plumber', TODAY, '3 to 4 pm', 140, '03 5550 0142'], ['Blackwood Plumbing', 'plumber', '2026-12-29', '1 to 3 pm', 120, '03 5550 0177'], ['Halloran Heating', 'heating', '2026-12-29', '10 am to 12', 160, '03 5550 0119'], ['Marsden Electrical', 'electrician', '2026-12-29', '3 to 5 pm', 165, '03 5550 0128'], ['Volt and Sons', 'electrician', '2026-12-30', '9 to 11 am', 130, '03 5550 0135'], ['Reid Property Care', 'handyman', '2027-01-04', '9 to 11 am', 95, '03 5550 0163'], ['City Locksmiths', 'locksmith', '2026-12-29', '11 am to 1 pm', 150, '03 5550 0154'], ['Kerr Decorating', 'painter', '2027-01-04', '8 am to 4 pm', 0, '03 5550 0181']].map(([name, kind, on, slot, call, tel]) => ({ name, kind, on, slot, call, tel }));
+
+/* ---------- This option ---------- */
+/* More free times, for changing a visit. A time that is already taken is not offered */
+const MORE = { 'Tran Plumbing': [['2026-12-30', '2 to 4 pm'], ['2026-12-31', '8 to 10 am'], ['2027-01-04', '10 am to 12']], 'Blackwood Plumbing': [['2026-12-31', '1 to 3 pm']], 'Halloran Heating': [['2026-12-30', '8 to 10 am'], ['2026-12-31', '1 to 3 pm'], ['2027-01-04', '8 to 10 am']], 'Marsden Electrical': [['2026-12-30', '3 to 5 pm'], ['2027-01-05', '9 to 11 am']], 'Volt and Sons': [['2027-01-04', '9 to 11 am']], 'Reid Property Care': [['2027-01-05', '1 to 3 pm'], ['2027-01-06', '9 to 11 am']], 'City Locksmiths': [['2026-12-30', '2 to 4 pm']], 'Kerr Decorating': [['2027-01-05', '8 am to 4 pm'], ['2027-01-07', '8 am to 4 pm']] };
+/* A new visit: the first free time of each firm. Another time for a booked one: three times of the same firm, then the first of the others */
+const times = (r) => { const all = TRADES.filter((t) => t.kind === r.kind).map((t) => [[t.on, t.slot], ...(MORE[t.name] ?? [])].map(([on, slot]) => ({ ...t, on, slot })).filter((x) => !REPAIRS.some((o) => o.stage === 'booked' && o.who === x.name && o.when === x.on && o.slot === x.slot))); return r.stage === 'booked' ? [...all.filter((l) => l[0]?.name === r.who).flatMap((l) => l.slice(0, 3)), ...all.filter((l) => l[0] && l[0].name !== r.who).map((l) => l[0])] : all.map((l) => l[0]).filter(Boolean); };
+const LIMIT = 500, COLS = [['new', 'New', ''], ['yes', 'Waiting for the owner', 'Drop to ask the owner'], ['booked', 'Booked', 'Drop to choose who and when'], ['done', 'Done', 'Drop to enter the cost']];
+const SAY = { R1: 'Water is dripping from the kitchen ceiling next to the lamp. It started an hour ago and gets faster. I put a bucket under it.', R2: 'No hot water since last night. The lights and the stove work.', R3: 'The oven light comes on but it stays cold. I tried it twice.', R4: 'Marks on the bedroom wall and the hall from the last tenant’s shelves.', R5: 'The kitchen tap drips all night, about a glass by the morning.', R6: 'One fence panel at the back fell over in the wind. The dog can get out.', R7: 'It beeps once a minute, all night. I cannot reach it.', R8: 'The bedroom window closes but the lock turns without catching. We are on the ground floor.' };
+const KNOW = { R1: 'Tran Plumbing replaced the washing machine tap in 12 Weir House, right above, on 18 Dec.', R2: 'Connor’s rent is 9 days late. Whoever rings about it should mention this visit.', R3: 'The oven is 14 years old. It was repaired in 2024 for $290.', R6: 'The lease ends on 31 Jan. Hannah has not said whether she stays.', R7: 'One beep a minute means the battery is empty.' };
+const S = { q: '', tab: 'new', id: null, mode: null };
+const rep = (id) => REPAIRS.find((r) => r.id === id), H = (r) => home(r.home), nick = (r) => H(r).tenant.split(' ')[0], order = { now: 0, soon: 1, whenever: 2 };
+const SORT = { new: (a, b) => order[a.how] - order[b.how] || a.on.localeCompare(b.on), yes: (a, b) => a.asked.localeCompare(b.asked), booked: (a, b) => (a.when + (a.slot.startsWith('8') ? 0 : 1)).localeCompare(b.when + (b.slot.startsWith('8') ? 0 : 1)), done: (a, b) => b.when.localeCompare(a.when) };
+const inCol = (k) => REPAIRS.filter((r) => r.stage === k && ui.matches(`${r.home} ${H(r).tenant} ${r.what} ${r.who ?? ''}`, S.q)).sort(SORT[k]);
+const fact = (r) => ({ new: () => `Reported ${r.how === 'now' ? '22 minutes ago' : day(r.on)}`, yes: () => `${cash(r.cost)}, asked ${r.asked === TODAY ? 'today' : `${plural(gap(r.asked, TODAY), 'day')} ago`}`, booked: () => `<b style="font-weight:var(--fw-medium)">${Up(day(r.when))}, ${r.slot}</b><br>${r.who}`, done: () => `${r.who}, ${near(r.when)}, ${r.cost ? cash(r.cost) : 'no invoice yet'}` })[r.stage]();
+const card = (r) => `<article class="card${r.how === 'now' && r.stage === 'new' ? ' is-now' : ''}" data-id="${r.id}">${r.how !== 'whenever' && r.stage !== 'done' ? `<span class="ui-badge ${r.how === 'now' ? 'ui-badge--bad' : ''}">${HOW[r.how]}</span>` : ''}<button type="button" class="open" data-open="${r.id}">${ui.mark(r.what, S.q)}</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm move" data-ui-menu="mv" data-ui-align="end" data-move="${r.id}" aria-label="Move ${esc(r.what)}">${ui.icon('more')}</button><p><span>${ui.mark(r.home, S.q)}</span><span class="muted">${H(r).tenant ? `, ${ui.mark(H(r).tenant, S.q)}` : ', empty'}</span></p><p class="${r.stage === 'booked' ? '' : 'muted'}">${fact(r)}</p>${r.how === 'now' && r.stage === 'new' ? `<button type="button" class="ui-btn ui-btn--primary" data-open="${r.id}">Book a ${r.kind}</button>` : ''}</article>`;
+function draw() {
+  const open = REPAIRS.filter((r) => r.stage !== 'done'), now = open.filter((r) => r.how === 'now' && r.stage === 'new').length;
+  $('#sum').innerHTML = open.length ? `${open.length} open${now ? `, <span class="bad">${plural(now, 'emergency', 'emergencies')} not answered</span>` : ''}` : 'Nothing is open';
+  $('#board').innerHTML = COLS.map(([k, name, hint]) => { const list = inCol(k); return `<section class="col${S.tab === k ? ' is-shown' : ''}" data-col="${k}" aria-label="${name}"><h2>${name} <span>${list.length}${k === 'done' ? ' in 30 days' : ''}</span></h2><div class="cards">${hint ? `<p class="hint">${hint}</p>` : '<p class="hint">Drop to start again</p>'}${list.map(card).join('') || `<p class="muted s13 calm">${S.q ? 'Nothing here matches.' : { new: 'Nothing new. Reports from tenants arrive here.', yes: `Only repairs over ${cash(LIMIT)} need the owner.`, booked: 'No visits booked.', done: 'Nothing finished yet.' }[k]}</p>`}</div></section>`; }).join('');
+  $('#tabs').innerHTML = COLS.map(([k, name]) => `<button type="button" class="ui-tab" role="tab" data-tab="${k}" aria-selected="${S.tab === k}" tabindex="${S.tab === k ? 0 : -1}">${k === 'yes' ? 'Owner' : name} <span class="ui-tab__n">${inCol(k).length}</span></button>`).join('');
+}
+/* ---------- One request: words of the tenant, then the next step, then what is known ---------- */
+const PIC = '<svg class="pic" viewBox="0 0 220 165" role="img" aria-label="Photo: a wet patch on the ceiling beside a lamp"><rect width="220" height="165" fill="var(--surface-2)"/><path d="M0 104h220v61H0z" fill="color-mix(in oklab, var(--text) 9%, var(--surface-2))"/><path d="M104 22c26-9 62 0 70 20 7 18-10 34-34 34-14 0-20 8-38 4-21-4-32-20-28-34 3-13 14-19 30-24Z" fill="color-mix(in oklab, var(--warn) 24%, var(--surface-2))"/><path d="M112 34c17-6 39 0 44 13 4 11-7 20-22 20-10 0-13 4-24 2-13-3-20-12-17-21 2-8 9-11 19-14Z" fill="color-mix(in oklab, var(--warn) 40%, var(--surface-2))"/><path d="M52 0v34" stroke="var(--text-muted)" stroke-width="2"/><path d="M34 52c0-10 8-18 18-18s18 8 18 18Z" fill="var(--text-muted)"/><path d="M130 78c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11Z" fill="var(--info)"/></svg>';
+function trades(r) { const t = times(r), o = OWNERS[H(r).own], move = S.mode === 'visit'; return `<form class="next" data-form="book"><div class="sect"><h3 id="tl">${move ? 'Another time' : 'Who can come'}</h3><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="tl">${t.map((x, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="t" value="${i}"${i ? '' : ' checked'}><span class="ui-choice__text"><span>${x.name}</span><span class="ui-small ui-muted">${Up(day(x.on))}, ${x.slot}${x.call ? `. Call-out ${cash(x.call)}` : ''}</span></span></label>`).join('')}</div></div>
+  ${move ? `<div class="go"><button class="ui-btn ui-btn--primary">Change${H(r).tenant ? ` and tell ${nick(r)}` : ' the visit'}</button><button class="ui-btn" type="button" data-act="keep">Keep the visit</button></div></form>` : `<div class="ui-field"><label class="ui-label" for="cost">What it may cost <span class="ui-label__hint">Optional</span></label><div class="ui-control" style="max-width:180px"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="cost" inputmode="decimal" value="${r.agreed ? r.cost : ''}" aria-describedby="costH"></div><p class="ui-help" id="costH">${r.agreed ? `${o} agreed to ${cash(r.cost)}.` : r.how === 'now' ? 'An emergency never waits for the owner. We tell them afterwards.' : `Over ${cash(LIMIT)} the owner has to agree first.`}</p></div>
+  <div class="go"><button class="ui-btn ui-btn--primary" id="bookGo">Book${H(r).tenant ? ` and tell ${nick(r)}` : ''}</button></div></form>`}`; }
+function nextStep(r) {
+  const o = OWNERS[H(r).own];
+  if (r.stage === 'new' || S.mode === 'book' || S.mode === 'visit') return trades(r);
+  if (r.stage === 'yes') return `<div class="next"><div class="sect"><h3>${o} has to agree to ${cash(r.cost)}</h3><p>Asked ${r.asked === TODAY ? 'today' : `on ${near(r.asked)}, ${plural(gap(r.asked, TODAY), 'day')} ago`}. No answer yet.</p></div><div class="go"><button class="ui-btn ui-btn--primary" type="button" data-act="yes">The owner said yes</button><button class="ui-btn" type="button" data-act="again">Ask again</button><button class="ui-btn ui-btn--danger-quiet" type="button" data-act="no">The owner said no</button></div></div>`;
+  if (r.stage === 'booked') return `<form class="next" data-form="done"><div class="sect"><h3>${r.who} ${r.when < TODAY ? 'came' : 'comes'} ${day(r.when)}, ${r.slot}</h3><p class="muted">${H(r).tenant ? `${nick(r)} knows. They ring before they come.` : 'The home is empty. The key is here.'}</p></div>${S.mode === 'done' ? `<div class="ui-field"><label class="ui-label" for="cost">What it cost</label><div class="ui-control" style="max-width:180px"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="cost" inputmode="decimal" value="${r.cost ?? ''}" aria-describedby="costH"></div><p class="ui-help" id="costH">Goes on the statement of ${o}. Leave it empty if there is no invoice yet.</p></div><div class="go"><button class="ui-btn ui-btn--primary">Mark as done</button></div>` : `<div class="go"><button class="ui-btn ui-btn--primary" type="button" data-act="finish">Mark as done</button><button class="ui-btn" type="button" data-act="rebook">Change the visit</button></div>`}</form>`;
+  return `<div class="next"><div class="sect"><h3>Done ${near(r.when)}</h3><p>${r.who}. ${r.cost ? `${cash(r.cost)}, on the statement of ${o}.` : 'No invoice yet.'}</p></div><div class="go"><button class="ui-btn" type="button" data-act="reopen">It is broken again</button></div></div>`;
+}
+function drawOne() {
+  const r = rep(S.id), h = H(r); $('#oneT').textContent = r.what; $('#oneS').textContent = `${r.home}, ${HOW[r.how].toLowerCase()}`;
+  const hist = [[`${near(r.on).replace(/^\w+ /, '')}, ${r.at}`, h.tenant ? `${h.tenant} reported it` : 'You wrote it down'], r.asked && [near(r.asked).replace(/^\w+ /, ''), `${OWNERS[h.own]} was asked for ${cash(r.cost)}`], r.agreed && [near(TODAY).replace(/^\w+ /, ''), 'The owner said yes'], r.who && [r.stage === 'done' ? near(r.when).replace(/^\w+ /, '') : r.bookedOn ? near(r.bookedOn).replace(/^\w+ /, '') : near(plus(r.on, 1)).replace(/^\w+ /, ''), r.stage === 'done' ? `${r.who} finished it` : `${r.who} booked`]].filter(Boolean);
+  $('#oneB').innerHTML = `${SAY[r.id] ? `<div class="sect"><blockquote class="words"><p>${h.tenant ? `“${SAY[r.id]}”` : SAY[r.id]}</p><p class="muted s13">${h.tenant ? `${esc(h.tenant)}, ` : ''}${day(r.on)} ${r.at}</p></blockquote>${r.id === 'R1' ? PIC : ''}${h.tenant ? `<div class="who"><span>May use the key: ${r.id === 'R6' ? 'no, ring first' : 'yes'}</span><a class="ui-btn ui-btn--sm" href="tel:${h.phone.replace(/ /g, '')}">${I('phone')}Ring ${nick(r)}</a></div>` : ''}</div>` : ''}${KNOW[r.id] && r.stage !== 'done' ? `<div class="sect"><h3>Good to know</h3><p>${KNOW[r.id]}</p></div>` : ''}${nextStep(r)}<div class="sect"><h3>What happened</h3><ol class="hist">${hist.map(([a, b]) => `<li><time>${a}</time><span>${esc(b)}</span></li>`).join('')}</ol></div>`;
+}
+const openOne = (id, mode = null) => { S.id = id; S.mode = mode; drawOne(); if (!$('#one').open) ui.open('one'); };
+const amount = () => { const v = $('#cost')?.value.replace(/[,$\s]/g, ''); return v ? +v : 0; };
+/* Every move goes through here, so that each has the same undo and the same way back to the card */
+function change(r, to, text) { const old = { ...r }; for (const k of ['who', 'when', 'slot', 'agreed', 'asked', 'bookedOn', 'cost']) if (!(k in old)) old[k] = undefined; Object.assign(r, to); S.mode = null; if (to.stage) S.tab = to.stage; draw(); ui.close('one'); $(`[data-open="${r.id}"]`)?.focus({ preventScroll: true }); ui.toast(text, { action: 'Undo', ms: 10000, onAction() { Object.assign(r, old); if (to.stage) S.tab = old.stage; draw(); $(`[data-open="${r.id}"]`)?.focus(); } }); }
+/* Moving a card asks for what the new column needs. Nothing moves before it is given */
+function move(id, to) { const r = rep(id); if (r.stage === to) return;
+  if (to === 'booked') return openOne(id, 'book');
+  if (to === 'yes') { openOne(id, 'book'); $('#costH').textContent = `Enter more than ${cash(LIMIT)} to ask the owner.`; return $('#cost').focus(); }
+  if (to === 'done') { if (r.stage === 'booked') { openOne(id, 'done'); return $('#cost').focus(); } return ui.toast('Book somebody first. A repair without a visit cannot be done.', { kind: 'warn', replace: 'no' }); }
+  change(r, { stage: 'new', who: undefined, when: undefined, slot: undefined, asked: undefined, agreed: undefined }, `${r.what} is new again${r.who ? `. ${r.who} was told` : ''}`); }
+document.addEventListener('click', (e) => {
+  const mvb = e.target.closest('[data-move]'); if (mvb) { const r = rep(mvb.dataset.move); $('#mv').innerHTML = `<div class="ui-menu__label">Move to</div>${COLS.filter(([k]) => k !== r.stage).map(([k, n]) => `<button class="ui-menu__item" data-to="${k}" data-r="${r.id}"><span>${n}</span></button>`).join('')}`; return; }
+  const to = e.target.closest('[data-to]'); if (to) { ui.hide($('#mv')); return move(to.dataset.r, to.dataset.to); }
+  if (dragged) return; const o = e.target.closest('[data-open]'); if (o) return openOne(o.dataset.open);
+  const tab = e.target.closest('[data-tab]'); if (tab) { S.tab = tab.dataset.tab; draw(); return $(`[data-tab="${S.tab}"]`).focus(); }
+  const a = e.target.closest('[data-act]')?.dataset.act; if (!a) return; const r = rep(S.id), o1 = OWNERS[H(r).own];
+  if (a === 'yes') { r.agreed = true; S.mode = 'book'; drawOne(); $('#oneB input:checked').focus(); ui.say('Now choose who comes'); }
+  if (a === 'again') change(r, { asked: TODAY }, `${o1} was asked again`);
+  if (a === 'no') change(r, { stage: 'new', asked: undefined, cost: undefined }, `${r.what} is back in New`);
+  if (a === 'finish') { S.mode = 'done'; drawOne(); $('#cost').focus(); } if (a === 'rebook') { S.mode = 'visit'; drawOne(); $('#oneB input:checked').focus(); } if (a === 'keep') { S.mode = null; drawOne(); $('[data-act=rebook]').focus(); }
+  if (a === 'reopen') change(r, { stage: 'new', how: 'soon', on: TODAY, at: '2:14 pm', who: undefined, when: undefined }, `${r.what} is open again`);
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'find') { S.q = e.target.value.trim(); draw(); }
+  if (e.target.id === 'cost' && $('#bookGo')) { const r = rep(S.id), over = amount() > LIMIT && r.how !== 'now' && !(r.agreed && amount() <= r.cost); $('#bookGo').textContent = over ? `Ask ${OWNERS[H(r).own]} for ${cash(amount())}` : `Book${H(r).tenant ? ` and tell ${nick(r)}` : ''}`; }
+});
+document.addEventListener('submit', (e) => {
+  e.preventDefault(); const r = rep(S.id), n = amount(); if (Number.isNaN(n) || n < 0) { $('#costH').textContent = 'Write an amount, such as 180.'; $('#cost').setAttribute('aria-invalid', 'true'); return $('#cost').focus(); }
+  if (e.target.dataset.form === 'done') return change(r, { stage: 'done', when: r.when > TODAY ? TODAY : r.when, cost: n || undefined }, `${r.what} is done${n ? `, ${cash(n)}` : ''}`);
+  if (n > LIMIT && r.how !== 'now' && !(r.agreed && n <= r.cost)) return change(r, { stage: 'yes', cost: n, asked: TODAY }, `${OWNERS[H(r).own]} was asked for ${cash(n)}`);
+  const t = times(r)[+$('input[name=t]:checked').value], moved = S.mode === 'visit'; change(r, { stage: 'booked', who: t.name, when: t.on, slot: t.slot, cost: n || r.cost, bookedOn: TODAY }, `${t.name} ${moved ? 'now comes' : 'booked for'} ${day(t.on)}, ${t.slot}`);
+});
+$('#tabs').addEventListener('keydown', (e) => { if (!/^Arrow(Left|Right)$/.test(e.key)) return; const i = COLS.findIndex(([k]) => k === S.tab), n = (i + (e.key === 'ArrowRight' ? 1 : 3)) % 4; e.preventDefault(); S.tab = COLS[n][0]; draw(); $(`[data-tab="${S.tab}"]`).focus(); });
+/* ---------- Dragging with a mouse or pen. A finger scrolls; it has the menu on each card ---------- */
+let drag = null, dragged = false;
+$('#board').addEventListener('pointerdown', (e) => { dragged = false; const c = e.target.closest('.card'); if (!c || e.button || e.pointerType === 'touch' || e.target.closest('.move, .ui-btn--primary') || innerWidth <= 860) return; drag = { c, x: e.clientX, y: e.clientY }; });
+addEventListener('pointermove', (e) => {
+  if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.g) { if (Math.hypot(dx, dy) < 6) return; const b = drag.c.getBoundingClientRect(); drag.g = drag.c.cloneNode(true); drag.g.classList.add('ghost'); Object.assign(drag.g.style, { width: `${b.width}px`, left: `${b.left}px`, top: `${b.top}px` }); document.body.append(drag.g); drag.c.classList.add('is-lifted'); $('#board').classList.add('is-dragging'); drag.c.closest('.col').classList.add('is-from'); dragged = true; getSelection().removeAllRanges(); }
+  drag.g.style.translate = `${dx}px ${dy}px`; const over = document.elementFromPoint(e.clientX, e.clientY)?.closest('.col'); $$('.col').forEach((c) => c.classList.toggle('is-over', c === over && !c.classList.contains('is-from')));
+});
+const stop = (e, ok) => { if (!drag) return; const { g, c } = drag; drag = null; if (!g) return; const over = $('.col.is-over'); g.remove(); c.classList.remove('is-lifted'); $('#board').classList.remove('is-dragging'); $$('.col').forEach((x) => x.classList.remove('is-over', 'is-from')); if (ok && over) move(c.dataset.id, over.dataset.col); setTimeout(() => { dragged = false; }); };
+addEventListener('pointerup', (e) => stop(e, true)); addEventListener('pointercancel', (e) => stop(e, false)); addEventListener('keydown', (e) => { if (e.key === 'Escape' && drag) stop(e, false); });
+$('#board').addEventListener('dragstart', (e) => e.preventDefault()); $('#board').addEventListener('selectstart', (e) => { if (drag) e.preventDefault(); });
+document.addEventListener('ui:state', () => { const s = ui.state;
+  if (s === 'nothing-open') for (let i = REPAIRS.length; i--;) if (REPAIRS[i].stage !== 'done') REPAIRS.splice(i, 1);
+  if (s === 'nothing-found') { S.q = 'roof'; $('#find').value = 'roof'; }
+  if (s === 'waiting-for-owner') S.tab = 'yes'; draw(); if (s === 'booking-a-visit') queueMicrotask(() => openOne('R1')); if (s === 'waiting-for-owner') queueMicrotask(() => openOne('R3')); });
+</script>
+</body>
+</html>

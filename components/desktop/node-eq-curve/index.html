@@ -90,7 +90,7 @@
   .neq-fields { display: flex; gap: 4px; margin-right: auto; }
   .neq-field { width: 108px; height: 50px; border-radius: 9px; padding: 7px 10px; cursor: ew-resize; touch-action: none; position: relative; overflow: hidden; background: color-mix(in srgb, var(--text) 7%, transparent); }
   .neq-field:hover { background: color-mix(in srgb, var(--text) 12%, transparent); }
-  .neq-field span { display: block; font-size: 12px; color: var(--text-muted); }
+  .neq-field span { display: block; font-size: 12px; color: color-mix(in srgb, var(--text-muted) 65%, var(--text)); }
   .neq-field b { display: block; font-size: 15px; line-height: 20px; font-weight: 600; }
   .neq-field u { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; transform-origin: left; background: var(--c); }
   .neq-field[aria-disabled="true"] { cursor: default; } .neq-field[aria-disabled="true"] u { display: none; }
@@ -351,6 +351,7 @@
     el.addEventListener('keydown', (e) => {
       const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 6, PageDown: -6 }[e.key];
       if (e.key === 'Enter') { e.preventDefault(); openEdit(key, el); }
+      if (!e.ctrlKey && !e.metaKey && !e.altKey && (key === 'f' ? /^[\da-g.]$/i : /^[\d.+-]$/).test(e.key)) { e.stopPropagation(); openEdit(key, el); return; } // just start typing: the key lands in the field
       if (!d || e.ctrlKey || e.metaKey) return; e.preventDefault(); e.stopPropagation(); if (el.ariaDisabled === 'true') return;
       const k = d * (e.shiftKey ? 0.2 : 1); nudge(key === 'f' ? k / 12 : 0, key === 'g' ? k * 0.5 : 0, key === 'q' ? k : 0, 'field' + key);
     });
@@ -439,19 +440,21 @@
       if (freqs[i] < 90 || s[i] < s[i - 1] || s[i] <= s[i + 1] || s[i] < -SPEC_DB + 14) continue;
       let l = i, r = i, lo = s[i], ro = s[i]; // prominence: how far down before the ground rises higher than this peak
       while (l > 0 && s[l] <= s[i]) lo = Math.min(lo, s[l--]); while (r < cols - 1 && s[r] <= s[i]) ro = Math.min(ro, s[r++]);
-      const prom = s[i] - Math.max(lo, ro); if (prom < 6) continue;
-      let a = i, b = i; while (a > 0 && s[a] > s[i] - 6) a--; while (b < cols - 1 && s[b] > s[i] - 6) b++;
+            let a = i, b = i; while (a > 0 && s[a] > s[i] - 6) a--; while (b < cols - 1 && s[b] > s[i] - 6) b++;
       let top = i; for (let k = i - 3; k <= i + 3; k++) if (frozenPre[k] > frozenPre[top]) top = k;
+      const prom = frozenPre[top] - Math.max(lo, ro); if (prom < 7) continue; // the height you see: smoothing alone would hide a thin whistle
       let sum = 0, wt = 0; for (let k = Math.max(0, top - 9); k <= Math.min(cols - 1, top + 9); k++) { const w = 10 ** ((frozenPre[k] - frozenPre[top]) / 5); sum += w * k; wt += w; } // centre of the peak, finer than a column
       const f = fOf(PL + sum / wt * STEP); found.push({ i: top, f, prom, q: clamp(f / (freqs[b] - freqs[a]) * 0.6, 1.2, 9) });
     }
     found.sort((a, b) => b.prom - a.prom);
-    const pick = []; for (const p of found) if (pick.length < 4 && pick.every((o) => Math.abs(o.i - p.i) * STEP > 70)) pick.push(p);
+    const pick = []; for (const p of found) if (pick.length < 5 && pick.every((o) => Math.abs(o.i - p.i) * STEP > 70)) pick.push(p);
     peaks = pick.sort((a, b) => a.i - b.i);
     $('peaks').replaceChildren(...peaks.map((p, k) => {
       const el = document.createElement('button'); el.type = 'button'; el.className = 'neq-peak'; el.innerHTML = `<b>${p.f >= 1000 ? (p.f / 1000).toFixed(2) + 'k' : Math.round(p.f)}</b>`; el.style.animationDelay = `${k * 45}ms`;
       el.setAttribute('role', 'slider'); el.setAttribute('aria-label', `Peak at ${fmtF(p.f)}`); el.setAttribute('aria-valuemin', -30); el.setAttribute('aria-valuemax', 30); el.setAttribute('aria-valuenow', 0); el.setAttribute('aria-valuetext', 'untouched');
       el.addEventListener('keydown', (e) => {
+        const side = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+        if (side) { e.preventDefault(); e.stopPropagation(); peaks[k + side]?.el.focus(); return; }
         const d = { ArrowDown: -1, ArrowUp: 1, PageDown: -6, PageUp: 6 }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation();
         pullPeak(p, (byId(p.band)?.g || 0) + d, 'peak' + k);
       });
@@ -571,7 +574,8 @@
   }
   stage.addEventListener('pointerleave', () => { if (drag) return; hover = null; stopDwell(); thaw(); dirty = true; });
   stage.addEventListener('dblclick', (e) => {
-    const p = at(e), dot = e.target.closest('.neq-dot'); if (e.altKey || e.shiftKey || e.target.closest('.neq-peak') || e.target === $('in')) return;
+    const p = at(e), under = document.elementFromPoint(e.clientX, e.clientY) || e.target, dot = under.closest('.neq-dot'); // the pointer is captured, so e.target is always the stage
+    if (e.altKey || e.shiftKey || under.closest('.neq-peak') || under === $('in')) return;
     if (dot) { select(+dot.dataset.id); openEdit('f', dot); return; }
     if (p.y < PT - 14 || p.y > PB + 14) return;
     const f = clamp(fOf(p.x), F0, F1), type = f < 35 ? 'lowcut' : f > 14000 ? 'highcut' : p.y > PB - (PB - PT) / 4 ? 'notch' : 'bell';
@@ -600,6 +604,7 @@
     if (k === 'n' || k === 'N') return addBtn.click();
     if ((k === 'b' || k === 'B') && active) return toggle(active);
     const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[k];
+    if (d && onButton && !$('slots').contains(onButton)) return; // a toolbar button has the focus: moving a band from there would be a surprise
     if (d && sel.size) { e.preventDefault(); const s = e.shiftKey ? 0.2 : 1; nudge(d[0] / 12 * s, d[1] * 0.5 * s, 0, 'key' + d); }
     else if (k === '[' || k === ']') nudge(0, 0, k === '[' ? 1 : -1, 'keyq');
     else if (k === 'Delete' || k === 'Backspace') { e.preventDefault(); remove(); }

@@ -16,7 +16,7 @@
   }
   .vbl [hidden] { display: none !important; }
   .vbl button { border: 0; padding: 0; background: none; cursor: pointer; touch-action: manipulation; }
-  .vbl-live { position: absolute; inset: 0; display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 12px; padding: 20px 16px 20px; pointer-events: none; }
+  .vbl-live { position: absolute; inset: 0; display: grid; grid-template: auto auto 1fr auto auto / minmax(0, 1fr); gap: 12px; padding: 20px 16px 20px; pointer-events: none; }
   .vbl-live > * { position: relative; }
   .vbl-live button { pointer-events: auto; }
   .vbl-sky, .vbl-stage { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -34,13 +34,14 @@
   .vbl-round[aria-pressed="true"] { color: var(--accent); }
   .vbl-round svg, .vbl-disc svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-  .vbl-facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-radius: 20px; }
+  .vbl-facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-radius: 20px; overflow: hidden; }
   .vbl-facts div { padding: 8px 4px 9px; text-align: center; border-left: 1px solid var(--border); }
   .vbl-facts div:first-child { border-left: 0; }
   .vbl-facts dd { margin: 0; font-size: 17px; line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .vbl-facts dt { font-size: 12px; line-height: 16px; color: var(--text-muted); }
-  .vbl-facts .is-fresh dd { animation: vbl-fresh 1.6s var(--ease-out); }
-  @keyframes vbl-fresh { 0%, 45% { background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 5px var(--accent); border-radius: 4px; } }
+  .vbl-facts .is-fresh { animation: vbl-fresh 1.6s var(--ease-out); } .vbl-facts .is-fresh dt { animation: vbl-fresh-dt 1.6s var(--ease-out); }
+  @keyframes vbl-fresh { 0%, 45% { background: var(--accent); color: var(--on-accent); } }
+  @keyframes vbl-fresh-dt { 0%, 45% { color: var(--on-accent); } }
 
   /* One plate between the two sides. Juniper's words sit on top, yours at the bottom. */
   .vbl-mid { align-self: center; padding: 16px 18px 14px; border-radius: 28px; }
@@ -90,7 +91,7 @@
   /* Transcript */
   .vbl-after { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; background: var(--bg); }
   .vbl-after header { display: flex; align-items: center; gap: 12px; padding: 24px 20px 12px; }
-  .vbl-after h1 { margin: 0; font: 600 24px/30px var(--font-display); }
+  .vbl-after h1 { margin: 0; outline: 0; font: 600 24px/30px var(--font-display); }
   .vbl-after header p { margin: 2px 0 0; font-size: 14px; color: var(--text-muted); }
   .vbl-after header div { flex: 1; }
   .vbl .vbl-jump { min-height: 48px; padding: 0 16px; border-radius: 24px; background: var(--accent-2); color: var(--on-accent-2); font-size: 14px; font-weight: 600; white-space: nowrap; }
@@ -105,8 +106,9 @@
   .vbl-cut.is-found { background: var(--accent-2); color: var(--on-accent-2); }
   .vbl-after footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 16px 24px; border-top: 1px solid var(--border); }
 
-  @media (min-width: 700px) { .vbl-live, .vbl-after { max-width: 620px; margin: auto; } }
+  @media (min-width: 700px) { .vbl-live, .vbl-after { max-width: 620px; margin: auto; } .vbl-sheet { max-width: 620px; margin: auto auto 0; } }
   @media (max-height: 760px) { .vbl-live { gap: 8px; padding-block: 12px; } .vbl-cap { height: 64px; } .vbl-facts { display: none; } }
+  @media (max-width: 359px) { .vbl-chips { flex-wrap: nowrap; justify-content: flex-start; min-height: 48px; margin: 0 -16px; padding: 0 16px; align-items: flex-end; overflow-x: auto; scrollbar-width: none; } .vbl-chips button { flex: none; } } /* one row that slides, or the phrases cover the words */
   @media (prefers-reduced-motion: reduce) { .vbl *, .vbl *::after { animation-duration: .01s !important; transition: none !important; } }
 </style>
 
@@ -180,7 +182,7 @@
   const set = { cut: true, slow: false, sound: false };
   function fresh() {
     r = { n: 4, wine: true }; at = 0; pending = []; going = true; bridge = 0; log = []; clock = 0;
-    S = { phase: 'gap', wait: 0.7, cur: null, you: null, muted: false, held: false, heldFor: 0, offline: !navigator.onLine, latch: false, ended: false, duck: 0, nudge: '', nudgeFor: 0, echo: 0 };
+    S = { phase: 'gap', wait: 0.7, cur: null, you: null, muted: false, held: false, heldFor: 0, offline: !navigator.onLine, latch: false, ended: false, duck: 0, nudge: '', nudgeFor: 0, echo: 0, stopped: -9, resumed: -9 };
   }
 
   /* ---- understanding ---- */
@@ -308,16 +310,21 @@
   const ALOUD = () => r.n === 4 && r.wine ? ['Hang on,', "there are six of us", 'and nobody wants wine.'] : ['Hmm, two things.', 'What was the oven temperature?', 'And can you slow down?'];
   let press = null;
   function pressDown(x, y, id) {
-    if (S.ended || press) return;
+    if (S.ended || press || (S.phase === 'speaking' && clock - S.resumed < 0.4)) return; // the second half of a double tap
     if (S.held) return nudge('On hold. Press Resume first', 'hold');
-    press = { x, y, id, t: 0 };
-    if (S.phase === 'speaking' || (S.phase === 'gap' && log.length)) { if (S.phase === 'gap') pending = []; yieldTurn('tap'); going = false; paint(); }
+    // Stopping must never be a dead end: once Juniper waits, the same tap lets her go on. Not within a double tap.
+    press = { x, y, id, t: 0, go: S.phase === 'listening' && at < RECIPE.length && clock - S.stopped > 0.7 };
+    if (S.phase === 'speaking' || (S.phase === 'gap' && log.length)) { if (S.phase === 'gap') pending = []; yieldTurn('tap'); going = false; S.stopped = clock; paint(); if (!hf.preview) hf.announce('Juniper stopped. Press again to carry on'); }
     else if (S.phase === 'thinking') { S.you && log.push({ who: 'u', text: S.you.words.slice(0, S.you.said).join(' ') }); S.you = null; S.phase = 'listening'; paint(); }
   }
-  function pressUp(id) {
+  function pressUp(id, tapped) {
     if (!press || press.id !== id) return;
+    const go = press.go && tapped;
     press = null;
-    if (!S.latch) return;
+    if (!S.latch) {
+      if (go && S.phase === 'listening') { if (S.offline) return nudge('No connection yet'); going = true; pending = []; S.resumed = clock; S.nudge = ''; next(); }
+      return;
+    }
     S.latch = false;
     if (S.phase === 'user') { S.you.script = null; S.you.words.length = S.you.said; S.you.silence = 1.2; }
     paint();
@@ -412,8 +419,8 @@
     else if (p === 'user') { side = 'u'; label = 'You are talking'; hint = S.latch ? 'Your turn stays open until you let go' : ''; }
     else if (p === 'thinking') { label = 'Juniper is thinking'; }
     else if (talking || p === 'gap') { side = 'j'; label = 'Juniper is talking'; hint = S.muted ? 'You are muted, Juniper can still talk' : set.cut ? 'Talk or tap to cut in' : 'Tap to cut in'; }
-    else if (S.muted) { label = 'Muted'; hint = 'Unmute to say something'; }
-    else { side = 'u'; label = 'Listening'; hint = S.latch ? 'Your turn stays open until you let go' : at < RECIPE.length ? 'Juniper stopped for you' : 'Ask anything about the stew'; }
+    else if (S.muted) { label = 'Muted'; hint = at < RECIPE.length ? 'Unmute to talk, or tap to carry on' : 'Unmute to say something'; }
+    else { side = 'u'; label = 'Listening'; hint = S.latch ? 'Your turn stays open until you let go' : at < RECIPE.length ? 'Talk, or tap to carry on' : 'Ask anything about the stew'; }
     $('state').dataset.side = side;
     put($('state').children[1], label);
     $('state').lastChild.hidden = !S.held;
@@ -421,6 +428,8 @@
     $('hint').classList.toggle('is-nudge', !!S.nudge);
     $('live').classList.toggle('is-held', S.held || S.offline);
 
+    const label2 = `Conversation. ${p === 'listening' && at < RECIPE.length ? 'Press to let Juniper carry on' : 'Press to stop Juniper'}, press and hold to keep your turn`;
+    if ($('stage').getAttribute('aria-label') !== label2) $('stage').setAttribute('aria-label', label2);
     $('mute').setAttribute('aria-pressed', S.muted);
     put($('mute').lastElementChild, S.muted ? 'Muted' : 'Mute');
     $('slash').style.display = S.muted ? '' : 'none';
@@ -461,12 +470,13 @@
 
   /* ---- the horizon: two tides of light. Whoever has the turn pushes the other back ---- */
   const sky = $('sky'), g = sky.getContext('2d');
-  let W = 0, H = 0, col = {}, tideJ = 0.2, tideU = 0.2, vU = 0, time = 0, flat = 0;
+  let W = 0, H = 0, floor = 0.24, col = {}, tideJ = 0.2, tideU = 0.2, vU = 0, time = 0, flat = 0;
   function readColours() { const c = getComputedStyle(document.documentElement); for (const k of ['accent', 'accent-2', 'text-muted']) col[k] = c.getPropertyValue('--' + k).trim(); draw(0); }
   function size() {
     const d = Math.min(2, devicePixelRatio || 1);
     W = sky.clientWidth; H = sky.clientHeight;
     if (!W) return;
+    floor = clamp(1 - ($('mute').parentElement.offsetTop - 6) / H, 0.05, 0.5); // a muted side lies flat just above the buttons, not through the phrases
     sky.width = W * d; sky.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
     draw(0);
   }
@@ -491,7 +501,7 @@
   function draw(dt) {
     if (!W) return;
     const p = S.phase, j = p === 'speaking' || (p === 'gap' && log.length), u = p === 'user' || S.latch;
-    const wantJ = j ? 0.47 : p === 'thinking' ? 0.24 : 0.1, wantU = S.muted ? 0.24 : u ? 0.5 : p === 'listening' ? 0.36 : p === 'thinking' ? 0.2 : 0.2;
+    const wantJ = j ? 0.47 : p === 'thinking' ? 0.24 : 0.1, wantU = S.muted ? floor : u ? 0.5 : p === 'listening' ? 0.36 : p === 'thinking' ? 0.2 : 0.2;
     if (hf.reducedMotion) { tideJ = wantJ; tideU = wantU; flat = S.muted ? 1 : 0; } else if (dt) {
       tideJ += (wantJ - tideJ) * (1 - Math.exp(-dt / (wantJ < tideJ ? 0.045 : 0.2))); // gives way at once, comes back gently
       for (let i = 0; i < 3; i++) { vU += (190 * (wantU - tideU) - 17 * vU) * dt / 3; tideU += vU * dt / 3; }
@@ -571,7 +581,7 @@
     paint();
   }
   addEventListener('offline', () => { S.offline = true; S.latch = false; press = null; hush(); paint(); hf.announce('Connection lost'); });
-  addEventListener('online', () => { S.offline = false; if (!S.held) again(); paint(); hf.announce('Back online'); });
+  addEventListener('online', () => { S.offline = false; S.nudge = ''; if (!S.held) again(); paint(); hf.announce('Back online'); });
 
   let jumped = -1;
   function end() {
@@ -623,10 +633,10 @@
     $('stage').setPointerCapture(e.pointerId);
     pressDown(e.offsetX, e.offsetY, e.pointerId);
   });
-  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) $('stage').addEventListener(t, (e) => pressUp(e.pointerId));
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) $('stage').addEventListener(t, (e) => pressUp(e.pointerId, t === 'pointerup'));
   $('stage').addEventListener('contextmenu', (e) => e.preventDefault());
   // Pressed by assistive technology, which sends a click without a pointer or key.
-  $('stage').addEventListener('click', (e) => { if (!e.detail && !e.pointerType) { pressDown(W / 2, H / 2, 'at'); pressUp('at'); } });
+  $('stage').addEventListener('click', (e) => { if (!e.detail && !e.pointerType) { pressDown(W / 2, H / 2, 'at'); pressUp('at', true); } });
   $('chips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) speak(b.textContent); });
   $('mute').addEventListener('click', mute);
   $('hold').addEventListener('click', hold);
@@ -647,11 +657,11 @@
     if (e.ctrlKey || e.metaKey || e.altKey || $('sheet').open || S.ended) return;
     const k = e.key.toLowerCase();
     if (e.key === ' ' && free(e)) { e.preventDefault(); if (!e.repeat) pressDown(W / 2, H * 0.56, 'key'); return; }
-    if (e.key === 'Enter' && e.target === $('stage')) { e.preventDefault(); if (!e.repeat) { pressDown(W / 2, H * 0.56, 'key'); pressUp('key'); } return; }
+    if (e.key === 'Enter' && free(e)) { e.preventDefault(); if (!e.repeat) { pressDown(W / 2, H * 0.56, 'key'); pressUp('key', true); } return; }
     if (e.repeat) return;
     if (k === 'm') mute(); else if (k === 'h') hold(); else if (k === 'c') caps(); else if (e.key === 'Escape') { e.preventDefault(); end(); }
   });
-  addEventListener('keyup', (e) => { if (e.key === ' ') { if (free(e) && !S.ended) e.preventDefault(); pressUp('key'); } });
+  addEventListener('keyup', (e) => { if (e.key === ' ') { if (free(e) && !S.ended) e.preventDefault(); pressUp('key', true); } });
   addEventListener('blur', () => pressUp('key'));
 
   /* ---- start ---- */

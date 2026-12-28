@@ -110,7 +110,7 @@
   <header class="lcc-top"><b>Trestle</b><span>Repair cafe layout</span></header>
   <div class="lcc-crew" id="lcc-crew" role="group" aria-label="On this board"></div>
   <div class="lcc-tools" id="lcc-tools" role="toolbar" aria-label="Board">
-    <button class="lcc-go" id="lcc-go" type="button" aria-keyshortcuts="/">Cursor chat <kbd>/</kbd></button>
+    <button class="lcc-go" id="lcc-go" type="button" aria-keyshortcuts="/"><span id="lcc-lead">Cursor chat</span> <kbd>/</kbd></button>
     <div class="lcc-keys" id="lcc-keys" hidden><kbd>Enter</kbd>next<kbd id="lcc-mod">Ctrl Enter</kbd>keep as comment<kbd>Esc</kbd>leave</div>
     <span class="lcc-sep"></span>
     <button type="button" id="lcc-fade"></button>
@@ -216,7 +216,7 @@
 
   function openChat() {
     if (chat.on) return input.focus({ preventScroll: true });
-    chat.on = met = true; chat.last = ''; clear(); bub.hidden = false; $('go').hidden = true; $('keys').hidden = false; kb(you.kb); place();
+    chat.on = met = true; warm(false); chat.last = ''; clear(); bub.hidden = false; $('go').hidden = true; $('keys').hidden = false; kb(you.kb); place();
     input.placeholder = 'Say something'; grow();
     if (!calm()) bub.animate([{ transform: 'scale(.3)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: getComputedStyle(root).getPropertyValue('--ease-spring') });
     if (!hf.preview) input.focus({ preventScroll: true }); wake();
@@ -226,6 +226,9 @@
     chat.on = false; const inside = root.contains(document.activeElement) && document.activeElement === input; bub.hidden = true; $('go').hidden = false; $('keys').hidden = true; kb(you.kb);
     if (inside) { input.blur(); if (back && you.kb) $('go').focus({ preventScroll: true }); }
   }
+  /* It faded while you were thinking. For half a minute the next letter still opens a bubble, and the button says so. */
+  const WARM = 30000; let cooling = 0;
+  function warm(on) { clearTimeout(cooling); chat.warm = on; $('lead').textContent = on ? 'Just keep typing' : 'Cursor chat'; if (on) { chat.gone = now(); cooling = setTimeout(warm, WARM, false); } }
   const value = () => input.value.replace(/\s+/g, ' ').trim();
   function clear() { input.value = ''; chat.at = now(); chat.handled = new Set(); chat.t = now(); grow(); }
   function grow() { $('grow').dataset.v = input.value || input.placeholder; const left = CAP - input.value.length; $('left').textContent = input.value && left <= WARN ? left : ''; if (chat.on) place(); }
@@ -255,7 +258,7 @@
   function pin(who, str, when, x, y, on, show) {
     const el = document.createElement('div'); el.className = 'lcc-pin'; el.style.setProperty('--who', who ? who.colour : 'var(--accent)'); el.style.setProperty('--ink', who ? who.ink : 'var(--on-accent)');
     const name = who ? who.name : 'You'; el.innerHTML = `<button type="button" aria-expanded="false"></button><div class="lcc-card"><p></p><div><span>${name}, ${when}</span><button type="button">Delete</button></div></div>`;
-    const b = el.firstChild; b.textContent = name[0]; b.setAttribute('aria-label', `Comment by ${name}: ${str}`); el.querySelector('p').textContent = str; air.append(el);
+    const b = el.firstChild; b.textContent = who ? name[0] : 'Me'; b.setAttribute('aria-label', `Comment by ${name}: ${str}`); el.querySelector('p').textContent = str; air.append(el);
     const it = { el, who, x, y, on, stuck: false, card: el.lastChild }; if (on) { it.x -= on.x; it.y -= on.y; }
     const open = (v) => { el.classList.toggle('is-open', v); b.setAttribute('aria-expanded', v); };
     b.addEventListener('click', () => { it.stuck = !it.stuck; open(it.stuck); }); el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') open(true); }); el.addEventListener('pointerleave', () => { if (!it.stuck) open(false); });
@@ -288,7 +291,8 @@
       start(a, async () => { const was = { x: n.x, y: n.y }; await nap(a, 200); await grab(a, n);
         for (let i = 0; i < 18; i++) { const w = value2(); if (/\b(left|right|up|down)\b/.test(w)) break; if (now() - rest > 700 && !at2(n)) break; await nap(a, 150); } // holds it, watching where you point next
         const w = value2(), p = toWorld(you.x, you.y), way = /\bleft\b/.test(w) ? [-170, 0] : /\bright\b/.test(w) ? [170, 0] : /\bup\b/.test(w) ? [0, -130] : /\bdown\b/.test(w) ? [0, 130] : null;
-        const to = way ? { x: n.x + way[0], y: n.y + way[1] } : !at2(n) ? { x: p.x - NW / 2, y: p.y - NH / 2 } : { x: n.x + (n.x < 560 ? 120 : -120), y: n.y + 24 };
+        const hits = (k) => notes.some((o) => o !== n && Math.abs(o.x - n.x - way[0] * k) < NW + 8 && Math.abs(o.y - n.y - way[1] * k) < NH + 8); let far = 1; if (way) while (far > .3 && hits(far)) far -= .05; // stops short of the next note
+        const to = way ? { x: n.x + way[0] * far, y: n.y + way[1] * far } : !at2(n) ? { x: p.x - NW / 2, y: p.y - NH / 2 } : { x: n.x + (n.x < 560 ? 120 : -120), y: n.y + 24 };
         await go(a, to.x - a.hold.ox, to.y - a.hold.oy, .85); await nap(a, 140); letGo(a); lastMove = { a, n, x: was.x, y: was.y, t: clock }; say(`${a.name} moved ${n.name}`);
         await talk(a, pick(['like this?', 'here ok?'])); }, 3); return;
     }
@@ -349,7 +353,7 @@
       $('ring').setAttribute('stroke-dashoffset', 1 - left); bub.style.opacity = quiet > L - 1000 ? clamp((L - quiet) / 1000, 0, 1) * .8 + .2 : 1;
       if (v && (/[\s,.?!]$/.test(input.value) || t - chat.t > 450)) heard(v, t - chat.t > 450 ? 'pause' : 'word');
       if (v) trail = v.toLowerCase();
-      if (quiet > L) { if (hf.preview) clear(); else if (v) { leave(v, 0); heard(v, true); input.value = ''; closeChat(); chat.gone = now(); } else closeChat(); }
+      if (quiet > L) { if (hf.preview) clear(); else { if (v) { leave(v, 0); heard(v, true); input.value = ''; } closeChat(); warm(true); } }
       if (calm()) bub.style.rotate = ''; else { you.vs += ((clamp(-you.vx * .55, -7, 7) * (you.fy ? -1 : 1) - you.sway) * 260 - you.vs * 17) * dt; you.sway += you.vs * dt; bub.style.rotate = you.sway.toFixed(2) + 'deg'; }
     }
     you.vx *= Math.exp(-dt * 14);
@@ -364,8 +368,9 @@
     raf = hf.paused ? 0 : requestAnimationFrame(frame);
   }
   function paintView() { world.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.z})`; const g = 28 * view.z; board.style.backgroundSize = `${g}px ${g}px`; board.style.backgroundPosition = `${view.x}px ${view.y}px`; $('fit').textContent = Math.round(view.z * 100) + '%'; $('fit').setAttribute('aria-label', `Zoom ${Math.round(view.z * 100)} percent. Reset view`); }
-  function pan(dx, dy) { view.x = clamp(view.x + dx, -1000 * view.z, 900); view.y = clamp(view.y + dy, -700 * view.z, 600); paintView(); place(); }
-  function zoom(f, x = root.clientWidth / 2, y = root.clientHeight / 2) { const z = clamp(view.z * f, .5, 2), w = toWorld(x, y); view.z = z; view.x = x - w.x * z; view.y = y - w.y * z; paintView(); place(); }
+  function pan(dx, dy) { // a corner of the room always stays in sight, so you can find your way back
+    view.x = clamp(view.x + dx, 200 - 1090 * view.z, root.clientWidth - 200 - 110 * view.z); view.y = clamp(view.y + dy, 200 - 660 * view.z, root.clientHeight - 230 - 95 * view.z); paintView(); place(); }
+  function zoom(f, x = root.clientWidth / 2, y = root.clientHeight / 2) { const z = clamp(view.z * f, .5, 2), w = toWorld(x, y); view.z = z; view.x = x - w.x * z; view.y = y - w.y * z; pan(0, 0); }
   let slide = 0; function glide(x, y, z = view.z) { cancelAnimationFrame(slide); const a = { ...view }, t0 = now(), ms = calm() ? 1 : 380; const step = () => { const u = clamp((now() - t0) / ms, 0, 1), e = 1 - (1 - u) ** 3; view.x = a.x + (x - a.x) * e; view.y = a.y + (y - a.y) * e; view.z = a.z + (z - a.z) * e; paintView(); place(); if (u < 1) slide = requestAnimationFrame(step); }; step(); }
   function fit() { const z = clamp(Math.min(root.clientWidth / 1200, root.clientHeight / 760), .5, 1.6); return [(root.clientWidth - 1200 * z) / 2, (root.clientHeight - 760 * z) / 2, z]; }
 
@@ -386,7 +391,7 @@
     if (e.button || drag) return; const [x, y] = local(e), n = notes.find((q) => q.el === e.target.closest('.lcc-note')); if (mine) drop();
     if (e.pointerType === 'touch') { kb(true); moved(x, y); } drag = { id: e.pointerId, x, y, x0: x, y0: y, n, on: false, touch: e.pointerType === 'touch' }; board.setPointerCapture(e.pointerId);
   });
-  const end = (e) => { if (e.pointerId !== drag?.id) return; const d = drag; drag = null; board.classList.remove('is-pan'); if (d.n) drop(); else if (!d.on && e.type === 'pointerup' && chat.on && !d.touch) closeChat(false); };
+  const end = (e) => { if (e.pointerId !== drag?.id) return; const d = drag; drag = null; board.classList.remove('is-pan'); if (d.n) drop(); else if (!d.on && e.type === 'pointerup' && !d.touch) { closeChat(false); if (chat.warm) warm(false); } };
   board.addEventListener('pointerup', end); board.addEventListener('pointercancel', end);
   board.addEventListener('mousedown', (e) => { if (chat.on) e.preventDefault(); else if (document.activeElement !== document.body) document.activeElement?.blur(); e.preventDefault(); }); // the bubble keeps the keyboard while you pan and drag
   $('tools').addEventListener('mousedown', (e) => { if (chat.on) e.preventDefault(); });
@@ -400,7 +405,9 @@
     const typing = e.target.matches?.('input, textarea'), onNote = e.target.classList?.contains('lcc-note'), loose = e.target === document.body || onNote || e.target === root;
     if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === '/') { e.preventDefault(); openChat(); }
-    else if (e.key.length === 1 && now() - (chat.gone || -1e9) < 2500) openChat(); // it faded while you were thinking: the letter lands in a new bubble
+    else if (chat.warm && (e.key.length === 1 && now() - chat.gone < 2500 || /^[\p{L}1-9]$/u.test(e.key))) openChat(); // the letter lands in the new bubble. Later on, space and the zoom keys mean themselves again
+    else if (chat.warm && e.key === 'Enter' && loose && !mine && now() - chat.gone < 2500) e.preventDefault(); // meant for the bubble that just went, not for the note underneath
+    else if (chat.warm && e.key === 'Escape' && !mine) warm(false);
     else if (DIR[e.key]) { e.preventDefault(); if (!down.has(e.key)) { down.set(e.key, now()); const m = e.shiftKey ? 40 : 8; step(DIR[e.key][0] * m, DIR[e.key][1] * m); } }
     else if ((e.key === ' ' || e.key === 'Enter') && loose) { e.preventDefault(); if (e.repeat) return; if (mine) { say(`${mine.n.name} put down`); drop(); } else { const n = at(toWorld(you.x, you.y)); if (n) { if (!you.kb) kb(true); take(n); say(`${n.name} picked up. Arrow keys move it`); } } }
     else if (e.key === 'Escape' && mine) { say(`${mine.n.name} back where it was`); drop(true); }

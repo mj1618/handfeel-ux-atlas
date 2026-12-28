@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Talks, announcements, project updates and clubs, where the same people come back.
 - Avoid when: Most visitors come from a search for one answer. It may be number 96.
 - Gains: Reads like a talk, and nothing has to be explained; All new posts with one press, together at the end; Works without votes or anybody who sorts
-- Costs: The result of the advice stands 28 posts below the advice; Two talks at once run through each other; A newcomer has to read a lot: 7 screens for 38 posts, 11 on a phone
+- Costs: The result of the advice stands 28 posts below it, a link away; Two talks at once run through each other; A newcomer has to read a lot: 7 screens for 38 posts, 11 on a phone
 - Seen in: Discourse (topic with a timeline), Most forum software
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/chronological-thread.html (add `?state=returning`, `?state=long`, `?state=closed`, `?state=not-sent`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/chronological-thread.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/chronological-thread-phone.jpg)
@@ -37,7 +37,8 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Every post has a number and an address. The number works as a link when somebody writes #20.
-- What is half written is kept for each post, a change to your own post too. After Escape the button says "Go on writing".
+- The accepted answer ends with "Priya tried it. How it went: #30". The number goes to that post.
+- What is half written is kept for each post, a change to your own post too. After Escape the button says "Go on writing", for an answer to the question also the main one at the top.
 - After posting: the page goes to the new post, and a message offers Undo for 6 seconds. Undo brings the text back into the field.
 - Deleted by you: one line in its place with Undo. Deleted by others or removed by a moderator: one line that says which of the two, and the reason. The numbers of the others never change.
 - A reply that arrives while you read waits behind "Show 1 new reply". The page does not move by itself.
@@ -98,8 +99,7 @@ The bar becomes a strip at the bottom: "#12 of 38" and Reply, with a thin line f
 ## Tested by agents, not by people
 
 - Feel: Calm and familiar. Coming back is one press; arriving new means a long read.
-- Reached 10 of 10 goals, 1.5 presses on average, ease 4.7 of 7
-- Easy: One press shows all nine new posts, one after the other; The bar at the side goes to any day, also among 812 posts; The post you answer stays in view above the field
-- Hard: "Answered in #2" leads to the advice, but the result is in #30; The failed attempt is 3.5 screens down at a desk, 5.6 on a phone; Finding what suits a certain shop means reading everything
-- Still open: "Answered in #2" does not mention that the person reported a result later
+- Reached 10 of 10 goals, 2.2 presses on average, ease 4.9 of 7
+- Easy: One press shows all nine new posts, one after the other; The accepted answer links to what came of it; The bar at the side goes to any day, also among 812 posts; The post you answer stays in view above the field
+- Hard: Finding what suits a certain shop means reading everything; 7 screens at a desk, 11 on a phone
 - Verdict: ship

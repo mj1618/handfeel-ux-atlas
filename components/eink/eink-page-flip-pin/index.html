@@ -245,6 +245,7 @@
       const block = paras++ % 3 === 1 ? ['date', `${dated(day += 1)}. Wind ${PICK.w[rnd(6)]}, ${PICK.s[rnd(6)]} sea.`] : ['p', Array.from({ length: 2 + rnd(4) }, sentence).map(cap).join(' ')];
       if (!fits([block]) && block[0] === 'p') break;
     }
+    while (ch.blocks.at(-1)[0] === 'date') ch.blocks.pop(); // no day without its entry at the end of a chapter
     return ch;
   });
 
@@ -325,8 +326,8 @@
       const left = p.len - p.k - 1;
       $('fl').textContent = `Page ${at + 1} of ${N()}`;
       $('fr').textContent = left ? `${Math.max(1, Math.round(left * 1.1))} min left in chapter` : 'Last page of chapter';
-      const t = $('tab'); t.hidden = !old;
-      if (old) { const o = find(old.spot); t.className = `epf-tab ${o <= at ? 'is-left' : 'is-right'}`; t.setAttribute('aria-label', `Back to page ${o + 1}`); put(t, `<svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="${o <= at ? 'M9 1L2 8l7 7M2 8h19' : 'M13 1l7 7-7 7M20 8H1'}" fill="none" stroke="currentColor" stroke-width="3"/></svg>${o + 1}`); }
+      const t = $('tab'), o = old && find(old.spot); t.hidden = !old || o === at; // no way back is needed on the old page itself
+      if (!t.hidden) { t.className = `epf-tab ${o <= at ? 'is-left' : 'is-right'}`; t.setAttribute('aria-label', `Back to page ${o + 1}`); put(t, `<svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="${o <= at ? 'M9 1L2 8l7 7M2 8h19' : 'M13 1l7 7-7 7M20 8H1'}" fill="none" stroke="currentColor" stroke-width="3"/></svg>${o + 1}`); }
       return;
     }
     const grid = view === 'grid', here = at === home;
@@ -395,12 +396,12 @@
   function leave(i, jumped) { // back to reading at page i
     const from = home;
     if (jumped && i !== from) { const here = at; at = from; old = { spot: spot(from), left: 9 }; at = here; }
-    at = home = i; view = 'read'; changed = performance.now(); $('sheet').dataset.is = ''; paint('now'); flash();
+    at = home = i; view = 'read'; changed = performance.now() + 200; /* a slow second tap must not turn the page that was just found again */ $('sheet').dataset.is = ''; paint('now'); flash();
     if (!hf.preview) document.activeElement?.blur();
     say(jumped && old ? `Reading from page ${at + 1}. Page ${from + 1} is kept` : `Back at page ${at + 1}`);
   }
   const back = () => leave(home, false), commit = () => leave(at, at !== home);
-  function swap() { const o = find(old.spot); old = { spot: spot(at), left: 9 }; at = home = o; $('sheet').dataset.is = ''; paint('now'); flash(); say(`Back at page ${at + 1}`); }
+  function swap() { const o = find(old.spot); if (o === at) return; old = { spot: spot(at), left: 9 }; at = home = o; $('sheet').dataset.is = ''; paint('now'); flash(); say(`Back at page ${at + 1}`); }
   function chapter(dir) {
     const p = pages[at];
     if (dir < 0) return go(p.k ? at - p.k : at - 1 - pages[Math.max(0, at - 1)].k);
@@ -429,6 +430,10 @@
     touch = { id: e.pointerId, x: e.clientX, y: e.clientY, on: e.target };
   });
   const box = () => root.getBoundingClientRect();
+  // The panel is 600 x 800. On a smaller or a landscape screen it shrinks, so the bar at the foot stays in reach.
+  let fitted = 1;
+  const fit = () => { fitted = Math.min(1, innerWidth / 600, innerHeight / 800); root.style.zoom = fitted; };
+  fit(); addEventListener('resize', fit);
   addEventListener('pointerup', (e) => {
     if (e.pointerId !== touch?.id) return;
     const { x, y, on } = touch, dx = e.clientX - x, dy = e.clientY - y; touch = null;
@@ -440,7 +445,7 @@
       return;
     }
     if (view !== 'read' || on.closest('button') || tooSoon()) return;
-    const px = x - box().left, py = y - box().top;
+    const px = (x - box().left) / fitted, py = (y - box().top) / fitted;
     if (py < 56 || py > 730) enter(); else turn(px < 200 ? -1 : 1);
   });
   addEventListener('pointercancel', () => { touch = null; });

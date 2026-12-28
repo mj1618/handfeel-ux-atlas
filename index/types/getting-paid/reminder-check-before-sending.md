@@ -4,14 +4,14 @@
 Today's reminders in one list. Those to people who seem to have paid are held back, with the proof.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Schedules look only at the invoice, so a customer whose payment is in the bank but not matched yet is still reminded. A Xero user has asked for a fix. Closest are drafts somebody reviews (Business Central) and a list of invoices that cannot go out (Chaser). We found none that checks unmatched bank lines and shows the line beside the decision. It could fail when bank data is old, when two customers owe the same sum, or when people press Send without reading the held ones.
 
 - Best for: Small teams who match payments every few days and care about not annoying good customers.
 - Avoid when: There is no bank feed, or payments come by card and are recorded at once.
-- Gains: Nobody who has paid is asked again; Settles payments on the way: one press marks the invoice paid; One email per customer, read before it goes
-- Costs: Needs unmatched bank lines in the same product; One more thing to open each day, unless ready ones go by themselves; A held reminder waits until somebody decides
+- Gains: Catches payments that are in the bank but not recorded yet; Settles payments on the way: one press marks the invoice paid; One email per customer, read before it goes
+- Costs: Needs unmatched bank lines in the same product; One more thing to open each day, unless ready ones go by themselves; A promise cannot be noted here: a tick leaves somebody out for one day only
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/reminder-check-before-sending.html (add `?state=email-open`, `?state=bank-not-read`, `?state=sent`, `?state=none-due`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/previews/reminder-check-before-sending.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/previews/reminder-check-before-sending-phone.jpg)
 
@@ -89,3 +89,12 @@ Held ones as blocks: customer, reason, bank line, two buttons side by side. Read
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
 - [Exceptions-only review](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/exceptions-only-review.md) in Bank reconciliation: Sure lines are done for you; you only see the few that need a decision.
 - [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+
+## Tested by agents, not by people
+
+- Feel: Reassuring. The proof stands beside each decision, so pressing Send feels safe.
+- Reached 4 of 10 goals, 1 presses on average, ease 3.9 of 7
+- Easy: Two payments confirmed and six emails sent in three presses; Sure and probable payments are worded differently, with the matching parts marked; Ten seconds to undo after sending
+- Hard: A promise cannot be noted here; On a phone the ready ones start below everything held back, after some scrolling; It needs bank lines in the same product
+- Still open: A promised day can be read here but not set
+- Verdict: ship

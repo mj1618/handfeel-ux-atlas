@@ -4,14 +4,14 @@
 Questions to you stay on top of the chat until you answer them.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. In other chats a question scrolls away like any line, and unread marks clear when it was seen, not when it was answered. Here a question to a named person stays in a list for both sides until it is answered, and the pair is kept. Closest: add-ons for team chats that remind about messages without a reply; they work beside the chat, not in it. It fails when it guesses wrongly, so the person who asks sees a tick before sending, and anybody can add or take off a question.
 
 - Best for: Teams who ask each other for things in chat all day, and people who are often away for hours.
 - Avoid when: The chat is mostly news and small talk, or a task list already holds what people ask for.
 - Gains: What waits for you is there without reading 21 messages; You see which of your own questions nobody answered; Every answer stands beside its question, so it is easy to find again
-- Costs: Takes a quarter of the screen, on a phone more than a third; Works only when questions name a person, or somebody marks them; An answer written without Reply has to be confirmed
+- Costs: Takes a quarter of the screen, on a phone a third; Works only when questions name a person, or somebody marks them; An answer written without Reply has to be confirmed; Opens at the end, so catching up starts with a press back
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/open-questions.html (add `?state=answering`, `?state=you-asked`, `?state=answered`, `?state=nothing-open`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/open-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/open-questions-phone.jpg)
 
@@ -26,7 +26,7 @@ A new idea of this library, not seen in a product yet. In other chats a question
 
 ## Flow
 
-1. Open the chat: the questions for you are on top, the chat is at its end.
+1. Open the chat: the questions for you are on top, the chat is at its end. "21 new messages, back to the first" goes to where you stopped.
 2. Press the question: the chat goes to it and marks it.
 3. Press Answer: a box opens in the same row. Send answer: the answer stands in the chat as a reply, the question leaves the list, Undo for some seconds.
 4. Reply to the question in the chat: it counts as the answer too.
@@ -45,6 +45,8 @@ A new idea of this library, not seen in a product yet. In other chats a question
 - Within 60 px of the end a new message scrolls into view. Further up nothing moves: a button at the bottom centre says "Go to latest", and "2 new messages" once some arrive.
 - Older messages load when the top is nearly reached. They are put in above and the message you read stays at the same place on the screen. At the very start one line says when the conversation began.
 - Enter sends, Shift and Enter makes a new line. With a finger, Enter makes a line and only the button sends. The box grows to 180 px, then scrolls.
+- An edit changes the quote of that message too. The button says "Save" while you edit. Text you had half written when you press Edit comes back after Save or cancel.
+- A half answer is kept for each question when you open another one, change the tab, or an answer arrives.
 
 ## States
 
@@ -88,3 +90,12 @@ Same order, without faces in the list. The tabs share the width. "Hide questions
 - [Assigned comments](https://mj1618.github.io/handfeel-ui-library/index/types/comments/comment-with-a-job.md) in Comments and mentions: Name a person and a day in a comment; it stays on their list until it is done.
 - [Actionable notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/answer-on-the-spot.md) in Notification centres: Approve, decline or reply with buttons in the row.
 - [AI summary inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/summary-first.md) in Inbox pages: A page of things to do and to know, each linked to its message.
+
+## Tested by agents, not by people
+
+- Feel: The only one that tells you who waits. For everything else it is a channel with less room.
+- Reached 12 of 12 goals, 2 presses on average, ease 5.7 of 7
+- Easy: Both people who waited were on screen at once, and each was answered in place; Half answers stayed with their question
+- Hard: It opens at the end, so catching up starts with a press back; On a phone the list leaves about half of the screen for the chat; the date took scrolling through it
+- Still open: A question without a person's name is not listed; Undo of an answer leaves "You deleted this message" in the chat
+- Verdict: ship-with-caveats

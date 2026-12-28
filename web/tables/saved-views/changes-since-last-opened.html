@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saved view with changes since your last visit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the invoice list around the option: the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  .page { display: flex; flex-direction: column; gap: 12px; height: 100dvh; min-width: 0; padding: 24px 32px 0; }
+  .head { display: flex; align-items: center; gap: 4px; min-height: 36px; min-width: 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); min-width: 0; }
+  .bar { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .bar > .find { width: 240px; } .bar > .end { margin-left: auto; display: flex; gap: 8px; }
+  .fbtn { max-width: 230px; } .fbtn > span { overflow: hidden; text-overflow: ellipsis; } .fbtn b { font-weight: var(--fw-medium); } .fbtn.is-on { background: var(--wash-2); }
+  .sum { display: flex; align-items: center; gap: 4px 12px; min-height: 32px; font-variant-numeric: tabular-nums; } .sum p { margin: 0; color: var(--text-muted); } .sum p b { color: var(--text); font-weight: var(--fw-strong); }
+  .wrap { flex: 1; min-height: 0; overflow: auto; margin: -4px -32px 0 0; padding-right: 32px; } .wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .list { table-layout: fixed; width: auto; border-collapse: separate; border-spacing: 0; } .list :is(td, th) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .list tbody tr:hover { background: none; } .list tbody tr:hover .is-pin { background: var(--surface); }
+  .list tbody th { font-weight: var(--fw-medium); } .list .nil { color: var(--text-muted); } .list .is-pin { background: var(--surface); } .list .fill { padding: 0; }
+  .wrap.is-moved .is-edge { box-shadow: inset -1px 0 var(--line-press); } .wrap.is-moved thead .is-edge { box-shadow: inset -1px 0 var(--line-press), inset 0 -1px var(--line-press); }
+  .list thead .ui-sort { max-width: 100%; } .list thead .ui-sort > span { overflow: hidden; text-overflow: ellipsis; }
+  .list .ui-table__group > td { position: static !important; overflow: visible; } .list .ui-table__group > td > span { position: sticky; left: 12px; }
+  .is-new { animation: fresh 1.6s var(--ease-out); } @keyframes fresh { 0%, 40% { background-color: color-mix(in oklab, var(--accent) 14%, var(--surface)); } }
+  @media (prefers-reduced-motion: reduce) { .is-new { animation: none; } }
+  .more { padding: 16px 0 24px; position: sticky; left: 0; width: 100%; text-align: center; }
+  .nothing { padding-block: 48px; }
+  .cards { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .cards > li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .cards .group { padding: 8px 12px; margin-top: 12px; background: var(--bg); color: var(--text-muted); font-size: var(--fs-13); } .cards .group b { color: var(--text); font-weight: var(--fw-strong); }
+  .cards .top { display: flex; justify-content: space-between; gap: 12px; font-weight: var(--fw-medium); } .cards .top > :first-child { min-width: 0; overflow-wrap: anywhere; }
+  .cards dl { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 4px 0 0; font-size: var(--fs-13); } .cards dl > div { display: flex; gap: 5px; min-width: 0; } .cards dt { color: var(--text-muted); } .cards dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .is-drag { position: relative; z-index: 5; background: var(--surface-float); box-shadow: var(--shadow); border-radius: var(--r-md); cursor: grabbing; } .dropline { position: fixed; z-index: 30; background: var(--accent); border-radius: 2px; pointer-events: none; }
+  .is-sorting, .is-sorting * { cursor: grabbing !important; user-select: none; }
+  .ui-menu__item[aria-disabled="true"] { color: var(--text-muted); } .ui-menu__item[data-none="false"] > .ui-icon:first-child { visibility: hidden; } .ui-menu__item[data-none="true"] > .ui-icon:first-child { color: var(--accent); }
+  .cards.is-compact > li:not(.group) { padding-block: 6px; } .cards.is-roomy > li:not(.group) { padding-block: 20px; }
+  .ui-menu .tall { max-height: 300px; overflow: auto; }
+  @media (max-width: 640px) {
+    .page { height: auto; min-height: 100dvh; padding: 16px 16px 32px; } .wrap { overflow: visible; margin: 0; padding: 0; } h1 { font-size: 22px; line-height: 28px; }
+    .bar.filters { overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; } .bar.filters > * { flex: none; } .bar > .find { flex: 1; width: auto; min-width: 0; }
+    .sum { flex-wrap: wrap; }
+  }
+  /* saving a changed view: the same words and rules in every option that has saved views */
+  .change { display: flex; align-items: center; gap: 8px; margin-left: auto; } .change > span { color: var(--text-muted); font-size: var(--fs-13); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+  #p-save { width: 336px; } #p-save form { display: grid; gap: 16px; }
+  .who { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  #note .ui-alert { padding-block: 8px; align-items: center; }
+  @media (max-width: 640px) { .change { margin: 0; width: 100%; flex-wrap: wrap; } .change > span { flex: 1 0 100%; } .change .ui-btn { flex: 1; } #p-save { width: calc(100vw - 16px); max-width: none; } #note .ui-alert { flex-wrap: wrap; } #note .ui-alert__body { flex: 1 1 70%; } }
+
+  /* this option */
+  .crumb { margin: -8px 0 -10px; color: var(--text-muted); font-size: var(--fs-13); }
+  h1 { display: flex; margin-left: -8px; } .title { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 2px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .title:hover, .title[aria-expanded="true"] { background: var(--wash-2); }
+  .title > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .title > .ui-icon { color: var(--text-muted); flex: none; }
+  #p-views { width: 420px; max-width: calc(100vw - 16px); overflow: hidden; } #p-views:popover-open { display: flex; flex-direction: column; max-height: min(560px, calc(100dvh - 96px)); }
+  .find2 { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-bottom: 1px solid var(--line); color: var(--text-muted); flex: none; } .find2 > input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--text); font-size: inherit; }
+  #views { flex: 1; min-height: 0; padding: 4px 6px 6px; background: var(--surface-float); } #views .ui-option { min-height: 48px; gap: 8px; } #views .tick { width: 16px; flex: none; display: grid; } #views .ui-option__end { display: inline-flex; align-items: center; gap: 8px; }
+  .foot { display: flex; gap: 4px; padding: 6px; border-top: 1px solid var(--line); flex: none; } 
+  .fresh { color: var(--text); font-weight: var(--fw-medium); }
+  .head #count { margin: 0 0 0 auto; padding-left: 16px; color: var(--text-muted); text-align: right; font-variant-numeric: tabular-nums; } .head #count b { color: var(--text); font-weight: var(--fw-strong); }
+  .since { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; padding: 8px 8px 8px 14px; border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 7%, var(--surface)); } .since[data-quiet] { background: var(--bg); }
+  .since p { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; min-width: 0; min-height: 32px; } .since .end { margin-left: auto; display: flex; gap: 8px; } .since .hint2 { flex: 1 0 100%; gap: 0 8px; min-height: 0; padding-bottom: 4px; color: var(--text-muted); }
+  .gone { scroll-margin-top: 48px; }
+  .since p { user-select: none; } /* a double press on a button must not select the line */
+  .base { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 2px 6px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .base > span { text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; } .base:hover, .base[aria-expanded="true"] { background: var(--wash-2); } .base > .ui-icon { flex: none; }
+  .since .ui-segment button { font-variant-numeric: tabular-nums; }
+  .named { display: flex; align-items: center; gap: 8px; min-width: 0; } .named > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .named > .ui-badge { flex: none; }
+  .why, .was { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); white-space: normal; } .why { color: var(--text-muted); } .was { color: var(--text); }
+  .list tbody tr > .has-was { background: color-mix(in oklab, var(--accent) 9%, var(--surface)); } .list tbody tr > :is(td, th) { padding-block: 5px; }
+  .list .ui-table__group.gone > td { padding: 0; background: none; } .gone button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--text); font: inherit; font-weight: var(--fw-medium); cursor: pointer; } .gone button:hover { text-decoration: underline; } .gone button .ui-icon { transition: rotate var(--dur-1); } .gone button[aria-expanded="false"] .ui-icon { rotate: -90deg; }
+  .cards dd .was { display: inline; } .cards .has-was { padding: 0 6px; margin-left: -6px; border-radius: var(--r-sm); background: color-mix(in oklab, var(--accent) 9%, var(--surface)); }
+  .cards .top .named { align-items: baseline; flex-wrap: wrap; } .cards .top .named > span:first-child { white-space: normal; }
+  @media (max-width: 640px) { .crumb { margin: 0 0 -10px; } #p-views[popover] { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: 100vw; max-width: none; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; } #p-views:popover-open { max-height: 82dvh; } .find2 { height: 52px; } .find2 > input { font-size: 16px; } .foot { padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); } .title { min-height: 44px; }
+    .head { flex-wrap: wrap; } .head #count { flex: 1 0 100%; margin: 0; padding: 0; text-align: left; } .since { padding: 8px 12px 12px; gap: 8px; } .since p { flex: 1 0 100%; } .base { min-height: 44px; } .since[data-quiet] .base { margin-left: -4px; } .cards .top > .ui-num { text-align: right; } .cards .top > .has-was { margin: 0 -6px 0 0; } .since .ui-segment { flex: 1 0 100%; display: flex; } .since .ui-segment button { flex: 1 1 auto; padding-inline: 4px; min-width: 0; } .since .end { flex: 1; margin: 0; } .since .end .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="crumb">Invoices</p>
+  <div class="head"><h1><button class="title" id="title" data-ui-popover="p-views" data-ui-key="v"><span id="name"></span><i data-ui-icon="chevron-down"></i></button></h1><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="m-view" id="more-view" aria-label="More for this view"><i data-ui-icon="more"></i></button><p id="count"></p></div>
+  <div class="bar filters" id="filters" role="group" aria-label="Filters"></div>
+  <div class="sum" id="sum" hidden><div class="change" id="change" hidden></div></div>
+  <section class="since" id="since" aria-label="What changed in this view"></section>
+  <div id="note" hidden></div>
+  <div class="wrap" id="wrap" tabindex="0" role="region" aria-label="Invoices"></div>
+</main>
+<div class="ui-popover ui-popover--flush" id="p-views" popover aria-label="Views">
+  <label class="find2"><i data-ui-icon="search"></i><input id="vq" type="search" placeholder="Find a view or a person" aria-label="Find a view or a person" role="combobox" aria-expanded="true" aria-controls="views" autocomplete="off"></label>
+  <div class="ui-listbox" id="views" role="listbox" aria-label="Views"></div>
+  <div class="foot"><button class="ui-btn ui-btn--ghost" id="b-new"><i data-ui-icon="plus"></i>New view from this one</button></div>
+</div>
+<div class="ui-menu ui-menu--sheet" id="m-since" popover aria-label="Compare with"></div>
+<div class="ui-popover ui-popover--sheet" id="p-date" popover aria-label="Compare with a date"><div class="ui-cal" id="cal" data-ui-calendar data-min="2026-09-28" data-max="2026-12-28"></div></div>
+<script>
+(() => {
+  /* ================================================================ 480 invoices from one seed, the same in every option */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], byId = (id) => document.getElementById(id);
+  const { icon, escape: esc } = ui, D = ui.date, NOW = D.today();
+  const ME = 'Imogen Kaye', PEOPLE = [ME, 'Priya Raghunathan', 'Malik Osei', 'Rosa Lindqvist', 'Tom Adeyemi'];
+  let seed = 4182;
+  const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const pick = (a) => a[Math.floor(rnd() * a.length)];
+  const NAMES = 'Bellbird Primary School|Northside Dental|Harper Building Supplies|Kestrel Accounting|Marigold Cafe Group|Greenway Property|Summit Physiotherapy|Parkside Hotel|Anchor Freight|Bluegum Early Learning|Riverside Motors|Oakley Legal|City Print Works|Fairview Aged Care|Redwood Kitchens|Station Street Bakery|Lakeside Council|Ashdown Engineering|Beacon Software|Westgate Pharmacy|Brightwater Pools|Hillside Vet Clinic|Millbrook Furniture|Castle Security|Bexley, Thornbury and Partners Property Management|Orchard Fresh Produce|Silverline Electrical|Highfield College|Garden City Florist|Corner Books'.split('|')
+    .map((name) => ({ name, mail: `accounts@${name.toLowerCase().replace(/[^a-z]+/g, '').slice(0, 16)}.example`, state: pick(['VIC', 'VIC', 'VIC', 'NSW', 'NSW', 'QLD', 'SA', 'WA', 'TAS']), owner: pick(PEOPLE), terms: pick([7, 14, 14, 30, 30]) }));
+  const JOBS = 'Office fit-out|Monthly service|Website|Yearly maintenance|New signs|Staff training|Consulting|Equipment hire'.split('|');
+  const ROWS = Array.from({ length: 480 }, (_, i) => {
+    const c = pick(NAMES), issued = D.addDays(NOW, -Math.floor(i * .55 + rnd() * 3)), due = D.addDays(issued, c.terms), late = Math.max(0, Math.round((NOW - due) / 864e5));
+    const total = Math.round(Math.exp(5 + rnd() * 4.6) / 5) * 5 + (rnd() < .3 ? .5 : 0), draft = i < 14 && rnd() < .35;
+    const paidUp = !draft && rnd() < (late ? Math.min(.97, .5 + late / 90) : .3), part = !draft && !paidUp && rnd() < .3;
+    const paid = paidUp ? total : part ? Math.round(total * (.2 + rnd() * .5)) : 0, status = draft ? 'Draft' : paidUp ? 'Paid' : late ? 'Overdue' : part ? 'Part paid' : 'Sent';
+    const behind = status === 'Overdue' ? late : 0, reminders = behind ? Math.min(4, Math.floor(behind / 7 + rnd())) : 0;
+    return { no: `INV-${2480 - i}`, customer: c.name, status, issued, due, late: behind, total, paid, balance: total - paid, subtotal: total / 1.1, tax: total - total / 1.1, owner: c.owner, created: pick(PEOPLE), email: c.mail, state: c.state, project: pick(JOBS), po: rnd() < .5 ? `PO ${10000 + Math.floor(rnd() * 89999)}` : '', terms: `${c.terms} days`, reminders, reminded: reminders ? D.addDays(NOW, -Math.floor(rnd() * 7) - 1) : null, viewed: draft || rnd() < .15 ? null : D.addDays(issued, Math.floor(rnd() * 3)), method: paid ? pick(['Bank transfer', 'Bank transfer', 'Card']) : '' };
+  });
+
+  /* ================================================================ 22 columns */
+  const STATUS = ['Draft', 'Sent', 'Part paid', 'Overdue', 'Paid'], MARK = { Sent: '', 'Part paid': 'part', Overdue: 'bad', Paid: 'done' };
+  const COLS = [['customer', 'Customer', 'text', 220, 'Basics'], ['no', 'Number', 'text', 112, 'Basics'], ['status', 'Status', 'status', 112, 'Basics'], ['issued', 'Issued', 'date', 116, 'Dates'], ['due', 'Due', 'date', 116, 'Dates'], ['owner', 'Owner', 'text', 152, 'People'], ['total', 'Total', 'money', 116, 'Money'], ['balance', 'Balance', 'money', 116, 'Money'],
+    ['paid', 'Paid so far', 'money', 128, 'Money'], ['subtotal', 'Before tax', 'money', 124, 'Money'], ['tax', 'Tax', 'money', 104, 'Money'], ['late', 'Days late', 'num', 112, 'Dates'], ['terms', 'Terms', 'text', 92, 'Dates'], ['viewed', 'Opened by customer', 'date', 180, 'Sending'], ['reminders', 'Reminders sent', 'num', 156, 'Sending'], ['reminded', 'Last reminder', 'date', 140, 'Sending'], ['email', 'Email', 'text', 240, 'People'], ['created', 'Created by', 'text', 152, 'People'], ['state', 'State', 'text', 96, 'Basics'], ['project', 'Project', 'text', 160, 'Basics'], ['po', 'PO number', 'text', 124, 'Basics'], ['method', 'Paid by', 'text', 124, 'Money']]
+    .map(([id, label, type, w, kind]) => ({ id, label, type, w, kind, num: type === 'money' || type === 'num' }));
+  const COL = Object.fromEntries(COLS.map((c) => [c.id, c])), STANDARD = ['customer', 'no', 'status', 'issued', 'due', 'owner', 'total', 'balance'];
+  const day = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === NOW.getFullYear() ? '' : ` ${d.getFullYear()}`}`;
+  const NIL = '<span class="nil" aria-label="None">–</span>';
+  const cell = (r, c) => { const v = r[c.id]; if (v === '' || v == null || (v === 0 && c.type === 'num')) return NIL; return c.type === 'money' ? ui.money(v) : c.type === 'date' ? day(v) : c.type === 'status' ? `<span class="ui-status${MARK[v] ? ` ui-status--${MARK[v]}` : ''}">${v}</span>` : esc(String(v)); };
+  const WAYS = { text: ['A to Z', 'Z to A'], date: ['Earliest first', 'Latest first'], money: ['Smallest first', 'Largest first'], num: ['Smallest first', 'Largest first'], status: ['Draft to paid', 'Paid to draft'] };
+  const way = (id, dir) => WAYS[COL[id].type][dir > 0 ? 0 : 1];
+
+  /* ================================================================ a look: what is filtered, sorted, grouped and shown */
+  const look = (o = {}) => ({ status: [], due: '', owner: '', state: '', min: '', sort: ['issued', -1], group: '', dens: '', cols: [...STANDARD], pins: 1, w: {}, ...structuredClone(o) });
+  const same = (a, b) => JSON.stringify(look(a)) === JSON.stringify(look(b));
+  const FILTERS = {
+    status: { label: 'Status', any: 'Any status', opts: STATUS.map((s) => [s, s]), many: true },
+    due: { label: 'Due', any: 'Any time', opts: [['late', 'Before today'], ['late30', 'Over 30 days ago'], ['week', 'Next 7 days'], ['month', 'Next 30 days']] },
+    owner: { label: 'Owner', any: 'Anybody', opts: PEOPLE.map((p) => [p, p === ME ? `${p} (you)` : p]) },
+    state: { label: 'State', any: 'Any state', opts: ['VIC', 'NSW', 'QLD', 'SA', 'WA', 'TAS'].map((s) => [s, s]) },
+    min: { label: 'Total', any: 'Any amount', opts: [['1000', 'Over $1,000'], ['5000', 'Over $5,000'], ['10000', 'Over $10,000']] },
+  };
+  const ahead = (r) => Math.round((r.due - (r.today ?? NOW)) / 864e5);
+  const passes = (r, L) => (!L.status.length || L.status.includes(r.status)) && (!L.owner || r.owner === L.owner) && (!L.state || r.state === L.state) && (!L.min || r.total > +L.min)
+    && (!L.due || (L.due === 'late' ? ahead(r) < 0 : L.due === 'late30' ? ahead(r) < -30 : L.due === 'week' ? ahead(r) >= 0 && ahead(r) <= 7 : ahead(r) >= 0 && ahead(r) <= 30));
+  const rank = (r, id) => { const v = r[id]; return id === 'status' ? STATUS.indexOf(v) : v ?? -Infinity; };
+  const by = (id, dir) => (a, b) => { const x = rank(a, id), y = rank(b, id); return dir * (typeof x === 'string' ? x.localeCompare(y) : x - y); };
+  const groupOf = (r, g) => g === 'month' ? `Due ${D.MONTHS[r.due.getMonth()]} ${r.due.getFullYear()}` : r[g];
+  function rowsOf(L, q = '') {
+    const rows = ROWS.filter((r) => passes(r, L) && (!q || ui.matches(`${r.customer} ${r.no} ${r.project}`, q))).sort((a, b) => by(...L.sort)(a, b) || b.no.localeCompare(a.no));
+    if (!L.group) return rows;
+    return rows.sort(L.group === 'month' ? (a, b) => (a.due.getFullYear() - b.due.getFullYear()) * 12 + a.due.getMonth() - b.due.getMonth() : by(L.group, 1));
+  }
+  const and = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`, big = (s) => s && s[0].toUpperCase() + s.slice(1);
+  const UNPAID = 'Sent,Part paid,Overdue';
+  // the filters in words, short enough to be the name of a view
+  const words = (L) => { const w = []; if (L.status.length) w.push(STATUS.filter((s) => L.status.includes(s)).join() === UNPAID ? 'unpaid' : and(STATUS.filter((s) => L.status.includes(s)).map((s) => s === 'Draft' ? 'drafts' : s.toLowerCase()))); if (L.due) w.push(`due ${{ late: 'before today', late30: 'over 30 days ago', week: 'in 7 days', month: 'in 30 days' }[L.due]}`); if (L.owner) w.push(L.owner === ME ? 'mine' : L.owner); if (L.state) w.push(L.state); if (L.min) w.push(`over ${ui.money(+L.min).replace('.00', '')}`); return big(w.join(', ')); };
+  const sortWords = (L) => `${COL[L.sort[0]].label}, ${way(...L.sort).replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase())}`;
+
+  /* ================================================================ what happened to the invoices: a log, so the list can be worked out as it was at any moment */
+  const at = (iso, h, m = 0) => { const d = D.fromIso(iso); d.setHours(h, m); return d; }, CLOCK = at('2026-12-28', 9, 5), DAY = 864e5;
+  const LOG = {}, log = (n, when, by, was, more) => { (LOG[`INV-${n}`] ??= []).push({ at: when, by, was, ...more }); };
+  const BY_NO = Object.fromEntries(ROWS.map((r) => [r.no, r])), tick = (r) => ((+r.no.slice(4) * 7919) % 97) / 97;
+  // since Thursday, by hand
+  log(2448, at('2026-12-27', 10, 20), 'the bank', { paid: 5140 }, { back: true }); log(2448, at('2026-12-18', 11, 0), 'the bank', { paid: 0 });
+  log(2446, at('2026-12-26', 9, 40), 'Priya Raghunathan', { owner: 'Priya Raghunathan' });
+  log(2444, at('2026-12-26', 15, 5), 'the bank', { paid: 0 }); log(2431, at('2026-12-24', 17, 30), 'Rosa Lindqvist', { due: D.fromIso('2026-12-23') });
+  for (const [n, d, h] of [[2432, 26, 10], [2450, 27, 14], [2433, 26, 11], [2475, 26, 12], [2471, 24, 11], [2445, 27, 9], [2436, 28, 8], [2425, 26, 16]]) if (BY_NO[`INV-${n}`]?.status === 'Paid') log(n, at(`2026-12-${d}`, h, 10), 'the bank', { paid: 0 });
+  log(2469, at('2026-12-26', 9, 15), 'Malik Osei', { owner: ME }); log(2434, at('2026-12-28', 8, 30), 'Tom Adeyemi', { owner: ME });
+  log(2413, at('2026-12-28', 8, 50), ME, { paid: 0 }); // paid in by myself this morning, from another view: my own changes never count
+  // the time before: every payment gets a day after the invoice was issued
+  for (const r of ROWS) if (r.paid && !LOG[r.no]?.some((e) => 'paid' in e.was)) { const last = Math.min(+D.fromIso('2026-12-23'), +r.due + 12 * DAY), d = new Date(Math.max(+r.issued + DAY, +r.issued + (last - r.issued) * (.35 + .65 * tick(r)))); d.setHours(9 + Math.floor(tick(r) * 8), 25); log(r.no.slice(4), d > CLOCK ? at('2026-12-28', 8, 15) : d, 'the bank', { paid: 0 }); }
+  for (const l of Object.values(LOG)) l.sort((a, b) => b.at - a.at);
+  const bornAt = (r) => { const d = new Date(r.issued); d.setHours(+d === +NOW ? 8 : 10, 20); return d; };
+  const noon = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12);
+  const past = (r, t) => { // the invoice as it was at the moment t, or null when it did not exist
+    if (bornAt(r) > t) return null;
+    const p = { ...r, today: noon(t) }; for (const e of LOG[r.no] ?? []) if (e.at > t) Object.assign(p, e.was);
+    const over = Math.round((p.today - p.due) / DAY); p.balance = p.total - p.paid; p.status = r.status === 'Draft' ? 'Draft' : p.paid >= p.total ? 'Paid' : over > 0 ? 'Overdue' : p.paid ? 'Part paid' : 'Sent'; p.late = p.status === 'Overdue' ? over : 0;
+    return p;
+  };
+  const SEEN = {}, BEFORE = {}, CMP = {}, NONE = () => ({ fresh: new Map(), changed: new Map(), left: new Map() }); let DIFF = NONE(), BASE = null, only = '', goneOpen = false, loud = false;
+  const WATCHED = ['status', 'due', 'owner', 'total', 'paid', 'balance'], WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], one = (n) => n.split(' ')[0];
+  const gap = (d) => Math.round((noon(NOW) - noon(d)) / DAY), clock = (d) => `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'am' : 'pm'}`;
+  const dayName = (d) => gap(d) > 6 ? `${WEEK[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}` : gap(d) === 0 ? 'today' : gap(d) === 1 ? 'yesterday' : WEEK[d.getDay()], moment = (d) => `${dayName(d)}${gap(d) > 6 ? '' : ` ${clock(d)}`}`;
+  const shortDay = (d) => gap(d) < 2 ? dayName(d) : `${WEEK[d.getDay()].slice(0, 3)} ${day(d)}`;
+  function difference(L, t) {
+    const out = { fresh: new Map(), changed: new Map(), left: new Map() };
+    for (const r of ROWS) {
+      const was = past(r, t), then = !!was && passes(was, L), now = passes(r, L); if (!then && !now) continue;
+      const since = (k) => (LOG[r.no] ?? []).find((e) => e.at > t && k in e.was), own = (e) => e?.by === ME, over = D.addDays(r.due, 1);
+      if (now && then) { const f = {}; for (const k of WATCHED) if (L.cols.includes(k) && +was[k] !== +r[k] && was[k] !== r[k] && !own(since(k === 'due' || k === 'owner' ? k : 'paid'))) f[k] = was[k]; if (Object.keys(f).length) out.changed.set(r, f); continue; }
+      const o = since('owner'), p = since('paid'), d = since('due'), moved = L.owner && was && was.owner !== r.owner;
+      const e = moved ? o : was && was.status !== r.status && L.status.length ? p : d; if (now && !was ? r.created === ME : own(e)) continue;
+      if (now) out.fresh.set(r, { at: e?.at ?? (was ? over : bornAt(r)), why: !was ? `Added by ${one(r.created)}, ${shortDay(bornAt(r))}` : moved ? `From ${one(o.was.owner)}, ${shortDay(o.at)}` : p?.back ? `Payment came back, ${shortDay(p.at)}` : was.status !== r.status && L.status.length ? (r.status === 'Overdue' && !p ? `Overdue since ${shortDay(over)}` : `${r.status} since ${shortDay(p?.at ?? over)}`) : d ? `Due date moved by ${one(d.by)}, ${shortDay(d.at)}` : `Now due ${L.due === 'week' ? 'within 7 days' : L.due === 'month' ? 'within 30 days' : L.due === 'late30' ? 'over 30 days ago' : 'before today'}` });
+      else out.left.set(r, { at: e?.at ?? over, why: moved ? `Moved to ${one(r.owner)}${o.by === r.owner ? '' : ` by ${one(o.by)}`}, ${shortDay(o.at)}` : was.status !== r.status && L.status.length ? (r.status === 'Paid' ? `Paid by ${r.method.toLowerCase()}, ${shortDay(p.at)}` : `${r.status} since ${shortDay(p?.at ?? over)}`) : d ? `Due date moved by ${one(d.by)}, ${shortDay(d.at)}` : `Due date passed, ${shortDay(over)}` });
+    }
+    return out;
+  }
+
+  /* ================================================================ drawing the list: a table, and cards on a phone */
+  const phone = matchMedia('(max-width: 640px)');
+  let L = look(), shownRows = 50, query = '', fresh = '';
+  const wrap = byId('wrap');
+  // put the focus back on the same thing after a part of the page was drawn again
+  function keep(fn) { const k = document.activeElement?.dataset?.k; fn(); if (k && !document.activeElement?.dataset?.k) $$(`[data-k="${CSS.escape(k)}"]`).find((x) => x.offsetParent)?.focus({ preventScroll: true }); }
+  // one menu serves many buttons: a press on another button closes it there and opens it here
+  let wasOff; document.addEventListener('pointerdown', (e) => { const b = e.target.closest?.('[data-ui-menu]:not(.ui-menu__item)'); wasOff = b?.getAttribute('aria-expanded') !== 'true' && b; }, true);
+  document.addEventListener('click', (e) => { const b = wasOff; wasOff = null; if (e.detail && b && b.contains(e.target)) setTimeout(() => { if (b.isConnected && !byId(b.dataset.uiMenu).matches(':popover-open')) b.click(); }); });
+  // what had the focus may be gone after an action: go to its new copy, or to the list. Never lose the place
+  let last; document.addEventListener('focusin', (e) => { last = e.target; });
+  for (const t of ['click', 'submit', 'close']) document.addEventListener(t, () => setTimeout(() => { if (document.activeElement && document.activeElement !== document.body) return; if (last && !(last.isConnected && last.offsetParent)) (last.dataset.k && $$(`[data-k="${CSS.escape(last.dataset.k)}"]`).find((x) => x.offsetParent) || wrap).focus({ focusVisible: false, preventScroll: true }); }, 30), true);
+  function widths(cols, free) {
+    const ws = cols.map((c) => L.w[c.id] || c.w), room = free - ws.reduce((s, w) => s + w, 0), loose = cols.reduce((s, c, i) => s + (L.w[c.id] ? 0 : ws[i]), 0);
+    if (room > 0 && loose) { const k = Math.min(1.7, 1 + room / loose); cols.forEach((c, i) => { if (!L.w[c.id]) ws[i] = Math.floor(ws[i] * k); }); }
+    return ws;
+  }
+  const plainHead = (c) => `<button class="ui-sort" data-sort="${c.id}" data-k="sort-${c.id}"><span>${c.label}</span>${icon('arrow-down', 'sm')}</button>`;
+  let headOf = plainHead, tableOnPhone = false, extra = () => 0;
+  const rowTop = (r, cls = 'named') => { const n = DIFF.fresh.get(r), g = DIFF.left.get(r); return `<span class="${cls}"><span>${esc(r.customer)}</span>${n && !loud ? '<span class="ui-badge ui-badge--accent">New</span>' : ''}</span>${n && !loud ? `<span class="why">${esc(n.why)}</span>` : g ? `<span class="why">${esc(g.why)}</span>` : ''}`; };
+  const cellNow = (r, c) => { const f = DIFF.changed.get(r); return f && c.id in f ? `${cell(r, c)}<span class="was">was ${f[c.id] === '' ? 'empty' : c.type === 'status' ? f[c.id] : c.type === 'money' ? ui.money(f[c.id]) : cell({ [c.id]: f[c.id] }, c)}</span>` : cell(r, c); };
+  function drawList() {
+    const all = rowsOf(L, query), gone = [...DIFF.left].sort((a, b) => b[1].at - a[1].at).map(([r]) => r), rows = only === 'left' ? gone : only ? all.filter((r) => DIFF[only].has(r)) : all;
+    const cols = L.cols.map((id) => COL[id]), some = rows.slice(0, shownRows), left = wrap.scrollLeft, tail = !only && gone.length && some.length === rows.length;
+    const open = all.reduce((s, r) => s + (r.status === 'Draft' ? 0 : r.balance), 0), grouping = only === 'left' ? '' : L.group;
+    byId('count').innerHTML = `<b>${all.length} ${all.length === 1 ? 'invoice' : 'invoices'}</b>${all.length ? `, ${ui.money(open)} to collect` : ''}`;
+    const totals = {}; if (grouping) for (const r of rows) { const g = totals[groupOf(r, L.group)] ??= [0, 0]; g[0]++; g[1] += r.status === 'Draft' ? 0 : r.balance; }
+    const groupText = (g) => `<b>${esc(g)}</b> ${totals[g][0]} ${totals[g][0] === 1 ? 'invoice' : 'invoices'}, ${ui.money(totals[g][1])} to collect`;
+    const more = rows.length > some.length ? `<div class="more"><button class="ui-btn" id="more">Show ${Math.min(50, rows.length - some.length)} more of ${rows.length}</button></div>` : '';
+    const goneButton = tail && `<button data-gone data-k="gone" aria-expanded="${goneOpen}">${icon('chevron-down', 'sm')}${gone.length} gone from this view since ${moment(BASE)}</button>`;
+    let g = null; const grouped = (r, html) => { const x = grouping && groupOf(r, L.group), out = grouping && x !== g ? html(x) : ''; g = x; return out; };
+    if (!rows.length) wrap.innerHTML = gone.length ? `<div class="ui-empty nothing"><h3>Nothing in this view now</h3><p>${gone.length} ${gone.length === 1 ? 'invoice has' : 'invoices have'} gone since ${moment(BASE)}.</p><div class="ui-empty__actions"><button class="ui-btn" id="show-left">Show what is gone</button></div></div>` : `<div class="ui-empty nothing"><h3>No invoices like that</h3><p>${words(L) ? `Filters: ${esc(words(L))}.` : 'Look for a customer, a number or a project.'}</p><div class="ui-empty__actions"><button class="ui-btn" id="unfilter">Show all invoices</button></div></div>`;
+    else if (phone.matches) {
+      const end = cols.find((c) => c.type === 'money' && c.id === 'balance') ?? cols.find((c) => c.type === 'money'), rest = cols.filter((c) => c.id !== 'customer' && c !== end);
+      const card = (r) => { const f = DIFF.changed.get(r) ?? {}; return `<li><div class="top"><span>${rowTop(r)}</span>${end ? `<span class="ui-num${end.id in f ? ' has-was' : ''}">${cell(r, end)}${end.id in f ? `<span class="was">was ${ui.money(f[end.id])}</span>` : ''}</span>` : ''}</div><dl>${rest.map((c) => `<div class="${c.id === fresh ? 'is-new' : c.id in f ? 'has-was' : ''}">${c.id === 'no' || c.id === 'status' ? `<dt class="ui-sr">${c.label}</dt>` : `<dt>${c.label}</dt>`}<dd>${cellNow(r, c).replace('<span class="was">', ', <span class="was">')}</dd></div>`).join('')}</dl></li>`; };
+      wrap.innerHTML = `<ul class="cards${L.dens ? ` is-${L.dens}` : ''}">${some.map((r) => `${grouped(r, (x) => `<li class="group">${groupText(x)}</li>`)}${card(r)}`).join('')}${tail ? `<li class="gone">${goneButton}</li>${goneOpen ? gone.map(card).join('') : ''}` : ''}</ul>${more}`;
+    } else {
+      const css = getComputedStyle(wrap), pad = parseFloat(css.paddingLeft) + parseFloat(css.paddingRight), free = wrap.clientWidth - pad, ws = widths(cols, free).map((w, i) => w + extra(cols[i])), sum = ws.reduce((s, w) => s + w, 0), fill = Math.max(0, Math.floor(free - sum));
+      let x = 0; const at = ws.map((w) => (x += w) - w);
+      const cls = (c, i, r) => [c.num && 'is-num', i < L.pins && 'is-pin', i === L.pins - 1 && 'is-edge', c.id === fresh && 'is-new', r && c.id in (DIFF.changed.get(r) ?? {}) && 'has-was'].filter(Boolean).join(' '), pos = (i) => i < L.pins ? ` style="left:${at[i]}px"` : '';
+      const line = (r) => `<tr>${cols.map((c, i) => `<${c.id === 'customer' ? 'th scope="row"' : 'td'} class="${cls(c, i, r)}"${pos(i)}${/text/.test(c.type) && String(r[c.id]).length > 24 ? ` title="${esc(String(r[c.id]))}"` : ''}>${c.id === 'customer' ? rowTop(r) : cellNow(r, c)}</${c.id === 'customer' ? 'th' : 'td'}>`).join('')}${fill ? '<td class="fill"></td>' : ''}</tr>`;
+      wrap.innerHTML = `<table class="ui-table ui-table--sticky list${L.dens ? ` ui-table--${L.dens}` : ''}" style="width:${sum + fill}px"><colgroup>${ws.map((w) => `<col style="width:${w}px">`).join('')}${fill ? `<col style="width:${fill}px">` : ''}</colgroup>
+        <thead><tr>${cols.map((c, i) => `<th scope="col" data-col="${c.id}" class="${cls(c, i)}"${pos(i)} aria-sort="${L.sort[0] === c.id ? (L.sort[1] > 0 ? 'ascending' : 'descending') : 'none'}">${headOf(c, i, ws[i])}</th>`).join('')}${fill ? '<td class="fill"></td>' : ''}</tr></thead>
+        <tbody>${some.map((r) => `${grouped(r, (v) => `<tr class="ui-table__group"><td colspan="${cols.length + !!fill}"><span>${groupText(v)}</span></td></tr>`)}${line(r)}`).join('')}</tbody>${tail ? `<tbody><tr class="ui-table__group gone"><td colspan="${cols.length + !!fill}"><span>${goneButton}</span></td></tr>${goneOpen ? gone.map(line).join('') : ''}</tbody>` : ''}</table>${more}`;
+      wrap.scrollLeft = left;
+    }
+    fresh = '';
+  }
+  wrap.addEventListener('scroll', () => wrap.classList.toggle('is-moved', wrap.scrollLeft > 1));
+  wrap.addEventListener('click', (e) => {
+    const s = e.target.closest('[data-sort]'); if (s) return change((n) => { const id = s.dataset.sort; n.sort = [id, n.sort[0] === id ? -n.sort[1] : COL[id].type === 'text' ? 1 : -1]; });
+    if (e.target.closest('[data-gone]')) { goneOpen = !goneOpen; keep(drawList); if (goneOpen) { const at = $('.gone', wrap); at.parentElement.lastElementChild.scrollIntoView({ block: 'nearest' }); at.scrollIntoView({ block: 'nearest' }); } return; } // they open below the edge: bring them into sight
+    if (e.target.closest('#show-left')) { only = 'left'; return redraw(); }
+    if (e.target.closest('#more')) { shownRows += 50; return drawList(); }
+    if (e.target.closest('#unfilter')) { query = ''; if (byId('q')) byId('q').value = ''; change((n) => Object.assign(n, { status: [], due: '', owner: '', state: '', min: '' })); $('#wrap').focus({ preventScroll: true }); }
+  });
+  let lastWidth = 0; new ResizeObserver(() => { if (Math.abs(wrap.clientWidth - lastWidth) > 1) { lastWidth = wrap.clientWidth; keep(drawList); } }).observe(wrap);
+  if (byId('q')) byId('q').addEventListener('input', (e) => { query = e.target.value.trim(); shownRows = 50; drawList(); });
+  function showCol(id) { const th = $(`th[data-col="${id}"]`, wrap); if (th && !th.classList.contains('is-pin')) wrap.scrollTo({ left: Math.max(0, th.offsetLeft + th.offsetWidth - wrap.clientWidth + 64), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+
+  /* ================================================================ filter buttons and their menus (options that are about views) */
+  function setUpFilters() {
+    const box = byId('filters'); if (!box) return;
+    box.innerHTML = Object.entries(FILTERS).map(([k, f]) => `<button class="ui-btn fbtn" data-ui-menu="f-${k}"><span id="t-${k}">${f.label}</span>${icon('chevron-down', 'sm')}</button>`).join('') + `<button class="ui-btn fbtn" data-ui-menu="f-cols">${icon('columns')}<span>Columns</span></button>`;
+    document.body.insertAdjacentHTML('beforeend', Object.entries(FILTERS).map(([k, f]) => `<div class="ui-menu ui-menu--sheet" id="f-${k}" popover aria-label="${f.label}"><button class="ui-menu__item" data-f="${k}" data-v="" role="${f.many ? 'menuitem' : 'menuitemradio'}">${icon('check', 'sm')}<span>${f.any}</span></button>${f.opts.map(([v, t]) => `<button class="ui-menu__item" data-f="${k}" data-v="${v}" role="${f.many ? 'menuitemcheckbox' : 'menuitemradio'}">${icon('check', 'sm')}<span>${t}</span></button>`).join('')}</div>`).join('')
+      + `<div class="ui-menu ui-menu--sheet" id="f-cols" popover aria-label="Columns"><label class="ui-menu__search">${icon('search', 'sm')}<input type="search" placeholder="Find a column" aria-label="Find a column"></label><div class="tall" role="menu" aria-label="Columns">${COLS.map((c) => `<button class="ui-menu__item" data-c="${c.id}" role="menuitemcheckbox"${c.id === 'customer' ? ' aria-disabled="true"' : ''}>${icon('check', 'sm')}<span>${c.label}</span></button>`).join('')}</div><p class="ui-menu__none" hidden>No column by that name</p></div>`);
+    document.addEventListener('click', (e) => {
+      const f = e.target.closest('[data-f]'), c = e.target.closest('[data-c]');
+      if (f) change((n) => { const k = f.dataset.f, v = f.dataset.v; if (!FILTERS[k].many) n[k] = v; else n[k] = !v ? [] : STATUS.filter((s) => (s === v) !== n[k].includes(s)); });
+      if (c && c.dataset.c !== 'customer') change((n) => { const id = c.dataset.c; if (n.cols.includes(id)) n.cols = n.cols.filter((x) => x !== id); else { n.cols.push(id); fresh = id; } });
+    });
+  }
+  function drawFilters() {
+    for (const [k, f] of Object.entries(FILTERS)) {
+      const t = byId(`t-${k}`); if (!t) return;
+      const on = f.many ? L[k] : L[k] ? [L[k]] : [], names = on.map((v) => f.opts.find((o) => o[0] === v)[1].replace(' (you)', ''));
+      t.innerHTML = on.length ? `${f.label}: <b>${names[0]}${names.length > 1 ? ` +${names.length - 1}` : ''}</b>` : f.label; t.parentElement.classList.toggle('is-on', !!on.length);
+      $$(`[data-f="${k}"]`).forEach((b) => b.setAttribute(f.many && !b.dataset.v ? 'data-none' : 'aria-checked', b.dataset.v ? on.includes(b.dataset.v) : !on.length));
+    }
+    $$('[data-c]').forEach((b) => b.setAttribute('aria-checked', L.cols.includes(b.dataset.c)));
+  }
+
+  /* ================================================================ moving things with the pointer: a line shows where it lands, Escape puts it back */
+  function sortable(box, { item, handle = item, stops = item, axis = 'y', scroller, drop }) {
+    box.addEventListener('pointerdown', (e) => {
+      const h = e.target.closest(handle); if (!h || e.button || (axis === 'x' && e.pointerType !== 'mouse')) return;
+      const it = h.closest(item), y = axis === 'y', start = y ? e.clientY : e.clientX, from = scroller?.()?.[y ? 'scrollTop' : 'scrollLeft'] ?? 0; let on = false, before = null, line, p = start, timer;
+      const all = () => $$(stops, box).filter((x) => x !== it && x.offsetParent);
+      const step = () => {
+        const s = scroller?.(), r = s?.getBoundingClientRect(); if (r) { const a = y ? r.top : r.left, z = y ? r.bottom : r.right, d = p < a + 36 ? -8 : p > z - 36 ? 8 : 0; if (d) s[y ? 'scrollTop' : 'scrollLeft'] += d; }
+        const moved = (s?.[y ? 'scrollTop' : 'scrollLeft'] ?? 0) - from; it.style.translate = y ? `0 ${p - start + moved}px` : `${p - start + moved}px 0`;
+        const list = all(); before = list.find((x) => { const q = x.getBoundingClientRect(); return p < (y ? q.top + q.height / 2 : q.left + q.width / 2); }) ?? null;
+        const q = (before ?? list.at(-1)).getBoundingClientRect(), edge = before ? (y ? q.top : q.left) : (y ? q.bottom : q.right);
+        Object.assign(line.style, y ? { left: `${q.left}px`, width: `${q.width}px`, top: `${edge - 1}px`, height: '2px' } : { top: `${q.top}px`, height: `${q.height}px`, left: `${edge - 1}px`, width: '2px' });
+      };
+      const move = (ev) => {
+        p = y ? ev.clientY : ev.clientX;
+        if (!on) { if (Math.abs(p - start) < 5) return; on = true; it.classList.add('is-drag'); document.body.classList.add('is-sorting'); line = document.createElement('div'); line.className = 'dropline'; (box.closest('dialog, [popover]') ?? document.body).append(line); timer = setInterval(step, 30); }
+        step();
+      };
+      const end = (ev) => {
+        clearInterval(timer); for (const [t, f] of on_) removeEventListener(t, f, true); it.classList.remove('is-drag'); it.style.translate = ''; document.body.classList.remove('is-sorting'); line?.remove(); if (!on) return;
+        const stop = (c) => { c.stopPropagation(); c.preventDefault(); }; addEventListener('click', stop, true); setTimeout(() => removeEventListener('click', stop, true));
+        if (ev.type === 'pointerup') drop(it, before);
+      };
+      const esc_ = (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); ev.preventDefault(); end(ev); } };
+      const on_ = [['pointermove', move], ['pointerup', end], ['pointercancel', end], ['keydown', esc_]]; for (const [t, f] of on_) addEventListener(t, f, true);
+    });
+  }
+
+  /* ================================================================ saved views: 5 that everybody uses, 21 when there are many */
+  const TEAM = 'Harrow Street', LATE = ['customer', 'no', 'due', 'late', 'reminders', 'reminded', 'owner', 'balance'], TAX = ['customer', 'no', 'issued', 'subtotal', 'tax', 'total'];
+  const FEW = [
+    ['all', 'All invoices', '', 'all', {}, { lock: true }],
+    ['overdue', 'Overdue', 'Priya Raghunathan', 'all', { status: ['Overdue'], sort: ['balance', -1], cols: LATE }, { star: true }],
+    ['week', 'Due this week', 'Malik Osei', 'all', { status: ['Sent', 'Part paid'], due: 'week', sort: ['due', 1] }],
+    ['mine', 'My unpaid', ME, 'me', { status: ['Sent', 'Part paid', 'Overdue'], owner: ME, sort: ['due', 1] }, { star: true }],
+    ['drafts', 'Drafts', ME, 'all', { status: ['Draft'] }],
+  ], REST = [
+    ['big', 'Over $10,000', ME, 'me', { min: '10000', sort: ['total', -1] }],
+    ['vic', 'Victoria, unpaid', ME, 'me', { state: 'VIC', status: ['Sent', 'Part paid', 'Overdue'], sort: ['balance', -1] }],
+    ['late30', 'Overdue more than 30 days', 'Priya Raghunathan', 'all', { status: ['Overdue'], due: 'late30', sort: ['late', -1], cols: LATE }],
+    ['part', 'Part paid', 'Priya Raghunathan', 'all', { status: ['Part paid'], cols: ['customer', 'no', 'due', 'total', 'paid', 'balance'] }],
+    ['tax', 'Tax by invoice', 'Rosa Lindqvist', 'all', { cols: TAX }],
+    ['monthend', 'Month end check', 'Rosa Lindqvist', 'all', { sort: ['total', -1], cols: ['customer', 'no', 'status', 'issued', 'subtotal', 'tax', 'total', 'paid', 'balance'] }],
+    ['card', 'Paid, with payment method', 'Rosa Lindqvist', 'all', { status: ['Paid'], cols: ['customer', 'no', 'issued', 'total', 'method'] }],
+    ['po', 'Large customers that need a purchase order number before they pay', 'Malik Osei', 'all', { min: '5000', status: ['Sent', 'Overdue'], cols: ['customer', 'no', 'po', 'status', 'due', 'balance'] }],
+    ['nsw', 'New South Wales', 'Tom Adeyemi', 'all', { state: 'NSW' }], ['qld', 'Queensland', 'Tom Adeyemi', 'all', { state: 'QLD' }], ['sa', 'South Australia', 'Tom Adeyemi', 'all', { state: 'SA' }],
+    ['priya', 'Priya’s customers', 'Priya Raghunathan', 'all', { owner: 'Priya Raghunathan' }], ['malik', 'Malik’s customers', 'Malik Osei', 'all', { owner: 'Malik Osei' }], ['tom', 'Tom’s customers', 'Tom Adeyemi', 'all', { owner: 'Tom Adeyemi' }],
+    ['unopened', 'Sent, by date opened', 'Malik Osei', 'all', { status: ['Sent'], sort: ['viewed', 1], cols: ['customer', 'no', 'issued', 'viewed', 'email', 'balance'] }],
+    ['month', 'Due in 30 days', 'Priya Raghunathan', 'all', { status: ['Sent', 'Part paid'], due: 'month', sort: ['due', 1] }],
+  ];
+  const make = ([id, name, owner, who, l, more]) => ({ id, name, by: owner, who, look: look(l), ...more });
+  let VIEWS = [], cur = 'all', first = 'all';
+  const view = (id = cur) => VIEWS.find((v) => v.id === id) ?? VIEWS[0], mineIs = (v) => v.by === ME && !v.lock;
+  const countOf = (v) => ROWS.filter((r) => passes(r, v.draft ?? v.look)).length;
+  const madeBy = (v) => v.lock ? 'Standard view' : `${v.by === ME ? 'You' : v.by}${v.who === 'me' ? ', only you see it' : ''}`;
+  const inWords = (v) => `${words(v.look) || 'Everything'}. ${sortWords(v.look)}`;
+
+  function change(fn) { const v = view(), n = look(L); fn(n); L = n; if (same(L, v.look)) delete v.draft; else v.draft = L; shownRows = 50; redraw(); }
+  function openView(id, quiet) { cur = id; only = ''; goneOpen = false; const v = view(); L = look(v.draft ?? v.look); shownRows = 50; wrap.scrollTo(0, 0); redraw(); if (!quiet) { try { history.replaceState({ seen: SEEN, before: BEFORE }, '', `#${id}`); } catch {} ui.say(`${v.name}, ${countOf(v)} invoices. ${spoken()}`); } }
+  function reset() { const v = view(), was = v.draft; delete v.draft; L = look(v.look); redraw(); if (was) ui.toast(`Back to “${v.name}” as it was saved`, { action: 'Undo', onAction() { v.draft = was; openView(v.id, true); } }); }
+  function save() { const v = view(), was = v.look; v.look = look(L); delete v.draft; redraw(); ui.toast(v.who === 'all' ? `“${v.name}” saved for everyone at ${TEAM}` : `“${v.name}” saved`, { action: 'Undo', onAction() { const now = v.look; v.look = was; v.draft = now; openView(v.id, true); } }); }
+  function add(name, who, from = L, after = cur) { const v = { id: `v${Date.now()}`, name, by: ME, who, look: look(from) }; const at = VIEWS.findIndex((x) => x.id === after); VIEWS.splice(at + 1, 0, v); if (SEEN[after]) { SEEN[v.id] = SEEN[after]; BEFORE[v.id] = BEFORE[after]; CMP[v.id] = CMP[after]; } return v; } // same list, same visit: the marks stay
+  function saveNew(name, who) { delete view().draft; const v = add(name, who); openView(v.id); ui.toast(`“${name}” saved. ${who === 'me' ? 'Only you see it' : `Everyone at ${TEAM} sees it`}`); }
+  function copyView(v) { let n = `${v.name} (copy)`; for (let i = 2; VIEWS.some((x) => x.name === n); i++) n = `${v.name} (copy ${i})`; const c = add(n, 'me', v.draft ?? v.look, v.id); openView(c.id); ui.toast(`“${n}” is yours to change`); }
+  function removeView(v) { const at = VIEWS.indexOf(v), was = cur, f = first; VIEWS.splice(at, 1); if (first === v.id) first = 'all'; if (cur === v.id) openView(first); else redraw(); ui.toast(`“${v.name}” deleted${v.who === 'all' ? ' for everyone' : ''}`, { action: 'Undo', onAction() { VIEWS.splice(at, 0, v); first = f; openView(was, true); } }); }
+
+  /* the line that appears when the view on screen is not the saved one */
+  function drawChange() {
+    const v = view(), box = byId('change'), can = mineIs(v), all = v.who === 'all';
+    box.hidden = byId('sum').hidden = !v.draft; if (!v.draft) return void (box.innerHTML = '');
+    box.innerHTML = `<span>${can ? (all ? `Changed, only you see it so far` : 'Changed') : v.lock ? 'Changed, only you see it' : `Changed, only you see it. ${v.by.split(' ')[0]} owns this view`}</span><button class="ui-btn ui-btn--ghost" data-do="reset" data-k="reset">Reset</button>${can ? `<button class="ui-btn" data-ui-popover="p-save" data-ui-align="end" data-k="savenew">Save as new</button><button class="ui-btn ui-btn--primary" data-do="save" data-k="save">${all ? 'Save for everyone' : 'Save'}</button>` : `<button class="ui-btn ui-btn--primary" data-ui-popover="p-save" data-ui-align="end" data-k="savenew">Save as new view</button>`}`;
+  }
+  function drawNote() { const v = view(), n = v.note; byId('note').innerHTML = n ? `<div class="ui-alert ui-alert--info"><i data-ui-icon="info"></i><div class="ui-alert__body"><p>${n.text}</p></div>${n.old ? '<button class="ui-btn ui-btn--sm" data-do="keep-old">Keep the old one for me</button>' : ''}<button class="ui-btn ui-btn--sm" data-do="ok">OK</button></div>` : ''; byId('note').hidden = !n; }
+
+  document.body.insertAdjacentHTML('beforeend', `<div class="ui-popover" id="p-save" popover aria-label="Save as a new view"><form novalidate>
+      <div class="ui-field"><label class="ui-label" for="new-name">Name of the view</label><input class="ui-input" id="new-name" maxlength="80" autocomplete="off" aria-describedby="new-err"><p class="ui-error" id="new-err" hidden></p></div>
+      <fieldset class="ui-choices"><legend>Who sees it</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="me" checked><span>Only me</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="all"><span>Everyone at ${TEAM}</span></label></fieldset>
+      <p class="who" id="new-what"></p><button class="ui-btn ui-btn--primary">Save view</button></form></div>
+    <dialog class="ui-dialog ui-dialog--sm" id="d-name"><form method="dialog" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Rename view</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="re-name">Name</label><input class="ui-input" id="re-name" maxlength="80" autocomplete="off" aria-describedby="re-err" autofocus><p class="ui-error" id="re-err" hidden></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Rename</button></div></form></dialog>
+    <div class="ui-menu ui-menu--sheet" id="m-view" popover aria-label="View"></div>`);
+  function nameError(input, err, own) { const n = input.value.trim(), hit = VIEWS.find((v) => v !== own && v.name.toLowerCase() === n.toLowerCase()), text = !n ? 'Give the view a name' : hit ? `There is already a view called “${esc(hit.name)}”` : ''; err.hidden = !text; err.innerHTML = text && `${icon('alert', 'sm')}<span>${text}</span>`; input.toggleAttribute('aria-invalid', !!text); if (text) { input.setAttribute('aria-invalid', 'true'); input.focus(); } return !text && n; }
+  const pSave = byId('p-save'), newName = byId('new-name');
+  pSave.addEventListener('beforetoggle', (e) => { if (e.newState !== 'open') return; const w = words(L); newName.value = VIEWS.some((v) => v.name === w) ? '' : w; byId('new-err').hidden = true; newName.removeAttribute('aria-invalid'); byId('new-what').textContent = `Keeps the filters, the sorting and these ${L.cols.length} columns. New invoices that fit turn up by themselves.`; setTimeout(() => newName.select()); });
+  $('form', pSave).addEventListener('submit', (e) => { e.preventDefault(); const n = nameError(newName, byId('new-err')); if (!n) return; pSave.hidePopover(); saveNew(n, new FormData(e.target).get('who')); });
+  let target;
+  $('#d-name form').addEventListener('submit', (e) => { const n = nameError(byId('re-name'), byId('re-err'), target); if (!n) return e.preventDefault(); target.name = n; redraw(); setTimeout(() => { if (document.activeElement === document.body) ($$(`[data-k="${from.dataset.k}"]`).find((x) => x.offsetParent) ?? from).focus({ focusVisible: false }); }, 50); });
+
+  /* what can be done to a view: the same menu from every place. A button says which view it is about with data-view */
+  let MOVE = null; // ['Move left', 'Move right'] where the order can be changed
+  const act = (id, ic, text, more = '') => `<button class="ui-menu__item${more}" data-act="${id}">${icon(ic)}<span>${text}</span></button>`;
+  let from;
+  const fillMenu = (e) => {
+    const b = e.target.closest?.('[data-ui-menu="m-view"]'); if (!b || (e.type === 'keydown' && !/^Arrow/.test(e.key))) return;
+    from = b; target = view(b.dataset.view); const v = target, own = mineIs(v), at = VIEWS.indexOf(v);
+    byId('m-view').innerHTML = `${own ? act('rename', 'edit', 'Rename') : ''}${act('copy', 'copy', own ? 'Make a copy' : 'Make my own copy')}${own ? (v.who === 'me' ? act('share', 'users', `Share with everyone`) : act('unshare', 'lock', 'Make private')) : ''}<div class="ui-menu__sep"></div>${act('star', 'star', v.star ? 'Remove from favourites' : 'Add to favourites')}${first === v.id ? '' : act('first', 'home', 'Open invoices with this view')}${MOVE ? `${at > 0 ? act('back', MOVE[2], MOVE[0]) : ''}${at < VIEWS.length - 1 ? act('on', MOVE[3], MOVE[1]) : ''}` : ''}${own ? `<div class="ui-menu__sep"></div>${act('delete', 'trash', 'Delete view', ' ui-menu__item--danger')}` : ''}${own || v.lock ? '' : `<div class="ui-menu__label">Made by ${esc(v.by)}</div>`}`;
+  };
+  document.addEventListener('click', fillMenu, true); document.addEventListener('keydown', fillMenu, true);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-act]')?.dataset.act, d = e.target.closest('[data-do]')?.dataset.do, v = target;
+    if (d === 'reset') { reset(); wrap.focus({ focusVisible: false, preventScroll: true }); } if (d === 'save') { save(); wrap.focus({ focusVisible: false, preventScroll: true }); }
+    if (d === 'ok') { delete view().note; redraw(); } if (d === 'keep-old') { const n = view().note; delete view().note; const c = add(`${view().name}, my version`, 'me', n.old); openView(c.id); ui.toast(`“${c.name}” is a view only you see`); }
+    if (a === 'rename') { byId('re-name').value = v.name; byId('re-err').hidden = true; byId('re-name').removeAttribute('aria-invalid'); setTimeout(() => { ui.open('d-name'); byId('re-name').select(); }); }
+    if (a === 'copy') copyView(v); if (a === 'delete') removeView(v);
+    if (a === 'share' || a === 'unshare') { const was = v.who; v.who = a === 'share' ? 'all' : 'me'; redraw(); ui.toast(a === 'share' ? `Everyone at ${TEAM} now sees “${v.name}”` : `Only you see “${v.name}” now`, { action: 'Undo', onAction() { v.who = was; redraw(); } }); }
+    if (a === 'star') { v.star = !v.star; redraw(); ui.say(v.star ? 'Added to favourites' : 'Removed from favourites'); }
+    if (a === 'first') { const was = first; first = v.id; redraw(); ui.toast(`Invoices now open with “${v.name}”`, { action: 'Undo', onAction() { first = was; redraw(); } }); }
+    if (a === 'back' || a === 'on') moveView(v, a === 'back' ? -1 : 1);
+    if (a && a !== 'rename') setTimeout(() => { if (document.activeElement === document.body) (from.isConnected ? from : $$(`[data-k="${from.dataset.k}"]`).find((x) => x.offsetParent) ?? wrap).focus({ focusVisible: false }); });
+  });
+  function moveView(v, by_) { const at = VIEWS.indexOf(v), list = MOVE[4]?.(v) ?? VIEWS, i = list.indexOf(v), other = list[i + by_]; if (!other) return; VIEWS.splice(at, 1); VIEWS.splice(VIEWS.indexOf(other) + (by_ > 0), 0, v); redraw(); ui.say(`${v.name}, place ${i + by_ + 1} of ${list.length}`); }
+  function dropView(id, beforeId) { const v = view(id); VIEWS.splice(VIEWS.indexOf(v), 1); if (beforeId) VIEWS.splice(VIEWS.findIndex((x) => x.id === beforeId), 0, v); else VIEWS.push(v); redraw(); }
+  function redraw() { keep(() => { compare(); drawFilters(); drawChange(); drawNote(); drawSince(); drawList(); drawViews(); }); }
+  function startViews(many, open = 'all') { setUpFilters(); VIEWS = (many ? [...FEW, ...REST] : FEW).map(make); const h = location.hash.slice(1); openView(VIEWS.some((v) => v.id === h) ? h : open, true); }
+  const edit = (fn) => { const v = view(), n = look(L); fn(n); v.draft = L = n; };
+
+  /* ================================================================ this option */
+  const pop = byId('p-views'), vq = byId('vq'), list = byId('views');
+  MOVE = ['Move up', 'Move down', 'arrow-up', 'arrow-down', (v) => VIEWS.filter((x) => section(x) === section(v))];
+  const section = (v) => v.star ? 'Favourites' : v.by === ME ? 'Mine' : `Shared at ${TEAM}`, SECTIONS = ['Favourites', 'Mine', `Shared at ${TEAM}`];
+  const nav = ui.listbox(vq, list, { pick(o) { pop.hidePopover(); openView(o.dataset.id); byId('title').focus({ focusVisible: false }); } });
+  function drawPop() {
+    const q = vq.value.trim(), hits = VIEWS.filter((v) => ui.matches(`${v.name} ${v.by || 'standard'}`, q));
+    list.innerHTML = SECTIONS.map((s) => { const g = hits.filter((v) => section(v) === s); return g.length ? `<div class="ui-listbox__label">${s} <span class="ui-num">${g.length}</span></div>${g.map((v) => `<div class="ui-option" role="option" data-id="${v.id}" aria-selected="${v.id === cur}"><span class="tick">${v.id === cur ? icon('check', 'sm') : ''}</span><span class="ui-two"><span>${ui.mark(v.name, q)}</span><small>${v.by && v.by !== ME ? `${ui.mark(v.by, q)}. ` : v.who === 'me' ? 'Only you. ' : ''}${esc(inWords(v))}</small></span><span class="ui-option__end">${v.draft ? '<span class="dot" title="Changed, not saved"></span><span class="ui-sr">changed</span>' : ''}${first === v.id ? '<span class="ui-badge">Opens first</span>' : ''}${freshIn(v)}${countOf(v)}</span></div>`).join('')}` : ''; }).join('') || `<p class="ui-listbox__none">No view called “${esc(q)}”, and nobody by that name made one.</p>`;
+    nav.refresh(); if (!q) { const on = $(`[data-id="${cur}"]`, list); if (on) nav.set(on); }
+  }
+  vq.addEventListener('input', drawPop); pop.addEventListener('beforetoggle', (e) => { if (e.newState === 'open') { vq.value = ''; drawPop(); } }); pop.addEventListener('toggle', (e) => { if (e.newState === 'open') nav.active?.scrollIntoView({ block: 'nearest' }); });
+  byId('b-new').onclick = () => { pop.hidePopover(); ui.show(pSave, byId('title')); newName.focus(); };
+  function drawViews() { const v = view(); byId('name').textContent = v.name; byId('more-view').dataset.view = v.id; }
+
+  /* when each view was last opened, and the visit before that. Kept per person and view */
+  const kept = history.state?.seen ? history.state : null, LONG = ui.state === 'long-away';
+  Object.assign(SEEN, kept?.seen ?? { mine: LONG ? at('2026-12-04', 16, 52) : at('2026-12-24', 16, 52), overdue: at('2026-12-24', 16, 40), week: at('2026-12-24', 16, 45), drafts: at('2026-12-24', 9, 10), all: at('2026-12-24', 16, 30), big: at('2026-12-21', 11, 15), vic: at('2026-12-23', 14, 5), part: at('2026-12-22', 9, 30) });
+  Object.assign(BEFORE, kept?.before ?? { mine: LONG ? at('2026-12-02', 8, 40) : at('2026-12-23', 8, 40), overdue: at('2026-12-22', 8, 45), week: at('2026-12-23', 8, 50), all: at('2026-12-23', 8, 35) });
+  if (ui.state === 'nothing-new') { BEFORE.mine = SEEN.mine; SEEN.mine = at('2026-12-28', 8, 55); } if (ui.state === 'first-visit') { delete SEEN.mine; delete BEFORE.mine; }
+  let failed = ui.state === 'error';
+  // the moment the list is compared with
+  function baseOf(id) { const c = CMP[id] ?? { kind: 'last' }; return c.kind === 'off' ? null : c.kind === 'last' ? SEEN[id] : c.kind === 'before' ? BEFORE[id] : c.date; }
+  function compare() {
+    BASE = failed ? null : baseOf(cur); DIFF = BASE ? difference(L, BASE) : NONE(); if (only && !DIFF[only].size) only = '';
+    loud = DIFF.fresh.size > 4 && DIFF.fresh.size >= rowsOf(L).length / 2;
+  }
+  const plainDay = (d) => `${dayName(d)}`, lastMonday = at('2026-12-21', 0), yesterday = at('2026-12-27', 0);
+  const parts = () => [['fresh', 'new'], ['changed', 'changed'], ['left', 'gone']].filter(([k]) => DIFF[k].size);
+  const spoken = () => !BASE ? '' : parts().length ? `${parts().map(([k, w]) => `${DIFF[k].size} ${w}`).join(', ')} since ${moment(BASE)}` : `Nothing new since ${moment(BASE)}`;
+  function drawSince() {
+    const box = byId('since'), kind = CMP[cur]?.kind ?? 'last', some = parts();
+    const base = (text) => `<button class="base" data-ui-menu="m-since" data-k="base"><span>${text}</span>${icon('chevron-down', 'sm')}</button>`;
+    const when = BASE && base(kind === 'last' ? `your last visit, ${moment(BASE)}` : kind === 'before' ? `the visit before, ${moment(BASE)}` : `the start of ${plainDay(BASE)}`), back = SEEN[cur] ? '<button class="ui-btn ui-btn--sm" data-since="last" data-k="back">Back to your last visit</button>' : '';
+    box.toggleAttribute('data-quiet', !some.length);
+    if (failed) box.innerHTML = `<p>What changed since your last visit could not be loaded. The list itself is up to date.</p><span class="end"><button class="ui-btn ui-btn--sm" id="again" data-k="again">Try again</button></span>`;
+    else if (kind === 'off') box.innerHTML = `<p>Changes are not marked in this view.</p><span class="end">${base('Compare with')}</span>`;
+    else if (!BASE) box.innerHTML = `<p>You have not opened this view before. Next time, what is new or changed is marked.</p><span class="end">${base('Compare with a date')}</span>`;
+    else if (!some.length) box.innerHTML = `<p><span>Nothing new since</span> ${when}</p>${kind === 'last' ? '' : `<span class="end">${back}</span>`}`;
+    else box.innerHTML = `<p><span>Since</span> ${when}</p><span class="ui-segment" role="group" aria-label="Show"><button aria-pressed="${!only}" data-value="all" data-k="only-">All ${rowsOf(L).length}</button>${some.map(([k, w]) => `<button aria-pressed="${only === k}" data-value="${k}" data-k="only-${k}">${DIFF[k].size} ${w}</button>`).join('')}</span><span class="end">${kind === 'last' ? '<button class="ui-btn ui-btn--sm" id="seen" data-k="seen">I have seen these</button>' : back}</span>${loud ? `<p class="hint2">Many rows are new, so new ones are not marked. Press “${DIFF.fresh.size} new” to see them.${kind === 'last' && BASE < lastMonday ? ' <button class="ui-btn ui-btn--link" data-since="monday" data-k="mon">Compare with last Monday instead</button>' : ''}</p>` : ''}`;
+    const item = (k, text, note, none) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${kind === k}" data-since="${k}"${none ? ' aria-disabled="true"' : ''}>${icon('check', 'sm')}<span>${text}</span><span class="ui-menu__end">${note}</span></button>`;
+    byId('m-since').innerHTML = `<div class="ui-menu__label">Compare with</div>${SEEN[cur] ? item('last', 'Your last visit', shortDay(SEEN[cur])) : ''}${BEFORE[cur] ? item('before', 'The visit before', shortDay(BEFORE[cur])) : ''}${item('yesterday', 'Yesterday', shortDay(yesterday) === 'yesterday' ? `Sun ${day(yesterday)}` : '')}${item('monday', 'Last Monday', shortDay(lastMonday))}${item('date', 'A date…', kind === 'date' ? shortDay(CMP[cur].date) : '')}<div class="ui-menu__sep"></div>${item('off', 'Do not mark changes', '')}`;
+  }
+  const setBase = (c) => { CMP[cur] = c; only = ''; goneOpen = false; shownRows = 50; redraw(); ui.say(spoken() || 'Changes are not marked'); }, toBase = () => $('[data-k="base"]')?.focus({ focusVisible: false });
+  const freshIn = (v) => { const t = baseOf(v.id), n = t && !failed ? difference(v.draft ?? v.look, t).fresh.size : 0; return n ? `<span class="fresh">${n} new</span>` : ''; };
+  document.addEventListener('click', (e) => {
+    const k = e.target.closest('[data-since]')?.dataset.since;
+    if (k === 'date') { ui.hide(byId('m-since')); const c = CMP[cur]; setTimeout(() => { byId('cal').uiSet(c?.kind === 'date' ? D.iso(c.date) : '2026-12-21'); keep(drawSince); ui.show(byId('p-date'), $('[data-k="base"]')); $('.ui-cal__day[tabindex="0"]', byId('cal'))?.focus({ focusVisible: false }); }); }
+    else if (k) { if (byId('m-since').matches(':popover-open')) ui.hide(byId('m-since')); setBase({ kind: k, date: k === 'yesterday' ? yesterday : k === 'monday' ? lastMonday : null }); toBase(); }
+    if (e.target.closest('#seen')) {
+      const v = cur, was = [SEEN[v], BEFORE[v]], keepIt = () => { try { history.replaceState({ seen: SEEN, before: BEFORE }, '', location.href); } catch {} };
+      BEFORE[v] = SEEN[v]; SEEN[v] = CLOCK; setBase({ kind: 'last' }); keepIt(); toBase();
+      ui.toast(`“${view().name}”: marks cleared for you`, { action: 'Undo', onAction() { [SEEN[v], BEFORE[v]] = was; keepIt(); if (cur === v) setBase({ kind: 'last' }); toBase(); } });
+    }
+    if (e.target.closest('#again')) { const b = byId('again'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { failed = false; redraw(); toBase(); ui.say(spoken()); }, 900); }
+  });
+  byId('since').addEventListener('ui:change', (e) => { only = e.detail.value === 'all' ? '' : e.detail.value; shownRows = 50; wrap.scrollTo(0, 0); keep(() => { drawSince(); drawList(); }); ui.say(only ? `Showing ${DIFF[only].size} of these` : 'Showing all'); });
+  byId('cal').addEventListener('ui:change', (e) => { if (!e.detail.value) return; ui.hide(byId('p-date')); setBase({ kind: 'date', date: at(e.detail.value, 0) }); toBase(); });
+  if (ui.state === 'another-date') CMP.mine = { kind: 'monday', date: lastMonday };
+  startViews(true, 'mine'); if (ui.state === 'only-gone') { only = 'left'; redraw(); }
+})();
+</script>
+</body>
+</html>

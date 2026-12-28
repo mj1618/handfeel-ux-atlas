@@ -49,6 +49,7 @@
   .btw button, .btw [role=slider] { pointer-events: auto; }
   .btw button { border: 0; padding: 0; background: none; color: var(--text); cursor: pointer; touch-action: manipulation; font-weight: 600; }
   .btw button:focus-visible, .btw [role=slider]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .btw .btw-pick:focus-visible { outline: 0; } .btw-pick:focus-visible i { outline: 3px solid var(--text); outline-offset: 2px; } /* on the disc, so it moves with it */
 
   .btw-name { top: 55px; width: 140px; font-size: 18px; line-height: 20px; font-weight: 650; text-wrap: balance; }
   .btw-tag { top: 77px; width: 140px; font-size: 13px; line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
@@ -163,7 +164,7 @@
   const ringer = $('ticks'), arc = $('arc'), flood = $('flood'), band = $('band'), pawl = $('pawl');
 
   const DETENT = 15, NEED = 3;            // 24 stops round the ring, three of them commit (45 degrees)
-  const IDLE = hf.preview ? 1600 : 700;                       // hands off this long before the commit: it all springs back
+  const IDLE = hf.preview ? 1600 : 1200;                      // hands off this long before the commit: it all springs back
   const DEAF = 500;                       // after a commit: a real flick overshoots, and must not leak into the next screen
   const R = 103, RIM = 86;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -338,7 +339,7 @@
       else {
         hf.announce('Call rejected. Send a reply?');
         go('reply');
-        drain = { ms: 4000, left: 1, done: () => rest('Call rejected') };
+        drain = { ms: 8000, left: 1, done: () => rest('Call rejected') };
         wake();
       }
     } else if (dir > 0) { hf.announce('Alarm dismissed'); woken = true; rest('Alarm dismissed'); }
@@ -371,7 +372,7 @@
     kind = which;
     const a = ASKS[which];
     root.dataset.kind = which;
-    if (which === 'alarm') setClock(snoozed ? '06:54' : '06:45');
+    if (which === 'alarm') setClock(Math.max(clock, 45));
     $('name').textContent = a.name; $('tag').textContent = which === 'alarm' ? $('time').textContent : a.tag;
     $('disc').innerHTML = a.disc;
     for (const id of ['no', 'yes']) { $(id).querySelector('svg').innerHTML = a[id][1]; $(id).querySelector('span').textContent = a[id][0]; }
@@ -393,24 +394,26 @@
     }, 25000);
   }
 
-  let soon, woken = false, snoozed = false;
-  const setClock = (t) => { $('time').textContent = t; };
+  let soon, woken = false, clock = 41; // minutes since six. Time only goes forwards
+  const setClock = (m) => { clock = m; $('time').textContent = `${String(6 + Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+  const alarmSoon = () => { clearTimeout(soon); if (scene === 'face' && !drain && !woken && !hf.preview) soon = setTimeout(() => ask('alarm'), 20000); };
+  for (const type of ['pointerdown', 'pointermove', 'keydown', 'wheel']) addEventListener(type, () => alarmSoon(), { passive: true }); // never under a hand that is busy
   function rest(note) {
     root.dataset.kind = 'call';
     $('again').hidden = $('wake').hidden = false; $('off').hidden = true;
     go('face');
     $('last').innerText = note;
-    snoozed = false;
-    if (!woken && !hf.preview) soon = setTimeout(() => ask('alarm'), 6000); // the oven does not wait
+    alarmSoon(); // the oven does not wait for ever
   }
   function snooze() {
     hf.announce('Snoozed for 9 minutes');
     $('again').hidden = $('wake').hidden = true; $('off').hidden = false;
     go('face');
     $('last').innerText = 'Snoozed, 9 min';
-    snoozed = true; woken = true;
+    woken = true;
+    const until = clock + 9;
     // Nine minutes in five seconds
-    drain = { ms: 5000, left: 1, tick: (l) => { const m = Math.ceil(l * 9); setClock(`06:${54 - m}`); const s = m ? `Snoozed, ${m} min` : 'Back again'; if ($('last').innerText !== s) $('last').innerText = s; }, done: () => ask('alarm') };
+    drain = { ms: 5000, left: 1, tick: (l) => { const m = Math.ceil(l * 9); setClock(until - m); const s = m ? `Snoozed, ${m} min` : 'Back again'; if ($('last').innerText !== s) $('last').innerText = s; }, done: () => ask('alarm') };
     wake();
   }
 
@@ -442,8 +445,8 @@
   press('no', () => choose(-1)); press('yes', () => choose(1));
   press('end', () => { const s = Math.floor((now() - talkT) / 1000); hf.announce('Call ended'); rest(`Call ended\n${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`); });
   press('less', () => loud(-1)); press('more', () => loud(1));
-  press('again', () => { setClock('06:41'); ask('call'); });
-  press('wake', () => { snoozed = false; ask('alarm'); });
+  press('again', () => ask('call'));
+  press('wake', () => ask('alarm'));
   press('off', () => { hf.announce('Alarm off'); rest('Alarm off'); });
   root.addEventListener('keydown', (e) => { if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault(); });
 

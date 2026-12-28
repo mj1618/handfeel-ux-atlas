@@ -4,7 +4,7 @@
 A short form; beside it the days it costs, what is left, and who else is away.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/leave.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Everybody who already knows roughly when they want to go. The standard form in any HR, rota or payroll product.
 - Avoid when: People do not have dates in mind yet, or plan the whole year in one sitting. Fixed closures need no request at all.
@@ -34,7 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - A day counts only if the person works on it, it is no public holiday and no leave is booked on it. The person's own week decides: Priya does not work on Fridays, so Fridays are free
-- Half days: with one day the choice is Whole day, Morning only or Afternoon only. With several, the first can start From midday and the last end Until midday
+- Half days: with one day the choice is Whole day, Morning or Afternoon. With several, the first can start From midday and the last end Until midday
 - The balance is the one on the last day of the leave, not today's: today, plus what is earned until then, minus what is booked, minus what ends with the leave year
 - Enough leave means the balance never goes under zero on any day of the leave
 - Too little leave: two buttons with real figures, "Come back earlier: 9 days, until Tue 1 Jun" and "Take 6 days unpaid". Sending with the problem unsolved moves the focus to it
@@ -63,15 +63,15 @@ Rebuild it with the product's own components. Not tested yet.
 - Tab: kind, first day, its part, last day, its part, note, send
 - Typed dates work: 22 mar, +14, mon
 - Down arrow in a date field opens the calendar; Escape closes it
-- Enter in a field sends
+- Enter in a date field takes the date and moves on: first day, last day, then the button. It never sends a leave with only one date set
 
 ## On a phone
 
-One column: form, then the sum, then the team. A bar at the bottom always shows "7 days, 4.8 left after" beside the button, so the answer is visible while the dates are typed.
+One column: form, then the sum, then the team. A bar at the bottom always shows "7 days, 4.8 left after" beside the button, with "too few people in" when that is so, so the answer is visible while the dates are typed.
 
 ## Accessibility
 
-- Every change is announced in one short sentence: "7 days of annual leave, 4.8 left after"
+- Every change is announced in one short sentence: "7 days of annual leave, 4.8 left after", and "too few people in" when that is so
 - Each day in the small calendar has its reason as text: leave, weekend, Good Friday
 - Colour is never alone: the amount and the "Not counted" line say the same
 - After sending, the focus goes to the new title
@@ -99,3 +99,12 @@ One column: form, then the sum, then the team. A bar at the bottom always shows 
 - Alternative to [Employee self-service home](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen/employee-self-service-home.md) in HR screens: Your next shift, what you still have to do, days of leave left and your last pay, on one page.
 - Alternative to [Open shifts and swaps](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/open-shifts-and-swaps.md) in Shift rosters: Staff take open shifts, or swap and give away their own, without calling the planner.
 - Alternative to [Leave balance over time](https://mj1618.github.io/handfeel-ui-library/index/types/leave/leave-balance-over-time.md): A line shows the balance day by day: earned, taken, and what ends with the leave year.
+
+## Tested by agents, not by people
+
+- Feel: Quick and calm. Two dates and everything you worry about is answered beside them.
+- Reached 6 of 10 goals, 2 presses on average, ease 4 of 7
+- Easy: Two dates typed, one press, sent. The button said "Request 4 days" before it was pressed; Fridays, which this person does not work, were left out without asking; A clash came with one button that moved the dates to a week that works
+- Hard: It says that dates are good or bad, not where the good ones are; Moving the first day much earlier keeps the old last day: with July still in the form it said 98 days; A weekday alone, such as "thu", is read from today, not from the first day
+- Still open: A weekday typed as the last day should count from the first day
+- Verdict: ship

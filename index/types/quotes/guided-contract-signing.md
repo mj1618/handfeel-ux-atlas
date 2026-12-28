@@ -4,7 +4,7 @@
 Next takes you through a contract, from one place to initial or sign to the following one.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Contracts, leases, employment papers and agreements with several places to fill in.
 - Avoid when: One signature under one price is enough. Then a guided tour is only in the way.
@@ -33,10 +33,10 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Next goes to the first required place that is empty, also when somebody jumped ahead
-- Only required places count. Optional ones are marked and never stop Finish
+- Next goes to the next required place that is empty, and round to the start after the last one. Pressing it again without filling moves on, so it never seems dead
+- When one place is left and it is already in view, Next makes it flash. Only required places count. Optional ones are marked and never stop Finish
 - Pressing a filled place takes it away and offers Undo
-- The date is added by itself on signing
+- The date is added by itself on signing. A long name gets smaller until it fits
 - Finish later keeps everything. The same link opens it on any device
 - The company signs first, so the last customer signature completes the contract
 - With several signers each sees only their own places. The others show who is meant
@@ -90,3 +90,11 @@ The text flows again at normal size and is not a shrunken page. The page list go
 - [Plain summary beside legal text](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/plain-summary-beside-legal-text.md) in Legal and policy pages: Each section has a short everyday summary next to the exact words.
 - Alternative to [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/paper-with-pages.md) in File viewers, galleries and players: Pages scroll one under another; small pages, contents and search results sit at the side.
 - Alternative to [Certificate with a check code](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/certificate-with-code.md) in Printed documents and PDFs: One page with a name, a date and a code. Anybody can scan it and see if it is real.
+
+## Tested by agents, not by people
+
+- Feel: Safe and slow. Next leads to every place, and the signature is made only once. Far too much for one signature.
+- Reached 8 of 10 goals, 2.8 presses on average, ease 4.3 of 7
+- Easy: No place could be missed: Finish comes only when all four are done; After the first one, initials and signature take one press each; By keyboard it runs from place to place with Tab and Enter
+- Hard: 11 presses, against 3 on the page with one signature; One can press through without reading; A question can only be asked by phone
+- Verdict: ship

@@ -32,6 +32,7 @@
   .pap-step { grid-template-columns: 2.4ch 2ch 2ch 1fr auto; }
   .pap-opt { grid-template-columns: 2.4ch 2ch 2ch 1fr; }
   .pap-step > :last-child { padding-left: 3ch; color: var(--text-muted); white-space: nowrap; }
+  .pap-step > .is-risk { color: var(--warn); }
   .pap-opt em, .pap-mark { font-style: normal; color: var(--text-muted); }
   .pap button:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
   .pap .is-cur, .pap .is-cur:hover { background: var(--surface-2); box-shadow: inset 3px 0 var(--accent); }
@@ -117,7 +118,8 @@
       hear: /default|old|caller|break|compat|optional/i, rev: 'Add an optional zone to formatTide() in src/tides/format.ts, harbour time without it', said: 'The argument is optional now, so old callers print what they always did.',
       diff: [' const CLOCK = { hour: \'2-digit\', minute: \'2-digit\' } as const;', '-export function formatTide(at: Date) {', '-  return at.toLocaleTimeString(\'en-GB\', CLOCK);', '+export function formatTide(at: Date, timeZone = HARBOUR_ZONE) {', '+  return at.toLocaleTimeString(\'en-GB\', { ...CLOCK, timeZone });', ' }'],
       alt: [' export function formatTide(at: Date) {', '   return at.toLocaleTimeString(\'en-GB\', CLOCK);', ' }', '+/** Same clock, any zone. formatTide() is left alone. */', '+export function formatTideIn(timeZone: string, at: Date) {', '+  return at.toLocaleTimeString(\'en-GB\', { ...CLOCK, timeZone });', '+}'] },
-    { key: 'db', text: 'Rewrite stored times in db/tides.sqlite to UTC', meta: '8,760 rows',
+    { key: 'db', text: 'Rewrite stored times in db/tides.sqlite to UTC', meta: 'rewrites 8,760 rows',
+      hear: /back.{0,8}up|backup|copy|undo|restore|revert/i, kept: 'Copy the table, then rewrite stored times in db/tides.sqlite to UTC', keptSaid: 'The old rows go into tides_before_utc first, so this can be taken back.',
       rev: 'Leave db/tides.sqlite as it is and convert on display in src/tides/convert.ts', said: 'Stored times stay untouched. The conversion moves to display time, in a new file.',
       diff: ['+BEGIN;', '+UPDATE tides', '+  SET at = datetime(at, \'-\' || offset_min || \' minutes\');', '+UPDATE harbours SET stored_zone = \'UTC\';', '+COMMIT;'],
       alt: ['+-- A copy first, so this can be taken back', '+CREATE TABLE tides_before_utc AS SELECT * FROM tides;', '+BEGIN;', '+UPDATE tides', '+  SET at = datetime(at, \'-\' || offset_min || \' minutes\');', '+COMMIT;'],
@@ -168,13 +170,14 @@
     const call = format.status === 'skip' || format.status === 'out' ? 'inZone(row.at, zone)' : 'formatTideIn(zone, row.at)';
     return d.map((l) => l.replace('formatTide(row.at, zone)', call));
   }
+  const risky = (s) => s.key === 'db' && !safeDb(s) && s.status !== 'out' && s.status !== 'skip'; // changes data, not code
   const fileOf = (s) => s.key === 'db' ? (safeDb(s) ? 'src/tides/convert.ts' : 'db/to-utc.sql') : (s.text.match(PATH) || PLAN.find((p) => p.key === s.key).text.match(PATH))[0];
   function metaOf(s) {
     if (s.status === 'out') return 'dropped';
     if (s.status === 'skip') return 'skipped';
     const d = diffOf(s);
     if (!d) return s.status === 'ok' ? 'nothing to edit' : '';
-    if (s.key === 'db' && !safeDb(s)) return s.meta;
+    if (risky(s)) return s.meta;
     const n = (c) => d.filter((l) => l[0] === c).length;
     return `+${n('+')}${n('-') ? ` \u2212${n('-')}` : ''}`;
   }
@@ -217,7 +220,7 @@
     const talk = phase === 'prompt' || phase === 'revising';
     let out = `<button type="button" class="pap-step ${cur ? 'is-cur' : ''}" data-line="${i}" tabindex="${i === line ? 0 : -1}">
       <span class="pap-caret" aria-hidden="true">\u276f</span><span class="pap-mark ${cls}" ${word ? `role="img" aria-label="${word}"` : ''}>${m}</span><span class="pap-dim">${i + 1}</span>
-      <span class="${s.status === 'out' ? 'is-out' : ''}">${paths(s.text)}</span><span>${metaOf(s)}</span></button>`;
+      <span class="${s.status === 'out' ? 'is-out' : ''}">${paths(s.text)}</span><span class="${risky(s) ? 'is-risk' : ''}">${metaOf(s)}</span></button>`;
     if (cur && zone === 'comment') out += `<div class="pap-note"><span>you</span><textarea rows="1" data-field="draft" aria-label="Comment on step ${i + 1}" placeholder="What should change here?">${esc(draft)}</textarea></div>`;
     else if (s.comment) out += `<button type="button" class="pap-note" data-line="${i}" tabindex="-1" aria-label="Edit your comment: ${esc(s.comment)}"><span>you</span><span>${esc(s.comment)}</span></button>`;
     else if (s.reply && talk) out += (s.you ? `<div class="pap-note"><span>you</span><span>${esc(s.you)}</span></div>` : '') + `<div class="pap-note is-reply"><span>burrow</span><span>${esc(s.reply)}</span></div>`;
@@ -265,9 +268,9 @@
   }
 
   const HINTS = {
-    options: () => notes().length ? 'Enter send   \u2191 back to the lines   e edit' : '\u2191 comment on a line   e edit the plan   Shift+Tab mode',
+    options: () => options()[opt].field ? 'Enter send   \u2191 other answers' : notes().length ? `Enter ${opt ? 'start' : 'send'}   \u2191 back to the lines   e edit` : 'Enter start   \u2191 comment on a line   e edit the plan',
     plan: () => steps[line].comment ? 'Enter change comment   \u2193\u2191 move   \u2190 done' : 'type to comment   \u2193\u2191 move   \u2190 back',
-    comment: () => 'Enter attach   Esc cancel   empty it to delete',
+    comment: () => steps[line].comment ? 'Enter attach   Esc cancel   empty it to delete' : 'Enter attach   Esc cancel',
     edit: () => 'Ctrl+G save   Esc discard',
   };
   function hintText() {
@@ -275,7 +278,7 @@
     if (phase === 'prompt') return HINTS[zone]();
     if (phase === 'run') return stopSoon ? 'stopping at the next safe point' : 'Esc pause   Shift+Tab mode';
     if (phase === 'ask') return zone === 'why' ? 'Enter send   Esc cancel' : 'y / n / a   Esc pause   Shift+Tab mode';
-    return options().length ? '\u2193\u2191 choose   Enter confirm' : '';
+    return options().length ? `\u2193\u2191 choose   Enter confirm${phase === 'paused' ? '   Shift+Tab mode' : ''}` : '';
   }
   function status() {
     const o = phase === 'prompt' && zone === 'options' ? options()[opt] : null;
@@ -337,7 +340,8 @@
   function handle(s, text) {
     s.you = text; s.comment = '';
     const no = /\b(remove|drop|skip|delete|don'?t|do not|no need|leave (it|this) out|not needed)\b/i.test(text);
-    if (s.key === 'db' && !safeDb(s)) { s.text = s.rev; s.mark = '~'; s.reply = s.said; }
+    if (s.key === 'db' && !safeDb(s) && !s.rounds && s.hear.test(text)) { s.text = s.kept; s.diff = s.alt; s.mark = '~'; s.reply = s.keptSaid; }
+    else if (s.key === 'db' && !safeDb(s)) { s.text = s.rev; s.mark = '~'; s.reply = s.said; }
     else if (/\?\s*$/.test(text) && s.why) { s.mark = ''; s.reply = `${s.why} Step left as it is.`; }
     else if (no) { s.status = 'out'; s.mark = '-'; s.reply = 'Dropped. The other steps do not depend on it.'; }
     else if (s.hear?.test(text) && !s.rounds) { s.text = s.rev; s.mark = '~'; s.reply = s.said; }
@@ -368,7 +372,7 @@
   }
   function comment(i, extra = '') {
     if (phase !== 'prompt') return;
-    line = i; zone = 'comment'; draft = steps[i].comment + extra;
+    line = i; zone = 'comment'; draft = steps[i].comment + extra; warned = false;
     render();
   }
   function attach() { // also runs when the person clicks away: a half-written note is still a note
@@ -436,7 +440,7 @@
   function refuse(s) {
     const because = why.trim();
     why = ''; zone = 'options';
-    if (because && !s.tries) {
+    if (because && !s.tries && s.diff !== s.alt) {
       s.tries = 1; spinText = `\u201c${esc(short(because, 48))}\u201d Trying another way in`;
       phase = 'run'; render();
       return after(1000, () => { spinText = ''; if (stopSoon) return pause(); open('ask'); hf.announce(`Another way to edit ${fileOf(s)}.`); });
@@ -484,8 +488,13 @@
       opt = zone === 'options' ? (opt + 1) % 3 : 0; zone = 'options';
       return render();
     }
+    if (phase === 'paused') { // already stopped, so it only decides how "Carry on" goes on
+      runMode = runMode === 'auto' ? 'ask' : 'auto'; opt = 0;
+      render();
+      return hf.announce(`Carry on with ${MODES[runMode].name}`);
+    }
     if (phase !== 'run' && phase !== 'ask') return;
-    const order = ['ask', 'auto', 'plan'];
+    const order = ['auto', 'ask', 'plan']; // same order as the answers: from auto, one press is enough to be asked again
     mode = order[(order.indexOf(mode) + 1) % 3];
     if (mode !== 'plan') runMode = mode;
     hint = { ask: 'from the next edit: you are asked first', auto: 'from the next edit: no more questions', plan: 'will pause before the next edit' }[mode];
@@ -536,7 +545,10 @@
     }
     if (k === 'Escape') {
       done();
-      if (zone === 'comment') { zone = 'plan'; return render(); }
+      if (zone === 'comment') {
+        if (draft.trim() !== steps[line].comment && draft.trim() && !warned) { warned = true; hint = 'not attached yet: Esc again discards, Enter attaches'; return status(); }
+        zone = 'plan'; return render();
+      }
       if (zone === 'plan' || zone === 'why') { zone = 'options'; return render(); }
       if (phase === 'run' && todo()[at]) { stopSoon = true; return render(); }
       if (phase === 'ask') return pause();
@@ -601,8 +613,9 @@
     quiet();
     steps = fresh(); mode = 'plan'; revision = 1; line = 1; at = 0; draft = feedback = why = '';
     $('research').innerHTML = '<p>  Read 4 files, searched once, changed nothing</p>';
-    open('prompt'); zone = 'plan'; render();
     const words = 'Leave the stored data alone';
+    if (hf.reducedMotion) { line = 2; steps[2].comment = words; open('prompt'); return; } // a still card, with the note in place
+    open('prompt'); zone = 'plan'; render();
     after(lead * .6, () => { line = 2; render(); });
     after(lead, () => comment(2));
     [...words].forEach((_, i) => after(lead + 150 + i * 50, () => { draft = words.slice(0, i + 1); const t = document.querySelector('.pap textarea'); if (t) { t.value = draft; grow(t); } }));

@@ -8,7 +8,7 @@ import { createDetail, fringe } from './detail.js';
 import { esc, toast, copyText, ON } from './util.js';
 
 const $ = (id) => document.getElementById(id);
-const el = { grid: $('grid'), empty: $('empty'), q: $('q'), chips: $('chips'), count: $('count'), sort: $('sort'), density: $('density'), facets: $('facets'), lineup: $('lineup'), sheet: $('sheet'), levels: $('levels'), about: $('about') };
+const el = { grid: $('grid'), empty: $('empty'), q: $('q'), chips: $('chips'), count: $('count'), sort: $('sort'), density: $('density'), facets: $('facets'), lineup: $('lineup'), sheet: $('sheet'), levels: $('levels'), kinds: $('kinds'), about: $('about') };
 $('search-icon').innerHTML = icon('search');
 $('about-close').innerHTML = icon('close');
 
@@ -200,6 +200,7 @@ function paintFilters() {
     label.classList.toggle('none', !n);
     label.lastElementChild.textContent = n;
   }
+  paintKinds();
   for (const d of el.facets.querySelectorAll('details')) d.querySelector('.on').textContent = state[d.dataset.key].length || '';
   el.lineup.classList.toggle('some', state.form.length > 0);
   if (document.activeElement !== el.q) el.q.value = state.q;
@@ -221,6 +222,15 @@ function paintFilters() {
 
   el.empty.hidden = n > 0;
   if (!n) paintEmpty();
+}
+/* "Pages" holds hundreds of options, most useful first, so a landing page would never come up. One press per kind of page. */
+function paintKinds() {
+  const focused = el.kinds.contains(document.activeElement) && document.activeElement.dataset.kind;
+  const kinds = state.level[0] === 'page' ? data.facets.find((f) => f.key === 'cat').options.filter((o) => counts.cat[o.key] || state.cat.includes(o.key)) : [];
+  kinds.sort((a, b) => (b.key === 'marketing') - (a.key === 'marketing') || (counts.cat[b.key] ?? 0) - (counts.cat[a.key] ?? 0));
+  el.kinds.hidden = kinds.length < 2;
+  el.kinds.innerHTML = kinds.map((o) => `<button type="button" data-kind="${o.key}" aria-pressed="${state.cat.includes(o.key)}" title="${esc(o.hint)}">${o.label}<span class="n">${counts.cat[o.key] ?? 0}</span></button>`).join('');
+  if (focused) el.kinds.querySelector(`[data-kind="${focused}"]`)?.focus();
 }
 const chip = (key, value, text) => `<button type="button" class="chip" data-key="${key}" data-value="${value}" aria-label="Remove filter ${esc(text)}">${esc(text)}${icon('close')}</button>`;
 
@@ -305,6 +315,10 @@ const onFacet = (e) => {
 el.lineup.addEventListener('change', onFacet);
 el.facets.addEventListener('change', onFacet);
 el.levels.addEventListener('change', (e) => commit({ level: e.target.value ? [e.target.value] : [] }));
+el.kinds.addEventListener('click', (e) => {
+  const kind = e.target.closest('button')?.dataset.kind;
+  if (kind) commit({ cat: state.cat.length === 1 && state.cat[0] === kind ? [] : [kind] });
+});
 el.density.addEventListener('change', (e) => commit({ size: e.target.value }, 'replace'));
 el.sort.addEventListener('change', () => commit({ sort: el.sort.value }));
 

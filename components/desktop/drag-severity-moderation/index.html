@@ -149,7 +149,7 @@
 
   <section class="dsm-log" aria-label="Your actions">
     <h2>Your actions <span id="dsm-tally"></span></h2>
-    <ol id="dsm-log"><li class="dsm-empty" style="--sev:transparent">Nothing yet. Quiet shift.</li></ol>
+    <ol id="dsm-log"><li class="dsm-empty" style="--sev:transparent">Nothing yet. Drag a message right by its dots, or click them.</li></ol>
   </section>
 </main>
 
@@ -185,7 +185,7 @@
     if (pos < CUT) return { kind: 'delete' };
     return { kind: 'timeout', s: seconds(pos) };
   }
-  const say = (a, u) => a.kind === 'delete' ? 'Delete this message' : a.kind === 'timeout' ? `Time out ${u.name} for ${spell(a.s)}` : a.kind === 'ban' ? `Ban ${u.name}` : a.kind === 'lift' ? `Lift ${u.name}'s ${u.out.kind === 'ban' ? 'ban' : 'timeout'}` : a.far ? 'Nothing to lift' : 'Let go to cancel';
+  const say = (a, u) => a.kind === 'delete' ? 'Delete this message' : a.kind === 'timeout' ? `Time out ${u.name} for ${spell(a.s)}` : a.kind === 'ban' ? `Ban ${u.name}` : a.kind === 'lift' ? `Lift ${u.name}'s ${u.out.kind === 'ban' ? 'ban' : 'timeout'}` : a.far ? 'Nothing to lift' : drag?.mode === 'keys' ? `Choose what happens to ${u.name}` : 'Let go to cancel';
   const heat = (a) => a.kind === 'delete' ? 'var(--info)' : a.kind === 'ban' ? 'var(--bad)' : a.kind === 'lift' ? 'var(--good)' : a.kind === 'timeout' ? `color-mix(in srgb, var(--bad) ${Math.round(clamp(Math.log(a.s / 600) / Math.log(2016), 0, 1) * 75)}%, var(--warn))` : 'var(--text-muted)';
 
   /* the rail: zones, ticks, tappable stops */
@@ -293,7 +293,7 @@
   view.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { gutter = e.clientX - view.getBoundingClientRect().left < 44; const m = gutter && !drag && e.target.closest('.dsm-msg')?.msg; if (m) subject = m.user; } });
   view.addEventListener('pointerleave', () => { gutter = false; });
   list.addEventListener('wheel', (e) => { if (e.deltaY < 0) browsing = true; }, { passive: true });
-  list.addEventListener('touchmove', () => { browsing = true; }, { passive: true });
+  list.addEventListener('touchmove', () => { if (!grab) browsing = true; }, { passive: true });
   list.addEventListener('scroll', () => { if (browsing && list.scrollHeight - list.clientHeight - list.scrollTop < 6) browsing = false; });
 
   /* ---- sliding a row ---- */
@@ -354,13 +354,13 @@
     const html = room > 30 ? icon + word : ''; if (m.told !== html) { m.told = html; m.tell.innerHTML = icon && room > 30 ? icon : ''; m.tell.append(word && room > 30 ? word : ''); }
     m.tell.style.cssText = x < 0 ? 'right:10px' : `right:${view.clientWidth - x + 10}px`;
   }
-  function finish(apply) {
+  function finish(apply, leaving) {
     const d = drag; if (!d) return; drag = null;
     const { m, act } = d;
     m.li.classList.remove('is-held'); m.li.classList.add('is-back'); m.line.style.transform = ''; rail.hidden = true; tickKey = '';
     setTimeout(() => { if (drag?.m !== m) { m.under.hidden = true; m.li.classList.remove('is-back'); } }, hf.reducedMotion ? 0 : 310);
     if (apply && act.kind !== 'none') { perform(act, m); settleAt = clock + 900; } else settleAt = clock + 250;
-    if (d.mode === 'keys') { if (d.keyed) m.li.focus({ preventScroll: true }); else document.activeElement.blur(); }
+    if (d.mode === 'keys' && !leaving) { if (d.keyed) m.li.focus({ preventScroll: true }); else document.activeElement.blur(); }
     paintHeld();
   }
 
@@ -393,6 +393,7 @@
     if (!m.grip) { hf.announce(`${m.user.name} is ${m.user.role === 'Host' ? 'the host' : 'a moderator'}. Nothing to do here.`); return; }
     place = 0; if (begin(m, 'keys')) { drag.keyed = keyed; rail.focus({ preventScroll: true }); aim(); }
   }
+  rail.addEventListener('focusout', (e) => { if (drag?.mode === 'keys' && e.relatedTarget && !rail.contains(e.relatedTarget)) finish(false, true); }); // tabbing away is changing your mind
   $('do').addEventListener('click', () => finish(true)); $('cancel').addEventListener('click', () => finish(false));
   document.addEventListener('pointerdown', (e) => { if (drag?.mode === 'keys' && !rail.contains(e.target) && !e.target.closest('.dsm-grip')) finish(false); });
 
@@ -407,12 +408,13 @@
     if (act.kind !== 'lift') u.past++;
     m.act = entry; log.unshift(entry); if (log.length > 40) log.pop();
     if (act.kind === 'ban' && u.name === `lootdrop_${spam}`) later(16000, () => { if (u.out) spam++; }); // they always come back with a new number
-    paint(m); repaint(u); entry.li = card(entry);
+    paint(m); repaint(u); entry.li = card(entry); redress(u);
     const said = act.kind === 'delete' ? `Deleted a message from ${u.name}` : act.kind === 'lift' ? `Lifted for ${u.name}` : act.kind === 'ban' ? `Banned ${u.name}` : `Timed out ${u.name} for ${spell(act.s)}`;
     if (!hf.preview) hf.announce(`${said}. Z to undo.`);
   }
   function undo(entry = log.find((e) => !e.undone)) {
     if (!entry || entry.undone) { hf.announce('Nothing to undo.'); return; }
+    const focused = document.activeElement === entry.btn;
     entry.undone = true; if (entry.kind !== 'lift') entry.u.past--;
     if (entry.kind === 'delete') entry.m.removed = entry.was;
     else {
@@ -420,15 +422,16 @@
       if (newer) newer.before = entry.before; // a later decision about the same person stays in force
       else entry.u.out = entry.before && entry.before.until > clock ? entry.before : null;
     }
-    paint(entry.m); repaint(entry.u); dress(entry); tally();
+    entry.m.act = log.find((e) => e.m === entry.m && !e.undone) || null; // the row goes back to saying what still counts
+    paint(entry.m); repaint(entry.u); dress(entry); redress(entry.u); tally();
+    if (focused) (log.find((e) => !e.undone)?.btn || $('text')).focus();
     entry.m.li.classList.add('is-back'); if (!hf.reducedMotion && entry.m.li.isConnected) entry.m.line.animate([{ transform: 'translateX(14px)' }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.9,.25,1)' });
     hf.announce(`Undone. ${entry.kind === 'delete' ? 'The message is back' : entry.u.out ? 'The earlier penalty stands' : `${entry.u.name} can chat`}.`);
   }
   function card(e) {
     $('log').querySelector('.dsm-empty')?.remove(); $('log').querySelector('.dsm-why')?.remove();
-    $('log').querySelectorAll('.dsm-undo kbd').forEach((k) => k.remove());
     const li = document.createElement('li'); li.style.setProperty('--sev', heat(e)); $('log').prepend(li);
-    const top = el('div', '', li); el('b', '', top, e.u.name); e.btn = el('button', 'dsm-undo', top, 'Undo'); e.btn.type = 'button'; el('kbd', '', e.btn, 'Z').setAttribute('aria-hidden', 'true'); e.btn.setAttribute('aria-label', `Undo for ${e.u.name}`); e.btn.onclick = () => undo(e);
+    const top = el('div', '', li); el('b', '', top, e.u.name); e.btn = el('button', 'dsm-undo', top, 'Undo'); e.btn.type = 'button'; e.btn.setAttribute('aria-label', `Undo for ${e.u.name}`); e.btn.onclick = () => undo(e);
     e.what = el('small', '', li);
     if (e.kind !== 'lift') {
       const why = el('div', 'dsm-why', li); why.setAttribute('role', 'group'); why.setAttribute('aria-label', 'Reason, optional');
@@ -442,11 +445,17 @@
   function dress(e) {
     const what = e.kind === 'delete' ? 'Message deleted' : e.kind === 'lift' ? 'Penalty lifted' : e.kind === 'ban' ? 'Banned' : `Timeout, ${spell(e.s)}`;
     const left = e.kind === 'timeout' && !e.undone ? Math.ceil((e.at + e.s * 1000 - clock) / 1000) : 0;
-    const tail = e.undone ? ', undone' : e.kind !== 'timeout' ? '' : left <= 0 ? ', served' : left < 3600 ? `, ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} left` : '';
+    const later = e.kind === 'delete' ? null : log.slice(0, Math.max(0, log.indexOf(e))).reverse().find((n) => n.u === e.u && n.kind !== 'delete' && !n.undone);
+    const over = later && !(e.kind === 'timeout' && e.at + e.s * 1000 <= later.at) && e.kind !== 'lift'; // a newer decision took its place: stop counting down
+    const tail = e.undone ? ', undone' : over ? (later.kind === 'lift' ? ', lifted' : ', replaced') : e.kind !== 'timeout' ? '' : left <= 0 ? ', served' : left < 3600 ? `, ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} left` : '';
     const text = what + tail + (e.reason ? `. ${e.reason}` : ''); if (e.what.textContent !== text) e.what.textContent = text;
     e.btn.hidden = e.undone; (e.li || e.what.parentNode).classList.toggle('is-undone', e.undone);
+    const why = (e.li || e.what.parentNode).querySelector('.dsm-why'); if (why) why.hidden = e.undone;
   }
-  const tally = () => { const n = log.filter((e) => !e.undone).length; $('tally').textContent = n || ''; };
+  const redress = (u) => log.forEach((e) => e.u === u && dress(e));
+  const tally = () => { const n = log.filter((e) => !e.undone).length; $('tally').textContent = n || '';
+    $('log').querySelectorAll('.dsm-undo kbd').forEach((k) => k.remove()); const next = log.find((e) => !e.undone); // the Z sits on the one it would undo
+    if (next?.btn) el('kbd', '', next.btn, 'Z').setAttribute('aria-hidden', 'true'); };
 
   /* ---- keyboard ---- */
   addEventListener('keydown', (e) => {

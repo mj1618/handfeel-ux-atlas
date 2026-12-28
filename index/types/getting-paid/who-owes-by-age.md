@@ -4,7 +4,7 @@
 One row per customer, one column per age of the debt. Press a figure to see its invoices.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The weekly look at money, and the report a bookkeeper or a bank asks for.
 - Avoid when: Customers pay at once by card, or there are fewer than ten open invoices: a filtered invoice list is enough.
@@ -89,3 +89,12 @@ The five ages stand two by two. Each customer is a card: name, oldest debt, tota
 - [Account statement](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/several-to-pay.md) in Billing, payment methods and cancelling: All open invoices to tick and pay together, and a running balance of everything below.
 - Alternative to [Invoice list with detail](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/invoice-list-with-detail.md) in Accounting screens: Invoices on the left; the chosen one beside it, with what is owed and what happened.
 - Alternative to [Account statement](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/account-statement.md) in Printed documents and PDFs: Opening balance, every invoice and payment, closing balance, and a slip to cut off and pay with.
+- Alternative to [Rent arrears list](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen/rent-arrears-list.md) in Property: homes, rents and repairs: Who is late, by how many days, and the one step to take today: text, call, letter or notice.
+
+## Tested by agents, not by people
+
+- Feel: A calm overview. The oldest debt stands out, and every figure opens its invoices in place.
+- Reached 2 of 10 goals, 0.7 presses on average, ease 2.7 of 7
+- Easy: The oldest debt is in view without a press on a desktop, and one press away on a phone; The last promise or question and the phone number are in the open row
+- Hard: It only shows: recording money and noting a promise happen elsewhere; A statement goes to one customer at a time; The first row is the largest debt, not the oldest
+- Verdict: ship

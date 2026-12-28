@@ -4,12 +4,12 @@
 A row per person across four weeks, with a bar when they are away. Or a list by day.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/leave.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Seeing who is away tomorrow and next week, before planning a meeting, a shift or your own leave.
 - Avoid when: The team is three people, or shifts change daily. Then a line on the home page or a roster does it.
 - Gains: Overlaps show at a glance, across teams; The first line answers the usual question, who is away tomorrow, without the chart; Bars say when somebody is back; Nobody learns why a colleague is away
-- Costs: Shows, but does not decide: no balance and no minimum; Over about 40 people it is long, even with folded teams; On a phone the chart shrinks to two weeks, so the list does the work
+- Costs: Shows, but does not decide: no balance and no minimum; Over about 40 people it is long, even with folded teams; On a phone the chart shrinks to two weeks, so the list does the work; Late spring is several presses away: it moves four weeks at a time
 - Seen in: Timetastic (Wallchart), Vacation Tracker, Workday
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/team-absence-calendar.html (add `?state=everybody`, `?state=list`, `?state=nobody-away`, `?state=details-open`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/team-absence-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/team-absence-calendar-phone.jpg)
@@ -91,3 +91,11 @@ Opens as the list, by day. The calendar is one press away and shows two weeks wi
 - Alternative to [Week capacity grid](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/week-capacity.md) in Team and resource planners: People by days, and each cell says how many hours are left. No start times, only what still fits.
 - Alternative to [Weekly roster grid](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/weekly-roster-grid.md) in Shift rosters: A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
 - Alternative to [Workload heatmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
+
+## Tested by agents, not by people
+
+- Feel: You look, and you know. The first sentence and the bars do the work without a press.
+- Reached 2 of 10 goals, 1.1 presses on average, ease 2.3 of 7
+- Easy: Who is missing on a day next week: no press at all; The word "Back 11 Jan" in the bar answers the next question too; On the phone the list by day is clearer than the chart
+- Hard: Short bars have no room for the return date and need a press; No way to jump to a month: three presses to reach Easter, six on the phone; It does not say when too few people are left
+- Verdict: ship

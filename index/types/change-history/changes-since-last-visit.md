@@ -3,11 +3,11 @@
 
 Fields that changed since you last opened the record are highlighted, with the old value.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders, staff, projects and tickets that several people keep up to date.
-- Avoid when: People open a record once, or nearly everything changes every day.
+- Avoid when: People open a record once, or nearly everything changes every day. Same UX as record-pages/changes-since-last-visit. Open that one, unless you want marks that stay until "Mark as seen", or to compare with another day.
 - Gains: Shows changes to people who did not ask; Old and new stand where they are used; Each person sees only what is new to them
 - Costs: Only the last state against the first: steps in between are not shown; You must store when each person last looked; Nothing can be put back from here
 - Seen in: Smartsheet highlight changes, Google Docs, dot for changes since your last view
@@ -77,6 +77,7 @@ The same page. The bar has two lines, with "Mark as seen" filling the rest of th
 - [Record history panel](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/record-history-panel.md): A panel beside the record lists each save: who, when, and every old and new value.
 - [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md): Show people what is new, and take them to it.
 - [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
+- [Record page with changes since your last visit](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/changes-since-last-visit.md) in Record pages and their headers: A line says what others changed since you last opened it, and marks each change.
 - Alternative to [Changes since last approval](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/changes-since-last-approval.md) in Approvals: A repeat request shows only what differs from the last yes. If nothing does, it is one line.
 
 ## Tested by agents, not by people

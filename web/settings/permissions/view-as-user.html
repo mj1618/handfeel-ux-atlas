@@ -107,6 +107,8 @@ const me = byName('Isobel Tan'), OWNER_ONLY = ['m.bank', 'g.bill', 'g.close'];
 const extra = {};                                              // permissions given to a role during this visit
 let as = ui.state === 'choose' ? me : byName('Fatima Siddiqui'), at = 'orders', ghosts = ui.state === 'why-not' || ui.state === 'hidden-shown';
 const may = (id, r = as.role) => !id || !!has(r, id) || !!extra[r]?.includes(id), looking = () => as !== me;
+/* a limit is part of the answer: “can refund” alone would say too much */
+const limit = (id, r) => id === 'o.refund' && !may('o.refundany', r) ? ', up to $200' : has(r, id) === 'own' ? ', for their own records' : '';
 const hidden = () => new Set(PAGES.flatMap((p) => !may(p.need) ? [`page ${p.id}`] : p.id !== at ? [] : [...p.acts, ...p.cols].filter((x) => !may(x[1])).map((x) => `${p.id} ${x[0]}`))).size;
 function draw() {
   document.body.classList.toggle('me', !looking()); $('as').hidden = !looking();
@@ -121,8 +123,8 @@ function draw() {
   <div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="${p.name}"><table class="ui-table"><thead><tr>${cols.map(([t, need, num]) => `<th scope="col"${num ? ' class="is-num"' : ''}>${may(need) ? t : `<button class="gone" data-why="${need}" data-what="${t}" aria-label="${t}, hidden column. Why?">${ui.icon('lock', 'sm')}${t}</button>`}</th>`).join('')}</tr></thead><tbody>${p.rows.map((r) => `<tr>${cols.map(([, need, num, i]) => `<td class="${num ? 'is-num' : ''}${may(need) ? '' : ' x'}">${may(need) ? r[i] === 'To pack' || r[i] === 'Sent' ? `<span class="ui-status${r[i] === 'Sent' ? ' ui-status--done' : ''}">${r[i]}</span>` : r[i] : 'Hidden'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 function why(b, beside = b) {
-  const need = b.dataset.why, what = b.dataset.what, r = right(need), owns = ROLES.filter((x) => x.id !== 'owner' && may(need, x.id)), n = inRole(as.role).length, lock = OWNER_ONLY.includes(need);
-  $('why').innerHTML = `<div class="in"><h2>Why ${esc(as.first)} does not see “${what}”</h2><p>It needs the permission “${r.words}”. The role ${role(as.role).name} does not have it.</p><p class="ui-muted">${owns.length ? `${list(owns.map((x) => x.name))} ${owns.length > 1 ? 'have' : 'has'} it.` : 'Only owners have it.'}</p>
+  const need = b.dataset.why, what = b.dataset.what, r = right(need), owns = ROLES.filter((x) => may(need, x.id)), n = inRole(as.role).length, lock = OWNER_ONLY.includes(need);
+  $('why').innerHTML = `<div class="in"><h2>Why ${esc(as.first)} does not see “${what}”</h2><p>It needs the permission “${r.words}”. The role ${role(as.role).name} does not have it.</p><p class="ui-muted">${owns.length > 1 ? `${list(owns.map((x) => x.name))} have it.` : 'Only owners have it.'}</p>
   <div class="go">${lock ? '' : `<button class="ui-btn ui-btn--primary" data-give="${need}">Allow it for ${role(as.role).name}</button><p class="ui-small ui-muted">${n > 1 ? `This changes it for all ${n} people in the role.` : `Only ${esc(as.first)} has this role.`}${r.hot ? ' This permission is sensitive.' : ''}</p>`}<button class="ui-btn" data-ui-close>Leave it hidden</button></div></div>`;
   ui.show($('why'), beside, { align: beside.closest('.ui-pagehead, th.is-num') ? 'end' : 'start' });
 }
@@ -135,7 +137,7 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; const s = b.dataset;
   if (s.go) { at = s.go; const phone = $('nav').open; if (phone) ui.close('nav'); draw(); (phone ? document.querySelector('.ui-topbar button') : $('nav1').querySelector('[aria-current]')).focus({ preventScroll: true }); scrollTo(0, 0); }
   if (s.why) { if ($('nav').open) { ui.close('nav'); setTimeout(() => why(b, document.querySelector('.ui-topbar button')), 0); } else why(b); }
-  if (s.act) looking() ? ui.toast(`${as.first} can do this. You are only looking, so nothing happened`) : ui.toast('This demo is about viewing as somebody else');
+  if (s.act) looking() ? ui.toast(`${as.first} can do this${limit(s.act, as.role)}. You are only looking, so nothing happened`) : ui.toast('This demo is about viewing as somebody else');
   if (s.give) { const r = as.role, id = s.give; const add = [id, ...right(id).needs.filter((x) => !may(x))]; (extra[r] ??= []).push(...add); ui.hide($('why')); draw(); ($('ghost') ?? $('stop')).focus({ preventScroll: true }); ui.toast(`${role(r).name} can now: ${right(id).words.toLowerCase()}`, { kind: 'good', action: 'Undo', onAction() { extra[r] = extra[r].filter((x) => !add.includes(x)); if (!may(PAGES.find((p) => p.id === at).need)) at = 'orders'; draw(); } }); }
   if (b.id === 'ghost') { ghosts = !ghosts; draw(); $('ghost').focus(); }
   if (b.id === 'stop') { const was = as; as = me; at = 'orders'; ghosts = false; draw(); document.querySelector('.only button').focus(); ui.toast(`You are back as yourself`, { action: `View as ${was.first}`, onAction() { as = was; draw(); $('stop').focus(); } }); }

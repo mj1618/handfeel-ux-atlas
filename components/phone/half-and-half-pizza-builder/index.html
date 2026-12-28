@@ -11,7 +11,7 @@
 <style>
   .hhp {
     --full: 322px; --mini: 172px; /* height of the pizza area before and after the list has scrolled */
-    position: relative; display: grid; grid-template-rows: 46px 52px minmax(0, 1fr) auto; width: 100%; height: 100%; min-height: 560px; overflow: hidden;
+    position: relative; display: grid; grid-template: 46px 52px minmax(0, 1fr) auto / minmax(0, 1fr); width: 100%; height: 100%; min-height: 560px; overflow: hidden;
     background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none;
   }
   .hhp button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; text-align: inherit; touch-action: manipulation; }
@@ -65,7 +65,7 @@
   .hhp-say.is-on span { opacity: 1; transform: none; }
 
   /* ---- the box ---- */
-  .hhp-lid { position: absolute; left: 50%; width: 296px; height: 296px; margin-left: -148px; perspective: 1000px; pointer-events: none; visibility: hidden; transition: visibility 0s 300ms; }
+  .hhp-lid { transform-origin: 50% 0; position: absolute; left: 50%; width: 296px; height: 296px; margin-left: -148px; perspective: 1000px; pointer-events: none; visibility: hidden; transition: visibility 0s 300ms; }
   .hhp-lid div {
     position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 10px; padding: 22px; text-align: center; color: #33200f;
     background: linear-gradient(135deg, #d9b383, #cba06b); border-radius: 6px; box-shadow: inset 0 0 0 2px rgb(96 58 20 / .28), inset 0 0 0 12px rgb(255 240 214 / .16), 0 14px 26px rgb(40 20 0 / .34);
@@ -112,7 +112,7 @@
   .hhp-where svg { width: 28px; height: 28px; }
   .hhp-where circle { fill: none; stroke: currentColor; stroke-width: 1.8; }
   .hhp-where path, .hhp-where .f { fill: currentColor; stroke: none; opacity: .38; }
-  .hhp .hhp-where button[aria-checked=true] { background: var(--accent); color: var(--on-accent); }
+  .hhp .hhp-where button[aria-checked=true] { background: color-mix(in srgb, var(--accent) 12%, var(--bg)); box-shadow: inset 0 0 0 3px var(--accent); color: var(--accent); }
   .hhp-where button[aria-checked=true] :is(path, .f) { opacity: 1; }
   @media (hover: hover) { .hhp .hhp-where button:not([aria-checked=true]):hover { background: var(--surface-2); color: var(--text); } }
 
@@ -127,7 +127,7 @@
 
   /* ---- the bill ---- */
   .hhp-bar { position: relative; z-index: 4; padding: 10px 16px 26px 20px; background: var(--surface); border-top: 1px solid var(--border); }
-  .hhp-sum { height: 38px; margin: 0 0 8px; font-size: 14px; line-height: 19px; color: var(--text-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .hhp-sum { min-height: 38px; margin: 0 0 8px; font-size: 14px; line-height: 19px; color: var(--text-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
   .hhp-sum b { color: var(--text); font-weight: 600; }
   .hhp-pay { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; }
   .hhp-total { position: relative; font: 600 29px/34px var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -143,6 +143,13 @@
   @keyframes hhp-lift { from { transform: scale(.5); } }
   .hhp-dot { position: absolute; z-index: 9; left: 0; top: 0; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: color-mix(in srgb, var(--text) 26%, transparent); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--bg) 70%, transparent); pointer-events: none; transition: transform 480ms var(--ease-out); }
 
+  @media (max-width: 374px) {
+    .hhp-sizes button { white-space: nowrap; }
+    .hhp-sizes i { display: none; }
+    .hhp .hhp-sizes button { padding: 0 14px; }
+    .hhp-more > div { padding-left: 0; }
+    .hhp .hhp-add { min-width: 142px; padding: 0 14px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .hhp *, .hhp *::before { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; }
     .hhp button:active, .hhp-pick:active svg { transform: none !important; }
@@ -162,8 +169,8 @@
       <div class="hhp-pizza" id="hhp-pizza"><div class="hhp-size" id="hhp-size"></div></div>
       <div class="hhp-lid" id="hhp-lid" aria-hidden="true"><div><svg width="62" height="58" viewBox="0 0 62 58"><path d="M31 15c-8-6-26-3-26 16 0 16 13 25 26 25s26-9 26-25c0-19-18-22-26-16z" fill="#b5321f"/><path d="M31 17c-3-4-10-6-16-3 4 1 5 5 5 8 5-1 8-2 11-5 3 3 6 4 11 5 0-3 1-7 5-8-6-3-13-1-16 3zM31 16c-1-6 1-11 5-14" fill="#44682d" stroke="#44682d" stroke-width="2.4" stroke-linecap="round"/></svg><b>Tomato Parade</b><p id="hhp-ticket"></p></div></div>
       <div class="hhp-names" id="hhp-names">
-        <label><input id="hhp-name-left" aria-label="Name of the left half" maxlength="10" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>
-        <label><input id="hhp-name-right" aria-label="Name of the right half" maxlength="10" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>
+        <label><input id="hhp-name-left" aria-label="Name of the left half" maxlength="16" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>
+        <label><input id="hhp-name-right" aria-label="Name of the right half" maxlength="16" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>
       </div>
       <div class="hhp-say" id="hhp-say" aria-hidden="true"><span></span></div>
     </section>
@@ -359,6 +366,7 @@
     state = last.state;
     if (open && !state.on[open]) open = null;
     paint(); bill(before);
+    if (state.boxed !== wasBoxed) { if (state.boxed) scroll.scrollTop = 0; refit(); }
     if (!wasBoxed) say(`Undone: ${last.what}`); else hf.announce('Taken back out of your order.');
   }
   const put = (id, side, opts) => change(`${TOP[id].name}, ${sideName(side).toLowerCase()}`, (s) => { s.on[id] = { side, amt: s.on[id]?.amt ?? 1 }; }, opts);
@@ -459,14 +467,20 @@
   }
 
   /* The pizza shrinks as the list comes up, but always stays whole and in view. While something is carried it comes back to full size. */
-  const FULL = 322, MINI = 172;
+  let FULL = 322, MINI = 172;
+  function measure() { // a short phone gets a smaller pizza, so that toppings are in view from the start
+    const short = root.clientHeight < 720;
+    FULL = short ? 236 : 322; MINI = short ? 142 : 172;
+    root.style.setProperty('--full', FULL + 'px'); root.style.setProperty('--mini', MINI + 'px');
+    fit();
+  }
   function fit() {
     const seen = clamp(FULL - scroll.scrollTop, MINI, FULL), t = (seen - MINI) / (FULL - MINI), top = FULL - seen;
     const big = held || state.boxed;
-    const h = big ? FULL : seen, k = big ? 1 : .53 + .47 * t;
+    const h = big ? FULL : seen, most = (FULL - 22) / 300, least = (MINI - 13) / 300, k = big ? most : least + (most - least) * t;
     pizza.style.transform = `translateY(${top + h / 2 + (1 - t) * (big ? 6 : 0)}px) scale(${k})`;
     $('names').style.transform = `translateY(${top}px)`;
-    $('lid').style.top = `${top + 13}px`;
+    $('lid').style.top = `${top + 13}px`; $('lid').style.transform = `scale(${most})`;
     root.classList.toggle('is-small', t < .5);
   }
   scroll.addEventListener('scroll', fit, { passive: true });
@@ -475,10 +489,16 @@
 
   /* ---- taps ---- */
   let swallow = false; // a drag that ends on a button must not press it
-  root.addEventListener('click', (e) => { if (swallow) { e.stopPropagation(); e.preventDefault(); swallow = false; } }, true);
+  let tapped = null; // nor may the second half of a double tap press what has just moved under the finger
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'), moved = e.detail && tapped && tapped.b !== b && e.timeStamp - tapped.t < 450 && Math.hypot(e.clientX - tapped.x, e.clientY - tapped.y) < 20;
+    if (swallow || moved) { e.stopPropagation(); e.preventDefault(); swallow = false; return; }
+    tapped = e.detail ? { b, t: e.timeStamp, x: e.clientX, y: e.clientY } : null;
+  }, true);
   $('rows').addEventListener('click', (e) => {
     const row = e.target.closest('.hhp-row'), id = row?.dataset.id, btn = e.target.closest('button');
     if (!btn) return;
+    steady(row);
     if (btn.classList.contains('hhp-pick')) {
       if (!state.on[id]) { const was = open; open = id; if (!put(id, 'both')) open = was; } else { open = open === id ? null : id; paint(); }
       reveal(row);
@@ -492,6 +512,16 @@
     if (!put(id, side)) open = was;
   }
   const setAmount = (id, amt) => change(`${AMOUNTS[amt].name} ${TOP[id].name.toLowerCase()}`, (s) => { s.on[id].amt = amt; });
+  function steady(row) { // the row above folds shut meanwhile: the one being used stays where it is
+    const top = row.getBoundingClientRect().top, t0 = performance.now();
+    const hold = () => {
+      if (held || press) return;
+      const off = row.getBoundingClientRect().top - top;
+      if (Math.abs(off) > .5) scroll.scrollTop += off;
+      if (performance.now() - t0 < 225) requestAnimationFrame(hold);
+    };
+    requestAnimationFrame(hold);
+  }
   function reveal(row) { // a row that opened under the bill comes up by just enough
     if (hf.preview) return;
     setTimeout(() => {
@@ -502,13 +532,17 @@
   $('sizes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setSize(+b.dataset.size); });
   const setSize = (i) => change(`${SIZES[i].inch} inch`, (s) => { s.size = i; });
   $('undo').addEventListener('click', undo);
-  $('add').addEventListener('click', () => {
+  let boxedAt = -1e4;
+  $('add').addEventListener('click', (e) => {
     if (state.boxed) {
-      const again = fresh();
-      state = again; past = []; open = null; paint(); bill(total()); refit();
+      if (e.timeStamp - boxedAt < 900) return; // the second half of a double tap must not throw the pizza away
+      const before = total();
+      past = [{ state, what: 'Start another' }]; // the last pizza can still be fetched back
+      state = fresh(); open = null; paint(); bill(before); refit();
       hf.announce('New pizza. Tomato and cheese, nothing else yet.');
       return;
     }
+    boxedAt = e.timeStamp;
     scroll.scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' });
     $('say').classList.remove('is-on');
     change('Added to your order', (s) => { s.boxed = true; });
@@ -600,10 +634,12 @@
     hand.style.transform = `translate(${x - r.left}px, ${y - up - r.top}px)`;
     const p = toPizza(x, y - up), inside = Math.hypot(p.x, p.y) < 108;
     const side = !inside ? null : Math.abs(p.x) < 28 ? 'both' : p.x < 0 ? 'left' : 'right';
-    if (side === held.side && hand.dataset.told) return;
+    if (side === held.side && hand.dataset.told) return held.nudge();
     held.side = side; hand.dataset.told = 1;
     const was = state.on[held.id];
     hand.lastElementChild.textContent = side ? sideName(side) : held.fromPizza ? 'Take it off' : TOP[held.id].name;
+    const tag = hand.lastElementChild, half = tag.offsetWidth / 2 + 8;
+    held.nudge = () => { tag.style.marginLeft = clamp(held.x - r.left, half, r.width - half) - (held.x - r.left) + 'px'; }; held.nudge();
     svg.querySelectorAll('.hhp-zone').forEach((z) => z.classList.toggle('is-on', z.dataset.side === side));
     $('ghost').textContent = '';
     if (side) spotsFor(held.id, { side, amt: was?.amt ?? 1 }).forEach((s) => piece(held.id, s, $('ghost')).shade.remove());
@@ -655,8 +691,8 @@
   }
 
   /* ---- start ---- */
-  paint(); $('total').textContent = money(total()); fit();
-  addEventListener('resize', fit);
+  paint(); $('total').textContent = money(total()); measure();
+  addEventListener('resize', measure);
   svg.querySelectorAll('.hhp-piece').forEach((p) => p.getAnimations().forEach((a) => a.finish()));
   layers.basil.parentNode.querySelectorAll('ellipse').forEach((p) => p.getAnimations().forEach((a) => a.finish()));
 

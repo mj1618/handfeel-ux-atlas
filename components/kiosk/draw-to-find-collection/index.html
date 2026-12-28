@@ -71,20 +71,24 @@
   .dtf-label .dtf-row { margin-top: auto; display: flex; gap: 10px; }
   .dtf-label .dtf-row button:first-child { flex: 1; }
 
-  .dtf-set { position: absolute; inset: 0; padding: 92px 28px 24px; background: var(--bg); overflow: auto; z-index: 3; animation: dtf-fade var(--dur-2); }
+  .dtf-set { position: absolute; inset: 0; background: var(--bg); z-index: 3; animation: dtf-fade var(--dur-2); }
   .dtf-set h2 { position: absolute; left: 28px; top: 22px; margin: 0; font: 600 38px/48px var(--font-display); }
   .dtf-set > button { position: absolute; right: 24px; top: 16px; }
-  .dtf-set ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 14px; }
+  .dtf-set ul { position: absolute; inset: 88px 0 0; margin: 0; padding: 4px 28px 24px; overflow: auto; align-content: start; grid-auto-rows: max-content; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 14px; }
   .dtf-set li { display: grid; background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
   .dtf .dtf-set li button { border: 0; border-radius: 0; background: transparent; }
   .dtf .dtf-set li button.dtf-pair { height: auto; padding: 16px 16px 6px; text-align: left; --w: 2; }
   .dtf-pair svg { display: block; width: 100%; height: 168px; margin-bottom: 8px; overflow: visible; }
   .dtf .dtf-set li button.dtf-drop { color: var(--text-muted); text-align: left; padding: 0 16px; font-weight: 400; border-top: 1px solid var(--border); }
+  .dtf-set li.is-out { background: transparent; border-style: dashed; }
+  .dtf-set .is-out .dtf-pair svg { opacity: .3; }
+  .dtf-set .is-out .dtf-pair { color: var(--text-muted); cursor: default; }
+  .dtf .dtf-set li.is-out button.dtf-drop { color: var(--text); font-weight: 600; }
   .dtf-none { position: absolute; left: 0; right: 0; top: 40%; margin: 0; text-align: center; font: 400 34px/42px var(--font-display); }
   .dtf-none small { display: block; margin-top: 10px; font: 400 18px/26px var(--font-ui); color: var(--text-muted); }
   @keyframes dtf-fade { from { opacity: 0; } }
 
-  .dtf-note { position: absolute; left: 50%; top: 88px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; padding: 8px 8px 8px 22px; min-height: 60px; border-radius: var(--radius); background: var(--text); color: var(--bg); z-index: 4; white-space: nowrap; }
+  .dtf-note { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; padding: 8px 8px 8px 22px; min-height: 60px; border-radius: var(--radius); background: var(--text); color: var(--bg); z-index: 4; white-space: nowrap; }
   .dtf-note:not(:has(button:not([hidden]))) { padding-right: 22px; }
   .dtf-ghost { position: absolute; left: 0; top: 0; width: 200px; height: 200px; margin: -100px; pointer-events: none; z-index: 5; overflow: visible; }
 
@@ -143,7 +147,8 @@
   const crimpAt = (t) => [18 + t * 164, 152 - Math.sin(t * TAU * 4 + .1) * 10], crimp = plot(110, crimpAt);
   // People draw two humps or three, starting up or down. All of them are somewhere in a long wave.
   const parts = (word, fn, spans) => spans.map(([a, b]) => [word, plot(90, (t) => fn(a + (b - a) * t))]);
-  const teeth = plot(16, (t) => [22 + t * 126, Math.round(t * 16) % 2 ? 142 : 124]);
+  const tooth = (i) => [22 + i * 7.875, i % 2 ? 142 : 124], teeth = poly(Array.from({ length: 17 }, (_, i) => tooth(i)));
+  const someTeeth = [9, 10, 11, 12, 14].flatMap((n) => [0, 1].map((a) => ['a row of teeth', poly(Array.from({ length: n + 1 }, (_, i) => tooth(a + i)))]));
   const scroll = spiral(84, 62, 38, 7, 2.1, 0), coil = spiral(100, 100, 82, 12, 4, -.6);
   const pleat = plot(16, (t) => { const a = -Math.PI * (.86 - t * .72), r = Math.round(t * 16) % 2 ? 128 : 116; return [100 + Math.cos(a) * r, 164 + Math.sin(a) * r]; });
   const fanLine = plot(8, (t) => { const a = -Math.PI * (.86 - t * .72); return [100 + Math.cos(a) * 122, 164 + Math.sin(a) * 122]; });
@@ -174,7 +179,7 @@
       [['a wave going down', screw], ...parts('a wave going down', screwAt, [[0, .57], [.143, .72], [0, .29], [.143, .43]]), ['a rod', 'M42 40H158']]],
     ['Tenon saw', 1911, 'Steel, beech', 'Garrow Bros', 'Please do not touch. It is still sharp.', 3,
       [['f', 'M22 96H152V126L' + teeth.slice(1).split('L').reverse().join('L') + 'Z'], ['g', 'M18 88H154V98H18Z'], ['g', 'M146 84C170 80 192 92 190 112C190 122 180 124 182 136C184 148 172 152 160 146C148 140 144 130 146 84Z'], ['h', 'M160 102Q176 98 176 110Q170 122 172 132Q160 134 160 102Z']],
-      [['a row of teeth', teeth], ['a straight line', 'M18 88H154']]],
+      [['a row of teeth', teeth], ...someTeeth, ['a straight line', 'M18 88H154']]],
     ['Teacup', 1957, 'Bone china', 'Wren Pottery', 'Holds exactly one reason to sit down.', 1,
       [['f', 'M42 62C42 124 62 154 82 158H110C130 154 150 124 150 62Z'], ['g', 'M42 62C42 54 150 54 150 62C150 70 42 70 42 62Z'], ['', 'M148 82C190 70 188 128 138 130'], ['', 'M147 92C174 84 172 116 142 120'], ['f', 'M30 164Q96 190 162 164Q96 172 30 164Z'], ['s', 'M50 100Q96 116 142 100']],
       [['a bowl', 'M42 62C42 124 62 158 96 158C130 158 150 124 150 62'], ['an ear', 'M148 82C190 70 188 128 138 130']]],
@@ -290,8 +295,10 @@
     const a = shape(pts), by = new Map();
     for (const line of LINES) { const m = compare(a, line); if (!by.has(line.o) || m.score < by.get(line.o).score) by.set(line.o, { ...m, line, o: line.o }); }
     const list = [...by.values()].sort((x, y) => x.score - y.score);
-    if (a.total > 20 && list[0].score > LOOSE) { // a scribble is a whisk, unless it keeps turning the same way
-      const i = list.findIndex((m) => m.o.name === (Math.abs(a.signed) > a.total * .75 ? 'Watch spring' : 'Whisk'));
+    if (a.total > 20 && list[0].score > LOOSE) { // a scribble is a whisk, unless it keeps turning the same way or marches across like teeth
+      let there = 0; for (let i = 1; i < N; i++) there += Math.abs(pts[i][0] - pts[i - 1][0]);
+      const across = Math.abs(pts[N - 1][0] - pts[0][0]) > there * .9;
+      const i = list.findIndex((m) => m.o.name === (Math.abs(a.signed) > a.total * .75 ? 'Watch spring' : across ? 'Tenon saw' : 'Whisk'));
       list.unshift(...list.splice(i, 1));
     }
     return list;
@@ -310,15 +317,18 @@
       const x = p[0] - C.cx, y = p[1] - C.cy, rx = x * m.t.c - y * m.t.s, ry = x * m.t.s + y * m.t.c;
       top += rx * (stroke[i][0] - S.cx) + ry * (stroke[i][1] - S.cy); under += x * x + y * y;
     });
-    const P = { s: Math.max(top / under, S.len / C.len * .5), r: m.t.r, x: 0, y: 0 };
+    const spread = (q) => Math.sqrt(q.pts.reduce((t, p) => t + (p[0] - q.cx) ** 2 + (p[1] - q.cy) ** 2, 0)) || 1;
+    // The second term: a loose match still gets the size of your line
+    const P = { s: Math.max(top / under, spread(S) / spread(C) * .85), r: m.t.r, x: 0, y: 0 };
     const o = place(P, C.cx, C.cy); P.x = S.cx - o[0]; P.y = S.cy - o[1];
     return { P, order, own: stroke.map((p) => unplace(P, p[0], p[1])) };
   }
   const boxes = new Map();
   function boxOf(o) { if (!boxes.has(o)) { const was = $('obj').innerHTML; $('obj').innerHTML = o.art; const b = $('obj').getBBox(); $('obj').innerHTML = was; boxes.set(o, b); } return boxes.get(o); }
   function bounds(P, b) { const c = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map((p) => place(P, ...p)), xs = c.map((p) => p[0]), ys = c.map((p) => p[1]); return { l: Math.min(...xs), r: Math.max(...xs), t: Math.min(...ys), b: Math.max(...ys) }; }
-  function settle(P, o, mid) { // keep the whole object on the table and big enough to see
-    const A = area(), b = boxOf(o); let q = bounds(P, b);
+  function settle(P, o, mid, own) { // keep the whole object and your line on the table, and big enough to see
+    const xs = own.map((p) => p[0]), ys = own.map((p) => p[1]), o4 = boxOf(o), x = Math.min(o4.x, ...xs), y = Math.min(o4.y, ...ys);
+    const A = area(), b = { x, y, width: Math.max(o4.x + o4.width, ...xs) - x, height: Math.max(o4.y + o4.height, ...ys) - y }; let q = bounds(P, b);
     const w = q.r - q.l, h = q.b - q.t, k = Math.min(Math.max(1, 210 / Math.max(w, h)), (A.r - A.l) / w, (A.b - A.t) / h);
     const n = { ...P, s: P.s * k, x: mid[0] + (P.x - mid[0]) * k, y: mid[1] + (P.y - mid[1]) * k };
     q = bounds(n, b);
@@ -421,24 +431,29 @@
 
   /* ---- finding ---- */
   const ORD = ['Closest match', 'Second closest', 'Third closest', 'Fourth closest'];
-  function find(raw, first) {
+  let asked = 0;
+  function find(raw, first, key = 'drawn' + ++asked) {
     const pts = raw.length > 1 ? resample(raw) : raw;
     let list = search(pts);
     if (first) list = [first, ...list.filter((m) => m.o !== first.o)];
     else if (list[0].o === lastShown && list[1].score < list[0].score * 1.05 + .001) [list[0], list[1]] = [list[1], list[0]]; // a near tie: show something new
     list = list.slice(0, 4);
-    root.classList.add('has-result');
     const wide = raw.length ? raw.reduce((s, p) => s + p[2], 0) / raw.length : 7;
     pts.forEach((p) => { if (p[2] == null) p[2] = wide; });
-    res = { list, stroke: pts, rank: -1 };
-    show(0, 150);
+    lay({ key, list, stroke: pts, rank: 0 });
+  }
+  function lay(next) {
+    res = next;
+    root.classList.add('has-result');
+    setOn(PRESETS.findIndex(([name]) => name === res.key));
+    show(res.rank, 150);
     $('ranks').innerHTML = '';
-    list.forEach((m, i) => {
+    res.list.forEach((m, i) => {
       const b = document.createElement('button');
       b.type = 'button'; b.style.setProperty('--d', 420 + i * 70 + 'ms');
       b.setAttribute('aria-label', `${ORD[i]}: ${m.o.name}`);
       b.innerHTML = `<svg viewBox="-6 -6 212 212" aria-hidden="true"><g class="dtf-art" style="--o:var(--c${m.o.tint})">${m.o.art}</g><path class="dtf-line" d="${m.line.d}"/></svg><span aria-hidden="true">${i + 1}</span>`;
-      b.addEventListener('click', () => show(i));
+      b.addEventListener('click', () => { const quick = again('rank ' + i); if (i !== res.rank) show(i); else if (!quick) openDetail(); });
       $('ranks').append(b);
     });
     mark();
@@ -449,7 +464,7 @@
   function show(rank, wait = 0) {
     const m = res.list[rank], f = fit(m, res.stroke), now = performance.now(), mid = [res.stroke.reduce((s, p) => s + p[0], 0) / N, res.stroke.reduce((s, p) => s + p[1], 0) / N];
     if (detail) closeDetail(true);
-    Object.assign(res, f, { rank, m, from: f.P, to: settle(f.P, m.o, mid), t: now + (hf.reducedMotion ? 0 : wait), moveT: now + wait + 60 });
+    Object.assign(res, f, { rank, m, from: f.P, to: settle(f.P, m.o, mid, f.own), t: now + (hf.reducedMotion ? 0 : wait), moveT: now + wait + 60 });
     $('obj').innerHTML = m.o.art; $('obj').style.setProperty('--o', `var(--c${m.o.tint})`); $('obj').style.opacity = 0;
     lastShown = m.o;
     const loose = m.score > LOOSE, word = m.line.word;
@@ -475,11 +490,12 @@
   /* ---- drawing ---- */
   const table = $('table');
   const penWidth = (e) => e.pointerType === 'pen' && e.pressure ? 3 + e.pressure * 11 : 7;
+  const ENOUGH = 40; // px of ink before it is a question and not a brush of the sleeve
   let hintTimer;
   table.addEventListener('pointerdown', (e) => {
     if (e.button || drawing || playing) { if (playing && !e.button) stopPlay(); else return; }
     table.setPointerCapture(e.pointerId);
-    drawing = { id: e.pointerId, pts: [[e.clientX, e.clientY, penWidth(e)]], far: 0, over: !!res };
+    drawing = { id: e.pointerId, pts: [[e.clientX, e.clientY, penWidth(e)]], far: 0 };
   });
   table.addEventListener('pointermove', (e) => {
     if (drawing?.id !== e.pointerId) return;
@@ -489,19 +505,16 @@
       drawing.far += d;
       drawing.pts.push([c.clientX, c.clientY, mix(last[2], penWidth(c), .3)]);
     }
-    if (drawing.far > 14) {
-      root.classList.add('is-drawing');
-      if (res) clear(true); // drawing over an answer is simply the next question
-      listen(drawing.pts);
-    }
+    if (res && drawing.far >= ENOUGH) { drawing.was = res; clear(true); } // drawing over an answer is simply the next question
+    if (drawing.far > 14 && !res) { root.classList.add('is-drawing'); listen(drawing.pts); }
     wake();
   });
   function lift(e) {
     if (drawing?.id !== e.pointerId) return;
     const d = drawing; drawing = null;
     root.classList.remove('is-drawing');
-    if (e.type === 'pointercancel') { ghosts.push({ pts: d.pts, t: performance.now() }); hush(); return wake(); }
-    if (d.far >= 40 && d.pts.length >= 5) { setOn(-1); return find(d.pts); }
+    if (e.type === 'pointercancel') { ghosts.push({ pts: d.pts, t: performance.now() }); hush(); if (d.was) lay(d.was); return wake(); }
+    if (d.far >= ENOUGH) return find(d.pts);
     hush();
     const [x, y] = d.pts[0];
     if (d.far > 14) ghosts.push({ pts: d.pts, t: performance.now() });
@@ -524,7 +537,7 @@
   // Touching something in the stream asks with its own line.
   function pick(o, x, y) {
     const line = LINES.find((l) => l.o === o), k = 1.9, A = area(), cx = clamp(x, A.l + 200, A.r - 200), cy = (A.t + A.b) / 2;
-    find(line.pts.map((p) => [cx + (p[0] - 100) * k, cy + (p[1] - 100) * k, 7]), { score: 0, dir: 1, st: 0, t: TILTS[3], line, o });
+    find(line.pts.map((p) => [cx + (p[0] - 100) * k, cy + (p[1] - 100) * k, 7]), { score: 0, dir: 1, st: 0, t: TILTS[3], line, o }, 'its own');
   }
 
   /* ---- ready-made lines draw themselves ---- */
@@ -541,7 +554,7 @@
     clear(true); setOn(i);
     const A = area(), k = Math.min(1.75, (A.b - A.t) / 210), cx = (A.l + A.r) / 2, cy = (A.t + A.b) / 2;
     const pts = sample(PRESETS[i][1]).map((p) => [cx + (p[0] - 100) * k, cy + (p[1] - 100) * k, 7]);
-    if (hf.reducedMotion) return find(pts);
+    if (hf.reducedMotion) return find(pts, null, PRESETS[i][0]);
     root.classList.add('is-drawing');
     playing = { pts, t: performance.now(), ms, i };
     wake();
@@ -552,7 +565,7 @@
     brush(p.pts, ink, (q) => q[2], 0, n);
     if (n > 20) listen(p.pts.slice(0, n));
     if (t < 1) return;
-    stopPlay(); setOn(p.i); find(p.pts);
+    stopPlay(); find(p.pts, null, PRESETS[p.i][0]);
   }
   function stopPlay() { playing = null; root.classList.remove('is-drawing'); setOn(-1); hush(); }
 
@@ -577,7 +590,10 @@
   }
 
   /* ---- keeping ---- */
-  const isKept = () => kept.findIndex((k) => k.o === res?.m.o);
+  // The second press of a double press must not undo the first.
+  let pressed = null, pressedAt = 0;
+  const again = (what) => { const t = performance.now(), quick = what === pressed && t - pressedAt < 500; pressed = what; pressedAt = t; return quick; };
+  const isKept = () => kept.findIndex((k) => k.o === res?.m.o && k.key === res.key); // the same object with another line is another pair
   function paintKept() {
     $('n').textContent = kept.length;
     $('setbtn').setAttribute('aria-label', `Your set, ${kept.length} kept`);
@@ -586,10 +602,10 @@
     for (const id of ['save', 'lsave']) { $(id).textContent = on ? 'Saved' : 'Save'; $(id).classList.toggle('is-kept', on); $(id).setAttribute('aria-pressed', String(on)); }
   }
   function save() {
-    if (!res) return;
+    if (!res || again(`save ${res.key} ${res.m.o.i}`)) return;
     const i = isKept(), o = res.m.o;
     if (i >= 0) { kept.splice(i, 1); paintKept(); return hf.announce(`${o.name} taken out of your set.`); }
-    kept.push({ o, m: res.m, stroke: res.stroke, own: res.own });
+    kept.push({ o, key: res.key, m: res.m, stroke: res.stroke, own: res.own });
     paintKept();
     hf.announce(`${o.name} saved with your line. ${kept.length} in your set.`);
     const bump = () => { $('setbtn').classList.remove('is-bump'); void $('setbtn').offsetWidth; $('setbtn').classList.add('is-bump'); };
@@ -604,16 +620,24 @@
     const xs = k.own.map((p) => p[0]), ys = k.own.map((p) => p[1]), x = Math.min(0, ...xs) - 6, y = Math.min(0, ...ys) - 6;
     return [x, y, Math.max(200, ...xs) + 6 - x, Math.max(200, ...ys) + 6 - y].map(Math.round).join(' ');
   };
-  function paintSet() {
+  function paintSet() { // what is taken out keeps its place, and can go back, until the set is closed
+    const shown = [...kept];
     $('list').innerHTML = ''; $('none').hidden = kept.length > 0;
-    kept.forEach((k, i) => {
+    shown.forEach((k) => {
+      k.out = false;
       const li = document.createElement('li');
       li.innerHTML = `<button type="button" class="dtf-pair">${pair(k, around(k))}<span></span></button><button type="button" class="dtf-drop">Take out</button>`;
       li.querySelector('span').textContent = k.o.name;
       li.querySelector('.dtf-pair').setAttribute('aria-label', `${k.o.name}, with your line. Show on the table`);
-      li.querySelector('.dtf-drop').setAttribute('aria-label', `Take out ${k.o.name}`);
-      li.querySelector('.dtf-pair').addEventListener('click', () => { closeSet(); clear(true); find(k.stroke, k.m); });
-      li.querySelector('.dtf-drop').addEventListener('click', () => { kept.splice(i, 1); paintSet(); paintKept(); ($('list').querySelector('button') || $('setx')).focus(); hf.announce(`${k.o.name} taken out.`); });
+      li.querySelector('.dtf-pair').addEventListener('click', () => { closeSet(); clear(true); find(k.stroke, k.m, k.key); });
+      const card = li.querySelector('.dtf-pair'), drop = li.querySelector('.dtf-drop');
+      const paint = () => { li.classList.toggle('is-out', k.out); card.disabled = k.out; drop.textContent = k.out ? 'Put back' : 'Take out'; drop.setAttribute('aria-label', `${drop.textContent} ${k.o.name}`); };
+      drop.addEventListener('click', () => {
+        if (again(k)) return;
+        k.out = !k.out; kept = shown.filter((q) => !q.out);
+        paint(); paintKept(); hf.announce(`${k.o.name} ${k.out ? 'taken out' : 'put back'}. ${kept.length} in your set.`);
+      });
+      paint();
       $('list').append(li);
     });
   }
@@ -634,7 +658,7 @@
     if (/^[1-6]$/.test(e.key)) play(e.key - 1);
     else if (res && (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
       const n = res.list.length, next = (res.rank + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : n - 1)) % n, focused = $('ranks').contains(document.activeElement);
-      e.preventDefault(); show(next); if (focused) $('ranks').children[next].focus();
+      e.preventDefault(); show(next); if (focused) $('ranks').children[next].focus(); else if ($('presets').contains(document.activeElement)) table.focus({ preventScroll: true }); // so that Enter opens this one
     } else if (res && e.key.toLowerCase() === 's') save();
     else if (res && e.key === 'Enter' && !onButton && !detail) { e.preventDefault(); openDetail(); }
   });
@@ -647,13 +671,13 @@
     if (hf.preview) return;
     idle = setTimeout(() => {
       if (!res && !kept.length) return;
-      let left = 15; const say = () => note(`Clearing the table in ${left}`);
-      say(); hf.announce('The table will clear in 15 seconds. Touch it or press a key to stay.');
+      let left = 15; const say = () => note(kept.length ? `Clearing your set in ${left}` : `Clearing the table in ${left}`);
+      say(); hf.announce(`The table${kept.length ? ' and your set' : ''} will clear in 15 seconds. Touch it or press a key to stay.`);
       ticking = setInterval(() => { left--; if (left > 0) return say(); clearInterval(ticking); note(''); if (!$('set').hidden) closeSet(); kept = []; clear(); paintKept(); }, 1000);
     }, 90000);
   }
   for (const t of ['pointerdown', 'keydown']) addEventListener(t, (e) => { if (!$('note').contains(e.target)) awake(); }, true);
-  $('stay').addEventListener('click', awake);
+  $('stay').addEventListener('click', () => { awake(); (!$('set').hidden ? $('setx') : detail ? $('lback') : table).focus({ preventScroll: true }); });
 
   /* ---- start ---- */
   size(); readColours(); paintKept(); awake(); wake();

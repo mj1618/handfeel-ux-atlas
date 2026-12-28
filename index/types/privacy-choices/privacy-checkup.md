@@ -4,11 +4,11 @@
 One question per screen about your settings. Keep each answer or change it.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products with several privacy settings that people never open. Once a year, after a big change, or for new customers.
 - Avoid when: There are only one or two choices, or somebody wants one certain setting. A settings page is quicker.
-- Gains: Each question gets full attention and an example; Done in about a minute; Forgotten apps and people come up
+- Gains: Each question gets full attention and an example; All answers kept in five presses, one per question; Forgotten apps and people come up
 - Costs: A second way to the same settings, to keep in step; Slow for somebody who knows what to change; Easily misused to push people towards yes
 - Seen in: Facebook (Privacy Checkup)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/privacy-checkup.html (add `?state=who`, `?state=finished`, `?state=nothing-changed`, `?state=error`)
@@ -16,12 +16,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. “Privacy checkup, question 1 of 4”, a bar with four parts, and “Finish later”
+1. “Privacy checkup, question 1 of 5”, a bar with five parts, and “Finish later”
 2. The question as the title, and one line with a fact: “We have 487 entries, back to December 2023”
 3. Two or three answers as cards, each with an example or what happens. The present one is marked “Now” and chosen
 4. For people and apps: a row each, with since when they have access, when they last used it, and “May see it” or “Stop”
 5. Back, and one main button: “Keep and go on”, or “Save and go on” after a change
-6. The end: how many settings changed, all four with their answer, “Changed” where it is so, and a Change button each
+6. The end: how many settings changed, all five with their answer, “Changed” where it is so, and a Change button each
 
 ## Flow
 
@@ -34,7 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Three to five questions, the one people care about most first
+- Three to five questions. Include every use that goes to other companies, or “everything stays as it was” is not true
 - No answer is marked as recommended. The order is the same everywhere: from most use of data to none, or from short to long
 - The present setting is chosen in advance, never a new one
 - Answers are the same settings as on the other privacy pages, not copies
@@ -45,8 +45,8 @@ Rebuild it with the product's own components. Not tested yet.
 ## States
 
 - default: question 1 with the present answer
-- who: question 4, people and apps
-- finished: three changes in the overview
+- who: question 5, people and apps
+- finished: four changes in the overview
 - nothing-changed: everything stays as it was
 - error: not saved, the answer is still marked
 
@@ -63,7 +63,7 @@ One question fills the screen, with Back and the main button at the bottom edge 
 ## Accessibility
 
 - Each new question moves the focus to its title
-- “Question 2 of 4” is text; the bar is only for the eye
+- “Question 2 of 5” is text; the bar is only for the eye
 - The answers are a radio group named by the question
 - “Now” is a word on the card, not a colour
 
@@ -86,3 +86,11 @@ One question fills the screen, with Back and the main button at the bottom edge 
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Access review](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/access-review.md) in Roles and permissions: Every few months, keep or remove access, with the odd cases listed first.
 - [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
+
+## Tested by agents, not by people
+
+- Feel: Somebody walks you through it. Each question is small and the button says whether you keep or change, so you simply go on.
+- Reached 4 of 14 goals, 2.4 presses on average, ease 2.9 of 7
+- Easy: Nothing to look for: the questions come by themselves; It pointed at an app nobody uses any more
+- Hard: One certain setting takes longer than on the settings page; Only as good as its questions: what is left out stays unseen
+- Verdict: ship

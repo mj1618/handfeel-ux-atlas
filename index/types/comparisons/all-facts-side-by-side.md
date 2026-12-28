@@ -27,7 +27,7 @@ Rebuild it with the product's own components.
 ## Flow
 
 1. The person arrives with two to four things they ticked in a list
-2. They read down the first lines, then press "Show only differences". Equal lines go, the count says "7 of 19 lines are the same and hidden"
+2. They read down the first lines, then press "Show only differences". Equal lines go, the count says "7 of 19 lines hidden"
 3. They swap one: a dialog lists what is not in the table yet, with picture, size, load and price. One press puts it in the same column
 4. They press "Add to cart" in the head, which is always in sight. The button changes to "In cart" and a message offers Undo. Pressed again later, the same button offers Remove
 
@@ -37,7 +37,7 @@ Rebuild it with the product's own components.
 - Two that share the best value are both bold
 - Same means: the text a person reads is the same in every column. "Not published" is a value
 - The switch looks only at the columns that are there now, so its count changes after a swap. A group with no lines left loses its heading
-- Remove works down to two columns. A message offers Undo, which puts it back in the same place
+- Remove works down to two columns. A message offers Undo, which puts it back in the same place. The table does not slide: the next column moves up and gets the focus
 - At four, the way to see another one is Swap. Nothing is thrown out by itself
 - Order of facts: what rules a thing out first (size, height), then strength, daily use, and buying last
 
@@ -54,11 +54,11 @@ Rebuild it with the product's own components.
 - Tab: switch, then for each column Swap and Remove, then the buy buttons, then the information buttons
 - Space: turns the switch
 - Escape: closes the list or the explanation, focus goes back
-- After a swap the focus is on Swap of the same column
+- The list opens with the focus on its first line. After a swap the focus is on Swap of the same column
 
 ## On a phone
 
-The name of each fact stands above its values and keeps its place at the left. Columns are 156 px wide, two and a bit are visible, and the table slides sideways and stops at a column. There is room after the last one, so the last two also stop at the left edge, under the names of the facts. When the head has scrolled away, a bar on top shows name and price and slides with the table. The buy buttons are repeated below the last line.
+The name of each fact stands above its values and keeps its place at the left. Columns are 156 px wide, two and a bit are visible, and the table slides sideways and stops at a column. The number of hidden lines stands beside the key, so the switch does not push the table down. There is room after the last one, so the last two also stop at the left edge, under the names of the facts. When the head has scrolled away, a bar on top shows name and price and slides with the table. The buy buttons are repeated below the last line.
 
 ## Accessibility
 
@@ -96,7 +96,7 @@ The name of each fact stands above its values and keeps its place at the left. C
 ## Tested by agents, not by people
 
 - Feel: Complete and calm. You can check anything, but you do the thinking yourself.
-- Reached 8 of 10 goals, 0.7 presses on average, ease 5 of 7
-- Easy: One switch hides what is the same; Names, prices and buttons stay in view while scrolling; Swap keeps the column and its place
+- Reached 14 of 18 goals, 0.9 presses on average, ease 4.9 of 7
+- Easy: An unusual need is one line away: the desk for 2.06 m took one press; One switch hides what is the same; Names, prices and buttons stay in view while scrolling; Swap keeps the column and its place
 - Hard: No answer within ten seconds; On a phone two of the four are out of sight
 - Verdict: ship

@@ -166,7 +166,7 @@ function tel(box) {
   const id = box.dataset.tel;
   box.innerHTML = `<label class="ui-label" for="${id}">Phone</label><div class="ui-control tel"><button type="button" class="tel__cc" id="${id}-cc" aria-haspopup="dialog" aria-expanded="false"></button><input class="ui-input" id="${id}" type="tel" autocomplete="tel" aria-describedby="${id}-m"></div><p class="ui-help msg" id="${id}-m"></p>`;
   const el = $('input', box), cc = $('.tel__cc', box), msg = $('.msg', box), wrap = $('.tel', box);
-  let country = null, shown = '', calm = { country: null, text: '' }, was = null, home = calm; // calm: what stood here before this visit. home: the last text without a +. was: what Undo brings back, once a + has changed the country
+  let country = null, shown = '', calm = { country: null, text: '' }, was = null, home = calm, kept = false; // calm: what stood here before this visit. home: the last text without a +. was: what Undo brings back, once a + has changed the country
   const draw = (kind, html) => { const next = kind + html; if (next === shown) return; shown = next; msg.className = `${kind === 'bad' ? 'ui-error' : 'ui-help'} msg${kind === 'ok' ? ' is-ok' : ''}`; msg.innerHTML = kind === 'bad' ? `${ui.icon('alert', 'sm')}<span>${html}</span>` : kind === 'ok' ? `${ui.icon('check', 'sm')}<span>${html}</span>` : html; if (kind === 'bad') el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); };
   const hint = () => draw('hint', !country ? 'Choose the country, or start with +' : country.rule.eg ? `Such as ${group(country, country.rule.eg)}` : `The number without ${country.code}`);
   function setCountry(c, quiet) {
@@ -199,18 +199,19 @@ function tel(box) {
   });
   el.addEventListener('input', (e) => {
     if (e.inputType === 'historyUndo' && was && el.value === was.text) { setCountry(was.country); was = null; } // Ctrl+Z brings the country back too
+    if (kept) { was = null; kept = false; } // a new change: the Undo of the last visit is over
     const v = el.value.trim(), p = split(v, country);
     if (p.plus && p.country && p.country !== country) { was ??= home; setCountry(p.country); }
     if (v && !p.plus && !was) home = { country, text: el.value };
     if (!el.hasAttribute('aria-invalid') || !v || !wrong(p, v)) hint(); // emptied: the old reason no longer fits
   });
-  el.addEventListener('focus', () => { calm = home = { country, text: el.value }; was = null; });
+  el.addEventListener('focus', () => { calm = home = { country, text: el.value }; kept = !!$('[data-undo]', msg); if (!kept) was = null; }); // an Undo in sight still works after coming back
   /* A paste that fills the whole box is read at once, in one step, so one Ctrl+Z takes it back */
-  el.addEventListener('paste', (e) => { const t = e.clipboardData?.getData('text').trim(); if (!t || (el.value && el.selectionEnd - el.selectionStart < el.value.length)) return; e.preventDefault(); if (el.value) home = { country, text: el.value }; was = null; read(false, t); });
+  el.addEventListener('paste', (e) => { const t = e.clipboardData?.getData('text').trim(); if (!t || (el.value && el.selectionEnd - el.selectionStart < el.value.length)) return; e.preventDefault(); if (el.value) home = { country, text: el.value }; was = null; kept = false; read(false, t); });
   el.addEventListener('blur', () => landed(() => { if (document.activeElement !== el) read(); }));
   el.addEventListener('change', () => { if (document.activeElement !== el) read(); }); // the browser filled it in
   el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) read(); });
-  msg.addEventListener('click', (e) => { if (!e.target.closest('[data-undo]')) return; const w = was; if (!w) return; el.focus(); ui.write(el, w.text); setCountry(w.country); calm = w; hint(); });
+  msg.addEventListener('click', (e) => { if (!e.target.closest('[data-undo]')) return; const w = was; if (!w) return; el.focus(); ui.write(el, w.text); setCountry(w.country); calm = w; was = null; kept = false; hint(); });
   const me = { el, cc, wrap, get country() { return country; }, read, must: () => { const n = read(true); if (!el.value.trim()) draw('bad', 'Enter a phone number.'); return n; },
     choose(c) { setCountry(c); el.focus(); if (el.value.trim()) { const p = split(el.value, c); put(group(c, p.plus ? bare(c, p.d) : p.d) + p.ext); read(); } else hint(); } };
   cc.addEventListener('click', (e) => { if (e.detail > 1) return; if (list.field === me) list.shut(); else list.open(me); });

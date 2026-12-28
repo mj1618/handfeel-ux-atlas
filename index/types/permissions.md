@@ -3,67 +3,74 @@
 
 Decide who may see and do what, and check that it is right.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: access control, RBAC, role-based access, role editor, custom roles, permission matrix, user rights, user permissions, staff permissions, access levels, impersonation, view as, login as user, AI agent permissions, access certification.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+8 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: access control, RBAC, role-based access, role editor, custom roles, permission matrix, user rights, user permissions, staff permissions, access levels, impersonation, view as, login as user, AI agent permissions, access certification, permission grid, access rights, role management, temporary access, just-in-time access, JIT access, time-limited role, access expiry, elevated access, privileged access.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If you are adding roles to a product for the first time: **Predefined roles** (`ready-roles`). Four to seven well-described roles serve most teams, and nobody has to learn your permissions.
-- If customers keep asking for a role that is almost like yours: **Custom role editor** (`custom-role-editor`). They copy the nearest role and change three ticks, and everybody in the role follows.
-- If access differs from person to person, in a small team: **Access level per area** (`access-levels-by-area`). Eight choices of None, View, Edit or Full are quicker than fifty ticks.
-- If an admin or auditor has to compare all roles: **Permission matrix** (`grid-of-rights`). Only a table answers who else can do this, in one look.
-- If people ask why somebody cannot see something: **View as another user** (`view-as-user`). You see their screen, and each hidden thing says which permission is missing.
+- If you are adding roles to a product for the first time: **Predefined roles** (`ready-roles`). Can and Cannot answer the usual questions without a press, and nobody has to learn your permissions.
+- If customers keep asking for a role that is almost like yours: **Custom role editor** (`custom-role-editor`). They copy the nearest role and tick the one thing that is missing, and nothing else comes with it.
+- If access differs from person to person, in a small team: **Access level per area** (`access-levels-by-area`). Eight choices of None, View, Edit or Full show all of one person’s access on one screen.
+- If an admin or auditor has to compare all roles: **Permission matrix** (`grid-of-rights`). Only a table shows every role that can do a thing, in one look, with the cell to change beside it.
+- If people ask why somebody cannot see something: **View as another user** (`view-as-user`). You see their screen, and each hidden thing names the missing permission and can be allowed there.
 - If an AI assistant acts in the product: **Autonomy level per task** (`autonomy-per-task`). Yes or no is too coarse. Trust grows task by task, from what it did so far.
+- If somebody covers for a colleague, or needs a risky right now and then: **Temporary access** (`temporary-access`). You set the end when you give it. It stops by itself and the old role is still there.
 - If the team is above about 20 people, or you must prove who had access: **Access review** (`access-review`). It finds access that nobody would think of removing, asks only about the odd cases, and leaves a record.
 
 ## Compare
 
-| Option | You decide about | Decisions to make | Clear to newcomers | Handles exceptions | On a phone | Main risk |
-|---|---|---|---|---|---|---|
-| Predefined roles | A person’s job | One | High: plain sentences | No | Good: list, then page | No role fits |
-| Custom role editor | One role in detail | Many, fewer with a copy | Medium: many ticks | Yes, for a group | Works: areas fold | Too many almost equal roles |
-| Access level per area | One person or role | One per area | High: four levels | Yes, per person | Very good | Levels hide details |
-| Permission matrix | All roles at once | One per cell | Low: dense table | Yes, for a group | One or two roles | A wrong cell goes unseen |
-| View as another user | What one person sees | None, you look | High: the real screens | Finds them | Good | Shows private data |
-| Autonomy level per task | How freely it acts | One per kind of task | High: four plain levels | Limits by amount | Good | Trust given too early |
-| Access review | Who still needs access | One per odd case | High: reason and button | Removes old ones | Good | Keep all without reading |
+| Option | You decide about | Decisions to make | Clear to newcomers | Handles exceptions | Who can do this? | On a phone | Main risk |
+|---|---|---|---|---|---|---|---|
+| Predefined roles | A person’s job | One | High: plain sentences | No | Open every role | Good: list, then page | No role fits |
+| Custom role editor | One role in detail | Many, fewer with a copy | Medium: many ticks | Yes, for a group | Not shown | Works: areas fold | Too many almost equal roles |
+| Access level per area | One person or role | One per area | High: four levels | Per person, in big steps | Not shown | Very good | A level gives too much |
+| Permission matrix | All roles at once | One per cell | Medium: dense, plain words | Yes, for a group | One look, by role | One or two roles | A wrong cell goes unseen |
+| Temporary access | How long extra access lasts | Who, what, until when | High: the end in words | Yes, for a set time | Only who has extra | Good: list, then form | Ends in the middle of work |
+| View as another user | What one person sees | None, you look | High: the real screens | Finds and adds them | Names the roles | Good | Shows private data |
+| Autonomy level per task | How freely it acts | One per kind of task | High: four plain levels | Limits by amount | Only the assistant | Good | Trust given too early |
+| Access review | Who still needs access | One per odd case | High: reason and button | Removes old ones | Only the odd cases | Good | Keep all without reading |
 
 ## Options
 
 ### 1. Predefined roles (`ready-roles`)
 
-Pick a role by reading what it can and cannot do, then give it to someone. Best for: Most team products, above all in their first years and for teams under about 50 people. Avoid when: Many customers need exceptions, or access differs per project or location.
+Pick a role by reading what it can and cannot do, then give it to someone. Best for: Most team products, above all in their first years and for teams under about 50 people. Avoid when: Many customers need exceptions, or access differs per project or location. In the test: Reads like a job description. You decide once per person and see at once what changes, until you need one exception.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/ready-roles.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/ready-roles.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/ready-roles-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/ready-roles.html)
 
 ### 2. Custom role editor (`custom-role-editor`)
 
-Copy a role, tick and untick permissions by area, and see what differs. Best for: Products with more than about 20 permissions, sold to teams whose jobs do not match your roles. Avoid when: A handful of permissions, or teams under ten people: predefined roles do.
+Copy a role, tick and untick permissions by area, and see what differs. Best for: Products with more than about 20 permissions, sold to teams whose jobs do not match your roles. Avoid when: A handful of permissions, or teams under ten people: predefined roles do. In the test: Exact and calm for one role: you tick one thing and the side column says what that did. Silent about everybody else.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/custom-role-editor.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/custom-role-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/custom-role-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/custom-role-editor.html)
 
 ### 3. Access level per area (`access-levels-by-area`)
 
-Set None, View, Edit or Full for each area of the product. Best for: Small and medium teams where access differs from person to person, and products with 5 to 12 clear areas. Avoid when: One area holds rights that must be split finely, or hundreds of people need the same access.
+Set None, View, Edit or Full for each area of the product. Best for: Small and medium teams where access differs from person to person, and products with 5 to 12 clear areas. Avoid when: One area holds rights that must be split finely, or hundreds of people need the same access. Take team-members/member-page when access differs by location or client; this one when it differs by part of the product, such as orders or reports. In the test: The quickest page to read and to set. The four words are learned on the first row, but each is a big step.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/access-levels-by-area.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/access-levels-by-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/access-levels-by-area-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/access-levels-by-area.html)
 
 ### 4. Permission matrix (`grid-of-rights`)
 
-Permissions down, roles across. Press a cell to change it. Best for: Admins, auditors and support staff who check and compare roles. Avoid when: Owners of small firms who only want to know what to give one person, or more than about ten roles.
+Permissions down, roles across. Press a cell to change it. Best for: Admins, auditors and support staff who check and compare roles. Avoid when: Owners of small firms who only want to know what to give one person, or more than about ten roles. In the test: Dense at first sight, then the fastest answer to every question about roles. A change reaches the whole role.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/grid-of-rights.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/grid-of-rights.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/grid-of-rights-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/grid-of-rights.html)
 
-### 5. View as another user (`view-as-user`)
+### 5. Temporary access (`temporary-access`)
 
-See the product with somebody else’s access, and ask why something is hidden. Best for: Checking a new role before giving it out, and answering “I cannot find Reports”. Avoid when: Screens hold private messages, health or pay data that an admin must not see.
+Give extra access until a set day or hour. It ends by itself. Best for: Covering a holiday, outside helpers, busy weeks, and risky rights that are needed for minutes. Avoid when: The need has no end: change the role. Or the team is so small that everybody is an owner. In the test: You say when it stops in the same breath as you give it, and then you can forget about it.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/temporary-access.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/temporary-access.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/temporary-access-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/temporary-access.html)
+
+### 6. View as another user (`view-as-user`)
+
+See the product with somebody else’s access, and ask why something is hidden. Best for: Checking a new role before giving it out, and answering “I cannot find Reports”. Avoid when: Screens hold private messages, health or pay data that an admin must not see. In the test: The surest check there is: you look at the real screen, and each gap explains itself and can be filled on the spot.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/view-as-user.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/view-as-user.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/view-as-user-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/view-as-user.html)
 
-### 6. Autonomy level per task (`autonomy-per-task`)
+### 7. Autonomy level per task (`autonomy-per-task`)
 
-Choose per task whether the assistant acts alone, tells you, asks first or never does it. Best for: Products with an AI assistant or automation that does real work. Also for new staff whose work is checked at first. Avoid when: It only writes drafts, or you need to say who may see what.
+Choose per task whether the assistant acts alone, tells you, asks first or never does it. Best for: Products with an AI assistant or automation that does real work. Also for new staff whose work is checked at first. Avoid when: It only writes drafts, or you need to say who may see what. In the test: Plain words for how freely it acts, with the counts beside them, so letting go of a task feels earned.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/autonomy-per-task.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/autonomy-per-task.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/autonomy-per-task-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/autonomy-per-task.html)
 
-### 7. Access review (`access-review`)
+### 8. Access review (`access-review`)
 
-Every few months, keep or remove access, with the odd cases listed first. Best for: Teams above about 20 people, and firms that must prove who had access. Avoid when: Small teams where one person knows everybody.
+Every few months, keep or remove access, with the odd cases listed first. Best for: Teams above about 20 people, and firms that must prove who had access. Avoid when: Small teams where one person knows everybody. In the test: Somebody has done the detective work: a reason, a date and two buttons. The whole team was finished in eight presses.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/access-review.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/access-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/access-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/access-review.html)
 
 ## Pitfalls
@@ -71,13 +78,53 @@ Every few months, keep or remove access, with the odd cases listed first. Best f
 - Naming permissions after the code, such as orders.write. Say what a person can do: Change orders before they ship.
 - Turning off a permission without turning off those that need it, or doing it without a word.
 - Letting the last owner give up the role, or an admin untick the permission that opens this page.
+- Taking back a tick without taking back what came along with it. A slip then leaves access that nobody chose.
+- A search that knows only your own words. People type client, money back or inventory.
 - Letting people give permissions they do not have themselves.
-- Not saying who is affected. A role change reaches everybody in the role at once.
+- Leaving out the limit. “Can refund” is a wrong answer when it means up to $200.
 - Hiding what is not allowed without any way to find out why. See error-pages/not-allowed-ask.
 - Marking half of all permissions as sensitive. Keep it for money, exports, deleting and access itself.
 - Showing No and Not set the same way when several roles add up.
 - New permissions that arrive with a release and are silently on, or silently off. Say so to admins.
 - Hiding a button and leaving the server open. The interface only explains the rule; the server has to enforce it.
+- Not saying who is affected. A role change reaches everybody in the role at once.
+- Letting people move the end of their own extra access as often as they like. Allow it once, then somebody else decides.
+- Ending the access and leaving API keys, links and scheduled jobs that were made with it.
+
+## Test results
+
+Agent-driven browser session at 1280 and 390 px, the same first five goals on every option, first by pictures and presses before reading the code, then again on the final version. A press is a click, a tap or Enter; typing is not counted, and choosing from a list counts as two. On the option about the assistant, “somebody” and “one particular person” are the assistant. The goals after the fifth belong to one option each and were also tried on one or two others. The last goal starts on the page of the person who needs the access., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Giving somebody in a normal team the right access: **Predefined roles**. What a role can and cannot do was read without a press at 1280 px, and the dialog listed all gains and losses before the change.
+- Best for One more right and nothing else: **Custom role editor**. One tick and Create role. Predefined roles brought 11 rights with it, and a level brought cost prices and price changes.
+- Best for Seeing and setting everything about one person: **Access level per area**. The only editing page where one person’s whole access was read without a press (ease 7), on a phone too (6).
+- Best for Finding every role that can do something risky: **Permission matrix**. Found and stopped in 4 presses, against 11 with predefined roles, where each role had to be opened.
+- Best for Checking, and answering “I cannot find it”: **View as another user**. Two presses to a person’s real screen, and three to find and allow what was missing.
+- Best for Letting an AI assistant do more, within limits: **Autonomy level per task**. The only option where small purchases went through and large ones still asked: 4 presses.
+- Best for Cleaning up old access, with proof: **Access review**. 23 people checked in 8 presses, 4 changes applied and a record at the end. No other option pointed at the one export nobody needed any more.
+- Best for Covering for a colleague, and risky rights now and then: **Temporary access**. The only one where the access stops by itself: six presses at 1280 px, seven at 390. A changed role took five and had no end, and the review shows what comes of that
+
+Goals:
+1. Find out whether whoever picks up the phone can hand back $500
+2. Let somebody do one more thing, without opening anything else to them
+3. That was a slip: put it all back
+4. Before you trust it, be sure what one particular person ends up with
+5. Hard: somebody could walk off with the whole client list. Find out who, and stop whoever has no need for it
+6. Stop being bothered about small purchases, but keep the big ones coming to you
+7. Go through the whole team before the deadline, and have something to show for it
+8. Somebody fills in for a colleague who is away. Give her what she needs, and it must stop without anybody having to think of it
+9. $480 has to go back to a customer now, and you may not do that. Get it done without waiting for anybody
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Predefined roles | 4/8 | 2.8 | 7/8 | 3.6 | 4/8 | 3.6 | 7/8 | 3.5 | 2 |
+| Custom role editor | 3/5 | 1.2 | 3/5 | 3.6 | 3/5 | 1.4 | 3/5 | 3.4 | 4 |
+| Access level per area | 3/6 | 0.7 | 5/6 | 3.7 | 3/6 | 0.7 | 5/6 | 3.5 | 2 |
+| Permission matrix | 4/5 | 1.6 | 5/5 | 5.6 | 4/5 | 2 | 5/5 | 5 | 0 |
+| Temporary access | 5/7 | 2.1 | 5/7 | 5.1 | 5/7 | 2.4 | 5/7 | 4.7 | 0 |
+| View as another user | 4/5 | 2 | 5/5 | 6 | 4/5 | 2.2 | 5/5 | 5.8 | 0 |
+| Autonomy level per task | 4/6 | 1.2 | 6/6 | 4.5 | 4/6 | 1.2 | 6/6 | 4.3 | 2 |
+| Access review | 3/7 | 2.6 | 6/7 | 3.7 | 3/7 | 2.6 | 6/7 | 3.6 | 2 |
 
 ## Often used with it
 

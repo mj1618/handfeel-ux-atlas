@@ -4,12 +4,12 @@
 Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Text people wrote themselves and want to improve in places: emails, descriptions, articles.
 - Avoid when: The field is empty, or every word is agreed, such as contracts and medical notes.
 - Gains: Only the selected words can change; Old and new are compared before anything happens; Works in any text field
-- Costs: Nobody finds it without a visible button; You have to know which part is weak; The panel covers the lines below
+- Costs: Nobody finds it without a visible button; Does not notice a wrong year or price; The panel covers the lines below
 - Seen in: Google Docs, Notion, macOS Writing Tools
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/change-what-you-marked.html (add `?state=compare`, `?state=taken`, `?state=failed`, `?state=nothing-selected`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/change-what-you-marked.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/change-what-you-marked-phone.jpg)
@@ -59,6 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Cmd or Ctrl + J: open for the selection, or for the paragraph, and move into the panel
 - Tab: go through the ways and buttons
+- Typing letters while a way has the focus: they go into Or say what to change
 - Enter in the line: rewrite as you said
 - Escape: close, back to the text, nothing changed
 - Cmd or Ctrl + Z: undo the replacement
@@ -93,3 +94,12 @@ The panel stands at the bottom edge, clear of the phone's own copy and paste men
 - [Floating toolbar on selection](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/selection-toolbar.md) in Text and block editors: A clean page with no toolbar. Select words and a small one appears above them.
 - [Chat beside a document canvas](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-document-canvas.md) in AI assistant pages: The text it writes opens beside the chat, and you can edit it there yourself.
 - [Track changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
+- Alternative to [Ask about selected text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-about-selected-text.md) in AI answers and sources: Select words in an answer and ask about them beside it. The main chat stays as it is.
+
+## Tested by agents, not by people
+
+- Feel: Calm and safe: old and new are both in sight, and nothing moves before Replace.
+- Reached 6 of 10 goals, 2.4 presses on average, ease 4.4 of 7
+- Easy: With only the cursor in a paragraph, Rewrite takes the whole paragraph, so nothing has to be selected on a phone; It named what the shorter version left out: second floor; Put mine back restored the paragraph exactly
+- Hard: A wrong year stayed in, and the line about numbers only says they equal yours; In an empty field it can only tell you to select words; On a phone the two versions of a long paragraph fill about half the screen
+- Verdict: ship

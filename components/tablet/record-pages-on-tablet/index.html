@@ -33,8 +33,8 @@
   .rtb-mini { display: flex; justify-content: space-between; margin-top: 4px; } .rtb-mini button { padding: 0 6px; }
   .rtb-end { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px; background: var(--good); color: var(--bg); } .rtb-end.no { background: var(--surface); color: var(--text); } .rtb-end h1 { font-size: 54px; line-height: 62px; } .rtb-end h1:focus { outline: 0; } .rtb-end p { margin: 12px 0 60px; font-size: 24px; line-height: 34px; } .rtb .rtb-end button { min-height: 58px; padding: 0 26px; border-radius: 29px; background: color-mix(in oklab, currentColor 16%, transparent); position: relative; overflow: hidden; } .rtb .rtb-end button:focus-visible { outline-color: currentColor; } .rtb-end button i { position: absolute; inset: 0; background: color-mix(in oklab, currentColor 30%, transparent); transform: scaleX(0); transform-origin: left; } .rtb-end button.held i { transform: none; transition: transform 900ms linear; }
   .rtb-end button span { position: relative; }
-  @container (max-width: 860px) { .rtb-two, .rtb-them .rtb-two { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(210px, 42cqh) auto; overflow-y: auto; align-content: start; } .rtb-two { grid-auto-rows: max-content; } .rtb-pic { height: 380px; } .rtb-side { overflow: visible; } .rtb-pad { min-height: 200px; } }
-  @container (max-width: 560px) { .rtb-top { flex-wrap: wrap; } .rtb-top .go { width: 100%; justify-content: center; } .rtb-pic { height: 300px; } .rtb-tools > span { display: none; } }
+  @container (max-width: 860px) { .rtb-two, .rtb-them .rtb-two { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; overflow-y: auto; align-content: start; } .rtb-them .rtb-two { gap: 18px; } .rtb-pic { height: 380px; } .rtb-side { overflow: visible; } .rtb-pad { min-height: 190px; } .rtb-them .rtb-pic { height: 320px; } }
+  @container (max-width: 560px) { .rtb-top { flex-wrap: wrap; } .rtb-top .go { width: 100%; justify-content: center; } .rtb-pic, .rtb-them .rtb-pic { height: 300px; } .rtb-us .rtb-tools > span { display: none; } .rtb-them .rtb-top, .rtb-them .rtb-two { padding-inline: 20px; } .rtb-them h1 { font-size: 27px; line-height: 34px; } }
   @media (prefers-reduced-motion: reduce) { .rtb-end button.held i { transition: none; } }
 </style>
 <main class="rtb" id="rtb"></main>
@@ -49,25 +49,27 @@
   ];
   const NAME = ['Memory slot', 'The laptop'], LOCK = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   const ring = (x, y, r) => Array.from({ length: 27 }, (_, i) => { const a = -1.9 + i / 24 * 6.283; return [x + Math.cos(a) * (r + i * .35), y + Math.sin(a) * r * .8, 6]; });
-  let ink = [[ring(480, 217, 50)], []], pic = 0, view = 'us', sign = [], typed = null, result = null, pen = false, born = 0, cross = null, lastInk = [];
+  let ink = [[ring(480, 217, 50)], []], pic = 0, view = 'us', sign = [], typed = null, result = null, pen = false, born = 0, cross = null, lastInk = [], undone = 0;
   const d = (l) => l.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('') + (l.length === 1 ? 'l.1 0' : ''), wide = (l) => l.reduce((a, p) => a + p[2], 0) / l.length;
   const inked = (n) => ink[n].map((l) => `<path class="halo" d="${d(l)}" stroke-width="${wide(l) + 5}"/><path d="${d(l)}" stroke-width="${wide(l)}"/>`).join('');
   const sheet = (n, x = '', fit = 'xMidYMid') => `<svg viewBox="0 0 600 480" preserveAspectRatio="${fit} slice" role="img" aria-label="${NAME[n]}, ${ink[n].length ? ink[n].length + (ink[n].length > 1 ? ' marks' : ' mark') : 'no marks'}">${PHOTO[n]}<g class="ink">${inked(n)}</g>${x}</svg>`;
   const signed = () => typed !== null ? typed.trim().length > 1 : sign.reduce((a, l) => a + l.length, 0) > 6;
 
+  const locked = () => !!result?.yes; /* What was signed stays as it was signed. */
   function us() {
     const st = !result ? '<b>Waiting for approval</b>' : result.yes ? '<b class="good">Approved</b>' : '<b>Not approved</b>';
-    return `<section class="rtb-v"><header class="rtb-top"><div><h1>Office laptop, 14-inch</h1><p>${st}, repair 2207 for Hartwell Property Group</p></div>${result?.yes ? '' : `<button class="go" data-d="them"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.500-4.500L16 5l3 3L8.500 18.500zM13 20h7"/></svg>Hand to Tomas to sign</button>`}</header>
-      <div class="rtb-two"><section class="rtb-pic" aria-label="Photos"><div class="rtb-draw is-live" id="draw" tabindex="0" role="application" aria-label="Draw on the photo. Arrow keys move, Enter puts a ring.">${sheet(pic, '<circle id="cross" r="46" fill="none" stroke="#d3182c" stroke-width="4" stroke-dasharray="8 7" hidden/>')}</div>
-      <div class="rtb-tools">${PHOTO.map((_, i) => `<button class="rtb-thumb" data-p="${i}" aria-pressed="${i === pic}" aria-label="${NAME[i]}">${sheet(i)}</button>`).join('')}<span>Draw on the photo</span><button class="soft" data-d="undo" ${ink[pic].length || lastInk.length ? '' : 'hidden'}>${!ink[pic].length && lastInk.length ? 'Bring back' : 'Undo'}</button><button class="link" data-d="clear" ${ink[pic].length > 1 ? '' : 'hidden'}>Clear</button></div></section>
-      <div class="rtb-side">${result ? `<section class="rtb-card rtb-ok"><div><h2>${result.yes ? 'Tomas said yes' : 'Tomas wants to wait'}</h2><p>Today, 10:31 am</p></div><button class="link" data-d="void">Remove</button>${!result.yes ? '' : result.typed ? `<span class="typed">${esc(result.typed)}</span>` : `<svg class="sig" viewBox="${result.box}" role="img" aria-label="Signature">${result.sign.map((l) => `<path d="${d(l)}" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="${wide(l)}"/>`).join('')}</svg>`}</section>` : ''}
+    return `<section class="rtb-v rtb-us"><header class="rtb-top"><div><h1>Office laptop, 14-inch</h1><p>${st}, repair 2207 for Hartwell Property Group</p></div>${result?.yes ? '' : `<button class="go" data-d="them"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.500-4.500L16 5l3 3L8.500 18.500zM13 20h7"/></svg>Hand to Tomas to sign</button>`}</header>
+      <div class="rtb-two"><section class="rtb-pic" aria-label="Photos"><div class="rtb-draw ${locked() ? '' : 'is-live'}" id="draw" ${locked() ? '' : 'tabindex="0" role="application" aria-label="Draw on the photo. Arrow keys move, Enter puts a ring."'}>${sheet(pic, '<circle id="cross" r="46" fill="none" stroke="#d3182c" stroke-width="4" stroke-dasharray="8 7" hidden/>')}</div>
+      <div class="rtb-tools">${PHOTO.map((_, i) => `<button class="rtb-thumb" data-p="${i}" aria-pressed="${i === pic}" aria-label="${NAME[i]}">${sheet(i)}</button>`).join('')}<span>${locked() ? 'Signed. Marks can no longer change' : 'Draw on the photo'}</span><button class="soft" data-d="undo" ${!locked() && (ink[pic].length || lastInk.length) ? '' : 'hidden'}>${!ink[pic].length && lastInk.length ? 'Bring back' : 'Undo'}</button><button class="link" data-d="clear" ${!locked() && ink[pic].length > 1 ? '' : 'hidden'}>Clear</button></div></section>
+      <div class="rtb-side">${result ? `<section class="rtb-card rtb-ok"><div><h2>${result.yes ? 'Tomas said yes' : 'Tomas wants to wait'}</h2><p>Today, 10:31 am. ${result.yes ? 'Next: order the module.' : 'Next: call him tomorrow.'}</p></div><button class="link" data-d="void">Remove</button>${!result.yes ? '' : result.typed ? `<span class="typed">${esc(result.typed)}</span>` : `<svg class="sig" viewBox="${result.box}" role="img" aria-label="Signature">${result.sign.map((l) => `<path d="${d(l)}" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="${wide(l)}"/>`).join('')}</svg>`}</section>` : ''}
       <section class="rtb-card"><h2>To approve</h2><dl><div><dt>Memory module, 16 GB</dt><dd>$189.00</dd></div><div><dt>Fan cable and F7 key</dt><dd>$42.00</dd></div><div><dt>Work, 3 hours</dt><dd>$255.00</dd></div><div class="sum"><dt>Total with GST</dt><dd>$486.00</dd></div></dl></section>
       <section class="rtb-card"><dl><div><dt>Due back</dt><dd>Fri 20 March</dd></div><div><dt>Assigned to</dt><dd>Mirela Kos</dd></div><div><dt>Paid so far</dt><dd>$85.00</dd></div></dl></section>
       <section class="rtb-card rtb-ours"><h2>${LOCK}Only for us</h2><p>The module costs us $121. Their last two invoices were paid late.</p></section></div></div></section>`;
   }
   function them() {
+    const p = ink[pic].length ? pic : ink[0].length || !ink[1].length ? 0 : 1; /* The customer sees the photo that was marked. */
     return `<section class="rtb-v rtb-them"><header class="rtb-top"><div><h1 tabindex="-1">Tomas, may we repair it for $486.00?</h1><p>Office laptop, 14-inch. Back with you on Fri 20 March.</p></div></header>
-      <div class="rtb-two"><section class="rtb-pic"><div class="rtb-draw">${sheet(0, '', 'xMaxYMid')}</div><div class="rtb-tools" style="min-height:66px"><span style="color:var(--text)">One memory module is burnt. That is why it shuts down.</span></div></section>
+      <div class="rtb-two"><section class="rtb-pic"><div class="rtb-draw">${sheet(p, '', p ? 'xMidYMid' : 'xMaxYMid')}</div><div class="rtb-tools" style="min-height:66px"><span style="color:var(--text)">${p ? 'Your laptop. The red mark shows the place.' : 'One memory module is burnt. That is why it shuts down.'}</span></div></section>
       <div class="rtb-side"><dl><div><dt>Memory module, 16 GB</dt><dd>$189.00</dd></div><div><dt>Fan cable and F7 key</dt><dd>$42.00</dd></div><div><dt>Work, 3 hours</dt><dd>$255.00</dd></div><div class="sum"><dt>Total with GST</dt><dd>$486.00</dd></div></dl>
       <div class="rtb-pad" id="pad">${typed !== null ? `<input id="typed" aria-label="Your full name" autocomplete="off" maxlength="60" value="${esc(typed)}"><span>Type your full name</span>` : `<svg id="sig" role="img" aria-label="Signature box"></svg><span>Sign here</span>`}</div>
       <div class="rtb-mini"><button class="link" data-d="type">${typed !== null ? 'Sign by hand' : 'Type my name instead'}</button><button class="link" data-d="again" id="again">Start again</button></div>
@@ -83,19 +85,21 @@
   let line = null, who = null;
   const at = (e, el) => { const r = el.getBoundingClientRect(); if (el.id === 'pad') return [e.clientX - r.left, e.clientY - r.top, 3 + (e.pointerType === 'pen' ? e.pressure * 3 : .5)]; const k = Math.max(r.width / 600, r.height / 480); return [(e.clientX - r.left - (r.width - 600 * k) / 2) / k, (e.clientY - r.top - (r.height - 480 * k) / 2) / k, 5 + (e.pointerType === 'pen' ? e.pressure * 5 : 2)]; };
   root.addEventListener('pointerdown', (e) => {
-    const el = e.target.closest('#draw, #pad'); if (!el || line || e.button || (el.id === 'pad' && typed !== null)) return; if (e.pointerType === 'pen') pen = true; if (el.id === 'draw' && pen && e.pointerType === 'touch') return;
+    const el = e.target.closest('#draw, #pad'); if (!el || line || e.button || (el.id === 'draw' && locked()) || (el.id === 'pad' && typed !== null)) return; if (e.pointerType === 'pen') pen = true; if (el.id === 'draw' && pen && e.pointerType === 'touch') return;
     line = [at(e, el)]; who = [e.pointerId, el]; el.setPointerCapture(e.pointerId); if (el.id === 'pad') { sign.push(line); paintSign(); } else { cross = null; $('#cross').setAttribute('hidden', ''); }
   });
   root.addEventListener('pointermove', (e) => { if (!line || e.pointerId !== who[0]) return; (e.getCoalescedEvents?.() || [e]).forEach((c) => line.push(at(c, who[1]))); if (who[1].id === 'pad') { paintSign(); ready(); } else { let g = $('#live'); if (!g) { g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.id = 'live'; $('#draw .ink').append(g); } g.innerHTML = `<path class="halo" d="${d(line)}" stroke-width="${wide(line) + 5}"/><path d="${d(line)}" stroke-width="${wide(line)}"/>`; } });
   const up = (keep) => (e) => { if (!line || e.pointerId !== who[0]) return; const l = line, el = who[1]; line = null; if (el.id === 'pad') { if (!keep) sign.pop(); paintSign(); return ready(); } if (keep && l.length > 2) { ink[pic].push(l); lastInk = []; } draw(); };
   root.addEventListener('pointerup', up(true)); root.addEventListener('pointercancel', up(false));
 
+  /* The last mark can come back too. A fast second press on Undo must not bring it back by itself. */
+  const takeOff = () => { const l = ink[pic].pop(); lastInk = ink[pic].length ? [] : [l]; undone = performance.now(); };
   const tell = (t) => { if (!hf.preview) hf.announce(t); };
   const ACT = {
     them: () => { sign = []; typed = null; go('them', 'h1'); tell('Customer view. Our own notes are hidden.'); },
-    undo: () => { if (ink[pic].length) { ink[pic].pop(); tell('Last mark removed'); } else { ink[pic] = lastInk; lastInk = []; tell('Marks are back'); } draw('[data-d=undo]'); }, clear: () => { lastInk = ink[pic]; ink[pic] = []; draw('[data-d=undo]'); tell('All marks removed'); },
+    undo: () => { if (ink[pic].length) { takeOff(); tell('Last mark removed'); } else { if (performance.now() - undone < 500) return; ink[pic] = lastInk; lastInk = []; tell('Marks are back'); } draw('[data-d=undo]'); }, clear: () => { lastInk = ink[pic]; ink[pic] = []; draw('[data-d=undo]'); tell('All marks removed'); },
     type: () => { typed = typed === null ? '' : null; sign = []; draw(typed === null ? '[data-d=type]' : '#typed'); }, again: () => { sign = []; if (typed !== null) typed = ''; draw(typed === null ? '[data-d=type]' : '#typed'); },
-    yes: () => { if (!signed()) { tell('Please sign first'); if (!hf.reducedMotion) $('#pad').animate([0, -6, 6, 0].map((x) => ({ transform: `translateX(${x}px)` })), 220); return $('#typed')?.focus(); } const r = $('#pad').getBoundingClientRect(); result = { yes: true, typed: typed?.trim(), sign, box: `0 0 ${Math.round(r.width)} ${Math.round(r.height)}` }; go('end', 'h1'); },
+    yes: () => { if (!signed()) { tell('Please sign first'); if (!hf.reducedMotion) $('#pad').animate([0, -6, 6, 0].map((x) => ({ transform: `translateX(${x}px)` })), 220); return $('#typed')?.focus(); } const p = sign.flat(), x = p.map((q) => q[0]), y = p.map((q) => q[1]), l = Math.min(...x) - 6, t = Math.min(...y) - 6; result = { yes: true, typed: typed?.trim(), sign, box: `${l} ${t} ${Math.max(...x) - l + 6} ${Math.max(...y) - t + 6}` }; go('end', 'h1'); },
     no: () => { result = { yes: false }; go('end', 'h1'); }, void: () => { const old = result; result = null; draw('.go'); tell(old.yes ? 'Approval removed. Ask Tomas to sign again.' : 'Answer removed'); }
   };
   root.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || performance.now() - born < 500) return; if (b.dataset.p) { pic = +b.dataset.p; lastInk = []; cross = null; return draw(`[data-p="${pic}"]`); } if (b.dataset.d === 'staff') { if (e.detail === 0 && !heldKey) staffTap(); return; } ACT[b.dataset.d]?.(); });
@@ -108,15 +112,15 @@
   addEventListener('keyup', () => { if (heldKey) { let_go(); setTimeout(() => { heldKey = false; }); } });
   addEventListener('keydown', (e) => {
     const a = document.activeElement; if (a?.id === 'staff' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (!e.repeat) { heldKey = true; press(); } return; }
-    if (a?.id !== 'draw') return; const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], c = $('#cross');
+    if (a?.id !== 'draw' || locked()) return; const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], c = $('#cross');
     if (m) { e.preventDefault(); cross = cross ? [Math.max(20, Math.min(580, cross[0] + m[0] * 20)), Math.max(20, Math.min(460, cross[1] + m[1] * 20))] : [300, 240]; c.removeAttribute('hidden'); c.setAttribute('cx', cross[0]); c.setAttribute('cy', cross[1]); }
-    if (e.key === 'Enter' && cross) { e.preventDefault(); ink[pic].push(ring(...cross, 46)); lastInk = []; draw('#draw'); tell('Ring added'); } if ((e.ctrlKey || e.metaKey) && e.key === 'z' && ink[pic].length) { e.preventDefault(); ink[pic].pop(); draw('#draw'); }
+    if (e.key === 'Enter' && cross) { e.preventDefault(); ink[pic].push(ring(...cross, 46)); lastInk = []; draw('#draw'); tell('Ring added'); } if ((e.ctrlKey || e.metaKey) && e.key === 'z' && ink[pic].length) { e.preventDefault(); takeOff(); draw('#draw'); }
   });
   draw();
   if (hf.preview) {
-    const S0 = Array.from({ length: 60 }, (_, i) => [40 + i * 5.200, 74 + Math.sin(i / 2.300) * (34 - i * .4) + (i < 8 ? -i * 3 : 0), 3.500]); let k = 0;
-    const step = () => { if (hf.paused) return; if (view === 'us') { sign = []; go('them'); sign = [[]]; k = 0; } else if (view === 'them') { if (k < 60) { sign[0] = S0.slice(0, k += 12); paintSign(); ready(); } else { ACT.yes(); } } else { result = null; go('us'); } };
-    if (!hf.reducedMotion) setInterval(step, 700);
+    const S0 = Array.from({ length: 60 }, (_, i) => [60 + i * 5.2, 190 + Math.sin(i / 2.300) * (34 - i * .4) + (i < 8 ? -i * 3 : 0), 3.500]); let k = 0;
+    const step = () => { if (hf.paused) return; if (view === 'us') { sign = []; go('them'); sign = [[]]; k = 0; } else if (view === 'them') { if (k < 60) { sign[0] = S0.slice(0, k += 12); paintSign(); ready(); } else if (k < 120) k += 12; else ACT.yes(); } else { result = null; go('us'); } };
+    sign = [S0]; k = 60; view = 'them'; draw(); if (!hf.reducedMotion) setInterval(step, 900);
   }
 })();
 </script>

@@ -4,12 +4,12 @@
 Choose a new time or cancel, and see beside it who is affected, the fee and the message.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Appointments, classes and visits with clients, where a change costs money or trust.
 - Avoid when: Only you are affected. Drag it in the calendar and offer Undo.
 - Gains: No surprise: people, money and message are seen first; Offers times that are free for staff and room; The message is written and can be changed
-- Costs: Slower than dragging; Needs price, terms and contact details in one system; A lot on the screen for one small move
+- Costs: Slower than dragging; Needs price, terms and contact details in one system; A lot on the screen for one small move; Only for a booking that exists
 - Seen in: Square Appointments, Cliniko, Outlook
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/move-or-cancel.html (add `?state=this-and-later`, `?state=cancel`, `?state=late-fee`, `?state=did-not-arrive`, `?state=clash`, `?state=choose-time`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/move-or-cancel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/move-or-cancel-phone.jpg)
@@ -43,7 +43,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Classes already held never change
 - Fee: the client cancels inside 24 hours, half the price. Did not arrive, the full price. We cancel, or it is moved: nothing. Each fee has a tick that turns it off
 - Cancelling a class gives what was paid back as credit, with the sum
-- The message follows every choice until somebody writes in it. Then it stays, with a note to check the times and a link to write it again
+- The message follows every choice until somebody writes in it. Then it stays as written. If the booking changes after that, a note says so, with a link to write it again
+- Own words about a move and about a cancellation are kept apart. Undo and Bring back return them too
 - People without phone or email are counted: “print a letter”
 - “Sent” is said only after it was sent, and “No answer yet” until somebody answers
 
@@ -99,3 +100,12 @@ The bookings are a screen of their own with a way back. Then one column: the cho
 - [Next booking first](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
 - [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
+- Alternative to [Cancel dialog with reason and refund](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/cancel-and-settle.md) in Confirmations and undo: One dialog asks why, and what happens to the money, the booked time and the customer.
+
+## Tested by agents, not by people
+
+- Feel: Reassuring: who, how much and which words are all there before the press.
+- Reached 2 of 8 goals, 0.5 presses on average, ease 2.5 of 7
+- Easy: Two presses to move a class and tell everybody; The button says all of it: Move class and tell 11 people; Ten seconds to take it back before a message leaves
+- Hard: A lot to read for one move; On a phone what happens is below the first screen, though the button sums it up
+- Verdict: ship

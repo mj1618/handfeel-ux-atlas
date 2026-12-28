@@ -4,12 +4,12 @@
 Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Cafes, bakeries, salons and small shops with up to about 150 products that staff know by sight.
 - Avoid when: There are thousands of products, or most of them carry a barcode.
 - Gains: One press per item; New staff find everything by looking; Choices such as size and milk are part of the line, not a window in the way
-- Costs: Somebody has to keep the tiles tidy and in a fixed place; Slow beyond a few groups; Takes a tablet or a wide screen to show tiles and cart together
+- Costs: Somebody has to keep the tiles tidy and in a fixed place; Slow beyond a few groups; Takes a tablet or a wide screen to show tiles and cart together; Its small payment window cannot split a payment
 - Seen in: Square Point of Sale, Odoo Point of Sale
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/product-tiles-with-cart.html (add `?state=options`, `?state=empty`, `?state=on-hold`, `?state=offline`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/product-tiles-with-cart.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/product-tiles-with-cart-phone.jpg)
@@ -41,6 +41,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Removing a line, clearing the sale and holding it all offer Undo for 6 seconds
 - Changing who serves keeps the sale open
 - Going below one removes the line
+- Paying or holding empties the search, so the next person starts with all tiles
+- After payment: the change stays until New sale is pressed, and a double press on a note cannot reach it
 
 ## States
 
@@ -89,3 +91,11 @@ Tiles in three columns with the search above. The cart is a bar at the bottom: n
 - [Table plan with open bills](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/table-plan-with-open-bills.md): Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
 - [Cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
 - Alternative to [Payment screen with change](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/payment-with-change.md): Card is one button; cash has one button per likely note, each showing the change to give.
+
+## Tested by agents, not by people
+
+- Feel: Look, press, done. The new item opens with its choices in the cart and never blocks the next press.
+- Reached 6 of 10 goals, 1.4 presses on average, ease 4.6 of 7
+- Easy: One press adds an item, and the number on the tile confirms it; Size and milk sit in the new line, with the usual ones already chosen; On a phone the last item can be undone or changed right above Pay
+- Hard: A payment cannot be split in the small window; An open line with three groups of choices fills most of the cart and pushes older lines out of sight
+- Verdict: ship

@@ -4,7 +4,7 @@
 A list of everyday questions; each shows the one person to ask today and how.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/people-directories.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Newcomers, several offices, and teams that keep getting messages meant for somebody else
 - Avoid when: Nobody will keep the list right, or all requests go into one help desk
@@ -47,7 +47,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Stand-in: “receipt” gives Marek, for Susan, with the day she is back
 - No owner: “unpaid invoice” gives the finance director, for now
 - None: “Nobody is listed for “visa” yet”, with the office manager to ask. After asking, the word is added to the list for the next person
-- A person’s name typed here: says it is a name and shows job and extension
+- A person’s name typed here: says it is a name and lists up to five people with job, extension, today’s status and the stand-in
 
 ## Keyboard
 
@@ -84,3 +84,12 @@ The question stands above the photo and name, and an open row fills the width wi
 - [Contact by topic](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
 - [Ask the wiki, with sources](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/ask-the-wiki-page.md) in Team wiki pages: Ask a question. The answer is on the left, the page it comes from is marked on the right.
 - [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
+
+## Tested by agents, not by people
+
+- Feel: The fastest way from a problem to one person who is there, with what to write. Weak as soon as you start from a person.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 4 of 7
+- Easy: “laptop died” opened the answer with the button to write, the words to include and how long it takes; Whoever is away is already replaced, and the row says for whom; An unknown word leads to the office manager instead of an empty page
+- Hard: It says nothing about who reports to whom; A name gives job, extension and status, but no button and no page to open; No way to look for a face
+- Still open: Needs a directory beside it for everything that starts from a person
+- Verdict: ship-with-caveats

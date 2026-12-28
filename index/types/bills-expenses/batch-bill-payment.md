@@ -26,7 +26,7 @@ Rebuild it with the product's own components.
 
 1. Overdue bills and those due this week are ticked already
 2. Tick and untick. "Left after" follows at once
-3. Press the pencil to pay only part, or on another day
+3. Press the pencil to pay only part, or on another day. A day after the due date is said in words and needs a second press
 4. Check 7 bills: see payments as the bank will get them
 5. Ask Ludmila to release. She sees the same page, cannot change it, and releases with a code
 6. Each payment then shows sent today, goes out on a day, or came back
@@ -97,6 +97,6 @@ Account and what is left on top, then the bills as cards, then the settings. The
 
 - Feel: You always see what is left, so paying many at once does not feel risky.
 - Reached 10 of 10 goals, 2 presses on average, ease 6.1 of 7
-- Easy: Seven payments asked for in two presses; A held bill shows both accounts and the number to call; The second person can send all back with a reason
+- Easy: Seven payments asked for in two presses; A held bill shows both accounts and the number to call; The second person can send all back with a reason; A pay day long after the due date is pointed out before it is set
 - Hard: After release there is no way to call a payment back; On a phone the bills due later are several screens down; One wrong tick among many is easy to miss
 - Verdict: ship

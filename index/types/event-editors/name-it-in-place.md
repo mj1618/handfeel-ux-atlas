@@ -4,12 +4,12 @@
 Click or drag in the calendar, type a title in the small box beside it, and press Enter.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Your own or a team calendar where most entries are a title and a time.
 - Avoid when: Every event needs several facts, such as client, service and price. Then open the full form at once.
 - Gains: Day and time are answered by where you press; The rest of the week stays in view; Two actions: press and type
-- Costs: Needs a calendar on the screen; People, place and repeats are one step away; Pressing the exact time is fiddly in a dense week
+- Costs: Needs a calendar on the screen; Never says when other people are busy; Moving an entry tells nobody; People, place and repeats are one step away; Hitting the exact time is fiddly in a dense week
 - Seen in: Google Calendar, Outlook on the web
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/name-it-in-place.html (add `?state=saved`, `?state=overlap`, `?state=more`, `?state=details`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/name-it-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/name-it-in-place-phone.jpg)
@@ -30,8 +30,9 @@ Rebuild it with the product's own components. Not tested yet.
 2. Type. The title appears in the calendar as you go
 3. Pull the box to another time or day, pull its lower edge for the length, or open the line with the time
 4. Enter or Save: it becomes a normal entry, and “Added: Call the landlord, Tue 29 Dec, 2 – 3 pm” offers Undo
-5. More options: the full form opens with everything typed so far. Back returns to the popover and keeps what was added
+5. More options: the longer form opens with everything typed so far, and adds repeats with an end, place, people and a note. Back returns to the popover and keeps what was added
 6. Press an entry that exists: title, time, place, people, with Edit and Delete
+7. Pull an entry that exists to another time or day: it moves at once, the message names what it overlaps, and Undo puts it back. Escape while pulling cancels
 
 ## Behaviour
 
@@ -42,8 +43,9 @@ Rebuild it with the product's own components. Not tested yet.
 - Escape always drops it. If something was typed, “Bring back” is offered
 - Saved without a title it is called “Busy”
 - Changing the start keeps the length
-- The New event button proposes the first free hour from now
+- The New event button proposes the first free hour from now. On a phone it stays on the day that is on the screen
 - An overlap is said and allowed
+- The overlap line waits until the press is over, so it never moves the button that is being pressed
 
 ## States
 
@@ -64,7 +66,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One day at a time, with the week as a row of days. A tap opens a sheet at the bottom, and the calendar scrolls so that the new box stands above it. No dragging to draw, because that finger scrolls.
+One day at a time, with the week as a row of days. A tap opens a sheet at the bottom, and the calendar scrolls so that the new box stands above it. No dragging to draw, because that finger scrolls. With the sheet open, a tap on the shaded calendar only puts the sheet away. An entry is moved with Edit and the line with the time.
 
 ## Accessibility
 
@@ -94,3 +96,12 @@ One day at a time, with the week as a row of days. A tap opens a sheet at the bo
 - [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
 - [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
 - [Popover form](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/tiny-form.md) in Tooltips and popovers: Press a button and one or two fields open right beside it. Save, and you carry on.
+
+## Tested by agents, not by people
+
+- Feel: The quickest with a mouse: press, type, Enter. Anything with other people is out of its reach.
+- Reached 4 of 8 goals, 7 presses on average, ease 4 of 7
+- Easy: Two presses for an ordinary entry, one pull to move one; Undo after everything, and the week stays in view
+- Hard: Says nothing about other people’s calendars; Moving a class that others booked tells none of them; On a phone moving an entry took 7 taps
+- Still open: Give it the full form’s busy check as soon as people can be added; The people list covers the buttons of the longer form while it is open
+- Verdict: ship-with-caveats

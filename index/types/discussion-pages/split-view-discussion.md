@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Courses, reviews and internal discussions at a desk: long answers that are compared, marked or worked through.
 - Avoid when: Most people read on a phone, or answers are one line long.
 - Gains: An overview of all answers while you read one; You can look at other answers while you write yours; What is new shows as a count in the list
-- Costs: Half the width goes to the list; Two places that scroll; New posts are spread over the answers: 9 presses for 9; On a phone nothing is left of the idea
+- Costs: Half the width goes to the list; Two places that scroll; New posts are spread over the answers: 4 presses for 9; On a phone nothing is left of the idea
 - Seen in: Canvas Discussions (split screen view)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/split-view-discussion.html (add `?state=question`, `?state=answer-open`, `?state=writing`, `?state=closed`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/split-view-discussion.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/split-view-discussion-phone.jpg)
@@ -33,10 +33,13 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Every post has a number and an address. The number works as a link when somebody writes #20.
-- What is half written is kept for each post, a change to your own post too. After Escape the button says "Go on writing".
+- The accepted answer ends with "Priya tried it. How it went: #30". The number goes to that post.
+- What is half written is kept for each post, a change to your own post too. After Escape the button says "Go on writing", for an answer to the question also the main one at the top.
 - After posting: the page goes to the new post, and a message offers Undo for 6 seconds. Undo brings the text back into the field.
 - Deleted by you: one line in its place with Undo. Deleted by others or removed by a moderator: one line that says which of the two, and the reason. The numbers of the others never change.
 - A reply that arrives while you read waits behind "Show 1 new reply". The page does not move by itself.
+- The steps through new posts: "New 1 to 5 of 9" names those on the screen. Next skips what you have seen, opens what is folded, and is off when nothing is left. A post counts as seen once its whole text was on the screen.
+- On a phone an open answer is a step in the browser's history: back returns to the list. "All answers" does the same.
 - Order: accepted first, then most helpful. Or Newest, by the latest reply.
 - The count of new replies goes away three seconds after an answer was opened.
 - Each side scrolls alone. A new answer starts at its top.
@@ -95,8 +98,8 @@ The list is the page. A press opens an answer as its own page with "All answers"
 ## Tested by agents, not by people
 
 - Feel: Orderly at a desk, like a mail program. On a phone just a list and a page.
-- Reached 10 of 10 goals, 3.9 presses on average, ease 5 of 7
-- Easy: The list shows how many replies and new ones each answer has; The reply field is always in the same place
-- Hard: Nine presses for nine new posts; Objections stay out of sight until the right answer is open; On a phone every comparison goes back through the list or on to the next answer
-- Still open: Won none of the five goals outright; its strength is the overview while reading and writing at a desk
+- Reached 10 of 10 goals, 3.3 presses on average, ease 5.2 of 7
+- Easy: The list shows how many replies and new ones each answer has; The reply field is always in the same place; On a phone the back button returns to the list
+- Hard: Objections stay out of sight until the right answer is open; On a phone every comparison goes back through the list or on to the next answer
+- Still open: Was first in none of the five goals; its strength is the overview while reading and writing at a desk; For a few seconds after posting, the message can lie on part of "Next answer"
 - Verdict: ship-with-caveats

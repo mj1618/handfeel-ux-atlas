@@ -72,12 +72,12 @@
   $('form').innerHTML = F.map((f) => `<div class="tfp-row" data-k="${f.k}"><label for="tfp-${f.k}">${f.label}</label><textarea id="tfp-${f.k}" name="${f.k}" rows="1" inputmode="none" autocomplete="${f.ac}" spellcheck="false" autocapitalize="off" aria-describedby="tfp-e-${f.k}"></textarea><button type="button" class="tfp-x" tabindex="-1" aria-label="Clear ${f.label.split(' ')[0].toLowerCase()}" hidden>${X}</button><p id="tfp-e-${f.k}" hidden></p></div>`).join('');
 
   const el = (k) => $(k), row = (k) => $('form').querySelector(`[data-k=${k}]`), at = (k) => F.findIndex((f) => f.k === k);
-  let on = null, shift = false, page = 'abc', errors = {}, busy = false, before = null, saved = false, guard = 0;
+  let on = null, shift = false, page = 'abc', errors = {}, busy = false, before = null, saved = false, editing = null, guard = 0;
 
   const RULES = {
     name: (v) => v ? '' : 'Type a name, so that you can find this customer again.',
     email: (v) => !v ? '' : !v.includes('@') ? 'The @ is missing, as in anna@keller.example.' : /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v) ? '' : `Check the part after the @. It should end in something like .com.`,
-    phone: (v) => { const n = v.replace(/\D/g, '').length; return !v ? '' : n < 8 ? `This number has only ${n} digit${n === 1 ? '' : 's'}. Check that none is missing.` : n > 15 ? 'This number is too long. Check it.' : ''; },
+    phone: (v) => { const n = v.replace(/\D/g, '').length; return !v ? '' : n < 8 ? `A mobile number has at least 8 digits. This one has ${n}.` : n > 15 ? 'This number is too long. Check it.' : ''; },
   };
   const tidy = { phone: (v) => { const d = v.replace(/[^\d+]/g, ''); return /^04\d{8}$/.test(d) ? d.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3') : v.trim(); }, email: (v) => v.replace(/\s/g, ''), name: (v) => v.trim(), company: (v) => v.trim() };
   function setError(k, text, speak) {
@@ -110,7 +110,7 @@
   function drawSug() {
     const chips = [], v = on && el(on).value.trim().toLowerCase();
     if (before && before.why === 'fill' && on === 'name') chips.push(['undo', 'Undo filling in', '']);
-    else if (on === 'name' && v.length > 1) { const p = PEOPLE.find((x) => x[0].toLowerCase().startsWith(v)); if (p) chips.push(['fill:' + p[0], p[0], 'From your contacts, fills in all']); }
+    else if (on === 'name' && v.length > 1) { const p = PEOPLE.find((x) => x[0].toLowerCase().startsWith(v)); if (p && !(p[0].toLowerCase() === v && el('email').value)) chips.push(['fill:' + p[0], p[0], 'From your contacts, fills the rest']); }
     if (on === 'company' && v) Object.keys(SITES).filter((c) => c.toLowerCase().startsWith(v) && c.toLowerCase() !== v).slice(0, 2).forEach((c) => chips.push(['set:' + c, c, 'Customer already']));
     if (on === 'email' && v) { const s = SITES[el('company').value.trim()], [a, b] = v.split('@'); if (s && a && s.startsWith(b || '') && b !== s) chips.push(['set:' + a + '@' + s, '@' + s, 'As others at this company']); }
     $('sug').innerHTML = chips.map(([a, t, s]) => `<button type="button" tabindex="-1" data-a="${esc(a)}"><span>${esc(t)}</span>${s ? `<small>${s}</small>` : ''}</button>`).join('');
@@ -141,7 +141,7 @@
   $('sug').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return; const [a, v] = b.dataset.a.split(/:(.*)/s);
     if (a === 'set') { put(on, v); el(on).setSelectionRange(v.length, v.length); return changed(); }
-    if (a === 'fill') { const p = PEOPLE.find((x) => x[0] === v); before = { why: 'fill', v: values() }; ['name', 'company', 'email', 'phone'].forEach((k, i) => put(k, p[i])); hf.announce(`Filled in ${v} from your contacts`); return changed(); }
+    if (a === 'fill') { const p = PEOPLE.find((x) => x[0] === v); before = { why: 'fill', v: values() }; ['name', 'company', 'email', 'phone'].forEach((k, i) => { if (!i || !el(k).value.trim()) put(k, p[i]); }); /* what was typed by hand stays */ hf.announce(`Filled in ${v} from your contacts`); return changed(); }
     if (a === 'undo') { F.forEach((f) => put(f.k, before.v[f.k])); before = null; hf.announce('Taken out again'); changed(); }
   });
   $('hide').onclick = hide; let y0 = null; $('bar').addEventListener('pointerdown', (e) => { y0 = e.clientY; }); addEventListener('pointerup', (e) => { if (y0 !== null && e.clientY - y0 > 36) hide(); y0 = null; });
@@ -170,19 +170,21 @@
       finish();
     }, 900);
   }
-  function finish() {
+  function finish(quiet) {
     saved = true; guard = performance.now() + 500; const v = values(); $('form').hidden = true; $('done').hidden = false; for (const b of ['save', 'cancel']) $(b).style.visibility = 'hidden'; $('title').textContent = '';
     $('done').innerHTML = `<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.500 12.500 3 3 6-6.500"/></svg><h2 tabindex="-1">${esc(v.name)} saved</h2><p>${['company', 'email', 'phone'].map((k) => v[k]).filter(Boolean).map(esc).join('<br>')}</p><div class="tfp-two"><button type="button" data-a="new">Add another customer</button><button type="button" data-a="edit">Change something</button></div>`;
-    $('done').querySelector('h2').focus({ preventScroll: true }); hf.announce(`${v.name} saved`);
+    $('done').querySelector('h2').focus({ preventScroll: true }); if (!quiet) hf.announce(`${v.name} saved`);
   }
-  function open(empty) { saved = false; $('form').hidden = false; $('done').hidden = true; for (const b of ['save', 'cancel']) $(b).style.visibility = ''; $('title').textContent = empty ? 'New customer' : 'Change customer'; if (empty) F.forEach((f) => { put(f.k, ''); setError(f.k, ''); }); go('name'); }
+  function open(empty) { saved = false; editing = empty ? null : values(); before = null; $('back').hidden = true; $('form').hidden = false; $('done').hidden = true; for (const b of ['save', 'cancel']) $(b).style.visibility = ''; $('title').textContent = empty ? 'New customer' : 'Change customer'; if (empty) F.forEach((f) => { put(f.k, ''); setError(f.k, ''); }); go('name'); }
   $('done').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && performance.now() > guard) open(b.dataset.a === 'new'); });
   $('save').onclick = save;
   $('cancel').onclick = () => {
     if (busy) return; const v = values(); hide(); F.forEach((f) => { put(f.k, ''); setError(f.k, ''); }); $('msg').hidden = true;
+    /* A saved customer stays as saved: back to it, and only the changes go. */
+    if (editing) { const old = editing; F.forEach((f) => put(f.k, old[f.k])); finish(true); if (F.some((f) => v[f.k].trim() !== old[f.k].trim())) { before = { why: 'cancel', v, edit: true }; $('back').hidden = false; $('back').firstChild.textContent = 'Changes not kept'; hf.announce('Changes not kept. You can bring them back.'); } return; }
     if (Object.values(v).some(Boolean)) { before = { why: 'cancel', v }; $('back').hidden = false; $('back').firstChild.textContent = 'Not saved, and emptied'; hf.announce('Not saved. You can bring it back.'); }
   };
-  $('back').querySelector('button').onclick = () => { F.forEach((f) => put(f.k, before.v[f.k])); before = null; $('back').hidden = true; go('name'); };
+  $('back').querySelector('button').onclick = () => { const { v, edit } = before; if (edit) open(false); F.forEach((f) => put(f.k, v[f.k])); before = null; $('back').hidden = true; go('name'); changed(); };
 
   if (!hf.preview) go('name');
   else {

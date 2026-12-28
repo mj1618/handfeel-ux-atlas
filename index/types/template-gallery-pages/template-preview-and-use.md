@@ -3,7 +3,7 @@
 
 Names at the left, a large live preview at the right that takes your name and dates.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Up to about 60 templates with a lot inside, such as projects, websites, forms, reports and contracts
@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. Left column (328 px, own scroll): title, search, Blank project, then the names grouped by purpose with facts under each
 2. Right, always in view: name, when to use it, and Create project
-3. Under it: Project name, Starts on, and Keep with a tick box for each part of the template
+3. Under it: Project name, Starts on (or First day, Moving day, Show opens or Closing date), and Keep with a tick box for each part of the template
 4. Preview on grey: a switch between the views, the sum "14 tasks, Mon 4 Jan to Fri 29 Jan", the project name, and the project itself
 
 ## Flow
@@ -34,12 +34,16 @@ Rebuild it with the product's own components.
 - The typed name and start stay when another template is chosen. Parts and ticks start again, because they belong to the template. After Create project the page starts clean, so the next project does not get the name of the last; Undo brings the name, start and parts back.
 - The suggested name is selected on the way into the field, so typing replaces it. A name somebody typed is not.
 - An empty name goes back to the name of the template when the field is left.
-- Taking a part out takes its days with it: later parts move forward and the end comes sooner.
+- Taking a part out takes its days with it: later parts move forward and the end comes sooner. In a template built around one day the other dates stay where they are.
 - With every part off, the button is off and the preview says "Keep at least one part".
 - Ticks in the preview are thrown away.
 - Search takes every word in any order, first in names, then in purposes and other words for the same thing ("holiday" finds "Leave and cover plan", "hire" finds "Hiring pipeline"), then in the tasks inside. A hit inside says which: Has the task “Order catering”. On a wide screen the first hit opens in the preview. Without a hit, or with the field empty again, the template chosen before comes back.
 - Above the plan: name, start and parts are replaced by a note on what is missing and a button to the closest template that can be used. The preview still works.
 - Tasks hold working days counted from the start, never fixed dates. Weekends are skipped. A day typed without a year that is already over means next year.
+- Some templates are built around one day: New starter asks for the First day, Office move for the Moving day, a trade show for the day it opens, a tender for the Closing date. Their tasks count back and forward from that day, so "Send the contract" falls ten working days before somebody starts. The day suggested is the earliest one that leaves the usual time.
+- If a task would fall before today it is due today, and the sum says so: "3 are due today, because there is less time than usual."
+- A day that is missing or cannot be read stops Create project, and its field says what to write. It is never swapped for another day.
+- Start with a blank project, pressed after a search that found nothing, takes the searched words as its name, selected.
 
 ## States
 
@@ -86,13 +90,13 @@ The list is the first page, one row per template with two lines. A press opens t
 - [Results with preview pane](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-preview-pane.md) in Search results pages: The list stays at the left; the chosen result is open beside it.
 - Alternative to [Template categories sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-categories-sidebar.md): Purposes at the left; the chosen one lists its templates with a line on when to use each.
 - Alternative to [Template picker](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/choose-a-template.md) in First-run questions and templates: Pick a ready set-up for your trade, look inside first, or start empty.
-- Alternative to [Automation templates](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/ready-recipes.md) in Automation builders: Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
+- Alternative to [Duplicate with leftover check](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/duplicate-with-leftover-check.md): Copy your last project and get a list of what still belongs to the old customer.
 
 ## Tested by agents, not by people
 
-- Feel: The surest. What you see is what you get, and the date changes every task before your eyes.
-- Reached 10 of 10 goals, 3.2 presses on average, ease 6.3 of 7
-- Easy: Comparing two in the same place; Name, date and parts without a dialog
+- Feel: The surest one. A wrong date shows in the tasks before anything is made.
+- Reached 10 of 12 goals, 2.3 presses on average, ease 5.3 of 7
+- Easy: Fewest presses in all: 13 for the five goals at 1280 px; Checking dates, as every task moves while you type; Leaving out parts
 - Hard: On a phone, choosing from names alone
 - Still open: With no hit, the earlier template stays open beside the message, with Create project.
 - Verdict: ship

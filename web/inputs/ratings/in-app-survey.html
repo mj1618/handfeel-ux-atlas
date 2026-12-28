@@ -54,10 +54,11 @@
     if (focus) box.querySelector(`[data-n="${score}"]`).focus({ preventScroll: true });
   }
   const label = () => { box.querySelector('[data-why]').textContent = score <= 3 ? 'What made it hard?' : 'What worked well?'; box.querySelector('.ok span').textContent = `${score} out of 5 saved`; };
-  function thanks() { box.innerHTML = head('Thank you') + `<p>${words.trim() || ui.state === 'sent' ? 'The team that looks after ordering reads every comment.' : 'Your score is saved.'}</p>`; $('survey-q').focus({ preventScroll: true }); clearTimeout(timer); const leave = () => { if (box.matches(':hover')) timer = setTimeout(leave, 1000); else shut(); }; timer = setTimeout(leave, 6000); }
+  function thanks() { const low = score > 0 && score <= 3 || ui.state === 'sent'; box.innerHTML = head('Thank you') + `<p>${words.trim() || ui.state === 'sent' ? 'The team that looks after ordering reads every comment.' : 'Your score is saved.'}</p>${low ? '<p>Need a reply? <a class="ui-link" href="#support">Contact support</a></p>' : ''}`; $('survey-q').focus({ preventScroll: true }); clearTimeout(timer); const leave = () => { if (box.matches(':hover')) timer = setTimeout(leave, 1000); else shut(); }; if (!low) timer = setTimeout(leave, 6000); } /* with a link to press, it stays until it is closed */
   function shut() { const inside = box.contains(document.activeElement); clearTimeout(timer); box.hidden = true; if (inside) (last?.isConnected ? last : document.querySelector('[data-again]'))?.focus({ preventScroll: true }); }
   let last = null;
   box.addEventListener('click', (e) => {
+    if (e.target.closest('[href="#support"]')) { e.preventDefault(); shut(); ui.toast('Opens the contact form with this order filled in', { at: 'top center' }); return; }
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.n) { score = +b.dataset.n; if ($('t')?.isConnected && box.contains($('t'))) { box.querySelectorAll('[data-n]').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.n === score)); label(); } else why(true); ui.say(`${score} out of 5 saved`); }
     else if ('shut' in b.dataset) shut();

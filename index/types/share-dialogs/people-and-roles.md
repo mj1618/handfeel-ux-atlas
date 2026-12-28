@@ -3,11 +3,11 @@
 
 Add names, choose view, comment or edit, and see everyone who has access.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Documents, projects, reports and records shared with people you can name, inside and outside the company.
-- Avoid when: Everybody in the company may see it, or the readers have no account. Naming people is then only work.
+- Avoid when: Everybody in the company may see it, or the readers have no account. Naming people is then only work. Take team-members/list-with-roles when the role counts for the whole product; this one when you give access to one document or project.
 - Gains: Exactly the people you chose, by name; One place to add, change and remove; Familiar from every document tool
 - Costs: The list goes stale when people change jobs; Slow for a large audience; Removing one member of a listed project is not enough; A copied link fails for everybody else
 - Seen in: Google Drive, Notion, Figma, Attio
@@ -99,14 +99,16 @@ A sheet from the bottom. The role moves under the field at full width, rows are 
 - [Access by source](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/where-access-comes-from.md): Shows how each person gets in: added, through the project, or by working here.
 - [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
 - [Multi-select with chips](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
-- Alternative to [Members table with roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/list-with-roles.md) in Team members and invitations: Everyone in one table. Change a role in the row, and see open invitations on top.
+- [Members table with roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/list-with-roles.md) in Team members and invitations: Everyone in one table. Change a role in the row, and see open invitations on top.
+- [Access that pauses when unused](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/pauses-when-unused.md): Shows when each person last opened it. After 90 days without use, access pauses.
 - Alternative to [Search and add to a list](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/rows-under-the-search.md) in Multi-selects and tag inputs: A search box on top; each pick becomes a row below with its own settings.
 - Alternative to [Avatar stack with list](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/stack-that-opens.md) in People and avatars: Overlapping avatars and “+9”; press them to see, add or remove everybody.
+- Alternative to [Paste a list of emails](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/paste-a-messy-list.md) in Multi-selects and tag inputs: Paste names and emails in any format; each becomes a chip, and bad ones are listed.
 
 ## Tested by agents, not by people
 
 - Feel: The dialog everybody expects. Adding and changing one person takes seconds, and each row says what just happened.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 5.5 of 7
+- Reached 12 of 14 goals, 1.9 presses on average, ease 4.6 of 7
 - Easy: Two presses to add a colleague or to change what one person may do; Mistakes are undone in the row where they were made; 212 people stay usable: the search stands above the list
 - Hard: Somebody who is also in a listed project cannot be shut out alone; The people inside a project or team are a number, not names
 - Still open: A long invited address is cut off in the list on a phone
