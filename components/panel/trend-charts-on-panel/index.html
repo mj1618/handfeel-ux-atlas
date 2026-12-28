@@ -14,7 +14,7 @@
   .tcl-state { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border-radius: 6px; font-size: 17px; font-variant-numeric: tabular-nums; } .tcl-state.is-live::before { content: ""; width: 12px; height: 12px; border-radius: 6px; background: var(--good); }
   .tcl-state.is-past { background: var(--warn); color: var(--bg); }
   .tcl-body { display: grid; grid-template-columns: 1fr 262px; min-height: 0; margin: 0 16px; background: var(--surface); border: 1.5px solid var(--border); }
-  .tcl-plot { position: relative; min-width: 0; touch-action: none; cursor: ew-resize; } .tcl-plot:focus-visible { outline-offset: -4px; }
+  .tcl-plot { position: relative; min-width: 0; touch-action: none; cursor: ew-resize; } .tcl .tcl-plot:focus-visible { outline: none; } .tcl-plot:focus-visible::after { content: ""; position: absolute; inset: 0; border: 4px solid var(--accent); pointer-events: none; }
   .tcl-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .tcl-plot text { font-size: 15px; fill: var(--text-muted); font-variant-numeric: tabular-nums; } .tcl-plot .tcl-n { fill: var(--text); font-size: 17px; font-weight: 700; } .tcl-plot .tcl-u { font-weight: 500; fill: var(--text-muted); font-size: 15px; }
   .tcl-plot .tcl-ax { fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; font-weight: 600; font-size: 14px; }
@@ -44,7 +44,7 @@
   const h = (a, b, c = 0) => a * 3600 + b * 60 + c, START = h(14, 41), DAY = 86400;
   const wave = (t, s) => Math.sin(t / 47 + s) * .5 + Math.sin(t / 13.7 + s * 3) * .3 + Math.sin(t / 311 + s) * .5, ramp = (t, a, b) => { const r = Math.max(0, Math.min(1, (t - a) / (b - a))); return r * r * (3 - 2 * r); };
   const P = [
-    { name: 'Cooling water', unit: 'l/min', dec: 0, lo: 36, hi: 48, alo: 30, min: 10, max: 55, f: (t) => 42 + wave(t, 1) * 1.1 - 21 * ramp(t, h(14, 17), h(14, 20, 30)) + 20 * ramp(t, h(14, 36, 20), h(14, 38)) - 5 * ramp(t, h(9, 10), h(9, 12)) + 5 * ramp(t, h(9, 20), h(9, 24)) },
+    { name: 'Cooling water', unit: 'l/min', dec: 0, lo: 36, hi: 48, alo: 30, min: 10, max: 55, f: (t) => 42 + wave(t, 1) * 1.1 - 21 * ramp(t, h(14, 17), h(14, 20, 30)) + 20 * ramp(t, h(14, 36, 20), h(14, 38)) - 9 * ramp(t, h(9, 10), h(9, 12)) + 9 * ramp(t, h(9, 20), h(9, 24)) },
     { name: 'Cooler temperature', unit: '°C', dec: 1, lo: 2, hi: 5, ahi: 6.5, min: 0, max: 10, f: (t) => 3.7 + wave(t, 2) * .14 + 4.6 * ramp(t, h(14, 19), h(14, 38)) - 1.6 * ramp(t, h(14, 38), h(14, 52)) + .9 * ramp(t, h(9, 14), h(9, 24)) - .9 * ramp(t, h(9, 28), h(9, 48)) },
     { name: 'Line speed', unit: 'per min', dec: 0, lo: 100, hi: 130, alo: 80, min: 30, max: 145, f: (t) => 119 + wave(t, 4) * 1.6 - 59 * ramp(t, h(14, 33, 40), h(14, 34, 20)) - 60 * (ramp(t, h(12, 0), h(12, 0, 40)) - ramp(t, h(12, 29), h(12, 30))) },
     { name: 'Air pressure', unit: 'bar', dec: 1, lo: 5.5, hi: 7, alo: 5, min: 4.4, max: 7.6, f: (t) => t >= h(14, 4) && t <= h(14, 9) ? null : 6.2 + wave(t, 6) * .13 }
@@ -56,10 +56,11 @@
   const TOP = 68, AX = 32, lane = () => (H - TOP - AX) / P.length, X = (t) => (t - end + SPAN[sp]) / SPAN[sp] * W, T = (x) => end - SPAN[sp] + x / W * SPAN[sp];
   const Y = (k, v) => { const L = lane(), y0 = TOP + k * L, p = P[k]; return y0 + L - 8 - (v - p.min) / (p.max - p.min) * (L - 40); };
   const clock = (t, sec) => { t = ((Math.round(t) % DAY) + DAY) % DAY; const m = Math.floor(t / 60); return `${Math.floor((m / 60 + 11) % 12) + 1}:${String(m % 60).padStart(2, '0')}${sec ? ':' + String(t % 60).padStart(2, '0') : ''} ${m < 720 ? 'am' : 'pm'}`; };
+  const full24 = (t) => clock(t, 1) + (t < 0 ? ' yesterday' : '');
   const fmt = (p, v) => v === null ? '–' : v.toFixed(p.dec), out = (p, v) => v === null ? 0 : +fmt(p, v) > p.hi ? 1 : +fmt(p, v) < p.lo ? -1 : 0, alarm = (p, v) => v !== null && (p.ahi !== undefined && v > p.ahi || p.alo !== undefined && v < p.alo);
   const word = (p, v) => v === null ? 'No signal' : !out(p, v) ? 'Normal' : `${alarm(p, v) ? 'Too' : 'A little'} ${out(p, v) > 0 ? 'high' : 'low'}`;
   const ago = (s) => { s = Math.abs(Math.round(s)); const a = Math.floor(s / 3600), b = Math.floor(s % 3600 / 60), c = s % 60; return [a && `${a} h`, b && `${b} min`, (c || !a && !b) && `${c} s`].filter(Boolean).join(' '); };
-  const told = () => { const t = at ?? now; return `${at === null ? 'Live' : clock(t, 1)}. ` + P.map((p) => { const v = p.f(t); return `${p.name} ${v === null ? 'no signal' : `${fmt(p, v)} ${p.unit}, ${word(p, v).toLowerCase()}`}`; }).join('. '); };
+  const told = () => { const t = at ?? now; return `${at === null ? 'Live' : full24(t)}. ` + P.map((p) => { const v = p.f(t); return `${p.name} ${v === null ? 'no signal' : `${fmt(p, v)} ${p.unit}, ${word(p, v).toLowerCase()}`}`; }).join('. '); };
   function draw(full = true) {
     W = $('plot').clientWidth; H = $('plot').clientHeight; const L = lane(), t0 = end - SPAN[sp], t = at ?? now;
     let g = `<defs><pattern id="tcl-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" x2="0" y1="0" y2="9" stroke="var(--border)" stroke-width="5"/></pattern></defs>`;
@@ -68,7 +69,7 @@
     P.forEach((p, k) => {
       const y0 = TOP + k * L; let d = '', bad = '', up = true, b0 = true, gap = null; const n = Math.round(W / 2), dt = SPAN[sp] / n;
       const q0 = Math.floor(t0 / dt) * dt;
-      for (let j = 0; j <= n + 1; j++) { const q = Math.min(q0 + j * dt, now), v = q < START - DAY ? null : p.f(q), x = X(q).toFixed(1); if (v === null) { if (gap === null) gap = x; up = b0 = true; continue; } if (gap !== null) { g += `<rect class="tcl-gap" x="${gap}" width="${x - gap}" y="${y0 + 32}" height="${L - 40}"/><text x="${(+gap + +x) / 2}" y="${y0 + 28}" text-anchor="middle">No signal</text>`; gap = null; } const c = `${x} ${Y(k, v).toFixed(1)}`; d += (up ? 'M' : 'L') + c; up = false; if (alarm(p, v)) { bad += (b0 ? 'M' : 'L') + c; b0 = false; } else b0 = true; }
+      for (let j = 0; j <= n + 1; j++) { const q = Math.min(q0 + j * dt, now); if (q < START - DAY) continue; /* before the record begins */ const v = p.f(q), x = X(q).toFixed(1); if (v === null) { if (gap === null) gap = x; up = b0 = true; continue; } if (gap !== null) { g += `<rect class="tcl-gap" x="${gap}" width="${x - gap}" y="${y0 + 32}" height="${L - 40}"/><text x="${(+gap + +x) / 2}" y="${y0 + 28}" text-anchor="middle">No signal</text>`; gap = null; } const c = `${x} ${Y(k, v).toFixed(1)}`; d += (up ? 'M' : 'L') + c; up = false; if (alarm(p, v)) { bad += (b0 ? 'M' : 'L') + c; b0 = false; } else b0 = true; }
       const lim = p.ahi ?? p.alo;
       g += `<line class="tcl-sep" x1="0" x2="${W}" y1="${y0}" y2="${y0}"/><line class="tcl-lim" x1="0" x2="${W}" y1="${Y(k, lim)}" y2="${Y(k, lim)}"/><path class="tcl-pen" d="${d}"/><path class="tcl-pen tcl-out" d="${bad}"/><text class="tcl-n" x="12" y="${y0 + 22}">${p.name}<tspan class="tcl-u" dx="8">${p.unit}</tspan></text>` + [p.lo, p.hi].map((q) => `<text class="tcl-ax" x="${W - 7}" y="${Y(k, q) + 5}" text-anchor="end">${q}</text>`).join('');
     });
@@ -77,9 +78,9 @@
     if (mark !== null && at !== null) { const a = X(mark), b = X(at); g += `<rect class="tcl-span" x="${Math.min(a, b)}" width="${Math.abs(a - b)}" y="${TOP}" height="${H - TOP - AX}"/><line class="tcl-mark" x1="${a}" x2="${a}" y1="${TOP}" y2="${H - AX}"/>`; }
     if (at !== null) g += `<line class="tcl-rule" x1="${X(at)}" x2="${X(at)}" y1="${TOP}" y2="${H - AX}"/>` + P.map((p, k) => { const v = p.f(at); return v === null ? '' : `<circle class="tcl-knob" cx="${X(at)}" cy="${Y(k, v)}" r="6"/>`; }).join('');
     $('svg').innerHTML = g;
-    const s = $('state'), last = at === null; s.className = `tcl-state ${last ? 'is-live' : 'is-past'}`; s.textContent = last ? 'Live' : `Looking at ${clock(at, 1)}. The line is still running`;
+    const s = $('state'), last = at === null; s.className = `tcl-state ${last ? 'is-live' : 'is-past'}`; s.textContent = last ? 'Live' : `Looking at ${full24(at)}. The line is still running`;
     $('clock').textContent = clock(now, 1);
-    $('head').innerHTML = last ? 'Now' : mark === null ? `At ${clock(at, 1)}` : `At ${clock(at, 1)}<br>${at === mark ? 'Turn to measure' : `${ago(at - mark)} ${at > mark ? 'after' : 'before'} the mark`}`;
+    $('head').innerHTML = last ? 'Now' : mark === null ? `At ${full24(at)}` : `At ${full24(at)}<br>${at === mark ? 'Turn to measure' : `${ago(at - mark)} ${at > mark ? 'after' : 'before'} the mark`}`;
     P.forEach((p, k) => { const v = p.f(t), e = $('v' + k), o = word(p, v), m = mark === null || at === null ? null : p.f(mark); e.style.top = `${TOP + k * L}px`; const diff = m === null || v === null ? null : +fmt(p, v) - +fmt(p, m);
       e.innerHTML = `<strong>${fmt(p, v)}${v === null ? '' : `<small>${p.unit}</small>`}</strong><p><span class="${alarm(p, v) ? 'tcl-bad' : ''}">${alarm(p, v) ? (out(p, v) > 0 ? '▲ ' : '▼ ') : ''}${o}</span>${v === null ? '' : `, ${out(p, v) ? 'should be ' : ''}${p.lo} to ${p.hi}`}</p>${mark !== null && at !== null && at !== mark ? `<p>${diff === null ? 'Cannot compare' : diff === 0 ? 'No change' : `${Math.abs(diff).toFixed(p.dec)} ${diff > 0 ? 'higher' : 'lower'} than at the mark`}</p>` : ''}`; });
     const m = $('mark'); m.textContent = mark === null || at === null ? 'Measure from here' : 'Remove mark'; m.style.visibility = at === null ? 'hidden' : '';
@@ -112,7 +113,7 @@
   let sayT; const say = () => { clearTimeout(sayT); sayT = setTimeout(() => { if (document.activeElement !== $('plot') && !hf.preview) hf.announce(told()); }, 400); };
   const step = (d) => { const s = STEP[sp], from = at ?? now, n = d < 0 ? Math.ceil(from / s - 1) * s + (d + 1) * s : Math.floor(from / s + 1) * s + (d - 1) * s; if (n >= now) return live(); go(n); };
   const live = () => { at = mark = null; end = now; draw(); hf.announce('Live'); };
-  const setMark = () => { if (at === null) return; mark = mark === null ? at : null; draw(); hf.announce(mark === null ? 'Mark removed' : `Mark at ${clock(mark, 1)}. Turn to measure`); };
+  const setMark = () => { if (at === null) return; mark = mark === null ? at : null; draw(); hf.announce(mark === null ? 'Mark removed' : `Mark at ${full24(mark)}. Turn to measure`); };
   $('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('mark').onclick = setMark; $('live').onclick = () => { if (at !== null) live(); };
   const setSpan = (i) => { const c = at ?? now; sp = i; end = at === null ? now : Math.min(now, c + SPAN[sp] / 2); draw(); };
   $('seg').addEventListener('click', (e) => { const i = [...$('seg').children].indexOf(e.target); if (i >= 0) setSpan(i); });
@@ -122,15 +123,16 @@
     const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -10, PageUp: 10 }[e.key], a = document.activeElement;
     if (e.key === 'Escape') { if (mark !== null) setMark(); else if (at !== null) live(); return; }
     if (e.key === 'Enter' && (a === $('plot') || a === document.body) && !e.repeat) { e.preventDefault(); return setMark(); }
+    if (e.key === 'Home') { e.preventDefault(); return go(START - DAY); } if (e.key === 'End') { e.preventDefault(); if (at !== null) live(); return; }
     if (!d) return; e.preventDefault();
     if ($('seg').contains(a) && Math.abs(d) === 1) { const i = Math.max(0, Math.min(2, sp + d)); setSpan(i); $('seg').children[i].focus(); return; }
     step(d);
   });
   let held = null; const pl = $('plot'), pick = (e) => { const r = pl.getBoundingClientRect(), s = STEP[sp], x = Math.max(0, Math.min(W, e.clientX - r.left)); at = Math.min(now, Math.round(T(x) / s) * s); draw(); };
-  pl.addEventListener('pointerdown', (e) => { if (e.button) return; held = [at, end]; pl.setPointerCapture(e.pointerId); pick(e); });
-  pl.addEventListener('pointermove', (e) => { if (held) pick(e); });
-  pl.addEventListener('pointerup', () => { if (held) say(); held = null; });
-  pl.addEventListener('pointercancel', () => { if (held) { [at, end] = held; if (at === null) end = now; held = null; draw(); } });
+  pl.addEventListener('pointerdown', (e) => { if (e.button || held) return; held = [at, end, e.pointerId]; pl.setPointerCapture(e.pointerId); pick(e); });
+  pl.addEventListener('pointermove', (e) => { if (held?.[2] === e.pointerId) pick(e); });
+  pl.addEventListener('pointerup', (e) => { if (held?.[2] !== e.pointerId) return; say(); held = null; });
+  pl.addEventListener('pointercancel', (e) => { if (held?.[2] === e.pointerId) { [at, end] = held; if (at === null) end = now; held = null; draw(); } });
   addEventListener('resize', () => draw());
   if (hf.preview) { at = h(14, 24); mark = h(14, 18, 30); }
   draw(); let n = 0;

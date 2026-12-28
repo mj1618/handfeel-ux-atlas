@@ -28,8 +28,8 @@
   @keyframes sbw { to { height: 46px; } }
   .sbw-spell { overflow: hidden; display: flex; flex-direction: column; padding: 4px 8px 10px; }
   .sbw-word { margin: 0 10px; font-size: 20px; font-weight: 700; letter-spacing: .06em; min-height: 26px; } .sbw-word em { font-style: normal; color: var(--text-muted); font-weight: 500; font-size: 14px; letter-spacing: 0; }
-  .sbw-wheel { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 2px; touch-action: none; border-radius: 16px; } .sbw .sbw-wheel:focus-visible { outline-offset: -4px; }
-  .sbw-wheel span { width: 38px; text-align: center; font-size: 20px; color: var(--text-muted); font-weight: 600; } .sbw-wheel b { flex: none; width: 72px; height: 72px; display: grid; place-items: center; border-radius: 20px; background: var(--accent); color: var(--on-accent); font-size: 44px; line-height: 1; }
+  .sbw-wheel { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 2px; touch-action: none; border-radius: 16px; } .sbw .sbw-wheel:focus-visible { outline: none; } .sbw-wheel:focus-visible b { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .sbw-wheel span { width: 38px; text-align: center; font-size: 20px; color: var(--text-muted); font-weight: 600; } .sbw-wheel b { flex: none; width: 72px; height: 72px; display: grid; place-items: center; margin: 0 4px; border-radius: 20px; background: var(--accent); color: var(--on-accent); font-size: 44px; line-height: 1; }
   .sbw-spell small { height: 17px; text-align: center; font-size: 13px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sbw-two { display: grid; grid-template-columns: 50px 1fr; gap: 6px; margin-top: 6px; } .sbw-two button { height: 42px; border-radius: 21px; background: var(--surface-2); text-align: center; font-weight: 650; font-size: 14px; } .sbw-two button:disabled { color: var(--text-muted); cursor: default; }
   .sbw-one h1 { margin: 4px 10px 6px; font-size: 20px; line-height: 1.15; overflow-wrap: anywhere; }
@@ -84,7 +84,7 @@
   const C = [['Harlow & Webb Architects', '12 Mill Lane', 300], ['Northgate Primary School', '40 Church Street', 450], ['Quill & Co Accountants', '88 High Street', 600], ['Harlow Dental Practice', '3 Station Road', 700], ['Marlow Community Library', '2 Market Square', 800], ['St Anne’s School', '9 Priory Road', 900], ['Bramley Vets', '7 Orchard Row', 1200], ['Hillside Primary School', '71 Hill Road', 1400], ['Fenwick Street Surgery', '21 Fenwick Street', 1700], ['Orchard House Nursery', '15 Orchard Row', 1900], ['Tilbury Print Studio', '60 Canal Street', 2100], ['Riverside School of Music', '4 Quay Street', 2400], ['Hartley Bakery', '33 High Street', 2600], ['Westfield High School', '120 Park Avenue', 3100], ['Upper Wensley and District Volunteer Bookkeepers Association', '9 Chapel Hill', 3800], ['Castle Hill School', '1 Castle Hill', 4200], ['Park Avenue Flowers', '12 Park Avenue', 4400], ['Brightwater Swim School', '8 Lido Road', 5200]]
     .map(([name, street, m]) => ({ name, street, far: m < 1000 ? `${m} m` : `${(m / 1000).toFixed(1)} km` }));
   const look = finder(C, (c) => `${c.name} ${c.street}`);
-  let view = 'home', q = '', found = null, recent = [C[2], C[6], C[8]], typed = '', at = 0, picks = [], swapped = -999, from = 'home', timers = [];
+  let view = 'home', q = '', found = null, recent = [C[2], C[6], C[8]], typed = '', at = 0, picks = [], swapped = -999, from = 'home', wider = null, adding = false, timers = [];
   const busy = () => performance.now() - swapped < 400, focus = (el) => { if (!hf.preview) el?.focus({ preventScroll: true }); };
   const row = (c, w = []) => `<button type="button" class="sbw-row" data-c="${C.indexOf(c)}"><b>${esc(c.name)}</b><small>${esc(c.street)}, ${c.far}</small></button>`;
   const backBtn = (s) => `<button type="button" class="sbw-q" data-back><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${s}</span></button>`;
@@ -94,11 +94,18 @@
   /* ---- say it ---- */
   const SAY = ['harlow', 'school', 'nursery', 'cloudberry']; let said = 0;
   function listen(more) {
+    adding = !!more;
     show('hear'); $('heard').innerHTML = `<small>${more ? `${esc(q)}, and?` : 'Say a name or a street'}</small>`; focus($('stop'));
     const phrase = more ? 'church street' : SAY[said++ % SAY.length];
-    timers.push(setTimeout(() => { $('heard').textContent = phrase; }, 1500), setTimeout(() => hear(more ? `${q} ${phrase}` : phrase), 2300));
+    timers.push(setTimeout(() => { $('heard').textContent = phrase; }, 1500), setTimeout(() => hear(phrase), 2300));
   }
-  function hear(t) { q = t.trim().replace(/^(find|search for|search|look for)\s+/i, '').replace(/[.?!]$/, ''); found = look(q); results(); }
+  const LITTLE = /^(the|a|an|my|me|to|for|in|on|at|i|we|please|nearest|closest|near|nearby|next|here|find|get|go|take|drive|want|need|would|like|is|there|where|somewhere|some|any|now)$/;
+  function hear(t) {
+    const was = adding ? { q, found, from, wider } : null; adding = false;
+    let w = t.trim().replace(/^(find|search for|search|look for)\s+/i, '').replace(/[.?!]$/, '');
+    const bare = split(w).filter((x) => !LITTLE.test(x)).join(' '); if (!look(w).hits.length && look(bare).hits.length) w = bare;
+    q = was ? `${was.q} ${w}` : w; found = look(q); results(); wider = was;
+  }
 
   /* ---- letters: only those that still lead to somebody ---- */
   const starts = (w) => C.filter((c) => split(`${c.name} ${c.street}`).some((v) => v.startsWith(w)));
@@ -109,11 +116,13 @@
     const now = picks.length ? starts(typed + picks[at]) : list;
     $('wheel').innerHTML = picks.length ? `<span>${(picks[at - 2] ?? '').toUpperCase()}</span><span>${(picks[at - 1] ?? '').toUpperCase()}</span><b>${picks[at].toUpperCase()}</b><span>${(picks[at + 1] ?? '').toUpperCase()}</span><span>${(picks[at + 2] ?? '').toUpperCase()}</span>` : '';
     $('wheel').setAttribute('aria-valuemax', Math.max(0, picks.length - 1)); $('wheel').setAttribute('aria-valuenow', at); $('wheel').setAttribute('aria-valuetext', picks.length ? `${picks[at]}, ${now.length} customer${now.length === 1 ? '' : 's'}` : 'No more letters');
-    $('peek').textContent = now.length === 1 ? now[0].name : `${now[0].name.split(' ')[0]} and ${now.length - 1} more`;
+    // The words that begin like this, so that it is clear why A leads to Harlow & Webb Architects.
+    const lead = typed + (picks[at] ?? ''), begins = [...new Set(now.flatMap((c) => `${c.name} ${c.street}`.split(' ').filter((v) => split(v)[0]?.startsWith(lead))))];
+    $('peek').textContent = now.length === 1 ? now[0].name : begins.slice(0, 3).join(', ');
     $('del').disabled = !typed; $('see').disabled = !typed; $('see').textContent = typed ? `Show ${list.length}` : 'Show'; $('see').style.cssText = typed ? 'background:var(--accent);color:var(--on-accent)' : '';
   }
   function add() { if (!picks.length) return; typed += picks[at]; at = 0; const l = starts(typed); if (l.length === 1) return see(); letters(); hf.announce(`${typed.split('').join(' ')}, ${l.length} customers`); }
-  function see() { q = typed; found = { hits: starts(typed), fixed: '', words: [typed] }; from = 'letters'; results(true); }
+  function see() { q = typed; found = { hits: starts(typed), fixed: '', words: [typed] }; from = 'letters'; wider = null; results(true); }
   const turn = (d) => { const n = Math.max(0, Math.min(picks.length - 1, at + d)); if (n !== at) { at = n; letters(); if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(5); } };
 
   function results(spelt) {
@@ -125,11 +134,13 @@
   let back = 'home', top = 0;
   function openOne(c) {
     back = view; top = $(view).scrollTop; recent = [c, ...recent.filter((x) => x !== c)].slice(0, 3);
-    $('one').innerHTML = `${backBtn(back === 'home' ? 'Find' : esc(q))}<h1 tabindex="-1">${esc(c.name)}</h1><p class="sbw-note">${esc(c.street)}, ${c.far} away</p><button type="button" class="sbw-wide is-main" data-do="call">Call</button><button type="button" class="sbw-wide" data-do="way">Directions</button><p class="sbw-note" id="did" role="status" style="margin-top:8px"></p>`;
+    $('one').innerHTML = `${backBtn(back === 'home' ? 'Find' : esc(from === 'letters' ? q.toUpperCase() : q))}<h1 tabindex="-1">${esc(c.name)}</h1><p class="sbw-note">${esc(c.street)}, ${c.far} away</p><button type="button" class="sbw-wide is-main" data-do="call">Call</button><button type="button" class="sbw-wide" data-do="way">Directions</button><p class="sbw-note" id="did" role="status" style="margin-top:8px"></p>`;
     show('one'); $('one').scrollTop = 0; focus($('one').querySelector('.is-main'));
   }
   function goBack() {
     if (view === 'one') { if (back === 'home') home(); else { show('results'); $('results').scrollTop = top; focus($('results').querySelector('.sbw-row')); } }
+    else if (view === 'hear' && adding) { adding = false; show('results'); focus($('results').querySelector('.sbw-row')); }
+    else if (view === 'results' && wider) { const w = wider; ({ q, found, from } = w); results(from === 'letters'); wider = w.wider; }
     else if (view === 'results' && from === 'letters') { show('letters'); letters(); focus($('wheel')); }
     else if (view !== 'home') { home(); focus($('say')); }
   }
@@ -142,7 +153,7 @@
     else if (b.dataset.do === 'more') listen(true); else if (b.dataset.do === 'again') listen(); else if (b.dataset.do === 'spell') { typed = ''; at = 0; show('letters'); letters(); focus($('wheel')); }
     else if (b.dataset.do) { $('did').textContent = b.dataset.do === 'call' ? 'Calling on your phone.' : 'The way is on your phone too.'; $('did').scrollIntoView({ block: 'nearest' }); }
   });
-  hf.on('voice', (t) => { if (view === 'hear' && /and\?$/.test($('heard').textContent)) hear(`${q} ${t}`); else hear(t); });
+  hf.on('voice', (t) => { if (view !== 'hear') adding = false; hear(t); });
   let acc = 0;
   addEventListener('wheel', (e) => { e.preventDefault(); if (view !== 'letters') { $(view).scrollTop += e.deltaY; return; } acc += e.deltaY; while (Math.abs(acc) >= 40) { const d = Math.sign(acc); acc -= d * 40; turn(d); } }, { passive: false });
   let x0 = null, moved = false;

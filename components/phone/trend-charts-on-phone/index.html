@@ -31,6 +31,7 @@
   .tcp-strip:not(.is-moving) svg:not(.is-here) text { opacity: 0; }
   .tcp-now { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
   .tcp-was { fill: none; stroke: var(--text-muted); stroke-width: 2; opacity: .55; stroke-linejoin: round; }
+  .tcp-key { margin-left: 6px; vertical-align: -1px; } .tcp .tcp-rows [aria-disabled=true] { color: var(--text-muted); cursor: default; } .tcp-rows [aria-disabled=true] > svg { visibility: hidden; }
   .tcp-pt { fill: var(--accent); } .tcp-open { fill: var(--bg); stroke: var(--accent); stroke-width: 2.5; }
   .tcp-gap { fill: var(--surface-2); }
   .tcp-rule { stroke: var(--text); stroke-width: 1.5; } .tcp-dot { fill: var(--accent); stroke: var(--bg); stroke-width: 3; }
@@ -65,7 +66,7 @@
   <div class="tcp-head"><span id="tcp-when"></span><strong id="tcp-big"></strong><em id="tcp-sub"></em></div>
   <div class="tcp-chart" id="tcp-chart" role="slider" tabindex="0" aria-label="Sales chart"><svg class="tcp-grid" id="tcp-grid" aria-hidden="true"></svg><div class="tcp-view" aria-hidden="true"><div class="tcp-strip" id="tcp-strip"></div></div></div><div style="position:relative"><div class="tcp-msg" id="tcp-msg" hidden></div></div>
   <div class="tcp-turn"><button type="button" id="tcp-prev"></button><button type="button" id="tcp-next"></button></div>
-  <div class="tcp-rows"><button type="button" role="switch" id="tcp-cmp"><span id="tcp-cmpt"></span><i class="tcp-sw"></i></button><button type="button" id="tcp-best"></button><button type="button" id="tcp-all"><span>All numbers</span><svg width="9" height="16" viewBox="0 0 9 16" aria-hidden="true"><path d="m1.5 2 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="tcp-rows"><button type="button" role="switch" id="tcp-cmp"><span>Show the year before <svg class="tcp-key" width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><path class="tcp-was" d="M2 9l8-5 8 4 10-6"/></svg></span><i class="tcp-sw"></i></button><button type="button" id="tcp-best"></button><button type="button" id="tcp-all"><span>All numbers</span><svg width="9" height="16" viewBox="0 0 9 16" aria-hidden="true"><path d="m1.5 2 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   <div class="tcp-shade off" id="tcp-shade"></div>
   <section class="tcp-sheet off" id="tcp-sheet" role="dialog" aria-modal="true" aria-labelledby="tcp-h2" tabindex="-1"><header><h2 id="tcp-h2"></h2><button type="button" id="tcp-done">Done</button></header><div class="tcp-scroll" id="tcp-table" tabindex="0" role="region" aria-label="All numbers"></div></section>
 </main>
@@ -118,10 +119,19 @@
     if (i !== null && p[i].v !== undefined) h += `<line class="tcp-rule" x1="${X(i, n)}" x2="${X(i, n)}" y1="8" y2="${bot()}"/>` + (p[i].v === null ? '' : `<circle class="tcp-dot" cx="${X(i, n)}" cy="${Y(p[i].v)}" r="8"/>`);
     return `<svg class="${q === k ? 'is-here' : ''}" style="left:${(q - k) * W()}px">${g}${compare ? `<path class="tcp-was" d="${line(q, 'w')[0]}"/>` : ''}<path class="tcp-now" d="${d}"/>${dash ? `<path class="tcp-now" stroke-dasharray="1 7" d="${dash}"/>` : ''}${h}</svg>`;
   }
-  const whole = (q) => { const p = pts(q).filter((o) => o.v !== undefined), sum = p.reduce((a, o) => a + (o.v || 0), 0), can = p.length && p.every((o) => o.w !== undefined); return { p, sum, was: can ? p.reduce((a, o) => a + (o.w || 0), 0) : null }; };
+  const whole = (q) => { const p = pts(q).filter((o) => o.v !== undefined); return { p, sum: p.reduce((a, o) => a + (o.v || 0), 0) }; };
+  /* Only like with like: days without a number, a day that is not over and days before the opening count on neither side. */
+  function against(q) {
+    const { p } = whole(q), done = p.filter((o) => !(o.open && o.a === o.b)), both = done.filter((o) => o.v !== null && o.w !== undefined && o.w !== null);
+    if (!done.length) return 'Today is not over yet';
+    if (!both.length) return 'No year before to compare with';
+    const add = (key) => both.reduce((a, o) => a + o[key], 0), a = both[0], late = done[0].w === undefined, year = D(a.a).getUTCFullYear() - 1;
+    if (late) return `From ${sp === 2 ? MON[a.m] : short(a.a)}, ${pct(add('v'), add('w'), `in ${year}`).replace(/^A/, 'a')}`;
+    return pct(add('v'), add('w'), q === 0 ? 'the same days in 2025' : both.length < done.length ? `the same ${both.length} days in ${year}` : `the same ${s().one} a year before`);
+  }
   function words() {
     if (at !== null) { const o = pts(k)[at]; return [label(o), o.v === null ? 'No number' : usd(o.v), o.v === null ? 'The till was offline' : o.open && o.a === o.b ? 'So far today' : o.v === 0 ? 'Closed' : o.w ? pct(o.v, o.w, yb(o)) : 'No year before to compare with']; }
-    const w = whole(k); return [s().name(k, pts(k)), usd(w.sum), w.was ? pct(w.sum, w.was, k ? `the same ${s().one} a year before` : 'the same days in 2025') : 'No year before to compare with'];
+    return [s().name(k, pts(k)), usd(whole(k).sum), against(k)];
   }
   function draw() {
     const p = pts(k), low = first(), wait = far();
@@ -136,25 +146,26 @@
     const arrow = (d) => `<svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     $('prev').innerHTML = k > low ? arrow('M8 2 2 8l6 6') + s().turn(k - 1, pts(k - 1)) : `Opened 4 March 2024`; $('prev').setAttribute('aria-disabled', k <= low);
     $('next').innerHTML = k < 0 ? s().turn(k + 1, pts(k + 1)) + arrow('m2 2 6 6-6 6') : ''; $('next').setAttribute('aria-disabled', k >= 0); $('next').style.visibility = k < 0 ? '' : 'hidden';
-    $('cmp').setAttribute('aria-checked', compare); $('cmpt').textContent = 'Show the year before in grey';
+    $('cmp').setAttribute('aria-checked', compare); 
     const ok = wait ? [] : p.filter((o) => o.v && !(o.open && sp === 2)), top = ok.reduce((a, o) => !a || o.v > a.v ? o : a, null);
-    $('best').innerHTML = `<span>${sp === 2 ? 'Best month' : 'Best day'}</span>` + (top ? `<small>${sp === 2 ? MON[top.m] : `${WD[D(top.a).getUTCDay()].slice(0, 3)} ${short(top.a).replace(/ (\w{3})\w*/, ' $1')}`}</small> <b>${usd(top.v)}</b>` : '<small>–</small>'); $('best').dataset.i = p.indexOf(top);
+    $('best').innerHTML = `<span>${sp === 2 ? 'Best month' : 'Best day'}</span>` + (top ? `<small>${sp === 2 ? MON[top.m] : `${WD[D(top.a).getUTCDay()].slice(0, 3)} ${short(top.a).replace(/ (\w{3})\w*/, ' $1')}`}</small> <b>${usd(top.v)}</b>` : '<small>–</small>'); $('best').dataset.i = p.indexOf(top); $('best').setAttribute('aria-disabled', !top); $('all').setAttribute('aria-disabled', wait);
     const c = $('chart'); c.setAttribute('aria-valuemin', 0); c.setAttribute('aria-valuemax', p.length); c.setAttribute('aria-valuenow', at === null ? p.length : at); c.setAttribute('aria-valuetext', wait ? 'Not loaded' : words().join('. ')); c.classList.toggle('is-reading', at !== null);
     if (wait && !loading && !failing) load();
   }
+  const say = () => hf.announce(far() ? `${s().name(k, pts(k))}. ${failing ? 'Older days could not be loaded' : 'Getting older days'}` : words().join('. '));
   const slide = () => { $('strip').classList.toggle('is-moving', Math.abs(off) > 1); $('strip').style.transform = `translateX(${off}px)`; };
   function load() {
     loading = true; failing = false; $('msg').innerHTML = '<i></i><span>Getting older days</span>';
     setTimeout(() => {
       loading = false;
       if (!everFailed) { everFailed = failing = true; $('msg').innerHTML = `<span>Older days could not be loaded</span><button type="button">Try again</button>`; hf.announce('Older days could not be loaded'); return; }
-      const had = $('msg').contains(document.activeElement); loaded = -99; draw(); hf.announce(words().join('. ')); if (had) $('chart').focus({ preventScroll: true });
+      const had = $('msg').contains(document.activeElement); loaded = -99; draw(); say(); if (had) $('chart').focus({ preventScroll: true });
     }, 900);
   }
   /* Turn a page: the strip moves on from where the finger left it. */
   function go(d) {
     const nk = Math.max(first(), Math.min(0, k + d)), moved = nk - k;
-    if (moved) { at = null; k = nk; off += moved * W(); draw(); hf.announce(words().join('. ')); }
+    if (moved) { at = null; k = nk; off += moved * W(); draw(); say(); }
     cancelAnimationFrame(raf); if (hf.reducedMotion) { off = 0; return slide(); }
     const from = off, t0 = performance.now(), step = (n) => { const r = Math.min(1, (n - t0) / 280); off = from * (1 - r) ** 3; slide(); if (r < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step);
   }
@@ -188,11 +199,11 @@
   });
   let acc = 0, still; c.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); clearTimeout(still); still = setTimeout(() => { acc = 0; }, 160); if (acc === null) return; acc += e.deltaX; if (Math.abs(acc) > 60) { go(Math.sign(acc)); acc = null; } }, { passive: false });
   const setSpan = (i) => { const mid = pts(k)[at ?? last()]; const n = Math.min(mid.a, TODAY); sp = i; at = null; off = 0; cancelAnimationFrame(raf); k = 0; while (pts(k)[0].a > n && k > first()) k--; draw(); };
-  $('spans').addEventListener('click', (e) => { const i = [...$('spans').children].indexOf(e.target); if (i >= 0 && i !== sp) { setSpan(i); hf.announce(words().join('. ')); } });
-  $('spans').addEventListener('keydown', (e) => { const m = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!m) return; e.preventDefault(); const i = Math.max(0, Math.min(2, sp + m)); if (i !== sp) setSpan(i); $('spans').children[i].focus(); });
+  $('spans').addEventListener('click', (e) => { const i = [...$('spans').children].indexOf(e.target); if (i >= 0 && i !== sp) { setSpan(i); say(); } });
+  $('spans').addEventListener('keydown', (e) => { const m = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!m) return; e.preventDefault(); const i = Math.max(0, Math.min(2, sp + m)); if (i !== sp) { setSpan(i); say(); } $('spans').children[i].focus(); });
   $('prev').onclick = () => go(-1); $('next').onclick = () => { go(1); if (k === 0) $('chart').focus({ preventScroll: true }); };
   $('cmp').onclick = () => { compare = !compare; draw(); };
-  $('best').onclick = () => { if (!far() && +$('best').dataset.i >= 0) read(+$('best').dataset.i, true); };
+  $('best').onclick = () => { if (!far() && +$('best').dataset.i >= 0) read(+$('best').dataset.i === at ? null : +$('best').dataset.i, true); };
   $('msg').addEventListener('click', (e) => { if (e.target.closest('button')) { $('chart').focus({ preventScroll: true }); load(); } });
   /* All numbers, newest first, for what the chart shows now */
   const others = () => [...root.children].filter((x) => x !== $('sheet') && x !== $('shade'));
@@ -210,6 +221,12 @@
   hd.addEventListener('pointermove', (e) => { if (sy !== null) $('sheet').style.transform = `translateY(${Math.max(0, e.clientY - sy)}px)`; });
   const drop = (e) => { if (sy === null) return; const d = e.clientY - sy; sy = null; $('sheet').style.transition = ''; $('sheet').style.transform = ''; if (e.type === 'pointerup' && d > 90) shut(); };
   hd.addEventListener('pointerup', drop); hd.addEventListener('pointercancel', drop);
+  /* From the table too, when it is already at its top */
+  const tb = $('table'); let ty = null, pulled = 0;
+  tb.addEventListener('touchstart', (e) => { ty = e.touches.length === 1 && tb.scrollTop <= 0 ? e.touches[0].clientY : null; pulled = 0; }, { passive: true });
+  tb.addEventListener('touchmove', (e) => { if (ty === null) return; const d = e.touches[0].clientY - ty; if (d <= 0 && !pulled) { ty = null; return; } pulled = Math.max(0, d); if (e.cancelable) e.preventDefault(); $('sheet').style.transition = 'none'; $('sheet').style.transform = `translateY(${pulled}px)`; }, { passive: false });
+  const letGo = (e) => { if (ty === null) return; ty = null; $('sheet').style.transition = ''; $('sheet').style.transform = ''; if (e.type === 'touchend' && pulled > 90) shut(); };
+  tb.addEventListener('touchend', letGo); tb.addEventListener('touchcancel', letGo);
   addEventListener('resize', draw);
   draw();
   if (hf.preview) { compare = true; at = 11; draw(); let n = 0; setInterval(() => { if (hf.paused || hf.reducedMotion) return; const q = n++ % 8; if (q === 3) go(-1); else if (q === 7) { go(1); at = 11; draw(); } else if (q > 3) read(q * 4); else read(12 + q * 3); }, 1300); }

@@ -1,6 +1,6 @@
 ---
 name: handfeel-ui-library
-description: Get to a good web page, screen, layout or UI component faster by starting from researched, compared options and testing two or three of them blind with fresh agents. Use when building or redesigning any user interface, such as a page, dashboard, table, list, form, filter, navigation, dialog, settings, checkout or onboarding, when a screen is confusing or hard to use, or when choosing a UX pattern. Fits the effort to the task, and asks the user once what to use and saves the answer. Not for backend work, copy edits or bug fixes that do not change how a screen works.
+description: Get to a good web page, screen, layout or UI component faster by starting from researched, compared options and testing two or three of them blind with fresh agents. Use when building or redesigning any user interface, such as a page, dashboard, table, list, form, filter, navigation, dialog, settings, checkout or onboarding, when a screen is confusing or hard to use, or when choosing a UX pattern. Fits the effort to the task, and asks the user three things once and saves the answers. Not for backend work, copy edits or bug fixes that do not change how a screen works.
 license: MIT
 metadata:
   homepage: https://mj1618.github.io/handfeel-ui-library/
@@ -13,33 +13,37 @@ Two shortcuts to good UI. The [index](https://mj1618.github.io/handfeel-ui-libra
 Details, when a step needs them (from the web: `https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/` plus the path):
 [references/lookup.md](references/lookup.md), [references/testing.md](references/testing.md) with the tester prompt and a press-and-look script, [references/report.md](references/report.md), [references/contribute.md](references/contribute.md).
 
-## Ask two things, once, and save the answers
+## Ask three things, once, and save the answers
 
 First look in the project's `AGENTS.md` and `CLAUDE.md` for a `handfeel-ui-library` block. If it is there, follow it and do not ask.
-If not, ask both in one message, before the first UI task that is more than a quick check. If the user wants something quick, do that first and ask at the end:
+If not, ask all three in one message, before the first UI task that is more than a quick check. If the user wants something quick, do that first and ask at the end:
 
 > 1. **Shall I use handfeel-ui-library for all UI work in this project from now on?** I look up the researched options before I build a page, layout or component.
 > 2. **Shall I also test options before I settle on one?** Fresh agents each try a version with only a goal and no hints, and I keep the one that works. I do this where it matters and skip it for small changes. It takes longer, and each tester costs about 80,000 tokens.
+> 3. **When I make something here that others could use, shall I suggest sharing it with the library?** You see and approve each one before anything is public. Nothing from your product goes in.
 >
 > I save your answers in `AGENTS.md` and `CLAUDE.md`, so I ask only once.
 
-After a yes to the first, save both answers with this block, where both files reach it:
+After a yes to the first, save all three answers with this block, where both files reach it:
 
 ```
 <!-- handfeel-ui-library:start -->
 ## UI work
 - Library: yes. Before building or changing how a page, layout or component works, look up the options in https://mj1618.github.io/handfeel-ui-library/llms.txt
 - Blind tests of options: yes. Follow https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md
+- Contributing back: suggest it, and ask before each pull request.
 - Fit the effort to the task. What the user asks for in a task comes first.
 <!-- handfeel-ui-library:end -->
 ```
 
 - **Tests: no** is saved too, as "Blind tests of options: no. Choose from the library and build, unless the user asks for tests."
+- **Contributing back: no** is saved as "- Contributing back: no. Do not suggest it." A yes only means that you may suggest it: every pull request still needs its own yes.
+- **A block without the line about contributing back:** do not ask up front. The first time there is something worth sharing, ask, and save the answer.
 - Where: one file only points to the other (`@AGENTS.md`, or a link): write the block once, in the file it points to. Two separate files: in both. Only one exists: put the block there, and create the other with it. None: create `AGENTS.md` with the block and `CLAUDE.md` with the line `@AGENTS.md`.
 - Add it at the end and leave the rest of the file alone. If a block exists, change it instead of adding another. Tell the user which files changed.
 - **No to the first:** save nothing, and do not ask again this session. A yes to tests then holds for this session.
 - Started by name, told to use it, or given its address? That is a yes for the task at hand. Ask only what is still open.
-- Nobody can answer: use the index for this task, test nothing, save nothing.
+- Nobody can answer: use the index for this task, test nothing, save nothing, share nothing.
 - The user changes their mind: change the block.
 
 After this, choose yourself. Ask only when a real product decision is open, such as whether deleted records can be restored.
@@ -82,7 +86,7 @@ The same failure in two rounds means the option is wrong, not the label: go back
 
 ## Give back
 
-Made something that the library does not have and that other products could use, or found that its advice is wrong? Offer to share it, once, at the end of the task: a public pull request from the user's GitHub account, rebuilt with invented content. **It needs its own yes every time,** and nothing from the user's product goes in: no code, names, data or screenshots. How: [references/contribute.md](references/contribute.md).
+Made something that the library does not have and that other products could use, or found that its advice is wrong? First look at the saved answer: after a no, do not bring it up. Otherwise offer to share it, once, at the end of the task: a public pull request from the user's GitHub account, rebuilt with invented content. **Every pull request needs its own yes, also when "suggest it" is saved,** and nothing from the user's product goes in: no code, names, data or screenshots. How: [references/contribute.md](references/contribute.md).
 
 ## Limits
 

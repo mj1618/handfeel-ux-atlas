@@ -13,7 +13,7 @@
   .sbe :focus-visible { outline: 3px solid var(--text); outline-offset: -3px; } .sbe [hidden] { display: none !important; }
   .sbe-bar { flex: none; display: flex; align-items: center; height: 62px; padding: 0 12px; border-bottom: 2px solid var(--text); font-weight: 600; font-size: 18px; } .sbe-bar button { display: flex; align-items: center; gap: 8px; min-width: 48px; height: 58px; padding: 0 12px; font-weight: 650; } .sbe-bar span { flex: 1; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
   .sbe-page { flex: 1; min-height: 0; padding: 34px 52px 0; font: 24px/1.5 Georgia, "Iowan Old Style", "Noto Serif", serif; } .sbe-page h2 { margin: 0 0 18px; font-size: 29px; line-height: 1.25; } .sbe-page p { margin: 0 0 14px; }
-  .sbe mark { background: none; color: inherit; font-weight: 700; box-shadow: inset 0 -3px 0 var(--text); } .sbe-page mark { background: var(--text); color: var(--bg); box-shadow: 0 0 0 4px var(--text); font-weight: inherit; } .sbe-page mark.is-other { background: none; color: inherit; box-shadow: inset 0 -3px 0 var(--text); }
+  .sbe mark { background: none; color: inherit; font-weight: 700; box-shadow: inset 0 -3px 0 var(--text); } .sbe-page mark { background: var(--text); color: var(--bg); box-shadow: 0 3px 0 var(--text), 0 -3px 0 var(--text); font-weight: inherit; } .sbe-page mark.is-other { background: none; color: inherit; box-shadow: inset 0 -3px 0 var(--text); }
   .sbe-foot { flex: none; display: flex; align-items: center; justify-content: space-between; min-height: 68px; padding: 0 14px; border-top: 1px solid var(--text); font-size: 18px; } .sbe-foot button { height: 60px; min-width: 60px; padding: 0 16px; font-weight: 650; } .sbe-foot svg { vertical-align: -4px; margin: 0 5px; } .sbe-foot button:disabled { visibility: hidden; }
   .sbe-field { flex: none; display: flex; align-items: center; height: 70px; margin: 16px 18px 0; padding-left: 18px; border: 3px solid var(--text); border-radius: 10px; font-size: 27px; font-weight: 600; background: var(--bg); } .sbe-field output { flex: 1; min-width: 0; white-space: pre; overflow: hidden; } .sbe-field output em { font-style: normal; font-weight: 400; font-size: 21px; color: var(--text-muted); } .sbe-field button { height: 64px; padding: 0 22px; font-size: 21px; font-weight: 700; } .sbe-field button + button { background: var(--text); color: var(--bg); } .sbe-field button:disabled { background: var(--surface-2); color: var(--text-muted); }
   .sbe-list { flex: 1; min-height: 0; padding: 6px 18px 0; } .sbe-list > p { margin: 14px 4px; } .sbe-hit { display: block; width: 100%; padding: 11px 4px 12px !important; border-bottom: 1px solid var(--text) !important; } .sbe-hit small { display: flex; justify-content: space-between; margin-bottom: 3px; font-size: 16px; font-weight: 600; } .sbe-hit span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font: 20px/1.35 Georgia, "Iowan Old Style", "Noto Serif", serif; }
@@ -85,9 +85,13 @@
     }
     root.innerHTML = h; if (focus && !hf.preview) root.querySelector(focus)?.focus({ preventScroll: true });
   }
+  // People ask a book "when to water". The little words are left out when the whole is not there.
+  const LITTLE = /^(a|an|the|to|of|in|on|at|is|are|it|and|or|for|from|with|do|does|i|my|you|when|how|what|where|why|which|should|can)$/;
   function go(text) {
-    q = asked = text.trim(); if (!q) return; found = look(q); found.each = split(q).map((w) => { const f = look(w); return [f.fixed || w, f.hits.length]; });
-    before = [q, ...before.filter((x) => x !== q)].slice(0, 3); sheet = 0; view = 'list'; draw('.sbe-hit, .sbe-word, [data-do=change]');
+    q = asked = text.trim(); if (!q) return; found = look(q); let words = split(q); const big = words.filter((w) => !LITTLE.test(w));
+    if (!found.hits.length && big.length && big.length < words.length) { words = big; found = look(big.join(' ')); if (found.hits.length) found.fixed ||= big.join(' '); }
+    found.each = words.map((w) => { const f = look(w); return [f.fixed || w, f.hits.length]; });
+    if (found.hits.length) { const w = found.fixed || q; before = [w, ...before.filter((x) => x !== w)].slice(0, 3); } sheet = 0; view = 'list'; draw('.sbe-hit, .sbe-word, [data-do=change]');
     hf.announce(found.hits.length ? `${found.hits.length} sentences with ${found.fixed || q}` : `${q} is not in this book`);
   }
   const openHit = (i) => { hit = i; at = found.hits[i].page; view = 'read'; draw('[data-do="hit+"]:not(:disabled), [data-do="hit-"]'); hf.announce(`Page ${B[at].p}. ${found.hits[i].s}`); };
@@ -116,9 +120,9 @@
     if (e.metaKey || e.ctrlKey) { if (e.key === 'f') { e.preventDefault(); act('search'); } return; }
     if (view === 'type') {
       if (/^[a-z0-9 ]$/i.test(e.key) && !(e.key === ' ' && e.target.closest?.('button') && !q)) { e.preventDefault(); type(e.key.toLowerCase()); } else if (e.key === 'Backspace') { e.preventDefault(); type('del'); }
-      else if (e.key === 'Enter' && q.trim() && (e.target === document.body || typedByKeys)) { e.preventDefault(); go(q); return; }
+      else if (e.key === 'Enter' && (e.target === document.body || typedByKeys)) { e.preventDefault(); return go(q); }
       typedByKeys = /^[a-z0-9 ]$/i.test(e.key) || e.key === 'Backspace';
-    } else if (e.key === '/') { e.preventDefault(); return act('search'); }
+    } else if (e.key === '/') { e.preventDefault(); typedByKeys = true; return act('search'); }
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { if (view !== 'type') { e.preventDefault(); return flip(e.key === 'ArrowRight' ? 1 : -1); } }
     if (/^Arrow/.test(e.key)) { e.preventDefault(); const l = [...root.querySelectorAll('button:not(:disabled)')], i = l.indexOf(document.activeElement), n = /Right|Down/.test(e.key) ? 1 : -1; l[Math.max(0, Math.min(l.length - 1, i + n))].focus({ preventScroll: true }); }
   });

@@ -1,0 +1,142 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "office manager who lives in the shell, clearing the list between two calls",
+      "tasks": [
+        {
+          "task": "Finish tasks 3 and 5 with one command",
+          "completed": true,
+          "steps": 2,
+          "note": "The preview named both tasks before Enter"
+        },
+        {
+          "task": "Add a task for Friday in the project office",
+          "completed": true,
+          "steps": 2,
+          "note": "The answer after Enter did not repeat the project"
+        },
+        {
+          "task": "Move task 4 to 14 January",
+          "completed": true,
+          "steps": 2,
+          "note": ""
+        },
+        {
+          "task": "Take the last change back",
+          "completed": true,
+          "steps": 2,
+          "note": "Worked three times in a row, then said there was nothing left"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "Words that are not numbers were skipped without a word: \"t done 5t remove 3\" ticked task 3. \"t done 3, 5\" would have ticked only 5.",
+          "fixed": true,
+          "fix": "Commas are accepted. Any other word stops the whole command, before Enter in the preview and after it."
+        },
+        {
+          "severity": "major",
+          "what": "Tab with nothing to complete moved the focus out of the prompt. After that Ctrl+C and the up arrow did nothing, and the half-written command stayed there and joined the next one.",
+          "fixed": true,
+          "fix": "Tab stays in the line while something is typed and leaves it only when it is empty. Enter, the arrows, Ctrl+C and Ctrl+L work from anywhere on the page."
+        },
+        {
+          "severity": "major",
+          "what": "The preview line stayed empty for a command that does not exist, such as \"t remove 3\", although it promises to say what will happen.",
+          "fixed": true,
+          "fix": "It says that the command does not exist and offers the right one with the same numbers."
+        },
+        {
+          "severity": "minor",
+          "what": "The preview for \"t drop 1\" looked exactly like the one for \"t done 1\".",
+          "fixed": true,
+          "fix": "Each line starts with Ticks, Moves or Deletes."
+        },
+        {
+          "severity": "minor",
+          "what": "\"t move 4 someday\" answered \"No day given\" after the preview had said that someday is not a day.",
+          "fixed": true,
+          "fix": "The answer names the word that was not understood."
+        },
+        {
+          "severity": "minor",
+          "what": "\"Taken back: moved 4\" did not say which task that was, and \"Added\" left out the project.",
+          "fixed": true,
+          "fix": "Both name it."
+        },
+        {
+          "severity": "minor",
+          "what": "A date that does not exist, 31 feb, becomes part of the title. The preview shows \"no date\", but in grey.",
+          "fixed": false,
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "studio coordinator who keeps a shell open all day and ticks things off between other commands",
+    "feel": "I stopped rereading the numbers before Enter, because the line below had already named the two tasks I was about to tick.",
+    "easy": [
+      "The line under the prompt says Ticks, Moves or Deletes with the task's name before Enter, and turns red for a number, day or command that does not exist",
+      "One wrong number stops the whole command: \"t done 4 99\" changed nothing, so there is no half-finished result to repair",
+      "Undo names what it takes back, worked several times in a row, and brought back 49 ticks in one go",
+      "Numbers stay with their tasks after others are ticked, so the list on the screen can still be used for the next command"
+    ],
+    "hard": [
+      "A day at the end is always taken out of the name: \"t add Meet at the shop on friday\" becomes \"Meet at the shop on\", and \"t add Plan Black Friday\" becomes \"Plan Black\". Quotes prevent it, but t help and the preview do not say so",
+      "After \"t done 4\", a second \"t done 4\" says \"There is no task 4\". It does not say that the task was already ticked, and there is no command that lists finished tasks",
+      "Many neighbours need every number typed: \"t done 6-8\" is refused"
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 4,
+      "comfort": 4,
+      "feedback": 5,
+      "forgiveness": 4,
+      "delight": 3
+    },
+    "tasks": [
+      {
+        "task": "Finish tasks 3 and 5 with one command",
+        "completed": true,
+        "steps": 2,
+        "note": "Typed, read both names in the line below, Enter. \"t done 3, 5\" with a comma worked too"
+      },
+      {
+        "task": "Add a task for Friday in the project office",
+        "completed": true,
+        "steps": 2,
+        "note": "The day and the project were repeated before and after Enter"
+      },
+      {
+        "task": "Move task 4 to 14 January",
+        "completed": true,
+        "steps": 2,
+        "note": "The preview turned the date into Thu 14 Jan"
+      },
+      {
+        "task": "Take the last change back",
+        "completed": true,
+        "steps": 2,
+        "note": "It named the task before and after Enter"
+      }
+    ],
+    "measured": {
+      "minTargetPx": 26,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 4.87
+    },
+    "openIssues": [
+      "minor: a date that does not exist stays in the name. \"t add Dentist 31 feb\" adds \"Dentist 31 feb, no date\"; \"t move\" refuses the same date",
+      "minor: quotes keep a day inside the name, but nothing in the demo mentions them",
+      "No blind first-use test was available for this test"
+    ],
+    "verdict": "ship"
+  }
+}

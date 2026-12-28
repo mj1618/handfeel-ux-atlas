@@ -17,6 +17,7 @@
   .asp-page.is-under { transform: translateX(-26%); visibility: hidden; transition: transform var(--dur-3) var(--ease-out), visibility 0s var(--dur-3); }
   .asp-page.is-off { transform: translateX(100%); }
   .asp-page.is-drag { transition: none; box-shadow: var(--shadow); }
+  .asp h1:focus { outline: none; }
   .asp-page h1 { margin: 4px 0 14px; font-size: 32px; line-height: 1.1; letter-spacing: -.02em; }
   .asp-page h2 { margin: 24px 4px 8px; font-size: 15px; color: var(--text-muted); font-weight: 600; }
   .asp-back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: 0 0 2px -6px; padding-right: 14px !important; color: var(--accent); font-weight: 600; }
@@ -52,7 +53,7 @@
   .is-min .asp-nav button:not([aria-current]) { flex: 0 0 0; opacity: 0; visibility: hidden; }
   .is-min .asp-nav span { display: none; }
   .is-min .asp-run { left: 86px; bottom: 18px; }
-  .asp-toast { position: absolute; left: 14px; right: 14px; bottom: 158px; display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 4px 6px 4px 20px; border-radius: 26px; background: var(--text); color: var(--bg); }
+  .asp-toast { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 158px; display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 4px 6px 4px 20px; border-radius: 26px; background: var(--text); color: var(--bg); }
   .asp-toast button { min-height: 44px; padding: 0 16px !important; font-weight: 700; }
   .asp-toast :focus-visible { outline-color: var(--bg); }
   @media (prefers-reduced-motion: reduce) { .asp * { transition: none !important; } }
@@ -76,20 +77,22 @@
   const NAMES = { today: 'Today', jobs: 'Jobs', customers: 'Customers', messages: 'Messages' };
   const C = ['Harbour Bakery', 'Olivia Martin', 'Green Street Dental Practice and Orthodontic Centre for Families', 'Noah Fischer', 'Northside Primary School', 'Emma Taylor', 'Mill Lane Flats', 'Liam Carter', 'Station Café', 'Ava Brooks'].map((name, i) => ({ name, addr: `${12 + i * 7} ${['Mill Lane', 'Station Road', 'Green Street', 'Harbour Way'][i % 4]}`, tel: `555 01${10 + i}` }));
   const J = ['Fix the boiler', 'Replace kitchen tap', 'Yearly gas check', 'Leak under the sink', 'New radiator in room 4', 'Shower runs cold', 'Quote for a new bathroom', 'Water meter reading', 'Dishwasher connection', 'Blocked drain', 'Thermostat does not react', 'Toilet keeps running', 'Yearly gas check', 'Outdoor tap for the garden', 'Low water pressure', 'Move a washing machine'].map((name, i) => ({ name, c: i % C.length, when: i < 5 ? ['9:00', '11:00', '1:00', '2:30', '4:00'][i] : ['Tue', 'Wed', 'Thu', 'Fri'][(i - 5) % 4] + ' ' + ['9:00', '11:00', '2:00'][i % 3] }));
-  let tab = 'today', mail = 0, timer = { job: 0, on: true, s: 2530 }, undo = null, tt;
+  let tab = 'today', mail = 0, timer = { job: 0, on: true, s: 2530 }, undo = null, tt, draft = '', since = -1e4;
+  const said = [], PICK = { 1: 'Mixer tap, chrome', 3: 'Trap and seal set, 2 pieces', 4: 'Radiator 600 × 1200' };
   const stack = {}, clock = (s) => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
   const row = (go, a, b, t = '') => `<button type="button" class="asp-row" data-go="${go}"><b>${a}</b><small>${b}</small>${t ? `<time>${t}</time>` : ''}</button>`;
   const job = (i) => row(`job:${i}`, J[i].name, C[J[i].c].name, J[i].when);
+  const esc = (t) => t.replace(/[&<>]/g, (c) => `&#${c.charCodeAt()};`), olivia = () => row('chat', 'Olivia Martin', said.length ? `You: ${esc(said[said.length - 1])}` : 'Could you come at 11:30 instead?', said.length ? 'Now' : '8:40');
   const root = {
-    today: () => `<h1>Today</h1><h2 style="margin-top:0">Five jobs</h2><div class="asp-card">${[0, 1, 2, 3, 4].map(job).join('')}</div><h2>To answer</h2><div class="asp-card">${row('chat', 'Olivia Martin', 'Could you come at 11:30 instead?', '8:40')}</div><h2>Parts to pick up</h2><div class="asp-card">${row('job:1', 'Mixer tap, chrome', 'For Replace kitchen tap', '1')}${row('job:4', 'Radiator 600 × 1200', 'For New radiator in room 4', '1')}${row('job:3', 'Trap and seal set', 'For Leak under the sink', '2')}</div>`,
+    today: () => `<h1>Today</h1><h2 style="margin-top:0">Five jobs</h2><div class="asp-card">${[0, 1, 2, 3, 4].map(job).join('')}</div>${said.length ? '' : `<h2>To answer</h2><div class="asp-card">${olivia()}</div>`}<h2>Parts to pick up</h2><div class="asp-card">${row('job:1', 'Mixer tap, chrome', 'For Replace kitchen tap', '1')}${row('job:4', 'Radiator 600 × 1200', 'For New radiator in room 4', '1')}${row('job:3', 'Trap and seal set', 'For Leak under the sink', '2')}</div>`,
     jobs: () => `<h1>Jobs</h1><h2 style="margin-top:0">Today</h2><div class="asp-card">${[0, 1, 2, 3, 4].map(job).join('')}</div><h2>This week</h2><div class="asp-card">${J.slice(5).map((_, i) => job(i + 5)).join('')}</div>`,
     customers: () => `<h1>Customers</h1><div class="asp-card">${C.map((c, i) => [c, i]).sort((a, b) => a[0].name.localeCompare(b[0].name)).map(([c, i]) => row(`cust:${i}`, c.name, c.addr)).join('')}</div>`,
-    messages: () => `<h1>Messages</h1><div class="asp-card">${mail === 1 ? '<div class="asp-bone"><i></i><i></i></div>'.repeat(3) : mail === 2 ? '<div class="asp-empty" role="alert"><b>Messages did not load</b><p>There is no connection here. Your jobs and customers are saved on this phone.</p><button type="button" class="asp-main" data-go="retry">Try again</button></div>' : row('chat', 'Olivia Martin', 'Could you come at 11:30 instead?', '8:40') + row('job:4', 'Northside Primary School', 'Room 4 is free all afternoon.', 'Mon')}</div>`,
+    messages: () => `<h1>Messages</h1><div class="asp-card">${mail === 1 ? '<div class="asp-bone"><i></i><i></i></div>'.repeat(3) : mail === 2 ? '<div class="asp-empty" role="alert"><b>Messages did not load</b><p>There is no connection here. Your jobs and customers are saved on this phone.</p><button type="button" class="asp-main" data-go="retry">Try again</button></div>' : olivia() + row('job:4', 'Northside Primary School', 'Room 4 is free all afternoon.', 'Mon')}</div>`,
   };
   const pages = {
-    job: (i) => { const j = J[i], c = C[j.c]; return `<h1>${j.name}</h1><div data-timer="${i}"></div><div class="asp-card">${row(`cust:${j.c}`, c.name, c.addr)}</div><h2>Details</h2><dl class="asp-card asp-facts"><div><dt>When</dt><dd>${j.when}</dd></div><div><dt>What they said</dt><dd>It started on Sunday evening. The side gate is open, please ring at the back door.</dd></div><div><dt>Last visit</dt><dd>14 March, 45 minutes</dd></div></dl><h2>Parts</h2><dl class="asp-card asp-facts"><div><dt>In the van</dt><dd>Seal set, valve 15 mm</dd></div><div><dt>To pick up</dt><dd>Nothing</dd></div></dl><h2>Earlier jobs here</h2><div class="asp-card">${job((i + 3) % 16)}${job((i + 6) % 16)}${job((i + 9) % 16)}</div>`; },
+    job: (i) => { const j = J[i], c = C[j.c]; return `<h1>${j.name}</h1><div data-timer="${i}"></div><div class="asp-card">${row(`cust:${j.c}`, c.name, c.addr)}</div><h2>Details</h2><dl class="asp-card asp-facts"><div><dt>When</dt><dd>${j.when}</dd></div><div><dt>What they said</dt><dd>It started on Sunday evening. The side gate is open, please ring at the back door.</dd></div><div><dt>Last visit</dt><dd>14 March, 45 minutes</dd></div></dl><h2>Parts</h2><dl class="asp-card asp-facts"><div><dt>In the van</dt><dd>Seal set, valve 15 mm</dd></div><div><dt>To pick up</dt><dd>${PICK[i] || 'Nothing'}</dd></div></dl><h2>Other jobs</h2><div class="asp-card">${job((i + 3) % 16)}${job((i + 6) % 16)}${job((i + 9) % 16)}</div>`; },
     cust: (i) => { const c = C[i]; return `<h1 style="overflow-wrap:anywhere">${c.name}</h1><dl class="asp-card asp-facts"><div><dt>Address</dt><dd>${c.addr}</dd></div><div><dt>Phone</dt><dd>${c.tel}</dd></div></dl><h2>Jobs</h2><div class="asp-card">${J.map((j, k) => j.c === i ? job(k) : '').join('')}</div>`; },
-    chat: () => `<h1>Olivia Martin</h1><p class="asp-msg">Hello, the tap still drips a little.</p><p class="asp-msg is-me">I have a new one here. I can come at 11:00.</p><p class="asp-msg">Could you come at 11:30 instead?</p><textarea aria-label="Your answer" placeholder="Write an answer"></textarea><button type="button" class="asp-main" style="margin-top:10px" data-go="send">Send</button>`,
+    chat: () => `<h1>Olivia Martin</h1><p class="asp-msg">Hello, the tap still drips a little.</p><p class="asp-msg is-me">I have a new one here. I can come at 11:00.</p><p class="asp-msg">Could you come at 11:30 instead?</p>${said.map((t) => `<p class="asp-msg is-me">${esc(t)}</p>`).join('')}<textarea aria-label="Your answer" placeholder="Write an answer">${esc(draft)}</textarea><button type="button" class="asp-main" style="margin-top:10px" data-go="send">Send</button>`,
   };
   const TITLE = { job: (i) => J[i].name, cust: (i) => C[i].name, chat: () => 'Olivia Martin' };
   $('nav').innerHTML = Object.keys(NAMES).map((k) => `<button type="button" data-tab="${k}">${svg(I[k])}<span>${NAMES[k]}</span></button>`).join('');
@@ -103,10 +106,10 @@
     if (k === tab && shown) { if (stack[k].length > 1) { while (stack[k].length > 2) stack[k].splice(1, 1)[0].el.remove(); return pop(); } return top().el.scrollTo({ top: 0, behavior: hf.reducedMotion ? 'auto' : 'smooth' }); }
     tab = k; shown = true; Object.keys(NAMES).forEach((x) => { $('t-' + x).hidden = x !== k; });
     $('nav').querySelectorAll('button').forEach((b) => { b.removeAttribute('aria-label'); if (b.dataset.tab === k) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-    min(false); if (k === 'messages' && !mail) load(2); 
+    min(false); if (k === 'messages' && !mail) load(2);
   }
   let shown = false;
-  function load(then) { mail = 1; stack.messages[0].el.innerHTML = root.messages(); setTimeout(() => { mail = then; stack.messages[0].el.innerHTML = root.messages(); hf.announce(then === 2 ? 'Messages did not load' : 'Two messages'); }, 900); }
+  function load(then) { mail = 1; stack.messages[0].el.innerHTML = root.messages(); setTimeout(() => { mail = then; const el = stack.messages[0].el; el.innerHTML = root.messages(); if (then === 3 && tab === 'messages' && document.activeElement === document.body) el.focus({ preventScroll: true }); hf.announce(then === 2 ? 'Messages did not load' : 'Two messages'); }, 900); }
   function push(kind, i) {
     const s = stack[tab], from = top(), p = page(`<button type="button" class="asp-back" data-go="back">${svg(I.back)}<span>${from.title.length > 22 ? 'Back' : from.title}</span></button>` + pages[kind](i));
     p.classList.add('is-off'); $('t-' + tab).append(p); const h = p.querySelector('h1'); h.tabIndex = -1; from.focus = document.activeElement; s.push({ el: p, title: TITLE[kind](i) }); drawTimer();
@@ -126,20 +129,24 @@
   function drawTimer() {
     $('run').hidden = !timer; $('toast').style.bottom = timer ? '' : '92px';
     if (timer) { $('runOpen').innerHTML = `<b>${J[timer.job].name}</b><small>${timer.on ? '' : 'Paused at '}${clock(timer.s)}</small>`; const l = timer.on ? 'Pause' : 'Carry on'; if ($('runBtn').getAttribute('aria-label') !== l) { $('runBtn').setAttribute('aria-label', l); $('runBtn').innerHTML = svg(timer.on ? I.pause : I.play); } }
-    document.querySelectorAll('[data-timer]').forEach((n) => { const me = timer?.job === +n.dataset.timer, k = me ? 'stop' : 'start'; if (n.dataset.k !== k) { n.dataset.k = k; n.innerHTML = `<button type="button" class="asp-main ${me ? 'is-quiet' : ''}" data-go="${k}:${n.dataset.timer}">${me ? 'Finish and stop the timer' : 'Start the timer'}</button>`; } });
+    document.querySelectorAll('[data-timer]').forEach((n) => { const me = timer?.job === +n.dataset.timer, k = me ? 'stop' : 'start'; if (n.dataset.k !== k) { const had = n.contains(document.activeElement); n.dataset.k = k; n.innerHTML = `<button type="button" class="asp-main ${me ? 'is-quiet' : ''}" data-go="${k}:${n.dataset.timer}">${me ? 'Finish and stop the timer' : 'Start the timer'}</button>`; if (had) n.firstChild.focus({ preventScroll: true }); } });
   }
   function toast(t, back) { undo = back; $('toast').hidden = false; $('toast').firstChild.textContent = t; $('toast').lastChild.hidden = !back; hf.announce(t + (back ? '. Undo is available.' : '')); clearTimeout(tt); tt = setTimeout(() => { $('toast').hidden = true; }, 6000); }
-  $('toast').lastChild.onclick = () => { undo?.(); $('toast').hidden = true; drawTimer(); };
+  $('toast').lastChild.onclick = () => { undo?.(); $('toast').hidden = true; drawTimer(); (top().el.querySelector('[data-timer] button') || top().el).focus({ preventScroll: true }); };
   $('nav').onclick = (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.tab); };
   $('runOpen').onclick = () => { const i = timer.job; if (top().title === J[i].name) return min(false); push('job', i); };
   $('runBtn').onclick = () => { timer.on = !timer.on; drawTimer(); hf.announce(timer.on ? 'Timer runs' : 'Timer paused'); };
   $('tabs').addEventListener('click', (e) => {
-    const go = e.target.closest('[data-go]')?.dataset.go; if (!go) return; const [k, i] = go.split(':');
+    const go = e.target.closest('[data-go]')?.dataset.go; if (!go || e.target.closest('.asp-page') !== top().el) return; const [k, i] = go.split(':'); // a page that is leaving takes no presses
+    if (k === 'start' || k === 'stop') { const now = performance.now(), twice = now - since < 600; since = now; if (twice) return; } // one button became the other under the finger
     if (k === 'back') pop(); else if (k === 'retry') load(3); else if (pages[k]) push(k, +i);
-    else if (k === 'start') { const was = timer && { ...timer }; timer = { job: +i, on: true, s: 0 }; drawTimer(); toast(was ? `Stopped the other at ${clock(was.s)}` : 'Timer started', () => { timer = was; }); }
+    else if (k === 'start') { const was = timer && { ...timer }; timer = { job: +i, on: true, s: 0 }; drawTimer(); toast(was ? `${J[was.job].name} stopped at ${clock(was.s)}` : 'Timer started', () => { timer = was; }); }
     else if (k === 'stop') { const was = { ...timer }; timer = null; drawTimer(); toast(`Stopped at ${clock(was.s)}`, () => { timer = was; }); }
-    else if (k === 'send') { const t = top().el.querySelector('textarea'), v = t.value.trim(); if (!v) return t.focus(); const m = document.createElement('p'); m.className = 'asp-msg is-me'; m.textContent = v; t.before(m); t.value = ''; hf.announce('Sent'); }
+    else if (k === 'send') { const t = top().el.querySelector('textarea'), v = t.value.trim(); if (!v) return t.focus(); const m = document.createElement('p'); m.className = 'asp-msg is-me'; m.textContent = v; t.before(m); t.value = draft = ''; said.push(v); hf.announce('Sent'); stack.today[0].el.innerHTML = root.today(); stack.messages[0].el.innerHTML = root.messages(); sync(t); }
   });
+  // The same talk can be open under Today and under Messages. A draft survives leaving it.
+  function sync(but) { document.querySelectorAll('.asp textarea').forEach((t) => { if (t === but) return; t.value = draft; const p = t.parentNode, n = p.querySelectorAll('.is-me').length - 1; said.slice(n).forEach((v) => { const m = document.createElement('p'); m.className = 'asp-msg is-me'; m.textContent = v; t.before(m); }); }); }
+  $('tabs').addEventListener('input', (e) => { draft = e.target.value; sync(e.target); });
   // While somebody types, the keyboard needs the room.
   $('tabs').addEventListener('focusin', (e) => { if (e.target.tagName === 'TEXTAREA') away(true); });
   $('tabs').addEventListener('focusout', (e) => { if (e.target.tagName === 'TEXTAREA') away(false); });

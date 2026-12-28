@@ -5272,7 +5272,7 @@ Not user-tested yet.
 
 Four places at the thumb and the running job above them. Both fold into one line while you read down a page.
 
-The frame of a native phone app. A bar with four places floats at the bottom, and what is running (here a job timer) sits on top of it on every page. Scrolling down folds the bar to one round button beside the timer; scrolling up or pressing the button brings the four back. Every place keeps its own open page, so a detour through Messages does not close the job you were reading. A pull to the right goes back and shows the page below while you pull. While you type, the bar leaves room for the keyboard.
+The frame of a native phone app. A bar with four places floats at the bottom, and what is running (here a job timer) sits on top of it on every page. Scrolling down folds the bar to one round button beside the timer; scrolling up or pressing the button brings the four back. Every place keeps its own open page, so a detour through Messages does not close the job you were reading. A pull to the right goes back and shows the page below while you pull. While you type, the bar leaves room for the keyboard, and an answer you did not send is still there when you come back.
 
 - Path: components/phone/app-shells-on-phone
 - Usefulness: 84 of 100
@@ -5289,11 +5289,24 @@ Avoid it when:
 - More than five places: use the bar with More, or one list
 - One task with a start and an end, such as a checkout
 
-Accessibility: Places are buttons in a named nav with aria-current. A new page moves the focus to its title, and Back returns it to the row. The folded bar says which place you are in and that it opens all four; keyboard focus opens it. Pulling back has a Back button and Escape. Gap: the ticking time is not announced.
+Accessibility: Places are buttons in a named nav with aria-current. A new page moves the focus to its title, and Back returns it to the row. A button that changes under the finger ignores the second half of a double press. The folded bar says which place you are in and that it opens all four; keyboard focus opens it. Pulling back has a Back button and Escape. Gap: the ticking time is not announced.
 
 Native: SwiftUI: TabView with a NavigationStack in each Tab, tabBarMinimizeBehavior(.onScrollDown) and tabViewBottomAccessory. Compose: Scaffold with NavigationBar, saveState and restoreState per destination, and predictive back. On a foldable the closed phone uses this bar and the open one a rail at the side.
 
-Not user-tested yet.
+Tested: 3.8/5, ship-with-caveats. I left a job half read, checked a customer and came back to the same line, while the timer and its pause button never left my thumb.
+Easy:
+- Every place keeps its open page: Today still showed Replace kitchen tap after a visit to Customers.
+- The pause button stays on the folded line, so pausing far down the list took one press and did not move the list.
+- Mistakes come back: a typed answer was kept after going back, and Undo restored the stopped timer at its old time.
+Hard:
+- With Tab on a keyboard, a focused row can stop under the bar. On an open job, only a thin strip of the row under Other jobs showed. Scroll focused rows clear of the bar.
+- While you write an answer the places and the timer are hidden, so the timer cannot be paused until you leave the field.
+- The jobs under This week are not in order of day: Friday is followed by Tuesday, so finding the next one means reading them all.
+Open issues:
+- There is no blind test result for this everyday component, so first use by somebody who knows nothing about it is unproven. That alone keeps the verdict below ship.
+- Keyboard focus is mostly covered by the floating bar on rows near the bottom of a page (Other jobs on a job, the last part on Today).
+- The Undo message was gone within about 8 seconds. After that a finished timer could not be brought back in the demo.
+- Thumb reach and the clash with the system back gesture cannot be judged in a browser.
 
 ---
 
@@ -5527,11 +5540,27 @@ Avoid it when:
 - Items have content that scrolls sideways itself: maps, wide tables, photo rows
 - People open one item and leave: a plain screen with a way back is enough
 
-Accessibility: The screen that is out of view is inert. Opening moves the focus to the name, going back to the row. Previous and Next name the item they lead to. Position, sending and search results are announced. Every gesture has a button: arrows, Enquiries, and Shift+F10 for the hold. Targets are 44 px or more. Known gaps: rows are plain buttons, so Tab walks through all of them (arrow keys work too); on iOS the real edge swipe belongs to the system.
+Accessibility: The screen that is out of view is inert. Opening moves the focus to the name, going back to the row. Previous and Next name the item they lead to. Position, sending and search results are announced. Up and Down move through the actions of a held row. Every gesture has a button: arrows, Enquiries, and Shift+F10 for the hold. Targets are 44 px or more. Known gaps: rows are plain buttons, so Tab walks through all of them (arrow keys work too); on iOS the real edge swipe belongs to the system.
 
 Native: iOS: UIPageViewController or TabView with .page style inside a NavigationStack, contextMenu(menuItems:preview:) on the rows. Keep the interactive pop gesture. Android: HorizontalPager with a shared list state, and predictive back.
 
-Not user-tested yet.
+Tested: 3.8/5, ship-with-caveats. Swiping on feels like leafing through post: I kept my place, and a half-written reply was still there when I came back.
+Easy:
+- Reading on without the list: one tap and two swipes showed three enquiries, and a counter said 2 of 80.
+- After ten enquiries, Back returned to the list with the row I ended on in view and marked.
+- A closed reply stays as a draft: the button says Finish your reply and the row shows the first words in red.
+- Undo for a sent reply came along to the next enquiry and opened the right text again.
+- After a search, swiping goes through the four results only.
+Hard:
+- Nothing on the screen shows that a row can be held or an enquiry swiped. The arrows make up for the swipe, but nothing makes up for the hold.
+- New 7 counts enquiries without an answer, while the blue dots mean unread. After reading three, the dots went and the number stayed at 7.
+- For 8 seconds after sending, the Undo bar covers a row at the bottom of the list.
+Open issues:
+- No blind first-use result was supplied, so whether people find their way without instructions is not shown.
+- New counts what has no answer, the dots show what is unread. The two look like the same thing and drift apart.
+- The Undo bar covers a row at the bottom of the list for 8 seconds.
+- After a double tap on Send nothing goes wrong, but the keyboard focus ends on Mark unread.
+- How the pull from the left edge gets along with the back gesture of a real phone cannot be seen in a browser.
 
 ---
 
@@ -5539,7 +5568,7 @@ Not user-tested yet.
 
 Press a row, slide to the choice and let go; long lists open a page with search and letters.
 
-A row shows its value at the right. Pressing it grows a small menu out of that value, with the current choice on the row itself. Slide to another name and let go for one single movement, or tap and take your time. The form stays in sight. A country is too long for a menu, so that row slides in a page with the ones used lately, a search box and letters down the edge. Something with one possible answer is text without arrows.
+A row shows its value at the right. Pressing it grows a small menu out of that value, with the current choice on the row itself. Slide to another name and let go for one single movement, or tap and take your time. In a form longer than the screen the finger rests for a moment first, so that a swipe that starts on a row still scrolls. The form stays in sight. A country is too long for a menu, so that row slides in a page with the ones used lately, a search box and letters down the edge. Something with one possible answer is text without arrows.
 
 - Path: components/phone/selects-on-phone
 - Usefulness: 76 of 100
@@ -5561,9 +5590,24 @@ Avoid it when:
 
 Accessibility: Rows are buttons with label and value. The menu is a listbox with arrows, Home, End, typing the first letters, Enter and Escape, and focus returns to the row. Options that are off can be reached and say why. The country page is reached and left with the keyboard, and the number of matches is announced. Targets are 46 px or more. Known gaps: the finger covers part of the name while sliding, and the letters at the edge are for touch and sight only, since search does the same.
 
-Native: iOS: Picker with .menu style, or UIButton with showsMenuAsPrimaryAction and changesSelectionAsPrimaryAction, gives the press, slide and release for free; .navigationLink for long lists, with .searchable and section index titles. Android: ExposedDropdownMenuBox for short lists, a full-screen list with SearchBar for long ones.
+Native: On the web, stop the click that follows a touch: it lands on the menu that has just opened and closes it. iOS: Picker with .menu style, or UIButton with showsMenuAsPrimaryAction and changesSelectionAsPrimaryAction, gives the press, slide and release for free; .navigationLink for long lists, with .searchable and section index titles. Android: ExposedDropdownMenuBox for short lists, a full-screen list with SearchBar for long ones.
 
-Not user-tested yet.
+Tested: 3.8/5, ship-with-caveats. Press, slide, let go: terms were set in one movement, and letting go outside the menu cost nothing.
+Easy:
+- Setting 30 days took one slide, straight down from the label.
+- A tap leaves the same menu open, so nobody has to know about the slide.
+- An option that is off says why: 60 days needs an approved credit limit.
+- Three letters, nor, left only Norway; Country reopens at the current choice.
+Hard:
+- Nothing on screen says that press and slide works; tapping gives the same result in two steps, so it stays unknown.
+- Country search only looks at the start of names: land finds nothing, not Finland or Iceland.
+- With a keyboard, pressing s again in Price list stays on Standard; sc is needed to reach Schools.
+- Escape in the country search leaves the page at once instead of clearing the text first.
+Open issues:
+- No blind first-use test has been done, so it is not known how many first presses are right.
+- Search matches only the start of a name; add matches inside names.
+- Repeating a letter does not move to the next name with that letter.
+- Reach with one thumb and the haptic tick per row could not be judged in a browser.
 
 ---
 
@@ -5665,7 +5709,7 @@ Not user-tested yet.
 
 Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear.
 
-Each task has one card, and older updates lie in a pile behind it. Questions come first and can be answered in the card, also with typed words. A tap unfolds a pile, a short swipe to the left shows Later and Clear, and a long one does it at once. What arrived without a sound stands apart at the end. A line with Undo takes the place of every card that goes.
+Each task has one card, and older updates lie in a pile behind it. Questions come first and can be answered in the card, also with typed words. A tap unfolds a pile, a short swipe to the left shows Later and Clear, and a long one does it at once. What arrived without a sound stands apart at the end. A line with Undo takes the place of every card that goes. After five seconds it is final, but the line leaves only when nothing else is open or being typed, so no card moves under the finger.
 
 - Path: components/phone/notification-centres-on-phone
 - Usefulness: 73 of 100
@@ -5686,11 +5730,25 @@ Avoid it when:
 - Dozens a day that all need an answer: build an inbox in the app
 - The text is private: hide it on the lock screen until the phone is unlocked
 
-Accessibility: Everything a swipe or a hold does is also behind the arrow on each card. Delete on a card clears it, and arrow keys go from card to card. Targets are at least 44 px. Results and new arrivals are announced, and a failed answer is an alert. An Undo line stays while it has keyboard focus. Known gap: the five seconds for Undo cannot be made longer in the demo.
+Accessibility: Everything a swipe or a hold does is also behind the arrow on each card. Delete on a card clears it, and arrow keys go from card to card. Targets are at least 44 px. Results and new arrivals are announced, and so is a failed answer. Typed words and the cursor stay when something else on the screen changes. An Undo line stays while it has keyboard focus. Known gap: the five seconds for Undo cannot be made longer in the demo.
 
 Native: iOS: UNUserNotificationCenter with threadIdentifier for piles, categories with UNTextInputNotificationAction for replies, interruptionLevel passive for the quiet ones. Android: setGroup with a summary, channels with low importance, RemoteInput for replies. Snooze is a system function on Android. On iOS offer Later as your own action that schedules a local notification.
 
-Not user-tested yet.
+Tested: 3.5/5, ship-with-caveats. Two questions were answered without opening an app, but the way back to a wrong snooze or mute is gone in about five seconds.
+Easy:
+- Approve and Decline are already open on the first card: one tap, and the card turns into a line that says Laura is told in 5 seconds, with Undo
+- A failed answer keeps its text. Change it brought a 111 character reply back into the field, ready to edit
+- A tap unfolds a pile to the last three updates, says that 14 older ones are in the app, and has Mute right there
+Hard:
+- Swiping a pile left shows Later and Clear with a grey slab over their lower quarter. Taps there do nothing. Single cards are fine
+- After No connection the card does not say which answer failed, so a slip between $4,800 and $8,400 is not visible before Try again
+- Tomorrow is not among the first choices. Later picks one hour, and Change has to be found on a line that leaves after about five seconds. After that nothing in the list leads back to the card
+Open issues:
+- Must go back: on a swiped pile the grey lower edge of the stack covers about 26 px of Later and Clear and swallows taps there
+- A card put off or muted cannot be found or changed once its line has left. Only the empty screen says how many come back later
+- The failed answer is not repeated beside Try again
+- No first-use test from screenshots alone is on record yet, so the everyday bar is not proven.
+- Reach of the arrow at the right edge with one thumb, and swiping with a real finger, were not testable here
 
 ---
 
@@ -5954,7 +6012,20 @@ Accessibility: Bar and sidebar are named navs with aria-current, and only one of
 
 Native: SwiftUI: TabView with TabSection, tabViewStyle(.sidebarAdaptable) and TabViewCustomization. Compose: NavigationSuiteScaffold, which changes between bar, rail and drawer by window size class.
 
-Not user-tested yet.
+Tested: 3.5/5, ship-with-caveats. The sidebar slid in, I went to Reports, and it slid away again. My second order was still open each time I came back to it.
+Easy:
+- Going to a place that is not in the bar takes two taps, and the place then shows at the end of the bar until you leave it.
+- The open order survives a visit to Items and a change of width to a third of the screen.
+- A sixth star is refused with the reason in red: The bar holds five. Take one out first.
+Hard:
+- While choosing what is in the bar, a tap on the name Reports goes to Reports instead of starring it. Only the small star at the end of the row counts. The whole row should set the star in this mode.
+- After that wrong tap Reports appears in the bar as the current place although its star is empty, so it looks as if it had worked.
+- At a third of the screen the bar shows four places and More. Reports, starred as the fifth, is only under More, and nothing says so.
+Open issues:
+- There is no blind test result for this everyday component, so first use by somebody who knows nothing about it is unproven. That alone keeps the verdict below ship.
+- In the mode for choosing the bar, the name of a place navigates away and the empty star is easy to miss.
+- At a third of the screen a fifth starred place is not in the bar.
+- Whether the edge swipe collides with a system gesture cannot be judged in a browser.
 
 ---
 
@@ -5995,7 +6066,7 @@ Not user-tested yet.
 
 Swipe the chart to go back a week, month or year. Rest a finger on it to read one day in the headline.
 
-The line runs on without an end, and each page is one calendar week, month or year. Swiping turns the page, and the headline above always says the total of what is visible and how it compares with a year before. A finger that rests for a moment, or taps, reads a single day in the same headline, so nothing is hidden under the finger. The best day is one tap away. All numbers come up in a sheet.
+The line runs on without an end, and each page is one calendar week, month or year. Swiping turns the page, and the headline above always says the total of what is visible and how it compares with a year before. Only like is compared with like: missing days, months before the opening and a day that is not over are left out. A finger that rests for a moment, or taps, reads a single day in the same headline, so nothing is hidden under the finger. The best day is one tap away. All numbers come up in a sheet.
 
 - Path: components/phone/trend-charts-on-phone
 - Usefulness: 66 of 100
@@ -6019,7 +6090,22 @@ Accessibility: The chart is a slider: Left and Right read day by day and go on t
 
 Native: SwiftUI: Swift Charts with chartScrollableAxes(.horizontal), chartScrollTargetBehavior aligned to weeks or months, chartXSelection for the resting finger, and AXChartDescriptor for the audio graph. Compose: HorizontalPager with a Canvas per page and detectDragGesturesAfterLongPress for reading. Keep the scale fixed while a finger is down.
 
-Not user-tested yet.
+Tested: 3.7/5, ship-with-caveats. One finger pages and reads without the two getting mixed up. A tap often lands a day or two off, and a short slide puts it right.
+Easy:
+- The total, the period and the comparison are read before touching anything. A read day takes over the same headline, above the finger.
+- The buttons under the chart name the page they lead to, so October took two taps without knowing about the swipe.
+- Three quick swipes in a row went back exactly three months, and an interrupted swipe came back to where it was.
+- A second tap on the same day, or on Best day, goes back to the total.
+Hard:
+- A day in the month view is about 10 px wide. A tap meant for 12 December read 10 December and needed a hold and slide.
+- A single day is compared with the same date, not the same weekday: Saturday 21 November is "50% more" than 21 November 2025, which was a Friday.
+- Weeks and days of earlier years carry no year: "6 January to 12 January" was 2025, with nothing on the screen to say so.
+Open issues:
+- Major: the days without numbers in August 2026 are left out of the comparison in the month view (13% more) but not in the year view, where August reads "2% more than 2025" with no sign that days are missing. The year total is compared the same way.
+- Earlier years are missing from the headline of a week and of a single day.
+- After reading a day, going to Year and then to Week opens the first week of December, not the week that was read.
+- In phosphor the chosen period in Week, Month, Year is hard to tell from the other two.
+- No blind first-use result yet.
 
 ---
 
@@ -6046,11 +6132,28 @@ Avoid it when:
 - Items are photos or drawings that need the full width
 - More than two have to be compared: use a table
 
-Accessibility: The list is a listbox with one Tab stop, and arrow keys take the item along after 90 ms. Compare does the same as dragging, and so does Shift+Enter in the list followed by another row. The sides are part of the row names and are announced. The covered part is inert when the list slides over. Targets are 44 px or more. Known gaps: dragging itself is not announced; the reply buttons of the two sides differ only by the name of their pane.
+Accessibility: The list is a listbox with one Tab stop, and arrow keys take the item along after 90 ms. Compare does the same as dragging, and so does Shift+Enter in the list followed by another row. The sides are part of the row names and are announced. The covered part is inert when the list slides over. When a message arrives late, the cursor stays in the reply that is being written. Targets are 44 px or more. Known gaps: dragging itself is not announced; the reply buttons of the two sides differ only by the name of their pane.
 
 Native: iPadOS: NavigationSplitView with draggable rows and a dropDestination on the detail column, which holds an HStack of one or two details. It collapses by itself in narrow windows. Android: ListDetailPaneScaffold with an extra pane.
 
-Not user-tested yet.
+Tested: 3.8/5, ship-with-caveats. Pulling a second guest next to the first took one move, and what differs was already in bold when I let go.
+Easy:
+- One pull put Theo next to Priya, and a bar said that both want Harbour Cottage, 10–17 Jul.
+- Facts that differ are bold in both halves, so I did not have to read line by line.
+- Compare does the same with two taps, and says Now choose the second one.
+- A tap on another row changes only the right side, so the one to keep stays.
+- A reply survived a change of row, and Undo was still there after I looked at another enquiry.
+Hard:
+- With a third of the screen, two enquiries show only their facts. Each message has to be scrolled into view in a small half.
+- Nothing explains that bold means different. With one enquiry open the same facts are all bold.
+- On the way to Next to Priya the card crosses In place of Priya, which lights up fully. Letting go early replaces the one to keep.
+- After sending in one half, it scrolls to the answer, and the name and the cross are out of sight.
+Open issues:
+- No blind first-use result was supplied, so whether people find their way without instructions is not shown.
+- In a third of the screen the messages of two enquiries are below the fold of their halves.
+- After sending while comparing, the name of that side scrolls out of sight.
+- After taking a merged enquiry off the list, nothing is open. The next one has to be chosen.
+- How a long pull across a real tablet feels in the arm was not tested.
 
 ---
 
@@ -6058,7 +6161,7 @@ Not user-tested yet.
 
 A strip of icons at the left opens into a menu when you press left. Back always leads one step nearer to it.
 
-The strip shows where you are and costs little room. Pressing left at the first card, or Back, opens it over the page with names, and the place you were in is already marked. Up and down only move the mark; OK goes there, right leaves everything as it was. Each page remembers its row and card, so opening a film and coming back lands on the same picture. Any place or title can also be said.
+The strip shows where you are and costs little room. Pressing left at the first card, or Back, opens it over the page with names, and the place you were in is already marked. Up and down only move the mark; OK goes there, right leaves everything as it was. A strip of the next card at the edge shows that a row goes on. Each page remembers its row and card, so opening a film and coming back lands on the same picture. Any place or title can also be said.
 
 - Path: components/tv/app-shells-on-tv
 - Usefulness: 62 of 100
@@ -6076,11 +6179,24 @@ Avoid it when:
 - Two or three places: names in one line on top are quicker
 - A screen on a wall that nobody controls
 
-Accessibility: Real focus follows the mark, with a thick ring and a coloured name. Text is 24 px or more. The menu is a named nav with aria-current, and the page behind it cannot be reached while it is open. Places and messages are announced. Gap: the position in a row is not read.
+Accessibility: Real focus follows the mark, with a thick ring and a coloured name; buttons get the same ring and a filled background. Text is 24 px or more. The menu is a named nav with aria-current, and the page behind it cannot be reached while it is open. Places and messages are announced. Gap: the position in a row is not read.
 
 Native: Compose for TV: ModalNavigationDrawer with NavigationDrawerItem and focusRestorer on each row. tvOS: TabView with the sidebar style; the Menu button opens it.
 
-Not user-tested yet.
+Tested: 3.7/5, ship-with-caveats. Back was my way out of everything: film, card, menu, Home. I never had to count how far along a row I was before leaving it.
+Easy:
+- Back from the sixth card of the last row opens the menu at once, so Live TV was three presses away.
+- Coming back lands on the same card, even after a visit to another place.
+- A second quick OK is ignored: a film was added once and did not start by accident.
+Hard:
+- Down does not go to the card below. From the third card, City of Bridges, it jumped to the first card of the next row. Keep the column, at least for a row not visited yet.
+- Holding left to get to the start of a row runs on into the menu. Stop at the first card until left is pressed again.
+- The closed strip has icons only. Films and Series are hard to tell apart until the menu is open.
+Open issues:
+- There is no blind test result for this everyday component, so first use by somebody who knows nothing about it is unproven. That alone keeps the verdict below ship.
+- Down and up go to the remembered card of a row, not to the one below or above.
+- A long title is cut off in the row, also on the active card. The page of the film shows it in full.
+- Reading distance, a real remote and real speech recognition were not tested.
 
 ---
 
@@ -6375,7 +6491,7 @@ Open issues:
 
 Groups at the left, six big choices beside them, and the total with one large button always at the bottom.
 
-The frame for somebody who has never seen this screen and will leave in two minutes. It opens with one question. Then the groups stand at the left, at most six choices fill the page without scrolling, and the bar at the bottom shows the total and the next step. Start over is on every page and asks only if there is something to lose. Nobody there for 45 seconds: it asks, and after 15 more it empties the order for the next person. One button moves everything to the lower part of the screen for people who sit.
+The frame for somebody who has never seen this screen and will leave in two minutes. It opens with one question. Then the groups stand at the left, at most six choices fill the page without scrolling, and the bar at the bottom shows the total and the next step. Start over is on the menu and the order, and asks only if there is something to lose. A new screen ignores presses for half a second, so a double press never orders or pays by accident. Nobody there for 45 seconds: it asks, and after 15 more it empties the order for the next person. One button moves everything to the lower part of the screen for people who sit.
 
 - Path: components/kiosk/app-shells-on-kiosk
 - Usefulness: 58 of 100
@@ -6393,11 +6509,27 @@ Avoid it when:
 - Staff who use it all day: they want density and shortcuts
 - One question with two answers: ask it on the first screen and be done
 
-Accessibility: Targets are 66 px or more. Every page has the same frame, groups have aria-current, and changes to the order are announced with the total. The question is an alertdialog that keeps the focus. Sold out items can still be focused and say so. The low position is part of every page. Gap: no speech output or headphone keys.
+Accessibility: Targets are 66 px or more. Every page has the same frame, groups have aria-current, and changes to the order are announced with the total. The question is an alertdialog that keeps the focus. Taking off the last piece keeps the line, so it can be put back. Escape cancels a payment. Sold out items can still be focused and say so. The low position is part of every page. Gap: no speech output or headphone keys.
 
 Native: Android kiosk mode with lock task, or a full-screen web app on the device. Clear all data when it starts over. Pause the idle timer while a card is being read.
 
-Not user-tested yet.
+Tested: 3.7/5, ship-with-caveats. The total and the next button never moved from the bottom, so I ordered, dropped the roll and paid without looking for anything.
+Easy:
+- The flow is choice, See order, Pay, with one large blue button at the bottom right each time.
+- A line taken down to 0 stays with Taken off and a plus, so a wrong press is easy to put right.
+- Double presses on Take away, See order and minus did nothing extra, and Cancel stopped the payment and kept the order.
+Hard:
+- The button that moves the screen down is missing on the order page. Somebody who needs it there has to go back to the menu first.
+- After Cancel the order page comes back without a visible word. Nothing was paid is only announced to a screen reader, so show it on the page as well.
+- All six coffees have the same picture, so the name is the only way to tell them apart.
+- Taking something off is only possible under See order. On the menu a choice can only go up, and nothing there says how to take one away.
+Open issues:
+- There is no blind test result for this everyday component, so first use by somebody who knows nothing about it is unproven. That alone keeps the verdict below ship.
+- Move screen down is offered on the start page and the menu, not on the order page.
+- After a cancelled payment nothing on the screen says that no money was taken.
+- All six coffees share one picture.
+- measure.mjs saw the start page only. On the order page the plus and minus buttons are 68 px, by their own size in the page.
+- Reach from a wheelchair, glare and a real card reader were not tested.
 
 ---
 
@@ -7070,7 +7202,7 @@ Open issues:
 
 All choices lie open as large tiles; one touch, at most one more question, and your number is printed.
 
-A stranger who is standing up does not open a dropdown, so nothing is folded away. Eight tiles say what they are for and how long the wait is. Some lead to a second question, with the first answer still on top and a way to change it. The last choice is always for people who are not sure. A service that is closed stays in its place and says when it opens. If the printer has no paper, the number is on the screen.
+A stranger who is standing up does not open a dropdown, so nothing is folded away. Eight tiles say what they are for and how long the wait is. Some lead to a second question, with the first answer still on top and a way to change it. The last choice is always for people who are not sure. A service that is closed stays in its place and says when it opens. If the printer has no paper, the number is on the screen for a minute. A wrong number can be cancelled there.
 
 - Path: components/kiosk/selects-on-kiosk
 - Usefulness: 54 of 100
@@ -7087,11 +7219,26 @@ Avoid it when:
 - People choose their own name or an item from hundreds: use a list with letters or a scanner
 - Several things at once, such as a meal: use a cart
 
-Accessibility: Everything is a button with its full text; tiles are far above 60 px. A closed service can be pressed and says why. Arrow keys, Enter and Escape work, so a keypad can be attached. A double touch never reaches the next screen, and an open question asks before it starts over. Known gaps: no other languages, no speech output and no lower layout for wheelchair users in this demo.
+Accessibility: Everything is a button with its full text; tiles are far above 60 px. A closed service can be pressed and says why. Arrow keys, Enter and Escape work, so a keypad can be attached. A double touch never reaches the next screen, and an open question asks before it starts over; nothing behind that question can be reached. Known gaps: no other languages, no speech output and no lower layout for wheelchair users in this demo.
 
 Native: Any kiosk browser or native shell. Read the waits from the queue system and hide them when they are old. Watch the printer's paper signal, so that the message comes before the first person needs it. Ask for the language on the start screen.
 
-Not user-tested yet.
+Tested: 3.8/5, ship-with-caveats. Two touches and I had a number; the closed desk said so on its tile before I touched anything.
+Easy:
+- A lost passport took two touches, with nothing to confirm.
+- Driving licence says closed and when it opens, right on the tile.
+- Not right? Choose again cancels the number, and the first screen confirms it.
+- A double touch on a tile opened the next question and did not answer it.
+Hard:
+- Change of name sits on page 2 of Birth, marriage and family, and the first page gives no hint of it.
+- Start or change a business prints Register a new business at once, also for somebody who came to change one.
+- I am not sure is only on the last page of a long second question.
+- There is no choice of language on any screen.
+Open issues:
+- No blind first-use test has been done, so it is not known how many first presses are right.
+- The single answer Register a new business does not fit the tile Start or change a business.
+- I am not sure is missing from the first page of a long question.
+- Reach from a wheelchair, glare and a real printer could not be judged in a browser.
 
 ---
 
@@ -7157,7 +7304,22 @@ Accessibility: Tick, text and Undo are separate buttons, 44 px and more high, wi
 
 Native: SwiftUI: List with a Button per circle, .sensoryFeedback(.success) on a tick, TextFieldLink or an App Intent for dictation. Wear Compose: TransformingLazyColumn and RemoteInput. Put the next task on the watch face, and queue changes while the phone is out of reach.
 
-Not user-tested yet.
+Tested: 4/5, ship-with-caveats. One tap ticks, the row stays put, and tapping the same place takes it back. Putting a task off is slower: Tomorrow is under the fold.
+Easy:
+- The ticked row keeps its place and height for six seconds, so the undo is where the finger already is
+- After speaking, the task and its day are shown, with one press to switch between today and tomorrow
+- Hearing nothing says so and offers Try again
+- The whole long title is readable at once after one tap
+Hard:
+- Moving a task to tomorrow takes a scroll inside the task, because the first screen shows only Done and This evening
+- A row with Undo cuts titles sooner (Call the printer abou…), just when you check what you ticked
+- Three rows fit at most, and the third is cut off, so six tasks need the crown
+- A task moved to Next Monday cannot be seen again on the watch: later days are only on the phone
+Open issues:
+- No blind test result was available, so first use without knowing the component is untested
+- With a long spoken task the OK and Undo buttons are partly below the edge until you scroll
+- The feel of the crown, vibration on a tick, and taps while walking cannot be judged in a browser
+- Speech is prepared text in the demo. Mishearing in a noisy place is untested
 
 ---
 
@@ -7198,7 +7360,7 @@ Not user-tested yet.
 
 Three full pages under one crown: the figure of the day first, then what to pack, then what runs low.
 
-The app opens on its one answer, today’s sales, readable without a touch. The crown goes on: to the next page, or first through a page that is longer than the screen. The dots beside the crown show where you are, and the current one stretches when there is more on its page. A tap opens one record with one button. There is no menu, and everything else is said to be on the phone.
+The app opens on its one answer, today’s sales, readable without a touch. The crown goes on: to the next page, or first through a page that is longer than the screen. A fast spin stops at the end of a page, so nobody lands on the wrong one. The dots beside the crown show where you are, and the current one stretches when there is more on its page. A tap opens one record with one button. There is no menu, and everything else is said to be on the phone.
 
 - Path: components/watch/app-shells-on-watch
 - Usefulness: 52 of 100
@@ -7220,7 +7382,20 @@ Accessibility: Pages are named sections, and only the current one can be reached
 
 Native: SwiftUI: TabView with tabViewStyle(.verticalPage) and a NavigationStack in each page. Wear Compose: VerticalPager or a ScalingLazyColumn per screen with rotary input. Return to the first page after some minutes away.
 
-Not user-tested yet.
+Tested: 3.7/5, ship-with-caveats. The day's figure is there before I touch anything, and a spin stops at the end of a list, so I never shot past the page I wanted.
+Easy:
+- The first page answers the most common question with no input at all.
+- Mark as packed goes back to the list, and the name of the order with Undo stands on top. Undo was still there after a visit to another page.
+- A fast spin of six or eight notches stopped at the end of a page. The next turn went on.
+Hard:
+- Low stock is behind the whole packing list: four turns of the crown or three swipes with five orders, and more with a longer list. There is no jump.
+- Once a list is scrolled, the next page needs one more turn after its end. Only the small bar at the side tells the two apart.
+- With long names the line above Undo is cut before the word packed: "Green Street Dental ..."
+Open issues:
+- No blind first-use test exists for this version, so whether a newcomer presses the right thing first is not known.
+- The way to the last page grows with the number of orders. Fine for a handful, slow for thirty.
+- The dots at the side have no text for screen readers. The page name is announced on a turn.
+- The click of a real crown at the end of a page cannot be shown in a browser. Here only the picture stops.
 
 ---
 
@@ -7654,11 +7829,24 @@ Avoid it when:
 - Answers need figures or pictures to compare: offer Open on phone
 - More than about ten a day per person: send fewer first
 
-Accessibility: Cards and actions are buttons with their full text as name. The crown announces each card. Targets are at least 40 px high, 38 for Undo in a row. Delete clears the current card without a swipe. Lines with Undo stay while they have keyboard focus. Known gap: with a screen reader, swiping is replaced only by the buttons inside the card.
+Accessibility: Cards and actions are buttons with their full text as name. The crown announces each card. Targets are at least 40 px high, 38 for Undo in a row. Delete clears the current card without a swipe. Lines with Undo stay while they have keyboard focus, and until the finger and the crown have rested. Arrow keys move the focus with the current card. Known gap: with a screen reader, swiping is replaced only by the buttons inside the card.
 
 Native: watchOS: the system draws the list. Set the thread identifier for stacks, a category with actions, and a custom long look for the detail. Wear OS: use NotificationCompat with setGroup and actions, and a dismissal ID so that phone and watch agree. Build your own list only inside your app: List or ScalingLazyColumn with rotary snap.
 
-Not user-tested yet.
+Tested: 3.8/5, ship-with-caveats. One detent, one card, and the ring always shows which one a tap will open. After every answer a wide Undo waits, so a slip costs nothing.
+Easy:
+- Questions come first and say Needs you, so the first tap opened the right card
+- Every action answers with a full screen and a large Undo that runs down for five seconds
+- Clear all news says how many questions stay, and they did stay
+Hard:
+- The way to Clear all news leads past every card, and the crown stops at the last card: the button itself needs a tap or Tab
+- Mute and Clear for a pile come after three updates and Open on phone, below the first screen
+- After the last card is swiped away, 0 new still has a Clear all news button with nothing to clear
+Open issues:
+- 0 new is shown together with Clear all news until the undo time of the last card is over
+- The smallest target was measured on the first screen only. All, the way back inside a card, is 46 by 40 px
+- No first-use test from screenshots alone is on record yet, so the everyday bar is not proven.
+- The click of a real crown, the tap on the wrist and reading in motion could not be tested
 
 ---
 
@@ -7699,7 +7887,7 @@ Not user-tested yet.
 
 Four places on top, four large rows below, and what is playing always at the bottom. Never deeper than two steps.
 
-The frame of an app for the driver. Four places with icon and name stay on top. A page shows exactly four rows, each at least 60 px high, and turns as a whole instead of scrolling. The line at the bottom always says what is playing and has the one button that matters. A show opens its episodes in place, with a large Back; there is no third step. If there is no signal, the line says so and offers something saved.
+The frame of an app for the driver. Four places with icon and name stay on top. A page shows exactly four rows, each at least 60 px high, and turns as a whole instead of scrolling. The line at the bottom always says what is playing and has the one button that matters. The row that is playing says so too, and a press on it pauses. A show opens its episodes in place, with a large Back; there is no third step. If there is no signal, the line says so and offers something saved.
 
 - Path: components/car/app-shells-on-car
 - Usefulness: 50 of 100
@@ -7722,7 +7910,21 @@ Accessibility: Real focus follows the knob with a thick ring. Targets are 60 px 
 
 Native: CarPlay: CPTabBarTemplate with CPListTemplate in each tab and CPNowPlayingTemplate. Android for Cars: TabTemplate with ListTemplate, media controls from the MediaSession. The system limits rows while driving.
 
-Not user-tested yet.
+Tested: 3.8/5, ship-with-caveats. One tap plays, the same row pauses, and the big button never moves, so I could stop the sound from any list without looking for it.
+Easy:
+- The newest episode is one tap from the first page.
+- Pause sits in the same place on every list and is also the row that plays.
+- No signal says so in words, turns the button into try again, and points to what is saved. Voice that is not understood shows what can be said.
+Hard:
+- With the knob, the pause button comes after all rows: from the first of six shows it took seven turns. The row that is playing is nearer only when it is on the page.
+- The full page of what is playing keeps -15 s and +30 s for live radio and when there is no signal. With no signal both did nothing and said nothing.
+- With no signal the full page shows a play sign, while the bar at the bottom shows try again for the same thing.
+Open issues:
+- No blind first-use test exists for this version, so whether a newcomer presses the right thing first is not known.
+- -15 s and +30 s are offered where they cannot work, on live radio and without a signal.
+- Harbour Radio has a green tile under For you and a red one under Radio, so colour does not help to find it again.
+- The screen shows no microphone. Voice depends on a button of the car.
+- Glare, reach and how long the eyes leave the road cannot be judged in a browser.
 
 ---
 
@@ -7730,7 +7932,7 @@ Not user-tested yet.
 
 Pick subtitles or sound from a list that rises above the button, without stopping the film.
 
-The buttons under the film say what is on now, so a look is often enough. OK or Up raises a list above the button, on the current choice, with this home's languages first. OK takes the choice and closes; Back closes and changes nothing. The film goes on beside it, and the next line of speech shows the result. If a file does not arrive, what was on stays on and the message says so.
+The buttons under the film say what is on now, so a look is often enough. OK or Up raises a list above the button, on the current choice, with this home's languages first. OK takes the choice and closes; Back closes and changes nothing. The choice is kept from episode to episode. The film goes on beside it, and the next line of speech shows the result. If a file does not arrive, what was on stays on and the message says so.
 
 - Path: components/tv/selects-on-tv
 - Usefulness: 50 of 100
@@ -7751,7 +7953,22 @@ Accessibility: Focus is a filled and larger button, not only a colour. The list 
 
 Native: tvOS: AVPlayerViewController shows subtitles and audio from the media's own selection groups; use transportBarCustomMenuItems for others. Android TV: Media3 player with TrackSelectionParameters and a list in Compose for TV with focusRestorer. Take the first languages from the device settings.
 
-Not user-tested yet.
+Tested: 3.7/5, ship-with-caveats. The film kept running while I chose, and the button then named what was on, so I never had to open the list to check.
+Easy:
+- Spanish was on after six presses, and the next line of speech showed it.
+- Off is always the first row, and the list opens on the current choice.
+- Episode 4 says None on the button before it is pressed.
+- The choice came back after going to episode 4 and back.
+Hard:
+- Two rows start with English; I took the one with scenes described when I wanted German and had to open the list again.
+- After Japanese failed to load, the list opened at Off again: eleven presses down for the second try.
+- The subtitles list has 16 rows and shows six. Only the small 1 of 16 says there are more.
+- An open list covers part of the subtitles and the middle of the picture.
+Open issues:
+- No blind first-use test has been done, so it is not known how many first presses are right.
+- After a failed load the list should open on the language that failed.
+- The end of a long list is not announced by a cut-off row or an arrow.
+- Reading from three metres and a real remote could not be judged in a browser.
 
 ---
 
@@ -8041,7 +8258,7 @@ Open issues:
 
 Turn the crown to change the value in place, or tap it to pick from the full list, with the last used on top.
 
-Two closed selects, Project and Task, stand above a Start button. The outlined one follows the crown without being opened, which is enough to reach the next few. A tap opens the list on the current choice, with names moving under a fixed bar in the middle; a tap on any row takes it and goes back. The last ones used come first. A task list with one entry is plain text, not a select. A second tap within 0.4 seconds of a new screen is ignored.
+Two closed selects, Project and Task, stand above a Start button. The outlined one follows the crown without being opened, which is enough to reach the next few. A tap opens the list on the current choice, with names moving under a fixed bar in the middle; a tap on any row takes it and goes back. The last ones used come first. Turning past a project and back keeps the chosen task. A task list with one entry is plain text, not a select. A second tap within 0.4 seconds of a new screen is ignored.
 
 - Path: components/watch/selects-on-watch
 - Usefulness: 48 of 100
@@ -8064,7 +8281,21 @@ Accessibility: The closed selects are buttons that say their label and value; th
 
 Native: watchOS: Picker in a Form with .pickerStyle(.navigationLink) for the list; add .digitalCrownRotation with haptic feedback on the focused row to change it in place. Wear OS: ScalingLazyColumn with rotaryScrollable and snapping, or Picker from Compose for Wear.
 
-Not user-tested yet.
+Tested: 3.5/5, ship-with-caveats. One notch, one name: the project changed in place without opening anything, and Escape always got me out unchanged.
+Easy:
+- Changing the project took one turn on the first screen.
+- The bar stays still and the names move under it, with 5 of 6 at the top to count by.
+- Back and Escape both kept the old choice after looking around.
+- When tasks fail to load, Start still works and the timer says No task.
+Hard:
+- Only a thin outline says which box the crown will change; after choosing a project it moves to Task by itself.
+- Stopping one notch early started a timer for Support instead of Testing; it can be stopped, but not corrected while it runs.
+- A project far down needs many notches: Trade fair is the twelfth of 12, with no jump or search.
+- Turning past projects also changes the task under it, and nothing points that out.
+Open issues:
+- No blind first-use test has been done, so it is not known how many first presses are right.
+- A crown turned by accident on the first screen changes the project; how often that happens on a wrist is unknown.
+- Haptic ticks per notch and reading at arm's length could not be judged in a browser.
 
 ---
 
@@ -8094,7 +8325,23 @@ Accessibility: Real focus moves with the ring, buttons have names, the filter in
 
 Native: Android TV: a Row with a LazyColumn and a detail pane, focusRestorer on the list, and a debounce on the focused item. tvOS: NavigationSplitView or a UISplitViewController, with the preview driven by focus and not by selection.
 
-Not user-tested yet.
+Tested: 3.8/5, ship-with-caveats. The right side keeps up while I press Down, so choosing a class felt like flicking through cards, not opening pages.
+Easy:
+- What a class needs is there without opening it: five times Down, and it said a mat.
+- With the focus on Save for later, Down went to the next class and stayed on that button, so the second save took two presses.
+- After stopping, the row says started, the class says at which minute, and Carry on goes on from there.
+- A long press ran through 42 classes in under three seconds. Pictures and text waited until it stopped.
+- A second OK on Saved takes the class out, but it stays in sight, so a slip can be put right at once.
+Hard:
+- From the Save button to the Saved filter it is Back, Back, then sideways. The filters are out of the way when they are needed.
+- That Up and Down change the class while a button has the focus is told only by small grey words, Other classes.
+- While a class plays every key except Back does nothing. OK does not pause it.
+- Holding Up to get to the top does not stop at the first class. It goes on into the filters.
+Open issues:
+- No blind first-use result was supplied, so whether people find their way without instructions is not shown.
+- With a keyboard, Tab goes round between filters, list and buttons and never leaves the page.
+- OK does nothing while a class plays, although many remotes use it to pause.
+- Reading distance and the feel of a real remote were not tested.
 
 ---
 
@@ -8519,7 +8766,21 @@ Accessibility: Everything works by touch, knob, keys or voice. Places are at lea
 
 Native: Android for Cars App Library: SearchTemplate or PlaceListNavigationTemplate, with the row limit from ConstraintManager. CarPlay: CPSearchTemplate, and CPListTemplate for recent places. Speak the first result as well as showing it. The system decides when the keyboard is locked.
 
-Not user-tested yet.
+Tested: 3.8/5, ship-with-caveats. One press, one phrase, and four big numbered cards were up; choosing took one more press, and Not there undid it without losing the list.
+Easy:
+- Voice button, then card 2: the way to the second nearest petrol station in two presses
+- Not there and Escape both bring back the same four places
+- Typing cut off by driving keeps the places found so far and says why it stopped
+- Pressing Type while driving answers in a sentence instead of doing nothing
+Hard:
+- After typing, Enter closes the keyboard and the line above the results goes empty. When Type was opened by touch, a second Enter opens an empty field and the results are gone
+- Only four places are ever shown: “the nearest 4 of 6” has no way to the other two, and “more” is searched as a place
+- “Number nine” is searched as a place name and swaps the list for the last places, while “number four” gets “There is no number 4”
+Open issues:
+- No blind first-use result exists for this component yet, so the everyday bar is not shown to be met.
+- Minor: the status line is empty after Enter closes the keyboard, and after opening Type by touch a second Enter clears the results.
+- Minor: numbers above the few it knows are treated as a place to search for.
+- The demo does not speak or listen. How it copes with road noise, glare and a real knob is not shown here.
 
 ---
 
@@ -8601,7 +8862,7 @@ Not user-tested yet.
 
 Numbered panes at the left, one large pane at the right. Press a number, or type a colon and a name, to be there.
 
-The frame of a full-screen terminal tool. Four small lists stand at the left with a number in their border, and the large pane shows what is marked, with its own tabs. A number goes straight to a pane, Tab goes round, and a colon opens a line where a few letters of any name are enough. Escape always takes one step back. The bottom line shows only the keys that work right now. In a narrow window one pane is left, with the names of the others on top.
+The frame of a full-screen terminal tool. Four small lists stand at the left with a number in their border, and the large pane shows what is marked, with its own tabs. A number goes straight to a pane, Tab goes round, and a colon opens a line where a few letters of any name are enough. Escape always takes one step back. Every list is as tall as its rows, and says “5 of 9” when some do not fit. A key that touches a running service asks first, and the work shows up under Jobs. The bottom line shows only the keys that work right now. In a narrow window one pane is left, with the names of the others on top.
 
 - Path: components/terminal/app-shells-on-terminal
 - Usefulness: 46 of 100
@@ -8624,7 +8885,21 @@ Accessibility: Panes are named listboxes with the marked row as active descendan
 
 Native: Go: Bubble Tea with Lip Gloss, or gocui. Rust: Ratatui. Python: Textual with a Footer. Redraw on SIGWINCH and give up the side column under about 70 columns.
 
-Not user-tested yet.
+Tested: 3.8/5, ship-with-caveats. One number and the right pane already shows the answer, so I read why search was down before I had opened anything.
+Easy:
+- 3 shows the reason for the outage at once: its disk is full. The large pane follows the mark, so Enter is often not needed.
+- The line for typing a name shows where it will go before Enter, and says so when nothing has that name.
+- Restart and going back to a deploy ask first, and any other key leaves everything as it was.
+Hard:
+- At 50 columns the bottom line leaves out the colon, r, b and m. They work, but only ? tells you.
+- After going back to an older deploy, the list looks the same as before. Only a line that goes away says which one runs now.
+- r and b do nothing in the large pane, without a word. You have to go back to the list first.
+- The open tab stays from one service to the next: after Events, jumping to payments shows its events, not its logs.
+Open issues:
+- No blind first-use test exists for this version, so whether a newcomer presses the right thing first is not known.
+- At 80 columns the bottom line of Deploys is too long: the last letter of "all keys" is cut.
+- Deploys does not mark which version runs, also not after b.
+- The width switch cannot be reached by keyboard, and in a narrow window it covers the match of the typed name. It belongs to the demo, not to the layout.
 
 ---
 
@@ -8961,7 +9236,22 @@ Accessibility: Voice and letters lead to the same results. The letter dial is a 
 
 Native: watchOS: a TextFieldLink or searchable for dictation, a List of five, digitalCrownRotation for the letters. Wear OS: RemoteInput for voice and keyboard, ScalingLazyColumn for results. Keep names and the last places on the watch so that it works without the phone.
 
-Not user-tested yet.
+Tested: 3.7/5, ship-with-caveats. Turning to V and tapping twice left one vet, quicker than I expected from a letter dial; the words under it told me where each letter led.
+Easy:
+- Letters that lead nowhere are left out, so the vet took V, E and nothing more
+- The words under the dial, such as “Vets, Volunteer”, show the way before a letter is chosen
+- Nothing found offers Say it again and Use letters, both on the first screen
+- Back from an added word returns to the seven schools
+Hard:
+- “Find a school” finds only 2 of 7 and leaves out the nearest one: the “a” is matched against names, and nothing says so
+- Add a word sits below five cards. Until the crown is turned nothing shows that the list can be narrowed
+- From A to V is sixteen clicks of the crown, and the dial stops at both ends
+Open issues:
+- Major: a phrase with “a” in it, such as “find a school”, silently gives a shorter, wrong list. Northgate Primary School, the nearest, is missing.
+- No blind first-use result exists for this component yet, so the everyday bar is not shown to be met.
+- Minor: Add a word is out of sight below the results.
+- Minor: a longer search is cut in the header (“school church s…”).
+- Crown clicks and speech in wind or traffic cannot be judged in a browser.
 
 ---
 
@@ -8988,11 +9278,24 @@ Avoid it when:
 - Several lines to compare: send people to the phone
 - One value without a past: show the number alone
 
-Accessibility: The chart is a slider that reads the name of the point, its amount and the comparison. The last position reads the answer for the whole period. The grey line is named in words. The period buttons are 40 px high. Gap: the click of the crown can only be felt where the browser can vibrate.
+Accessibility: The chart is a slider that reads the name of the point, its amount and the comparison. The last position reads the answer for the whole period. The grey line is named in words. With reduced motion the line dims for a moment at an end instead of moving. The period buttons are 40 px high. Gap: the click of the crown can only be felt where the browser can vibrate.
 
 Native: SwiftUI: Swift Charts with LineMark and RuleMark, digitalCrownRotation over the index with haptic feedback on. Wear Compose: a Canvas or a chart library, with rotaryScrollable and snapping. Keep the figures in shared storage, so that the first picture needs no phone.
 
-Not user-tested yet.
+Tested: 3.8/5, ship-with-caveats. The answer is there before I do anything, and each click of the crown moves one month, so November was two clicks away.
+Easy:
+- "18% ahead" is the largest thing on the first screen. No touch needed.
+- One detent is one point, and the words change with it, so there is no aiming.
+- The closed day is a gap in the line and reads "Closed", not a zero.
+- At either end the line gives a little, so a turn that leads nowhere is still answered.
+Hard:
+- Turning the crown up from the first screen leads nowhere, because the answer sits after the latest point. I turned the wrong way first.
+- A finger cannot pick one of 30 days: a touch aimed at the gap read 26 December. The crown is needed for a single day.
+- "4% behind the 30 days before" has no picture: that chart shows no earlier line, unlike Today and Year.
+Open issues:
+- The tick at each point and at the ends needs a real watch to judge. It was not observed here.
+- The 30 days chart has no line for the period it is compared with.
+- No blind first-use result yet.
 
 ---
 
@@ -9000,7 +9303,7 @@ Not user-tested yet.
 
 The shoulder buttons change the page from anywhere, and the search for players goes on at the top meanwhile.
 
-The main menu of a game. LB and RB turn between four pages from any depth, and each page returns to where you left it. The D-pad goes to the nearest tile, and the bottom line always says what each button does right now. Looking for an online race does not lock the menu: a small line at the top counts on while you change your car. Y opens your friends over any page.
+The main menu of a game. LB and RB turn between four pages from any depth, and each page returns to where you left it. The D-pad goes to the nearest tile, and the bottom line always says what each button does right now. Looking for an online race does not lock the menu: a small line at the top counts on while you change your car, then counts down and takes you to the race. Y opens your friends over any page.
 
 - Path: components/console/app-shells-on-console
 - Usefulness: 44 of 100
@@ -9017,11 +9320,25 @@ Avoid it when:
 - Two choices before the game starts: one column is quicker
 - Typing or long lists as the main job
 
-Accessibility: Real focus moves with the pad and has a thick ring. Pages have aria-current, and a page change and the result of the search are announced. Lists go round, grids do not. Everything works with digital keys only. Text is 16 px or more except the button letters. Gap: no option to switch off going round.
+Accessibility: Real focus moves with the pad and has a thick ring. Pages have aria-current, and a page change and the result of the search are announced. Lists go round, grids do not. Everything works with digital keys only. Text is 16 px or more. Gap: no option to switch off going round.
 
 Native: Unity or Unreal: one input layer for the tabs above the page widgets, so that LB and RB never reach the page. Keep the last focus per page. Show the letters of the connected gamepad.
 
-Not user-tested yet.
+Tested: 3.5/5, ship-with-caveats. I changed cars while the search counted on above me and lost no place, but the race opened under my thumb and my next A threw me out of it.
+Easy:
+- LB and RB work from any depth, and each page opens where you left it, with the same button marked.
+- The search and its countdown stay at the top on every page, and X stops it from anywhere.
+- Friends open over any page with Y. A invites, a second A takes it back, and a quick double press does not.
+Hard:
+- When the countdown ends the race opens by itself with Leave the race marked. An A meant for a car in the garage left the race at once, with no question.
+- B on the grid also leaves the race without a question, although the bottom line only says Back.
+- X says Leave the race during the countdown, but does nothing on the grid.
+Open issues:
+- Major: at the end of the countdown the race takes over the screen with Leave the race marked, so an A pressed at that moment leaves it. Ignore A for a moment, mark something harmless, or ask first.
+- No blind first-use test exists for this version, so whether a newcomer presses the right thing first is not known.
+- After leaving with B, "You are on the grid" stays in the bottom line for a while, also on other pages.
+- Night races says Not started and still offers See the results.
+- Three of the four tiles on Play have no picture and are half empty.
 
 ---
 
@@ -9173,7 +9490,24 @@ Accessibility: Everything works with the D-pad, A, B, X and the shoulders alone.
 
 Native: Bind the right stick to the scroll view of the detail and never to focus. Unity: a second action map entry on the ScrollRect. Unreal: CommonUI with an analog scroll action on the detail. Reset the repeat timer when the stick returns to the middle.
 
-Not user-tested yet.
+Tested: 3.5/5, ship-with-caveats. I scrolled a quest to its end without leaving the list. My place in both was still there when I came back from another tab.
+Easy:
+- The text scrolls while the list keeps the focus, so there is no pane to enter or leave.
+- With both sticks of a simulated gamepad pushed at once, the list moved and the text followed.
+- L and R go round through the four kinds, and each kind remembers its quest and how far I had read.
+- The bottom line shows only what works now: Track is gone for a quest that is over.
+- Daily is empty, but says when three new ones arrive.
+Hard:
+- Tracking a quest silently ends the tracking of the one before. The message says only Tracked on your map, and nothing brings the old one back.
+- Without a right stick, nothing on the screen says that Right on the D-pad goes into the text.
+- The 17th of 22 quests takes 16 presses or a hold that is easy to overshoot. I ran to the end first. There is no search or jump.
+Open issues:
+- No blind first-use result was supplied, so whether people find their way without instructions is not shown.
+- Tracking a second quest drops the first one without saying so.
+- The way into the text with the D-pad is not shown, only the right stick is.
+- With a keyboard, Tab changes the kind of quest and never leaves the page.
+- A finger or a mouse can drag the text, but not the list.
+- The sticks were simulated in a browser. Speed and feel on a real controller were not tested.
 
 ---
 
@@ -9265,11 +9599,27 @@ Avoid it when:
 - Moving many items between a few states: see kanban-on-tablet
 - Tasks without any idea of their length
 
-Accessibility: Tap a task, then tap a day: no dragging needed. By keyboard, Enter takes a task, 1 to 6 or the arrows and Enter place it. The time left is announced for every day and the result has Undo. Blocks have the full title and length as name. Gap: long titles are cut in one-hour blocks until they are tapped.
+Accessibility: Tap a task, then tap a day: no dragging needed. By keyboard, Enter takes a task, 1 to 6 or the arrows and Enter place it. The time left is announced for every day and the result has Undo. Focus stays with the task that was placed. Blocks have the full title and length as name. Gap: long titles are cut in one-hour blocks until they are tapped.
 
 Native: SwiftUI: NavigationSplitView with draggable and dropDestination, and a custom Layout that sets each width from its duration. Compose: dragAndDropSource and dragAndDropTarget with weights in a Row. Give a light haptic when the block enters another day.
 
-Not user-tested yet.
+Tested: 4.2/5, ship-with-caveats. The day opens a gap as wide as the task and turns red before I let go, so I knew it was too much while still holding it.
+Easy:
+- While dragging, the day shows the gap, the hours left and red when it is too much
+- Tap a task, then anywhere on a day: the whole row takes it, not only Put here
+- A drop outside the days, or an interrupted drag, changes nothing
+- Too full is allowed and said in words, with two marks where the day ends
+Hard:
+- One-hour blocks cut most titles to three short lines (Call the printer about…). Reading the rest takes a tap
+- Changing a length with the keyboard means going back three stops past the start of the page, or tabbing through everything after the task
+- Lunch 2h typed into Add a task still counts as one hour, and the 2h stays in the title
+- Changes made with + and − show no Undo. After a later Undo the new length stays
+Open issues:
+- No blind test result was available, so first use without knowing the component is untested
+- Escape does not cancel the chosen task while the focus is in the Add a task field
+- The list counter says 1 tasks when one task is left
+- Seven tasks in Next week show only one or two words each
+- How a long drag feels with a tablet in the hand cannot be judged in a browser
 
 ---
 
@@ -9492,7 +9842,22 @@ Accessibility: Voice, touch and the dial all reach everything. Text is 18 px or 
 
 Native: Alexa: an APL list with ordinals and a listId, so that people can pick by number, and session attributes for the wishes. Speak the sentence and the first name only, never all three with details. Forget the search after a few minutes of silence.
 
-Not user-tested yet.
+Tested: 3.8/5, ship-with-caveats. I could keep talking in half sentences, “quicker”, “number two”, and the headline always told me what it had made of them.
+Easy:
+- Follow-ups narrow the same search: chickpeas, then “quicker”, left one soup
+- The headline repeats the search in words, so a misheard wish shows at once
+- A wish that cannot be met is named and ignored (“Every recipe for chicken and rice has onion in it”), and the results stay
+- Chicken without cheese, second picture: three touches and no voice
+Hard:
+- By touch there are only four ways in. Chickpeas cannot be asked for without speaking
+- “Number nine” is searched as food and replaces the results, while “the second one” gets “There is no number 2”
+- After “go back” the small line still quotes the later phrase: “You said recipes with dragon fruit” above chicken recipes
+Open issues:
+- No blind first-use result exists for this component yet, so the everyday bar is not shown to be met.
+- Minor: “You said” is not updated by “go back” or Escape and then contradicts the headline.
+- Minor: a high number is taken for an ingredient and the results are lost until “go back”.
+- Without a voice only chicken, pasta, soup and something sweet can be searched.
+- The demo does not speak its answer. Hearing a voice over a running tap or from across the room is not shown here.
 
 ---
 
@@ -10508,7 +10873,7 @@ Open issues:
 
 Alarms sorted by not seen and priority. Say you have seen one, pause it with a reason, and see what to do.
 
-The notification centre of a plant is its alarm list. An alarm has two questions: is the value still wrong, and has somebody seen it? It leaves the list only when both are settled. Shape, number and colour show the priority, and a filled mark means that nobody has seen it. The right side has the value, its last 30 minutes, the steps to take and the probable cause. The horn is silenced apart from the alarms, and a pause needs a time and a reason.
+The notification centre of a plant is its alarm list. An alarm has two questions: is the value still wrong, and has somebody seen it? It leaves the list only when both are settled. Shape, number and colour show the priority, and a filled mark means that nobody has seen it. The right side has the value, its last 30 minutes, the steps to take and the probable cause. Next not seen stands apart from I have seen it, so pressing many times answers for one alarm only. The horn is silenced apart from the alarms, and a pause needs a time and a reason.
 
 - Path: components/panel/notification-centres-on-panel
 - Usefulness: 36 of 100
@@ -10533,7 +10898,24 @@ Accessibility: Priority is a number and a shape as well as a colour. Not seen is
 
 Native: Use the alarm server of the platform (Ignition, WinCC, FactoryTalk, or OPC UA Alarms and Conditions) as the source of truth, so that seen and paused are the same on every panel. Write each action to the log with name and time. Plan priorities and pauses with the ISA-18.2 or IEC 62682 process, not in the interface.
 
-Not user-tested yet.
+Tested: 3.5/5, ship-with-caveats. I always knew what to do next. The steps, the likely cause and one big key sit beside the alarm, and hurried double taps did no harm.
+Easy:
+- Cold room 2 shows its value, the curve over the limit, three steps and Probably because: compressor 1 has stopped after one tap
+- Five quick taps on I have seen it, and Enter held for 2.5 seconds, never marked a second alarm
+- Without data a red bar says the values are old and every value is struck through
+- For 12 alarms with one cause the key says I have seen all 12
+Hard:
+- With Tab and Enter the wrong alarm can be signed: focus on Cold room 2, Enter twice, and Compressor 1 was marked as seen. Rows reached with arrows are right
+- After connecting again the key says Sensors OK while 12 sensors in the list send no data
+- The 12 equal sensor alarms fill the list and push the seen compressor alarm far below the edge. They are only treated as one after a tap on one of them
+Open issues:
+- Major, must go back: Enter on a row that was reached with Tab goes to the keys of the alarm chosen before, not the focused one. The next Enter signs the wrong alarm
+- Sensors OK is shown while 12 sensors are silent
+- I have seen it cannot be taken back
+- In the Paused list the row shows until when, but not the reason. That is only in the details
+- Without data the limits are struck through too, although they are not old
+- No first-use test from screenshots alone is on record yet, so the everyday bar is not proven.
+- Use with gloves, a real encoder and a real horn were not testable here
 
 ---
 
@@ -10679,7 +11061,20 @@ Accessibility: All text is 25 px or larger on 1280. The two years differ in weig
 
 Native: tvOS: Swift Charts in a view with onMoveCommand and onExitCommand, and the idle timer turned off. Android TV: Compose for TV with onKeyEvent. On a stick or a browser in kiosk mode, load the data in the background and never show a spinner over old figures. Move the picture a few pixels each hour against burn-in.
 
-Not user-tested yet.
+Tested: 3.7/5, ship. I knew we were ahead before finding the remote. Going back to August is a patient walk of five presses, or one spoken sentence.
+Easy:
+- The headline is a whole sentence and the shaded gap between the lines says the same, so nothing has to be worked out.
+- The mark beside New customers shows on every chart that one of them is out of date.
+- Key hints appear with the first press, change with what OK will do, and go away again.
+- A month left on the screen goes back to the whole year by itself, and the charts carry on.
+Hard:
+- The first press to the left reads December, which repeats what was already on the screen, so August takes five presses instead of four.
+- While August is read, the largest figures beside the lines still belong to the whole year ("2026 $1.57m") and are easily taken for August.
+- On Orders the headline is one off from the figures beside it: 1,316 ahead, but 20,407 minus 19,090 is 1,317. It stayed one off as new orders came in.
+Open issues:
+- The difference in the Orders headline is one off from the two totals shown beside the lines.
+- At 1920 x 1080 CSS pixels the text keeps its size and the right part of the screen stays empty. It is made for 1280 x 720.
+- Reading distance and glare on a real screen were not tested.
 
 ---
 
@@ -11122,7 +11517,7 @@ Open issues:
 
 Add, tick and move tasks from the prompt. The line below says what a command will do before Enter.
 
-One short command, t, shows what is late, due today and due this week, with the next task lit. Every task has a number that never changes, so t done 3 always means the same task. While you type, the line under the prompt names the tasks behind the numbers and spells out the date. After a tick it says how many are left today and what comes next.
+One short command, t, shows what is late, due today and due this week, with the next task lit. Every task has a number that never changes, so t done 3 always means the same task. While you type, the line under the prompt says what will happen to which tasks and spells out the date. One word it does not understand stops the whole command. After a tick it says how many are left today and what comes next.
 
 - Path: components/terminal/task-lists-on-terminal
 - Usefulness: 34 of 100
@@ -11142,11 +11537,24 @@ Avoid it when:
 - Tasks with status columns: see kanban-on-terminal
 - People who are new to a terminal
 
-Accessibility: Plain text in reading order, with words next to every colour. The preview line is a polite live region. Everything works from the prompt, and a click on a task only writes its command. Gap: in a real shell the preview needs a line editor plug-in, and screen readers may read it on every key.
+Accessibility: Plain text in reading order, with words next to every colour. The preview line is a polite live region. Everything works from the prompt. Tab completes while something is typed and moves on when the line is empty, and a click on a task only writes its command. Gap: in a real shell the preview needs a line editor plug-in, and screen readers may read it on every key.
 
 Native: A single binary with subcommands and a shell completion script. The preview is a ZLE widget in zsh, an event handler in fish or PSReadLine in PowerShell; without it, print the same sentence after Enter. Offer --json, and plain output when it is not a terminal.
 
-Not user-tested yet.
+Tested: 4/5, ship. I stopped rereading the numbers before Enter, because the line below had already named the two tasks I was about to tick.
+Easy:
+- The line under the prompt says Ticks, Moves or Deletes with the task's name before Enter, and turns red for a number, day or command that does not exist
+- One wrong number stops the whole command: "t done 4 99" changed nothing, so there is no half-finished result to repair
+- Undo names what it takes back, worked several times in a row, and brought back 49 ticks in one go
+- Numbers stay with their tasks after others are ticked, so the list on the screen can still be used for the next command
+Hard:
+- A day at the end is always taken out of the name: "t add Meet at the shop on friday" becomes "Meet at the shop on", and "t add Plan Black Friday" becomes "Plan Black". Quotes prevent it, but t help and the preview do not say so
+- After "t done 4", a second "t done 4" says "There is no task 4". It does not say that the task was already ticked, and there is no command that lists finished tasks
+- Many neighbours need every number typed: "t done 6-8" is refused
+Open issues:
+- minor: a date that does not exist stays in the name. "t add Dentist 31 feb" adds "Dentist 31 feb, no date"; "t move" refuses the same date
+- minor: quotes keep a day inside the name, but nothing in the demo mentions them
+- No blind first-use test was available for this test
 
 ---
 
@@ -11154,7 +11562,7 @@ Not user-tested yet.
 
 Say a task and hear it back. The car reminds you of the ones that belong to a place when you get there.
 
-The screen shows at most three tasks, and only those with a place on the way, with the minutes to it. The rest of the list stays on the phone. A third of the screen is one button for a new task by voice. The car says back what it understood, with the time or the place, and leaves Undo there. On arrival the task fills the screen with two answers: done, or next time.
+The screen shows at most three tasks, and only those with a place on the way, with the minutes to it. The rest is counted above them and read out when somebody asks. A third of the screen is one button for a new task by voice. The car says back what it understood, with the time or the place, and leaves Undo there. On arrival the task fills the screen with two answers: done, or next time. Without an answer it goes away after a while.
 
 - Path: components/car/task-lists-on-car
 - Usefulness: 33 of 100
@@ -11177,7 +11585,21 @@ Accessibility: Every result is announced as a sentence and works by voice, knob 
 
 Native: Use the car’s assistant: App Intents with Siri on CarPlay, App Actions on Android Auto. A list on the screen has to use the templates of the platform, and its app category has to allow it. Arrival comes from a geofence on the phone.
 
-Not user-tested yet.
+Tested: 3.5/5, ship-with-caveats. I said it, heard the task and the place back, and could drop it with one word. Only "cancel" fooled me: the task stayed.
+Easy:
+- Each answer names the task and the place in large type and out loud, so there is nothing to check in the list afterwards
+- Undo works by button and by voice, also after the confirmation has closed itself, and says what is true now
+- The parcel comes up by itself on arrival with Done already chosen: one press or one word. Unanswered, it went away and the parcel moved to the end of the list
+Hard:
+- Saying "cancel" while "Added" is on the screen answers "Cancelled" but keeps the task. Only "undo" removes it
+- The arrival screen replaces the list without a pause: a press 100 ms after it appeared ticked the parcel. Undo is there, but the driver has to notice
+- Any words that are not a command become a task: "blah" was added at once, without a question
+Open issues:
+- major: "cancel" after a task was added says "Cancelled", but the task is still saved ("1 more on your phone")
+- minor: no guard on the arrival screen against a press that was meant for the list
+- minor: a long name is cut in the row; the whole name shows after a tap
+- No blind first-use test was available, which an everyday component needs before it can be ship
+- Real speech recognition, road noise, glare and the feel of a knob cannot be tested in a browser; the demo plays back prepared sentences
 
 ---
 
@@ -11248,11 +11670,25 @@ Avoid it when:
 - More than about six signals: let people choose which
 - Fast signals such as a heartbeat or a vibration, which need an oscilloscope
 
-Accessibility: The chart is a slider over time that reads all four values with a word each. Alarms are shown by an arrow, a word and a thicker line, not only by red. Buttons are 44 px or higher and spaced for gloves. Moving the ruler never touches the machine. Gaps: with a screen reader four values per step are a lot, and glare and gloves are untested.
+Accessibility: The chart is a slider over time that reads all four values with a word each. Alarms are shown by an arrow, a word and a thicker line, not only by red. Buttons are 44 px or higher and spaced for gloves. A moment before midnight says yesterday. Moving the ruler never touches the machine. Gaps: with a screen reader four values per step are a lot, and glare and gloves are untested.
 
 Native: Qt with Qt Quick and a scene graph item per lane, or the trend control of the HMI package with one value axis per signal. Keep recording apart from drawing. Reduce to the lowest and highest value per pixel, so that short peaks never vanish. Time comes from the controller, not from the panel.
 
-Not user-tested yet.
+Tested: 3.8/5, ship-with-caveats. One ruler through all four signals makes the order of events plain. Measuring takes a few presses, but every one leads to a named moment.
+Easy:
+- The notes stand in time order above the lanes, so the first cause is the leftmost one, and a tap on it puts the ruler there.
+- All four values, each with its normal range in words, change together with the ruler.
+- The bar at the top says that this is the past and the line is still running. Back to live is always in the same corner.
+- A second finger or an interrupted touch did not move the ruler.
+Hard:
+- After the two notes zoom in to 15 minutes, the mark lies outside the chart. Only the shading running off the left edge and the words "after the mark" say it is still there.
+- The planned break at noon is drawn in red and reads "Too low", like a fault. Zoomed in to 15 minutes at 12:10 there is no note to say it was a break.
+- Holding the step button moves one step only, so a long way needs the encoder, a touch or a note.
+Open issues:
+- The dashed red alarm limits have no name or number. Only the normal range is labelled.
+- A planned break is coloured as a fault.
+- Gloves were not tested. The smallest target is 44 px, which may be tight with them.
+- No blind first-use result yet.
 
 ---
 
@@ -11484,7 +11920,7 @@ Not user-tested yet.
 
 While driving: three rows that say what kind, read aloud on request. The rest waits until you park.
 
-While the car moves, the list shows at most what belongs on the road: a warning on top, then who and what kind, never the text. One large button reads an item aloud. A line says how many others wait. When the car is parked, the same list shows all of them with their text and their answers. With the list closed, only something about the route may appear over the map, and it leaves by itself after eight seconds.
+While the car moves, the list shows at most what belongs on the road: a warning on top, then who and what kind, never the text. One large button reads an item aloud. A line says how many others wait. When the car is parked, the same list shows all of them with their text and their answers. An answered row keeps its place, so no other answer slides under the finger. With the list closed, only something about the route may appear over the map, and it leaves by itself after eight seconds.
 
 - Path: components/car/notification-centres-on-car
 - Usefulness: 31 of 100
@@ -11509,7 +11945,23 @@ Accessibility: Works by touch, by a turning knob with press, and by voice. Targe
 
 Native: Android Automotive OS: post with the right category (CAR_WARNING, MESSAGE, NAVIGATION) and importance, and the system does the list, the limits and the reading. For a list of your own use CarUxRestrictionsManager. CarPlay: use categories that allow CarPlay, and CPAlertTemplate or a navigation alert for the route.
 
-Not user-tested yet.
+Tested: 3.5/5, ship-with-caveats. While driving there is little to read: one press, a voice, done. But after listening, the list looks as if I had heard nothing.
+Easy:
+- While driving a row says only who and what kind, with one large Read aloud key
+- Stop is there while it reads, and it becomes Back to the list when it has finished
+- Driving off right after two answers kept both of them. Parked again, the questions were gone
+Hard:
+- After both messages were heard to the end, their rows look the same and the bell still says 3 new
+- The offer of the faster way comes once and leaves after eight seconds. I missed it the first time and found no way back to it
+- Of the two price answers $4,800 is blue and $8,400 is grey, as if the car recommended one
+Open issues:
+- Heard messages are not marked, and the count on the bell does not go down
+- A missed traffic offer is not kept anywhere, also not when parked
+- The two price answers look like a recommended and a second choice. Both should look alike
+- The route on the map stays the same after Take it
+- While the focus is on the Driving or Parked switch the arrow keys do nothing. The knob as a wheel works
+- No first-use test from screenshots alone is on record yet, so the everyday bar is not proven.
+- Speech is only a caption. Glance time, glare, road noise and a real knob were not testable
 
 ---
 
@@ -12001,7 +12453,21 @@ Accessibility: Black on white with underlines and boxes instead of colour, no mo
 
 Native: Refresh only the word field while typing, with the fast waveform, and the whole page when results arrive. Build the word index when the book is opened for the first time. On paper tablets, search the recognised handwriting too and say that it may miss words.
 
-Not user-tested yet.
+Tested: 3.7/5, ship-with-caveats. The list of whole sentences often answered me before I opened a page, and Back to page 44 meant I never worried about losing my place.
+Easy:
+- Whole sentences with chapter and page: the answer to “when to water” could be read in the list
+- Back to page 44 is in the same corner on every page found
+- “compsot” showed compost and said so
+- Two words that never meet are counted one by one, and each with a match is one press away
+Hard:
+- Chapter titles are not searched: “watering”, “sowing” and “harvest” are “not in this book”, although each is the title of a page
+- “How often should I water” stops at a page with one word to press, while “when to water” goes straight to the sentences
+- Typing stops after 24 letters without a word, and the cursor is hidden by then
+Open issues:
+- Major: a word that stands as a chapter title is reported as “not in this book” when no sentence has it.
+- No blind first-use result exists for this component yet, so the everyday bar is not shown to be met.
+- Minor: typing stops silently after 24 letters.
+- The slow redraw and ghosting of a real e-ink screen are not shown, so typing speed there is unknown.
 
 ---
 
@@ -13343,7 +13809,7 @@ Open issues:
 
 Start a machine step by step: it ticks what it can sense, you confirm what only a person can see.
 
-The start-up steps stand in order on the left, the current one is large on the right. Steps that a sensor can check tick themselves and show the value. For the others a drawing shows what right looks like, beside a button that says so in words. A step can be left open with a reason. If something that was done stops being true, such as a door that opens, its tick goes and the list returns to it. Start stays locked and names what is missing.
+The start-up steps stand in order on the left, the current one is large on the right. Steps that a sensor can check tick themselves and show the value. For the others a drawing shows what right looks like, beside a button that says so in words. Any step, also one that ticks itself, can be left open with a reason, and the list comes back to it at the end. If something that was done stops being true, such as a door that opens, its tick goes, production stops, and the list returns to it and says what to close. Start stays locked and names what is missing.
 
 - Path: components/panel/task-lists-on-panel
 - Usefulness: 24 of 100
@@ -13361,11 +13827,27 @@ Avoid it when:
 - Sharing out jobs on a machine: see kanban-on-panel
 - As the only protection against injury: the safety circuit has to work without the screen
 
-Accessibility: State is a tick, a number or an exclamation mark with words, never colour alone. Steps are named with their state. Sensed changes are announced. Keys are 66 to 88 px high for gloves, and the encoder reaches every step and confirms the current one. Gap: the drawings are not described beyond the sentence above them.
+Accessibility: State is a tick, a number or an exclamation mark with words, never colour alone. Steps are named with their state. Sensed changes are announced. Keys are 66 to 88 px high for gloves, and the encoder reaches every step and every reason and confirms the current one. A second press within half a second and a held press do nothing. Gap: the drawings are not described beyond the sentence above them.
 
 Native: Read the sensed steps from the controller and keep the lock in the controller, not in the screen. Qt Quick or a web panel: one model with state, value, time and person per step. Store every tick, reason and lost tick for the audit.
 
-Not user-tested yet.
+Tested: 3.5/5, needs-work. By touch it led me step by step without a doubt. With the encoder I turned to reread a step, pressed, and the press started.
+Easy:
+- Only one step asks for something at a time, and the big button says what I vouch for: "Oil level is right", not "Next"
+- Steps the machine can sense tick themselves with the reading beside them, 5.9 bar or Tested
+- When the door opened, the screen went there by itself: "Close door 2", with the time and the reason in red
+- A step left open is named beside Start, and the list returned to it after the last step
+Hard:
+- With the encoder, once all steps are done: turning moves the frame to a finished step, but the press still goes to Start production. Turning up to Oil level and pressing started production
+- After a step ticks itself, the next one appears with its confirm button live at once. A press 100 ms later confirmed the oil level unseen
+- Tool and First part are confirmed with the same button place one after the other. Fast doubles are ignored (450 ms), a steady rhythm is not
+- A finished step shows only the time, so the drawing cannot be compared again without taking the tick back
+Open issues:
+- blocker: with the focus on Start production, the encoder or Up / Down moves the frame in the list but not the focus, so the next press starts production. Seen with the keys and with the wheel; with the wheel after a mouse click, Start did not even show a focus ring. While running, the same press stops production
+- major: no guard when a step opens by itself after a sensed one: a press at that moment ticks a check nobody has made
+- minor: a finished step leaves half of the screen empty
+- No blind first-use test was available for this test
+- Gloves, glare and the feel of a real encoder cannot be tested in a browser
 
 ---
 

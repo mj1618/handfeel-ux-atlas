@@ -9,7 +9,7 @@
   body { background: var(--bg); color: var(--text); font: 24px/1.2 var(--font-ui); overflow: hidden; }
   .sbc { position: fixed; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px 20px; }
   .sbc button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; text-align: left; }
-  .sbc :focus { outline: none; } .sbc .is-cur, .sbc :focus-visible { box-shadow: 0 0 0 5px var(--bg), 0 0 0 10px var(--accent) !important; }
+  .sbc :focus { outline: none; } .sbc .is-cur, .sbc :focus-visible { box-shadow: 0 0 0 5px var(--bg), 0 0 0 10px var(--accent) !important; position: relative; z-index: 1; }
   .sbc [hidden] { display: none !important; }
   .sbc-top { display: flex; gap: 14px; height: 80px; flex: none; }
   .sbc-ask { flex: 1; min-width: 0; display: flex; align-items: center; gap: 18px; padding: 0 26px !important; border-radius: 40px; background: var(--accent) !important; color: var(--on-accent) !important; font-size: 28px !important; font-weight: 650 !important; } .sbc-ask svg { flex: none; }
@@ -64,7 +64,7 @@
     ['Fuel Stop North', 'Ring Road, open all night', 3, 'petrol station gas diesel fuel'], ['Corner Garage', 'High Street, open until 9 pm', 6, 'petrol station gas diesel fuel'], ['Riverside Fuel', 'Quay Street, open until 10 pm', 8, 'petrol station gas diesel'], ['Motorway Services', 'Junction 12, open all night', 14, 'petrol station gas diesel fuel coffee food toilet services'], ['Hilltop Fuel', 'Castle Hill, open until 8 pm', 19, 'petrol station gas diesel'], ['Westway Fuel', 'Park Avenue, open until 9 pm', 24, 'petrol station gas diesel'],
     ['The Daily Bean', 'Market Square, open until 6 pm', 5, 'coffee cafe food'], ['Station Coffee', 'Station Road, open until 7 pm', 7, 'coffee cafe'], ['Multi-storey car park', 'Market Square, 40 spaces free', 6, 'parking park']].map(([name, at, min, tags]) => ({ name, at, min, tags })).sort((a, b) => a.min - b.min);
   const look = finder(P, (p) => `${p.name} ${p.at} ${p.tags}`), by = (n) => P.find((p) => p.name.startsWith(n));
-  let car = 'drive', q = '', recent = ['Harlow & Webb', 'Northgate', 'Work', 'Home'].map(by), shown = recent, cur = 0, view = 'home', typing = false, hearing = false, timer, swapped = -999, line = '', going = null;
+  let car = 'drive', q = '', recent = ['Harlow & Webb', 'Northgate', 'Work', 'Home'].map(by), shown = recent, cur = -1, view = 'home', typing = false, hearing = false, timer, swapped = -999, line = '', lineWas = '', kept = null, going = null;
   const busy = () => performance.now() - swapped < 450, touch = () => { swapped = performance.now(); };
 
   function draw() {
@@ -77,53 +77,56 @@
     $('list').innerHTML = shown.slice(0, typing ? 2 : 4).map((p, i) => `<button type="button" class="sbc-place" data-i="${i}"><i aria-hidden="true">${i + 1}</i><span><b>${esc(p.name)}</b><small>${esc(p.at)}</small></span><em>${p.min}<small>min</small></em></button>`).join('');
     ring();
   }
-  const stops = () => (view === 'go' ? [$('undo'), $('again')] : typing ? [...$('kb').querySelectorAll('button'), ...$('list').children, $('type')] : [...$('list').children, $('ask'), $('type')]);
+  const stops = () => (view === 'go' ? [$('undo'), $('again')] : typing ? [...$('kb').querySelectorAll('button'), ...$('list').children, $('type')] : [$('type'), $('ask'), ...$('list').children]);
   let ringOn = false;
-  function ring() { document.querySelectorAll('.is-cur').forEach((n) => n.classList.remove('is-cur')); const l = stops(); cur = Math.max(0, Math.min(l.length - 1, cur)); if (ringOn) { l[cur].classList.add('is-cur'); if (!hf.preview) l[cur].focus({ preventScroll: true }); } }
+  function ring() { document.querySelectorAll('.is-cur').forEach((n) => n.classList.remove('is-cur')); const l = stops(); if (cur < 0) cur = view === 'go' || typing ? 0 : Math.max(0, l.findIndex((n) => n.classList.contains('sbc-place'))); cur = Math.min(l.length - 1, cur); if (ringOn) { l[cur].classList.add('is-cur'); if (!hf.preview) l[cur].focus({ preventScroll: true }); } }
 
   function find(text, spoken) {
-    q = text; const f = look(q), h = f.hits;
+    q = text; const f = look(q), said = split(q).join(' '), exact = said.includes(' ') ? f.hits.filter((p) => split(`${p.name} ${p.at}`).join(' ').includes(said)) : [], h = exact.length ? exact : f.hits; // “station road” is the street, not a petrol station on some road
     if (!h.length && spoken) { line = `<b>Nothing found for “${esc(q)}”.</b> These are your last places.`; shown = recent; view = 'home'; }
     else if (!q) { shown = recent; view = 'home'; line = ''; }
     else if (!spoken && (!h.length || f.fixed)) { shown = []; view = 'found'; line = `<b>No place has “${esc(q)}”.</b> Delete a letter.`; }
     else { shown = h; view = 'found'; line = h.length ? `<b>${esc(f.fixed || q)}</b>: ${h.length > (typing ? 2 : 4) ? `the nearest ${typing ? 2 : 4} of ${h.length}` : h.length === 1 ? '1 place' : `${h.length} places, nearest first`}` : ''; }
-    cur = 0; if (spoken) touch(); draw(); if (spoken) hf.announce($('line').textContent + (h.length ? `. 1, ${h[0].name}, ${h[0].min} minutes` : ''));
+    cur = -1; if (spoken) touch(); draw(); if (spoken) hf.announce($('line').textContent + (h.length ? `. 1, ${h[0].name}, ${h[0].min} minutes` : ''));
   }
-  function choose(p) { if (!p) return; going = { p, view, shown, line }; view = 'go'; typing = false; line = 'On the way'; cur = 0; ringOn = false; $('goTo').textContent = p.name; $('goHow').textContent = `${p.min} min, ${p.at.split(',')[0]}`; touch(); draw(); hf.announce(`Going to ${p.name}, ${p.min} minutes. Say not there to go back.`); }
-  function undo() { if (!going) return; ({ view, shown, line } = going); going = null; cur = 0; touch(); draw(); hf.announce('Stopped. Back to the places.'); }
-  function home() { stop(); q = ''; view = 'home'; shown = recent; line = ''; typing = false; cur = 0; touch(); draw(); }
-  function stop() { clearTimeout(timer); hearing = false; }
+  function choose(p) { if (!p) return; going = { p, view, shown, line }; view = 'go'; typing = false; line = 'On the way'; cur = -1; ringOn = false; $('goTo').textContent = p.name; $('goHow').textContent = `${p.min} min, ${p.at.split(',')[0]}`; touch(); draw(); hf.announce(`Going to ${p.name}, ${p.min} minutes. Say not there to go back.`); }
+  function undo() { if (!going) return; ({ view, shown, line } = going); going = null; cur = -1; touch(); draw(); hf.announce('Stopped. Back to the places.'); }
+  function home() { stop(); q = ''; view = 'home'; shown = recent; line = ''; typing = false; cur = -1; touch(); draw(); }
+  function stop() { clearTimeout(timer); if (hearing) line = lineWas; hearing = false; }
 
   const SAY = ['petrol station', 'harlow', 'coffee', 'the moon']; let said = 0;
-  function listen() { if (hearing) { stop(); return draw(); } if (view === 'go') { going = null; view = 'home'; shown = recent; } typing = false; hearing = true; line = 'Name, street, or “petrol station”'; draw(); timer = setTimeout(() => heard(SAY[said++ % 4]), 1900); }
+  function listen() { if (hearing) { stop(); return draw(); } typing = false; lineWas = line; hearing = true; line = 'Name, street, or “petrol station”'; draw(); timer = setTimeout(() => heard(SAY[said++ % 4]), 1900); }
   const NTH = [/^(number )?(one|1)$|first/, /^(number )?(two|2)$|second/, /^(number )?(three|3)$|third/, /^(number )?(four|4)$|fourth/];
+  const LITTLE = /^(the|a|an|my|me|to|for|in|on|at|i|we|please|nearest|closest|near|nearby|next|here|find|get|go|take|drive|want|need|would|like|is|there|where|somewhere|some|any|now)$/;
   function heard(t) {
     stop(); const w = t.toLowerCase().trim().replace(/[.?!]$/, '').replace(/^(take me to|go to|drive to|navigate to|find( me)?( a| an| the)?|search for|where is)\s+/, '');
     if (/^(undo|not there|stop|no)$/.test(w)) return view === 'go' ? undo() : home();
     if (/^(cancel|back)$/.test(w)) return home();
     const n = NTH.findIndex((r) => r.test(w)); if (n >= 0) { if (view === 'go' && going.shown[n]) undo(); if (shown[n] && n < 4) return choose(shown[n]); line = `There is no number ${n + 1}.`; return draw(); }
-    typing = false; going = null; find(w, true);
+    typing = false; going = null; const bare = split(w).filter((x) => !LITTLE.test(x)).join(' '); find(!look(w).hits.length && look(bare).hits.length ? bare : w, true);
   }
   hf.on('voice', heard);
 
+  // A note about the state of the car goes again when the state changes.
+  const pass = (note) => { if (line !== kept?.note) kept = { note, line }; line = kept.note = note; };
   $('ask').onclick = () => { if (!busy()) listen(); };
-  $('type').onclick = () => { if (car === 'drive') { stop(); line = '<b>Typing works when you have parked.</b> Say it instead.'; draw(); return hf.announce('Typing works when you have parked.'); } stop(); typing = !typing; if (typing) { q = ''; view = 'home'; shown = recent; going = null; } line = ''; cur = 0; draw(); };
+  $('type').onclick = () => { if (car === 'drive') { stop(); pass('<b>Typing works when you have parked.</b> Say it instead.'); draw(); return hf.announce('Typing works when you have parked.'); } stop(); typing = !typing; if (typing) { q = ''; view = 'home'; shown = recent; going = null; } line = ''; cur = -1; draw(); };
   $('list').onclick = (e) => { const b = e.target.closest('button'); if (b && !busy()) { stop(); choose(shown[b.dataset.i]); } };
-  $('undo').onclick = () => { if (!busy()) undo(); }; $('again').onclick = () => { if (!busy()) home(); };
-  document.querySelectorAll('[data-car]').forEach((b) => { b.onclick = () => { car = b.dataset.car; if (car === 'drive' && typing) { typing = false; if (q && shown.length) line = `<b>${esc(q)}</b>: typing stopped, you are driving`; else if (q) { shown = recent; view = 'home'; } if (!q || view === 'home') line = '<b>Typing stopped, you are driving.</b>'; cur = 0; } else line = view === 'found' ? line : ''; draw(); }; });
+  $('undo').onclick = () => { if (!busy()) { stop(); undo(); } }; $('again').onclick = () => { if (!busy()) home(); };
+  document.querySelectorAll('[data-car]').forEach((b) => { b.onclick = () => { car = b.dataset.car; if (car === 'drive' && typing) { typing = false; if (q && shown.length) pass(`<b>${esc(q)}</b>: typing stopped, you are driving`); else if (q) { shown = recent; view = 'home'; } if (!q || view === 'home') line = '<b>Typing stopped, you are driving.</b>'; cur = -1; } else if (car === 'park' && kept && line === kept.note) line = kept.line; draw(); }; });
   $('kb').innerHTML = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r, i) => `<div>${[...r].map((k) => `<button type="button" data-key="${k}">${k}</button>`).join('')}${i === 2 ? '<button type="button" data-key=" " class="w">space</button><button type="button" data-key="del" aria-label="Delete">⌫</button>' : ''}</div>`).join('');
   const key = (k) => find(k === 'del' ? q.slice(0, -1) : (q + k).replace(/^\s+/, ''));
   $('kb').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const at = [...$('kb').querySelectorAll('button')].indexOf(b); key(b.dataset.key); cur = at; ring(); };
 
-  const turn = (d) => { ringOn = true; const l = stops(), f = l.indexOf(document.activeElement); cur = l.some((n) => n.classList.contains('is-cur')) || f >= 0 ? Math.max(0, Math.min(l.length - 1, (f >= 0 ? f : cur) + d)) : 0; ring(); };
+  const turn = (d) => { ringOn = true; const l = stops(), f = l.indexOf(document.activeElement); cur = l.some((n) => n.classList.contains('is-cur')) || f >= 0 ? Math.max(0, Math.min(l.length - 1, (f >= 0 ? f : cur) + d)) : -1; ring(); };
   let acc = 0; addEventListener('wheel', (e) => { e.preventDefault(); acc += e.deltaY; while (Math.abs(acc) >= 40) { const d = Math.sign(acc); acc -= d * 40; turn(d); } }, { passive: false });
   addEventListener('pointerdown', () => { ringOn = false; document.querySelectorAll('.is-cur').forEach((n) => n.classList.remove('is-cur')); });
   addEventListener('keydown', (e) => {
     const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
     if (d) { e.preventDefault(); return turn(d); }
-    if (e.key === 'Escape') { if (hearing) { stop(); line = ''; draw(); } else if (view === 'go') undo(); else home(); }
+    if (e.key === 'Escape') { if (hearing) { stop(); draw(); } else if (view === 'go') undo(); else home(); }
     else if (e.key === 'Enter' && document.activeElement === document.body) { e.preventDefault(); if (ringOn) stops()[cur].click(); else turn(0); }
-    else if (typing && (/^[a-z ]$/i.test(e.key) || e.key === 'Backspace') && !(e.key === ' ' && document.activeElement !== document.body && document.activeElement.closest('button'))) { e.preventDefault(); key(e.key === 'Backspace' ? 'del' : e.key.toLowerCase()); }
+    else if (typing && (/^[a-z ]$/i.test(e.key) || e.key === 'Backspace') && !(e.key === ' ' && !q)) { e.preventDefault(); key(e.key === 'Backspace' ? 'del' : e.key.toLowerCase()); }
   });
 
   draw();

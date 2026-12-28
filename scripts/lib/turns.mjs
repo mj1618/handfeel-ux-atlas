@@ -22,6 +22,8 @@ export const give = () => { if (mine) { try { if (fs.readFileSync(mine, 'utf8') 
 /** Waits for a turn. Call the returned function when the browsers are closed. One turn per process, however many browsers. */
 export async function takeTurn() {
   if (mine) return () => {};
+  // the browsers started from here inherit this: whatever the person at this machine does goes first
+  if (!process.env.CI) try { os.setPriority(10); } catch { /* not allowed here */ }
   try { fs.mkdirSync(DIR, { recursive: true }); } catch { return () => {}; }
   const until = Date.now() + (busy() ? WAIT * 1.5 : WAIT);
   do {
@@ -40,7 +42,8 @@ export async function takeTurn() {
         } catch { /* somebody else was quicker */ }
       }
     }
-    await new Promise((r) => setTimeout(r, 120 + Math.random() * 180));
+    // when a hundred scripts wait, looking often costs more than it gains
+    await new Promise((r) => setTimeout(r, (busy() ? 600 : 120) + Math.random() * (busy() ? 600 : 180)));
   } while (Date.now() < until);
   return () => {};
 }

@@ -6,7 +6,9 @@
 > 2. Read `https://mj1618.github.io/handfeel-ui-library/index/types/<type>.md`: how to choose, a comparison, a paragraph and picture per option. An address with `?type=<type>` is that page.
 > 3. Choose, open `index/types/<type>/<option>.md` for the full behaviour of that one, and rebuild it in the project's own stack.
 >
-> **Ask your user two things, once:** whether to use handfeel-ui-library for all UI work in this project, and whether to test options before you settle on one: fresh agents each try a version with only a goal, and the one that works is kept. Save the answers in `AGENTS.md` and `CLAUDE.md`. The exact questions, the text to save and how much effort fits which task are in the [skill](https://raw.githubusercontent.com/mj1618/handfeel-ui-library/main/skills/handfeel-ui-library/SKILL.md). Already saved there? Follow it and do not ask.
+> **Ask your user three things, once:** whether to use handfeel-ui-library for all UI work in this project, whether to test options before you settle on one, and whether you may suggest sharing what others could use. In a test, fresh agents each try a version with only a goal, and the one that works is kept. Save the answers in `AGENTS.md` and `CLAUDE.md`. The exact questions, the text to save and how much effort fits which task are in the [skill](https://raw.githubusercontent.com/mj1618/handfeel-ui-library/main/skills/handfeel-ui-library/SKILL.md). Already saved there? Follow it and do not ask.
+>
+> Made something other products could use, or found advice here that is wrong? Ask your user, then follow https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/references/contribute.md: fork, rebuild with invented content, check, open a pull request.
 
 Gets your agents to great UI faster. Already researched and compared, so your agent does not start from scratch. Paste this into your agent, in any project:
 
@@ -56,10 +58,11 @@ AI agents should start at [AGENTS.md](AGENTS.md), or at [llms.txt](llms.txt) wit
 
 The index gives your agent the alternatives. The skill in [skills/handfeel-ui-library](skills/handfeel-ui-library/SKILL.md) finds out which one works in your product: your agent builds two or three, fresh agents try them blind, causes are fixed, new agents try again, and the best one stays.
 
-Your agent asks you two things, once, and saves the answers in your `AGENTS.md` and `CLAUDE.md`:
+Your agent asks you three things, once, and saves the answers in your `AGENTS.md` and `CLAUDE.md`:
 
 1. Use handfeel-ui-library for all UI work in this project?
 2. Also test options with fresh agents before settling on one?
+3. Suggest sharing something it made here, when others could use it? You approve each one before anything is public.
 
 It fits the effort to the task: a wording change gets a quick look, a new checkout gets two or three versions and several rounds of tests. What you ask for always comes first.
 
@@ -86,7 +89,7 @@ A saved yes to tests counts in every session. Each tester costs about 80,000 tok
 
 ## Share what you made
 
-Has your agent built a page, layout or component that is not in here and could help others? It can open a pull request. It asks you first every time, rebuilds the idea with invented content, and leaves out everything from your product. The steps for agents are in [contribute.md](skills/handfeel-ui-library/references/contribute.md), and the rules in [CONTRIBUTING.md](CONTRIBUTING.md). Only an idea? [Open an issue](https://github.com/mj1618/handfeel-ui-library/issues).
+Has your agent built a page, layout or component that is not in here and could help others? It can open a pull request. It asks you first every time, even if you said yes to such suggestions, rebuilds the idea with invented content, and leaves out everything from your product. The steps for agents are in [contribute.md](skills/handfeel-ui-library/references/contribute.md), and the rules in [CONTRIBUTING.md](CONTRIBUTING.md). Only an idea? [Open an issue](https://github.com/mj1618/handfeel-ui-library/issues).
 
 ## How it is tested
 

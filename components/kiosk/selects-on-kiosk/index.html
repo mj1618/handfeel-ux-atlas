@@ -22,15 +22,16 @@
   .slk .slk-t { padding: 20px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; text-align: left; border-radius: 22px; box-shadow: inset 0 0 0 2px var(--border); }
   .slk-t svg { color: var(--accent); } .slk-t b { display: block; font-size: 30px; line-height: 35px; letter-spacing: -.01em; } .slk-t small { display: block; margin-top: 4px; font-size: 24px; line-height: 28px; color: var(--text-muted); }
   .slk .slk-t.is-off { background: none; } .slk-t.is-off b, .slk-t.is-off svg { color: var(--text-muted); } .slk-t.is-told { box-shadow: inset 0 0 0 5px var(--text-muted) !important; } .slk-t.is-off small { color: var(--text); }
-  .slk-rows { display: flex; flex-direction: column; gap: 14px; }
-  .slk .slk-row { height: 100px; padding: 0 28px; border-radius: 18px; box-shadow: inset 0 0 0 2px var(--border); font-size: 30px; line-height: 36px; font-weight: 600; text-align: left; }
-  .slk-pages { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; text-align: center; font-size: 24px; color: var(--text-muted); } .slk-pages button { height: 84px; border-radius: 18px; font-size: 26px; font-weight: 650; box-shadow: inset 0 0 0 2px var(--border); } .slk-pages button:disabled { visibility: hidden; }
+  .slk-rows { display: flex; flex-direction: column; gap: 12px; }
+  .slk .slk-row { height: 84px; padding: 0 28px; border-radius: 18px; box-shadow: inset 0 0 0 2px var(--border); font-size: 30px; line-height: 34px; font-weight: 600; text-align: left; }
+  .slk-pages { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; text-align: center; font-size: 24px; color: var(--text-muted); } .slk-pages button { height: 80px; border-radius: 18px; font-size: 26px; font-weight: 650; box-shadow: inset 0 0 0 2px var(--border); } .slk-pages button:disabled { visibility: hidden; }
   .slk footer { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } .slk footer button { height: 88px; border-radius: 18px; background: none; box-shadow: inset 0 0 0 2px var(--border); font-size: 26px; font-weight: 600; }
   .slk-end { grid-row: 2; display: grid; align-content: center; justify-items: center; text-align: center; gap: 18px; font-size: 30px; line-height: 40px; }
   .slk-paper { width: 460px; padding: 34px 30px 40px; background: var(--surface); box-shadow: var(--shadow); clip-path: inset(0 -40px -60px); animation: slk-print 1s var(--ease-out); } .slk-paper strong { display: block; font-size: 132px; line-height: 144px; letter-spacing: -.03em; } .slk-paper span { display: block; } .slk-paper span:last-child { color: var(--text-muted); font-size: 26px; }
   @keyframes slk-print { from { transform: translateY(-60px); opacity: 0; } }
   .slk-bad { color: var(--bad); font-weight: 650; font-size: 32px; max-width: 560px; }
   .slk .slk-ok { margin-top: 22px; width: 460px; height: 110px; border-radius: 22px; background: var(--accent); color: var(--on-accent); font-size: 34px; font-weight: 700; }
+  .slk .slk-no { width: 460px; height: 88px; border-radius: 18px; background: none; box-shadow: inset 0 0 0 2px var(--border); font-size: 26px; font-weight: 600; } .slk-wait { font-size: 34px; line-height: 46px; } .slk-wait b { display: block; }
   .slk-idle { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: 28px; padding: 60px; text-align: center; background: var(--bg); font-size: 30px; } .slk-idle strong { font-size: 56px; }
   @media (prefers-reduced-motion: reduce) { .slk-paper { animation: none; } }
 </style>
@@ -57,33 +58,36 @@
     ['Start or change a business', 'biz', 15, 'F', 'What about your business?', ['Register a new business']],
     ['Something else', 'ask', 6, 'G', '', null, 'A person will help you'],
   ];
-  let step = 0, svc = null, what = '', page = 0, since = -1e4, left = 0, num = 17, tickets = 0, out, focusOn = false;
+  let step = 0, svc = null, what = '', page = 0, since = -1e4, left = 0, num = 17, tickets = 0, gone = '', out, focusOn = false;
   const PER = 6, wait = (m) => `Wait about ${m} min`;
   const go = (fn) => { fn(); since = performance.now(); if (!hf.preview && focusOn) document.querySelector('.slk h1,.slk-ok')?.focus({ preventScroll: true }); };
 
   function draw(told) {
     clearTimeout(out); $('foot').hidden = step !== 1;
     if (step === 0) {
-      $('head').innerHTML = `<h1 tabindex="-1">What do you need today?</h1><p>Touch one. You get a number.</p>`;
-      $('body').innerHTML = `<div class="slk-tiles">${S.map((s, i) => { const off = !s[3]; return `<button type="button" class="slk-t ${off ? 'is-off' : ''} ${told === i ? 'is-told' : ''}" data-s="${i}" ${off ? 'aria-disabled="true"' : ''}><svg width="46" height="46" viewBox="0 0 40 40" aria-hidden="true">${I[s[1]]}</svg><span><b>${s[0]}</b><small>${off ? s[4] : s[6] ? `${s[6]}, ${s[2]} min` : wait(s[2])}</small></span></button>`; }).join('')}</div>`;
+      if (gone) out = setTimeout(() => { gone = ''; $('head').querySelector('p').textContent = 'Touch one. You get a number.'; }, 10000);   // not for the next person
+      $('head').innerHTML = `<h1 tabindex="-1">What do you need today?</h1><p>${gone ? `Number ${gone} is cancelled. ` : ''}Touch one. You get a number.</p>`;
+      $('body').innerHTML = `<div class="slk-tiles">${S.map((s, i) => { const off = !s[3]; return `<button type="button" class="slk-t ${off ? 'is-off' : ''} ${told === i ? 'is-told' : ''}" data-s="${i}" ${off ? 'aria-disabled="true"' : ''}><svg width="46" height="46" viewBox="0 0 40 40" aria-hidden="true">${I[s[1]]}</svg><span><b>${s[0]}</b><small>${off ? s[4] : s[6] || wait(s[2])}</small></span></button>`; }).join('')}</div>`;
     } else if (step === 1) {
       const all = S[svc][5], pages = Math.ceil(all.length / PER), list = all.slice(page * PER, page * PER + PER);
       $('head').innerHTML = `<button type="button" class="slk-was" id="slk-was">${S[svc][0]}<span>Change</span></button><h1 tabindex="-1">${S[svc][4]}</h1>`;
       $('body').innerHTML = `<div class="slk-rows">${list.map((t) => `<button type="button" class="slk-row" data-w="${t}">${t}</button>`).join('')}${page === pages - 1 ? '<button type="button" class="slk-row" data-w="I am not sure">I am not sure</button>' : ''}${pages > 1 ? `<div class="slk-pages"><button type="button" data-p="-1" ${page ? '' : 'disabled'}>Previous</button><span>Page ${page + 1} of ${pages}</span><button type="button" data-p="1" ${page < pages - 1 ? '' : 'disabled'}>More</button></div>` : ''}</div>`;
       $('was').onclick = back;
     } else if (step === 2) {
-      $('head').innerHTML = '<h1 tabindex="-1">Printing your number</h1>'; $('body').innerHTML = '';
+      $('head').innerHTML = '<h1 tabindex="-1">Printing your number</h1>'; $('body').innerHTML = `<div class="slk-end slk-wait"><span><b>${S[svc][0]}</b>${what}</span></div>`;
     } else {
       const s = S[svc], noPaper = tickets % 2 === 0, n = s[3] + ' ' + num;
       $('head').innerHTML = `<h1 tabindex="-1">${noPaper ? 'Remember your number' : 'Take your number'}</h1>`;
-      $('body').innerHTML = `<div class="slk-end">${noPaper ? '<span class="slk-bad">The printer has no paper. Your place in the line is safe.</span>' : ''}<div class="slk-paper"><span>${s[0]}${what ? `<br>${what}` : ''}</span><strong>${n}</strong><span>${wait(s[2])}. Watch the screen in the hall.</span></div><button type="button" class="slk-ok">Done</button></div>`;
-      $('body').querySelector('.slk-ok').onclick = reset; hf.announce(`Your number is ${n}. ${wait(s[2])}.`);
-      out = setTimeout(reset, 15000);
+      $('body').innerHTML = `<div class="slk-end">${noPaper ? '<span class="slk-bad">The printer has no paper. Your place in the line is safe.</span>' : ''}<div class="slk-paper"><span>${s[0]}${what ? `<br>${what}` : ''}</span><strong>${n}</strong><span>${wait(s[2])}. Watch the screen in the hall.</span></div><button type="button" class="slk-ok">Done</button><button type="button" class="slk-no">Not right? Choose again</button></div>`;
+      $('body').querySelector('.slk-ok').onclick = reset; $('body').querySelector('.slk-no').onclick = () => { reset(n); hf.announce(`Number ${n} is cancelled`); }; hf.announce(`Your number is ${n}. ${wait(s[2])}.`);
+      out = setTimeout(reset, noPaper ? 60000 : 20000);   // a number that is only on the screen needs time to be written down
     }
   }
-  function print() { go(() => { step = 2; draw(); }); hf.announce('Printing your number'); out = setTimeout(() => go(() => { num++; tickets++; step = 3; draw(); }), 1100); }
+  /* While the question is open nothing behind it can be reached. */
+  function cover(on) { $('idle').hidden = !on; for (const id of ['head', 'body', 'foot']) $(id).inert = on; }
+  function print() { gone = ''; go(() => { step = 2; draw(); }); hf.announce('Printing your number'); out = setTimeout(() => go(() => { num++; tickets++; step = 3; draw(); }), 1100); }
   function back() { go(() => { step = 0; page = 0; draw(); }); }
-  function reset() { $('idle').hidden = true; go(() => { step = 0; svc = null; what = ''; page = 0; draw(); }); }
+  function reset(n) { gone = typeof n === 'string' ? n : ''; cover(false); go(() => { step = 0; svc = null; what = ''; page = 0; draw(); }); }
   $('body').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.s) {
@@ -102,18 +106,18 @@
   document.getElementById('slk').addEventListener('click', (e) => { if (performance.now() - since < 450) { e.stopPropagation(); e.preventDefault(); } }, true);
   /* Somebody walked away with a question open: ask, then start over for the next person. */
   let quiet = 0;
-  for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => { quiet = 0; }, true);
-  $('idle').querySelector('button').onclick = () => { $('idle').hidden = true; quiet = 0; };
+  for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => { if ($('idle').hidden) quiet = 0; }, true);
+  $('idle').onclick = () => { cover(false); quiet = 0; if (focusOn) document.querySelector('.slk h1').focus(); };
   setInterval(() => {
     if (hf.preview || hf.paused || step !== 1) { quiet = 0; return; }
-    quiet++; if (quiet === 30) { $('idle').hidden = false; hf.announce('Still there?'); if (focusOn) $('idle').querySelector('button').focus(); }
+    quiet++; if (quiet === 30) { cover(true); hf.announce('Still there?'); if (focusOn) $('idle').querySelector('button').focus(); }
     if (quiet >= 30) $('left').textContent = `This starts again in ${45 - quiet} seconds.`; if (quiet >= 45) { quiet = 0; reset(); }
   }, 1000);
   addEventListener('keydown', (e) => {
     focusOn = true; if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'Escape') { if (!$('idle').hidden) $('idle').querySelector('button').click(); else if (step === 1) $('back').click(); else if (step === 3) reset(); return; }
     const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault();
-    const all = [...document.querySelectorAll('.slk button')].filter((b) => b.offsetParent && !b.disabled && getComputedStyle(b).visibility !== 'hidden'), i = all.indexOf(document.activeElement);
+    const all = [...document.querySelectorAll('.slk button')].filter((b) => b.offsetParent && !b.closest('[inert]') && !b.disabled && getComputedStyle(b).visibility !== 'hidden'), i = all.indexOf(document.activeElement);
     const jump = step === 0 && /Up|Down/.test(e.key) && i >= 0 ? d * 2 : d; (all[i < 0 ? 0 : i + jump] || all[i])?.focus();
   });
   draw();

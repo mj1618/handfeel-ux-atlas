@@ -25,6 +25,7 @@
   .tln-live { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; } .tln-live > div:first-child { font-size: 84px; line-height: 92px; font-weight: 700; letter-spacing: -.03em; } .tln-live > div:first-child.word { font-size: 52px; line-height: 64px; } .tln-live span { font-size: 28px; font-weight: 500; letter-spacing: 0; color: var(--text-muted); }
   .tln-gauge { position: relative; height: 24px; margin: 18px 0 32px; border-radius: 4px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); } .tln-gauge u { position: absolute; top: 0; bottom: 0; left: 55%; width: 25%; background: color-mix(in oklab, var(--good) 45%, var(--surface)); } .tln-gauge i { position: absolute; top: -8px; bottom: -8px; width: 6px; margin-left: -3px; border-radius: 3px; background: var(--text); transition: left 400ms linear; } .tln-gauge span { position: absolute; top: 30px; font-size: 17px; transform: translateX(-50%); }
   .tln-pic { flex: 1; min-height: 0; display: grid; place-items: center; padding: 10px 0; } .tln-pic svg { width: 100%; height: 100%; max-height: 250px; } .tln-pic .t { font: 600 17px var(--font-ui); fill: var(--text); stroke: none; }
+  .tln-now .tln-cap { margin: 0 0 14px; font-size: 18px; line-height: 24px; text-align: center; }
   .tln .tln-start.stop { background: var(--bad); }
   .tln-keys { display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; } .tln-keys.three { grid-template-columns: 1fr; gap: 10px; }
   .tln .tln-key { min-height: 88px; border-radius: 8px; background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--border); font-size: 22px; font-weight: 650; } .tln .three .tln-key { min-height: 66px; } .tln .tln-key.main { background: var(--accent); color: var(--on-accent); box-shadow: none; }
@@ -45,16 +46,16 @@
   const $ = (id) => document.getElementById('tln-' + id), app = document.getElementById('tln');
   const TICK = '<svg width="24" height="24" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>', LO = 5.5, HI = 6.5;
   /* sensed: the machine knows, nobody has to press. The others need a person to look. */
-  /* What a good one looks like, next to the button that says it is. */
+  /* A drawing of how it should look, never a reading: the caption says so. */
   const line = 'fill="none" stroke="var(--text-muted)" stroke-width="3"', good = 'fill="color-mix(in oklab, var(--good) 40%, var(--surface))" stroke="var(--good)" stroke-width="3"';
   const PIC = {
     2: `<svg viewBox="0 0 320 170"><rect x="30" y="12" width="260" height="146" rx="6" fill="none" stroke="var(--warn)" stroke-width="5" stroke-dasharray="20 9"/><rect x="100" y="46" width="120" height="78" rx="6" ${line}/><text x="160" y="92" text-anchor="middle" class="t">Press 2</text></svg>`,
-    4: `<svg viewBox="0 0 320 170"><path d="M130 84h60v74h-60z" ${good} stroke-width="0"/><rect x="130" y="12" width="60" height="146" rx="16" ${line}/><path d="M118 56h84M118 116h84" fill="none" stroke="var(--bad)" stroke-width="5"/><text x="216" y="62" class="t">Highest</text><text x="216" y="122" class="t">Lowest</text></svg>`,
+    4: `<svg viewBox="0 0 320 170"><path d="M131 86h58v56a15 15 0 0 1-15 15h-28a15 15 0 0 1-15-15z" ${good}/><rect x="130" y="12" width="60" height="146" rx="16" ${line}/><path d="M118 56h84M118 116h84" fill="none" stroke="var(--bad)" stroke-width="5"/><text x="216" y="62" class="t">Highest</text><text x="216" y="122" class="t">Lowest</text></svg>`,
     6: `<svg viewBox="0 0 320 170"><rect x="60" y="14" width="200" height="142" rx="8" ${line}/>${[[92, 44], [228, 44], [92, 126], [228, 126]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="15" ${good}/>`).join('')}<text x="160" y="92" text-anchor="middle" class="t">4471</text></svg>`,
-    7: `<svg viewBox="0 0 320 170">${[30, 180].map((x, i) => `<path d="M${x} 24h34v62h76v34H${x}z" ${i ? line : good}/><text x="${x + 55}" y="152" text-anchor="middle" class="t">${i ? 'Sample' : 'Your part'}</text>`).join('')}</svg>`,
+    7: `<svg viewBox="0 0 320 170"><path d="M30 24h34v62h76v34H30z" ${good}/><path d="M180 24h34v62h76v34h-40l-7 13-8-13h-55z" fill="none" stroke="var(--bad)" stroke-width="3"/><text x="85" y="158" text-anchor="middle" class="t">Good</text><text x="235" y="158" text-anchor="middle" class="t">Burr: not good</text></svg>`,
   };
   const S = [
-    { t: 'Guard doors closed', sensed: 1, st: 'ok', val: 'Closed', big: () => door ? 'Closed' : 'Door 2 is open', help: 'Close both doors until they click.' },
+    { t: 'Guard doors closed', sensed: 1, st: 'ok', val: 'Closed', lost: 'Close door 2', now: 'Door 2 open', big: () => door ? 'Closed' : 'Door 2 is open', help: 'Push it until it clicks. This step ticks itself.' },
     { t: 'Main power on', sensed: 1, st: 'ok', val: '400 V', big: () => '400<span> V</span>', help: '' },
     { t: 'Floor around the press clear', do: 'Floor is clear', help: 'Look on all four sides. No parts, no oil, nobody inside the yellow line.' },
     { t: 'Air pressure 5.5 to 6.5 bar', sensed: 1, val: '', big: () => air.toFixed(1) + '<span> bar</span>', help: 'Open the blue valve on the left. This step ticks itself.' },
@@ -63,25 +64,25 @@
     { t: 'Tool 4471 bolted down', do: 'All four bolts are tight', help: 'Check the four bolts with the torque wrench, 60 Nm.' },
     { t: 'First part checked', do: 'First part is good', help: 'Compare it with the sample on the shelf. No burr on the edge.' },
   ];
-  let door = true, air = 4.1, estop = 0, on = 2, min = 582, ask = false, running = false, note = '', follow = true, slipped = false, dwell = 0;
-  const clock = () => `${Math.floor(min / 60)}:${String(Math.floor(min) % 60).padStart(2, '0')}`, left = () => S.filter((s) => s.st !== 'ok'), nextOf = (from = -1) => { const l = S.findIndex((s) => s.st === 'lost'); if (l >= 0) return l; const a = S.findIndex((s, i) => i > from && !s.st); return a >= 0 ? a : S.findIndex((s) => !s.st); };
+  let door = true, air = 4.1, estop = 0, on = 2, min = 582, ask = false, running = false, note = '', follow = true, slipped = false, dwell = 0, ajar = 0, pushed = 0;
+  const clock = () => `${Math.floor(min / 60)}:${String(Math.floor(min) % 60).padStart(2, '0')}`, left = () => S.filter((s) => s.st !== 'ok'), nextOf = (from = -1) => { const l = S.findIndex((s) => s.st === 'lost'); if (l >= 0) return l; const a = S.findIndex((s, i) => i > from && !s.st); const b = S.findIndex((s) => !s.st); return a >= 0 ? a : b >= 0 ? b : S.findIndex((s) => s.st === 'open'); };
   const ICON = (s, i) => s.st === 'ok' ? TICK : s.st ? '!' : i + 1, STATE = { ok: 'done', open: 'left open', lost: 'no longer true' };
 
   function draw() {
     const key = document.activeElement?.dataset?.k, s = S[on], l = left();
     $('time').textContent = clock(); $('count').textContent = running ? 'Running' : `${S.length - l.length} of ${S.length} done`;
-    $('list').innerHTML = S.map((x, i) => `<li><button class="tln-step ${x.st || ''} ${i === on && !(follow && (running || !l.length)) ? 'is-on' : ''}" data-i="${i}" data-k="s${i}" ${i === on ? 'aria-current="step"' : ''} aria-label="${i + 1}, ${x.t}, ${STATE[x.st] || 'to do'}"><i>${ICON(x, i)}</i><b>${x.t}</b><em>${x.st === 'lost' ? 'Open again' : x.st === 'open' ? 'Left open' : x.st === 'ok' ? x.val : x.sensed ? 'Automatic' : ''}</em></button></li>`).join('');
-    const state = s.st === 'ok' ? `<p class="ok">${s.sensed ? 'Checked by the machine' : `Confirmed at ${s.val}`}</p>` : s.st === 'lost' ? '<p class="lost">This was done, and is no longer true.</p>' : s.st === 'open' ? `<p class="open">Left open: ${s.why}</p>` : '';
-    const live = s.sensed ? `<div class="tln-live"><div class="${on === 3 || on === 1 ? '' : 'word'}" data-live>${s.big()}</div>${on === 3 ? `<div class="tln-gauge" aria-hidden="true"><u></u><i style="left:${gauge()}%"></i><span style="left:55%">5.5</span><span style="left:80%">6.5</span></div>` : ''}</div>` : `<div class="tln-pic" aria-hidden="true">${s.st === 'ok' ? '' : PIC[on] || ''}</div>`;
-    const keys = running ? '' : ask ? '<p style="margin-bottom:12px;color:var(--text)">Why not?</p><div class="tln-keys three"><button class="tln-key" data-k="w1" data-why="I do it later">I do it later</button><button class="tln-key" data-k="w2" data-why="Maintenance is called">Something is wrong, call maintenance</button><button class="tln-key" data-k="w3" data-why="">Back</button></div>'
-      : s.sensed ? (s.st || on === 3 || on === 5 ? '' : '') : s.st === 'ok' ? '<div class="tln-keys" style="grid-template-columns:1fr"><button class="tln-key" data-k="no" data-un>Take the tick back</button></div>' : `<div class="tln-keys"><button class="tln-key main" data-k="yes" data-yes>${s.do}</button><button class="tln-key" data-k="no" data-no>${s.st === 'open' ? 'Still open' : 'Not now'}</button></div>`;
+    $('list').innerHTML = S.map((x, i) => `<li><button class="tln-step ${x.st || ''} ${i === on && !(follow && (running || !l.length)) ? 'is-on' : ''}" data-i="${i}" data-k="s${i}" ${i === on ? 'aria-current="step"' : ''} aria-label="${i + 1}, ${x.t}, ${STATE[x.st] || 'to do'}${x.st === 'lost' ? `, ${x.now}` : ''}"><i>${ICON(x, i)}</i><b>${x.t}</b><em>${x.st === 'lost' ? x.now : x.st === 'open' ? 'Left open' : x.st === 'ok' ? x.val : x.sensed ? 'Automatic' : ''}</em></button></li>`).join('');
+    const state = s.st === 'ok' ? `<p class="ok">${s.sensed ? 'Checked by the machine' : `Confirmed at ${s.val}`}</p>` : s.st === 'lost' ? `<p class="lost">${s.why}</p>` : s.st === 'open' ? `<p class="open">${s.why}</p>` : '';
+    const live = s.sensed ? `<div class="tln-live"><div class="${on === 3 || on === 1 ? '' : 'word'}" data-live>${s.big()}</div>${on === 3 && !ask ? `<div class="tln-gauge" aria-hidden="true"><u></u><i style="left:${gauge()}%"></i><span style="left:55%">5.5</span><span style="left:80%">6.5</span></div>` : ''}</div>` : `<div class="tln-pic" aria-hidden="true">${s.st === 'ok' ? '' : PIC[on] || ''}</div>${s.st === 'ok' || ask || on === 7 ? '' : '<p class="tln-cap">How it should look</p>'}`;
+    const keys = running ? '' : ask ? '<p style="margin-bottom:12px;color:var(--text)">Why not?</p><div class="tln-keys three"><button class="tln-key" data-k="w1" data-why="to do later">I’ll do it later</button><button class="tln-key" data-k="w2" data-why="maintenance called">Something is wrong, call maintenance</button><button class="tln-key" data-k="w3" data-why="">Back</button></div>'
+      : s.sensed ? (s.st === 'ok' || s.st === 'lost' ? '' : `<div class="tln-keys" style="grid-template-columns:1fr"><button class="tln-key" data-k="no" data-no>${s.st === 'open' ? 'Still open' : 'Not now'}</button></div>`) : s.st === 'ok' ? '<div class="tln-keys" style="grid-template-columns:1fr"><button class="tln-key" data-k="no" data-un>Take the tick back</button></div>' : `<div class="tln-keys"><button class="tln-key main" data-k="yes" data-yes>${s.do}</button><button class="tln-key" data-k="no" data-no>${s.st === 'open' ? 'Still open' : 'Not now'}</button></div>`;
     $('start').classList.toggle('stop', running);
     if ((running || !l.length) && follow) $('now').innerHTML = running ? '<small>Tool 4471</small><h2>Production is running</h2><p>If a door opens, the press stops and that step opens again.</p>' : `<small>Start-up</small><h2>All ${S.length} steps are done</h2><p>The press is ready. Start is at the bottom right.</p>`;
-    else $('now').innerHTML = `<small>Step ${on + 1} of ${S.length}</small><h2>${s.t}</h2>${state || ''}${s.st === 'ok' ? '' : `<p>${s.help}</p>`}${live}${keys}`;
+    else $('now').innerHTML = `<small>Step ${on + 1} of ${S.length}</small><h2>${s.st === 'lost' ? s.lost : s.t}</h2>${state || ''}${s.st === 'ok' ? '' : `<p>${s.help}</p>`}${live}${keys}`;
     const o = l.filter((x) => x.st), ready = !l.length; $('start').classList.toggle('locked', !ready && !running); $('start').textContent = running ? 'Stop' : 'Start production'; $('start').setAttribute('aria-disabled', !ready && !running);
-    $('why').innerHTML = running ? '<b>Job 4471 is running.</b>' : ready ? '<b>Everything is checked.</b>' : `<b>${l.length} ${l.length === 1 ? 'step' : 'steps'} before you can start${o.length ? ':' : ''}</b>${o.map((x) => x.t.toLowerCase()).join(', ')}`;
+    $('why').innerHTML = running ? '<b>Job 4471 is running.</b>' : ready ? '<b>Everything is checked.</b>' : `<b>${l.length} ${l.length === 1 ? 'step' : 'steps'} before you can start</b>${o.map((x) => x.st === 'lost' ? `${x.now} now` : `Left open: ${x.t.toLowerCase()}`).join('<br>')}`;
     if (note) { $('why').innerHTML = `<b>${note}</b>`; }
-    if (key && !hf.preview) (app.querySelector(`[data-k="${key}"]`) || app.querySelector('[data-yes]') || app.querySelector('.tln-step.is-on')).focus({ preventScroll: true });
+    if (key && !hf.preview) (app.querySelector(`[data-k="${key}"]`) || app.querySelector('[data-yes]') || app.querySelector('.tln-step.is-on') || $('start')).focus({ preventScroll: true });
   }
   const gauge = () => Math.max(2, Math.min(98, 55 + (air - LO) * 25)), tell = (t) => { if (!hf.preview) hf.announce(t); };
   function go(i, mine) { on = Math.max(0, Math.min(S.length - 1, i)); ask = false; follow = !mine; dwell = 0; note = ''; }
@@ -91,36 +92,38 @@
   app.addEventListener('click', (e) => {
     const b = e.target.closest('button'), d = b?.dataset, s = S[on]; if (!b || (app.calm || 0) > performance.now()) return;
     if (d.i) { go(+d.i, true); if (!S[on].st) follow = true; } else if ('yes' in d) { app.calm = performance.now() + 450; s.st = 'ok'; s.val = clock(); s.why = ''; note = ''; tell(`${s.t}: confirmed`); follow = true; advance(); } else if ('un' in d) { s.st = ''; s.val = ''; tell('Tick taken back'); }
-    else if ('no' in d) ask = true; else if (d.why !== undefined) { ask = false; app.calm = performance.now() + 450; if (d.why) { s.st = 'open'; s.why = `${d.why}, ${clock()}`; tell(`${s.t}: left open`); advance(); } }
-    else if (b === $('start')) { if (running) { running = false; note = 'Stopped.'; } else if (left().length) { const x = S.findIndex((q) => q.st === 'lost'), y = x >= 0 ? x : S.findIndex((q) => q.st !== 'ok'); go(y, true); follow = true; tell(`Not yet. First: ${S[y].t}`); note = `First: ${S[y].t.toLowerCase()}`; } else { running = true; follow = true; note = ''; tell('Production started'); } }
+    else if ('no' in d) { ask = true; draw(); return app.querySelector('[data-why]').focus({ preventScroll: true }); } else if (d.why !== undefined) { ask = false; app.calm = performance.now() + 450; if (d.why) { s.st = 'open'; s.why = `Left open at ${clock()}: ${d.why}`; tell(`${s.t}: left open`); advance(); } }
+    else if (b === $('start')) { app.calm = performance.now() + 450; if (running) { running = false; dwell = 0; note = `Production stopped at ${clock()}.`; tell('Production stopped'); } else if (left().length) { const x = S.findIndex((q) => q.st === 'lost'), y = x >= 0 ? x : S.findIndex((q) => q.st !== 'ok'); go(y, true); follow = true; tell(`Not yet. Do this first: ${S[y].st === 'lost' ? S[y].lost : S[y].t}`); note = `Not yet. Do this first: ${S[y].lost && S[y].st === 'lost' ? S[y].lost : S[y].t}`; } else { running = true; follow = true; note = ''; tell('Production started'); } }
     draw();
   });
 
   /* The machine around the screen. Pressure climbs while somebody opens the valve, the stop button is pressed and pulled,
      and once, near the end, a colleague opens a door. In a product these are signals. */
   function machine(dt) {
-    min += dt / 12; dwell += dt; if (note && dwell > 4) note = '';
+    min += dt / 12; dwell += dt; if (note && dwell > 4) { note = ''; if (!ask) draw(); }
     if (S[3].st !== 'ok' && (on === 3 || air > 4.1)) { air = Math.min(5.9, air + dt * .22); if (air >= LO) return sensed(3, air.toFixed(1) + ' bar'); }
     if (S[3].st === 'ok') { air = Math.min(5.9, air + dt * .1); S[3].val = air.toFixed(1) + ' bar'; }
-    if (on === 5 && S[5].st !== 'ok') { const n = dwell > 7 ? 2 : dwell > 4 ? 1 : 0; if (n !== estop) { estop = n; if (n === 2) return sensed(5, 'Tested'); tell('Pressed. Pull it out again'); } }
+    if (on === 5 && S[5].st !== 'ok') { pushed += dt; const n = pushed > 7 ? 2 : pushed > 4 ? 1 : 0; if (n !== estop) { estop = n; if (n === 2) return sensed(5, 'Tested'); tell('Pressed. Pull it out again'); } }
     if (!slipped && S[6].st === 'ok' && dwell > 1.5) { slipped = true; flip(false); return; }
-    if (!door && dwell > 9 && on === 0) return flip(true);
+    if (!door && (ajar += dt) > 9) return flip(true);
     const live = app.querySelector('[data-live]'); if (live) { live.innerHTML = S[on].big(); const n = app.querySelector('.tln-gauge i'); if (n) n.style.left = gauge() + '%'; } $('time').textContent = clock(); const r = app.querySelector('[data-i="3"] em'); if (S[3].st === 'ok' && r) r.textContent = S[3].val;
   }
-  function flip(shut) { door = shut; dwell = 0; if (shut) sensed(0, 'Closed'); else { S[0].st = 'lost'; running = false; go(0); tell('Door 2 is open. Close it to go on.'); draw(); } }
+  function flip(shut) { door = shut; dwell = 0; ajar = 0; if (shut) sensed(0, 'Closed'); else { S[0].st = 'lost'; S[0].why = running ? `Production stopped at ${clock()}: the door opened.` : `The door opened at ${clock()}, so the tick is gone.`; tell(`${running ? 'Production stopped. ' : ''}Door 2 is open. Close it to go on.`); running = false; go(0); draw(); } }
 
-  let turn = 0; const step = (d) => { go(on + d, true); if (!S[on].st) follow = true; draw(); const a = document.activeElement; if (a?.dataset?.i) app.querySelector(`[data-i="${on}"]`).focus({ preventScroll: true }); tell(`${on + 1}, ${S[on].t}, ${STATE[S[on].st] || 'to do'}`); };
+  let turn = 0; const step = (d) => { if (ask) { const k = [...app.querySelectorAll('[data-why]')], i = k.indexOf(document.activeElement); return k[Math.max(0, Math.min(k.length - 1, i + d))].focus({ preventScroll: true }); } go(on + d, true); if (!S[on].st) follow = true; draw(); const a = document.activeElement; if (a?.dataset?.i) app.querySelector(`[data-i="${on}"]`).focus({ preventScroll: true }); tell(`${on + 1}, ${S[on].t}, ${STATE[S[on].st] || 'to do'}`); };
   addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); turn += e.deltaY; if (Math.abs(turn) >= 40) { step(Math.sign(turn)); turn = 0; } }, { passive: false });
   addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); return step(e.key === 'ArrowDown' ? 1 : -1); } if (e.key === 'Escape' && ask) { ask = false; return draw(); }
-    if (/^Arrow(Left|Right)$/.test(e.key)) { const k = [...$('now').querySelectorAll('button')], i = k.indexOf(document.activeElement); e.preventDefault(); return k[Math.max(0, Math.min(k.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)))]?.focus(); }
+    /* Holding the encoder down must not confirm the next step, or start the press. */
+    if (e.repeat && (e.key === 'Enter' || e.key === ' ')) return e.preventDefault();
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); return step(e.key === 'ArrowDown' ? 1 : -1); } if (e.key === 'Escape' && ask) { ask = false; draw(); return app.querySelector('[data-no]')?.focus({ preventScroll: true }); }
+    if (/^Arrow(Left|Right)$/.test(e.key)) { const k = [...$('now').querySelectorAll('button'), $('start')], i = k.indexOf(document.activeElement); e.preventDefault(); return k[Math.max(0, Math.min(k.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)))]?.focus(); }
     if (e.key === 'd') return flip(!door);
     /* Pressing the encoder confirms the step in front, wherever the focus was left in the list. */
     if (e.key === 'Enter' && (!app.contains(document.activeElement) || document.activeElement.dataset.i)) { e.preventDefault(); $('now').querySelector('[data-yes]')?.click(); }
   });
   draw();
   if (hf.preview) { S[2].st = 'ok'; S[2].val = '9:42'; on = 3; air = 4.9; draw(); }
-  if (!hf.preview || !hf.reducedMotion) setInterval(() => { if (hf.paused) return; if (hf.preview) { machine(.25); if (S[on].do && dwell > 2.5) { app.querySelector('[data-yes]')?.click(); dwell = 0; } if (S[7].st === 'ok' && dwell > 4) { [2, 3, 4, 5, 6, 7].forEach((i) => { S[i].st = ''; S[i].val = ''; }); S[2].st = 'ok'; S[2].val = '9:42'; air = 4.4; estop = 0; slipped = false; min = 582; go(3); draw(); } } else machine(.25); }, 250);
+  if (!hf.preview || !hf.reducedMotion) setInterval(() => { if (hf.paused) return; if (hf.preview) { machine(.25); if (S[on].do && dwell > 2.5) { app.querySelector('[data-yes]')?.click(); dwell = 0; } if (S[7].st === 'ok' && dwell > 4) { [2, 3, 4, 5, 6, 7].forEach((i) => { S[i].st = ''; S[i].val = ''; }); S[2].st = 'ok'; S[2].val = '9:42'; air = 4.4; estop = 0; pushed = 0; slipped = false; min = 582; go(3); draw(); } } else machine(.25); }, 250);
 })();
 </script>
 <!-- handfeel:component:end -->

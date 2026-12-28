@@ -20,7 +20,7 @@
 
   /* a card per thing. What lies behind it shows that there is more than one */
   .wn-slot { position: relative; margin-bottom: 7px; transform: scale(.95); transition: transform var(--dur-1) var(--ease-out); } .wn-slot.on { transform: none; } .wn-slot.pile { margin-bottom: 17px; }
-  .wn-slot.pile::before, .wn-slot.pile::after { content: ""; position: absolute; left: 9px; right: 9px; bottom: -5px; height: 24px; border-radius: 0 0 17px 17px; background: color-mix(in srgb, var(--text) 13%, var(--bg)); } .wn-slot.pile::before { left: 20px; right: 20px; bottom: -10px; background: color-mix(in srgb, var(--text) 24%, var(--bg)); }
+  .wn-slot.pile::before, .wn-slot.pile::after { content: ""; position: absolute; left: 9px; right: 9px; bottom: -5px; height: 24px; border-radius: 0 0 17px 17px; background: color-mix(in srgb, var(--text) 13%, var(--bg)); } .wn-slot.pull::before, .wn-slot.pull::after { visibility: hidden; } .wn-slot.pile::before { left: 20px; right: 20px; bottom: -10px; background: color-mix(in srgb, var(--text) 24%, var(--bg)); }
   .wn-slot:has(.ask) .wn-bin { background: var(--warn); } .wn-bin { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; gap: 5px; padding-right: 15px; border-radius: 19px; background: var(--bad); color: var(--bg); font-size: 14px; font-weight: 650; visibility: hidden; } .wn-slot.pull .wn-bin { visibility: visible; }
   .wn-card { position: relative; z-index: 1; display: block; width: 100%; min-height: 72px; padding: 9px 13px 11px; border-radius: 19px; background: var(--surface-2); text-align: left; touch-action: pan-y; outline-offset: -3px; }
   .wn .wn-card { font-weight: 400; } .wn-slot.on .wn-card { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 70%, var(--surface-2)); }
@@ -33,7 +33,7 @@
 
   /* one notification */
   .wn-one { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; padding: 0 12px 16px; outline: 0; touch-action: pan-y; } .wn-one .wn-top { padding: 0 6px 0 0; }
-  .wn-back { display: flex; align-items: center; gap: 1px; min-height: 40px; min-width: 40px; padding: 0 10px 0 0; background: none; font-size: 14px; } .wn .wn-back { color: var(--accent); }
+  .wn-back { display: flex; align-items: center; gap: 1px; min-height: 40px; min-width: 40px; padding: 0 10px 0 0; background: none; border-radius: 20px; outline-offset: -4px; font-size: 14px; } .wn .wn-back { color: var(--accent); }
   .wn-one h2 { margin: 0 6px 3px; font-size: 18px; line-height: 21px; font-weight: 650; overflow-wrap: anywhere; } .wn-one p { margin: 0 6px 10px; } .wn-one p.say { margin-bottom: 3px; } .wn-one small { display: block; margin: 0 6px 10px; font-size: 13px; line-height: 17px; color: var(--text-muted); }
   .wn-acts { display: grid; gap: 6px; } .wn-acts.two { grid-template-columns: 1fr 1fr; margin-bottom: 6px; } .wn-acts.two .wn-b { padding: 0 6px; }
 
@@ -72,7 +72,7 @@
     clearTimeout(timer); view = v; const had = root.contains(document.activeElement), y = keep ? $('.wn-list')?.scrollTop : null, n = open;
     if (v === 'list' && !list.length) v = view = 'none';
     root.innerHTML = {
-      list: () => `<section class="wn-list ${keep ? '' : 'in'}" tabindex="-1" aria-label="${count()} notifications">${top(`<b>${count()} new</b>`)}${list.map(card).join('')}${list.every((n) => n.ask || n.say) ? '<p class="wn-end">Questions stay until you answer.</p>' : B('clear', 'Clear all news') + '<p class="wn-end">Cleared here is cleared on your phone too.</p>'}</section>`,
+      list: () => `<section class="wn-list ${keep ? '' : 'in'}" tabindex="-1" aria-label="${count()} ${count() === 1 ? 'notification' : 'notifications'}">${top(`<b>${count()} new</b>`)}${list.map(card).join('')}${list.every((n) => n.ask || n.say) ? '<p class="wn-end">Questions stay until you answer.</p>' : B('clear', 'Clear all news') + '<p class="wn-end">Cleared here is cleared on your phone too.</p>'}</section>`,
       one: () => `<section class="wn-one in" tabindex="-1">${top(back('All'))}<h2>${esc(n.title)}</h2>` + (n.more
         ? n.more.map(([who, when, t]) => `<p class="say"><b>${who}</b> ${esc(t)}</p><small>${when}</small>`).join('') + `<small>${n.rest} older updates are on your phone.</small>`
         : `<p>${esc(n.full)}</p>`)
@@ -99,18 +99,20 @@
   }
   let turn = 0, rest = 0;
   function crown(dy) {
+    touched = performance.now();
     if (view === 'one') { root.firstElementChild.scrollTop += dy; return; }
     if (view !== 'list') return;
     turn += dy; clearTimeout(rest); rest = setTimeout(() => { turn = 0; }, 250); if (Math.abs(turn) < 40) return;
     const to = cur + Math.sign(turn); turn = 0;
     if (to >= list.length) { const l = $('.wn-list'); steer = performance.now() + 400; l.scrollTo({ top: 1e5, behavior: hf.reducedMotion ? 'instant' : 'smooth' }); return; }
-    if (to < 0) return; go(to); const n = list[to]; hf.announce(n.gone || `${n.kind}. ${n.title}. ${n.text}`);
+    if (to < 0) return; go(to); if (document.activeElement?.closest?.('.wn-slot')) $$('.wn-slot')[to].querySelector('button')?.focus({ preventScroll: true }); const n = list[to]; hf.announce(n.gone || `${n.kind}. ${n.title}. ${n.text}`);
   }
   addEventListener('wheel', (e) => { e.preventDefault(); crown(e.deltaY); }, { passive: false });
 
   /* clearing leaves a line with Undo where the card was, so nothing jumps under the finger */
-  function clear(i) { const n = list[i]; if (!n || n.gone) return; const word = n.ask || n.say ? 'At 11:40' : 'Cleared'; n.gone = word; hf.announce(`${n.title}. ${word}. Undo is possible for 5 seconds.`); show('list', true); clearTimeout(n.t); n.t = setTimeout(() => drop(n), 5000); }
-  function drop(n) { if ($('.wn-slot.pull') || document.activeElement?.matches('.wn-gone button:focus-visible')) { n.t = setTimeout(() => drop(n), 1500); return; } const i = list.indexOf(n); if (i < 0) return; list.splice(i, 1); delete n.gone; if (n.ask || n.say) later++; if (cur > i) cur--; if (view === 'list') show('list', true); }
+  function clear(i) { const n = list[i]; if (!n || n.gone) return; const word = n.ask || n.say ? 'Back at 11:40' : 'Cleared'; n.gone = word; hf.announce(`${n.title}. ${word}. Undo is possible for 5 seconds.`); show('list', true); clearTimeout(n.t); n.t = setTimeout(() => drop(n), 5000); }
+  let touched = 0; // the cards below a line move up when it goes, so it waits until the finger and the crown rest
+  function drop(n) { if (performance.now() - touched < 1500 || $('.wn-slot.pull') || document.activeElement?.matches('.wn-gone button:focus-visible')) { n.t = setTimeout(() => drop(n), 1500); return; } if (last) last.was = last.was.filter((x) => x !== n); const i = list.indexOf(n); if (i < 0) return; list.splice(i, 1); delete n.gone; if (n.ask || n.say) later++; if (cur > i) cur--; if (view === 'list') show('list', true); }
   function settle() { const l = last; last = null; if (l.later) later++; if (l.after) hf.announce(l.after); show('list'); }
   function finish(o) { const i = list.indexOf(open); last = { ...o, was: list.slice(), cur }; list = list.filter((x) => (o.all ? x.ask || x.say : x !== open)); cur = o.all ? 0 : Math.max(0, Math.min(i, list.length - 1)); hf.announce(`${o.head}. ${o.text}. Undo is possible for 5 seconds.`); show('said'); }
   function check() { show('wait'); const k = ++checks; timer = setTimeout(() => { if (k === 1) return show('error'); if (k === 2) { list.push(extra); hf.announce('1 new notification'); return show('list'); } hf.announce('Nothing new'); show('none'); }, 1100); }
@@ -128,7 +130,7 @@
 
   /* swipe a card to the left: past a third it goes */
   let d = null, moved = false;
-  root.addEventListener('pointerdown', (e) => { moved = false; const c = e.target.closest('.wn-card'); d = c && { c, s: c.parentElement, x: e.clientX, y: e.clientY, id: e.pointerId, dx: 0 }; });
+  root.addEventListener('pointerdown', (e) => { moved = false; touched = performance.now(); const c = e.target.closest('.wn-card'); d = c && { c, s: c.parentElement, x: e.clientX, y: e.clientY, id: e.pointerId, dx: 0 }; });
   root.addEventListener('pointermove', (e) => {
     if (!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x, dy = e.clientY - d.y;
     if (!d.on) { if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) { d = null; return; } if (dx > -8) return; d.on = true; moved = true; d.c.setPointerCapture(e.pointerId); d.s.classList.add('pull'); }
@@ -138,7 +140,7 @@
   addEventListener('pointerup', () => drop1(true)); addEventListener('pointercancel', () => drop1(false));
   root.addEventListener('focusin', (e) => { const s = e.target.closest('.wn-slot'); if (s && e.target.matches(':focus-visible') && +s.dataset.i !== cur) { cur = +s.dataset.i; mark(); } });
   addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (view === 'list') document.activeElement?.blur?.(); crown(e.key === 'ArrowDown' ? 40 : -40); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); crown(e.key === 'ArrowDown' ? 40 : -40); if (view === 'list') $$('.wn-slot')[cur]?.querySelector('button')?.focus({ preventScroll: true }); }
     else if (e.key === 'Escape') act.back();
     else if ((e.key === 'Delete' || e.key === 'Backspace') && view === 'list') clear(cur);
     else if (e.key === 'Enter' && !e.repeat && !e.target.closest?.('button')) { const b = view === 'list' ? $$('.wn-slot')[cur]?.querySelector('button') : $('.wn-b'); if (b && e.timeStamp > calm) { calm = e.timeStamp + 350; act[b.dataset.do](b); } }

@@ -18,14 +18,14 @@
   .tlw .tlw-mic { width: 44px; height: 40px; border-radius: 20px; background: var(--accent); color: var(--on-accent); } .tlw .tlw-mic:focus-visible { outline-color: var(--text); outline-offset: 1px; }
   .tlw svg { display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .tlw-list { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 0 7px 14px; list-style: none; scrollbar-width: none; overscroll-behavior: contain; } .tlw-list::-webkit-scrollbar, .tlw-over::-webkit-scrollbar { display: none; }
-  .tlw-row { display: grid; grid-template-columns: 46px 1fr; min-height: 54px; margin-bottom: 4px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
+  .tlw-row { display: grid; grid-template-columns: 41px 1fr; min-height: 54px; margin-bottom: 4px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
   .tlw-row button { min-height: 54px; } .tlw-row > button:focus-visible { border-radius: 16px; }
   .tlw-box { display: block; width: 26px; height: 26px; margin: 0 auto; border-radius: 50%; border: 2.5px solid var(--text-muted); }
-  .tlw .tlw-open { text-align: left; padding: 6px 10px 7px 0; min-width: 0; }
+  .tlw .tlw-open { text-align: left; padding: 6px 10px 7px 5px; min-width: 0; }
   .tlw-open b, .tlw-got b { display: block; font-size: 15px; line-height: 18px; font-weight: 600; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .tlw small { display: block; font-size: 13px; line-height: 17px; color: var(--text-muted); } .tlw small.late { color: var(--bad); font-weight: 600; }
-  .tlw-row.got { background: transparent; } .tlw .tlw-got { grid-column: 1 / -1; display: grid; grid-template-columns: 46px 1fr 48px; align-items: center; text-align: left; }
-  .tlw-got b { color: var(--text-muted); font-weight: 500; -webkit-line-clamp: 1; } .tlw-got small { color: var(--good); font-weight: 600; } .tlw-got i { font-style: normal; font-size: 14px; font-weight: 600; color: var(--accent); }
+  .tlw-row.got { background: transparent; } .tlw .tlw-got { grid-column: 1 / -1; display: grid; grid-template-columns: 41px 1fr 46px; align-items: center; text-align: left; padding: 6px 0 7px; } .tlw-got > span:nth-child(2) { padding-left: 5px; min-width: 0; }
+  .tlw-got b { color: var(--text-muted); font-weight: 500; } .tlw-got small { color: var(--good); font-weight: 600; } .tlw-got i { font-style: normal; font-size: 14px; font-weight: 600; color: var(--accent); }
   .tlw-got .tlw-box { background: var(--good); border-color: var(--good); color: var(--bg); display: grid; place-items: center; } .tlw-got.moved .tlw-box { background: none; border-color: var(--accent); color: var(--accent); } .tlw-got.moved small { color: var(--accent); }
   .tlw-note { padding: 8px 10px; text-align: center; font-size: 13px; line-height: 17px; color: var(--text-muted); }
   .tlw-note b { display: block; font-size: 18px; line-height: 22px; color: var(--text); margin: 14px 0 4px; }
@@ -54,10 +54,10 @@
   /* The demo's clock stands still: Monday 28 December, 10:09. */
   const $ = (id) => document.getElementById('tlw-' + id), app = document.getElementById('tlw'), esc = (t) => t.replace(/[&<]/g, (c) => ({ '&': '&amp;', '<': '&lt;' })[c]);
   const DAYS = ['Today', 'Tomorrow', 'Monday'], TICK = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>', GO = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
-  let id = 0; const T = (t, sub, day = 0, late = 0) => ({ id: ++id, t, sub, day, late, got: '' });
+  let id = 0; const T = (t, sub, day = 0, late = 0) => ({ id: ++id, t, sub, day, late, got: '', p: late ? 'New website' : / [ap]m$/.test(sub) ? 'Spring catalogue' : sub });
   let tasks = [T('Approve the photo budget', '3 days late', 0, 1), T('Send the product list', 'New website'), T('Choose the cover photo', 'Spring catalogue'), T('Call the printer about paper prices', '2:00 pm'), T('Check the delivery prices for Tasmania and New Zealand before the next team meeting', 'New website'), T('Sign the parcel for Aisha', 'Office'),
     T('Renew the website address', 'New website', 1), T('Prepare the team meeting', 'Office', 1), T('Read the catalogue once more', 'Spring catalogue', 1)];
-  let day = 0, timer, over = '', did = [0, 0], heardN = 0, before = null, hush = 0;
+  let day = 0, newest = 0, timer, over = '', did = [0, 0], heardN = 0, before = null, hush = 0;
 
   const show = () => tasks.filter((t) => t.day === day || (t.got && t.from === day));
   function draw(key) {
@@ -67,18 +67,18 @@
     $('list').innerHTML = l.map((t) => t.got
       ? `<li class="tlw-row got"><button class="tlw-got ${t.day !== t.from ? 'moved' : ''}" data-undo="${t.id}" data-k="t${t.id}" aria-label="${esc(t.t)}: ${t.got}. Undo"><span class="tlw-box">${t.day !== t.from ? GO : TICK}</span><span><b>${esc(t.t)}</b><small>${t.got}</small></span><i>Undo</i></button></li>`
       : `<li class="tlw-row"><button data-tick="${t.id}" data-k="t${t.id}" aria-label="Done: ${esc(t.t)}"><span class="tlw-box"></span></button><button class="tlw-open" data-open="${t.id}" data-k="o${t.id}"><b>${esc(t.t)}</b><small class="${t.late ? 'late' : ''}">${t.sub}</small></button></li>`).join('')
-      + (open ? '' : `<li class="tlw-note"><b>${l.length || did[day] ? 'All done' : 'Nothing planned'}</b>${day ? '' : `${tasks.filter((t) => t.day === 1).length} tasks are due tomorrow`}</li>`)
+      + (open ? '' : `<li class="tlw-note"><b>${l.length || did[day] ? 'All done' : 'Nothing planned'}</b>${day ? '' : ((n) => `${n} ${n === 1 ? 'task is' : 'tasks are'} due tomorrow`)(tasks.filter((t) => t.day === 1).length)}</li>`)
       + `<li><button class="tlw-pill" data-day="${1 - day}" data-k="day">${day ? 'Back to today' : 'See tomorrow'}</button></li><li class="tlw-note">Later days are on your phone</li>`;
     if (key && !over && !hf.preview) (app.querySelector(`[data-k="${key}"]`) || app.querySelector('.tlw-list button'))?.focus({ preventScroll: true });
   }
   /* The row itself says what happened and takes it back. It leaves after 6 seconds, and not while the list is being used. */
   function settle() { clearTimeout(timer); timer = setTimeout(() => { if (performance.now() - hush < 1500) return settle(); did[day] += tasks.filter((t) => t.got === 'Done').length; tasks = tasks.filter((t) => t.got !== 'Done'); tasks.forEach((t) => { t.got = ''; }); draw(); }, 6000); }
   function finish(t) { t.from = t.day; t.got = 'Done'; t.at = performance.now(); draw('t' + t.id); hf.announce(`Done: ${t.t}. Tap again to undo.`); settle(); }
-  function move(t, to, label) { t.from = t.day; t.was = [t.sub, t.late]; if (to === t.day) { t.sub = label; t.late = 0; t.got = 'Today, ' + label; } else { t.day = to; t.late = 0; t.sub = to === 1 ? 'New website' : 'Monday'; t.got = to === 1 ? 'Tomorrow' : 'Next Monday'; } t.at = performance.now(); close(); draw('t' + t.id); hf.announce(`${t.t}: moved to ${t.got}`); settle(); }
+  function move(t, to, label) { t.from = t.day; t.was = [t.sub, t.late]; if (to === t.day) { t.sub = label; t.late = 0; t.got = 'Today, ' + label; } else { t.day = to; t.late = 0; t.sub = t.p; t.got = to === 1 ? 'Tomorrow' : 'Next Monday'; } t.at = performance.now(); close(); draw('t' + t.id); app.querySelector('.tlw-list :focus')?.scrollIntoView({ block: 'nearest' }); hf.announce(`${t.t}: moved to ${t.got}`); settle(); }
   function undo(t) { if (performance.now() - t.at < 500) return; t.day = t.from; if (t.was) { [t.sub, t.late] = t.was; t.was = null; } t.got = ''; draw('t' + t.id); hf.announce('Taken back'); }
 
   function sheet(name, html, focus) { over = name; $('over').className = 'tlw-over' + (name === 'task' ? '' : ' mid'); $('over').hidden = false; $('over').innerHTML = html; $('over').scrollTop = 0; $('over').setAttribute('aria-label', name === 'task' ? 'Task' : 'New task'); if (!hf.preview) $('over').querySelector(focus || 'button')?.focus({ preventScroll: true }); }
-  function close(key) { over = ''; clearTimeout(listen.t); $('over').hidden = true; if (key && !hf.preview) app.querySelector(`[data-k="${key}"]`)?.focus({ preventScroll: true }); }
+  function close(key) { over = ''; clearTimeout(listen.t); $('over').hidden = true; if (newest) { app.querySelector(`[data-tick="${newest}"]`)?.scrollIntoView({ block: 'nearest' }); newest = 0; } if (key && !hf.preview) app.querySelector(`[data-k="${key}"]`)?.focus({ preventScroll: true }); }
   function detail(t) {
     before = 'o' + t.id;
     sheet('task', `<button class="tlw-back" data-close><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6"/></svg>${DAYS[day]}</button><h2>${esc(t.t)}</h2><small class="${t.late ? 'late' : ''}">${t.sub}</small><button class="tlw-pill main" data-fin="${t.id}">Done</button><p>Do it later</p>${day ? '' : `<button class="tlw-pill two" data-to="0" data-id="${t.id}">This evening<span>6 pm</span></button><button class="tlw-pill two" data-to="1" data-id="${t.id}">Tomorrow<span>Tue</span></button>`}<button class="tlw-pill two" data-to="2" data-id="${t.id}">Next Monday<span>4 Jan</span></button>`);
@@ -86,22 +86,24 @@
   /* The demo has no microphone: it "hears" these in turn. */
   const SAID = [['Send Aisha the photos', 1], ['Order more parcel tape', 0], null];
   function listen() {
-    before = 'mic'; const s = SAID[heardN++ % 3];
+    before = 'mic';
     sheet('hear', '<h2>Say the task</h2><small>and the day, if it has one</small><div class="tlw-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fill"></div><button class="tlw-pill" data-close>Cancel</button>'); hf.announce('Listening');
-    clearTimeout(listen.t);
-    listen.t = setTimeout(() => {
-      if (!s) { hf.announce('I heard nothing'); return sheet('miss', '<h2>I heard nothing</h2><small>No task was added.</small><div class="fill"></div><button class="tlw-pill main" data-mic>Try again</button><button class="tlw-pill" data-close>Cancel</button>'); }
-      const t = T(s[0], 'Just added', s[1]); tasks.splice(tasks.findIndex((x) => x.day === s[1] && !x.late), 0, t);
-      hf.announce(`Added for ${DAYS[s[1]].toLowerCase()}: ${s[0]}`); draw();
-      sheet('added', `<small style="margin-bottom:4px">Added to your list</small><h2>${s[0]}</h2><span class="tlw-when">${DAYS[s[1]]}</span><div class="fill"></div><button class="tlw-pill" data-flip="${t.id}">${s[1] ? 'Make it today' : 'Make it tomorrow'}</button><div class="tlw-two"><button class="tlw-pill" data-drop="${t.id}">Undo</button><button class="tlw-pill main" data-close>OK</button></div>`, '[data-close]');
-    }, hf.preview ? 1600 : 1900);
+    clearTimeout(listen.t); listen.t = setTimeout(() => heard(SAID[heardN++ % 3]), hf.preview ? 1600 : 1900);
   }
+  function heard(s) {
+      if (!s) { hf.announce('I heard nothing'); return sheet('miss', '<h2>I heard nothing</h2><small>No task was added.</small><div class="fill"></div><button class="tlw-pill main" data-mic>Try again</button><button class="tlw-pill" data-close>Cancel</button>'); }
+      const t = T(s[0], 'Just added', s[1]); const i = tasks.findIndex((x) => x.day === s[1] && !x.late); tasks.splice(i < 0 ? tasks.length : i, 0, t); newest = t.id;
+      hf.announce(`Added for ${DAYS[s[1]].toLowerCase()}: ${s[0]}`); draw();
+      sheet('added', `<small style="margin-bottom:4px">Added to your list</small><h2>${esc(s[0])}</h2><span class="tlw-when">${DAYS[s[1]]}</span><div class="fill"></div><button class="tlw-pill" data-flip="${t.id}">${s[1] ? 'Make it today' : 'Make it tomorrow'}</button><div class="tlw-two"><button class="tlw-pill" data-drop="${t.id}">Undo</button><button class="tlw-pill main" data-close>OK</button></div>`, '[data-close]');
+  }
+  hf.on('voice', (raw) => { clearTimeout(listen.t); before = 'mic'; const w = raw.trim().replace(/[.!?]+$/, '').replace(/^(add|remind me to)\s+/i, ''), m = /^(.*?)\s*\b(today|tomorrow)$/i.exec(w), t = m ? m[1] : w; heard(t && [t[0].toUpperCase() + t.slice(1), m && /tomorrow/i.test(m[2]) ? 1 : 0]); });
+  function turn(d) { day = d; tasks = tasks.filter((t) => t.got !== 'Done'); tasks.forEach((t) => { t.got = ''; }); draw('first'); $('list').scrollTop = 0; }
   $('mic').dataset.k = 'mic'; $('mic').onclick = listen;
   app.addEventListener('click', (e) => {
     const b = e.target.closest('button'), d = b?.dataset; if (!b) return; hush = performance.now(); const by = (n) => tasks.find((t) => t.id === +n);
     if (d.tick) finish(by(d.tick)); else if (d.undo) undo(by(d.undo)); else if (d.open) detail(by(d.open));
     else if (d.fin) { close(); finish(by(d.fin)); } else if (d.to) move(by(d.id), +d.to, ['6 pm', 'tomorrow', 'Monday'][d.to]);
-    else if (d.day) { day = +d.day; tasks = tasks.filter((t) => t.got !== 'Done'); tasks.forEach((t) => { t.got = ''; }); draw('day'); $('list').scrollTop = 0; }
+    else if (d.day) turn(+d.day);
     else if ('mic' in d) listen(); else if (d.drop) { tasks = tasks.filter((t) => t.id !== +d.drop); draw(); close('mic'); hf.announce('Not added'); }
     else if (d.flip) { const t = by(d.flip); t.day = 1 - t.day; draw(); b.textContent = t.day ? 'Make it today' : 'Make it tomorrow'; $('over').querySelector('.tlw-when').textContent = DAYS[t.day]; hf.announce(DAYS[t.day]); }
     else if ('close' in d) close(before);
@@ -110,7 +112,7 @@
   const top = () => over ? $('over') : $('list');
   addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); hush = performance.now(); top().scrollTop += e.deltaY; }, { passive: false });
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { if (over) close(before); return; } const d = { ArrowDown: 1, ArrowUp: -1 }[e.key], side = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d && !side) return; e.preventDefault(); hush = performance.now();
+    if (e.key === 'Escape') { if (over) close(before); else if (day) turn(0); return; } const d = { ArrowDown: 1, ArrowUp: -1 }[e.key], side = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d && !side) return; e.preventDefault(); hush = performance.now();
     const at = document.activeElement; if (side) { const r = at?.closest?.('.tlw-row'); r?.querySelector(side > 0 ? '.tlw-open' : '[data-tick]')?.focus(); return; }
     const all = [...(over ? $('over').querySelectorAll('button') : app.querySelectorAll('.tlw-mic, [data-tick], [data-undo], .tlw-list .tlw-pill'))], i = all.indexOf(at.dataset?.open ? app.querySelector(`[data-tick="${at.dataset.open}"]`) : at);
     const n = all[Math.max(0, Math.min(all.length - 1, i < 0 ? (over ? 0 : 1) : i + d))]; n?.focus({ preventScroll: true }); n?.scrollIntoView({ block: 'nearest' });

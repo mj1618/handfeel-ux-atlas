@@ -31,11 +31,12 @@
   .pn .pn-more { position: absolute; z-index: 2; right: 4px; top: 6px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 22px; color: var(--text-muted); }
   .pn-acts { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 13px 13px; } .pn .pn-b { display: flex; align-items: center; justify-content: center; gap: 7px; flex: 1 1 0; min-width: max-content; min-height: 44px; padding: 0 14px; border-radius: 22px; background: var(--surface-2); font-weight: 600; } .pn .pn-b.go { background: var(--accent); color: var(--on-accent); }
   .pn-reply { display: flex; gap: 8px; padding: 0 13px 10px; } .pn-reply input { flex: 1; min-width: 0; height: 46px; padding: 0 16px; border: 1px solid var(--border); border-radius: 23px; background: var(--bg); font-size: 16px; user-select: text; -webkit-user-select: text; } .pn-reply input::placeholder { color: var(--text-muted); opacity: 1; } .pn .pn-reply button { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+  .pn-send { margin: 0 13px 13px; min-height: 44px; padding: 12px 4px; font-weight: 600; color: var(--text-muted); }
   .pn-fail { display: flex; align-items: center; gap: 8px; margin: 0 13px 10px; color: var(--bad); font-weight: 600; }
 
   .pn-note { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 6px 6px 16px; border-radius: 22px; background: color-mix(in srgb, var(--surface) 72%, transparent); } .pn-note > span { flex: 1; min-width: 0; font-weight: 600; } .pn-note small { display: block; font-size: 13px; line-height: 17px; font-weight: 400; } .pn .pn-note button { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 22px; background: var(--surface); font-weight: 600; }
   .pn-times { display: flex; gap: 6px; padding: 6px; border-radius: 22px; background: color-mix(in srgb, var(--surface) 72%, transparent); } .pn .pn-times button { flex: 1; min-height: 46px; padding: 4px 8px; border-radius: 18px; background: var(--surface); font-weight: 600; font-size: 14px; line-height: 17px; text-align: center; }
-  .pn-head { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 6px 4px 4px; } .pn-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 17px; line-height: 21px; overflow-wrap: anywhere; } .pn-head h2 .ic { vertical-align: -4px; margin-right: 6px; } .pn .pn-pill { display: flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 14px; border-radius: 22px; background: var(--surface); font-weight: 600; font-size: 14px; }
+  .pn-head { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 6px 4px 4px; } .pn-head h2 { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; margin: 0; font-size: 16px; line-height: 20px; overflow-wrap: anywhere; } .pn .pn-pill { display: flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 12px; border-radius: 22px; background: var(--surface); font-weight: 600; font-size: 14px; }
   .pn-rest { margin: 0 0 16px; padding: 4px 8px; font-size: 14px; } .pn-quiet .pn-open { padding-top: 10px; padding-bottom: 10px; min-height: 60px; } .pn-quiet strong { font-weight: 500; font-size: 15px; }
   .pn .pn-all { display: block; min-height: 46px; margin: 14px auto 0; padding: 0 24px; border-radius: 23px; background: var(--surface); font-weight: 600; }
   .pn-none { padding: 40px 30px; text-align: center; } .pn-none .ic { width: 34px; height: 34px; } .pn-none b { display: block; margin: 6px 0 2px; font-size: 20px; line-height: 26px; }
@@ -67,9 +68,9 @@
 
   function item(n) {
     if (n.pick) return `<div class="pn-item" data-id="${n.id}"><div class="pn-times" role="group" aria-label="When should it come back?">${[['in 1 hour', '11:40 am'], ['this evening', '6 pm'], ['tomorrow', '9 am tomorrow']].map(([a, b]) => `<button data-do="at" data-t="${b}">${a[0].toUpperCase() + a.slice(1)}</button>`).join('')}</div></div>`;
-    if (n.said) return `<div class="pn-item" data-id="${n.id}"><div class="pn-note"><span>${esc(n.said)}<small>${esc(n.sub || '')}</small></span>${n.later ? B('pick', 'Change', '', '') : ''}${n.busy ? '' : B('undo', 'Undo', 'undo', '')}</div></div>`;
+    if (n.said) return `<div class="pn-item" data-id="${n.id}"><div class="pn-note"><span>${esc(n.said)}<small>${esc(n.sub || '')}</small></span>${n.sent ? '' : (n.later ? B('pick', 'Change', '', '') : '') + B('undo', 'Undo', 'undo', '')}</div></div>`;
     const body = `<span class="pn-icon" style="--h:${n.h || 'var(--text-muted)'}">${ic(n.icon)}</span><span><strong>${esc(n.title)}</strong>${n.text ? `<span class="t">${esc(n.text)}</span>` : ''}<small>${n.when}</small></span>`;
-    const acts = !n.full ? '' : (n.fail ? `<div class="pn-fail" role="alert">${ic('offline')}No connection. Your answer was not sent.</div><div class="pn-acts">${B('send', 'Try again', '', 'pn-b go', `data-t="${esc(n.fail)}"`)}${B('nofail', 'Change it')}</div>`
+    const acts = !n.full ? '' : n.busy ? `<p class="pn-send">Sending “${esc(n.busy)}”</p>` : (n.fail ? `<div class="pn-fail">${ic('offline')}No connection. Your answer was not sent.</div><div class="pn-acts">${B('send', 'Try again', '', 'pn-b go', `data-t="${esc(n.fail)}"`)}${B('nofail', 'Change it')}</div>`
       : (n.yes ? `<div class="pn-acts">${B('yes', 'Approve', '', 'pn-b go')}${B('no', 'Decline')}</div>` : '')
       + (n.quick ? `<div class="pn-acts">${n.quick.map((q) => B('send', esc(q), '', 'pn-b go', `data-t="${esc(q)}"`)).join('')}</div><form class="pn-reply"><input aria-label="Reply to ${n.to}" placeholder="Reply to ${n.to}" autocomplete="off" value="${esc(n.typed || '')}"><button aria-label="Send">${ic('send')}</button></form>` : '')
       + (n.id === 'leave' && !n.wide ? '' : `<div class="pn-acts">${B('later', 'Later', 'clock')}${n.ask ? '' : B('mute', 'Mute', 'pause') + B('clear', 'Clear', 'x')}</div>`));
@@ -80,7 +81,7 @@
   const unfolded = (n) => `<section data-id="${n.id}" aria-label="${esc(n.title)}"><div class="pn-head"><h2>${ic(n.icon)}${esc(n.title)}</h2>${B('mute', 'Mute', 'pause', 'pn-pill')}${B('fold', 'Less', 'chevron-up', 'pn-pill')}</div>${n.more.map(([who, when, t]) => `<div class="pn-item"><div class="pn-card"><button class="pn-open" data-do="page" style="grid-template-columns:minmax(0,1fr);padding-right:16px"><span><strong>${who}</strong><span class="t">${esc(t)}</span><small>${when}</small></span></button></div></div>`).join('')}<p class="pn-rest">${n.rest ? `${n.rest} older updates are in the app.` : 'That is all of them.'}</p></section>`;
 
   function show(focus) {
-    const had = document.activeElement, key = focus || (root.contains(had) && had.closest('[data-id]') ? [had.closest('[data-id]').dataset.id, had.dataset.do] : null), y = $('.pn-shade')?.scrollTop || 0;
+    const had = document.activeElement, caret = !focus && had?.matches?.('.pn-reply input') ? [had.selectionStart, had.selectionEnd] : null, key = focus || (root.contains(had) && had.closest('[data-id]') ? [had.closest('[data-id]').dataset.id, had.dataset.do] : null), y = $('.pn-shade')?.scrollTop || 0;
     const loud = list.filter((n) => !n.quiet), quiet = list.filter((n) => n.quiet), news = list.filter((n) => !n.ask && !n.said);
     const one = (n) => (n.unfold ? unfolded(n) : item(n));
     root.innerHTML = `<div class="pn-shade" ${page ? 'inert' : ''}><header class="pn-clock"><span>Monday 28 December</span><b>10:40</b></header>
@@ -90,16 +91,24 @@
     if (!page) $('.pn-shade').scrollTop = y; else if (y) $('.pn-shade').scrollTop = y; fresh = '';
     if (hf.preview) return;
     if (page) $('.pn-app').focus({ preventScroll: true });
-    else if (key) { const box = $(`[data-id="${key[0]}"]`); (box?.querySelector(`[data-do="${key[1]}"]:not([tabindex="-1"])`) || box?.querySelector('button:not([tabindex="-1"])') || $('.pn-shade button'))?.focus({ preventScroll: true }); }
+    else if (key) { const box = $(`[data-id="${key[0]}"]`); const field = caret && box?.querySelector('.pn-reply input'); if (field) { field.focus({ preventScroll: true }); field.setSelectionRange(...caret); } else (box?.querySelector(`[data-do="${key[1]}"]:not([tabindex="-1"])`) || box?.querySelector('button:not([tabindex="-1"])') || $('.pn-shade button'))?.focus({ preventScroll: true }); }
     if (!list.length && !arrive) arrive = setTimeout(() => { if (list.length) { arrive = 0; return; } list.push(extra); fresh = 'pay'; hf.announce(`New. ${extra.title}. ${extra.text}`); show(); }, 4000);
   }
-  let later = [];
-  /* What was done stands where the card was for five seconds, with Undo. Then the line goes. */
-  function say(n, said, sub, o = {}) { page = null; Object.assign(n, { said, sub, later: o.later, unfold: false, pick: false, done: o.done }); held = null; hf.announce(`${said}. ${sub || ''}`); clearTimeout(n.t); n.t = setTimeout(() => gone(n), o.ms || 5000); show([n.id, 'undo']); }
-  function gone(n) { if (n.pick || document.activeElement?.closest(`[data-id="${n.id}"]`)?.contains(document.activeElement) && document.activeElement.matches(':focus-visible')) { n.t = setTimeout(() => gone(n), 1500); return; } if (n.later) later.push(n); list = list.filter((x) => x !== n && x.batch !== n); if (n.done) hf.announce(n.done); show(); }
+  let later = [], touched = 0;
+  /* What was done stands where the card was for five seconds, with Undo. Then it is final. The line goes only when nobody is
+     reading, typing or pressing elsewhere: the cards below it move up, and must not do that under a finger. */
+  function say(n, said, sub, o = {}) { page = null; Object.assign(n, { said, sub, later: o.later, unfold: false, pick: false, done: o.done, sent: 0 }); held = null; hf.announce(`${said}. ${sub || ''}`); clearTimeout(n.t); n.t = setTimeout(() => gone(n), o.ms || 5000); show([n.id, 'undo']); }
+  function gone(n) { if (n.pick || document.activeElement?.closest(`[data-id="${n.id}"]`)?.contains(document.activeElement) && document.activeElement.matches(':focus-visible')) { n.t = setTimeout(() => gone(n), 1500); return; }
+    if (!n.sent) { n.sent = 1; if (n.later) later.push(n); if (n.done) { n.sub = n.done; hf.announce(n.done); } }
+    if (page || d || performance.now() - touched < 1200 || document.activeElement?.matches('.pn-reply input') || list.some((x) => !x.said && (x.wide || x.unfold || x.fail || x.busy))) {
+      const row = $(`.pn-shade [data-id="${n.id}"]`), at = row?.contains(document.activeElement);
+      if (row?.querySelector('button')) { const next = row.nextElementSibling; row.outerHTML = item(n); if (at) next?.querySelector('.pn-open')?.focus({ preventScroll: true }); }
+      n.t = setTimeout(() => gone(n), 600); return;
+    }
+    list = list.filter((x) => x !== n && x.batch !== n); show(); }
   function send(n, text) {
-    if (!text.trim()) return; page = null; const first = !fails++; n.full = true; n.said = 'Sending'; n.sub = text; n.busy = true; show();
-    setTimeout(() => { n.busy = false; n.said = ''; if (first) { n.fail = text; hf.announce('No connection. Your answer was not sent.'); return show([n.id, 'send']); } n.fail = ''; say(n, `Answered “${text}”`, `${n.to} gets it in 5 seconds`, { done: `${n.to} has your answer` }); }, 900);
+    if (!text.trim()) { $(`[data-id="${n.id}"] input`)?.focus(); return; } page = null; const first = !fails++; n.full = true; n.busy = text; n.fail = ''; show();
+    setTimeout(() => { n.busy = ''; if (first) { n.fail = text; hf.announce('No connection. Your answer was not sent.'); return show([n.id, 'send']); } n.fail = ''; say(n, `Answered “${text}”`, `${n.to} gets it in 5 seconds`, { done: `${n.to} has your answer` }); }, 900);
   }
   const act = {
     open: (n) => { if (held) { held = null; return show(); } if (n.more) { n.unfold = true; hf.announce(`${n.title}, unfolded`); return show([n.id, 'fold']); } page = n; show(); },
@@ -110,10 +119,11 @@
     later: (n) => say(n, 'Back at 11:40 am', n.title, { later: 1 }), pick: (n) => { clearTimeout(n.t); n.pick = true; show([n.id, 'at']); }, at: (n, b) => say(n, `Back at ${b.dataset.t}`, n.title, { later: 1 }),
     mute: (n) => say(n, 'Muted until tomorrow', n.title), clear: (n) => say(n, 'Cleared', n.title),
     all: () => { const news = list.filter((n) => !n.ask && !n.said), [first, ...others] = news; others.forEach((n) => { n.batch = first; }); first.rest0 = list.slice(); list = list.filter((n) => !others.includes(n)); const k = list.filter((n) => n.ask && !n.said).length; say(first, `${news.length} cleared`, k ? `${k} ${k === 1 ? 'question stays' : 'questions stay'} until you answer` : 'Nothing is waiting for you'); },
-    undo: (n) => { clearTimeout(n.t); if (n.rest0) { const now = list; list = n.rest0.filter((x) => now.includes(x) || x.batch === n); n.rest0 = null; } list.forEach((x) => { if (x.batch === n) x.batch = null; }); n.said = ''; n.later = 0; n.pick = false; hf.announce('Undone'); show([n.id, 'open']); },
+    undo: (n) => { clearTimeout(n.t); if (n.rest0) { const now = list; list = n.rest0.filter((x) => now.includes(x) || x.batch === n); n.rest0 = null; } list.forEach((x) => { if (x.batch === n) x.batch = null; }); n.said = ''; n.later = 0; n.pick = false; n.sent = 0; hf.announce('Undone'); show([n.id, 'open']); },
   };
   let calm = 0, moved = false;
-  root.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (moved || !b || e.timeStamp < calm) return; calm = e.timeStamp + 300; act[b.dataset.do](list.find((n) => n.id === b.closest('[data-id]')?.dataset.id), b); });
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (moved || !b || e.timeStamp < calm) return; const n = list.find((x) => x.id === b.closest('[data-id]')?.dataset.id); if (n?.busy) return; calm = e.timeStamp + 300; act[b.dataset.do](n, b); });
+  ['pointerdown', 'keydown', 'scroll'].forEach((k) => root.addEventListener(k, () => { touched = performance.now(); }, true));
   root.addEventListener('submit', (e) => { e.preventDefault(); send(list.find((n) => n.id === e.target.closest('[data-id]').dataset.id), $('.pn-reply input').value); });
   root.addEventListener('input', (e) => { const n = list.find((x) => x.id === e.target.closest('[data-id]')?.dataset.id); if (n) n.typed = e.target.value; });
   root.addEventListener('contextmenu', (e) => { if (e.target.closest('.pn-open')) e.preventDefault(); });
@@ -121,7 +131,7 @@
   /* A short swipe to the left opens the two choices, a long one clears (or puts a question off). Holding opens the card. */
   let d = null;
   root.addEventListener('pointerdown', (e) => {
-    moved = false; const o = e.target.closest('.pn-open'), box = o?.closest('.pn-item[data-id]'); if (!box || e.button) return; const n = list.find((x) => x.id === box.dataset.id);
+    moved = false; const o = e.target.closest('.pn-open'), box = o?.closest('.pn-item[data-id]'); if (!box || e.button) return; const n = list.find((x) => x.id === box.dataset.id); if (n.busy) return;
     d = { n, box, c: box.querySelector('.pn-card'), x: e.clientX, y: e.clientY, id: e.pointerId, from: held === n.id ? (n.ask ? -84 : -166) : 0, dx: 0, t: setTimeout(() => { if (!d) return; d = null; moved = true; if (!n.full) { n.full = n.wide = true; show([n.id, 'more']); } setTimeout(() => { moved = false; }, 700); }, 520) };
   });
   root.addEventListener('pointermove', (e) => {
@@ -136,8 +146,8 @@
   }
   addEventListener('pointerup', () => lift(true)); addEventListener('pointercancel', () => lift(false));
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { if (page) act.back(); else if (held) { held = null; show(); } else { const u = list.find((n) => n.unfold); if (u) act.fold(u); } return; }
-    const o = e.target.closest?.('.pn-open'), id = o?.closest('.pn-item[data-id]')?.dataset.id; if (!id) return; const n = list.find((x) => x.id === id);
+    if (e.key === 'Escape') { if (page) act.back(); else if (held) { held = null; show(); } else { const u = list.find((n) => n.unfold), w = list.find((n) => n.wide && !n.said && !n.busy && $(`[data-id="${n.id}"]`)?.contains(document.activeElement)); if (w) act.more(w); else if (u) act.fold(u); } return; }
+    const o = e.target.closest?.('.pn-open, .pn-more')?.parentElement.querySelector('.pn-open'), id = o?.closest('.pn-item[data-id]')?.dataset.id; if (!id) return; const n = list.find((x) => x.id === id); if (n.busy) return;
     if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); act[n.ask ? 'later' : 'clear'](n); }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const all = [...root.querySelectorAll('.pn-open')], to = all[all.indexOf(o) + (e.key === 'ArrowDown' ? 1 : -1)]; if (to) { e.preventDefault(); to.focus(); } }
   });

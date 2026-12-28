@@ -37,6 +37,7 @@ function sync() {
 }
 
 if (!type) {
+  $('agent-page').hidden = true; // no text page for it either
   document.title = 'Not here | handfeel-ui-library';
   main.innerHTML = '<div class="empty"><h3>There is no such page yet.</h3><p>The library is still growing. <a class="btn" href="./">See all components</a></p></div>';
 } else {

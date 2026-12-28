@@ -20,7 +20,7 @@
   .tcw-now { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
   .tcw-open { fill: var(--bg); stroke: var(--accent); stroke-width: 3; }
   .tcw-dot { fill: var(--accent); stroke: var(--bg); stroke-width: 2.5; }
-  .tcw-key { fill: var(--text-muted); font-size: 13px; font-weight: 600; }
+  .tcw-key { fill: var(--text-muted); font-size: 13px; font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; }
   .tcw-rule { stroke: var(--text); stroke-width: 1.5; }
   .tcw-msg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0 16px; text-align: center; background: var(--bg); }
   .tcw-msg[hidden] { display: none; }
@@ -70,22 +70,30 @@
     const s = v(), n = end(), whole = at >= n, o = s.open;
     [...$('tabs').children].forEach((b, i) => { b.setAttribute('aria-checked', i === view); b.tabIndex = i === view ? 0 : -1; });
     $('msg').hidden = !blocked();
-    if (blocked()) { $('when').textContent = 'Today'; $('big').textContent = '–'; $('sub').textContent = ''; return; }
+    if (blocked()) { $('when').textContent = 'Today'; $('big').textContent = '–'; $('sub').textContent = ''; $('plot').setAttribute('aria-valuetext', 'Today has not arrived yet'); return; }
     const shut = !whole && s.now[at] === null;
     $('when').textContent = whole ? 'Sales, ' + s.when.toLowerCase() : s.name(at);
     $('big').textContent = whole ? s.big : shut ? 'Closed' : usd(s.now[at]);
     $('sub').textContent = whole ? s.sub : s.note(at);
     W = $('plot').clientWidth; H = $('plot').clientHeight;
-    $('svg').innerHTML = (s.was ? `<path class="tcw-was" d="${path(s.was, 0, s.was.length - 1)}"/><text class="tcw-key" x="${view ? 14 : W - 14}" y="${view ? Y(s.was[0]) + 19 : H - 6}" text-anchor="${view ? 'start' : 'end'}">${s.grey}</text>` : '')
+    $('svg').innerHTML = (s.was ? `<path class="tcw-was" d="${path(s.was, 0, s.was.length - 1)}"/>` : '')
       + `<path class="tcw-now" d="${path(s.now, 0, o === undefined ? n - 1 : o - 1)}"/>`
       + (o === undefined ? '' : `<path class="tcw-now" stroke-dasharray="1 7" d="${path(s.now, o - 1, o)}"/><circle class="tcw-open" cx="${X(o)}" cy="${Y(s.now[o])}" r="4.5"/>`)
-      + (whole ? '' : `<line class="tcw-rule" x1="${X(at)}" x2="${X(at)}" y1="0" y2="${H}"/>${shut ? '' : `<circle class="tcw-dot" cx="${X(at)}" cy="${Y(s.now[at])}" r="7"/>`}`);
+      + (whole ? '' : `<line class="tcw-rule" x1="${X(at)}" x2="${X(at)}" y1="0" y2="${H}"/>${shut ? '' : `<circle class="tcw-dot" cx="${X(at)}" cy="${Y(s.now[at])}" r="7"/>`}`)
+      + (s.was ? `<text class="tcw-key" x="${view ? 20 : W - 14}" y="${view ? Y(s.was[0]) + 19 : H - 6}" text-anchor="${view ? 'start' : 'end'}">${s.grey}</text>` : '');
     const p = $('plot'); p.setAttribute('aria-valuemin', 0); p.setAttribute('aria-valuemax', n); p.setAttribute('aria-valuenow', at); p.setAttribute('aria-valuetext', told());
   }
   const told = () => `${$('when').textContent}: ${$('big').textContent}. ${$('sub').textContent}`;
+  /* Nothing further this way: the line gives a little and comes back, so the crown never seems dead. */
+  function bump(d) {
+    if (!d) return;
+    $('svg').getAnimations().forEach((a) => a.cancel());
+    $('svg').animate(hf.reducedMotion ? [{ opacity: 1 }, { opacity: .45 }, { opacity: 1 }] : [{ transform: 'none' }, { transform: `translateX(${d * 9}px)` }, { transform: 'none' }], { duration: 240, easing: 'ease-out' });
+    if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(12);
+  }
   function to(i) {
     if (blocked()) return;
-    const next = Math.max(0, Math.min(end(), i)); if (next === at) return;
+    const next = Math.max(0, Math.min(end(), i)); if (next === at) return bump(i > next ? -1 : i < next ? 1 : 0);
     at = next; draw();
     if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(6);
     if (document.activeElement !== $('plot')) hf.announce(told());
@@ -103,19 +111,19 @@
   let sum = 0;
   addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); sum += e.deltaY; while (Math.abs(sum) >= 40) { const d = Math.sign(sum); sum -= d * 40; to(at - d); } }, { passive: false });
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') return to(end());
+    if (e.key === 'Escape') { if (at !== end()) to(end()); return; }
     const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, Home: -99, End: 99 }[e.key]; if (!d) return;
     e.preventDefault();
     if ($('tabs').contains(document.activeElement) && /Left|Right/.test(e.key)) { const i = Math.max(0, Math.min(2, view + d)); if (i !== view) show(i); $('tabs').children[i].focus(); return; }
     to(at + d);
   });
   /* A finger on the chart reads the nearest point, and the reading stays when it lifts. */
-  let held = null;
+  let held = null, finger = null;   /* one finger only: a second one would make the reading jump */
   const pick = (e) => { const x = e.clientX - $('plot').getBoundingClientRect().left; let best = 0; for (let i = 0; i < end(); i++) if (Math.abs(X(i) - x) < Math.abs(X(best) - x)) best = i; to(best); };
-  $('plot').addEventListener('pointerdown', (e) => { if (blocked() || e.button) return; held = at; $('plot').setPointerCapture(e.pointerId); pick(e); });
-  $('plot').addEventListener('pointermove', (e) => { if (held !== null) pick(e); });
-  $('plot').addEventListener('pointerup', () => { held = null; });
-  $('plot').addEventListener('pointercancel', () => { if (held !== null) to(held); held = null; });
+  $('plot').addEventListener('pointerdown', (e) => { if (blocked() || e.button || finger !== null) return; finger = e.pointerId; held = at; $('plot').setPointerCapture(e.pointerId); pick(e); });
+  $('plot').addEventListener('pointermove', (e) => { if (e.pointerId === finger) pick(e); });
+  $('plot').addEventListener('pointerup', (e) => { if (e.pointerId === finger) held = finger = null; });
+  $('plot').addEventListener('pointercancel', (e) => { if (e.pointerId !== finger) return; if (held !== at) to(held); held = finger = null; });
   addEventListener('resize', draw);
   draw();
   if (hf.preview) { at = 10; draw(); let k = 0; const seq = [9, 8, 7, 8, 9, 10, 11, 12, 11, 10]; setInterval(() => { if (!hf.paused && !hf.reducedMotion) { at = seq[k++ % seq.length]; draw(); } }, 1100); }

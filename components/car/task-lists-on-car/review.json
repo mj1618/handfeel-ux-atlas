@@ -1,0 +1,149 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "sales rep between two visits, eyes on the road, one hand on the knob",
+      "tasks": [
+        {
+          "task": "Add a task that comes up when you get home",
+          "completed": true,
+          "steps": 2,
+          "note": "Read back with the place. Back on the list there was no trace of it"
+        },
+        {
+          "task": "Take it back",
+          "completed": true,
+          "steps": 1,
+          "note": "The answer was \"Nothing changed\", which leaves open what was undone"
+        },
+        {
+          "task": "Add a stop for the printer paper",
+          "completed": true,
+          "steps": 3,
+          "note": "By touch. By voice the car added a new task called \"A stop for the printer paper\""
+        },
+        {
+          "task": "Finish the parcel task when you arrive",
+          "completed": true,
+          "steps": 1,
+          "note": "By voice"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "A task with a day, or without a place, was gone after it was added: not on the screen, and left out when asked \"what is on my list\".",
+          "fixed": true,
+          "fix": "The title line counts what is not shown (\"2 more on your phone\") and the car reads those out after the ones on the way."
+        },
+        {
+          "severity": "major",
+          "what": "Saying \"Add a stop for the printer paper\" made a new task with that name, and \"Done\" on the list made a task called Done.",
+          "fixed": true,
+          "fix": "Stop and done are matched to the task or place that was named. When nothing matches, the car says that nothing was changed and asks again."
+        },
+        {
+          "severity": "major",
+          "what": "\"You are here\" stayed on the screen until somebody answered, also long after the car had driven on, and held back every later reminder.",
+          "fixed": true,
+          "fix": "It goes away after 25 seconds, for all tasks at that place, and they come up next time."
+        },
+        {
+          "severity": "major",
+          "what": "Undo answered \"Nothing changed\" without saying what it had taken back.",
+          "fixed": true,
+          "fix": "It names the task or the stop and says what is true now."
+        },
+        {
+          "severity": "minor",
+          "what": "The first turn of the knob did nothing, because the last item is chosen at the start.",
+          "fixed": true,
+          "fix": "The choice goes round, so the first turn always moves."
+        },
+        {
+          "severity": "minor",
+          "what": "The minutes for a new task at a known place were fixed, whatever the car had driven since. Found in the code.",
+          "fixed": true,
+          "fix": "They count down with the drive."
+        },
+        {
+          "severity": "minor",
+          "what": "With two tasks at one place, the second showed \"0 min\" for a moment after the first was finished.",
+          "fixed": true,
+          "fix": "It says Here."
+        },
+        {
+          "severity": "minor",
+          "what": "Long names are cut in the row. The whole name shows after a tap and is read out.",
+          "fixed": false,
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "courier between two stops, glancing at the screen and mostly talking",
+    "feel": "I said it, heard the task and the place back, and could drop it with one word. Only \"cancel\" fooled me: the task stayed.",
+    "easy": [
+      "Each answer names the task and the place in large type and out loud, so there is nothing to check in the list afterwards",
+      "Undo works by button and by voice, also after the confirmation has closed itself, and says what is true now",
+      "The parcel comes up by itself on arrival with Done already chosen: one press or one word. Unanswered, it went away and the parcel moved to the end of the list"
+    ],
+    "hard": [
+      "Saying \"cancel\" while \"Added\" is on the screen answers \"Cancelled\" but keeps the task. Only \"undo\" removes it",
+      "The arrival screen replaces the list without a pause: a press 100 ms after it appeared ticked the parcel. Undo is there, but the driver has to notice",
+      "Any words that are not a command become a task: \"blah\" was added at once, without a question"
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 4,
+      "comfort": 4,
+      "feedback": 3,
+      "forgiveness": 3,
+      "delight": 3
+    },
+    "tasks": [
+      {
+        "task": "Add a task that comes up when you get home",
+        "completed": true,
+        "steps": 1,
+        "note": "One press, then the demo hears the sentence. Read back as Call Anna, When you are home"
+      },
+      {
+        "task": "Take it back",
+        "completed": true,
+        "steps": 1,
+        "note": "Undo on the confirmation. By voice it worked too"
+      },
+      {
+        "task": "Add a stop for the printer paper",
+        "completed": true,
+        "steps": 2,
+        "note": "Row, then Stop there. I looked for the words \"Add a stop\" first"
+      },
+      {
+        "task": "Finish the parcel task when you arrive",
+        "completed": true,
+        "steps": 1,
+        "note": "It came up by itself after about half a minute. Done with the knob press too"
+      }
+    ],
+    "measured": {
+      "minTargetPx": 134,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 7.39
+    },
+    "openIssues": [
+      "major: \"cancel\" after a task was added says \"Cancelled\", but the task is still saved (\"1 more on your phone\")",
+      "minor: no guard on the arrival screen against a press that was meant for the list",
+      "minor: a long name is cut in the row; the whole name shows after a tap",
+      "No blind first-use test was available, which an everyday component needs before it can be ship",
+      "Real speech recognition, road noise, glare and the feel of a knob cannot be tested in a browser; the demo plays back prepared sentences"
+    ],
+    "verdict": "ship-with-caveats"
+  }
+}

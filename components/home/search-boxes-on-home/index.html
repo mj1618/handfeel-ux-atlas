@@ -16,10 +16,10 @@
   @keyframes sbh { to { box-shadow: 0 0 0 12px color-mix(in oklab, var(--accent) 35%, transparent); } }
   .sbh-cards { flex: 1; min-height: 0; margin: 12px 0 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .sbh-card { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: var(--surface) !important; box-shadow: inset 0 0 0 1px var(--border); }
-  .sbh-card svg { display: block; width: 100%; flex: 1; min-height: 0; } .sbh-card > span { flex: none; padding: 10px 14px 13px; } .sbh-card b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 21px; line-height: 1.15; font-weight: 650; } .sbh-card small { display: block; margin-top: 4px; font-size: 18px; color: var(--text-muted); }
+  .sbh-card svg { display: block; width: 100%; flex: 1; min-height: 0; } .sbh-card > span { flex: none; min-height: 98px; padding: 10px 14px 13px; } .sbh-card b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 21px; line-height: 1.15; font-weight: 650; } .sbh-card small { display: block; margin-top: 4px; font-size: 18px; color: var(--text-muted); }
   .sbh-card i { position: absolute; left: 10px; top: 10px; width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; background: var(--surface); color: var(--text); font-style: normal; font-size: 25px; font-weight: 750; }
   .sbh-foot { flex: none; display: flex; align-items: center; gap: 10px; min-height: 52px; } .sbh-foot span { font-size: 18px; color: var(--text-muted); }
-  .sbh-chip { height: 52px; padding: 0 20px !important; border-radius: 26px; background: var(--surface-2) !important; font-weight: 600 !important; font-size: 19px !important; white-space: nowrap; } .sbh-chip.is-on { background: var(--text) !important; color: var(--bg) !important; } .sbh-more { margin-left: auto; color: var(--accent) !important; background: none !important; padding: 0 8px !important; }
+  .sbh-chip { height: 52px; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; padding: 0 17px !important; border-radius: 26px; background: var(--surface-2) !important; font-weight: 600 !important; font-size: 19px !important; white-space: nowrap; } .sbh-chip.is-on { background: var(--text) !important; color: var(--bg) !important; } .sbh-chip[data-do=new], .sbh-more { flex: none; } .sbh-more { margin-left: auto; color: var(--accent) !important; background: none !important; padding: 0 8px !important; }
   .sbh-one { flex: 1; min-height: 0; display: grid; grid-template-columns: 280px 1fr; gap: 28px; margin: 12px 0 14px; } .sbh-one svg { width: 100%; height: 100%; border-radius: 18px; } .sbh-one p { margin: 0 0 12px; font-size: 21px; color: var(--text-muted); } .sbh-one ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 24px; font-size: 24px; } .sbh-one li { padding: 7px 0; break-inside: avoid; border-bottom: 1px solid var(--border); }
   @media (prefers-reduced-motion: reduce) { .sbh-mic.is-on { animation: none; box-shadow: 0 0 0 8px color-mix(in oklab, var(--accent) 35%, transparent); } }
 </style>
@@ -62,56 +62,73 @@
   const all = finder(R, (r) => `${r.name} ${r.tags} ${r.inside.join(' ')}`), START = [0, 8, 12].map((i) => R[i]);
   // A dish seen from above. Food keeps its own colours in every theme.
   const art = (r) => { const a = `hsl(${18 + (r.i * 37) % 28} 74% ${46 + (r.i * 5) % 9}%)`, b = '#4c8a3a', c = '#f5e6c4', bg = `var(--c${[1, 6, 5, 3][r.i % 4]})`, x = one ? 120 : 132; return `<svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="150" fill="color-mix(in oklab, ${bg} 26%, var(--surface-2))"/><circle cx="${x}" cy="78" r="62" fill="#fff"/><circle cx="${x}" cy="78" r="49" fill="${a}"/>${Array.from({ length: 11 }, (_, k) => { const t = k * 2.4 + r.i, d = 8 + (k * 13) % 32; return `<circle cx="${(x + Math.cos(t) * d).toFixed(1)}" cy="${(78 + Math.sin(t) * d).toFixed(1)}" r="${5 + (k + r.i) % 4}" fill="${k % 3 ? b : c}"/>`; }).join('')}</svg>`; };
-  let one = null, q = '', max = 0, without = [], hits = [], page = 0, hearing = false, timer, trail = [], line = '', heardText = '', cur = -1, swapped = -999;
+  let one = null, q = '', max = 0, veg = false, without = [], hits = [], page = 0, hearing = false, timer, trail = [], line = '', heardText = '', cur = -1, swapped = -999;
   const busy = () => performance.now() - swapped < 450;
-  const keep = () => trail.push({ q, max, without: [...without], page, line, heardText, hits });
+  const keep = () => trail.push({ q, max, veg, without: [...without], page, line, heardText, hits });
   const forQ = (s) => (s ? ` for ${s}` : '');
-  const fits = (r, m = max, w = without) => (!m || r.min <= m) && !w.some((x) => split(`${r.name} ${r.inside.join(' ')}`).some((v) => v.startsWith(stem(split(x)[0] ?? x))));
+  const green = (r) => /vegetarian/.test(r.tags), base = () => (q ? all(q.replace(/\band\b/g, ' ')) : { hits: R, words: [], fixed: '' });
+  const fits = (r, m = max, w = without, v = veg) => (!m || r.min <= m) && (!v || green(r)) && !w.some((x) => split(`${r.name} ${r.inside.join(' ')}`).some((v) => v.startsWith(stem(split(x)[0] ?? x))));
 
   function run() {
-    const f = q ? all(q) : { hits: R, words: [], fixed: '' }, base = f.hits; hits = base.filter((r) => fits(r)).sort((a, b) => a.min - b.min); page = 0;
-    const cond = `${max ? ` in ${max} minutes or less` : ''}${without.length ? ` without ${without.join(' or ')}` : ''}`, fixed = f.fixed || q;
-    if (!base.length) { line = `I found nothing for ${q}. Try one thing you have at home.`; q = ''; max = 0; without = []; hits = START; }
-    else if (!hits.length) { const quick = [...base].filter((r) => fits(r, 0)).sort((a, b) => a.min - b.min); if (quick.length) { line = `Nothing${forQ(fixed)}${cond}. The quickest takes ${quick[0].min}.`; max = 0; hits = quick; } else { line = `Every recipe${forQ(fixed)} has ${without.at(-1)} in it, so I ignored that.`; without.pop(); hits = base.filter((r) => fits(r)); } }
-    else line = hits.length === 1 ? `One recipe${forQ(fixed)}${cond}.` : `${hits.length} recipes${forQ(fixed)}${cond}.${hits.length > 3 ? ' The quickest first.' : ''}`;
+    const f = base(), l = [...f.hits].sort((a, b) => a.min - b.min); hits = l.filter((r) => fits(r)); page = 0;
+    const cond = `${max ? ` in ${max} minutes or less` : ''}${without.length ? ` without ${without.join(' or ')}` : ''}`, fixed = f.fixed || q, kind = veg ? 'vegetarian ' : '';
+    if (!l.length) { line = `I found nothing for ${q}. Try one thing you have at home.`; q = ''; max = 0; veg = false; without = []; hits = START; }
+    else if (!hits.length) { 
+      const quick = l.filter((r) => fits(r, 0));
+      if (quick.length) { line = `Nothing ${kind.trim()}${forQ(fixed)}${cond}. The quickest takes ${quick[0].min}.`.replace(/ +/g, ' '); max = 0; hits = quick; }
+      else { if (veg) { line = `No recipe${forQ(fixed)}${without.length ? cond : ''} is vegetarian, so I ignored that.`; veg = false; } else line = `Every recipe${forQ(fixed)} has ${without.pop()} in it, so I ignored that.`; hits = l.filter((r) => fits(r)); if (!hits.length) { max = 0; without = []; hits = l; } }
+    }
+    else line = hits.length === 1 ? `One ${kind}recipe${forQ(fixed)}${cond}.` : `${hits.length} ${kind}recipes${forQ(fixed)}${cond}.${hits.length > 3 ? ' The quickest first.' : ''}`;
   }
   function draw(say) {
-    const few = hits.slice(page * 3, page * 3 + 3), start = !q && !max && !without.length;
+    const few = hits.slice(page * 3, page * 3 + 3), start = !q && !max && !veg && !without.length;
     $('mic').classList.toggle('is-on', hearing); $('mic').setAttribute('aria-label', hearing ? 'Stop listening' : 'Speak');
     $('cards').hidden = !!one; $('one').hidden = !one;
-    $('heard').textContent = hearing ? 'Listening' : heardText ? `You said “${heardText}”` : 'Ask from anywhere in the kitchen'; $('say').textContent = hearing ? (start ? 'Say what you have, or what you feel like' : 'Say a number, or “quicker”, or “without cheese”') : one ? one.name : line || 'What can I cook with…?';
+    $('heard').textContent = hearing ? 'Listening' : heardText ? `You said “${heardText}”` : one ? 'Or say “go back”' : start ? 'Ask from anywhere in the kitchen' : 'Or say “number two”, “quicker”, “without cheese”'; $('say').textContent = hearing ? (start ? 'Say what you have, or what you feel like' : 'Say a number, or “quicker”, or “without cheese”') : one ? one.name : line || 'What can I cook with…?';
     if (one) $('one').innerHTML = `${art(one)}<div><p>${one.min} minutes. You need:</p><ul>${one.inside.map((x) => `<li>${esc(x[0].toUpperCase() + x.slice(1))}</li>`).join('')}</ul></div>`;
     else $('cards').innerHTML = few.map((r, i) => `<button type="button" class="sbh-card" data-r="${r.i}">${art(r)}<i>${page * 3 + i + 1}</i><span><b>${esc(r.name)}</b><small>${r.min} minutes</small></span></button>`).join('');
     const chip = (t, d, on) => `<button type="button" class="sbh-chip ${on ? 'is-on' : ''}" data-do="${d}" ${on !== undefined ? `aria-pressed="${!!on}"` : ''}>${t}</button>`;
-    $('foot').innerHTML = one ? chip('Back to the recipes', 'back') : start ? `<span>Or touch:</span>${['Chicken', 'Pasta', 'Soup', 'Something sweet'].map((x) => chip(x, `ask:${x.replace('Something ', '').toLowerCase()}`)).join('')}` : `${chip(max && max !== 20 ? `${max} minutes or less` : '20 minutes or less', 'quick', !!max)}${without.length ? chip(`No ${esc(without.join(', no '))}`, 'with', true) : chip('Vegetarian', 'veg', /vegetarian/.test(q))}${chip('Start again', 'new')}${hits.length > 3 ? `<button type="button" class="sbh-chip sbh-more" data-do="more">${(page + 1) * 3 < hits.length ? `More, ${hits.length - (page + 1) * 3} left` : 'Back to the first'}</button>` : ''}`;
+    // Offered only when it changes something and leaves something. Chicken gets No cheese, not Vegetarian.
+    const l = base().hits, some = (t) => l.some(t) && !l.every(t), offer = [];
+    if (max || some((r) => r.min <= 20)) offer.push(chip(`${max || 20} minutes or less`, 'quick', !!max));
+    if (veg || some(green)) offer.push(chip('Vegetarian', 'veg', veg));
+    if (without.length || (offer.length < 2 && some((r) => fits(r, 0, ['cheese'], false)))) offer.push(chip(`No ${esc(without.length ? without.join(', no ') : 'cheese')}`, 'with', !!without.length));
+    $('foot').innerHTML = one ? chip('Back to the recipes', 'back') : start ? `<span>Or touch:</span>${['Chicken', 'Pasta', 'Soup', 'Something sweet'].map((x) => chip(x, `ask:${x.replace('Something ', '').toLowerCase()}`)).join('')}` : `${offer.join('')}${chip('Start again', 'new')}${hits.length > 3 ? `<button type="button" class="sbh-chip sbh-more" data-do="more">${(page + 1) * 3 < hits.length ? `More, ${hits.length - (page + 1) * 3} left` : 'Back to the first'}</button>` : ''}`;
     swapped = performance.now(); if (say) hf.announce(one ? `${one.name}, ${one.min} minutes` : `${line} ${few.map((r, i) => `${page * 3 + i + 1}, ${r.name}`).join('. ')}`);
   }
   const stop = () => { clearTimeout(timer); hearing = false; };
-  const again = () => { stop(); q = ''; max = 0; without = []; hits = START; page = 0; one = null; line = ''; heardText = ''; trail = []; draw(); };
+  const again = () => { stop(); q = ''; max = 0; veg = false; without = []; hits = START; page = 0; one = null; line = ''; heardText = ''; trail = []; draw(); };
   const open = (r) => { stop(); one = r; draw(true); if (!hf.preview) $('foot').firstChild.focus({ preventScroll: true }); };
-  function back() { stop(); if (one) { const i = one.i; one = null; draw(); if (!hf.preview) $('cards').querySelector(`[data-r="${i}"]`)?.focus({ preventScroll: true }); } else if (trail.length) { ({ q, max, without, page, line, heardText, hits } = trail.pop()); draw(true); } else again(); }
-  const NTH = [/\b(one|1|first)\b/, /\b(two|2|second)\b/, /\b(three|3|third)\b/, /\b(four|4|fourth)\b/, /\b(five|5|fifth)\b/, /\b(six|6|sixth)\b/];
+  function back() { stop(); if (one) { const i = one.i; one = null; draw(); if (!hf.preview) $('cards').querySelector(`[data-r="${i}"]`)?.focus({ preventScroll: true }); } else if (trail.length) { ({ q, max, veg, without, page, line, heardText, hits } = trail.pop()); draw(true); } else again(); }
+  const NTH = [/^(one|1|first)$/, /^(two|2|second)$/, /^(three|3|third)$/, /^(four|4|fourth)$/, /^(five|5|fifth)$/, /^(six|6|sixth)$/];
   const SAY = ['what can I cook with chickpeas', 'quicker', 'number one', 'chicken without cheese', 'recipes with dragon fruit']; let said = 0;
 
   function heard(t) {
-    stop(); const w = t.toLowerCase().trim().replace(/[.?!]/g, ''); heardText = t.trim().slice(0, 60);
-    if (/^(back|go back|undo)$/.test(w)) return back(); if (/^(start again|start over|cancel|stop)$/.test(w)) return again();
-    if (/^(more|next|show more|more recipes)$/.test(w)) return act('more');
-    const mins = w.match(/(?:under|less than|within|in) (\d+)/), nth = !mins && /^(show me |open |take |the )*(number |the )?(one|two|three|four|five|six|[1-6]|first|second|third|fourth|fifth|sixth)( one)?$/.test(w) ? NTH.findIndex((r) => r.test(w)) : -1;
-    if (nth >= 0) { if (hits[nth] && (q || max || without.length || nth < 3)) { one = null; return open(hits[nth]); } line = `There is no number ${nth + 1}.`; one = null; return draw(true); }
+    stop(); const w = t.toLowerCase().trim().replace(/[.?!]/g, '');
+    if (/^(cancel|stop|never ?mind|nothing)$/.test(w)) return draw();
+    heardText = t.trim().slice(0, 60);
+    if (/^(back|go back|undo)$/.test(w)) return back(); if (/^(start again|start over)$/.test(w)) return again();
+    if (/^(show me |show )?(more|next|more recipes|something else|others|another|another one|what else)$/.test(w)) return act('more');
+    const mins = w.match(/(?:under|less than|within|in) (\d+)/), pick = !mins && w.match(/^(?:show me |open |take |the )*(?:number |the )?(one|two|three|four|five|six|[1-6]|first|second|third|fourth|fifth|sixth|last)(?: one)?$/)?.[1], nth = !pick ? -1 : pick === 'last' ? Math.min(page * 3 + 2, hits.length - 1) : NTH.findIndex((r) => r.test(pick));
+    if (nth >= 0) { if (hits[nth] && (q || max || veg || without.length || nth < 3)) { one = null; return open(hits[nth]); } line = `There is no number ${nth + 1}.`; one = null; return draw(true); }
     keep(); one = null;
-    const out = w.match(/(?:without|no|not) (?:any )?([a-z]+)/), rest = w.replace(/(?:without|no|not) (?:any )?[a-z]+/, '').replace(/(?:under|less than|within|in) \d+( minutes)?/, '').replace(/\b(quicker|faster|quick|fast)\b/, '');
-    const fast = /\b(quicker|faster|quick|fast)\b/.test(w), thing = split(rest).filter((x) => !/^(what|whats|can|could|i|we|you|cook|make|with|have|from|for|find|search|show|me|a|an|the|some|something|recipe|recipes|and|or|of|is|there|please|dish|dishes|only|ones|that|are|to|eat|dinner|minutes|tonight|do|got)$/.test(x));
-    if (thing.length) { const refine = q && /^(only|and|with|also)\b/.test(w); q = refine ? `${q} ${thing.join(' ')}` : thing.join(' '); if (!refine) { max = 0; without = []; } }
-    else if (!out && !mins && !fast) { trail.pop(); line = 'I did not catch a food. Say one, such as pasta.'; return draw(true); }
-    if (out && !without.includes(out[1])) without.push(out[1]); if (mins) max = +mins[1]; if (fast) max = 20;
+    const out = w.match(/(?:without|no|not) (?:any )?([a-z]+)/), rest = w.replace(/(?:without|no|not) (?:any )?[a-z]+/, '').replace(/(?:under|less than|within|in) \d+( minutes)?/, '').replace(/\b(quicker|faster|quick|fast|vegetarian|veggie)\b/g, '');
+    const fast = /\b(quicker|faster|quick|fast)\b/.test(w), thing = split(rest).filter((x) => !/^(what|whats|can|could|i|we|you|cook|make|with|have|from|for|find|search|show|me|a|an|the|some|something|recipe|recipes|and|or|of|is|there|please|dish|dishes|only|ones|that|are|to|eat|dinner|minutes|tonight|do|got|how|would|like|want|need|any|else|today|now|making|cooking|feel|my|it)$/.test(x));
+    const plain = /\b(vegetarian|veggie)\b/.test(w), said = thing.join(/\band\b/.test(rest) ? ' and ' : ' ');
+    if (thing.length) {
+      const taken = /^with /.test(w) && thing.every((x) => without.includes(x));
+      if (taken) without = without.filter((x) => !thing.includes(x));
+      else if (q && said === 'vegan') q = `vegan ${q}`; else if (q && /^(only|and|with|also)\b/.test(w)) { q = `${q} and ${said}`; without = without.filter((x) => !thing.includes(x)); }
+      else { q = said; max = 0; veg = false; without = []; }
+    } else if (!out && !mins && !fast && !plain) { trail.pop(); line = 'I did not catch a food. Say one, such as pasta.'; return draw(true); }
+    if (out && !without.includes(out[1])) without.push(out[1]); if (plain) veg = true; if (mins) max = +mins[1]; if (fast) max = 20;
     run(); draw(true);
   }
   hf.on('voice', heard);
   function act(d) {
     if (d === 'back') return back(); if (d === 'new') return again();
     stop(); if (d === 'more') { page = (page + 1) * 3 < hits.length ? page + 1 : 0; return draw(true); }
-    keep(); heardText = ''; if (d === 'quick') max = max ? 0 : 20; else if (d === 'with') without = []; else if (d === 'veg') q = /vegetarian/.test(q) ? q.replace(/ ?vegetarian/, '') : `${q} vegetarian`.trim(); else if (d.startsWith('ask:')) { q = d.slice(4); max = 0; without = []; }
+    keep(); heardText = ''; if (d === 'quick') max = max ? 0 : 20; else if (d === 'with') without = without.length ? [] : ['cheese']; else if (d === 'veg') veg = !veg; else if (d.startsWith('ask:')) { q = d.slice(4); max = 0; veg = false; without = []; }
     run(); draw(true);
   }
   $('foot').onclick = (e) => { const b = e.target.closest('button'); if (!b || busy()) return; const d = b.dataset.do; act(d); if (!hf.preview && !one && d !== 'back') ($('foot').querySelector(`[data-do="${d}"]`) ?? $('cards').firstChild)?.focus({ preventScroll: true }); };

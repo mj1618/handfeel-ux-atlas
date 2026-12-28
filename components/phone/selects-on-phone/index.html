@@ -9,29 +9,31 @@
 <body>
 <!-- handfeel:component:start -->
 <style>
-  .slp { position: relative; height: 100%; min-height: 844px; background: var(--bg); color: var(--text); overflow: hidden; font-size: 17px; line-height: 22px; user-select: none; -webkit-user-select: none; }
+  .slp { position: relative; height: 100vh; height: 100dvh; background: var(--bg); color: var(--text); overflow: hidden; font-size: 17px; line-height: 22px; user-select: none; -webkit-user-select: none; }
   .slp button, .slp input { font: inherit; color: inherit; border: 0; background: none; margin: 0; }
   .slp button { cursor: pointer; touch-action: manipulation; }
   .slp svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .slp [hidden] { display: none !important; }
   .slp :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .slp button.slp-r:focus-visible { z-index: 1; border-radius: 12px; } .slp.is-touch button:focus-visible { outline: 0; }   /* no ring after a finger, only for keys */
+  .slp .slp-menu:focus-visible, .slp .slp-search input:focus-visible { outline: 0; }
   .slp-page { position: absolute; inset: 0; padding-top: 52px; background: var(--bg); display: flex; flex-direction: column; transition: transform .28s var(--ease-out), visibility .28s; }
   .slp-nav { flex: none; height: 48px; display: grid; grid-template-columns: 96px 1fr 96px; align-items: center; text-align: center; font-weight: 650; }
   .slp-nav button { height: 48px; padding: 0 16px; color: var(--accent); font-weight: 400; } .slp-nav button:first-child { justify-self: start; } .slp-nav button:last-child { justify-self: end; font-weight: 650; }
-  .slp-form { padding: 16px; }
+  .slp-form { flex: 1; min-height: 0; overflow-y: auto; padding: 16px; scrollbar-width: none; } .slp-form::-webkit-scrollbar { display: none; }
   .slp-card { background: var(--surface); border-radius: 12px; overflow: hidden; }
   .slp-r { position: relative; width: 100%; min-height: 54px; padding: 8px 14px 8px 16px; display: flex; align-items: center; gap: 12px; text-align: left; }
   .slp-r + .slp-r::before { content: ""; position: absolute; left: 16px; right: 0; top: 0; border-top: 1px solid var(--border); }
   .slp-r > span:first-child { flex: none; } .slp-v { flex: 1; min-width: 0; text-align: right; color: var(--text-muted); overflow-wrap: anywhere; } .slp-v small { display: block; font-size: 13px; line-height: 17px; }
   .slp-r svg { flex: none; color: var(--text-muted); } .slp-r.is-open { background: var(--surface-2); }
   .slp-v.is-ask { color: var(--accent); } .slp-r.is-bad .slp-v { color: var(--bad); }
-  .slp-r input { flex: 1; min-width: 0; height: 38px; padding: 0 4px; text-align: right; border-radius: 6px; }
+  .slp-r input { flex: 1; min-width: 0; height: 44px; margin: -3px 0; padding: 0 4px; text-align: right; border-radius: 6px; }
   .slp-r[aria-disabled] { cursor: default; }
   .slp-note { margin: 8px 16px 24px; font-size: 13px; line-height: 18px; color: var(--text-muted); }
 
   /* The menu grows out of the row's value. The current choice opens on the row itself. */
   .slp-catch { position: absolute; inset: 0; z-index: 2; }
-  .slp-menu { position: absolute; z-index: 3; right: 16px; width: 272px; padding: 6px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); transform-origin: 85% var(--oy, 0); animation: slp-in .18s var(--ease-out); outline: none; touch-action: none; }
+  .slp-menu { position: absolute; z-index: 3; right: 16px; width: 272px; padding: 6px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); transform-origin: 85% var(--oy, 0); animation: slp-in .18s var(--ease-out); outline: none; touch-action: none; }
   @keyframes slp-in { from { opacity: 0; transform: scale(.7); } }
   .slp-o { min-height: 46px; padding: 7px 12px 7px 8px; display: grid; grid-template-columns: 22px 1fr; gap: 6px; align-items: center; border-radius: 10px; cursor: pointer; }
   .slp-o small { display: block; font-size: 13px; line-height: 17px; color: var(--text-muted); } .slp-o svg { width: 18px; color: var(--accent); }
@@ -49,7 +51,7 @@
   .slp-c { width: 100%; min-height: 50px; padding: 6px 4px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; border-bottom: 1px solid var(--border) !important; } .slp-c svg { color: var(--accent); flex: none; } .slp-c[aria-selected=true] { font-weight: 650; }
   .slp-index { position: absolute; right: 0; top: 172px; bottom: 34px; width: 36px; display: flex; flex-direction: column; touch-action: none; cursor: pointer; color: var(--accent); font-size: 12px; line-height: 1; font-weight: 650; }
   .slp-index span { flex: 1; display: grid; place-items: center; } .slp-index .is-at { background: var(--accent); color: var(--on-accent); border-radius: 9px 0 0 9px; }
-  .slp-none { padding: 40px 12px; text-align: center; color: var(--text-muted); } .slp-none b { display: block; color: var(--text); }
+  .slp-none { padding: 40px 12px; text-align: center; color: var(--text-muted); } .slp-none b { display: block; color: var(--text); } .slp-none button { min-height: 46px; padding: 0 16px; margin-top: 8px; color: var(--accent); font-weight: 600; }
   .slp-toast { position: absolute; left: 16px; right: 16px; bottom: 34px; z-index: 5; padding: 14px 18px; border-radius: 14px; background: var(--text); color: var(--bg); font-size: 16px; }
   @media (prefers-reduced-motion: reduce) { .slp-page { transition: none; } .slp-menu { animation: none; } }
 </style>
@@ -126,7 +128,7 @@
   function fill() {
     const s = F[m.f];
     m.el.innerHTML = s.o.map(([n, d, off], i) => `<div class="slp-o" role="option" id="slp-o${i}" data-i="${i}" aria-selected="${n === s.v}" ${off ? 'aria-disabled="true"' : ''}><span>${n === s.v ? TICK : ''}</span><span>${n}${off || d ? `<small>${off || d}</small>` : ''}</span></div>`).join('');
-    const i = s.o.findIndex((o) => o[0] === s.v); place(Math.max(0, i)); light(i);
+    const i = s.o.findIndex((o) => o[0] === s.v); place(Math.max(0, i)); light(i < 0 && !press && performance.now() - byPointer > 3000 ? 0 : i);
   }
   function place(i) {
     const r = row(m.f).getBoundingClientRect(), box = root.getBoundingClientRect(), it = items()[i];
@@ -144,17 +146,38 @@
   }
   function closeMenu(back) { if (!m) return; const f = m.f; m.el.remove(); m.c.remove(); m = null; row(f).classList.remove('is-open'); row(f).removeAttribute('aria-expanded'); if (back) focus(row(f)); }
 
-  /* One movement: press the row, slide to the name, let go. A short tap leaves the menu open instead. */
-  let press = null, byPointer = 0;
-  const under = (e) => { if (!m) return -1; const el = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.slp-o'); return el && m.el.contains(el) ? +el.dataset.i : -1; };
+  /* One movement: press the row, slide to the name, let go. A short tap leaves the menu open instead.
+     A form longer than the screen must still scroll from a row: there a finger has to rest for a moment before the menu opens. */
+  const HOLD = 140;
+  let press = null, byPointer = 0, swallow = 0, wait;
+  /* A slide straight down from the label, left of the menu, counts for the name at that height. */
+  const under = (e, p) => { if (!m) return -1; const b = m.el.getBoundingClientRect(), x = p && Math.abs(e.clientX - p.x) < 40 ? Math.max(b.left + 20, Math.min(b.right - 20, e.clientX)) : e.clientX, el = document.elementFromPoint(x, e.clientY)?.closest?.('.slp-o'); return el && m.el.contains(el) ? +el.dataset.i : -1; };
+  const form = root.querySelector('.slp-form'), scrolls = () => form.scrollHeight > form.clientHeight + 1;
+  const fit = () => { for (const f in F) row(f).style.touchAction = scrolls() ? 'pan-y' : 'none'; };
+  addEventListener('resize', fit);
+  /* The click a browser sends after a touch would land on the menu that has just opened under the finger. */
+  root.addEventListener('click', (e) => { if (performance.now() < swallow) { swallow = 0; e.stopPropagation(); e.preventDefault(); } }, true);
+  addEventListener('pointerdown', (e) => { swallow = 0; root.classList.toggle('is-touch', e.pointerType !== 'mouse'); }, true);
+  addEventListener('keydown', () => { swallow = 0; root.classList.remove('is-touch'); }, true);
   for (const f in F) {
     const b = row(f);
-    b.style.touchAction = 'none';
-    b.addEventListener('pointerdown', (e) => { if (e.button || e.isPrimary === false) return; e.preventDefault(); b.setPointerCapture(e.pointerId); byPointer = performance.now(); press = { y: e.clientY, x: e.clientX, far: false }; openMenu(f); });
-    b.addEventListener('pointermove', (e) => { if (!press || !m) return; if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 12) press.far = true; if (press.far) light(under(e)); });
-    b.addEventListener('pointerup', (e) => { byPointer = performance.now(); const p = press; press = null; if (!p || !p.far || !m) return; if (m.el.querySelector('.slp-bone,.slp-fail')) return; const i = under(e); i < 0 ? closeMenu(true) : pick(i); });
-    b.addEventListener('pointercancel', () => { press = null; closeMenu(); });
-    b.addEventListener('click', () => { if (performance.now() - byPointer > 400) openMenu(f); });   // Enter, Space, screen reader
+    const start = () => { byPointer = performance.now(); openMenu(f); };
+    b.addEventListener('pointerdown', (e) => {
+      if (e.button || e.isPrimary === false) return;
+      press = { y: e.clientY, x: e.clientX, far: false };
+      if (e.pointerType === 'touch' && scrolls()) { wait = setTimeout(start, HOLD); return; }
+      e.preventDefault(); b.setPointerCapture(e.pointerId); start();
+    });
+    b.addEventListener('touchmove', (e) => { if (m && e.cancelable) e.preventDefault(); }, { passive: false });
+    b.addEventListener('pointermove', (e) => { if (!press || !m) return; if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 12) press.far = true; if (press.far) light(under(e, press)); });
+    b.addEventListener('pointerup', (e) => {
+      clearTimeout(wait); const p = press; press = null; if (!p || !m) return;
+      byPointer = performance.now(); swallow = byPointer + 500;
+      if (!p.far || m.el.querySelector('.slp-bone,.slp-fail')) return;
+      const i = under(e, p); i < 0 ? closeMenu(true) : pick(i);
+    });
+    b.addEventListener('pointercancel', () => { clearTimeout(wait); press = null; closeMenu(true); });
+    b.addEventListener('click', (e) => { if (e.detail) byPointer = performance.now(); openMenu(f); });   // a short tap in a long form, Enter, Space, screen reader
   }
   root.addEventListener('pointermove', (e) => { if (m && !press && (e.pointerType === 'mouse' || e.buttons)) { const i = under(e); if (i >= 0) light(i); } });
 
@@ -166,7 +189,7 @@
     const hit = COUNTRIES.filter((n) => !q || norm(n).split(' ').some((w) => w.startsWith(q)) || norm(n).startsWith(q) || (alias[n] || '').split(' ').some((w) => w.startsWith(q)));
     if (!q) h = '<h2>Used lately</h2>' + RECENT.map(line).join('');
     for (const n of hit) { if (!q && n[0] !== letter) { letter = n[0]; h += `<h2 data-l="${letter}">${letter}</h2>`; } h += line(n); }
-    $('scroll').innerHTML = hit.length ? h : `<div class="slp-none"><b>No country starts with “${$('q').value.trim().replace(/[<>&"]/g, '')}”</b>Check the spelling, or clear the search.</div>`;
+    $('scroll').innerHTML = hit.length ? h : `<div class="slp-none"><b>No country starts with “${$('q').value.trim().replace(/[<>&"]/g, '')}”</b>Check the spelling.<br><button type="button" id="slp-clear">Clear search</button></div>`;
     $('index').hidden = !!q; if (q) hf.announce(hit.length === 1 ? '1 country' : `${hit.length} countries`);
   }
   const letters = [...new Set(COUNTRIES.map((n) => n[0]))]; $('index').innerHTML = letters.map((l) => `<span>${l}</span>`).join('');
@@ -182,7 +205,7 @@
   function closePage() { root.classList.remove('is-second'); setTimeout(() => focus(row('country')), 30); }
   const hideToast = () => { $('toast').hidden = true; };
   row('country').onclick = openPage; $('back').onclick = closePage; $('q').oninput = () => { list(); $('scroll').scrollTop = 0; };
-  $('scroll').onclick = (e) => { const b = e.target.closest('.slp-c'); if (!b) return; country = b.dataset.c; bad = false; draw(); closePage(); hf.announce(`Country: ${country}`); };
+  $('scroll').onclick = (e) => { if (e.target.id === 'slp-clear') { $('q').value = ''; list(); return focus($('q')); } const b = e.target.closest('.slp-c'); if (!b) return; country = b.dataset.c; bad = false; draw(); closePage(); hf.announce(`Country: ${country}`); };
   $('save').onclick = () => { if (!country) { bad = true; draw(); focus(row('country')); return hf.announce('Choose a country first'); } say('Customer saved'); };
   $('cancel').onclick = () => { country = ''; bad = false; F.terms.v = '14 days'; F.price.v = ''; F.send.v = 'Email'; F.lang.v = 'English'; F.remind.v = '3 days late'; draw(); say('Back to an empty form'); };
 
@@ -204,7 +227,7 @@
   });
 
   if (hf.preview) country = 'Australia';
-  draw();
+  draw(); fit();
   if (hf.preview) { openMenu('terms'); if (!hf.reducedMotion) { const p = [2, 3, 3, 1, 2]; let i = 0; setInterval(() => { if (!hf.paused) light(p[i++ % p.length]); }, 1200); } }
 })();
 </script>

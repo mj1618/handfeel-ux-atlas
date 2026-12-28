@@ -12,7 +12,13 @@ Search first: `https://mj1618.github.io/handfeel-ui-library/index/catalog.jsonl`
 
 ## Ask first, every time
 
-A pull request is public and comes from the user's GitHub account. A saved yes to using the library does not cover it. Ask once, when the task is done, and only if there is something worth sharing:
+A pull request is public and comes from the user's GitHub account. No saved answer covers it. Look at the line "Contributing back" in the project's `AGENTS.md` or `CLAUDE.md`:
+
+- **suggest it:** you may ask the question below. It is not a yes to any pull request.
+- **no:** do not ask, unless the user brings it up.
+- **no such line:** ask the question below, and with it whether you may suggest such things in future. Save that second answer in the block, in the words of the [skill](../SKILL.md).
+
+Ask once, when the task is done, and only if there is something worth sharing:
 
 > This {thing} is not in handfeel-ui-library and could help others. Shall I share it as a public pull request from your GitHub account? I rebuild the idea with invented content. Nothing from your product goes in: no code, names, data or screenshots.
 

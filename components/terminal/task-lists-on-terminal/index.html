@@ -55,35 +55,42 @@
   }
   /* The day and +project may stand at the end, in any order. Quotes keep a word that only looks like a day. */
   function parse(rest) { let w = rest.trim().split(/\s+/).filter(Boolean), p = ''; const q = w.findIndex((x) => /^\+\w/.test(x)); if (q >= 0) { p = w[q].slice(1).toLowerCase(); w.splice(q, 1); } let d = null; for (const n of [2, 1]) if (w.length > n) { const x = day(w.slice(-n)); if (x !== undefined) { d = x; w = w.slice(0, -n); break; } } const t = w.join(' ').replace(/^["']|["']$/g, ''); return { t: t && cap(t), d, p }; }
-  const nums = (w) => w.filter((x) => /^\d+$/.test(x)).map(Number), keep = (what) => { undo.push([what, tasks.map((t) => ({ ...t })), last]); };
+  const split = (text) => { const w = text.trim().split(/\s+/); return /^(done|move|drop)$/.test(w[1]) ? text.replace(/,/g, ' ').trim().split(/\s+/) : w; };
+  const nums = (w) => [...new Set(w.filter((x) => /^\d+$/.test(x)).map(Number))], keep = (what) => { undo.push([what, tasks.map((t) => ({ ...t })), last]); };
+
+  const near = (c) => ({ delete: 'drop', remove: 'drop', rm: 'drop', del: 'drop', finish: 'done', complete: 'done', tick: 'done', new: 'add', create: 'add', due: 'move', later: 'move', list: 'all', ls: 'all' })[c] || Object.keys(CMD).find((k) => k[0] === c[0] || k.slice(1, 3) === c.slice(1, 3));
+  const unknown = (c, rest) => { const k = near(c); return `<span class="bad">t ${esc(c)} is not a command.</span> ${k ? `<em>Did you mean</em> t ${k}${/^(all|undo|help)$/.test(k) ? '' : esc(rest.map((x) => ' ' + x).join(''))}<em>?</em>` : '<em>t help lists them.</em>'}`; };
 
   /* What Enter would do, in words, before it is pressed. Returns an error or a sentence. */
   function preview(text) {
-    const w = text.trim().split(/\s+/); if (w[0] !== 't' || w.length < 2) return null; const c = w[1], rest = w.slice(2), k = c === 'move' ? lead(rest) : rest.length, ns = nums(rest.slice(0, k)), own = rest.slice(k);
+    const w = split(text); if (w[0] !== 't' || w.length < 2) return null; const c = w[1], rest = w.slice(2), k = c === 'move' ? lead(rest) : rest.length, ns = nums(rest.slice(0, k)), own = rest.slice(k);
     if (c === 'add') { const r = parse(rest.join(' ')); return r.t ? { say: `<b>${esc(r.t)}</b>\n<em>${say(r.d)}${r.p ? ', +' + esc(r.p) : ''}</em>` } : { say: '<em>What has to be done? A day and +project can follow.</em>' }; }
-    if (/^(done|move|drop)$/.test(c)) { if (!ns.length) return { say: `<em>Which number? ${CMD[c]}</em>` }; const bad = ns.find((n) => !by(n)); if (bad) return { bad: `There is no task ${bad}.` };
+    if (/^(done|move|drop)$/.test(c)) {
+      /* A word that is no number stops the whole command: ticking only the part that was understood would tick the wrong tasks. */
+      const odd = rest.slice(0, k).find((x) => !/^\d+$/.test(x)); if (odd) return { bad: `${esc(odd)} is not a number.` };
+      if (!ns.length) return { say: `<em>Which number? ${CMD[c]}</em>` }; const bad = ns.find((n) => !by(n)); if (bad) return { bad: `There is no task ${bad}.` };
       const d = own.length ? day(own) : undefined, days = c !== 'move' ? '' : d !== undefined ? `\n<em>to ${say(d)}</em>` : own.length ? `\n<span class="bad">${esc(own.join(' '))} is not a day I know. Try fri or 14 jan.</span>` : '\n<em>To which day?</em>';
-      return { ns, d, say: ns.slice(0, 2).map((n) => `<i>${n}</i> ${esc(by(n)?.t.slice(0, 60) || '')}`).join(c === 'move' ? ', ' : '\n') + (ns.length > 2 ? ` <em>and ${ns.length - 2} more</em>` : '') + days }; }
-    if (c === 'undo') return { say: undo.length ? `<em>Takes back: ${undo[undo.length - 1][0]}</em>` : '<em>Nothing to take back</em>' }; if (CMD[c]) return { say: `<em>${CMD[c]}</em>` }; return null;
+      return { ns, d, own, say: ns.slice(0, 2).map((n) => `<em>${{ done: 'Ticks', move: 'Moves', drop: 'Deletes' }[c]}</em> <i>${n}</i> ${esc(by(n)?.t.slice(0, 60) || '')}`).join('\n') + (ns.length > 2 ? ` <em>and ${ns.length - 2} more</em>` : '') + days }; }
+    if (c === 'undo') return { say: undo.length ? `<em>Takes back: ${undo[undo.length - 1][0]}</em>` : '<em>Nothing to take back</em>' }; if (CMD[c]) return { say: `<em>${CMD[c]}</em>` }; return c[0] !== '+' && (rest.length || /\s$/.test(text)) ? { say: unknown(c, rest) } : null;
   }
   /* "3 5 14 jan": the leading numbers are tasks, but a number followed by a month is part of the day. */
   function lead(r) { let i = 0; while (i < r.length && /^\d+$/.test(r[i]) && !(MO.includes((r[i + 1] || '').slice(0, 3).toLowerCase()) && i > 0)) i++; return i; }
 
   function run(text) {
-    print(`<em>~/work $</em> ${esc(text)}`); const w = text.trim().split(/\s+/), c = w[1], rest = w.slice(2); if (!text.trim()) return; hist.push(text); at = hist.length;
+    print(`<em>~/work $</em> ${esc(text)}`); const w = split(text), c = w[1], rest = w.slice(2); if (!text.trim()) return; hist.push(text); at = hist.length;
     if (w[0] === 'clear') { $('log').innerHTML = ''; return; } if (w[0] !== 't') return print(`  <span class="bad">${esc(w[0])}: command not found.</span> <em>This demo knows t. Try t help.</em>`);
     if (!c) return list(tasks); if (c === 'all') return list(tasks, true); if (c === 'help') return print(`  <b>t</b>        <em>what is next</em>\n` + Object.entries(CMD).map(([k, v]) => `  <b>t ${k.padEnd(6)}</b> <em>${v}</em>`).join('\n') + `\n  <b>t +name</b>  <em>one project: ${projects().map((p) => '+' + p).join(' ')}</em>`);
     if (c[0] === '+') { const l = tasks.filter((t) => t.p.startsWith(c.slice(1).toLowerCase())); return l.length ? list(l, true) : print(`  <span class="bad">No tasks in ${esc(c)}.</span> <em>There is ${projects().map((p) => '+' + p).join(' ')}</em>`); }
     const pv = preview(text);
-    if (c === 'add') { const r = parse(rest.join(' ')); if (!r.t) return print('  <span class="bad">Nothing was added.</span> <em>t add Call Anna fri</em>'); keep(`added ${last + 1}`); const t = { n: ++last, t: r.t, d: r.d, p: r.p }; tasks.push(t); return print(`  <span class="ok">Added</span> <i>${t.n}</i> ${esc(t.t)}, ${say(t.d)}`); }
+    if (c === 'add') { const r = parse(rest.join(' ')); if (!r.t) return print('  <span class="bad">Nothing was added.</span> <em>t add Call Anna fri</em>'); keep(`added ${last + 1} ${esc(r.t)}`); const t = { n: ++last, t: r.t, d: r.d, p: r.p }; tasks.push(t); return print(`  <span class="ok">Added</span> <i>${t.n}</i> ${esc(t.t)}, ${say(t.d)}${t.p ? `, +${esc(t.p)}` : ''}`); }
     if (c === 'undo') { const u = undo.pop(); if (!u) return print('  <em>Nothing to take back.</em>'); tasks = u[1]; return print(`  <span class="ok">Taken back:</span> ${u[0]}`); }
     if (/^(done|move|drop)$/.test(c)) {
       if (pv.bad) return print(`  <span class="bad">${pv.bad} Nothing was changed.</span> <em>t shows the numbers.</em>`); if (!pv.ns) return print(`  <span class="bad">Which number?</span> <em>${CMD[c]}</em>`);
-      if (c === 'move' && pv.d === undefined) return print('  <span class="bad">No day given. Nothing was changed.</span> <em>t move 3 fri</em>'); keep(`${{ done: 'done', move: 'moved', drop: 'deleted' }[c]} ${pv.ns.join(', ')}`);
+      if (c === 'move' && pv.d === undefined) return print(`  <span class="bad">${pv.own.length ? `${esc(pv.own.join(' '))} is not a day I know.` : 'No day given.'} Nothing was changed.</span> <em>Try t move ${pv.ns.join(' ')} fri</em>`); keep(`${{ done: 'done', move: 'moved', drop: 'deleted' }[c]} ${pv.ns.join(', ')}${pv.ns.length === 1 ? ' ' + esc(by(pv.ns[0]).t) : ''}`);
       pv.ns.forEach((n) => { const t = by(n); if (!t) return; if (c === 'move') t.d = pv.d; else tasks = tasks.filter((x) => x !== t); print(`  <span class="ok">${{ done: '✓ Done', move: 'Moved', drop: 'Deleted' }[c]}</span> <i>${n}</i> ${esc(t.t)}${c === 'move' ? `, ${say(pv.d)}` : ''}`); });
       const n = tasks.filter((t) => t.d !== null && t.d <= 0), next = order(tasks)[0]; if (c === 'done') print(n.length ? `  <em>${n.length} left today. Next:</em> <i>${next.n}</i> ${esc(next.t)}` : '  <span class="ok">Nothing left for today.</span>'); return;
     }
-    const near = { delete: 'drop', remove: 'drop', rm: 'drop', del: 'drop', finish: 'done', complete: 'done', tick: 'done', new: 'add', create: 'add', due: 'move', later: 'move', list: 'all', ls: 'all' }[c] || Object.keys(CMD).find((k) => k[0] === c[0] || k.slice(1, 3) === c.slice(1, 3)); print(`  <span class="bad">t ${esc(c)} is not a command.</span> ${near ? `<em>Did you mean</em> t ${near}<em>?</em>` : '<em>t help lists them.</em>'}`);
+    print('  ' + unknown(c, rest));
   }
   function type() {
     const v = box.value, w = v.split(' '), pv = preview(v); ghost = ''; if (v.startsWith('t ') && w.length === 2 && w[1]) { const k = [...Object.keys(CMD), ...projects().map((p) => '+' + p)].find((x) => x.startsWith(w[1]) && x !== w[1]); if (k) ghost = k.slice(w[1].length); }
@@ -93,13 +100,14 @@
   const bottom = () => { term.scrollTop = term.scrollHeight; };
   const enter = () => { const v = box.value; box.value = ''; nudged = true; run(v); type(); bottom(); };
   box.addEventListener('input', () => { type(); bottom(); }); ['keyup', 'click', 'select'].forEach((e) => box.addEventListener(e, type));
-  box.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { e.preventDefault(); enter(); } else if (e.key === 'Tab' && ghost && !e.shiftKey) { e.preventDefault(); box.value += ghost + ' '; type(); } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); at = Math.max(0, Math.min(hist.length, at + (e.key === 'ArrowUp' ? -1 : 1))); box.value = hist[at] || ''; type(); }
+  const keys = (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); enter(); } else if (e.key === 'Tab' && box.value && !e.shiftKey) { e.preventDefault(); if (ghost) { box.value += ghost + ' '; type(); } } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); at = Math.max(0, Math.min(hist.length, at + (e.key === 'ArrowUp' ? -1 : 1))); box.value = hist[at] || ''; type(); bottom(); }
     else if (e.ctrlKey && e.key === 'c' && box.selectionStart === box.selectionEnd) { e.preventDefault(); print(`<em>~/work $</em> ${esc(box.value)}^C`); box.value = ''; type(); bottom(); } else if (e.ctrlKey && e.key === 'l') { e.preventDefault(); $('log').innerHTML = ''; } else if (e.key === 'Escape') { box.value = ''; type(); }
-  });
+  };
+  box.addEventListener('keydown', keys);
   /* A click on a task writes its command. Nothing happens until Enter. */
   term.addEventListener('click', (e) => { if (String(getSelection())) return; const r = e.target.closest('[data-n]'); if (r && by(r.dataset.n)) { box.value = /^t (done|drop|move)( \d+)*\s*$/.test(box.value) ? box.value.trim() + ' ' + r.dataset.n : `t done ${r.dataset.n}`; type(); bottom(); } box.focus({ preventScroll: true }); });
-  addEventListener('keydown', (e) => { if (document.activeElement !== box && !e.metaKey && !e.ctrlKey && (e.key.length === 1 || e.key === 'Enter')) box.focus({ preventScroll: true }); });
+  addEventListener('keydown', (e) => { if (document.activeElement === box || e.metaKey) return; if (/^(Enter|ArrowUp|ArrowDown)$/.test(e.key) || (e.ctrlKey && /^[cl]$/.test(e.key) && !String(getSelection()))) { box.focus({ preventScroll: true }); keys(e); } else if (!e.ctrlKey && e.key.length === 1) box.focus({ preventScroll: true }); });
   run('t'); hist = []; at = 0; type();
   if (!hf.preview) { bottom(); box.focus({ preventScroll: true }); }
   else {
