@@ -3,50 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Start and end times that make sense</title>
+<title>Time picker with durations</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--w, 480px)); padding: 32px 24px; }
-  .card { margin: 0; }
-  .card > header { padding: 20px 24px 0; }
-  .card > header > h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
-  .card > header > p { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; }
-  .fields { display: grid; gap: 20px; padding: 20px 24px 24px; }
-  .foot { display: flex; align-items: center; gap: 8px 16px; min-height: 60px; padding: 10px 24px; border-top: 1px solid var(--line); }
-  .foot > p { flex: 1; margin: 0; min-width: 0; display: flex; gap: 8px; text-wrap: pretty; }
-  .foot > p > .ui-icon { color: var(--good); } .foot > p.is-bad, .foot > p.is-bad > .ui-icon { color: var(--bad); }
+  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--w, 440px)); padding: 32px 24px; }
+  .card { margin: 0; padding: 24px; display: grid; gap: 16px; align-content: start; }
   .back { margin: 0; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
   .back b { color: var(--text); font-weight: var(--fw-strong); }
   .back.is-bad { color: var(--bad); display: flex; gap: 6px; } .back.is-bad > .ui-icon { margin-top: 2px; }
-  @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card > header { padding: 16px 16px 0; } .fields { padding: 16px; } .foot { padding: 12px 16px; flex-wrap: wrap; } .foot > p:not(:empty) { flex-basis: 100%; } .foot > p:empty { flex: 0 0 0; margin-right: -16px; } .foot > .ui-btn { flex: 1; } }
+  @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card { padding: 16px; } }
 
   .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   .list { min-width: 224px; }
   .list .ui-option { font-variant-numeric: tabular-nums; } .list .ui-option[aria-selected="true"] > b { color: var(--accent); }
   .list .ui-option > b { font-weight: var(--fw-regular); } .list .ui-option[aria-selected="true"] > b { font-weight: var(--fw-strong); }
-  .sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 0; padding: 12px 14px; border-radius: var(--r-md); background: var(--bg); min-height: 44px; }
+  .sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: -6px 0 0; min-height: 20px; }
   .sum b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .sum span { color: var(--text-muted); }
-  .sum.is-bad { background: color-mix(in oklab, var(--bad) 7%, var(--surface)); } .sum.is-bad, .sum.is-bad span { color: var(--bad); }
+  .sum.is-bad, .sum.is-bad span { color: var(--bad); }
   @media (max-width: 640px) { .list .ui-option { min-height: 44px; } }
 </style>
 </head>
 <body>
 <main class="wrap">
-  <form class="ui-card card" novalidate>
-    <header><h1>Ferncliff Walking Club</h1><p>Friday 14 May, 18 people. The big telescope is open from 8:30 pm to 4:00 am.</p></header>
-    <div class="fields">
+  <div class="ui-card card">
       <div class="pair">
-        <div class="ui-field"><label class="ui-label" for="start">Starts</label><div class="ui-control"><input class="ui-input" id="start" role="combobox" aria-expanded="false" aria-controls="l-start" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-describedby="sum"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show start times"><i data-ui-icon="chevron-down sm"></i></button></div></div>
-        <div class="ui-field"><label class="ui-label" for="end">Ends</label><div class="ui-control"><input class="ui-input" id="end" role="combobox" aria-expanded="false" aria-controls="l-end" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-describedby="sum"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show end times"><i data-ui-icon="chevron-down sm"></i></button></div></div>
-      </div>
-      <p class="sum" id="sum" role="status"></p>
+      <div class="ui-field"><label class="ui-label" for="start">Starts</label><div class="ui-control"><input class="ui-input" id="start" role="combobox" aria-expanded="false" aria-controls="l-start" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-describedby="sum"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show start times"><i data-ui-icon="chevron-down sm"></i></button></div></div>
+      <div class="ui-field"><label class="ui-label" for="end">Ends</label><div class="ui-control"><input class="ui-input" id="end" role="combobox" aria-expanded="false" aria-controls="l-end" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-describedby="sum"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show end times"><i data-ui-icon="chevron-down sm"></i></button></div></div>
     </div>
-    <div class="foot"><p></p><button class="ui-btn ui-btn--primary">Save the times</button></div>
-  </form>
+    <p class="sum" id="sum" role="status"></p>
+  </div>
 </main>
 <div class="ui-listbox list" id="l-start" popover="manual" role="listbox" aria-label="Start times"></div>
 <div class="ui-listbox list" id="l-end" popover="manual" role="listbox" aria-label="End times"></div>
@@ -59,24 +48,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const year = (d) => (d.getFullYear() === YEAR ? '' : ` ${d.getFullYear()}`);
   const long = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}${year(d)}`;
   const short = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${year(d)}`;
-  /* How far away: exact for two weeks, then in weeks, then in months */
+  /* How far away: exact for three weeks, then in weeks, then in months */
   function away(d) {
     const n = gap(today, d), a = Math.abs(n);
     if (a < 2) return ['today', n > 0 ? 'tomorrow' : 'yesterday'][a];
     const w = Math.round(a / 7), m = Math.round(a / 30.4);
-    const t = a < 14 ? `${a} days` : a < 60 ? `${a % 7 ? 'about ' : ''}${w} weeks` : a < 700 ? `about ${m} months` : `about ${Math.round(a / 365.25)} years`;
+    const t = a < 21 ? `${a} days` : a < 60 ? `${a % 7 ? 'about ' : ''}${w} weeks` : a < 700 ? `about ${m} months` : `about ${Math.round(a / 365.25)} years`;
     return n > 0 ? `in ${t}` : `${t} ago`;
-  }
-  /* The line under the form that says what happened, where the button was pressed */
-  function footer(form, { check, said, label, done }) {
-    const p = $('.foot > p', form), b = $('.foot > button', form); let over = false;
-    p.setAttribute('role', 'status');
-    form.addEventListener('submit', (e) => {
-      e.preventDefault(); if (over) return; const bad = check?.();
-      if (bad) { p.className = ''; p.textContent = ''; bad.focus(); return; }
-      over = true; p.className = ''; p.innerHTML = `${icon('check-circle')}<span>${said()}</span>`; b.setAttribute('aria-disabled', true); b.textContent = done;
-    });
-    return () => { if (!over) return; over = false; p.textContent = ''; b.removeAttribute('aria-disabled'); b.textContent = label; };
   }
 
   const clock = (m) => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
@@ -91,24 +69,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const am = (h % 12) * 60 + min, pm = am + 720; return fits(am) === fits(pm) ? (h === 12 || h < 7 ? pm : am) : fits(am) ? am : pm;
   }
 
-  /* Minutes since midnight at the start of Friday. 25:30 is 1:30 am on Saturday, so an end is always later than its start. */
-  const NIGHT = make(YEAR, 4, 14), OPEN = 1230, SHUT = 1680, STEP = 15, MOST = 300;
-  const open = (m) => (m >= OPEN && m <= 1439) || m <= SHUT - 1440;
-  const sum = $('#sum'), S = new URLSearchParams(location.search).get('state') ?? (hf.preview ? 'open' : 'filled');
-  let start = 1290, end = 1380;
-  const reset = footer($('form'), {
-    label: 'Save the times', done: 'Saved', said: () => `${clock(start)} to ${clock(end)}${end >= 1440 && start < 1440 ? ' on Saturday' : ''}.`,
-    check() { for (const b of boxes) if (b.input.getAttribute('aria-invalid')) return b.input; },
-  });
+  /* Minutes since midnight at the start of the day. 25:30 is 1:30 am the next day, so an end is always later than its start. */
+  const DAY = make(YEAR, 4, 14), MOST = 720, sum = $('#sum'), S = new URLSearchParams(location.search).get('state') ?? 'open';
+  let start = 600, end = 690;
   const tell = (html, bad) => { sum.className = `sum${bad ? ' is-bad' : ''}`; sum.innerHTML = html; };
-  const day = (m) => D.addDays(NIGHT, Math.floor(m / 1440));
+  const day = (m) => D.addDays(DAY, Math.floor(m / 1440));
   function result(note = '') {
-    const over = Math.floor(end / 1440) > Math.floor(start / 1440), long1 = end - start > MOST, late = end > SHUT;
-    boxes[1].input.toggleAttribute('aria-invalid', false); if (long1 || late) boxes[1].input.setAttribute('aria-invalid', true); boxes[0].input.removeAttribute('aria-invalid');
-    if (start < OPEN || start >= SHUT) { boxes[0].input.setAttribute('aria-invalid', true); return tell(`<b>${clock(start)}</b><span>is outside opening hours, ${clock(OPEN)} to ${clock(SHUT)}.</span>`, true); }
-    if (long1) return tell(`<b>${length(end - start)}</b><span>is too long. A visit can last up to ${length(MOST)}.</span>`, true);
-    if (late) return tell(`<b>${clock(end)}</b><span>is after the telescope closes, at ${clock(SHUT)}.</span>`, true);
-    tell(`<b>${length(end - start)}</b><span>${[over ? `ends ${long(day(end))}` : start >= 1440 && `on ${long(day(start))}`, note].filter(Boolean).join(', ')}</span>`);
+    const bad = end - start > MOST; boxes.forEach((b) => b.input.removeAttribute('aria-invalid'));
+    if (bad) { boxes[1].input.setAttribute('aria-invalid', true); return tell(`<b>${length(end - start)}</b><span>is too long. The longest is ${length(MOST)}.</span>`, true); }
+    tell(`<b>${length(end - start)}</b><span>${[end >= 1440 && `ends ${long(day(end))}`, note].filter(Boolean).join(', ')}</span>`);
   }
 
   /* One box with its list. Typing never filters: it moves to that time, and puts it in the list when it is not there. */
@@ -134,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (m === null) { typed = text; input.setAttribute('aria-invalid', true); tell(`<b>${ui.escape(text)}</b><span>does not read as a time. ${bad}</span>`, true); return; }
       set(m);
     }
-    input.addEventListener('input', () => { typed = input.value; input.removeAttribute('aria-invalid'); reset(); const m = read(typed); if (m === null) { if (isOpen()) nav.set(null); } else show(m); });
+    input.addEventListener('input', () => { typed = input.value; input.removeAttribute('aria-invalid'); const m = read(typed); if (m === null) { if (isOpen()) nav.set(null); } else show(m); });
     input.addEventListener('keydown', (e) => {
       if (/^Arrow(Down|Up)$/.test(e.key) && !isOpen()) { e.preventDefault(); e.stopImmediatePropagation(); show(); }
       else if (e.key === 'Escape' && isOpen()) { e.preventDefault(); shut(); }
@@ -143,26 +112,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }, true);
     holder.addEventListener('click', (e) => { const was = isOpen(); input.focus(); if (was && e.target !== input) shut(); else show(); if (e.target !== input || typed === null) input.select(); });
     input.addEventListener('blur', () => { settle(); shut(); });
-    return { input, show, draw: () => { input.value = clock(value()); }, type(t) { input.value = t; input.dispatchEvent(new Event('input')); } };
+    return { input, show, shut, holds: (t) => holder.contains(t) || list.contains(t), draw: () => { input.value = clock(value()); }, type(t) { input.value = t; input.dispatchEvent(new Event('input')); } };
   }
 
-  const range = (a, b) => Array.from({ length: Math.floor((b - a) / STEP) + 1 }, (_, i) => a + i * STEP);
+  const steps = (list) => list.map((n) => n * 15);
   const boxes = [
     box('start', {
-      times: () => range(OPEN, SHUT - STEP), value: () => start, bad: 'Try 9, 9.10pm or 21:10.',
-      read: (t) => { const m = readTime(t, open); return m === null ? null : m < 720 ? m + 1440 : m; }, // before noon belongs to the same night
-      set(m) {
-        const len = end - start, moved = m !== start; start = m; end = m + len; if (end > SHUT && start < SHUT) end = Math.max(start + STEP, SHUT);
-        boxes.forEach((b) => b.draw());
-        result(moved ? (end - start === len ? 'the end moved with the start' : `cut short, because the telescope closes at ${clock(SHUT)}`) : '');
-      },
+      times: () => steps([...Array(96).keys()]), value: () => start, bad: 'Try 9, 9.10am or 14:30.', read: (t) => readTime(t),
+      set(m) { const moved = m !== start; end += m - start; start = m; boxes.forEach((b) => b.draw()); result(moved ? 'the end moved with the start' : ''); },
     }),
     box('end', {
-      times: () => range(start + STEP, Math.min(start + MOST, SHUT)), value: () => end, bad: 'Try 11, 1.30am, or a length such as 2h.',
+      times: () => steps([1, 2, 3, ...Array.from({ length: 23 }, (_, i) => 4 + i * 2)]).map((n) => start + n), value: () => end, bad: 'Try 11, 1.30pm, or a length such as 2h.',
       read(t) {
         const l = /^\+? ?(?:(\d+(?:[.,]\d+)?) ?h(?:ours?|rs?)?)? ?(?:(\d+) ?(?:m|min|mins|minutes)?)?$/i.exec(t.trim()); // 2h, 1h 30, 90min, +90
         if (l && (l[1] || (l[2] && /[m+]/i.test(t)))) return start + Math.round((l[1] ?? '0').replace(',', '.') * 60) + +(l[2] ?? 0);
-        const m = readTime(t, (x) => { const e = after(x); return e - start <= MOST && e <= SHUT; }); return m === null ? null : after(m);
+        const m = readTime(t, (x) => after(x) - start < MOST); return m === null ? null : after(m); // 1 after 10 am is 1 pm
       },
       set(m) { end = m; boxes[1].draw(); result(); },
     }),
@@ -170,11 +134,13 @@ document.addEventListener('DOMContentLoaded', () => {
   /* The next time the clock shows this, after the start: an end before the start means the next day */
   function after(m) { const e = m + 1440 * Math.ceil((start - m) / 1440); return e <= start ? e + 1440 : e; }
 
-  boxes.forEach((b) => b.draw()); result();
-  if (S === 'ends-next-day') { start = 1320; end = 1530; boxes.forEach((b) => b.draw()); result(); }
-  if (S === 'too-long') { start = 1320; end = 1320 + 1380; boxes.forEach((b) => b.draw()); result(); }
-  if (S === 'open') { start = 1320; end = 1470; boxes.forEach((b) => b.draw()); result(); if (!hf.preview) boxes[1].input.focus(); boxes[1].show(); }
-  if (S === 'typed') { boxes[0].input.focus(); boxes[0].type('9.10pm'); }
+  const put = (a, b) => { start = a; end = b; boxes.forEach((x) => x.draw()); result(); };
+  document.addEventListener('pointerdown', (e) => boxes.forEach((b) => { if (!b.holds(e.target)) b.shut(); }));
+  put(600, 690);
+  if (S === 'open') boxes[1].show();
+  if (S === 'ends-next-day') put(1320, 1800);
+  if (S === 'too-long') put(600, 600 + 1380);
+  if (S === 'typed') { boxes[0].input.focus(); boxes[0].type('9.10'); }
 });
 </script>
 </body>

@@ -205,7 +205,7 @@ Cards are stacked and lose their picture. Name and price share the first line, t
 - Plain list (`choice-lists/plain-list`): Short labels under one question, read from top to bottom, with nothing to open and nothing chosen for you. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/plain-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/plain-list.jpg)
 - The answer moves on (`choice-lists/answer-moves-on`): Answers are buttons. One press answers and brings the next question, so there is no Continue at all. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/answer-moves-on.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/answer-moves-on.jpg)
 - See it as you choose (`choice-lists/see-it-as-you-choose`): Swatches and pictures change a live preview of the real thing, so the choice is made by eye. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/see-it-as-you-choose.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/see-it-as-you-choose.jpg)
-- plan-pickers/three-cards (not in the index yet)
+- Pricing cards (`plan-pickers/three-cards`): Two to four plans side by side, each with price, limits and a button. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel/web/billing/plan-pickers/three-cards.html), [picture](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/three-cards.jpg)
 - comparisons (not in the index yet)
 - Rows that explain themselves (`selects/rich-rows`): Every row carries the facts that decide: a line of detail, a price, or the reason it is off. The choice is made inside the list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/rich-rows.jpg)
 
@@ -467,7 +467,7 @@ The preview becomes a low strip with the picture at the left, and sticks to the 
 **Also consider**
 
 - Cards with the facts (`choice-lists/cards-with-facts`): Each option shows its price, details and limits on the same lines, so comparing happens before choosing. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/cards-with-facts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/cards-with-facts.jpg)
-- settings-pages (not in the index yet)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
 - profile-security/look-by-eye (not in the index yet)
 
 ## Pitfalls
@@ -500,8 +500,8 @@ Not separate options. Vary these yourself.
 - checkouts (not in the index yet)
 - form-layouts (not in the index yet)
 - multi-step-forms (not in the index yet)
-- plan-pickers (not in the index yet)
-- settings-pages (not in the index yet)
+- Pricing and plan pickers (`plan-pickers`): Let someone compare plans, see the full price and choose or change one. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
 - first-run (not in the index yet)
 
 ## Goes with

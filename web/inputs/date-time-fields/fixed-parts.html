@@ -3,49 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Date and time in fixed parts</title>
+<title>Segmented date and time input</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--w, 480px)); padding: 32px 24px; }
-  .card { margin: 0; }
-  .card > header { padding: 20px 24px 0; }
-  .card > header > h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
-  .card > header > p { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; }
-  .fields { display: grid; gap: 20px; padding: 20px 24px 24px; }
-  .foot { display: flex; align-items: center; gap: 8px 16px; min-height: 60px; padding: 10px 24px; border-top: 1px solid var(--line); }
-  .foot > p { flex: 1; margin: 0; min-width: 0; display: flex; gap: 8px; text-wrap: pretty; }
-  .foot > p > .ui-icon { color: var(--good); } .foot > p.is-bad, .foot > p.is-bad > .ui-icon { color: var(--bad); }
+  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--w, 440px)); padding: 32px 24px; }
+  .card { margin: 0; padding: 24px; display: grid; gap: 16px; align-content: start; }
   .back { margin: 0; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
   .back b { color: var(--text); font-weight: var(--fw-strong); }
   .back.is-bad { color: var(--bad); display: flex; gap: 6px; } .back.is-bad > .ui-icon { margin-top: 2px; }
-  @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card > header { padding: 16px 16px 0; } .fields { padding: 16px; } .foot { padding: 12px 16px; flex-wrap: wrap; } .foot > p:not(:empty) { flex-basis: 100%; } .foot > p:empty { flex: 0 0 0; margin-right: -16px; } .foot > .ui-btn { flex: 1; } }
+  @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card { padding: 16px; } }
 
-  .wrap { --w: 460px; }
+  .wrap { --w: 420px; }
   .seg { padding: 0 7px; gap: 0; cursor: text; font-variant-numeric: tabular-nums; }
   .seg > span { color: var(--text-muted); white-space: pre; user-select: none; }
   .seg > input { width: calc(var(--n) * 1ch + 5px); height: 24px; padding: 0 2px; border: 0; border-radius: 4px; outline: 0; background: none; text-align: center; font-size: inherit; line-height: 24px; font-variant-numeric: inherit; caret-color: transparent; appearance: none; }
   .seg > input::placeholder { color: var(--text-muted); opacity: 1; } .seg > input:hover { background: var(--wash-2); }
   .seg > input:focus { background: var(--primary); color: var(--on-primary); } .seg > input:focus::placeholder { color: var(--on-primary); } .seg > input::selection { background: transparent; color: inherit; }
   .seg > .gap { flex: 1; } .seg > [data-k="h"] { text-align: right; } .seg > [data-k="p"] { margin-left: 3px; width: calc(2ch + 12px); }
-  .who { display: flex; align-items: center; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
   @media (max-width: 640px) { .seg > input { height: 40px; padding: 0 4px; width: calc(var(--n) * 1ch + 12px); } }
 </style>
 </head>
 <body>
 <main class="wrap">
-  <form class="ui-card card" novalidate>
-    <header><h1>Correct a night pass</h1></header>
-    <div class="fields">
-      <div class="who"><span class="ui-avatar ui-avatar--3" aria-hidden="true">MO</span><span class="ui-two"><b class="ui-strong">Marguerite Oyelaran-Whitcombe</b><small>Ferncliff Walking Club, pass 0417</small></span></div>
-      <div class="ui-field"><span class="ui-label" id="l-in">Arrived</span><div class="ui-control seg" id="in" role="group" aria-labelledby="l-in" aria-describedby="b-in"></div><p class="back" id="b-in" role="status"></p></div>
-      <div class="ui-field"><span class="ui-label" id="l-out">Left</span><div class="ui-control seg" id="out" role="group" aria-labelledby="l-out" aria-describedby="b-out"></div><p class="back" id="b-out" role="status"></p></div>
-    </div>
-    <div class="foot"><p></p><button class="ui-btn ui-btn--primary">Save the correction</button></div>
-  </form>
+  <div class="ui-card card">
+    <div class="ui-field"><span class="ui-label" id="l-in">Clock in</span><div class="ui-control seg" id="in" role="group" aria-labelledby="l-in" aria-describedby="b-in"></div><p class="back" id="b-in" role="status"></p></div>
+    <div class="ui-field"><span class="ui-label" id="l-out">Clock out</span><div class="ui-control seg" id="out" role="group" aria-labelledby="l-out" aria-describedby="b-out"></div><p class="back" id="b-out" role="status"></p></div>
+  </div>
 </main>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -56,24 +43,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const year = (d) => (d.getFullYear() === YEAR ? '' : ` ${d.getFullYear()}`);
   const long = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}${year(d)}`;
   const short = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${year(d)}`;
-  /* How far away: exact for two weeks, then in weeks, then in months */
+  /* How far away: exact for three weeks, then in weeks, then in months */
   function away(d) {
     const n = gap(today, d), a = Math.abs(n);
     if (a < 2) return ['today', n > 0 ? 'tomorrow' : 'yesterday'][a];
     const w = Math.round(a / 7), m = Math.round(a / 30.4);
-    const t = a < 14 ? `${a} days` : a < 60 ? `${a % 7 ? 'about ' : ''}${w} weeks` : a < 700 ? `about ${m} months` : `about ${Math.round(a / 365.25)} years`;
+    const t = a < 21 ? `${a} days` : a < 60 ? `${a % 7 ? 'about ' : ''}${w} weeks` : a < 700 ? `about ${m} months` : `about ${Math.round(a / 365.25)} years`;
     return n > 0 ? `in ${t}` : `${t} ago`;
-  }
-  /* The line under the form that says what happened, where the button was pressed */
-  function footer(form, { check, said, label, done }) {
-    const p = $('.foot > p', form), b = $('.foot > button', form); let over = false;
-    p.setAttribute('role', 'status');
-    form.addEventListener('submit', (e) => {
-      e.preventDefault(); if (over) return; const bad = check?.();
-      if (bad) { p.className = ''; p.textContent = ''; bad.focus(); return; }
-      over = true; p.className = ''; p.innerHTML = `${icon('check-circle')}<span>${said()}</span>`; b.setAttribute('aria-disabled', true); b.textContent = done;
-    });
-    return () => { if (!over) return; over = false; p.textContent = ''; b.removeAttribute('aria-disabled'); b.textContent = label; };
   }
 
   const clock = (m) => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
@@ -108,17 +84,17 @@ document.addEventListener('DOMContentLoaded', () => {
     function step(k, by) {
       const [, , , , lo, h0] = spec(k), hi = k === 'd' ? days() : h0, now = stamp(NOW)[k]; buffer = ''; note = '';
       if (v[k] == null) v[k] = now; else if (k === 'h') { const h = ((v.h % 12) + by + 12) % 12; v.h = h || 12; } else { const n = hi - lo + 1; v[k] = Math.abs(by) > 1 && k === 'i' ? (by > 0 ? (Math.floor(v.i / 15) + 1) * 15 : (Math.ceil(v.i / 15) - 1) * 15 + 60) % 60 : lo + ((((v[k] - lo + by) % n) + n) % n); }
-      if (k !== 'd') fit(); reset(); draw(); say($(`#${id}-${k}`).getAttribute('aria-valuetext'));
+      if (k !== 'd') fit(); draw(); say($(`#${id}-${k}`).getAttribute('aria-valuetext'));
     }
     const go = (i, by) => { const n = inputs[inputs.indexOf(i) + by]; if (n) n.focus(); return !!n; };
     function digit(i, c) {
       const k = i.dataset.k, [, , , len, , hi] = spec(k); note = '';
-      if (k === 'p') { if (/[ap]/i.test(c)) { v.p = /p/i.test(c) ? 1 : 0; reset(); draw(); } return; }
+      if (k === 'p') { if (/[ap]/i.test(c)) { v.p = /p/i.test(c) ? 1 : 0; draw(); } return; }
       if (!/\d/.test(c)) return; buffer = (buffer + c).slice(-len); let n = +buffer;
       if (k === 'h' && buffer.length === 2 && (n > 12 || n === 0)) { if (n < 24) { v.p = n >= 12 ? 1 : 0; n = n % 12 || 12; } else { buffer = c; n = +c; } } // 21 means 9 pm
       else if (n > hi) { buffer = c; n = +c; }
       v[k] = k === 'y' ? (buffer.length === 4 ? n : null) : k === 'i' ? n : n || null;
-      const full = buffer.length === len || (k !== 'y' && n * 10 > (k === 'h' ? 23 : hi)); reset(); draw(); // no second figure could follow: go on
+      const full = buffer.length === len || (k !== 'y' && n * 10 > (k === 'h' ? 23 : hi)); draw(); // no second figure could follow: go on
       if (full) { buffer = ''; if (k !== 'y' || v.y) fit(); draw(); if (!go(i, 1)) i.select(); }
     }
     el.addEventListener('keydown', (e) => {
@@ -126,35 +102,33 @@ document.addEventListener('DOMContentLoaded', () => {
       if (by) { e.preventDefault(); step(k, Math.abs(by) > 1 && k !== 'i' ? Math.sign(by) * (k === 'd' ? 7 : k === 'y' ? 10 : 3) : by); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); go(i, 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(i, -1); }
       else if (e.key === 'Home') { e.preventDefault(); inputs[0].focus(); } else if (e.key === 'End') { e.preventDefault(); inputs.at(-1).focus(); }
-      else if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); if (v[k] == null && !buffer) go(i, -1); else { v[k] = null; buffer = ''; note = ''; reset(); draw(); } }
-      else if (e.key === 'Enter') { e.preventDefault(); $('form').requestSubmit(); }
+      else if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); if (v[k] == null && !buffer) go(i, -1); else { v[k] = null; buffer = ''; note = ''; draw(); } }
+      else if (e.key === 'Enter') { e.preventDefault(); i.blur(); }
       else if (e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); if (/[/.:, -]/.test(e.key)) { if (buffer) { buffer = ''; fit(); go(i, 1); draw(); } } else digit(i, e.key); }
     });
     /* Phone keyboards send text and no keys */
-    el.addEventListener('beforeinput', (e) => { if (!e.target.dataset.k) return; e.preventDefault(); if (e.data) [...e.data].forEach((c) => digit(document.activeElement, c)); else if (e.inputType.startsWith('delete')) { v[e.target.dataset.k] = null; buffer = ''; reset(); draw(); } });
+    el.addEventListener('beforeinput', (e) => { if (!e.target.dataset.k) return; e.preventDefault(); if (e.data) [...e.data].forEach((c) => digit(document.activeElement, c)); else if (e.inputType.startsWith('delete')) { v[e.target.dataset.k] = null; buffer = ''; draw(); } });
     el.addEventListener('focusin', (e) => { buffer = ''; e.target.select?.(); });
     el.addEventListener('focusout', (e) => { buffer = ''; if (!el.contains(e.relatedTarget)) { fit(); draw(); } });
     el.addEventListener('pointerdown', (e) => { if (!e.target.dataset.k) { e.preventDefault(); const x = e.clientX, near = inputs.map((i) => { const r = i.getBoundingClientRect(); return [Math.abs((r.left + r.right) / 2 - x), i]; }).sort((a, b) => a[0] - b[0])[0][1]; near.focus(); } });
     el.addEventListener('paste', (e) => {
       const t = e.clipboardData.getData('text').trim(), m = /^(\d{1,2})[/. -](\d{1,2})[/. -](\d{4})(?:[ ,T]+(.+))?$/.exec(t), n = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ ,T]+(.+))?$/.exec(t); e.preventDefault(); const a = m ? [m[1], m[2], m[3], m[4]] : n ? [n[3], n[2], n[1], n[4]] : null, at = readTime(a ? a[3] ?? '' : t.slice(0, 8));
       if (a && +a[1] >= 1 && +a[1] <= 12 && +a[0] >= 1 && +a[0] <= 31) [v.d, v.m, v.y] = a.slice(0, 3).map(Number); if (at !== null) { v.h = Math.floor(at / 60) % 12 || 12; v.i = at % 60; v.p = at < 720 ? 0 : 1; }
-      if (a || at !== null) { note = ''; fit(); reset(); draw(); say('Pasted'); }
+      if (a || at !== null) { note = ''; fit(); draw(); say('Pasted'); }
     });
     return { el, v, time, draw, before, get note() { return note; }, first: () => inputs.find((i) => v[i.dataset.k] == null) ?? inputs[0], put(x) { Object.assign(v, x); } };
   }
 
-  const reset = footer($('form'), { label: 'Save the correction', done: 'Saved', said: () => { const n = B.time() - A.time(); return n > 864e5 ? 'Saved, with the dates as they are.' : `${length(n / 6e4)} at the telescope.`; }, check() { tried = true; judge(); const bad = [A, B].find((f) => f.bad); return bad && bad.first(); } });
-  let tried = false;
-  const A = field('in', stamp(new Date(YEAR, 4, 7, 20, 52))), B = field('out', stamp(new Date(YEAR, 4, 7, 23, 40)));
+  const A = field('in', stamp(new Date(YEAR, 4, 10, 8, 52))), B = field('out', stamp(new Date(YEAR, 4, 10, 17, 40)));
   const when = (t) => `${long(t)}, ${clock(t.getHours() * 60 + t.getMinutes())}`;
   function judge() {
     if (!A || !B) return; const a = A.time(), b = B.time(), miss = (f) => PARTS.filter(([k]) => f.v[k] == null).map(([k, n]) => (k === 'p' ? 'am or pm' : `the ${n.toLowerCase()}`));
-    const put = (f, id, html, bad) => { f.bad = bad; const p = $(`#b-${id}`), inside = f.el.contains(document.activeElement), show = bad && (tried || !inside); p.className = `back${show ? ' is-bad' : ''}`; const h = show ? `${icon('alert', 'sm')}<span>${html}</span>` : bad ? '' : html; if (p.innerHTML !== h) p.innerHTML = h; for (const i of $$('input', f.el)) { if (show) i.setAttribute('aria-invalid', true); else i.removeAttribute('aria-invalid'); } };
+    const put = (f, id, html, bad) => { f.bad = bad; const p = $(`#b-${id}`), inside = f.el.contains(document.activeElement), show = bad && !inside; p.className = `back${show ? ' is-bad' : ''}`; const h = show ? `${icon('alert', 'sm')}<span>${html}</span>` : bad ? '' : html; if (p.innerHTML !== h) p.innerHTML = h; for (const i of $$('input', f.el)) { if (show) i.setAttribute('aria-invalid', true); else i.removeAttribute('aria-invalid'); } };
     const line = (f, id, t, extra) => (!t ? put(f, id, `Add ${miss(f).join(' and ')}.`, true) : t > NOW ? put(f, id, `${when(t)} is still to come.`, true) : put(f, id, `${f.note ? `${f.note} ` : ''}${when(t)}${extra ?? ''}`, false));
-    line(A, 'in', a); if (a && b && b <= a) put(B, 'out', `That is before they arrived. ${when(b)}.`, true); else line(B, 'out', b, a && b && !A.bad ? b - a > 864e5 ? `. That is ${Math.round((b - a) / 864e5)} ${b - a < 129.6e6 ? 'day' : 'days'} after arriving. Check the dates.` : `. ${length((b - a) / 6e4)} after arriving.` : '');
+    line(A, 'in', a); if (a && b && b <= a) put(B, 'out', `That is before the clock-in, ${when(a)}.`, true); else line(B, 'out', b, a && b && !A.bad ? b - a > 864e5 ? `. That is ${Math.round((b - a) / 864e5)} ${b - a < 129.6e6 ? 'day' : 'days'} after the clock-in. Check the dates.` : `. ${length((b - a) / 6e4)} worked.` : '');
   }
   if (S === 'part-missing') { B.v.i = null; B.v.p = null; }
-  if (S === 'before-arriving') B.v.p = 0;
+  if (S === 'ends-before-start') B.v.p = 0;
   A.draw(); B.draw();
   if (S === 'day-corrected') { A.put({ d: 31, m: 3 }); $('#in-m').focus(); $('#in-m').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true })); }
   if (hf.preview) $('#in-h').style.cssText += 'background:var(--primary);color:var(--on-primary)';

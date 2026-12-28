@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-03-12">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One message at a time: Tidewater Kitchens</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; }
+  .page { display: flex; flex-direction: column; height: 100dvh; background: var(--surface); overflow: hidden; }
+  .page > main { flex: 1; min-height: 0; min-width: 0; }
+  .ui-navbar, .ui-topbar { flex: none; }
+  .ui-topbar h1, .phead h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .title-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; margin-left: -8px; padding: 0 6px 0 8px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: inherit; letter-spacing: inherit; cursor: pointer; }
+  .title-btn:hover { background: var(--wash-2); }
+  .title-btn .ui-icon { color: var(--text-muted); }
+  .grow { flex: 1; min-width: 0; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .dayhead { margin: 0; padding: 14px var(--sp-4) 6px; font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .due { color: var(--text-muted); font-size: var(--fs-13); } .due--late { color: var(--bad); font-weight: var(--fw-medium); }
+
+  /* a message, wherever it is opened */
+  .msg { max-width: 720px; }
+  .msg > h2 { margin: 0 0 var(--sp-4); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; outline: 0; text-wrap: pretty; }
+  .mail { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); }
+  .mail__head { display: flex; align-items: baseline; gap: 8px; min-height: 20px; } .mail__head b { font-weight: var(--fw-strong); } .mail__head time { margin-left: auto; flex: none; color: var(--text-muted); font-size: var(--fs-13); }
+  .mail__who { min-width: 0; overflow-wrap: anywhere; } .mail__addr { color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; }
+  .mail__body { margin-top: 10px; font-size: 15px; line-height: 23px; max-width: 62ch; } .mail__body p { margin: 0 0 12px; text-wrap: pretty; } .mail__body p:last-child { margin-bottom: 0; }
+  .older { display: flex; width: 100%; align-items: center; gap: 10px; min-height: 40px; padding: 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text-muted); cursor: pointer; } .older:hover { color: var(--text); }
+  .files { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .files li { display: flex; align-items: center; gap: 8px; min-height: 32px; max-width: 100%; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r-md); font-size: var(--fs-13); } .files .ui-icon { color: var(--text-muted); } .files small { font-size: inherit; color: var(--text-muted); white-space: nowrap; }
+  .reply { max-width: 720px; display: grid; gap: 8px; }
+  .reply .ui-textarea { min-height: 40px; height: 40px; resize: none; field-sizing: content; max-height: 220px; padding-block: 9px; } .reply.is-open .ui-textarea { min-height: 84px; height: auto; }
+  .reply__row { display: none; align-items: center; gap: 8px; flex-wrap: wrap; } .reply.is-open .reply__row { display: flex; } .reply__row small { margin-left: auto; font-size: var(--fs-13); color: var(--text-muted); }
+  .noreply { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .bar { display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .keys { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; margin: 0; align-items: center; } .keys dt { display: flex; gap: 4px; } .keys dd { margin: 0; }
+  .oops { max-width: 460px; margin: var(--sp-8) auto; padding: 0 var(--sp-4); }
+  .skel { display: grid; gap: 8px; padding: 14px var(--sp-4); border-bottom: 1px solid var(--line); }
+  .ui-toasts { inset: auto auto var(--sp-6) var(--sp-6); } .ui-toasts:popover-open { justify-items: start; } .ui-toast { width: auto; min-width: 240px; max-width: 312px; }
+  .ui-dialog--drawer.reader { width: min(600px, 100vw); }
+  .reader__head { display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 0 var(--sp-3) 0 var(--sp-6); border-bottom: 1px solid var(--line); flex: none; }
+  .reader .reader__body { flex: 1; overflow: auto; padding: var(--sp-5) var(--sp-6); } .reader__foot { flex: none; padding: var(--sp-3) var(--sp-6) var(--sp-4); border-top: 1px solid var(--line); }
+  .only-phone { display: none !important; }
+  .phonebar { display: none; }
+  @media (max-width: 860px) {
+    .only-phone { display: inline-flex !important; } .only-desk { display: none !important; }
+    .ui-toasts { inset: auto 16px calc(72px + env(safe-area-inset-bottom)) 16px; } .ui-toasts:popover-open { justify-items: stretch; } .ui-toast { width: 100%; max-width: none; }
+    .phonebar { display: flex; flex: none; align-items: center; gap: 8px; min-height: 60px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .phonebar > .ui-btn { flex: 1; }
+    .reader__head { padding-left: var(--sp-2); } .reader .reader__body { padding: var(--sp-4); } .reader__foot { padding: var(--sp-3) var(--sp-4); }
+    .mail__head { flex-wrap: wrap; gap: 0 8px; }
+  }
+
+  /* ---- One message at a time ---- */
+  .one { display: flex; flex-direction: column; position: relative; }
+  .prog { flex: none; display: flex; align-items: center; gap: var(--sp-3); width: 100%; max-width: 768px; margin: 0 auto; padding: var(--sp-4) var(--sp-6) var(--sp-2); } .prog b { font-weight: var(--fw-strong); white-space: nowrap; } .prog .ui-progress { flex: 1; } .prog .ui-btn { margin-right: -10px; }
+  .stage { flex: 1; min-height: 0; overflow-y: auto; outline-offset: -2px; } .stage > * { width: 100%; max-width: 768px; margin: 0 auto; padding: var(--sp-5) var(--sp-6) var(--sp-8); }
+  .stage .is-in { animation: come var(--dur-2) var(--ease-out); } @keyframes come { from { opacity: 0; translate: 24px 0; } } .stage .is-back { animation: back var(--dur-2) var(--ease-out); } @keyframes back { from { opacity: 0; translate: -24px 0; } }
+  .stage .msg > h2 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .ctx { margin: 0 0 4px; color: var(--text-muted); font-size: var(--fs-13); }
+  .verbs { flex: none; border-top: 1px solid var(--line); background: var(--surface); } .verbs > div { width: 100%; max-width: 768px; margin: 0 auto; padding: var(--sp-3) var(--sp-6) var(--sp-4); }
+  .four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); } .four .ui-btn { height: 52px; justify-content: flex-start; padding: 0 14px; } .four .ui-btn > span { flex: 1; text-align: left; } .four .ui-btn--primary .ui-kbd { background: none; border-color: color-mix(in srgb, currentColor 40%, transparent); color: inherit; }
+  .next { margin: 10px 0 0; color: var(--text-muted); font-size: var(--fs-13); min-height: 20px; }
+  .reply .reply__row { display: flex; } .reply .ui-textarea { min-height: 84px; height: auto; }
+  .batch { margin: var(--sp-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .batch summary { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; min-height: 56px; padding: 8px 0; cursor: pointer; list-style: none; } .batch summary::-webkit-details-marker { display: none; } .batch li { border-bottom: 1px solid var(--line); } .batch p { margin: 0 0 14px; padding-left: 36px; max-width: 62ch; } .batch .t { overflow-wrap: anywhere; } .batch small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .batch .look { color: var(--warn); font-weight: var(--fw-medium); } .batch summary:hover .t { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } .batch time { color: var(--text-muted); font-size: var(--fs-13); }
+  .end h2 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; outline: 0; } .end > p { margin: 4px 0 var(--sp-5); color: var(--text-muted); } .end .plain { border-top: 1px solid var(--line); margin: var(--sp-6) 0; } .end li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); } .end li > span:first-child { color: var(--text-muted); }
+  .ui-toasts { bottom: 128px; } body:has(.verbs .reply) .ui-toasts { bottom: 176px; }
+  .left { margin: 0; padding: 0; list-style: none; } .left button { width: 100%; }
+  @media (max-width: 860px) {
+    .prog { padding: 12px 16px 4px; } .stage > * { padding: var(--sp-3) 16px var(--sp-6); } .stage .msg > h2 { font-size: var(--fs-20); line-height: 28px; } .verbs > div { padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); } .four .ui-btn { flex-direction: column; height: 60px; gap: 4px; padding: 0; justify-content: center; font-size: var(--fs-13); } .four .ui-btn > span { flex: none; } .four .ui-kbd { display: none; } .four .ui-btn > .ui-icon { margin: 0 !important; } .next { text-align: center; margin-top: 6px; } .next > span { display: none; }
+    body:has(.verbs .reply) .ui-toasts { bottom: 164px; } .ui-toasts { bottom: calc(124px + env(safe-area-inset-bottom)); } .end li { grid-template-columns: 76px minmax(0, 1fr) auto; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">TJ</span>Tidewater Kitchens</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#jobs">Jobs</a><a class="ui-tab" href="#quotes">Quotes</a><a class="ui-tab" href="#inbox" aria-current="page">Inbox</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#calendar">Calendar</a></nav>
+  <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-dialog="keys" type="button">Shortcuts <kbd class="ui-kbd">?</kbd></button><span class="ui-avatar ui-avatar--sm ui-avatar--3" role="img" aria-label="Nell Arden, you">NA</span></div>
+</header>
+<div class="ui-topbar" id="top"><h1 class="grow" style="padding-left:8px">Inbox</h1><button type="button" class="ui-btn ui-btn--ghost" data-act="left">See what is left</button></div>
+<main class="one"><div class="prog" id="prog"></div><div class="stage" id="stage" tabindex="0" aria-label="Message"></div><div class="verbs" id="verbs"></div></main>
+<dialog class="ui-dialog ui-dialog--drawer" id="left"><div class="ui-dialog__head"><h2 class="ui-dialog__title">What is left</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="leftlist"></div></dialog>
+</div>
+<div class="ui-menu" id="m-later" popover aria-label="Bring it back">
+  <div class="ui-menu__label" id="later-l">Bring it back</div>
+  <button class="ui-menu__item" data-when="This afternoon, 2:00 pm"><span>This afternoon</span><kbd>2:00 pm</kbd></button>
+  <button class="ui-menu__item" data-when="Tomorrow, 8:00 am"><span>Tomorrow</span><kbd>Fri 8:00 am</kbd></button>
+  <button class="ui-menu__item" data-when="Monday 16 March, 8:00 am"><span>Next week</span><kbd>Mon 8:00 am</kbd></button>
+  <div class="ui-menu__sep" role="separator"></div>
+  <button class="ui-menu__item" data-when="pick"><span>Pick a day</span></button>
+</div>
+<div class="ui-menu" id="m-folder" popover aria-label="Folder"></div>
+<dialog class="ui-dialog ui-dialog--sm" id="pick"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Bring it back on</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-cal" data-ui-calendar data-min="2026-03-13" id="cal"></div></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="keys"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Keyboard shortcuts</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="keys" id="keylist"></dl></div></dialog>
+<dialog class="ui-dialog ui-dialog--drawer reader" id="reader" aria-label="Message"></dialog>
+<script>
+  /* ---- The same 40 messages in every inbox layout. It is Thursday 12 March 2026, 9:40 am, at Tidewater Kitchens. ---- */
+  const NOW = new Date(2026, 2, 12, 9, 40);
+  const on = (d, h, m = 0) => new Date(2026, 2, d, h, m);
+  const PDF = (n, s) => ({ n, s });
+  // key, name, address, kind, subject, day, hour, minute, unread, text, extra
+  const RAW = [
+    ['marcus1', 'Marcus Oyelaran', 'marcus@tidewater.example', 'people', 'The panel saw is down again', 12, 8, 5, 1, ['The panel saw stopped halfway through the café doors. Same fault as January, the motor overheats.', 'The technician can be here at 1 pm today. The call-out is $380 plus parts. I need a yes or no by 10:30, after that he takes another job and the next slot is Tuesday.'],
+      { role: 'Workshop lead', stage: 'todo', need: { do: 'Say yes or no to a $380 repair call-out', why: 'The panel saw is down. The technician holds 1 pm today for you.', due: 'By 10:30 am today', late: 1, draft: 'Yes, go ahead with the $380 call-out for 1 pm today. Please ask him what a new motor would cost while he is there.' } }],
+    ['priya1', 'Priya Raman', 'priya.raman@post.example', 'people', 'Benchtop: we are going with the oak', 12, 9, 12, 1, ['The samples arrived and it is not even close, we want the oak.', 'Can you confirm two things: is the price still $6,840, and does installing on Tuesday 24 March still work? The plumber needs to know by tomorrow lunchtime.'],
+      { role: 'Customer, kitchen at Mill Lane', stage: 'todo', need: { do: 'Confirm $6,840 and 24 March with Priya Raman', why: 'She chose the oak. Her plumber is waiting for the date.', due: 'By 12 pm tomorrow', draft: 'Lovely choice. Yes, the price is still $6,840 and Tuesday 24 March works. We will be there at 7:30 am.' },
+        old: [[0, 9, 10, 20, ['Hi Nell, could we see the walnut and the oak side by side before we decide?']], [1, 10, 15, 5, ['Of course. Two samples went out by courier this afternoon. Put them next to the floor in daylight, that is where the difference shows.']]] }],
+    ['dimitri1', 'Dimitri Kostas', 'dimitri@kauripine.example', 'people', 'Oak goes up 8% on Monday', 12, 8, 47, 1, ['Heads up before the new price list goes out. Oak goes up 8% from Monday 16 March.', 'If your order is in by 4 pm tomorrow I can hold the old price. I have 22 boards of the 40 mm left.'],
+      { role: 'Supplier, Kauri and Pine', stage: 'todo', need: { do: 'Order oak before the price goes up 8%', why: 'Dimitri Kostas holds the old price and has 22 boards left.', due: 'By 4 pm tomorrow', draft: 'Thanks for the warning. Please put 14 boards of the 40 mm oak aside for us at the old price. The order follows this morning.' } }],
+    ['ines2', 'Ines Duarte', 'ines.duarte@post.example', 'people', 'Still waiting about the drawer fronts', 12, 6, 50, 1, ['I wrote yesterday about the scratches and have not heard anything. We have guests from Saturday. Is somebody coming to look or not?'],
+      { role: 'Customer, bathroom vanity', stage: 'todo', need: { do: 'Tell Ines Duarte when you will look at the scratches', why: 'She has written twice. She has guests from Saturday.', due: 'By the end of today', draft: 'I am sorry you had to ask twice. Marcus can come tomorrow at 9 am with replacement fronts, so it is done before Saturday. Does that suit you?' } }],
+    ['lena1', 'Lena Brandt', 'lena@harbourstreetcafe.example', 'people', 'Invoice 1182: the GST looks wrong', 12, 7, 31, 1, ['Invoice 1182 shows GST of $312, but 10% of $2,840 is $284. Could you check it and send a new one? I cannot pay it as it is.'],
+      { role: 'Customer, Harbour Street Café', stage: 'todo', att: [PDF('invoice-1182.pdf', '84 KB')], need: { do: 'Send Lena Brandt a corrected invoice 1182', why: 'GST shows $312, she expects $284. She will not pay it until it is right.', due: 'No date given', draft: 'You are right, the GST should be $284. I will send a corrected invoice 1182 today. Sorry about that.' } }],
+    ['priya2', 'Priya Raman', 'priya.raman@post.example', 'people', 'Side gate code for the installers', 11, 17, 40, 1, ['The code for the side gate is 4471. Please ask them to close it behind them, the dog is quick.'],
+      { stage: 'new', topic: 'Priya Raman’s kitchen', gist: 'The side gate code is 4471, and the gate has to stay shut because of the dog.' }],
+    ['noah1', 'Noah Lindqvist', 'noah@lindqvistbuild.example', 'people', 'Can you come at 7 instead of 8 on Friday?', 11, 18, 30, 1, ['The tilers want the room from 10. Can your crew start at 7 on Friday instead of 8? I will open up.'],
+      { role: 'Builder', stage: 'new', need: { do: 'Tell Noah Lindqvist if the crew can start at 7 on Friday', why: 'The tilers need the room from 10 am.', due: 'By the end of today', draft: 'Yes, 7 am on Friday works. Marcus and Yusuf will be at the door.' } }],
+    ['tomasz1', 'Tomasz Wilk', 'tomasz.wilk@post.example', 'people', 'Quote for a built-in wardrobe, 3.2 m', 11, 16, 20, 1, ['We are renovating a bedroom and would like a built-in wardrobe along one wall, 3.2 m wide and 2.7 m high, painted, with a desk in the middle.', 'Is that something you do, and roughly what would it cost? Floor plan attached.'],
+      { role: 'New enquiry', stage: 'new', att: [PDF('floor-plan-level-1.pdf', '1.2 MB')] }],
+    ['alex1', 'Alexandra Papadopoulos-Whitmore', 'a.papadopoulos-whitmore@bellweatherhousing.example', 'people', 'Re: Fwd: Variation 4 to the kitchen contract for units 2, 5, 11 and 14, with the revised door schedule', 11, 14, 2, 1, ['Please find variation 4 attached, with the revised door schedule for units 2, 5, 11 and 14.', 'The only change to the price is the four fire-rated doors, an extra $3,960. We need a signed copy back by Wednesday 18 March so the board can approve it.', 'Kind regards, Alexandra Papadopoulos-Whitmore, Bellweather Community Housing Association'],
+      { role: 'Bellweather Community Housing Association', stage: 'new', att: [PDF('variation-4.pdf', '310 KB'), PDF('door-schedule-rev-C.xlsx', '46 KB')], need: { do: 'Sign variation 4 for Bellweather Housing', why: 'Four fire-rated doors, $3,960 extra. Their board needs the signed copy.', due: 'By Wed 18 March', draft: 'Thank you, Alexandra. I will check the door schedule and send variation 4 back signed before Wednesday.' } }],
+    ['ines1', 'Ines Duarte', 'ines.duarte@post.example', 'people', 'The drawer fronts are scratched', 11, 11, 15, 0, ['The vanity went in on Tuesday and it looks great, but two of the drawer fronts have long scratches. Photos attached. They were not there when the box was opened, so I think it happened during the installation.'],
+      { stage: 'todo', att: [PDF('drawer-left.jpg', '2.1 MB'), PDF('drawer-right.jpg', '1.9 MB')] }],
+    ['hana1', 'Hana Mori', 'hana@morirooms.example', 'people', 'Handles: brass or black?', 10, 16, 45, 0, ['The client likes both. Which one holds up better in a kitchen with three children?'],
+      { role: 'Interior designer', stage: 'waiting', after: [[1, 11, 8, 30, ['Black, powder-coated. Brass marks within a month. Shall I order 26 of the 160 mm?']]] }],
+    ['oscar1', 'Oscar Bell', 'oscar.bell@post.example', 'people', 'Thank you, the bookshelf is perfect', 10, 12, 8, 0, ['It fits to the millimetre and the children have already filled it. Thank you to the whole team, especially Yusuf for coming back with the missing shelf pins.'],
+      { role: 'Customer', stage: 'done', topic: 'Kind words', gist: 'Oscar Bell is happy with the bookshelf and thanks Yusuf by name.' }],
+    ['grace1', 'Grace Achebe', 'grace@achebeaccounts.example', 'people', 'Three things I need for the March quarter', 10, 9, 30, 0, ['For the quarter I still need the February bank statement, the fuel receipts and the invoice for the spray booth. Friday 27 March is early enough.'],
+      { role: 'Accountant', stage: 'todo', need: { do: 'Send Grace Achebe three documents for the quarter', why: 'The February statement, fuel receipts and the spray booth invoice.', due: 'By Fri 27 March', draft: 'Thanks Grace. You will have all three by the end of next week.' } }],
+    ['dimitri2', 'Dimitri Kostas', 'dimitri@kauripine.example', 'people', 'Delivery slip 20714 needs a signature', 10, 8, 15, 0, ['The driver left on Monday without a signature on slip 20714. A photo of the signed slip is fine.'],
+      { stage: 'waiting', att: [PDF('slip-20714.pdf', '58 KB')], after: [[1, 10, 9, 5, ['Signed and attached. Can you check that the 18 mm ply is on it? I counted six sheets, the slip says eight.']]] }],
+    ['marcus2', 'Marcus Oyelaran', 'marcus@tidewater.example', 'people', 'Leave from 7 to 10 April', 9, 15, 30, 0, ['Could I take 7 to 10 April off? Yusuf can cover the workshop, and nothing is booked for installation that week yet.'],
+      { stage: 'new', need: { do: 'Approve Marcus Oyelaran’s leave, 7 to 10 April', why: 'Yusuf can cover. Nothing is booked for that week yet.', due: 'No date given', draft: 'Approved, 7 to 10 April. Enjoy it, and please walk Yusuf through the deliveries before you go.' } }],
+    ['yusuf1', 'Yusuf Demir', 'yusuf@tidewater.example', 'people', 'First aid course on the 19th', 9, 11, 5, 0, ['There is a place on the first aid course next Thursday, 9 to 3. It is $165. Shall I book it?'],
+      { role: 'Apprentice', stage: 'waiting', after: [[1, 9, 11, 40, ['Good idea, please do. Send me the receipt afterwards.']]] }],
+    ['council1', 'Eastmere Council, Environment team', 'environment@eastmere.example', 'people', 'Noise complaint about the workshop, reference 5530', 9, 9, 0, 0, ['We received a complaint about noise from your workshop before 7 am on 2 and 4 March. Please reply within 14 days, by Monday 23 March, with your working hours and what you will change.'],
+      { role: 'Council', stage: 'todo', need: { do: 'Answer the council about early noise', why: 'Two mornings before 7 am. They want your working hours in writing.', due: 'By Mon 23 March', draft: 'Thank you for letting us know. Our working hours are 7 am to 4 pm. On both dates a delivery came early. We have asked the supplier not to arrive before 7 am.' } }],
+    ['priya3', 'Priya Raman', 'priya.raman@post.example', 'people', 'Wall tile measurements', 9, 8, 25, 0, ['Here are the measurements you asked for: 2,840 by 620 mm, with the power point 310 mm from the left.'],
+      { stage: 'done', att: [PDF('wall-tile-sketch.jpg', '860 KB')], after: [[1, 9, 10, 10, ['Perfect, that is all we need.']]] }],
+    ['freya1', 'Freya Holm', 'freya.holm@post.example', 'people', 'Second quote for the table legs', 6, 14, 10, 0, ['Could you also price the legs in steel instead of oak?'],
+      { role: 'Customer', stage: 'waiting', after: [[1, 6, 16, 30, ['Steel comes to $540 for the set, walnut stays at $720. Both take three weeks. Which one shall I put on the order?']]] }],
+    ['ravi1', 'Ravi Menon', 'ravi.menon@post.example', 'people', 'Parking for the van on Quarry Lane', 5, 13, 20, 0, ['You can park behind the building, the space next to the green container is ours until June.'], { role: 'Customer', stage: 'done' }],
+
+    ['pay2', 'Paylane', 'no-reply@paylane.example', 'updates', 'Payment failed: Harbour Street Café, $1,320.00', 11, 9, 0, 1, ['The card payment of $1,320.00 for invoice 1169 did not go through. The bank answered “card expired”. We have not tried again.'], { look: 'Needs a new card from the customer', topic: 'Money', gist: 'A card payment of $1,320 from Harbour Street Café failed because the card has expired.' }],
+    ['freight1', 'Freightline', 'updates@freightline.example', 'updates', 'Your delivery moved to Monday, 7 am to 11 am', 11, 15, 35, 1, ['Your delivery of 3 pallets has moved from Friday 13 March to Monday 16 March, between 7 am and 11 am. Somebody must be there to sign for it.'], { look: 'Moved from Friday to Monday', topic: 'The week ahead', gist: 'Three pallets now arrive on Monday between 7 am and 11 am, not on Friday. Somebody has to sign.' }],
+    ['book1', 'Site Bookings', 'bookings@tidewater.example', 'updates', 'New booking: measure-up on Tue 17 March, 2:00 pm', 12, 9, 5, 1, ['Anneke Visser booked a measure-up for Tuesday 17 March at 2:00 pm, at 9 Orchard Rise. Note from the customer: “Please ring the top bell.”'], { topic: 'The week ahead', gist: 'Anneke Visser booked a measure-up for Tuesday at 2 pm.' }],
+    ['pay1', 'Paylane', 'no-reply@paylane.example', 'updates', 'Payment received: $2,150.00 from Oscar Bell', 12, 8, 30, 1, ['Oscar Bell paid $2,150.00 for invoice 1177. It reaches your bank account on Friday 13 March.'], { topic: 'Money', gist: 'Oscar Bell paid $2,150. It reaches the bank tomorrow.' }],
+    ['sign1', 'Account security', 'security@tidewater.example', 'updates', 'New sign-in from a laptop in Eastmere', 11, 22, 14, 1, ['Somebody signed in to your account from a new laptop in Eastmere on Wednesday at 10:14 pm. If that was you, there is nothing to do.'], { look: 'Check that it was you' }],
+    ['review1', 'Reviewboard', 'hello@reviewboard.example', 'updates', 'Oscar Bell left a 5-star review', 10, 13, 0, 0, ['“Beautiful work and they came back the same day for a missing part.” Your average is 4.8 from 63 reviews.'], { topic: 'Kind words', gist: 'He also left a 5-star review. The average is now 4.8.' }],
+    ['roster1', 'Shiftwell', 'roster@shiftwell.example', 'updates', 'Marcus Oyelaran and Yusuf Demir swapped Saturday', 9, 17, 10, 0, ['Yusuf Demir now works Saturday 14 March, 8 am to 1 pm. Marcus Oyelaran is off.'], { topic: 'The week ahead', gist: 'Yusuf works Saturday instead of Marcus.' }],
+    ['domain1', 'Namewell', 'renewals@namewell.example', 'updates', 'tidewater.example renews on 2 April', 8, 10, 0, 0, ['Your address tidewater.example renews automatically on 2 April for $24.00.'], {}],
+    ['bank1', 'Eastmere Bank', 'statements@eastmerebank.example', 'updates', 'Your February statement is ready', 3, 7, 0, 0, ['The statement for February is ready to download.'], { att: [PDF('statement-february.pdf', '190 KB')] }],
+
+    ['rec1', 'Handley Hardware', 'receipts@handley.example', 'receipts', 'Receipt: sandpaper and glue', 11, 13, 25, 0, ['Sandpaper 120 grit, 10 sheets, and wood glue, 2 litres. Paid by card ending 4410.'], { sum: 86.4 }],
+    ['rec2', 'Shiftwell', 'billing@shiftwell.example', 'receipts', 'Receipt for March', 10, 6, 0, 0, ['Your monthly plan for 5 people. Paid by card ending 4410.'], { sum: 29 }],
+    ['rec3', 'Quayside Fuel', 'receipts@quaysidefuel.example', 'receipts', 'Fuel receipt, pump 3', 9, 7, 12, 0, ['Diesel, 58.4 litres. Paid by card ending 4410.'], { sum: 112.75 }],
+    ['rec4', 'Cabinet Supplies', 'accounts@cabinet.example', 'receipts', 'Tax invoice 88213: cabinet hinges', 6, 11, 0, 0, ['Cabinet hinges, soft close, 40 pairs. Paid by bank transfer.'], { sum: 214.5, att: [PDF('invoice-88213.pdf', '72 KB')] }],
+    ['rec5', 'Eastmere Parking', 'no-reply@eastmereparking.example', 'receipts', 'Parking receipt, zone 4', 5, 12, 40, 0, ['Zone 4, 3 hours. Paid by card ending 4410.'], { sum: 18 }],
+
+    ['news1', 'Grain Magazine', 'letters@grain.example', 'reading', 'Five finishes that survive a café', 11, 7, 0, 1, ['We put five clear finishes on the same oak bench and served coffee on it for ninety days. Hard-wax oil came second. The winner was a two-part lacquer that nobody on our team likes to spray.', 'The surprise was how little the number of coats mattered after the third.'], { read: '6 min' }],
+    ['news2', 'Tool Depot', 'offers@tooldepot.example', 'reading', '20% off saw blades until Sunday', 12, 6, 0, 1, ['Until Sunday every saw blade is 20% off. Orders over $80 travel free.'], { read: '1 min' }],
+    ['news3', 'Kitchen Expo', 'visit@kitchenexpo.example', 'reading', 'The floor plan for May is out', 10, 10, 0, 0, ['Hall 2 is for machines, hall 3 for boards and surfaces. Talks are upstairs this year. Trade tickets are free until 1 April.'], { read: '2 min' }],
+    ['news4', 'Workshop Weekly', 'hello@workshopweekly.example', 'reading', 'Dust extraction for a small budget', 9, 6, 30, 0, ['You do not need a new system. Shorter hoses, smooth pipe and one good filter bag gave our reader’s workshop a third more air at the saw.'], { read: '8 min' }],
+    ['news5', 'Timber Outlook', 'desk@timberoutlook.example', 'reading', 'Autumn prices: hardwood up, ply steady', 6, 8, 0, 0, ['Hardwood is up between 6 and 9% across the yards we ask. Ply has not moved since November. We expect softwood to ease a little in May.'], { read: '5 min' }],
+    ['news6', 'Small Trades', 'post@smalltrades.example', 'reading', 'How four workshops hire apprentices', 4, 9, 0, 0, ['Two of them start with a paid trial week, one asks applicants to repair a chair, and one only hires people who have already worked a summer there.'], { read: '7 min' }],
+  ];
+
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, escape: esc } = ui;
+  const PEOPLE_COLOURS = {}; let hue = 0;
+  const items = RAW.map(([id, name, addr, kind, sub, d, h, m, unread, body, x], n) => {
+    const own = { me: false, at: on(d, h, m), body, att: x.att }, chain = (l) => (l ?? []).map(([me, dd, hh, mm, b]) => ({ me: !!me, at: on(dd, hh, mm), body: b }));
+    return { id, name, addr, kind, sub, unread: !!unread, role: x.role, need: x.need, look: x.look, sum: x.sum, read: x.read, topic: x.topic, gist: x.gist, stage: x.stage, folder: 'inbox', star: id === 'alex1', msgs: [...chain(x.old), own, ...chain(x.after)] };
+  });
+  items.forEach((i) => { i.role ??= items.find((o) => o.addr === i.addr && o.role)?.role; PEOPLE_COLOURS[i.addr] ??= (hue++ % 6) + 1; });
+  const get = (id) => items.find((i) => i.id === id);
+  const last = (i) => i.msgs.at(-1), when = (i) => last(i).at, first = (i) => i.name.split(/[ ,]/)[0];
+  const newest = (a, b) => when(b) - when(a);
+  const inFolder = (f) => items.filter((i) => (f === 'sent' ? i.msgs.some((m) => m.me) && i.folder !== 'bin' : i.folder === f)).sort(newest);
+  const find = (q) => items.filter((i) => ui.matches(`${i.name} ${i.sub} ${i.msgs.map((m) => m.body.join(' ')).join(' ')}`, q)).sort(newest);
+  const FOLDERS = [['inbox', 'Inbox', 'inbox'], ['later', 'Later', 'clock'], ['sent', 'Sent', 'send'], ['archive', 'Archive', 'archive'], ['bin', 'Bin', 'trash']];
+  const folderName = (f) => FOLDERS.find((x) => x[0] === f)[1];
+
+  // When each answer is due, as a day of March with hours as a fraction. No entry: nobody gave a date.
+  const DUE = { marcus1: 12.44, ines2: 12.7, noah1: 12.71, priya1: 13.5, dimitri1: 13.67, alex1: 18, council1: 23, grace1: 27 };
+  const byDue = (a, b) => (DUE[a.id] ?? 99) - (DUE[b.id] ?? 99) || when(a) - when(b);
+
+  /* ---- words ---- */
+  const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = 'January,February,March,April,May,June'.split(',');
+  const clock = (d) => `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'am' : 'pm'}`;
+  const daysAgo = (d) => Math.round((new Date(2026, 2, 12) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+  const shortTime = (d) => (daysAgo(d) === 0 ? clock(d) : daysAgo(d) < 7 ? DAY[d.getDay()] : `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`);
+  const fullTime = (d) => `${daysAgo(d) === 0 ? 'Today' : daysAgo(d) === 1 ? 'Yesterday' : `${DAY[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`}, ${clock(d)}`;
+  const dayGroup = (d) => (daysAgo(d) === 0 ? 'Today' : daysAgo(d) === 1 ? 'Yesterday' : daysAgo(d) <= 3 ? 'Earlier this week' : 'Last week and before');
+  const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  const short = (s, n = 42) => (s.length > n ? `${s.slice(0, n).trimEnd()}…` : s);
+  const snippet = (i) => `${last(i).me ? 'You: ' : ''}${last(i).body.join(' ')}`;
+  const face = (i, size = '') => `<span class="ui-avatar ${size && `ui-avatar--${size}`} ${i.kind === 'people' ? `ui-avatar--${PEOPLE_COLOURS[i.addr]}` : 'ui-avatar--square'}" aria-hidden="true">${i.kind === 'people' ? i.name.split(/[ ,]+/).slice(0, 2).map((w) => w[0]).join('') : i.name[0]}</span>`;
+  const dueText = (n) => `<span class="due ${n.late ? 'due--late' : ''}">${esc(n.due)}</span>`;
+
+  /* ---- parts ---- */
+  const iconBtn = (ic, label, key, attrs = '', cls = 'ui-btn--ghost') => `<button type="button" class="ui-btn ui-btn--icon ${cls}" aria-label="${esc(label)}" data-ui-tip="${esc(label)}" data-f="b-${ic}" ${key ? `data-ui-tip-key="${key}"` : ''} ${attrs}>${icon(ic)}</button>`;
+  const laterBtn = (id, cls, label) => (label ? `<button type="button" class="ui-btn ${cls ?? ''}" data-ui-menu="m-later" data-later="${id}">${icon('clock')}${label}</button>` : iconBtn('clock', 'Later', 'h', `data-ui-menu="m-later" data-ui-align="end" data-later="${id}"`, cls ?? 'ui-btn--ghost'));
+  const actions = (i) => iconBtn('archive', i.folder === 'inbox' ? 'Archive' : 'Move to inbox', 'e', `data-act="archive" data-id="${i.id}"`) + laterBtn(i.id) + iconBtn('mail', i.unread ? 'Mark as read' : 'Mark as unread', 'u', `data-act="unread" data-id="${i.id}"`) + iconBtn('trash', 'Move to bin', '', `data-act="bin" data-id="${i.id}"`);
+  const files = (m) => (m.att ? `<ul class="files" aria-label="Attachments">${m.att.map((a) => `<li>${icon('paperclip', 'sm')}<span class="ui-truncate">${esc(a.n)}</span><small>${a.s}</small></li>`).join('')}</ul>` : '');
+  const mail = (i, m) => `<div class="mail">${m.me ? '<span class="ui-avatar ui-avatar--3" aria-hidden="true">NA</span>' : face(i)}<div><div class="mail__head"><span class="mail__who"><b>${m.me ? 'You' : esc(i.name)}</b></span><time>${fullTime(m.at)}</time></div>${m.me ? '' : `<div class="mail__addr">${esc(i.addr)}</div>`}<div class="mail__body">${m.body.map((p) => `<p>${esc(p)}</p>`).join('')}</div>${files(m)}</div></div>`;
+  const opened = new Set(); // conversations whose earlier messages are unfolded
+  function view(i) {
+    const n = i.msgs.length - 1, hide = n > 0 && !opened.has(i.id);
+    return `<article class="msg"><h2 tabindex="-1" class="subject">${esc(i.sub)}</h2>${hide ? `<button type="button" class="older" data-act="older" data-id="${i.id}">${icon('chevron-down', 'sm')}Show ${plural(n, 'earlier message')}</button>` : ''}${(hide ? i.msgs.slice(-1) : i.msgs).map((m) => mail(i, m)).join('')}</article>`;
+  }
+  function composer(i, { also = 'Send and archive' } = {}) {
+    if (i.kind !== 'people') return `<p class="noreply">${esc(i.name)} does not read replies.</p>`;
+    return `<form class="reply ${i.draft ? 'is-open' : ''}" data-id="${i.id}" novalidate><textarea class="ui-textarea" id="reply-${i.id}" rows="1" aria-label="Reply to ${esc(i.name)}" placeholder="Reply to ${esc(first(i))}" data-f="reply-${i.id}">${esc(i.draft ?? '')}</textarea><p class="ui-error" hidden>${icon('alert', 'sm')}Write something first.</p><div class="reply__row"><button class="ui-btn ui-btn--primary" value="send">Send</button>${also ? `<button class="ui-btn" value="also">${also}</button>` : ''}<small class="saved">${i.draft ? 'Draft saved' : ''}</small></div></form>`;
+  }
+
+  /* ---- doing things: every change can be undone, from the toast or with Z ---- */
+  let render = () => {}, undoStep = null, hooks = {};
+  let state = ui.state;
+  function act(ids, change, text) {
+    const before = ids.map((id) => structuredClone(get(id)));
+    ids.forEach((id) => change(get(id)));
+    tell(text, () => { before.forEach((b) => Object.assign(get(b.id), { draft: undefined, until: undefined, answered: undefined }, b)); }, ids);
+  }
+  let toastEl = null;
+  function tell(text, back, ids = []) {
+    toastEl?.remove();
+    undoStep = back ? { text, back, ids } : null;
+    toastEl = ui.toast(text, back ? { action: 'Undo', onAction: undo, ms: 8000 } : {});
+  }
+  function undo() {
+    if (!undoStep) return;
+    const s = undoStep; undoStep = null; toastEl?.remove(); s.back(); hooks.undone?.(s.ids); render(); ui.say('Undone');
+  }
+  const DO = {
+    archive(ids) { const back = ids.every((id) => get(id).folder !== 'inbox'); act(ids, (i) => { i.folder = back ? 'inbox' : 'archive'; if (!back) i.unread = false; }, ids.length > 1 ? `${back ? 'Moved to the inbox' : 'Archived'}: ${ids.length} messages` : `${back ? 'Back in the inbox' : 'Archived'}: ${short(get(ids[0]).sub)}`); },
+    later(ids, t) { act(ids, (i) => { i.folder = 'later'; i.until = t; i.unread = false; }, ids.length > 1 ? `${ids.length} messages come back ${lower(t)}` : `Comes back ${lower(t)}`); },
+    bin(ids) { act(ids, (i) => { i.folder = 'bin'; }, ids.length > 1 ? `${ids.length} messages moved to the bin` : `Moved to the bin: ${short(get(ids[0]).sub)}`); },
+    unread(ids, is = true) { act(ids, (i) => { i.unread = is; }, ids.length > 1 ? `${ids.length} messages marked as ${is ? 'unread' : 'read'}` : `Marked as ${is ? 'unread' : 'read'}`); },
+    send(id, text, also) {
+      act([id], (i) => { i.msgs.push({ me: true, at: new Date(NOW), body: text.split(/\n+/) }); i.draft = undefined; i.unread = false; i.answered = true; if (also) i.folder = 'archive'; hooks.sent?.(i); }, hooks.sentText?.(get(id)) ?? `Reply sent to ${get(id).name}`);
+      const s = undoStep.back; undoStep.back = () => { s(); get(id).draft = text; };
+    },
+  };
+  const lower = (t) => (/^(This|Tom)/.test(t) ? t[0].toLowerCase() + t.slice(1) : `on ${t}`);
+
+  /* "Later" is one menu for the whole page. The button that opened it says for which message. */
+  let laterIds = [];
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-later]'); if (b) laterIds = b.dataset.later.split(' ').filter(Boolean); }, true);
+  const putLater = (t) => { const ids = laterIds; DO.later(ids, t); (hooks.gone ?? (() => {}))(ids, 'later'); render(); };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-when]'); if (!b) return; if (b.dataset.when === 'pick') setTimeout(() => ui.open('pick')); else setTimeout(() => putLater(b.dataset.when)); });
+  $('#cal').addEventListener('ui:change', (e) => { const d = ui.date.fromIso(e.detail?.value ?? $('#cal').dataset.value); if (!d) return; ui.close('pick'); putLater(`${DAY[d.getDay()]} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}, 8:00 am`); });
+
+  /* ---- presses: data-act names what to do ---- */
+  const H = {
+    older(id) { opened.add(id); render(); const r = $('#reader'); if (r.open) fillReader(id); },
+    archive(id) { DO.archive([id]); hooks.gone?.([id], 'archive'); render(); },
+    bin(id) { DO.bin([id]); hooks.gone?.([id], 'bin'); render(); },
+    unread(id) { const i = get(id); DO.unread([id], !i.unread); hooks.unread?.(id); render(); },
+    star(id) { const i = get(id); i.star = !i.star; ui.say(i.star ? 'Starred' : 'Star removed'); render(); },
+    folder(f) { hooks.folder?.(f); },
+    retry() { state = 'loading'; render(); setTimeout(() => { state = 'default'; render(); ui.say('Messages loaded'); }, 900); },
+  };
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.ui-navbar a')) e.preventDefault();
+    const b = e.target.closest('[data-act]'); if (b && H[b.dataset.act] && !b.disabled) H[b.dataset.act](b.dataset.id, b, e);
+  });
+
+  /* ---- reply box ---- */
+  document.addEventListener('focusin', (e) => { const f = e.target.closest('.reply'); if (f && e.target.matches('textarea')) f.classList.add('is-open'); });
+  document.addEventListener('input', (e) => { const f = e.target.closest('.reply'); if (!f) return; const i = get(f.dataset.id); i.draft = e.target.value.trim() ? e.target.value : undefined; $('.saved', f).textContent = i.draft ? 'Draft saved' : ''; $('.ui-error', f).hidden = true; });
+  document.addEventListener('submit', (e) => {
+    const f = e.target.closest('.reply'); if (!f) return; e.preventDefault();
+    const t = $('textarea', f), text = t.value.trim(), id = f.dataset.id; if (!text) { $('.ui-error', f).hidden = false; t.focus(); return; }
+    const also = e.submitter?.value === 'also'; t.blur(); DO.send(id, text, also); hooks.afterSend?.(id, also); if (also) hooks.gone?.([id], 'archive'); render();
+  });
+
+  /* ---- keys: single letters, never while typing or while something floats on top ---- */
+  let KEYS = {};
+  function setKeys(list) { KEYS = Object.fromEntries(list.flatMap(([k, , fn]) => k.split(' ').map((x) => [x, fn]))); $('#keylist').innerHTML = [...list, ['z', 'Undo the last thing'], ['mod+enter', 'Send the reply you are writing'], ['?', 'Show this list']].map(([k, what]) => `<dt>${k.split(' ').map((x) => `<kbd class="ui-kbd">${esc(ui.keyText({ arrowdown: 'down', arrowup: 'up', arrowleft: 'left', arrowright: 'right' }[x] ?? x))}</kbd>`).join('')}</dt><dd>${esc(what)}</dd>`).join(''); }
+  document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.isComposing) return;
+    const typing = e.target.matches('input:not([type=checkbox]), textarea, select');
+    if (typing && e.key === 'Enter' && (e.metaKey || e.ctrlKey) && e.target.closest('.reply')) { e.preventDefault(); e.target.closest('.reply').requestSubmit(); return; }
+    if (typing) { if (e.key === 'Escape' && !e.target.closest('dialog')) { e.preventDefault(); e.target.blur(); hooks.escape?.(e); } return; }
+    if (e.metaKey || e.ctrlKey || e.altKey || $('[popover]:popover-open:not(.ui-toasts, .ui-tooltip)')) return;
+    const top = $$('dialog:modal').at(-1); if (top && top.id !== 'reader') return;
+    const k = e.key.toLowerCase();
+    if (k === 'z') { e.preventDefault(); return undo(); }
+    if (k === '?') { e.preventDefault(); return ui.open('keys'); }
+    if (top) { const id = top.dataset.id, b = { e: '[data-act="archive"]', h: '[data-later]', u: '[data-act="unread"]' }[k]; if (b) { e.preventDefault(); $(b, top)?.click(); } else if (k === 'r') { e.preventDefault(); $('textarea', top)?.focus(); } return id; }
+    const fn = KEYS[k]; if (!fn) return;
+    if ((k === 'enter' || k === ' ' || k.startsWith('arrow')) && fn(e) === false) return;
+    if (!(k === 'enter' || k === ' ' || k.startsWith('arrow'))) fn(e);
+    e.preventDefault();
+  });
+
+  /* ---- folders, search, waiting, trouble, nothing ---- */
+  const drawFolders = (now) => { $('#m-folder').innerHTML = FOLDERS.map(([f, n, ic]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${f === now}" data-act="folder" data-id="${f}">${icon('check')}<span>${n}</span><kbd>${f === 'inbox' || f === 'later' ? inFolder(f).length || '' : ''}</kbd></button>`).join(''); };
+  const titleBtn = (now) => `<button type="button" class="title-btn" data-ui-menu="m-folder" data-f="folder" aria-label="${folderName(now)}, change folder">${folderName(now)}${icon('chevron-down', 'sm')}</button>`;
+  const searchBox = (id, sm = '') => `<div class="ui-control ${sm}">${icon('search', 'sm')}<input class="ui-input" type="text" id="${id}" role="searchbox" autocomplete="off" aria-label="Search all messages" placeholder="Search all messages" data-search><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-clear hidden aria-label="Clear">${icon('x', 'sm')}</button></div>`;
+  const NOTHING = { inbox: ['done', 'Your inbox is empty', 'Everything is answered or put away. New messages show up here.'], later: ['calendar', 'Nothing is set for later', 'Press Later on a message and it leaves the inbox until the time you pick.'], sent: ['chat', 'No replies yet', 'What you send shows up here.'], archive: ['files', 'The archive is empty', 'Archived messages stay here and can always be found by searching.'], bin: ['box', 'The bin is empty', 'Messages stay here for 30 days.'] };
+  const empty = (f) => { const [a, t, p] = NOTHING[f]; return `<div class="ui-empty">${ui.art(a)}<h3>${t}</h3><p>${p}</p></div>`; };
+  const noHits = (q) => `<div class="ui-empty">${ui.art('search')}<h3>Nothing found for “${esc(short(q, 30))}”</h3><p>We looked at names, subjects and text in every folder.</p></div>`;
+  const oops = () => `<div class="oops"><div class="ui-alert ui-alert--bad" role="alert">${icon('offline')}<div class="ui-alert__body"><p class="ui-alert__title">Your messages did not load</p><p>The connection dropped. Nothing is lost, and anything you wrote is still saved here.</p><p style="margin-top:8px"><button type="button" class="ui-btn ui-btn--sm" data-act="retry">Try again</button></p></div></div></div>`;
+  const skeleton = (n = 9) => `<div role="status"><span class="ui-sr">Loading your messages</span>${Array.from({ length: n }, (_, k) => `<div class="skel"><span class="ui-skel" style="width:${[38, 52, 44][k % 3]}%"></span><span class="ui-skel" style="width:${[86, 70, 78][k % 3]}%"></span></div>`).join('')}</div>`;
+  if (state === 'empty') items.forEach((i) => { i.folder = 'archive'; i.unread = false; i.answered = true; });
+
+  /* Writes new content and keeps the focus where it was. Things that can hold it have data-f. */
+  function paint(el, html) {
+    const a = document.activeElement, key = el.contains(a) ? a.dataset?.f : null, sel = key && a.selectionStart;
+    el.innerHTML = html;
+    if (key) { const b = $(`[data-f="${CSS.escape(key)}"]`, el); b?.focus({ preventScroll: true }); if (b && sel != null && b.setSelectionRange) b.setSelectionRange(sel, sel); }
+  }
+  const phone = matchMedia('(max-width: 860px)');
+
+  /* ---- reading at the side, for layouts that keep the page where it is ---- */
+  function fillReader(id) {
+    const i = get(id), r = $('#reader'); r.dataset.id = id; r.setAttribute('aria-label', i.sub);
+    paint(r, `<div class="reader__head"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon only-phone" data-ui-close aria-label="Back">${icon('arrow-left')}</button><span class="grow">${hooks.readerLead?.(i) ?? ''}</span>${hooks.readerActions?.(i) ?? actions(i)}<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon only-desk" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="reader__body">${view(i)}</div><div class="reader__foot">${composer(i, hooks.composer)}</div>`);
+  }
+  function openReader(id) { get(id).unread = false; fillReader(id); const r = $('#reader'); if (!r.open) ui.open(r); $('.subject', r).focus({ preventScroll: true }); }
+  const rowOf = (id) => $(`[data-f="row-${id}"]`);
+  $('#reader').addEventListener('close', () => { const id = $('#reader').dataset.id; setTimeout(() => { if (!$('dialog:modal') && (document.activeElement === document.body || !document.activeElement.isConnected)) (rowOf(id) ?? hooks.fallbackFocus?.())?.focus({ preventScroll: false }); }); });
+
+  /* ======== One message at a time: everything above is the same in all layouts ======== */
+  /* People first, the longest wait first. Then everything automatic, in two piles that need one decision each. */
+  const queueOf = (l) => {
+    const people = l.filter((i) => i.kind === 'people').sort((a, b) => when(a) - when(b)).map((i) => ({ ids: [i.id] }));
+    const pile = (title, kinds) => { const p = l.filter((i) => kinds.includes(i.kind)).sort((a, b) => !!b.look - !!a.look || newest(a, b)); return p.length ? [{ title: `${p.length} ${title}`, ids: p.map((i) => i.id), pile: true }] : []; };
+    return [...people, ...pile('notices and receipts', ['updates', 'receipts']), ...pile('things to read', ['reading'])];
+  };
+  let queue = queueOf(inFolder('inbox').filter((i) => i.unread)), at = 0, log = [], replying = false, quiet = 0, way = 'is-in', older = false;
+  if (ui.state === 'finished') { at = queue.length; log = queue.map((s, n) => ({ ids: s.ids, what: s.pile ? 'Archived' : ['Answered', 'Answered', 'Kept', 'Later', 'Answered', 'Archived'][n % 6], pile: s })); }
+  if (ui.state === 'pile') { at = queue.findIndex((s) => s.pile); }
+  const name = (s) => s.title ?? `${get(s.ids[0]).name}: ${get(s.ids[0]).sub}`;
+
+  render = () => {
+    const s = queue[at], busy = state === 'loading' || state === 'error', left = queue.length - at;
+    const older_ = inFolder('inbox').filter((i) => !queue.some((q) => q.ids.includes(i.id)));
+    $('#prog').hidden = busy || !queue.length; paint($('#prog'), `<b class="ui-num">${s ? `${at + 1} of ${queue.length}` : 'All done'}</b><progress class="ui-progress" max="${queue.length || 1}" value="${at}" aria-label="${at} of ${queue.length} done"></progress><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm only-desk" data-act="left" data-f="left" ${s ? '' : 'hidden'}>See what is left</button>`);
+    $('#top [data-act="left"]').hidden = busy || !s;
+    const goOn = older_.length ? `<button type="button" class="ui-btn ui-btn--primary" data-act="fromolder" data-f="older">Go through ${older_.length} older ones</button>` : '';
+    if (busy) { $('#stage').innerHTML = `<div>${state === 'loading' ? skeleton(3) : oops()}</div>`; }
+    else if (!queue.length) $('#stage').innerHTML = `<div><div class="ui-empty">${ui.art('done')}<h3 tabindex="-1">Nothing new</h3><p>New messages wait here until you have time to go through them.</p><div class="ui-empty__actions">${goOn}</div></div></div>`;
+    else if (!s) {
+      const n = (w) => log.filter((x) => x.what === w).length, words = [['Answered', 'answered'], ['Archived', 'archived'], ['Later', 'put off'], ['Kept', 'kept in the inbox']].filter(([w]) => n(w)).map(([w, t]) => `${n(w)} ${t}`).join(', ');
+      $('#stage').innerHTML = `<section class="end ${way}"><h2 tabindex="-1" class="subject">That was the last one</h2><p>${words}.</p>${goOn}<ul class="plain" aria-label="What you did">${log.map((x, k) => `<li><span>${x.what}</span><span class="ui-truncate">${esc(name(queue[k]))}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-act="again" data-id="${k}" aria-label="Go back to ${esc(short(name(queue[k])))}">Go back</button></li>`).join('')}</ul></section>`;
+    } else if (s.pile) $('#stage').innerHTML = `<section class="${way}"><p class="ctx">Automatic mail, together</p><article class="msg"><h2 tabindex="-1" class="subject" style="margin-bottom:0">${s.title}</h2><ul class="batch">${s.ids.map(get).map((i) => `<li><details><summary>${face(i, 'sm')}<span class="t">${esc(i.sub)}<small class="${i.look ? 'look' : ''}">${esc(i.look ?? i.name)}</small></span><time>${shortTime(when(i))}</time></summary>${last(i).body.map((p) => `<p>${esc(p)}</p>`).join('')}</details></li>`).join('')}</ul></article></section>`;
+    else { const i = get(s.ids[0]), rest = items.filter((o) => o.addr === i.addr && o !== i && o.folder === 'inbox').length; $('#stage').innerHTML = `<section class="${way}"><p class="ctx">${esc(i.role ?? i.name)}${rest ? `. ${plural(rest, 'other message')} from ${esc(first(i))} in the inbox` : ''}</p>${view(i)}</section>`; }
+
+    const v = $('#verbs'); v.hidden = busy || !s; if (!s) { v.innerHTML = ''; return; }
+    const i = get(s.ids[0]), all = s.ids.join(' '), k = (x) => `<kbd class="ui-kbd" aria-hidden="true">${x}</kbd>`;
+    if (replying) v.innerHTML = `<div><form class="reply" data-id="${i.id}" novalidate><textarea class="ui-textarea" id="say" rows="3" aria-label="Reply to ${esc(i.name)}" placeholder="Reply to ${esc(first(i))}">${esc(i.draft ?? '')}</textarea><p class="ui-error" hidden>${icon('alert', 'sm')}Write something first.</p><div class="reply__row"><button class="ui-btn ui-btn--primary" value="also">Send and archive</button><button type="button" class="ui-btn ui-btn--ghost" data-act="cancel">Cancel</button><small class="saved">${i.draft ? 'Draft saved' : ''}</small></div></form></div>`;
+    else paint(v, `<div><div class="four">${s.pile ? '' : `<button type="button" class="ui-btn ui-btn--primary" data-act="reply" data-f="v-r">${icon('chat')}<span>Reply</span>${k('R')}</button>`}<button type="button" class="ui-btn ${s.pile ? 'ui-btn--primary' : ''}" data-act="put" data-id="archive" data-f="v-e">${icon('archive')}<span>Archive${s.pile ? ` ${s.ids.length}` : ''}</span>${k('E')}</button><button type="button" class="ui-btn" data-ui-menu="m-later" data-later="${all}" data-f="v-h">${icon('clock')}<span>Later</span>${k('H')}</button><button type="button" class="ui-btn" data-act="put" data-id="keep" data-f="v-s">${icon('inbox')}<span>Keep</span>${k('S')}</button></div><p class="next ui-truncate">${queue[at + 1] ? `<span>Next: </span>${esc(name(queue[at + 1]))}` : 'This is the last one'}</p></div>`);
+  };
+
+  /* The buttons stay in the same place, so for half a second after a change they ignore presses: a double click never decides the next message. */
+  const ready = () => performance.now() > quiet;
+  const show = (dir) => { way = dir; quiet = performance.now() + 500; replying = false; render(); $('#stage').scrollTop = 0; way = ''; setTimeout(() => { if (!replying) $('#stage [tabindex="-1"]')?.focus({ preventScroll: true }); }); };
+  const next = (what) => { log[at] = { ids: queue[at].ids, what }; queue[at].ids.forEach((id) => { get(id).unread = false; }); at++; show('is-in'); if (!queue[at]) ui.say('That was the last one'); else ui.say(`${at + 1} of ${queue.length}`); };
+  H.put = (what) => { if (!ready() || !queue[at]) return; const { ids } = queue[at]; if (what === 'archive') DO.archive(ids); else act(ids, (i) => { i.unread = false; }, ids.length > 1 ? `Kept ${ids.length} in the inbox` : `Kept in the inbox: ${short(get(ids[0]).sub)}`); next(what === 'archive' ? 'Archived' : 'Kept'); };
+  H.reply = () => { if (!ready()) return; replying = true; render(); const t = $('#say'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); };
+  H.cancel = () => { replying = false; render(); $('[data-f="v-r"]').focus(); };
+  H.left = () => { $('#leftlist').innerHTML = `<ul class="left">${queue.map((s, n) => (n >= at ? `<li><button type="button" class="ui-list__row" data-act="jump" data-id="${n}" ${n === at ? 'aria-current="true"' : ''}><span class="ui-two"><span>${esc(s.title ?? get(s.ids[0]).name)}</span><small>${esc(s.pile ? 'Automatic mail, together' : get(s.ids[0]).sub)}</small></span><span class="ui-small ui-muted">${s.pile ? '' : shortTime(when(get(s.ids[0])))}</span></button></li>` : '')).join('')}</ul>`; ui.open('left'); };
+  /* Taking one out of turn puts it in front of the others. Nothing is skipped. */
+  H.jump = (n) => { const [s] = queue.splice(+n, 1); queue.splice(at, 0, s); ui.close('left'); show('is-in'); };
+  H.again = (k) => { const [s] = queue.splice(+k, 1); log.splice(+k, 1); queue.push(s); at = queue.length - 1; s.ids.forEach((id) => { get(id).folder = 'inbox'; }); show('is-back'); };
+  H.fromolder = () => { const l = inFolder('inbox').filter((i) => !queue.some((q) => q.ids.includes(i.id))); queue = queueOf(l); at = 0; log = []; show('is-in'); };
+  hooks.gone = (ids, what) => { if (queue[at]) next(what === 'later' ? 'Later' : 'Answered'); };
+  hooks.afterSend = () => { replying = false; };
+  hooks.undone = (ids) => { const n = queue.findIndex((s) => s.ids.includes(ids[0])); if (n >= 0) { at = n; log.length = n; const again = !!get(ids[0]).draft; way = 'is-back'; setTimeout(() => { show('is-back'); if (again) { quiet = 0; H.reply(); } }); } };
+  hooks.escape = () => { if (replying) H.cancel(); };
+  const press = (sel) => () => { const b = $(sel); if (b && ready() && !replying) b.click(); };
+  setKeys([['r', 'Reply', press('[data-f="v-r"]')], ['e', 'Archive', press('[data-f="v-e"]')], ['h', 'Later', press('[data-f="v-h"]')], ['s', 'Keep in the inbox', press('[data-f="v-s"]')], ['l', 'See what is left', () => queue[at] && H.left()], ['escape', 'Close the reply box, the draft stays', () => replying && H.cancel()]]);
+  render();
+</script>
+</body>
+</html>

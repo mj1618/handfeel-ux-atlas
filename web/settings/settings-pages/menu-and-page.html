@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings: menu beside the page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .num > .ui-input--num.ui-input.ui-input { text-align: left; }
+  .lockline { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .lockline > .ui-icon { margin-top: 1px; }
+  .menu h2 { margin: var(--sp-3) 8px 0; font-size: var(--fs-16); line-height: 24px; letter-spacing: -.006em; }
+  .menu .ui-nav__label { margin-top: var(--sp-4); }
+  .menu .hint, .menu .chev { display: none; }
+  .ui-main { display: flex; flex-direction: column; min-height: 100dvh; }
+  .page { width: 100%; max-width: 864px; margin-inline: auto; padding: 40px 40px 56px; }
+  .page h1 { outline: 0; }
+  .lead { margin: 4px 0 var(--sp-6); color: var(--text-muted); max-width: 60ch; text-wrap: pretty; }
+  .page > .ui-alert { margin-bottom: var(--sp-6); }
+  .ui-label__hint { white-space: nowrap; }
+  .tog { padding: 2px 0; } .tog .ui-choice__text > :first-child { font-weight: var(--fw-medium); } .tog .ui-label__hint { margin-left: 6px; }
+  .tog .ui-switch { margin-top: 1px; }
+  .fixed { display: grid; gap: 4px; } .fixed > p { margin: 0; }
+  .fixed .ui-btn--link { height: 20px; font-size: var(--fs-13); margin-left: 4px; }
+  .fixed .ui-btn--link::before { inset: -4px -8px; }
+  .nudge { grid-column: span 6; }
+  .bar { position: sticky; bottom: 0; z-index: 4; margin-top: auto; border-top: 1px solid var(--line-press); background: var(--surface); }
+  .bar .ui-savebar { position: static; border: 0; width: 100%; max-width: 864px; min-height: 60px; margin-inline: auto; padding: 8px 40px; }
+  .bar p { display: flex; align-items: center; gap: 8px; min-width: 0; } .bar p > span { min-width: 0; }
+  .bar .ui-icon { flex: none; } .bar .is-good { color: var(--good); } .bar .is-bad { color: var(--bad); }
+  .diff { margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line); } .diff li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding: 10px 0; } .diff li + li { border-top: 1px solid var(--line); }
+  .diff span { color: var(--text-muted); } .diff b { margin-left: 6px; color: var(--text); font-weight: var(--fw-medium); } .diff s { text-decoration-color: var(--line-field); }
+  .short { display: none; }
+  @media (max-width: 860px) {
+    .page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .bar .ui-savebar { padding-inline: var(--sp-4); }
+    .page .ui-section:first-of-type { border-top: 0; padding-top: 0; } .lead { margin-bottom: var(--sp-6); }
+    [data-at="menu"] .ui-main, [data-at="page"] .menu { display: none; }
+    [data-at="menu"] .menu { display: flex; position: static; height: auto; min-height: 100dvh; padding: 0 0 var(--sp-8); border: 0; background: var(--surface); }
+    .menu .back.back { min-height: 48px; margin: 4px 0 0; padding: 0 16px; gap: 10px; border: 0; } .menu h2 { margin: 4px 16px 0; font-size: 22px; line-height: 28px; letter-spacing: -.018em; }
+    .menu .ui-nav__label { margin: var(--sp-5) 0 0; padding: 0 16px 8px; font-size: var(--fs-13); border-bottom: 1px solid var(--line); }
+    .menu .ui-nav { gap: 0; } .menu .ui-nav__item { min-height: 64px; padding: 8px 12px 8px 16px; gap: 14px; border-radius: 0; border-bottom: 1px solid var(--line); background: none; font-weight: 400; } .menu .ui-nav__item[aria-current] > .ui-icon { color: var(--text-muted); }
+    .menu .hint { display: block; font-size: var(--fs-13); color: var(--text-muted); } .menu .chev { display: block; } .menu .nm { font-weight: var(--fw-medium); }
+    .long { display: none; } .short { display: inline; }
+  }
+</style>
+</head>
+<body data-at="menu">
+<div class="ui-app">
+  <aside class="ui-sidebar menu">
+    <a class="ui-nav__item back" href="#timetable" data-out><svg class="ui-icon" aria-hidden="true"><use href="#i-arrow-left"/></svg><span>Timetable</span></a>
+    <h2>Settings</h2>
+    <nav aria-label="Settings" id="menu"></nav>
+  </aside>
+  <main class="ui-main">
+    <div class="ui-topbar"><a class="ui-btn ui-btn--ghost" href="#settings" id="up"><svg class="ui-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>Settings</a></div>
+    <form class="page" id="page" novalidate></form>
+    <div class="bar" id="bar" hidden><div class="ui-savebar"><p id="msg"></p><button class="ui-btn ui-btn--ghost" type="button" id="undo">Undo</button><button class="ui-btn ui-btn--primary" type="button" id="save" data-ui-key="mod+s">Save</button></div></div>
+  </main>
+</div>
+<dialog class="ui-dialog ui-dialog--sheet" id="leave">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="leave-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Stay on this page"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="ui-dialog__body"><ul class="diff" id="diff"></ul></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" id="drop">Leave without saving</button><button class="ui-btn ui-btn--primary" type="button" id="keep" autofocus>Save and leave</button></div>
+</dialog>
+<script>
+(() => {
+/* The school's settings. Every option of this type shows the same ones. */
+const HOURS = ['7:00 am', '8:00 am', '9:00 am', '2:00 pm', '3:00 pm', '6:00 pm', '7:00 pm', '8:00 pm', '9:00 pm'];
+const TOPICS = [
+  { id: 'lessons', part: 'Teaching', name: 'Lessons', icon: 'clock', lead: 'Used for every new booking. Lessons already booked stay as they are.' },
+  { id: 'cancelling', part: 'Teaching', name: 'Cancelling', icon: 'calendar', lead: 'What happens when a lesson does not go ahead.' },
+  { id: 'terms', part: 'Teaching', name: 'Terms and holidays', icon: 'calendar-check', lead: 'When the school is open. Weekly lessons are only booked inside a term.' },
+  { id: 'rooms', part: 'Teaching', name: 'Rooms', icon: 'map-pin', lead: 'Rules for the front room, the drum cellar and the annexe.' },
+  { id: 'families', part: 'Families', name: 'Pupils and families', icon: 'users', lead: 'Joining the school, and what you need to know about each pupil.' },
+  { id: 'payments', part: 'Families', name: 'Payments', icon: 'receipt', lead: 'Used from the next invoice on. Invoices already sent do not change.' },
+  { id: 'reminders', part: 'Families', name: 'Reminders', icon: 'bell', lead: 'Messages that go out without anybody pressing send.' },
+  { id: 'school', part: 'The school', name: 'School details', icon: 'building', lead: 'Shown to families on invoices, reminders and the booking page.' },
+  { id: 'teachers', part: 'The school', name: 'Teachers', icon: 'user', lead: 'What the 6 teachers can see and do.' },
+  { id: 'privacy', part: 'The school', name: 'Privacy and records', icon: 'shield', lead: 'How long you keep things, and how to take them with you.' },
+];
+const OWNER = 'Only the owner, Tobias Wren, can change this.';
+const P = (topic, group, intro, list) => list.map((s) => ({ topic, group, intro, ...s }));
+const pick = (id, name, value, options, more) => ({ id, name, kind: 'pick', value, options: options.map((o) => [].concat(o)), ...more });
+const num = (id, name, value, unit, min, max, more) => ({ id, name, kind: 'num', value, unit, min, max, ...more });
+const yes = (id, name, value, more) => ({ id, name, kind: 'switch', value, ...more });
+const text = (id, name, value, more) => ({ id, name, kind: 'text', value, ...more });
+const dates = (id, name, value, more) => ({ id, name, kind: 'range', value, ...more });
+const SETTINGS = [
+  ...P('lessons', 'Length and times', 'What a new booking starts with.', [
+    pick('lesson-length', 'Lesson length', '30', [['20', '20 minutes'], ['30', '30 minutes'], ['45', '45 minutes'], ['60', '1 hour']], { half: 1, words: 'duration how long minutes half hour', by: 'Tobias Wren', on: '12 Dec' }),
+    num('gap', 'Gap between lessons', '5', 'minutes', 0, 30, { half: 1, words: 'break buffer changeover pause' }),
+    pick('open-from', 'First lesson', '8:00 am', HOURS.slice(0, 4), { half: 1, words: 'opening hours open start morning earliest' }),
+    pick('open-to', 'Last lesson ends', '8:00 pm', HOURS.slice(5), { half: 1, words: 'closing hours close evening latest finish' }),
+  ]),
+  ...P('lessons', 'Trial lessons', 'A first lesson before a family signs up.', [
+    yes('trial', 'Offer a trial lesson', true, { help: 'Shows “Book a trial” on your public page.', words: 'try free taster first' }),
+    pick('trial-price', 'Price of a trial', 'half', [['free', 'Free'], ['half', 'Half price'], ['full', 'Full price']], { needs: 'trial', half: 1, words: 'cost taster discount' }),
+  ]),
+  ...P('lessons', 'Groups and online', 'Other ways to teach.', [
+    num('group-max', 'Most pupils in a group', '4', 'pupils', 2, 12, { half: 1, words: 'class size limit number of people shared' }),
+    yes('online', 'Online lessons', true, { help: 'Families get a video link with their reminder.', words: 'video call remote zoom distance' }),
+    yes('recording', 'Record online lessons', false, { lock: 'plan', help: 'Families can watch a lesson again for 30 days.', words: 'video replay watch again' }),
+  ]),
+  ...P('cancelling', 'When a family cancels', 'Families see these rules before they book.', [
+    pick('notice', 'Free to cancel until', '24', [['12', '12 hours before'], ['24', 'The day before'], ['48', '2 days before'], ['168', 'A week before']], { half: 1, words: 'late cancellation notice deadline short how much warning', by: 'Tobias Wren', on: '3 Nov' }),
+    pick('late-charge', 'Cancelling late', 'full', [['full', 'Costs the full price'], ['half', 'Costs half'], ['none', 'Costs nothing']], { half: 1, words: 'cancellation fee charge no-show missed less than a day' }),
+    yes('makeup', 'Make-up lessons', true, { help: 'A lesson cancelled in time can be taken on another day.', words: 'catch up replacement reschedule missed' }),
+    num('makeup-days', 'Use a make-up within', '60', 'days', 7, 365, { needs: 'makeup', half: 1, words: 'expire replacement credit' }),
+  ]),
+  ...P('cancelling', 'When a teacher cancels', 'Illness, mostly.', [
+    pick('teacher-ill', 'If a teacher is ill', 'ask', [['ask', 'Ask the family what they prefer'], ['other', 'Offer another teacher'], ['credit', 'Give the lesson back as credit']], { words: 'sick absent substitute cover refund' }),
+  ]),
+  ...P('terms', 'Terms in 2027', 'First and last day of lessons.', [
+    dates('term1', 'Term 1', '2027-01-27/2027-04-01', { half: 1, words: 'semester start end dates' }),
+    dates('term2', 'Term 2', '2027-04-19/2027-06-25', { half: 1, words: 'semester start end dates' }),
+    dates('term3', 'Term 3', '2027-07-12/2027-09-17', { half: 1, words: 'semester start end dates' }),
+    dates('term4', 'Term 4', '2027-10-04/2027-12-17', { half: 1, words: 'semester start end dates' }),
+  ]),
+  ...P('terms', 'Days off', 'Single days inside a term.', [
+    yes('public-holidays', 'Close on public holidays', true, { help: 'Weekly lessons skip the day and are not charged.', words: 'bank holiday easter shut' }),
+    pick('holiday-lessons', 'Lessons between terms', 'ask', [['no', 'Not offered'], ['ask', 'If the teacher agrees'], ['yes', 'Booked as usual']], { half: 1, words: 'vacation break summer school holidays' }),
+  ]),
+  ...P('rooms', 'Booking a room', 'For practice and extra lessons.', [
+    pick('room-book', 'Who can book a free room', 'teachers', [['office', 'Only the office'], ['teachers', 'The office and teachers'], ['all', 'Families as well']], { half: 1, words: 'practice space reserve permission' }),
+    num('room-gap', 'Time to reset a room', '10', 'minutes', 0, 60, { half: 1, words: 'cleaning buffer between turnaround' }),
+    yes('room-clash', 'Warn about double bookings', true, { help: 'Two lessons in one room at one time.', words: 'conflict overlap clash twice' }),
+    yes('room-names', 'Show room names to families', false, { help: 'In reminders and on the booking page.', words: 'where location address' }),
+  ]),
+  ...P('families', 'Joining', 'How a new family reaches you.', [
+    yes('signup', 'Families can sign up online', true, { help: 'You still say yes to each one.', words: 'register enrol new pupil application form' }),
+    yes('waiting', 'Waiting list', true, { help: 'When no teacher has a free time.', words: 'queue full waitlist' }),
+    num('min-age', 'Youngest pupil', '5', 'years old', 3, 18, { half: 1, words: 'minimum age children kids' }),
+  ]),
+  ...P('families', 'About each pupil', 'Asked once, when they join.', [
+    yes('emergency', 'Ask for an emergency contact', true, { words: 'phone number parent safety' }),
+    pick('photos', 'Photos of pupils', 'each', [['no', 'Never taken'], ['each', 'Ask each family'], ['event', 'Ask before each concert']], { half: 1, words: 'pictures images consent permission video' }),
+  ]),
+  ...P('payments', 'Invoices', 'When families pay, and how long they have.', [
+    pick('pay-by', 'How families pay', 'term', [['term', 'By the term'], ['month', 'Every month'], ['lesson', 'After each lesson']], { half: 1, words: 'billing frequency subscription schedule' }),
+    num('invoice-ahead', 'Send the invoice', '14', 'days before term', 0, 60, { half: 1, words: 'bill when early' }),
+    num('pay-days', 'Time to pay', '14', 'days', 1, 90, { half: 1, words: 'due date overdue terms deadline owing', by: 'Ines Faulkner', on: '18 Oct' }),
+    num('late-fee', 'Late fee', '0', '$', 0, 100, { half: 1, words: 'overdue penalty charge interest' }),
+    text('invoice-name', 'Name on invoices', 'Hornbeam Music School and Community Orchestra Association Inc.', { words: 'legal company tax registered' }),
+  ]),
+  ...P('payments', 'Money off', 'Taken off automatically.', [
+    num('sibling', 'Brothers and sisters', '10', '%', 0, 100, { half: 1, help: 'From the second child on.', words: 'family discount sibling second child' }),
+  ]),
+  ...P('payments', 'Ways to pay', 'Offered on every invoice.', [
+    yes('card', 'Pay by card', true, { help: 'Money arrives in 2 working days.', words: 'credit debit visa online' }),
+    pick('card-fee', 'The card fee of 1.7%', 'school', [['school', 'The school pays it'], ['family', 'The family pays it']], { needs: 'card', half: 1, words: 'surcharge cost transaction' }),
+    yes('transfer', 'Pay by bank transfer', true, { help: 'To the account ending 3308.', words: 'direct deposit eft' }),
+  ]),
+  ...P('reminders', 'Before a lesson', 'Goes to the family, and to pupils over 16.', [
+    pick('remind-when', 'Lesson reminder', 'evening', [['evening', 'The evening before'], ['2h', '2 hours before'], ['both', 'Both times'], ['never', 'Never']], { half: 1, words: 'notification alert when lesson message forget' }),
+    pick('remind-how', 'Send reminders by', 'email', [['email', 'Email'], ['text', 'Text message'], ['both', 'Email and text']], { half: 1, words: 'sms phone notification channel' }),
+  ]),
+  ...P('reminders', 'Afterwards', '', [
+    yes('notes-home', 'Send practice notes home', true, { help: 'An hour after the lesson, if the teacher wrote any.', words: 'homework feedback summary' }),
+    pick('owing', 'Invoice not paid', 'twice', [['once', 'Remind once, a day after'], ['twice', 'Remind twice, a week apart'], ['no', 'Do not remind']], { half: 1, words: 'overdue late payment chase owing debt' }),
+  ]),
+  ...P('reminders', 'Quiet hours', 'Messages wait until the morning.', [
+    pick('quiet-from', 'Quiet hours begin', '8:00 pm', HOURS.slice(5), { half: 1, words: 'night do not disturb silent evening' }),
+    pick('quiet-to', 'Quiet hours end', '7:00 am', HOURS.slice(0, 3), { half: 1, words: 'morning do not disturb silent' }),
+  ]),
+  ...P('school', 'Name and contact', 'How families reach you.', [
+    text('school-name', 'School name', 'Hornbeam Music School', { must: 1, words: 'title business brand' }),
+    text('email', 'Email for families', 'office@hornbeam.example', { half: 1, must: 1, email: 1, words: 'contact address reply sender' }),
+    text('phone', 'Phone', '03 5550 0142', { half: 1, words: 'contact number telephone' }),
+    text('address', 'Address', '18 Tannery Lane, upstairs, Millbrook', { words: 'location street where map' }),
+  ]),
+  ...P('school', 'Region', 'How dates and money are written.', [
+    pick('week-start', 'The week starts on', 'mon', [['mon', 'Monday'], ['sun', 'Sunday']], { half: 1, words: 'first day calendar' }),
+    pick('currency', 'Currency', 'aud', [['aud', 'Australian dollar'], ['nzd', 'New Zealand dollar']], { half: 1, lock: 'fixed', words: 'money dollars aud' }),
+  ]),
+  ...P('teachers', 'In the timetable', '', [
+    yes('move-own', 'Move their own lessons', true, { help: 'The family is told, and can say no.', words: 'reschedule change permission' }),
+    yes('see-others', 'See each other’s pupils', false, { help: 'Names and times only, never phone numbers.', words: 'access permission share visibility' }),
+    yes('take-payments', 'Take payments', false, { help: 'Cash and card at the end of a lesson.', words: 'permission money' }),
+  ]),
+  ...P('teachers', 'Pay and safety', '', [
+    pick('pay-seen', 'Pay rates are seen by', 'self', [['self', 'The owner, and each teacher their own'], ['office', 'The office as well']], { lock: 'owner', words: 'wages salary hourly confidential' }),
+    yes('two-step', 'Two-step sign-in', true, { lock: 'owner', help: 'A code from their phone, on every new device.', words: '2fa mfa security password verification login' }),
+  ]),
+  ...P('privacy', 'Records', '', [
+    num('keep-years', 'Keep past pupils for', '7', 'years', 1, 25, { half: 1, help: 'Tax rules ask for 5.', words: 'retention delete old data gdpr' }),
+    { id: 'export', name: 'A copy of everything', kind: 'act', value: 'Download', label: 'Make a copy', help: 'Pupils, lessons and invoices as spreadsheets.', words: 'download backup export csv data leave' },
+  ]),
+  ...P('privacy', 'Close the school account', 'Ends all bookings and signs everybody out.', [
+    { id: 'close', name: 'Close the account', kind: 'act', danger: 1, value: 'Close', label: 'Close the account', lock: 'owner', words: 'delete remove cancel subscription leave' },
+  ]),
+];
+const byKey = Object.fromEntries(SETTINGS.map((s) => [s.id, s]));
+const START = Object.fromEntries(SETTINGS.map((s) => [s.id, s.value]));
+const LOCKS = { owner: OWNER, plan: 'Part of the Conservatoire plan.', fixed: 'Fixed since the first invoice went out.' };
+const esc = ui.escape;
+
+/** What a value is called on the screen. */
+function say(s, v) {
+  if (s.kind === 'switch') return v ? 'On' : 'Off';
+  if (s.kind === 'pick') return (s.options.find((o) => o[0] === v) ?? []).at(-1) ?? v;
+  if (s.kind === 'num') return s.unit === '$' ? (+v ? `$${v}` : 'Nothing') : s.unit === '%' ? `${v}% off` : `${v} ${+v === 1 ? s.unit.replace(/s\b/, '') : s.unit}`;
+  if (s.kind === 'range') { const [a, b] = v.split('/').map(ui.date.fromIso); return `${ui.date.text(a, false)} to ${ui.date.text(b)}`; }
+  return v || 'Not set';
+}
+/** Why a value cannot be saved, or nothing. */
+function wrong(s, v) {
+  if (s.kind === 'num') { if (!/^\d+$/.test(v)) return 'Write a whole number.'; if (+v < s.min || +v > s.max) return `Choose from ${s.min} to ${s.max}.`; }
+  if (s.must && !v) return 'This cannot be empty.';
+  if (s.email && !/^\S+@\S+\.\S+$/.test(v)) return 'Add the part after the @, such as school.example.';
+  if (s.kind === 'range' && !v) return 'Choose the first and the last day.';
+}
+/** The control alone. The caller writes the label. */
+function control(s, v, { id = `s-${s.id}`, by = '' } = {}) {
+  const at = `id="${id}" data-set="${s.id}"${by ? ` aria-describedby="${by}"` : ''}`;
+  if (s.kind === 'switch') return `<input class="ui-switch" type="checkbox" role="switch" ${at}${v ? ' checked' : ''}>`;
+  if (s.kind === 'pick') return `<span class="ui-select"><select ${at}>${s.options.map((o) => `<option value="${esc(o[0])}"${o[0] === v ? ' selected' : ''}>${esc(o.at(-1))}</option>`).join('')}</select></span>`;
+  if (s.kind === 'num') return `<div class="ui-control num">${s.unit === '$' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input${s.unit === '$' ? '' : ' ui-input--num'}" inputmode="numeric" autocomplete="off" ${at} value="${esc(v)}">${s.unit === '$' ? '' : `<span class="ui-control__affix">${s.unit}</span>`}</div>`;
+  if (s.kind === 'range') return `<div class="ui-control" data-ui-date="range" data-range="${s.id}"><input class="ui-input" ${at} data-value="${v}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for ${esc(s.name)}">${ui.icon('calendar')}</button></div>`;
+  return `<input class="ui-input" autocomplete="off" ${at} value="${esc(v)}">`;
+}
+const read = (el) => { const s = byKey[el.dataset.set]; return s.kind === 'switch' ? el.checked : s.kind === 'range' ? el.closest('[data-range]').uiValue ?? '' : el.value.trim(); };
+const sections = (topic) => { const out = []; for (const s of SETTINGS) if (s.topic === topic) { if (out.at(-1)?.group !== s.group) out.push({ group: s.group, intro: s.intro, list: [] }); out.at(-1).list.push(s); } return out; };
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+let saved = { ...START }, draft = { ...START }, topic = 'lessons', before = null, going = null, failNext = false, clash = null;
+const phone = matchMedia('(max-width: 860px)');
+const T = (id) => TOPICS.find((t) => t.id === id);
+const changes = () => SETTINGS.filter((s) => s.topic === topic && s.kind !== 'act' && draft[s.id] !== saved[s.id]);
+
+/* ---- the menu ---- */
+const parts = [...new Set(TOPICS.map((t) => t.part))];
+$('#menu').innerHTML = parts.map((p) => `<p class="ui-nav__label" id="p-${p.replace(/ /g, '')}">${p}</p><ul class="ui-nav" aria-labelledby="p-${p.replace(/ /g, '')}">${TOPICS.filter((t) => t.part === p).map((t) => `<li><a class="ui-nav__item" href="#${t.id}">${ui.icon(t.icon)}<span><span class="nm">${t.name}</span><span class="hint">${sections(t.id).map((g, i) => (i ? g.group[0].toLowerCase() + g.group.slice(1) : g.group)).join(', ')}</span></span><span class="chev">${ui.icon('chevron-right', 'sm')}</span></a></li>`).join('')}</ul>`).join('');
+
+/* ---- one topic ---- */
+function field(s) {
+  const v = draft[s.id], off = s.needs && !draft[s.needs], name = esc(s.name);
+  if (s.lock) return `<div class="fixed"><p class="ui-strong" style="font-weight:500">${name}</p>${s.kind === 'act' ? '' : `<p>${esc(say(s, v))}</p>`}<p class="lockline">${ui.icon('lock', 'sm')}<span>${LOCKS[s.lock]}${s.lock === 'owner' ? `<button class="ui-btn ui-btn--link" type="button" data-ask="${s.id}">Ask Tobias</button>` : s.lock === 'plan' ? '<a class="ui-link" href="#plans" data-out style="margin-left:6px">See plans</a>' : ''}</span></p></div>`;
+  if (s.kind === 'act') return `<div class="fixed"><p class="ui-strong" style="font-weight:500">${name}</p><p class="ui-help">${esc(s.help)}</p><p style="margin-top:4px"><button class="ui-btn" type="button" data-act="${s.id}">${ui.icon('download')}${s.label}</button></p></div>`;
+  const was = `<span class="ui-label__hint" data-was="${s.id}"></span>`;
+  if (s.kind === 'switch') return `<label class="ui-choice tog">${control(s, v, { by: s.help ? `h-${s.id}` : '' })}<span class="ui-choice__text"><span>${name} ${was}</span>${s.help ? `<span class="ui-small ui-muted" id="h-${s.id}">${esc(s.help)}</span>` : ''}</span></label>`;
+  return `<div class="ui-field${s.half ? ' is-half' : ''}" data-field="${s.id}"${off ? ' hidden' : ''}><label class="ui-label" for="s-${s.id}">${name} ${was}</label>${control(s, v, { by: s.help ? `h-${s.id}` : '' })}${s.help ? `<p class="ui-help" id="h-${s.id}">${esc(s.help)}</p>` : ''}</div>`;
+}
+function draw() {
+  const t = T(topic);
+  $('#page').innerHTML = `<h1 class="ui-title" style="font-size:var(--fs-24);line-height:32px" tabindex="-1">${t.name}</h1><p class="lead">${t.lead}</p><div id="clash"></div>${sections(topic).map((g) => `<section class="ui-section"><div class="ui-section__intro"><h2>${esc(g.group)}</h2>${g.intro ? `<p>${esc(g.intro)}</p>` : ''}</div><div class="ui-fields">${g.list.map(field).join('')}</div></section>`).join('')}`;
+  $$('#menu a').forEach((a) => (a.hash === `#${topic}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  document.title = `${t.name}, settings`; mark();
+}
+function mark() {
+  const list = changes();
+  $$('[data-was]').forEach((el) => { const s = byKey[el.dataset.was]; el.textContent = draft[s.id] !== saved[s.id] ? `was ${lower(say(s, saved[s.id]))}` : ''; });
+  $$('[data-field]').forEach((el) => { const s = byKey[el.dataset.field]; if (s.needs) el.hidden = !draft[s.needs]; });
+  if (list.length) {
+    const names = list.map((s) => s.name), long = names.length > 3 ? `${names.length} changes not saved` : `Not saved: ${names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0]}`;
+    bar(`<span class="long">${esc(long)}</span><span class="short">${list.length === 1 ? '1 change' : `${list.length} changes`} not saved</span>`, true);
+  } else $('#bar').hidden = true;
+}
+const lower = (t) => (/^\d|^[A-Z][a-z]+ (Music|School)/.test(t) ? t : t[0].toLowerCase() + t.slice(1));
+function bar(html, buttons, undo = 'Undo changes') { $('#bar').hidden = false; $('#msg').innerHTML = html; $('#save').hidden = !buttons; $('#undo').textContent = undo; $('#undo').hidden = !undo; }
+
+/* ---- edit ---- */
+const edit = (el) => {
+  const s = byKey[el.dataset.set]; draft[s.id] = read(el); before = null;
+  if (el.getAttribute('aria-invalid')) complain(s, wrong(s, draft[s.id]));
+  mark();
+};
+$('#page').addEventListener('input', (e) => e.target.dataset.set && !e.target.closest('[data-range]') && edit(e.target));
+$('#page').addEventListener('ui:change', (e) => e.target.dataset.range && edit($('[data-set]', e.target)));
+$('#page').addEventListener('submit', (e) => { e.preventDefault(); save(); });
+$('#page').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.ui-input') && !e.target.closest('[data-range]')) { e.preventDefault(); save(); } });
+function complain(s, why) {
+  const el = $(`#s-${s.id}`), box = el.closest('.ui-field'), p = $(':scope > .ui-error', box); p?.remove();
+  if (!why) { el.removeAttribute('aria-invalid'); el.setAttribute('aria-describedby', s.help ? `h-${s.id}` : ''); return; }
+  el.setAttribute('aria-invalid', true); box.insertAdjacentHTML('beforeend', `<p class="ui-error" id="e-${s.id}">${ui.icon('alert', 'sm')}<span>${why}</span></p>`); el.setAttribute('aria-describedby', `e-${s.id}`);
+}
+
+/* ---- save: everything on this page at once ---- */
+async function save({ quick } = {}) {
+  const list = changes(); if (!list.length || $('#save').getAttribute('aria-busy')) return false;
+  const bad = list.filter((s) => !(s.needs && !draft[s.needs]) && wrong(s, draft[s.id])); list.forEach((s) => s.kind !== 'switch' && complain(s, bad.includes(s) && wrong(s, draft[s.id])));
+  if (bad.length) { $(`#s-${bad[0].id}`).focus(); bar(`<span class="is-bad long">${ui.icon('alert')}</span><span><span class="long">Nothing saved yet. </span>${bad.length === 1 ? `Look at ${esc(bad[0].name)}.` : `${bad.length} boxes need another look.`}</span>`, true); ui.say(`Nothing saved. ${wrong(bad[0], draft[bad[0].id])}`); return false; }
+  $('#save').setAttribute('aria-busy', true); $$('#page input, #page select, #page button').forEach((x) => { x.dataset.free = !x.disabled; });
+  await new Promise((r) => setTimeout(r, quick ? 0 : 600)); $('#save').removeAttribute('aria-busy');
+  if (failNext) { failNext = false; bar(`<span class="is-bad">${ui.icon('x-circle')}</span><span>Not saved: no connection. Your changes are still here.</span>`, true); $('#save').textContent = 'Try again'; ui.say('Not saved: no connection. Your changes are still here.'); return false; }
+  $('#save').textContent = 'Save'; before = { ...saved }; saved = { ...draft }; mark();
+  const n = list.length === 1 ? `${list[0].name}: ${lower(say(list[0], saved[list[0].id]))}` : `${list.length} changes`;
+  bar(`<span class="is-good">${ui.icon('check')}</span><span>Saved. ${esc(n)}</span>`, false, 'Undo'); ui.say(`Saved. ${n}`); 
+  if (document.activeElement === document.body || document.activeElement === $('#save')) $('#page h1').focus({ preventScroll: true });
+  return true;
+}
+$('#save').onclick = () => save();
+$('#undo').onclick = () => {
+  if (before) { saved = { ...before }; draft = { ...before }; before = null; draw(); bar(`<span class="ui-muted">${ui.icon('undo')}</span><span>Undone. Back as it was.</span>`, false, ''); ui.say('Undone. Back as it was.'); }
+  else { draft = { ...saved }; $('#save').textContent = 'Save'; draw(); ui.say('Changes undone'); }
+  $('#page h1').focus({ preventScroll: true });
+};
+
+/* ---- moving between topics; unsaved changes come first ---- */
+function go(to) {
+  if (T(to)) { topic = to; before = null; document.body.dataset.at = 'page'; draw(); scrollTo(0, 0); $('#page h1').focus({ preventScroll: true, focusVisible: false }); }
+  else if (to === 'settings' || !to) { if (phone.matches) { document.body.dataset.at = 'menu'; scrollTo(0, 0); $(`#menu a[href="#${topic}"]`)?.focus({ preventScroll: true, focusVisible: false }); document.title = 'Settings'; } else go(TOPICS[0].id); }
+  else ui.toast(to === 'plans' ? 'The plans page would open here.' : 'The timetable would open here.', { kind: 'info', ms: 3000 });
+}
+function leave(to) {
+  going = to; const t = T(to), n = changes();
+  $('#leave-title').textContent = `Save your ${n.length === 1 ? 'change' : 'changes'} to ${T(topic).name}?`;
+  $('#diff').innerHTML = n.map((s) => `<li>${esc(s.name)}<span><span class="ui-sr">from </span><s>${esc(say(s, saved[s.id]))}</s><span class="ui-sr"> to</span> <b>${esc(say(s, draft[s.id]))}</b></span></li>`).join('');
+  ui.open('leave', $(`a[href="#${to}"]`));
+}
+const reach = (to) => { if (location.hash === `#${to}`) go(to); else if (T(to) || to === 'settings') location.hash = to; else go(to); };
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); const to = a.hash.slice(1);
+  if (to !== topic && changes().length) leave(to); else reach(to);
+});
+addEventListener('hashchange', () => { const to = location.hash.slice(1); if (to !== topic && changes().length) { history.replaceState(null, '', `#${topic}`); leave(to || 'settings'); } else go(to); });
+$('#drop').onclick = () => { draft = { ...saved }; ui.close('leave'); reach(going); };
+$('#keep').onclick = async () => { ui.close('leave'); if (await save({ quick: true })) { const name = T(topic).name; reach(going); setTimeout(() => ui.toast(`${name} saved`, { ms: 4000 }), 60); } };
+
+/* ---- the rest ---- */
+document.addEventListener('click', (e) => {
+  const ask = e.target.closest('[data-ask]'), act = e.target.closest('[data-act]');
+  if (ask) { const done = Object.assign(document.createElement('span'), { tabIndex: -1, textContent: ' Asked just now. He gets an email.' }); done.style.outline = 0; ask.replaceWith(done); done.focus(); ui.say('Asked Tobias. He gets an email.'); }
+  if (act) { act.setAttribute('aria-busy', true); setTimeout(() => { const box = act.closest('.fixed'); act.parentElement.outerHTML = `<p tabindex="-1" style="margin-top:4px;outline:0">Started. A link comes to ${esc(saved.email)} within the hour.</p>`; box.lastElementChild.focus(); ui.say('Started. A link comes by email within the hour.'); }, 700); }
+});
+function someoneElse() {
+  const s = byKey['lesson-length'], mine = say(s, draft[s.id]); saved[s.id] = '45'; mark();
+  $('#clash').innerHTML = `<div class="ui-alert ui-alert--warn" role="alert" style="margin-bottom:24px">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Tobias Wren changed Lesson length while you were here</p><p>He chose 45 minutes at 3:42 pm. You chose ${lower(mine)}. Nothing is saved yet.</p><div class="ui-row ui-row--wrap" style="margin-top:8px"><button class="ui-btn ui-btn--sm" type="button" data-theirs>Use 45 minutes</button><button class="ui-btn ui-btn--sm" type="button" data-mine>Save ${lower(mine)}</button></div></div></div>`;
+  $('[data-theirs]').onclick = () => { draft[s.id] = '45'; draw(); if (changes().length) save(); else { bar(`<span class="is-good">${ui.icon('check')}</span><span>Lesson length stays at 45 minutes, as Tobias set it.</span>`, false, ''); } $('#page h1').focus({ preventScroll: true }); };
+  $('[data-mine]').onclick = () => { $('#clash').innerHTML = ''; save(); };
+}
+
+const st = ui.state, first = location.hash.slice(1);
+if (st === 'locked') topic = 'teachers';
+if (T(first)) { topic = first; document.body.dataset.at = 'page'; }
+draw();
+if (st !== 'default') document.body.dataset.at = 'page';
+if (['changed', 'leaving', 'save-failed', 'someone-else'].includes(st)) { draft['lesson-length'] = st === 'someone-else' ? '60' : '45'; if (st !== 'someone-else') draft.gap = '10'; draw(); }
+if (st === 'wrong-value') { draft.gap = '90'; draw(); setTimeout(save); }
+if (st === 'leaving') setTimeout(() => leave('payments'), 60);
+if (st === 'save-failed') { failNext = true; save({ quick: true }); }
+if (st === 'someone-else') someoneElse();
+})();
+</script>
+</body>
+</html>

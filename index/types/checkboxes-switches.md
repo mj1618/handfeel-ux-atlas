@@ -286,7 +286,7 @@ The panel is as wide as the card. Short fields stay in pairs, the longest gets i
 - On for a while (`checkboxes-switches/on-for-a-while`): Switching on asks until when, so it goes back by itself and nobody has to remember it. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/on-for-a-while.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/on-for-a-while.jpg)
 - Opens its own questions (`choice-lists/opens-its-own-questions`): Choosing an answer unfolds only the questions that belong to it, right under it, and keeps them if you switch. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/opens-its-own-questions.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/opens-its-own-questions.jpg)
 - form-layouts/quick-then-more (not in the index yet)
-- settings-pages/rows-that-show-the-value (not in the index yet)
+- Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
 
 ### 4. On for a while (`checkboxes-switches/on-for-a-while`)
 
@@ -490,7 +490,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- settings-pages (not in the index yet)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
 - notification-preferences (not in the index yet)
 - permissions (not in the index yet)
 - table-filters (not in the index yet)

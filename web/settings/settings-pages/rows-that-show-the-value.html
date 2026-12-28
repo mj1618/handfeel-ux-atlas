@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings: rows that show their value</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .num > .ui-input--num.ui-input.ui-input { text-align: left; }
+  .lockline { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .lockline > .ui-icon { margin-top: 1px; }
+  .page { max-width: 720px; margin-inline: auto; padding: 40px 24px 80px; }
+  .page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; outline: 0; }
+  .up { margin: -8px 0 var(--sp-3) -10px; }
+  .lead { margin: 4px 0 0; color: var(--text-muted); max-width: 60ch; text-wrap: pretty; }
+  .part { margin: var(--sp-8) 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows > li { border-bottom: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; align-items: center; gap: 2px var(--sp-4); width: 100%; min-height: 52px; padding: 10px 0; margin: 0; border: 0; background: none; text-align: left; text-decoration: none; color: inherit; cursor: pointer; }
+  .row:focus-visible { outline-offset: 0; border-radius: var(--r-sm); }
+  .row__n { font-weight: var(--fw-medium); } .row__v { overflow-wrap: anywhere; } 
+  .row__go { color: var(--accent); font-weight: var(--fw-medium); } .row__go .ui-icon { color: var(--text-muted); } .row:hover .row__go { text-decoration: underline; text-underline-offset: 3px; }
+  .row--topic { grid-template-columns: 20px minmax(0, 4fr) minmax(0, 7fr) auto; column-gap: 12px; min-height: 60px; } .row--topic > .ui-icon { color: var(--text-muted); } .row--topic:hover > b { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-field); } .row--topic > b { font-weight: var(--fw-medium); }
+  .row[aria-expanded="true"] { background: none; cursor: default; } .row[aria-expanded="true"] :is(.row__go, .row__v) { visibility: hidden; } .row[aria-expanded="true"] .row__n { font-weight: var(--fw-strong); }
+  .rows > li.is-open { margin: -1px -16px 0; padding: 0 16px; background: var(--bg); border-radius: var(--r-lg); border-color: transparent; }
+  .edit { display: grid; gap: var(--sp-4); padding: 0 0 var(--sp-5); max-width: 480px; } .edit:focus { outline: 0; }
+  .edit > p { margin: 0; color: var(--text-muted); text-wrap: pretty; } .edit .about { margin-top: -6px; }
+  .edit .ui-choices--list { background: var(--surface); } .edit .ui-choices--list > .ui-choice:first-child { border-radius: calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0 0; } .edit .ui-choices--list > .ui-choice:last-child { border-radius: 0 0 calc(var(--r-md) - 1px) calc(var(--r-md) - 1px); }
+  .edit .num { max-width: 220px; } .edit .foot { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); }
+  .edit .first { color: var(--bad); }
+  .note { display: flex; align-items: center; gap: 6px; margin: -6px 0 0; padding: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); } .note .ui-icon { color: var(--good); } .note .ui-btn { height: 24px; font-size: var(--fs-13); }
+  .ui-dialog .edit { padding: 0; max-width: none; } .ui-dialog .foot { display: grid; grid-template-columns: 1fr 1fr; padding-top: 4px; } .ui-dialog .foot > .ui-btn:only-child { grid-column: span 2; } .ui-dialog .edit .num { max-width: none; }
+  @media (max-width: 640px) {
+    .page { padding: var(--sp-5) 0 var(--sp-10); } .page > :is(h1, .lead, .part) { padding-inline: 16px; } .up { margin: -12px 0 4px 6px; }
+    .row { grid-template-columns: minmax(0, 1fr) auto; padding: 11px 16px; min-height: 64px; } .row__v { grid-column: 1; grid-row: 2; font-size: var(--fs-13); color: var(--text-muted); } .row__go { grid-column: 2; grid-row: 1 / span 2; } .row__go > span { display: none; }
+    .row--topic { grid-template-columns: 20px minmax(0, 1fr) auto; column-gap: 14px; } .row--topic > .ui-icon { grid-row: 1 / span 2; } .row--topic > :is(b, .row__v) { grid-column: 2; } .row--topic > .row__go { grid-column: 3; }
+    .note { padding-inline: 16px; }
+  }
+  .only-phone { display: none; } @media (max-width: 640px) { .only-phone { display: block; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--square ui-avatar--mark ui-avatar--sm" aria-hidden="true">H</span>Hornbeam</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#timetable">Timetable</a><a class="ui-tab" href="#pupils">Pupils</a><a class="ui-tab" href="#teachers">Teachers</a><a class="ui-tab" href="#invoices">Invoices</a><a class="ui-tab" href="#settings" aria-current="page">Settings</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--2" role="img" aria-label="Ines Faulkner">IF</span></div>
+</header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Main menu"><svg class="ui-icon" aria-hidden="true"><use href="#i-menu"/></svg></button><span class="ui-truncate">Hornbeam</span></div>
+<main class="page" id="page"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sheet-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close without changing"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="ui-dialog__body" id="sheet-body"></div></dialog>
+<script>
+(() => {
+/* The school's settings. Every option of this type shows the same ones. */
+const HOURS = ['7:00 am', '8:00 am', '9:00 am', '2:00 pm', '3:00 pm', '6:00 pm', '7:00 pm', '8:00 pm', '9:00 pm'];
+const TOPICS = [
+  { id: 'lessons', part: 'Teaching', name: 'Lessons', icon: 'clock', lead: 'Used for every new booking. Lessons already booked stay as they are.' },
+  { id: 'cancelling', part: 'Teaching', name: 'Cancelling', icon: 'calendar', lead: 'What happens when a lesson does not go ahead.' },
+  { id: 'terms', part: 'Teaching', name: 'Terms and holidays', icon: 'calendar-check', lead: 'When the school is open. Weekly lessons are only booked inside a term.' },
+  { id: 'rooms', part: 'Teaching', name: 'Rooms', icon: 'map-pin', lead: 'Rules for the front room, the drum cellar and the annexe.' },
+  { id: 'families', part: 'Families', name: 'Pupils and families', icon: 'users', lead: 'Joining the school, and what you need to know about each pupil.' },
+  { id: 'payments', part: 'Families', name: 'Payments', icon: 'receipt', lead: 'Used from the next invoice on. Invoices already sent do not change.' },
+  { id: 'reminders', part: 'Families', name: 'Reminders', icon: 'bell', lead: 'Messages that go out without anybody pressing send.' },
+  { id: 'school', part: 'The school', name: 'School details', icon: 'building', lead: 'Shown to families on invoices, reminders and the booking page.' },
+  { id: 'teachers', part: 'The school', name: 'Teachers', icon: 'user', lead: 'What the 6 teachers can see and do.' },
+  { id: 'privacy', part: 'The school', name: 'Privacy and records', icon: 'shield', lead: 'How long you keep things, and how to take them with you.' },
+];
+const OWNER = 'Only the owner, Tobias Wren, can change this.';
+const P = (topic, group, intro, list) => list.map((s) => ({ topic, group, intro, ...s }));
+const pick = (id, name, value, options, more) => ({ id, name, kind: 'pick', value, options: options.map((o) => [].concat(o)), ...more });
+const num = (id, name, value, unit, min, max, more) => ({ id, name, kind: 'num', value, unit, min, max, ...more });
+const yes = (id, name, value, more) => ({ id, name, kind: 'switch', value, ...more });
+const text = (id, name, value, more) => ({ id, name, kind: 'text', value, ...more });
+const dates = (id, name, value, more) => ({ id, name, kind: 'range', value, ...more });
+const SETTINGS = [
+  ...P('lessons', 'Length and times', 'What a new booking starts with.', [
+    pick('lesson-length', 'Lesson length', '30', [['20', '20 minutes'], ['30', '30 minutes'], ['45', '45 minutes'], ['60', '1 hour']], { half: 1, words: 'duration how long minutes half hour', by: 'Tobias Wren', on: '12 Dec' }),
+    num('gap', 'Gap between lessons', '5', 'minutes', 0, 30, { half: 1, words: 'break buffer changeover pause' }),
+    pick('open-from', 'First lesson', '8:00 am', HOURS.slice(0, 4), { half: 1, words: 'opening hours open start morning earliest' }),
+    pick('open-to', 'Last lesson ends', '8:00 pm', HOURS.slice(5), { half: 1, words: 'closing hours close evening latest finish' }),
+  ]),
+  ...P('lessons', 'Trial lessons', 'A first lesson before a family signs up.', [
+    yes('trial', 'Offer a trial lesson', true, { help: 'Shows “Book a trial” on your public page.', words: 'try free taster first' }),
+    pick('trial-price', 'Price of a trial', 'half', [['free', 'Free'], ['half', 'Half price'], ['full', 'Full price']], { needs: 'trial', half: 1, words: 'cost taster discount' }),
+  ]),
+  ...P('lessons', 'Groups and online', 'Other ways to teach.', [
+    num('group-max', 'Most pupils in a group', '4', 'pupils', 2, 12, { half: 1, words: 'class size limit number of people shared' }),
+    yes('online', 'Online lessons', true, { help: 'Families get a video link with their reminder.', words: 'video call remote zoom distance' }),
+    yes('recording', 'Record online lessons', false, { lock: 'plan', help: 'Families can watch a lesson again for 30 days.', words: 'video replay watch again' }),
+  ]),
+  ...P('cancelling', 'When a family cancels', 'Families see these rules before they book.', [
+    pick('notice', 'Free to cancel until', '24', [['12', '12 hours before'], ['24', 'The day before'], ['48', '2 days before'], ['168', 'A week before']], { half: 1, words: 'late cancellation notice deadline short how much warning', by: 'Tobias Wren', on: '3 Nov' }),
+    pick('late-charge', 'Cancelling late', 'full', [['full', 'Costs the full price'], ['half', 'Costs half'], ['none', 'Costs nothing']], { half: 1, words: 'cancellation fee charge no-show missed less than a day' }),
+    yes('makeup', 'Make-up lessons', true, { help: 'A lesson cancelled in time can be taken on another day.', words: 'catch up replacement reschedule missed' }),
+    num('makeup-days', 'Use a make-up within', '60', 'days', 7, 365, { needs: 'makeup', half: 1, words: 'expire replacement credit' }),
+  ]),
+  ...P('cancelling', 'When a teacher cancels', 'Illness, mostly.', [
+    pick('teacher-ill', 'If a teacher is ill', 'ask', [['ask', 'Ask the family what they prefer'], ['other', 'Offer another teacher'], ['credit', 'Give the lesson back as credit']], { words: 'sick absent substitute cover refund' }),
+  ]),
+  ...P('terms', 'Terms in 2027', 'First and last day of lessons.', [
+    dates('term1', 'Term 1', '2027-01-27/2027-04-01', { half: 1, words: 'semester start end dates' }),
+    dates('term2', 'Term 2', '2027-04-19/2027-06-25', { half: 1, words: 'semester start end dates' }),
+    dates('term3', 'Term 3', '2027-07-12/2027-09-17', { half: 1, words: 'semester start end dates' }),
+    dates('term4', 'Term 4', '2027-10-04/2027-12-17', { half: 1, words: 'semester start end dates' }),
+  ]),
+  ...P('terms', 'Days off', 'Single days inside a term.', [
+    yes('public-holidays', 'Close on public holidays', true, { help: 'Weekly lessons skip the day and are not charged.', words: 'bank holiday easter shut' }),
+    pick('holiday-lessons', 'Lessons between terms', 'ask', [['no', 'Not offered'], ['ask', 'If the teacher agrees'], ['yes', 'Booked as usual']], { half: 1, words: 'vacation break summer school holidays' }),
+  ]),
+  ...P('rooms', 'Booking a room', 'For practice and extra lessons.', [
+    pick('room-book', 'Who can book a free room', 'teachers', [['office', 'Only the office'], ['teachers', 'The office and teachers'], ['all', 'Families as well']], { half: 1, words: 'practice space reserve permission' }),
+    num('room-gap', 'Time to reset a room', '10', 'minutes', 0, 60, { half: 1, words: 'cleaning buffer between turnaround' }),
+    yes('room-clash', 'Warn about double bookings', true, { help: 'Two lessons in one room at one time.', words: 'conflict overlap clash twice' }),
+    yes('room-names', 'Show room names to families', false, { help: 'In reminders and on the booking page.', words: 'where location address' }),
+  ]),
+  ...P('families', 'Joining', 'How a new family reaches you.', [
+    yes('signup', 'Families can sign up online', true, { help: 'You still say yes to each one.', words: 'register enrol new pupil application form' }),
+    yes('waiting', 'Waiting list', true, { help: 'When no teacher has a free time.', words: 'queue full waitlist' }),
+    num('min-age', 'Youngest pupil', '5', 'years old', 3, 18, { half: 1, words: 'minimum age children kids' }),
+  ]),
+  ...P('families', 'About each pupil', 'Asked once, when they join.', [
+    yes('emergency', 'Ask for an emergency contact', true, { words: 'phone number parent safety' }),
+    pick('photos', 'Photos of pupils', 'each', [['no', 'Never taken'], ['each', 'Ask each family'], ['event', 'Ask before each concert']], { half: 1, words: 'pictures images consent permission video' }),
+  ]),
+  ...P('payments', 'Invoices', 'When families pay, and how long they have.', [
+    pick('pay-by', 'How families pay', 'term', [['term', 'By the term'], ['month', 'Every month'], ['lesson', 'After each lesson']], { half: 1, words: 'billing frequency subscription schedule' }),
+    num('invoice-ahead', 'Send the invoice', '14', 'days before term', 0, 60, { half: 1, words: 'bill when early' }),
+    num('pay-days', 'Time to pay', '14', 'days', 1, 90, { half: 1, words: 'due date overdue terms deadline owing', by: 'Ines Faulkner', on: '18 Oct' }),
+    num('late-fee', 'Late fee', '0', '$', 0, 100, { half: 1, words: 'overdue penalty charge interest' }),
+    text('invoice-name', 'Name on invoices', 'Hornbeam Music School and Community Orchestra Association Inc.', { words: 'legal company tax registered' }),
+  ]),
+  ...P('payments', 'Money off', 'Taken off automatically.', [
+    num('sibling', 'Brothers and sisters', '10', '%', 0, 100, { half: 1, help: 'From the second child on.', words: 'family discount sibling second child' }),
+  ]),
+  ...P('payments', 'Ways to pay', 'Offered on every invoice.', [
+    yes('card', 'Pay by card', true, { help: 'Money arrives in 2 working days.', words: 'credit debit visa online' }),
+    pick('card-fee', 'The card fee of 1.7%', 'school', [['school', 'The school pays it'], ['family', 'The family pays it']], { needs: 'card', half: 1, words: 'surcharge cost transaction' }),
+    yes('transfer', 'Pay by bank transfer', true, { help: 'To the account ending 3308.', words: 'direct deposit eft' }),
+  ]),
+  ...P('reminders', 'Before a lesson', 'Goes to the family, and to pupils over 16.', [
+    pick('remind-when', 'Lesson reminder', 'evening', [['evening', 'The evening before'], ['2h', '2 hours before'], ['both', 'Both times'], ['never', 'Never']], { half: 1, words: 'notification alert when lesson message forget' }),
+    pick('remind-how', 'Send reminders by', 'email', [['email', 'Email'], ['text', 'Text message'], ['both', 'Email and text']], { half: 1, words: 'sms phone notification channel' }),
+  ]),
+  ...P('reminders', 'Afterwards', '', [
+    yes('notes-home', 'Send practice notes home', true, { help: 'An hour after the lesson, if the teacher wrote any.', words: 'homework feedback summary' }),
+    pick('owing', 'Invoice not paid', 'twice', [['once', 'Remind once, a day after'], ['twice', 'Remind twice, a week apart'], ['no', 'Do not remind']], { half: 1, words: 'overdue late payment chase owing debt' }),
+  ]),
+  ...P('reminders', 'Quiet hours', 'Messages wait until the morning.', [
+    pick('quiet-from', 'Quiet hours begin', '8:00 pm', HOURS.slice(5), { half: 1, words: 'night do not disturb silent evening' }),
+    pick('quiet-to', 'Quiet hours end', '7:00 am', HOURS.slice(0, 3), { half: 1, words: 'morning do not disturb silent' }),
+  ]),
+  ...P('school', 'Name and contact', 'How families reach you.', [
+    text('school-name', 'School name', 'Hornbeam Music School', { must: 1, words: 'title business brand' }),
+    text('email', 'Email for families', 'office@hornbeam.example', { half: 1, must: 1, email: 1, words: 'contact address reply sender' }),
+    text('phone', 'Phone', '03 5550 0142', { half: 1, words: 'contact number telephone' }),
+    text('address', 'Address', '18 Tannery Lane, upstairs, Millbrook', { words: 'location street where map' }),
+  ]),
+  ...P('school', 'Region', 'How dates and money are written.', [
+    pick('week-start', 'The week starts on', 'mon', [['mon', 'Monday'], ['sun', 'Sunday']], { half: 1, words: 'first day calendar' }),
+    pick('currency', 'Currency', 'aud', [['aud', 'Australian dollar'], ['nzd', 'New Zealand dollar']], { half: 1, lock: 'fixed', words: 'money dollars aud' }),
+  ]),
+  ...P('teachers', 'In the timetable', '', [
+    yes('move-own', 'Move their own lessons', true, { help: 'The family is told, and can say no.', words: 'reschedule change permission' }),
+    yes('see-others', 'See each other’s pupils', false, { help: 'Names and times only, never phone numbers.', words: 'access permission share visibility' }),
+    yes('take-payments', 'Take payments', false, { help: 'Cash and card at the end of a lesson.', words: 'permission money' }),
+  ]),
+  ...P('teachers', 'Pay and safety', '', [
+    pick('pay-seen', 'Pay rates are seen by', 'self', [['self', 'The owner, and each teacher their own'], ['office', 'The office as well']], { lock: 'owner', words: 'wages salary hourly confidential' }),
+    yes('two-step', 'Two-step sign-in', true, { lock: 'owner', help: 'A code from their phone, on every new device.', words: '2fa mfa security password verification login' }),
+  ]),
+  ...P('privacy', 'Records', '', [
+    num('keep-years', 'Keep past pupils for', '7', 'years', 1, 25, { half: 1, help: 'Tax rules ask for 5.', words: 'retention delete old data gdpr' }),
+    { id: 'export', name: 'A copy of everything', kind: 'act', value: 'Download', label: 'Make a copy', help: 'Pupils, lessons and invoices as spreadsheets.', words: 'download backup export csv data leave' },
+  ]),
+  ...P('privacy', 'Close the school account', 'Ends all bookings and signs everybody out.', [
+    { id: 'close', name: 'Close the account', kind: 'act', danger: 1, value: 'Close', label: 'Close the account', lock: 'owner', words: 'delete remove cancel subscription leave' },
+  ]),
+];
+const byKey = Object.fromEntries(SETTINGS.map((s) => [s.id, s]));
+const START = Object.fromEntries(SETTINGS.map((s) => [s.id, s.value]));
+const LOCKS = { owner: OWNER, plan: 'Part of the Conservatoire plan.', fixed: 'Fixed since the first invoice went out.' };
+const esc = ui.escape;
+
+/** What a value is called on the screen. */
+function say(s, v) {
+  if (s.kind === 'switch') return v ? 'On' : 'Off';
+  if (s.kind === 'pick') return (s.options.find((o) => o[0] === v) ?? []).at(-1) ?? v;
+  if (s.kind === 'num') return s.unit === '$' ? (+v ? `$${v}` : 'Nothing') : s.unit === '%' ? `${v}% off` : `${v} ${+v === 1 ? s.unit.replace(/s\b/, '') : s.unit}`;
+  if (s.kind === 'range') { const [a, b] = v.split('/').map(ui.date.fromIso); return `${ui.date.text(a, false)} to ${ui.date.text(b)}`; }
+  return v || 'Not set';
+}
+/** Why a value cannot be saved, or nothing. */
+function wrong(s, v) {
+  if (s.kind === 'num') { if (!/^\d+$/.test(v)) return 'Write a whole number.'; if (+v < s.min || +v > s.max) return `Choose from ${s.min} to ${s.max}.`; }
+  if (s.must && !v) return 'This cannot be empty.';
+  if (s.email && !/^\S+@\S+\.\S+$/.test(v)) return 'Add the part after the @, such as school.example.';
+  if (s.kind === 'range' && !v) return 'Choose the first and the last day.';
+}
+/** The control alone. The caller writes the label. */
+function control(s, v, { id = `s-${s.id}`, by = '' } = {}) {
+  const at = `id="${id}" data-set="${s.id}"${by ? ` aria-describedby="${by}"` : ''}`;
+  if (s.kind === 'switch') return `<input class="ui-switch" type="checkbox" role="switch" ${at}${v ? ' checked' : ''}>`;
+  if (s.kind === 'pick') return `<span class="ui-select"><select ${at}>${s.options.map((o) => `<option value="${esc(o[0])}"${o[0] === v ? ' selected' : ''}>${esc(o.at(-1))}</option>`).join('')}</select></span>`;
+  if (s.kind === 'num') return `<div class="ui-control num">${s.unit === '$' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input${s.unit === '$' ? '' : ' ui-input--num'}" inputmode="numeric" autocomplete="off" ${at} value="${esc(v)}">${s.unit === '$' ? '' : `<span class="ui-control__affix">${s.unit}</span>`}</div>`;
+  if (s.kind === 'range') return `<div class="ui-control" data-ui-date="range" data-range="${s.id}"><input class="ui-input" ${at} data-value="${v}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for ${esc(s.name)}">${ui.icon('calendar')}</button></div>`;
+  return `<input class="ui-input" autocomplete="off" ${at} value="${esc(v)}">`;
+}
+const read = (el) => { const s = byKey[el.dataset.set]; return s.kind === 'switch' ? el.checked : s.kind === 'range' ? el.closest('[data-range]').uiValue ?? '' : el.value.trim(); };
+const sections = (topic) => { const out = []; for (const s of SETTINGS) if (s.topic === topic) { if (out.at(-1)?.group !== s.group) out.push({ group: s.group, intro: s.intro, list: [] }); out.at(-1).list.push(s); } return out; };
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const now = { ...START }, V = (id) => say(byKey[id], now[id]), small = (t) => (/^\d/.test(t) ? t : t[0].toLowerCase() + t.slice(1));
+let topic = null, open = null, note = null, quietUntil = 0, failNext = false;
+const narrow = matchMedia('(max-width: 640px)');
+
+/* What a whole topic is set to, in one line. Written by hand: a list of raw values would not read as a sentence. */
+const SUM = {
+  lessons: () => `${V('lesson-length')}, between ${now['open-from'].replace(':00', '')} and ${now['open-to'].replace(':00', '')}`,
+  cancelling: () => `Free until ${small(V('notice'))}, then ${small(V('late-charge'))}`,
+  terms: () => `Term 1 runs ${V('term1')}`,
+  rooms: () => ({ office: 'Booked by the office only', teachers: 'Booked by the office and teachers', all: 'Booked by families as well' })[now['room-book']],
+  families: () => `${now.signup ? 'Can sign up online' : 'Join through the office'}, from ${now['min-age']} years old`,
+  payments: () => `${V('pay-by')}, ${V('pay-days')} to pay, ${now.card ? 'card' : 'no card'}${now.transfer ? (now.card ? ' or bank transfer' : ', bank transfer') : ''}`,
+  reminders: () => (now['remind-when'] === 'never' ? 'No lesson reminders' : `${V('remind-when')}, by ${small(V('remind-how'))}`),
+  school: () => `${now['school-name']}, ${now.phone || 'no phone'}`,
+  teachers: () => `${now['move-own'] ? 'Can' : 'Cannot'} move lessons, ${now['take-payments'] ? 'can' : 'cannot'} take payments`,
+  privacy: () => `Past pupils kept for ${V('keep-years')}`,
+};
+/* What each side of a switch means, where On and Off alone say too little */
+const MEANS = { trial: ['Families see “Book a trial” on your public page', 'Families book a normal lesson straight away'], makeup: ['A lesson cancelled in time can be taken on another day', 'A cancelled lesson is gone'], 'public-holidays': ['Weekly lessons skip the day and are not charged', 'Lessons go on as usual'], signup: ['You still say yes to each family', 'New families have to call or write'], 'move-own': ['The family is told, and can say no', 'Only the office moves lessons'], card: ['Money arrives in 2 working days', 'Families cannot pay by card'] };
+
+/* ---- the two levels ---- */
+function draw() {
+  open = null;
+  if (!topic) {
+    $('#page').innerHTML = `<h1 tabindex="-1">Settings</h1>${[...new Set(TOPICS.map((t) => t.part))].map((p) => `<h2 class="part">${p}</h2><ul class="rows">${TOPICS.filter((t) => t.part === p).map((t) => `<li><a class="row row--topic" href="#${t.id}">${ui.icon(t.icon)}<b>${t.name}</b><span class="row__v">${esc(SUM[t.id]())}</span><span class="row__go">${ui.icon('chevron-right', 'sm')}</span></a></li>`).join('')}</ul>`).join('')}`;
+    document.title = 'Settings'; return;
+  }
+  const t = TOPICS.find((x) => x.id === topic);
+  $('#page').innerHTML = `<a class="ui-btn ui-btn--ghost up" href="#settings">${ui.icon('chevron-left')}Settings</a><h1 tabindex="-1">${t.name}</h1><p class="lead">${t.lead}</p>${sections(topic).map((g) => `<h2 class="part">${esc(g.group)}</h2><ul class="rows">${g.list.map((s) => `<li data-row="${s.id}"></li>`).join('')}</ul>`).join('')}`;
+  $$('[data-row]').forEach((li) => row(byKey[li.dataset.row])); document.title = `${t.name}, settings`;
+}
+function row(s) {
+  const li = $(`[data-row="${s.id}"]`), is = open?.s === s && !narrow.matches, act = s.kind === 'act'; if (!li) return;
+  li.hidden = !!s.needs && !now[s.needs]; li.classList.toggle('is-open', is);
+  li.innerHTML = `<button class="row" type="button" aria-expanded="${is}"${narrow.matches ? ' aria-haspopup="dialog"' : ''}><span class="row__n">${esc(s.name)}</span><span class="row__v">${act ? '' : esc(say(s, now[s.id]))}</span><span class="row__go">${s.lock ? `${ui.icon('lock', 'sm')}<span class="ui-sr">Locked. See why</span>` : `<span>${act ? 'Open' : 'Change'}</span><i class="only-phone">${ui.icon('chevron-right', 'sm')}</i>`}</span></button>${is ? editor(s) : ''}${note?.id === s.id && !is ? `<p class="note">${ui.icon('check', 'sm')}<span>${note.undone ? 'Put back.' : `Saved. It was ${esc(small(say(s, note.was)))}.`}</span>${note.undone ? '' : '<button class="ui-btn ui-btn--link" type="button" data-undo>Undo</button>'}</p>` : ''}`;
+}
+function editor(s) {
+  const v = now[s.id], about = s.kind !== 'switch' && s.help ? `<p class="about">${esc(s.help)}</p>` : '', by = s.by ? `<p class="ui-small">Last changed by ${s.by}, ${s.on}.</p>` : '';
+  if (s.lock) return `<div class="edit" tabindex="-1">${about}<p class="lockline" style="font-size:inherit;line-height:20px">${ui.icon('lock', 'sm')}<span>${LOCKS[s.lock]}</span></p><div class="foot">${s.lock === 'owner' ? '<button class="ui-btn" type="button" data-ask>Ask Tobias to change it</button>' : s.lock === 'plan' ? '<button class="ui-btn" type="button" data-plans>See plans</button>' : ''}<button class="ui-btn ui-btn--ghost" type="button" data-cancel>Close</button></div></div>`;
+  if (s.kind === 'act') return `<div class="edit" tabindex="-1">${about}<p>The link goes to ${esc(now.email)}.</p><div class="foot"><button class="ui-btn ui-btn--primary" type="button" data-act>${s.label}</button><button class="ui-btn ui-btn--ghost" type="button" data-cancel>Cancel</button></div></div>`;
+  const opts = s.kind === 'switch' ? [[true, 'On', MEANS[s.id]?.[0] ?? s.help], [false, 'Off', MEANS[s.id]?.[1]]] : s.kind === 'pick' ? s.options.map((o) => [o[0], o.at(-1)]) : null;
+  const body = opts ? `<div class="ui-choices ui-choices--list" role="radiogroup" aria-label="${esc(s.name)}">${opts.map((o) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="v" value="${o[0]}"${o[0] === v ? ' checked' : ''}><span class="ui-choice__text"><span>${esc(o[1])}</span>${o[2] ? `<span class="ui-small ui-muted">${esc(o[2])}</span>` : ''}</span></label>`).join('')}</div>`
+    : `<div class="ui-field"><label class="ui-sr" for="s-${s.id}">${esc(s.name)}</label>${control(s, v)}</div>`;
+  return `<form class="edit" novalidate>${about}${body}${by}<div class="foot"><button class="ui-btn ui-btn--primary" type="submit">Save</button><button class="ui-btn" type="button" data-cancel>Cancel</button><span class="first" role="alert"></span></div></form>`;
+}
+
+/* ---- open, save, cancel ---- */
+const root = () => (narrow.matches ? $('#sheet-body') : $(`[data-row="${open.s.id}"]`));
+const value = () => { const s = open.s, r = root(); if (s.kind === 'switch') return $('[name=v]:checked', r).value === 'true'; if (s.kind === 'pick') return $('[name=v]:checked', r).value; return read($('[data-set]', r)); };
+const dirty = () => open && !open.s.lock && open.s.kind !== 'act' && value() !== now[open.s.id];
+function hold() { if (narrow.matches || !dirty()) return false; const f = $('.first', root()); f.textContent = 'Save or cancel this one first.'; $('[type=submit]', root()).focus(); return true; }
+function start(s) {
+  if (open?.s === s || hold()) return; const last = open?.s, had = note; open = { s }; note = null;
+  if (last) row(last); if (had) row(byKey[had.id]);
+  if (narrow.matches) { row(s); $('#sheet-title').textContent = s.name; $('#sheet-body').innerHTML = editor(s); ui.open('sheet', $(`[data-row="${s.id}"] .row`)); } else row(s);
+  const f = $('.edit input:checked', root()) ?? $('.edit input', root()) ?? $('.edit', root()); f.focus({ preventScroll: true, focusVisible: f.matches('input') }); if (f.matches('.ui-input') && s.kind !== 'range') f.select();
+  if (!narrow.matches) root().scrollIntoView({ block: 'nearest' });
+}
+function shut() { const s = open.s; open = null; quietUntil = performance.now() + 400; if ($('#sheet').open) $('#sheet').close(); row(s); $(`[data-row="${s.id}"] .row`).focus({ preventScroll: true }); }
+function save() {
+  const s = open.s, v = value(), why = s.kind !== 'switch' && s.kind !== 'pick' && wrong(s, v);
+  if (why) { const i = $('[data-set]', root()), box = i.closest('.ui-field'); $('.ui-error', box)?.remove(); i.setAttribute('aria-invalid', true); box.insertAdjacentHTML('beforeend', `<p class="ui-error" id="why">${ui.icon('alert', 'sm')}<span>${why}</span></p>`); i.setAttribute('aria-describedby', 'why'); i.focus(); return; }
+  if (v === now[s.id]) return shut();
+  const b = $('[type=submit]', root()); b.setAttribute('aria-busy', true);
+  setTimeout(() => {
+    if (failNext) { failNext = false; b.removeAttribute('aria-busy'); b.textContent = 'Try again'; $('.first', root()).textContent = 'Not saved: no connection.'; return; }
+    note = { id: s.id, was: now[s.id] }; now[s.id] = v; shut(); if (SETTINGS.some((x) => x.needs === s.id)) SETTINGS.filter((x) => x.needs === s.id).forEach(row); ui.say(`Saved. ${s.name}: ${say(s, v)}`);
+  }, 350);
+}
+$('#page').addEventListener('click', (e) => { const b = e.target.closest('button.row'); if (!b || performance.now() < quietUntil) return; const s = byKey[b.closest('li').dataset.row]; if (open?.s === s) { if (!hold()) shut(); } else start(s); });
+document.addEventListener('submit', (e) => { e.preventDefault(); save(); });
+document.addEventListener('input', (e) => { const f = e.target.closest('.edit'); if (f) { const m = $('.first', f); if (m) m.textContent = ''; $('.ui-error', f)?.remove(); $('[aria-invalid]', f)?.removeAttribute('aria-invalid'); } });
+document.addEventListener('click', (e) => {
+  const on = (q) => e.target.closest(q);
+  if (on('[data-cancel]')) shut();
+  if (on('[data-undo]')) { const s = byKey[note.id]; now[s.id] = note.was; note = { id: s.id, undone: true }; row(s); SETTINGS.filter((x) => x.needs === s.id).forEach(row); $(`[data-row="${s.id}"] .row`).focus({ preventScroll: true }); ui.say(`Put back. ${s.name}: ${say(s, now[s.id])}`); }
+  if (on('[data-ask]')) { on('[data-ask]').outerHTML = '<span>Asked just now. He gets an email.</span>'; $('[data-cancel]', root()).focus(); ui.say('Asked Tobias. He gets an email.'); }
+  if (on('[data-act]')) { on('[data-act]').outerHTML = '<span>Started. The link comes within the hour.</span>'; $('[data-cancel]', root()).textContent = 'Close'; $('[data-cancel]', root()).focus(); ui.say('Started. The link comes within the hour.'); }
+  if (on('[data-plans]')) ui.toast('The plans page would open here.', { kind: 'info', ms: 3000 });
+  const a = on('a[href^="#"]'); if (a) { e.preventDefault(); if ((a.hash === '#settings' || SUM[a.hash.slice(1)]) && (!open || !hold())) location.hash = a.hash; }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open && !narrow.matches && !e.defaultPrevented) shut(); });
+$('#sheet').addEventListener('close', () => { if (open) { const s = open.s; open = null; row(s); $(`[data-row="${s.id}"] .row`).focus({ preventScroll: true }); } });
+narrow.addEventListener('change', () => { if (open) { const s = open.s; open = null; if ($('#sheet').open) $('#sheet').close(); $$('[data-row]').forEach((li) => row(byKey[li.dataset.row])); start(s); } else if (topic) $$('[data-row]').forEach((li) => row(byKey[li.dataset.row])); });
+addEventListener('hashchange', () => { const to = location.hash.slice(1), was = topic; topic = TOPICS.some((t) => t.id === to) ? to : null; if (was === topic) return; note = null; if ($('#sheet').open) { open = null; $('#sheet').close(); } draw(); scrollTo(0, 0); ((!topic && $(`a[href="#${was}"].row`)) || $('#page h1')).focus({ focusVisible: false }); });
+
+const st = ui.state, h = location.hash.slice(1); topic = st === 'locked' ? 'teachers' : st !== 'default' && st !== 'root' ? 'lessons' : TOPICS.some((t) => t.id === h) ? h : null;
+if (st === 'changed') { now['lesson-length'] = '45'; note = { id: 'lesson-length', was: '30' }; }
+draw();
+if (st === 'open' || st === 'save-failed') setTimeout(() => { start(byKey['lesson-length']); if (st === 'save-failed') { $('[value="45"]', root()).checked = true; failNext = true; save(); } }, 40);
+if (st === 'locked') setTimeout(() => start(byKey['two-step']), 40);
+})();
+</script>
+</body>
+</html>

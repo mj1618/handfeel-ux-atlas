@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en-US" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grouped sidebar, Fernhill Home</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every sidebar option: the frame, the fixed ends of the menu, and the page beside it */
+  .app { display: grid; grid-template-columns: var(--side, 248px) minmax(0, 1fr); min-height: 100dvh; background: var(--surface); }
+  .main { min-width: 0; }
+  .side { position: sticky; top: 0; display: flex; flex-direction: column; min-width: 0; height: 100dvh; background: var(--bg); border-right: 1px solid var(--line); }
+  .side__top { flex: none; padding: 12px 12px 8px; }
+  .side__scroll { flex: 1; min-height: 0; padding: 0 12px 12px; overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 40px; scrollbar-width: thin; scrollbar-color: var(--line-press) transparent; }
+  .side__end { flex: none; padding: 8px 12px 12px; border-top: 1px solid transparent; }
+  .side[data-up] .side__top { box-shadow: 0 1px var(--line); }
+  .side[data-down] .side__end { border-top-color: var(--line); }
+  .side .ui-nav__item { padding-block: 6px; overflow-wrap: anywhere; }
+  .side .ui-nav__label { font-weight: var(--fw-medium); }
+  .side .ui-nav__item:focus-visible { outline-offset: -2px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 6px; font-weight: var(--fw-strong); }
+  .brand > span:last-child { flex: 1; min-width: 0; }
+  .drawer { background: var(--bg); }
+  .drawer .side { position: static; width: 100%; height: 100%; border: 0; }
+  .side__x { display: none; }
+  .drawer .side__x { display: inline-flex; }
+  .drawer .side__top { display: flex; align-items: center; gap: 4px; }
+  .drawer .side__top > :first-child { flex: 1; min-width: 0; }
+  .topbar { display: none; }
+  .skip { position: fixed; left: 12px; top: -60px; z-index: 20; }
+  .skip:focus { top: 12px; }
+
+  .page { max-width: 1360px; }
+  .page h1:focus { outline: 0; }
+  .page .ui-table td:first-child { min-width: 200px; }
+  .page .did { display: inline-flex; align-items: center; gap: 6px; }
+  .page .did > .ui-icon { color: var(--good); }
+  .page td .ui-btn--link { min-width: 40px; }
+
+  @media (max-width: 767px) {
+    .drawer .ui-toasts { inset: auto 12px 120px 12px; justify-items: stretch; }
+    .drawer .ui-toast { width: auto; }
+    .app { display: block; }
+    .topbar { display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 8px; border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; }
+    .topbar > b { flex: 1; min-width: 0; font-weight: var(--fw-strong); }
+    .side .ui-nav__item, .side .ui-switcher { min-height: 44px; }
+    .page { padding: 20px 16px 40px; gap: 16px; }
+    .page .ui-table--reflow tbody tr { padding-inline: 0; grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; }
+    .page .ui-table--reflow [data-m="end"] { padding-left: 16px; }
+    .page .ui-pagehead__actions { flex: none; }
+    .page [data-h]::before { content: attr(data-h) " "; color: var(--text-muted); font-size: var(--fs-13); }
+    .page .ui-table td:first-child { min-width: 0; }
+  }
+  .app[hidden] { display: none; }
+  .page .ui-pagehead__lead { max-width: none; }
+  /* ---- this option ---- */
+  .group + .group { margin-top: 16px; }
+  .group > .ui-nav__label { margin: 0; padding-block: 4px; }
+  .who { margin-top: 2px; }
+  .side__end .ui-nav__item { margin-bottom: 1px; }
+  .refused { display: grid; justify-items: start; gap: 8px; max-width: 52ch; padding-top: 24px; }
+  .refused h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; }
+  .refused p { margin: 0 0 8px; color: var(--text-muted); }
+  .waiting { display: grid; gap: 28px; padding-top: 8px; }
+  .waiting > div { display: flex; gap: 32px; }
+  .side .ui-skel { width: 14px; height: 10px; margin-block: 5px; }
+  /* ?state=short-window: the frame a low window would give, 460px, inside a normal one */
+  .short .app { height: 460px; min-height: 0; border-bottom: 1px solid var(--line); overflow: hidden; }
+  .short .side { height: 460px; }
+  .short .main { overflow: auto; }
+  .short .note { padding: 12px 16px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<a class="ui-btn skip" href="#" data-skip>Skip to the page</a>
+<div class="app">
+  <nav class="side" id="side" aria-label="Main">
+    <div class="side__top">
+      <button class="ui-switcher" data-ui-menu="companies"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span><span class="ui-switcher__text"><b class="ui-strong" id="company">Fernhill Home</b></span><i data-ui-icon="up-down sm"></i></button>
+      <button class="ui-btn ui-btn--ghost ui-btn--icon side__x" data-ui-close aria-label="Close the menu"><i data-ui-icon="x"></i></button>
+    </div>
+    <div class="side__scroll" id="list"></div>
+    <div class="side__end" id="end"></div>
+  </nav>
+  <div class="main" id="main">
+    <div class="topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="drawer" aria-label="Open the menu"><i data-ui-icon="menu"></i></button><b class="ui-truncate">Fernhill Home</b></div>
+    <main class="ui-page page"></main>
+  </div>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left drawer" id="drawer" aria-label="Menu"></dialog>
+<div class="ui-menu" id="companies" popover aria-label="Switch company">
+  <button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-company="shop"><i data-ui-icon="check"></i><span>Fernhill Home</span></button>
+  <button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-company="wholesale"><i data-ui-icon="check"></i><span>Fernhill Wholesale</span></button>
+</div>
+<div class="ui-menu" id="account" popover aria-label="Your account">
+  <a class="ui-menu__item" href="#profile"><i data-ui-icon="user"></i><span>Your profile</span></a>
+  <button class="ui-menu__item" data-out><i data-ui-icon="logout"></i><span>Sign out</span></button>
+</div>
+<script>
+/* ---- Fernhill Home, an online shop for kitchen and home goods. The same places and pages in every sidebar option. ----
+   A row is [title, line below, ...cells, last]. When the last cell has "do", somebody still has to act, and the menu counts it. */
+const act = (label, done) => ({ do: label, done });
+const PLACES = {
+  home: { name: 'Home', icon: 'home', lead: 'Monday 28 December. Five orders so far today, for $402.40.', cols: ['Newest orders', 'Time', '#Total'], rows: [
+    ['Olivia Grant', 'Order 1048', '9:42', '$86.00'], ['Daniel Osei', 'Order 1047', '8:15', '$42.50'], ['Ana Ferreira', 'Order 1046', '7:58', '$129.90'], ['Callum Reid', 'Order 1045', '7:31', '$24.00'], ['Mei Tanaka', 'Order 1044', '6:10', '$120.00']] },
+  orders: { name: 'Orders', icon: 'receipt', button: 'Create order', lead: 'New orders come first. They are paid and ready to send.', cols: ['Customer', 'Date', '#Total', 'Status'], rows: [
+    ['Olivia Grant', 'Order 1048, 3 items', 'Today, 9:42', '$86.00', act('Mark as shipped', 'Shipped')], ['Daniel Osei', 'Order 1047, 1 item', 'Today, 8:15', '$42.50', act('Mark as shipped', 'Shipped')],
+    ['Ana Ferreira', 'Order 1046, 5 items', 'Today, 7:58', '$129.90', 'half|Packed'], ['Callum Reid', 'Order 1045, 1 item', 'Today, 7:31', '$24.00', 'half|Packed'], ['Mei Tanaka', 'Order 1044, 2 items', 'Today, 6:10', '$120.00', 'half|Packed'],
+    ['Northside Cafe', 'Order 1043, 24 items', '27 Dec', '$612.00', 'ok|Shipped'], ['Yusuf Demir', 'Order 1042, 2 items', '27 Dec', '$58.00', 'ok|Shipped'], ['Ingrid Solberg', 'Order 1041, 1 item', '26 Dec', '$189.00', 'ok|Delivered']] },
+  inbox: { name: 'Inbox', icon: 'inbox', button: 'New message', lead: 'Messages that wait for a reply come first.', cols: ['Message', 'From', 'Received', ''], rows: [
+    ['Can I change my address?', 'Order 1046', 'Ana Ferreira', '9:12', act('Mark as replied', 'Replied')], ['The mug arrived broken', 'Order 1039', 'Tomas Novak', '8:55', act('Mark as replied', 'Replied')],
+    ['When is the blue one back?', 'Linen duvet cover', 'Grace Whitlock', '8:20', act('Mark as replied', 'Replied')], ['Price for 40 bowls', 'Wholesale', 'Northside Cafe', 'Yesterday', act('Mark as replied', 'Replied')],
+    ['Where is my refund?', 'Order 1021', 'Leo Brandt', 'Yesterday', act('Mark as replied', 'Replied')], ['Thank you, it is lovely', 'Order 1033', 'Mei Tanaka', '23 Dec', 'ok|Replied'], ['Do you gift wrap?', 'General question', 'Hugo Lambert', '22 Dec', 'ok|Replied']] },
+  products: { name: 'Products', icon: 'tag', button: 'Add product', lead: '136 products in 4 categories.', cols: ['Product', '#In stock', '#Price', 'Status'], rows: [
+    ['Cast iron pan 24 cm', 'Kitchen', '3', '$64.00', 'ok|Active'], ['Chef’s knife 20 cm', 'Kitchen', '2', '$89.00', 'ok|Active'], ['Enamel mug', 'Kitchen', '148', '$12.00', 'ok|Active'], ['Linen duvet cover, queen', 'Bedroom', '4', '$189.00', 'ok|Active'],
+    ['Bath towel, large', 'Bathroom', '86', '$34.00', 'ok|Active'], ['Table lamp', 'Living room', '21', '$79.00', 'ok|Active'], ['Glass vase', 'Living room', '0', '$45.00', 'open|Draft']] },
+  stock: { name: 'Stock', icon: 'box', lead: 'Three products run out this week.', cols: ['Product', '#In stock', '#Sold a week', ''], rows: [
+    ['Cast iron pan 24 cm', 'Kitchen', '3', '9', act('Order 40 more', '40 ordered')], ['Chef’s knife 20 cm', 'Kitchen', '2', '6', act('Order 20 more', '20 ordered')], ['Linen duvet cover, queen', 'Bedroom', '4', '7', act('Order 30 more', '30 ordered')],
+    ['Table lamp', 'Living room', '21', '4', 'ok|Enough for 5 weeks'], ['Bath towel, large', 'Bathroom', '86', '12', 'ok|Enough for 7 weeks'], ['Enamel mug', 'Kitchen', '148', '15', 'ok|Enough for 10 weeks']] },
+  collections: { name: 'Collections', icon: 'grid', button: 'Create collection', lead: 'Groups of products shown together in the shop.', cols: ['Collection', '#Products', 'Changed'], rows: [['Winter sale', 'Shown on the home page', '24', '20 Dec'], ['Gifts under $50', 'Shown on the home page', '31', '1 Dec'], ['New this month', 'Fills itself', '9', '18 Dec']] },
+  customers: { name: 'Customers', icon: 'users', button: 'Add customer', lead: '2,418 customers. 341 of them ordered this month.', cols: ['Customer', '#Orders', 'Last order', '#Spent'], rows: [
+    ['Ana Ferreira', 'ana@mail.example', '14', 'Today', '$1,248.00'], ['Callum Reid', 'callum@mail.example', '3', 'Today', '$96.00'], ['Daniel Osei', 'daniel@mail.example', '7', 'Today', '$512.50'], ['Ingrid Solberg', 'ingrid@mail.example', '2', '26 Dec', '$243.00'], ['Mei Tanaka', 'mei@mail.example', '9', 'Today', '$884.00'], ['Olivia Grant', 'olivia@mail.example', '5', 'Today', '$371.00']] },
+  companies: { name: 'Companies', icon: 'building', button: 'Add company', lead: 'Businesses that buy with an invoice.', cols: ['Company', '#Orders', '#Open invoices'], rows: [['Northside Cafe', 'Brighton', '18', '$1,310.00'], ['Harbour Hotel', 'Portsmouth', '11', '$895.00'], ['Bright & Lane Interiors', 'Leeds', '6', '$945.00']] },
+  reviews: { name: 'Reviews', icon: 'star', lead: '4.7 out of 5, from 512 reviews.', cols: ['Review', 'Product', 'Date'], rows: [['Heavy, but worth it', '5 stars, Yusuf Demir', 'Cast iron pan 24 cm', '26 Dec'], ['Colour is lighter than the photo', '3 stars, Sofia Marin', 'Linen duvet cover, queen', '23 Dec'], ['Exactly as shown', '5 stars, Leo Brandt', 'Table lamp', '21 Dec']] },
+  campaigns: { name: 'Campaigns', icon: 'send', button: 'Create campaign', lead: 'Emails to people who agreed to get them.', cols: ['Campaign', 'Sent', '#Opened', '#Sales'], rows: [['Winter sale starts', '2,106 people', '26 Dec', '41%', '$4,870.00'], ['Last day for gifts', '2,098 people', '19 Dec', '38%', '$6,215.00'], ['New in the kitchen', '1,985 people', '2 Dec', '33%', '$2,140.00']] },
+  discounts: { name: 'Discounts', icon: 'percent', button: 'Create discount', lead: 'Codes and automatic offers.', cols: ['Discount', '#Used', 'Ends', 'Status'], rows: [['WINTER20', '20% off everything', '214', '10 Jan', 'half|Active'], ['WELCOME10', '10% off the first order', '1,032', 'Never', 'half|Active'], ['BUNDLE', 'Buy 3 mugs, pay 2', '87', '31 Dec', 'half|Active']] },
+  invoices: { name: 'Invoices', icon: 'file', button: 'Create invoice', lead: 'Three invoices are overdue, for $3,150.00 together.', cols: ['Customer', 'Due', '#Amount', ''], rows: [
+    ['Northside Cafe', 'INV-2046', '1 Dec', '$1,310.00', act('Send reminder', 'Reminder sent')], ['Harbour Hotel', 'INV-2051', '8 Dec', '$895.00', act('Send reminder', 'Reminder sent')], ['Bright & Lane Interiors', 'INV-2058', '16 Dec', '$945.00', act('Send reminder', 'Reminder sent')], ['Harbour Hotel', 'INV-2063', '14 Jan', '$420.00', 'open|Not due yet'], ['Northside Cafe', 'INV-2039', '12 Nov', '$780.00', 'ok|Paid']] },
+  payouts: { name: 'Payouts', icon: 'bank', lead: 'The next payout arrives on 30 December.', cols: ['Payout', 'Arrives', '#Fees', '#Amount'], rows: [['Sales of 26 and 27 December', 'Account ending 4417', '30 Dec', '$31.20', '$1,842.30'], ['Sales of 25 December', 'Account ending 4417', '29 Dec', '$12.85', '$764.15'], ['Sales of 24 December', 'Account ending 4417', '28 Dec', '$44.60', '$2,655.40']] },
+  refunds: { name: 'Refunds', icon: 'undo', lead: 'Money you sent back this month.', cols: ['Customer', 'Reason', '#Amount', 'Status'], rows: [['Leo Brandt', 'Order 1021', 'Changed his mind', '$79.00', 'half|On its way'], ['Tomas Novak', 'Order 1012', 'Arrived broken', '$12.00', 'ok|Refunded'], ['Sofia Marin', 'Order 1008', 'Wrong size', '$34.00', 'ok|Refunded']] },
+  kitchen: { name: 'Kitchen', icon: 'tag', button: 'Add product', lead: '42 products. Two run out this week.', cols: ['Product', '#In stock', '#Price'], rows: [['Cast iron pan 24 cm', 'SKU KI-024', '3', '$64.00'], ['Chef’s knife 20 cm', 'SKU KI-031', '2', '$89.00'], ['Chopping board', 'SKU KI-007', '54', '$38.00'], ['Coffee press', 'SKU KI-012', '33', '$49.00'], ['Enamel mug', 'SKU KI-002', '148', '$12.00'], ['Pepper mill', 'SKU KI-019', '27', '$29.00']] },
+  bedroom: { name: 'Bedroom', icon: 'tag', button: 'Add product', lead: '31 products. One runs out this week.', cols: ['Product', '#In stock', '#Price'], rows: [['Linen duvet cover, queen', 'SKU BE-004', '4', '$189.00'], ['Cotton sheet, single', 'SKU BE-011', '62', '$45.00'], ['Wool blanket', 'SKU BE-020', '18', '$120.00']] },
+  bathroom: { name: 'Bathroom', icon: 'tag', button: 'Add product', lead: '24 products. All in stock.', cols: ['Product', '#In stock', '#Price'], rows: [['Bath towel, large', 'SKU BA-001', '86', '$34.00'], ['Bath mat', 'SKU BA-005', '40', '$28.00'], ['Soap dish', 'SKU BA-009', '71', '$14.00']] },
+  living: { name: 'Living room', icon: 'tag', button: 'Add product', lead: '39 products. All in stock.', cols: ['Product', '#In stock', '#Price'], rows: [['Table lamp', 'SKU LI-003', '21', '$79.00'], ['Cushion cover', 'SKU LI-008', '95', '$24.00'], ['Glass vase', 'SKU LI-014', '0', '$45.00']] },
+  sales: { name: 'Sales', icon: 'chart', lead: 'Sales per month in 2026.', cols: ['Month', '#Orders', '#Sales'], rows: [['December', 'Until today', '412', '$38,640.00'], ['November', '30 days', '388', '$35,215.00'], ['October', '31 days', '301', '$26,980.00'], ['September', '30 days', '276', '$24,430.00']] },
+  bestsellers: { name: 'Best sellers', icon: 'star', lead: 'The most sold products this month.', cols: ['Product', '#Sold', '#Sales'], rows: [['Enamel mug', 'Kitchen', '96', '$1,152.00'], ['Bath towel, large', 'Bathroom', '51', '$1,734.00'], ['Cast iron pan 24 cm', 'Kitchen', '37', '$2,368.00']] },
+  visitors: { name: 'Visitors', icon: 'eye', lead: 'Who came to the shop this month, and from where.', cols: ['Source', '#Visits', '#Orders'], rows: [['Search', 'Unpaid', '6,120', '148'], ['Email', 'Your campaigns', '2,940', '131'], ['Direct', 'Typed the address', '2,210', '93']] },
+  taxreport: { name: 'Tax', icon: 'percent', lead: 'Tax you collected, per quarter.', cols: ['Quarter', '#Sales', '#Tax'], rows: [['October to December', 'Until today', '$100,835.00', '$9,166.80'], ['July to September', 'Paid on 21 October', '$74,110.00', '$6,737.27']] },
+  returnrate: { name: 'Returns', icon: 'undo', lead: 'How often products come back.', cols: ['Product', '#Sold', '#Returned'], rows: [['Linen duvet cover, queen', 'Most common reason: colour', '28', '4'], ['Enamel mug', 'Most common reason: broken', '96', '3']] },
+  settings: { name: 'Settings', icon: 'gear', lead: 'How the shop works, for everybody on the team.', cols: ['Setting', 'Now', 'Changed'], rows: [['Store name', 'On receipts and emails', 'Fernhill Home', 'March 2026'], ['Currency', 'For all prices', 'US dollar', 'January 2024'], ['Shipping', 'Free above $75', '2 zones', 'October 2026']] },
+  profile: { name: 'Your profile', icon: 'user', lead: 'What your team and customers see.', cols: ['Detail', 'Now'], rows: [['Name', 'On every message you send', 'Helen Marsh'], ['Email', 'For signing in', 'helen@fernhill.example'], ['Language', 'Of the menus', 'English']] },
+};
+const GROUPS = [
+  { id: 'day', places: ['home', 'orders', 'inbox'] },
+  { id: 'g-products', name: 'Products', icon: 'tag', places: ['products', 'stock', 'collections'] },
+  { id: 'g-customers', name: 'Customers', icon: 'users', places: ['customers', 'companies', 'reviews'] },
+  { id: 'g-marketing', name: 'Marketing', icon: 'send', places: ['campaigns', 'discounts'] },
+  { id: 'g-finance', name: 'Finance', icon: 'bank', places: ['invoices', 'payouts', 'refunds'] },
+];
+PLACES.products.name = 'All products'; PLACES.customers.name = 'All customers';
+/* Inside a category: its product types. A product that runs out is the same row here and under Stock, so ordering it in one place counts in both. */
+const low = (n) => PLACES.stock.rows[n], TYPES = {
+  kitchen: { cookware: ['Cookware', [low(0), ['Saucepan 18 cm', 'Kitchen', '41', '5', 'ok|Enough for 8 weeks'], ['Roasting tin', 'Kitchen', '36', '3', 'ok|Enough for 12 weeks']]], knives: ['Knives', [low(1), ['Bread knife', 'Kitchen', '29', '4', 'ok|Enough for 7 weeks']]], mugs: ['Mugs and cups', [low(5), ['Espresso cup', 'Kitchen', '74', '8', 'ok|Enough for 9 weeks']]], boards: ['Boards and tools', [['Chopping board', 'Kitchen', '54', '6', 'ok|Enough for 9 weeks'], ['Pepper mill', 'Kitchen', '27', '3', 'ok|Enough for 9 weeks']]] },
+  bedroom: { bedding: ['Bedding', [low(2), ['Cotton sheet, single', 'Bedroom', '62', '7', 'ok|Enough for 8 weeks']]], blankets: ['Blankets', [['Wool blanket', 'Bedroom', '18', '2', 'ok|Enough for 9 weeks']]] },
+  bathroom: { towels: ['Towels', [low(4), ['Hand towel', 'Bathroom', '92', '10', 'ok|Enough for 9 weeks']]], bathmats: ['Mats and dishes', [['Bath mat', 'Bathroom', '40', '5', 'ok|Enough for 8 weeks'], ['Soap dish', 'Bathroom', '71', '6', 'ok|Enough for 11 weeks']]] },
+  living: { lamps: ['Lamps', [low(3), ['Floor lamp', 'Living room', '12', '1', 'ok|Enough for 12 weeks']]], cushions: ['Cushions', [['Cushion cover', 'Living room', '95', '9', 'ok|Enough for 10 weeks']]] },
+};
+for (const [of, types] of Object.entries(TYPES)) for (const [id, [name, rows]] of Object.entries(types)) PLACES[id] = { name, of, icon: 'tag', button: 'Add product', lead: `Part of ${PLACES[of].name}.`, cols: PLACES.stock.cols, rows };
+
+/* ---- helpers ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape, state = ui.state;
+const pic = (name) => ui.icon(name);
+const undone = (p) => p.rows.filter((r) => r.at(-1)?.do && !r.did).length;
+const ROWS = [], num = (r) => (r.uid ??= ROWS.push(r) - 1); // each row has a number, so it can be found from any page that shows it
+let countOf = (id) => (PLACES[id] ? undone(PLACES[id]) : 0);
+const count = (id) => `<span class="ui-count" data-count="${id}"></span>`;
+const link = (id, o = {}) => `<a class="ui-nav__item ${o.cls ?? ''}" href="#${id}" data-place="${id}">${o.icon === false ? '' : pic(o.icon ?? PLACES[id].icon)}<span>${esc(o.name ?? PLACES[id].name)}</span>${count(id)}</a>`;
+/** Changes a part of the menu without losing the place of the keyboard. Things that keep their place carry data-key or data-place. */
+function paint(el, html) {
+  const f = el.contains(document.activeElement) ? document.activeElement : null, key = f && (f.dataset.key ? `[data-key="${f.dataset.key}"]` : f.dataset.place ? `[data-place="${f.dataset.place}"]` : null);
+  el.innerHTML = html; mark(); if (key) $(key, el)?.focus({ preventScroll: true });
+}
+const remember = { get(k, or) { try { return JSON.parse(localStorage.getItem(`fernhill-${k}`)) ?? or; } catch { return or; } }, set(k, v) { try { localStorage.setItem(`fernhill-${k}`, JSON.stringify(v)); } catch { /* private window */ } } };
+
+/* ---- the page ---- */
+const STATUS = { ok: 'ui-status--done', half: 'ui-status--part', open: '', bad: 'ui-status--done ui-status--bad' };
+function lastCell(row, v = row.at(-1)) {
+  if (!v?.do) { const [k, t] = String(v).split('|'); return t ? `<span class="ui-status ${STATUS[k]}">${esc(t)}</span>` : esc(v); }
+  return row.did ? `<span class="did">${ui.icon('check', 'sm')}${esc(v.done)}</span> <button class="ui-btn ui-btn--link ui-btn--sm" data-do="${num(row)}">Undo</button>`
+    : `<button class="ui-btn ui-btn--sm" data-do="${num(row)}">${esc(v.do)}</button>`;
+}
+function tableOf(p) {
+  if (!p.rows.length) return `<div class="ui-empty">${ui.icon('check-circle')}<h3>${esc(p.none ?? 'Nothing to do here')}</h3></div>`;
+  const ends = p.rows.some((r) => r.at(-1)?.do || String(r.at(-1)).includes('|')); // then the last cell is a status, and on a phone the figure beside it moves up
+  const cell = (v, c, n, row) => {
+    const last = n === p.cols.length - 1, right = c.startsWith('#'), m = last ? (ends ? 'status' : 'end') : ends && n === p.cols.findLastIndex((x) => x.startsWith('#')) ? 'end' : '', label = m === 'end' && right && !String(v).startsWith('$') ? ` data-h="${esc(c.slice(1))}"` : '';
+    return `<td class="${right ? 'is-num' : ''}"${m ? ` data-m="${m}"` : ''}${label}>${last ? lastCell(row) : esc(v)}</td>`;
+  };
+  return `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr>${p.cols.map((c) => `<th class="${c.startsWith('#') ? 'is-num' : ''}">${c ? esc(c.replace('#', '')) : '<span class="ui-sr">Next step</span>'}</th>`).join('')}</tr></thead>
+    <tbody>${p.rows.map((r) => `<tr><td data-m="title"><span class="ui-two"><span class="ui-strong">${esc(r[0])}</span><small>${esc(r[1])}</small></span></td>${p.cols.slice(1).map((c, n) => cell(r[n + 2], c, n + 1, r)).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+let pageOf = (id) => {
+  const p = PLACES[id];
+  return `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${esc(p.title ?? p.name)}</h1></div>${p.button ? `<div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" data-new>${ui.icon('plus')}${esc(p.button)}</button></div>` : ''}<p class="ui-pagehead__lead">${esc(p.lead)}</p></header>${tableOf(p)}`;
+};
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b || e.detail > 1) return; // the second press of a double-click must not undo the first
+  const row = ROWS[b.dataset.do]; row.did = !row.did;
+  const td = b.closest('td'); td.innerHTML = lastCell(row); $('button', td).focus({ focusVisible: false });
+  hf.announce(row.did ? row.at(-1).done : 'Undone'); mark(); ui.emit(document, 'app:done', { row });
+});
+
+/* ---- going somewhere: every place is a real address, so Back, reload and "open in a new tab" work ---- */
+let at = null, before = null, start = 'orders';
+const main = $('#main'), side = $('#side'), drawer = $('#drawer');
+function show(focus) {
+  const id = decodeURIComponent(location.hash.slice(1)) || start; if (!PLACES[id]) return;
+  if (id !== at) { before = at; at = id; }
+  $('.page', main).innerHTML = pageOf(id); document.title = `${PLACES[id].name}, Fernhill Home`;
+  if (before !== null) { scrollTo(0, 0); hf.announce(PLACES[id].name); }
+  ui.emit(document, 'app:go', { id, before }); mark(); seeCurrent();
+  if (focus) $('.page h1', main)?.focus({ focusVisible: false });
+}
+/** Marks where you are and fills in the counts, wherever they are drawn. */
+function mark() {
+  $$('[data-place]').forEach((a) => (a.dataset.place === at ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  $$('[data-count]').forEach((c) => { const n = countOf(c.dataset.count); c.hidden = !n; c.innerHTML = n ? `${n}<span class="ui-sr"> to do</span>` : ''; });
+  ui.emit(document, 'app:mark'); edges();
+}
+const seeCurrent = () => { const c = $('.side__scroll [aria-current]', side); if (c?.offsetParent) { const s = c.closest('.side__scroll'), a = c.getBoundingClientRect(), b = s.getBoundingClientRect(); if (a.top < b.top + 8 || a.bottom > b.bottom - 8) s.scrollTop += a.top - b.top - s.clientHeight / 2; } edges(); };
+addEventListener('hashchange', () => { const phone = drawer?.open; if (phone) drawer.close(); show(phone); if (document.activeElement === document.body) $('.page h1', main)?.focus({ focusVisible: false }); }); // the link that was pressed may be gone
+side.addEventListener('click', (e) => { const a = e.target.closest('a[data-place]'); if (a && a.dataset.place === at && drawer?.open) { drawer.close(); $('.page h1', main).focus({ focusVisible: false }); } });
+
+/* ---- the menu: a line shows when more is hidden above or below, and on a phone it lives in a drawer ---- */
+function edges() { const s = $('.side__scroll', side); if (!s) return; side.toggleAttribute('data-up', s.scrollTop > 4); side.toggleAttribute('data-down', s.scrollTop + s.clientHeight < s.scrollHeight - 4); }
+side.addEventListener('scroll', edges, true); new ResizeObserver(edges).observe(side);
+const narrow = matchMedia('(max-width: 767px)');
+function mount() { if (!drawer) return; if (narrow.matches) drawer.append(side); else { if (drawer.open) drawer.close(); $('.app').prepend(side); } edges(); }
+narrow.addEventListener('change', mount);
+drawer?.addEventListener('ui:open', () => { const c = $('[aria-current]', side); seeCurrent(); if (c?.offsetParent) c.focus({ focusVisible: false }); });
+/** Arrow keys move through the menu as well as Tab. */
+side.addEventListener('keydown', (e) => {
+  if (!/^(ArrowDown|ArrowUp|Home|End)$/.test(e.key) || !e.target.matches('.ui-nav__item')) return;
+  const l = $$('.ui-nav__item', side).filter((x) => x.offsetParent), i = l.indexOf(e.target); e.preventDefault();
+  l[{ ArrowDown: Math.min(i + 1, l.length - 1), ArrowUp: Math.max(i - 1, 0), Home: 0, End: l.length - 1 }[e.key]].focus();
+});
+document.addEventListener('click', (e) => { if (e.target.closest('[data-new]')) ui.toast('This demo shows the menu, not the form behind this button.', { kind: 'info' }); });
+$('[data-skip]')?.addEventListener('click', (e) => { e.preventDefault(); $('.page h1', main)?.focus({ focusVisible: false }); });
+const begin = () => { mount(); show(); if (hf.preview && narrow.matches && drawer) ui.open(drawer); }; // a picture for the phone shows the menu
+/* ---- Grouped list: everything is open, nothing folds. ---- */
+let groups = GROUPS, person = { name: 'Helen Marsh', role: 'Owner', short: 'HM' };
+const WHOLESALE = [{ id: 'day', places: ['quotes', 'worders'] }, { id: 'g-buyers', name: 'Buyers', places: ['buyers', 'pricelists'] }];
+Object.assign(PLACES, {
+  quotes: { name: 'Quotes', icon: 'file', button: 'Create quote', lead: 'One quote is ready to send.', cols: ['Quote', 'Company', '#Total', ''], rows: [['Q-118', '40 bowls', 'Northside Cafe', '$1,120.00', act('Send quote', 'Sent')], ['Q-117', '60 towels', 'Harbour Hotel', '$1,680.00', 'half|Waiting for an answer']] },
+  worders: { name: 'Orders', icon: 'receipt', button: 'Create order', lead: 'Orders from businesses.', cols: ['Company', 'Date', '#Total', 'Status'], rows: [['Harbour Hotel', 'Order W-86', '22 Dec', '$2,340.00', 'half|Packed'], ['Bright & Lane Interiors', 'Order W-85', '18 Dec', '$945.00', 'ok|Delivered']] },
+  buyers: { name: 'Companies', icon: 'building', button: 'Add company', lead: 'Three businesses buy from you.', cols: ['Company', '#Orders', 'Price list'], rows: [['Northside Cafe', 'Brighton', '18', 'Cafes'], ['Harbour Hotel', 'Portsmouth', '11', 'Hotels'], ['Bright & Lane Interiors', 'Leeds', '6', 'Standard']] },
+  pricelists: { name: 'Price lists', icon: 'percent', button: 'Create price list', lead: 'What each kind of buyer pays.', cols: ['Price list', '#Companies', '#Discount'], rows: [['Standard', 'For everybody new', '1', '15%'], ['Hotels', 'From 50 items', '1', '25%'], ['Cafes', 'From 20 items', '1', '20%']] },
+});
+
+/* Hard cases, with ?state= */
+if (state === 'long-names') { // 35 places, and names that do not fit
+  const more = (id, name, icon) => { PLACES[id] = { name, icon, lead: 'Nothing waits for you here.', cols: [], rows: [] }; return id; };
+  groups = GROUPS.map((g) => ({ ...g, places: [...g.places] }));
+  groups[1].places.push(more('giftcards', 'Gift cards', 'gift'), more('transfers', 'Transfers between warehouses', 'truck'), more('suppliers', 'Suppliers', 'briefcase'), more('barcodes', 'Barcodes and labels', 'barcode'), more('photos', 'Photos', 'image'));
+  groups[2].places.push(more('segments', 'Segments', 'pie'), more('loyalty', 'Loyalty points and member benefits', 'heart'), more('blocked', 'Blocked customers', 'lock'));
+  groups[3].places.push(more('social', 'Social posts', 'chat'), more('baskets', 'Reminders for abandoned baskets', 'cart'), more('affiliates', 'Affiliates', 'link'));
+  groups[4].places.push(more('bills', 'Bills to pay', 'receipt'), more('tax', 'Sales tax reports for customers outside the country', 'percent'), more('duties', 'Import duties', 'globe'), more('giftbalance', 'Gift card balance', 'wallet'));
+  groups.push({ id: 'g-shop', name: 'Online store', places: [more('themes', 'Themes', 'sparkle'), more('pages', 'Pages', 'file'), more('blog', 'Blog posts', 'edit'), more('menus', 'Menus', 'menu'), more('domains', 'Domains', 'globe')] });
+  Object.assign(PLACES.tax, { lead: 'Due on 31 January, for three countries.', cols: ['Country', '#Sales', '#Tax', 'Status'], rows: [['Canada', '86 orders', '$7,420.00', '$964.60', 'ok|Sent'], ['Germany', '51 orders', '$4,115.00', '$781.85', 'half|Ready to check'], ['Norway', '12 orders', '$1,090.00', '$272.50', 'open|Waiting for figures']] });
+  start = 'tax';
+}
+if (state === 'limited') { groups = GROUPS.filter((g) => g.id !== 'g-finance'); person = { name: 'Joan Carver', role: 'Warehouse', short: 'JC' }; start = 'invoices'; }
+const mayOpen = (id) => state !== 'limited' || !GROUPS[4].places.includes(id);
+if (state === 'loading') countOf = () => 0;
+
+const plainPage = pageOf;
+pageOf = (id) => {
+  if (state === 'loading') return `<div class="waiting" role="status" aria-label="Loading ${esc(PLACES[id].name)}"><span class="ui-skel" style="width:180px;height:20px"></span>${[62, 48, 70, 54, 60, 44].map((w) => `<div><span class="ui-skel" style="width:${w / 2}%"></span><span class="ui-skel" style="width:14%"></span><span class="ui-skel" style="width:18%"></span></div>`).join('')}</div>`;
+  if (mayOpen(id)) return plainPage(id);
+  return `<div class="refused">${pic('lock')}<h1 tabindex="-1">You cannot open ${esc(PLACES[id].name)}</h1><p>Only the finance team can see invoices. Helen Marsh manages access.</p><div class="ui-row"><button class="ui-btn ui-btn--primary" data-ask>Request access</button><a class="ui-btn" href="#orders">Go to Orders</a></div></div>`;
+};
+
+function draw() {
+  $('#list').innerHTML = groups.map((g) => `<section class="group">${g.name ? `<h2 class="ui-nav__label" id="${g.id}">${esc(g.name)}</h2>` : ''}<ul class="ui-nav"${g.name ? ` aria-labelledby="${g.id}"` : ''}>${g.places.map((p) => `<li>${link(p)}</li>`).join('')}</ul></section>`).join('');
+  $('#end').innerHTML = `<ul class="ui-nav"><li>${link('settings')}</li></ul><button class="ui-switcher who" data-ui-menu="account"><span class="ui-avatar" aria-hidden="true">${person.short}</span><span class="ui-switcher__text"><span>${person.name}</span><small class="ui-muted ui-small">${person.role}</small></span>${ui.icon('up-down', 'sm')}</button>`;
+  if (state === 'loading') for (const id of ['inbox', 'orders', 'invoices', 'stock']) $(`[data-place="${id}"]`).insertAdjacentHTML('beforeend', '<i class="ui-skel"></i>'); // names at once, counts when they are known
+}
+document.addEventListener('click', (e) => {
+  const c = e.target.closest('[data-company]'), ask = e.target.closest('[data-ask]');
+  if (c) { const wholesale = c.dataset.company === 'wholesale'; groups = wholesale ? WHOLESALE : GROUPS; $('#company').textContent = $('span', c).textContent; draw(); location.hash = wholesale ? 'quotes' : 'home'; }
+  if (ask) { const p = document.createElement('p'); p.className = 'did'; p.tabIndex = -1; p.innerHTML = `${ui.icon('check', 'sm')}<span>Request sent. You will get an email when Helen answers.</span>`; ask.replaceWith(p); p.focus({ focusVisible: false }); }
+  if (e.target.closest('[data-out]')) { drawer.close(); $('.app').hidden = true; document.body.insertAdjacentHTML('beforeend', `<div class="ui-empty" id="out">${ui.icon('logout')}<h3>You are signed out</h3><div class="ui-empty__actions"><button class="ui-btn" onclick="$('#out').remove(); $('.app').hidden = false; $('.who').focus()">Sign in again</button></div></div>`); $('#out button').focus(); }
+});
+if (state === 'short-window') { document.documentElement.classList.add('short'); document.body.insertAdjacentHTML('beforeend', '<p class="note ui-small">A window 460 pixels high. The list scrolls by itself; the shop, Settings and your account stay in reach.</p>'); start = 'refunds'; }
+draw(); begin();
+</script>
+</body>
+</html>

@@ -476,7 +476,7 @@ Same order, whole width. The camera takes the place of the scanner. After Check 
 - Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
 - point-of-sale/scan-and-find (not in the index yet)
 - stock-control/count-with-a-scanner (not in the index yet)
-- line-items/paste-or-scan-many (not in the index yet)
+- Bulk add line items (`line-items/paste-or-scan-many`): Paste or scan many codes at once, then fix only the rows it could not match. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/paste-or-scan-many.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/paste-or-scan-many.jpg)
 
 ## Pitfalls
 
@@ -507,7 +507,7 @@ Not separate options. Vary these yourself.
 ## Used in
 
 - form-layouts (not in the index yet)
-- line-items (not in the index yet)
+- Repeating rows and line items (`line-items`): Let someone add several lines to a quote, invoice or order, with correct totals. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md)
 - invoice-editors (not in the index yet)
 - booking-screen (not in the index yet)
 - health-screen (not in the index yet)

@@ -3,60 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Typed money: prices for a sack of oats</title>
+<title>Currency input</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .stage { max-width: 440px; margin: 0 auto; padding: 40px 20px 48px; display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
-  .stage > header p { margin: 2px 0 0; }
-  .fields { display: grid; gap: var(--sp-5); padding: var(--sp-5); }
-  .fields .ui-control { max-width: 260px; }
-  .fields .ui-control__affix { min-width: 1ch; }
-  .code { width: 58px; padding-left: 11px; } /* as wide as the currency list, so the figures line up */
+  .stage { max-width: 420px; margin: 0 auto; padding: 48px 24px; display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); }
+  .cap { display: block; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  body { background: var(--surface); }
+  @media (max-width: 480px) { .stage { padding: 24px 16px; } }
   /* The currency sits inside the field, so it reads as part of the amount */
   .cur { position: relative; display: flex; align-items: center; align-self: stretch; margin-right: -11px; border-left: 1px solid var(--line); }
-  .cur select { appearance: none; height: 100%; padding: 0 28px 0 10px; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 0 calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0; }
+  .cur select { appearance: none; height: 100%; padding: 0 30px 0 12px; border: 0; background: none; color: inherit; font-size: var(--fs-14); cursor: pointer; border-radius: 0 calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0; }
   .cur select:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
-  .cur .ui-icon { position: absolute; right: 8px; color: var(--text-muted); pointer-events: none; }
+  .cur .ui-icon { position: absolute; right: 9px; color: var(--text-muted); pointer-events: none; }
   .msg { display: flex; flex-wrap: wrap; gap: 4px 16px; min-height: 18px; }
   .msg > p { flex: 1 0 100%; }
   .msg .ui-btn--link { height: 24px; font-size: var(--fs-13); padding: 0; }
   .note { margin: 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--warn); }
   .note .ui-icon { margin-top: 1px; }
-  .make { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); }
-  .make b { font-weight: var(--fw-strong); }
-  .make.is-loss b { color: var(--bad); }
-  .ui-card__foot { padding-inline: var(--sp-5); }
-  @media (max-width: 480px) { .stage { padding: 20px 16px 40px; } .fields { padding: var(--sp-4); } .fields .ui-control { max-width: none; } .make, .ui-card__foot { padding-inline: var(--sp-4); } }
+  .msg { min-height: 46px; align-content: start; }
+  .try { display: grid; margin: 0; padding: 0; list-style: none; }
+  .try button { display: grid; grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr); align-items: center; gap: var(--sp-3); width: 100%; min-height: 40px; padding: 0 var(--sp-2); border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; cursor: pointer; }
+  .try button:hover { background: var(--wash-1); } .try button:focus-visible { outline-offset: -2px; }
+  .try .ui-icon { color: var(--text-muted); } .try b { text-align: right; font-weight: var(--fw-medium); }
+  .try code { font-family: var(--font-mono); font-size: var(--fs-13); }
 </style>
 </head>
 <body>
 <main class="stage">
-  <header><h1 class="ui-title">Prices</h1><p class="ui-muted">Winterbourne oats, 25 kg sack</p></header>
-  <form class="ui-card" id="form" novalidate>
-    <div class="fields">
-      <div class="ui-field">
-        <label class="ui-label" for="price">Price a sack</label>
-        <div class="ui-control"><span class="ui-control__affix" aria-hidden="true">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" autocomplete="off" aria-describedby="price-m"><span class="ui-control__affix code">AUD</span></div>
-        <div class="msg" id="price-m"></div>
-      </div>
-      <div class="ui-field">
-        <label class="ui-label" for="cost">What it costs you</label>
-        <div class="ui-control"><span class="ui-control__affix" id="sign" aria-hidden="true">$</span><input class="ui-input ui-input--num" id="cost" inputmode="decimal" autocomplete="off" aria-describedby="cost-m"><span class="cur"><select id="cur" aria-label="Currency of the cost"><option>AUD</option><option>EUR</option><option>NZD</option><option>USD</option><option>JPY</option></select><i data-ui-icon="chevron-down sm"></i></span></div>
-        <div class="msg" id="cost-m"></div>
-      </div>
-      <div class="ui-field">
-        <label class="ui-label" for="freight">Freight a sack</label>
-        <div class="ui-control"><span class="ui-control__affix" aria-hidden="true">$</span><input class="ui-input ui-input--num" id="freight" inputmode="decimal" autocomplete="off" aria-describedby="freight-m"><span class="ui-control__affix code">AUD</span></div>
-        <div class="msg" id="freight-m"></div>
-      </div>
-    </div>
-    <div class="make" id="make"><span id="make-l"></span><b class="ui-num" id="make-v"></b></div>
-    <div class="ui-card__foot"><span class="ui-small ui-muted" id="saved" style="flex:1">Changed by Priya, 14 Nov</span><button class="ui-btn ui-btn--primary" id="save">Save prices</button></div>
-  </form>
+  <div class="ui-field">
+    <label class="ui-label" for="amount">Invoice amount</label>
+    <div class="ui-control ui-control--xl"><span class="ui-control__affix" id="sign" aria-hidden="true">$</span><input class="ui-input ui-input--num" id="amount" inputmode="decimal" autocomplete="off" aria-describedby="amount-m"><span class="cur"><select id="cur" aria-label="Currency"><option>AUD</option><option>EUR</option><option>NZD</option><option>USD</option><option>JPY</option></select><i data-ui-icon="chevron-down sm"></i></span></div>
+    <div class="msg" id="amount-m"></div>
+  </div>
+  <div><span class="cap" id="try-l">Type or paste it any way. Press one to try.</span><ul class="try" id="try" aria-labelledby="try-l"></ul></div>
 </main>
 <script>
   const $ = (id) => document.getElementById(id);
@@ -96,115 +79,76 @@
     if (kind === 'bad') $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid');
     if (kind !== 'help') hf.announce(text);
   }
-  const GST = 0.1, LAST = 42.5;
+  const LAST = 1240.5;
   const CUR = { AUD: ['$', 2, 1, 'Australian dollars'], EUR: ['€', 2, 1.664, 'euros'], NZD: ['NZ$', 2, 0.912, 'New Zealand dollars'], USD: ['US$', 2, 1.528, 'US dollars'], JPY: ['¥', 0, 0.0099, 'yen'] };
   const MARK = [[/US\$|USD/i, 'USD'], [/NZ\$|NZD/i, 'NZD'], [/A\$|AUD/i, 'AUD'], [/€|EUR/i, 'EUR'], [/¥|JPY/i, 'JPY'], [/\$/, '']];
 
   /** What did they mean? { empty } or { error } or { n, cur, other } where other is a second possible reading. */
   function read(text, places) {
     let s = text.replace(/[\s\u00a0\u202f']/g, '').replace(/[−–]/g, '-'), cur = null;
+    const no = { error: 'Enter an amount, such as 1,240.50.' };
     if (!s) return { empty: true };
     for (const [re, code] of MARK) if (re.test(s)) { cur = code || null; s = s.replace(re, ''); break; }
     if (/^\(.+\)$/.test(s)) s = '-' + s.slice(1, -1);
     const kilo = /k$/i.test(s) ? 1000 : 1; if (kilo > 1) s = s.slice(0, -1);
-    if (!/^-?[\d.,]*\d[\d.,]*$/.test(s)) return { error: `“${text.trim()}” is not an amount. Use numbers only, such as 42.50.` };
+    if (!/^-?[\d.,]*\d[\d.,]*$/.test(s)) return no;
     const comma = s.lastIndexOf(','), dot = s.lastIndexOf('.'); let point = '', other;
     if (comma >= 0 && dot >= 0) point = comma > dot ? ',' : '.';
     else if (dot >= 0) { point = /^-?\d{1,3}(\.\d{3}){2,}$/.test(s) ? '' : '.'; if (/^-?[1-9]\d{0,2}\.\d{3}$/.test(s)) other = Number(s.replace('.', '')); }
     else if (comma >= 0) point = /^-?\d{1,3}(,\d{3})+$/.test(s) ? '' : ',';
     const i = point ? s.lastIndexOf(point) : -1, front = i < 0 ? s : s.slice(0, i);
     // Separators must sit where a person would put them: 1,240 or 12,34,500, never 1.2.3
-    if (/[.,]/.test(front) && !/^-?\d{1,3}([.,])(\d{2,3}\1)*\d{3}$/.test(front)) return { error: `“${text.trim()}” can be read in more than one way. Try it like 1,240.50.` };
-    const whole = front.replace(/[.,]/g, '') || '0', part = i < 0 ? '' : s.slice(i + 1);
-    const n = Number(whole + (part ? '.' + part : '')) * kilo;
-    if (Number.isNaN(n)) return { error: `“${text.trim()}” is not an amount. Use numbers only, such as 42.50.` };
-    if (round(n, places) !== round(n, 8)) return { n: round(n, places), cur, long: true, other };
-    return { n, cur, other };
+    if (/[.,]/.test(front) && !/^-?\d{1,3}([.,])(\d{2,3}\1)*\d{3}$/.test(front)) return no;
+    const part = i < 0 ? '' : s.slice(i + 1), n = Number((front.replace(/[.,]/g, '') || '0') + (part ? '.' + part : '')) * kilo;
+    if (Number.isNaN(n)) return no;
+    return { n: round(n, places), cur, other, long: round(n, places) !== round(n, 8) };
   }
 
-  const f = { price: { n: LAST }, cost: { n: 27.9 }, freight: { n: null } };
-  let before = false, currency = 'AUD', dirty = false;
-  const places = (id) => (id === 'cost' ? CUR[currency][1] : 2);
-  const ex = () => (before ? f.price.n : f.price.n / (1 + GST));
+  const el = $('amount'); let v = { n: LAST }, currency = 'AUD', seen = null;
+  const places = () => CUR[currency][1];
+  const set = (n) => { v = { n }; el.value = seen = fmt(n, places()); say(); };
+  function money(code) { currency = $('cur').value = code; $('sign').textContent = CUR[code][0]; }
 
-  const set = (id, n) => { f[id] = { n }; $(id).value = n === null ? '' : fmt(n, places(id)); touched(); say(id); };
-
-  /** The line under a field: what the number means, a doubt with a way out, or what is wrong. */
-  function say(id) {
-    const v = f[id];
-    if (v.error) return put(id, 'bad', v.error, v.acts);
-    if (v.doubt) return put(id, 'note', v.doubt, v.acts);
-    if (id === 'price') {
-      const swap = [before ? 'Type it with GST in it' : 'Type it before GST', () => { const n = f.price.n; before = !before; if (n !== null) { f.price = { n: round(before ? n / 1.1 : n * 1.1) }; $('price').value = fmt(f.price.n); } touched(); say('price'); }];
-      if (v.n === null) return put(id, 'help', 'No price yet, so customers cannot order it.', [swap]);
-      if (before) return put(id, 'help', `Before GST. Customers pay $${fmt(round(v.n * (1 + GST)))}.`, [swap]);
-      return put(id, 'help', v.n === 0 ? 'Free. Customers pay nothing.' : `Including GST. $${fmt(round(ex()))} before GST.`, [swap]);
-    }
-    if (id === 'cost') {
-      if (v.n === null) return put(id, 'help', 'Left blank. Add it to see what you make.');
-      if (currency !== 'AUD') return put(id, 'help', `About $${fmt(round(v.n * CUR[currency][2]))} AUD, at 1 ${currency} = ${CUR[currency][2]} AUD on 28 Dec.`);
-      return put(id, 'help', 'Before GST, as on the grower’s bill.');
-    }
-    put(id, 'help', v.n === null ? 'Left blank, so we ask people to call about freight.' : v.n === 0 ? 'Free freight. Nothing is added.' : `Added to every sack. ${v.n ? `$${fmt(round(v.n * 6))} on a pack of 6.` : ''}`);
+  /** The line under the field: what the number means, a question with its answers, or what is wrong. */
+  function say() {
+    if (v.error) return put('amount', 'bad', v.error, v.acts);
+    if (v.doubt) return put('amount', 'note', v.doubt, v.acts);
+    if (v.n === null) return put('amount', 'help', 'No amount yet.');
+    if (currency !== 'AUD') return put('amount', 'help', `About $${fmt(round(v.n * CUR[currency][2]))} AUD. 1 ${currency} = ${CUR[currency][2]} AUD on 28 Dec.`);
+    put('amount', 'help', v.n === 0 ? 'Nothing to pay.' : `Includes $${fmt(round(v.n / 11))} GST.`);
   }
-  function sum() {
-    const { price, cost } = f, el = $('make'), known = price.n && cost.n !== null && !price.error && !cost.error;
-    $('make-l').textContent = known ? 'You make' : 'You make: needs a price and a cost'; $('make-v').textContent = '';
-    el.classList.remove('is-loss'); if (!known) return;
-    const m = round(ex() - cost.n * CUR[currency][2]);
-    el.classList.toggle('is-loss', m < 0); if (m < 0) $('make-l').textContent = 'You lose';
-    $('make-v').textContent = `$${fmt(Math.abs(m))} a sack${m < 0 ? '' : `, ${Math.round((m / ex()) * 100)}%`}`;
-  }
-  const touched = () => { dirty = true; $('saved').textContent = 'Not saved yet'; sum(); };
-
-  /** On leaving: read, format, and say anything worth saying. The text is never changed when it could not be read. */
-  function settle(id) {
-    const el = $(id), was = f[id], r = read(el.value, places(id)), p = places(id);
-    if (el.dataset.seen === el.value) return; el.dataset.seen = el.value;
-    if (r.empty) { f[id] = { n: null }; el.value = ''; }
-    else if (r.error) f[id] = { n: was.n, error: r.error };
-    else if (r.n < 0) f[id] = { n: was.n, error: `${id === 'cost' ? 'A cost' : id === 'price' ? 'A price' : 'Freight'} cannot be below zero.`, acts: [[`Use ${fmt(-r.n, p)}`, () => set(id, -r.n)]] };
-    else if (r.long) f[id] = { n: was.n, error: p ? 'Cents have two places.' : 'Yen has no cents.', acts: [[`Round to ${fmt(r.n, p)}`, () => set(id, r.n)], ...(r.other ? [[`I meant ${fmt(r.other, p)}`, () => set(id, r.other)]] : [])] };
+  /** On leaving: read it, write it neatly, and ask when it can mean two things. Text that cannot be read is left alone. */
+  function settle() {
+    if (seen === el.value) return;
+    const r = read(el.value, places()), p = places();
+    if (r.empty) { v = { n: null }; el.value = ''; }
+    else if (r.error) v = { n: v.n, error: r.error };
+    else if (r.n < 0) v = { n: v.n, error: 'An invoice cannot be below zero.', acts: [[`Use ${fmt(-r.n, p)}`, () => set(-r.n)]] };
+    else if (r.long) v = { n: v.n, error: p ? 'Cents have two places.' : 'Yen has no cents.', acts: [[`Round to ${fmt(r.n, p)}`, () => set(r.n)], ...(r.other ? [[`I meant ${fmt(r.other, p)}`, () => set(r.other)]] : [])] };
     else {
-      f[id] = { n: r.n }; el.value = fmt(r.n, p);
-      const mine = id === 'cost' ? currency : 'AUD';
-      if (r.cur && r.cur !== mine) f[id] = id === 'cost'
-        ? { n: r.n, doubt: `That looks like ${CUR[r.cur][3]}. This cost is in ${CUR[mine][3]}.`, acts: [[`Change the cost to ${r.cur}`, () => { currency = $('cur').value = r.cur; $('sign').textContent = CUR[r.cur][0]; set(id, r.n); }]] }
-        : { n: r.n, doubt: `That looked like ${CUR[r.cur][3]}. It is saved as ${CUR[mine][3]}.`, acts: [['Keep it', () => set(id, r.n)]] };
-      else if (r.other) f[id] = { n: r.n, doubt: `Read as ${fmt(r.n, p)}.`, acts: [[`I meant ${fmt(r.other, p)}`, () => set(id, r.other)]] };
-      else if (id === 'price' && r.n > 0 && (r.n >= LAST * 10 || r.n <= LAST / 10)) f[id] = { n: r.n, doubt: `The last price was ${fmt(LAST)}. Is ${fmt(r.n)} right?`, acts: [['Yes, it is right', () => set(id, r.n)], [`Go back to ${fmt(LAST)}`, () => set(id, LAST)]] };
+      v = { n: r.n }; el.value = fmt(r.n, p);
+      if (r.cur && r.cur !== currency) v = { n: r.n, doubt: `That looks like ${CUR[r.cur][3]}.`, acts: [[`Change to ${r.cur}`, () => { money(r.cur); set(r.n); }], [`Keep ${currency}`, () => set(r.n)]] };
+      else if (r.other) v = { n: r.n, doubt: `Read as ${fmt(r.n, p)}.`, acts: [[`I meant ${fmt(r.other, p)}`, () => set(r.other)]] };
+      else if (currency === 'AUD' && (r.n >= LAST * 10 || (r.n > 0 && r.n <= LAST / 10))) v = { n: r.n, doubt: `The last invoice was ${fmt(LAST)}. Is ${fmt(r.n)} right?`, acts: [['Yes, it is right', () => set(r.n)], [`Use ${fmt(LAST)}`, () => set(LAST)]] };
     }
-    el.dataset.seen = el.value;
-    if (was.n !== f[id].n || f[id].error) touched(); say(id);
+    seen = el.value; say();
   }
-
-  for (const id of ['price', 'cost', 'freight']) {
-    const el = $(id); let start = '';
-    el.addEventListener('focus', () => { start = el.value; });
-    el.addEventListener('input', () => { el.removeAttribute('aria-invalid'); });
-    leaving.on(el, () => settle(id));
-    el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && el.value !== start) { e.preventDefault(); el.value = start; el.select(); } });
-  }
-  $('cur').addEventListener('change', () => {
-    currency = $('cur').value; $('sign').textContent = CUR[currency][0];
-    if (f.cost.n !== null) { $('cost').value = String(f.cost.n); $('cost').dataset.seen = ''; settle('cost'); }
-    touched(); say('cost');
+  let start = ''; el.addEventListener('focus', () => { start = el.value; });
+  leaving.on(el, settle);
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { settle(); if (!v.error) el.select(); }
+    else if (e.key === 'Escape' && el.value !== start) { e.preventDefault(); el.value = start; settle(); el.select(); }
   });
-  $('form').addEventListener('submit', (e) => {
-    e.preventDefault(); const all = ['price', 'cost', 'freight'], known = all.filter((id) => f[id].doubt);
-    all.forEach(settle);
-    // Wrong amounts stop the save. A doubt stops it once, when nobody can have read it yet.
-    const stop = all.find((id) => f[id].error) ?? all.find((id) => f[id].doubt && !known.includes(id));
-    if (stop) return $(stop).focus();
-    if (dirty) { dirty = false; ui.toast('Prices saved'); }
-    $('saved').textContent = 'Saved just now';
-  });
+  $('cur').addEventListener('change', () => { money($('cur').value); if (el.value.trim()) { el.value = v.n === null ? el.value : String(v.n); seen = null; settle(); } else say(); });
+  const type = (text) => { money('AUD'); v = { n: null }; el.value = text; seen = null; settle(); };
+  const tries = [['1240.5', '1,240.50'], ['$1,240.50 AUD', '1,240.50'], ['1.2k', '1,200.00'], ['€1.240,50', '1,240.50 euros?'], ['1.240', '1.24 or 1,240.00?']];
+  $('try').innerHTML = tries.map(([a, b]) => `<li><button type="button" data-text="${a}"><code>${a}</code><i data-ui-icon="arrow-right sm"></i><b class="ui-num">${b}</b></button></li>`).join('');
+  $('try').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { type(b.dataset.text); hf.announce(`${el.value}. ${$('amount-m').textContent}`); } });
 
-  const type = (id, text) => { $(id).value = text; settle(id); };
-  $('price').value = fmt(LAST); $('cost').value = '27.90';
-  const start = { empty: () => { type('price', ''); type('cost', ''); }, 'before-tax': () => $('price-m').querySelector('button').click(),
-    'foreign-currency': () => { type('cost', '17.85'); $('cur').value = 'EUR'; $('cur').dispatchEvent(new Event('change')); }, 'check-it': () => type('price', '4250'), 'cannot-read': () => type('price', '42.5o') };
-  addEventListener('DOMContentLoaded', () => { ['price', 'cost', 'freight'].forEach((id) => { $(id).dataset.seen = $(id).value; say(id); }); sum(); start[ui.state]?.(); document.activeElement.blur?.(); if (ui.state === 'default' || !start[ui.state]) $('saved').textContent = 'Changed by Priya, 14 Nov'; });
+  addEventListener('DOMContentLoaded', () => {
+    set(LAST);
+    ({ empty: () => type(''), question: () => type('1.240'), 'foreign-currency': () => { type('980'); money('EUR'); set(980); }, unusual: () => type('124050'), 'cannot-read': () => type('12a0') })[ui.state]?.();
+  });
 </script>
 </body>
 </html>

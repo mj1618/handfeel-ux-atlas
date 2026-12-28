@@ -116,8 +116,8 @@ Bar with the mark and short name, the most used link (Bookings) with its count, 
 - Keeps the important ones (`navbars/keeps-the-important`): As room runs out, the least used links slip under More one by one, in an order you set. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/keeps-the-important.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/keeps-the-important.jpg)
 - Two rows (`navbars/two-rows`): The top row is about the whole product, the second about the area you are in, and only the second one stays. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/two-rows.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/two-rows.jpg)
 - Slims down as you read (`navbars/slims-down`): Full height at the top, a slim line with the title and one button while reading, and back as soon as you scroll up. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/slims-down.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/slims-down.jpg)
-- sidebars/grouped-list (not in the index yet)
-- app-shells/top-bar-only (not in the index yet)
+- Grouped list (`sidebars/grouped-list`): Every place in a few named groups, always open, so one look answers both "where am I" and "what else is there". [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/grouped-list.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/grouped-list.jpg)
+- Top navigation layout (`app-shells/top-bar-only`): Up to five links on top, the page in a centred column below. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/app-shells/top-bar-only.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/app-shells/previews/top-bar-only.jpg)
 
 ### 2. One wide panel (`navbars/wide-panel`)
 
@@ -195,7 +195,7 @@ Menu opens a panel under the bar that shows one level at a time. First: Hire gea
 
 **The same job elsewhere**
 
-- phone: One level at a time, with the way back on top. See sidebars/drill-in (not in the index yet)
+- phone: One level at a time, with the way back on top. See One level at a time (`sidebars/drill-in`): Going into a big section replaces the whole menu with that section, under a way back that says where it leads. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/drill-in.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/drill-in.jpg)
 - tablet: The same panel opened by a press. In portrait three columns and no picture.
 - kiosk: The groups become large picture buttons on the first screen, because there is no bar and no pointer.
 - voice: "What kinds of tents are there?" reads the headings only, then the links of one.
@@ -203,7 +203,7 @@ Menu opens a panel under the bar that shows one level at a time. First: Hire gea
 **Also consider**
 
 - Search in the middle (`navbars/search-in-the-middle`): A wide search field is the main way around, and the few links step back to the edge. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/search-in-the-middle.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/search-in-the-middle.jpg)
-- sidebars/folding-tree (not in the index yet)
+- Folding tree (`sidebars/folding-tree`): Sections and things inside things open in place, and a folded branch still counts what waits inside it. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/folding-tree.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/folding-tree.jpg)
 - product-listings/grid-with-filters (not in the index yet)
 - menus/submenus-you-can-reach (not in the index yet)
 
@@ -371,14 +371,14 @@ First row: mark, name and account. Second row: the area as a menu button on the 
 **The same job elsewhere**
 
 - phone: Areas move to the bar at the bottom, pages stay as a row that scrolls sideways at the top. See phone-navigation/bottom-bar (not in the index yet)
-- tablet: Areas in a narrow strip at the side, pages in a second column. See sidebars/rail-and-panel (not in the index yet)
+- tablet: Areas in a narrow strip at the side, pages in a second column. See Rail and panel (`sidebars/rail-and-panel`): A narrow strip picks the area, and a second column lists only the places of that area. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/rail-and-panel.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/rail-and-panel.jpg)
 - desktop: In a native app the areas become a segmented control in the title bar and the pages a source list.
 
 **Also consider**
 
 - Links and account (`navbars/links-and-account`): Four to six plain links that are always in view, the current one marked, and your account at the end. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/links-and-account.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/links-and-account.jpg)
-- app-shells/sections-on-top-pages-at-side (not in the index yet)
-- sidebars/rail-and-panel (not in the index yet)
+- Header and sidebar layout (`app-shells/sections-on-top-pages-at-side`): The top bar picks an area, the sidebar shows the pages of that area. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/app-shells/sections-on-top-pages-at-side.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/app-shells/previews/sections-on-top-pages-at-side.jpg)
+- Rail and panel (`sidebars/rail-and-panel`): A narrow strip picks the area, and a second column lists only the places of that area. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/rail-and-panel.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/rail-and-panel.jpg)
 - Title with its sections (`page-headers/title-with-tabs`): The page and its parts are one block. The name stays, and the action in the corner changes with the part you are in. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-with-tabs.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-with-tabs.jpg)
 - Sticky section bar (`wayfinding/sticky-section-bar`): The three to seven parts of a page in one row that stays at the top, marks the part in view and carries the main button. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/sticky-section-bar.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/sticky-section-bar.jpg)
 
@@ -574,8 +574,8 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- app-shells/top-bar-only (not in the index yet)
-- app-shells/sections-on-top-pages-at-side (not in the index yet)
+- Top navigation layout (`app-shells/top-bar-only`): Up to five links on top, the page in a centred column below. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/app-shells/top-bar-only.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/app-shells/previews/top-bar-only.jpg)
+- Header and sidebar layout (`app-shells/sections-on-top-pages-at-side`): The top bar picks an area, the sidebar shows the pages of that area. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/app-shells/sections-on-top-pages-at-side.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/app-shells/previews/sections-on-top-pages-at-side.jpg)
 - storefront-screen (not in the index yet)
 - product-listings (not in the index yet)
 - booking-screen (not in the index yet)
@@ -585,7 +585,7 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - phone-navigation (not in the index yet)
-- sidebars (not in the index yet)
+- Sidebars (`sidebars`): Move between the places of a bigger product without having to remember where things are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
 - Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md)
 - switchers (not in the index yet)
 - search-boxes (not in the index yet)

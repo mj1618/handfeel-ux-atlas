@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings: set for all, changed here</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .num > .ui-input--num.ui-input.ui-input { text-align: left; }
+  .lockline { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .lockline > .ui-icon { margin-top: 1px; }
+  .page { max-width: 920px; margin-inline: auto; padding: 32px 32px 80px; }
+  .page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .page .ui-tabs { margin-top: var(--sp-4); } .ui-tab small { margin-left: 1px; font-size: var(--fs-13); font-weight: 400; color: var(--text-muted); } .ui-tab small:empty { display: none; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 40px; margin: var(--sp-5) 0 0; } .top p { flex: 1 1 320px; margin: 0; color: var(--text-muted); text-wrap: pretty; } .top label { display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; }
+  .part { margin: var(--sp-6) 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .r { border-bottom: 1px solid var(--line); } .r__main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 6fr) 112px; align-items: center; gap: 2px var(--sp-4); min-height: 56px; padding: 8px 0; }
+  .r__n { font-weight: var(--fw-medium); outline: 0; } .r__f { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .r__f .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 5px; } .r__a { justify-self: end; }
+  .r.is-own .r__v { font-weight: var(--fw-strong); } .r.is-own .r__f b { color: var(--text); font-weight: var(--fw-medium); } .r.is-own .r__v::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 2px; background: var(--accent); rotate: 45deg; }
+  .r__f .ui-btn { height: 20px; font-size: var(--fs-13); } .r__f .ok { color: var(--good); }
+  .r.is-open { margin: -1px -16px 0; padding: 0 16px 20px; border-color: transparent; border-radius: var(--r-lg); background: var(--bg); } .r.is-open .r__main { grid-template-columns: 1fr; padding-bottom: 4px; min-height: 48px; } .r.is-open :is(.r__v, .r__f, .r__a) { display: none; }
+  .e { display: grid; gap: 14px; max-width: 460px; } .e .ctl { max-width: 260px; } .e p { margin: 0; color: var(--text-muted); text-wrap: pretty; } .e .foot { display: flex; flex-wrap: wrap; gap: 8px; } .e .ui-error { color: var(--bad); }
+  .e .reach b { color: var(--text); font-weight: var(--fw-medium); }
+  .nothing { padding: 32px 0; color: var(--text-muted); }
+  .chg { margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line); } .chg li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; } .chg li + li { border-top: 1px solid var(--line); } .chg s { color: var(--text-muted); } .chg b { margin-left: 6px; font-weight: var(--fw-medium); }
+  @media (max-width: 700px) {
+    .page { padding: 20px 16px 48px; } .page .ui-tab { height: 44px; } .page .ui-tabs { gap: 18px; } .ui-tab small span { position: absolute; clip-path: inset(50%); }
+    .r__main { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 0; align-items: start; } .r__n, .r__v, .r__f { grid-column: 1; } .r__a { grid-column: 2; grid-row: 1 / span 3; align-self: center; } .r__f { padding-top: 2px; }
+    .e .foot > .ui-btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--square ui-avatar--mark ui-avatar--sm" aria-hidden="true">H</span>Hornbeam</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#timetable">Timetable</a><a class="ui-tab" href="#pupils">Pupils</a><a class="ui-tab" href="#teachers">Teachers</a><a class="ui-tab" href="#invoices">Invoices</a><a class="ui-tab" href="#settings" aria-current="page">Settings</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--2" role="img" aria-label="Ines Faulkner">IF</span></div>
+</header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Main menu"><svg class="ui-icon" aria-hidden="true"><use href="#i-menu"/></svg></button><span class="ui-truncate">Hornbeam</span></div>
+<main class="page">
+  <h1>Lessons and rooms</h1>
+  <div class="ui-tabs" role="tablist" aria-label="Where these settings count" id="tabs"></div>
+  <div id="panel" role="tabpanel" tabindex="-1" style="outline:0"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sure"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="ui-dialog__body"><p id="sure-why"></p><ul class="chg" id="sure-list"></ul></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="sure-go" autofocus></button></div></dialog>
+<script>
+(() => {
+/* The school's settings. Every option of this type shows the same ones. */
+const HOURS = ['7:00 am', '8:00 am', '9:00 am', '2:00 pm', '3:00 pm', '6:00 pm', '7:00 pm', '8:00 pm', '9:00 pm'];
+const TOPICS = [
+  { id: 'lessons', part: 'Teaching', name: 'Lessons', icon: 'clock', lead: 'Used for every new booking. Lessons already booked stay as they are.' },
+  { id: 'cancelling', part: 'Teaching', name: 'Cancelling', icon: 'calendar', lead: 'What happens when a lesson does not go ahead.' },
+  { id: 'terms', part: 'Teaching', name: 'Terms and holidays', icon: 'calendar-check', lead: 'When the school is open. Weekly lessons are only booked inside a term.' },
+  { id: 'rooms', part: 'Teaching', name: 'Rooms', icon: 'map-pin', lead: 'Rules for the front room, the drum cellar and the annexe.' },
+  { id: 'families', part: 'Families', name: 'Pupils and families', icon: 'users', lead: 'Joining the school, and what you need to know about each pupil.' },
+  { id: 'payments', part: 'Families', name: 'Payments', icon: 'receipt', lead: 'Used from the next invoice on. Invoices already sent do not change.' },
+  { id: 'reminders', part: 'Families', name: 'Reminders', icon: 'bell', lead: 'Messages that go out without anybody pressing send.' },
+  { id: 'school', part: 'The school', name: 'School details', icon: 'building', lead: 'Shown to families on invoices, reminders and the booking page.' },
+  { id: 'teachers', part: 'The school', name: 'Teachers', icon: 'user', lead: 'What the 6 teachers can see and do.' },
+  { id: 'privacy', part: 'The school', name: 'Privacy and records', icon: 'shield', lead: 'How long you keep things, and how to take them with you.' },
+];
+const OWNER = 'Only the owner, Tobias Wren, can change this.';
+const P = (topic, group, intro, list) => list.map((s) => ({ topic, group, intro, ...s }));
+const pick = (id, name, value, options, more) => ({ id, name, kind: 'pick', value, options: options.map((o) => [].concat(o)), ...more });
+const num = (id, name, value, unit, min, max, more) => ({ id, name, kind: 'num', value, unit, min, max, ...more });
+const yes = (id, name, value, more) => ({ id, name, kind: 'switch', value, ...more });
+const text = (id, name, value, more) => ({ id, name, kind: 'text', value, ...more });
+const dates = (id, name, value, more) => ({ id, name, kind: 'range', value, ...more });
+const SETTINGS = [
+  ...P('lessons', 'Length and times', 'What a new booking starts with.', [
+    pick('lesson-length', 'Lesson length', '30', [['20', '20 minutes'], ['30', '30 minutes'], ['45', '45 minutes'], ['60', '1 hour']], { half: 1, words: 'duration how long minutes half hour', by: 'Tobias Wren', on: '12 Dec' }),
+    num('gap', 'Gap between lessons', '5', 'minutes', 0, 30, { half: 1, words: 'break buffer changeover pause' }),
+    pick('open-from', 'First lesson', '8:00 am', HOURS.slice(0, 4), { half: 1, words: 'opening hours open start morning earliest' }),
+    pick('open-to', 'Last lesson ends', '8:00 pm', HOURS.slice(5), { half: 1, words: 'closing hours close evening latest finish' }),
+  ]),
+  ...P('lessons', 'Trial lessons', 'A first lesson before a family signs up.', [
+    yes('trial', 'Offer a trial lesson', true, { help: 'Shows “Book a trial” on your public page.', words: 'try free taster first' }),
+    pick('trial-price', 'Price of a trial', 'half', [['free', 'Free'], ['half', 'Half price'], ['full', 'Full price']], { needs: 'trial', half: 1, words: 'cost taster discount' }),
+  ]),
+  ...P('lessons', 'Groups and online', 'Other ways to teach.', [
+    num('group-max', 'Most pupils in a group', '4', 'pupils', 2, 12, { half: 1, words: 'class size limit number of people shared' }),
+    yes('online', 'Online lessons', true, { help: 'Families get a video link with their reminder.', words: 'video call remote zoom distance' }),
+    yes('recording', 'Record online lessons', false, { lock: 'plan', help: 'Families can watch a lesson again for 30 days.', words: 'video replay watch again' }),
+  ]),
+  ...P('cancelling', 'When a family cancels', 'Families see these rules before they book.', [
+    pick('notice', 'Free to cancel until', '24', [['12', '12 hours before'], ['24', 'The day before'], ['48', '2 days before'], ['168', 'A week before']], { half: 1, words: 'late cancellation notice deadline short how much warning', by: 'Tobias Wren', on: '3 Nov' }),
+    pick('late-charge', 'Cancelling late', 'full', [['full', 'Costs the full price'], ['half', 'Costs half'], ['none', 'Costs nothing']], { half: 1, words: 'cancellation fee charge no-show missed less than a day' }),
+    yes('makeup', 'Make-up lessons', true, { help: 'A lesson cancelled in time can be taken on another day.', words: 'catch up replacement reschedule missed' }),
+    num('makeup-days', 'Use a make-up within', '60', 'days', 7, 365, { needs: 'makeup', half: 1, words: 'expire replacement credit' }),
+  ]),
+  ...P('cancelling', 'When a teacher cancels', 'Illness, mostly.', [
+    pick('teacher-ill', 'If a teacher is ill', 'ask', [['ask', 'Ask the family what they prefer'], ['other', 'Offer another teacher'], ['credit', 'Give the lesson back as credit']], { words: 'sick absent substitute cover refund' }),
+  ]),
+  ...P('terms', 'Terms in 2027', 'First and last day of lessons.', [
+    dates('term1', 'Term 1', '2027-01-27/2027-04-01', { half: 1, words: 'semester start end dates' }),
+    dates('term2', 'Term 2', '2027-04-19/2027-06-25', { half: 1, words: 'semester start end dates' }),
+    dates('term3', 'Term 3', '2027-07-12/2027-09-17', { half: 1, words: 'semester start end dates' }),
+    dates('term4', 'Term 4', '2027-10-04/2027-12-17', { half: 1, words: 'semester start end dates' }),
+  ]),
+  ...P('terms', 'Days off', 'Single days inside a term.', [
+    yes('public-holidays', 'Close on public holidays', true, { help: 'Weekly lessons skip the day and are not charged.', words: 'bank holiday easter shut' }),
+    pick('holiday-lessons', 'Lessons between terms', 'ask', [['no', 'Not offered'], ['ask', 'If the teacher agrees'], ['yes', 'Booked as usual']], { half: 1, words: 'vacation break summer school holidays' }),
+  ]),
+  ...P('rooms', 'Booking a room', 'For practice and extra lessons.', [
+    pick('room-book', 'Who can book a free room', 'teachers', [['office', 'Only the office'], ['teachers', 'The office and teachers'], ['all', 'Families as well']], { half: 1, words: 'practice space reserve permission' }),
+    num('room-gap', 'Time to reset a room', '10', 'minutes', 0, 60, { half: 1, words: 'cleaning buffer between turnaround' }),
+    yes('room-clash', 'Warn about double bookings', true, { help: 'Two lessons in one room at one time.', words: 'conflict overlap clash twice' }),
+    yes('room-names', 'Show room names to families', false, { help: 'In reminders and on the booking page.', words: 'where location address' }),
+  ]),
+  ...P('families', 'Joining', 'How a new family reaches you.', [
+    yes('signup', 'Families can sign up online', true, { help: 'You still say yes to each one.', words: 'register enrol new pupil application form' }),
+    yes('waiting', 'Waiting list', true, { help: 'When no teacher has a free time.', words: 'queue full waitlist' }),
+    num('min-age', 'Youngest pupil', '5', 'years old', 3, 18, { half: 1, words: 'minimum age children kids' }),
+  ]),
+  ...P('families', 'About each pupil', 'Asked once, when they join.', [
+    yes('emergency', 'Ask for an emergency contact', true, { words: 'phone number parent safety' }),
+    pick('photos', 'Photos of pupils', 'each', [['no', 'Never taken'], ['each', 'Ask each family'], ['event', 'Ask before each concert']], { half: 1, words: 'pictures images consent permission video' }),
+  ]),
+  ...P('payments', 'Invoices', 'When families pay, and how long they have.', [
+    pick('pay-by', 'How families pay', 'term', [['term', 'By the term'], ['month', 'Every month'], ['lesson', 'After each lesson']], { half: 1, words: 'billing frequency subscription schedule' }),
+    num('invoice-ahead', 'Send the invoice', '14', 'days before term', 0, 60, { half: 1, words: 'bill when early' }),
+    num('pay-days', 'Time to pay', '14', 'days', 1, 90, { half: 1, words: 'due date overdue terms deadline owing', by: 'Ines Faulkner', on: '18 Oct' }),
+    num('late-fee', 'Late fee', '0', '$', 0, 100, { half: 1, words: 'overdue penalty charge interest' }),
+    text('invoice-name', 'Name on invoices', 'Hornbeam Music School and Community Orchestra Association Inc.', { words: 'legal company tax registered' }),
+  ]),
+  ...P('payments', 'Money off', 'Taken off automatically.', [
+    num('sibling', 'Brothers and sisters', '10', '%', 0, 100, { half: 1, help: 'From the second child on.', words: 'family discount sibling second child' }),
+  ]),
+  ...P('payments', 'Ways to pay', 'Offered on every invoice.', [
+    yes('card', 'Pay by card', true, { help: 'Money arrives in 2 working days.', words: 'credit debit visa online' }),
+    pick('card-fee', 'The card fee of 1.7%', 'school', [['school', 'The school pays it'], ['family', 'The family pays it']], { needs: 'card', half: 1, words: 'surcharge cost transaction' }),
+    yes('transfer', 'Pay by bank transfer', true, { help: 'To the account ending 3308.', words: 'direct deposit eft' }),
+  ]),
+  ...P('reminders', 'Before a lesson', 'Goes to the family, and to pupils over 16.', [
+    pick('remind-when', 'Lesson reminder', 'evening', [['evening', 'The evening before'], ['2h', '2 hours before'], ['both', 'Both times'], ['never', 'Never']], { half: 1, words: 'notification alert when lesson message forget' }),
+    pick('remind-how', 'Send reminders by', 'email', [['email', 'Email'], ['text', 'Text message'], ['both', 'Email and text']], { half: 1, words: 'sms phone notification channel' }),
+  ]),
+  ...P('reminders', 'Afterwards', '', [
+    yes('notes-home', 'Send practice notes home', true, { help: 'An hour after the lesson, if the teacher wrote any.', words: 'homework feedback summary' }),
+    pick('owing', 'Invoice not paid', 'twice', [['once', 'Remind once, a day after'], ['twice', 'Remind twice, a week apart'], ['no', 'Do not remind']], { half: 1, words: 'overdue late payment chase owing debt' }),
+  ]),
+  ...P('reminders', 'Quiet hours', 'Messages wait until the morning.', [
+    pick('quiet-from', 'Quiet hours begin', '8:00 pm', HOURS.slice(5), { half: 1, words: 'night do not disturb silent evening' }),
+    pick('quiet-to', 'Quiet hours end', '7:00 am', HOURS.slice(0, 3), { half: 1, words: 'morning do not disturb silent' }),
+  ]),
+  ...P('school', 'Name and contact', 'How families reach you.', [
+    text('school-name', 'School name', 'Hornbeam Music School', { must: 1, words: 'title business brand' }),
+    text('email', 'Email for families', 'office@hornbeam.example', { half: 1, must: 1, email: 1, words: 'contact address reply sender' }),
+    text('phone', 'Phone', '03 5550 0142', { half: 1, words: 'contact number telephone' }),
+    text('address', 'Address', '18 Tannery Lane, upstairs, Millbrook', { words: 'location street where map' }),
+  ]),
+  ...P('school', 'Region', 'How dates and money are written.', [
+    pick('week-start', 'The week starts on', 'mon', [['mon', 'Monday'], ['sun', 'Sunday']], { half: 1, words: 'first day calendar' }),
+    pick('currency', 'Currency', 'aud', [['aud', 'Australian dollar'], ['nzd', 'New Zealand dollar']], { half: 1, lock: 'fixed', words: 'money dollars aud' }),
+  ]),
+  ...P('teachers', 'In the timetable', '', [
+    yes('move-own', 'Move their own lessons', true, { help: 'The family is told, and can say no.', words: 'reschedule change permission' }),
+    yes('see-others', 'See each other’s pupils', false, { help: 'Names and times only, never phone numbers.', words: 'access permission share visibility' }),
+    yes('take-payments', 'Take payments', false, { help: 'Cash and card at the end of a lesson.', words: 'permission money' }),
+  ]),
+  ...P('teachers', 'Pay and safety', '', [
+    pick('pay-seen', 'Pay rates are seen by', 'self', [['self', 'The owner, and each teacher their own'], ['office', 'The office as well']], { lock: 'owner', words: 'wages salary hourly confidential' }),
+    yes('two-step', 'Two-step sign-in', true, { lock: 'owner', help: 'A code from their phone, on every new device.', words: '2fa mfa security password verification login' }),
+  ]),
+  ...P('privacy', 'Records', '', [
+    num('keep-years', 'Keep past pupils for', '7', 'years', 1, 25, { half: 1, help: 'Tax rules ask for 5.', words: 'retention delete old data gdpr' }),
+    { id: 'export', name: 'A copy of everything', kind: 'act', value: 'Download', label: 'Make a copy', help: 'Pupils, lessons and invoices as spreadsheets.', words: 'download backup export csv data leave' },
+  ]),
+  ...P('privacy', 'Close the school account', 'Ends all bookings and signs everybody out.', [
+    { id: 'close', name: 'Close the account', kind: 'act', danger: 1, value: 'Close', label: 'Close the account', lock: 'owner', words: 'delete remove cancel subscription leave' },
+  ]),
+];
+const byKey = Object.fromEntries(SETTINGS.map((s) => [s.id, s]));
+const START = Object.fromEntries(SETTINGS.map((s) => [s.id, s.value]));
+const LOCKS = { owner: OWNER, plan: 'Part of the Conservatoire plan.', fixed: 'Fixed since the first invoice went out.' };
+const esc = ui.escape;
+
+/** What a value is called on the screen. */
+function say(s, v) {
+  if (s.kind === 'switch') return v ? 'On' : 'Off';
+  if (s.kind === 'pick') return (s.options.find((o) => o[0] === v) ?? []).at(-1) ?? v;
+  if (s.kind === 'num') return s.unit === '$' ? (+v ? `$${v}` : 'Nothing') : s.unit === '%' ? `${v}% off` : `${v} ${+v === 1 ? s.unit.replace(/s\b/, '') : s.unit}`;
+  if (s.kind === 'range') { const [a, b] = v.split('/').map(ui.date.fromIso); return `${ui.date.text(a, false)} to ${ui.date.text(b)}`; }
+  return v || 'Not set';
+}
+/** Why a value cannot be saved, or nothing. */
+function wrong(s, v) {
+  if (s.kind === 'num') { if (!/^\d+$/.test(v)) return 'Write a whole number.'; if (+v < s.min || +v > s.max) return `Choose from ${s.min} to ${s.max}.`; }
+  if (s.must && !v) return 'This cannot be empty.';
+  if (s.email && !/^\S+@\S+\.\S+$/.test(v)) return 'Add the part after the @, such as school.example.';
+  if (s.kind === 'range' && !v) return 'Choose the first and the last day.';
+}
+/** The control alone. The caller writes the label. */
+function control(s, v, { id = `s-${s.id}`, by = '' } = {}) {
+  const at = `id="${id}" data-set="${s.id}"${by ? ` aria-describedby="${by}"` : ''}`;
+  if (s.kind === 'switch') return `<input class="ui-switch" type="checkbox" role="switch" ${at}${v ? ' checked' : ''}>`;
+  if (s.kind === 'pick') return `<span class="ui-select"><select ${at}>${s.options.map((o) => `<option value="${esc(o[0])}"${o[0] === v ? ' selected' : ''}>${esc(o.at(-1))}</option>`).join('')}</select></span>`;
+  if (s.kind === 'num') return `<div class="ui-control num">${s.unit === '$' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input${s.unit === '$' ? '' : ' ui-input--num'}" inputmode="numeric" autocomplete="off" ${at} value="${esc(v)}">${s.unit === '$' ? '' : `<span class="ui-control__affix">${s.unit}</span>`}</div>`;
+  if (s.kind === 'range') return `<div class="ui-control" data-ui-date="range" data-range="${s.id}"><input class="ui-input" ${at} data-value="${v}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for ${esc(s.name)}">${ui.icon('calendar')}</button></div>`;
+  return `<input class="ui-input" autocomplete="off" ${at} value="${esc(v)}">`;
+}
+const read = (el) => { const s = byKey[el.dataset.set]; return s.kind === 'switch' ? el.checked : s.kind === 'range' ? el.closest('[data-range]').uiValue ?? '' : el.value.trim(); };
+const sections = (topic) => { const out = []; for (const s of SETTINGS) if (s.topic === topic) { if (out.at(-1)?.group !== s.group) out.push({ group: s.group, intro: s.intro, list: [] }); out.at(-1).list.push(s); } return out; };
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const SHOWN = [['Lessons', ['lesson-length', 'gap', 'open-from', 'open-to', 'group-max', 'online']], ['Booking', ['room-book', 'room-gap', 'notice', 'late-charge']]], IDS = SHOWN.flatMap((g) => g[1]);
+const ROOMS = [{ id: 'a', name: 'Room A', what: 'Front room, 1 piano' }, { id: 'b', name: 'Room B', what: 'Drum cellar' }, { id: 'c', name: 'Room C', what: 'Annexe, 40 Tannery Lane' }];
+const low = (t) => (/^\d/.test(t) ? t : t[0].toLowerCase() + t.slice(1));
+const list = (n) => (n.length > 1 ? `${n.slice(0, -1).join(', ')} and ${n.at(-1)}` : n[0]);
+
+/* The school's values, what a room keeps of its own, and what the school keeps the same everywhere */
+let school = Object.fromEntries(IDS.map((k) => [k, START[k]])), own = { a: {}, b: { 'lesson-length': '45', gap: '10' }, c: {} }, same = new Set(['notice', 'late-charge']);
+let at = 'b', open = null, only = false, said = null, before = null, quietUntil = 0;
+const room = () => ROOMS.find((r) => r.id === at), mineOf = (r, k) => k in own[r.id], value = (k, r) => (r && mineOf(r, k) ? own[r.id][k] : school[k]);
+const keep = () => ({ school: { ...school }, own: structuredClone(own), same: new Set(same) });
+
+/* ---- one row ---- */
+function from(s) {
+  if (said?.id === s.id) return `<span class="ok">${ui.icon('check', 'sm')}</span>${said.text}${before ? ' <button class="ui-btn ui-btn--link" type="button" data-undo>Undo</button>' : ''}`;
+  const r = room(), k = s.id;
+  if (!r) { const has = ROOMS.filter((x) => mineOf(x, k)); return same.has(k) ? `${ui.icon('lock', 'sm')}Same in every room` : has.length ? `${has.map((x) => `<b>${x.name}</b> has ${low(say(s, own[x.id][k]))}`).join(', ')}` : 'Used in every room'; }
+  if (same.has(k)) return `${ui.icon('lock', 'sm')}Same in every room`;
+  return mineOf(r, k) ? (own[r.id][k] === school[k] ? '<b>Changed here</b>, but the same as the school now' : `<b>Changed here.</b> The school uses ${esc(low(say(s, school[k])))}.`) : 'From the school';
+}
+function row(s) {
+  const r = room(), k = s.id, is = open === k, mine = r && mineOf(r, k), locked = r && same.has(k);
+  const act = locked ? '' : !r || mine ? 'Change' : 'Change here';
+  return `<div class="r${mine ? ' is-own' : ''}${is ? ' is-open' : ''}" data-r="${k}"><div class="r__main"><div class="r__n" id="n-${k}" tabindex="-1">${esc(s.name)}</div><div class="r__v">${esc(say(s, value(k, r)))}</div><div class="r__f">${from(s)}</div><div class="r__a">${act ? `<button class="ui-btn ui-btn--link" type="button" data-open aria-label="${act}: ${esc(s.name)}">${act}</button>` : ''}</div></div>${is ? editor(s) : ''}</div>`;
+}
+function editor(s) {
+  const r = room(), k = s.id, v = value(k, r), mine = r && mineOf(r, k), ctl = `<div class="ctl">${s.kind === 'switch' ? `<label class="ui-choice" style="width:fit-content;gap:12px">${control(s, v)}<span data-onoff>${v ? 'On' : 'Off'}</span></label>` : control(s, v).replace('data-set', `aria-labelledby="n-${k}" data-set`)}</div>`;
+  if (r) return `<form class="e" novalidate>${ctl}<p>Counts in ${r.name} only. The school uses ${esc(low(say(s, school[k])))}.</p><div class="foot"><button class="ui-btn ui-btn--primary" type="submit">Save for ${r.name}</button>${mine ? `<button class="ui-btn" type="button" data-back>Use the school’s: ${esc(low(say(s, school[k])))}</button>` : ''}<button class="ui-btn ui-btn--ghost" type="button" data-cancel>Cancel</button></div></form>`;
+  return `<form class="e" novalidate>${ctl}<label class="ui-choice"><input class="ui-check" type="checkbox" data-same${same.has(k) ? ' checked' : ''}><span class="ui-choice__text"><span>Same in every room</span><span class="ui-small ui-muted">Rooms cannot have their own.</span></span></label><p class="reach" data-reach></p><div class="foot"><button class="ui-btn ui-btn--primary" type="submit">Save</button><button class="ui-btn ui-btn--ghost" type="button" data-cancel>Cancel</button></div></form>`;
+}
+function reach() { // who a change for the whole school will touch
+  const p = $('[data-reach]'); if (!p) return; const s = byKey[open], has = ROOMS.filter((x) => mineOf(x, s.id)), rest = ROOMS.filter((x) => !mineOf(x, s.id));
+  p.innerHTML = $('[data-same]').checked ? (has.length ? `Changes all three rooms. ${list(has.map((x) => `<b>${x.name}</b> loses ${low(say(s, own[x.id][s.id]))}`))}.` : 'Counts in all three rooms.') : !rest.length ? 'Changes nothing today: every room has its own.' : has.length ? `Changes ${list(rest.map((x) => x.name))}. ${list(has.map((x) => `<b>${x.name}</b> keeps ${low(say(s, own[x.id][s.id]))}`))}.` : 'Changes all three rooms.';
+}
+
+/* ---- the page ---- */
+function tabs() {
+  if (!$('#tabs').children.length) $('#tabs').innerHTML = [{ id: 'all', name: 'Whole school' }, ...ROOMS].map((r) => `<button class="ui-tab" type="button" role="tab" id="t-${r.id}" data-value="${r.id}" aria-selected="${r.id === at}">${r.name}<small></small></button>`).join('');
+  ROOMS.forEach((r) => { const n = Object.keys(own[r.id]).length, el = $(`#t-${r.id} small`); el.innerHTML = n ? `${n}<span> changed</span>` : ''; });
+}
+function draw() {
+  tabs(); const r = room(), n = r && Object.keys(own[r.id]).length; $('#panel').setAttribute('aria-labelledby', `t-${at}`); if (!n) only = false;
+  const seen = (k) => !only || mineOf(r, k) || open === k || said?.id === k;
+  $('#panel').innerHTML = `<div class="top"><p>${r ? `${r.what}. ${n ? 'Follows the school, except where it says changed here.' : 'Follows the school in everything.'}` : 'Every room follows these, unless it has its own.'}</p>${n ? `<label><input class="ui-check" type="checkbox" id="only"${only ? ' checked' : ''}>Only what is changed here</label>` : ''}</div>${SHOWN.map(([g, ids]) => { const l = ids.filter(seen); return l.length ? `<h2 class="part">${g}</h2>${l.map((k) => row(byKey[k])).join('')}` : ''; }).join('')}`;
+  reach();
+}
+const focusRow = (k) => ($(`[data-r="${k}"] [data-open]`) ?? $(`#n-${k}`))?.focus({ preventScroll: true });
+$('#tabs').addEventListener('ui:change', (e) => { at = e.detail.value; open = said = before = null; draw(); history.replaceState(null, '', `#${at}`); });
+function put(change, id, text) { before = { ...keep(), id }; change(); said = { id, text }; open = null; quietUntil = performance.now() + 400; draw(); focusRow(id); ui.say(`${byKey[id].name}: ${$(`[data-r="${id}"] .r__v`)?.textContent}. ${text}`); }
+
+$('#panel').addEventListener('click', (e) => {
+  const on = (q) => e.target.closest(q), k = on('[data-r]')?.dataset.r, s = byKey[k];
+  if (on('[data-open]')) { if (performance.now() < quietUntil) return; if (open && dirty()) { $('.e .foot').insertAdjacentHTML('beforeend', $('.e [role=alert]') ? '' : '<p class="ui-error" role="alert" style="flex-basis:100%">Save or cancel this one first.</p>'); $('.e [type=submit]').focus(); return; } open = k; said = before = null; draw(); $(`#s-${k}`).focus({ preventScroll: true }); $(`[data-r="${k}"]`).scrollIntoView({ block: 'nearest' }); }
+  if (on('[data-cancel]')) cancel();
+  if (on('[data-back]')) put(() => { delete own[at][k]; }, k, 'From the school again.');
+  if (on('[data-undo]')) { const b = before; ({ school, own, same } = b); before = null; said = { id: b.id, text: 'Put back.' }; draw(); focusRow(b.id); ui.say('Put back.'); }
+});
+function cancel() { const k = open; open = null; quietUntil = performance.now() + 400; draw(); focusRow(k); }
+const dirty = () => { const s = byKey[open], el = $(`#s-${open}`); return read(el) !== value(open, room()) || (!room() && $('[data-same]').checked !== same.has(open)); };
+$('#panel').addEventListener('change', (e) => { if (e.target.id === 'only') { only = e.target.checked; said = null; draw(); $('#only')?.focus(); } else if (e.target.matches('[data-same]')) reach(); });
+$('#panel').addEventListener('input', (e) => { const o = $('[data-onoff]'); if (o && e.target.dataset.set) o.textContent = e.target.checked ? 'On' : 'Off'; $('.e .ui-error')?.remove(); e.target.removeAttribute('aria-invalid'); });
+$('#panel').addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { e.preventDefault(); cancel(); } });
+$('#panel').addEventListener('submit', (e) => {
+  e.preventDefault(); const s = byKey[open], k = s.id, el = $(`#s-${k}`), v = read(el), r = room(), why = s.kind !== 'switch' && s.kind !== 'pick' && wrong(s, v);
+  if (why) { el.setAttribute('aria-invalid', true); $('.ctl').insertAdjacentHTML('beforeend', `<p class="ui-error" id="why" style="margin-top:6px">${ui.icon('alert', 'sm')}<span>${why}</span></p>`); el.setAttribute('aria-describedby', 'why'); el.focus(); return; }
+  if (r) { if (v === value(k, r)) return cancel(); if (!mineOf(r, k) || v !== own[at][k]) return v === school[k] ? put(() => { delete own[at][k]; }, k, 'From the school again.') : put(() => { own[at][k] = v; }, k, `Saved for ${r.name}. The school uses ${esc(low(say(s, school[k])))}.`); }
+  const lock = $('[data-same]').checked, lose = lock ? ROOMS.filter((x) => mineOf(x, k)) : [], stay = ROOMS.filter((x) => mineOf(x, k));
+  if (v === school[k] && lock === same.has(k)) return cancel();
+  const go = () => put(() => { school[k] = v; if (lock) { same.add(k); lose.forEach((x) => delete own[x.id][k]); } else same.delete(k); }, k, lock ? 'Saved. Same in every room.' : stay.length ? `Saved. ${list(stay.map((x) => x.name))} ${stay.length > 1 ? 'keep their' : 'keeps its'} own.` : 'Saved for all three rooms.');
+  if (!lose.length) return go();
+  $('#sure-title').textContent = `Use ${low(say(s, v))} in every room?`; $('#sure-why').textContent = `${s.name} will be the same everywhere. ${lose.length === 1 ? 'One room has its own now:' : 'These rooms have their own now:'}`;
+  $('#sure-list').innerHTML = lose.map((x) => `<li>${x.name}<span><s>${esc(say(s, own[x.id][k]))}</s><b>${esc(say(s, v))}</b></span></li>`).join(''); $('#sure-go').textContent = `Use ${low(say(s, v))} everywhere`; $('#sure-go').onclick = () => { ui.close('sure'); go(); }; ui.open('sure', $('.e [type=submit]'));
+});
+
+const st = ui.state, h = location.hash.slice(1); if (h === 'all' || ROOMS.some((r) => r.id === h)) at = h;
+if (st === 'nothing-changed') at = 'c'; if (st === 'whole-school' || st === 'make-it-the-same') at = 'all'; if (st === 'only-changed') only = true; if (['editing', 'make-it-the-same'].includes(st)) open = 'lesson-length';
+if (st === 'editing') at = 'a'; draw();
+if (st === 'make-it-the-same') { $('[data-same]').checked = true; reach(); setTimeout(() => $('.e').requestSubmit(), 60); }
+})();
+</script>
+</body>
+</html>

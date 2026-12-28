@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Programme the storm cues</title>
+<title>Profile hover card</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -15,9 +15,9 @@
   .face--left { background: var(--surface-2); color: var(--text-muted); }
   :is(.ui-menu__item, .ui-option) > .ui-avatar { flex: none; }
   .ui-avatars > .ui-avatar { font-size: 11px; } .ui-avatars > .ui-avatar + .ui-avatar { margin-left: -4px; }
-  .demo { max-width: 720px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; gap: var(--sp-5); }
-  .ui-pagehead__lead { max-width: none; }
-  .talk { display: grid; gap: var(--sp-6); padding: var(--sp-5); }
+  body { background: var(--surface); }
+  .demo { max-width: 608px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .talk { display: grid; gap: var(--sp-6); }
   .name { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; border-radius: 3px; } .name.is-said { color: var(--accent); font-weight: var(--fw-medium); }
   .name:hover, .name[aria-expanded="true"] { text-decoration: underline; text-underline-offset: 3px; }
   .ui-comment__head .name { font-weight: var(--fw-strong); }
@@ -29,7 +29,7 @@
   .card .ui-textarea { min-height: 76px; }
   .grip { display: none; }
   @media (max-width: 640px) {
-    .demo { padding: var(--sp-5) 0; } .ui-pagehead { margin-inline: var(--sp-4); } .ui-card { border-radius: 0; border-inline: 0; } .talk { padding: var(--sp-5) var(--sp-4); }
+    .demo { padding: var(--sp-5) var(--sp-4); }
     .ui-comment__head .name { min-height: 32px; margin-block: -6px; } .talk p { line-height: 28px; } .name.is-said { min-height: 28px; }
     .card[popover] { inset: auto 0 0 !important; width: 100vw; max-width: none; padding: var(--sp-5) var(--sp-4) calc(var(--sp-5) + env(safe-area-inset-bottom)); border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; }
     .card::backdrop { background: color-mix(in srgb, var(--text) 40%, transparent); } .grip { display: inline-flex; align-self: start; }
@@ -38,22 +38,24 @@
 </head>
 <body>
 <main class="demo">
-  <header class="ui-pagehead"><h1>Programme the storm cues</h1><p class="ui-pagehead__lead">Lighting and sound, due Wednesday 13 January</p></header>
-  <div class="ui-card"><div class="talk" id="talk"></div></div>
+  <h1 class="ui-sr">Comments on delivery prices</h1>
+  <div class="talk" id="talk"></div>
 </main>
 <div class="ui-popover card" id="card" role="dialog" tabindex="-1"></div>
 <script>
-  // Quillfeather Theatre: 32 people are making "The Lighthouse Year", which opens on Friday 12 March 2027. You are Josie.
+  // One company of 32 people. You are Josie.
   const PEOPLE = Object.fromEntries([
-    ['josie', 'Josie Tanaka', 'Production manager', 'Production'], ['ambrose', 'Ambrose Quill', 'Director', 'Production'], ['delphine', 'Delphine Marchetti', 'Choreographer', 'Production'],
-    ['kwame', 'Kwame Adjei', 'Stage manager', 'Stage management'], ['saoirse', 'Saoirse Flanagan', 'Deputy stage manager', 'Stage management'], ['milo', 'Milo Ostrander', 'Assistant stage manager', 'Stage management'],
-    ['maya', 'Maya Okonkwo', 'Lighting designer', 'Lighting and sound'], ['ravi', 'Ravi Subramaniam', 'Lighting operator', 'Lighting and sound'], ['linnea', 'Linnea Berg', 'Sound designer', 'Lighting and sound'], ['tane', 'Tane Walker', 'Sound operator', 'Lighting and sound'], ['yusuf', 'Yusuf Demir', 'Followspot operator', 'Lighting and sound'],
-    ['wil', 'Wilhelmina Featherstonehaugh-Vandersteen', 'Head of props', 'Set and props'], ['hector', 'Hector Villalobos', 'Master carpenter', 'Set and props'], ['ngaire', 'Ngaire', 'Scenic painter', 'Set and props'], ['dmitri', 'Dmitri Volkov', 'Rigger', 'Set and props'], ['bea', 'Bea Lindqvist', 'Set builder', 'Set and props'], ['omar', 'Omar Haddad', 'Set builder', 'Set and props'],
-    ['colette', 'Colette Aubert', 'Costume designer', 'Costume'], ['ifeoma', 'Ifeoma Nwosu', 'Cutter', 'Costume'], ['naoko', '山本 直子 (Naoko Yamamoto)', 'Dresser', 'Costume'],
-    ['rafael', 'Rafael Duarte', 'The keeper', 'Cast'], ['ingrid', 'Ingrid Solheim', 'The keeper’s wife', 'Cast'], ['tess', 'Tess Calloway', 'Young Annie', 'Cast'], ['gwilym', 'Gwilym Pryce', 'The captain', 'Cast'], ['zara', 'Zara Hussain', 'Storm', 'Cast'], ['leo', 'Leopold Finch', 'Harbour master', 'Cast'], ['amara', 'Amara Diallo', 'Annie', 'Cast'], ['otis', 'Otis Bellweather', 'Storm', 'Cast'], ['meiling', 'Mei-Ling Zhao', 'Storm', 'Cast'], ['finn', 'Finn Gallagher', 'Ship’s boy', 'Cast'], ['rosalind', 'Rosalind Achterberg', 'The aunt', 'Cast'], ['jonah', 'Jonah Stein', 'Storm', 'Cast'],
-    ['tobias', 'Tobias Renn', 'Lighting programmer', 'Lighting and sound', { left: 'Left 11 December' }],
-    ['checker', 'Cue checker', 'Automation, set up by Maya', 'Lighting and sound', { kind: 'agent' }],
-    ['timber', 'Harbour Timber', 'Supplier', 'Set and props', { kind: 'company' }],
+    ['josie', 'Josie Tanaka', 'Operations manager', 'Leadership'], ['ambrose', 'Ambrose Quill', 'Managing director', 'Leadership'], ['delphine', 'Delphine Marchetti', 'Finance director', 'Leadership'], ['kwame', 'Kwame Adjei', 'Support manager', 'Support'],
+    ['saoirse', 'Saoirse Flanagan', 'Support specialist', 'Support'], ['milo', 'Milo Ostrander', 'Support specialist', 'Support'], ['maya', 'Maya Okonkwo', 'Product designer', 'Product'], ['ravi', 'Ravi Subramaniam', 'Developer', 'Product'],
+    ['linnea', 'Linnea Berg', 'Developer', 'Product'], ['tane', 'Tane Walker', 'Developer', 'Product'], ['yusuf', 'Yusuf Demir', 'Product manager', 'Product'], ['wil', 'Wilhelmina Featherstonehaugh-Vandersteen', 'Head of logistics', 'Operations'],
+    ['hector', 'Hector Villalobos', 'Warehouse manager', 'Operations'], ['ngaire', 'Ngaire', 'Buyer', 'Operations'], ['dmitri', 'Dmitri Volkov', 'Warehouse assistant', 'Operations'], ['bea', 'Bea Lindqvist', 'Stock controller', 'Operations'],
+    ['omar', 'Omar Haddad', 'Buyer', 'Operations'], ['colette', 'Colette Aubert', 'Accountant', 'Finance'], ['ifeoma', 'Ifeoma Nwosu', 'Payroll officer', 'Finance'], ['naoko', '山本 直子 (Naoko Yamamoto)', 'Bookkeeper', 'Finance'],
+    ['rafael', 'Rafael Duarte', 'Sales manager', 'Sales and marketing'], ['ingrid', 'Ingrid Solheim', 'Account manager', 'Sales and marketing'], ['tess', 'Tess Calloway', 'Marketing assistant', 'Sales and marketing'], ['gwilym', 'Gwilym Pryce', 'Account manager', 'Sales and marketing'],
+    ['zara', 'Zara Hussain', 'Content editor', 'Sales and marketing'], ['leo', 'Leopold Finch', 'Sales assistant', 'Sales and marketing'], ['amara', 'Amara Diallo', 'Marketing manager', 'Sales and marketing'], ['otis', 'Otis Bellweather', 'Account manager', 'Sales and marketing'],
+    ['meiling', 'Mei-Ling Zhao', 'Graphic designer', 'Sales and marketing'], ['finn', 'Finn Gallagher', 'Sales assistant', 'Sales and marketing'], ['rosalind', 'Rosalind Achterberg', 'Partnerships manager', 'Sales and marketing'], ['jonah', 'Jonah Stein', 'Copywriter', 'Sales and marketing'],
+    ['tobias', 'Tobias Renn', 'Developer', 'Product', { left: 'Left 11 December' }],
+    ['reminders', 'Invoice reminders', 'Automation, set up by Colette', 'Finance', { kind: 'agent' }],
+    ['timber', 'Harbour Timber', 'Supplier', 'Operations', { kind: 'company' }],
   ].map(([id, name, role, team, more]) => [id, { id, name, role, team, ...more }]));
   const ALL = Object.values(PEOPLE).filter((p) => !p.left && !p.kind), YOU = 'josie';
   Object.assign(PEOPLE.maya, { away: 'Away, back Monday 4 January' }); Object.assign(PEOPLE.otis, { away: 'Away, back Thursday 7 January' });
@@ -89,11 +91,10 @@
 
   const $ = (id) => document.getElementById(id), card = $('card');
   const TALK = [
-    ['saoirse', 'Mon 21 Dec, 4:12 pm', '@tobias had cues 40 to 62 on his laptop. Does anybody have a copy?'],
-    ['ravi', 'Tue 22 Dec, 9:30 am', 'I have 40 to 55. The thunder is missing. @ambrose, do you still want the strike before the line?'],
-    ['ambrose', 'Tue 22 Dec, 8:05 pm', 'Yes, before the line. Annie has to hear it first. @tess, we try it with you on the 6th.'],
-    ['checker', 'Today, 2:00 am', 'Cue 41 is used twice, on pages 63 and 64.'],
-    ['kwame', 'Today, 11:20 am', '@maya can sort out 41 when she is back. @wil, the thunder sheet needs a stronger rope.'],
+    ['ravi', 'Yesterday, 9:30 am', 'The new delivery prices are in. @ambrose, can you approve them?'],
+    ['saoirse', 'Yesterday, 4:12 pm', '@tobias kept the old price list. Does anybody have a copy?'],
+    ['reminders', 'Today, 8:00 am', '3 invoices are more than 30 days late.'],
+    ['kwame', 'Today, 11:20 am', '@tess can update the website when @wil has checked the prices.'],
   ];
   const name = (id, cls = '') => `<button class="name ${cls}" type="button" data-who="${id}" aria-haspopup="dialog" aria-expanded="false">${ui.escape(PEOPLE[id].name)}</button>`;
   $('talk').innerHTML = TALK.map(([id, time, text]) => `<div class="ui-comment">${face(PEOPLE[id])}<div class="ui-comment__head">${name(id)}<time>${time}</time></div><p class="ui-comment__body">${text.replace(/@(\w+)/g, (m, x) => name(x, 'is-said'))}</p></div>`).join('');
@@ -101,10 +102,10 @@
   // What the page does not know yet. It arrives a moment after the card opens, once per person.
   const HERE = '2:41 pm, same time as you';
   const MORE = {
-    saoirse: { say: 'SEER-sha', time: HERE, now: 'In the building until 6:00 pm', phone: '0491 570 156' }, ravi: { time: HERE, now: 'In the building until 6:00 pm', phone: '0491 570 157' },
-    ambrose: { time: '3:41 am in London, 11 hours behind you', now: 'Working from there until 3 January', phone: '0491 570 158', night: 'It is 3:41 am in London. No sound goes out before 8:00 am there.' }, kwame: { time: HERE, now: 'On the main stage until 4:00 pm', phone: '0491 570 159' },
-    maya: { time: HERE, now: PEOPLE.maya.away, phone: '0491 570 006', night: 'Maya is away and may not answer before 4 January.' }, wil: { time: HERE, now: 'In the workshop until 5:30 pm', phone: '0491 570 110' },
-    tobias: { why: 'Left 11 December. Maya Okonkwo looks after the lighting files now.', ask: 'maya' }, tess: { why: 'Tess is 14. Messages and calls go through the stage manager, Kwame Adjei.', ask: 'kwame' }, checker: { why: 'Reads the cue sheet every night at 2:00 am and writes here when something is wrong. It cannot read replies.', ask: 'maya' },
+    saoirse: { say: 'SEER-sha', time: HERE, now: 'In the office until 5:30 pm', phone: '0491 570 156' }, ravi: { time: HERE, now: 'In the office until 5:30 pm', phone: '0491 570 157' },
+    ambrose: { time: '3:41 am in London, 11 hours behind you', now: 'Working from London until 3 January', phone: '0491 570 158', night: 'It is 3:41 am in London. No sound goes out before 8:00 am there.' }, kwame: { time: HERE, now: 'In a meeting until 3:30 pm', phone: '0491 570 159' },
+    maya: { time: HERE, now: PEOPLE.maya.away, phone: '0491 570 006', night: 'Maya is away and may not answer before 4 January.' }, wil: { time: HERE, now: 'In the warehouse until 5:00 pm', phone: '0491 570 110' }, colette: { time: HERE, now: 'In the office until 4:00 pm', phone: '0491 570 313' },
+    tobias: { why: 'Left 11 December. Maya Okonkwo looks after the files now.', ask: 'maya' }, tess: { why: 'Contact details are private. Kwame Adjei can pass on a message.', ask: 'kwame' }, reminders: { why: 'Checks every morning which invoices are late and writes it here. It cannot read replies.', ask: 'colette' },
   };
   const known = new Set(), drafts = {}, sent = {};
   let who = null, by = null, pinned = false, writing = false, timer, broken = ui.state === 'failed', stuck = ui.state === 'loading';

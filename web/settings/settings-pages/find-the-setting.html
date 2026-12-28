@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings: find the setting</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .num > .ui-input--num.ui-input.ui-input { text-align: left; }
+  .lockline { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .lockline > .ui-icon { margin-top: 1px; }
+  .page { max-width: 960px; margin-inline: auto; padding: 32px 32px 80px; }
+  .find { position: sticky; top: 0; z-index: 6; margin: 0 -32px; padding: 8px 32px 12px; background: var(--surface); }
+  .find h1 { margin: 0 0 var(--sp-3); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .find .ui-control { --h-xl: 48px; }
+  .map { columns: 3; column-gap: var(--sp-10); margin-top: var(--sp-5); }
+  .map section { break-inside: avoid; padding-bottom: var(--sp-6); }
+  .map h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .map h2 a { display: flex; align-items: center; gap: 8px; min-height: 32px; color: inherit; text-decoration: none; } .map h2 .ui-icon { color: var(--text-muted); } .map h2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .map ul { margin: 0; padding: 0 0 0 28px; list-style: none; } .map li a { display: block; padding: 3px 0; color: var(--text-muted); text-decoration: none; } .map li a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+  .found { margin-top: 4px; } .found .ui-listbox { padding: 0; overflow: visible; } .found .ui-option { min-height: 56px; padding: 8px 12px; margin: 0 -12px; border-radius: var(--r-md); }
+  .found .ui-listbox__label { position: static; padding: 0 0 8px; font-size: var(--fs-13); font-weight: 400; } .found .ui-listbox__label + .ui-option { margin-top: 0; } .found .ui-option ~ .ui-listbox__label { padding-top: var(--sp-5); }
+  .found .ui-option__end { color: var(--text); font-size: var(--fs-14); max-width: 46%; } .found .ui-option__end > span { overflow: hidden; text-overflow: ellipsis; } .found .ui-option__end > .ui-icon { color: var(--text-muted); flex: none; }
+  .found .ui-two > :first-child { font-weight: var(--fw-medium); line-height: 20px; }
+  .none { padding: var(--sp-6) 0; } .none h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .none p { margin: 4px 0 var(--sp-5); color: var(--text-muted); } .none .ui-row { gap: 8px; }
+  .topic { max-width: 720px; } .topic .back { margin: 4px 0 var(--sp-2) -10px; } .topic h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; outline: 0; } .topic .lead { margin: 4px 0 0; color: var(--text-muted); text-wrap: pretty; }
+  .topic h3 { margin: var(--sp-8) 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-14); line-height: 20px; }
+  .line { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 248px; align-items: center; gap: 4px var(--sp-6); min-height: 60px; padding: 10px 0; border-bottom: 1px solid var(--line); scroll-margin-block: 180px 80px; }
+  .line::before { content: ""; position: absolute; inset: 0 -16px; border-radius: var(--r-md); background: color-mix(in srgb, var(--accent) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); opacity: 0; transition: opacity 700ms; pointer-events: none; } .line.is-here::before { opacity: 1; transition-duration: 0ms; }
+  .line > * { position: relative; min-width: 0; } .line__n { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; min-height: 20px; font-weight: var(--fw-medium); } .line .ui-help { font-weight: 400; }
+  .line > .ui-switch { justify-self: end; } .line > .ui-error { grid-column: 2; } .line--wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } .line__v { text-align: right; }
+  .saved { display: inline-flex; align-items: center; gap: 4px; color: var(--text-muted); font-size: var(--fs-13); font-weight: 400; } .saved > .ui-icon { color: var(--good); } .saved .ui-btn { height: 20px; font-size: var(--fs-13); }
+  .fold { display: none; }
+  @media (max-width: 860px) { .map { columns: 2; } }
+  @media (max-width: 640px) {
+    .page { padding: 12px 16px 48px; } .find { margin: 0 -16px; padding: 8px 16px 12px; top: 56px; } .find.is-away h1 { display: none; } .find .ui-kbd { display: none; } .find h1 { font-size: 22px; line-height: 28px; }
+    .map { columns: 1; margin: 4px -16px 0; } .map section { padding: 0; } .map ul { display: none; } .map h2 a { min-height: 64px; padding: 10px 16px; gap: 14px; border-bottom: 1px solid var(--line); text-decoration: none !important; } .map h2 span { flex: 1; min-width: 0; font-weight: var(--fw-medium); } .fold { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .map h2 .ui-icon:last-child { display: block; }
+    .found .ui-option { align-items: start; flex-wrap: wrap; row-gap: 2px; margin: 0 -16px; padding: 10px 16px; border-radius: 0; border-bottom: 1px solid var(--line); } .found .ui-two { flex: 1 0 100%; } .found .ui-option__end { margin: 0; max-width: 100%; font-size: var(--fs-13); }
+    .line { grid-template-columns: minmax(0, 1fr); padding: 14px 0; } .line:has(> .ui-switch) { grid-template-columns: minmax(0, 1fr) auto; } .line > .ui-error { grid-column: 1; } .line__v { text-align: left; } .line::before { inset-inline: -8px; }
+  }
+  @media (min-width: 641px) { .map h2 .ui-icon:last-child { display: none; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--square ui-avatar--mark ui-avatar--sm" aria-hidden="true">H</span>Hornbeam</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#timetable">Timetable</a><a class="ui-tab" href="#pupils">Pupils</a><a class="ui-tab" href="#teachers">Teachers</a><a class="ui-tab" href="#invoices">Invoices</a><a class="ui-tab" href="#settings" aria-current="page">Settings</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--2" role="img" aria-label="Ines Faulkner">IF</span></div>
+</header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Main menu"><svg class="ui-icon" aria-hidden="true"><use href="#i-menu"/></svg></button><span class="ui-truncate">Hornbeam</span></div>
+<main class="page">
+  <div class="find" id="find" role="search"><h1>Settings</h1>
+    <div class="ui-control ui-control--xl"><svg class="ui-icon" aria-hidden="true"><use href="#i-search"/></svg><input class="ui-input" id="q" type="text" inputmode="search" enterkeyhint="go" autocomplete="off" spellcheck="false" placeholder="What do you want to change?" aria-label="Find a setting" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="clear" aria-label="Clear" hidden><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-x"/></svg></button><kbd class="ui-kbd" id="slash">/</kbd></div>
+  </div>
+  <div class="map" id="map"></div>
+  <div class="found" id="found" hidden><div class="ui-listbox" id="list" role="listbox" aria-label="Settings found"></div><div class="none" id="none" hidden></div></div>
+  <div class="topic" id="topic" hidden></div>
+</main>
+<script>
+(() => {
+/* The school's settings. Every option of this type shows the same ones. */
+const HOURS = ['7:00 am', '8:00 am', '9:00 am', '2:00 pm', '3:00 pm', '6:00 pm', '7:00 pm', '8:00 pm', '9:00 pm'];
+const TOPICS = [
+  { id: 'lessons', part: 'Teaching', name: 'Lessons', icon: 'clock', lead: 'Used for every new booking. Lessons already booked stay as they are.' },
+  { id: 'cancelling', part: 'Teaching', name: 'Cancelling', icon: 'calendar', lead: 'What happens when a lesson does not go ahead.' },
+  { id: 'terms', part: 'Teaching', name: 'Terms and holidays', icon: 'calendar-check', lead: 'When the school is open. Weekly lessons are only booked inside a term.' },
+  { id: 'rooms', part: 'Teaching', name: 'Rooms', icon: 'map-pin', lead: 'Rules for the front room, the drum cellar and the annexe.' },
+  { id: 'families', part: 'Families', name: 'Pupils and families', icon: 'users', lead: 'Joining the school, and what you need to know about each pupil.' },
+  { id: 'payments', part: 'Families', name: 'Payments', icon: 'receipt', lead: 'Used from the next invoice on. Invoices already sent do not change.' },
+  { id: 'reminders', part: 'Families', name: 'Reminders', icon: 'bell', lead: 'Messages that go out without anybody pressing send.' },
+  { id: 'school', part: 'The school', name: 'School details', icon: 'building', lead: 'Shown to families on invoices, reminders and the booking page.' },
+  { id: 'teachers', part: 'The school', name: 'Teachers', icon: 'user', lead: 'What the 6 teachers can see and do.' },
+  { id: 'privacy', part: 'The school', name: 'Privacy and records', icon: 'shield', lead: 'How long you keep things, and how to take them with you.' },
+];
+const OWNER = 'Only the owner, Tobias Wren, can change this.';
+const P = (topic, group, intro, list) => list.map((s) => ({ topic, group, intro, ...s }));
+const pick = (id, name, value, options, more) => ({ id, name, kind: 'pick', value, options: options.map((o) => [].concat(o)), ...more });
+const num = (id, name, value, unit, min, max, more) => ({ id, name, kind: 'num', value, unit, min, max, ...more });
+const yes = (id, name, value, more) => ({ id, name, kind: 'switch', value, ...more });
+const text = (id, name, value, more) => ({ id, name, kind: 'text', value, ...more });
+const dates = (id, name, value, more) => ({ id, name, kind: 'range', value, ...more });
+const SETTINGS = [
+  ...P('lessons', 'Length and times', 'What a new booking starts with.', [
+    pick('lesson-length', 'Lesson length', '30', [['20', '20 minutes'], ['30', '30 minutes'], ['45', '45 minutes'], ['60', '1 hour']], { half: 1, words: 'duration how long minutes half hour', by: 'Tobias Wren', on: '12 Dec' }),
+    num('gap', 'Gap between lessons', '5', 'minutes', 0, 30, { half: 1, words: 'break buffer changeover pause' }),
+    pick('open-from', 'First lesson', '8:00 am', HOURS.slice(0, 4), { half: 1, words: 'opening hours open start morning earliest' }),
+    pick('open-to', 'Last lesson ends', '8:00 pm', HOURS.slice(5), { half: 1, words: 'closing hours close evening latest finish' }),
+  ]),
+  ...P('lessons', 'Trial lessons', 'A first lesson before a family signs up.', [
+    yes('trial', 'Offer a trial lesson', true, { help: 'Shows “Book a trial” on your public page.', words: 'try free taster first' }),
+    pick('trial-price', 'Price of a trial', 'half', [['free', 'Free'], ['half', 'Half price'], ['full', 'Full price']], { needs: 'trial', half: 1, words: 'cost taster discount' }),
+  ]),
+  ...P('lessons', 'Groups and online', 'Other ways to teach.', [
+    num('group-max', 'Most pupils in a group', '4', 'pupils', 2, 12, { half: 1, words: 'class size limit number of people shared' }),
+    yes('online', 'Online lessons', true, { help: 'Families get a video link with their reminder.', words: 'video call remote zoom distance' }),
+    yes('recording', 'Record online lessons', false, { lock: 'plan', help: 'Families can watch a lesson again for 30 days.', words: 'video replay watch again' }),
+  ]),
+  ...P('cancelling', 'When a family cancels', 'Families see these rules before they book.', [
+    pick('notice', 'Free to cancel until', '24', [['12', '12 hours before'], ['24', 'The day before'], ['48', '2 days before'], ['168', 'A week before']], { half: 1, words: 'late cancellation notice deadline short how much warning', by: 'Tobias Wren', on: '3 Nov' }),
+    pick('late-charge', 'Cancelling late', 'full', [['full', 'Costs the full price'], ['half', 'Costs half'], ['none', 'Costs nothing']], { half: 1, words: 'cancellation fee charge no-show missed less than a day' }),
+    yes('makeup', 'Make-up lessons', true, { help: 'A lesson cancelled in time can be taken on another day.', words: 'catch up replacement reschedule missed' }),
+    num('makeup-days', 'Use a make-up within', '60', 'days', 7, 365, { needs: 'makeup', half: 1, words: 'expire replacement credit' }),
+  ]),
+  ...P('cancelling', 'When a teacher cancels', 'Illness, mostly.', [
+    pick('teacher-ill', 'If a teacher is ill', 'ask', [['ask', 'Ask the family what they prefer'], ['other', 'Offer another teacher'], ['credit', 'Give the lesson back as credit']], { words: 'sick absent substitute cover refund' }),
+  ]),
+  ...P('terms', 'Terms in 2027', 'First and last day of lessons.', [
+    dates('term1', 'Term 1', '2027-01-27/2027-04-01', { half: 1, words: 'semester start end dates' }),
+    dates('term2', 'Term 2', '2027-04-19/2027-06-25', { half: 1, words: 'semester start end dates' }),
+    dates('term3', 'Term 3', '2027-07-12/2027-09-17', { half: 1, words: 'semester start end dates' }),
+    dates('term4', 'Term 4', '2027-10-04/2027-12-17', { half: 1, words: 'semester start end dates' }),
+  ]),
+  ...P('terms', 'Days off', 'Single days inside a term.', [
+    yes('public-holidays', 'Close on public holidays', true, { help: 'Weekly lessons skip the day and are not charged.', words: 'bank holiday easter shut' }),
+    pick('holiday-lessons', 'Lessons between terms', 'ask', [['no', 'Not offered'], ['ask', 'If the teacher agrees'], ['yes', 'Booked as usual']], { half: 1, words: 'vacation break summer school holidays' }),
+  ]),
+  ...P('rooms', 'Booking a room', 'For practice and extra lessons.', [
+    pick('room-book', 'Who can book a free room', 'teachers', [['office', 'Only the office'], ['teachers', 'The office and teachers'], ['all', 'Families as well']], { half: 1, words: 'practice space reserve permission' }),
+    num('room-gap', 'Time to reset a room', '10', 'minutes', 0, 60, { half: 1, words: 'cleaning buffer between turnaround' }),
+    yes('room-clash', 'Warn about double bookings', true, { help: 'Two lessons in one room at one time.', words: 'conflict overlap clash twice' }),
+    yes('room-names', 'Show room names to families', false, { help: 'In reminders and on the booking page.', words: 'where location address' }),
+  ]),
+  ...P('families', 'Joining', 'How a new family reaches you.', [
+    yes('signup', 'Families can sign up online', true, { help: 'You still say yes to each one.', words: 'register enrol new pupil application form' }),
+    yes('waiting', 'Waiting list', true, { help: 'When no teacher has a free time.', words: 'queue full waitlist' }),
+    num('min-age', 'Youngest pupil', '5', 'years old', 3, 18, { half: 1, words: 'minimum age children kids' }),
+  ]),
+  ...P('families', 'About each pupil', 'Asked once, when they join.', [
+    yes('emergency', 'Ask for an emergency contact', true, { words: 'phone number parent safety' }),
+    pick('photos', 'Photos of pupils', 'each', [['no', 'Never taken'], ['each', 'Ask each family'], ['event', 'Ask before each concert']], { half: 1, words: 'pictures images consent permission video' }),
+  ]),
+  ...P('payments', 'Invoices', 'When families pay, and how long they have.', [
+    pick('pay-by', 'How families pay', 'term', [['term', 'By the term'], ['month', 'Every month'], ['lesson', 'After each lesson']], { half: 1, words: 'billing frequency subscription schedule' }),
+    num('invoice-ahead', 'Send the invoice', '14', 'days before term', 0, 60, { half: 1, words: 'bill when early' }),
+    num('pay-days', 'Time to pay', '14', 'days', 1, 90, { half: 1, words: 'due date overdue terms deadline owing', by: 'Ines Faulkner', on: '18 Oct' }),
+    num('late-fee', 'Late fee', '0', '$', 0, 100, { half: 1, words: 'overdue penalty charge interest' }),
+    text('invoice-name', 'Name on invoices', 'Hornbeam Music School and Community Orchestra Association Inc.', { words: 'legal company tax registered' }),
+  ]),
+  ...P('payments', 'Money off', 'Taken off automatically.', [
+    num('sibling', 'Brothers and sisters', '10', '%', 0, 100, { half: 1, help: 'From the second child on.', words: 'family discount sibling second child' }),
+  ]),
+  ...P('payments', 'Ways to pay', 'Offered on every invoice.', [
+    yes('card', 'Pay by card', true, { help: 'Money arrives in 2 working days.', words: 'credit debit visa online' }),
+    pick('card-fee', 'The card fee of 1.7%', 'school', [['school', 'The school pays it'], ['family', 'The family pays it']], { needs: 'card', half: 1, words: 'surcharge cost transaction' }),
+    yes('transfer', 'Pay by bank transfer', true, { help: 'To the account ending 3308.', words: 'direct deposit eft' }),
+  ]),
+  ...P('reminders', 'Before a lesson', 'Goes to the family, and to pupils over 16.', [
+    pick('remind-when', 'Lesson reminder', 'evening', [['evening', 'The evening before'], ['2h', '2 hours before'], ['both', 'Both times'], ['never', 'Never']], { half: 1, words: 'notification alert when lesson message forget' }),
+    pick('remind-how', 'Send reminders by', 'email', [['email', 'Email'], ['text', 'Text message'], ['both', 'Email and text']], { half: 1, words: 'sms phone notification channel' }),
+  ]),
+  ...P('reminders', 'Afterwards', '', [
+    yes('notes-home', 'Send practice notes home', true, { help: 'An hour after the lesson, if the teacher wrote any.', words: 'homework feedback summary' }),
+    pick('owing', 'Invoice not paid', 'twice', [['once', 'Remind once, a day after'], ['twice', 'Remind twice, a week apart'], ['no', 'Do not remind']], { half: 1, words: 'overdue late payment chase owing debt' }),
+  ]),
+  ...P('reminders', 'Quiet hours', 'Messages wait until the morning.', [
+    pick('quiet-from', 'Quiet hours begin', '8:00 pm', HOURS.slice(5), { half: 1, words: 'night do not disturb silent evening' }),
+    pick('quiet-to', 'Quiet hours end', '7:00 am', HOURS.slice(0, 3), { half: 1, words: 'morning do not disturb silent' }),
+  ]),
+  ...P('school', 'Name and contact', 'How families reach you.', [
+    text('school-name', 'School name', 'Hornbeam Music School', { must: 1, words: 'title business brand' }),
+    text('email', 'Email for families', 'office@hornbeam.example', { half: 1, must: 1, email: 1, words: 'contact address reply sender' }),
+    text('phone', 'Phone', '03 5550 0142', { half: 1, words: 'contact number telephone' }),
+    text('address', 'Address', '18 Tannery Lane, upstairs, Millbrook', { words: 'location street where map' }),
+  ]),
+  ...P('school', 'Region', 'How dates and money are written.', [
+    pick('week-start', 'The week starts on', 'mon', [['mon', 'Monday'], ['sun', 'Sunday']], { half: 1, words: 'first day calendar' }),
+    pick('currency', 'Currency', 'aud', [['aud', 'Australian dollar'], ['nzd', 'New Zealand dollar']], { half: 1, lock: 'fixed', words: 'money dollars aud' }),
+  ]),
+  ...P('teachers', 'In the timetable', '', [
+    yes('move-own', 'Move their own lessons', true, { help: 'The family is told, and can say no.', words: 'reschedule change permission' }),
+    yes('see-others', 'See each other’s pupils', false, { help: 'Names and times only, never phone numbers.', words: 'access permission share visibility' }),
+    yes('take-payments', 'Take payments', false, { help: 'Cash and card at the end of a lesson.', words: 'permission money' }),
+  ]),
+  ...P('teachers', 'Pay and safety', '', [
+    pick('pay-seen', 'Pay rates are seen by', 'self', [['self', 'The owner, and each teacher their own'], ['office', 'The office as well']], { lock: 'owner', words: 'wages salary hourly confidential' }),
+    yes('two-step', 'Two-step sign-in', true, { lock: 'owner', help: 'A code from their phone, on every new device.', words: '2fa mfa security password verification login' }),
+  ]),
+  ...P('privacy', 'Records', '', [
+    num('keep-years', 'Keep past pupils for', '7', 'years', 1, 25, { half: 1, help: 'Tax rules ask for 5.', words: 'retention delete old data gdpr' }),
+    { id: 'export', name: 'A copy of everything', kind: 'act', value: 'Download', label: 'Make a copy', help: 'Pupils, lessons and invoices as spreadsheets.', words: 'download backup export csv data leave' },
+  ]),
+  ...P('privacy', 'Close the school account', 'Ends all bookings and signs everybody out.', [
+    { id: 'close', name: 'Close the account', kind: 'act', danger: 1, value: 'Close', label: 'Close the account', lock: 'owner', words: 'delete remove cancel subscription leave' },
+  ]),
+];
+const byKey = Object.fromEntries(SETTINGS.map((s) => [s.id, s]));
+const START = Object.fromEntries(SETTINGS.map((s) => [s.id, s.value]));
+const LOCKS = { owner: OWNER, plan: 'Part of the Conservatoire plan.', fixed: 'Fixed since the first invoice went out.' };
+const esc = ui.escape;
+
+/** What a value is called on the screen. */
+function say(s, v) {
+  if (s.kind === 'switch') return v ? 'On' : 'Off';
+  if (s.kind === 'pick') return (s.options.find((o) => o[0] === v) ?? []).at(-1) ?? v;
+  if (s.kind === 'num') return s.unit === '$' ? (+v ? `$${v}` : 'Nothing') : s.unit === '%' ? `${v}% off` : `${v} ${+v === 1 ? s.unit.replace(/s\b/, '') : s.unit}`;
+  if (s.kind === 'range') { const [a, b] = v.split('/').map(ui.date.fromIso); return `${ui.date.text(a, false)} to ${ui.date.text(b)}`; }
+  return v || 'Not set';
+}
+/** Why a value cannot be saved, or nothing. */
+function wrong(s, v) {
+  if (s.kind === 'num') { if (!/^\d+$/.test(v)) return 'Write a whole number.'; if (+v < s.min || +v > s.max) return `Choose from ${s.min} to ${s.max}.`; }
+  if (s.must && !v) return 'This cannot be empty.';
+  if (s.email && !/^\S+@\S+\.\S+$/.test(v)) return 'Add the part after the @, such as school.example.';
+  if (s.kind === 'range' && !v) return 'Choose the first and the last day.';
+}
+/** The control alone. The caller writes the label. */
+function control(s, v, { id = `s-${s.id}`, by = '' } = {}) {
+  const at = `id="${id}" data-set="${s.id}"${by ? ` aria-describedby="${by}"` : ''}`;
+  if (s.kind === 'switch') return `<input class="ui-switch" type="checkbox" role="switch" ${at}${v ? ' checked' : ''}>`;
+  if (s.kind === 'pick') return `<span class="ui-select"><select ${at}>${s.options.map((o) => `<option value="${esc(o[0])}"${o[0] === v ? ' selected' : ''}>${esc(o.at(-1))}</option>`).join('')}</select></span>`;
+  if (s.kind === 'num') return `<div class="ui-control num">${s.unit === '$' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input${s.unit === '$' ? '' : ' ui-input--num'}" inputmode="numeric" autocomplete="off" ${at} value="${esc(v)}">${s.unit === '$' ? '' : `<span class="ui-control__affix">${s.unit}</span>`}</div>`;
+  if (s.kind === 'range') return `<div class="ui-control" data-ui-date="range" data-range="${s.id}"><input class="ui-input" ${at} data-value="${v}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for ${esc(s.name)}">${ui.icon('calendar')}</button></div>`;
+  return `<input class="ui-input" autocomplete="off" ${at} value="${esc(v)}">`;
+}
+const read = (el) => { const s = byKey[el.dataset.set]; return s.kind === 'switch' ? el.checked : s.kind === 'range' ? el.closest('[data-range]').uiValue ?? '' : el.value.trim(); };
+const sections = (topic) => { const out = []; for (const s of SETTINGS) if (s.topic === topic) { if (out.at(-1)?.group !== s.group) out.push({ group: s.group, intro: s.intro, list: [] }); out.at(-1).list.push(s); } return out; };
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const now = { ...START }, q = $('#q'); let was = {}, here = null, timer, failNext = false;
+const T = (id) => TOPICS.find((t) => t.id === id);
+const lower = (t) => (/^\d/.test(t) ? t : t[0].toLowerCase() + t.slice(1));
+
+/* What people look for here although it is not a setting */
+const ELSEWHERE = [
+  { name: 'Refund one lesson', where: 'Open the family’s invoice, then Refund', go: 'Invoices', words: 'refund money back credit' },
+  { name: 'Add a pupil', where: 'On the Pupils page', go: 'Pupils', words: 'add new pupil student child' },
+  { name: 'Change your own password', where: 'In your own account, not the school’s', go: 'Your account', words: 'password login sign in security my' },
+  { name: 'Cancel one lesson', where: 'Press the lesson in the timetable', go: 'Timetable', words: 'cancel lesson delete' },
+];
+
+/* ---- the search ---- */
+const SKIP = new Set('a an and are can change do for how i in is it my of on or our set the to turn we what when where with'.split(' '));
+const near = (a, b) => { // one letter missing, extra, wrong or swapped
+  if (a.length < 4 || Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+};
+const split = (t) => String(t ?? '').toLowerCase().split(/[^a-z0-9%$:]+/).filter(Boolean);
+const bag = (s) => [[12, split(s.name)], [7, split(s.words)], [5, split(T(s.topic).name)], [4, split(s.group)], [4, s.kind === 'act' ? [] : split(say(s, now[s.id]))], [2, split(s.help)], [2, (s.options ?? []).flatMap((o) => split(o.at(-1)))]];
+function score(bags, words, loose) {
+  let sum = 0;
+  for (const w of words) { let best = 0; for (const [n, list] of bags) list.forEach((x, i) => { const hit = x === w ? n + 2 : x.startsWith(w) && (w.length > 1 || n > 7) ? n : loose && (near(w, x) || near(w, x.slice(0, w.length))) ? n / 3 : 0; best = Math.max(best, hit && n === 12 && !i ? hit + 3 : hit); }); if (!best) return 0; sum += best; }
+  return sum;
+}
+function search(text) {
+  let words = split(text); const main = words.filter((w) => !SKIP.has(w)); if (main.length) words = main;
+  let loose = false; const rank = (list, bags) => list.map((s, i) => ({ s, i, n: score(bags(s), words, loose) })).filter((x) => x.n).sort((a, b) => b.n - a.n || a.i - b.i).map((x) => x.s);
+  const look = () => ({ words, list: rank(SETTINGS, bag), other: rank(ELSEWHERE, (e) => [[12, split(e.name)], [7, split(e.words)]]) });
+  const exact = look(); if (exact.list.length || exact.other.length) return exact;
+  loose = true; return look(); // only when nothing fits as written: allow one slip of the finger
+}
+const mark = (text, words) => { const r = new RegExp(`(?<![a-z0-9])(${words.map((w) => w.replace(/[$%:]/g, '\\$&')).join('|')})`, 'ig'); return words.length ? text.split(r).map((t, i) => (i % 2 ? `<mark>${esc(t)}</mark>` : esc(t))).join('') : esc(text); };
+let all = false;
+function results() {
+  const { words, list, other } = search(q.value), show = all ? list : list.slice(0, 8), n = list.length, out = [];
+  if (n) out.push(`<div class="ui-listbox__label">${n === 1 ? '1 setting' : `${n} settings`}</div>`, ...show.map((s) => `<div class="ui-option" role="option" id="o-${s.id}" data-go="${s.topic}/${s.id}"><span class="ui-two"><span>${mark(s.name, words)}</span><small>${mark(T(s.topic).name, words)}, ${mark(lower(s.group), words)}</small></span><span class="ui-option__end"><span>${s.kind === 'act' ? '' : mark(say(s, now[s.id]), words)}</span>${s.lock ? `${ui.icon('lock', 'sm')}<span class="ui-sr">, locked</span>` : ''}</span></div>`));
+  if (n > show.length) out.push(`<div class="ui-option" role="option" id="o-more" data-more><span class="ui-option__text ui-muted">Show ${n - show.length} more</span></div>`);
+  if (other.length) out.push('<div class="ui-listbox__label">Not a setting, but maybe what you want</div>', ...other.map((e, i) => `<div class="ui-option" role="option" id="o-x${i}" data-else="${e.go}"><span class="ui-two"><span>${mark(e.name, words)}</span><small>${e.where}</small></span><span class="ui-option__end">${ui.icon('arrow-right', 'sm')}</span></div>`));
+  $('#list').innerHTML = out.join(''); $('#list').hidden = !out.length; $('#none').hidden = !!out.length;
+  if (!out.length) $('#none').innerHTML = `<h2>Nothing found for “${esc(q.value.trim())}”</h2><p>All ${SETTINGS.length} settings were searched, by name, meaning and current value. Try one plain word, or look by topic.</p><div class="ui-row ui-row--wrap">${TOPICS.map((t) => `<a class="ui-btn ui-btn--sm" href="#${t.id}">${t.name}</a>`).join('')}</div>`;
+  nav.refresh(); clearTimeout(timer); timer = setTimeout(() => ui.say(out.length ? `${n} ${n === 1 ? 'setting' : 'settings'} found` : 'Nothing found'), 500);
+}
+const nav = ui.listbox(q, $('#list'), { pick: (o) => { if ('more' in o.dataset) { all = true; const n = $$('[data-go]').length; results(); nav.set(nav.all()[n]); } else if (o.dataset.else) ui.toast(`${o.dataset.else} would open here.`, { kind: 'info', ms: 3000 }); else location.hash = o.dataset.go; } });
+q.addEventListener('input', () => { all = false; const to = q.value.trim() ? `#find/${encodeURIComponent(q.value.trim())}` : '#settings'; if (here === 'topic') history.pushState(null, '', to); else history.replaceState(null, '', to); view(q.value.trim() ? 'found' : 'map'); });
+q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && q.value) { e.preventDefault(); reset(); } else if (e.key === 'ArrowDown' && here === 'topic' && q.value.trim()) { e.preventDefault(); location.hash = `find/${encodeURIComponent(q.value.trim())}`; } });
+$('#clear').onclick = () => reset();
+function reset() { q.value = ''; if (location.hash.slice(1)) history.pushState(null, '', '#settings'); view('map'); q.focus(); }
+
+/* ---- three views under one search box: the map, what was found, one topic ---- */
+function view(name) {
+  here = name; for (const id of ['map', 'found', 'topic']) $(`#${id}`).hidden = id !== name;
+  $('#clear').hidden = !q.value; $('#slash').hidden = !!q.value; q.setAttribute('aria-expanded', name === 'found'); $('#find').classList.toggle('is-away', name !== 'map');
+  if (name === 'found') results(); else q.removeAttribute('aria-activedescendant');
+  document.title = name === 'map' ? 'Settings' : document.title;
+}
+$('#map').innerHTML = TOPICS.map((t) => { const l = SETTINGS.filter((s) => s.topic === t.id); return `<section><h2><a href="#${t.id}">${ui.icon(t.icon)}<span>${t.name}<span class="fold">${l.map((s, i) => esc(i ? lower(s.name) : s.name)).join(', ')}</span></span>${ui.icon('chevron-right', 'sm')}</a></h2><ul>${l.map((s) => `<li><a href="#${t.id}/${s.id}">${esc(s.name)}</a></li>`).join('')}</ul></section>`; }).join('');
+
+function line(s) {
+  const off = s.needs && !now[s.needs], v = now[s.id], help = s.help ? `<span class="ui-help" id="h-${s.id}">${esc(s.help)}</span>` : '', wide = s.kind === 'text' || s.kind === 'range';
+  if (s.lock || s.kind === 'act') return `<div class="line" data-line="${s.id}"><div><span class="line__n">${esc(s.name)}</span>${s.lock ? `<p class="lockline">${ui.icon('lock', 'sm')}<span>${LOCKS[s.lock]}</span></p>` : help}</div><div class="line__v">${s.kind === 'act' ? (s.lock ? '' : `<button class="ui-btn" type="button" data-act id="s-${s.id}">${s.label}</button>`) : `<span tabindex="-1" id="s-${s.id}">${esc(say(s, v))}</span>`}</div></div>`;
+  return `<div class="line${wide ? ' line--wide' : ''}" data-line="${s.id}"${off ? ' hidden' : ''}><div><span class="line__n"><label for="s-${s.id}">${esc(s.name)}</label><span class="saved" data-saved="${s.id}"></span></span>${help}</div>${control(s, v, { by: s.help ? `h-${s.id}` : '' })}</div>`;
+}
+function topic(id, setting) {
+  const t = T(id), text = q.value.trim(); was = {};
+  $('#topic').innerHTML = `<a class="ui-btn ui-btn--ghost back" href="#${text ? `find/${encodeURIComponent(text)}` : 'settings'}">${ui.icon('chevron-left')}${text ? `Results for “${esc(text)}”` : 'All settings'}</a><h2 tabindex="-1">${t.name}</h2><p class="lead">${t.lead}</p>${sections(id).map((g) => `<h3>${esc(g.group)}</h3>${g.list.map(line).join('')}`).join('')}`;
+  view('topic'); document.title = `${t.name}, settings`;
+  const row = setting && $(`[data-line="${setting}"]`); if (!row) { scrollTo(0, 0); $('#topic h2').focus({ preventScroll: true, focusVisible: false }); return; }
+  row.hidden = false; row.scrollIntoView({ block: 'center' }); row.classList.add('is-here'); clearTimeout(timer); timer = setTimeout(() => row.classList.remove('is-here'), 2600);
+  const f = $(`#s-${setting}`) ?? $('#topic h2'); setTimeout(() => f.focus({ preventScroll: true, focusVisible: false }), 30);
+}
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1)), [a, b] = [h.split('/')[0], h.slice(h.indexOf('/') + 1)];
+  if (a === 'find') { q.value = b; view('found'); q.focus({ preventScroll: true }); scrollTo(0, 0); }
+  else if (T(a)) topic(a, h.includes('/') ? b : null); else { q.value = ''; view('map'); }
+}
+addEventListener('hashchange', route);
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); if (a.closest('.ui-navbar') && a.hash !== '#settings') return; if (a.closest('#map')) q.value = ''; if (location.hash === a.hash) route(); else location.hash = a.hash; });
+
+/* ---- every change saves itself: switches and lists at once, boxes when you leave them ---- */
+function tell(id, html) { const el = $(`[data-saved="${id}"]`); if (el) el.innerHTML = html; }
+function save(s, v, undo) {
+  const el = $(`#s-${s.id}`), row = el.closest('.line'), why = s.kind !== 'switch' && wrong(s, v); $('.ui-error', row)?.remove(); el.removeAttribute('aria-invalid');
+  if (why) { el.setAttribute('aria-invalid', true); row.insertAdjacentHTML('beforeend', `<p class="ui-error" id="why-${s.id}">${ui.icon('alert', 'sm')}<span>${why} Still ${esc(lower(say(s, now[s.id])))}.</span></p>`); el.setAttribute('aria-describedby', `why-${s.id}`); ui.say(why); return; }
+  if (v === now[s.id]) return;
+  if (failNext) { failNext = false; const back = now[s.id]; if (s.kind === 'switch') el.checked = back; else if (s.kind !== 'range') el.value = back; row.insertAdjacentHTML('beforeend', `<p class="ui-error">${ui.icon('alert', 'sm')}<span>Not saved: no connection. Still ${esc(lower(say(s, back)))}.</span></p>`); ui.say('Not saved: no connection.'); return; }
+  $$('[data-saved]').forEach((x) => { x.innerHTML = ''; }); was = { id: s.id, v: now[s.id] }; now[s.id] = v;
+  tell(s.id, undo ? 'Put back' : `${ui.icon('check', 'sm')}Saved<button class="ui-btn ui-btn--link" type="button" data-undo aria-label="Undo: ${esc(s.name)}" style="margin-left:4px">Undo</button>`); ui.say(`${undo ? 'Put back' : 'Saved'}. ${s.name}: ${say(s, v)}`);
+  SETTINGS.filter((x) => x.needs === s.id).forEach((x) => { const r = $(`[data-line="${x.id}"]`); if (r) r.hidden = !v; });
+}
+$('#topic').addEventListener('change', (e) => e.target.dataset.set && !e.target.closest('[data-range]') && save(byKey[e.target.dataset.set], read(e.target)));
+$('#topic').addEventListener('ui:change', (e) => e.target.dataset.range && e.detail.value && save(byKey[e.target.dataset.range], e.detail.value));
+$('#topic').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.ui-input') && !e.target.closest('[data-range]')) save(byKey[e.target.dataset.set], read(e.target)); });
+$('#topic').addEventListener('click', (e) => {
+  if (e.target.closest('[data-undo]')) { const s = byKey[was.id], el = $(`#s-${s.id}`), v = was.v; if (s.kind === 'switch') el.checked = v; else if (s.kind === 'range') { const n = $(`[data-line="${s.id}"]`); save(s, v, true); n.outerHTML = line(s); tell(s.id, 'Put back'); $(`#s-${s.id}`).focus({ preventScroll: true }); return; } else el.value = v; save(s, v, true); el.focus({ preventScroll: true }); }
+  const act = e.target.closest('[data-act]'); if (act) { const box = act.parentElement; box.innerHTML = '<span class="ui-muted" tabindex="-1" style="outline:0">Started. The link comes by email.</span>'; box.firstChild.focus(); ui.say('Started. The link comes by email.'); }
+});
+
+const st = ui.state, typed = { typing: 'late', none: 'kiln', elsewhere: 'refund' }[st];
+if (typed) { q.value = typed; view('found'); q.focus(); }
+else if (st === 'found' || st === 'saved' || st === 'save-failed') { q.value = 'late'; topic('cancelling', st === 'found' ? 'notice' : 'late-charge'); if (st !== 'found') setTimeout(() => { failNext = st === 'save-failed'; const el = $('#s-late-charge'); el.value = 'half'; save(byKey['late-charge'], 'half'); }, 80); }
+else if (location.hash.length > 1) route(); else { view('map'); if (matchMedia('(min-width: 861px)').matches) q.focus({ focusVisible: false }); }
+})();
+</script>
+</body>
+</html>

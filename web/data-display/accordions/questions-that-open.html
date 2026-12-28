@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accordion</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-12); align-items: start; }
+  h2, h3, p { margin: 0; }
+  .acc { border-top: 1px solid var(--line); }
+  .acc__item { border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+  .acc__item h3 { font: inherit; }
+  .acc__btn { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 48px; padding: 10px 4px; border: 0; background: none; color: var(--text); font: var(--fw-medium) var(--fs-14)/var(--lh-14) var(--font-ui); text-align: left; cursor: pointer; border-radius: var(--r-md); }
+  .acc__btn > span:first-of-type { flex: 1; min-width: 0; text-wrap: pretty; }
+  .acc__btn > .ui-icon { flex: none; color: var(--text-muted); transition: rotate var(--dur-2) var(--ease-out); }
+  .acc__btn[aria-expanded="true"] > .ui-icon { rotate: 180deg; }
+  .acc__btn:hover:not([aria-disabled="true"]) { background: var(--wash-1); }
+  .acc__btn:is(:focus-visible, .is-focus) { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .acc__btn[aria-disabled="true"] { cursor: default; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .acc__body { padding: 2px 36px 20px 4px; color: var(--text-muted); max-width: 68ch; display: grid; gap: 10px; }
+  .acc__body ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+  .acc__body b { color: var(--text); font-weight: var(--fw-medium); }
+  .acc__body .ui-table { color: var(--text); }
+  .acc__link { justify-self: start; margin-left: -10px; }
+  .is-linked { background: var(--wash-accent); }
+  /* Closed text stays findable with the browser's own search, and prints */
+  .can-find [hidden="until-found"] { display: block !important; content-visibility: hidden; }
+  @media print { [hidden="until-found"] { display: block !important; content-visibility: visible !important; } .acc__btn > .ui-icon, .acc__link, .forms, #all { display: none; } .wrap { display: block; } }
+  .forms { display: grid; gap: var(--sp-5); padding-left: var(--sp-8); border-left: 1px solid var(--line); }
+  .cap { margin-bottom: 4px; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; }
+  .forms .acc__body { padding-bottom: 14px; }
+  .boxed { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; }
+  .boxed .acc__item:last-child { border: 0; } .boxed .acc__btn { padding-inline: 14px; } .boxed .acc__body { padding-left: 42px; }
+  .left .acc__btn > .ui-icon { order: -1; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: var(--sp-6) var(--sp-4); gap: var(--sp-10); } .forms { padding: var(--sp-6) 0 0; border: 0; border-top: 1px solid var(--line); } }
+  @media (max-width: 640px) { .acc__btn { min-height: 52px; font-size: var(--fs-16); line-height: 22px; } .acc__body { padding-right: 4px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section aria-labelledby="t">
+    <div class="ui-heading"><h2 id="t">Delivery and returns</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="all">Open all</button></div>
+    <div class="acc" id="main">
+      <div class="acc__item" id="arrive"><h3><button class="acc__btn" type="button" aria-expanded="true" aria-controls="arrive-a"><span>When will my order arrive?</span><i data-ui-icon="chevron-down sm"></i></button></h3><div class="acc__panel" id="arrive-a"><div class="acc__body"><p>Items in stock leave within 1 working day and arrive in <b>2 to 4 working days</b>. Colours made to order take about 3 weeks.</p><p>We email a tracking link when the order leaves.</p><button class="ui-btn ui-btn--ghost ui-btn--sm acc__link" type="button" data-link="arrive"><i data-ui-icon="link sm"></i>Copy link<span class="ui-sr"> to this answer</span></button></div></div></div>
+      <div class="acc__item" id="cost"><h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="cost-a"><span>How much is delivery?</span><i data-ui-icon="chevron-down sm"></i></button></h3><div class="acc__panel" id="cost-a" hidden><div class="acc__body"><table class="ui-table ui-table--compact"><thead><tr><th>Where</th><th class="is-num">First 4 boxes</th><th class="is-num">Each box more</th></tr></thead><tbody><tr><td>Sydney, Melbourne, Brisbane</td><td class="is-num">$25.00</td><td class="is-num">$12.00</td></tr><tr><td>Other cities</td><td class="is-num">$40.00</td><td class="is-num">$12.00</td></tr><tr><td>Everywhere else</td><td class="is-num">$65.00</td><td class="is-num">$18.00</td></tr></tbody></table><button class="ui-btn ui-btn--ghost ui-btn--sm acc__link" type="button" data-link="cost"><i data-ui-icon="link sm"></i>Copy link<span class="ui-sr"> to this answer</span></button></div></div></div>
+      <div class="acc__item" id="change"><h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="change-a"><span>Can I change or cancel an order?</span><i data-ui-icon="chevron-down sm"></i></button></h3><div class="acc__panel" id="change-a" hidden><div class="acc__body"><p>Yes, until it is packed. Open the order and choose <b>Change</b> or <b>Cancel</b>. Once it is packed, <a class="ui-link" href="#returns">return it</a> instead.</p><button class="ui-btn ui-btn--ghost ui-btn--sm acc__link" type="button" data-link="change"><i data-ui-icon="link sm"></i>Copy link<span class="ui-sr"> to this answer</span></button></div></div></div>
+      <div class="acc__item" id="returns"><h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="returns-a"><span>How do I return something?</span><i data-ui-icon="chevron-down sm"></i></button></h3><div class="acc__panel" id="returns-a" hidden><div class="acc__body"><p>You have <b>30 days</b> from delivery. The item can be out of its box, but not damaged.</p><ol><li>Open the order and choose Return.</li><li>Print the label, or show the code at the counter.</li><li>We refund the card you paid with within 5 days of getting it back.</li></ol><button class="ui-btn ui-btn--ghost ui-btn--sm acc__link" type="button" data-link="returns"><i data-ui-icon="link sm"></i>Copy link<span class="ui-sr"> to this answer</span></button></div></div></div>
+      <div class="acc__item" id="missing"><h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="missing-a"><span>What if part of my order is missing or damaged, and I only notice a few days after it was delivered?</span><i data-ui-icon="chevron-down sm"></i></button></h3><div class="acc__panel" id="missing-a" hidden><div class="acc__body"><p>Tell us within 14 days, with a photo if something is damaged. We send the missing part without waiting for the old one.</p><button class="ui-btn ui-btn--ghost ui-btn--sm acc__link" type="button" data-link="missing"><i data-ui-icon="link sm"></i>Copy link<span class="ui-sr"> to this answer</span></button></div></div></div>
+      <div class="acc__item" id="dock"><h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="dock-a"><span>Do you deliver to an office with a loading dock?</span><i data-ui-icon="chevron-down sm"></i></button></h3><div class="acc__panel" id="dock-a" hidden><div class="acc__body"><p>Yes. Add the dock hours and a phone number to the delivery notes, and the driver calls 30 minutes ahead.</p><button class="ui-btn ui-btn--ghost ui-btn--sm acc__link" type="button" data-link="dock"><i data-ui-icon="link sm"></i>Copy link<span class="ui-sr"> to this answer</span></button></div></div></div>
+    </div>
+  </section>
+  <aside class="forms" aria-label="Usual forms and states">
+    <div><p class="cap">Closed</p><div class="acc"><div class="acc__item" id="f1"><h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="f1-a"><span>Payment</span><i data-ui-icon="chevron-down sm"></i></button></h3><div class="acc__panel" id="f1-a" hidden><div class="acc__body"><p>Card, bank transfer or 30-day account.</p></div></div></div></div></div>
+    <div><p class="cap">Open</p><div class="acc"><div class="acc__item" id="f2"><h3><button class="acc__btn" type="button" aria-expanded="true" aria-controls="f2-a"><span>Warranty</span><i data-ui-icon="chevron-down sm"></i></button></h3><div class="acc__panel" id="f2-a"><div class="acc__body"><p>5 years on the frame, 2 on fabric.</p></div></div></div></div></div>
+    <div><p class="cap">Keyboard focus</p><div class="acc"><div class="acc__item" id="f3"><h3><button class="acc__btn is-focus" type="button" aria-expanded="false" aria-controls="f3-a"><span>Assembly</span><i data-ui-icon="chevron-down sm"></i></button></h3><div class="acc__panel" id="f3-a" hidden><div class="acc__body"><p>Takes about 15 minutes. All tools are in the box.</p></div></div></div></div></div>
+    <div><p class="cap">With a count</p><div class="acc"><div class="acc__item" id="f4"><h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="f4-a"><span>Reviews</span><span class="ui-count">38</span><i data-ui-icon="chevron-down sm"></i></button></h3><div class="acc__panel" id="f4-a" hidden><div class="acc__body"><p>4.6 out of 5, from 38 buyers.</p></div></div></div></div></div>
+    <div><p class="cap">Boxed, arrow first</p><div class="acc boxed left"><div class="acc__item" id="f5"><h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="f5-a"><span>Sizes</span><i data-ui-icon="chevron-down sm"></i></button></h3><div class="acc__panel" id="f5-a" hidden><div class="acc__body"><p>Seat 42 to 53 cm high. Fits people from 155 to 195 cm.</p></div></div></div><div class="acc__item" id="f6"><h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="f6-a"><span>Materials</span><i data-ui-icon="chevron-down sm"></i></button></h3><div class="acc__panel" id="f6-a" hidden><div class="acc__body"><p>Recycled polyester on a steel base.</p></div></div></div></div></div>
+    <div><p class="cap">Nothing to open yet</p><div class="acc"><div class="acc__item"><h3><button class="acc__btn" type="button" aria-disabled="true" aria-describedby="why"><span>Invoices</span></button></h3><p class="ui-small ui-muted" id="why" style="padding:0 4px 12px">Appears after your first order</p></div></div></div>
+  </aside>
+</main>
+<script>
+const byId = (id) => document.getElementById(id);
+const main = byId('main'), all = byId('all');
+const canFind = 'onbeforematch' in document.body;
+const CLOSED = canFind ? 'until-found' : '';
+if (canFind) document.documentElement.classList.add('can-find');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const buttons = [...main.querySelectorAll('.acc__btn')];
+const isOpen = (b) => b.getAttribute('aria-expanded') === 'true';
+
+function set(b, open, move) {
+  const panel = byId(b.getAttribute('aria-controls'));
+  if (!panel || isOpen(b) === open && !panel.running) return;
+  const from = panel.offsetHeight;
+  panel.running?.cancel();
+  b.setAttribute('aria-expanded', open);
+  if (open) panel.removeAttribute('hidden');
+  const done = () => { panel.running = null; panel.style.overflow = ''; if (!isOpen(b)) panel.setAttribute('hidden', CLOSED); };
+  if (!move || calm.matches || !panel.animate) return done();
+  panel.style.overflow = 'clip';
+  const run = panel.running = panel.animate([{ height: from + 'px' }, { height: (open ? panel.firstElementChild.offsetHeight : 0) + 'px' }], { duration: 180, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  run.onfinish = () => { if (panel.running === run) done(); };
+}
+function label() { all.textContent = buttons.every(isOpen) ? 'Close all' : 'Open all'; }
+function unlink() { document.querySelectorAll('.is-linked').forEach((el) => el.classList.remove('is-linked')); }
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.acc__btn');
+  if (b && b.getAttribute('aria-disabled') !== 'true') { unlink(); set(b, !isOpen(b), true); label(); return; }
+  const inside = e.target.closest('a[href^="#"]');
+  if (inside && byId(inside.hash.slice(1))) { e.preventDefault(); goTo(inside.hash.slice(1), true); return; }
+  const copy = e.target.closest('[data-link]');
+  if (copy) navigator.clipboard?.writeText(location.href.split(/[?#]/)[0] + '#' + copy.dataset.link).then(() => ui.toast('Link copied'), () => ui.toast('Could not copy. The link is #' + copy.dataset.link, { kind: 'bad' }));
+});
+all.addEventListener('click', () => { const open = !buttons.every(isOpen); unlink(); buttons.forEach((b) => set(b, open, false)); label(); });
+
+/* A link to a question opens it, marks it and brings it into view */
+function goTo(id, focus) {
+  const item = byId(id), b = item?.querySelector('.acc__btn');
+  if (!b || !main.contains(b)) return;
+  unlink(); set(b, true, false); item.classList.add('is-linked'); label();
+  item.scrollIntoView({ block: 'nearest' });
+  if (focus) b.focus();
+}
+addEventListener('hashchange', () => goTo(location.hash.slice(1), true));
+
+/* The browser's own Find opens the section it lands in */
+document.querySelectorAll('.acc__panel').forEach((p) => {
+  if (p.hidden) p.setAttribute('hidden', CLOSED);
+  p.addEventListener('beforematch', () => { set(document.querySelector(`[aria-controls="${p.id}"]`), true, false); label(); });
+});
+
+document.addEventListener('ui:state', (e) => {
+  const s = e.detail.state;
+  unlink();
+  buttons.forEach((b, i) => set(b, s === 'all-open' || s === 'default' && i === 0, false));
+  if (s === 'linked') goTo('returns');
+  label();
+});
+addEventListener('load', () => { if (location.hash) { buttons.forEach((b) => set(b, false, false)); goTo(location.hash.slice(1)); } });
+</script>
+</body>
+</html>

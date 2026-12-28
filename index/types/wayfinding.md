@@ -120,7 +120,7 @@ Under 560 px of room the line becomes a back link with a chevron and the name of
 
 - Breadcrumbs with sibling menus (`wayfinding/breadcrumb-menus`): Each level of the trail opens a list of its siblings. Pick another hut and you land on the same page over there. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/breadcrumb-menus.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/breadcrumb-menus.jpg)
 - Back link with previous and next (`wayfinding/back-link-stepper`): Goes back to the list you made, filters and place included, and steps through that list without returning to it. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/back-link-stepper.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/back-link-stepper.jpg)
-- sidebars (not in the index yet)
+- Sidebars (`sidebars`): Move between the places of a bigger product without having to remember where things are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
 - trees-reordering (not in the index yet)
 
 ### 2. Table of contents beside the text (`wayfinding/sticky-contents`)
@@ -208,7 +208,7 @@ Under 860 px the column goes. A line of 52 px sticks to the top edge: name of th
 
 - Guide split into pages (`wayfinding/chapter-pages`): One part at a time, each a short page of its own. The list of parts folds on top, and the end names the next part. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/chapter-pages.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/chapter-pages.jpg)
 - Sticky section bar (`wayfinding/sticky-section-bar`): The three to seven parts of a page in one row that stays at the top, marks the part in view and carries the main button. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/sticky-section-bar.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/sticky-section-bar.jpg)
-- accordions (not in the index yet)
+- Accordions and show more (`accordions`): Let people skim what there is and open only what they need. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md)
 - help-centres (not in the index yet)
 
 ### 3. Back link with previous and next (`wayfinding/back-link-stepper`)
@@ -587,7 +587,7 @@ Not separate options. Vary these yourself.
 - record-pages (not in the index yet)
 - help-centres (not in the index yet)
 - file-managers (not in the index yet)
-- settings-pages (not in the index yet)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
 - product-pages (not in the index yet)
 - content-screen (not in the index yet)
 - property-screen (not in the index yet)
@@ -595,9 +595,9 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
-- sidebars (not in the index yet)
+- Sidebars (`sidebars`): Move between the places of a bigger product without having to remember where things are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
 - Tabs (`tabs`): Switch between the parts of one thing without losing your place. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
-- app-shells (not in the index yet)
+- App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md)
 - Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md)
 - pagination (not in the index yet)
 

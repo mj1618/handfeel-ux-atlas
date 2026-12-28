@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show details link</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  .wrap > section { padding: 0 var(--sp-8); border-left: 1px solid var(--line); min-width: 0; }
+  .wrap > section:first-child { padding-left: 0; border: 0; } .wrap > section:last-child { padding-right: 0; }
+  h2 { margin: 0 0 var(--sp-5); color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); font-weight: var(--fw-regular); }
+  p { margin: 0; }
+  .more > summary { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; margin-left: -4px; padding: 2px 8px 2px 2px; border-radius: var(--r-md); color: var(--accent); font-weight: var(--fw-medium); cursor: pointer; list-style: none; }
+  .more > summary::-webkit-details-marker { display: none; }
+  .more > summary:hover { background: var(--wash-1); }
+  .more > summary > .ui-icon { flex: none; transition: rotate var(--dur-2) var(--ease-out); }
+  .more[open] > summary > .ui-icon { rotate: 90deg; }
+  .more__in { display: grid; gap: var(--sp-3); margin: 6px 0 4px 5px; padding: 2px 0 2px 17px; border-left: 2px solid var(--line); }
+  .stack { display: grid; gap: var(--sp-5); } .tight { display: grid; gap: 6px; }
+  .sample { display: inline-block; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r-md); }
+  .sums { margin: 0; } .sums > div { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 6px 0; } .sums dd { margin: 0; } .sums dt { min-width: 0; }
+  .sums > div:first-child { padding-top: 0; }
+  .sums .all { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); font-size: var(--fs-16); }
+  .sums .sub { padding: 2px 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .sums .why { display: block; padding: 0 0 6px; } .sums .why dl { margin: 0; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: var(--sp-6) var(--sp-4); } .wrap > section { padding: var(--sp-6) 0; border: 0; border-top: 1px solid var(--line); } .wrap > section:first-child { padding-top: 0; border: 0; } }
+  @media (max-width: 640px) { .more > summary { min-height: 44px; } }
+  @media print { .more::details-content { content-visibility: visible; display: block; height: auto; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section aria-labelledby="c1"><h2 id="c1">Under a field</h2>
+    <div class="tight">
+      <div class="ui-field"><label class="ui-label" for="abn">Business number (ABN)</label><input class="ui-input ui-num" id="abn" inputmode="numeric" autocomplete="off"></div>
+      <details class="more" id="d1" open><summary><i data-ui-icon="chevron-right sm"></i>Where do I find this?</summary>
+        <div class="more__in"><p>It is at the top of every tax invoice your company sends. It always has 11 digits.</p><p><span class="sample ui-num">ABN 12 345 678 901</span></p></div></details>
+    </div></section>
+  <section aria-labelledby="c2"><h2 id="c2">Behind a figure</h2>
+    <dl class="sums">
+      <div><dt>6 desk chairs</dt><dd class="ui-num">$1,974.00</dd></div>
+      <div><dt>Assembly</dt><dd class="ui-num">$294.00</dd></div>
+      <div><dt>Delivery</dt><dd class="ui-num">$64.00</dd></div>
+      <div class="why"><dt class="ui-sr">About delivery</dt><dd><details class="more" id="d2"><summary><i data-ui-icon="chevron-right sm"></i>How delivery is worked out</summary>
+        <div class="more__in"><dl><div class="sub"><dt>Newcastle, first 4 boxes</dt><dd class="ui-num">$40.00</dd></div><div class="sub"><dt>2 more boxes at $12.00</dt><dd class="ui-num">$24.00</dd></div></dl></div></details></dd></div>
+      <div class="all"><dt>Total</dt><dd class="ui-num">$2,332.00</dd></div>
+    </dl></section>
+  <section aria-labelledby="c3"><h2 id="c3">Around optional fields</h2>
+    <form class="stack" id="form" novalidate>
+      <div class="ui-field"><label class="ui-label" for="mail">Send the invoice to</label><input class="ui-input" id="mail" type="email" value="accounts@northside.example" autocomplete="off"></div>
+      <details class="more" id="d3"><summary><i data-ui-icon="chevron-right sm"></i><span id="d3-t">Add a purchase order number</span></summary>
+        <div class="more__in">
+          <div class="ui-field"><label class="ui-label" for="po">Purchase order number</label><input class="ui-input" id="po" autocomplete="off"><p class="ui-error" id="po-e" hidden><i data-ui-icon="alert sm"></i><span>Use letters and numbers only, such as PO4471</span></p></div>
+        </div></details>
+      <div><button class="ui-btn ui-btn--primary">Place order</button></div>
+    </form></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const po = $('po'), d3 = $('d3'), words = $('d3-t');
+const wrong = () => /[^a-z0-9]/i.test(po.value.trim());
+function mark(bad) { $('po-e').hidden = !bad; bad ? po.setAttribute('aria-invalid', 'true') : po.removeAttribute('aria-invalid'); bad ? po.setAttribute('aria-describedby', 'po-e') : po.removeAttribute('aria-describedby'); }
+/* A closed link never hides an answer: it says what was typed */
+function say() { const v = po.value.trim(); words.textContent = v && !d3.open ? 'Purchase order number: ' + v : v ? 'Purchase order number' : 'Add a purchase order number'; }
+d3.addEventListener('toggle', () => { say(); if (d3.open && d3.pressed) { d3.pressed = false; po.focus(); } });
+d3.querySelector('summary').addEventListener('click', () => { d3.pressed = !d3.open; });
+po.addEventListener('blur', () => mark(!!po.value && wrong()));
+po.addEventListener('input', () => { if (!wrong()) mark(false); });
+$('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (wrong()) { d3.open = true; mark(true); say(); po.focus(); return; }
+  ui.toast('Order placed. The invoice goes to ' + $('mail').value, { kind: 'good' });
+});
+document.addEventListener('ui:state', ({ detail: { state } }) => {
+  $('d1').open = state === 'default' || state === 'open';
+  $('d2').open = state === 'open';
+  d3.open = state === 'open' || state === 'error-inside';
+  po.value = state === 'filled-in' ? 'PO4471' : state === 'error-inside' ? 'PO 4471/B' : '';
+  mark(state === 'error-inside'); say();
+});
+</script>
+</body>
+</html>

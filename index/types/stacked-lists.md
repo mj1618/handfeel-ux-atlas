@@ -301,7 +301,7 @@ Posts run from edge to edge with a gap of page colour between them. The pill sta
 
 **Also consider**
 
-- notification-centres/since-you-were-here (not in the index yet)
+- While you were away summary (`notification-centres/since-you-were-here`): After days away, a few sentences say what changed and what needs you. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel/web/feedback/notification-centres/since-you-were-here.html), [picture](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/since-you-were-here.jpg)
 - timelines/newest-first-with-notes (not in the index yet)
 - message-threads/rows-in-a-channel (not in the index yet)
 - pagination/load-more (not in the index yet)

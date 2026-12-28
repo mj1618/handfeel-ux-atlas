@@ -3,52 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amount or percent: a discount on an order</title>
+<title>Amount or percent field</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .stage { max-width: 440px; margin: 0 auto; padding: 40px 20px 48px; display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
-  .stage > header p { margin: 2px 0 0; }
-  .sums { padding: var(--sp-5); display: grid; gap: var(--sp-3); }
-  .sums > div:not(.box) { display: flex; justify-content: space-between; gap: var(--sp-4); }
-  .sums .total { align-items: baseline; padding-top: var(--sp-3); border-top: 1px solid var(--line); font-weight: var(--fw-strong); }
-  .total b { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; }
-  .box { padding: var(--sp-4) var(--sp-5); border-block: 1px solid var(--line); background: var(--bg); }
-  .box .ui-field { grid-template-columns: minmax(0, 1fr); }
-  .box .ui-control { max-width: 260px; padding-right: 3px; }
-  .box .ui-segment { padding: 2px; flex: none; align-self: stretch; margin-block: 3px; border-radius: var(--r-sm); }
-  .box .ui-segment > button { height: auto; min-width: 32px; padding: 0 8px; font-size: var(--fs-14); }
-  .ui-control > .ui-segment > button:focus-visible { outline-offset: 0; }
+  .stage { max-width: 420px; margin: 0 auto; padding: 48px 24px; display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); }
+  .cap { display: block; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  body { background: var(--surface); }
+  @media (max-width: 480px) { .stage { padding: 24px 16px; } }
+  .stage { gap: var(--sp-4); }
+  .ui-control { padding-right: 4px; }
+  .ui-segment { flex: none; align-self: stretch; margin-block: 4px; border-radius: var(--r-sm); }
+  .ui-segment > button { height: auto; min-width: 44px; font-size: var(--fs-14); }
   .msg { display: flex; flex-wrap: wrap; gap: 4px 16px; min-height: 18px; }
   .msg > p { flex: 1 0 100%; }
   .msg .ui-btn--link { height: 24px; font-size: var(--fs-13); padding: 0; }
   .note { margin: 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--warn); }
   .note .ui-icon { margin-top: 1px; }
-  .ui-card__foot { padding-inline: var(--sp-5); justify-content: flex-end; }
-  @media (max-width: 480px) { .stage { padding: 20px 16px 40px; } .sums, .box { padding: var(--sp-4); } .box .ui-control { max-width: none; } .box .ui-segment > button { min-width: 44px; } .ui-card__foot { padding-inline: var(--sp-4); } .ui-card__foot > .ui-btn { flex: 1; } }
+  .row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-4); }
+  .row + .ui-field { padding-block: var(--sp-4); border-block: 1px solid var(--line); }
+  .row b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
 </style>
 </head>
 <body>
 <main class="stage">
-  <header><h1 class="ui-title">Order 1187</h1><p class="ui-muted">Low Meadow Farm, 12 sacks of oats and 4 of clover</p></header>
-  <form class="ui-card" id="form" novalidate>
-    <div class="sums"><div><span>Seed</span><span class="ui-num" id="seed"></span></div></div>
-    <div class="box"><div class="ui-field">
-      <label class="ui-label" for="off">Discount</label>
-      <div class="ui-control"><input class="ui-input ui-input--num" id="off" inputmode="decimal" autocomplete="off" aria-describedby="off-m"><span class="ui-segment" role="group" aria-label="Discount in"><button type="button" data-unit="$" aria-label="Dollars">$</button><button type="button" data-unit="%" aria-label="Percent">%</button></span></div>
-      <div class="msg" id="off-m"></div>
-    </div></div>
-    <div class="sums">
-      <div><span id="d-l">Discount</span><span class="ui-num" id="d-v"></span></div>
-      <div><span>Freight, not discounted</span><span class="ui-num" id="freight"></span></div>
-      <div class="total"><span>Total</span><b class="ui-num" id="total"></b></div>
-      <div class="ui-small ui-muted"><span>GST in the total</span><span class="ui-num" id="gst"></span></div>
-    </div>
-    <div class="ui-card__foot"><button class="ui-btn" type="button" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary" id="go">Save discount</button></div>
-  </form>
+  <div class="row"><span>Subtotal</span><span class="ui-num" id="sub"></span></div>
+  <div class="ui-field">
+    <label class="ui-label" for="off">Discount</label>
+    <div class="ui-control ui-control--xl"><input class="ui-input ui-input--num" id="off" inputmode="decimal" autocomplete="off" aria-describedby="off-m"><span class="ui-segment" role="group" aria-label="Discount in"><button type="button" data-unit="$" aria-label="Dollars">$</button><button type="button" data-unit="%" aria-label="Percent">%</button></span></div>
+    <div class="msg" id="off-m"></div>
+  </div>
+  <div class="row"><span>Total</span><b class="ui-num" id="total"></b></div>
 </main>
 <script>
   const $ = (id) => document.getElementById(id);
@@ -88,28 +76,26 @@
     if (kind === 'bad') $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid');
     if (kind !== 'help') hf.announce(text);
   }
-  const SEED = 1254, FREIGHT = 48;
+  const SUB = 480;
   // What was typed is what is kept: 7.5 percent stays 7.5 percent, and the other form is only worked out from it.
-  let v = { unit: '%', n: 10 }, other = null, saved = { ...v }, error = '';
+  let v = { unit: '%', n: 10 }, other = null, error = '';
   const pc = (n, p = 4) => n.toLocaleString('en-AU', { maximumFractionDigits: p });
-  const money = (x) => (x.n === null ? 0 : x.unit === '%' ? round((SEED * x.n) / 100) : x.n);
+  const money = (x) => (x.n === null ? 0 : x.unit === '%' ? round((SUB * x.n) / 100) : x.n);
   const show = (x) => (x.n === null ? '' : x.unit === '%' ? pc(x.n) : fmt(x.n));
 
   function draw() {
-    const d = error ? 0 : money(v), total = SEED - d + FREIGHT;
+    const d = error ? 0 : money(v);
     document.querySelectorAll('[data-unit]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.unit === v.unit));
-    $('d-l').textContent = !error && d && v.unit === '%' ? `Discount, ${pc(v.n)}%` : 'Discount';
-    $('d-v').textContent = error ? 'Not taken off' : d ? `−$${fmt(d)}` : '$0.00';
-    $('total').textContent = `$${fmt(total)}`; $('gst').textContent = `$${fmt(round(total / 11))}`;
+    $('total').textContent = error ? 'No total yet' : `$${fmt(SUB - d)}`;
   }
   const use = (label, n, unit = v.unit) => [label, () => { v = { unit, n }; other = null; error = ''; $('off').value = show(v); draw(); say(); }];
   /** The line under the field always gives the other way of saying it. */
   function say() {
     if (error) return;
-    const d = money(v), exact = v.n !== null && round((d / SEED) * 100) === (d / SEED) * 100;
+    const d = money(v), exact = v.n !== null && round((d / SUB) * 100) === (d / SUB) * 100;
     if (!d) return put('off', 'help', 'No discount.');
-    if (d === SEED) return put('off', 'note', `The seed is free. They still pay $${fmt(FREIGHT)} freight.`);
-    put('off', 'help', v.unit === '%' ? `${pc(v.n)}% is $${fmt(d)} off.` : `$${fmt(d)} is ${exact ? '' : 'about '}${pc((d / SEED) * 100, 2)}% off.`);
+    if (d === SUB) return put('off', 'note', 'The whole order is free.');
+    put('off', 'help', v.unit === '%' ? `${pc(v.n)}% is $${fmt(d)} off.` : `$${fmt(d)} is ${exact ? '' : 'about '}${pc((d / SUB) * 100, 2)}% off.`);
   }
   /** Reads the field. "15%" and "$50" say which unit they mean, whatever the switch is on. */
   function read(done) {
@@ -118,10 +104,10 @@
     const was = v; error = ''; if (unit !== v.unit) other = null;
     let acts = [];
     if (!text) v = { unit, n: null };
-    else if (!/^-?(\d+\.?\d*|\.\d+)$/.test(text)) { error = `“${raw}” is not a discount. Try 10% or $50.`; }
+    else if (!/^-?(\d+\.?\d*|\.\d+)$/.test(text)) { error = 'Enter a discount, such as 10% or $50.'; }
     else if (n < 0) { error = 'Type the discount without a minus.'; acts = [use(unit === '%' ? `Use ${pc(-n)}%` : `Use $${fmt(-n)}`, -n, unit)]; }
-    else if (unit === '%' && n > 100) { error = `100% is the most. ${pc(n)}% would pay them to take it.`; acts = [use('Make it 100%', 100, '%'), ...(n <= SEED ? [use(`I meant $${fmt(n)}`, n, '$')] : [])]; }
-    else if (unit === '$' && n > SEED) { error = `That is more than the $${fmt(SEED)} of seed.`; acts = [use(`Make it $${fmt(SEED)}`, SEED, '$')]; }
+    else if (unit === '%' && n > 100) { error = '100% is the most.'; acts = [use('Make it 100%', 100, '%'), ...(n <= SUB ? [use(`I meant $${fmt(n)}`, n, '$')] : [])]; }
+    else if (unit === '$' && n > SUB) { error = `That is more than the $${fmt(SUB)} subtotal.`; acts = [use(`Make it $${fmt(SUB)}`, SUB, '$')]; }
     else if (unit === '$' && round(n) !== round(n, 8)) { error = 'Cents have two places.'; acts = [use(`Use $${fmt(round(n))}`, round(n), '$')]; }
     else v = { unit, n: round(n, 4) };
     if (error) v = { unit, n: was.n };
@@ -135,7 +121,7 @@
     read(true); if (unit === v.unit && !error) return $('off').focus();
     if (error || v.n === null) { v = { unit, n: v.n === null || error ? null : v.n }; error = ''; const t = $('off').value; if (t.trim()) { $('off').value = t.replace(/[%$]/g, ''); $('off').removeAttribute('aria-invalid'); read(true); } else { draw(); say(); } return $('off').focus(); }
     const back = other; other = { ...v };
-    v = back ?? { unit, n: unit === '$' ? money(v) : round((v.n / SEED) * 100) };
+    v = back ?? { unit, n: unit === '$' ? money(v) : round((v.n / SUB) * 100) };
     $('off').value = show(v); draw(); say(); $('off').focus(); $('off').select();
     hf.announce($('off-m').textContent);
   }
@@ -144,16 +130,10 @@
   el.addEventListener('focus', () => { start = { v: { ...v }, text: el.value }; });
   el.addEventListener('input', () => { other = null; el.removeAttribute('aria-invalid'); read(false); });
   leaving.on(el, () => read(true));
-  el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && el.value !== start.text) { e.preventDefault(); v = { ...start.v }; error = ''; el.value = show(v); draw(); say(); el.select(); } });
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter') read(true); else if (e.key === 'Escape' && el.value !== start.text) { e.preventDefault(); v = { ...start.v }; error = ''; el.value = show(v); draw(); say(); el.select(); } });
   document.querySelectorAll('[data-unit]').forEach((b) => b.addEventListener('click', () => { leaving.flush(); swap(b.dataset.unit); }));
-  $('cancel').onclick = () => { v = { ...saved }; other = null; error = ''; el.value = show(v); draw(); say(); };
-  $('form').addEventListener('submit', (e) => {
-    e.preventDefault(); leaving.flush(); read(true); if (error) return el.focus();
-    const before = saved; saved = { ...v };
-    ui.toast(money(v) ? `Discount of $${fmt(money(v))} saved` : 'Saved with no discount', { action: 'Undo', onAction: () => { saved = before; $('cancel').click(); el.focus(); } });
-  });
   addEventListener('DOMContentLoaded', () => {
-    $('seed').textContent = `$${fmt(SEED)}`; $('freight').textContent = `$${fmt(FREIGHT)}`; el.value = show(v); draw(); say();
+    $('sub').textContent = `$${fmt(SUB)}`; el.value = show(v); draw(); say();
     const type = (t) => { el.value = t; error = ''; read(true); };
     ({ amount: () => type('$50'), 'over-hundred': () => type('120%'), free: () => type('100%'), empty: () => type('') })[ui.state]?.();
   });

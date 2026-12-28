@@ -506,8 +506,8 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - sign-in (not in the index yet)
-- Password reset and ended sessions (`account-recovery`): Get back in after forgetting a password, or carry on after being signed out, without losing what you were doing. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md)
-- Second factor and extra checks (`extra-checks`): Prove it is really you, without getting locked out. [Page](https://mj1618.github.io/handfeel/index/types/extra-checks.md)
+- Password reset and session timeout (`account-recovery`): Get back in after forgetting your password or being signed out. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md)
+- Second factor and extra checks (`extra-checks`): Prove it is really you, with something besides a password. [Page](https://mj1618.github.io/handfeel/index/types/extra-checks.md)
 - first-run (not in the index yet)
 - team-members (not in the index yet)
 - multi-step-forms (not in the index yet)

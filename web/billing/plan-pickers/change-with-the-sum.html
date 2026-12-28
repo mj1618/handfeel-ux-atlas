@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); }
+  .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } }
+  @media (max-width: 860px) { body:has(> .bar) .ui-toasts { bottom: 80px; } }
+  @media (max-width: 480px) { .top__who { display: none; } }
+
+  .ui-page { max-width: 1120px; margin-inline: auto; width: 100%; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .ui-crumbs { margin-bottom: 4px; } .ui-crumbs a { display: inline-block; padding: 2px 0; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 432px; gap: var(--sp-10); align-items: start; }
+  .pick { display: grid; gap: var(--sp-6); }
+  .pick__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-3); } .pick__top h2, .who h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .plan { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-4); } .plan b { font-weight: var(--fw-medium); } .plan b .ui-badge { margin-left: 6px; }
+  .plan .ui-small { grid-column: 1; } .plan .cost { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-variant-numeric: tabular-nums; } .plan .cost small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .who { display: grid; gap: var(--sp-3); } .who header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--sp-3); }
+  .who ul { padding: 0; list-style: none; border-block: 1px solid var(--line); } .who li + li { border-top: 1px solid var(--line); }
+  .who .ui-choice { padding: 9px 0; align-items: center; } .who .ui-choice > .ui-check { margin: 0; } .who .ui-choice > :last-child { margin-left: auto; text-align: right; }
+
+  /* The sum: two dates, one amount each */
+  .sum { border: 1px solid var(--line-press); border-radius: var(--r-lg); position: sticky; top: var(--sp-6); }
+  .sum:focus { outline: 0; }
+  .sum section { padding: var(--sp-5) var(--sp-6); } .sum section + section { border-top: 1px solid var(--line); }
+  .when { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--sp-4); align-items: baseline; font-variant-numeric: tabular-nums; }
+  .when h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .when strong { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-align: right; }
+  .when dl { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; gap: 4px var(--sp-4); margin-top: var(--sp-1); } .when dt, .when p { color: var(--text-muted); } .when dd { text-align: right; } .when p { grid-column: 1 / -1; text-wrap: pretty; }
+  .what h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .what ul { padding: 0; list-style: none; margin-top: var(--sp-2); display: grid; gap: var(--sp-2); }
+  .what li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; } .what li .ui-icon { margin-top: 2px; color: var(--text-muted); } .what li small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .what h3:not(:first-child) { margin-top: var(--sp-4); }
+  .sum .go { display: grid; gap: var(--sp-3); } .card { display: flex; align-items: center; gap: 8px; min-height: 24px; } .card > span { flex: 1; } .card .ui-icon { color: var(--text-muted); }
+  .done { display: grid; gap: var(--sp-2); } .done h2 { display: flex; gap: 8px; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .done h2 .ui-icon { margin-top: 4px; color: var(--good); }
+  .bar { display: none; }
+  @media (max-width: 860px) {
+    .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .sum { position: static; } .sum section { padding: var(--sp-4); }
+    .pick__top .ui-segment { width: 100%; display: flex; } .pick__top .ui-segment > button { flex: 1; } .sum .go .main { display: none; }
+    .bar:not([hidden]) { position: sticky; bottom: 0; z-index: 4; display: flex; align-items: center; gap: var(--sp-3); padding: 10px var(--sp-4); border-top: 1px solid var(--line-press); background: var(--surface); }
+    .bar p { flex: 1; min-width: 0; line-height: 20px; font-variant-numeric: tabular-nums; } .bar small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+    .who .ui-choice { min-height: 52px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span>
+  <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
+</header>
+<main class="ui-page">
+  <header><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#billing">Settings</a></li><li><a href="#billing">Billing</a></li><li aria-current="page">Change plan</li></ol></nav>
+    <h1>Change plan</h1></header>
+  <div class="cols">
+    <div class="pick">
+      <div><div class="pick__top"><h2 id="list-t">Plans for 12 members</h2><span class="ui-segment" role="group" aria-label="Pay by" id="period"><button value="month" aria-pressed="true">Pay monthly</button><button value="year" aria-pressed="false">Pay yearly</button></span></div>
+        <div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="list-t" id="list"></div></div>
+      <section class="who" id="who" hidden aria-labelledby="who-t"></section>
+    </div>
+    <aside class="sum" id="sum" tabindex="-1" aria-label="What this change costs"></aside>
+  </div>
+</main>
+<div class="bar" id="bar"></div>
+<div class="ui-menu ui-menu--sheet" id="cards" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-card="Visa ending 4471"><i data-ui-icon="check"></i><span>Visa ending 4471</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-card="Mastercard ending 8820"><i data-ui-icon="check"></i><span>Mastercard ending 8820</span></button></div>
+<script>
+// The same business and the same price list in every option of this type.
+const PLANS = [
+  { id: 'starter', name: 'Starter', who: 'One small team, a few projects', month: 24, members: 10, extra: 4, projects: 3, workspaces: 1 },
+  { id: 'pro', name: 'Pro', who: 'A team with several projects', month: 48, members: 24, extra: 4, projects: 8, workspaces: 1 },
+  { id: 'business', name: 'Business', who: 'Several teams in one account', month: 78, members: 60, extra: 1.5, projects: Infinity, workspaces: 5 },
+];
+const US = { name: 'Harrow and Finch', members: 12, projects: 6, workspaces: 1 };
+const today = ui.date.today(), { addDays, addMonths } = ui.date;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const plan = (id) => PLANS.find((p) => p.id === id);
+// The year is said only when it could be mistaken: more than half a year away.
+const day = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}${Math.abs(d - today) > 180 * 864e5 ? ` ${d.getFullYear()}` : ''}`;
+const money = (n) => ui.money(n);
+const count = (n, one, many) => `${n} ${n === 1 ? one : many || `${one}s`}`;
+const per = (period) => (period === 'year' ? 'a year' : 'a month');
+// A year costs ten months. Members above the number included are charged one by one.
+const priceOf = (p, period, members = 0) => (p.month + Math.max(0, members - p.members) * p.extra) * (period === 'year' ? 10 : 1);
+
+const PROJECTS = [['Website relaunch', '48 open tasks', 'Changed today'], ['Bellbird Primary School signage', '21 open tasks', 'Changed today'], ['Spring catalogue', '9 open tasks', 'Changed 23 December'], ['Office move to Collins Street, stage 2', '14 open tasks', 'Changed 22 December'], ['Hiring: senior designer', '3 open tasks', 'Changed 11 December'], ['Brand guidelines', '1 open task', 'Changed 2 October']];
+// What each upgrade brings, and what is lost on the way down, with this customer's own numbers.
+const STEPS = {
+  pro: { get: ['8 active projects', 'Timeline view', 'Time tracking', 'Automations'],
+    lose: [['Automations', '7 are running. They stop.'], ['Time tracking', 'The 1,240 hours you logged stay in your reports.'], ['Timeline view', 'Used in 4 projects.']] },
+  business: { get: ['Up to 5 workspaces', '60 members included', 'Unlimited projects', 'Phone support, 7 am to 6 pm'],
+    lose: [['More than one workspace', ''], ['Phone support', 'Email is answered within one working day.']] },
+};
+const PERIOD = { start: ui.date.fromIso('2026-12-09'), end: ui.date.fromIso('2027-01-09') }; // end: the day of the next payment
+const days = (a, b) => Math.round((b - a) / 864e5), rank = (id) => PLANS.findIndex((p) => p.id === id), round = (n) => Math.round(n * 100) / 100;
+let now, pick, by, keep, card, result, error, missing;
+
+const cost = (id, period = by) => priceOf(plan(id), period, US.members);
+function quote() {
+  if (pick === 'cancel') return { kind: 'cancel' };
+  if (pick === now.id && by === now.by) return { kind: 'same' };
+  const left = days(today, now.end), all = days(now.start, now.end), unused = round(cost(now.id, now.by) * left / all);
+  // Anything that costs less, or a shorter period, waits for the end of what is paid. Anything that costs more starts now.
+  const later = rank(pick) < rank(now.id) || (now.by === 'year' && by === 'month');
+  if (later) return { kind: 'later', today: 0, next: cost(pick), on: now.end };
+  if (by !== now.by) return { kind: 'now', fresh: true, unused, full: cost(pick), today: round(cost(pick) - unused), next: cost(pick), on: addMonths(today, 12), left };
+  const part = round(cost(pick) * left / all);
+  return { kind: 'now', unused, full: part, today: round(part - unused), next: cost(pick), on: now.end, left };
+}
+const tooMany = () => pick !== 'cancel' && US.projects > plan(pick).projects && quote().kind !== 'same';
+
+function lists(q) {
+  const get = [], lose = [], a = rank(now.id), b = rank(pick);
+  for (let i = a + 1; i <= b; i++) get.push(...STEPS[PLANS[i].id].get);
+  for (let i = a; i > b; i--) lose.push(...STEPS[PLANS[i].id].lose);
+  if (tooMany()) lose.unshift([`${US.projects - plan(pick).projects} active projects`, 'You choose which. They are archived, not deleted.']);
+  if (!get.length && !lose.length) return '';
+  return `<section class="what">${get.length ? `<h3>You get</h3><ul>${get.slice(-4).map((x) => `<li>${ui.icon('plus', 'sm')}<span>${x}</span></li>`).join('')}</ul>` : ''}${lose.length ? `<h3>You lose on ${day(q.on)}</h3><ul>${lose.map(([x, why]) => `<li>${ui.icon('minus', 'sm')}<span>${x}${why ? `<small>${why}</small>` : ''}</span></li>`).join('')}</ul>` : ''}</section>`;
+}
+function draw() {
+  $$('#period button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === by)));
+  const held = document.activeElement?.name === 'plan', q = quote(), end = addDays(now.end, -1);
+  $('#list').innerHTML = [...PLANS.map((p) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="plan" value="${p.id}"${pick === p.id ? ' checked' : ''}><span class="plan"><b>${p.name}${p.id === now.id ? '<span class="ui-badge">Current plan</span>' : result?.later && pick === p.id ? `<span class="ui-badge ui-badge--outline">From ${result.nextTitle}</span>` : ''}</b><span class="ui-small ui-muted">${p.projects === Infinity ? 'Unlimited projects' : `${p.projects} projects`}, ${p.workspaces === 1 ? '1 workspace' : `up to ${p.workspaces} workspaces`}</span><span class="cost">${money(cost(p.id))}<small>${per(by)}</small></span></span></label>`),
+    `<label class="ui-choice"><input class="ui-radio" type="radio" name="plan" value="cancel"${pick === 'cancel' ? ' checked' : ''}><span class="plan"><b>Cancel the plan</b><span class="ui-small ui-muted">Use it until ${day(end)}, then pay nothing</span></span></label>`].join('');
+  if (held) $('#list :checked').focus();
+  drawWho(q); drawSum(q, end);
+}
+function drawWho(q) {
+  const el = $('#who'), max = pick === 'cancel' ? 0 : plan(pick).projects, show = !result && tooMany();
+  el.hidden = !show; if (!show) return;
+  const on = keep.size, id = document.activeElement?.dataset?.projects;
+  el.innerHTML = `<header><h2 id="who-t">Which projects stay active?</h2><span class="ui-num ${on > max ? '' : 'ui-muted'}" id="who-n" role="status">${on} of ${max} chosen</span></header>
+    <p class="ui-muted">${plan(pick).name} allows ${max}. The others are archived on ${day(q.on)}: you can read them, and they come back if you upgrade.</p>
+    <ul>${PROJECTS.map(([n, r, u], i) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-projects="${i}"${keep.has(i) ? ' checked' : ''}><span class="ui-two"><span>${n}</span><small>${r}</small></span><span class="ui-small ui-muted">${u}</span></label></li>`).join('')}</ul>
+    <p class="ui-error" id="who-e"${missing ? '' : ' hidden'}>${ui.icon('alert', 'sm')}<span>${on > max ? `${plan(pick).name} allows ${max} projects. Untick ${on - max}.` : `Choose ${max - on} more, or press again to go on with ${on}.`}</span></p>`;
+  if (id) $(`[data-projects="${id}"]`)?.focus();
+}
+function drawSum(q, end) {
+  const el = $('#sum'), bar = $('#bar'), name = pick === 'cancel' ? '' : plan(pick).name, nameNow = plan(now.id).name;
+  bar.hidden = true;
+  if (result) { el.innerHTML = `<section class="done"><h2>${ui.icon('check-circle')}<span>${result.title}</span></h2><p>${result.text}</p></section>
+    <section class="when"><h2>${result.nextTitle}</h2><strong>${result.next}</strong>${result.note ? `<p>${result.note}</p>` : ''}</section><section class="go">${result.back ? `<button class="ui-btn ui-btn--block" data-do="undo">Keep ${nameNow} instead</button>` : ''}<a class="ui-link" href="#billing">Back to billing</a></section>`; return; }
+  if (q.kind === 'same') { el.innerHTML = `<section class="when"><h2>${day(now.end)}</h2><strong>${money(cost(now.id, now.by))}</strong><p>Your next payment for ${nameNow}. Choose another plan to see what it would cost.</p></section>`; return; }
+  const dangerous = q.kind === 'cancel';
+  const label = q.kind === 'now' ? `Pay ${money(q.today)} and change` : dangerous ? `Cancel on ${day(end)}` : `Change on ${day(q.on)}`;
+  const first = q.kind === 'now' ? `<section class="when"><h2>Today</h2><strong>${money(q.today)}</strong><dl><dt>${name}, ${q.fresh ? '12 months' : `${count(q.left, 'day')} to ${day(end)}`}</dt><dd>${money(q.full)}</dd><dt>Unused days of ${nameNow}, already paid</dt><dd>${money(-q.unused)}</dd></dl></section>`
+    : `<section class="when"><h2>Today</h2><strong>${money(0)}</strong><p>${nameNow} is paid until ${day(end)} and stays as it is until then.</p></section>`;
+  const second = dangerous ? `<section class="when"><h2>From ${day(now.end)}</h2><strong>${money(0)}</strong><p>Nothing more is charged. You can export all your data until ${day(addDays(now.end, 90))}.</p></section>`
+    : `<section class="when"><h2>${day(q.on)}</h2><strong>${money(q.next)}</strong><p>Then ${money(q.next)} every ${by === 'year' ? 'year' : 'month'}${cost(pick) > plan(pick).month * (by === 'year' ? 10 : 1) ? `: ${name} and ${US.members - plan(pick).members} extra members` : ''}. Prices include GST.</p></section>`;
+  const button = (c) => `<button class="ui-btn ui-btn--lg ${dangerous ? 'ui-btn--danger' : 'ui-btn--primary'} ${c}" data-do="go"><span>${label}</span></button>`;
+  el.innerHTML = first + second + (dangerous ? '' : lists(q)) + `<section class="go">
+    ${error ? `<div class="ui-alert ui-alert--bad" role="alert">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${error} was declined</p><p>Nothing was charged and you are still on ${nameNow}. Ask your bank, or use another card.</p></div></div>` : ''}
+    ${q.kind === 'now' ? `<div class="card">${ui.icon('card')}<span>${card}</span><button class="ui-btn ui-btn--sm" data-ui-menu="cards" data-ui-align="end">Use another card</button></div>` : ''}
+    ${button('ui-btn--block main')}</section>`;
+  bar.hidden = false; bar.innerHTML = `<p><small>${dangerous ? 'Nothing more to pay' : `Then ${money(q.next)} ${per(by)}`}</small>Today <b>${money(q.today || 0)}</b></p>${button('')}`;
+  $('span', $('button', bar)).textContent = q.kind === 'now' ? 'Pay and change' : dangerous ? 'Cancel the plan' : `Change on ${day(q.on)}`;
+}
+function go(b) {
+  if (b.getAttribute('aria-busy') === 'true') return;
+  const q = quote(), max = pick === 'cancel' ? 0 : plan(pick).projects;
+  if (tooMany() && (keep.size > max || (keep.size < max && !missing))) { missing = true; draw(); $('#who-e').scrollIntoView({ block: 'center' }); $('#who [data-projects="0"]').focus({ preventScroll: true }); ui.say($('#who-e').textContent); return; }
+  b.setAttribute('aria-busy', 'true');
+  setTimeout(() => {
+    if (q.kind === 'now' && declines && card.startsWith('Visa')) { error = card; draw(); $('#sum [role=alert]').scrollIntoView({ block: 'center' }); return; }
+    const end = addDays(now.end, -1), was = plan(now.id).name, name = pick === 'cancel' ? '' : plan(pick).name;
+    if (q.kind === 'cancel') result = { title: `Your plan ends on ${day(end)}`, text: `Everything works until then. We sent this to imogen@harrowfinch.example.`, nextTitle: 'Next payment', next: 'None', note: `Your data can be exported until ${day(addDays(now.end, 90))}.`, back: true };
+    else if (q.kind === 'later') result = { title: `${name} starts on ${day(q.on)}`, text: `You keep ${was} until ${day(end)}.${tooMany() ? ` ${US.projects - keep.size} projects are archived then.` : ''}`, nextTitle: day(q.on), next: money(q.next), back: true, later: true };
+    else { result = { title: `You are on ${name}`, text: `${money(q.today)} was paid with ${card}. The receipt is in your email.`, nextTitle: day(q.on), next: money(q.next), note: `The next payment, then every ${by === 'year' ? 'year' : 'month'}.` }; now = { id: pick, by, start: q.fresh ? today : now.start, end: q.on }; }
+    error = ''; draw(); const s = $('#sum'); s.focus({ preventScroll: true }); if (innerWidth <= 860) s.scrollIntoView({ block: 'start' }); ui.say(result.title);
+  }, 700);
+}
+let declines = false;
+$('#list').addEventListener('change', (e) => { pick = e.target.value; result = null; error = ''; missing = false; draw(); const q = quote(); ui.say(q.kind === 'same' ? 'Current plan' : `Today ${money(q.today || 0)}`); });
+$('#period').addEventListener('ui:change', (e) => { by = e.detail.value; result = null; error = ''; draw(); });
+$('#who').addEventListener('change', (e) => { const i = +e.target.dataset.projects; e.target.checked ? keep.add(i) : keep.delete(i); if (keep.size === plan(pick).projects) missing = false; else if (keep.size > plan(pick).projects) missing = true; drawWho(quote()); });
+$('#cards').addEventListener('click', (e) => { const b = e.target.closest('[data-card]'); if (!b) return; card = b.dataset.card; $$('#cards [data-card]').forEach((x) => x.setAttribute('aria-checked', String(x === b))); error = ''; draw(); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]');
+  if (e.target.closest('a[href="#billing"]')) e.preventDefault();
+  if (!b) return;
+  if (b.dataset.do === 'undo') { result = null; pick = now.id; by = now.by; missing = false; draw(); ui.toast(`Nothing changes. You stay on ${plan(now.id).name}.`); $('#list :checked').focus(); } else go(b);
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state, q = new URLSearchParams(location.search);
+  now = { id: plan(q.get('from')) ? q.get('from') : 'pro', by: q.get('from') && q.get('by') === 'year' ? 'year' : 'month', ...PERIOD };
+  if (now.by === 'year') now.end = addMonths(PERIOD.start, 12);
+  pick = plan(q.get('to')) ? q.get('to') : { 'over-limit': 'starter', down: 'starter', cancel: 'cancel', 'no-change': now.id }[s] || 'business';
+  by = now.by; if (s === 'yearly') by = 'year';
+  keep = new Set(s === 'down' ? [0, 1, 2] : []); card = 'Visa ending 4471'; result = null; missing = false; declines = s === 'declined'; error = declines ? card : '';
+  draw();
+  if (s === 'done') { const q2 = quote(); result = { title: 'You are on Business', text: `${money(q2.today)} was paid with ${card}. The receipt is in your email.`, nextTitle: day(q2.on), next: money(q2.next), note: 'The next payment, then every month.' }; now = { ...now, id: 'business' }; draw(); }
+});
+</script>
+</body>
+</html>

@@ -579,14 +579,14 @@ Not separate options. Vary these yourself.
 - Sign-up and joining (`sign-up`): Get an account and reach the first useful thing, with as little asking as possible. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md)
 - checkouts (not in the index yet)
 - invoice-editors (not in the index yet)
-- settings-pages (not in the index yet)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
 - product-editors (not in the index yet)
 - pay-runs (not in the index yet)
 
 ## Goes with
 
 - Text fields (`text-fields`): Type a short or long piece of text and know at once whether it is what was wanted. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md)
-- Number, money and slider fields (`number-fields`): Set a quantity, an amount or a range, exactly or roughly, and be sure it was understood. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md)
+- Number, money and slider fields (`number-fields`): Let someone enter a number, an amount of money or a range. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md)
 - date-ranges (not in the index yet)
 - Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md)
 - saving-changes (not in the index yet)

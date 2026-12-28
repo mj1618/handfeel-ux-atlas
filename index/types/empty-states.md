@@ -368,7 +368,7 @@ Each record takes two rows: the name, and below it the four short cells. The key
 
 **Also consider**
 
-- line-items/keyboard-grid (not in the index yet)
+- Line item grid (`line-items/keyboard-grid`): A table you type straight into; Enter starts the next line. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/keyboard-grid.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/keyboard-grid.jpg)
 - First use, one step (`empty-states/first-use-one-step`): Says what will be here and gives the one action that begins it. Nothing else is on the page until there is something to use it on. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/first-use-one-step.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/first-use-one-step.jpg)
 - imports-exports/paste-it (not in the index yet)
 
@@ -449,7 +449,7 @@ The same, with the tabs across the top. The picture and two lines fit without sc
 **Also consider**
 
 - triage-queues/later-with-a-date (not in the index yet)
-- notification-centres/inbox-to-work-through (not in the index yet)
+- Notification inbox page (`notification-centres/inbox-to-work-through`): A list with the open item beside it. Mark each one Done or Later. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel/web/feedback/notification-centres/inbox-to-work-through.html), [picture](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/inbox-to-work-through.jpg)
 - First use, one step (`empty-states/first-use-one-step`): Says what will be here and gives the one action that begins it. Nothing else is on the page until there is something to use it on. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/first-use-one-step.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/first-use-one-step.jpg)
 
 ### 6. An example, filled in (`empty-states/example-filled-in`)
@@ -644,7 +644,7 @@ Not separate options. Vary these yourself.
 - dashboards (not in the index yet)
 - search-boxes (not in the index yet)
 - support-inboxes (not in the index yet)
-- notification-centres (not in the index yet)
+- Notification centres (`notification-centres`): Show people what is new, and take them to it. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md)
 - integrations (not in the index yet)
 
 ## Goes with

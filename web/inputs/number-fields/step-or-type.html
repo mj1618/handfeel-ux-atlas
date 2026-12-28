@@ -3,57 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Step or type: how many sacks</title>
+<title>Number stepper</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .stage { max-width: 440px; margin: 0 auto; padding: 40px 20px 48px; display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
-  .stage > header p { margin: 2px 0 0; }
-  .stage { max-width: 600px; }
-  .line { display: grid; grid-template-columns: minmax(0, 1fr) auto 88px; gap: 0 var(--sp-5); align-items: start; padding: var(--sp-4) var(--sp-5); border-bottom: 1px solid var(--line); }
-  .line h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
-  .line p { margin: 0; }
-  .line > .ui-num { text-align: right; line-height: var(--h-lg); }
-  .side { display: grid; justify-items: center; } .txt { padding-top: 1px; }
-  .ui-stepper { touch-action: manipulation; }
-  .ui-stepper .ui-btn { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .stage { max-width: 420px; margin: 0 auto; padding: 48px 24px; display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); }
+  .cap { display: block; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  body { background: var(--surface); }
+  @media (max-width: 480px) { .stage { padding: 24px 16px; } }
+  .stage { max-width: 760px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--sp-8); }
+  .ui-stepper { width: max-content; }
+  .ui-stepper .ui-btn { --_h: calc(var(--h-xl) - 2px); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .ui-stepper .ui-btn[aria-disabled="true"] { background: none; }
-  .ui-stepper:has([aria-invalid="true"]) { border-color: var(--bad); }
-  .ui-stepper:has([aria-invalid="true"]):focus-within { box-shadow: inset 0 0 0 1px var(--bad); border-color: var(--bad); }
-  .under { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); text-align: center; padding-top: 4px; } .under:empty { display: none; }
+  .ui-stepper > .ui-input.ui-input { width: 64px; height: calc(var(--h-xl) - 2px); font-size: var(--fs-16); }
+  .ui-stepper:has([aria-invalid="true"]), .ui-stepper:has([aria-invalid="true"]):focus-within { border-color: var(--bad); box-shadow: none; }
   .msg { display: flex; flex-wrap: wrap; gap: 4px 16px; min-height: 18px; }
   .msg > p { flex: 1 0 100%; }
   .msg .ui-btn--link { height: 24px; font-size: var(--fs-13); padding: 0; }
   .note { margin: 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--warn); }
   .note .ui-icon { margin-top: 1px; }
-  .line > .msg { grid-column: 1 / -1; justify-content: flex-end; min-height: 0; text-align: right; }
-  .line > .msg > p { justify-content: flex-end; }
-  .line > .msg:not(:empty) { padding-top: 4px; }
-  .line.is-off h2, .line.is-off .ui-num { color: var(--text-muted); }
-  .sum { display: flex; align-items: baseline; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5); }
-  .sum b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; margin-left: auto; }
-  .ui-card__foot { padding-inline: var(--sp-5); justify-content: flex-end; }
-  @media (max-width: 480px) {
-    .stage { padding: 20px 16px 40px; }
-    .line { grid-template-columns: minmax(0, 1fr) auto; padding-inline: var(--sp-4); row-gap: 0; }
-    .line > .txt { grid-column: 1; } .line > .ui-num { grid-column: 2; grid-row: 1; line-height: 20px; } .side { display: contents; }
-    .line > .ctl { grid-column: 2; grid-row: 2; margin-top: 10px; } .under { grid-column: 1; grid-row: 2; align-self: center; text-align: left; font-size: var(--fs-13); padding-top: 10px; }
-    .sum { padding-inline: var(--sp-4); } .ui-card__foot > .ui-btn { flex: 1; } .ui-card__foot { padding-inline: var(--sp-4); }
-  }
+  .msg { min-height: 46px; align-content: start; }
+  @media (max-width: 480px) { .msg { min-height: 18px; } }
 </style>
 </head>
 <body>
-<main class="stage">
-  <header><h1 class="ui-title">Your order</h1><p class="ui-muted">Low Meadow Farm, delivered Tue 12 January</p></header>
-  <form class="ui-card" id="form" novalidate>
-    <div id="lines"></div>
-    <div class="sum"><span id="count"></span><b class="ui-num" id="total"></b></div>
-    <div class="ui-card__foot"><button class="ui-btn ui-btn--primary" id="go">Place order</button></div>
-  </form>
-</main>
+<main class="stage" id="all"></main>
 <script>
   const $ = (id) => document.getElementById(id);
   const fmt = (n, places = 2) => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-AU', { minimumFractionDigits: places, maximumFractionDigits: places });
@@ -94,105 +71,63 @@
   }
   const DELAY = 400, SLOW = 125, FAST = 50, SPEED_UP_AFTER = 8;
   const items = [
-    { id: 'oats', name: 'Winterbourne oats, 25 kg sack', one: 'sack', many: 'sacks', price: 42.5, pack: 6, left: 40, more: 'More on 14 January.', n: 12 },
-    { id: 'clover', name: 'Crimson clover, 25 kg sack', one: 'sack', many: 'sacks', price: 186, pack: 1, left: 3, more: 'More on 14 January.', n: 2 },
-    { id: 'phacelia', name: 'Phacelia, bee and butterfly mix, untreated, 500 g bag', one: 'bag', many: 'bags', price: 48, pack: 1, left: 260, more: '', n: 1 }];
-  const most = (i) => Math.floor(i.left / i.pack) * i.pack;
-  const units = (i, n) => `${n.toLocaleString('en-AU')} ${n === 1 ? i.one : i.many}`;
-  const whyMost = (i) => (i.pack > 1 ? `${i.left} left, sold in packs of ${i.pack}, so ${most(i)} is the most.` : `${most(i)} is all we have left.`) + (i.more ? ' ' + i.more : '');
+    { id: 'qty', cap: 'Ordinary', label: 'Quantity', n: 3, min: 1, max: 99, pack: 1, help: 'Press, hold or type', top: '99 is the most in one order.' },
+    { id: 'stock', cap: 'At the limit', label: 'Quantity', n: 5, min: 1, max: 5, pack: 1, help: '5 in stock', top: 'Only 5 in stock.' },
+    { id: 'pack', cap: 'In packs of 6', label: 'Mugs', n: 12, min: 6, max: 60, pack: 6, help: '', top: '60 is the most in one order.' }];
+  const icon = (n) => ui.icon(n, 'sm');
+  $('all').innerHTML = items.map((i) => `<div class="ui-field"><span class="cap">${i.cap}</span><label class="ui-label" for="${i.id}">${i.label}</label>
+    <div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-by="-1" aria-label="${i.pack === 1 ? 'One' : i.pack} fewer">${icon('minus')}</button><input class="ui-input" id="${i.id}" role="spinbutton" inputmode="numeric" autocomplete="off" aria-valuemin="${i.min}" aria-valuemax="${i.max}" aria-describedby="${i.id}-m"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-by="1" aria-label="${i.pack === 1 ? 'One' : i.pack} more">${icon('plus')}</button></div><div class="msg" id="${i.id}-m"></div></div>`).join('');
 
-  $('lines').innerHTML = items.map((i) => `<section class="line" id="${i.id}-row" aria-label="${ui.escape(i.name)}">
-    <div class="txt"><h2>${ui.escape(i.name)}</h2><p class="ui-small ui-muted">$${fmt(i.price)} a ${i.one}</p></div>
-    <div class="side"><div class="ctl" id="${i.id}-ctl"></div><span class="under" id="${i.id}-under"></span></div><span class="ui-num" id="${i.id}-amt"></span><div class="msg" id="${i.id}-m"></div></section>`).join('');
-
-  function control(i) {
-    $(i.id + '-ctl').innerHTML = i.off ? `<button class="ui-btn" type="button">Put back ${i.was}</button>`
-      : `<div class="ui-stepper" role="group" aria-label="Quantity"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-by="-1"></button><input class="ui-input" id="${i.id}" role="spinbutton" inputmode="numeric" autocomplete="off" aria-label="${ui.escape(i.name)}, how many ${i.many}" aria-describedby="${i.id}-under ${i.id}-m"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-by="1">${ui.icon('plus', 'sm')}</button></div>`;
-    if (i.off) $(i.id + '-ctl').firstChild.onclick = () => { i.off = false; i.n = i.kept = i.was; control(i); draw(i); $(i.id).focus(); tell(i); };
-    else wire(i);
-  }
-
-  /** Everything that follows from the number. The field itself is only written when the person is not typing in it. */
+  const rest = (i) => (i.pack > 1 && i.n < i.max ? `${i.n / i.pack} ${i.n === i.pack ? 'pack' : 'packs'} of ${i.pack}` : i.n >= i.max ? i.top : i.help);
   function draw(i, write = true) {
-    const row = $(i.id + '-row'); row.classList.toggle('is-off', !!i.off);
-    $(i.id + '-amt').textContent = i.off ? 'Taken off' : i.error ? 'Not counted' : `$${fmt(i.n * i.price)}`;
-    $(i.id + '-under').textContent = i.off || i.error ? '' : i.pack > 1 ? `${i.n / i.pack} ${i.n === i.pack ? 'pack' : 'packs'} of ${i.pack}` : i.left < 10 ? `${i.left} left` : '';
-    if (!i.off) {
-      const el = $(i.id), [less, more] = row.querySelectorAll('[data-by]'), last = i.n === i.pack;
-      if (write) el.value = i.n;
-      el.setAttribute('aria-valuenow', i.n); el.setAttribute('aria-valuemin', 0); el.setAttribute('aria-valuemax', most(i)); el.setAttribute('aria-valuetext', units(i, i.n));
-      less.innerHTML = ui.icon(last ? 'trash' : 'minus', 'sm'); less.setAttribute('aria-label', last ? `Take off the order` : `${i.pack} fewer`);
-      more.setAttribute('aria-label', `${i.pack} more`); more.setAttribute('aria-disabled', i.n >= most(i));
-    }
-    const n = items.filter((x) => !x.off).length, on = items.filter((x) => !x.off && !x.error);
-    $('count').textContent = on.length < n ? `Counting ${on.length} of ${n} seeds` : n ? `${n} ${n === 1 ? 'seed' : 'seeds'}, including GST` : 'Nothing on this order';
-    $('total').textContent = `$${fmt(on.reduce((t, x) => t + x.n * x.price, 0))}`;
-    if (!n) $('go').setAttribute('aria-disabled', 'true'); else $('go').removeAttribute('aria-disabled');
+    const el = $(i.id), [less, more] = el.parentElement.querySelectorAll('[data-by]');
+    if (write) el.value = i.n;
+    el.setAttribute('aria-valuenow', i.n); less.setAttribute('aria-disabled', i.n <= i.min); more.setAttribute('aria-disabled', i.n >= i.max);
+    i.error = false; put(i.id, 'help', rest(i));
   }
-  let quiet; const tell = (i) => { clearTimeout(quiet); quiet = setTimeout(() => hf.announce(`${units(i, i.n)}. Order ${$('total').textContent}.`), 500); };
-  const clear = (i) => { $(i.id + '-m').replaceChildren(); $(i.id)?.removeAttribute('aria-invalid'); i.error = false; };
-  const say = (i, kind, text, acts) => { i.error = kind === 'bad'; if (i.error) { i.n = i.kept; draw(i, false); } put(i.id, kind, text, acts); };
-  function setTo(i, n) { clear(i); i.n = i.kept = n; draw(i); tell(i); if (n >= most(i)) say(i, 'help', whyMost(i)); }
-  function takeOff(i) { clear(i); i.was = i.kept; i.off = true; control(i); draw(i); $(i.id + '-ctl').firstChild.focus(); hf.announce(`${i.name} taken off.`); }
+  let quiet; const tell = (i) => { clearTimeout(quiet); quiet = setTimeout(() => hf.announce(`${i.n}. ${rest(i)}`), 500); };
+  const setTo = (i, n) => { i.n = i.kept = n; draw(i); tell(i); };
+  const bad = (i, text, options) => { i.n = i.kept; i.error = true; put(i.id, 'bad', text, options.map((v) => [`Use ${v}`, () => setTo(i, v)])); };
 
-  /** One step. After an odd number it goes to the next whole pack in that direction. Returns false when it can go no further. */
-  function step(i, dir, times = 1, held = false) {
+  /** One step. From an odd number it goes to the next whole pack that way. False when it can go no further. */
+  function step(i, dir, times = 1) {
     const typed = Number($(i.id).value), from = i.error && Number.isFinite(typed) && $(i.id).value.trim() ? typed : i.n;
-    let to = dir > 0 ? (Math.floor(from / i.pack) + times) * i.pack : (Math.ceil(from / i.pack) - times) * i.pack;
-    if (to <= 0) { if (held || from > i.pack) { setTo(i, i.pack); return false; } takeOff(i); return false; }
-    const end = to >= most(i); setTo(i, Math.min(to, most(i))); return !(dir > 0 && end);
+    const to = dir > 0 ? (Math.floor(from / i.pack) + times) * i.pack : (Math.ceil(from / i.pack) - times) * i.pack, n = Math.min(i.max, Math.max(i.min, to));
+    setTo(i, n); return n === to && n !== i.min && n !== i.max;
   }
-
   function settle(i) {
-    if (i.off) return;
-    const el = $(i.id), text = el.value.replace(/[\s,]/g, ''), n = Number(text), use = (v) => [`Make it ${v}`, () => setTo(i, v)];
-    if (text === String(i.kept) && !i.error) { i.n = i.kept; draw(i); return; }
-    if (!text) return say(i, 'bad', 'How many would you like?', [[`Put back ${i.kept}`, () => setTo(i, i.kept)]]);
-    if (!/^-?\d*\.?\d+$/.test(text)) return say(i, 'bad', `“${el.value.trim()}” is not a number.`, [[`Put back ${i.kept}`, () => setTo(i, i.kept)]]);
-    if (n < 0) return say(i, 'bad', 'You cannot order fewer than none.', [[`Put back ${i.kept}`, () => setTo(i, i.kept)]]);
-    if (n === 0) return takeOff(i);
-    if (n > most(i)) return say(i, 'bad', whyMost(i), [use(most(i))]);
-    const low = Math.floor(n / i.pack) * i.pack, high = low + i.pack;
-    if (n !== low) return say(i, 'bad', i.pack > 1 ? `Sold in packs of ${i.pack}.` : `Whole ${i.many} only.`, [low, high].filter((v) => v > 0 && v <= most(i)).map(use));
+    const el = $(i.id), text = el.value.replace(/[\s,]/g, ''), n = Number(text);
+    if (text === String(i.kept) && !i.error) return setTo(i, i.kept);
+    if (!/^-?(\d+\.?\d*|\.\d+)$/.test(text)) return bad(i, 'Enter a number.', [i.kept]);
+    if (n > i.max) return bad(i, i.top, [i.max]);
+    if (n < i.min) return bad(i, `${i.min} is the least.`, [i.min]);
+    const low = Math.floor(n / i.pack) * i.pack;
+    if (n !== low) return bad(i, i.pack > 1 ? `Sold in packs of ${i.pack}.` : 'Whole numbers only.', [low, low + i.pack].filter((v) => v >= i.min && v <= i.max));
     setTo(i, n);
   }
 
-  function wire(i) {
-    const el = $(i.id); let start = '';
-    el.addEventListener('focus', () => { start = el.value; });
-    el.addEventListener('input', () => {
-      clear(i); const n = Number(el.value);
-      if (/^\d+$/.test(el.value.trim()) && n > 0 && n % i.pack === 0 && n <= most(i)) { i.n = n; draw(i, false); }
-    });
-    leaving.on(el, () => settle(i));
-    el.addEventListener('keydown', (e) => {
-      const by = { ArrowUp: 1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key];
-      if (by) { e.preventDefault(); if (by < 0 && i.n <= i.pack && !i.error) return say(i, 'help', `Type 0 to take it off.`); step(i, Math.sign(by), Math.abs(by), true); el.select(); }
-      else if (e.key === 'Escape' && el.value !== start) { e.preventDefault(); el.value = start; const n = Number(start); if (n > 0) setTo(i, n); el.select(); }
-    });
-    for (const b of el.parentElement.querySelectorAll('[data-by]')) {
-      const dir = Number(b.dataset.by); let timer, count = 0;
-      const stop = () => { clearTimeout(timer); };
-      const again = () => { count += 1; if (step(i, dir, 1, true)) timer = setTimeout(again, count > SPEED_UP_AFTER ? FAST : SLOW); };
-      b.addEventListener('pointerdown', (e) => { if (e.button) return; count = 0; stop(); timer = setTimeout(again, DELAY); });
-      for (const t of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(t, stop);
-      b.addEventListener('contextmenu', (e) => e.preventDefault());
-      b.addEventListener('click', () => { const held = count > 0; count = 0; if (!held) step(i, dir); });
-    }
-  }
-
-  $('form').addEventListener('submit', (e) => {
-    e.preventDefault(); leaving.flush(); items.forEach(settle);
-    const on = items.filter((i) => !i.off), wrong = on.find((i) => i.error);
-    if (wrong) return $(wrong.id).focus();
-    if (on.length) ui.toast(`Order placed for ${$('total').textContent}`);
-  });
-
   addEventListener('DOMContentLoaded', () => {
-    items.forEach((i) => { i.kept = i.n; control(i); draw(i); });
-    const [oats, clover, phacelia] = items;
-    ({ 'at-limit': () => { setTo(oats, 36); setTo(clover, 3); }, typed: () => { $('oats').value = 20; settle(oats); }, 'too-many': () => { $('oats').value = 60; settle(oats); }, 'taken-off': () => takeOff(phacelia) })[ui.state]?.();
-    if (document.activeElement !== document.body) document.activeElement.blur();
+    for (const i of items) {
+      const el = $(i.id); let start = ''; i.kept = i.n; draw(i);
+      el.addEventListener('focus', () => { start = el.value; });
+      el.addEventListener('input', () => { el.removeAttribute('aria-invalid'); const n = Number(el.value); if (/^\d+$/.test(el.value.trim()) && n >= i.min && n <= i.max && n % i.pack === 0) { i.n = n; draw(i, false); } });
+      leaving.on(el, () => settle(i));
+      el.addEventListener('keydown', (e) => {
+        const by = { ArrowUp: 1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key];
+        if (by) { e.preventDefault(); step(i, Math.sign(by), Math.abs(by)); el.select(); }
+        else if (e.key === 'Enter') settle(i); else if (e.key === 'Escape' && el.value !== start) { e.preventDefault(); el.value = start; settle(i); el.select(); }
+      });
+      for (const b of el.parentElement.querySelectorAll('[data-by]')) {
+        const dir = Number(b.dataset.by); let timer, count = 0;
+        const stop = () => clearTimeout(timer), again = () => { count += 1; if (step(i, dir)) timer = setTimeout(again, count > SPEED_UP_AFTER ? FAST : SLOW); };
+        b.addEventListener('pointerdown', (e) => { if (e.button) return; count = 0; stop(); timer = setTimeout(again, DELAY); });
+        for (const t of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(t, stop);
+        b.addEventListener('contextmenu', (e) => e.preventDefault());
+        b.addEventListener('click', () => { const held = count > 0; count = 0; if (!held) step(i, dir); });
+      }
+    }
+    const type = (i, t) => { $(i.id).value = t; settle(i); }, [qty, stock, pack] = items;
+    ({ 'not-a-pack': () => type(pack, '20'), 'too-many': () => type(stock, '8') })[ui.state]?.();
   });
 </script>
 </body>

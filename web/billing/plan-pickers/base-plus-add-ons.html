@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build your plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); }
+  .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } }
+  @media (max-width: 860px) { body:has(> .bar) .ui-toasts { bottom: 80px; } }
+  @media (max-width: 480px) { .top__who { display: none; } }
+
+  .ui-page { max-width: 1120px; margin-inline: auto; width: 100%; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .lead { margin-top: 4px; color: var(--text-muted); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 376px; gap: var(--sp-10); align-items: start; }
+  .parts { display: grid; gap: var(--sp-8); } .parts h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; margin-bottom: var(--sp-2); }
+  .rows { border-top: 1px solid var(--line-press); }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto 84px; gap: 2px var(--sp-5); align-items: center; min-height: 64px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .row > div:first-child, .row label { min-width: 0; } .row b, .row div > label { font-weight: var(--fw-medium); } .row p { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-wrap: pretty; }
+  .row .cost { text-align: right; font-variant-numeric: tabular-nums; } .row .cost small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  label.row { cursor: pointer; } label.row .cost { align-self: start; } label.row:hover { background: var(--wash-1); } .row .tick { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; } .row .tick .ui-check { margin-top: 1px; }
+  .row > div:first-child:not(.has-ctl) { grid-column: 1 / 3; } .row .cost { grid-column: 3; }
+  .row .also:not([hidden]) { display: flex; gap: 6px; margin-top: 4px; color: var(--text); } .row .also .ui-icon { color: var(--text-muted); margin-top: 1px; }
+
+  .bill { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-6); display: grid; gap: var(--sp-4); position: sticky; top: var(--sp-6); }
+  .bill h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bill .ui-totals dt { color: var(--text); } .bill .ui-totals .quiet, .bill .ui-totals .quiet + dd { color: var(--text-muted); } .bill .ui-totals > dt { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; } .bill dt s { color: var(--text-muted); }
+  .bar { display: none; }
+  @media (max-width: 860px) {
+    .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .parts { gap: var(--sp-6); } .bill { position: static; padding: var(--sp-4); } .bill .act { display: none; }
+    .bar { position: sticky; bottom: 0; z-index: 4; display: flex; align-items: center; gap: var(--sp-3); padding: 10px var(--sp-4); border-top: 1px solid var(--line-press); background: var(--surface); }
+    .bar p { flex: 1; min-width: 0; line-height: 20px; font-variant-numeric: tabular-nums; } .bar small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .bar b { font-size: var(--fs-16); }
+  }
+  @media (max-width: 560px) {
+    .row { grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); } .row > div:first-child:not(.has-ctl) { grid-column: 1; } .row .cost { grid-column: 2; align-self: start; }
+    .row .has-ctl ~ .cost { grid-column: 1 / -1; justify-self: start; display: flex; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span>
+  <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
+</header>
+<main class="ui-page">
+  <header><h1 id="title"></h1><p class="lead" id="lead"></p></header>
+  <div class="cols">
+    <div class="parts">
+      <section aria-labelledby="t1"><h2 id="t1">Base plan</h2><div class="rows"><div class="row"><div><b>Worklist</b><p>Boards, lists, calendar, comments and files. For 24 members, 3 projects and 1 workspace.</p></div><div class="cost">$24.00<small>a month</small></div></div></div></section>
+      <section aria-labelledby="t2"><h2 id="t2">Limits</h2><div class="rows" id="sizes"></div></section>
+      <section aria-labelledby="t3"><h2 id="t3">Add-ons</h2><div class="rows" id="extras"></div></section>
+    </div>
+    <aside class="bill" id="bill" aria-label="Your total"></aside>
+  </div>
+</main>
+<div class="bar" id="bar"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="pay" aria-labelledby="pay-title">
+  <button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pay-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body" id="pay-body"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" id="pay-go" autofocus></button></div>
+</dialog>
+<script>
+// The same business and the same price list in every option of this type.
+const PLANS = [
+  { id: 'starter', name: 'Starter', who: 'One small team, a few projects', month: 24, members: 10, extra: 4, projects: 3, workspaces: 1 },
+  { id: 'pro', name: 'Pro', who: 'A team with several projects', month: 48, members: 24, extra: 4, projects: 8, workspaces: 1 },
+  { id: 'business', name: 'Business', who: 'Several teams in one account', month: 78, members: 60, extra: 1.5, projects: Infinity, workspaces: 5 },
+];
+const US = { name: 'Harrow and Finch', members: 12, projects: 6, workspaces: 1 };
+const today = ui.date.today(), { addDays, addMonths } = ui.date;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const plan = (id) => PLANS.find((p) => p.id === id);
+// The year is said only when it could be mistaken: more than half a year away.
+const day = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}${Math.abs(d - today) > 180 * 864e5 ? ` ${d.getFullYear()}` : ''}`;
+const money = (n) => ui.money(n);
+const count = (n, one, many) => `${n} ${n === 1 ? one : many || `${one}s`}`;
+const per = (period) => (period === 'year' ? 'a year' : 'a month');
+// A year costs ten months. Members above the number included are charged one by one.
+const priceOf = (p, period, members = 0) => (p.month + Math.max(0, members - p.members) * p.extra) * (period === 'year' ? 10 : 1);
+
+// The last step before money moves: what today, what later, with which card.
+let paying = null;
+function confirmPay(o, by) {
+  paying = o;
+  const show = o.show || money;
+  $('#pay-title').textContent = o.title;
+  $('#pay-body').innerHTML = `
+    <dl class="ui-totals">${o.lines.map(([k, v]) => `<dt>${ui.escape(k)}</dt><dd>${ui.escape(v)}</dd>`).join('')}
+      <div class="ui-totals__sum"><dt>To pay today</dt><dd>${show(o.total)}</dd></div>
+      <dt>Includes ${o.taxName || 'GST'}</dt><dd>${show(o.tax || o.total / 11)}</dd></dl>
+    ${o.warn ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p>${ui.escape(o.warn)}</p></div></div>` : ''}
+    <p>Then ${o.after}. Cancel any time in Settings, Billing.</p>
+    <p class="ui-row"><i data-ui-icon="card"></i>Visa ending 4471</p>`;
+  $('#pay-go').innerHTML = `<span>Pay ${show(o.total)}</span>`;
+  ui.open('pay', by);
+}
+$('#pay-go').addEventListener('click', (e) => {
+  const b = e.currentTarget;
+  if (b.getAttribute('aria-busy') === 'true') return;
+  b.setAttribute('aria-busy', 'true');
+  setTimeout(() => { b.removeAttribute('aria-busy'); ui.close('pay', 'paid'); paying.done(); }, 700);
+});
+
+// One base price and parts with a price each, for the same customer. There are no plans here.
+const BASE = 24;
+const SIZES = [
+  { id: 'members', name: 'Team members', one: 'member', many: 'members', has: 24, max: 90, price: 1.5 },
+  { id: 'projects', name: 'Active projects', one: 'project', many: 'projects', has: 3, max: 40, price: 2 },
+  { id: 'workspaces', name: 'Workspaces', one: 'workspace', many: 'workspaces', has: 1, max: 5, price: 20 },
+];
+const EXTRAS = [
+  { id: 'time', name: 'Time tracking', text: 'Log hours on tasks and see them in reports.', price: 6 },
+  { id: 'invoices', name: 'Client invoices', text: 'Turn logged hours into an invoice.', price: 5, needs: 'time' },
+  { id: 'automations', name: 'Automations', text: 'Rules that assign, move and remind for you.', price: 8 },
+  { id: 'timeline', name: 'Timeline view', text: 'See projects as bars over time.', price: 9 },
+  { id: 'forms', name: 'Request forms', text: 'Let others send you work through a form.', price: 4 },
+];
+let size, on, had = null, also = '', bought = false;
+const extra = (id) => EXTRAS.find((x) => x.id === id), next = ui.date.fromIso('2027-01-09');
+const total = (z, set) => BASE + SIZES.reduce((n, s) => n + Math.max(0, z[s.id] - s.has) * s.price, 0) + EXTRAS.reduce((n, x) => n + (set.has(x.id) ? x.price : 0), 0);
+const changed = () => had && (SIZES.some((s) => had.size[s.id] !== size[s.id]) || EXTRAS.some((x) => had.on.has(x.id) !== on.has(x.id)));
+
+function build() {
+  $('#sizes').innerHTML = SIZES.map((s) => `<div class="row"><div class="has-ctl"><label for="z-${s.id}">${s.name}</label><p>${s.has} included, then ${money(s.price)} each</p></div><div class="ctl"><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One ${s.one} fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="z-${s.id}" type="number" min="1" max="${s.max}" value="${size[s.id]}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One ${s.one} more">${ui.icon('plus', 'sm')}</button></div></div><div class="cost" id="c-${s.id}"></div></div>`).join('');
+  $('#extras').innerHTML = EXTRAS.map((x) => `<label class="row"><div class="tick"><input class="ui-check" type="checkbox" id="x-${x.id}" aria-labelledby="n-${x.id}" aria-describedby="p-${x.id}"><div><b id="n-${x.id}">${x.name}</b><p id="p-${x.id}">${x.text}</p><p class="also" id="a-${x.id}" hidden></p></div></div><div class="cost">${money(x.price)}<small>a month</small></div></label>`).join('');
+}
+function draw() {
+  for (const s of SIZES) { const n = Math.max(0, size[s.id] - s.has); $(`#c-${s.id}`).innerHTML = n ? `${money(n * s.price)}<small>a month</small>` : '<small>Included</small>'; }
+  for (const x of EXTRAS) { $(`#x-${x.id}`).checked = on.has(x.id); const a = $(`#a-${x.id}`); a.hidden = also !== x.id; a.innerHTML = also === x.id ? `${ui.icon('info', 'sm')}<span>Added too, because invoices are made from logged hours.</span>` : ''; }
+  $('#title').textContent = had ? 'Change your plan' : 'Build your plan';
+  $('#lead').textContent = had ? 'Add-ons work at once and are free until 9 January. What you remove works until then.' : `Your trial has ended. Set for your 12 members and 6 projects.`;
+  const sum = total(size, on), was = had && total(had.size, had.on), diff = changed();
+  const line = (name, amount, tag, off) => `<dt>${off ? `<s>${name}</s>` : name}${tag ? `<span class="ui-badge ui-badge--outline">${tag}</span>` : ''}</dt><dd>${off ? money(0) : money(amount)}</dd>`;
+  const rows = [line('Worklist', BASE)];
+  for (const s of SIZES) { const n = Math.max(0, size[s.id] - s.has), h = had ? Math.max(0, had.size[s.id] - s.has) : n; if (n || h) rows.push(line(count(n || h, `extra ${s.one}`, `extra ${s.many}`), n * s.price, n === h ? '' : n > h ? 'Added' : n ? 'Fewer' : '', !n)); }
+  for (const x of EXTRAS) if (on.has(x.id) || had?.on.has(x.id)) rows.push(line(x.name, x.price, had && on.has(x.id) && !had.on.has(x.id) ? 'Added' : '', !on.has(x.id)));
+  const label = (short) => bought ? 'Current plan' : had ? (diff ? 'Save the change' : 'Nothing changed') : short ? 'Start' : `Start for ${money(sum)} a month`;
+  const button = (c = '', short) => `<button class="ui-btn ui-btn--primary ui-btn--lg ${c}" data-go${(had && !diff) || bought ? ' disabled' : ''}><span>${label(short)}</span></button>`;
+  $('#bill').innerHTML = `<h2>${had ? `From ${day(next)}` : 'Your total'}</h2><dl class="ui-totals">${rows.join('')}<div class="ui-totals__sum"><dt>A month</dt><dd>${money(sum)}</dd></div><dt class="quiet">Includes GST</dt><dd>${money(sum / 11)}</dd>${had ? `<dt class="quiet">You pay now</dt><dd>${money(was)}</dd>` : ''}</dl><div class="act">${button('ui-btn--block')}</div><p class="ui-small ui-muted">Change or cancel at any time. Billed monthly.</p>`;
+  $('#bar').innerHTML = `<p><small>${had ? (diff ? `${money(was)} until ${day(addDays(next, -1))}` : 'You pay now') : `Worklist and ${count(rows.length - 1, 'add-on')}`}</small><b>${money(sum)}</b> a month</p>${button('', true)}`;
+}
+$('#sizes').addEventListener('input', (e) => { const s = SIZES.find((x) => `z-${x.id}` === e.target.id), n = Math.round(+e.target.value); if (!s || !(n > 0)) return; size[s.id] = Math.min(s.max, n); bought = false; draw(); });
+$('#sizes').addEventListener('focusout', (e) => { const s = SIZES.find((x) => `z-${x.id}` === e.target.id); if (s) e.target.value = size[s.id]; });
+$('#extras').addEventListener('change', (e) => {
+  const x = extra(e.target.id.slice(2)), before = new Set(on); also = ''; bought = false;
+  if (e.target.checked) { on.add(x.id); if (x.needs && !on.has(x.needs)) { on.add(x.needs); also = x.needs; ui.say(`${extra(x.needs).name} was added too`); } }
+  else {
+    on.delete(x.id);
+    const lost = EXTRAS.filter((y) => y.needs === x.id && on.has(y.id)); lost.forEach((y) => on.delete(y.id));
+    if (lost.length) ui.toast(`${lost[0].name} is off too. It needs ${x.name.toLowerCase()}.`, { action: 'Undo', onAction() { on = before; draw(); } });
+  }
+  draw();
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-go]'); if (!b || b.disabled) return;
+  if (had) {
+    if (b.getAttribute('aria-busy') === 'true') return;
+    b.setAttribute('aria-busy', 'true');
+    const old = had, back = { size: { ...size }, on: new Set(on) };
+    setTimeout(() => { had = back; draw(); ui.toast(`Saved. ${money(total(size, on))} a month from ${day(next)}.`, { kind: 'good', action: 'Undo', onAction() { had = old; size = { ...old.size }; on = new Set(old.on); build(); draw(); } }); }, 600);
+    return;
+  }
+  const sum = total(size, on);
+  confirmPay({ title: 'Start Worklist', lines: [['Worklist', money(BASE)], [count($$('#bill .ui-totals > dt').length - 2, 'add-on'), money(sum - BASE)]], total: sum, after: `${money(sum)} on ${day(addMonths(today, 1))} and every month after`, done() { bought = true; draw(); ui.toast('Worklist is on. The receipt is in your email.', { kind: 'good' }); } }, b);
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state; also = '';
+  size = { members: US.members, projects: US.projects, workspaces: US.workspaces }; on = new Set(['time', 'automations']);
+  if (s === 'nothing-added') { size.projects = 3; on = new Set(); }
+  if (s === 'needs-another') { on = new Set(['automations', 'invoices', 'time']); also = 'time'; }
+  had = null;
+  if (s === 'change') { had = { size: { ...size }, on: new Set(on) }; on = new Set(['time', 'invoices', 'automations']); size.projects = 5; }
+  build(); draw();
+});
+</script>
+</body>
+</html>

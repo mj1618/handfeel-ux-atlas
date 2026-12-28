@@ -3,56 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Date field: type it or pick it</title>
+<title>Date input with calendar</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--w, 480px)); padding: 32px 24px; }
-  .card { margin: 0; }
-  .card > header { padding: 20px 24px 0; }
-  .card > header > h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
-  .card > header > p { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; }
-  .fields { display: grid; gap: 20px; padding: 20px 24px 24px; }
-  .foot { display: flex; align-items: center; gap: 8px 16px; min-height: 60px; padding: 10px 24px; border-top: 1px solid var(--line); }
-  .foot > p { flex: 1; margin: 0; min-width: 0; display: flex; gap: 8px; text-wrap: pretty; }
-  .foot > p > .ui-icon { color: var(--good); } .foot > p.is-bad, .foot > p.is-bad > .ui-icon { color: var(--bad); }
+  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--w, 440px)); padding: 32px 24px; }
+  .card { margin: 0; padding: 24px; display: grid; gap: 16px; align-content: start; }
   .back { margin: 0; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
   .back b { color: var(--text); font-weight: var(--fw-strong); }
   .back.is-bad { color: var(--bad); display: flex; gap: 6px; } .back.is-bad > .ui-icon { margin-top: 2px; }
-  @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card > header { padding: 16px 16px 0; } .fields { padding: 16px; } .foot { padding: 12px 16px; flex-wrap: wrap; } .foot > p:not(:empty) { flex-basis: 100%; } .foot > p:empty { flex: 0 0 0; margin-right: -16px; } .foot > .ui-btn { flex: 1; } }
+  @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card { padding: 16px; } }
 
-  .two { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 16px; }
-  .which { display: grid; gap: 8px; padding-top: 2px; }
-  .which > p { margin: 0; } .which > div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wrap { --w: 760px; }
+  .forms { grid-template-columns: 300px minmax(0, 1fr); gap: 0 40px; padding: 24px 28px 28px; }
+  .big { min-height: 452px; } .rest { display: grid; gap: 14px; align-content: space-between; }
+  .rest > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0 12px; }
+  .cap { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .big > .cap { margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .which { display: grid; gap: 8px; padding-top: 2px; } .which > p { margin: 0; } .which > div { display: flex; flex-wrap: wrap; gap: 8px; }
   .which .ui-btn span { color: var(--text-muted); font-weight: var(--fw-regular); }
   .pop { padding: 12px; }
   .pop .ui-cal__day[aria-disabled] { color: color-mix(in oklab, var(--text-muted) 78%, var(--surface)); cursor: not-allowed; } .pop .ui-cal__day[aria-disabled]:hover { background: none; }
   .pop > p { margin: 8px 0 0; padding: 8px 4px 0; border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); max-width: 252px; min-height: 29px; }
-  @media (max-width: 640px) { .pop > p { max-width: 308px; } }
+  @media (max-width: 760px) { .wrap { --w: 440px; } .forms { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+  @media (max-width: 640px) { .forms { padding: 16px; } .big { min-height: 510px; } .rest > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-top: 12px; border-top: 1px solid var(--line); } .pop > p { max-width: 308px; } }
 </style>
 </head>
 <body>
 <main class="wrap">
-  <form class="ui-card card" novalidate>
-    <header><h1>New evening visit</h1><p>Oakhollow Observatory. Bookings are open until 30 November.</p></header>
-    <div class="fields">
-      <div class="two">
-        <div class="ui-field"><label class="ui-label" for="group">Group</label><input class="ui-input" id="group" value="Ferncliff Walking Club" autocomplete="off"></div>
-        <div class="ui-field"><label class="ui-label" for="people">People</label><input class="ui-input ui-input--num" id="people" value="18" inputmode="numeric" autocomplete="off"></div>
-      </div>
-      <div class="ui-field" id="field">
-        <label class="ui-label" for="night">Night of the visit</label>
-        <div class="ui-control"><input class="ui-input" id="night" autocomplete="off" spellcheck="false" aria-describedby="back" enterkeyhint="done"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="open" aria-label="Open the calendar" aria-haspopup="dialog" aria-expanded="false"><i data-ui-icon="calendar"></i></button></div>
-        <div id="back"></div>
-      </div>
+  <div class="ui-card card forms">
+    <div class="big"><p class="cap" id="which">Open</p><div id="due"></div></div>
+    <div class="rest">
+      <div><p class="cap">Empty</p><div id="start"></div></div>
+      <div><p class="cap">Filled</p><div id="invoice"></div></div>
+      <div><p class="cap">Optional</p><div id="remind"></div></div>
+      <div><p class="cap">Error</p><div id="deliver"></div></div>
+      <div><p class="cap">Disabled</p><div id="renew"></div></div>
     </div>
-    <div class="foot"><p></p><button class="ui-btn ui-btn--primary">Book the visit</button></div>
-  </form>
+  </div>
 </main>
-<div class="ui-popover pop" id="pop" popover="manual" role="dialog" aria-label="Choose a night"><div class="ui-cal" id="cal"></div><p id="note" role="status"></p></div>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const { icon, say } = ui, D = ui.date, today = D.today(), YEAR = today.getFullYear();
@@ -62,24 +53,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const year = (d) => (d.getFullYear() === YEAR ? '' : ` ${d.getFullYear()}`);
   const long = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}${year(d)}`;
   const short = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${year(d)}`;
-  /* How far away: exact for two weeks, then in weeks, then in months */
+  /* How far away: exact for three weeks, then in weeks, then in months */
   function away(d) {
     const n = gap(today, d), a = Math.abs(n);
     if (a < 2) return ['today', n > 0 ? 'tomorrow' : 'yesterday'][a];
     const w = Math.round(a / 7), m = Math.round(a / 30.4);
-    const t = a < 14 ? `${a} days` : a < 60 ? `${a % 7 ? 'about ' : ''}${w} weeks` : a < 700 ? `about ${m} months` : `about ${Math.round(a / 365.25)} years`;
+    const t = a < 21 ? `${a} days` : a < 60 ? `${a % 7 ? 'about ' : ''}${w} weeks` : a < 700 ? `about ${m} months` : `about ${Math.round(a / 365.25)} years`;
     return n > 0 ? `in ${t}` : `${t} ago`;
-  }
-  /* The line under the form that says what happened, where the button was pressed */
-  function footer(form, { check, said, label, done }) {
-    const p = $('.foot > p', form), b = $('.foot > button', form); let over = false;
-    p.setAttribute('role', 'status');
-    form.addEventListener('submit', (e) => {
-      e.preventDefault(); if (over) return; const bad = check?.();
-      if (bad) { p.className = ''; p.textContent = ''; bad.focus(); return; }
-      over = true; p.className = ''; p.innerHTML = `${icon('check-circle')}<span>${said()}</span>`; b.setAttribute('aria-disabled', true); b.textContent = done;
-    });
-    return () => { if (!over) return; over = false; p.textContent = ''; b.removeAttribute('aria-disabled'); b.textContent = label; };
   }
 
   /* Reads a date the way people write one. Gives { d }, { either: [a, b] } when it could be two days, or { bad } with the reason. Day before month. */
@@ -158,73 +138,82 @@ document.addEventListener('DOMContentLoaded', () => {
     return { no, move, draw, focus: () => $('[data-day][tabindex="0"]', el).focus({ focusVisible: true }), set(d) { value = d; if (d) at = d; move(at); }, unset() { value = null; draw(); }, get view() { return view; } };
   }
 
-  const last = make(YEAR, 10, 30), input = $('#night'), back = $('#back'), btn = $('#open'), pop = $('#pop'), note = $('#note');
-  const OPEN = `Open until ${short(last)}`;
-  const HINT = 'Write it your way: fri, 28 may, 28/5 or in 2 weeks.';
-  let date = null, asking = false;
+  const last = make(YEAR, 10, 30), HINT = 'Type fri, 28 may or 28/5, or pick a day.', cap = (s) => s[0].toUpperCase() + s.slice(1);
+  const outside = (d) => (gap(today, d) < 0 ? `${long(d)} is in the past. Choose today or later.` : gap(d, last) < 0 ? `${long(d)} is too far ahead. The last day is ${long(last)}.` : '');
 
-  const cap = (s) => s[0].toUpperCase() + s.slice(1);
-  const line = (html, bad) => { asking = false; back.innerHTML = `<p class="back${bad ? ' is-bad' : ''}">${bad ? icon('alert', 'sm') : ''}<span>${html}</span></p>`; if (bad) input.setAttribute('aria-invalid', true); else input.removeAttribute('aria-invalid'); };
-  const outside = (d) => (gap(today, d) < 0 ? `${long(d)} is in the past. The first night you can book is tonight.` : gap(d, last) < 0 ? `${long(d)} is too far ahead. Bookings are open until ${long(last)}.` : '');
-  const reset = footer($('form'), {
-    label: 'Book the visit', done: 'Booked', said: () => `Booked for ${long(date)}.`,
-    check() { if (!settle()) { if (!input.value.trim()) line('Say which night they are coming.', true); return asking ? $('.which button') : input; } },
-  });
+  function dateField(id, { label, hint = HINT, clear = false, off = false }) {
+    const root = $(`#${id}`); root.className = 'ui-field';
+    root.innerHTML = `<label class="ui-label" for="${id}-in">${label}</label>
+      <div class="ui-control"><input class="ui-input" id="${id}-in" autocomplete="off" spellcheck="false" aria-describedby="${id}-back" enterkeyhint="done"${off ? ' disabled' : ''}>${clear ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-clear aria-label="Clear the date" hidden>${icon('x')}</button>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-open aria-label="Open the calendar" aria-haspopup="dialog" aria-expanded="false"${off ? ' disabled' : ''}>${icon('calendar')}</button></div>
+      <div id="${id}-back"></div>`;
+    const input = $('input', root), back = $(`#${id}-back`), btn = $('[data-open]', root), x = $('[data-clear]', root);
+    const pop = Object.assign(document.createElement('div'), { className: 'ui-popover pop', popover: 'manual', innerHTML: '<div class="ui-cal"></div><p role="status"></p>' }); pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', label); document.body.append(pop);
+    const note = $('p', pop); let date = null, asking = false;
 
-  /* The day is only taken when it is certain. The box then shows it in full, weekday first. */
-  function take(d, focus) { date = d; input.value = long(d); line(cap(away(d))); cal.set(d); say(`${long(d)}, ${away(d)}`); if (focus) input.focus(); }
-  function ask([a, b]) {
-    input.removeAttribute('aria-invalid'); asking = true;
-    back.innerHTML = `<div class="which" role="group" aria-label="Which day do you mean?"><p class="back"><b>Which day do you mean?</b></p><div>${[a, b].map((d) => `<button type="button" class="ui-btn" data-take="${iso(d)}">${short(d)} <span>${away(d)}</span></button>`).join('')}</div></div>`;
+    const line = (html, bad) => { asking = false; back.innerHTML = html ? `<p class="back${bad ? ' is-bad' : ''}">${bad ? icon('alert', 'sm') : ''}<span>${html}</span></p>` : ''; if (bad) input.setAttribute('aria-invalid', true); else input.removeAttribute('aria-invalid'); if (x) x.hidden = !input.value; };
+    /* The day is only taken when it is certain. The box then shows it in full, weekday first. */
+    function take(d, focus) { date = d; input.value = long(d); line(cap(away(d))); cal.set(d); say(`${long(d)}, ${away(d)}`); if (focus) input.focus(); }
+    function ask([a, b]) {
+      input.removeAttribute('aria-invalid'); asking = true;
+      back.innerHTML = `<div class="which" role="group" aria-label="Which day do you mean?"><p class="back"><b>Which day do you mean?</b></p><div>${[a, b].map((d) => `<button type="button" class="ui-btn" data-take="${iso(d)}">${short(d)} <span>${away(d)}</span></button>`).join('')}</div></div>`;
+    }
+    /* While typing: say what it would become, and never complain about a word that is half written. */
+    function live() {
+      date = null; const r = readDate(input.value, { last });
+      if (r.either) { ask(r.either); cal.set(null); cal.move(r.either[0]); return; }
+      if (!r.d) { line(hint); cal.set(null); if (r.month && gap(r.month, last) > 0) cal.move(gap(r.month, today) > 0 ? today : r.month); return; }
+      const no = outside(r.d); line(no || `<b>${long(r.d)}</b>, ${away(r.d)}`); if (!no) cal.set(r.d);
+    }
+    /* On Enter or when leaving: take it, ask, or say what is wrong. */
+    function settle() {
+      if (date) return true; const r = readDate(input.value, { last });
+      if (r.either) { ask(r.either); return false; }
+      if (r.d && !outside(r.d)) { take(r.d); return true; }
+      if (input.value.trim()) line(r.d ? outside(r.d) : r.lost ? `${r.bad} Try fri, 28 may or 28/5.` : r.bad, true); else line(hint);
+      return false;
+    }
+    const rest = () => (date ? `${short(date)}, ${away(date)}` : `Up to ${short(last)}`);
+    const cal = calendar($('.ui-cal', pop), {
+      last, onPick(d) { take(d); shut(); input.focus(); },
+      onMove(d, r) { note.textContent = r === 'past' ? `${short(d)} has passed.` : r ? `The last day is ${short(last)}.` : `${short(d)}, ${away(d)}`; },
+      onMonth() { note.textContent = `Up to ${short(last)}`; },
+    });
+    const isOpen = () => pop.matches(':popover-open'), ours = (t) => pop.contains(t) || root.contains(t);
+    function open(focus = true) { ui.show(pop, input.parentElement, { align: 'start', manual: true }); btn.setAttribute('aria-expanded', true); note.textContent = rest(); if (focus) cal.focus(); }
+    function shut() { ui.hide(pop); btn.setAttribute('aria-expanded', false); }
+    btn.addEventListener('click', () => { if (isOpen()) shut(); else { const r = readDate(input.value, { last }); if (r.d && !outside(r.d)) cal.set(r.d); open(); } });
+    /* The calendar stays while the box is used, so it follows the typing. A press anywhere else closes it. */
+    document.addEventListener('pointerdown', (e) => { if (isOpen() && !ours(e.target)) shut(); });
+    document.addEventListener('focusin', (e) => { if (isOpen() && !ours(e.target)) shut(); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { e.preventDefault(); shut(); input.focus(); } });
+    /* Tab goes round inside the calendar and back out to the box */
+    pop.addEventListener('keydown', (e) => { if (e.key !== 'Tab') return; const all = $$('button:not([tabindex="-1"])', pop), i = all.indexOf(document.activeElement); if ((e.shiftKey && i === 0) || (!e.shiftKey && i === all.length - 1)) { e.preventDefault(); (e.shiftKey ? input : all[0]).focus(); } });
+
+    input.addEventListener('input', live);
+    input.addEventListener('focus', () => { if (date) input.select(); });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (!isOpen()) btn.click(); else cal.focus(); }
+      if (e.key === 'Enter') { e.preventDefault(); if (settle()) { shut(); input.select(); } else if (asking) $('.which button', root).focus(); }
+    });
+    input.addEventListener('blur', (e) => { const t = e.relatedTarget; if (!t || !ours(t) || t === x) settle(); });
+    back.addEventListener('click', (e) => { const b = e.target.closest('[data-take]'); if (b) take(from(b.dataset.take), true); });
+    x?.addEventListener('click', () => { input.value = ''; date = null; cal.unset(); line(hint); say('Date cleared'); input.focus(); });
+    line(hint);
+    return { input, type(t) { input.value = t; live(); }, settle, take, open, shut };
   }
-  /* While typing: say what it would become, and never complain about a word that is half written. */
-  function live() {
-    date = null; reset(); const r = readDate(input.value, { last });
-    if (r.either) { ask(r.either); cal.set(null); cal.move(r.either[0]); return; }
-    if (!r.d) { line(HINT); cal.set(null); if (r.month && gap(r.month, last) > 0) cal.move(gap(r.month, today) > 0 ? today : r.month); return; }
-    const no = outside(r.d); line(no || `<b>${long(r.d)}</b>, ${away(r.d)}`); if (!no) cal.set(r.d);
-  }
-  /* On Enter or when leaving: take it, ask, or say what is wrong. */
-  function settle() {
-    if (date) return true; const r = readDate(input.value, { last });
-    if (r.either) { ask(r.either); return false; }
-    if (r.d && !outside(r.d)) { take(r.d); return true; }
-    if (input.value.trim()) line(r.d ? outside(r.d) : r.lost ? `${r.bad} Try fri, 28 may or 28/5.` : r.bad, true); else line(HINT);
-    return false;
-  }
 
-  const cal = calendar($('#cal'), {
-    last, onPick(d) { take(d); reset(); shut(); input.focus(); },
-    onMove(d, r) { note.textContent = r === 'past' ? `${short(d)} has passed.` : r ? `Bookings stop on ${short(last)}.` : `${short(d)}, ${away(d)}`; },
-    onMonth() { note.textContent = OPEN; },
-  });
-  const isOpen = () => pop.matches(':popover-open');
-  function open(focus = true) { ui.show(pop, input.parentElement, { align: 'end', manual: true }); btn.setAttribute('aria-expanded', true); note.textContent = date ? `${short(date)}, ${away(date)}` : OPEN; if (focus) cal.focus(); }
-  function shut() { ui.hide(pop); btn.setAttribute('aria-expanded', false); }
-  btn.addEventListener('click', () => { if (isOpen()) shut(); else { const r = readDate(input.value, { last }); if (r.d && !outside(r.d)) cal.set(r.d); open(); } });
-  /* The calendar stays while the box is used, so it follows the typing. A press anywhere else closes it. */
-  document.addEventListener('pointerdown', (e) => { if (isOpen() && !e.target.closest('#pop, #field')) shut(); });
-  document.addEventListener('focusin', (e) => { if (isOpen() && !e.target.closest('#pop, #field')) shut(); });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { e.preventDefault(); shut(); input.focus(); } });
-  /* Tab goes round inside the calendar and back out to the box */
-  pop.addEventListener('keydown', (e) => { if (e.key !== 'Tab') return; const all = $$('button:not([tabindex="-1"])', pop), i = all.indexOf(document.activeElement); if ((e.shiftKey && i === 0) || (!e.shiftKey && i === all.length - 1)) { e.preventDefault(); (e.shiftKey ? input : all[0]).focus(); } });
-
-  input.addEventListener('input', live);
-  input.addEventListener('focus', () => { if (date) input.select(); });
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); if (!isOpen()) btn.click(); else cal.focus(); }
-    if (e.key === 'Enter' && !date) { e.preventDefault(); if (settle()) { shut(); input.select(); } else if (asking) $('.which button').focus(); }
-  });
-  input.addEventListener('blur', (e) => { if (!e.relatedTarget?.closest('#pop, #back, #open')) settle(); });
-  back.addEventListener('click', (e) => { const b = e.target.closest('[data-take]'); if (b) take(from(b.dataset.take), true); });
-  $$('#group, #people').forEach((i) => i.addEventListener('input', reset));
-
-  line(HINT);
-  const S = new URLSearchParams(location.search).get('state') ?? (hf.preview ? 'open' : 'empty');
-  if (S === 'typed') { input.value = 'in 2 weeks'; live(); }
-  if (S === 'unclear') { input.value = '6/7'; live(); }
-  if (S === 'error') { input.value = '31 june'; live(); settle(); }
-  if (S === 'open') { input.value = 'fri'; live(); open(!hf.preview); }
+  const S = new URLSearchParams(location.search).get('state') ?? 'forms';
+  const due = dateField('due', { label: 'Due date' });
+  dateField('start', { label: 'Start date' });
+  dateField('invoice', { label: 'Invoice date' }).take(make(YEAR, 4, 28));
+  dateField('remind', { label: 'Reminder', clear: true }).take(make(YEAR, 4, 17));
+  const bad = dateField('deliver', { label: 'Delivery date' }); bad.type('31 june'); bad.settle();
+  const off = dateField('renew', { label: 'Renewal date', hint: 'Set by the contract', off: true }); off.input.value = long(make(YEAR, 5, 30));
+  $('#which').textContent = { typed: 'Being typed', unclear: 'Two days fit', 'too-far-ahead': 'Outside the range' }[S] ?? 'Open';
+  if (S === 'forms') { due.take(make(YEAR, 4, 14)); due.open(false); }
+  if (S === 'typed') due.type('in 2 weeks');
+  if (S === 'unclear') due.type('6/7');
+  if (S === 'too-far-ahead') { due.type('25 dec'); due.settle(); }
 });
 </script>
 </body>

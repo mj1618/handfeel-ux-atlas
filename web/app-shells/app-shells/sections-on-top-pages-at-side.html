@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sections on top, pages at the side</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The page scrolls, the frame stands still around it. Nothing else in the frame scrolls. */
+  .skip { position: fixed; left: 8px; top: 8px; z-index: 20; translate: 0 -64px; } .skip:focus { translate: 0; }
+  h1:focus { outline: 0; }
+  .ui-page { gap: var(--sp-5); max-width: 1440px; }
+  .bar { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: var(--sp-2); height: 52px; padding: 0 var(--sp-8) 0 var(--sp-4); background: var(--surface); border-bottom: 1px solid var(--line); }
+  .bar__end { margin-left: auto; display: flex; gap: var(--sp-1); }
+  .find { justify-content: flex-start; width: 340px; min-width: 0; flex: 0 1 auto; color: var(--text-muted); font-weight: var(--fw-regular); --_line: var(--line-field); }
+  .find > span { flex: 1; text-align: left; }
+  /* A whole row opens its record, and the link in it stays a real link */
+  .opens { position: relative; cursor: pointer; } .opens a::after { content: ""; position: absolute; inset: 0; } .opens a:focus-visible { outline: 0; } .opens a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-sm); }
+  .opens a { display: inline-block; min-height: 24px; line-height: 24px; margin-block: -2px; color: inherit; font-weight: var(--fw-medium); text-decoration: none; }
+  .wide-cell { width: 42%; max-width: 0; }
+  .is-found > * { background: var(--wash-accent); }
+  .ui-table .is-low { color: var(--warn); font-weight: var(--fw-medium); }
+  .order-cols { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--sp-8); align-items: start; }
+  .order-cols address { font-style: normal; }
+  .order-foot { display: grid; justify-content: end; padding-top: var(--sp-4); } .order-foot .ui-totals { min-width: 260px; }
+  .ui-pagehead__lead { max-width: none; }
+  .on-phone, .in-phone { display: none; }
+  @container ui-table (max-width: 640px) { .ui-table--reflow tbody tr { padding-left: 2px; } .ui-table--reflow tbody .wide-cell { width: auto; max-width: none; } .ui-table--reflow .on-phone { display: block; } .ui-table--reflow .in-phone { display: inline; } .ui-table--reflow tbody .is-num[data-m="status"] { text-align: left; } }
+  .ui-main { min-height: 100dvh; }
+  .ui-pagehead__title { flex-wrap: wrap; gap: 2px var(--sp-3); } .ui-pagehead h1 { white-space: nowrap; }
+  .ui-navbar__links .ui-tab[aria-current] { color: var(--text); } .ui-navbar__links .ui-tab[aria-current]::after { background: var(--text); }
+  .back { flex-basis: 100%; margin: -8px 0 -4px -10px; }
+  @media (max-width: 860px) {
+    .bar { display: none; } body .ui-app { display: block; }
+    .ui-pagehead__actions { flex: none; }
+    .order-cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+    .order-foot { justify-content: stretch; }
+    .ui-page .ui-tablewrap:has(.ui-table--reflow) { margin-inline: calc(var(--sp-4) * -1); }
+  }
+  @media print { .bar, .skip { display: none !important; } }
+  .ui-navbar { position: sticky; top: 0; z-index: 5; padding: 0 var(--sp-4) 0 0; gap: 0; }
+  .ui-navbar__brand { width: 216px; padding-left: 18px; flex: none; }
+  .ui-navbar__links { padding-left: var(--sp-8); gap: var(--sp-6); }
+  .ui-navbar .find { width: 260px; }
+  .ui-navbar .ui-count { background: none; padding: 0; min-width: 0; font-weight: var(--fw-regular); font-size: var(--fs-13); }
+  .ui-app { grid-template-columns: 216px minmax(0, 1fr); min-height: calc(100dvh - 52px); }
+  .ui-sidebar { top: 52px; height: calc(100dvh - 52px); padding-top: var(--sp-5); }
+  .ui-sidebar h2 { margin: 0 0 var(--sp-2); padding: 0 8px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .is-single.ui-app { display: block; } @media (min-width: 861px) { .is-single .ui-page { margin-left: 216px; } }
+  .ui-main { min-height: calc(100dvh - 52px); }
+  @media (max-width: 1040px) { .ui-navbar .find { width: 160px; } .ui-navbar .find .ui-kbd { display: none; } }
+  .areas { display: flex; width: 100%; margin-bottom: var(--sp-4); } .areas > button { flex: 1; height: 40px; }
+  .ui-topbar .ui-two { flex: 1; line-height: 18px; } .ui-topbar .ui-two b { font-weight: var(--fw-strong); }
+</style>
+</head>
+<body>
+<a class="ui-btn skip" href="#page">Skip to the page</a>
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#orders"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span>Fernhill Supplies</a>
+  <nav class="ui-navbar__links" aria-label="Areas" id="areas"></nav>
+  <div class="ui-navbar__end">
+    <button class="ui-btn find" data-ui-dialog="find" data-ui-key="mod+k"><i data-ui-icon="search"></i><span>Search</span><kbd class="ui-kbd" data-ui-kbd="mod+k"></kbd></button>
+    <a class="ui-btn ui-btn--ghost ui-btn--icon" href="#settings" data-place="settings" data-ui-tip="Settings" aria-label="Settings"><i data-ui-icon="settings"></i></a>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-popover="help" data-ui-align="end" aria-label="Help"><i data-ui-icon="help"></i></button>
+  </div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="menu" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-two"><b data-title></b><small id="bar-area" data-title-sub hidden></small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="find" aria-label="Search"><i data-ui-icon="search"></i></button></div>
+<div class="ui-app" id="app">
+  <aside class="ui-sidebar"><h2 id="area-name"></h2><nav id="side" aria-labelledby="area-name"></nav></aside>
+  <main class="ui-main"><div class="ui-page" id="page"></div></main>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="menu" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Fernhill Supplies</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close the menu"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" style="display:block"><div class="ui-segment areas" id="menu-areas" role="group" aria-label="Area"></div><nav id="menu-pages"></nav><hr class="ui-divider" style="margin:12px 8px"><ul class="ui-nav" id="menu-end"></ul></div></dialog>
+<script>
+  /* ---- the business: Fernhill Office Supplies, a wholesaler. The same in every option of this type. ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = ui.escape, money = ui.money, icon = ui.icon;
+  const CUSTOMERS = [
+    ['Lakeside Primary School', 'Fremantle WA', 'Trade'], ['Riverside Community Health and Family Services (Western Region) Pty Ltd', 'Port Adelaide SA', 'Trade plus'], ['Harris Accounting', 'Hobart TAS', 'Trade'],
+    ['Bennett & Cole Lawyers', 'Newcastle NSW', 'Trade plus'], ['Main Street Dental', 'Albany WA', 'Trade'], ['Parkview High School', 'Sydney NSW', 'Schools'], ['Miller Building Group', 'Geelong VIC', 'Trade'],
+    ['City Print Centre', 'Launceston TAS', 'Trade plus'], ['Coastal Real Estate', 'Broome WA', 'Trade'], ['Summit Travel', 'Cairns QLD', 'Trade'], ['Green Valley Council', 'Toowoomba QLD', 'Government'], ['Westside Motors', 'Mandurah WA', 'Trade'],
+  ].map(([name, town, list], i) => ({ id: `C${101 + i}`, name, town, list, owes: [0, 1840.2, 318.4, 0, 1290, 0, 842.15, 2205.6, 7115, 164.9, 3980, 6420.5][i] }));
+  const ITEMS = [
+    ['PA-0400', 'Copy paper, A4, box of 5', 48.5, 164, 60], ['PA-0300', 'Copy paper, A3, box of 5', 62, 18, 40], ['LM-0100', 'Desk lamp, LED, white', 39.9, 212, 80], ['NB-0500', 'Notebook, A5, ruled', 11.2, 640, 200],
+    ['NB-0400', 'Notebook, A4, ruled', 14.8, 95, 150], ['PN-0120', 'Ballpoint pens, blue, box of 12', 18.6, 304, 100], ['MS-0200', 'Monitor stand, adjustable', 74, 41, 30], ['KB-0100', 'Wireless keyboard and mouse', 96, 78, 60],
+    ['HP-0100', 'Headset with microphone', 64, 9, 40], ['CH-0200', 'Office chair, mesh back', 132, 27, 20], ['FL-0800', 'Lever arch file, A4, black', 12.4, 860, 400], ['WB-0060', 'Whiteboard, 60 by 90 cm', 58, 56, 50],
+    ['PR-0050', 'Laser printer, black and white', 289, 14, 10], ['SR-0015', 'Paper shredder, 15 litres', 87.5, 33, 20], ['WC-0012', 'Webcam, full HD', 45.9, 120, 40], ['EV-0290', 'Envelopes, white, box of 500', 21.3, 386, 120],
+  ].map(([id, name, price, stock, min]) => ({ id, name, price, stock, min }));
+  const today = ui.date.today(), day = (n, y = false) => ui.date.text(ui.date.addDays(today, n), y);
+  const STATUS = { pack: ['To pack', ''], part: ['Part packed', '--part'], hold: ['On hold', '--part ui-status--warn'], sent: ['Sent', '--done'] };
+  const status = (o) => { const [t, c] = STATUS[o.status]; return `<span class="ui-status${c ? ` ui-status${c}` : ''}">${t}</span>`; };
+  const ORDERS = Array.from({ length: 46 }, (_, i) => {
+    const n = 1 + (i * 7 + 3) % 6, lines = Array.from({ length: i ? n : 5 }, (_, k) => ({ item: ITEMS[(i * 5 + k * 3) % ITEMS.length], qty: [4, 12, 6, 24, 2, 10, 48][(i + k * 2) % 7] }));
+    return { id: String(4182 - i), customer: CUSTOMERS[(i * 5 + 1) % 12], at: -Math.floor(i / 6), lines, status: i > 25 ? 'sent' : [2, 11].includes(i) ? 'hold' : i % 5 === 3 ? 'part' : i % 9 === 7 ? 'sent' : 'pack' };
+  });
+  const net = (o) => o.lines.reduce((t, l) => t + l.qty * l.item.price, 0), total = (o) => Math.round(net(o) * 110) / 100;
+  const isOpenOrder = (o) => o.status !== 'sent', toPack = () => ORDERS.filter((o) => o.status === 'pack' || o.status === 'part').length;
+
+  /* ---- pages ---- */
+  const table = (label, cols, rows) => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow" aria-label="${label}"><thead><tr>${cols.map((c) => `<th scope="col"${c[1] === 'num' ? ' class="is-num"' : ''}>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  const td = (html, m, cls = '') => `<td${m ? ` data-m="${m}"` : ''}${cls ? ` class="${cls}"` : ''}>${html}</td>`;
+  const long = (text) => `<span class="ui-truncate" style="display:block" title="${esc(text)}">${esc(text)}</span>`;
+  const head = (title, extra = '', lead = '', crumb = '') => `<header class="ui-pagehead">${crumb}<div class="ui-pagehead__title"><h1 tabindex="-1">${title}</h1></div>${extra}${lead ? `<p class="ui-pagehead__lead">${lead}</p>` : ''}</header>`;
+  let view = 'open';
+  const VIEWS = { open: ['Open', isOpenOrder], hold: ['On hold', (o) => o.status === 'hold'], sent: ['Sent', (o) => o.status === 'sent'] };
+  const orderRows = (list) => list.map((o) => `<tr class="opens" id="row-${o.id}"><td data-m="meta"><a class="ui-num" href="#orders/${o.id}">${o.id}</a></td>${td(long(o.customer.name), 'title', 'wide-cell')}${td(day(o.at), 'meta-end', 'ui-num')}${td(o.lines.length, '', 'is-num')}${td(status(o), 'status')}${td(money(total(o)), 'end', 'is-num')}</tr>`).join('');
+  const ordersTable = () => { const list = ORDERS.filter(VIEWS[view][1]); return list.length ? table('Orders', [['Order'], ['Customer'], ['Placed'], ['Lines', 'num'], ['Progress'], ['Total', 'num']], orderRows(list)) : `<div class="ui-empty"><i data-ui-icon="check-circle"></i><h3>Nothing here</h3><p>No order is in this list right now.</p></div>`; };
+  const PAGES = {
+    home: { name: 'Home', icon: 'home', html: () => head('Monday 28 December', '', 'What needs somebody today.') + `<ul class="ui-list ui-list--flush">${[
+      ['receipt', `Pack ${toPack()} orders`, 'The courier comes at 3:30 pm', 'orders'], ['alert', '2 orders are on hold', 'Both customers are over their credit limit', 'orders?hold'], ['barcode', 'Finish the count of aisle 4', '12 of 19 items counted', 'stocktakes'],
+      ['box', `Reorder ${ITEMS.filter((i) => i.stock < i.min).length} items`, 'They are below the level you set', 'items'], ['card', 'Pay Carter Paper $4,120.00', 'Due Thursday 31 December', 'bills'],
+    ].filter((r) => PAGES[r[3].split('?')[0]] && known(r[3].split('?')[0])).map(([i, t, s, to]) => `<li><a class="ui-list__row" href="#${to}"><i data-ui-icon="${i}"></i><span class="ui-two"><span class="ui-strong">${t}</span><small>${s}</small></span><i data-ui-icon="chevron-right sm"></i></a></li>`).join('')}</ul>` },
+    orders: { name: 'Orders', icon: 'receipt', html: () => head('Orders', `<div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="new-order"><i data-ui-icon="plus"></i>New order</button></div>`) + `<div><div class="ui-tabs" role="tablist" aria-label="Orders">${Object.entries(VIEWS).map(([k, [n, f]]) => `<button class="ui-tab" role="tab" data-view="${k}" aria-selected="${k === view}">${n} <span class="ui-tab__n">${ORDERS.filter(f).length}</span></button>`).join('')}</div><div id="list" role="tabpanel" aria-label="Orders in this list">${ordersTable()}</div></div>` },
+    quotes: { name: 'Quotes', icon: 'file', html: () => head('Quotes') + table('Quotes', [['Quote'], ['Customer'], ['Valid until'], ['Answer'], ['Total', 'num']], [['Q-318', 10, 12, 'Waiting', 8420], ['Q-317', 3, 9, 'Waiting', 1965.4], ['Q-316', 7, 4, 'Accepted', 3120], ['Q-314', 1, 2, 'Waiting', 12480.75], ['Q-311', 5, -3, 'Ran out', 960]].map((q) => `<tr>${td(q[0], 'meta', 'ui-num')}${td(long(CUSTOMERS[q[1]].name), 'title', 'wide-cell')}${td(day(q[2]), 'meta-end', 'ui-num')}${td(`<span class="ui-status ui-status--${{ Waiting: 'part', Accepted: 'done', 'Ran out': 'stopped' }[q[3]]}">${q[3]}</span>`, 'status')}${td(money(q[4]), 'end', 'is-num')}</tr>`).join('')) },
+    items: { name: 'Items', icon: 'box', html: () => head('Items') + table('Items', [['Code'], ['Item'], ['On the shelf', 'num'], ['Reorder at', 'num'], ['Trade price', 'num']], ITEMS.map((i) => `<tr id="row-${i.id}">${td(i.id, 'meta', 'ui-num')}${td(long(i.name), 'title', 'wide-cell')}${td(`${i.stock < i.min ? '<span class="is-low">Low</span> ' : ''}${i.stock}<span class="in-phone"> on the shelf</span>`, 'status', 'is-num')}${td(i.min, '', 'is-num')}${td(money(i.price), 'end', 'is-num')}</tr>`).join('')) },
+    stocktakes: { name: 'Stocktakes', icon: 'barcode', html: () => head('Stocktakes', '', 'Every aisle is counted once a quarter.') + table('Stocktakes', [['Aisle'], ['What is there'], ['Counted'], ['Last count', 'num']], [['Aisle 4', 'Computers and furniture', '12 of 19', '', 'part'], ['Aisle 1', 'Paper and envelopes', 'All 24', -6, 'done'], ['Aisle 2', 'Notebooks and pens', 'All 11', -13, 'done'], ['Aisle 3', 'Files and folders', 'All 42', -20, 'done'], ['Aisle 5', 'Cleaning supplies', 'Not started', '', '']].map((a) => `<tr>${td(a[0], 'title', 'ui-strong')}${td(a[1], 'meta')}${td(`<span class="ui-status${a[4] ? ` ui-status--${a[4]}` : ''}">${a[2]}</span>`, 'status')}${td(a[3] ? day(a[3]) : '', 'end', 'is-num')}</tr>`).join('')) },
+    buying: { name: 'Purchase orders', icon: 'truck', html: () => head('Purchase orders') + table('Purchase orders', [['Number'], ['Supplier'], ['Expected'], ['Progress'], ['Total', 'num']], [['PO-771', 'Carter Paper', 2, 'On its way', 'part', 6240], ['PO-770', 'Eastern Furniture Imports', -2, '2 days late', 'part ui-status--warn', 9480.5], ['PO-768', 'Metro Stationery', 5, 'Ordered', '', 2114.2], ['PO-764', 'Carter Paper', -9, 'Arrived', 'done', 4120], ['PO-761', 'Brightline Electronics', -14, 'Arrived', 'done', 3388]].map((p) => `<tr>${td(p[0], 'meta', 'ui-num')}${td(p[1], 'title')}${td(day(p[2]), 'meta-end', 'ui-num')}${td(`<span class="ui-status${p[4] ? ` ui-status--${p[4]}` : ''}">${p[3]}</span>`, 'status')}${td(money(p[5]), 'end', 'is-num')}</tr>`).join('')) },
+    suppliers: { name: 'Suppliers', icon: 'building', html: () => head('Suppliers') + table('Suppliers', [['Supplier'], ['Sells us'], ['Usually takes', 'num'], ['We owe', 'num']], [['Carter Paper', 'Paper, envelopes, notebooks', '9 days', 4120], ['Eastern Furniture Imports', 'Chairs, desks, lamps', '21 days', 0], ['Metro Stationery', 'Pens, files, folders', '6 days', 1876.4], ['Brightline Electronics', 'Printers, headsets, webcams', '12 days', 3388]].map((s) => `<tr>${td(s[0], 'title', 'ui-strong')}${td(s[1], 'meta')}${td(s[2], 'meta-end', 'is-num')}${td(money(s[3]), 'end', 'is-num')}</tr>`).join('')) },
+    customers: { name: 'Customers', icon: 'users', html: () => head('Customers') + table('Customers', [['Customer'], ['Town'], ['Price list'], ['Owes', 'num']], CUSTOMERS.map((c) => `<tr id="row-${c.id}">${td(long(c.name), 'title', 'wide-cell ui-strong')}${td(c.town, 'meta')}${td(c.list, 'meta-end')}${td(money(c.owes), 'end', 'is-num')}</tr>`).join('')) },
+    prices: { name: 'Price lists', icon: 'tag', html: () => head('Price lists') + table('Price lists', [['List'], ['How it is worked out'], ['Customers', 'num'], ['Changed', 'num']], [['Trade', 'The price on each item', 6, -41], ['Trade plus', 'Trade less 8%', 3, -41], ['Schools', 'Trade less 12%', 1, -90], ['Government', 'Trade less 10%, freight free over $500', 1, -12], ['Autumn 2027', 'Draft, not used yet', 0, 0]].map((p) => `<tr>${td(p[0], 'title', 'ui-strong')}${td(p[1], 'meta')}${td(p[2], '', 'is-num')}${td(p[3] ? day(p[3]) : 'Today', 'end', 'is-num')}</tr>`).join('')) },
+    bills: { name: 'Bills', icon: 'file', html: () => head('Bills to pay') + table('Bills', [['Supplier'], ['Number'], ['Due'], ['Amount', 'num']], [['Eastern Furniture Imports', 'EFI-20418', -4, 2210.5, 1], ['Carter Paper', '88214', 3, 4120], ['Metro Stationery', 'MS-5507', 11, 1876.4], ['Brightline Electronics', 'BE-0912', 16, 3388]].map((b) => `<tr>${td(b[0], 'title', 'ui-strong')}${td(b[1], 'meta', 'ui-num')}${td(b[4] ? `<span class="ui-badge ui-badge--bad">4 days late</span>` : day(b[2]), 'meta-end')}${td(money(b[3]), 'end', 'is-num')}</tr>`).join('')) },
+    bank: { name: 'Bank', icon: 'bank', html: () => head('Bank', '', 'Business account, $48,210.66 this morning at 6:00.') + table('Bank lines', [['Date'], ['Description'], ['Belongs to'], ['Amount', 'num']], [[0, 'DEP LAKESIDE PRIMARY', '4175'], [0, 'FREIGHTLINE CONTAINERS', '', -640], [-1, 'DEP CITY PRINT CENTRE', '4152'], [-3, 'BRIGHTLINE ELEC PTY', 'PO-761', -3388], [-3, 'DEP HARRIS ACCOUNTING', '4153']].map((b) => { const o = ORDERS.find((x) => x.id === b[2]); return `<tr>${td(day(b[0]), 'meta', 'ui-num')}${td(b[1], 'title')}${td(o ? `<a class="ui-link" href="#orders/${o.id}">Order ${o.id}</a>` : b[2] || 'Not matched yet', 'meta-end')}${td(money(o ? total(o) : b[3]), 'end', 'is-num')}</tr>`; }).join('')) },
+    reports: { name: 'Reports', icon: 'chart', html: () => head('Sales by month', '', 'Without GST, July to December 2026.') + `<figure class="ui-chart" data-ui-chart='${JSON.stringify({ type: 'bar', format: 'money', height: 280, title: 'Sales by month', labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], series: [{ name: '2025', colour: 0, values: [98200, 101400, 119800, 134100, 146900, 121200] }, { name: '2026', colour: 1, values: [104100, 112800, 125200, 149700, 158100, 137400] }] })}'></figure>` },
+    settings: { name: 'Settings', icon: 'settings', html: () => head('Settings') + `<div class="ui-stack" style="max-width:640px"><dl class="ui-dl ui-dl--rows">${[['Business', 'Fernhill Office Supplies'], ['Warehouse', '14 Station Road, Perth WA 6000'], ['Courier comes', 'Weekdays at 3:30 pm'], ['Prices shown', 'Without GST']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked><span class="ui-choice__text"><span>Email me when an item runs low</span><span class="ui-small ui-muted">Once a day, at 7 am</span></span></label></div>` },
+  };
+  const orderPage = (o, crumb) => head(`Order ${o.id}`, `<div class="ui-pagehead__actions">${o.status === 'sent' || !o.lines.length ? '' : `<button class="ui-btn ui-btn--primary" data-send="${o.id}">Mark as sent</button>`}</div>`, '', crumb ?? `<nav class="back" aria-label="Back"><a class="ui-btn ui-btn--ghost ui-btn--sm" href="#orders" data-back><i data-ui-icon="arrow-left"></i>Orders</a></nav>`).replace('</h1>', `</h1>${status(o)}`)
+    + (o.status === 'hold' ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">On hold: over the credit limit</p><p>${esc(o.customer.name)} owes ${money(o.customer.owes)} of a $6,000.00 limit.</p></div></div>` : '')
+    + `<div class="order-cols"><div>${o.lines.length ? `${table('Lines', [['Item'], ['Quantity', 'num'], ['Price', 'num'], ['Amount', 'num']], o.lines.map((l, k) => `<tr id="line-${k + 1}"><td data-m="title" class="wide-cell"><span class="ui-two"><span>${esc(l.item.name)}</span><small>${l.item.id}</small></span></td>${td(l.qty, '', 'is-num')}${td(money(l.item.price), '', 'is-num')}${td(money(l.qty * l.item.price), 'end', 'is-num')}<td class="on-phone ui-num" data-m="meta">${l.qty} at ${money(l.item.price)}</td></tr>`).join(''))}<div class="order-foot"><dl class="ui-totals"><dt>Subtotal</dt><dd>${money(net(o), '')}</dd><dt>GST 10%</dt><dd>${money(total(o) - net(o), '')}</dd><div class="ui-totals__sum"><dt>Total AUD</dt><dd>${money(total(o), '')}</dd></div></dl></div>` : `<div class="ui-empty"><i data-ui-icon="box"></i><h3>No items yet</h3><p>This order was made just now for ${esc(o.customer.name)}.</p></div>`}</div>
+      <aside class="ui-stack" aria-label="Customer and delivery"><div><h2 class="ui-card__title">Customer</h2><p style="margin:4px 0 0">${esc(o.customer.name)}<br><span class="ui-muted">${o.customer.town}, ${o.customer.list} prices</span></p></div><div><h2 class="ui-card__title">Delivery</h2><p style="margin:4px 0 0">Courier, ${o.status === 'sent' ? `sent ${o.now ? 'today' : day(Math.min(0, o.at + 1))}` : 'today at 3:30 pm'}<br><span class="ui-muted">Placed ${day(o.at, true)}</span></p></div></aside></div>`;
+  const waiting = `<div aria-busy="true">${Array.from({ length: 9 }, (_, i) => `<div class="ui-row" style="height:44px;gap:24px;border-bottom:1px solid var(--line)"><span class="ui-skel" style="width:44px"></span><span class="ui-skel" style="width:${[34, 46, 28, 40, 31, 44, 26, 38, 33][i]}%"></span><span class="ui-skel" style="width:56px;margin-left:auto"></span></div>`).join('')}</div>`;
+
+  /* ---- moving around: one address per page, the title and the focus follow, and Back finds the place you left ---- */
+  let at = { page: 'orders', id: '' }, seen = new Set(), wait = 0;
+  const kept = new Map(), alone = window.top === window;
+  const key = (a = at) => a.page + (a.id ? `/${a.id}` : '');
+  const parse = (s) => { const [path, v] = s.replace(/^#/, '').split('?'), [page, id = ''] = path.split('/'); return { page: PAGES[page] ? page : 'orders', id: ORDERS.some((o) => o.id === id) ? id : '', view: v }; };
+  const place = () => (at.id ? `Order ${at.id}` : PAGES[at.page].name);
+  function draw() {
+    const o = at.id && ORDERS.find((x) => x.id === at.id), page = $('#page');
+    page.innerHTML = o ? orderPage(o, crumb?.()) : PAGES[at.page].html();
+    document.title = `${place()}, Fernhill`; mark();
+  }
+  function go(to, { back = false, silent = false, focus = true, found } = {}) {
+    const next = typeof to === 'string' ? parse(to) : to; clearTimeout(wait);
+    kept.set(key(), scrollY); if (next.view) view = next.view; else if (!back && next.page === 'orders' && !next.id && !found) view = 'open';
+    const from = at; at = { page: next.page, id: next.id };
+    if (!silent) history[alone ? 'pushState' : 'replaceState'](null, '', `#${key()}`);
+    const show = () => {
+      draw(); seen.add(at.page); scrollTo(0, back ? kept.get(key()) ?? 0 : 0);
+      if (focus) { const row = back && from.id && $(`#row-${from.id} a`); (row || $('#page h1'))?.focus({ preventScroll: true, focusVisible: !!row }); }
+      if (found) { const row = document.getElementById(`row-${found}`); row?.classList.add('is-found'); row?.scrollIntoView({ block: 'center' }); setTimeout(() => row?.classList.remove('is-found'), 2400); }
+      if (focus) ui.say(place()); onPlace?.();
+    };
+    // The frame and the title answer at once. The first visit to a page waits for its rows, as it would on a server.
+    if (seen.has(at.page) || at.id || at.page === 'home' || at.page === 'settings') return show();
+    draw(); const h = $('#page .ui-pagehead').outerHTML; $('#page').innerHTML = h + waiting; scrollTo(0, 0); nameBar(); onPlace?.(); wait = setTimeout(show, 320);
+  }
+  addEventListener('popstate', () => go(location.hash || '#orders', { back: true, silent: true }));
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (a.matches('.skip')) { e.preventDefault(); $('#page h1').focus(); return; }
+    if (!PAGES[parse(a.hash).page] || a.hash.length < 2) return;
+    e.preventDefault(); const d = a.closest('dialog'); if (d) ui.close(d);
+    go(a.hash, { back: a.matches('[data-back]') });
+  });
+  document.addEventListener('ui:change', (e) => { const v = e.target.dataset?.view; if (v) { view = v; $('#list').innerHTML = ordersTable(); } });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-send]'); if (!b) return;
+    const o = ORDERS.find((x) => x.id === b.dataset.send), was = o.status; o.status = 'sent'; o.now = true; draw(); onPlace?.(); onOrder?.(o); $('#page h1').focus({ preventScroll: true });
+    ui.toast(`Order ${o.id} marked as sent`, { action: 'Undo', onAction() { o.status = was; draw(); onPlace?.(); onOrder?.(o); } });
+  });
+  const mark = () => {
+    $$('[data-place]').forEach((a) => (a.dataset.place === at.page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+    $$('[data-count="orders"]').forEach((n) => { n.textContent = toPack(); n.hidden = !toPack(); });
+    nameBar();
+  };
+  /* On a phone the bar carries the name of the page only when the title itself has scrolled away */
+  const nameBar = () => { const h = $('#page h1'), gone = h && h.getBoundingClientRect().bottom < 56; $$('[data-title]').forEach((n) => { n.textContent = gone ? place() : barName(); }); $$('[data-title-sub]').forEach((n) => { n.hidden = !gone; }); };
+  addEventListener('scroll', nameBar, { passive: true });
+  const link = (id, cls = 'ui-nav__item') => `<li><a class="${cls}" href="#${id}" data-place="${id}"><i data-ui-icon="${PAGES[id].icon}"></i><span>${PAGES[id].name}</span>${id === 'orders' ? '<span class="ui-count" data-count="orders" title="To pack"></span>' : ''}</a></li>`;
+
+  /* ---- search: one box for places, orders, customers and items. It opens the same way at every width. ---- */
+  const SEARCH = `<dialog class="ui-dialog ui-dialog--command" id="find" aria-label="Search"><div class="ui-command"><div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="find-in" type="search" role="combobox" aria-expanded="true" aria-controls="find-list" aria-label="Search orders, customers and items" placeholder="Order number, customer or item" autocomplete="off" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-listbox" id="find-list" role="listbox" aria-label="Results"></div></div></dialog>
+    <dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="new-order"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">New order</h2></div><form method="dialog" class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="who">Customer</label><span class="ui-select"><select id="who">${CUSTOMERS.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></span></div></form><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="make">Start the order</button></div></dialog>
+    <div class="ui-popover" id="help" popover aria-label="Help"><div class="ui-stack ui-stack--sm" style="width:240px"><b>Stuck on something?</b><span>Call Priya in the office on extension 12, weekdays 7 am to 4 pm.</span></div></div>`;
+  function startSearch() {
+    const input = $('#find-in'), list = $('#find-list');
+    const rows = (q) => {
+      const hit = (t) => ui.matches(t, q), opt = (to, i, t, end = '', found = '') => `<div class="ui-option" role="option" data-to="${to}" data-found="${found}"><i data-ui-icon="${i}"></i><span class="ui-option__text ui-truncate">${ui.mark(t, q)}</span><span class="ui-option__end">${end}</span></div>`;
+      const groups = [['Places', Object.keys(PAGES).filter((p) => known(p) && hit(PAGES[p].name)).map((p) => opt(p, PAGES[p].icon, PAGES[p].name, areaOf(p)))]];
+      if (q.trim()) groups.unshift(['Orders', ORDERS.filter((o) => hit(`${o.id} ${o.customer.name}`)).slice(0, 5).map((o) => opt(`orders/${o.id}`, 'receipt', `${o.id} ${o.customer.name}`, STATUS[o.status][0]))], ['Customers', CUSTOMERS.filter((c) => hit(`${c.name} ${c.town}`)).slice(0, 4).map((c) => opt('customers', 'user', c.name, c.town, c.id))], ['Items', ITEMS.filter((i) => hit(`${i.id} ${i.name}`)).slice(0, 5).map((i) => opt('items', 'box', i.name, `${i.stock} on the shelf`, i.id))]);
+      const html = groups.filter((g) => g[1].length).map(([n, r]) => `<div class="ui-listbox__label">${n}</div>${r.join('')}`).join('');
+      return html || `<p class="ui-listbox__none">Nothing matches “${esc(q)}”. Try an order number or part of a name.</p>`;
+    };
+    const nav = ui.listbox(input, list, { pick(o) { ui.close('find'); go(o.dataset.to, { found: o.dataset.found }); } });
+    const fill = () => { list.innerHTML = rows(input.value); nav.refresh(); };
+    input.addEventListener('input', fill); $('#find').addEventListener('ui:open', () => { input.value = ''; fill(); });
+    $('#new-order').addEventListener('close', (e) => { if (e.target.returnValue !== 'make') return; const id = String(+ORDERS[0].id + 1); ORDERS.unshift({ id, customer: CUSTOMERS.find((c) => c.id === $('#who').value), at: 0, lines: [], status: 'pack' }); onOrder?.(ORDERS[0]); go(`orders/${id}`); });
+  }
+  /* An option may show fewer places than there are, name the area of a place, or add a trail. */
+  let known = () => true, areaOf = () => '', crumb = null, onPlace = null, onOrder = null, barName = () => 'Fernhill Supplies';
+  function start(first = 'orders') {
+    document.body.insertAdjacentHTML('beforeend', SEARCH); startSearch();
+    const a = location.hash.length > 1 ? parse(location.hash) : parse(first); at = { page: a.page, id: a.id }; if (a.view) view = a.view;
+    seen.add(at.page); draw(); onPlace?.();
+  }
+
+  /* ---- this frame: the top picks an area, the side shows the pages of that area only ---- */
+  const AREAS = { selling: ['Selling', ['orders', 'quotes', 'customers', 'prices']], stock: ['Stock', ['items', 'stocktakes', 'buying', 'suppliers']], money: ['Money', ['bills', 'bank', 'reports']] };
+  const areaId = (p) => Object.keys(AREAS).find((a) => AREAS[a][1].includes(p)), last = Object.fromEntries(Object.entries(AREAS).map(([k, a]) => [k, a[1][0]]));
+  known = (p) => !!areaId(p) || p === 'settings'; areaOf = (p) => AREAS[areaId(p)]?.[0] ?? '';
+  crumb = () => `<nav aria-label="Breadcrumb" style="flex-basis:100%"><ol class="ui-crumbs"><li><a href="#orders">Selling</a></li><li><a href="#orders" data-back>Orders</a></li><li aria-current="page">${at.id}</li></ol></nav>`;
+  $('#areas').innerHTML = Object.entries(AREAS).map(([k, a]) => `<a class="ui-tab" data-area="${k}">${a[0]}${k === 'selling' ? '<span class="ui-count" data-count="orders" title="To pack"></span>' : ''}</a>`).join('');
+  $('#menu-areas').innerHTML = Object.entries(AREAS).map(([k, a]) => `<button type="button" value="${k}" aria-pressed="false">${a[0]}</button>`).join('');
+  $('#menu-end').innerHTML = link('settings');
+  const pages = (a) => `<ul class="ui-nav">${AREAS[a][1].map((p) => link(p)).join('')}</ul>`;
+  let drawn = '';
+  onPlace = () => {
+    const a = areaId(at.page); $('#app').classList.toggle('is-single', !a); $('.ui-sidebar').hidden = !a;
+    // Each area keeps your place in it. The area you are already in leads to its first page.
+    if (a) last[a] = key();
+    $$('[data-area]').forEach((t) => { const mine = t.dataset.area === a; t.href = `#${mine ? AREAS[a][1][0] : last[t.dataset.area]}`; t.toggleAttribute('data-back', !mine); if (mine) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+    if (a && a !== drawn) { $('#area-name').textContent = AREAS[a][0]; $('#side').innerHTML = pages(a); if (drawn) ui.say(`${AREAS[a][0]}, ${place()}`); }
+    drawn = a ?? ''; barName = () => (a ? AREAS[a][0] : 'Fernhill Supplies'); mark(); $('#bar-area').textContent = a ? AREAS[a][0] : 'Fernhill Supplies';
+  };
+  /* On a phone the menu lets you look into another area without leaving the page */
+  const look = (a) => { $$('#menu-areas button').forEach((b) => b.setAttribute('aria-pressed', b.value === a)); $('#menu-pages').innerHTML = pages(a); $('#menu-pages').setAttribute('aria-label', AREAS[a][0]); mark(); };
+  $('#menu').addEventListener('ui:open', () => look(areaId(at.page) ?? 'selling'));
+  $('#menu-areas').addEventListener('ui:change', (e) => look(e.detail.value));
+
+  start({ stock: 'items', money: 'bank', settings: 'settings' }[ui.state] ?? 'orders');
+</script>
+</body>
+</html>

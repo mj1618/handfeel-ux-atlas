@@ -3,34 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Due days: the likely ones first</title>
+<title>Quick date menu</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--w, 480px)); padding: 32px 24px; }
-  .card { margin: 0; }
-  .card > header { padding: 20px 24px 0; }
-  .card > header > h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
-  .card > header > p { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; }
-  .fields { display: grid; gap: 20px; padding: 20px 24px 24px; }
-  .foot { display: flex; align-items: center; gap: 8px 16px; min-height: 60px; padding: 10px 24px; border-top: 1px solid var(--line); }
-  .foot > p { flex: 1; margin: 0; min-width: 0; display: flex; gap: 8px; text-wrap: pretty; }
-  .foot > p > .ui-icon { color: var(--good); } .foot > p.is-bad, .foot > p.is-bad > .ui-icon { color: var(--bad); }
+  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--w, 440px)); padding: 32px 24px; }
+  .card { margin: 0; padding: 24px; display: grid; gap: 16px; align-content: start; }
   .back { margin: 0; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
   .back b { color: var(--text); font-weight: var(--fw-strong); }
   .back.is-bad { color: var(--bad); display: flex; gap: 6px; } .back.is-bad > .ui-icon { margin-top: 2px; }
-  @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card > header { padding: 16px 16px 0; } .fields { padding: 16px; } .foot { padding: 12px 16px; flex-wrap: wrap; } .foot > p:not(:empty) { flex-basis: 100%; } .foot > p:empty { flex: 0 0 0; margin-right: -16px; } .foot > .ui-btn { flex: 1; } }
+  @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card { padding: 16px; } }
 
-  .wrap { --w: 560px; }
-  .tasks { padding: 8px 0 0; } .tasks .ui-list__row { padding: 8px 12px 8px 24px; }
+  .wrap { --w: 520px; }
+  .tasks { display: block; padding: 4px 0; } .tasks .ui-list__row { padding: 8px 12px 8px 24px; }
   .tasks .ui-list__row > label { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: flex-start; cursor: pointer; } .tasks .ui-check { margin-top: 2px; }
   .tasks li.is-done label > span { color: var(--text-muted); text-decoration: line-through; }
   .due { min-width: 116px; justify-content: flex-start; font-variant-numeric: tabular-nums; font-weight: var(--fw-regular); }
   .due > .ui-icon { color: var(--text-muted); } .due.is-none { color: var(--text-muted); } .due.is-late, .due.is-late > .ui-icon { color: var(--bad); font-weight: var(--fw-medium); }
-  .why { display: block; font-size: var(--fs-13); color: var(--warn); }
   .pop { width: 292px; padding: 4px; }
   .pop .ui-menu__item > small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .pop .ui-menu__item[aria-checked="true"] { font-weight: var(--fw-medium); } .pop hr { height: 1px; margin: 4px -4px; border: 0; background: var(--line); }
@@ -48,10 +40,7 @@
 </head>
 <body>
 <main class="wrap">
-  <section class="ui-card card">
-    <header><h1>Before the visit</h1><p>Ferncliff Walking Club come on Friday 28 May.</p></header>
-    <ul class="ui-list tasks" id="tasks"></ul>
-  </section>
+  <ul class="ui-card card ui-list tasks" id="tasks"></ul>
 </main>
 <div class="ui-popover pop" id="pop" popover="auto" role="dialog"></div>
 <script>
@@ -63,24 +52,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const year = (d) => (d.getFullYear() === YEAR ? '' : ` ${d.getFullYear()}`);
   const long = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}${year(d)}`;
   const short = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${year(d)}`;
-  /* How far away: exact for two weeks, then in weeks, then in months */
+  /* How far away: exact for three weeks, then in weeks, then in months */
   function away(d) {
     const n = gap(today, d), a = Math.abs(n);
     if (a < 2) return ['today', n > 0 ? 'tomorrow' : 'yesterday'][a];
     const w = Math.round(a / 7), m = Math.round(a / 30.4);
-    const t = a < 14 ? `${a} days` : a < 60 ? `${a % 7 ? 'about ' : ''}${w} weeks` : a < 700 ? `about ${m} months` : `about ${Math.round(a / 365.25)} years`;
+    const t = a < 21 ? `${a} days` : a < 60 ? `${a % 7 ? 'about ' : ''}${w} weeks` : a < 700 ? `about ${m} months` : `about ${Math.round(a / 365.25)} years`;
     return n > 0 ? `in ${t}` : `${t} ago`;
-  }
-  /* The line under the form that says what happened, where the button was pressed */
-  function footer(form, { check, said, label, done }) {
-    const p = $('.foot > p', form), b = $('.foot > button', form); let over = false;
-    p.setAttribute('role', 'status');
-    form.addEventListener('submit', (e) => {
-      e.preventDefault(); if (over) return; const bad = check?.();
-      if (bad) { p.className = ''; p.textContent = ''; bad.focus(); return; }
-      over = true; p.className = ''; p.innerHTML = `${icon('check-circle')}<span>${said()}</span>`; b.setAttribute('aria-disabled', true); b.textContent = done;
-    });
-    return () => { if (!over) return; over = false; p.textContent = ''; b.removeAttribute('aria-disabled'); b.textContent = label; };
   }
 
   /* Reads a date the way people write one. Gives { d }, { either: [a, b] } when it could be two days, or { bad } with the reason. Day before month. */
@@ -159,26 +137,25 @@ document.addEventListener('DOMContentLoaded', () => {
     return { no, move, draw, focus: () => $('[data-day][tabindex="0"]', el).focus({ focusVisible: true }), set(d) { value = d; if (d) at = d; move(at); }, unset() { value = null; draw(); }, get view() { return view; } };
   }
 
-  const VISIT = make(YEAR, 4, 28), pop = $('#pop'), list = $('#tasks');
+  const pop = $('#pop'), list = $('#tasks');
   const tasks = [
-    { what: 'Ask for the final number of people', due: D.addDays(today, -1) },
-    { what: 'Send the packing list', due: D.addDays(today, 1) },
-    { what: 'Order twenty red torches', due: null },
-    { what: 'Find an adult to walk with the two guests who use wheelchairs', due: make(YEAR, 4, 21) },
+    { what: 'Call the new supplier', due: D.addDays(today, -1) },
+    { what: 'Send the quote to Northgate Dental', due: D.addDays(today, 1) },
+    { what: 'Update the price list', due: null },
   ];
   const near = (d) => { const n = gap(today, d); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : short(d); };
   let at = null;
 
   const button = (t, i) => { const n = t.due && gap(today, t.due); return `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm due${!t.due ? ' is-none' : n < 0 && !t.done ? ' is-late' : ''}" data-due="${i}" aria-haspopup="dialog" aria-expanded="false" aria-label="${ui.escape(t.what)}: ${t.due ? `due ${long(t.due)}${n < 0 ? ', overdue' : ''}` : 'no date'}. Change the day">${icon('calendar')}${t.due ? near(t.due) : 'No date'}</button>`; };
   function draw() {
-    list.innerHTML = tasks.map((t, i) => `<li class="ui-list__row${t.done ? ' is-done' : ''}"><label><input class="ui-check" type="checkbox" data-done="${i}"${t.done ? ' checked' : ''}><span>${t.what}${t.due && t.due > VISIT ? '<span class="why">After the visit</span>' : ''}</span></label>${button(t, i)}</li>`).join('');
+    list.innerHTML = tasks.map((t, i) => `<li class="ui-list__row${t.done ? ' is-done' : ''}"><label><input class="ui-check" type="checkbox" data-done="${i}"${t.done ? ' checked' : ''}><span>${t.what}</span></label>${button(t, i)}</li>`).join('');
   }
 
   /* The days somebody most likely wants, in date order. A day is never listed twice: the plainest name wins. */
   function likely() {
     const to = (w) => (w - today.getDay() + 7) % 7 || 7, all = [['Today', today], ['Tomorrow', D.addDays(today, 1)]];
     if (today.getDay() > 0 && today.getDay() < 4) all.push(['This Friday', D.addDays(today, to(5))]);
-    all.push(['Next Monday', D.addDays(today, to(1))], ['In two weeks', D.addDays(today, 14)], ['Day before the visit', D.addDays(VISIT, -1)]);
+    all.push(['Next Monday', D.addDays(today, to(1))], ['In two weeks', D.addDays(today, 14)], ['End of the month', make(YEAR, today.getMonth() + 1, 0)]);
     const seen = new Set(); return all.filter(([, d]) => d >= today && !seen.has(iso(d)) && seen.add(iso(d))).sort((a, b) => a[1] - b[1]);
   }
   const top = () => `<header><b>${ui.escape(tasks[at].what)}</b><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-shut aria-label="Close">${icon('x')}</button></header>`;
@@ -209,7 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const by = () => $(`[data-due="${at}"]`);
   function pick(d) {
     const t = tasks[at], i = at; t.due = d; pop.hidePopover(); draw(); $(`[data-due="${i}"]`).focus();
-    say(d ? `Due ${long(d)}${d > VISIT ? ', after the visit' : ''}` : 'No date');
+    say(d ? `Due ${long(d)}` : 'No date');
   }
   function open(i, focus = true) { at = i; pop.setAttribute('aria-label', `Due day for: ${tasks[i].what}`); ui.show(pop, by(), { align: 'end' }); by().setAttribute('aria-expanded', true); menu(focus); }
 
@@ -230,10 +207,11 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   draw();
-  const S = new URLSearchParams(location.search).get('state') ?? (hf.preview ? 'open' : 'closed');
-  if (S === 'open') open(1, !hf.preview);
+  const S = new URLSearchParams(location.search).get('state') ?? 'open';
+  if (S === 'open') open(1, false);
   if (S === 'custom') { open(1); other('3 june'); }
-  if (S === 'after-the-visit') { tasks[2].due = make(YEAR, 5, 1); draw(); }
+
+  if (S === 'day-has-passed') { open(1); other('yesterday'); }
 });
 </script>
 </body>

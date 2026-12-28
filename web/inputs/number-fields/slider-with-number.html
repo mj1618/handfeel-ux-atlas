@@ -3,61 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Slider tied to a number: how much seed</title>
+<title>Slider with number input</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .stage { max-width: 440px; margin: 0 auto; padding: 40px 20px 48px; display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
-  .stage > header p { margin: 2px 0 0; }
-  .in { display: grid; gap: var(--sp-6); padding: var(--sp-5); }
-  .q { display: grid; grid-template-columns: minmax(0, 1fr) 116px; gap: 6px var(--sp-4); align-items: center; }
+  .stage { max-width: 420px; margin: 0 auto; padding: 48px 24px; display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); }
+  .cap { display: block; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  body { background: var(--surface); }
+  @media (max-width: 480px) { .stage { padding: 24px 16px; } }
+  .stage { max-width: 460px; }
+  .q { display: grid; grid-template-columns: minmax(0, 1fr) 104px; gap: var(--sp-2) var(--sp-4); align-items: center; }
+  .q > .ui-label { font-size: var(--fs-16); }
   .q .ui-control > .ui-input { text-align: right; }
   .q > .track, .q > .msg { grid-column: 1 / -1; }
-  /* The slider's own thumb is half inside the track, so marks are inset by the same half */
+  /* The thumb hangs half over each end of the track, so the marks are inset by the same half */
   .track { --half: 9px; position: relative; }
   .marks { position: relative; height: 16px; margin: 2px var(--half) 0; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
-  .marks > span { position: absolute; left: var(--at); transform: translateX(-50%); white-space: nowrap; }
-  .marks > .first { transform: translateX(calc(var(--half) * -1)); } .marks > .last { transform: translateX(calc(-100% + var(--half))); }
-  .usual { position: absolute; left: calc(var(--half) + (100% - var(--half) * 2) * var(--from)); width: calc((100% - var(--half) * 2) * var(--wide)); top: 20px; height: 3px; border-radius: 2px; background: var(--good); }
+  .marks > span { position: absolute; left: var(--at); transform: translateX(-50%); }
   .msg { display: flex; flex-wrap: wrap; gap: 4px 16px; min-height: 18px; }
   .msg > p { flex: 1 0 100%; }
   .msg .ui-btn--link { height: 24px; font-size: var(--fs-13); padding: 0; }
   .note { margin: 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--warn); }
   .note .ui-icon { margin-top: 1px; }
-  .out { padding: var(--sp-5); border-top: 1px solid var(--line); display: grid; gap: var(--sp-3); }
-  .big { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-4); }
-  .big b { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
-  .big b + b { font-size: var(--fs-16); line-height: 24px; letter-spacing: 0; }
-  .out p { margin: 0; min-height: 40px; }
-  .ui-card__foot { padding-inline: var(--sp-5); justify-content: flex-end; }
-  @media (pointer: coarse), (max-width: 640px) { .track { --half: 12px; } .usual { top: 33px; } }
-  @media (max-width: 480px) { .stage { padding: 20px 16px 40px; } .in, .out { padding: var(--sp-4); } .ui-card__foot { padding-inline: var(--sp-4); } .ui-card__foot > .ui-btn { flex: 1; } }
+  .out { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+  .out b { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  @media (pointer: coarse), (max-width: 640px) { .track { --half: 12px; } }
 </style>
 </head>
 <body>
 <main class="stage">
-  <header><h1 class="ui-title">How much seed?</h1><p class="ui-muted">Crimson clover, 25 kg sack, $186.00</p></header>
-  <form class="ui-card" id="form" novalidate>
-    <div class="in">
-      <div class="q" role="group" aria-labelledby="size-l">
-        <label class="ui-label" for="size" id="size-l">Field size</label>
-        <div class="ui-control"><input class="ui-input ui-num" id="size" inputmode="decimal" autocomplete="off" aria-describedby="size-m"><span class="ui-control__affix">ha</span></div>
-        <div class="track"><input class="ui-range" type="range" id="size-r" min="1" max="80" step="1" aria-label="Field size, roughly"><div class="marks" aria-hidden="true"><span class="first" style="--at:0%">1</span><span style="--at:24.05%">20</span><span style="--at:49.37%">40</span><span style="--at:74.68%">60</span><span class="last" style="--at:100%">80 ha</span></div></div>
-        <div class="msg" id="size-m" hidden></div>
-      </div>
-      <div class="q" role="group" aria-labelledby="rate-l">
-        <label class="ui-label" for="rate" id="rate-l">Seed for each hectare</label>
-        <div class="ui-control"><input class="ui-input ui-num" id="rate" inputmode="decimal" autocomplete="off" aria-describedby="rate-m"><span class="ui-control__affix">kg</span></div>
-        <div class="track"><input class="ui-range" type="range" id="rate-r" min="4" max="20" step="1" aria-label="Seed for each hectare, roughly"><i class="usual" style="--from:.25;--wide:.25"></i><div class="marks" aria-hidden="true"><span class="first" style="--at:0%">4</span><span style="--at:37.5%">usually 8 to 12</span><span class="last" style="--at:100%">20 kg</span></div></div>
-        <div class="msg" id="rate-m" hidden></div>
-      </div>
-    </div>
-    <div class="out"><div class="big"><b class="ui-num" id="sacks"></b><b class="ui-num" id="cost"></b></div><p class="ui-muted" id="why"></p></div>
-    <div class="ui-card__foot"><button class="ui-btn ui-btn--primary" id="add"></button></div>
-  </form>
+  <div class="q">
+    <label class="ui-label" for="team">Team members</label>
+    <div class="ui-control ui-control--xl"><input class="ui-input ui-num" id="team" inputmode="numeric" autocomplete="off" aria-describedby="team-m"></div>
+    <div class="track"><input class="ui-range" type="range" id="roughly" min="1" max="50" step="1" aria-label="Team members, slider"><div class="marks" id="marks" aria-hidden="true"></div></div>
+    <div class="msg" id="team-m"></div>
+  </div>
+  <div class="out"><span class="ui-muted" id="why"></span><b class="ui-num" id="price"></b></div>
 </main>
 <script>
   const $ = (id) => document.getElementById(id);
@@ -97,68 +81,36 @@
     if (kind === 'bad') $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid');
     if (kind !== 'help') hf.announce(text);
   }
-  const SACK = 25, PRICE = 186, STOCK = 40;
-  const q = {
-    size: { n: 24, lo: 1, hi: 80, floor: 0.1, roof: 1000, one: 'hectare', unit: 'hectares', none: 'Type a field size to see how much seed it takes.' },
-    rate: { n: 10, lo: 4, hi: 20, floor: 0.5, roof: 60, one: 'kilo', unit: 'kilos a hectare', none: 'Type how much seed goes on each hectare.' } };
-  const plain = (n, p = 1) => n.toLocaleString('en-AU', { maximumFractionDigits: p });
+  const LO = 1, HI = 50, ROOF = 1000, EACH = 12;
+  const el = $('team'), r = $('roughly'); let n = 24, kept = 24;
+  $('marks').innerHTML = [1, 10, 20, 30, 40, 50].map((v) => `<span style="--at:${((v - LO) / (HI - LO)) * 100}%">${v}</span>`).join('');
+  const plain = (v) => v.toLocaleString('en-AU');
 
-  /** The answer. It keeps its size and place, so the eye can stay on it while the hand moves. */
-  function answer() {
-    const { size, rate } = q, ok = [size, rate].every((x) => x.n !== null && !x.error);
-    if (!ok) { $('sacks').textContent = 'No answer yet'; $('cost').textContent = ''; $('why').textContent = 'It needs both numbers above.'; $('add').textContent = 'Add to order'; $('add').setAttribute('aria-disabled', 'true'); return; }
-    const kilos = round(size.n * rate.n, 1), sacks = Math.ceil(kilos / SACK), over = round(sacks * SACK - kilos, 1), name = sacks === 1 ? 'sack' : 'sacks';
-    $('sacks').textContent = `${plain(sacks)} ${name}`; $('cost').textContent = `$${fmt(sacks * PRICE)}`;
-    $('why').textContent = `You need ${plain(kilos)} kg${over ? ` and will have ${plain(over)} kg over` : ', with nothing over'}.${sacks > STOCK ? ` We have ${STOCK} now and the other ${plain(sacks - STOCK)} on 14 January.` : ''}`;
-    $('add').textContent = `Add ${plain(sacks)} ${name}`; $('add').removeAttribute('aria-disabled');
+  /** The result keeps its place and size, so the eye can stay on it while the hand moves. */
+  function answer(ok = true) { $('price').textContent = ok ? `$${plain(n * EACH)} a month` : 'No price yet'; $('why').textContent = `$${EACH} a person`; }
+  function slide() { r.value = n; r.style.setProperty('--v', `${((r.value - LO) / (HI - LO)) * 100}%`); r.setAttribute('aria-valuetext', `${plain(n)} ${n === 1 ? 'person' : 'people'}, $${plain(n * EACH)} a month`); }
+  const past = () => put('team', 'help', n > HI ? `The slider stops at ${HI}. The price is for ${plain(n)}.` : 'Drag, or type the exact number');
+  function setTo(v) { n = kept = v; el.value = plain(v); slide(); answer(); past(); }
+  /** While typing: follow every number that works and stay quiet about the rest. On leaving: say what is wrong. */
+  function typed(done) {
+    const text = el.value.replace(/[\s,]/g, ''), v = Number(text);
+    const wrong = !text ? 'Enter the number of people.' : !/^-?(\d+\.?\d*|\.\d+)$/.test(text) ? 'Enter a number.' : v % 1 ? 'Whole people only.' : v < LO ? 'You need at least 1 person.' : v > ROOF ? 'Over 1,000 people? Call us for a price.' : '';
+    if (!wrong) { if (done) setTo(v); else { n = v; el.removeAttribute('aria-invalid'); slide(); answer(); } return; }
+    answer(false); if (done) { n = kept; slide(); put('team', 'bad', wrong, [[`Go back to ${plain(kept)}`, () => setTo(kept)]]); }
   }
-  function slide(id) {
-    const x = q[id], r = $(id + '-r'); if (x.n === null || x.error) return;
-    r.value = x.n; r.style.setProperty('--v', `${((r.value - x.lo) / (x.hi - x.lo)) * 100}%`);
-    r.setAttribute('aria-valuetext', `${plain(x.n)} ${x.n === 1 ? x.one : x.unit}`);
-  }
-  const tidy = (id) => { $(id + '-m').hidden = !$(id + '-m').firstChild; };
-  function say(id, kind, text, acts) { put(id, kind, text, acts); tidy(id); }
-  function clear(id) { q[id].error = false; $(id).removeAttribute('aria-invalid'); $(id + '-m').replaceChildren(); tidy(id); }
-  function setTo(id, n) { clear(id); q[id].n = q[id].kept = n; $(id).value = plain(n, 2); slide(id); answer(); }
-
-  function past(id) {
-    const x = q[id];
-    if (x.n > x.hi) say(id, 'help', `The slider stops at ${x.hi}. The answer below is for ${plain(x.n)}.`);
-    else if (x.n < x.lo) say(id, 'help', `The slider starts at ${x.lo}. The answer below is for ${plain(x.n, 2)}.`);
-  }
-  /** While typing: follow every number that makes sense, stay quiet about the rest. On leaving: say what is wrong. */
-  function typed(id, done) {
-    const x = q[id], el = $(id), text = el.value.replace(/[\s]/g, '').replace(/(ha|hectares?|kgs?)$/i, '').replace(/^(\d+),(\d{1,2})$/, '$1.$2').replace(/,(?=\d{3})/g, ''), n = Number(text);
-    x.error = false; el.removeAttribute('aria-invalid');
-    const wrong = !text ? x.none : !/^-?(\d+\.?\d*|\.\d+)$/.test(text) ? `“${el.value.trim()}” is not a number.`
-      : n < x.floor ? `The smallest we can work out is ${x.floor} ${id === 'size' ? 'hectares' : 'kg'}.` : n > x.roof ? (id === 'size' ? `Over ${plain(x.roof)} hectares, call us on 5550 0142 for a bulk price.` : `${plain(n)} kg is far too much. It is usually 8 to 12.`) : '';
-    if (wrong) { x.error = true; if (done) { x.n = x.kept; x.error = false; slide(id); x.error = true; say(id, 'bad', wrong, [[`Go back to ${plain(x.kept, 2)}`, () => setTo(id, x.kept)]]); } answer(); return; }
-    clear(id); x.n = round(n, 2); if (done) { x.kept = x.n; el.value = plain(x.n, 2); past(id); } slide(id); answer();
-  }
-
-  let quiet; const tell = () => { clearTimeout(quiet); quiet = setTimeout(() => hf.announce(`${$('sacks').textContent}, ${$('cost').textContent}`), 700); };
-  for (const id of ['size', 'rate']) {
-    const el = $(id), r = $(id + '-r'), x = q[id]; let start = '';
-    r.addEventListener('input', () => { setTo(id, Number(r.value)); tell(); });
-    el.addEventListener('focus', () => { start = el.value; });
-    el.addEventListener('input', () => { typed(id, false); tell(); });
-    leaving.on(el, () => typed(id, true));
-    el.addEventListener('keydown', (e) => {
-      const by = { ArrowUp: 1, ArrowDown: -1 }[e.key];
-      if (by && x.n !== null) { e.preventDefault(); setTo(id, Math.min(x.roof, Math.max(x.lo, round(x.n + by * (e.shiftKey ? 10 : 1), 2)))); past(id); el.select(); tell(); }
-      else if (e.key === 'Escape' && el.value !== start) { e.preventDefault(); el.value = start; typed(id, true); el.select(); }
-    });
-  }
-  $('form').addEventListener('submit', (e) => {
-    e.preventDefault(); leaving.flush(); ['size', 'rate'].forEach((id) => typed(id, true));
-    const wrong = ['size', 'rate'].find((id) => q[id].error); if (wrong) return $(wrong).focus();
-    ui.toast(`${$('sacks').textContent} added to the order`);
+  let quiet; const tell = () => { clearTimeout(quiet); quiet = setTimeout(() => hf.announce($('price').textContent), 700); };
+  let start = ''; el.addEventListener('focus', () => { start = el.value; });
+  r.addEventListener('input', () => setTo(Number(r.value)));
+  el.addEventListener('input', () => { typed(false); tell(); });
+  leaving.on(el, () => typed(true));
+  el.addEventListener('keydown', (e) => {
+    const by = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+    if (by) { e.preventDefault(); setTo(Math.min(ROOF, Math.max(LO, n + by * (e.shiftKey ? 10 : 1)))); el.select(); tell(); }
+    else if (e.key === 'Enter') typed(true); else if (e.key === 'Escape' && el.value !== start) { e.preventDefault(); el.value = start; typed(true); el.select(); }
   });
   addEventListener('DOMContentLoaded', () => {
-    setTo('size', q.size.n); setTo('rate', q.rate.n);
-    const type = (id, t) => { $(id).value = t; typed(id, true); };
-    ({ typed: () => type('size', '12.4'), 'past-the-end': () => type('size', '120'), blank: () => type('size', '') })[ui.state]?.();
+    setTo(24); const type = (t) => { el.value = t; typed(true); };
+    ({ 'past-the-end': () => type('120'), lowest: () => setTo(1), blank: () => type('') })[ui.state]?.();
   });
 </script>
 </body>

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full screen tool</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The page scrolls, the frame stands still around it. Nothing else in the frame scrolls. */
+  .skip { position: fixed; left: 8px; top: 8px; z-index: 20; translate: 0 -64px; } .skip:focus { translate: 0; }
+  h1:focus { outline: 0; }
+  .ui-page { gap: var(--sp-5); max-width: 1440px; }
+  .bar { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: var(--sp-2); height: 52px; padding: 0 var(--sp-8) 0 var(--sp-4); background: var(--surface); border-bottom: 1px solid var(--line); }
+  .bar__end { margin-left: auto; display: flex; gap: var(--sp-1); }
+  .find { justify-content: flex-start; width: 340px; min-width: 0; flex: 0 1 auto; color: var(--text-muted); font-weight: var(--fw-regular); --_line: var(--line-field); }
+  .find > span { flex: 1; text-align: left; }
+  /* A whole row opens its record, and the link in it stays a real link */
+  .opens { position: relative; cursor: pointer; } .opens a::after { content: ""; position: absolute; inset: 0; } .opens a:focus-visible { outline: 0; } .opens a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-sm); }
+  .opens a { display: inline-block; min-height: 24px; line-height: 24px; margin-block: -2px; color: inherit; font-weight: var(--fw-medium); text-decoration: none; }
+  .wide-cell { width: 42%; max-width: 0; }
+  .is-found > * { background: var(--wash-accent); }
+  .ui-table .is-low { color: var(--warn); font-weight: var(--fw-medium); }
+  .order-cols { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--sp-8); align-items: start; }
+  .order-cols address { font-style: normal; }
+  .order-foot { display: grid; justify-content: end; padding-top: var(--sp-4); } .order-foot .ui-totals { min-width: 260px; }
+  .ui-pagehead__lead { max-width: none; }
+  .on-phone, .in-phone { display: none; }
+  @container ui-table (max-width: 640px) { .ui-table--reflow tbody tr { padding-left: 2px; } .ui-table--reflow tbody .wide-cell { width: auto; max-width: none; } .ui-table--reflow .on-phone { display: block; } .ui-table--reflow .in-phone { display: inline; } .ui-table--reflow tbody .is-num[data-m="status"] { text-align: left; } }
+  .ui-main { min-height: 100dvh; }
+  .ui-pagehead__title { flex-wrap: wrap; gap: 2px var(--sp-3); } .ui-pagehead h1 { white-space: nowrap; }
+  .ui-navbar__links .ui-tab[aria-current] { color: var(--text); } .ui-navbar__links .ui-tab[aria-current]::after { background: var(--text); }
+  .back { flex-basis: 100%; margin: -8px 0 -4px -10px; }
+  @media (max-width: 860px) {
+    .bar { display: none; } body .ui-app { display: block; }
+    .ui-pagehead__actions { flex: none; }
+    .order-cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+    .order-foot { justify-content: stretch; }
+    .ui-page .ui-tablewrap:has(.ui-table--reflow) { margin-inline: calc(var(--sp-4) * -1); }
+  }
+  @media print { .bar, .skip { display: none !important; } }
+  .ui-app { grid-template-columns: 216px minmax(0, 1fr); } .ui-sidebar > nav { padding-top: 12px; } .bar { padding-left: var(--sp-8); }
+  .ui-table td .ui-btn { margin-block: -6px; }
+  .tool { display: none; } .is-tool .ui-app { display: none; } .is-tool { overflow: hidden; }
+  /* The tool owns the window: its own bar, its panels at the edges, and the thing being made in the middle, which is all that scrolls */
+  .is-tool .tool { display: grid; grid-template: 52px minmax(0, 1fr) / 232px minmax(0, 1fr) 288px; height: 100dvh; background: var(--surface); }
+  .tool__bar { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--sp-3); padding: 0 var(--sp-3) 0 var(--sp-2); border-bottom: 1px solid var(--line); }
+  .tool__bar > div { display: flex; align-items: center; gap: 4px; min-width: 0; } .tool__bar > div:last-child { justify-self: end; }
+  .tool__name { height: 32px; min-width: 60px; max-width: 220px; padding: 0 8px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-weight: var(--fw-strong); field-sizing: content; text-overflow: ellipsis; } .tool__name:hover { background: var(--wash); } .tool__name:focus { background: var(--surface); border-color: var(--line-field); }
+  .tool__pct { min-width: 60px; font-variant-numeric: tabular-nums; }
+  .pane { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; padding: var(--sp-4) var(--sp-3); } .pane--l { border-right: 1px solid var(--line); } .pane--r { border-left: 1px solid var(--line); padding: var(--sp-4); }
+  .pane__head { display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin-bottom: var(--sp-2); padding-left: 8px; } .pane--r .pane__head { padding: 0; margin-bottom: var(--sp-3); } .pane__head h2 { flex: 1; margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .pane__shut { display: none; }
+  .parts { grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; } .parts button { width: 100%; text-align: left; border: 0; cursor: pointer; background: none; } .parts .ui-nav__item[aria-current] { background: var(--wash-2); }
+  .canvas { overflow: auto; background: var(--surface-2); padding: var(--sp-6); scroll-padding: var(--sp-6); overscroll-behavior: contain; } .canvas:focus-visible { outline-offset: -3px; }
+  .sheet { width: 640px; margin: 0 auto; padding: 20px; box-shadow: 0 1px 3px color-mix(in srgb, var(--text) 16%, transparent); max-width: none; }
+  .part { padding: 20px; border-radius: 4px; cursor: pointer; scroll-margin: 16px; } .part:hover { outline: 1px solid var(--line-field); } .part.is-on { outline: 2px solid var(--accent); }
+  .part h2 { margin: 0 0 4px; font-size: 20px; line-height: 28px; } .part p { margin: 0 0 8px; } .part--top { padding-block: 40px 28px; } .part--top h1 { margin: 0 0 8px; font-size: 34px; line-height: 40px; letter-spacing: -.02em; }
+  .goods { width: 100%; border-collapse: collapse; } .goods td { padding: 7px 0; border-top: 1px solid var(--line); } .goods td:last-child { text-align: right; font-variant-numeric: tabular-nums; } .goods .code { width: 84px; color: var(--text-muted); }
+  .goods-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin: 0; padding: 0; list-style: none; } .goods-2 li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 8px 0; border-top: 1px solid var(--line); } .goods-2 small { grid-column: 1; color: var(--text-muted); }
+  .tool__back { display: none; } .tool__ends { display: none; }
+  .is-bare .tool { grid-template-columns: minmax(0, 1fr); } .is-bare :is(.tool__bar, .pane) { display: none; } .is-bare .tool { grid-template-rows: minmax(0, 1fr); } .is-bare .tool__back { display: inline-flex; position: fixed; right: 16px; top: 16px; z-index: 5; box-shadow: var(--shadow); }
+  @media (max-width: 1080px) { .is-tool .tool { grid-template-columns: 184px minmax(0, 1fr) 264px; } .tool__pct, .tool__zoom { display: none; } }
+  /* Too small for three columns: the page gets the screen, and one panel at a time comes up from below */
+  @media (max-width: 860px) {
+    .is-tool .tool { grid-template: 52px minmax(0, 1fr) auto / minmax(0, 1fr); }
+    .tool__bar { grid-template-columns: minmax(0, 1fr) auto; padding: 0 var(--sp-2) 0 4px; } .tool__mid { display: none !important; } .tool__bar .is-far { display: none; } #out span { display: none; }
+    .canvas { padding: var(--sp-4); }
+    .pane { display: none; position: fixed; inset: auto 0 0; z-index: 4; height: 52dvh; padding: 0 var(--sp-4) var(--sp-5); border: 0; border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; background: var(--surface); box-shadow: var(--shadow); } .pane.is-up { display: flex; } .pane .pane__head { position: sticky; top: 0; z-index: 1; min-height: 56px; margin: 0; padding: 0; background: var(--surface); } .pane__shut { display: inline-flex; }
+    .parts .ui-nav__item { min-height: 48px; }
+    .has-pane .canvas { padding-bottom: 52dvh; scroll-padding-bottom: calc(52dvh - 44px); }
+    .tool__ends { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3) calc(var(--sp-2) + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); } .tool__ends .ui-btn { height: 44px; } .is-bare .tool__ends { display: none; }
+  }
+  @media print { .is-tool { overflow: visible; } .is-tool .tool { display: block; height: auto; } .tool__bar, .pane, .tool__ends, .tool__back { display: none !important; } .canvas { overflow: visible; padding: 0; background: none; } .sheet { width: auto; zoom: 1 !important; box-shadow: none; } .part.is-on { outline: 0; } }
+</style>
+</head>
+<body>
+<a class="ui-btn skip" href="#page">Skip to the page</a>
+<div class="ui-app">
+  <aside class="ui-sidebar" aria-label="Places"><div class="ui-row" style="min-height:40px;padding:0 6px;gap:10px"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span><b>Fernhill Supplies</b></div><nav aria-label="Main" id="nav"></nav></aside>
+  <main class="ui-main">
+    <div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="menu" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate" data-title></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="find" aria-label="Search"><i data-ui-icon="search"></i></button></div>
+    <div class="bar"><button class="ui-btn find" data-ui-dialog="find"><i data-ui-icon="search"></i><span>Search orders, customers, items</span></button><div class="bar__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-popover="help" data-ui-align="end" aria-label="Help"><i data-ui-icon="help"></i></button></div></div>
+    <div class="ui-page" id="page"></div>
+  </main>
+</div>
+<div class="tool" id="tool">
+  <header class="tool__bar" aria-label="Price list">
+    <div><button class="ui-btn ui-btn--ghost" id="out" aria-label="Back to price lists"><i data-ui-icon="arrow-left"></i><span>Price lists</span></button><input class="tool__name" id="name" aria-label="Name of the price list" value="Autumn 2027" autocomplete="off"><span class="ui-small ui-muted is-far" id="kept" style="white-space:nowrap">Saved</span></div>
+    <div class="tool__mid"><button class="ui-btn ui-btn--ghost ui-btn--icon tool__zoom" data-zoom="-1" data-ui-tip="Smaller"><i data-ui-icon="minus"></i></button><button class="ui-btn ui-btn--ghost tool__pct" data-zoom="0" data-ui-tip="Fit the width"></button><button class="ui-btn ui-btn--ghost ui-btn--icon tool__zoom" data-zoom="1" data-ui-tip="Bigger"><i data-ui-icon="plus"></i></button></div>
+    <div><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon is-far" id="redo" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z"><i data-ui-icon="redo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon is-far" id="bare" data-ui-tip="Hide the tools" data-ui-tip-key="mod+\" data-ui-key="mod+\"><i data-ui-icon="maximize"></i></button><button class="ui-btn ui-btn--primary" data-ui-dialog="publish" style="margin-left:6px">Publish</button></div>
+  </header>
+  <section class="pane pane--l" id="pane-l" aria-labelledby="parts-h"><div class="pane__head"><h2 id="parts-h">Sections</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="add" data-ui-menu="kinds" data-ui-align="end" aria-label="Add a section"><i data-ui-icon="plus"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon pane__shut" aria-label="Close sections"><i data-ui-icon="x"></i></button></div><ul class="parts" id="parts"></ul></section>
+  <main class="canvas" id="canvas" tabindex="0" aria-label="The price list"><article class="ui-paper sheet" id="sheet"></article></main>
+  <section class="pane pane--r" id="pane-r" aria-labelledby="set-h"><div class="pane__head"><h2 id="set-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon pane__shut" aria-label="Close settings"><i data-ui-icon="x"></i></button></div><form class="ui-form" id="set" onsubmit="return false"></form></section>
+  <div class="tool__ends"><button class="ui-btn" data-pane="pane-l" aria-expanded="false"><i data-ui-icon="list"></i>Sections</button><button class="ui-btn" data-pane="pane-r" aria-expanded="false"><i data-ui-icon="settings"></i>Settings</button></div>
+  <button class="ui-btn tool__back" id="tools">Show the tools</button>
+</div>
+<div class="ui-menu" id="kinds" popover><div class="ui-menu__label">Add a section</div><div id="kinds-in"></div></div>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="publish"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Publish this price list</h2></div><form method="dialog" class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="for">For whom</label><span class="ui-select"><select id="for"><option>Trade, 6 customers</option><option>Trade plus, 3 customers</option><option>Schools, 1 customer</option></select></span></div><p class="ui-muted" style="margin:0">They see these prices on Monday 1 March 2027. Until then nothing changes for them.</p></form><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Publish</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="menu" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Fernhill Supplies</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close the menu"><i data-ui-icon="x"></i></button></div><nav class="ui-dialog__body" style="display:block" aria-label="Main" id="nav-2"></nav></dialog>
+<script>
+  /* ---- the business: Fernhill Office Supplies, a wholesaler. The same in every option of this type. ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = ui.escape, money = ui.money, icon = ui.icon;
+  const CUSTOMERS = [
+    ['Lakeside Primary School', 'Fremantle WA', 'Trade'], ['Riverside Community Health and Family Services (Western Region) Pty Ltd', 'Port Adelaide SA', 'Trade plus'], ['Harris Accounting', 'Hobart TAS', 'Trade'],
+    ['Bennett & Cole Lawyers', 'Newcastle NSW', 'Trade plus'], ['Main Street Dental', 'Albany WA', 'Trade'], ['Parkview High School', 'Sydney NSW', 'Schools'], ['Miller Building Group', 'Geelong VIC', 'Trade'],
+    ['City Print Centre', 'Launceston TAS', 'Trade plus'], ['Coastal Real Estate', 'Broome WA', 'Trade'], ['Summit Travel', 'Cairns QLD', 'Trade'], ['Green Valley Council', 'Toowoomba QLD', 'Government'], ['Westside Motors', 'Mandurah WA', 'Trade'],
+  ].map(([name, town, list], i) => ({ id: `C${101 + i}`, name, town, list, owes: [0, 1840.2, 318.4, 0, 1290, 0, 842.15, 2205.6, 7115, 164.9, 3980, 6420.5][i] }));
+  const ITEMS = [
+    ['PA-0400', 'Copy paper, A4, box of 5', 48.5, 164, 60], ['PA-0300', 'Copy paper, A3, box of 5', 62, 18, 40], ['LM-0100', 'Desk lamp, LED, white', 39.9, 212, 80], ['NB-0500', 'Notebook, A5, ruled', 11.2, 640, 200],
+    ['NB-0400', 'Notebook, A4, ruled', 14.8, 95, 150], ['PN-0120', 'Ballpoint pens, blue, box of 12', 18.6, 304, 100], ['MS-0200', 'Monitor stand, adjustable', 74, 41, 30], ['KB-0100', 'Wireless keyboard and mouse', 96, 78, 60],
+    ['HP-0100', 'Headset with microphone', 64, 9, 40], ['CH-0200', 'Office chair, mesh back', 132, 27, 20], ['FL-0800', 'Lever arch file, A4, black', 12.4, 860, 400], ['WB-0060', 'Whiteboard, 60 by 90 cm', 58, 56, 50],
+    ['PR-0050', 'Laser printer, black and white', 289, 14, 10], ['SR-0015', 'Paper shredder, 15 litres', 87.5, 33, 20], ['WC-0012', 'Webcam, full HD', 45.9, 120, 40], ['EV-0290', 'Envelopes, white, box of 500', 21.3, 386, 120],
+  ].map(([id, name, price, stock, min]) => ({ id, name, price, stock, min }));
+  const today = ui.date.today(), day = (n, y = false) => ui.date.text(ui.date.addDays(today, n), y);
+  const STATUS = { pack: ['To pack', ''], part: ['Part packed', '--part'], hold: ['On hold', '--part ui-status--warn'], sent: ['Sent', '--done'] };
+  const status = (o) => { const [t, c] = STATUS[o.status]; return `<span class="ui-status${c ? ` ui-status${c}` : ''}">${t}</span>`; };
+  const ORDERS = Array.from({ length: 46 }, (_, i) => {
+    const n = 1 + (i * 7 + 3) % 6, lines = Array.from({ length: i ? n : 5 }, (_, k) => ({ item: ITEMS[(i * 5 + k * 3) % ITEMS.length], qty: [4, 12, 6, 24, 2, 10, 48][(i + k * 2) % 7] }));
+    return { id: String(4182 - i), customer: CUSTOMERS[(i * 5 + 1) % 12], at: -Math.floor(i / 6), lines, status: i > 25 ? 'sent' : [2, 11].includes(i) ? 'hold' : i % 5 === 3 ? 'part' : i % 9 === 7 ? 'sent' : 'pack' };
+  });
+  const net = (o) => o.lines.reduce((t, l) => t + l.qty * l.item.price, 0), total = (o) => Math.round(net(o) * 110) / 100;
+  const isOpenOrder = (o) => o.status !== 'sent', toPack = () => ORDERS.filter((o) => o.status === 'pack' || o.status === 'part').length;
+
+  /* ---- pages ---- */
+  const table = (label, cols, rows) => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow" aria-label="${label}"><thead><tr>${cols.map((c) => `<th scope="col"${c[1] === 'num' ? ' class="is-num"' : ''}>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  const td = (html, m, cls = '') => `<td${m ? ` data-m="${m}"` : ''}${cls ? ` class="${cls}"` : ''}>${html}</td>`;
+  const long = (text) => `<span class="ui-truncate" style="display:block" title="${esc(text)}">${esc(text)}</span>`;
+  const head = (title, extra = '', lead = '', crumb = '') => `<header class="ui-pagehead">${crumb}<div class="ui-pagehead__title"><h1 tabindex="-1">${title}</h1></div>${extra}${lead ? `<p class="ui-pagehead__lead">${lead}</p>` : ''}</header>`;
+  let view = 'open';
+  const VIEWS = { open: ['Open', isOpenOrder], hold: ['On hold', (o) => o.status === 'hold'], sent: ['Sent', (o) => o.status === 'sent'] };
+  const orderRows = (list) => list.map((o) => `<tr class="opens" id="row-${o.id}"><td data-m="meta"><a class="ui-num" href="#orders/${o.id}">${o.id}</a></td>${td(long(o.customer.name), 'title', 'wide-cell')}${td(day(o.at), 'meta-end', 'ui-num')}${td(o.lines.length, '', 'is-num')}${td(status(o), 'status')}${td(money(total(o)), 'end', 'is-num')}</tr>`).join('');
+  const ordersTable = () => { const list = ORDERS.filter(VIEWS[view][1]); return list.length ? table('Orders', [['Order'], ['Customer'], ['Placed'], ['Lines', 'num'], ['Progress'], ['Total', 'num']], orderRows(list)) : `<div class="ui-empty"><i data-ui-icon="check-circle"></i><h3>Nothing here</h3><p>No order is in this list right now.</p></div>`; };
+  const PAGES = {
+    home: { name: 'Home', icon: 'home', html: () => head('Monday 28 December', '', 'What needs somebody today.') + `<ul class="ui-list ui-list--flush">${[
+      ['receipt', `Pack ${toPack()} orders`, 'The courier comes at 3:30 pm', 'orders'], ['alert', '2 orders are on hold', 'Both customers are over their credit limit', 'orders?hold'], ['barcode', 'Finish the count of aisle 4', '12 of 19 items counted', 'stocktakes'],
+      ['box', `Reorder ${ITEMS.filter((i) => i.stock < i.min).length} items`, 'They are below the level you set', 'items'], ['card', 'Pay Carter Paper $4,120.00', 'Due Thursday 31 December', 'bills'],
+    ].filter((r) => PAGES[r[3].split('?')[0]] && known(r[3].split('?')[0])).map(([i, t, s, to]) => `<li><a class="ui-list__row" href="#${to}"><i data-ui-icon="${i}"></i><span class="ui-two"><span class="ui-strong">${t}</span><small>${s}</small></span><i data-ui-icon="chevron-right sm"></i></a></li>`).join('')}</ul>` },
+    orders: { name: 'Orders', icon: 'receipt', html: () => head('Orders', `<div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="new-order"><i data-ui-icon="plus"></i>New order</button></div>`) + `<div><div class="ui-tabs" role="tablist" aria-label="Orders">${Object.entries(VIEWS).map(([k, [n, f]]) => `<button class="ui-tab" role="tab" data-view="${k}" aria-selected="${k === view}">${n} <span class="ui-tab__n">${ORDERS.filter(f).length}</span></button>`).join('')}</div><div id="list" role="tabpanel" aria-label="Orders in this list">${ordersTable()}</div></div>` },
+    quotes: { name: 'Quotes', icon: 'file', html: () => head('Quotes') + table('Quotes', [['Quote'], ['Customer'], ['Valid until'], ['Answer'], ['Total', 'num']], [['Q-318', 10, 12, 'Waiting', 8420], ['Q-317', 3, 9, 'Waiting', 1965.4], ['Q-316', 7, 4, 'Accepted', 3120], ['Q-314', 1, 2, 'Waiting', 12480.75], ['Q-311', 5, -3, 'Ran out', 960]].map((q) => `<tr>${td(q[0], 'meta', 'ui-num')}${td(long(CUSTOMERS[q[1]].name), 'title', 'wide-cell')}${td(day(q[2]), 'meta-end', 'ui-num')}${td(`<span class="ui-status ui-status--${{ Waiting: 'part', Accepted: 'done', 'Ran out': 'stopped' }[q[3]]}">${q[3]}</span>`, 'status')}${td(money(q[4]), 'end', 'is-num')}</tr>`).join('')) },
+    items: { name: 'Items', icon: 'box', html: () => head('Items') + table('Items', [['Code'], ['Item'], ['On the shelf', 'num'], ['Reorder at', 'num'], ['Trade price', 'num']], ITEMS.map((i) => `<tr id="row-${i.id}">${td(i.id, 'meta', 'ui-num')}${td(long(i.name), 'title', 'wide-cell')}${td(`${i.stock < i.min ? '<span class="is-low">Low</span> ' : ''}${i.stock}<span class="in-phone"> on the shelf</span>`, 'status', 'is-num')}${td(i.min, '', 'is-num')}${td(money(i.price), 'end', 'is-num')}</tr>`).join('')) },
+    stocktakes: { name: 'Stocktakes', icon: 'barcode', html: () => head('Stocktakes', '', 'Every aisle is counted once a quarter.') + table('Stocktakes', [['Aisle'], ['What is there'], ['Counted'], ['Last count', 'num']], [['Aisle 4', 'Computers and furniture', '12 of 19', '', 'part'], ['Aisle 1', 'Paper and envelopes', 'All 24', -6, 'done'], ['Aisle 2', 'Notebooks and pens', 'All 11', -13, 'done'], ['Aisle 3', 'Files and folders', 'All 42', -20, 'done'], ['Aisle 5', 'Cleaning supplies', 'Not started', '', '']].map((a) => `<tr>${td(a[0], 'title', 'ui-strong')}${td(a[1], 'meta')}${td(`<span class="ui-status${a[4] ? ` ui-status--${a[4]}` : ''}">${a[2]}</span>`, 'status')}${td(a[3] ? day(a[3]) : '', 'end', 'is-num')}</tr>`).join('')) },
+    buying: { name: 'Purchase orders', icon: 'truck', html: () => head('Purchase orders') + table('Purchase orders', [['Number'], ['Supplier'], ['Expected'], ['Progress'], ['Total', 'num']], [['PO-771', 'Carter Paper', 2, 'On its way', 'part', 6240], ['PO-770', 'Eastern Furniture Imports', -2, '2 days late', 'part ui-status--warn', 9480.5], ['PO-768', 'Metro Stationery', 5, 'Ordered', '', 2114.2], ['PO-764', 'Carter Paper', -9, 'Arrived', 'done', 4120], ['PO-761', 'Brightline Electronics', -14, 'Arrived', 'done', 3388]].map((p) => `<tr>${td(p[0], 'meta', 'ui-num')}${td(p[1], 'title')}${td(day(p[2]), 'meta-end', 'ui-num')}${td(`<span class="ui-status${p[4] ? ` ui-status--${p[4]}` : ''}">${p[3]}</span>`, 'status')}${td(money(p[5]), 'end', 'is-num')}</tr>`).join('')) },
+    suppliers: { name: 'Suppliers', icon: 'building', html: () => head('Suppliers') + table('Suppliers', [['Supplier'], ['Sells us'], ['Usually takes', 'num'], ['We owe', 'num']], [['Carter Paper', 'Paper, envelopes, notebooks', '9 days', 4120], ['Eastern Furniture Imports', 'Chairs, desks, lamps', '21 days', 0], ['Metro Stationery', 'Pens, files, folders', '6 days', 1876.4], ['Brightline Electronics', 'Printers, headsets, webcams', '12 days', 3388]].map((s) => `<tr>${td(s[0], 'title', 'ui-strong')}${td(s[1], 'meta')}${td(s[2], 'meta-end', 'is-num')}${td(money(s[3]), 'end', 'is-num')}</tr>`).join('')) },
+    customers: { name: 'Customers', icon: 'users', html: () => head('Customers') + table('Customers', [['Customer'], ['Town'], ['Price list'], ['Owes', 'num']], CUSTOMERS.map((c) => `<tr id="row-${c.id}">${td(long(c.name), 'title', 'wide-cell ui-strong')}${td(c.town, 'meta')}${td(c.list, 'meta-end')}${td(money(c.owes), 'end', 'is-num')}</tr>`).join('')) },
+    prices: { name: 'Price lists', icon: 'tag', html: () => head('Price lists') + table('Price lists', [['List'], ['How it is worked out'], ['Customers', 'num'], ['Changed', 'num']], [['Trade', 'The price on each item', 6, -41], ['Trade plus', 'Trade less 8%', 3, -41], ['Schools', 'Trade less 12%', 1, -90], ['Government', 'Trade less 10%, freight free over $500', 1, -12], ['Autumn 2027', 'Draft, not used yet', 0, 0]].map((p) => `<tr>${td(p[0], 'title', 'ui-strong')}${td(p[1], 'meta')}${td(p[2], '', 'is-num')}${td(p[3] ? day(p[3]) : 'Today', 'end', 'is-num')}</tr>`).join('')) },
+    bills: { name: 'Bills', icon: 'file', html: () => head('Bills to pay') + table('Bills', [['Supplier'], ['Number'], ['Due'], ['Amount', 'num']], [['Eastern Furniture Imports', 'EFI-20418', -4, 2210.5, 1], ['Carter Paper', '88214', 3, 4120], ['Metro Stationery', 'MS-5507', 11, 1876.4], ['Brightline Electronics', 'BE-0912', 16, 3388]].map((b) => `<tr>${td(b[0], 'title', 'ui-strong')}${td(b[1], 'meta', 'ui-num')}${td(b[4] ? `<span class="ui-badge ui-badge--bad">4 days late</span>` : day(b[2]), 'meta-end')}${td(money(b[3]), 'end', 'is-num')}</tr>`).join('')) },
+    bank: { name: 'Bank', icon: 'bank', html: () => head('Bank', '', 'Business account, $48,210.66 this morning at 6:00.') + table('Bank lines', [['Date'], ['Description'], ['Belongs to'], ['Amount', 'num']], [[0, 'DEP LAKESIDE PRIMARY', '4175'], [0, 'FREIGHTLINE CONTAINERS', '', -640], [-1, 'DEP CITY PRINT CENTRE', '4152'], [-3, 'BRIGHTLINE ELEC PTY', 'PO-761', -3388], [-3, 'DEP HARRIS ACCOUNTING', '4153']].map((b) => { const o = ORDERS.find((x) => x.id === b[2]); return `<tr>${td(day(b[0]), 'meta', 'ui-num')}${td(b[1], 'title')}${td(o ? `<a class="ui-link" href="#orders/${o.id}">Order ${o.id}</a>` : b[2] || 'Not matched yet', 'meta-end')}${td(money(o ? total(o) : b[3]), 'end', 'is-num')}</tr>`; }).join('')) },
+    reports: { name: 'Reports', icon: 'chart', html: () => head('Sales by month', '', 'Without GST, July to December 2026.') + `<figure class="ui-chart" data-ui-chart='${JSON.stringify({ type: 'bar', format: 'money', height: 280, title: 'Sales by month', labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], series: [{ name: '2025', colour: 0, values: [98200, 101400, 119800, 134100, 146900, 121200] }, { name: '2026', colour: 1, values: [104100, 112800, 125200, 149700, 158100, 137400] }] })}'></figure>` },
+    settings: { name: 'Settings', icon: 'settings', html: () => head('Settings') + `<div class="ui-stack" style="max-width:640px"><dl class="ui-dl ui-dl--rows">${[['Business', 'Fernhill Office Supplies'], ['Warehouse', '14 Station Road, Perth WA 6000'], ['Courier comes', 'Weekdays at 3:30 pm'], ['Prices shown', 'Without GST']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked><span class="ui-choice__text"><span>Email me when an item runs low</span><span class="ui-small ui-muted">Once a day, at 7 am</span></span></label></div>` },
+  };
+  const orderPage = (o, crumb) => head(`Order ${o.id}`, `<div class="ui-pagehead__actions">${o.status === 'sent' || !o.lines.length ? '' : `<button class="ui-btn ui-btn--primary" data-send="${o.id}">Mark as sent</button>`}</div>`, '', crumb ?? `<nav class="back" aria-label="Back"><a class="ui-btn ui-btn--ghost ui-btn--sm" href="#orders" data-back><i data-ui-icon="arrow-left"></i>Orders</a></nav>`).replace('</h1>', `</h1>${status(o)}`)
+    + (o.status === 'hold' ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">On hold: over the credit limit</p><p>${esc(o.customer.name)} owes ${money(o.customer.owes)} of a $6,000.00 limit.</p></div></div>` : '')
+    + `<div class="order-cols"><div>${o.lines.length ? `${table('Lines', [['Item'], ['Quantity', 'num'], ['Price', 'num'], ['Amount', 'num']], o.lines.map((l, k) => `<tr id="line-${k + 1}"><td data-m="title" class="wide-cell"><span class="ui-two"><span>${esc(l.item.name)}</span><small>${l.item.id}</small></span></td>${td(l.qty, '', 'is-num')}${td(money(l.item.price), '', 'is-num')}${td(money(l.qty * l.item.price), 'end', 'is-num')}<td class="on-phone ui-num" data-m="meta">${l.qty} at ${money(l.item.price)}</td></tr>`).join(''))}<div class="order-foot"><dl class="ui-totals"><dt>Subtotal</dt><dd>${money(net(o), '')}</dd><dt>GST 10%</dt><dd>${money(total(o) - net(o), '')}</dd><div class="ui-totals__sum"><dt>Total AUD</dt><dd>${money(total(o), '')}</dd></div></dl></div>` : `<div class="ui-empty"><i data-ui-icon="box"></i><h3>No items yet</h3><p>This order was made just now for ${esc(o.customer.name)}.</p></div>`}</div>
+      <aside class="ui-stack" aria-label="Customer and delivery"><div><h2 class="ui-card__title">Customer</h2><p style="margin:4px 0 0">${esc(o.customer.name)}<br><span class="ui-muted">${o.customer.town}, ${o.customer.list} prices</span></p></div><div><h2 class="ui-card__title">Delivery</h2><p style="margin:4px 0 0">Courier, ${o.status === 'sent' ? `sent ${o.now ? 'today' : day(Math.min(0, o.at + 1))}` : 'today at 3:30 pm'}<br><span class="ui-muted">Placed ${day(o.at, true)}</span></p></div></aside></div>`;
+  const waiting = `<div aria-busy="true">${Array.from({ length: 9 }, (_, i) => `<div class="ui-row" style="height:44px;gap:24px;border-bottom:1px solid var(--line)"><span class="ui-skel" style="width:44px"></span><span class="ui-skel" style="width:${[34, 46, 28, 40, 31, 44, 26, 38, 33][i]}%"></span><span class="ui-skel" style="width:56px;margin-left:auto"></span></div>`).join('')}</div>`;
+
+  /* ---- moving around: one address per page, the title and the focus follow, and Back finds the place you left ---- */
+  let at = { page: 'orders', id: '' }, seen = new Set(), wait = 0;
+  const kept = new Map(), alone = window.top === window;
+  const key = (a = at) => a.page + (a.id ? `/${a.id}` : '');
+  const parse = (s) => { const [path, v] = s.replace(/^#/, '').split('?'), [page, id = ''] = path.split('/'); return { page: PAGES[page] ? page : 'orders', id: ORDERS.some((o) => o.id === id) ? id : '', view: v }; };
+  const place = () => (at.id ? `Order ${at.id}` : PAGES[at.page].name);
+  function draw() {
+    const o = at.id && ORDERS.find((x) => x.id === at.id), page = $('#page');
+    page.innerHTML = o ? orderPage(o, crumb?.()) : PAGES[at.page].html();
+    document.title = `${place()}, Fernhill`; mark();
+  }
+  function go(to, { back = false, silent = false, focus = true, found } = {}) {
+    const next = typeof to === 'string' ? parse(to) : to; clearTimeout(wait);
+    kept.set(key(), scrollY); if (next.view) view = next.view; else if (!back && next.page === 'orders' && !next.id && !found) view = 'open';
+    const from = at; at = { page: next.page, id: next.id };
+    if (!silent) history[alone ? 'pushState' : 'replaceState'](null, '', `#${key()}`);
+    const show = () => {
+      draw(); seen.add(at.page); scrollTo(0, back ? kept.get(key()) ?? 0 : 0);
+      if (focus) { const row = back && from.id && $(`#row-${from.id} a`); (row || $('#page h1'))?.focus({ preventScroll: true, focusVisible: !!row }); }
+      if (found) { const row = document.getElementById(`row-${found}`); row?.classList.add('is-found'); row?.scrollIntoView({ block: 'center' }); setTimeout(() => row?.classList.remove('is-found'), 2400); }
+      if (focus) ui.say(place()); onPlace?.();
+    };
+    // The frame and the title answer at once. The first visit to a page waits for its rows, as it would on a server.
+    if (seen.has(at.page) || at.id || at.page === 'home' || at.page === 'settings') return show();
+    draw(); const h = $('#page .ui-pagehead').outerHTML; $('#page').innerHTML = h + waiting; scrollTo(0, 0); nameBar(); onPlace?.(); wait = setTimeout(show, 320);
+  }
+  addEventListener('popstate', () => go(location.hash || '#orders', { back: true, silent: true }));
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (a.matches('.skip')) { e.preventDefault(); $('#page h1').focus(); return; }
+    if (!PAGES[parse(a.hash).page] || a.hash.length < 2) return;
+    e.preventDefault(); const d = a.closest('dialog'); if (d) ui.close(d);
+    go(a.hash, { back: a.matches('[data-back]') });
+  });
+  document.addEventListener('ui:change', (e) => { const v = e.target.dataset?.view; if (v) { view = v; $('#list').innerHTML = ordersTable(); } });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-send]'); if (!b) return;
+    const o = ORDERS.find((x) => x.id === b.dataset.send), was = o.status; o.status = 'sent'; o.now = true; draw(); onPlace?.(); onOrder?.(o); $('#page h1').focus({ preventScroll: true });
+    ui.toast(`Order ${o.id} marked as sent`, { action: 'Undo', onAction() { o.status = was; draw(); onPlace?.(); onOrder?.(o); } });
+  });
+  const mark = () => {
+    $$('[data-place]').forEach((a) => (a.dataset.place === at.page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+    $$('[data-count="orders"]').forEach((n) => { n.textContent = toPack(); n.hidden = !toPack(); });
+    nameBar();
+  };
+  /* On a phone the bar carries the name of the page only when the title itself has scrolled away */
+  const nameBar = () => { const h = $('#page h1'), gone = h && h.getBoundingClientRect().bottom < 56; $$('[data-title]').forEach((n) => { n.textContent = gone ? place() : barName(); }); $$('[data-title-sub]').forEach((n) => { n.hidden = !gone; }); };
+  addEventListener('scroll', nameBar, { passive: true });
+  const link = (id, cls = 'ui-nav__item') => `<li><a class="${cls}" href="#${id}" data-place="${id}"><i data-ui-icon="${PAGES[id].icon}"></i><span>${PAGES[id].name}</span>${id === 'orders' ? '<span class="ui-count" data-count="orders" title="To pack"></span>' : ''}</a></li>`;
+
+  /* ---- search: one box for places, orders, customers and items. It opens the same way at every width. ---- */
+  const SEARCH = `<dialog class="ui-dialog ui-dialog--command" id="find" aria-label="Search"><div class="ui-command"><div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="find-in" type="search" role="combobox" aria-expanded="true" aria-controls="find-list" aria-label="Search orders, customers and items" placeholder="Order number, customer or item" autocomplete="off" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-listbox" id="find-list" role="listbox" aria-label="Results"></div></div></dialog>
+    <dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="new-order"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">New order</h2></div><form method="dialog" class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="who">Customer</label><span class="ui-select"><select id="who">${CUSTOMERS.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></span></div></form><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="make">Start the order</button></div></dialog>
+    <div class="ui-popover" id="help" popover aria-label="Help"><div class="ui-stack ui-stack--sm" style="width:240px"><b>Stuck on something?</b><span>Call Priya in the office on extension 12, weekdays 7 am to 4 pm.</span></div></div>`;
+  function startSearch() {
+    const input = $('#find-in'), list = $('#find-list');
+    const rows = (q) => {
+      const hit = (t) => ui.matches(t, q), opt = (to, i, t, end = '', found = '') => `<div class="ui-option" role="option" data-to="${to}" data-found="${found}"><i data-ui-icon="${i}"></i><span class="ui-option__text ui-truncate">${ui.mark(t, q)}</span><span class="ui-option__end">${end}</span></div>`;
+      const groups = [['Places', Object.keys(PAGES).filter((p) => known(p) && hit(PAGES[p].name)).map((p) => opt(p, PAGES[p].icon, PAGES[p].name, areaOf(p)))]];
+      if (q.trim()) groups.unshift(['Orders', ORDERS.filter((o) => hit(`${o.id} ${o.customer.name}`)).slice(0, 5).map((o) => opt(`orders/${o.id}`, 'receipt', `${o.id} ${o.customer.name}`, STATUS[o.status][0]))], ['Customers', CUSTOMERS.filter((c) => hit(`${c.name} ${c.town}`)).slice(0, 4).map((c) => opt('customers', 'user', c.name, c.town, c.id))], ['Items', ITEMS.filter((i) => hit(`${i.id} ${i.name}`)).slice(0, 5).map((i) => opt('items', 'box', i.name, `${i.stock} on the shelf`, i.id))]);
+      const html = groups.filter((g) => g[1].length).map(([n, r]) => `<div class="ui-listbox__label">${n}</div>${r.join('')}`).join('');
+      return html || `<p class="ui-listbox__none">Nothing matches “${esc(q)}”. Try an order number or part of a name.</p>`;
+    };
+    const nav = ui.listbox(input, list, { pick(o) { ui.close('find'); go(o.dataset.to, { found: o.dataset.found }); } });
+    const fill = () => { list.innerHTML = rows(input.value); nav.refresh(); };
+    input.addEventListener('input', fill); $('#find').addEventListener('ui:open', () => { input.value = ''; fill(); });
+    $('#new-order').addEventListener('close', (e) => { if (e.target.returnValue !== 'make') return; const id = String(+ORDERS[0].id + 1); ORDERS.unshift({ id, customer: CUSTOMERS.find((c) => c.id === $('#who').value), at: 0, lines: [], status: 'pack' }); onOrder?.(ORDERS[0]); go(`orders/${id}`); });
+  }
+  /* An option may show fewer places than there are, name the area of a place, or add a trail. */
+  let known = () => true, areaOf = () => '', crumb = null, onPlace = null, onOrder = null, barName = () => 'Fernhill Supplies';
+  function start(first = 'orders') {
+    document.body.insertAdjacentHTML('beforeend', SEARCH); startSearch();
+    const a = location.hash.length > 1 ? parse(location.hash) : parse(first); at = { page: a.page, id: a.id }; if (a.view) view = a.view;
+    seen.add(at.page); draw(); onPlace?.();
+  }
+
+  /* ---- the normal frame, for before and after ---- */
+  const PLACES = ['home', 'orders', 'quotes', 'customers', 'prices', 'items', 'reports', 'settings'];
+  $('#nav').innerHTML = $('#nav-2').innerHTML = `<ul class="ui-nav">${PLACES.map((p) => link(p)).join('')}</ul>`;
+  known = (p) => PLACES.includes(p);
+  PAGES.designer = { name: 'Autumn 2027', icon: 'tag', html: () => '' }; seen.add('designer'); seen.add('prices');
+
+  /* ---- the thing being made: a price list of sections ---- */
+  const GOODS = { paper: ['Paper and envelopes', ['PA-0400', 'PA-0300', 'EV-0290']], furniture: ['Chairs, stands and lamps', ['CH-0200', 'MS-0200', 'LM-0100']], tech: ['Printers and headsets', ['PR-0050', 'KB-0100', 'HP-0100']], writing: ['Notebooks and pens', ['NB-0500', 'NB-0400', 'PN-0120']], files: ['Files and boards', ['FL-0800', 'WB-0060']], more: ['Shredders and webcams', ['SR-0015', 'WC-0012']] };
+  let S = { name: 'Autumn 2027', on: 'furniture', parts: [
+    { id: 'top', title: 'Autumn 2027', text: 'Trade prices from 1 March, without GST. Freight is free over $500 in all states.' },
+    { id: 'paper', title: 'Paper and envelopes', text: '', as: 'rows', codes: true, off: 0 },
+    { id: 'furniture', title: 'Chairs, stands and lamps', text: 'Chairs arrive ready to use.', as: 'rows', codes: true, off: 5 },
+    { id: 'tech', title: 'Printers and headsets', text: '', as: 'two', codes: false, off: 0 },
+    { id: 'writing', title: 'Notebooks and pens', text: '', as: 'rows', codes: true, off: 0 },
+  ] };
+  const past = [], next = []; let published = false, offline = ui.state === 'offline', zoom = 0, saving = 0;
+  const price = (p, i) => money(Math.round(i.price * (100 - p.off)) / 100), goods = (p) => GOODS[p.id][1].map((id) => ITEMS.find((i) => i.id === id)), now = () => S.parts.find((p) => p.id === S.on) ?? S.parts[0];
+  const paper = () => { $('#sheet').innerHTML = S.parts.map((p) => `<section class="part${p.id === 'top' ? ' part--top' : ''}${p.id === S.on ? ' is-on' : ''}" data-part="${p.id}">${p.id === 'top' ? `<h1>${esc(p.title)}</h1><p>${esc(p.text)}</p><p class="ui-muted">Fernhill Office Supplies, 14 Station Road, Perth</p>` : `<h2>${esc(p.title)}</h2>${p.text ? `<p>${esc(p.text)}</p>` : ''}${p.as === 'rows' ? `<table class="goods" aria-label="${esc(p.title)}"><tbody>${goods(p).map((i) => `<tr>${p.codes ? `<td class="code">${i.id}</td>` : ''}<td>${esc(i.name)}</td><td>${price(p, i)}</td></tr>`).join('')}</tbody></table>` : `<ul class="goods-2">${goods(p).map((i) => `<li><span>${esc(i.name)}</span><span class="ui-num">${price(p, i)}</span>${p.codes ? `<small>${i.id}</small>` : ''}</li>`).join('')}</ul>`}`}</section>`).join(''); };
+  const partsList = () => { $('#parts').innerHTML = S.parts.map((p) => `<li><button type="button" class="ui-nav__item" data-pick="${p.id}"${p.id === S.on ? ' aria-current="true"' : ''}><span class="ui-truncate">${p.id === 'top' ? 'Heading' : esc(p.title)}</span></button></li>`).join(''); const free = Object.keys(GOODS).filter((k) => !S.parts.some((p) => p.id === k)); $('#kinds-in').innerHTML = free.map((k) => `<button class="ui-menu__item" data-add="${k}"><span>${GOODS[k][0]}</span></button>`).join(''); $('#add').disabled = !free.length; };
+  const settings = () => {
+    const p = now(), i = S.parts.indexOf(p), top = p.id === 'top'; $('#set-h').textContent = top ? 'Heading' : 'Section';
+    $('#set').innerHTML = `<div class="ui-field"><label class="ui-label" for="f-title">Title</label><input class="ui-input" id="f-title" data-set="title" value="${esc(p.title)}" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="f-text">Text below it</label><textarea class="ui-textarea" id="f-text" data-set="text" rows="3">${esc(p.text)}</textarea></div>`
+      + (top ? '' : `<div class="ui-field"><span class="ui-label" id="l-as">Show items as</span><div class="ui-segment" role="group" aria-labelledby="l-as" id="f-as"><button type="button" value="rows" aria-pressed="${p.as === 'rows'}">One per line</button><button type="button" value="two" aria-pressed="${p.as === 'two'}">Side by side</button></div></div><div class="ui-field"><label class="ui-label" for="f-off">Less than the trade price</label><div class="ui-control" style="max-width:112px"><input class="ui-input" id="f-off" data-set="off" inputmode="decimal" value="${p.off}" autocomplete="off"><span class="ui-control__affix">%</span></div></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-set="codes" ${p.codes ? 'checked' : ''}><span>Show item codes</span></label><div class="ui-row" style="gap:8px;flex-wrap:wrap;padding-top:8px"><button class="ui-btn ui-btn--sm" type="button" data-move="-1" ${i <= 1 ? 'disabled' : ''}>${icon('arrow-up', 'sm')}Up</button><button class="ui-btn ui-btn--sm" type="button" data-move="1" ${i === S.parts.length - 1 ? 'disabled' : ''}>${icon('arrow-down', 'sm')}Down</button><button class="ui-btn ui-btn--sm" type="button" id="drop">Remove</button></div>`);
+  };
+  const buttons = () => { $('#undo').disabled = !past.length; $('#redo').disabled = !next.length; };
+  const all = () => { paper(); partsList(); settings(); buttons(); $('#name').value = S.name; };
+  const keep = () => { const k = $('#kept'); if (offline) { k.textContent = 'Kept on this device, offline'; return; } k.textContent = 'Saving'; clearTimeout(saving); saving = setTimeout(() => { k.textContent = published ? 'Saved, not published yet' : 'Saved'; }, 700); };
+  let lastWas = '';
+  /* A row of letters in one field is one step back, everything else is a step of its own */
+  const change = (what, fn) => { if (what !== lastWas || !what) { past.push(JSON.stringify(S)); if (past.length > 100) past.shift(); } lastWas = what; next.length = 0; fn(); keep(); buttons(); };
+  const step = (from, to) => { if (!from.length) return; to.push(JSON.stringify(S)); S = JSON.parse(from.pop()); lastWas = ''; all(); keep(); see(); };
+  $('#undo').onclick = () => step(past, next); $('#redo').onclick = () => step(next, past);
+  const see = () => $('.part.is-on')?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  const pick = (id, scroll) => { if (id === S.on) return; S.on = id; lastWas = ''; $$('.part').forEach((p) => p.classList.toggle('is-on', p.dataset.part === id)); $$('[data-pick]').forEach((b) => (b.dataset.pick === id ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'))); settings(); if (scroll) see(); };
+  $('#sheet').onclick = (e) => { const p = e.target.closest('[data-part]'); if (p) pick(p.dataset.part); };
+  $('#parts').onclick = (e) => { const b = e.target.closest('[data-pick]'); if (b) pick(b.dataset.pick, true); };
+  $('#kinds').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (!b) return; change('', () => { const i = S.parts.indexOf(now()); S.parts.splice(i + 1, 0, { id: b.dataset.add, title: GOODS[b.dataset.add][0], text: '', as: 'rows', codes: true, off: 0 }); S.on = b.dataset.add; }); all(); see(); });
+  $('#set').addEventListener('input', (e) => { const k = e.target.dataset.set; if (!k) return; change(k === 'codes' ? '' : S.on + k, () => { now()[k] = k === 'codes' ? e.target.checked : k === 'off' ? Math.min(90, Math.max(0, parseFloat(e.target.value) || 0)) : e.target.value; }); paper(); partsList(); });
+  $('#set').addEventListener('ui:change', (e) => { if (!e.target.closest('#f-as')) return; change('', () => { now().as = e.detail.value; }); paper(); });
+  $('#set').addEventListener('click', (e) => { const m = e.target.closest('[data-move]'); if (m) { change('', () => { const i = S.parts.indexOf(now()), [p] = S.parts.splice(i, 1); S.parts.splice(i + +m.dataset.move, 0, p); }); all(); see(); const again = $(`[data-move="${m.dataset.move}"]`); (again.disabled ? $('[data-move]:not(:disabled)') : again)?.focus(); } if (e.target.closest('#drop')) { const name = now().title; change('', () => { const i = S.parts.indexOf(now()); S.parts.splice(i, 1); S.on = S.parts[Math.max(0, i - 1)].id; }); all(); $('.parts [aria-current]').focus(); ui.say(`${name} removed. Undo is at the top.`); } });
+  $('#name').oninput = (e) => change('name', () => { S.name = e.target.value; });
+  $('#name').onblur = (e) => { if (!e.target.value.trim()) { S.name = 'Price list without a name'; e.target.value = S.name; } };
+  $('#name').onkeydown = (e) => { if (e.key === 'Enter') e.target.blur(); };
+
+  /* ---- the frame of the tool ---- */
+  const C = $('#canvas'), B = document.body, small = matchMedia('(max-width: 860px)');
+  const fit = () => Math.min(1.25, (C.clientWidth - (small.matches ? 32 : 48)) / 640), scale = () => { const z = zoom || fit(); $('#sheet').style.zoom = z; $('.tool__pct').textContent = `${Math.round(z * 100)}%`; };
+  $$('[data-zoom]').forEach((b) => { b.onclick = () => { const d = +b.dataset.zoom, z = zoom || fit(), steps = [.5, .75, 1, 1.25, 1.5, 2]; zoom = d ? (d > 0 ? steps.find((s) => s > z + .01) ?? 2 : [...steps].reverse().find((s) => s < z - .01) ?? .5) : 0; scale(); }; });
+  new ResizeObserver(() => { if (!zoom && at.page === 'designer') scale(); }).observe(C);
+  const bare = (on) => { B.classList.toggle('is-bare', on); pane(null); (on ? $('#tools') : $('#bare')).focus({ focusVisible: false }); ui.say(on ? 'Tools hidden. Escape brings them back.' : 'Tools shown'); };
+  $('#bare').onclick = () => bare(!B.classList.contains('is-bare')); $('#tools').onclick = () => bare(false);
+  const pane = (id) => { $$('.pane').forEach((p) => p.classList.toggle('is-up', p.id === id)); $$('[data-pane]').forEach((b) => b.setAttribute('aria-expanded', b.dataset.pane === id)); B.classList.toggle('has-pane', !!id); if (id) { $(`#${id} .pane__shut`).focus({ focusVisible: false }); see(); } };
+  $$('[data-pane]').forEach((b) => { b.onclick = () => pane(b.dataset.pane); });
+  $$('.pane__shut').forEach((b) => { b.onclick = () => { const id = b.closest('.pane').id; pane(null); $(`[data-pane="${id}"]`).focus(); }; });
+  document.addEventListener('keydown', (e) => {
+    if (at.page !== 'designer' || document.querySelector('dialog[open], .ui-menu:popover-open')) return;
+    const mod = e.metaKey || e.ctrlKey, typing = e.target.matches('input:not([type=checkbox]), textarea');
+    if (e.key === 'Escape') { if (B.classList.contains('is-bare')) bare(false); else if (B.classList.contains('has-pane')) $('.pane.is-up .pane__shut').click(); }
+    if (mod && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); e.shiftKey ? step(next, past) : step(past, next); }
+  });
+  const list = PAGES.prices.html; PAGES.prices.html = () => list().replace(/<tr>(?=<td[^>]*>Autumn 2027)[\s\S]*?<\/tr>/, `<tr class="opens" id="row-designer"><td data-m="title" class="ui-strong"><a href="#designer">${esc(S.name)}</a></td><td data-m="meta">${published ? 'From 1 March 2027' : 'Draft, not used yet'}</td><td class="is-num">${published ? 6 : 0}</td><td data-m="end" class="is-num">Today</td></tr>`);
+  /* Leaving is a step back, not a question. Everything is already saved. */
+  $('#out').onclick = () => { go('prices', { back: true, focus: false }); $('#row-designer a').focus(); ui.say('Price lists'); };
+  $('#publish').addEventListener('close', (e) => { if (e.target.returnValue !== 'yes') return; published = true; $('#kept').textContent = 'Published'; ui.toast(`${S.name} starts on 1 March for ${$('#for').value.split(',')[0]}`); });
+  onPlace = () => { const on = at.page === 'designer'; B.classList.toggle('is-tool', on); if (!on) { B.classList.remove('is-bare'); pane(null); return; } PAGES.designer.name = S.name; document.title = `${S.name}, Fernhill`; all(); scale(); };
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#designer"]')) setTimeout(() => $('#canvas').focus({ focusVisible: false }), 0); });
+
+  start('designer');
+  if (offline) { $('#kept').textContent = 'Kept on this device, offline'; $('[data-ui-dialog="publish"]').disabled = true; $('[data-ui-dialog="publish"]').title = 'Publishing needs a connection'; }
+  if (ui.state === 'tools-hidden') { B.classList.add('is-bare'); scale(); }
+</script>
+</body>
+</html>

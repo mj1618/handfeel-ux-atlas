@@ -556,7 +556,7 @@ Not separate options. Vary these yourself.
 
 - data-tables (not in the index yet)
 - dashboards (not in the index yet)
-- settings-pages (not in the index yet)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
 - order-handling (not in the index yet)
 - people-directories (not in the index yet)
 - shop-orders-screen (not in the index yet)
@@ -566,7 +566,7 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - record-pages (not in the index yet)
-- app-shells (not in the index yet)
+- App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md)
 - Tabs (`tabs`): Switch between the parts of one thing without losing your place. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
 - Breadcrumbs and page contents (`wayfinding`): Know where this page sits, step up a level or across to the next record, and jump to a part of a long page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md)
 - toolbars (not in the index yet)

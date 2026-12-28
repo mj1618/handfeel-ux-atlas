@@ -1,9 +1,9 @@
 {
  "id": "account-recovery",
- "name": "Password reset and ended sessions",
+ "name": "Password reset and session timeout",
  "section": "auth",
- "job": "Get back in after forgetting a password, or carry on after being signed out, without losing what you were doing.",
- "summary": "Reset by link or by code, sign in again over the page, a timeout warning, and a PIN lock for shared desks.",
+ "job": "Get back in after forgetting your password or being signed out.",
+ "summary": "Reset by email link or code, session expired and timeout dialogs, and a PIN lock screen.",
  "usefulness": 80,
  "aka": [
   "forgot password",
@@ -14,9 +14,12 @@
   "session timeout",
   "session expired",
   "idle timeout",
+  "auto sign-out",
   "re-authentication",
+  "sign in again",
   "lock screen",
-  "signed out"
+  "PIN lock",
+  "switch user"
  ],
  "tags": [
   "account",
@@ -28,80 +31,80 @@
  ],
  "decide": [
   {
-   "if": "People sign in with a password, at all",
+   "if": "People sign in with a password",
    "use": "link-in-the-mail",
-   "because": "Somebody forgets every day. The emailed link is the one flow everybody knows, and it works from any page and any device."
+   "because": "Somebody forgets every day, and everybody knows this flow. Build it first."
   },
   {
-   "if": "People write or fill in things that take longer than a minute",
+   "if": "People fill in or write things that take a while",
    "use": "sign-in-again-in-place",
-   "because": "A session can end at any time: a changed password, a long weekend, a server update. A small sign-in over the page keeps the words that a redirect would throw away. Build it beside whichever reset you choose."
+   "because": "Sessions end for many reasons. Signing in over the page keeps what they typed. Build it beside the reset."
   },
   {
-   "if": "They forget in the middle of something: a checkout, a booking, a sign-up in an app",
+   "if": "They forget in the middle of a checkout, or you make an app",
    "use": "code-on-the-same-page",
-   "because": "The basket stays in view and there is no second tab to get lost in. It also needs no deep link in a mobile or desktop app."
+   "because": "The order stays in view, and there is no second tab or deep link."
   },
   {
-   "if": "The page shows money or health, and the computer may be shared",
+   "if": "The page shows money, health or addresses on shared computers",
    "use": "about-to-sign-out",
-   "because": "An open page is the risk, so time has to end it. The warning and the saved draft make that bearable."
+   "because": "An open page is the risk, so quiet time has to end it. The warning and the saved draft make that bearable."
   },
   {
-   "if": "Several people take turns at one till, counter or ward computer all day",
+   "if": "Several people take turns at one till or counter",
    "use": "quick-lock",
-   "because": "Full sign-in forty times a day ends in one shared password. Four digits are quick enough that people really do lock."
+   "because": "Four digits are quick enough that people really lock, and everybody works under their own name."
   }
  ],
  "compare": {
   "criteria": [
    "When it appears",
-   "Your place in the task",
+   "Do you leave the page?",
    "What proves it is you",
-   "Fails when",
    "Work left open",
-   "Works on a phone"
+   "Main weakness",
+   "On a phone"
   ],
   "rows": {
    "link-in-the-mail": [
-    "You press Forgot",
-    "Left, and found again through the link",
+    "You press Forgot password",
+    "Yes, through your email",
     "Access to your email",
-    "The email is slow, or lands on another device",
-    "Saved on the account, opened after the reset",
-    "Well, but it goes page, email, new page"
+    "Opens again after the reset",
+    "The email can be slow",
+    "Good"
    ],
    "sign-in-again-in-place": [
-    "The session is already gone, and you save or go on",
-    "Never left",
-    "Your password, or a code",
-    "The page is closed before signing in",
-    "Stays on the screen, then saves by itself",
-    "Very well, a sheet over the page"
+    "Session gone, and you press Save",
+    "No, a dialog over it",
+    "Password or emailed code",
+    "Stays on screen, then saves",
+    "Page stays readable while signed out",
+    "Very good, a sheet"
    ],
    "code-on-the-same-page": [
-    "You press Forgot in the middle of a task",
-    "Never left",
+    "You press Forgot password",
+    "No",
     "Access to your email",
-    "The email is slow, or the code is mistyped",
-    "Beside the form the whole time",
-    "Very well, the code is offered above the keyboard"
+    "Stays beside the form",
+    "Six digits to copy over",
+    "Very good, code is offered"
    ],
    "about-to-sign-out": [
     "After 13 quiet minutes",
-    "Kept if you answer, reopened if you do not",
-    "Being there, or your password",
-    "The limit is so short that it interrupts reading",
-    "Saved as you type, hidden, then restored",
-    "Well, though phones lock themselves"
+    "Only if you do not answer",
+    "One press, or your password",
+    "Saved, hidden, then restored",
+    "Interrupts people who are reading",
+    "Fair, phones lock themselves"
    ],
    "quick-lock": [
-    "You press Lock, or after 2 quiet minutes",
-    "Hidden and untouched",
+    "Lock button, or 2 quiet minutes",
+    "It is hidden, not closed",
     "Four digits or a fingerprint",
-    "People share their PIN",
     "Everybody keeps their own",
-    "Fair. Made for a shared screen"
+    "PINs get shared",
+    "Fair, made for shared screens"
    ]
   }
  },
@@ -131,7 +134,6 @@
  "usedIn": [
   "checkouts",
   "point-of-sale",
-  "slot-pickers",
   "banking-screen",
   "health-screen"
  ],
@@ -258,9 +260,9 @@
  "variants": [
   {
    "id": "link-in-the-mail",
-   "name": "Emailed reset link",
+   "name": "Password reset by email link",
    "usefulness": 80,
-   "idea": "Give your email, open a link that works once, choose a new password, and land signed in where you left off.",
+   "idea": "Give your email, open the link, choose a new password, and you are signed in.",
    "bestFor": "Nearly every product with passwords. The default, and the one to build first.",
    "avoidWhen": "People are in the middle of a checkout, use an app where links open the wrong place, or share a mailbox.",
    "tradeoffs": {
@@ -287,7 +289,7 @@
      "Sent page: title \"Look in your email\", a line with the address, how often the link works and until when, then \"Send again\" and \"Use another address\". Below a line, once 30 seconds have passed: \"No email yet?\" with three numbered things to try.",
      "The email: who it is from, when it was asked for, one button, until when it works, and what to do if it was not you.",
      "Dead link page: title that says which kind of dead, one line of explanation, the address half hidden, a filled button \"Email me a new link\", and a link to sign in.",
-     "New password page: title, for which account, one password field with a show button, the one rule under it, a filled button named after what comes next (\"Save and carry on booking\").",
+     "New password page: title, for which account, one password field with a show button, the one rule under it, a filled button named after what comes next (\"Save and sign in\").",
      "Landing: the page they were on before, with a message on top: saved, signed in, and on how many devices they were signed out."
     ],
     "flow": [
@@ -298,7 +300,7 @@
      "They are signed in and back on the page they came from, with their half-finished work open. The message on top names the devices that were signed out when asked."
     ],
     "behaviour": [
-     "The answer on the page is the same, and takes as long, for known and unknown addresses. An unknown address gets an email too: there is no account here, try the one your receipts go to.",
+     "The answer on the page is the same, and takes as long, for known and unknown addresses. An unknown address gets an email too: there is no account here, try the one your order confirmations go to.",
      "A link works once and for 60 minutes. The page and the email both give the clock time it ends, not a number of minutes.",
      "Asking again makes every older link dead. Opening an older one says that a newer one exists.",
      "\"Send again\" is off for 30 seconds and shows the seconds inside its own label. When it turns on, the help appears under it, so nothing above moves.",
@@ -333,7 +335,7 @@
      "autocomplete is username on the email and new-password on the password, with the email in the same form so a password manager saves the pair."
     ],
     "copy": [
-     "Never confirm an account: \"If tamsin@okonkwo.example has an account, a link is on its way.\"",
+     "Never confirm an account: \"If priya@ramancole.example has an account, a link is on its way.\"",
      "Give the end as a time: \"It works once, until 3:14 pm.\"",
      "Count what is missing: \"Too short. Add 3 more characters.\"",
      "Say what else happened: \"To be safe, we signed you out on 2 other devices.\"",
@@ -381,9 +383,9 @@
   },
   {
    "id": "sign-in-again-in-place",
-   "name": "Sign in again over the page",
+   "name": "Session expired dialog",
    "usefulness": 66,
-   "idea": "The session is gone but the page is not: a small sign-in opens over it when you save, then the save goes through.",
+   "idea": "Your session ended: sign in again in a dialog, and nothing you typed is lost.",
    "bestFor": "Editors, long forms, admin screens and any page that stays open for hours or days.",
    "avoidWhen": "What is on the page must be hidden from the next person at the computer. Then clear the page as well.",
    "tradeoffs": {
@@ -481,7 +483,7 @@
     "saved",
     "signed-in"
    ],
-   "height": 720,
+   "height": 640,
    "width": "container",
    "apps": [
     "any"
@@ -492,10 +494,10 @@
   },
   {
    "id": "code-on-the-same-page",
-   "name": "Reset code on the same page",
+   "name": "Password reset by code",
    "usefulness": 63,
-   "idea": "A six-digit code and the new password go into the card you were in, so the checkout or booking around it never closes.",
-   "bestFor": "Forgetting in the middle of a checkout or a booking, and in mobile and desktop apps.",
+   "idea": "Type a six-digit code and a new password without leaving the page.",
+   "bestFor": "Forgetting in the middle of a checkout, and in mobile and desktop apps.",
    "avoidWhen": "People come back days later or start the reset for later. A link in the email waits better than a code that is gone in ten minutes.",
    "tradeoffs": {
     "gains": [
@@ -554,7 +556,7 @@
      "Enter in the password: saves",
      "Tab: code, send again, password, show, save"
     ],
-    "phone": "The basket becomes one line on top: two places, the total, held until. The code field brings up the number pad and takes the code the phone offers from the message.",
+    "phone": "The basket becomes one line on top: the total and how long it is held. The code field brings up the number pad and takes the code the phone offers from the message.",
     "a11y": [
      "The code field is one input with autocomplete one-time-code and a numeric keyboard.",
      "\"The code is right. Now choose a new password.\" is read out when the focus moves.",
@@ -596,7 +598,7 @@
     "sign-in",
     "signed-in"
    ],
-   "height": 680,
+   "height": 640,
    "width": "container",
    "apps": [
     "any"
@@ -609,7 +611,7 @@
    "id": "about-to-sign-out",
    "name": "Session timeout warning",
    "usefulness": 58,
-   "idea": "Two minutes before a quiet session ends a countdown asks if you are there. Miss it, and your saved work waits behind sign-in.",
+   "idea": "A countdown asks if you are still there before it signs you out.",
    "bestFor": "Banking, health, government and staff systems, where an open page on a shared computer is a real risk.",
    "avoidWhen": "Nothing on the page is private, or people read for a long time without touching anything. Keep them signed in.",
    "tradeoffs": {
@@ -647,12 +649,12 @@
     "behaviour": [
      "The session ends after 15 quiet minutes. The warning comes 2 minutes before.",
      "Pressing and typing count as being there. Moving the pointer and an open video do not.",
-     "Once the dialog is open only an answer counts, so a cat on the keyboard's Shift key does not keep it alive.",
+     "Once the dialog is open only an answer counts, so a stray key does not keep it alive.",
      "Escape means stay. A press outside does nothing.",
      "Count against the clock, not with a timer. A laptop that wakes after an hour goes straight to the signed-out page.",
      "The time left is also in the tab's title: \"1:40 left\".",
      "What they type is saved to their account 0.7 seconds after the last key, with the time beside the button. Never only in the browser.",
-     "On timeout, remove what was on the page, not just cover it. The signed-out page names no children, sums or subjects.",
+     "On timeout, remove what was on the page, not just cover it. The signed-out page shows no names, addresses or sums.",
      "\"Sign out now\" and the menu's \"Sign out\" lead to the same page without the reason.",
      "People may extend as often as they like."
     ],
@@ -678,7 +680,7 @@
     ],
     "copy": [
      "Ask, do not warn: \"Are you still there?\"",
-     "Say why this page: \"This page has health notes about your children, so we do not leave it open.\"",
+     "Say why this page: \"This page shows your address and saved cards, so we do not leave it open.\"",
      "Say what is safe before they worry: \"What you typed is saved.\"",
      "Give the time it happened: \"We signed you out at 2:42 pm.\""
     ]
@@ -710,7 +712,7 @@
     "signed-out",
     "restored"
    ],
-   "height": 720,
+   "height": 640,
    "width": "container",
    "apps": [
     "banking",
@@ -726,9 +728,9 @@
   },
   {
    "id": "quick-lock",
-   "name": "PIN lock screen with staff switching",
+   "name": "Screen lock with PIN",
    "usefulness": 38,
-   "idea": "Lock hides the screen without closing anything. Four digits bring it back, or a colleague takes over with work of their own.",
+   "idea": "Lock a shared screen, and unlock it or switch person with four digits.",
    "bestFor": "Tills, front desks, wards and workshops, where several people share one signed-in computer.",
    "avoidWhen": "Everybody has a device of their own. The system's lock does this already.",
    "tradeoffs": {
@@ -761,8 +763,8 @@
      "Press Lock, or leave the desk for 2 minutes. The screen changes at once.",
      "Type four digits, on the keyboard or the pad. The fourth one opens the desk, with no Enter.",
      "The same page is there with the half-typed refund as it was, and the cursor in it.",
-     "To take over: Someone else, choose the name, type that PIN. The desk opens with that person's open work. The first person's stays put.",
-     "What each of them does, such as a check-in, is recorded under their own name."
+     "To take over: press Someone else, choose the name, type that PIN. The desk opens with that person's open work. The first person's stays put.",
+     "What each of them does, such as handing over an order, is recorded under their own name."
     ],
     "behaviour": [
      "Locking never asks and never warns. Nothing is lost, so there is nothing to decide.",
@@ -771,7 +773,7 @@
      "The lock opens on the person who locked. Colleagues are one press away, with a note on whether they have something open.",
      "Digits typed anywhere on the lock screen go into the PIN.",
      "A wrong PIN shakes the dots, empties them and says how many tries are left. After five that person needs their password. The others are not affected, so the desk never stops.",
-     "Shared data stays live behind the lock: the arrivals list is up to date for whoever comes next.",
+     "Shared data stays live behind the lock: the list of orders is up to date for whoever comes next.",
      "Open work belongs to a person, not to the computer. It is kept field by field, with the place of the cursor.",
      "Ask for the full sign-in once a day and after the device restarts."
     ],
@@ -792,7 +794,7 @@
     ],
     "phone": "The clock shrinks to a bar on top, and the pad gets the space, with keys 76 by 56 px. On the desk page the list comes first, with a button that jumps to the open work.",
     "a11y": [
-     "The dots are one password field named \"PIN for Marguerita Lindqvist\". The pad types into it, and asks for no on-screen keyboard of its own.",
+     "The dots are one password field named \"PIN for Maria Lindqvist\". The pad types into it, and asks for no on-screen keyboard of its own.",
      "Wrong PIN and tries left are read out, and are words as well as red.",
      "Locked and unlocked are announced. After unlocking the focus is where it was.",
      "The shake is dropped when somebody prefers less motion."

@@ -301,7 +301,7 @@ Arrow and dotted line are always shown. The press area is 44 px high although th
 
 **The same job elsewhere**
 
-- phone: A row with the value at its end; pressing the row opens the list. See settings-pages/rows-that-show-the-value (not in the index yet)
+- phone: A row with the value at its end; pressing the row opens the list. See Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
 - tablet: As on a computer, with arrow and dotted line always visible, and the list at the value.
 - watch: The value is a button of full width under its name. Turning the crown changes it, pressing saves.
 - tv: No text to press: a row with the value at its end, and left and right step through it.
@@ -543,7 +543,7 @@ Not separate options. Vary these yourself.
 ## Used in
 
 - form-layouts (not in the index yet)
-- settings-pages (not in the index yet)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
 - table-filters (not in the index yet)
 - record-pages (not in the index yet)
 - product-editors (not in the index yet)

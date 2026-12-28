@@ -430,7 +430,7 @@ This is the phone form. On a wide screen use the command palette or the action p
 - A modal dialog named after what it shows
 - The grip is a button that closes
 - Everything a long press or a swipe does also has a visible button
-- All targets are at least 44 px high
+- Every action is at least 44 px high
 - Focus goes to the first action and returns to the button or row
 
 **Wording**
@@ -648,7 +648,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- app-shells (not in the index yet)
+- App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md)
 - health-screen (not in the index yet)
 - booking-screen (not in the index yet)
 - crm-screen (not in the index yet)
@@ -657,7 +657,7 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- sidebars (not in the index yet)
+- Sidebars (`sidebars`): Move between the places of a bigger product without having to remember where things are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
 - Navbars (`navbars`): See where you are, get to the main places, and find search and your account. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md)
 - search-boxes (not in the index yet)
 - menus (not in the index yet)

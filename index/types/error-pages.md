@@ -507,7 +507,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- app-shells (not in the index yet)
+- App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md)
 - record-pages (not in the index yet)
 - dashboards (not in the index yet)
 - help-centres (not in the index yet)
@@ -520,7 +520,7 @@ Not separate options. Vary these yourself.
 - Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md)
 - banners (not in the index yet)
 - share-dialogs (not in the index yet)
-- Password reset and ended sessions (`account-recovery`): Get back in after forgetting a password, or carry on after being signed out, without losing what you were doing. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md)
+- Password reset and session timeout (`account-recovery`): Get back in after forgetting your password or being signed out. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md)
 - saving-changes (not in the index yet)
 
 ## Sources

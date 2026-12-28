@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number input</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .stage { max-width: 420px; margin: 0 auto; padding: 48px 24px; display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); }
+  .cap { display: block; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  body { background: var(--surface); }
+  @media (max-width: 480px) { .stage { padding: 24px 16px; } }
+  .stage { max-width: 860px; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: var(--sp-8) var(--sp-8); }
+  .msg { display: flex; flex-wrap: wrap; gap: 4px 16px; min-height: 18px; }
+  .msg > p { flex: 1 0 100%; }
+  .msg .ui-btn--link { height: 24px; font-size: var(--fs-13); padding: 0; }
+  .note { margin: 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--warn); }
+  .note .ui-icon { margin-top: 1px; }
+</style>
+</head>
+<body>
+<main class="stage" id="all"></main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n, places = 2) => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-AU', { minimumFractionDigits: places, maximumFractionDigits: places });
+  const round = (n, p = 2) => Math.round((n + Number.EPSILON) * 10 ** p) / 10 ** p;
+
+  /** Runs a field's check when it is left. With a mouse it waits until the press is over, so nothing moves between down and up. */
+  const leaving = (() => {
+    let down = false; const wait = new Map();
+    const flush = () => { for (const [el, go] of [...wait]) { wait.delete(el); go(); } };
+    addEventListener('mousedown', () => { down = true; }, true);
+    addEventListener('mouseup', () => { down = false; setTimeout(flush); }, true);
+    const on = (el, check) => el.addEventListener('blur', (e) => {
+      const to = e.relatedTarget, box = to?.closest('.msg');
+      wait.set(el, () => {
+        check(); if (!box || to.isConnected) return;
+        const next = box.querySelector('button') ?? [...document.querySelectorAll('input, select, button')].find((x) => box.compareDocumentPosition(x) & 4);
+        setTimeout(() => { if (document.activeElement === document.body) next?.focus(); });
+      });
+      if (!down) flush();
+    });
+    return { on, flush };
+  })();
+
+  /** The one line under a field: help, a doubt or what is wrong, with the ways out as buttons. */
+  function put(id, kind, text, acts = []) {
+    const box = $(id + '-m'), p = document.createElement('p'), had = [...box.querySelectorAll('button')];
+    p.className = { help: 'ui-help', note: 'note', bad: 'ui-error' }[kind];
+    p.innerHTML = kind === 'help' ? '' : ui.icon('alert', 'sm'); const span = document.createElement('span'); span.textContent = text; p.append(span);
+    // A button that stays the same stays the same element, so a press on it still counts when leaving the field redraws this line.
+    const buttons = acts.map(([label, fn]) => {
+      const b = had.find((x) => x.textContent === label) ?? Object.assign(document.createElement('button'), { type: 'button', className: 'ui-btn ui-btn--link ui-btn--sm', textContent: label });
+      b.act = fn; b.onclick = () => { leaving.flush(); if (b.isConnected) { b.act(); $(id).focus(); } }; return b;
+    });
+    box.firstElementChild?.tagName === 'P' ? box.firstElementChild.replaceWith(p) : box.prepend(p);
+    had.filter((b) => !buttons.includes(b)).forEach((b) => b.remove()); buttons.forEach((b, i) => { if (box.children[i + 1] !== b) box.insertBefore(b, box.children[i + 1] ?? null); });
+    if (kind === 'bad') $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid');
+    if (kind !== 'help') hf.announce(text);
+  }
+  const fields = [
+    { id: 'empty', cap: 'Empty', label: 'Quantity', help: 'Whole number, 1 to 500', min: 1, max: 500 },
+    { id: 'filled', cap: 'Filled', label: 'Quantity', value: '24', help: 'Whole number, 1 to 500', min: 1, max: 500 },
+    { id: 'focus', cap: 'Focus', label: 'Quantity', value: '24', help: 'Whole number, 1 to 500', min: 1, max: 500, look: true },
+    { id: 'wrong', cap: 'Error', label: 'Payment terms', value: '120', after: 'days', help: '1 to 90 days', min: 1, max: 90 },
+    { id: 'off', cap: 'Disabled', label: 'Seats in your plan', value: '10', help: 'Only the account owner can change this', off: true },
+    { id: 'unit', cap: 'With a unit', label: 'Parcel weight', value: '2.5', after: 'kg', help: 'Up to 30 kg', min: 0.1, max: 30, places: 2 },
+    { id: 'prefix', cap: 'With a prefix', label: 'Hourly rate', value: '95', before: '$', help: 'Before GST', min: 0, max: 1000, places: 2 },
+    { id: 'big', cap: 'Large number', label: 'Yearly revenue', value: '1,250,000', before: '$', help: 'Your best estimate', min: 0, max: 1e12 },
+    { id: 'below', cap: 'Below zero', label: 'Stock correction', value: '-12', after: 'items', help: 'A minus takes items out', min: -1000, max: 1000 }];
+
+  $('all').innerHTML = fields.map((f) => {
+    const box = `<input class="ui-input ui-num" id="${f.id}" value="${f.value ?? ''}" inputmode="${f.min < 0 ? 'text' : f.places ? 'decimal' : 'numeric'}" autocomplete="off" aria-describedby="${f.id}-m" ${f.off ? 'disabled' : ''}>`;
+    return `<div class="ui-field"><span class="cap">${f.cap}</span><label class="ui-label" for="${f.id}">${f.label}</label>${f.before || f.after ? `<div class="ui-control">${f.before ? `<span class="ui-control__affix">${f.before}</span>` : ''}${box}${f.after ? `<span class="ui-control__affix">${f.after}</span>` : ''}</div>` : box}<div class="msg" id="${f.id}-m"></div></div>`;
+  }).join('');
+
+  const show = (f, n) => n.toLocaleString('en-AU', { maximumFractionDigits: f.places ?? 0 });
+  const unit = (f, n) => `${f.before ?? ''}${show(f, n)}${f.after ? ` ${f.after}` : ''}`;
+  /** Checked when the field is left. What was typed stays; the line says what is wrong and offers the nearest number. */
+  function check(f) {
+    const el = $(f.id), raw = el.value.trim(), text = raw.replace(/[\s$,]/g, '').replace('−', '-').replace(/[a-z]+$/i, ''), n = Number(text);
+    const use = (v) => [`Use ${unit(f, v)}`, () => { el.value = show(f, v); check(f); }];
+    if (!raw) return put(f.id, 'help', f.help);
+    if (!/^-?(\d+\.?\d*|\.\d+)$/.test(text)) return put(f.id, 'bad', 'Enter a number, such as 24.');
+    if (n < f.min) return put(f.id, 'bad', n < 0 && !f.min ? 'Enter zero or more.' : `Enter ${unit(f, f.min)} or more.`, [use(f.min)]);
+    if (n > f.max) return put(f.id, 'bad', `Enter ${unit(f, f.max)} or less.`, [use(f.max)]);
+    if (round(n, f.places ?? 0) !== round(n, 9)) return put(f.id, 'bad', f.places ? 'Two decimal places at most.' : 'Enter a whole number.', [use(round(n, f.places ?? 0))]);
+    el.value = show(f, n); put(f.id, 'help', f.help);
+  }
+  addEventListener('DOMContentLoaded', () => {
+    for (const f of fields) {
+      const el = $(f.id); check(f); if (f.off) continue;
+      if (f.look) { el.classList.add('is-focus'); addEventListener('focusin', () => el.classList.remove('is-focus'), { once: true }); }
+      let start = ''; el.addEventListener('focus', () => { start = el.value; });
+      leaving.on(el, () => check(f));
+      el.addEventListener('keydown', (e) => {
+        const by = { ArrowUp: 1, ArrowDown: -1 }[e.key], n = Number(el.value.replace(/[\s$,]/g, ''));
+        if (by && Number.isFinite(n)) { e.preventDefault(); el.value = show(f, Math.min(f.max, Math.max(f.min, round(n + by, 2)))); put(f.id, 'help', f.help); }
+        else if (e.key === 'Enter') check(f); else if (e.key === 'Escape' && el.value !== start) { e.preventDefault(); el.value = start; check(f); }
+      });
+    }
+  });
+</script>
+</body>
+</html>

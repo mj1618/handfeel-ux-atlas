@@ -3,44 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Common amounts, or your own: how much phacelia</title>
+<title>Preset amounts</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .stage { max-width: 440px; margin: 0 auto; padding: 40px 20px 48px; display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
-  .stage > header p { margin: 2px 0 0; }
+  .stage { max-width: 420px; margin: 0 auto; padding: 48px 24px; display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); }
+  .cap { display: block; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  body { background: var(--surface); }
+  @media (max-width: 480px) { .stage { padding: 24px 16px; } }
+  .stage { max-width: 480px; }
   .amounts { border: 0; margin: 0; padding: 0; min-width: 0; }
-  .amounts legend { padding: var(--sp-4) var(--sp-5) var(--sp-2); font-weight: var(--fw-strong); }
-  .opt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; min-height: 56px; padding: 8px var(--sp-5); border-top: 1px solid var(--line); cursor: pointer; }
-  .opt:first-of-type { border-top: 0; }
-  .opt:hover { background: var(--wash-1); }
-  .opt:has(input:checked) { background: var(--wash-accent); }
-  .opt:has(input:disabled) { cursor: not-allowed; color: var(--text-muted); background: none; }
-  .opt .ui-two > span { font-weight: var(--fw-medium); }
-  .own { padding: 4px var(--sp-5) var(--sp-5) calc(var(--sp-5) + 18px + var(--sp-3)); background: var(--wash-accent); display: grid; gap: 6px; }
-  .own .ui-control { max-width: 200px; background: var(--surface); }
-  .unit { position: relative; display: flex; align-items: center; align-self: stretch; margin-right: -11px; border-left: 1px solid var(--line); }
-  .unit select { appearance: none; height: 100%; padding: 0 28px 0 10px; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 0 calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0; }
-  .unit select:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
-  .unit .ui-icon { position: absolute; right: 8px; color: var(--text-muted); pointer-events: none; }
+  .amounts legend { padding: 0 0 10px; font-size: var(--fs-16); font-weight: var(--fw-medium); }
+  .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2); }
+  .pick { position: relative; display: grid; place-items: center; height: 56px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); font-size: var(--fs-16); font-weight: var(--fw-medium); cursor: pointer; font-variant-numeric: tabular-nums; }
+  .pick:hover { border-color: var(--text-muted); background: var(--wash-1); }
+  .pick input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .pick:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+  .pick:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
   .msg { display: flex; flex-wrap: wrap; gap: 4px 16px; min-height: 18px; }
   .msg > p { flex: 1 0 100%; }
   .msg .ui-btn--link { height: 24px; font-size: var(--fs-13); padding: 0; }
   .note { margin: 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--warn); }
   .note .ui-icon { margin-top: 1px; }
-  .ui-card__foot { padding-inline: var(--sp-5); }
-  @media (max-width: 480px) { .stage { padding: 20px 16px 40px; } .opt, .amounts legend { padding-inline: var(--sp-4); } .own { padding-inline: var(--sp-4); } .own .ui-control { max-width: none; } .ui-card__foot { padding-inline: var(--sp-4); } }
+  @media (max-width: 480px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pick:last-child { grid-column: 1 / -1; } }
 </style>
 </head>
 <body>
 <main class="stage">
-  <header><h1 class="ui-title">Phacelia, bee and butterfly mix</h1><p class="ui-muted">Untreated. Sow 1 gram a square metre.</p></header>
-  <form class="ui-card" id="form" novalidate>
-    <fieldset class="amounts" id="amounts"><legend>How much?</legend></fieldset>
-    <div class="ui-card__foot"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="add"></button></div>
+  <form id="form" class="ui-stack" novalidate>
+    <fieldset class="amounts"><legend>Add credit</legend><div class="grid" id="grid"></div></fieldset>
+    <div class="ui-field" id="own" hidden>
+      <label class="ui-label" for="amt">Other amount</label>
+      <div class="ui-control ui-control--xl"><span class="ui-control__affix" aria-hidden="true">$</span><input class="ui-input ui-num" id="amt" inputmode="decimal" autocomplete="off" aria-describedby="amt-m"></div>
+      <div class="msg" id="amt-m"></div>
+    </div>
+    <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="add"></button>
   </form>
 </main>
 <script>
@@ -81,65 +81,32 @@
     if (kind === 'bad') $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid');
     if (kind !== 'help') hf.announce(text);
   }
-  const packs = [{ g: 25, price: 4.2 }, { g: 100, price: 12.5 }, { g: 500, price: 48 }, { g: 1000, price: 84 }, { g: 5000, price: 390, gone: 'Back on 14 January' }];
-  const LEAST = 10, MOST = 3200;
-  const weight = (g) => (g >= 1000 ? `${(g / 1000).toLocaleString('en-AU', { maximumFractionDigits: 3 })} kg` : `${g} g`);
-  const per = (p) => (p.price / p.g) * 100;
-  /** Your own amount is charged at the rate of the pack below it, or of the smallest pack. */
-  const cost = (g) => { const p = packs.filter((x) => !x.gone && x.g <= g).at(-1) ?? packs[0]; return { rate: per(p), price: round((g * p.price) / p.g) }; };
-  let pick = 100, own = { g: null, unit: 'g', error: '' };
+  const amounts = [20, 50, 100, 250], LEAST = 5, MOST = 1000;
+  let pick = 50, own = null, wrong = false;
+  const cash = (n) => `$${n % 1 ? fmt(n) : n.toLocaleString('en-AU')}`;
+  $('grid').innerHTML = [...amounts, 'own'].map((a) => `<label class="pick"><input type="radio" name="a" value="${a}"><span>${a === 'own' ? 'Other' : cash(a)}</span></label>`).join('');
 
-  $('amounts').insertAdjacentHTML('beforeend', packs.map((p) => `<label class="opt"><input class="ui-radio" type="radio" name="g" value="${p.g}" ${p.gone ? 'disabled' : ''}><span class="ui-two"><span>${weight(p.g)}</span><small>${p.gone ?? `Sows ${p.g.toLocaleString('en-AU')} m²`}</small></span><span class="ui-two" style="text-align:right"><span class="ui-num">$${fmt(p.price)}</span><small class="ui-num">$${fmt(round(per(p)))} per 100 g</small></span></label>`).join('')
-    + `<label class="opt"><input class="ui-radio" type="radio" name="g" value="own" aria-controls="own"><span class="ui-two"><span>Another amount</span><small>From ${weight(LEAST)} to ${weight(MOST)}</small></span></label>
-    <div class="own" id="own" hidden><div class="ui-control"><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off" aria-label="Your amount" aria-describedby="amt-m"><span class="unit"><select id="unit" aria-label="Unit"><option value="g">g</option><option value="kg">kg</option></select><i data-ui-icon="chevron-down sm"></i></span></div><div class="msg" id="amt-m"></div></div>`);
-
-  const inUnit = (g) => (own.unit === 'kg' ? (g / 1000).toLocaleString('en-AU', { maximumFractionDigits: 3, useGrouping: false }) : String(g));
   function draw() {
-    document.querySelectorAll('[name=g]').forEach((r) => { r.checked = r.value === String(pick); });
-    $('own').hidden = pick !== 'own';
-    const p = packs.find((x) => x.g === pick), g = p ? p.g : own.g, ready = p || (g && !own.error);
-    $('add').textContent = ready ? `Add ${weight(g)} for $${fmt(p ? p.price : cost(g).price)}` : 'Add to order';
-    if (ready) $('add').removeAttribute('aria-disabled'); else $('add').setAttribute('aria-disabled', 'true');
+    document.querySelectorAll('[name=a]').forEach((r) => { r.checked = r.value === String(pick); });
+    $('own').hidden = pick !== 'own'; const n = pick === 'own' ? (wrong ? null : own) : pick;
+    $('add').textContent = n ? `Add ${cash(n)}` : 'Add credit'; if (n) $('add').removeAttribute('aria-disabled'); else $('add').setAttribute('aria-disabled', 'true');
   }
-  const take = (g) => [`Take ${weight(g)}`, () => { if (packs.some((p) => p.g === g && !p.gone)) { choose(g); setTimeout(() => document.querySelector(`[value="${g}"]`).focus()); } else { own = { ...own, g, error: '' }; $('amt').value = inUnit(g); say(); draw(); } }];
-  /** Price while typing, and the better buy when a bigger pack costs less. */
-  function say() {
-    if (!own.g) return put('amt', 'help', 'Type a weight to see the price.');
-    const c = cost(own.g), better = packs.find((p) => !p.gone && p.g > own.g && p.price <= c.price);
-    if (better) return put('amt', 'help', `$${fmt(c.price)}. The ${weight(better.g)} pack is ${better.price === c.price ? 'the same price' : `cheaper, at $${fmt(better.price)}`}.`, [take(better.g)]);
-    put('amt', 'help', `$${fmt(c.price)}, at $${fmt(round(c.rate))} per 100 g. Sows ${own.g.toLocaleString('en-AU')} m².`);
-  }
+  const help = () => put('amt', 'help', `From ${cash(LEAST)} to ${cash(MOST)}`);
   function read(done) {
-    const raw = $('amt').value.trim(), said = raw.match(/(kg|kilos?|g|grams?)$/i)?.[0], text = raw.replace(/\s*(kg|kilos?|g|grams?)$/i, '').replace(/^(\d+),(\d{1,2})$/, '$1.$2').replace(/,(?=\d{3})/g, '').trim();
-    if (said) own.unit = $('unit').value = /^k/i.test(said) ? 'kg' : 'g';
-    const g = Number(text) * (own.unit === 'kg' ? 1000 : 1); let acts = [];
-    $('amt').removeAttribute('aria-invalid'); own.error = '';
-    if (!text) { own.g = null; say(); return draw(); }
-    if (!/^-?(\d+\.?\d*|\.\d+)$/.test(text)) own.error = `“${raw}” is not a weight. Try 350 g or 1.5 kg.`;
-    else if (g < LEAST) { own.error = `The least we can weigh out is ${weight(LEAST)}.`; acts = [take(LEAST)]; }
-    else if (g > MOST) { own.error = `We have ${weight(MOST)} until 14 January.`; acts = [take(MOST)]; }
-    else if (round(g) !== round(g, 6) || Math.round(g) !== round(g)) { own.error = 'We weigh to the gram.'; acts = [take(Math.round(g))]; }
-    else own.g = Math.round(g);
-    if (own.error) { if (done) put('amt', 'bad', own.error, acts); else put('amt', 'help', 'Type a weight to see the price.'); return draw(); }
-    if (done) $('amt').value = inUnit(own.g);
-    say(); draw();
+    const text = $('amt').value.replace(/[\s$]/g, '').replace(/,(?=\d{3}(\D|$))/g, ''), n = Number(text), use = (v) => [`Use ${cash(v)}`, () => { own = v; wrong = false; $('amt').value = fmt(v); help(); draw(); }];
+    const say = !text ? ['Enter an amount.'] : !/^-?(\d+\.?\d*|\.\d+)$/.test(text) ? ['Enter an amount, such as 75.'] : n < LEAST ? [`${cash(LEAST)} is the least.`, [use(LEAST)]] : n > MOST ? [`${cash(MOST)} is the most at one time.`, [use(MOST)]] : round(n) !== round(n, 8) ? ['Cents have two places.', [use(round(n))]] : null;
+    wrong = !!say; if (!say) { own = n; if (done) $('amt').value = fmt(n); help(); } else { own = null; if (done) put('amt', 'bad', ...say); else help(); }
+    draw();
   }
-  function choose(v) { pick = v; draw(); if (v === 'own') { own.error ? read(true) : say(); } }
-
-  let pressed = false; // Arrow keys may only pass over "Another amount", a press means it
+  let pressed = false; // Arrow keys may only pass over "Other"; a press means it
   addEventListener('pointerdown', () => { pressed = true; }, true); addEventListener('keydown', () => { pressed = false; }, true);
-  $('amounts').addEventListener('change', (e) => { if (e.target.name !== 'g') return; choose(e.target.value === 'own' ? 'own' : Number(e.target.value)); if (pick === 'own' && pressed) $('amt').focus(); });
+  $('grid').addEventListener('change', (e) => { pick = e.target.value === 'own' ? 'own' : Number(e.target.value); draw(); if (pick === 'own' && pressed) $('amt').focus(); });
   $('amt').addEventListener('input', () => read(false));
   leaving.on($('amt'), () => { if (pick === 'own' && $('amt').value.trim()) read(true); });
-  $('amt').addEventListener('keydown', (e) => { const by = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (by && own.g && !own.error) { e.preventDefault(); own.g = Math.min(MOST, Math.max(LEAST, own.g + by * (own.unit === 'kg' ? 100 : 10))); $('amt').value = inUnit(own.g); say(); draw(); $('amt').select(); } });
-  $('unit').addEventListener('change', () => { own.unit = $('unit').value; if (own.g && !own.error) { $('amt').value = inUnit(own.g); say(); } else if ($('amt').value.trim()) read(true); });
-  $('form').addEventListener('submit', (e) => {
-    e.preventDefault(); leaving.flush(); if (pick === 'own') { read(true); if (!own.g && !own.error) { own.error = 'Type how much you would like.'; put('amt', 'bad', own.error); own.error = ''; } if (own.error || !own.g) return $('amt').focus(); }
-    ui.toast(`${weight(pick === 'own' ? own.g : pick)} of phacelia added`);
-  });
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); leaving.flush(); if (pick === 'own') { read(true); if (wrong) return $('amt').focus(); } ui.toast(`${cash(pick === 'own' ? own : pick)} added`); });
   addEventListener('DOMContentLoaded', () => {
-    draw(); const type = (t) => { choose('own'); $('amt').value = t; read(true); };
-    ({ 'another-amount': () => type('350'), 'better-buy': () => type('90'), 'too-much': () => type('4kg'), blank: () => choose('own') })[ui.state]?.();
+    help(); draw(); const type = (t) => { pick = 'own'; $('amt').value = t; read(true); };
+    ({ other: () => type('75'), 'too-much': () => type('2500'), blank: () => { pick = 'own'; draw(); } })[ui.state]?.();
   });
 </script>
 </body>

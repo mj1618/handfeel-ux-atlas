@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grouped notifications</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .bell { position: relative; }
+  .bell .ui-count { position: absolute; top: -3px; left: 58%; pointer-events: none; box-shadow: 0 0 0 2px var(--surface); }
+  .bell .ui-count:empty { display: none; }
+  .there { display: grid; gap: var(--sp-4); justify-items: start; } .there > .ui-btn { margin-left: -10px; } .there > .rec { width: 100%; }
+  .rec { display: grid; gap: var(--sp-5); max-width: 720px; }
+  .rec h1, .rec h2, .rec h3 { margin: 0; } .rec h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .rec__top { display: grid; gap: var(--sp-2); justify-items: start; }
+  .rec__kind { display: flex; align-items: center; gap: var(--sp-2) var(--sp-3); flex-wrap: wrap; color: var(--text-muted); font-size: var(--fs-13); }
+  .rec p { margin: 0; max-width: 64ch; text-wrap: pretty; }
+  .rec h3 { font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .talk { display: grid; gap: var(--sp-5); } .talk:empty { display: none; }
+  .reply { display: grid; gap: var(--sp-2); } .reply textarea { min-height: 72px; } .reply__go { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  [tabindex="-1"]:is(h1, h2):focus { outline: none; }
+  .all { display: grid; gap: var(--sp-5); max-width: 800px; width: 100%; margin-inline: auto; }
+  .gs { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .g { border-bottom: 1px solid var(--line); }
+  .g__row { position: relative; display: flex; align-items: flex-start; gap: var(--sp-1); }
+  .g__open { flex: 1; min-width: 0; display: grid; grid-template-columns: 20px 20px minmax(0, 1fr) auto; column-gap: var(--sp-3); padding: 14px 0; border: 0; background: none; text-align: left; color: inherit; cursor: pointer; line-height: 20px; }
+  .g__row:hover { background: var(--wash-1); }
+  .g__open > .ui-icon { color: var(--text-muted); } .g__open > .turn { transition: rotate var(--dur-1) var(--ease-out); margin: 2px; } .g__open[aria-expanded="true"] > .turn { rotate: 90deg; }
+  .g__text { display: grid; min-width: 0; }
+  .g__text > b { font-weight: var(--fw-regular); overflow-wrap: anywhere; } .is-unread > .g__row .g__text > b { font-weight: var(--fw-strong); }
+  .g__line { color: var(--text); } .g__tally { color: var(--text-muted); font-size: var(--fs-13); }
+  .g__end { display: grid; justify-items: end; gap: 4px; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  .g__row > .ui-btn { margin: 8px 0 0; }
+  .g__in { padding: 0 44px var(--sp-5) 84px; display: grid; gap: var(--sp-4); }
+  .ev { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); }
+  .ev > li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 var(--sp-3); line-height: 20px; }
+  .ev .ui-avatar { margin-top: -2px; }
+  .ev__head { display: flex; flex-wrap: wrap; gap: 0 var(--sp-2); } .ev__head time, .ev .is-quiet { color: var(--text-muted); font-size: var(--fs-13); }
+  .ev__new { color: var(--accent); font-size: var(--fs-12); font-weight: var(--fw-medium); }
+  .ev p { margin: 0; text-wrap: pretty; }
+  .ev .ui-btn--link { --_h: 24px; margin-block: -2px; }
+  .who { grid-column: 2; margin-top: var(--sp-1); columns: 2; column-gap: var(--sp-6); font-size: var(--fs-13); color: var(--text-muted); padding: 0; list-style: none; } .who li { break-inside: avoid; display: flex; justify-content: space-between; gap: 8px; }
+  .mutes { margin-top: var(--sp-3); }
+  .m { display: flex; align-items: center; gap: var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .m > .ui-two { flex: 1; }
+  @media (max-width: 640px) {
+    .g__open { column-gap: var(--sp-2); grid-template-columns: 20px minmax(0, 1fr) auto; } .g__open > .kind { display: none; }
+    .g__in { padding: 0 0 var(--sp-5) 28px; } .g__row > .ui-btn { margin-top: 6px; margin-right: -8px; }
+    .who { columns: 1; } .g__end time { max-width: 76px; white-space: normal; text-align: right; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page" id="view" style="max-width:864px;margin-inline:auto"></main>
+<div class="ui-menu ui-menu--sheet" id="gMenu" popover aria-label="This group"></div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+
+  /* ---------- A project tool. It is Monday 28 December 2026, 10:40 am, and you are Kate Morgan. ---------- */
+  const PEOPLE = {
+    me: ['Kate Morgan', 'KM', 1], laura: ['Laura Bennett', 'LB', 5], priya: ['Priya Nair', 'PN', 2], sam: ['Sam Okafor', 'SO', 4], emma: ['Emma Costa', 'EC', 3],
+    dan: ['Daniel Kim', 'DK', 6], james: ['James Whitlock', 'JW', 3], alex: ['Alexandra Montgomery-Fitzgerald', 'AM', 2], bright: ['Bright Dental', 'BD', 0], oak: ['Oakline Furniture', 'OF', 0] };
+  const avatar = (id, size = '') => { const [, short, colour] = PEOPLE[id]; return `<span class="ui-avatar ${colour ? `ui-avatar--${colour}` : 'ui-avatar--square'} ${size}" aria-hidden="true">${short}</span>`; };
+  const KIND = { task: ['Task', 'check-circle'], design: ['Design', 'image'], doc: ['Document', 'file'], files: ['Folder', 'folder'], meeting: ['Meeting', 'calendar'], leave: ['Leave request', 'user'], expense: ['Expense', 'receipt'], invoice: ['Invoice', 'receipt'] };
+  /* talk: [who, when, words] */
+  const THINGS = {
+    checkout: { kind: 'task', title: 'Checkout error on mobile', status: ['Urgent', 'bad'], facts: [['Project', 'Bright Dental website'], ['Assigned to', 'Priya Nair'], ['Due', 'Today, 5 pm']],
+      body: 'Customers on a phone get an error after they enter their card. On a computer it works.',
+      talk: [['emma', '2026-12-27T19:48', 'Two customers wrote to us about this tonight.'], ['laura', '2026-12-27T20:05', 'Same on my phone, every time.'], ['priya', '2026-12-28T09:52', 'Found it. The fix should be live by 5 pm.']] },
+    design: { kind: 'design', title: 'Homepage design', status: ['Review by Wed 30 Dec, 6 pm', 'warn'], facts: [['Approved', '5 people'], ['Asks for changes', '1 person'], ['You', 'Not reviewed yet']],
+      body: 'Version 3, with the new header and the booking button.',
+      talk: [['laura', '2026-12-26T15:20', 'The new header is much clearer.'], ['dan', '2026-12-27T16:10', 'Can the phone number go at the top? Most people call.'], ['sam', '2026-12-28T08:40', 'Version 4 has the phone number at the top.']] },
+    leave: { kind: 'leave', title: 'Leave, 4 to 8 January', inline: 'leave, 4 to 8 January', status: ['Waiting for an answer', ''], facts: [['Asked by', 'Laura Bennett'], ['Dates', 'Mon 4 to Fri 8 January, 5 days'], ['Days left', '12 before this'], ['Also away', 'Nobody in the team']], body: 'Family visit. My open tasks are done before I go.', talk: [] },
+    proposal: { kind: 'doc', title: 'Proposal for Oakline Furniture', status: ['Draft', ''], facts: [['Written by', 'Sam Okafor'], ['Customer', 'Oakline Furniture'], ['To be sent', 'Wednesday 30 December']], body: 'A new online shop with 120 products, delivery prices and stock from the warehouse.', talk: [['sam', '2026-12-28T08:15', '@Kate, is the price $4,800 or $8,400? The draft says both.']] },
+    privacy: { kind: 'task', title: 'Update the privacy page', status: ['Completed', 'good'], facts: [['Completed', 'Thursday 24 December, James Whitlock']], body: 'Add the new newsletter tool to the list.', talk: [['james', '2026-12-24T16:30', 'Done and online.']] },
+    domain: { kind: 'task', title: 'Renew the domain name', status: ['Completed', 'good'], facts: [['Completed', 'Wednesday 23 December, James Whitlock'], ['Cost', '$38.50']], body: 'It ran out on 31 December.', talk: [['james', '2026-12-23T16:02', 'Renewed for two years.']] },
+    photos: { kind: 'files', title: 'Product photos', status: ['40 of 120 photos', ''], facts: [['Project', 'Oakline Furniture shop'], ['Shared with', '4 people']], body: 'Photos for the product pages, 2,000 pixels wide.', talk: [['dan', '2026-12-24T15:16', 'These are the chairs. Tables come next week.']] },
+    move: { kind: 'task', title: 'Move the customer list, order history and saved addresses from the old shop to the new one', status: ['In progress', ''], facts: [['Assigned to', 'You'], ['Due', 'Friday 15 January']], body: 'About 8,200 customers. The old shop closes on 31 January.', talk: [['alex', '2026-12-23T18:44', 'Eleven addresses have no postcode. Should I ask the customers, or leave them empty?']] },
+    call: { kind: 'meeting', title: 'Kick-off call with Bright Dental', status: ['Tue 5 Jan, 10 am', ''], facts: [['Was', 'Tuesday 29 December, 10 am'], ['Now', 'Tuesday 5 January, 10 am'], ['Coming', '4 people']], body: 'Goals, dates and who decides what.', talk: [['bright', '2026-12-22T17:35', 'Our manager is away, so we moved the call by a week.']] },
+    planning: { kind: 'meeting', title: 'Quarterly planning', status: ['Thu 21 Jan, 2 pm', ''], facts: [['Time', 'Thursday 21 January, 2 to 4 pm'], ['Coming', '6 of 9 people'], ['Room', 'Large meeting room']], body: 'Plans for January to March. Bring your numbers.', talk: [] },
+    invoice: { kind: 'invoice', title: 'Invoice INV-2031', status: ['Paid', 'good'], facts: [['Customer', 'Oakline Furniture'], ['Amount', '$2,850.00'], ['Paid', 'Thursday 3 December']], body: 'Design work in October.', talk: [] },
+    prices: { kind: 'doc', title: 'Price list 2026', gone: 'James Whitlock deleted it on Thursday 24 December. It was replaced by “Price list 2027”.', talk: [] } };
+
+  /* ---------- Dates in words ---------- */
+  const NOW = '2026-12-28T10:40', D = ui.date;
+  const clock = (at) => { const [h, m] = at.slice(11, 16).split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+  const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const daysAgo = (at) => Math.round((D.fromIso(NOW.slice(0, 10)) - D.fromIso(at.slice(0, 10))) / 864e5);
+  const dayText = (at) => { const d = D.fromIso(at.slice(0, 10)), n = daysAgo(at); return n === 0 ? 'Today' : n === 1 ? 'Yesterday' : `${DAY[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`; };
+  const when = (at, long) => { const n = daysAgo(at), words = n === 0 ? clock(at) : long || n === 1 ? `${dayText(at)}, ${clock(at)}` : dayText(at); return `<time datetime="${at}">${words}</time>`; };
+
+  /* ---------- One record: where a notification leads ---------- */
+  const say = (t) => esc(t).replace(/@Kate/g, '<span class="ui-mention">@Kate</span>');
+  const comment = ([who, at, text]) => `<div class="ui-comment">${avatar(who)}<div class="ui-comment__head"><b>${esc(PEOPLE[who][0])}</b>${when(at, true)}</div><p class="ui-comment__body">${say(text)}</p></div>`;
+  function record(id, tag = 'h1') {
+    const t = THINGS[id], [word, icon] = KIND[t.kind];
+    if (t.gone) return `<article class="rec"><div class="rec__top"><span class="rec__kind"><span class="ui-row">${ui.icon(icon, 'sm')}${word}</span></span><${tag} class="${tag === 'h1' ? '' : 'ui-title'}">This ${word.toLowerCase()} is no longer there</${tag}></div><p>${esc(t.gone)}</p></article>`;
+    return `<article class="rec" data-thing="${id}"><div class="rec__top"><span class="rec__kind"><span class="ui-row">${ui.icon(icon, 'sm')}${word}</span><span class="ui-badge ${t.status[1] ? `ui-badge--${t.status[1]}` : ''}">${esc(t.status[0])}</span></span>
+      <${tag} class="${tag === 'h1' ? '' : 'ui-title'}">${esc(t.title)}</${tag}></div>
+      <p>${esc(t.body)}</p>
+      <dl class="ui-dl ui-dl--rows">${t.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      <div class="talk">${t.talk.map(comment).join('')}</div>
+      <form class="reply" data-reply="${id}"><label class="ui-label" for="reply-${id}">Reply</label><textarea class="ui-textarea" id="reply-${id}" placeholder="Everybody who follows this can read it"></textarea><div class="reply__go"><button class="ui-btn">Send reply</button></div></form></article>`;
+  }
+  document.addEventListener('submit', (e) => {
+    const f = e.target.closest('[data-reply]'); if (!f) return; e.preventDefault();
+    const box = $('textarea', f), text = box.value.trim(); if (!text) { box.focus(); return; }
+    const line = ['me', NOW, text]; THINGS[f.dataset.reply].talk.push(line); $('.talk', f.parentElement).insertAdjacentHTML('beforeend', comment(line)); box.value = ''; ui.say('Reply sent');
+    f.dispatchEvent(new CustomEvent('replied', { bubbles: true, detail: { id: f.dataset.reply, then: e.submitter?.value } }));
+  });
+
+  /* ---------- The page itself, and the pages that notifications lead to ---------- */
+  const PAGES = {
+    notifications: () => list(),
+  };
+  const START = 'notifications';
+  let route = START;
+  function show(focus) {
+    const [page, id] = (location.hash.slice(1) || START).split('/'), t = page === 'thing' && THINGS[id];
+    route = t ? `thing/${id}` : PAGES[page] ? page : START;
+    $('#view').innerHTML = t ? `<div class="there"><a class="ui-btn ui-btn--ghost" href="#${START}">${ui.icon('arrow-left')}Notifications</a>${record(id).replace('<h1', '<h1 tabindex="-1"')}</div>` : PAGES[route]();
+    if (focus) { scrollTo(0, 0); $('#view h1, #view h2')?.focus({ preventScroll: true }); }
+  }
+  addEventListener('hashchange', () => show(true));
+
+  /* ---------- Single events, newest first, kept under the thing they are about ---------- */
+  const reviews = [['Laura Bennett', 'Approved'], ['Priya Nair', 'Approved'], ['James Whitlock', 'Approved'], ['Daniel Kim', 'Asks for changes'], ['Emma Costa', 'Approved'], ['Alexandra Montgomery-Fitzgerald', 'Approved']].map(([name, says], i) => ({ type: 'review', name, says, at: `2026-12-27T${20 - i}:3${i}` }));
+  const c = (who, at, text, extra) => ({ type: 'comment', who, at, text, ...extra }), step = (who, at, text) => ({ type: 'step', who, at, text }), files = (n, who, at) => Array.from({ length: n }, (_, i) => ({ type: 'file', who, at: `${at}${i}` }));
+  const many = (n, who, from, text) => Array.from({ length: n }, (_, i) => c(who[i % who.length], `2026-12-${String(from - Math.floor(i / 3)).padStart(2, '0')}T${String(20 - (i % 3) * 3).padStart(2, '0')}:1${i % 6}`, text[i % text.length]));
+  const newestFirst = (a, b) => (a.at < b.at ? 1 : -1);
+  const make = (thing, events, o = {}) => ({ thing, events: events.sort(newestFirst), lastRead: '2026-12-25T09:00', ...o });
+  let GROUPS = [
+    make('design', [...reviews, ...THINGS.design.talk.map((t) => c(...t)), c('emma', '2026-12-27T17:05', 'I would keep the booking button orange.'), c('priya', '2026-12-27T17:40', 'The menu works well on a phone.'), c('laura', '2026-12-27T18:12', 'Agreed, orange is easier to see.'), c('james', '2026-12-28T08:02', 'Can we show the opening hours too?'), c('dan', '2026-12-28T09:10', 'Version 4 is good for me.'), ...files(3, 'sam', '2026-12-28T08:3')]),
+    make('leave', [step('laura', '2026-12-28T10:21', 'asks for 5 days off, 4 to 8 January')], { needs: 'Needs your answer' }),
+    make('checkout', [step('emma', '2026-12-27T19:48', 'created the task'), step('james', '2026-12-28T08:02', 'assigned it to Priya Nair'), step('priya', '2026-12-28T09:20', 'started work'), ...THINGS.checkout.talk.map((t) => c(...t))]),
+    make('proposal', [c('sam', '2026-12-28T08:15', '@Kate, is the price $4,800 or $8,400? The draft says both.', { mention: true }), step('sam', '2026-12-27T17:20', 'changed the delivery dates'), step('sam', '2026-12-27T17:02', 'shared the draft')], { needs: 'Mentions you' }),
+    make('photos', [...files(5, 'dan', '2026-12-24T15:1'), c('dan', '2026-12-24T15:16', 'These are the chairs. Tables come next week.'), c('emma', '2026-12-24T12:30', 'White background for all of them, please.')], { lastRead: '2026-12-25T23:00' }),
+    make('move', many(11, ['alex', 'dan', 'priya'], 23, ['Eleven addresses have no postcode. Should I ask the customers, or leave them empty?', 'The order history from 2019 is complete now.', 'A test with 500 customers took four minutes.']), { lastRead: '2026-12-24T09:00' }),
+    make('call', [step('bright', '2026-12-22T17:35', 'moved it to Tuesday 5 January, 10 am'), step('bright', '2026-12-15T09:00', 'accepted Tuesday 29 December')], { lastRead: '2026-12-23T09:00' })];
+  let opened = new Set(), names = false, onlyUnread = false, muted = [], menuGroup = null;
+
+  const isNew = (g, e) => e.at > g.lastRead, news = (g) => g.events.filter((e) => isNew(g, e)).length, alive = () => [...GROUPS.filter((g) => !muted.some((m) => m.thing === g.thing)), ...muted.filter((m) => m.through).map((m) => m.through)];
+  const plural = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  const tally = (g) => [['comment', 'comment'], ['review', 'review'], ['file', 'file'], ['step', 'update']].map(([t, w]) => [g.events.filter((e) => e.type === t).length, w]).filter(([n]) => n).map(([n, w]) => plural(n, w)).join(', ');
+  /* What the folded line says: a mention first, then a question, then the newest event that is not a review or a file */
+  const lead = (g) => { const e = g.events.find((x) => x.mention && isNew(g, x)) ?? g.events.find((x) => x.type === 'comment' || x.type === 'step') ?? g.events[0]; return e.type === 'comment' ? `${PEOPLE[e.who][0].split(' ')[0]}: ${e.text}` : `${PEOPLE[e.who][0]} ${e.text}`; };
+
+  function inside(g) {
+    const v = g.events.filter((e) => e.type === 'review'), p = g.events.filter((e) => e.type === 'file'), other = g.events.filter((e) => !['review', 'file'].includes(e.type)), max = g.max ?? 5, mark = (e) => (e.at > (g.shownSince ?? g.lastRead) ? '<span class="ev__new">New</span>' : '');
+    return `<div class="g__in" id="in-${g.thing}"><ul class="ev">
+      ${v.length ? `<li><span class="ui-avatar ui-avatar--sm" aria-hidden="true">${v.length}</span><div class="ev__head"><span>${plural(v.length, 'review')}: ${v.filter((e) => e.says === 'Approved').length} approved, ${v.filter((e) => e.says !== 'Approved').length} asks for changes</span><button class="ui-btn ui-btn--link ui-btn--sm" data-names aria-expanded="${names}">${names ? 'Hide names' : 'Who reviewed'}</button></div>${names ? `<ul class="who">${v.map((e) => `<li><span>${esc(e.name)}</span><span>${e.says}</span></li>`).join('')}</ul>` : ''}</li>` : ''}
+      ${other.slice(0, max).map((e) => `<li>${avatar(e.who, 'ui-avatar--sm')}<div><div class="ev__head"><span>${esc(PEOPLE[e.who][0])}${e.type === 'step' ? ` ${esc(e.text)}` : ''}</span>${when(e.at)}${mark(e)}</div>${e.type === 'comment' ? `<p>${say(e.text)}</p>` : ''}</div></li>`).join('')}
+      ${p.length ? `<li>${avatar(p[0].who, 'ui-avatar--sm')}<div class="ev__head"><span>${esc(PEOPLE[p[0].who][0])} added ${plural(p.length, 'file')}</span>${when(p[0].at)}</div></li>` : ''}</ul>
+      <div class="ui-row ui-row--wrap"><a class="ui-btn" href="#thing/${g.thing}">Open the ${KIND[THINGS[g.thing].kind][0].toLowerCase()}</a>${other.length > max ? `<button class="ui-btn ui-btn--ghost" data-more="${g.thing}">Show ${other.length - max} older</button>` : ''}</div></div>`;
+  }
+  function group(g) {
+    const t = THINGS[g.thing], n = news(g), on = opened.has(g.thing);
+    return `<li class="g ${n ? 'is-unread' : ''}" data-thing="${g.thing}"><div class="g__row"><button class="g__open" aria-expanded="${on}" ${on ? `aria-controls="in-${g.thing}"` : ''}>${ui.icon('chevron-right', 'sm').replace('ui-icon', 'ui-icon turn')}${ui.icon(KIND[t.kind][1]).replace('ui-icon', 'ui-icon kind')}<span class="g__text"><b>${esc(t.title)}</b>${on ? '' : `<span class="g__line ui-truncate">${esc(lead(g))}</span>`}<span class="g__tally">${tally(g)}${g.needs && n ? `. <span style="color:var(--text);font-weight:var(--fw-medium)">${g.needs}</span>` : ''}</span></span><span class="g__end">${when(g.events[0].at)}${n ? `<span class="ui-count ui-count--accent">${n}<span class="ui-sr"> new</span></span>` : ''}</span></button>
+      <button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="gMenu" data-ui-align="end" aria-label="Mute and more: ${esc(t.title)}">${ui.icon('more')}</button></div>${on ? inside(g) : ''}</li>`;
+  }
+  function list() {
+    const all = alive().sort((a, b) => newestFirst(a.events[0], b.events[0])), shown = all.filter((g) => !onlyUnread || news(g) || opened.has(g.thing)), total = all.reduce((s, g) => s + g.events.length, 0), fresh = all.filter(news).length;
+    return `<div class="all"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Notifications</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="readAll" ${fresh ? '' : 'disabled'}>Mark all as read</button></div>${all.length ? `<p class="ui-pagehead__lead">${plural(total, 'update')} about ${plural(all.length, 'thing')}</p>` : ''}</header>
+      ${all.length ? `<span class="ui-segment" style="justify-self:start" role="group" aria-label="Which" id="which"><button data-value="all" aria-pressed="${!onlyUnread}">All</button><button data-value="new" aria-pressed="${onlyUnread}">Unread <span class="ui-num">${fresh}</span></button></span>` : ''}
+      ${shown.length ? `<ul class="gs">${shown.map(group).join('')}</ul>` : `<div class="ui-empty">${ui.icon('bell')}<h3>${all.length ? 'Nothing unread' : 'No notifications yet'}</h3><p>${all.length ? 'Everything is under All.' : 'Every task, document or meeting gets one line here, however busy it is.'}</p></div>`}
+      ${muted.length ? `<section class="mutes"><div class="ui-heading"><h2>Muted</h2></div>${muted.map((m) => `<div class="m"><span class="ui-two ui-two--wrap"><span>${esc(THINGS[m.thing].title)}</span><small>${esc(m.until)}. ${plural(GROUPS.find((g) => g.thing === m.thing).events.length, 'update')} so far. You still hear if somebody mentions you.</small></span><button class="ui-btn ui-btn--sm" data-unmute="${m.thing}">Unmute</button></div>`).join('')}</section>` : ''}</div>`;
+  }
+  function draw() { const keep = scrollY; show(); scrollTo(0, keep); }
+    const byId = (id) => alive().find((g) => g.thing === id) ?? GROUPS.find((g) => g.thing === id), focusGroup = (id) => $(`.g[data-thing="${id}"] .g__open`)?.focus();
+
+  document.addEventListener('click', (e) => {
+    const t = e.target, row = t.closest('.g__open');
+    if (row) { const id = row.closest('.g').dataset.thing, g = byId(id); if (opened.has(id)) { opened.delete(id); g.shownSince = null; } else { opened.add(id); g.shownSince = g.lastRead; g.lastRead = g.events[0].at; } draw(); focusGroup(id); return; }
+    if (t.closest('[data-names]')) { names = !names; draw(); $('[data-names]').focus(); return; }
+    if (t.closest('[data-more]')) { const id = t.closest('[data-more]').dataset.more; byId(id).max = 99; draw(); focusGroup(id); return; }
+    if (t.closest('.g__in a')) return;
+    if (t.closest('#readAll')) { const old = GROUPS.map((g) => g.lastRead); GROUPS.forEach((g) => { g.lastRead = g.events[0].at; }); draw(); $('#view h1').focus(); ui.toast('All marked as read', { action: 'Undo', onAction: () => { GROUPS.forEach((g, i) => { g.lastRead = old[i]; }); draw(); } }); return; }
+    if (t.closest('[data-unmute]')) { const id = t.closest('[data-unmute]').dataset.unmute; muted = muted.filter((m) => m.thing !== id); draw(); focusGroup(id); ui.toast(`You hear about it again: ${THINGS[id].title}`); }
+  });
+  document.addEventListener('ui:change', (e) => { if (e.target.id === 'which') { onlyUnread = e.detail.value === 'new'; opened.clear(); draw(); $('#which [aria-pressed="true"]').focus(); } });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ui-menu="gMenu"]'); if (!b) return; menuGroup = b.closest('.g').dataset.thing;
+    if (muted.some((m) => m.thing === menuGroup)) { $('#gMenu').innerHTML = '<div class="ui-menu__label">Muted, except when you are mentioned</div><button class="ui-menu__item" role="menuitem" data-loud><span>Unmute</span></button>'; return; }
+    const ends = { design: 'Until reviews close, Wed 30 Dec, 6 pm', leave: 'Until it is answered', checkout: 'Until the task is done', photos: 'Until next Monday, 4 Jan', move: 'Until the task is done', call: 'Until the call, Tue 5 Jan, 10 am', proposal: 'Until it is sent' }[menuGroup] ?? 'Until it is over';
+    $('#gMenu').innerHTML = `<div class="ui-menu__label">Mute this ${KIND[THINGS[menuGroup].kind][0].toLowerCase()}</div>${[ends, 'For a day, until Tue 10:40 am', 'For good'].map((w) => `<button class="ui-menu__item" role="menuitem" data-mute="${w}"><span>${w}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" role="menuitem" data-flip><span>${news(byId(menuGroup)) ? 'Mark as read' : 'Mark as unread'}</span></button>`;
+  }, true);
+  $('#gMenu').addEventListener('click', (e) => {
+    const id = menuGroup, g = byId(id), m = e.target.closest('[data-mute]');
+    if (m) { const until = m.dataset.mute === 'For good' ? 'Muted for good' : `Muted ${m.dataset.mute.replace('For a day, u', 'u').replace(/^U/, 'u')}`, next = $(`.g[data-thing="${id}"]`).nextElementSibling?.dataset.thing; muted.unshift({ thing: id, until }); opened.delete(id); draw(); next ? focusGroup(next) : $('#view h1').focus(); ui.toast(`Muted: ${THINGS[id].title}`, { action: 'Undo', onAction: () => { muted = muted.filter((x) => x.thing !== id); draw(); focusGroup(id); } }); }
+    else if (e.target.closest('[data-loud]')) { muted = muted.filter((x) => x.thing !== id); draw(); focusGroup(id); }
+    else if (e.target.closest('[data-flip]')) { g.lastRead = news(g) ? g.events[0].at : g.events[1]?.at ?? ''; draw(); $(`.g[data-thing="${id}"] [data-ui-menu]`).focus(); }
+  });
+  document.addEventListener('keydown', (e) => {
+    const row = e.target.closest?.('.g__open'); if (!row) return; const all = $$('.g__open'), i = all.indexOf(row), go = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (go) { e.preventDefault(); all[Math.min(all.length - 1, Math.max(0, i + go))].focus(); }
+    if ((e.key === 'ArrowRight' && row.getAttribute('aria-expanded') === 'false') || (e.key === 'ArrowLeft' && row.getAttribute('aria-expanded') === 'true')) { e.preventDefault(); row.click(); }
+    if (e.key === 'm') { e.preventDefault(); $('[data-ui-menu]', row.parentElement).click(); }
+  });
+
+  /* ---------- Start ---------- */
+  const s = ui.state;
+  if (s === 'open') { opened.add('design'); GROUPS[0].shownSince = GROUPS[0].lastRead; GROUPS[0].lastRead = GROUPS[0].events[0].at; }
+  if (s === 'muted') { muted = [{ thing: 'design', until: 'Muted until reviews close, Wed 30 Dec, 6 pm' }, { thing: 'move', until: 'Muted for good', through: make('move', [c('priya', '2026-12-28T09:30', '@Kate, can we close the old shop a week later?', { mention: true })], { needs: 'Muted, shown because it mentions you' }) }]; }
+  if (s === 'hundreds') GROUPS.push(make('planning', many(160, ['james', 'priya', 'sam', 'emma'], 28, ['Can we start at half past two?', 'My numbers are in the document now.', 'Who presents the budget?']).map((e, i) => ({ ...e, at: `2026-12-${String(27 - Math.floor(i / 9)).padStart(2, '0')}T${String(21 - (i % 9)).padStart(2, '0')}:0${i % 9}` })), { lastRead: '2026-12-10T00:00' }), make('privacy', many(105, ['sam', 'james', 'alex'], 26, ['The newsletter tool is missing.', 'Legal has read it.', 'Please check the second paragraph.']).map((e, i) => ({ ...e, at: `2026-12-${String(19 - Math.floor(i / 8)).padStart(2, '0')}T${String(20 - (i % 8)).padStart(2, '0')}:2${i % 8}` })), { lastRead: '2026-12-15T00:00' }));
+  if (s === 'empty') GROUPS = [];
+  document.addEventListener('DOMContentLoaded', () => show());
+})();
+</script>
+</body>
+</html>

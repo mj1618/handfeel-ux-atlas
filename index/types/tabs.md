@@ -281,7 +281,7 @@ This is the phone form: 60 px headings over the full width, open parts between t
 
 **The same job elsewhere**
 
-- phone: The narrow form by itself, when tabs are never needed. See accordions/heading-with-an-answer (not in the index yet)
+- phone: The narrow form by itself, when tabs are never needed. See Accordion with value summary (`accordions/heading-with-an-answer`): Each closed row shows its current value; open it to change that value. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel/web/data-display/accordions/heading-with-an-answer.html), [picture](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/heading-with-an-answer.jpg)
 - tablet: Lying down it shows tabs, upright beside a list it shows headings, by the same width rule.
 - foldable: Closed it is the list, opened it is the tabs, and the open part is the same.
 - tv: Always tabs. There is width enough and folding is slow with a remote.
@@ -291,7 +291,7 @@ This is the phone form: 60 px headings over the full width, open parts between t
 **Also consider**
 
 - In one row (`tabs/in-one-row`): Every part is named in one line above its content, so everything is one press away and nothing is hidden. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/in-one-row.jpg)
-- accordions/heading-with-an-answer (not in the index yet)
+- Accordion with value summary (`accordions/heading-with-an-answer`): Each closed row shows its current value; open it to change that value. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel/web/data-display/accordions/heading-with-an-answer.html), [picture](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/heading-with-an-answer.jpg)
 - record-pages/sections-on-one-page (not in the index yet)
 - list-and-detail/peek-from-a-table (not in the index yet)
 
@@ -371,7 +371,7 @@ Not side by side. The names are a list of 52 px lines with their marks and an ar
 
 - phone: The list of names, then one screen for each. See phone-navigation/one-list-then-in (not in the index yet)
 - tablet: Lying down as on a desk. Upright the list narrows to 220 px, or turns into the phone form.
-- desktop: The same frame for settings, where every part is a page. See settings-pages/menu-and-page (not in the index yet)
+- desktop: The same frame for settings, where every part is a page. See Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/menu-and-page.jpg)
 - spatial: A narrow strip that widens with the names when you look at it. See Gaze-Expand Tab Rail (`gaze-expand-tab-rail`): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel/components/spatial/gaze-expand-tab-rail/), [notes](https://mj1618.github.io/handfeel/components/spatial/gaze-expand-tab-rail/component.json), [picture](https://mj1618.github.io/handfeel/components/spatial/gaze-expand-tab-rail/preview.jpg)
 - tv: Names at the left, content at the right. Right goes in, Back comes out.
 - print: The names with their ticks are the check list on the first page.
@@ -379,8 +379,8 @@ Not side by side. The names are a list of 52 px lines with their marks and an ar
 **Also consider**
 
 - The rest under More (`tabs/rest-under-more`): Tabs that do not fit wait in a menu, and the one you pick moves into the row and stays there. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/rest-under-more.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/rest-under-more.jpg)
-- settings-pages/menu-and-page (not in the index yet)
-- sidebars/grouped-list (not in the index yet)
+- Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/menu-and-page.jpg)
+- Grouped list (`sidebars/grouped-list`): Every place in a few named groups, always open, so one look answers both "where am I" and "what else is there". [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/grouped-list.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/grouped-list.jpg)
 - wayfinding/contents-that-follow (not in the index yet)
 
 ### 5. Open documents (`tabs/open-documents`)
@@ -474,7 +474,7 @@ No bar of tabs. On top is the name of what is open and a button with the number 
 **Also consider**
 
 - list-and-detail/docked-side-work (not in the index yet)
-- sidebars/your-own-order (not in the index yet)
+- Your own order (`sidebars/your-own-order`): Each person pins, orders and hides places, and what they hide stays one press away under More. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/your-own-order.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/your-own-order.jpg)
 - Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/jump-box.jpg)
 
 ## Pitfalls
@@ -512,7 +512,7 @@ Not separate options. Vary these yourself.
 
 - record-pages (not in the index yet)
 - Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
-- accordions (not in the index yet)
+- Accordions and show more (`accordions`): Let people skim what there is and open only what they need. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md)
 - switchers (not in the index yet)
 
 ## Sources

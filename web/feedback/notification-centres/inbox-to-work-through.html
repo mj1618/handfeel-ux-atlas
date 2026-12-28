@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notification inbox page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .bell { position: relative; }
+  .bell .ui-count { position: absolute; top: -3px; left: 58%; pointer-events: none; box-shadow: 0 0 0 2px var(--surface); }
+  .bell .ui-count:empty { display: none; }
+  .there { display: grid; gap: var(--sp-4); justify-items: start; } .there > .ui-btn { margin-left: -10px; } .there > .rec { width: 100%; }
+  .rec { display: grid; gap: var(--sp-5); max-width: 720px; }
+  .rec h1, .rec h2, .rec h3 { margin: 0; } .rec h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .rec__top { display: grid; gap: var(--sp-2); justify-items: start; }
+  .rec__kind { display: flex; align-items: center; gap: var(--sp-2) var(--sp-3); flex-wrap: wrap; color: var(--text-muted); font-size: var(--fs-13); }
+  .rec p { margin: 0; max-width: 64ch; text-wrap: pretty; }
+  .rec h3 { font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .talk { display: grid; gap: var(--sp-5); } .talk:empty { display: none; }
+  .reply { display: grid; gap: var(--sp-2); } .reply textarea { min-height: 72px; } .reply__go { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  [tabindex="-1"]:is(h1, h2):focus { outline: none; }
+  body { height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr); overflow: hidden; }
+  .inbox { --list: 400px; }
+  .inbox > * { overflow: hidden; }
+  .side, .item { display: flex; flex-direction: column; min-height: 0; }
+  .side__head { display: grid; gap: var(--sp-3); padding: var(--sp-4); border-bottom: 1px solid var(--line); }
+  .side__title { display: flex; align-items: center; gap: var(--sp-2); } .side__title h1 { flex: 1; margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); }
+  .side__which { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); }
+  .side__list, .item__body { flex: 1; min-height: 0; overflow-y: auto; }
+  .rows { margin: 0; padding: 0; list-style: none; }
+  .n { position: relative; display: flex; width: 100%; gap: var(--sp-3); padding: 10px var(--sp-4) 10px 24px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; color: inherit; cursor: pointer; }
+  .n:hover { background: var(--wash-1); } .n[aria-current="true"] { background: var(--wash-accent); } .n:focus-visible { outline-offset: -2px; }
+  .n.is-unread::before { content: ""; position: absolute; left: 9px; top: 22px; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+  .n__text { flex: 1; min-width: 0; line-height: 20px; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .n__top { display: flex; gap: var(--sp-2); } .n__top b { flex: 1; min-width: 0; font-weight: var(--fw-regular); } .n.is-unread .n__top b { font-weight: var(--fw-strong); } .n__top time, .n__top span { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  .n__sub { color: var(--text-muted); font-size: var(--fs-13); }
+  .n[aria-current="true"] :is(.n__sub, .n__top time) { color: var(--text); }
+  .side__more { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-4); }
+  .bar { display: flex; align-items: center; gap: var(--sp-2); min-height: 60px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); }
+  .bar__pos { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  .bar kbd { margin-left: 2px; } .bar .ui-btn--primary kbd { background: transparent; border-color: currentColor; color: inherit; box-shadow: none; }
+  .item__body { padding: var(--sp-6) var(--sp-8) var(--sp-10); }
+  .why { margin: 0 0 var(--sp-5); color: var(--text-muted); font-size: var(--fs-13); } .why b { color: var(--text); font-weight: var(--fw-medium); }
+  .talk .is-new > .ui-comment__head::after { content: "New"; font-size: var(--fs-12); font-weight: var(--fw-medium); color: var(--accent); }
+  .nothing { height: 100%; display: grid; place-items: center; }
+  .bar__back { display: none; }
+  .sk { display: flex; gap: var(--sp-3); padding: 14px 24px; } .sk > div { flex: 1; display: grid; gap: 10px; align-content: center; }
+  @media (max-width: 860px) {
+    .item { display: none; } .inbox.is-open .item { display: flex; } .inbox.is-open .side { display: none; }
+    .bar__back { display: inline-flex; } .item__body { padding: var(--sp-4) var(--sp-4) var(--sp-8); }
+    .bar { display: grid; grid-template-columns: auto 1fr auto auto; padding: 0 var(--sp-2); min-height: 56px; }
+    .bar kbd { display: none; } .bar__pos { order: 2; margin: 0; } .bar__back { order: 1; } .bar [data-do="unread"] { order: 3; } .bar [data-do="mute"] { order: 4; }
+    .bar .bar__main { position: fixed; z-index: 4; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
+    .bar__main .ui-btn { --_h: var(--h-xl); } .bar__main [data-do="done"] { order: 2; }
+    .inbox.is-open .item__body { margin-bottom: 69px; }
+    .inbox.is-open ~ .ui-toasts, body:has(.inbox.is-open) .ui-toasts { bottom: 84px; }
+  }
+  .bar__main { display: contents; }
+</style>
+</head>
+<body>
+<main class="ui-panes inbox" id="inbox">
+  <section class="side" aria-labelledby="h">
+    <div class="side__head">
+      <div class="side__title"><h1 id="h" tabindex="-1">Inbox</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="many" data-ui-align="end" aria-label="Clear several at once"><i data-ui-icon="more"></i></button></div>
+      <div class="side__which"><span class="ui-segment" role="group" aria-label="Which" id="which"><button data-value="inbox" aria-pressed="true">Inbox <span class="ui-num" data-n="inbox"></span></button><button data-value="later" aria-pressed="false">Later <span class="ui-num" data-n="later"></span></button><button data-value="done" aria-pressed="false">Done</button></span>
+        <button class="ui-btn ui-btn--ghost" id="mine" data-ui-press aria-pressed="false">Needs me</button></div>
+    </div>
+    <div class="side__list" id="list"></div>
+  </section>
+  <section class="item" id="item" aria-label="Open notification"></section>
+</main>
+<div class="ui-menu" id="many" popover aria-label="Clear several at once"><button class="ui-menu__item" data-many="read"><i data-ui-icon="check"></i><span></span></button><button class="ui-menu__item" data-many="old"><i data-ui-icon="history"></i><span></span></button></div>
+<div class="ui-menu ui-menu--sheet" id="later" popover aria-label="Bring it back">
+  <div class="ui-menu__label">Bring it back</div>
+  <button class="ui-menu__item" data-later="Today, 4 pm"><span>This afternoon</span><span class="ui-muted ui-small">4 pm</span></button>
+  <button class="ui-menu__item" data-later="Tomorrow, 9 am"><span>Tomorrow</span><span class="ui-muted ui-small">Tue, 9 am</span></button>
+  <button class="ui-menu__item" data-later="Mon 4 Jan, 9 am"><span>Next week</span><span class="ui-muted ui-small">Mon 4 Jan, 9 am</span></button>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item" data-later="When something happens"><span>When something happens</span></button>
+</div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+
+  /* ---------- A project tool. It is Monday 28 December 2026, 10:40 am, and you are Kate Morgan. ---------- */
+  const PEOPLE = {
+    me: ['Kate Morgan', 'KM', 1], laura: ['Laura Bennett', 'LB', 5], priya: ['Priya Nair', 'PN', 2], sam: ['Sam Okafor', 'SO', 4], emma: ['Emma Costa', 'EC', 3],
+    dan: ['Daniel Kim', 'DK', 6], james: ['James Whitlock', 'JW', 3], alex: ['Alexandra Montgomery-Fitzgerald', 'AM', 2], bright: ['Bright Dental', 'BD', 0], oak: ['Oakline Furniture', 'OF', 0] };
+  const avatar = (id, size = '') => { const [, short, colour] = PEOPLE[id]; return `<span class="ui-avatar ${colour ? `ui-avatar--${colour}` : 'ui-avatar--square'} ${size}" aria-hidden="true">${short}</span>`; };
+  const KIND = { task: ['Task', 'check-circle'], design: ['Design', 'image'], doc: ['Document', 'file'], files: ['Folder', 'folder'], meeting: ['Meeting', 'calendar'], leave: ['Leave request', 'user'], expense: ['Expense', 'receipt'], invoice: ['Invoice', 'receipt'] };
+  /* talk: [who, when, words] */
+  const THINGS = {
+    checkout: { kind: 'task', title: 'Checkout error on mobile', status: ['Urgent', 'bad'], facts: [['Project', 'Bright Dental website'], ['Assigned to', 'Priya Nair'], ['Due', 'Today, 5 pm']],
+      body: 'Customers on a phone get an error after they enter their card. On a computer it works.',
+      talk: [['emma', '2026-12-27T19:48', 'Two customers wrote to us about this tonight.'], ['laura', '2026-12-27T20:05', 'Same on my phone, every time.'], ['priya', '2026-12-28T09:52', 'Found it. The fix should be live by 5 pm.']] },
+    design: { kind: 'design', title: 'Homepage design', status: ['Review by Wed 30 Dec, 6 pm', 'warn'], facts: [['Approved', '5 people'], ['Asks for changes', '1 person'], ['You', 'Not reviewed yet']],
+      body: 'Version 3, with the new header and the booking button.',
+      talk: [['laura', '2026-12-26T15:20', 'The new header is much clearer.'], ['dan', '2026-12-27T16:10', 'Can the phone number go at the top? Most people call.'], ['sam', '2026-12-28T08:40', 'Version 4 has the phone number at the top.']] },
+    leave: { kind: 'leave', title: 'Leave, 4 to 8 January', inline: 'leave, 4 to 8 January', status: ['Waiting for an answer', ''], facts: [['Asked by', 'Laura Bennett'], ['Dates', 'Mon 4 to Fri 8 January, 5 days'], ['Days left', '12 before this'], ['Also away', 'Nobody in the team']], body: 'Family visit. My open tasks are done before I go.', talk: [] },
+    proposal: { kind: 'doc', title: 'Proposal for Oakline Furniture', status: ['Draft', ''], facts: [['Written by', 'Sam Okafor'], ['Customer', 'Oakline Furniture'], ['To be sent', 'Wednesday 30 December']], body: 'A new online shop with 120 products, delivery prices and stock from the warehouse.', talk: [['sam', '2026-12-28T08:15', '@Kate, is the price $4,800 or $8,400? The draft says both.']] },
+    privacy: { kind: 'task', title: 'Update the privacy page', status: ['Completed', 'good'], facts: [['Completed', 'Thursday 24 December, James Whitlock']], body: 'Add the new newsletter tool to the list.', talk: [['james', '2026-12-24T16:30', 'Done and online.']] },
+    domain: { kind: 'task', title: 'Renew the domain name', status: ['Completed', 'good'], facts: [['Completed', 'Wednesday 23 December, James Whitlock'], ['Cost', '$38.50']], body: 'It ran out on 31 December.', talk: [['james', '2026-12-23T16:02', 'Renewed for two years.']] },
+    photos: { kind: 'files', title: 'Product photos', status: ['40 of 120 photos', ''], facts: [['Project', 'Oakline Furniture shop'], ['Shared with', '4 people']], body: 'Photos for the product pages, 2,000 pixels wide.', talk: [['dan', '2026-12-24T15:16', 'These are the chairs. Tables come next week.']] },
+    move: { kind: 'task', title: 'Move the customer list, order history and saved addresses from the old shop to the new one', status: ['In progress', ''], facts: [['Assigned to', 'You'], ['Due', 'Friday 15 January']], body: 'About 8,200 customers. The old shop closes on 31 January.', talk: [['alex', '2026-12-23T18:44', 'Eleven addresses have no postcode. Should I ask the customers, or leave them empty?']] },
+    call: { kind: 'meeting', title: 'Kick-off call with Bright Dental', status: ['Tue 5 Jan, 10 am', ''], facts: [['Was', 'Tuesday 29 December, 10 am'], ['Now', 'Tuesday 5 January, 10 am'], ['Coming', '4 people']], body: 'Goals, dates and who decides what.', talk: [['bright', '2026-12-22T17:35', 'Our manager is away, so we moved the call by a week.']] },
+    planning: { kind: 'meeting', title: 'Quarterly planning', status: ['Thu 21 Jan, 2 pm', ''], facts: [['Time', 'Thursday 21 January, 2 to 4 pm'], ['Coming', '6 of 9 people'], ['Room', 'Large meeting room']], body: 'Plans for January to March. Bring your numbers.', talk: [] },
+    invoice: { kind: 'invoice', title: 'Invoice INV-2031', status: ['Paid', 'good'], facts: [['Customer', 'Oakline Furniture'], ['Amount', '$2,850.00'], ['Paid', 'Thursday 3 December']], body: 'Design work in October.', talk: [] },
+    prices: { kind: 'doc', title: 'Price list 2026', gone: 'James Whitlock deleted it on Thursday 24 December. It was replaced by “Price list 2027”.', talk: [] } };
+
+  /* ---------- Dates in words ---------- */
+  const NOW = '2026-12-28T10:40', D = ui.date;
+  const clock = (at) => { const [h, m] = at.slice(11, 16).split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+  const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const daysAgo = (at) => Math.round((D.fromIso(NOW.slice(0, 10)) - D.fromIso(at.slice(0, 10))) / 864e5);
+  const dayText = (at) => { const d = D.fromIso(at.slice(0, 10)), n = daysAgo(at); return n === 0 ? 'Today' : n === 1 ? 'Yesterday' : `${DAY[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`; };
+  const when = (at, long) => { const n = daysAgo(at), words = n === 0 ? clock(at) : long || n === 1 ? `${dayText(at)}, ${clock(at)}` : dayText(at); return `<time datetime="${at}">${words}</time>`; };
+
+  /* ---------- One record: where a notification leads ---------- */
+  const say = (t) => esc(t).replace(/@Kate/g, '<span class="ui-mention">@Kate</span>');
+  const comment = ([who, at, text]) => `<div class="ui-comment">${avatar(who)}<div class="ui-comment__head"><b>${esc(PEOPLE[who][0])}</b>${when(at, true)}</div><p class="ui-comment__body">${say(text)}</p></div>`;
+  function record(id, tag = 'h1') {
+    const t = THINGS[id], [word, icon] = KIND[t.kind];
+    if (t.gone) return `<article class="rec"><div class="rec__top"><span class="rec__kind"><span class="ui-row">${ui.icon(icon, 'sm')}${word}</span></span><${tag} class="${tag === 'h1' ? '' : 'ui-title'}">This ${word.toLowerCase()} is no longer there</${tag}></div><p>${esc(t.gone)}</p></article>`;
+    return `<article class="rec" data-thing="${id}"><div class="rec__top"><span class="rec__kind"><span class="ui-row">${ui.icon(icon, 'sm')}${word}</span><span class="ui-badge ${t.status[1] ? `ui-badge--${t.status[1]}` : ''}">${esc(t.status[0])}</span></span>
+      <${tag} class="${tag === 'h1' ? '' : 'ui-title'}">${esc(t.title)}</${tag}></div>
+      <p>${esc(t.body)}</p>
+      <dl class="ui-dl ui-dl--rows">${t.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      <div class="talk">${t.talk.map(comment).join('')}</div>
+      <form class="reply" data-reply="${id}"><label class="ui-label" for="reply-${id}">Reply</label><textarea class="ui-textarea" id="reply-${id}" placeholder="Everybody who follows this can read it"></textarea><div class="reply__go"><button class="ui-btn">Send reply</button></div></form></article>`;
+  }
+  document.addEventListener('submit', (e) => {
+    const f = e.target.closest('[data-reply]'); if (!f) return; e.preventDefault();
+    const box = $('textarea', f), text = box.value.trim(); if (!text) { box.focus(); return; }
+    const line = ['me', NOW, text]; THINGS[f.dataset.reply].talk.push(line); $('.talk', f.parentElement).insertAdjacentHTML('beforeend', comment(line)); box.value = ''; ui.say('Reply sent');
+    f.dispatchEvent(new CustomEvent('replied', { bubbles: true, detail: { id: f.dataset.reply, then: e.submitter?.value } }));
+  });
+
+  /* ---------- What happened, newest first. {who} did something to {thing}. ---------- */
+  const EVENTS = [
+    { id: 1, thing: 'leave', who: 'laura', at: '2026-12-28T10:21', text: '{who} asks for {thing}', short: 'asks for 5 days off', more: 'Nobody else in the team is away', why: 'you approve leave for your team', needs: true, unread: true, fresh: true },
+    { id: 2, thing: 'checkout', who: 'priya', at: '2026-12-28T09:52', text: '{who} commented on {thing}', more: '“Found it. The fix should be live by 5 pm.”', why: 'you follow this task', unread: true, fresh: true },
+    { id: 3, thing: 'proposal', who: 'sam', at: '2026-12-28T08:15', text: '{who} mentioned you in {thing}', more: '“Is the price $4,800 or $8,400?”', why: 'you were mentioned', needs: true, unread: true, fresh: true },
+    { id: 4, thing: 'checkout', who: 'emma', at: '2026-12-27T19:48', text: '{who} created the task {thing}', short: 'created this task', more: '', why: 'you follow this project' },
+    { id: 5, thing: 'design', who: 'dan', at: '2026-12-27T16:10', text: '{who} commented on {thing}', more: '“Can the phone number go at the top?”', why: 'you review this design', unread: true },
+    { id: 6, thing: 'privacy', who: 'james', at: '2026-12-24T16:30', text: '{who} completed {thing}', short: 'completed it', more: '', why: 'you created this task' },
+    { id: 7, thing: 'photos', who: 'dan', at: '2026-12-24T15:12', text: '{who} added 10 files to {thing}', more: '', why: 'you follow this folder' },
+    { id: 8, thing: 'prices', who: 'james', at: '2026-12-24T09:05', text: '{who} deleted {thing}', short: 'deleted it', more: 'Replaced by Price list 2027', why: 'you followed this document' },
+    { id: 9, thing: 'move', who: 'alex', at: '2026-12-23T18:44', text: '{who} commented on {thing}', more: '“Eleven addresses have no postcode.”', why: 'this task is assigned to you', needs: true },
+    { id: 10, thing: 'domain', who: 'james', at: '2026-12-23T16:02', text: '{who} completed {thing}', short: 'completed it', more: '', why: 'you created this task' },
+    { id: 11, thing: 'call', who: 'bright', at: '2026-12-22T17:35', text: '{who} moved {thing} to Tuesday 5 January', short: 'moved it to Tuesday 5 January', more: '', why: 'you are invited' },
+    { id: 12, thing: 'planning', who: 'james', at: '2026-12-21T12:00', text: '{who} invited you to {thing}', short: 'invited you', more: 'Thursday 21 January, 2 pm', why: 'you are invited' }];
+  const sentence = (e) => esc(e.text).replace('{who}', esc(PEOPLE[e.who][0])).replace('{thing}', `<b>${esc(THINGS[e.thing].inline ?? THINGS[e.thing].title)}</b>`);
+  /* 300 more, for the state "many" */
+  function lots(n) {
+    const who = ['emma', 'sam', 'dan', 'priya', 'alex', 'laura', 'james'], what = ['design', 'photos', 'move', 'checkout', 'planning', 'proposal'], did = ['{who} commented on {thing}', '{who} replied in {thing}', '{who} added a file to {thing}'], list = [];
+    for (let i = 0; i < n; i++) { const d = D.addDays(D.fromIso('2026-12-20'), -Math.floor(i / 14)), h = 21 - (i % 14); list.push({ id: 100 + i, thing: what[(i * 5 + Math.floor(i / 7)) % 6], who: who[(i * 3 + Math.floor(i / 5)) % 7], at: `${D.iso(d)}T${String(h).padStart(2, '0')}:${String((i * 17) % 60).padStart(2, '0')}`, text: did[i % 3], more: '', why: 'you follow it', unread: true, fresh: true }); }
+    return list;
+  }
+
+  /* ---------- The inbox: every item is in one of three places ---------- */
+  let ITEMS = [], where = 'inbox', open = null, mineOnly = false, max = 50, loading = false, undo = null, readTimer;
+  const inbox = $('#inbox'), wide = matchMedia('(min-width: 861px)'), muted = new Set();
+  const shown = () => ITEMS.filter((e) => e.place === where && (!mineOnly || e.needs)), get = (id) => ITEMS.find((e) => e.id === id);
+
+  function drawList() {
+    const list = shown(), n = (p) => ITEMS.filter((e) => e.place === p).length;
+    $('[data-n="inbox"]').textContent = loading ? '' : n('inbox'); $('[data-n="later"]').textContent = n('later') || ''; 
+    $$('#which button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === where));
+    if (loading) { $('#list').innerHTML = `<span class="ui-sr">Loading</span>${'<div class="sk"><span class="ui-skel ui-skel--circle"></span><div><span class="ui-skel" style="width:80%"></span><span class="ui-skel" style="width:52%"></span></div></div>'.repeat(7)}`; return; }
+    const cut = list.slice(0, max), back = ITEMS.filter((e) => e.place === 'later');
+    const none = { inbox: mineOnly ? ['Nothing needs you', 'The rest is only for you to know. Turn off “Needs me” to see it.'] : ['Inbox is empty', back.length ? `${back.length} ${back.length === 1 ? 'comes' : 'come'} back later. The next one: ${back[0].back.toLowerCase().replace('mon', 'Mon').replace('jan', 'Jan')}.` : 'New things turn up here by themselves.'], later: ['Nothing put off', 'Press Later on something, and it comes back here at the time you choose.'], done: ['Nothing done yet', 'What you finish stays here for 90 days.'] }[where];
+    $('#list').innerHTML = cut.length ? `<ul class="rows">${cut.map((e) => `<li><button class="n ${e.unread ? 'is-unread' : ''}" data-id="${e.id}" ${e.id === open ? 'aria-current="true"' : ''}>${avatar(e.who)}<span class="n__text"><span class="n__top"><b class="ui-truncate">${e.unread ? '<span class="ui-sr">Unread. </span>' : ''}${esc(THINGS[e.thing].title)}</b>${where === 'later' ? `<span>${esc(e.back)}</span>` : when(e.at)}</span><span class="n__sub ui-truncate">${plain(e)}</span></span></button></li>`).join('')}</ul>${list.length > max ? `<div class="side__more"><button class="ui-btn ui-btn--sm" id="older">Show 50 more</button><span class="ui-small ui-muted ui-num">${max} of ${list.length}</span></div>` : ''}`
+      : `<div class="ui-empty">${ui.icon(where === 'inbox' ? 'check' : where === 'later' ? 'clock' : 'archive')}<h3>${none[0]}</h3><p>${none[1]}</p>${where === 'inbox' && !mineOnly && back.length ? '<div class="ui-empty__actions"><button class="ui-btn" data-go="later">Look at Later</button></div>' : ''}</div>`;
+  }
+  /* The list has the thing as its title, so the line under it leaves the thing out: "Sam Okafor mentioned you: ..." */
+  const plain = (e) => { const t = e.short ? `${PEOPLE[e.who][0]} ${e.short}` : e.text.replace('{who}', PEOPLE[e.who][0]).replace(/ (on|in|to|for) \{thing\}/, '').replace(/ \{thing\}/, '').trim(); return esc(e.more ? `${t}: ${e.more}` : t); };
+
+  function drawItem(focus) {
+    const e = get(open), list = shown(), el = $('#item'); inbox.classList.toggle('is-open', !!e);
+    if (!e) { el.innerHTML = `<div class="nothing">${loading ? '' : `<p class="ui-muted">${list.length ? 'Choose something from the list' : 'Nothing is open'}</p>`}</div>`; return; }
+    const i = list.indexOf(e), t = THINGS[e.thing];
+    el.innerHTML = `<div class="bar"><button class="ui-btn ui-btn--ghost ui-btn--icon bar__back" data-do="back" aria-label="Back to the list"><i data-ui-icon="arrow-left"></i></button>
+      <span class="bar__main">${e.place === 'inbox' ? `<button class="ui-btn ui-btn--primary" data-do="done">${ui.icon('check')}Done<kbd class="ui-kbd" aria-hidden="true">E</kbd></button><button class="ui-btn" data-ui-menu="later" id="laterBtn">${ui.icon('clock')}Later<kbd class="ui-kbd" aria-hidden="true">H</kbd></button>` : `<button class="ui-btn" data-do="inbox">${ui.icon('inbox')}Move to inbox</button>`}</span>
+      <button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="unread" data-ui-tip="Mark as unread" data-ui-tip-key="u">${ui.icon('mail')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="mute" aria-pressed="${muted.has(e.thing)}" data-ui-tip="${muted.has(e.thing) ? 'Muted. Hear about it again' : `Mute this ${KIND[t.kind][0].toLowerCase()}`}" data-ui-tip-key="m">${muteIcon}</button>
+      <span class="bar__pos ui-num">${i + 1} of ${list.length}</span></div>
+      <div class="item__body" tabindex="-1"><p class="why"><b>${esc(e.text.replace('{who}', PEOPLE[e.who][0]).replace('{thing}', t.inline ?? t.title))}</b> ${when(e.at, true)}. You see this because ${esc(e.why)}.</p>${record(e.thing, 'h2').replace('<h2', '<h2 tabindex="-1" id="itemTitle"').replace('<button class="ui-btn">Send reply</button>', `<button class="ui-btn">Send reply</button>${e.place === 'inbox' ? '<button class="ui-btn ui-btn--ghost" value="done">Send and mark done</button>' : ''}`)}</div>`;
+    if (e.unread || e.wasNew) { e.wasNew = true; $$('.talk .ui-comment', el).forEach((c) => c.classList.toggle('is-new', $('time', c).getAttribute('datetime') === e.at)); }
+    clearTimeout(readTimer); if (e.unread) readTimer = setTimeout(() => { e.unread = false; drawList(); }, 1000);
+    if (focus) $('#itemTitle')?.focus({ preventScroll: true });
+  }
+  const muteIcon = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 6.6A4 4 0 0 1 14 8c0 1.6.2 2.7.5 3.6M5.9 8.7C5.800 11.500 5 12.500 4.3 13.4h9.200M8.300 16a2 2 0 0 0 3.4 0M3 3l14 14"/></svg>';
+  function choose(id, { focusList, focusItem } = {}) { open = id; drawList(); drawItem(focusItem); const b = $(`.n[data-id="${id}"]`); b?.scrollIntoView({ block: 'nearest' }); if (focusList) b?.focus({ preventScroll: true }); }
+
+  /* Moves the open item away and opens the one that takes its place */
+  function away(e, place, words, back) {
+    const list = shown(), i = list.indexOf(e), next = list[i + 1] ?? list[i - 1], inList = $('#list').contains(document.activeElement), from = { place: e.place, back: e.back, unread: e.unread };
+    Object.assign(e, { place, back, unread: false });
+    undo = () => { Object.assign(e, from); where = from.place; choose(e.id, { focusList: wide.matches, focusItem: !wide.matches }); undo = null; ui.say('Back where it was'); };
+    choose(next?.id ?? null, { focusList: inList && !!next, focusItem: !inList && !!next }); if (!next) $('#h').focus();
+    const my = undo; ui.toast(`${THINGS[e.thing].title.length > 40 ? `${THINGS[e.thing].title.slice(0, 36)}...` : THINGS[e.thing].title}: ${words}`, { action: 'Undo', onAction: () => my() });
+  }
+  function act(what) {
+    const e = get(open); if (what === 'back') { const id = open; open = null; drawList(); drawItem(); $(`.n[data-id="${id}"]`)?.focus(); return; } if (!e) return;
+    if (what === 'done' && e.place === 'inbox') away(e, 'done', 'done');
+    if (what === 'inbox') away(e, 'inbox', 'back in the inbox');
+    if (what === 'unread') { clearTimeout(readTimer); e.unread = !e.unread; drawList(); ui.say(e.unread ? 'Unread' : 'Read'); if (e.unread && !wide.matches) act('back'); }
+    if (what === 'mute') { const on = !muted.has(e.thing); on ? muted.add(e.thing) : muted.delete(e.thing); const b = $('[data-do="mute"]'); b.setAttribute('aria-pressed', on); b.dataset.uiTip = on ? 'Muted. Hear about it again' : 'Mute this'; b.setAttribute('aria-label', b.dataset.uiTip); ui.toast(on ? 'Muted. You only hear if somebody mentions you' : 'You hear about it again', { action: 'Undo', onAction: () => act('mute') }); }
+  }
+  document.addEventListener('click', (ev) => {
+    const t = ev.target, n = t.closest('.n'), d = t.closest('[data-do]');
+    if (n) { choose(+n.dataset.id, { focusList: wide.matches, focusItem: !wide.matches }); return; }
+    if (d) { act(d.dataset.do); return; }
+    if (t.closest('[data-later]')) { const at = t.closest('[data-later]').dataset.later; document.body.append($('#later')); away(get(open), 'later', at.startsWith('When') ? 'back when something happens' : `back ${at.replace('Today', 'today').replace('Tomorrow', 'tomorrow').replace('Mon', 'on Mon')}`, at); return; }
+    if (t.closest('[data-go]')) { where = t.closest('[data-go]').dataset.go; open = null; drawList(); drawItem(); $('.n')?.focus(); return; }
+    if (t.closest('#older')) { const n0 = max; max += 50; drawList(); $$('.n')[n0]?.focus(); return; }
+    if (t.closest('#mine')) { mineOnly = t.closest('#mine').getAttribute('aria-pressed') === 'true'; if (!shown().includes(get(open))) open = wide.matches ? shown()[0]?.id ?? null : null; drawList(); drawItem(); return; }
+    const m = t.closest('[data-many]');
+    if (m) { const some = bulk(m.dataset.many); some.forEach((e) => { e.place = 'done'; }); open = wide.matches ? shown()[0]?.id ?? null : null; drawList(); drawItem(); ui.toast(`${some.length} done`, { action: 'Undo', onAction: () => { some.forEach((e) => { e.place = 'inbox'; }); where = 'inbox'; open = wide.matches ? shown()[0]?.id ?? null : null; drawList(); drawItem(); } }); }
+  });
+  const bulk = (k) => ITEMS.filter((e) => e.place === 'inbox' && (k === 'read' ? !e.unread : daysAgo(e.at) > 7));
+  document.addEventListener('click', (ev) => { if (!ev.target.closest('[data-ui-menu="many"]')) return; for (const b of $$('[data-many]')) { const n = bulk(b.dataset.many).length; b.disabled = !n; $('span', b).textContent = (b.dataset.many === 'read' ? 'Mark what you have read as done' : 'Mark older than a week as done') + (n ? ` (${n})` : ''); } }, true);
+  document.addEventListener('ui:change', (ev) => { if (ev.target.id !== 'which') return; where = ev.detail.value; max = 50; open = wide.matches ? shown()[0]?.id ?? null : null; drawList(); drawItem(); });
+  document.addEventListener('replied', (ev) => { if (ev.detail.then === 'done') act('done'); });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.target.closest('input, textarea, select, [popover], dialog')) { if (ev.key === 'Escape' && ev.target.matches('textarea')) { ev.target.blur(); $('#itemTitle')?.focus(); } return; }
+    const k = ev.key.toLowerCase(), list = shown(), i = list.findIndex((e) => e.id === open), inList = $('#list').contains(ev.target);
+    if (k === 'j' || k === 'k' || (inList && (k === 'arrowdown' || k === 'arrowup'))) { ev.preventDefault(); const to = list[Math.min(list.length - 1, Math.max(0, i + (k === 'j' || k === 'arrowdown' ? 1 : -1)))]; if (to) { if (list.indexOf(to) >= max) max += 50; choose(to.id, { focusList: true }); } }
+    else if (k === 'e') act(where === 'inbox' ? 'done' : 'inbox'); else if (k === 'u' || k === 'm') act(k === 'u' ? 'unread' : 'mute');
+    else if (k === 'h' && where === 'inbox' && open) $('#laterBtn').click(); else if (k === 'z' && undo) undo(); else if (k === 'r' && $('.reply textarea')) { ev.preventDefault(); $('.reply textarea').focus(); }
+    else if (k === 'escape' && !wide.matches && open) act('back');
+  });
+
+  /* ---------- Start ---------- */
+  const s = ui.state === 'default' ? 'working' : ui.state;
+  loading = s === 'loading';
+  ITEMS = loading ? [] : EVENTS.map((e) => ({ ...e, place: e.id === 6 || e.id === 10 || e.id === 12 ? 'done' : 'inbox' }));
+  if (!loading) for (const [id, back] of [[9, 'Today, 4 pm'], [11, 'Mon 4 Jan, 9 am']]) Object.assign(get(id), { place: 'later', back });
+  if (s === 'many') ITEMS.push(...lots(305).map((e, i) => ({ ...e, place: 'inbox', unread: i % 3 > 0 })));
+  if (s === 'later') where = 'later'; if (s === 'nothing-left') ITEMS.forEach((e) => { if (e.place === 'inbox') e.place = 'done'; });
+  if (s === 'taken-down') open = 8; else if (s === 'open-item') open = 3; else if (wide.matches) open = shown()[0]?.id ?? null;
+  document.addEventListener('DOMContentLoaded', () => { drawList(); drawItem(); });
+  wide.addEventListener('change', () => { if (wide.matches && !open) { open = shown()[0]?.id ?? null; drawList(); drawItem(); } });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare plans</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); }
+  .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } }
+  @media (max-width: 860px) { body:has(> .bar) .ui-toasts { bottom: 80px; } }
+  @media (max-width: 480px) { .top__who { display: none; } }
+
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .lead { margin-top: 4px; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-6); }
+  .tools .ui-choice { align-items: center; } .tools .ui-switch { margin: 0; order: -1; }
+  .tools .ui-muted { margin-left: auto; }
+
+  .cmp { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-variant-numeric: tabular-nums; }
+  .cmp col:first-child { width: 34%; }
+  .cmp :is(th, td) { text-align: left; font-weight: var(--fw-regular); vertical-align: top; padding: 11px var(--sp-4); border-bottom: 1px solid var(--line); }
+  .cmp :is(th, td):first-child { padding-left: 0; }
+  /* The plan names stay on top for the whole length of the table */
+  .cmp thead :is(th, td) { position: sticky; top: 0; z-index: 3; background: var(--surface); padding-block: var(--sp-4) var(--sp-3); border-bottom: 1px solid var(--line-press); vertical-align: bottom; }
+  .cmp thead b { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .cmp thead .cost { display: block; margin-bottom: var(--sp-2); white-space: nowrap; } .cmp thead .cost span { color: var(--text-muted); }
+  .cmp tbody.is-group > tr:first-child > th { position: sticky; top: var(--head, 116px); z-index: 2; padding: var(--sp-5) 0 0; background: var(--surface); border-bottom: 1px solid var(--line-press); }
+  .fold { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 36px; padding: 0 0 4px; border: 0; background: none; color: var(--text); font-size: var(--fs-16); font-weight: var(--fw-strong); text-align: left; cursor: pointer; }
+  .fold .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2); } .fold[aria-expanded="false"] .ui-icon { rotate: -90deg; }
+  .fold small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .cmp .is-fit { background: linear-gradient(var(--wash-accent), var(--wash-accent)) var(--surface); }
+  .cmp tbody tr:not(:first-child):hover > * { background-image: linear-gradient(var(--wash-1), var(--wash-1)); }
+  .name { display: flex; align-items: flex-start; gap: 4px; line-height: 20px; }
+  .name button { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin: -2px 0; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); cursor: pointer; } .name button:hover { color: var(--text); background: var(--wash-2); }
+  .yes { display: flex; margin-left: -3px; } .no { color: var(--text-muted); }
+  .ui-popover { max-width: 300px; }
+  .pickers { display: none; }
+  .end { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+  @media (max-width: 720px) {
+    .tools .period { width: 100%; display: flex; } .tools .period > button { flex: 1; } .tools .ui-muted { margin: 0; }
+    /* Two plans at a time. The fact stands above its two values. */
+    .cmp, .cmp :is(thead, tbody) { display: block; } .cmp colgroup, .cmp .off { display: none !important; }
+    .cmp tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--sp-4); border-bottom: 1px solid var(--line); padding: 10px 0; }
+    .cmp tr[hidden] { display: none; }
+    .cmp :is(th, td) { padding: 0; border: 0; min-width: 0; } .cmp tbody th { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-13); }
+    .cmp thead { position: sticky; top: 0; z-index: 3; background: var(--surface); }
+    .cmp thead tr { padding: var(--sp-3) 0; border-bottom: 1px solid var(--line-press); } .cmp thead :is(th, td) { position: static; padding: 0; border: 0; } .cmp thead td { display: none; }
+    .cmp thead b { display: none; } .cmp thead .cost { margin: 6px 0; } .cmp thead .cost span { display: inline; } .pickers { display: block; } .pickers select { font-weight: var(--fw-strong); }
+    .cmp tbody.is-group > tr:first-child { padding: var(--sp-3) 0 0; background: var(--surface); border-bottom: 1px solid var(--line-press); }
+    .cmp tbody.is-group > tr:first-child > th { position: static; padding: 0; border: 0; }
+    .fold { min-height: 44px; padding: 0; } .cmp .is-fit { background: none; } .cmp tbody tr:not(:first-child):hover > * { background-image: none; }
+    .name button { width: 44px; height: 44px; margin: -12px 0 -12px -6px; } .cmp td { font-weight: var(--fw-medium); } .cmp .no { font-weight: var(--fw-regular); }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span>
+  <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
+</header>
+<main class="ui-page ui-page--wide">
+  <header><h1>Compare plans</h1><p class="lead">All features of all plans. Prices are in Australian dollars and include GST.</p></header>
+  <div class="tools">
+    <span class="ui-segment period" role="group" aria-label="Pay by" id="period"><button value="month" aria-pressed="true">Pay monthly</button><button value="year" aria-pressed="false">Pay yearly</button></span>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="diff"><span>Show only differences</span></label>
+    <span class="ui-small ui-muted" id="hid" role="status"></span>
+  </div>
+  <table class="cmp" id="cmp"><colgroup><col><col><col><col></colgroup><thead></thead></table>
+  <p class="end"><span>More than 90 members or 5 workspaces?</span><button class="ui-btn ui-btn--link" id="big">Contact sales</button></p>
+</main>
+<div class="ui-popover" id="more" popover role="note"><p></p></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="pay" aria-labelledby="pay-title">
+  <button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pay-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body" id="pay-body"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" id="pay-go" autofocus></button></div>
+</dialog>
+<script>
+// The same business and the same price list in every option of this type.
+const PLANS = [
+  { id: 'starter', name: 'Starter', who: 'One small team, a few projects', month: 24, members: 10, extra: 4, projects: 3, workspaces: 1 },
+  { id: 'pro', name: 'Pro', who: 'A team with several projects', month: 48, members: 24, extra: 4, projects: 8, workspaces: 1 },
+  { id: 'business', name: 'Business', who: 'Several teams in one account', month: 78, members: 60, extra: 1.5, projects: Infinity, workspaces: 5 },
+];
+const US = { name: 'Harrow and Finch', members: 12, projects: 6, workspaces: 1 };
+const today = ui.date.today(), { addDays, addMonths } = ui.date;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const plan = (id) => PLANS.find((p) => p.id === id);
+// The year is said only when it could be mistaken: more than half a year away.
+const day = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}${Math.abs(d - today) > 180 * 864e5 ? ` ${d.getFullYear()}` : ''}`;
+const money = (n) => ui.money(n);
+const count = (n, one, many) => `${n} ${n === 1 ? one : many || `${one}s`}`;
+const per = (period) => (period === 'year' ? 'a year' : 'a month');
+// A year costs ten months. Members above the number included are charged one by one.
+const priceOf = (p, period, members = 0) => (p.month + Math.max(0, members - p.members) * p.extra) * (period === 'year' ? 10 : 1);
+
+// The last step before money moves: what today, what later, with which card.
+let paying = null;
+function confirmPay(o, by) {
+  paying = o;
+  const show = o.show || money;
+  $('#pay-title').textContent = o.title;
+  $('#pay-body').innerHTML = `
+    <dl class="ui-totals">${o.lines.map(([k, v]) => `<dt>${ui.escape(k)}</dt><dd>${ui.escape(v)}</dd>`).join('')}
+      <div class="ui-totals__sum"><dt>To pay today</dt><dd>${show(o.total)}</dd></div>
+      <dt>Includes ${o.taxName || 'GST'}</dt><dd>${show(o.tax || o.total / 11)}</dd></dl>
+    ${o.warn ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p>${ui.escape(o.warn)}</p></div></div>` : ''}
+    <p>Then ${o.after}. Cancel any time in Settings, Billing.</p>
+    <p class="ui-row"><i data-ui-icon="card"></i>Visa ending 4471</p>`;
+  $('#pay-go').innerHTML = `<span>Pay ${show(o.total)}</span>`;
+  ui.open('pay', by);
+}
+$('#pay-go').addEventListener('click', (e) => {
+  const b = e.currentTarget;
+  if (b.getAttribute('aria-busy') === 'true') return;
+  b.setAttribute('aria-busy', 'true');
+  setTimeout(() => { b.removeAttribute('aria-busy'); ui.close('pay', 'paid'); paying.done(); }, 700);
+});
+
+// name, starter, pro, business, explanation. true: included. false: not in this plan.
+const y = true, n = false;
+const GROUPS = [
+  ['Limits', [['Members included', '10', '24', '60', 'People with a login. Guests are free.'], ['Each extra member', [4], [4], [1.5]], ['Active projects', '3', '8', 'Unlimited', 'Archived projects do not count.'], ['Workspaces', '1', '1', 'Up to 5'], ['Guests', 'Unlimited', 'Unlimited', 'Unlimited'], ['File storage', '10 GB', '200 GB', '2 TB']]],
+  ['Planning', [['Board and list view', y, y, y], ['Calendar view', y, y, y], ['Timeline view', n, y, y, 'Tasks as bars over time, with links between tasks that wait for each other.'], ['Workload by person', n, n, y], ['Project templates', '5', 'Unlimited', 'Unlimited'], ['Custom fields', n, y, y]]],
+  ['Work', [['Comments and files', y, y, y], ['Mobile app', y, y, y], ['Time tracking', n, y, y], ['Automations', n, '2,000 runs a month', '25,000 runs a month', 'Rules such as: when a task is done, tell the project owner. Each time a rule acts is one run.'], ['Request forms', n, y, y]]],
+  ['Security', [['Two-step sign-in', y, y, y], ['Private projects', n, y, y], ['Single sign-on', n, n, y, 'Your team signs in with your company account, through SAML.'], ['Audit log', n, n, 'Kept for 1 year']]],
+  ['Support', [['Email support', 'Within 2 working days', 'Within 1 working day', 'Within 4 hours'], ['Phone support', n, n, '7 am to 6 pm'], ['Import from other tools', 'Do it yourself', 'We do it for you', 'We do it for you'], ['Cancel at any time', y, y, y, 'You keep the plan until the end of what you paid for, and can export your data for 90 days after.']]],
+];
+let period = 'month', diff = false, folded = new Set(), pair = ['starter', 'pro'], mine = '';
+const fit = 'pro', times = () => (period === 'year' ? 10 : 1);
+const cell = (v) => (v === true ? `<span class="yes">${ui.icon('check')}<span class="ui-sr">Included</span></span>` : v === false ? '<span class="no">Not included</span>' : Array.isArray(v) ? `${money(v[0] * times())}` : v);
+const same = (row) => String(row[1]) === String(row[2]) && String(row[2]) === String(row[3]);
+const narrow = matchMedia('(max-width: 720px)');
+const sameHere = (row) => { if (!narrow.matches) return same(row); const [a, b] = pair.map((id) => PLANS.findIndex((p) => p.id === id) + 1); return String(row[a]) === String(row[b]); };
+
+function draw() {
+  const held = document.activeElement?.id;
+  const cls = (id) => `${id === fit ? 'is-fit' : ''}${pair.includes(id) ? '' : ' off'}`.trim();
+  // On a phone the two chosen plans stand in the order they were picked, left and right.
+  const ord = (id) => (narrow.matches ? ` style="order:${pair.indexOf(id) + 1}"` : '');
+  $('#cmp thead').innerHTML = `<tr><td></td>${PLANS.map((p) => { const slot = pair.indexOf(p.id); return `<th scope="col" class="${cls(p.id)}"${ord(p.id)}>
+    <span class="pickers">${slot < 0 ? '' : `<span class="ui-select"><select id="slot-${slot}" aria-label="${slot ? 'Right' : 'Left'} plan">${PLANS.map((o) => `<option value="${o.id}"${o === p ? ' selected' : ''}>${o.name}</option>`).join('')}</select></span>`}</span>
+    <b>${p.name}${p.id === fit && !mine ? ' <span class="ui-badge ui-badge--accent">Fits you</span>' : ''}</b><span class="cost">${money(p.month * times())} <span>${per(period)}</span></span>
+    <button class="ui-btn ui-btn--block${p.id === fit ? ' ui-btn--primary' : ''}" id="go-${p.id}" data-plan="${p.id}"${mine === p.id ? ' disabled' : ''}>${mine === p.id ? 'Current plan' : narrow.matches ? 'Choose' : `Choose ${p.name}`}</button></th>`; }).join('')}</tr>`;
+  $$('#cmp tbody').forEach((t) => t.remove());
+  let hidden = 0;
+  GROUPS.forEach(([title, rows], g) => {
+    const show = rows.filter((r) => !(diff && sameHere(r))), open = !folded.has(title); hidden += rows.length - show.length;
+    if (!show.length) return;
+    $('#cmp').insertAdjacentHTML('beforeend', `<tbody class="is-group"><tr><th colspan="4" scope="rowgroup"><button class="fold" id="fold-${g}" aria-expanded="${open}">${ui.icon('chevron-down', 'sm')}${title}${open ? '' : ` <small>${count(show.length, 'line')}</small>`}</button></th></tr>
+      ${show.map((r) => `<tr${open ? '' : ' hidden'}><th scope="row"><span class="name">${r[0]}${r[4] ? `<button type="button" data-more="${ui.escape(r[4])}" aria-label="What is ${ui.escape(r[0].toLowerCase())}?">${ui.icon('info', 'sm')}</button>` : ''}</span></th>${PLANS.map((p, i) => `<td class="${cls(p.id)}"${ord(p.id)}>${cell(r[i + 1])}</td>`).join('')}</tr>`).join('')}</tbody>`);
+  });
+  $('#hid').textContent = diff ? (hidden ? `${count(hidden, 'line')} the same in ${narrow.matches ? 'both' : 'all three'}, hidden` : 'Every line differs') : '';
+  if (held) document.getElementById(held)?.focus();
+  measure();
+}
+const measure = () => $('#cmp').style.setProperty('--head', `${Math.round($(narrow.matches ? '#cmp thead' : '#cmp thead th').getBoundingClientRect().height) - 1}px`);
+addEventListener('resize', measure); narrow.addEventListener('change', draw);
+
+$('#diff').addEventListener('change', (e) => { diff = e.target.checked; draw(); });
+$('#period').addEventListener('ui:change', (e) => { period = e.detail.value; draw(); });
+$('#cmp').addEventListener('change', (e) => {
+  const m = /^slot-(\d)$/.exec(e.target.id); if (!m) return;
+  const i = +m[1], id = e.target.value;
+  if (pair[1 - i] === id) pair.reverse(); else pair[i] = id; // the same plan twice makes no sense: they change places
+  draw();
+});
+$('#cmp').addEventListener('click', (e) => {
+  const f = e.target.closest('.fold'), m = e.target.closest('[data-more]'), b = e.target.closest('[data-plan]');
+  if (f) {
+    const t = GROUPS[+f.id.slice(5)][0]; folded.has(t) ? folded.delete(t) : folded.add(t); draw();
+  } else if (m) { $('#more p').textContent = m.dataset.more; ui.show($('#more'), m); }
+  else if (b) {
+    const p = plan(b.dataset.plan), total = priceOf(p, period, US.members), more = Math.max(0, US.members - p.members);
+    const lines = [[`${p.name}, ${period === 'year' ? '12 months' : 'one month'}`, money(p.month * times())]];
+    if (more) lines.push([`${more} extra members`, money(total - p.month * times())]);
+    confirmPay({ title: `Start ${p.name}`, lines, total, after: `${money(total)} on ${day(addMonths(today, period === 'year' ? 12 : 1))} and every ${period} after`,
+      warn: US.projects > p.projects ? `${p.name} allows ${p.projects} active projects and you have ${US.projects}. After paying you choose which ones stay active.` : '',
+      done() { mine = p.id; draw(); ui.toast(`You are on ${p.name}. The receipt is in your email.`, { kind: 'good' }); } }, b);
+  }
+});
+$('#big').addEventListener('click', (e) => { const b = e.currentTarget; b.parentElement.innerHTML = `${ui.icon('check')}<span>Sent. You get a price by email within one working day.</span>`; ui.say('Sent. You get a price by email within one working day.'); });
+document.addEventListener('ui:state', () => { diff = ui.state === 'differences'; $('#diff').checked = diff; folded = new Set(ui.state === 'folded' ? GROUPS.slice(1).map((g) => g[0]) : []); draw(); });
+</script>
+</body>
+</html>

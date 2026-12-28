@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose a plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); }
+  .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } }
+  @media (max-width: 860px) { body:has(> .bar) .ui-toasts { bottom: 80px; } }
+  @media (max-width: 480px) { .top__who { display: none; } }
+
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4) var(--sp-8); }
+  .head h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .head p { margin-top: 4px; color: var(--text-muted); max-width: 56ch; text-wrap: pretty; }
+  .save { margin-top: 6px; }
+  @media (min-width: 861px) { .period { text-align: right; } }
+
+  /* One frame, three columns. Subgrid keeps price, button and limits on the same lines in all three. */
+  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; }
+  .plan { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; padding: var(--sp-6); min-width: 0; }
+  .plan + .plan { border-left: 1px solid var(--line); }
+  .plan.is-fit { background: var(--wash-accent); }
+  .plan h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-2); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .plan__who { margin-top: 2px; color: var(--text-muted); }
+  .plan__price { margin-top: var(--sp-5); }
+  .plan__price b { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .plan__price s { color: var(--text-muted); font-variant-numeric: tabular-nums; margin-right: 4px; }
+  .plan__price small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .plan__act { margin-top: var(--sp-4); display: grid; align-content: start; gap: var(--sp-2); }
+  .plan__act p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); min-height: 20px; }
+  .plan__act .is-now { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--h-lg); font-size: var(--fs-14); font-weight: var(--fw-medium); color: var(--text); }
+  .limits { margin-top: var(--sp-5); padding: var(--sp-3) 0; border-block: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 6px var(--sp-3); font-variant-numeric: tabular-nums; align-content: start; }
+  .limits dt { color: var(--text-muted); } .limits dd { text-align: right; font-weight: var(--fw-medium); }
+  .short { display: none; }
+  .adds { margin-top: var(--sp-4); } .adds summary .ui-icon { display: none; }
+  .adds summary, .adds h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  .adds ul { margin-top: var(--sp-2); padding: 0; list-style: none; display: grid; gap: 6px; }
+  .adds li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
+  .adds li .ui-icon { margin-top: 2px; color: var(--text-muted); }
+
+  .under { display: grid; grid-template-columns: 1fr auto; gap: var(--sp-3) var(--sp-8); align-items: center; }
+  .under > div { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+  @media (max-width: 860px) {
+    .plans { display: block; }
+    .plan { display: grid; grid-template-columns: 1fr auto; grid-template-rows: none; gap: 0 var(--sp-3); padding: var(--sp-4); }
+    .plan > * { grid-column: 1 / -1; }
+    .plan + .plan { border-left: 0; border-top: 1px solid var(--line); }
+    .plan > h2 { grid-column: 1; align-self: start; }
+    .plan__price { grid-column: 2; grid-row: 1 / span 2; margin: 0; text-align: right; }
+    .plan__price b { font-size: var(--fs-24); line-height: 28px; }
+    .plan__price .is-line { display: block; }
+    .plan__who { grid-column: 1; }
+    .limits { display: none; } .plan .short { display: block; margin-top: var(--sp-2); }
+    .plan__act { order: 9; margin-top: var(--sp-3); } .plan__act p:empty { display: none; }
+    .plan .adds { margin-top: 0; } .adds summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; } .adds summary .ui-icon { display: block; color: var(--text-muted); transition: rotate var(--dur-2); } .adds[open] summary .ui-icon { rotate: 180deg; }
+    .adds ul { margin: 0 0 var(--sp-2); }
+    .under { grid-template-columns: 1fr; } .head .period { width: 100%; } .head .ui-segment { display: flex; } .head .ui-segment > button { flex: 1; }
+  }
+  @media (min-width: 861px) { .adds summary { list-style: none; min-height: 24px; pointer-events: none; } .adds summary::-webkit-details-marker { display: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span>
+  <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
+</header>
+<main class="ui-page ui-page--wide">
+  <header class="head">
+    <div><h1 id="title"></h1><p id="lead"></p></div>
+    <div class="period"><span class="ui-segment" role="group" aria-label="Pay by" id="period"><button value="month" aria-pressed="true">Pay monthly</button><button value="year" aria-pressed="false">Pay yearly</button></span>
+      <p class="save ui-small ui-muted" id="tax"></p></div>
+  </header>
+  <div class="ui-alert ui-alert--good" id="offer" hidden><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">25% off for not-for-profits is taken off below</p><p>It stays for as long as you are registered. Next check: 28 December 2027.</p></div></div>
+  <div class="plans" id="plans"></div>
+  <div class="under">
+    <div><span>More than 90 members or 5 workspaces?</span><button class="ui-btn ui-btn--link" id="big">Contact sales</button></div>
+    <div><label for="money" class="ui-small ui-muted">Prices in</label><span class="ui-select ui-select--sm"><select id="money"><option value="AUD">Australian dollars</option><option value="NZD">New Zealand dollars</option><option value="GBP">British pounds</option></select></span></div>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="ask-t">
+  <button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+  <form method="dialog" id="ask-form" novalidate>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t">Contact sales</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body"><p>You get a price by email within one working day.</p>
+      <div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="q-ch">Members</label><input class="ui-input" id="q-ch" inputmode="numeric" value="120"></div><div class="ui-field is-half is-keep"><label class="ui-label" for="q-ce">Workspaces</label><input class="ui-input" id="q-ce" inputmode="numeric" value="6"></div>
+      <div class="ui-field"><label class="ui-label" for="q-m">Email</label><input class="ui-input" id="q-m" type="email" value="imogen@harrowfinch.example" aria-describedby="q-e"><p class="ui-error" id="q-e" hidden><i data-ui-icon="alert sm"></i><span>Enter an address like name@company.example</span></p></div></div></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary">Contact sales</button></div>
+  </form>
+</dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="pay" aria-labelledby="pay-title">
+  <button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pay-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body" id="pay-body"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" id="pay-go" autofocus></button></div>
+</dialog>
+<script>
+// The same business and the same price list in every option of this type.
+const PLANS = [
+  { id: 'starter', name: 'Starter', who: 'One small team, a few projects', month: 24, members: 10, extra: 4, projects: 3, workspaces: 1 },
+  { id: 'pro', name: 'Pro', who: 'A team with several projects', month: 48, members: 24, extra: 4, projects: 8, workspaces: 1 },
+  { id: 'business', name: 'Business', who: 'Several teams in one account', month: 78, members: 60, extra: 1.5, projects: Infinity, workspaces: 5 },
+];
+const US = { name: 'Harrow and Finch', members: 12, projects: 6, workspaces: 1 };
+const today = ui.date.today(), { addDays, addMonths } = ui.date;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const plan = (id) => PLANS.find((p) => p.id === id);
+// The year is said only when it could be mistaken: more than half a year away.
+const day = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}${Math.abs(d - today) > 180 * 864e5 ? ` ${d.getFullYear()}` : ''}`;
+const money = (n) => ui.money(n);
+const count = (n, one, many) => `${n} ${n === 1 ? one : many || `${one}s`}`;
+const per = (period) => (period === 'year' ? 'a year' : 'a month');
+// A year costs ten months. Members above the number included are charged one by one.
+const priceOf = (p, period, members = 0) => (p.month + Math.max(0, members - p.members) * p.extra) * (period === 'year' ? 10 : 1);
+
+// The last step before money moves: what today, what later, with which card.
+let paying = null;
+function confirmPay(o, by) {
+  paying = o;
+  const show = o.show || money;
+  $('#pay-title').textContent = o.title;
+  $('#pay-body').innerHTML = `
+    <dl class="ui-totals">${o.lines.map(([k, v]) => `<dt>${ui.escape(k)}</dt><dd>${ui.escape(v)}</dd>`).join('')}
+      <div class="ui-totals__sum"><dt>To pay today</dt><dd>${show(o.total)}</dd></div>
+      <dt>Includes ${o.taxName || 'GST'}</dt><dd>${show(o.tax || o.total / 11)}</dd></dl>
+    ${o.warn ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p>${ui.escape(o.warn)}</p></div></div>` : ''}
+    <p>Then ${o.after}. Cancel any time in Settings, Billing.</p>
+    <p class="ui-row"><i data-ui-icon="card"></i>Visa ending 4471</p>`;
+  $('#pay-go').innerHTML = `<span>Pay ${show(o.total)}</span>`;
+  ui.open('pay', by);
+}
+$('#pay-go').addEventListener('click', (e) => {
+  const b = e.currentTarget;
+  if (b.getAttribute('aria-busy') === 'true') return;
+  b.setAttribute('aria-busy', 'true');
+  setTimeout(() => { b.removeAttribute('aria-busy'); ui.close('pay', 'paid'); paying.done(); }, 700);
+});
+
+const ADDS = {
+  starter: ['What is included', ['Boards, lists and calendar', 'Comments and files', 'Guests for free', 'Export to CSV']],
+  pro: ['Everything in Starter, and', ['Timeline view', 'Time tracking', 'Automations', 'Custom fields']],
+  business: ['Everything in Pro, and', ['Up to 5 workspaces', 'Single sign-on', 'Audit log', 'Phone support, 7 am to 6 pm']],
+};
+// Each currency has its own price list. Prices are not converted at the day's rate.
+const MONEY = {
+  AUD: { sign: '$', tax: 'include GST', starter: 24, pro: 48, business: 78, extra: [4, 4, 1.5] },
+  NZD: { sign: 'NZ$', tax: 'include GST', starter: 26, pro: 52, business: 84, extra: [4.5, 4.5, 1.6] },
+  GBP: { sign: '£', tax: 'include VAT', starter: 13, pro: 26, business: 42, extra: [2.2, 2.2, 0.8] },
+};
+let period = 'month', currency = 'AUD', current = '', off = 0;
+const amount = (n) => ui.money(n, MONEY[currency].sign);
+const list = (p, i) => ({ base: MONEY[currency][p.id], extra: MONEY[currency].extra[i] });
+const fits = (p) => US.projects <= p.projects && US.workspaces <= p.workspaces;
+const best = () => PLANS.filter(fits).reduce((a, b) => (priceOf(b, 'month', US.members) < priceOf(a, 'month', US.members) ? b : a));
+
+function sum(p, i) {
+  const l = list(p, i), times = period === 'year' ? 10 : 1, more = Math.max(0, US.members - p.members);
+  const full = l.base * times, mine = (l.base + more * l.extra) * times;
+  return { full, price: full * (1 - off), mine: mine * (1 - off), more, extra: l.extra * times * (1 - off) };
+}
+function draw() {
+  const now = PLANS.findIndex((p) => p.id === current), fit = best();
+  $('#title').textContent = current ? 'Your plan' : 'Choose a plan';
+  $('#lead').textContent = current ? `${US.name} is on ${plan(current).name}, with ${US.members} members and ${US.projects} projects.`
+    : `Your trial has ended. You have ${US.members} members and ${US.projects} projects.`;
+  $('#offer').hidden = !off;
+  $('#tax').textContent = `A year costs ten months. Prices ${MONEY[currency].tax}.`;
+  $('#plans').innerHTML = PLANS.map((p, i) => {
+    const s = sum(p, i), here = p.id === current, isFit = !current && p === fit;
+    const note = !fits(p) ? `You have ${US.projects} projects. ${p.name} allows ${p.projects}.` : isFit ? `Lowest price that fits your team` : '';
+    const label = here ? '' : current ? `${i > now ? 'Upgrade' : 'Downgrade'} to ${p.name}` : `Choose ${p.name}`;
+    const lines = period === 'year' ? `${amount(s.price / 12)} a month, paid once a year` : `${amount(s.price * 12)} over a year`;
+    return `<section class="plan${isFit || here ? ' is-fit' : ''}" aria-labelledby="n-${p.id}">
+      <h2 id="n-${p.id}">${p.name}${isFit ? '<span class="ui-badge ui-badge--accent">Fits you</span>' : ''}</h2>
+      <p class="plan__who">${p.who}</p>
+      <div class="plan__price">${off ? `<s><span class="ui-sr">Usual price </span>${amount(s.full)}</s>` : ''}<b>${amount(s.price)}</b> <span>${per(period)}</span>
+        <small>${s.more ? `${amount(s.mine)} for your ${US.members} members` : lines}</small></div>
+      <div class="plan__act">${here ? `<span class="is-now">${ui.icon('check', 'sm')}Current plan</span>` : `<button class="ui-btn ui-btn--lg ui-btn--block${isFit ? ' ui-btn--primary' : ''}" data-plan="${p.id}">${label}</button>`}<p>${here ? `Next payment ${amount(s.mine)} on ${day(next())}` : note}</p></div>
+      <dl class="limits"><dt>Members included</dt><dd>${p.members}</dd><dt>Each extra member</dt><dd>${amount(s.extra)}</dd><dt>Active projects</dt><dd>${p.projects === Infinity ? 'Unlimited' : p.projects}</dd><dt>Workspaces</dt><dd>${p.workspaces === 1 ? 1 : `Up to ${p.workspaces}`}</dd></dl>
+      <p class="short">${p.members} members, then ${amount(s.extra)} each. ${p.projects === Infinity ? 'Unlimited projects' : `${p.projects} projects`}. ${p.workspaces === 1 ? '1 workspace' : `Up to ${p.workspaces} workspaces`}.</p>
+      <details class="adds"${innerWidth > 860 ? ' open' : ''}><summary>${ADDS[p.id][0]}${ui.icon('chevron-down', 'sm')}</summary><ul>${ADDS[p.id][1].map((x) => `<li>${ui.icon('check', 'sm')}<span>${x}</span></li>`).join('')}</ul></details>
+    </section>`;
+  }).join('');
+  fold();
+}
+const next = () => (period === 'year' ? addMonths(today, 12) : addMonths(today, 1));
+// On a desktop the lists are always open, so their headings are not stops for the keyboard.
+const wide = matchMedia('(min-width: 861px)');
+function fold() { $$('.adds').forEach((d) => { if (wide.matches) d.open = true; $('summary', d).tabIndex = wide.matches ? -1 : 0; }); }
+wide.addEventListener('change', () => { $$('.adds').forEach((d) => { d.open = wide.matches; }); fold(); });
+
+$('#period').addEventListener('ui:change', (e) => { period = e.detail.value; draw(); ui.say(`Prices ${per(period)}`); });
+$('#money').addEventListener('change', (e) => { currency = e.target.value; draw(); });
+$('#plans').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-plan]'); if (!b) return;
+  const p = plan(b.dataset.plan), i = PLANS.indexOf(p), s = sum(p, i), was = current;
+  if (was) {
+    const q = new URLSearchParams({ from: was, to: p.id, by: period }), theme = new URLSearchParams(location.search).get('theme');
+    if (theme) q.set('theme', theme);
+    location.href = `change-with-the-sum.html?${q}`; return;
+  }
+  const lines = [[`${p.name}, ${period === 'year' ? '12 months' : 'one month'}`, amount(s.price)]];
+  if (s.more) lines.push([`${s.more} extra members`, amount(s.mine - s.price)]);
+  confirmPay({ title: `Start ${p.name}`, lines, total: s.mine, show: amount, tax: currency === 'GBP' ? s.mine / 6 : currency === 'NZD' ? s.mine * 3 / 23 : s.mine / 11, taxName: currency === 'GBP' ? 'VAT' : 'GST',
+    warn: fits(p) ? '' : `${p.name} allows ${p.projects} active projects and you have ${US.projects}. After paying you choose which ones stay active.`,
+    after: `${amount(s.mine)} on ${day(next())} and every ${period} after`,
+    done() { current = p.id; draw(); ui.toast(`You are on ${p.name}. The receipt is in your email.`, { kind: 'good' }); $('#title').tabIndex = -1; $('#title').focus(); } }, b);
+});
+$('#big').addEventListener('click', (e) => ui.open('ask', e.currentTarget));
+$('#ask-form').addEventListener('submit', (e) => {
+  const ok = $('#q-m').validity.valid && $('#q-m').value.trim();
+  $('#q-e').hidden = !!ok; $('#q-m').setAttribute('aria-invalid', String(!ok));
+  if (!ok) { e.preventDefault(); $('#q-m').focus(); return; }
+  ui.toast('Sent. You get a price by email within one working day.', { kind: 'good' });
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state;
+  period = s === 'yearly' ? 'year' : 'month'; current = s === 'current' ? 'pro' : ''; off = s === 'discount' ? 0.25 : 0;
+  $$('#period button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === period)));
+  draw();
+});
+</script>
+</body>
+</html>

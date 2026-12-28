@@ -31,6 +31,7 @@
   .slots[data-tone="good"] .slot { border-color: var(--good); color: var(--good); }
   .slots:has(input:disabled) .slot { background: var(--surface-2); border-color: var(--line); color: var(--text-muted); }
   .slots > input:disabled { cursor: default; }
+  @media (prefers-reduced-motion: reduce) { .slots .slot::after, .note, .print { animation: none !important; } }
 
   /* The member's own phone, drawn beside the page so the whole exchange can be tried */
   .phone { position: relative; width: 296px; height: 584px; flex: none; padding: 10px; border-radius: 46px; background: var(--strong); }
@@ -53,7 +54,7 @@
 
   .steps { margin: 0; padding: 0; list-style: none; }
   .step { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 var(--sp-4); padding-bottom: var(--sp-6); }
-  .step:last-child { padding-bottom: 0; }
+  .step:last-child { padding-bottom: 0; } .step[hidden] { display: none; }
   .step:not(:last-child)::before { content: ""; position: absolute; left: 13px; top: 36px; bottom: 8px; width: 1px; background: var(--line); }
   .dot { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
   .step.is-now .dot { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
@@ -215,7 +216,7 @@
 
   const CODES = ['HK4T-9QMB', 'R7WD-2XFN', 'C3VJ-8LPA', 'M9GE-4TRK', 'X2NB-7HQW', 'F6SK-3DYC', 'T8PL-5VJM', 'W4RX-9BGE', 'J7QA-2MNF', 'D5HY-6KTS'];
   const FRESH = ['B8NC-4WQT', 'L3XR-7GMD', 'V9KE-2JPH', 'Q6TF-8SAY', 'G2WM-5CRX', 'Y7DJ-3LNK', 'P4BV-9HTE', 'S8GQ-6XWF', 'N3MA-4KRD', 'E9CL-7YJB'];
-  let step = 1, inApp = false, saved = '', on = false, moving = false, codes = CODES, copied = '', wrong = 0;
+  let step = 1, inApp = false, saved = '', on = false, moving = false, renew = false, codes = CODES, copied = '', wrong = 0;
 
   /* ---- the authenticator app: a new code every 30 seconds, worked out from the time ---- */
   const slice = () => Math.floor(Date.now() / 30000);
@@ -249,7 +250,7 @@
       t.textContent = i < n ? t.dataset.done : t.dataset.now; $('.dot', li).innerHTML = i < n ? ui.icon('check', 'sm') : i; i === n ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current');
     }
     if (n === 2) { field.set(''); say(); if (!id('pocket').open) setTimeout(() => field.input.focus(), 30); }
-    if (n === 3) { codes = moving ? FRESH : CODES; id('codes').innerHTML = codes.map((c) => `<li>${c}</li>`).join(''); mark(''); id('wrote').checked = false; if (!quiet) $('h2', id('s3')).focus(); }
+    if (n === 3) { codes = moving || renew ? FRESH : CODES; $('#finish span').textContent = renew ? 'Use these codes from now on' : moving ? 'Switch to this phone' : 'Turn on two-step sign-in'; id('codes').innerHTML = codes.map((c) => `<li>${c}</li>`).join(''); mark(''); id('wrote').checked = false; if (!quiet) $('h2', id('s3')).focus(); }
     if (n === 1 && !quiet) $('h2', id('s1')).focus();
   }
   id('next1').onclick = () => go(2);
@@ -279,21 +280,21 @@
   id('wrote').onchange = () => mark(id('wrote').checked ? 'Written down.' : '');
   id('finish').onclick = () => {
     if (!saved) { const e = id('notyet'); e.hidden = false; e.innerHTML = ui.icon('alert', 'sm') + '<span>Save the codes first: download, print or copy them, or tick that you wrote them down.</span>'; ui.say(e.textContent); id('dl').focus(); return; }
-    if (moving) ui.toast('Your new phone is ready. The old one no longer works.', { kind: 'good' });
+    if (moving) ui.toast('Your new phone is ready. The old one no longer works.', { kind: 'good' }); if (renew) ui.toast('Your new codes work. The old ones do not.', { kind: 'good' });
     finish();
   };
-  function finish() { on = true; moving = false; id('steps').hidden = id('intro').hidden = true; id('done').hidden = false; id('cancel').textContent = 'Back to settings'; id('d-app').textContent = 'Added today, ' + clock(now()); id('d-codes').textContent = '10 of 10 left'; id('done-t').focus(); scrollTo(0, 0); }
+  function finish() { on = true; moving = renew = false; inApp = true; drawApp.last = ''; drawApp(); id('s1').hidden = id('s2').hidden = false; id('steps').hidden = id('intro').hidden = true; id('done').hidden = false; id('cancel').textContent = 'Back to settings'; id('d-app').textContent = 'Added today, ' + clock(now()); id('d-codes').textContent = '10 of 10 left'; id('done-t').focus(); scrollTo(0, 0); }
 
   function begin(move) {
-    moving = move; id('steps').hidden = id('intro').hidden = false; id('done').hidden = true; id('cancel').textContent = 'Cancel'; inApp = false; drawApp.last = ''; drawApp();
+    moving = move; renew = false; id('s1').hidden = id('s2').hidden = false; id('steps').hidden = id('intro').hidden = false; id('done').hidden = true; id('cancel').textContent = 'Cancel'; inApp = false; drawApp.last = ''; drawApp();
     id('t').textContent = move ? 'Move your codes to another phone' : 'Set up two-step sign-in';
     id('lead').textContent = move ? 'Three steps. Your old phone keeps working until the last one is done.' : 'Three steps, about two minutes. Nothing changes until the last one is done.';
     id('b1').classList.remove('show-qr'); id('other-device').hidden = false; wrong = 0; go(1, true);
   }
   id('move').onclick = () => { begin(true); id('t').focus(); };
-  id('fresh').onclick = () => { moving = true; id('steps').hidden = id('intro').hidden = false; id('done').hidden = true; id('t').textContent = 'Make new recovery codes'; id('lead').textContent = 'The ten old codes stop working when you finish.'; go(3); };
+  id('fresh').onclick = () => { renew = true; id('s1').hidden = id('s2').hidden = true; id('cancel').textContent = 'Cancel'; id('steps').hidden = id('intro').hidden = false; id('done').hidden = true; id('t').textContent = 'Make new recovery codes'; id('lead').textContent = 'The ten old codes stop working when you finish.'; go(3); $('.dot', id('s3')).innerHTML = ui.icon('file', 'sm'); };
   id('cancel').onclick = (e) => { e.preventDefault(); if (id('steps').hidden) return ui.toast('This is where Settings opens'); id('stop-p').textContent = on ? 'Everything stays as it was. Your old phone and old codes keep working.' : 'Nothing has been turned on. You keep signing in with your password alone, and you can remove Pebblecroft from your app.'; ui.open('stop'); };
-  id('stop').addEventListener('close', () => { if (id('stop').returnValue !== 'stop') return; if (on) { moving = false; finish(); } else { begin(false); ui.toast('Stopped. Nothing was turned on.'); } });
+  id('stop').addEventListener('close', () => { if (id('stop').returnValue !== 'stop') return; if (on) { finish(); } else { begin(false); ui.toast('Stopped. Nothing was turned on.'); } });
 
   function start(state) {
     on = false; begin(false);

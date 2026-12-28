@@ -45,6 +45,7 @@
   .slots[data-tone="good"] .slot { border-color: var(--good); color: var(--good); }
   .slots:has(input:disabled) .slot { background: var(--surface-2); border-color: var(--line); color: var(--text-muted); }
   .slots > input:disabled { cursor: default; }
+  @media (prefers-reduced-motion: reduce) { .slots .slot::after, .note, .print { animation: none !important; } }
 
   /* The member's own phone, drawn beside the page so the whole exchange can be tried */
   .phone { position: relative; width: 296px; height: 584px; flex: none; padding: 10px; border-radius: 46px; background: var(--strong); }
@@ -252,7 +253,7 @@
     else if (state === 'resend') { texts.push({ code: '480216', at: now() - 2, sent: Date.now() - 60000 }); drawPhone(); resend(); }
     else if (state === 'late') { texts.push({ code: '480216', at: now() - 12, sent: Date.now() - 720000 }); send(NEXT[0]); field.set('480216'); say(`That code ran out at ${clock(now() - 2)}. We have just sent you a new one.`, true); field.tone('bad'); }
     else if (state === 'locked') { send('480216'); field.set('480261'); field.tone('bad'); lock(); }
-    else setTimeout(() => { if (!texts.length) send('480216'); }, 900);
+    else send('480216');
     if (state !== 'locked') setTimeout(() => (field.full() ? field.again() : field.input.focus()), 30);
   }
   id('out').onclick = () => start();

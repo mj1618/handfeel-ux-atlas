@@ -287,7 +287,7 @@ Label above the value, result to the right of the label. The pencil is always th
 
 - Hint first, error after (`text-fields/hint-then-error`): Help stands above the box before you type; if the answer is wrong, the fix takes its place once you leave, and goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/hint-then-error.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/hint-then-error.jpg)
 - record-pages/story-and-facts (not in the index yet)
-- settings-pages/rows-that-show-the-value (not in the index yet)
+- Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
 - data-tables (not in the index yet)
 
 ### 4. Tidies what you type (`text-fields/tidies-what-you-type`)
@@ -369,7 +369,7 @@ Telephone keyboard for the number. The result goes under the box instead of besi
 **Also consider**
 
 - Hint first, error after (`text-fields/hint-then-error`): Help stands above the box before you type; if the answer is wrong, the fix takes its place once you leave, and goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/hint-then-error.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/hint-then-error.jpg)
-- Typed money (`number-fields/typed-money`): Type or paste any way you like. On leaving, it is tidied, its meaning is spelled out, and a doubtful reading gets a question. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/typed-money.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/typed-money.jpg)
+- Currency input (`number-fields/typed-money`): Type or paste an amount any way; it is formatted as money when you leave. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/typed-money.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/typed-money.jpg)
 - address-fields/search-then-check (not in the index yet)
 - Paste, scan or type a code (`comboboxes/paste-or-scan-to-find`): The field takes a scanner, a camera or a pasted number, and a complete code opens the record at once, with no list between. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/paste-or-scan-to-find.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg)
 
@@ -566,7 +566,7 @@ Not separate options. Vary these yourself.
 ## Used in
 
 - form-layouts (not in the index yet)
-- settings-pages (not in the index yet)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
 - record-pages (not in the index yet)
 - message-composers (not in the index yet)
 - multi-step-forms (not in the index yet)
@@ -574,7 +574,7 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
-- Number, money and slider fields (`number-fields`): Set a quantity, an amount or a range, exactly or roughly, and be sure it was understood. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md)
+- Number, money and slider fields (`number-fields`): Let someone enter a number, an amount of money or a range. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md)
 - Selects (`selects`): Pick exactly one thing from a list we already know, without having to spell it. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
 - Search and pick fields (`comboboxes`): Find one record or person in a long list by typing a little, and pick it. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md)
 - saving-changes (not in the index yet)

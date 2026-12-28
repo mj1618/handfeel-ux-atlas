@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimate your price</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); }
+  .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } }
+  @media (max-width: 860px) { body:has(> .bar) .ui-toasts { bottom: 80px; } }
+  @media (max-width: 480px) { .top__who { display: none; } }
+
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .lead { margin-top: 4px; color: var(--text-muted); }
+  .calc { display: grid; grid-template: "ask answer" auto "others answer" 1fr / minmax(0, 1fr) 400px; gap: var(--sp-8) var(--sp-12); align-items: start; }
+  .ask { grid-area: ask; } .answer { grid-area: answer; } .others { grid-area: others; }
+  .bar { display: none; }
+  .size > .ui-help { margin-top: var(--sp-3); } .pair .ui-stepper { justify-self: start; }
+  .ask { display: grid; gap: var(--sp-8); }
+  .size__top { display: flex; align-items: end; justify-content: space-between; gap: var(--sp-4); }
+  .size__top label { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .size__top .ui-input { width: 88px; font-size: var(--fs-20); height: 44px; text-align: right; }
+
+  /* The band under the slider: which plan is cheapest at each size. It lines up with the thumb, which is 18px wide. */
+  .band { position: relative; margin: 4px 9px 0; }
+  .band__parts { display: flex; gap: 2px; height: 44px; }
+  .band__part { position: relative; flex: 0 0 auto; min-width: 0; padding: 0; border: 0; border-top: 3px solid var(--wash-3); background: none; color: var(--text-muted); text-align: left; cursor: pointer; font-size: var(--fs-13); line-height: 18px; overflow: hidden; }
+  .band__part > * { display: block; padding: 6px 4px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .band__part small { padding-top: 0; font-size: var(--fs-12); line-height: 16px; font-variant-numeric: tabular-nums; }
+  .band__part.is-on { border-top-color: var(--primary); color: var(--text); font-weight: var(--fw-medium); } .band__part:hover { color: var(--text); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); padding-top: var(--sp-6); border-top: 1px solid var(--line); }
+  .pair .ui-help { margin-top: 0; }
+
+  .answer { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-6); display: grid; gap: var(--sp-4); position: sticky; top: var(--sp-6); }
+  .answer h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .big { font-variant-numeric: tabular-nums; } .big b { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.024em; } .big small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .made { display: grid; grid-template-columns: 1fr auto; gap: 6px var(--sp-4); padding-block: var(--sp-3); border-block: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .made dt { color: var(--text-muted); } .made dd { text-align: right; }
+  .edge { display: flex; gap: 8px; color: var(--text); } .edge .ui-icon { margin-top: 2px; color: var(--text-muted); }
+  .others h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); margin-bottom: var(--sp-1); }
+  .others li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); }
+  .others ul { padding: 0; list-style: none; } .others b { font-weight: var(--fw-medium); }
+  .others .why { color: var(--text-muted); text-wrap: pretty; } .others .sum { text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) {
+    .calc { grid-template: "ask" "answer" "others" / minmax(0, 1fr); gap: var(--sp-6); } .ask { gap: var(--sp-5); }
+    .answer { position: static; padding: var(--sp-4); gap: var(--sp-3); } 
+    .pair { gap: var(--sp-3); padding-top: var(--sp-5); } .big b { font-size: var(--fs-32); line-height: 40px; }
+    .others li { grid-template-columns: 1fr auto; } .others .why { grid-column: 1 / -1; grid-row: 2; }
+    .bar { position: sticky; bottom: 0; z-index: 4; display: flex; align-items: center; gap: var(--sp-3); padding: 10px var(--sp-4); border-top: 1px solid var(--line-press); background: var(--surface); }
+    .bar > p { flex: 1; min-width: 0; line-height: 20px; font-variant-numeric: tabular-nums; } .bar small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .bar b { font-size: var(--fs-16); }
+    .answer .act { display: none; } .answer { padding-bottom: var(--sp-3); } .answer .made:last-of-type { border-bottom: 0; padding-bottom: 0; }
+    .head .ui-segment { display: flex; width: 100%; } .head .ui-segment > button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span>
+  <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
+</header>
+<main class="ui-page ui-page--wide">
+  <header class="ui-spread head"><div><h1>Estimate your price</h1><p class="lead">Starts with what you have now. Change the numbers to see the price.</p></div>
+    <span class="ui-segment" role="group" aria-label="Pay by" id="period"><button value="month" aria-pressed="true">Pay monthly</button><button value="year" aria-pressed="false">Pay yearly</button></span></header>
+  <div class="calc">
+    <div class="ask">
+      <div class="size">
+        <div class="size__top"><label for="members">Team members</label><input class="ui-input" id="members" inputmode="numeric" autocomplete="off" aria-describedby="members-h"></div>
+        <input class="ui-range" type="range" id="slide" min="1" max="100" aria-label="Team members, slider">
+        <div class="band"><div class="band__parts" id="band" role="group" aria-label="The cheapest plan for each team size"></div></div>
+        <p class="ui-help" id="members-h">People with a login. Guests are free.</p>
+      </div>
+      <div class="pair">
+        <div class="ui-field"><label class="ui-label" for="projects">Active projects</label>
+          <div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One project fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="projects" type="number" min="1" max="99"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One project more"><i data-ui-icon="plus sm"></i></button></div></div>
+        <div class="ui-field"><label class="ui-label" for="workspaces">Workspaces</label>
+          <div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One workspace fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="workspaces" type="number" min="1" max="20"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One workspace more"><i data-ui-icon="plus sm"></i></button></div></div>
+      </div>
+    </div>
+    <aside class="answer" id="answer" aria-label="Your price"></aside>
+    <section class="others" id="others" aria-label="Other plans for your team"></section>
+  </div>
+</main>
+<div class="bar" id="bar"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="pay" aria-labelledby="pay-title">
+  <button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pay-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body" id="pay-body"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" id="pay-go" autofocus></button></div>
+</dialog>
+<script>
+// The same business and the same price list in every option of this type.
+const PLANS = [
+  { id: 'starter', name: 'Starter', who: 'One small team, a few projects', month: 24, members: 10, extra: 4, projects: 3, workspaces: 1 },
+  { id: 'pro', name: 'Pro', who: 'A team with several projects', month: 48, members: 24, extra: 4, projects: 8, workspaces: 1 },
+  { id: 'business', name: 'Business', who: 'Several teams in one account', month: 78, members: 60, extra: 1.5, projects: Infinity, workspaces: 5 },
+];
+const US = { name: 'Harrow and Finch', members: 12, projects: 6, workspaces: 1 };
+const today = ui.date.today(), { addDays, addMonths } = ui.date;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const plan = (id) => PLANS.find((p) => p.id === id);
+// The year is said only when it could be mistaken: more than half a year away.
+const day = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}${Math.abs(d - today) > 180 * 864e5 ? ` ${d.getFullYear()}` : ''}`;
+const money = (n) => ui.money(n);
+const count = (n, one, many) => `${n} ${n === 1 ? one : many || `${one}s`}`;
+const per = (period) => (period === 'year' ? 'a year' : 'a month');
+// A year costs ten months. Members above the number included are charged one by one.
+const priceOf = (p, period, members = 0) => (p.month + Math.max(0, members - p.members) * p.extra) * (period === 'year' ? 10 : 1);
+
+// The last step before money moves: what today, what later, with which card.
+let paying = null;
+function confirmPay(o, by) {
+  paying = o;
+  const show = o.show || money;
+  $('#pay-title').textContent = o.title;
+  $('#pay-body').innerHTML = `
+    <dl class="ui-totals">${o.lines.map(([k, v]) => `<dt>${ui.escape(k)}</dt><dd>${ui.escape(v)}</dd>`).join('')}
+      <div class="ui-totals__sum"><dt>To pay today</dt><dd>${show(o.total)}</dd></div>
+      <dt>Includes ${o.taxName || 'GST'}</dt><dd>${show(o.tax || o.total / 11)}</dd></dl>
+    ${o.warn ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p>${ui.escape(o.warn)}</p></div></div>` : ''}
+    <p>Then ${o.after}. Cancel any time in Settings, Billing.</p>
+    <p class="ui-row"><i data-ui-icon="card"></i>Visa ending 4471</p>`;
+  $('#pay-go').innerHTML = `<span>Pay ${show(o.total)}</span>`;
+  ui.open('pay', by);
+}
+$('#pay-go').addEventListener('click', (e) => {
+  const b = e.currentTarget;
+  if (b.getAttribute('aria-busy') === 'true') return;
+  b.setAttribute('aria-busy', 'true');
+  setTimeout(() => { b.removeAttribute('aria-busy'); ui.close('pay', 'paid'); paying.done(); }, 700);
+});
+
+const MOST = { members: 90, workspaces: 5 };
+let size = { ...US }, period = 'month';
+const fits = (p, z) => z.projects <= p.projects && z.workspaces <= p.workspaces;
+const tooBig = (z) => z.members > MOST.members || z.workspaces > MOST.workspaces;
+// The cheapest plan that has room. On a tie the larger plan wins: same money, more included.
+const best = (z) => (tooBig(z) ? null : PLANS.filter((p) => fits(p, z)).reduce((a, b) => (priceOf(b, 'month', z.members) <= priceOf(a, 'month', z.members) ? b : a)));
+function bands() {
+  const out = [];
+  for (let c = 1; c <= 100; c++) {
+    const p = best({ ...size, members: c }), last = out.at(-1);
+    if (last && last.p === p) last.to = c; else out.push({ p, from: c, to: c });
+  }
+  return out;
+}
+const why = (p, z) => (z.workspaces > p.workspaces ? `Allows 1 workspace. You have ${z.workspaces}.` : `Allows ${p.projects} projects. You have ${z.projects}.`);
+
+let asked = false, mine = '';
+const askBtn = (c = '') => `<button class="ui-btn ui-btn--primary ui-btn--lg ${c}" data-do="ask"${asked ? ' disabled' : ''}><span>${asked ? 'Sent' : 'Contact sales'}</span></button>`;
+const chooseBtn = (p, c = '') => `<button class="ui-btn ui-btn--primary ui-btn--lg ${c}" data-do="choose"${mine === p.id ? ' disabled' : ''}>${mine === p.id ? 'Current plan' : `Choose ${p.name}`}</button>`;
+function draw() {
+  const p = best(size), total = p && priceOf(p, period, size.members), all = bands(), at = all.find((b) => size.members <= b.to) || all.at(-1);
+  if (document.activeElement !== $('#members')) $('#members').value = size.members;
+  $('#slide').value = Math.min(100, size.members); $('#slide').style.setProperty('--v', `${(Math.min(100, size.members) - 1) / 99 * 100}%`);
+  $('#slide').setAttribute('aria-valuetext', p ? `${count(size.members, 'member', 'members')}: ${p.name}, ${money(total)} ${per(period)}` : `${size.members} members: contact sales`);
+  $('#projects').value = size.projects; $('#workspaces').value = size.workspaces;
+  // Rebuilding would drop the focus of a pressed part, so it is put back.
+  const held = document.activeElement?.closest?.('.band__part')?.dataset.from;
+  const least = innerWidth < 640 ? .18 : .06;
+  $('#band').innerHTML = all.map((b) => {
+    const left = b.from === 1 ? 0 : (b.from - 1.5) / 99, right = b.to === 100 ? 1 : (b.to - .5) / 99, name = b.p ? b.p.name : 'Contact sales', range = b.p ? `${b.from} to ${b.to}` : `Over ${b.from - 1}`;
+    return `<button type="button" class="band__part${b === at ? ' is-on' : ''}" data-from="${b.from}" aria-pressed="${b === at}" aria-label="${name}, ${range} members" style="width:calc(${(right - left) * 100}% - 2px)"><span>${right - left > least ? (b.p ? name : 'Sales') : ''}</span><small>${right - left > least ? range : ''}</small></button>`;
+  }).join('');
+  if (held) $(`.band__part[data-from="${held}"]`)?.focus();
+
+  if (!p) {
+    const what = size.members > MOST.members ? `${size.members} members` : `${size.workspaces} workspaces`;
+    $('#answer').innerHTML = `<div><h2>${what} is above our largest plan</h2></div>
+      <p>Plans go up to 90 members and 5 workspaces. Above that you get your own price.</p>
+      <dl class="made"><dt>Answer by email</dt><dd>Within one working day</dd><dt>As a guide</dt><dd>From $123.00 a month</dd></dl>
+      <div class="act">${askBtn('ui-btn--block')}</div><p class="ui-small ui-muted">We send it to imogen@harrowfinch.example.</p>`;
+    $('#others').innerHTML = '';
+    $('#bar').innerHTML = `<p>Answer within one working day</p>${askBtn()}`;
+    return;
+  }
+  const more = Math.max(0, size.members - p.members), times = period === 'year' ? 10 : 1;
+  const others = PLANS.filter((x) => x !== p), next = all[all.indexOf(at) + 1];
+  const edge = next?.p ? `From ${next.from} members, ${next.p.name} ${priceOf(next.p, 'month', next.from) < priceOf(p, 'month', next.from) ? 'is cheaper' : 'costs the same and includes more'}.` : '';
+  $('#answer').innerHTML = `<div><h2>${p.name}</h2><p class="ui-muted">${p.who}</p></div>
+    <p class="big"><b>${money(total)}</b> ${per(period)}<small>${period === 'year' ? `${money(total / 12)} a month, paid once a year` : `${money(total * 12)} over a year`}, including GST</small></p>
+    <dl class="made"><dt>${p.name}, up to ${p.members} members</dt><dd>${money(p.month * times)}</dd>
+      ${more ? `<dt>${count(more, 'extra member', 'extra members')} at ${money(p.extra * times)}</dt><dd>${money(more * p.extra * times)}</dd>` : size.members === p.members ? `<dt>The next member adds</dt><dd>${money(p.extra * times)}</dd>` : `<dt>Room for ${p.members - size.members} more</dt><dd>Included</dd>`}
+      <dt>${count(size.projects, 'project')}${p.projects === Infinity ? '' : ` of ${p.projects}`}</dt><dd>Included</dd></dl>
+    ${edge ? `<p class="edge">${ui.icon('info', 'sm')}<span>${edge}</span></p>` : ''}
+    <div class="act">${chooseBtn(p, 'ui-btn--block')}</div>`;
+  $('#bar').innerHTML = `<p><small>${p.name}</small><b>${money(total)}</b> ${per(period)}</p>${chooseBtn(p)}`;
+  $('#others').innerHTML = `<h2>Other plans for your team</h2><ul>${others.map((x) => {
+    const ok = fits(x, size), t = priceOf(x, period, size.members), d = t - total;
+    return `<li><b>${x.name}</b><span class="why">${ok ? (d ? `${money(d)} more ${per(period)}` : 'The same price, with less included') : why(x, size)}</span><span class="sum">${ok ? money(t) : 'Too small'}</span></li>`;
+  }).join('')}</ul>`;
+}
+let saying;
+function change(part) { size = { ...size, ...part }; draw(); clearTimeout(saying); saying = setTimeout(() => { const p = best(size); ui.say(p ? `${p.name}, ${money(priceOf(p, period, size.members))} ${per(period)}` : 'Above our largest plan'); }, 600); }
+$('#slide').addEventListener('input', (e) => change({ members: +e.target.value }));
+$('#members').addEventListener('input', (e) => { const n = parseInt(e.target.value.replace(/\D/g, ''), 10); if (n) change({ members: Math.min(n, 5000) }); });
+$('#members').addEventListener('blur', (e) => { e.target.value = size.members; });
+$('#members').addEventListener('focus', (e) => e.target.select());
+for (const k of ['projects', 'workspaces']) $(`#${k}`).addEventListener('input', (e) => { const n = Math.round(+e.target.value); if (n > 0) change({ [k]: n }); });
+for (const k of ['projects', 'workspaces']) $(`#${k}`).addEventListener('change', (e) => { const n = Math.max(1, Math.min(+e.target.max, Math.round(+e.target.value) || 1)); if (n !== size[k]) change({ [k]: n }); e.target.value = n; });
+$('#band').addEventListener('click', (e) => { const b = e.target.closest('[data-from]'); if (b) { change({ members: +b.dataset.from }); $(`.band__part[data-from="${b.dataset.from}"]`)?.focus(); } });
+$('#period').addEventListener('ui:change', (e) => { period = e.detail.value; change({}); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b) return;
+  if (b.dataset.do === 'ask') {
+    b.setAttribute('aria-busy', 'true');
+    setTimeout(() => { asked = true; draw(); ui.toast('Sent. You get a price by email within one working day.', { kind: 'good' }); }, 600);
+    return;
+  }
+  const p = best(size), total = priceOf(p, period, size.members), base = p.month * (period === 'year' ? 10 : 1);
+  const lines = [[`${p.name}, ${period === 'year' ? '12 months' : 'one month'}`, money(base)]];
+  if (total > base) lines.push([count(size.members - p.members, 'extra member', 'extra members'), money(total - base)]);
+  confirmPay({ title: `Start ${p.name}`, lines, total, after: `${money(total)} on ${day(addMonths(today, period === 'year' ? 12 : 1))} and every ${period} after, for ${count(size.members, 'member', 'members')}`,
+    done() { ui.toast(`You are on ${p.name}. The receipt is in your email.`, { kind: 'good' }); mine = p.id; draw(); } }, b);
+});
+document.addEventListener('ui:state', () => {
+  size = { ...US, ...{ small: { members: 8, projects: 2 }, 'cheapest-changes': { members: 32 }, 'too-big': { members: 140, projects: 34, workspaces: 6 } }[ui.state] };
+  period = ui.state === 'yearly' ? 'year' : 'month';
+  $$('#period button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === period)));
+  draw();
+});
+</script>
+</body>
+</html>

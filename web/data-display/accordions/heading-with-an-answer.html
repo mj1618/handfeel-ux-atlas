@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accordion with value summary</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .wrap { max-width: 800px; margin: 0 auto; padding: var(--sp-8); }
+  h2, h3, p { margin: 0; }
+  .rows { border-top: 1px solid var(--line); }
+  .row { border-bottom: 1px solid var(--line); }
+  .head { position: relative; display: grid; grid-template-columns: 168px minmax(0, 1fr) auto 16px; gap: 2px var(--sp-4); align-items: center; min-height: 56px; padding: 10px 4px; border-radius: var(--r-md); }
+  .head:hover { background: var(--wash-1); }
+  .head h3 { font: inherit; }
+  .head button { padding: 0; border: 0; background: none; color: var(--text); font: var(--fw-medium) var(--fs-14)/var(--lh-14) var(--font-ui); text-align: left; cursor: pointer; }
+  .head button::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-md); }
+  .head button:focus-visible { outline: 0; } .head button:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .value { min-width: 0; overflow-wrap: anywhere; } .is-open .value { color: var(--text-muted); }
+  .value.is-none { color: var(--text-muted); }
+  .head > .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2) var(--ease-out); } .is-open .head > .ui-icon { rotate: 180deg; }
+  .mark { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-13); white-space: nowrap; } .mark:empty { display: none; }
+  .head > .mark:empty + .ui-icon { grid-column: 4; }
+  .panel > form { display: grid; gap: var(--sp-5); padding: var(--sp-2) 4px var(--sp-6) calc(168px + var(--sp-4) + 4px); }
+  .acts { display: flex; gap: var(--sp-2); }
+  @media (max-width: 640px) {
+    .wrap { padding: var(--sp-6) var(--sp-4); }
+    .head { grid-template-columns: minmax(0, 1fr) auto 16px; padding: 12px 4px; }
+    .head h3 { grid-column: 1; } .value { grid-column: 1 / 3; grid-row: 2; color: var(--text-muted); } .mark { grid-column: 2; grid-row: 1; } .head > .ui-icon, .head > .mark:empty + .ui-icon { grid-column: 3; grid-row: 1 / 3; }
+    .panel > form { padding: var(--sp-2) 4px var(--sp-6); }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ui-heading"><h2 id="t">Delivery details</h2></div>
+  <div class="rows" id="rows" role="group" aria-labelledby="t"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = ui.escape;
+const field = (id, label, value, o = {}) => `<div class="ui-field ${o.cls || ''}"><label class="ui-label" for="${id}">${label}${o.optional ? ' <span class="ui-label__hint">Optional</span>' : ''}</label><input class="ui-input" id="${id}" name="${id}" value="${esc(value)}" autocomplete="off" ${o.attrs || ''}><p class="ui-error" id="${id}-e" hidden><i data-ui-icon="alert sm"></i><span>${o.need || ''}</span></p></div>`;
+const pick = (name, legend, value, list) => `<fieldset class="ui-choices"><legend>${legend}</legend>${list.map(([v, text, small]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${name}" value="${v}" ${v === value ? 'checked' : ''}><span class="ui-choice__text"><span>${text}</span>${small ? `<span class="ui-small ui-muted">${small}</span>` : ''}</span></label>`).join('')}</fieldset>`;
+const DAYS = [['Tue 5 Jan', 'Tue 5 Jan'], ['Thu 7 Jan', 'Thu 7 Jan'], ['Fri 8 Jan', 'Fri 8 Jan']];
+const TIMES = [['8 am to 12 pm', '8 am to 12 pm'], ['12 to 5 pm', '12 to 5 pm']];
+const START = {
+  address: { street: 'Level 2, 48 Harbour Street', suburb: 'Newcastle', postcode: '2300' },
+  time: { day: 'Thu 7 Jan', hours: '8 am to 12 pm' },
+  contact: { person: 'Priya Raman', phone: '0491 570 156' },
+  assembly: { build: 'yes' },
+  invoice: { mail: 'accounts@northside.example', po: 'PO4471' },
+  notes: { note: '' }
+};
+/* Each row: its name, how its value reads when closed, and its fields */
+const ROWS = {
+  address: { name: 'Address', say: (d) => `${d.street}, ${d.suburb} ${d.postcode}`, need: ['street', 'suburb', 'postcode'],
+    form: (d) => `<div class="ui-fields">${field('street', 'Street', d.street, { need: 'Enter the street and number' })}${field('suburb', 'Suburb', d.suburb, { cls: 'is-half', need: 'Enter the suburb' })}${field('postcode', 'Postcode', d.postcode, { cls: 'is-half is-keep', attrs: 'inputmode="numeric" maxlength="4"', need: 'Enter 4 digits' })}</div>` },
+  time: { name: 'Delivery time', say: (d) => `${d.day}, ${d.hours}`, need: [], form: (d) => pick('day', 'Day', d.day, DAYS) + pick('hours', 'Time', d.hours, TIMES) },
+  contact: { name: 'Contact on the day', say: (d) => d.person ? `${d.person}, ${d.phone}` : '', none: 'Not set. The driver needs somebody to call', must: true, need: ['person', 'phone'],
+    form: (d) => `<div class="ui-fields">${field('person', 'Name', d.person, { cls: 'is-half', need: 'Enter a name' })}${field('phone', 'Mobile number', d.phone, { cls: 'is-half', attrs: 'type="tel"', need: 'Enter a mobile number' })}</div>` },
+  assembly: { name: 'Assembly', say: (d) => d.build === 'yes' ? 'Put together for you, $294.00' : 'You put them together, free', need: [],
+    form: (d) => pick('build', 'Who puts the 6 chairs together?', d.build, [['yes', 'We do, at your office', '$49.00 a chair, $294.00 in all'], ['no', 'You do', 'Free. About 15 minutes a chair']]) },
+  invoice: { name: 'Invoice', say: (d) => d.mail + (d.po ? `, order number ${d.po}` : ''), need: ['mail'],
+    form: (d) => `<div class="ui-fields">${field('mail', 'Send it to', d.mail, { attrs: 'type="email"', need: 'Enter an email address' })}${field('po', 'Purchase order number', d.po, { optional: true })}</div>` },
+  notes: { name: 'Delivery notes', say: (d) => d.note, none: 'None', need: [], form: (d) => field('note', 'Notes for the driver', d.note, { attrs: 'placeholder="Dock hours, lift, parking"' }) }
+};
+let data, drafts, openId, still = 0, fail = false;
+
+$('rows').innerHTML = Object.entries(ROWS).map(([id, r]) => `<div class="row" id="row-${id}"><div class="head"><h3><button type="button" id="b-${id}" data-row="${id}" aria-expanded="false" aria-controls="p-${id}" aria-describedby="v-${id} m-${id}">${r.name}</button></h3><span class="value" id="v-${id}"></span><span class="mark" id="m-${id}"></span><i data-ui-icon="chevron-down sm"></i></div><div class="panel" id="p-${id}" hidden></div></div>`).join('');
+
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const read = (id) => { const f = $('p-' + id).querySelector('form'), out = { ...data[id] }; if (f) new FormData(f).forEach((v, k) => { out[k] = v.trim(); }); return out; };
+
+function head(id, mark) {
+  const r = ROWS[id], text = r.say(data[id]), v = $('v-' + id), m = $('m-' + id);
+  v.textContent = text || r.none; v.classList.toggle('is-none', !text);
+  $('row-' + id).classList.toggle('is-open', openId === id);
+  $('b-' + id).setAttribute('aria-expanded', openId === id);
+  if (mark === 'saved') m.innerHTML = ui.icon('check', 'sm') + 'Saved';
+  else if (openId !== id && drafts[id]) m.innerHTML = '<span class="ui-badge ui-badge--warn">Not saved</span>';
+  else if (!text && r.must) m.innerHTML = '<span class="ui-badge ui-badge--warn">Needed</span>';
+  else m.textContent = '';
+}
+function close(id, keep) {
+  if (!id) return;
+  if (keep) { const now = read(id); same(now, data[id]) ? delete drafts[id] : drafts[id] = now; } else delete drafts[id];
+  openId = null; $('p-' + id).hidden = true; $('p-' + id).innerHTML = ''; head(id);
+}
+function open(id, focus) {
+  close(openId, true);
+  openId = id;
+  const p = $('p-' + id);
+  p.innerHTML = `<form novalidate data-form="${id}" aria-labelledby="b-${id}">${ROWS[id].form(drafts[id] || data[id])}<div class="ui-alert ui-alert--bad" data-fail hidden role="alert"></div><div class="acts"><button class="ui-btn ui-btn--primary"><span>Save</span></button><button class="ui-btn" type="button" data-cancel>Cancel</button></div></form>`;
+  p.hidden = false; head(id);
+  if (focus && !matchMedia('(prefers-reduced-motion: reduce)').matches) p.animate([{ height: 0, overflow: 'clip' }, { height: p.offsetHeight + 'px', overflow: 'clip' }], { duration: 180, easing: 'cubic-bezier(.2,.8,.2,1)' });
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-row]');
+  /* Rows move up when one closes: a second press on Save must not open the row that slid under it */
+  if (b) { if (e.detail && Date.now() < still) return; b.dataset.row === openId ? close(openId, true) : open(b.dataset.row, true); return; }
+  if (e.target.closest('[data-cancel]')) { const id = openId; close(id); still = Date.now() + 500; $('b-' + id).focus(); }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openId && e.target.closest('.panel')) { const id = openId; close(id, true); $('b-' + id).focus(); } });
+document.addEventListener('submit', (e) => {
+  const f = e.target.closest('[data-form]'); if (!f) return;
+  e.preventDefault();
+  const save = f.querySelector('.ui-btn--primary'); if (save.getAttribute('aria-busy') === 'true') return;
+  const id = f.dataset.form, now = read(id);
+  const bad = ROWS[id].need.filter((k) => !now[k] || k === 'postcode' && !/^\d{4}$/.test(now[k]) || k === 'mail' && !/^\S+@\S+\.\S+$/.test(now[k]) || k === 'phone' && now[k].replace(/\D/g, '').length < 8);
+  ROWS[id].need.forEach((k) => mark(k, bad.includes(k)));
+  if (bad.length) { $(bad[0]).focus(); return; }
+  save.setAttribute('aria-busy', 'true');
+  setTimeout(() => {
+    if (openId !== id || !save.isConnected) return;
+    if (fail) { fail = false; save.removeAttribute('aria-busy'); failed(f); return; }
+    const before = data[id];
+    data[id] = now; close(id); still = Date.now() + 500;
+    if (same(before, now)) { $('b-' + id).focus(); return; }
+    head(id, 'saved'); $('b-' + id).focus({ preventScroll: true });
+    ui.toast(`${ROWS[id].name} saved`, { action: 'Undo', onAction() { data[id] = before; head(id); } });
+  }, 350);
+});
+function failed(f) { const a = f.querySelector('[data-fail]'); a.hidden = false; a.innerHTML = `${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Not saved</p><p>The connection dropped. Your changes are still here, so you can save again.</p></div>`; }
+function mark(k, bad) { const i = $(k); i.toggleAttribute('aria-invalid', bad); if (bad) { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', k + '-e'); } else i.removeAttribute('aria-describedby'); $(k + '-e').hidden = !bad; }
+document.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') && e.target.value.trim()) mark(e.target.id, false); });
+
+document.addEventListener('ui:state', ({ detail: { state } }) => {
+  if (openId) close(openId);
+  data = structuredClone(START); drafts = {}; fail = false;
+  if (state === 'not-set') data.contact = { person: '', phone: '' };
+  if (state === 'changed') data.time = { day: 'Fri 8 Jan', hours: '12 to 5 pm' };
+  if (state === 'not-saved') drafts.time = { day: 'Tue 5 Jan', hours: '12 to 5 pm' };
+  Object.keys(ROWS).forEach((id) => head(id, state === 'changed' && id === 'time' ? 'saved' : ''));
+  if (state === 'default' || state === 'failed') open('time');
+  if (state === 'failed') { $('p-time').querySelector('[value="Fri 8 Jan"]').checked = true; failed($('p-time').querySelector('form')); }
+});
+</script>
+</body>
+</html>

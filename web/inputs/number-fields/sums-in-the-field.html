@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sums in the field: extra costs on an order</title>
+<title>Math in the field</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .stage { max-width: 440px; margin: 0 auto; padding: 40px 20px 48px; display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
-  .stage > header p { margin: 2px 0 0; }
-  .fields { display: grid; gap: var(--sp-5); padding: var(--sp-5); }
+  .stage { max-width: 420px; margin: 0 auto; padding: 48px 24px; display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); }
+  .cap { display: block; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  body { background: var(--surface); }
+  @media (max-width: 480px) { .stage { padding: 24px 16px; } }
+  .stage { max-width: 640px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--sp-8); }
   .msg { display: flex; flex-wrap: wrap; gap: 4px 16px; min-height: 18px; }
   .msg > p { flex: 1 0 100%; }
   .msg .ui-btn--link { height: 24px; font-size: var(--fs-13); padding: 0; }
@@ -22,21 +24,11 @@
   /* A number pad has no signs, so a phone gets them as keys under the field in use */
   .keys { display: none; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
   .keys .ui-btn { padding: 0; font-size: var(--fs-16); }
-  .total { display: flex; align-items: baseline; justify-content: space-between; padding: var(--sp-4) var(--sp-5); border-top: 1px solid var(--line); }
-  .total b { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; }
-  .ui-card__foot { padding-inline: var(--sp-5); justify-content: flex-end; }
   @media (pointer: coarse), (max-width: 640px) { .ui-field:has(input:focus) .keys, .keys:focus-within { display: grid; } }
-  @media (max-width: 480px) { .stage { padding: 20px 16px 40px; } .fields { padding: var(--sp-4); } .total, .ui-card__foot { padding-inline: var(--sp-4); } .ui-card__foot > .ui-btn { flex: 1; } }
 </style>
 </head>
 <body>
-<main class="stage">
-  <header><h1 class="ui-title">Extra costs</h1><p class="ui-muted">Order 1187, Low Meadow Farm. Type an amount, or a sum such as 12*4.5.</p></header>
-  <form class="ui-card" id="form" novalidate>
-    <div class="fields" id="fields"></div>
-    <div class="total"><span id="t-l">Extra costs, before GST</span><b class="ui-num" id="total"></b></div>
-    <div class="ui-card__foot"><button class="ui-btn ui-btn--primary" id="go">Add to order</button></div>
-  </form>
+<main class="stage" id="fields">
 </main>
 <script>
   const $ = (id) => document.getElementById(id);
@@ -76,7 +68,7 @@
     if (kind === 'bad') $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid');
     if (kind !== 'help') hf.announce(text);
   }
-  const rows = [{ id: 'freight', name: 'Freight', n: null, sum: '' }, { id: 'clean', name: 'Cleaning and bagging', n: 45, sum: '' }, { id: 'pallets', name: 'Pallets', n: null, sum: '' }];
+  const rows = [{ id: 'materials', name: 'Materials', cap: 'While you type', n: null, sum: '' }, { id: 'travel', name: 'Travel', cap: 'After you leave', n: null, sum: '' }];
   const SIGN = { '*': '×', x: '×', X: '×', '×': '×', '·': '×', '/': '÷', ':': '÷', '÷': '÷', '+': '+', '-': '−', '−': '−', '–': '−', '(': '(', ')': ')', '%': '%' };
   const NAME = { '×': 'times', '÷': 'divided by', '+': 'plus', '−': 'minus', '(': 'open bracket', ')': 'close bracket', '%': 'percent' };
 
@@ -118,9 +110,8 @@
   /** The part that already makes sense: "12*4.5+" is 54 so far. */
   const soFar = (text) => { for (let k = text.length - 1; k > 0; k--) { const r = work(text.slice(0, k)); if ('n' in r) return r; } return null; };
 
-  $('fields').innerHTML = rows.map((r) => `<div class="ui-field"><label class="ui-label" for="${r.id}">${r.name}</label><div class="ui-control"><span class="ui-control__affix" aria-hidden="true">$</span><input class="ui-input ui-input--num" id="${r.id}" inputmode="decimal" autocomplete="off" aria-describedby="${r.id}-m"></div><div class="keys" role="group" aria-label="Signs">${['+', '−', '×', '÷', '%', '(', ')'].map((k) => `<button class="ui-btn" type="button" tabindex="-1" data-key="${k}" aria-label="${NAME[k]}">${k}</button>`).join('')}</div><div class="msg" id="${r.id}-m"></div></div>`).join('');
+  $('fields').innerHTML = rows.map((r) => `<div class="ui-field"><span class="cap">${r.cap}</span><label class="ui-label" for="${r.id}">${r.name}</label><div class="ui-control ui-control--xl"><span class="ui-control__affix" aria-hidden="true">$</span><input class="ui-input ui-input--num" id="${r.id}" inputmode="decimal" autocomplete="off" aria-describedby="${r.id}-m"></div><div class="keys" role="group" aria-label="Signs">${['+', '−', '×', '÷', '%', '(', ')'].map((k) => `<button class="ui-btn" type="button" tabindex="-1" data-key="${k}" aria-label="${NAME[k]}">${k}</button>`).join('')}</div><div class="msg" id="${r.id}-m"></div></div>`).join('');
 
-  const total = () => { const bad = rows.some((r) => r.error); $('total').textContent = `$${fmt(rows.reduce((t, r) => t + (r.error ? 0 : r.n ?? 0), 0))}`; $('t-l').textContent = bad ? 'Without the one to fix' : 'Extra costs, before GST'; };
   function answer(r, text, value) {
     const p = Object.assign(document.createElement('p'), { className: 'ui-help' }), b = document.createElement('b');
     b.textContent = value; p.append(text, b); $(r.id + '-m').replaceChildren(p); $(r.id).removeAttribute('aria-invalid');
@@ -129,8 +120,8 @@
   function rest(r) {
     const el = $(r.id); if (r.n === null) { $(r.id + '-m').replaceChildren(); return; }
     const exact = r.sum ? work(r.sum).n : r.n, cut = round(exact) !== round(exact, 8);
-    if (r.sum) put(r.id, 'help', `From ${pretty(r.sum)}${cut ? `, rounded from ${exact.toLocaleString('en-AU', { maximumFractionDigits: 4 })}` : ''}${r.n < 0 ? '. Below zero, so it comes off the order' : ''}`);
-    else if (r.n < 0) put(r.id, 'help', 'Below zero, so it comes off the order.'); else $(r.id + '-m').replaceChildren();
+    if (r.sum) put(r.id, 'help', `From ${pretty(r.sum)}${cut ? `, rounded from ${exact.toLocaleString('en-AU', { maximumFractionDigits: 4 })}` : ''}${r.n < 0 ? '. Below zero, so it is a credit' : ''}`);
+    else if (r.n < 0) put(r.id, 'help', 'Below zero, so it is a credit.'); else $(r.id + '-m').replaceChildren();
     el.removeAttribute('aria-invalid');
   }
   /** While typing: the result under the field. Nothing is called wrong before the person has finished. */
@@ -149,9 +140,9 @@
       r.error = true; const s = soFar(text), acts = [];
       if (w.open) { const closed = text + ')'.repeat((text.match(/\(/g) ?? []).length - (text.match(/\)/g) ?? []).length); if ('n' in work(closed)) acts.push(['Close it', () => { el.value = closed; settle(r); }]); }
       else if (s && !/zero/.test(w.error ?? '')) acts.push([`Use $${fmt(round(s.n))}`, () => { el.value = String(round(s.n)); settle(r); }]);
-      put(r.id, 'bad', w.error ?? 'That is too large for a cost.', acts); return total();
+      put(r.id, 'bad', w.error ?? 'That is too large.', acts); return;
     }
-    rest(r); total();
+    rest(r);
   }
   for (const r of rows) {
     const el = $(r.id); let start;
@@ -159,28 +150,21 @@
     el.addEventListener('input', () => typing(r));
     leaving.on(el, () => settle(r));
     el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') { // The first Enter works out the sum, the next one sends the form
+      if (e.key === 'Enter') { // Enter works out the sum. In a form, a second Enter sends it
         const w = work(el.value); if (w.sum || (!w.empty && !('n' in w))) { e.preventDefault(); settle(r); if (!r.error) { el.select(); hf.announce(`${fmt(r.n)}, ${$(r.id + '-m').textContent}`); } }
-      } else if (e.key === 'Escape') { e.preventDefault(); r.n = start.n; r.sum = start.sum; r.error = false; el.value = r.n === null ? '' : fmt(r.n); rest(r); total(); el.select(); }
+      } else if (e.key === 'Escape') { e.preventDefault(); r.n = start.n; r.sum = start.sum; r.error = false; el.value = r.n === null ? '' : fmt(r.n); rest(r); el.select(); }
     });
   }
   document.querySelectorAll('[data-key]').forEach((b) => {
     b.addEventListener('pointerdown', (e) => e.preventDefault()); b.addEventListener('mousedown', (e) => e.preventDefault());
     b.addEventListener('click', () => { const el = b.closest('.ui-field').querySelector('input'); el.focus(); el.setRangeText(b.dataset.key, el.selectionStart, el.selectionEnd, 'end'); el.dispatchEvent(new Event('input', { bubbles: true })); });
   });
-  $('form').addEventListener('submit', (e) => {
-    e.preventDefault(); leaving.flush(); rows.forEach((r) => { if (document.activeElement === $(r.id) || r.error) settle(r); });
-    const bad = rows.find((r) => r.error); if (bad) return $(bad.id).focus();
-    ui.toast(rows.some((r) => r.n !== null) ? `${$('total').textContent} added to order 1187` : 'No extra costs added');
-  });
   addEventListener('DOMContentLoaded', () => {
-    const [freight] = rows, type = (t) => { $('freight').value = t; }; $('clean').value = '45.00';
-    if (ui.state === 'typing') { $('freight').focus({ preventScroll: true }); type('12*4.5+20'); typing(freight); }
-    else if (ui.state === 'half-typed') { $('freight').focus({ preventScroll: true }); type('12*4.5+'); typing(freight); }
-    else if (ui.state === 'invalid') { type('(12*4.5+20'); settle(freight); }
-    else if (ui.state === 'rounded') { type('100/3'); settle(freight); }
-    else { type('12*4.5+20'); settle(freight); }
-    total();
+    const [first, second] = rows, type = (r, t) => { $(r.id).value = t; }, box = $(first.id).parentElement;
+    type(second, '3*28.5'); settle(second);
+    type(first, { unfinished: '12*45+', invalid: '(12*45+20', rounded: '100/3' }[ui.state] ?? '12*45+20');
+    if (ui.state === 'invalid' || ui.state === 'rounded') { document.querySelector('.cap').textContent = 'After you leave'; settle(first); }
+    else { typing(first); box.classList.add('is-focus'); addEventListener('focusin', (e) => { box.classList.remove('is-focus'); if (e.target !== $(first.id)) settle(first); }, { once: true }); }
   });
 </script>
 </body>

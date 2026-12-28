@@ -408,7 +408,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- settings-pages (not in the index yet)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
 - record-pages (not in the index yet)
 - form-layouts (not in the index yet)
 - stock-control (not in the index yet)

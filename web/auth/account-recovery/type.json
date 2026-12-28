@@ -1,27 +1,111 @@
 {
   "id": "account-recovery",
-  "name": "Password reset and ended sessions",
+  "name": "Password reset and session timeout",
   "section": "auth",
-  "job": "Get back in after forgetting a password, or carry on after being signed out, without losing what you were doing.",
-  "summary": "Reset by link or by code, sign in again over the page, a timeout warning, and a PIN lock for shared desks.",
+  "job": "Get back in after forgetting your password or being signed out.",
+  "summary": "Reset by email link or code, session expired and timeout dialogs, and a PIN lock screen.",
   "usefulness": 80,
-  "aka": ["forgot password", "reset password", "password recovery", "reset link", "reset code", "session timeout", "session expired", "idle timeout", "re-authentication", "lock screen", "signed out"],
-  "tags": ["account", "password", "email", "session", "security", "timeout"],
+  "aka": [
+    "forgot password",
+    "reset password",
+    "password recovery",
+    "reset link",
+    "reset code",
+    "session timeout",
+    "session expired",
+    "idle timeout",
+    "auto sign-out",
+    "re-authentication",
+    "sign in again",
+    "lock screen",
+    "PIN lock",
+    "switch user"
+  ],
+  "tags": [
+    "account",
+    "password",
+    "email",
+    "session",
+    "security",
+    "timeout"
+  ],
   "decide": [
-    { "if": "People sign in with a password, at all", "use": "link-in-the-mail", "because": "Somebody forgets every day. The emailed link is the one flow everybody knows, and it works from any page and any device." },
-    { "if": "People write or fill in things that take longer than a minute", "use": "sign-in-again-in-place", "because": "A session can end at any time: a changed password, a long weekend, a server update. A small sign-in over the page keeps the words that a redirect would throw away. Build it beside whichever reset you choose." },
-    { "if": "They forget in the middle of something: a checkout, a booking, a sign-up in an app", "use": "code-on-the-same-page", "because": "The basket stays in view and there is no second tab to get lost in. It also needs no deep link in a mobile or desktop app." },
-    { "if": "The page shows money or health, and the computer may be shared", "use": "about-to-sign-out", "because": "An open page is the risk, so time has to end it. The warning and the saved draft make that bearable." },
-    { "if": "Several people take turns at one till, counter or ward computer all day", "use": "quick-lock", "because": "Full sign-in forty times a day ends in one shared password. Four digits are quick enough that people really do lock." }
+    {
+      "if": "People sign in with a password",
+      "use": "link-in-the-mail",
+      "because": "Somebody forgets every day, and everybody knows this flow. Build it first."
+    },
+    {
+      "if": "People fill in or write things that take a while",
+      "use": "sign-in-again-in-place",
+      "because": "Sessions end for many reasons. Signing in over the page keeps what they typed. Build it beside the reset."
+    },
+    {
+      "if": "They forget in the middle of a checkout, or you make an app",
+      "use": "code-on-the-same-page",
+      "because": "The order stays in view, and there is no second tab or deep link."
+    },
+    {
+      "if": "The page shows money, health or addresses on shared computers",
+      "use": "about-to-sign-out",
+      "because": "An open page is the risk, so quiet time has to end it. The warning and the saved draft make that bearable."
+    },
+    {
+      "if": "Several people take turns at one till or counter",
+      "use": "quick-lock",
+      "because": "Four digits are quick enough that people really lock, and everybody works under their own name."
+    }
   ],
   "compare": {
-    "criteria": ["When it appears", "Your place in the task", "What proves it is you", "Fails when", "Work left open", "Works on a phone"],
+    "criteria": [
+      "When it appears",
+      "Do you leave the page?",
+      "What proves it is you",
+      "Work left open",
+      "Main weakness",
+      "On a phone"
+    ],
     "rows": {
-      "link-in-the-mail": ["You press Forgot", "Left, and found again through the link", "Access to your email", "The email is slow, or lands on another device", "Saved on the account, opened after the reset", "Well, but it goes page, email, new page"],
-      "sign-in-again-in-place": ["The session is already gone, and you save or go on", "Never left", "Your password, or a code", "The page is closed before signing in", "Stays on the screen, then saves by itself", "Very well, a sheet over the page"],
-      "code-on-the-same-page": ["You press Forgot in the middle of a task", "Never left", "Access to your email", "The email is slow, or the code is mistyped", "Beside the form the whole time", "Very well, the code is offered above the keyboard"],
-      "about-to-sign-out": ["After 13 quiet minutes", "Kept if you answer, reopened if you do not", "Being there, or your password", "The limit is so short that it interrupts reading", "Saved as you type, hidden, then restored", "Well, though phones lock themselves"],
-      "quick-lock": ["You press Lock, or after 2 quiet minutes", "Hidden and untouched", "Four digits or a fingerprint", "People share their PIN", "Everybody keeps their own", "Fair. Made for a shared screen"]
+      "link-in-the-mail": [
+        "You press Forgot password",
+        "Yes, through your email",
+        "Access to your email",
+        "Opens again after the reset",
+        "The email can be slow",
+        "Good"
+      ],
+      "sign-in-again-in-place": [
+        "Session gone, and you press Save",
+        "No, a dialog over it",
+        "Password or emailed code",
+        "Stays on screen, then saves",
+        "Page stays readable while signed out",
+        "Very good, a sheet"
+      ],
+      "code-on-the-same-page": [
+        "You press Forgot password",
+        "No",
+        "Access to your email",
+        "Stays beside the form",
+        "Six digits to copy over",
+        "Very good, code is offered"
+      ],
+      "about-to-sign-out": [
+        "After 13 quiet minutes",
+        "Only if you do not answer",
+        "One press, or your password",
+        "Saved, hidden, then restored",
+        "Interrupts people who are reading",
+        "Fair, phones lock themselves"
+      ],
+      "quick-lock": [
+        "Lock button, or 2 quiet minutes",
+        "It is hidden, not closed",
+        "Four digits or a fingerprint",
+        "Everybody keeps their own",
+        "PINs get shared",
+        "Fair, made for shared screens"
+      ]
     }
   },
   "smallVariations": [
@@ -47,43 +131,165 @@
     "Keeping the draft only in the browser of a shared computer. The next person can open it.",
     "A timeout on a product that holds nothing private. It only teaches people to resent you."
   ],
-  "usedIn": ["checkouts", "point-of-sale", "slot-pickers", "banking-screen", "health-screen"],
-  "goesWith": ["sign-in", "sign-up", "extra-checks", "profile-security", "saving-changes", "dialogs"],
+  "usedIn": [
+    "checkouts",
+    "point-of-sale",
+    "banking-screen",
+    "health-screen"
+  ],
+  "goesWith": [
+    "sign-in",
+    "sign-up",
+    "extra-checks",
+    "profile-security",
+    "saving-changes",
+    "dialogs"
+  ],
   "sources": [
-    { "title": "Forgot Password Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html", "publisher": "OWASP", "howUsed": "Same message and same response time whether or not the account exists, single-use tokens that expire, limits on requests, an email after the change, ending other sessions. It advises against signing people in automatically, which we name as a trade-off.", "accessed": "2026-12-28", "verified": true },
-    { "title": "Service timeout", "url": "https://design.tax.service.gov.uk/hmrc-design-patterns/service-timeout/", "publisher": "HM Revenue & Customs", "howUsed": "Time out after 15 quiet minutes, warn at 13 in a dialog, Escape means stay, then a signed-out page that says whether the answers were saved.", "accessed": "2026-12-28", "verified": true },
-    { "title": "Manage a session timeout", "url": "https://design-system.dwp.gov.uk/patterns/manage-a-session-timeout", "publisher": "DWP Design System", "howUsed": "Warn at least 2 minutes before the end, and only end a session when security or resources need it.", "accessed": "2026-12-28", "verified": true },
-    { "title": "Understanding 2.2.1: Timing Adjustable", "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html", "publisher": "W3C", "howUsed": "A person gets at least 20 seconds to extend a limit with one simple action, and may do so at least ten times.", "accessed": "2026-12-28", "verified": true },
-    { "title": "Understanding 2.2.5: Re-authenticating", "url": "https://www.w3.org/WAI/WCAG22/Understanding/re-authenticating.html", "publisher": "W3C", "howUsed": "After signing in again people continue without losing what they entered. Its examples are a checkout restored to the same stage and an email kept open while signing in elsewhere.", "accessed": "2026-12-28", "verified": true },
-    { "title": "wp_auth_check_html()", "url": "https://developer.wordpress.org/reference/functions/wp_auth_check_html/", "product": "WordPress", "publisher": "WordPress", "howUsed": "The admin puts a sign-in dialog over the page when somebody is no longer signed in, with a close button, so the page underneath stays.", "accessed": "2026-12-28", "verified": true },
-    { "title": "Announcing 6-digit codes for email verification and password recovery", "url": "https://appwrite.io/blog/post/announcing-verification-and-recovery-codes", "product": "Appwrite", "publisher": "Appwrite", "howUsed": "Why a code beside the link: recovery happens inside the app, with no redirect page or deep link. Codes last 15 minutes and work once.", "accessed": "2026-12-28", "verified": true },
-    { "title": "Reset a forgotten password", "url": "https://evolve.unic.ac.cy/help/system/reset-a-forgotten-password.md", "product": "Evolve", "publisher": "University of Nicosia", "howUsed": "Six-digit code and new password on one page, one neutral message for every address, and a newest-message rule when sending again.", "accessed": "2026-12-28", "verified": true },
-    { "title": "Managing Shopify POS PINs", "url": "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/manage-your-shopify-pos-pin", "product": "Shopify POS", "publisher": "Shopify", "howUsed": "A full sign-in opens the device once, then each person unlocks with their own PIN and their actions are recorded under their name.", "accessed": "2026-12-28", "verified": true },
-    { "title": "Customizing the Shopify POS lock screen", "url": "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/customize-pos/lock-screen", "product": "Shopify POS", "publisher": "Shopify", "howUsed": "The lock screen comes after quiet time or after a sale, and carries the shop's own logo and background.", "accessed": "2026-12-28", "verified": true },
-    { "title": "Lock Screen", "url": "https://help.ovation.us/topic/posapp/lock-screen/register", "product": "Ovation POS", "publisher": "Ovation", "howUsed": "Lock button at the top of every screen, lock and PIN as the quick way to switch users, and back to the full sign-in after ten wrong PINs.", "accessed": "2026-12-28", "verified": true },
-    { "title": "Login pattern", "url": "https://www.carbondesignsystem.com/patterns/login-pattern/", "publisher": "IBM Carbon", "howUsed": "Somebody signed out for inactivity returns to the last page they were on.", "accessed": "2026-12-28", "verified": true },
-    { "title": "Passwords", "url": "https://design-system.service.gov.uk/patterns/passwords/", "publisher": "GOV.UK Design System", "howUsed": "Allow paste, set no maximum length, refuse common passwords, do not force regular changes.", "accessed": "2026-12-28", "verified": true }
+    {
+      "title": "Forgot Password Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html",
+      "publisher": "OWASP",
+      "howUsed": "Same message and same response time whether or not the account exists, single-use tokens that expire, limits on requests, an email after the change, ending other sessions. It advises against signing people in automatically, which we name as a trade-off.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Service timeout",
+      "url": "https://design.tax.service.gov.uk/hmrc-design-patterns/service-timeout/",
+      "publisher": "HM Revenue & Customs",
+      "howUsed": "Time out after 15 quiet minutes, warn at 13 in a dialog, Escape means stay, then a signed-out page that says whether the answers were saved.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Manage a session timeout",
+      "url": "https://design-system.dwp.gov.uk/patterns/manage-a-session-timeout",
+      "publisher": "DWP Design System",
+      "howUsed": "Warn at least 2 minutes before the end, and only end a session when security or resources need it.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Understanding 2.2.1: Timing Adjustable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html",
+      "publisher": "W3C",
+      "howUsed": "A person gets at least 20 seconds to extend a limit with one simple action, and may do so at least ten times.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Understanding 2.2.5: Re-authenticating",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/re-authenticating.html",
+      "publisher": "W3C",
+      "howUsed": "After signing in again people continue without losing what they entered. Its examples are a checkout restored to the same stage and an email kept open while signing in elsewhere.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "wp_auth_check_html()",
+      "url": "https://developer.wordpress.org/reference/functions/wp_auth_check_html/",
+      "product": "WordPress",
+      "publisher": "WordPress",
+      "howUsed": "The admin puts a sign-in dialog over the page when somebody is no longer signed in, with a close button, so the page underneath stays.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Announcing 6-digit codes for email verification and password recovery",
+      "url": "https://appwrite.io/blog/post/announcing-verification-and-recovery-codes",
+      "product": "Appwrite",
+      "publisher": "Appwrite",
+      "howUsed": "Why a code beside the link: recovery happens inside the app, with no redirect page or deep link. Codes last 15 minutes and work once.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Reset a forgotten password",
+      "url": "https://evolve.unic.ac.cy/help/system/reset-a-forgotten-password.md",
+      "product": "Evolve",
+      "publisher": "University of Nicosia",
+      "howUsed": "Six-digit code and new password on one page, one neutral message for every address, and a newest-message rule when sending again.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Managing Shopify POS PINs",
+      "url": "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/manage-your-shopify-pos-pin",
+      "product": "Shopify POS",
+      "publisher": "Shopify",
+      "howUsed": "A full sign-in opens the device once, then each person unlocks with their own PIN and their actions are recorded under their name.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Customizing the Shopify POS lock screen",
+      "url": "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/customize-pos/lock-screen",
+      "product": "Shopify POS",
+      "publisher": "Shopify",
+      "howUsed": "The lock screen comes after quiet time or after a sale, and carries the shop's own logo and background.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Lock Screen",
+      "url": "https://help.ovation.us/topic/posapp/lock-screen/register",
+      "product": "Ovation POS",
+      "publisher": "Ovation",
+      "howUsed": "Lock button at the top of every screen, lock and PIN as the quick way to switch users, and back to the full sign-in after ten wrong PINs.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Login pattern",
+      "url": "https://www.carbondesignsystem.com/patterns/login-pattern/",
+      "publisher": "IBM Carbon",
+      "howUsed": "Somebody signed out for inactivity returns to the last page they were on.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Passwords",
+      "url": "https://design-system.service.gov.uk/patterns/passwords/",
+      "publisher": "GOV.UK Design System",
+      "howUsed": "Allow paste, set no maximum length, refuse common passwords, do not force regular changes.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
   ],
   "variants": [
     {
       "id": "link-in-the-mail",
-      "name": "Emailed reset link",
+      "name": "Password reset by email link",
       "usefulness": 80,
-      "idea": "Give your email, open a link that works once, choose a new password, and land signed in where you left off.",
+      "idea": "Give your email, open the link, choose a new password, and you are signed in.",
       "bestFor": "Nearly every product with passwords. The default, and the one to build first.",
       "avoidWhen": "People are in the middle of a checkout, use an app where links open the wrong place, or share a mailbox.",
       "tradeoffs": {
-        "gains": ["Everybody has done it before", "Nothing to copy or type from the email", "The link opens on any device and from any page", "One page per question, so little can go wrong on each"],
-        "costs": ["You leave the page, and often end up with two tabs", "Hangs on the email arriving", "Work mail filters sometimes open the link first and use it up", "Four screens for one new password"]
+        "gains": [
+          "Everybody has done it before",
+          "Nothing to copy or type from the email",
+          "The link opens on any device and from any page",
+          "One page per question, so little can go wrong on each"
+        ],
+        "costs": [
+          "You leave the page, and often end up with two tabs",
+          "Hangs on the email arriving",
+          "Work mail filters sometimes open the link first and use it up",
+          "Four screens for one new password"
+        ]
       },
-      "seenIn": ["Account services that follow OWASP's advice, where the emailed URL token is called the simplest and fastest way", "Ready-made forgot-password pages in Mantine UI and Untitled UI"],
+      "seenIn": [
+        "Account services that follow OWASP's advice, where the emailed URL token is called the simplest and fastest way",
+        "Ready-made forgot-password pages in Mantine UI and Untitled UI"
+      ],
       "spec": {
         "anatomy": [
           "Ask page: logo, title \"Forgot your password?\", one line on what will happen, email field, one filled button \"Email me a link\", quiet link back to sign in. On a wide screen a picture fills the other half.",
           "Sent page: title \"Look in your email\", a line with the address, how often the link works and until when, then \"Send again\" and \"Use another address\". Below a line, once 30 seconds have passed: \"No email yet?\" with three numbered things to try.",
           "The email: who it is from, when it was asked for, one button, until when it works, and what to do if it was not you.",
           "Dead link page: title that says which kind of dead, one line of explanation, the address half hidden, a filled button \"Email me a new link\", and a link to sign in.",
-          "New password page: title, for which account, one password field with a show button, the one rule under it, a filled button named after what comes next (\"Save and carry on booking\").",
+          "New password page: title, for which account, one password field with a show button, the one rule under it, a filled button named after what comes next (\"Save and sign in\").",
           "Landing: the page they were on before, with a message on top: saved, signed in, and on how many devices they were signed out."
         ],
         "flow": [
@@ -94,7 +300,7 @@
           "They are signed in and back on the page they came from, with their half-finished work open. The message on top names the devices that were signed out when asked."
         ],
         "behaviour": [
-          "The answer on the page is the same, and takes as long, for known and unknown addresses. An unknown address gets an email too: there is no account here, try the one your receipts go to.",
+          "The answer on the page is the same, and takes as long, for known and unknown addresses. An unknown address gets an email too: there is no account here, try the one your order confirmations go to.",
           "A link works once and for 60 minutes. The page and the email both give the clock time it ends, not a number of minutes.",
           "Asking again makes every older link dead. Opening an older one says that a newer one exists.",
           "\"Send again\" is off for 30 seconds and shows the seconds inside its own label. When it turns on, the help appears under it, so nothing above moves.",
@@ -129,7 +335,7 @@
           "autocomplete is username on the email and new-password on the password, with the email in the same form so a password manager saves the pair."
         ],
         "copy": [
-          "Never confirm an account: \"If tamsin@okonkwo.example has an account, a link is on its way.\"",
+          "Never confirm an account: \"If priya@ramancole.example has an account, a link is on its way.\"",
           "Give the end as a time: \"It works once, until 3:14 pm.\"",
           "Count what is missing: \"Too short. Add 3 more characters.\"",
           "Say what else happened: \"To be safe, we signed you out on 2 other devices.\"",
@@ -137,28 +343,65 @@
         ]
       },
       "equivalents": [
-        { "formFactor": "phone", "ref": "account-recovery/code-on-the-same-page", "how": "In an app a code beats a link: no browser opens and no deep link can miss. The system offers the code above the keyboard." },
-        { "formFactor": "tv", "ref": "", "how": "No reset on the TV. Show a short web address and a code, and let the phone do the typing." },
-        { "formFactor": "email", "ref": "", "how": "The email is half of the flow: sender people recognise, one button, the end time, and what to do if it was not you." }
+        {
+          "formFactor": "phone",
+          "ref": "account-recovery/code-on-the-same-page",
+          "how": "In an app a code beats a link: no browser opens and no deep link can miss. The system offers the code above the keyboard."
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "No reset on the TV. Show a short web address and a code, and let the phone do the typing."
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The email is half of the flow: sender people recognise, one button, the end time, and what to do if it was not you."
+        }
       ],
-      "alternatives": ["account-recovery/code-on-the-same-page", "sign-in/link-by-email"],
-      "states": ["ask", "sent", "no-email", "used", "expired", "new-password", "back-in"],
+      "alternatives": [
+        "account-recovery/code-on-the-same-page",
+        "sign-in/link-by-email"
+      ],
+      "states": [
+        "ask",
+        "sent",
+        "no-email",
+        "used",
+        "expired",
+        "new-password",
+        "back-in"
+      ],
       "height": 760,
       "width": "full",
-      "apps": ["any"]
+      "apps": [
+        "any"
+      ]
     },
     {
       "id": "sign-in-again-in-place",
-      "name": "Sign in again over the page",
+      "name": "Session expired dialog",
       "usefulness": 66,
-      "idea": "The session is gone but the page is not: a small sign-in opens over it when you save, then the save goes through.",
+      "idea": "Your session ended: sign in again in a dialog, and nothing you typed is lost.",
       "bestFor": "Editors, long forms, admin screens and any page that stays open for hours or days.",
       "avoidWhen": "What is on the page must be hidden from the next person at the computer. Then clear the page as well.",
       "tradeoffs": {
-        "gains": ["Nothing typed is lost, and nobody has to find their place again", "One field, because the account is known", "The press that was interrupted finishes by itself", "Covers every reason a session ends, not only time"],
-        "costs": ["The page stays readable while signed out", "Everything that talks to the server must be able to wait and try again", "What is not saved lives only in this tab until they sign in", "Company sign-in needs a small window of its own"]
+        "gains": [
+          "Nothing typed is lost, and nobody has to find their place again",
+          "One field, because the account is known",
+          "The press that was interrupted finishes by itself",
+          "Covers every reason a session ends, not only time"
+        ],
+        "costs": [
+          "The page stays readable while signed out",
+          "Everything that talks to the server must be able to wait and try again",
+          "What is not saved lives only in this tab until they sign in",
+          "Company sign-in needs a small window of its own"
+        ]
       },
-      "seenIn": ["WordPress admin"],
+      "seenIn": [
+        "WordPress admin"
+      ],
       "spec": {
         "anatomy": [
           "The page as it was, still editable, with \"Not saved\" where \"Saved 2:02 pm\" stood.",
@@ -208,28 +451,66 @@
         ]
       },
       "equivalents": [
-        { "formFactor": "phone", "ref": "", "how": "A sheet, and the phone's own fingerprint or face check instead of the password." },
-        { "formFactor": "desktop", "ref": "", "how": "In a desktop app, a sheet attached to the window. The document stays open and is kept on disk until the sign-in works." },
-        { "formFactor": "tablet", "ref": "", "how": "The same dialog, placed above the keyboard so that the button stays in view." }
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A sheet, and the phone's own fingerprint or face check instead of the password."
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "In a desktop app, a sheet attached to the window. The document stays open and is kept on disk until the sign-in works."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same dialog, placed above the keyboard so that the button stays in view."
+        }
       ],
-      "alternatives": ["account-recovery/about-to-sign-out", "extra-checks/just-before-it-matters", "saving-changes"],
-      "states": ["sign-in-again", "still-typing", "wrong-password", "by-code", "saved", "signed-in"],
-      "height": 720,
+      "alternatives": [
+        "account-recovery/about-to-sign-out",
+        "extra-checks/just-before-it-matters",
+        "saving-changes"
+      ],
+      "states": [
+        "sign-in-again",
+        "still-typing",
+        "wrong-password",
+        "by-code",
+        "saved",
+        "signed-in"
+      ],
+      "height": 640,
       "width": "container",
-      "apps": ["any"]
+      "apps": [
+        "any"
+      ]
     },
     {
       "id": "code-on-the-same-page",
-      "name": "Reset code on the same page",
+      "name": "Password reset by code",
       "usefulness": 63,
-      "idea": "A six-digit code and the new password go into the card you were in, so the checkout or booking around it never closes.",
-      "bestFor": "Forgetting in the middle of a checkout or a booking, and in mobile and desktop apps.",
+      "idea": "Type a six-digit code and a new password without leaving the page.",
+      "bestFor": "Forgetting in the middle of a checkout, and in mobile and desktop apps.",
       "avoidWhen": "People come back days later or start the reset for later. A link in the email waits better than a code that is gone in ten minutes.",
       "tradeoffs": {
-        "gains": ["The basket and the total stay in view", "One tab, one page, no way to get lost", "Phones offer the code above the keyboard", "Nothing for a mail filter to press"],
-        "costs": ["Six digits to carry over by eye on a computer", "Codes run out fast and can be guessed, so tries must be counted", "A code can be talked out of somebody on the phone", "Two fields and two kinds of error on one card"]
+        "gains": [
+          "The basket and the total stay in view",
+          "One tab, one page, no way to get lost",
+          "Phones offer the code above the keyboard",
+          "Nothing for a mail filter to press"
+        ],
+        "costs": [
+          "Six digits to carry over by eye on a computer",
+          "Codes run out fast and can be guessed, so tries must be counted",
+          "A code can be talked out of somebody on the phone",
+          "Two fields and two kinds of error on one card"
+        ]
       },
-      "seenIn": ["Appwrite Auth", "Evolve, University of Nicosia"],
+      "seenIn": [
+        "Appwrite Auth",
+        "Evolve, University of Nicosia"
+      ],
       "spec": {
         "anatomy": [
           "Checkout page: title, sections on the left, the basket with total and hold time on the right.",
@@ -269,7 +550,7 @@
           "Enter in the password: saves",
           "Tab: code, send again, password, show, save"
         ],
-        "phone": "The basket becomes one line on top: two places, the total, held until. The code field brings up the number pad and takes the code the phone offers from the message.",
+        "phone": "The basket becomes one line on top: the total and how long it is held. The code field brings up the number pad and takes the code the phone offers from the message.",
         "a11y": [
           "The code field is one input with autocomplete one-time-code and a numeric keyboard.",
           "\"The code is right. Now choose a new password.\" is read out when the focus moves.",
@@ -282,28 +563,66 @@
         ]
       },
       "equivalents": [
-        { "formFactor": "phone", "ref": "", "how": "The strongest form of it: the system reads the code from the message and offers it above the keyboard." },
-        { "formFactor": "watch", "ref": "", "how": "The notification on the wrist shows the code while the hands stay on the keyboard." },
-        { "formFactor": "voice", "ref": "", "how": "Never read a code aloud on a shared speaker. Send it to the phone." }
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The strongest form of it: the system reads the code from the message and offers it above the keyboard."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The notification on the wrist shows the code while the hands stay on the keyboard."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Never read a code aloud on a shared speaker. Send it to the phone."
+        }
       ],
-      "alternatives": ["account-recovery/link-in-the-mail", "extra-checks/one-code-field", "sign-in/link-by-email"],
-      "states": ["code", "wrong-code", "switched-off", "new-password", "sign-in", "signed-in"],
-      "height": 680,
+      "alternatives": [
+        "account-recovery/link-in-the-mail",
+        "extra-checks/one-code-field",
+        "sign-in/link-by-email"
+      ],
+      "states": [
+        "code",
+        "wrong-code",
+        "switched-off",
+        "new-password",
+        "sign-in",
+        "signed-in"
+      ],
+      "height": 640,
       "width": "container",
-      "apps": ["any"]
+      "apps": [
+        "any"
+      ]
     },
     {
       "id": "about-to-sign-out",
       "name": "Session timeout warning",
       "usefulness": 58,
-      "idea": "Two minutes before a quiet session ends a countdown asks if you are there. Miss it, and your saved work waits behind sign-in.",
+      "idea": "A countdown asks if you are still there before it signs you out.",
       "bestFor": "Banking, health, government and staff systems, where an open page on a shared computer is a real risk.",
       "avoidWhen": "Nothing on the page is private, or people read for a long time without touching anything. Keep them signed in.",
       "tradeoffs": {
-        "gains": ["An abandoned page closes itself", "One press or Escape to stay", "Missing it costs a password, not the work", "Meets the accessibility rule on time limits"],
-        "costs": ["Interrupts people who were only reading", "Needs a server draft of everything they type", "The warning is easily missed in another tab", "Every tab has to agree on the time"]
+        "gains": [
+          "An abandoned page closes itself",
+          "One press or Escape to stay",
+          "Missing it costs a password, not the work",
+          "Meets the accessibility rule on time limits"
+        ],
+        "costs": [
+          "Interrupts people who were only reading",
+          "Needs a server draft of everything they type",
+          "The warning is easily missed in another tab",
+          "Every tab has to agree on the time"
+        ]
       },
-      "seenIn": ["HMRC online services", "DWP: Apply for Access to Work, Pension Credit and Carer's Allowance"],
+      "seenIn": [
+        "HMRC online services",
+        "DWP: Apply for Access to Work, Pension Credit and Carer's Allowance"
+      ],
       "spec": {
         "anatomy": [
           "The page they were on, behind a dark layer.",
@@ -321,12 +640,12 @@
         "behaviour": [
           "The session ends after 15 quiet minutes. The warning comes 2 minutes before.",
           "Pressing and typing count as being there. Moving the pointer and an open video do not.",
-          "Once the dialog is open only an answer counts, so a cat on the keyboard's Shift key does not keep it alive.",
+          "Once the dialog is open only an answer counts, so a stray key does not keep it alive.",
           "Escape means stay. A press outside does nothing.",
           "Count against the clock, not with a timer. A laptop that wakes after an hour goes straight to the signed-out page.",
           "The time left is also in the tab's title: \"1:40 left\".",
           "What they type is saved to their account 0.7 seconds after the last key, with the time beside the button. Never only in the browser.",
-          "On timeout, remove what was on the page, not just cover it. The signed-out page names no children, sums or subjects.",
+          "On timeout, remove what was on the page, not just cover it. The signed-out page shows no names, addresses or sums.",
           "\"Sign out now\" and the menu's \"Sign out\" lead to the same page without the reason.",
           "People may extend as often as they like."
         ],
@@ -352,34 +671,74 @@
         ],
         "copy": [
           "Ask, do not warn: \"Are you still there?\"",
-          "Say why this page: \"This page has health notes about your children, so we do not leave it open.\"",
+          "Say why this page: \"This page shows your address and saved cards, so we do not leave it open.\"",
           "Say what is safe before they worry: \"What you typed is saved.\"",
           "Give the time it happened: \"We signed you out at 2:42 pm.\""
         ]
       },
       "equivalents": [
-        { "formFactor": "phone", "ref": "", "how": "Banking apps cover the screen as soon as you leave the app and ask for the fingerprint when you return. No countdown." },
-        { "formFactor": "kiosk", "ref": "", "how": "\"Need more time?\" after 30 to 60 seconds, then everything is wiped. Nothing is kept, because nobody signed in." },
-        { "formFactor": "tv", "ref": "", "how": "\"Still watching?\" stops the playing, not the session." }
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Banking apps cover the screen as soon as you leave the app and ask for the fingerprint when you return. No countdown."
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "\"Need more time?\" after 30 to 60 seconds, then everything is wiped. Nothing is kept, because nobody signed in."
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "\"Still watching?\" stops the playing, not the session."
+        }
       ],
-      "alternatives": ["account-recovery/sign-in-again-in-place", "account-recovery/quick-lock"],
-      "states": ["warning", "filling-in", "signed-out", "restored"],
-      "height": 720,
+      "alternatives": [
+        "account-recovery/sign-in-again-in-place",
+        "account-recovery/quick-lock"
+      ],
+      "states": [
+        "warning",
+        "filling-in",
+        "signed-out",
+        "restored"
+      ],
+      "height": 640,
       "width": "container",
-      "apps": ["banking", "health", "accounting", "hr", "booking", "education"]
+      "apps": [
+        "banking",
+        "health",
+        "accounting",
+        "hr",
+        "booking",
+        "education"
+      ]
     },
     {
       "id": "quick-lock",
-      "name": "PIN lock screen with staff switching",
+      "name": "Screen lock with PIN",
       "usefulness": 38,
-      "idea": "Lock hides the screen without closing anything. Four digits bring it back, or a colleague takes over with work of their own.",
+      "idea": "Lock a shared screen, and unlock it or switch person with four digits.",
       "bestFor": "Tills, front desks, wards and workshops, where several people share one signed-in computer.",
       "avoidWhen": "Everybody has a device of their own. The system's lock does this already.",
       "tradeoffs": {
-        "gains": ["Back at work in about two seconds", "Everybody acts under their own name", "Half-done work waits for the person who started it", "Quick enough that people do lock"],
-        "costs": ["Four digits are weak, so a full sign-in must come first each day", "PINs get shared and watched", "The app has to keep several people's open work apart", "Useless on a personal device"]
+        "gains": [
+          "Back at work in about two seconds",
+          "Everybody acts under their own name",
+          "Half-done work waits for the person who started it",
+          "Quick enough that people do lock"
+        ],
+        "costs": [
+          "Four digits are weak, so a full sign-in must come first each day",
+          "PINs get shared and watched",
+          "The app has to keep several people's open work apart",
+          "Useless on a personal device"
+        ]
       },
-      "seenIn": ["Shopify POS", "Ovation POS"],
+      "seenIn": [
+        "Shopify POS",
+        "Ovation POS"
+      ],
       "spec": {
         "anatomy": [
           "Lock screen, whole window. One half: logo, large clock, date and which desk this is, readable across the room. No names of customers, no counts.",
@@ -392,8 +751,8 @@
           "Press Lock, or leave the desk for 2 minutes. The screen changes at once.",
           "Type four digits, on the keyboard or the pad. The fourth one opens the desk, with no Enter.",
           "The same page is there with the half-typed refund as it was, and the cursor in it.",
-          "To take over: Someone else, choose the name, type that PIN. The desk opens with that person's open work. The first person's stays put.",
-          "What each of them does, such as a check-in, is recorded under their own name."
+          "To take over: press Someone else, choose the name, type that PIN. The desk opens with that person's open work. The first person's stays put.",
+          "What each of them does, such as handing over an order, is recorded under their own name."
         ],
         "behaviour": [
           "Locking never asks and never warns. Nothing is lost, so there is nothing to decide.",
@@ -402,7 +761,7 @@
           "The lock opens on the person who locked. Colleagues are one press away, with a note on whether they have something open.",
           "Digits typed anywhere on the lock screen go into the PIN.",
           "A wrong PIN shakes the dots, empties them and says how many tries are left. After five that person needs their password. The others are not affected, so the desk never stops.",
-          "Shared data stays live behind the lock: the arrivals list is up to date for whoever comes next.",
+          "Shared data stays live behind the lock: the list of orders is up to date for whoever comes next.",
           "Open work belongs to a person, not to the computer. It is kept field by field, with the place of the cursor.",
           "Ask for the full sign-in once a day and after the device restarts."
         ],
@@ -423,7 +782,7 @@
         ],
         "phone": "The clock shrinks to a bar on top, and the pad gets the space, with keys 76 by 56 px. On the desk page the list comes first, with a button that jumps to the open work.",
         "a11y": [
-          "The dots are one password field named \"PIN for Marguerita Lindqvist\". The pad types into it, and asks for no on-screen keyboard of its own.",
+          "The dots are one password field named \"PIN for Maria Lindqvist\". The pad types into it, and asks for no on-screen keyboard of its own.",
           "Wrong PIN and tries left are read out, and are words as well as red.",
           "Locked and unlocked are announced. After unlocking the focus is where it was.",
           "The shake is dropped when somebody prefers less motion."
@@ -435,15 +794,44 @@
         ]
       },
       "equivalents": [
-        { "formFactor": "tablet", "ref": "", "how": "The most common home for it: a till on a stand, with the pad under the thumb and a badge tapped on the back." },
-        { "formFactor": "phone", "ref": "pattern-unlock-grid", "how": "On a phone a drawn pattern or a fingerprint does the job. There is one owner, so no staff list." },
-        { "formFactor": "kiosk", "ref": "", "how": "A hidden corner press opens the staff PIN, so that customers never see it." }
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The most common home for it: a till on a stand, with the pad under the thumb and a badge tapped on the back."
+        },
+        {
+          "formFactor": "phone",
+          "ref": "pattern-unlock-grid",
+          "how": "On a phone a drawn pattern or a fingerprint does the job. There is one owner, so no staff list."
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "A hidden corner press opens the staff PIN, so that customers never see it."
+        }
       ],
-      "alternatives": ["account-recovery/about-to-sign-out", "sign-in/pick-your-account", "switchers"],
-      "states": ["locked", "wrong-pin", "someone-else", "too-many-tries", "unlocked"],
+      "alternatives": [
+        "account-recovery/about-to-sign-out",
+        "sign-in/pick-your-account",
+        "switchers"
+      ],
+      "states": [
+        "locked",
+        "wrong-pin",
+        "someone-else",
+        "too-many-tries",
+        "unlocked"
+      ],
       "height": 760,
       "width": "full",
-      "apps": ["commerce", "health", "booking", "support", "hr", "logistics"]
+      "apps": [
+        "commerce",
+        "health",
+        "booking",
+        "support",
+        "hr",
+        "logistics"
+      ]
     }
   ],
   "created": "2026-12-28"
